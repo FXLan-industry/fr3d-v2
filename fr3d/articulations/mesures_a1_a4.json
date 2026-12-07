@@ -251,7 +251,8 @@
       "epaule_haut_cm_160": 2.3,
       "avant_bras_cm_160": 1.5,
       "hanche_cm_160": 4.0,
-      "femur_cm_160": -3.454
+      "femur_cm_160": -3.454,
+      "avancee_hanche_cm_160": 3.0826
     },
     "retires": [
       "D13_waist",
@@ -408,7 +409,7 @@
     "contacts_inattendus": [],
     "distances_cm": {
       "thorax_bassin": 13.58,
-      "haut_du_corps_bas_du_corps": 2.981
+      "haut_du_corps_bas_du_corps": 3.4416
     },
     "paires_les_plus_proches": {
       "thorax_bassin": "FR2_sq_lombaire_r4_bout_arriere / FR2_sq_lombaire_r1_bille",
@@ -429,11 +430,11 @@
     "flexion": {
       "distances_cm": {
         "thorax_bassin": 12.3601,
-        "haut_du_corps_bas_du_corps": 11.7915
+        "haut_du_corps_bas_du_corps": 12.3601
       },
       "paires_les_plus_proches": {
         "thorax_bassin": "FR2_sq_lombaire_r4_bout_avant / FR2_sq_lombaire_r1_bille",
-        "haut_du_corps_bas_du_corps": "D13_hand.L / D13_hip.L"
+        "haut_du_corps_bas_du_corps": "FR2_sq_lombaire_r4_bout_avant / FR2_sq_lombaire_r1_bille"
       },
       "butees_deg": [
         20.5,
@@ -447,7 +448,7 @@
     "extension": {
       "distances_cm": {
         "thorax_bassin": 13.1365,
-        "haut_du_corps_bas_du_corps": 4.6517
+        "haut_du_corps_bas_du_corps": 3.3602
       },
       "paires_les_plus_proches": {
         "thorax_bassin": "FR2_sq_lombaire_r4_bout_arriere / FR2_sq_lombaire_r1_bille",
@@ -473,7 +474,7 @@
       },
       "bras": {
         "cote": "L",
-        "inclinaison_disponible_bras_pendant_deg": 6.19,
+        "inclinaison_disponible_bras_pendant_deg": 9.71,
         "abduction_necessaire_deg": 17.38,
         "abduction_posee_deg": 18.0
       },
@@ -497,7 +498,7 @@
       },
       "bras": {
         "cote": "R",
-        "inclinaison_disponible_bras_pendant_deg": 6.19,
+        "inclinaison_disponible_bras_pendant_deg": 9.71,
         "abduction_necessaire_deg": 17.38,
         "abduction_posee_deg": 18.0
       },
@@ -513,7 +514,7 @@
     "rotation_gauche": {
       "distances_cm": {
         "thorax_bassin": 13.58,
-        "haut_du_corps_bas_du_corps": 2.2704
+        "haut_du_corps_bas_du_corps": 2.9852
       },
       "paires_les_plus_proches": {
         "thorax_bassin": "FR2_sq_lombaire_r4_bout_arriere / FR2_sq_lombaire_r1_bille",
@@ -531,7 +532,7 @@
     "rotation_droite": {
       "distances_cm": {
         "thorax_bassin": 13.58,
-        "haut_du_corps_bas_du_corps": 2.2704
+        "haut_du_corps_bas_du_corps": 2.9852
       },
       "paires_les_plus_proches": {
         "thorax_bassin": "FR2_sq_lombaire_r4_bout_arriere / FR2_sq_lombaire_r1_bille",
@@ -765,10 +766,10 @@
       "piece": "FR2_sq_cou_r2_plateau"
     },
     "dummy13_taille_retiree": {
-      "distance_signee_max_cm": 6.5769
+      "distance_signee_max_cm": -0.6382
     },
     "dummy13_abdomen_retire": {
-      "distance_signee_max_cm": 1.8932
+      "distance_signee_max_cm": 1.614
     },
     "dummy13_cou_retire": {
       "distance_signee_max_cm": 3.4845

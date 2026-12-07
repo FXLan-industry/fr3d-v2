@@ -216,5 +216,28 @@ class PlanchesEtape4(unittest.TestCase):
                 self.assertEqual(mp.controler(page), [])
 
 
+DOSSIER_5 = RACINE / "content/rendus/FR3DV2-4-passe-5"
+PLANCHES_5 = ["face-repos-hanche.png", "profil-repos-hanche.png"]
+
+
+class PlanchesEtape5(unittest.TestCase):
+    """Les planches de la PR A (centre de hanche, avant / après) : cercles vides, garde de 12 px autour de la
+    figure, traits hors du tronc et des cuisses, mise en page du même passage que les PNG."""
+
+    def test_planches_conformes(self):
+        mep = json.loads((DOSSIER_5 / "mise_en_page.json").read_text(encoding="utf-8"))
+        self.assertEqual(sorted(mep["planches"]), sorted(PLANCHES_5))
+        rendu = json.loads((DOSSIER_5 / "rendu.json").read_text(encoding="utf-8"))
+        self.assertEqual(rendu["jeton"], mep["jeton"], "mise_en_page.json et les PNG ne sont pas du même passage")
+        self.assertEqual(sorted(p["fichier"] for p in rendu["planches"]), sorted(PLANCHES_5))
+        for nom in PLANCHES_5:
+            with self.subTest(planche=nom):
+                page = mep["planches"][nom]
+                self.assertEqual(page["enveloppe"]["garde_px"], 12.0)
+                self.assertEqual(page["enveloppe"]["boites_sur_figure"], [])
+                self.assertEqual(len(page["cercles"]), 2)
+                self.assertEqual(mp.controler(page), [])
+
+
 if __name__ == "__main__":
     unittest.main()

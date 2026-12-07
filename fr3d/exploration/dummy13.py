@@ -291,6 +291,20 @@ TAILLE_REFERENCE_CM = 160.0
 #    160,00 cm, c'est de nouveau la COLONNE LOMBAIRE qui absorbe (elle rallonge de 3,454 cm).
 CORRECTION_FEMUR_CM_160 = -3.454
 TOLERANCE_REPERE_CM = 0.2  # écart résiduel admis entre un centre de l'ossature et son repère sur la silhouette
+#
+# FR3DV2-4 ÉTAPE 5, PR A — PROFONDEUR (y) DU CENTRE DE HANCHE. Toute l'ossature de Dummy 13 est dans un seul plan
+#    frontal, y = −talon_a_cheville (−6,62 cm à 1,60 m). La profondeur du centre de hanche mesurée sur la
+#    silhouette est −9,70 cm (axe cheville -> genou prolongé ; MEILLEURE ESTIMATION, incertitude ± 1,59 cm : trois
+#    constructions de −11,19 à −8,01 cm ; recoupement sur les planches de marche non concluant —
+#    fr3d/exploration/pivot_photos.py, artefact mesures_pivot_photos.json). Correction 3,08 cm > incertitude :
+#    la hanche AVANCE (vers −Y) de AVANCEE_HANCHE_CM_160. Ce qui bouge : le bassin de Dummy 13 (translation), la
+#    cuisse et la pièce de hanche (inclinées autour du centre de hanche, allongées pour que le genou ne bouge pas),
+#    la taille et l'abdomen de Dummy 13 (inclinés autour du bassin, allongés pour que la poitrine ne bouge pas).
+#    Ce qui ne bouge pas : genou, tibia, cheville, pied (PR B), poitrine, épaules, cou, tête ; aucune hauteur.
+PROFONDEUR_HANCHE_Y_CM_160 = -9.70
+#    = y de l'ossature (−6,6174 cm, y_ossature_cm_160()) − PROFONDEUR_HANCHE_Y_CM_160 ; le build vérifie l'égalité
+#    à 1e-4 près et que la règle de décision (pivot_photos.decider) dit bien « déplacer ».
+AVANCEE_HANCHE_CM_160 = 3.0826
 
 
 @dataclass(frozen=True)
@@ -302,6 +316,7 @@ class Reglages:
     avant_bras_cm_160: float = ALLONGEMENT_AVANT_BRAS_CM_160
     hanche_cm_160: float = REMONTEE_HANCHE_CM_160
     femur_cm_160: float = CORRECTION_FEMUR_CM_160
+    avancee_hanche_cm_160: float = AVANCEE_HANCHE_CM_160   # vers −Y (étape 5, PR A)
 
     @property
     def montee_hanche_cm_160(self) -> float:
@@ -310,10 +325,12 @@ class Reglages:
 
 
 REGLAGES = Reglages()
-ORIGINE = Reglages(0.0, 0.0, 0.0, 0.0, 0.0, 0.0)
-PASSE_2 = Reglages(DECALAGE_GENOU_CM_160, 0.0, 0.0, 0.0, 0.0, 0.0)
+ORIGINE = Reglages(0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0)
+PASSE_2 = Reglages(DECALAGE_GENOU_CM_160, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0)
 # L'ossature telle que livrée par FR3DV2-15 passe 3 (hanche sur la référence D-C) : l'état « avant » du fémur.
-PASSE_3 = Reglages(femur_cm_160=0.0)
+PASSE_3 = Reglages(femur_cm_160=0.0, avancee_hanche_cm_160=0.0)
+# L'ossature des étapes 2 à 4 (main e902859) : tout sauf l'avancée de la hanche — l'état « avant » de la PR A.
+ETAPE_4 = Reglages(avancee_hanche_cm_160=0.0)
 
 
 def reglages_dict(reglages: Reglages = REGLAGES) -> dict:
@@ -350,6 +367,11 @@ def hauteur_figurine(torse: str = "torse_feminin") -> float:
     return round(z, 6)
 
 
+def y_ossature_cm_160(torse: str = "torse_feminin") -> float:
+    """Le plan frontal de l'ossature de Dummy 13 (y, cm à 1,60 m) : celui des talons ; aucun réglage ne le change."""
+    return -COQUES_LUES["talon_a_cheville"] * TAILLE_REFERENCE_CM / hauteur_figurine(torse)
+
+
 def vers_figurine(cm_160: float, torse: str = "torse_feminin") -> float:
     """Une longueur donnée en cm à 1,60 m, ramenée en cm de figurine."""
     return cm_160 * hauteur_figurine(torse) / TAILLE_REFERENCE_CM
@@ -364,18 +386,40 @@ def absorption_colonne(torse: str = "torse_feminin", reglages: Reglages = REGLAG
 def etirement(piece: str, torse: str = "torse_feminin", reglages: Reglages = REGLAGES):
     """(plage, déplacement_bas, déplacement_haut) en y local, ou None si la pièce n'est pas étirée."""
     v = lambda x: vers_figurine(x, torse)  # noqa: E731
-    if piece == "frame-thigh-2x" and (reglages.genou_cm_160 or reglages.montee_hanche_cm_160):
-        return PLAGES_VIDES[piece], -v(reglages.genou_cm_160 + reglages.montee_hanche_cm_160), 0.0
+    if piece == "frame-thigh-2x" and (reglages.genou_cm_160 or reglages.montee_hanche_cm_160
+                                      or reglages.avancee_hanche_cm_160):
+        e = inclinaison_cuisse(torse, reglages)["allongement"]
+        return PLAGES_VIDES[piece], -v(reglages.genou_cm_160 + reglages.montee_hanche_cm_160) - e, 0.0
     if piece == "frame-shin-2x" and reglages.genou_cm_160:
         return PLAGES_VIDES[piece], 0.0, -v(reglages.genou_cm_160)
     if piece == "frame-clavicle-2x" and reglages.epaules_cm_160:
         return PLAGES_VIDES[piece], 0.0, v(reglages.epaules_cm_160) / 2
     if piece == "frame-forearm-2x" and reglages.avant_bras_cm_160:
         return PLAGES_VIDES[piece], -v(reglages.avant_bras_cm_160), 0.0
-    if piece in ("frame-waist", "frame-abdomen") and reglages.montee_hanche_cm_160:
+    if piece in ("frame-waist", "frame-abdomen") and (reglages.montee_hanche_cm_160 or reglages.avancee_hanche_cm_160):
         a_t, a_a = absorption_colonne(torse, reglages)
-        return PLAGES_VIDES[piece], 0.0, -(a_t if piece == "frame-waist" else a_a)
+        e = inclinaison_lombaire(torse, reglages)["allongement"]
+        return PLAGES_VIDES[piece], 0.0, (-a_t + PART_TAILLE * e if piece == "frame-waist" else -a_a + (1 - PART_TAILLE) * e)
     return None
+
+
+def _inclinaison(longueur: float, avancee: float) -> dict:
+    """Une pièce verticale de `longueur` dont un bout avance de `avancee` (cm de figurine), l'autre fixe, sans
+    changer de hauteur : angle d'inclinaison (degrés, autour de X) et allongement nécessaire."""
+    lg = math.hypot(longueur, avancee)
+    return {"angle_deg": math.degrees(math.atan2(avancee, longueur)), "allongement": lg - longueur, "longueur": lg}
+
+
+def inclinaison_cuisse(torse: str = "torse_feminin", reglages: Reglages = REGLAGES) -> dict:
+    """La cuisse (et la pièce de hanche) de son centre de hanche, avancé, à l'œil de genou, resté en place."""
+    r = _chaine(torse, reglages)
+    return _inclinaison(r["z_hanche"] - r["z_genou_haut"], vers_figurine(reglages.avancee_hanche_cm_160, torse))
+
+
+def inclinaison_lombaire(torse: str = "torse_feminin", reglages: Reglages = REGLAGES) -> dict:
+    """La taille + l'abdomen de Dummy 13, du bassin avancé à la cuvette basse de la poitrine, restée en place."""
+    r = _chaine(torse, reglages)
+    return _inclinaison(r["z_torse"] - r["z_hanche"], vers_figurine(reglages.avancee_hanche_cm_160, torse))
 
 
 def etirer_y(y: float, etir) -> float:
@@ -415,25 +459,58 @@ class Figurine:
     reglages: Reglages = ORIGINE
 
 
+def _chaine(torse: str = "torse_feminin", reglages: Reglages = REGLAGES) -> dict:
+    """Les hauteurs de la chaîne debout (cm de figurine), du sol à la poitrine. Aucune ne dépend de l'avancée de
+    la hanche : la cuisse et la lombaire s'inclinent en s'allongeant d'autant."""
+    if torse not in TORSES:
+        raise ValueError(f"torse inconnu {torse!r}, attendu {sorted(TORSES)}")
+    R, C = REPERES, COQUES_LUES
+    d = vers_figurine(reglages.genou_cm_160, torse)
+    dh = vers_figurine(reglages.montee_hanche_cm_160, torse)
+    a_t, a_a = absorption_colonne(torse, reglages)
+    z = {"z_cheville": C["sol_a_patte_pied"] - R["frame-ankle-2x"]["patte_pied"][1]}
+    z["z_genou_bas"] = z["z_cheville"] - R["frame-shin-2x"]["bille"][1] - d
+    z["z_genou_haut"] = z["z_genou_bas"] + ENTRAXE_CHARNIERE
+    z["z_hanche"] = z["z_genou_haut"] + R["frame-thigh-2x"]["siege_cuvette"][1] + d + dh
+    z["z_taille"] = z["z_hanche"] + R["frame-waist"]["bille"][1] - a_t
+    z["z_torse"] = z["z_taille"] + R["frame-abdomen"]["bille"][1] - a_a
+    return z
+
+
+def _rot_x(angle_deg: float):
+    a = math.radians(angle_deg)
+    c, s = math.cos(a), math.sin(a)
+    return ((1.0, 0.0, 0.0), (0.0, c, -s), (0.0, s, c))
+
+
+def _tourne(p, pivot, R):
+    q = _mat_vec(R, tuple(p[k] - pivot[k] for k in range(3)))
+    return tuple(pivot[k] + q[k] for k in range(3))
+
+
+def taille_droite(torse: str = "torse_feminin", reglages: Reglages = REGLAGES) -> float:
+    """Hauteur de la cuvette d'abdomen AVANT l'inclinaison de la lombaire (taille allongée de sa part)."""
+    return (_chaine(torse, reglages)["z_taille"]
+            + PART_TAILLE * inclinaison_lombaire(torse, reglages)["allongement"])
+
+
 def figurine(torse: str = "torse_feminin", reglages: Reglages = REGLAGES) -> Figurine:
     """Assemble la chaîne debout, bras le long du corps, et renvoie les centres (côté gauche, +X)."""
     if torse not in TORSES:
         raise ValueError(f"torse inconnu {torse!r}, attendu {sorted(TORSES)}")
     R, C = REPERES, COQUES_LUES
     ch = R[TORSES[torse]]
-    d = vers_figurine(reglages.genou_cm_160, torse)
-    dh = vers_figurine(reglages.montee_hanche_cm_160, torse)
-    a_t, a_a = absorption_colonne(torse, reglages)
+    zc = _chaine(torse, reglages)
     L_cl = longueur_clavicule(torse, reglages)
     th = math.radians(elevation_clavicule(torse, reglages))
     y0 = -C["talon_a_cheville"]
+    yh = y0 - vers_figurine(reglages.avancee_hanche_cm_160, torse)   # centre de hanche et bassin, avancés
     hx = R["frame-hips"]["bille_L"][0]
-    z_cheville = C["sol_a_patte_pied"] - R["frame-ankle-2x"]["patte_pied"][1]
-    z_genou_bas = z_cheville - R["frame-shin-2x"]["bille"][1] - d
-    z_genou_haut = z_genou_bas + ENTRAXE_CHARNIERE
-    z_hanche = z_genou_haut + R["frame-thigh-2x"]["siege_cuvette"][1] + d + dh
-    z_taille = z_hanche + R["frame-waist"]["bille"][1] - a_t
-    z_torse = z_taille + R["frame-abdomen"]["bille"][1] - a_a
+    z_cheville, z_genou_bas, z_genou_haut = zc["z_cheville"], zc["z_genou_bas"], zc["z_genou_haut"]
+    z_hanche, z_torse = zc["z_hanche"], zc["z_torse"]
+    # la cuvette d'abdomen, sur la lombaire inclinée autour du bassin
+    taille = _tourne((0.0, yh, taille_droite(torse, reglages)), (0.0, yh, z_hanche),
+                     _rot_x(-inclinaison_lombaire(torse, reglages)["angle_deg"]))
     z_clavicule = z_torse + ch["bille_L"][1]
     z_epaule = z_clavicule + L_cl * math.sin(th)
     x_epaule = ch["bille_L"][0] + L_cl * math.cos(th)
@@ -447,9 +524,9 @@ def figurine(torse: str = "torse_feminin", reglages: Reglages = REGLAGES) -> Fig
         "genou_bas": (hx, y0, z_genou_bas),
         "genou_haut": (hx, y0, z_genou_haut),
         "genou": (hx, y0, (z_genou_bas + z_genou_haut) / 2),
-        "hanche": (hx, y0, z_hanche),
-        "bassin": (0.0, y0, z_hanche),
-        "taille": (0.0, y0, z_taille),
+        "hanche": (hx, yh, z_hanche),
+        "bassin": (0.0, yh, z_hanche),
+        "taille": taille,
         "torse": (0.0, y0, z_torse),
         "clavicule": (ch["bille_L"][0], y0, z_clavicule),
         "epaule": (x_epaule, y0, z_epaule),
@@ -522,7 +599,7 @@ class Placement:
     ancre: str             # repère local posé sur ...
     monde: tuple           # ... ce point monde (cm de figurine), avant pose
     etir: tuple | None = None   # étirement de la pièce (voir etirement())
-    pose: tuple = ()            # rotations successives ((pivot monde), angle autour de +Y en degrés)
+    pose: tuple = ()            # rotations successives ((pivot monde), angle en degrés[, axe "y" (défaut) ou "x"])
 
     def colonnes(self):
         return ORIENTATIONS[self.orientation]
@@ -538,8 +615,8 @@ class Placement:
         a = self.local(REPERES[self.piece][self.ancre])
         Aa = _mat_vec(A, a)
         t = tuple(self.monde[i] - Aa[i] for i in range(3))
-        for pivot, ang in self.pose:
-            R = _rot_y(ang)
+        for pivot, ang, *axe in self.pose:
+            R = _rot_x(ang) if axe == ["x"] else _rot_y(ang)
             A = _mat_mat(R, A)
             q = _mat_vec(R, tuple(t[k] - pivot[k] for k in range(3)))
             t = tuple(pivot[i] + q[i] for i in range(3))
@@ -565,12 +642,18 @@ def placements(torse: str = "torse_feminin", reglages: Reglages = REGLAGES,
     f = figurine(torse, reglages)
     r = f.reperes
     pq_torse = {"dummy13": "dummy13", "torse_feminin": "torse_feminin", "lady13": "lady13"}[torse]
+    # FR3DV2-4 étape 5, PR A : lombaire de Dummy 13 inclinée autour du bassin (avancé), cuisse et pièce de hanche
+    # inclinées autour du centre de hanche ; rien si la hanche n'avance pas.
+    avance = bool(reglages.avancee_hanche_cm_160)
+    pose_lomb = ((r["bassin"], -inclinaison_lombaire(torse, reglages)["angle_deg"], "x"),) if avance else ()
+    angle_cuisse = inclinaison_cuisse(torse, reglages)["angle_deg"]
     P = [
         Placement("D13_hips", "dummy13/frame-hips", "frame-hips", "frontal", "bille_centre", r["bassin"]),
         Placement("D13_waist", "dummy13/frame-waist", "frame-waist", "frontal", "cuvette", r["bassin"],
-                  etirement("frame-waist", torse, reglages)),
-        Placement("D13_abdomen", "dummy13/frame-abdomen", "frame-abdomen", "frontal", "cuvette", r["taille"],
-                  etirement("frame-abdomen", torse, reglages)),
+                  etirement("frame-waist", torse, reglages), pose_lomb),
+        Placement("D13_abdomen", "dummy13/frame-abdomen", "frame-abdomen", "frontal", "cuvette",
+                  (0.0, r["bassin"][1], taille_droite(torse, reglages)), etirement("frame-abdomen", torse, reglages),
+                  pose_lomb),
         Placement("D13_chest", f"{pq_torse}/{TORSES[torse]}", TORSES[torse], "frontal", "cuvette", r["torse"]),
         Placement("D13_neck", "dummy13/frame-neck", "frame-neck", "frontal", "bille_bas", r["cou"]),
         Placement("D13_head", "dummy13/frame-head", "frame-head", "membre", "cuvette", r["tete"]),
@@ -609,9 +692,9 @@ def placements(torse: str = "torse_feminin", reglages: Reglages = REGLAGES,
             Placement(f"D13_hand.{c}", f"dummy13/hand-open-{cote}", f"hand-open-{cote}", f"main.{c}", "cuvette",
                       m("poignet"), None, pose_avant),
             Placement(f"D13_hip.{c}", "dummy13/frame-hip-and-shoulder-4x", "frame-hip-and-shoulder-4x", "membre",
-                      "cuvette", m("hanche")),
+                      "cuvette", m("hanche"), None, ((m("hanche"), angle_cuisse, "x"),) if avance else ()),
             Placement(f"D13_thigh.{c}", "dummy13/frame-thigh-2x", "frame-thigh-2x", "membre", "siege_cuvette",
-                      m("hanche"), et("frame-thigh-2x")),
+                      m("hanche"), et("frame-thigh-2x"), ((m("hanche"), angle_cuisse, "x"),) if avance else ()),
             Placement(f"D13_knee.{c}", "dummy13/frame-knee-and-elbow-4x", "frame-knee-and-elbow-4x", "clip", "c_haut",
                       m("genou_haut")),
             Placement(f"D13_shin.{c}", "dummy13/frame-shin-2x", "frame-shin-2x", "membre", "œil", m("genou_bas"),

@@ -25,6 +25,8 @@ Deux mesures de la silhouette décident de la géométrie (artefact fr3d/articul
 - PROFONDEUR DU CENTRE DE HANCHE : y = −9,70 cm (axe mécanique cheville -> genou prolongé, vue de profil).
   L'axe de la colonne est posé à l'aplomb de ce point, 3,08 cm devant le plan de l'ossature de Dummy 13
   (y = −6,62) : à y = −6,62, les plateaux sortiraient de la peau du dos au creux des reins (y = −5,88).
+  Étape 5 (PR A) : le bassin de Dummy 13 et les centres de hanche sont avancés à ce y (meilleure estimation,
+  ± 1,59 cm) : l'équerre de bassin est verticale, le segment hanche -> base du thorax vaut 22,91 cm en 3D.
 """
 from __future__ import annotations
 
@@ -50,7 +52,8 @@ FICHE = Fiche(
 # --- Mesures de la silhouette (artefact mesures_a1_a4.json, `silhouette`), cm à 1,60 m. Le build vérifie que
 #     ces valeurs sont celles de l'artefact à TOLERANCE_REPERE_CM près.
 HAUTEUR_BASE_THORAX_CM = 104.05      # 0,6503 H
-PROFONDEUR_HANCHE_Y_CM = -9.70       # y du centre de hanche (regard −Y)
+PROFONDEUR_HANCHE_Y_CM = d13.PROFONDEUR_HANCHE_Y_CM_160   # −9,70 : y du centre de hanche (regard −Y) ; depuis
+#     l'étape 5 (PR A) l'ossature y est posée aussi : le bassin de Dummy 13 a avancé, l'équerre de bassin est droite
 # --- Réglages de la colonne (choix de conception, nommés)
 NOMBRE_ROTULES = 4
 PREMIERE_ROTULE_SUR_HANCHE_CM = 6.9  # première rotule au-dessus du centre de hanche (bassin rigide en dessous)
@@ -97,9 +100,9 @@ def echelle() -> float:
     return d13.TAILLE_REFERENCE_CM / d13.figurine().hauteur
 
 
-def repere_ossature(nom: str) -> Vec:
+def repere_ossature(nom: str, reglages: d13.Reglages = d13.REGLAGES) -> Vec:
     """Un repère de la chaîne de Dummy 13 réglée (cm à 1,60 m) : hanche, torse (cuvette basse de la poitrine)…"""
-    return tuple(c * echelle() for c in d13.figurine().reperes[nom])
+    return tuple(c * echelle() for c in d13.figurine(reglages=reglages).reperes[nom])
 
 
 def hauteur_hanche() -> float:
@@ -122,8 +125,9 @@ def centre(cote=None) -> Vec:
     return centres()[-1]
 
 
-def _brut() -> list[tuple[str, str, object]]:
-    """(nom de pièce, os, maillage), repère squelette."""
+def _brut(reglages: d13.Reglages = d13.REGLAGES) -> list[tuple[str, str, object]]:
+    """(nom de pièce, os, maillage), repère squelette. `reglages` : l'ossature où s'accroche l'équerre de bassin
+    (planche avant / après de l'étape 5) ; seule l'équerre de bassin en dépend."""
     p, C, etages = ROTULE, centres(), os_des_etages()
     out = []
     for k, O in enumerate(C, start=1):
@@ -136,7 +140,7 @@ def _brut() -> list[tuple[str, str, object]]:
         a, b = C[k - 1], C[k]
         out.append((f"membrure_{k}", etages[k], rb.colonne_entre((a[0], a[1], a[2] + z_cour - 0.1),
                                                                  (b[0], b[1], b[2] - dessous_plateau + 0.1), RAYON_MEMBRURE)))
-    y0, zh = repere_ossature("bassin")[1], hauteur_hanche()
+    y0, zh = repere_ossature("bassin", reglages)[1], hauteur_hanche()
     O1, On = C[0], C[-1]
     out.append(("equerre_bassin", "bassin", rb.colonne_entre((0.0, y0, zh + ENTREE_DUMMY13 - 2.0),
                                                             (O1[0], O1[1], O1[2] - dessous_plateau + 0.1), RAYON_MEMBRURE)))
@@ -153,6 +157,12 @@ def _pieces() -> tuple[Piece, ...]:
 
 def pieces(cote=None) -> list[Piece]:
     return list(_pieces())
+
+
+def pieces_pour(reglages: d13.Reglages) -> list[Piece]:
+    """Les pièces de la colonne accrochées à une autre ossature (planche avant / après de l'étape 5)."""
+    return sorted((Piece(nom_piece("sq", "lombaire", n), nom_os(o), m) for n, o, m in _brut(reglages)),
+                  key=lambda q: q.nom)
 
 
 def os_du_module(cote=None) -> dict[str, tuple[Vec, Vec]]:
