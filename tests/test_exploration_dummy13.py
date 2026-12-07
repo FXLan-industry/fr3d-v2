@@ -105,16 +105,19 @@ class TestReglages(unittest.TestCase):
         self.assertAlmostEqual(f.hauteur, o.hauteur)
 
     def test_femur_et_tibia(self):
-        m2, m0, m = (d.mesures_figurine(reglages=r) for r in (d.PASSE_2, d.ORIGINE, d.REGLAGES))
+        m2, m0, m3, m = (d.mesures_figurine(reglages=r) for r in (d.PASSE_2, d.ORIGINE, d.PASSE_3, d.REGLAGES))
         k = d.vers_figurine(d.DECALAGE_GENOU_CM_160)
         self.assertAlmostEqual(m2["longueur_femur"] - m0["longueur_femur"], k)
         self.assertAlmostEqual(m0["longueur_tibia"] - m2["longueur_tibia"], k)
         # levier 1 : la hanche remonte, le genou ne bouge pas -> seul le fémur s'allonge
-        self.assertAlmostEqual(m["longueur_femur"] - m2["longueur_femur"], d.vers_figurine(d.REMONTEE_HANCHE_CM_160))
-        self.assertAlmostEqual(m["longueur_tibia"], m2["longueur_tibia"])
+        self.assertAlmostEqual(m3["longueur_femur"] - m2["longueur_femur"], d.vers_figurine(d.REMONTEE_HANCHE_CM_160))
+        self.assertAlmostEqual(m3["longueur_tibia"], m2["longueur_tibia"])
+        # FR3DV2-4 longueurs : la hanche redescend sur la silhouette, seul le fémur raccourcit
+        self.assertAlmostEqual(m["longueur_femur"] - m3["longueur_femur"], d.vers_figurine(d.CORRECTION_FEMUR_CM_160))
+        self.assertAlmostEqual(m["longueur_tibia"], m3["longueur_tibia"])
 
     def test_levier_1_corrections_anatomiques(self):
-        f, f2 = d.figurine(), d.figurine(reglages=d.PASSE_2)
+        f, f2 = d.figurine(reglages=d.PASSE_3), d.figurine(reglages=d.PASSE_2)
         s = d.TAILLE_REFERENCE_CM / f.hauteur
         dz = {k: (f.reperes[k][2] - f2.reperes[k][2]) * s for k in f.reperes}
         self.assertAlmostEqual(f.hauteur, f2.hauteur)                       # 1,60 m : la colonne absorbe
@@ -129,7 +132,7 @@ class TestReglages(unittest.TestCase):
         self.assertEqual(d.controler_assemblage(abduction=(0.0, d.VALGUS_COUDE_DEG)), [])
 
     def test_epaules_elargies_symetriquement(self):
-        r = d.Reglages(d.DECALAGE_GENOU_CM_160, 10.0, 0.0, 0.0, 0.0)
+        r = d.Reglages(d.DECALAGE_GENOU_CM_160, 10.0, 0.0, 0.0, 0.0, 0.0)
         f, o = d.figurine(reglages=r), d.figurine(reglages=d.PASSE_2)
         s = d.TAILLE_REFERENCE_CM / f.hauteur
         self.assertAlmostEqual((f.reperes["epaule"][0] - o.reperes["epaule"][0]) * s, 5.0)

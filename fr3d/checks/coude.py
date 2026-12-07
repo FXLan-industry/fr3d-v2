@@ -269,6 +269,14 @@ def parametres_de(module) -> dict:
     return out
 
 
+def controle_artefact_ossature(artefact: dict, reglages: d13.Reglages = d13.REGLAGES) -> list[str]:
+    """Le jeu main–hanche dépend de l'ossature (hauteur de hanche, FR3DV2-4 longueurs) : l'artefact doit avoir
+    été mesuré sur les réglages courants, sinon son jeu ne vaut plus."""
+    if artefact.get("ossature", {}).get("reglages") != d13.reglages_dict(reglages):
+        return [f"artefact {ARTEFACT} périmé : réglages de l'ossature changés (hanche, fémur…), relancer la scène"]
+    return []
+
+
 def _cm(v: float) -> str:
     return "contact" if v <= CONTACT else f"{v:.2f} cm"
 
@@ -329,6 +337,7 @@ def controler(module, flexion_max_deg: float, artefact: dict | None) -> list[tup
     else:
         if artefact.get("parametres") != parametres_de(module):
             err.append(f"artefact {ARTEFACT} périmé : paramètres du module changés, relancer la scène")
+        err += controle_artefact_ossature(artefact)
         for c in ("L", "R"):
             fm = artefact["flexion_max"][c]
             lignes.append(f"{c} (scène, première butée à {fm['flexion_deg']}° : {fm['premier_contact']}) : main "

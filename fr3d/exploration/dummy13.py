@@ -280,6 +280,17 @@ VALGUS_COUDE_DEG = 15.0
 #    dépasse pas (rapport `leviers.barre`) -> 0, rien à amincir.
 AMINCISSEMENT_BARRE_CM_160 = 0.0
 TAILLE_REFERENCE_CM = 160.0
+#
+# FR3DV2-4 « LONGUEURS » — FÉMUR. La passe 3 calait la hanche sur la référence Drillis & Contini
+#    (84,591 cm) et le genou sur la silhouette (42,004 cm) : deux sources, fémur 42,587 cm (0,2662 H),
+#    3,4 cm de plus que la référence. Le centre de hanche est désormais MESURÉ sur la silhouette
+#    (fr3d.exploration.silhouette.centre_hanche : pli de l'aine en vue de profil, 81,137 cm = 0,5071 H,
+#    artefact fr3d/exploration/mesures_silhouette.json, `hauteur_hanche`). Correction = mesuré − passe 3
+#    = 81,137 − 84,591 = −3,454 cm (−0,0216 H) : la hanche descend, le fémur raccourcit d'autant
+#    (42,587 -> 39,133 cm = 0,2446 H), le genou et la cheville ne bougent pas ; la hauteur restant
+#    160,00 cm, c'est de nouveau la COLONNE LOMBAIRE qui absorbe (elle rallonge de 3,454 cm).
+CORRECTION_FEMUR_CM_160 = -3.454
+TOLERANCE_REPERE_CM = 0.2  # écart résiduel admis entre un centre de l'ossature et son repère sur la silhouette
 
 
 @dataclass(frozen=True)
@@ -290,11 +301,24 @@ class Reglages:
     epaule_haut_cm_160: float = REMONTEE_EPAULE_CM_160
     avant_bras_cm_160: float = ALLONGEMENT_AVANT_BRAS_CM_160
     hanche_cm_160: float = REMONTEE_HANCHE_CM_160
+    femur_cm_160: float = CORRECTION_FEMUR_CM_160
+
+    @property
+    def montee_hanche_cm_160(self) -> float:
+        """Déplacement total du centre de hanche depuis la figurine d'origine (levier 1 + correction du fémur)."""
+        return self.hanche_cm_160 + self.femur_cm_160
 
 
 REGLAGES = Reglages()
-ORIGINE = Reglages(0.0, 0.0, 0.0, 0.0, 0.0)
-PASSE_2 = Reglages(DECALAGE_GENOU_CM_160, 0.0, 0.0, 0.0, 0.0)
+ORIGINE = Reglages(0.0, 0.0, 0.0, 0.0, 0.0, 0.0)
+PASSE_2 = Reglages(DECALAGE_GENOU_CM_160, 0.0, 0.0, 0.0, 0.0, 0.0)
+# L'ossature telle que livrée par FR3DV2-15 passe 3 (hanche sur la référence D-C) : l'état « avant » du fémur.
+PASSE_3 = Reglages(femur_cm_160=0.0)
+
+
+def reglages_dict(reglages: Reglages = REGLAGES) -> dict:
+    """Les réglages tels qu'un artefact de scène les consigne (pour savoir s'il est périmé)."""
+    return {k: getattr(reglages, k) for k in reglages.__dataclass_fields__}
 
 # Où l'on allonge / raccourcit une pièce : une plage de son axe long (y local, cm de figurine) qui ne
 # porte AUCUN sommet. Les sommets sous la plage se déplacent de `bas`, ceux au-dessus de `haut`,
@@ -333,22 +357,22 @@ def vers_figurine(cm_160: float, torse: str = "torse_feminin") -> float:
 
 def absorption_colonne(torse: str = "torse_feminin", reglages: Reglages = REGLAGES) -> tuple[float, float]:
     """(raccourcissement de frame-waist, de frame-abdomen), cm de figurine : la hanche remonte, le torse non."""
-    a = vers_figurine(reglages.hanche_cm_160, torse)
+    a = vers_figurine(reglages.montee_hanche_cm_160, torse)
     return PART_TAILLE * a, (1 - PART_TAILLE) * a
 
 
 def etirement(piece: str, torse: str = "torse_feminin", reglages: Reglages = REGLAGES):
     """(plage, déplacement_bas, déplacement_haut) en y local, ou None si la pièce n'est pas étirée."""
     v = lambda x: vers_figurine(x, torse)  # noqa: E731
-    if piece == "frame-thigh-2x" and (reglages.genou_cm_160 or reglages.hanche_cm_160):
-        return PLAGES_VIDES[piece], -v(reglages.genou_cm_160 + reglages.hanche_cm_160), 0.0
+    if piece == "frame-thigh-2x" and (reglages.genou_cm_160 or reglages.montee_hanche_cm_160):
+        return PLAGES_VIDES[piece], -v(reglages.genou_cm_160 + reglages.montee_hanche_cm_160), 0.0
     if piece == "frame-shin-2x" and reglages.genou_cm_160:
         return PLAGES_VIDES[piece], 0.0, -v(reglages.genou_cm_160)
     if piece == "frame-clavicle-2x" and reglages.epaules_cm_160:
         return PLAGES_VIDES[piece], 0.0, v(reglages.epaules_cm_160) / 2
     if piece == "frame-forearm-2x" and reglages.avant_bras_cm_160:
         return PLAGES_VIDES[piece], -v(reglages.avant_bras_cm_160), 0.0
-    if piece in ("frame-waist", "frame-abdomen") and reglages.hanche_cm_160:
+    if piece in ("frame-waist", "frame-abdomen") and reglages.montee_hanche_cm_160:
         a_t, a_a = absorption_colonne(torse, reglages)
         return PLAGES_VIDES[piece], 0.0, -(a_t if piece == "frame-waist" else a_a)
     return None
@@ -398,7 +422,7 @@ def figurine(torse: str = "torse_feminin", reglages: Reglages = REGLAGES) -> Fig
     R, C = REPERES, COQUES_LUES
     ch = R[TORSES[torse]]
     d = vers_figurine(reglages.genou_cm_160, torse)
-    dh = vers_figurine(reglages.hanche_cm_160, torse)
+    dh = vers_figurine(reglages.montee_hanche_cm_160, torse)
     a_t, a_a = absorption_colonne(torse, reglages)
     L_cl = longueur_clavicule(torse, reglages)
     th = math.radians(elevation_clavicule(torse, reglages))

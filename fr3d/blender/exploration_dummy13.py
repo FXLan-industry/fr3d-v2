@@ -493,14 +493,18 @@ def main():
 
     # 3. les leviers, cumulés, bras le long du corps : départ (passe 2), 1, 1+2, 1+2+3
     valgus = (0.0, d13.VALGUS_COUDE_DEG)
-    etats = [("depart", d13.PASSE_2, (0.0, 0.0)), ("1", R, (0.0, 0.0)), ("1+2", R, valgus), ("1+2+3", R, valgus)]
+    # les leviers de la passe 3 sont rejoués tels quels (PASSE_3 : hanche sur la référence D-C, avant la
+    # correction du fémur de FR3DV2-4) ; la comparaison et la superposition montrent l'ossature courante (R)
+    R3 = d13.PASSE_3
+    etats = [("depart", d13.PASSE_2, (0.0, 0.0)), ("1", R3, (0.0, 0.0)), ("1+2", R3, valgus), ("1+2+3", R3, valgus)]
     jeux = {nom: jeux_main_hanche(gabarits, torse, rg, s, origine, sil_bvh, ab) for nom, rg, ab in etats}
     paires = {nom: contacts(gabarits, torse, rg, s, ab) for nom, rg, ab in etats}
     nouveaux = {nom: sorted(f"{a} / {b}" for a, b in paires[nom] - paires["depart"]) for nom, _, _ in etats}
     perdus = {nom: sorted(f"{a} / {b}" for a, b in paires["depart"] - paires[nom]) for nom, _, _ in etats}
 
     # 3a. repères après le levier 1 (bras le long du corps), contre la silhouette et la référence
-    r1, r0 = f.reperes, f2.reperes
+    f3 = d13.figurine(torse, R3)
+    r1, r0 = f3.reperes, f2.reperes
     z = lambda r, k: r[k][2] * s  # noqa: E731
     sm = m["mesures"]
     from fr3d.measures.proportions import RAPPORTS
@@ -526,15 +530,15 @@ def main():
         "fractions_h": {k: round(v / TAILLE, 5) for k, v in (("epaule", d13.REMONTEE_EPAULE_CM_160),
                                                               ("avant_bras", d13.ALLONGEMENT_AVANT_BRAS_CM_160),
                                                               ("hanche", d13.REMONTEE_HANCHE_CM_160))},
-        "hauteur_cm": {"avant": round(f2.hauteur * s, 4), "apres": round(f.hauteur * s, 4)},
-        "absorption_colonne_cm": {"taille": round(d13.absorption_colonne(torse, R)[0] * s, 4),
-                                  "abdomen": round(d13.absorption_colonne(torse, R)[1] * s, 4)},
+        "hauteur_cm": {"avant": round(f2.hauteur * s, 4), "apres": round(f3.hauteur * s, 4)},
+        "absorption_colonne_cm": {"taille": round(d13.absorption_colonne(torse, R3)[0] * s, 4),
+                                  "abdomen": round(d13.absorption_colonne(torse, R3)[1] * s, 4)},
         "segments_cm": {k: {"avant": round(seg(r0, a, b), 4), "apres": round(seg(r1, a, b), 4)}
                         for k, a, b in (("femur", "hanche", "genou"), ("tibia", "genou", "cheville"),
                                         ("bras", "epaule", "coude"), ("avant_bras", "coude", "poignet"),
                                         ("colonne_hanche_torse", "torse", "hanche"), ("cou", "tete", "cou"))},
-        "clavicule": {"elevation_deg": round(d13.elevation_clavicule(torse, R), 4),
-                      "longueur_cm": round(d13.longueur_clavicule(torse, R) * s, 4),
+        "clavicule": {"elevation_deg": round(d13.elevation_clavicule(torse, R3), 4),
+                      "longueur_cm": round(d13.longueur_clavicule(torse, R3) * s, 4),
                       "centre_epaule_x_avant_cm": round(r0["epaule"][0] * s, 4),
                       "centre_epaule_x_apres_cm": round(r1["epaule"][0] * s, 4),
                       "entraxe_epaules_apres_cm": round(2 * r1["epaule"][0] * s, 4),
@@ -548,7 +552,7 @@ def main():
         erreurs.append("l'épaule n'est pas remontée de la valeur réglée")
 
     # 3b. levier 3 : barre de bassin os contre os contre largeur bitrochantérienne de la silhouette
-    P1 = {p.instance: p for p in d13.placements(torse, R)}
+    P1 = {p.instance: p for p in d13.placements(torse, R3)}
     xb = np.concatenate([monde_np(P1[i], coords_locales(gabarits[P1[i].cle]), s, origine)[:, 0]
                          for i in ("D13_hips", "D13_hip.L", "D13_hip.R")])
     z_h = r1["hanche"][2] * s
@@ -572,7 +576,7 @@ def main():
 
     # 3d. le poignet en A-pose contre celui de la silhouette, avant / après le levier 1
     poignet_apose = {}
-    for nom, rg in (("passe_2", d13.PASSE_2), ("levier_1", R)):
+    for nom, rg in (("passe_2", d13.PASSE_2), ("levier_1", R3)):
         Pa = {p.instance: p for p in d13.placements(torse, rg, angles)}
         poignet_apose[nom] = {}
         for c, sg in COTES:

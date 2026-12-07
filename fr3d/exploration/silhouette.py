@@ -153,6 +153,84 @@ def angle_frontal(a, b) -> float:
     return math.degrees(math.atan2(dx, dz))
 
 
+def profil_sagittal(N: Nuage, z0: float, z1: float, pas: float, demi: float = DEMI_TRANCHE) -> dict:
+    """Contour de la vue de PROFIL, côté +X, entre z0 et z1 : {z: (y avant, y arrière)}.
+
+    Pour chaque tranche, la grappe qui traverse le plan médian (le tronc ; les mains, détachées, n'en
+    font pas partie), réduite à sa moitié x >= 0 ; y avant = y minimal (regard -Y), y arrière = y maximal.
+    """
+    out = {}
+    for z in _plage(z0, z1, pas):
+        g = _grappe_torse(N.tranche(z, demi))
+        if not g:
+            continue
+        ys = [p[1] for p in g if p[0] >= 0.0]
+        if ys:
+            out[z] = (min(ys), max(ys))
+    return out
+
+
+def centre_hanche(N: Nuage, entrejambe: float, genou_xyz, cheville_xyz, H: float, pas: float) -> dict:
+    """Centre de hanche mesuré sur les sommets : hauteur en vue de profil, abscisse en vue de face.
+
+    Vue de PROFIL — hauteur. Au-dessus de l'entrejambe, le contour avant est celui de la cuisse, qui
+    recule en montant, puis celui du bas-ventre, qui avance : le point le plus en arrière de ce contour
+    (y avant maximal) entre l'entrejambe et 10 % de H au-dessus est le **pli de l'aine**, le pli de
+    flexion de la hanche, qui se forme au-dessus de l'articulation. Le centre de hanche est pris à sa
+    hauteur, sans décalage ajouté (aucune valeur de table). Contrôle indépendant, non utilisé dans la
+    valeur : le sommet de la fesse (y arrière maximal) dans la même fenêtre.
+
+    Vue de FACE — abscisse. L'axe mécanique du membre inférieur passe par les centres de hanche, de
+    genou et de cheville ; on prolonge la droite cheville -> genou (centres des tranches de jambe,
+    plan frontal, déjà mesurés) jusqu'à la hauteur du pli : son x est l'abscisse du centre de hanche.
+
+    Égalités : en cas d'égalité de y, la tranche la plus basse l'emporte (clé stable).
+    """
+    prof = profil_sagittal(N, entrejambe + pas, entrejambe + 0.10 * H, pas)
+    if len(prof) < 5:
+        raise ValueError("contour de profil introuvable au-dessus de l'entrejambe")
+    z_pli = max(prof, key=lambda z: (prof[z][0], -z))
+    z_fesse = max(prof, key=lambda z: (prof[z][1], -z))
+    (gx, _, gz), (cx, _, cz) = genou_xyz, cheville_xyz
+    x = gx + (gx - cx) * (z_pli - gz) / (gz - cz)
+    return {"z": z_pli, "x": x, "y_pli": prof[z_pli][0], "z_sommet_fesse": z_fesse, "y_sommet_fesse": prof[z_fesse][1],
+            "contour_profil": {round(z, 4): [round(a, 4), round(b, 4)] for z, (a, b) in sorted(prof.items())}}
+
+
+def largeur_frontale_segment(pts, a, b, distance: float, demi: float = DEMI_TRANCHE, rayon: float = 6.0) -> dict:
+    """Largeur d'un segment de membre dans le plan FRONTAL, perpendiculairement à son axe.
+
+    `a` -> `b` : l'axe du segment (centres mesurés, cm) ; on coupe le membre par le plan perpendiculaire
+    à l'axe à `distance` de `a`, on garde les sommets à moins de `demi` de ce plan et à moins de
+    `rayon` de l'axe (le membre seul, pas le tronc ni l'autre segment), et l'on mesure leur étendue
+    selon la direction du plan frontal perpendiculaire à l'axe (largeur médio-latérale, celle que
+    montre la vue de face) et selon y (profondeur, information).
+    """
+    d = [b[i] - a[i] for i in range(3)]
+    n = math.sqrt(sum(c * c for c in d))
+    t = [c / n for c in d]
+    # direction frontale perpendiculaire à l'axe : t x Y, normalisée
+    u = [t[1] * 0.0 - t[2] * 1.0, t[2] * 0.0 - t[0] * 0.0, t[0] * 1.0 - t[1] * 0.0]
+    nu = math.sqrt(sum(c * c for c in u))
+    u = [c / nu for c in u]
+    c0 = [a[i] + t[i] * distance for i in range(3)]
+    us, ys = [], []
+    for p in pts:
+        q = [p[i] - c0[i] for i in range(3)]
+        h = sum(q[i] * t[i] for i in range(3))
+        if abs(h) > demi:
+            continue
+        r = [q[i] - h * t[i] for i in range(3)]
+        if math.sqrt(sum(c * c for c in r)) > rayon:
+            continue
+        us.append(sum(r[i] * u[i] for i in range(3)))
+        ys.append(p[1])
+    if len(us) < 8:
+        raise ValueError("trop peu de sommets dans la coupe du segment")
+    return {"largeur_frontale": max(us) - min(us), "profondeur_y": max(ys) - min(ys), "centre": c0,
+            "sommets": len(us)}
+
+
 METHODES = {
     "hauteur": "z max - z min des sommets",
     "hauteur_tete": "sommet - dessous du menton",
@@ -161,14 +239,16 @@ METHODES = {
     "hauteur_coude": "milieu entre renflement de l'avant-bras et creux au-dessus du coude (périmètres), "
                      "ramené bras pendant : épaule - longueur du bras",
     "hauteur_poignet": "bout distal de l'étranglement de l'avant-bras (périmètre < 1,10 x min.), ramené bras pendant",
-    "hauteur_hanche": "non lisible sur la peau : à remplir",
+    "hauteur_hanche": "vue de profil : pli de l'aine = point le plus en arrière du contour avant (cuisse puis "
+                      "bas-ventre), entre l'entrejambe et +10 % de H ; aucun décalage ajouté",
     "hauteur_genou": "cassure de l'axe frontal de la jambe (valgus physiologique)",
     "hauteur_cheville": "malléole : renflement local de la largeur de jambe au-dessus du pied",
-    "longueur_femur": "à remplir (dépend du centre de hanche)",
+    "longueur_femur": "centre de hanche -> genou",
     "longueur_tibia": "genou -> cheville",
     "longueur_bras": "centre d'épaule -> coude, le long de l'axe",
     "longueur_avant_bras": "coude -> poignet, le long de l'axe",
-    "ecart_centres_hanches": "entraxe des deux cuisses, 3 % de H sous l'entrejambe",
+    "ecart_centres_hanches": "vue de face : 2 x l'abscisse du centre de hanche, droite cheville -> genou (axe "
+                             "mécanique) prolongée jusqu'à la hauteur du pli de l'aine",
     "ecart_centres_epaules": "2 x l'abscisse du centre d'épaule",
     "largeur_epaules": "largeur du corps 3 % de H sous l'acromion (deltoïdes)",
     "largeur_bassin": "largeur max. du corps de -3 % à +10 % de H autour de l'entrejambe",
@@ -211,7 +291,9 @@ def mesurer(sommets, pas: float = 0.25) -> dict:
     gs = grappes_x(N.tranche(zc))
     g_g = [g for g in gs if g[0][0] > 0.0]
     g_d = [g for g in gs if g[-1][0] < 0.0]
-    ecart_hanches = (g_g[0][0][0] + g_g[0][-1][0]) / 2 - (g_d[-1][0][0] + g_d[-1][-1][0]) / 2
+    entraxe_cuisses = (g_g[0][0][0] + g_g[0][-1][0]) / 2 - (g_d[-1][0][0] + g_d[-1][-1][0]) / 2
+    hanche = centre_hanche(N, entrejambe, (jambe_cx[genou], 0.0, genou), (jambe_cx[cheville], 0.0, cheville), H, pas)
+    ecart_hanches = 2 * hanche["x"]
     epaisseur_cuisse = max(w for z, w in jambe_l.items() if entrejambe - 0.06 * H <= z <= entrejambe - 0.01 * H)
 
     # --- bras gauche : aisselle = première hauteur, en descendant, où le bras se détache du torse
@@ -293,10 +375,10 @@ def mesurer(sommets, pas: float = 0.25) -> dict:
         "hauteur_epaule": rel(z_epaule),
         "hauteur_coude": rel(z_epaule) - long_bras,
         "hauteur_poignet": rel(z_epaule) - long_bras - long_avant_bras,
-        "hauteur_hanche": None,
+        "hauteur_hanche": rel(hanche["z"]),
         "hauteur_genou": rel(genou),
         "hauteur_cheville": rel(cheville),
-        "longueur_femur": None,
+        "longueur_femur": hanche["z"] - genou,
         "longueur_tibia": genou - cheville,
         "longueur_bras": long_bras,
         "longueur_avant_bras": long_avant_bras,
@@ -310,6 +392,12 @@ def mesurer(sommets, pas: float = 0.25) -> dict:
     }
     details = {
         "entrejambe": rel(entrejambe),
+        "hanche_xyz": [hanche["x"], hanche["y_pli"], rel(hanche["z"])],
+        "hanche_y_pli_aine": hanche["y_pli"],
+        "hanche_sommet_fesse_z": rel(hanche["z_sommet_fesse"]),
+        "hanche_sommet_fesse_y": hanche["y_sommet_fesse"],
+        "hanche_contour_profil": {round(rel(z), 4): v for z, v in hanche["contour_profil"].items()},
+        "entraxe_cuisses_sous_entrejambe": entraxe_cuisses,
         "largeur_bassin_z": rel(bassin[1]),
         "aisselle": rel(aisselle),
         "acromion": rel(acromion),
