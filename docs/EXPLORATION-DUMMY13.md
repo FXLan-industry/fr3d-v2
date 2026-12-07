@@ -14,9 +14,15 @@ Ce document est la grille d'analyse. Il ne crée aucun module d'articulation (c'
 
 - **Les centres d'articulation de la figurine sont déjà presque humains.** Rapportés à la hauteur,
   poignet, coude, cheville, menton, épaule et écart des hanches tombent à 0,015 H au plus de la
-  silhouette (table §3). Le squelette de Dummy 13 se transporte tel quel : à 1,60 m, aucun centre
-  mesuré n'est à plus de 2,9 cm (0,018 H) de celui de la silhouette ; le plus grand écart est le
-  genou, et le centre de hanche reste à remplir (§3, lecture).
+  silhouette (table §3). Le seul centre à plus de 2,3 cm était le genou (+2,9 cm) : **décision de
+  Tony (passe 2), le genou de l'ossature est abaissé de 2,9 cm** (`DECALAGE_GENOU_CM_160`, fémur
+  +2,9, tibia −2,9) ; écart résiduel mesuré sur l'axe : **+0,004 cm** (§4.5). Le centre de hanche
+  reste à mesurer (§3, lecture).
+- **Passe 2 : la planche montre l'ossature DANS la silhouette** (calque à 40 %, A-pose identique des
+  deux côtés, chaque articulation repérée, trois plus gros écarts cerclés), les attaches à boucle
+  retirées par un critère géométrique (§4.7), et **le jeu main–hanche** : bras le long du corps,
+  la main de l'ossature **touche** son bassin ; 2 cm de jeu demandent d'élargir les épaules de
+  14,2 cm, ce qui les rend plus larges que celles de la silhouette — **à trancher** (§4.6).
 - **Ce qui ne passe pas, ce sont les sections.** Toutes les rotules de la figurine ont la même bille
   Ø6,0 mm et le même clip de 9,6 mm, dimensionnés pour l'impression à 13 cm. Portés à 1,60 m (× 11,82),
   le clip du coude fait 11,3 cm de profondeur pour un coude de 6,4 cm, la bille du poignet 7,1 cm pour
@@ -78,10 +84,10 @@ deux dernières colonnes sont les mêmes rapports lus à 160 cm.
 | centre de coude | 0.620 | 0.631 | **+0.011** | 0.630 | 101.0 cm | 99.3 cm |
 | centre de poignet | 0.487 | 0.489 | **+0.001** | 0.485 | 78.2 cm | 78.0 cm |
 | centre de hanche | 0.504 | à remplir | +0.026 (réf.) | 0.530 | — | 80.6 cm |
-| centre de genou | 0.281 | 0.263 | **-0.018** | 0.285 | 42.0 cm | 44.9 cm |
+| centre de genou | 0.263 | 0.263 | **-0.000** | 0.285 | 42.0 cm | 42.0 cm |
 | centre de cheville | 0.052 | 0.052 | **-0.000** | 0.039 | 8.2 cm | 8.3 cm |
-| longueur fémur | 0.223 | à remplir | +0.022 (réf.) | 0.245 | — | 35.7 cm |
-| longueur tibia | 0.229 | 0.211 | **-0.018** | 0.246 | 33.8 cm | 36.6 cm |
+| longueur fémur | 0.241 | à remplir | +0.004 (réf.) | 0.245 | — | 38.6 cm |
+| longueur tibia | 0.211 | 0.211 | **+0.000** | 0.246 | 33.8 cm | 33.7 cm |
 | longueur bras | 0.164 | 0.168 | **+0.004** | 0.188 | 26.8 cm | 26.2 cm |
 | longueur avant-bras | 0.133 | 0.143 | **+0.010** | 0.145 | 22.8 cm | 21.3 cm |
 | écart des centres de hanche | 0.118 | 0.122 | **+0.004** | — | 19.5 cm | 18.9 cm |
@@ -102,20 +108,48 @@ référence et marqué (réf.).
 
 **Ce que la table montre déjà.**
 
+La colonne « figurine » est **l'ossature réglée** (`fr3d.exploration.dummy13.REGLAGES` : genou
+abaissé de 2,9 cm, épaules non élargies) ; la figurine d'origine avait le genou à 0,281 H (44,9 cm),
+le fémur à 0,223 H et le tibia à 0,229 H (`Reglages(0, 0)`, passe 1).
+
 1. **Hauteurs des centres : alignées.** Poignet (+0,001), cheville (0,000), écart des hanches
    (+0,004), bras (+0,004), coude (+0,011) : la charpente de Dummy 13 a des proportions humaines.
-2. **Le genou de la figurine est haut de 0,018 H (≈ 3 cm)** par rapport à la silhouette, et son tibia
-   plus long d'autant. Mais la silhouette est ici la mesure la moins sûre (cassure de l'axe de jambe,
-   §5) et la figurine coïncide avec la référence D-C (0,281 contre 0,285) : **à trancher** avant
-   FR3DV2-4, pas à corriger d'office.
+2. **Genou : réglé.** La figurine l'avait haut de 0,018 H (2,9 cm) ; Tony a tranché (passe 2) : c'est
+   le centre de rotation qui doit tomber sur l'axe du genou de la silhouette, sinon la jambe plie au
+   mauvais endroit. Après abaissement, genou et tibia coïncident (écart résiduel 0,04 mm, §4.5).
 3. **La tête** : la base mesh a une grosse tête (6,93 têtes, menton à 0,856 H) ; la figurine (7,74) est
    plus proche de la référence (7,69). Ce n'est pas un écart à corriger sur l'ossature : c'est la
    silhouette qui s'écarte de la moyenne.
-4. **Centre de hanche : à remplir.** La peau ne le montre pas sur cette base mesh (la largeur maximale
+4. **Centre de hanche : à mesurer.** La peau ne le montre pas sur cette base mesh (la largeur maximale
    du bassin tombe au niveau de l'entrejambe, 74,1 cm, et non au trochanter). Contre la référence, la
-   hanche de la figurine est basse de 0,026 H (≈ 4 cm) et son fémur court d'autant.
+   hanche de la figurine est **basse** de 0,026 H (≈ 4 cm) ; avec le genou abaissé, le fémur ne
+   s'écarte plus de la référence que de +0,004 H.
 5. **Enveloppe** (bassin +0,044, taille +0,100, épaules +0,024) : la figurine est un mannequin
    tubulaire. Ce sont ses coques qui donnent ces cotes ; elles ne sont pas reprises.
+
+**Les trois plus gros écarts, cerclés sur les planches de superposition.** En valeur absolue, les
+trois plus gros écarts de la table sont **tous des lignes d'enveloppe** : tour de taille +0,100 H
+(16,0 cm), largeur de bassin +0,044 H (7,1 cm), largeur d'épaules +0,024 H (3,9 cm). Leur valeur
+« figurine » est lue sur des **coques**, qui ne sont ni dans la scène ni sur l'image : elles
+disparaîtront avec les coques et ne décident rien sur l'ossature. Les cercles portent donc les trois
+plus gros écarts **de l'ossature** (`dummy13.ecarts_retenus`, artefact `ecarts_retenus`) :
+
+| rang | écart (silhouette − ossature) | × H | à 1,60 m |
+|---|---|---:|---:|
+| 1 | centre d'épaule (l'ossature est plus basse) | +0,0144 | 2,3 cm |
+| 2 | centre de coude (plus bas) | +0,0108 | 1,7 cm |
+| 3 | longueur d'avant-bras (plus court) | +0,0096 | 1,5 cm |
+
+**Ce que Pepper lisait à l'œil, confronté à la table.**
+- *Bassin nettement plus étroit* : **confirmé pour l'enveloppe** (28,4 contre 35,5 cm, +0,044 H),
+  mais c'est une cote de coque ; les **centres** de hanche sont à 18,9 contre 19,5 cm (+0,004 H).
+- *Hanches un peu haut* : **non confirmé** — le centre de hanche de la silhouette n'est pas mesuré
+  (à mesurer) ; contre la référence D-C, la hanche de la figurine est au contraire **basse** de 4 cm.
+  L'impression vient sans doute de l'entrejambe de la silhouette (74,1 cm), 6,5 cm sous les billes de
+  hanche (80,6 cm) : ce n'est pas un centre articulaire.
+- *Épaules à peu près justes* : **à nuancer** — l'entraxe est juste (28,4 contre 27,2 cm, −0,007 H),
+  mais le centre d'épaule est le plus gros écart de l'ossature : 2,3 cm trop bas.
+- *Genoux et chevilles cohérents* : **confirmé** après le réglage du genou (0,04 mm) ; cheville 0,000 H.
 
 ## 4. Charpente nue
 
@@ -190,19 +224,26 @@ Les pièces sont larges dans le **plan de flexion** (sagittal) : on les compare 
 nue sort de la peau**.
 
 <!-- table générée : python -m fr3d.exploration.table -->
-| où | pièce de la figurine (provenance) | à 160 cm | section de la silhouette | jeu par côté |
-|---|---|---:|---:|---:|
-| poignet : bille d'avant-bras dans la cuvette de main | bille Ø6,0 mm (frame-forearm-2x) | 7.1 cm | 5.4 cm | **-0.8 cm** |
-| coude : clip en C double | frame-knee-and-elbow-4x, 9,6 mm hors-tout | 11.3 cm | 6.4 cm | **-2.5 cm** |
-| bras : membrure | frame-upper-arm-2x, 5,0 mm | 5.9 cm | 7.2 cm | **+0.6 cm** |
-| genou : clip en C double | frame-knee-and-elbow-4x, 9,6 mm hors-tout | 11.3 cm | 10.8 cm | **-0.3 cm** |
-| cheville : cuvette de cheville | frame-ankle-2x, 9,0 mm hors-tout | 10.6 cm | 7.2 cm | **-1.7 cm** |
-| cuisse : membrure | frame-thigh-2x, 5,0 mm | 5.9 cm | 16.2 cm | **+5.2 cm** |
+| où | pièce de la figurine (provenance) | à 160 cm | section de la silhouette | jeu par côté | pièce / membre |
+|---|---|---:|---:|---:|---:|
+| poignet : bille d'avant-bras dans la cuvette de main | bille Ø6,0 mm (frame-forearm-2x) | 7.1 cm | 5.4 cm | **-0.8 cm** | 1.30 |
+| coude : clip en C double | frame-knee-and-elbow-4x, 9,6 mm hors-tout | 11.3 cm | 6.4 cm | **-2.5 cm** | 1.77 |
+| bras : membrure | frame-upper-arm-2x, 5,0 mm | 5.9 cm | 7.2 cm | **+0.6 cm** | 0.83 |
+| genou : clip en C double | frame-knee-and-elbow-4x, 9,6 mm hors-tout | 11.3 cm | 10.8 cm | **-0.3 cm** | 1.05 |
+| cheville : cuvette de cheville | frame-ankle-2x, 9,0 mm hors-tout | 10.6 cm | 7.2 cm | **-1.7 cm** | 1.48 |
+| cuisse : membrure | frame-thigh-2x, 5,0 mm | 5.9 cm | 16.2 cm | **+5.2 cm** | 0.36 |
 
 **Lecture.** La cuisse a 5 cm de jeu par côté : de la place pour une plaque et un recouvrement. Le
 bras n'en a que 0,6 cm. Coude, cheville et poignet sont **en dehors** : ce sont les trois articulations
 où la section devra être redessinée (bille plus petite au poignet, clip plus mince ou plus court au
 coude, cuvette de cheville plus étroite), le centre restant où il est.
+
+**Chaque rotule et chaque clip doit être proportionné au membre à cet endroit, pas Ø7 cm partout**
+(dernière colonne : encombrement de la pièce / section du membre). Manifestement disproportionnés :
+le **clip de coude, 1,77 fois** la profondeur du coude (11,3 cm pour 6,4 cm) ; la **cuvette de
+cheville, 1,48 fois** (10,6 pour 7,2 cm) ; la **bille de poignet, 1,30 fois** le diamètre du poignet
+(7,1 pour 5,4 cm). Le même clip au genou ne fait que 1,05 fois le genou : un clip unique ne peut
+pas servir aux deux. Rien n'est redessiné dans cette passe.
 
 ### 4.4 Où les plaques se fixent sur la figurine (points de montage)
 
@@ -222,6 +263,102 @@ intéresse pas**, seulement la manière dont elles tiennent sur l'ossature.
 **Jeu prévu entre membrure et plaque sur la figurine** : la coque de cuisse fait 12,0 × 9,0 mm
 hors-tout autour d'une membrure de 5,0 × 3,1 mm, celle du bras 8,0 × 7,0 mm autour de 5,0 × 3,1 mm.
 Le jeu intérieur exact (épaisseur de paroi) n'est pas relevé dans cette passe.
+
+### 4.5 Réglage du genou (passe 2, décision de Tony)
+
+Constante **`DECALAGE_GENOU_CM_160 = 2.9`** (`fr3d/exploration/dummy13.py`), en cm à 1,60 m : le
+genou descend de 2,9 cm, le **fémur s'allonge de 2,9 cm, le tibia raccourcit d'autant** ; hanche,
+cheville, hauteur totale et échelle (× 11,817) ne bougent pas. Les pièces sont étirées dans une plage
+de leur fût **qui ne porte aucun sommet** (`PLAGES_VIDES`, vérifié dans Blender avant d'étirer) :
+seules les longues faces du fût s'allongent, aucun œil ni aucune bille n'est déformé.
+
+Contrôle mesuré dans la scène (artefact `genou`) : axe du genou de l'ossature = milieu des deux axes du
+clip en C (il n'y a pas de bille au genou : c'est une double charnière), relu sur l'objet posé ; axe
+du genou de la silhouette = cassure de l'axe de jambe, **42,000 cm**. Ossature : **42,004 cm des deux
+côtés**, **écart résiduel +0,004 cm** (0,04 mm), tolérance `TOLERANCE_GENOU_CM` = 0,2 cm. La mesure de
+la silhouette reste la moins sûre du tableau (±0,5 cm entre plages de recherche, §5) : le réglage
+suit la silhouette retenue, il se rejoue sur une autre.
+
+### 4.6 Jeu main–hanche, bras le long du corps, et largeur d'épaules
+
+**Le critère** (Tony) : bras le long du corps, il faut **au moins 2 cm entre la main et la hanche /
+le bassin, os contre os** — on peut toucher ses hanches avec la main, mais les os ne se touchent pas :
+l'espace entre les os, c'est celui des plaques. Mesure dans la scène : distance minimale entre les
+maillages de la main (`hand-open`) et de `frame-hips` + pivot de hanche + cuisse, dans les deux sens
+(sommets de l'un vers la surface de l'autre, arbre BVH) ; si les maillages se coupent, c'est un
+**contact** (aucune profondeur n'est estimée) et l'on mesure à la place l'élargissement qui les
+sépare.
+
+Constante : **`ELARGISSEMENT_EPAULES_CM_160`** (δ, total, cm à 1,60 m ; δ/2 par côté, en allongeant
+les clavicules dans une plage vide de sommets), cible `JEU_MAIN_HANCHE_MIN_CM = 2.0`. La scène
+cherche δ au cm puis au millimètre (artefact `epaules.essais`).
+
+| | gauche | droite |
+|---|---:|---:|
+| jeu main–hanche, os contre os, δ = 0 (état retenu) | **contact** (`frame-hips`) | **contact** (`frame-hips`) |
+| jeu avant-bras–hanche, δ = 0 | contact | contact |
+| plus de contact à partir de | δ = 10,2 cm | δ = 10,2 cm |
+| **jeu main–hanche avec δ = 14,2 cm** (plus petit δ qui donne 2 cm) | **2,01 cm** (cuisse) | **2,01 cm** (cuisse) |
+| *information, pas le critère* : main → peau de la silhouette, δ = 0 | −6,5 cm (dans la peau) | −6,5 cm |
+| *idem*, δ = 14,2 cm | −0,3 cm | −0,2 cm |
+
+**δ minimal = 14,2 cm, soit 0,089 H** (7,1 cm par côté). Avec lui : clavicule 8,27 → **15,37 cm**,
+entraxe des épaules de l'ossature 28,4 → **42,6 cm**, largeur hors-tout de l'ossature bras au corps
+35,5 → 49,7 cm ; l'axe du bras reste vertical (écart mesuré 0,000°). En A-pose, le poignet de
+l'ossature s'éloigne de celui de la silhouette : **5,4 cm sans élargissement, 8,7 cm avec** (le jeu
+main–hanche gagne 2 cm et plus, le poignet se décolle de 3,3 cm de plus).
+
+**Garde-fou : δ n'est PAS appliqué** (`ELARGISSEMENT_EPAULES_CM_160 = 0.0`). Avec 14,2 cm, l'entraxe
+des **centres** d'épaule de l'ossature (42,6 cm) dépasse la **largeur d'épaules hors-tout de la
+silhouette** (41,7 cm, de deltoïde à deltoïde) et vaut 1,56 fois son entraxe de centres (27,2 cm) :
+l'ossature serait manifestement plus large que les épaules. C'est un arbitrage pour Tony, sur la
+planche `face-repos-elargissement` (proposition) à côté de `face-repos-brasaucorps` (état retenu).
+Pourquoi le contact : le poignet de l'ossature tombe à 78 cm, à hauteur de `frame-hips` (77–84 cm,
+billes de hanche jusqu'à ±13 cm du plan médian), et la main ouverte fait 9,8 cm d'épaisseur ; d'autres
+leviers que la largeur d'épaule existent (barre de hanche plus courte, main plus mince, angle de
+port du coude), ils ne sont pas mesurés ici.
+
+### 4.7 Attaches à boucle retirées
+
+Trois pièces portent une petite boucle en trou de serrure au bout d'une tige : sommet de
+`frame-head`, bas de `frame-ankle-2x`, dos du clip `frame-knee-and-elbow-4x` (les « boucles sur les
+flancs » du profil). Ce sont les pattes de clipsage des **coques** (§4.4) et des accroches
+d'impression ; sans coques elles n'ont plus de rôle. Elles sont retirées **par un critère
+géométrique** écrit dans `fr3d/exploration/attaches.py`, appliqué à toutes les pièces : un petit trou
+traversant (0,3 à 4 mm²) en projection, séparé du bout de la pièce par une paroi de 1,5 mm au plus,
+porté par une bande de matière qui rejoint un corps plus large ; coupe plane au ras du corps (jamais
+dans le corps), fermeture de la coupe par une face, maillage refermé contrôlé, puis **re-détection :
+zéro**. Un petit trou au bout d'une pièce qui ne se classe ni en attache ni en pièce **fait échouer
+la scène** (`AttacheInclassable`). Aucune suppression par nom.
+
+| pièce | attaches avant | après | sommets avant → après | dépassement retiré | instances dans la scène |
+|---|---:|---:|---:|---:|---:|
+| `frame-head` | 1 | 0 | 4 343 → 3 848 | 4,5 mm | 1 |
+| `frame-ankle-2x` | 1 | 0 | 4 524 → 3 947 | 3,0 mm | 2 |
+| `frame-knee-and-elbow-4x` | 1 | 0 | 1 803 → 1 458 | 3,5 mm | 4 (genoux, coudes) |
+| les 14 autres pièces montées | 0 | 0 | inchangés | — | — |
+
+Soit **7 boucles retirées dans la scène**. Preuve sur image : `profil-repos-ossature` (plus aucune
+boucle au crâne, aux chevilles ni au dos des clips).
+
+### 4.8 Pose : A-pose identique, mesurée sur la silhouette
+
+La silhouette est en A-pose. Angle de chaque segment avec la verticale, dans le plan frontal, mesuré
+sur ses sommets (`silhouette.angle_frontal`, centres d'épaule, de coude et de poignet) :
+
+| | bras (épaule → coude) | avant-bras (coude → poignet) |
+|---|---:|---:|
+| silhouette, bras gauche | 21,614° | 27,278° |
+| silhouette, bras droit | 21,719° | 27,215° |
+| **angle mesuré (moyenne des deux bras)** | **21,667°** | **27,247°** |
+| **appliqué à l'ossature, des deux côtés** (axe des pièces posées) | **21,667°** | **27,247°** |
+
+Contrôles (artefact `pose`) : distance épaule → poignet **47,451 cm des deux côtés** ; axe épaule →
+poignet de l'ossature à **0,42° (gauche) et 0,46° (droite)** de celui de la silhouette (tolérance 1°).
+L'avant-bras plus ouvert que le bras (angle de port, +5,6°) est obtenu en tournant l'avant-bras dans
+le plan frontal autour de l'œil bas du coude : la double charnière du coude plie dans le plan
+sagittal ; sur la figurine ce geste passe par le pivot axial du bras. À vérifier avec les amplitudes
+(FR3DV2-4).
 
 ## 5. Méthode et reproductibilité
 
@@ -284,17 +421,39 @@ ou dont la clé n'y figure pas (le support `adapter-stand`, une étiquette de gr
 supprimées, 28 instances d'ossature montées, `coques_dans_la_scene: []` ; le script de rendu refuse
 de rendre si une coque est présente.
 
+Passe 2 : après le déshabillage, `retirer_attaches()` (même fichier) retire les boucles (§4.7) ;
+dernière exécution : 19 coques supprimées, 28 instances d'ossature montées par pose, 3 pièces
+nettoyées (7 boucles dans la scène), 0 attache re-détectée.
+
 **La scène** : silhouette en (−35, −35) cm, ossature en (+35, +35) cm — la diagonale garde la
-silhouette à gauche dans les trois vues. Trois caméras fixes, **orthographiques** (aucune perspective :
-une hauteur se compare directement d'une figure à l'autre), même échelle de cadrage pour les trois
-vues (207,4 cm). Sol, deux soleils larges (35°) et un fond gris : éclairage doux.
+silhouette à gauche dans les trois vues de comparaison. Un **calque** de la silhouette (mélange
+`Transparent BSDF` / `Principled` à 0,4, ne porte pas d'ombre, éclairage inchangé) est posé exactement
+sur l'ossature pour les vues de superposition. Trois montages de l'ossature, chacun dans sa
+collection : `OSS_apose` (comparaison, superposition), `OSS_bras_au_corps` (état retenu),
+`OSS_bras_au_corps_propose` (δ minimal, proposition). Caméras **orthographiques** (aucune
+perspective), même échelle pour toutes les vues (207,4 cm sur 1 920 px) : la superposition est
+cadrée sur l'ossature, à la même échelle que la comparaison. Sol, deux soleils larges (35°), fond
+gris : éclairage doux. Les annotations (points, étiquettes, cercles, cotes) sont des objets plats
+émissifs posés devant la caméra, placés par `fr3d/render/etiquettes.py` qui **échoue** si un libellé
+recouvrait une articulation ; aucune cote n'y est à relever, les chiffres viennent des maillages.
+
+**Les planches de la passe 2** (`content/rendus/FR3DV2-15-passe-2/`, 1 920 × 1 600, 128
+échantillons, `-web.jpg` 1 600 px) : `face|trois-quarts|profil-repos-ossature` (comparaison,
+A-pose), `face|trois-quarts|profil-repos-superposition` (calque, articulations repérées, trois écarts
+cerclés, pivot de cou), `face-repos-brasaucorps` (bras le long du corps, état retenu, cotes
+main–hanche des deux côtés, épaules entourées), `face-repos-elargissement` (même vue avec δ = 14,2 cm,
+**proposition non appliquée**).
 
 ## 6. Ce qui reste ouvert
 
-- **Centre de hanche de la silhouette** (et donc le fémur) : à remplir — par une base mesh riggée, ou
+- **Largeur d'épaules / jeu main–hanche** (§4.6) : bras au corps, la main touche le bassin de
+  l'ossature ; 2 cm de jeu demandent δ = 14,2 cm (0,089 H), ce qui rend l'ossature plus large que les
+  épaules de la silhouette. **À trancher par Tony** ; d'autres leviers (barre de hanche, main, angle
+  de port) restent à mesurer.
+- **Centre de hanche de la silhouette** (et donc le fémur) : à mesurer — par une base mesh riggée, ou
   par décision sur la référence anthropométrique.
-- **Genou** : figurine 0,281 H, silhouette 0,263 H, référence 0,285 H. À trancher sur image avant
-  FR3DV2-4.
+- **Centre d'épaule** : le plus gros écart de l'ossature (2,3 cm trop bas), à confirmer sur une
+  silhouette riggée avant FR3DV2-4.
 - **Amplitudes** de chaque liaison nue : à mesurer par balayage avec collisions (FR3DV2-4).
 - **Sections au poignet, au coude, à la cheville** : à redessiner, centres conservés (§4.3).
 - **Orteils** : la charnière est dans les coques de la figurine ; à placer chez nous.

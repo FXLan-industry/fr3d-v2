@@ -1,17 +1,26 @@
-"""Rendu des trois vues de la scène de comparaison FR3DV2-15 (Cycles CPU).
+"""Rendu des planches FR3DV2-15 (Cycles CPU) : comparaison, superposition, bras le long du corps.
 
     blender -b out/exploration-dummy13/exploration-dummy13.blend --python-exit-code 1 \
-        --python fr3d/blender/rendu_exploration.py -- --dossier <dossier> --sujet ossature \
-        --echantillons 128 --largeur 1920
+        --python fr3d/blender/rendu_exploration.py -- --dossier <dossier> --echantillons 128 --largeur 1920
 
-Une caméra par vue, déjà posée dans la scène (REF_camera_<vue>) : ce script ne cadre rien, il
-rend. Noms selon docs/PUBLIER.md §3 (`<vue>-repos-<sujet>.png`) ; chaque PNG maître a son dérivé
-`-web.jpg` de 1 600 px de large, qualité 85. Refuse de rendre si une coque est dans la scène.
+Planches (noms selon docs/PUBLIER.md §3) :
+- `<vue>-repos-ossature.png` : comparaison côte à côte, A-pose, silhouette opaque à gauche ;
+- `<vue>-repos-superposition.png` : la silhouette en calque à 40 % sur l'ossature en A-pose,
+  chaque articulation repérée (point + étiquette), les trois plus gros écarts cerclés ;
+- `face-repos-brasaucorps.png` : bras le long du corps, réglages en vigueur, jeu main-hanche coté ;
+- `face-repos-elargissement.png` : idem avec l'élargissement d'épaules qui donne le jeu visé
+  (PROPOSITION, si elle diffère des réglages en vigueur).
+
+Les annotations sont des objets plats émissifs posés entre la caméra (orthographique) et la scène,
+calculés pour chaque vue puis supprimés ; leur placement est décidé par fr3d/render/etiquettes.py,
+qui échoue si un libellé recouvrait une articulation. Chaque PNG maître a son `-web.jpg` de 1 600 px.
+Refuse de rendre si une coque est dans la scène.
 """
 from __future__ import annotations
 
 import argparse
 import json
+import math
 import sys
 from pathlib import Path
 
@@ -19,22 +28,359 @@ RACINE = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(RACINE))
 
 import bpy  # noqa: E402
+from bpy_extras.object_utils import world_to_camera_view  # noqa: E402
+from mathutils import Matrix, Vector  # noqa: E402
 
 from fr3d.exploration.dummy13 import COQUE, classer  # noqa: E402
+from fr3d.render import etiquettes as et  # noqa: E402
 from fr3d.render.planches import nom_planche  # noqa: E402
 
 VUES = ("face", "trois-quarts", "profil")
 LARGEUR_WEB = 1600
+NOIR = (0.0, 0.0, 0.0)
+BLANC = (1.0, 1.0, 1.0)
+BLEU = (0.01, 0.10, 0.55)
+VERT = (0.0, 0.33, 0.12)
+ROUGE = (0.75, 0.0, 0.02)
+LIBELLES = {"epaule": "épaule", "coude": "coude", "poignet": "poignet", "hanche": "hanche", "genou": "genou",
+            "cheville": "cheville"}
+PIVOT = "pivot de cou —\nle crâne viendra\navec la coque"
 
 
 def arguments():
     argv = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
     p = argparse.ArgumentParser()
     p.add_argument("--dossier", required=True)
-    p.add_argument("--sujet", default="ossature")
     p.add_argument("--echantillons", type=int, default=16)
     p.add_argument("--largeur", type=int, default=1920)
+    p.add_argument("--seulement", default="", help="liste de planches à rendre (noms sans .png), séparées par des virgules")
     return p.parse_args(argv)
+
+
+def fr(v: float, n: int = 1) -> str:
+    return f"{v:.{n}f}".replace(".", ",")
+
+
+# ------------------------------------------------------------------------------------ annotations
+class Calque2D:
+    """Objets plats posés devant une caméra orthographique, en coordonnées pixels de l'image."""
+
+    def __init__(self, sc, cam):
+        self.sc, self.cam = sc, cam
+        self.w, self.h = sc.render.resolution_x, sc.render.resolution_y
+        self.k = cam.data.ortho_scale / max(self.w, self.h)  # cm par pixel
+        M = cam.matrix_world
+        self.rot = M.to_3x3().normalized()
+        self.droite, self.haut = self.rot.col[0], self.rot.col[1]
+        self.avant = -self.rot.col[2]
+        self.o = M.translation
+        self.objets = []
+        self.mats = {}
+        self.coll = bpy.data.collections.new("ANNOT")
+        sc.collection.children.link(self.coll)
+
+    def px(self, p) -> tuple:
+        u = world_to_camera_view(self.sc, self.cam, Vector(p))
+        return (u.x * self.w, (1.0 - u.y) * self.h)
+
+    def monde(self, x, y, couche):
+        return (self.o + self.avant * (40.0 - 0.05 * couche) + self.droite * ((x - self.w / 2) * self.k)
+                + self.haut * ((self.h / 2 - y) * self.k))
+
+    def mat(self, couleur, force=1.0):
+        cle = (couleur, force)
+        if cle not in self.mats:
+            m = bpy.data.materials.new(f"ANNOT_mat_{len(self.mats)}")
+            m.use_nodes = True
+            nt = m.node_tree
+            nt.nodes.clear()
+            em = nt.nodes.new("ShaderNodeEmission")
+            em.inputs["Color"].default_value = (*couleur, 1.0)
+            em.inputs["Strength"].default_value = force
+            out = nt.nodes.new("ShaderNodeOutputMaterial")
+            nt.links.new(em.outputs["Emission"], out.inputs["Surface"])
+            self.mats[cle] = m
+        return self.mats[cle]
+
+    def _objet(self, nom, data, couleur, force=1.0):
+        o = bpy.data.objects.new(nom, data)
+        data.materials.append(self.mat(couleur, force))
+        for a in ("visible_diffuse", "visible_glossy", "visible_transmission", "visible_volume_scatter",
+                  "visible_shadow"):
+            setattr(o, a, False)
+        self.coll.objects.link(o)
+        self.objets.append(o)
+        return o
+
+    def poly(self, pts_px, couleur, couche, force=1.0):
+        me = bpy.data.meshes.new("ANNOT_poly")
+        vs = [self.monde(x, y, couche) for x, y in pts_px]
+        me.from_pydata(vs, [], [list(range(len(vs)))])
+        return self._objet("ANNOT_poly", me, couleur, force)
+
+    def anneau(self, c, r_in, r_out, couleur, couche, n=48):
+        me = bpy.data.meshes.new("ANNOT_anneau")
+        vs, fs = [], []
+        for i in range(n):
+            a = 2 * math.pi * i / n
+            vs.append(self.monde(c[0] + r_out * math.cos(a), c[1] + r_out * math.sin(a), couche))
+            vs.append(self.monde(c[0] + r_in * math.cos(a), c[1] + r_in * math.sin(a), couche))
+        for i in range(n):
+            j = (i + 1) % n
+            fs.append([2 * i, 2 * j, 2 * j + 1, 2 * i + 1])
+        me.from_pydata(vs, [], fs)
+        return self._objet("ANNOT_anneau", me, couleur)
+
+    def disque(self, c, r, couleur, couche, n=32):
+        return self.poly([(c[0] + r * math.cos(2 * math.pi * i / n), c[1] + r * math.sin(2 * math.pi * i / n))
+                          for i in range(n)], couleur, couche)
+
+    def trait(self, a, b, larg, couleur, couche):
+        dx, dy = b[0] - a[0], b[1] - a[1]
+        n = math.hypot(dx, dy) or 1.0
+        ox, oy = -dy / n * larg / 2, dx / n * larg / 2
+        return self.poly([(a[0] + ox, a[1] + oy), (b[0] + ox, b[1] + oy), (b[0] - ox, b[1] - oy),
+                          (a[0] - ox, a[1] - oy)], couleur, couche)
+
+    def texte(self, texte, x, y, hauteur_px, couleur, couche, align="LEFT"):
+        cu = bpy.data.curves.new("ANNOT_texte", "FONT")
+        cu.body = texte
+        cu.align_x = align
+        cu.align_y = "CENTER"
+        cu.size = hauteur_px * self.k * 1.3
+        o = self._objet("ANNOT_texte", cu, couleur)
+        o.matrix_world = Matrix.Translation(self.monde(x, y, couche)) @ self.rot.to_4x4()
+        return o
+
+    def largeur_texte(self, texte, hauteur_px) -> float:
+        o = self.texte(texte, 0, 0, hauteur_px, NOIR, 0)
+        bpy.context.view_layer.update()
+        w = o.dimensions.x / self.k
+        self.supprimer_dernier()
+        return w
+
+    def supprimer_dernier(self):
+        o = self.objets.pop()
+        data = o.data
+        bpy.data.objects.remove(o, do_unlink=True)
+        if isinstance(data, bpy.types.Curve):
+            bpy.data.curves.remove(data)
+        else:
+            bpy.data.meshes.remove(data)
+
+    def cartouche(self, texte, x, y, hauteur_px, couleur=NOIR, align="LEFT", fond=BLANC):
+        w = self.largeur_texte(texte, hauteur_px)
+        x0 = x - 8 if align == "LEFT" else (x - w - 8 if align == "RIGHT" else x - w / 2 - 8)
+        boite = (x0, y - hauteur_px / 2 - 6, x0 + w + 16, y + hauteur_px / 2 + 6)
+        self.poly([(boite[0], boite[1]), (boite[2], boite[1]), (boite[2], boite[3]), (boite[0], boite[3])],
+                  fond, 1, force=1.25)
+        self.texte(texte, x, y, hauteur_px, couleur, 2, align)
+        return boite
+
+    def vider(self):
+        while self.objets:
+            self.supprimer_dernier()
+        bpy.data.collections.remove(self.coll)
+        for m in self.mats.values():
+            bpy.data.materials.remove(m)
+
+
+R_CERCLE = 85
+H_ETIQ = 30      # hauteur des libellés, px de l'image maître (1920) -> 25 px à 1600
+R_POINT = 9
+
+
+def figure_x(cal, objets):
+    xs = []
+    for o in objets:
+        for c in o.bound_box:
+            xs.append(cal.px(o.matrix_world @ Vector(c))[0])
+    return min(xs), max(xs)
+
+
+def poser_points(cal, points, cote_sil=None):
+    """Points d'articulation (disque bleu cerclé de blanc) et repères de la silhouette (anneau vert)."""
+    for p in points:
+        cal.disque(p, R_POINT + 3, BLANC, 3)
+        cal.disque(p, R_POINT, BLEU, 4)
+    for p in cote_sil or []:
+        cal.anneau(p, R_POINT - 1, R_POINT + 3, VERT, 3)
+
+
+def poser_etiquettes(cal, items, fig_x, autres):
+    pts = [{"cle": k, "texte": t, "x": p[0], "y": p[1], "largeur": cal.largeur_texte(t, H_ETIQ),
+            "lignes": t.count("\n") + 1, **({"cote": c} if c else {})} for k, t, p, c in items]
+    etq = et.placer(pts, cal.w, cal.h, fig_x, H_ETIQ, ecart_marge=40, rayon_point=R_POINT + 3, autres_points=autres)
+    for e in etq:
+        (a, b) = e.trait
+        cal.trait(a, b, 3, NOIR, 2)
+        x = e.boite[0] + 8
+        cal.poly([(e.boite[0], e.boite[1]), (e.boite[2], e.boite[1]), (e.boite[2], e.boite[3]), (e.boite[0], e.boite[3])],
+                 BLANC, 1, force=1.25)
+        cal.texte(e.texte, x, (e.boite[1] + e.boite[3]) / 2, H_ETIQ, NOIR, 2)
+    return etq
+
+
+def cercle_ecart(cal, c, texte, interdits, autres_cercles=(), r=R_CERCLE):
+    """Cercle rouge autour d'un écart, le chiffre à l'intérieur, sans couvrir aucun point ni le chiffre
+    d'un autre cercle (`autres_cercles` = boîtes des chiffres déjà posés)."""
+    cal.anneau(c, r - 3, r + 2, ROUGE, 3)
+    h = 21
+    w = cal.largeur_texte(texte, h)
+
+    def coins(boite):
+        return [(boite[i], boite[j]) for i in (0, 2) for j in (1, 3)]
+    for dy in (-0.55, 0.55, -0.35, 0.35, 0.0):
+        for dx in (0.0, -0.3, 0.3, -0.45, 0.45):
+            x, y = c[0] + dx * r, c[1] + dy * r
+            boite = (x - w / 2 - 5, y - h / 2 - 4, x + w / 2 + 5, y + h / 2 + 4)
+            dedans = all(math.dist(q, c) < r - 4 for q in coins(boite))
+            dans_autre = any(not (boite[2] <= b[0] or b[2] <= boite[0] or boite[3] <= b[1] or b[3] <= boite[1])
+                             for b in autres_cercles)
+            if dedans and not dans_autre and not any(et.recouvre(boite, p, R_POINT + 3) for p in interdits):
+                cal.poly([(boite[0], boite[1]), (boite[2], boite[1]), (boite[2], boite[3]), (boite[0], boite[3])],
+                         BLANC, 1, force=1.25)
+                cal.texte(texte, x, y, h, ROUGE, 2, "CENTER")
+                return boite
+    raise et.EtiquetageImpossible(f"le chiffre {texte!r} ne tient pas dans son cercle sans couvrir un repère")
+
+
+def titre(cal, lignes):
+    y = 34
+    for i, l in enumerate(lignes):
+        cal.cartouche(l, 24, y, 30 if i == 0 else 24)
+        y += 44 if i == 0 else 36
+
+
+def legende(cal, lignes_extra=(), silhouette=True):
+    y = cal.h - 34
+    entrees = [("pt", "centre d'articulation de l'ossature (côté gauche du personnage étiqueté)")]
+    if silhouette:
+        entrees.append(("sil", "repère mesuré sur la silhouette (peau, A-pose)"))
+    entrees += list(lignes_extra)
+    for genre, texte in reversed(entrees):
+        x = 36
+        if genre == "pt":
+            cal.disque((x, y), R_POINT + 3, BLANC, 3)
+            cal.disque((x, y), R_POINT, BLEU, 4)
+        elif genre == "sil":
+            cal.anneau((x, y), R_POINT - 1, R_POINT + 3, VERT, 3)
+        elif genre == "ecart":
+            cal.anneau((x, y), 11, 15, ROUGE, 3)
+        cal.cartouche(texte, x + 26, y, 22)
+        y -= 36
+
+
+# ------------------------------------------------------------------------------------ vues
+def visibilite(sc, montrer: set):
+    for c in bpy.data.collections:
+        if c.name.startswith("OSS_"):
+            c.hide_render = c.name not in montrer
+    for nom in ("REF_silhouette", "REF_silhouette_calque"):
+        bpy.data.objects[nom].hide_render = nom not in montrer
+
+
+def annoter_superposition(sc, cam, A, vue):
+    cal = Calque2D(sc, cam)
+    art = A["apose"]
+    cotes = ("L", "R") if vue != "profil" else ("L",)
+    pts = {f"{k}.{c}": cal.px(art[f"{k}.{c}"]) for k in LIBELLES for c in cotes}
+    pts["cou"] = cal.px(art["cou"])
+    pts["pivot_cou"] = cal.px(art["pivot_cou"])
+    sil = [cal.px(A["silhouette"][f"{k}.{c}"]) for k in ("epaule", "coude", "poignet", "genou", "cheville") for c in cotes]
+    poser_points(cal, list(pts.values()), sil)
+    fx = figure_x(cal, [o for c in bpy.data.collections if c.name == "OSS_apose" for o in c.objects]
+                  + [bpy.data.objects["REF_silhouette_calque"]])
+    items = [(f"{k}.L", LIBELLES[k], pts[f"{k}.L"], None) for k in LIBELLES]
+    gauche_img = "gauche" if pts["epaule.L"][0] > pts["cou"][0] else "droite"
+    items += [("cou", "cou", pts["cou"], gauche_img), ("pivot_cou", PIVOT, pts["pivot_cou"], gauche_img)]
+    if vue == "profil":
+        items = [(k, t, p, None if k not in ("cou", "pivot_cou") else "droite") for k, t, p, _ in items]
+    tous = list(pts.values()) + sil
+    poser_etiquettes(cal, items, fx, tous)
+    boites = []
+    for r in A["ecarts_retenus"]:
+        boites.append(cercle_ecart(cal, cal.px(r["point"]),
+                                   f"{'+' if r['ecart_h'] >= 0 else '−'}{fr(abs(r['ecart_h']), 3)} H", tous, boites))
+    titre(cal, ["Superposition — silhouette en calque à 40 %, ossature nue en A-pose",
+                f"bras écartés de l'angle mesuré sur la silhouette : bras {fr(A['pose_angles'][0], 1)}°, "
+                f"avant-bras {fr(A['pose_angles'][1], 1)}° (plan frontal)"])
+    legende(cal, [("ecart", "3 plus gros écarts de l'ossature (silhouette − ossature, fraction de H)")])
+    return cal
+
+
+def annoter_bras_au_corps(sc, cam, A, cle_art, cle_jeux, delta, propose):
+    cal = Calque2D(sc, cam)
+    art = A[cle_art]
+    art0 = A["bras_au_corps_origine"]
+    jeux = A[cle_jeux]
+    pts = {f"{k}.{c}": cal.px(art[f"{k}.{c}"]) for k in ("epaule", "poignet", "hanche") for c in ("L", "R")}
+    poser_points(cal, list(pts.values()))
+    interdits = list(pts.values())
+    # épaules : position d'origine (anneau) et position retenue (point), entourées
+    for c in ("L", "R"):
+        p0, p1 = cal.px(art0[f"epaule.{c}"]), pts[f"epaule.{c}"]
+        if delta:
+            cal.anneau(p0, R_POINT - 1, R_POINT + 3, BLEU, 3)
+            cal.trait(p0, p1, 3, BLEU, 2)
+            interdits.append(p0)
+        mid = ((p0[0] + p1[0]) / 2, (p0[1] + p1[1]) / 2)
+        r = max(70, abs(p1[0] - p0[0]) / 2 + 40)
+        cal.anneau(mid, r - 3, r + 2, ROUGE, 3)
+        txt = f"+{fr(delta / 2)} cm" if delta else "épaule inchangée"
+        boite = (mid[0] - 80, mid[1] - r - 46, mid[0] + 80, mid[1] - r - 10)
+        if any(et.recouvre(boite, p, R_POINT + 3) for p in interdits):
+            raise et.EtiquetageImpossible("le libellé d'épaule couvrirait une articulation")
+        cal.cartouche(txt, mid[0], mid[1] - r - 28, 26, ROUGE, "CENTER")
+    # cotes main - hanche, des deux côtés
+    fx = figure_x(cal, [bpy.data.objects["REF_silhouette_calque"]])
+    items = []
+    for c in ("L", "R"):
+        j = jeux[c]
+        if j["points"]:
+            a, b = cal.px(j["points"][0]), cal.px(j["points"][1])
+            cal.trait(a, b, 4, ROUGE, 3)
+            for q in (a, b):
+                cal.disque(q, 5, ROUGE, 4)
+            ancre = ((a[0] + b[0]) / 2, (a[1] + b[1]) / 2)
+            texte = f"jeu main–hanche\n{fr(j['valeur_cm'])} cm\n(os contre os)"
+        else:
+            ancre = pts[f"poignet.{c}"]
+            texte = "main–hanche :\nCONTACT\n(os contre os)"
+        items.append((f"jeu.{c}", texte, ancre, "droite" if ancre[0] > cal.w / 2 else "gauche"))
+    poser_etiquettes(cal, items, fx, interdits)
+    if propose:
+        titre(cal, [f"PROPOSITION, non appliquée — épaules élargies de δ = {fr(delta)} cm ({fr(delta / 160, 3)} H)",
+                    "bras le long du corps ; silhouette en calque à 40 % (elle reste en A-pose)",
+                    "c'est la plus petite largeur qui donne 2 cm de jeu main–hanche ; elle dépasse les épaules de la silhouette"])
+    else:
+        titre(cal, ["Bras le long du corps — ossature dans l'état retenu "
+                    f"(δ épaules = {fr(delta)} cm)",
+                    "silhouette en calque à 40 % (elle reste en A-pose) ; jeu mesuré os contre os",
+                    f"plus de contact à δ = {fr(A['epaules']['delta_sans_contact_cm'])} cm ; 2 cm de jeu à "
+                    f"δ = {fr(A['epaules']['delta_propose_cm'])} cm : à trancher (planche « élargissement »)"])
+    legende(cal, [("ecart", "épaule entourée : position retenue (point), d'origine (anneau bleu)")], silhouette=False)
+    return cal
+
+
+def rendre(sc, dossier, nom, faits, vue):
+    png = dossier / nom
+    sc.render.filepath = str(png.resolve())
+    bpy.ops.render.render(write_still=True)
+    img = bpy.data.images.load(str(png.resolve()))
+    w, h = img.size
+    img.scale(LARGEUR_WEB, round(LARGEUR_WEB * h / w))
+    jpg = png.with_name(png.stem + "-web.jpg")
+    img.filepath_raw = str(jpg.resolve())
+    img.file_format = "JPEG"
+    try:
+        img.save(quality=85)
+    except TypeError:  # signature sans qualité : défaut de Blender
+        img.save()
+    bpy.data.images.remove(img)
+    faits.append({"fichier": png.name, "largeur_px": w, "hauteur_px": h, "web": jpg.name,
+                  "web_largeur_px": LARGEUR_WEB, "vue": vue})
+    print(f"[rendu] {png} ({w} x {h}) + {jpg.name}")
 
 
 def main():
@@ -43,37 +389,60 @@ def main():
     coques = sorted(o.name for o in sc.objects if "fr3d_source" in o.keys() and classer(o["fr3d_source"]) == COQUE)
     if coques:
         raise SystemExit(f"coques présentes dans la scène, rendu refusé : {coques}")
+    A = json.loads(bpy.data.texts["FR3D_annotations"].as_string())
     ratio = sc.render.resolution_y / sc.render.resolution_x
     sc.render.engine = "CYCLES"
     sc.cycles.device = "CPU"
     sc.cycles.samples = a.echantillons
     sc.cycles.use_denoising = True
     sc.cycles.denoiser = "OPENIMAGEDENOISE"
+    sc.cycles.transparent_max_bounces = 16
     sc.render.resolution_x = a.largeur
     sc.render.resolution_y = round(a.largeur * ratio)
     sc.render.resolution_percentage = 100
     sc.render.image_settings.file_format = "PNG"
     dossier = Path(a.dossier)
     dossier.mkdir(parents=True, exist_ok=True)
+    seulement = {s for s in a.seulement.split(",") if s}
     faits = []
+
+    def voulu(nom):
+        return not seulement or nom[:-4] in seulement
+
     for vue in VUES:
-        sc.camera = bpy.data.objects[f"REF_camera_{vue}"]
-        png = dossier / nom_planche(vue, "repos", a.sujet)
-        sc.render.filepath = str(png.resolve())
-        bpy.ops.render.render(write_still=True)
-        img = bpy.data.images.load(str(png.resolve()))
-        w, h = img.size
-        img.scale(LARGEUR_WEB, round(LARGEUR_WEB * h / w))
-        jpg = png.with_name(png.stem + "-web.jpg")
-        img.filepath_raw = str(jpg.resolve())
-        img.file_format = "JPEG"
-        try:
-            img.save(quality=85)
-        except TypeError:  # signature sans qualité : défaut de Blender
-            img.save()
-        faits.append({"fichier": png.name, "largeur_px": w, "hauteur_px": h, "web": jpg.name,
-                      "web_largeur_px": LARGEUR_WEB, "vue": vue})
-        print(f"[rendu] {png} ({w} x {h}) + {jpg.name}")
+        nom = nom_planche(vue, "repos", "ossature")
+        if voulu(nom):
+            visibilite(sc, {"OSS_apose", "REF_silhouette"})
+            sc.camera = bpy.data.objects[f"REF_camera_{vue}"]
+            cal = Calque2D(sc, sc.camera)
+            titre(cal, ["Comparaison — silhouette 1,60 m (gauche), ossature nue de Dummy 13 (droite)",
+                        f"A-pose des deux côtés : bras {fr(A['pose_angles'][0], 1)}°, avant-bras "
+                        f"{fr(A['pose_angles'][1], 1)}° mesurés sur la silhouette"])
+            rendre(sc, dossier, nom, faits, vue)
+            cal.vider()
+    for vue in VUES:
+        nom = nom_planche(vue, "repos", "superposition")
+        if voulu(nom):
+            visibilite(sc, {"OSS_apose", "REF_silhouette_calque"})
+            sc.camera = bpy.data.objects[f"REF_camera_calque_{vue}"]
+            cal = annoter_superposition(sc, sc.camera, A, vue)
+            rendre(sc, dossier, nom, faits, vue)
+            cal.vider()
+    nom = nom_planche("face", "repos", "brasaucorps")
+    if voulu(nom):
+        visibilite(sc, {"OSS_bras_au_corps", "REF_silhouette_calque"})
+        sc.camera = bpy.data.objects["REF_camera_calque_face"]
+        cal = annoter_bras_au_corps(sc, sc.camera, A, "bras_au_corps", "jeux", A["epaules"]["delta_cm"], False)
+        rendre(sc, dossier, nom, faits, "face")
+        cal.vider()
+    nom = nom_planche("face", "repos", "elargissement")
+    if A.get("bras_au_corps_propose") and voulu(nom):
+        visibilite(sc, {"OSS_bras_au_corps_propose", "REF_silhouette_calque"})
+        sc.camera = bpy.data.objects["REF_camera_calque_face"]
+        cal = annoter_bras_au_corps(sc, sc.camera, A, "bras_au_corps_propose", "jeux_propose",
+                                    A["epaules"]["delta_propose_cm"], True)
+        rendre(sc, dossier, nom, faits, "face")
+        cal.vider()
     (dossier / "rendu.json").write_text(json.dumps({"echantillons": a.echantillons, "planches": faits},
                                                    indent=2, ensure_ascii=False), encoding="utf-8")
 

@@ -228,12 +228,98 @@ def table_encombrements(rapport: dict) -> str:
     """Articulation nue portée à 160 cm contre la section de la silhouette au même endroit."""
     s = 160.0 / mesures_figurine(rapport["ossature"]["torse"])["hauteur"]
     sec = {**rapport["details_silhouette"], **rapport["mesures_silhouette_cm"]}
-    lignes = ["| où | pièce de la figurine (provenance) | à 160 cm | section de la silhouette | jeu par côté |",
-              "|---|---|---:|---:|---:|"]
+    lignes = ["| où | pièce de la figurine (provenance) | à 160 cm | section de la silhouette | jeu par côté "
+              "| pièce / membre |",
+              "|---|---|---:|---:|---:|---:|"]
     for _, libelle, cote, prov, cle in ENCOMBREMENTS:
         a, b = cote * s, sec[cle]
-        lignes.append(f"| {libelle} | {prov} | {a:.1f} cm | {b:.1f} cm | **{(b - a) / 2:+.1f} cm** |")
+        lignes.append(f"| {libelle} | {prov} | {a:.1f} cm | {b:.1f} cm | **{(b - a) / 2:+.1f} cm** | {a / b:.2f} |")
     return "\n".join(lignes)
+
+
+# --------------------------------------------------------------------------------------------
+# Réglages de l'ossature (FR3DV2-15 passe 2) : deux adaptations assumées de la figurine
+# --------------------------------------------------------------------------------------------
+# 1. GENOU (décision de Tony, 7 décembre 2026). Le centre de rotation du genou doit tomber sur l'axe
+#    du genou de la silhouette (entre condyles fémoraux et plateau tibial), sinon la jambe plie au
+#    mauvais endroit. On abaisse le genou : fémur allongé, tibia raccourci d'autant ; hanche,
+#    cheville et hauteur totale inchangées, donc l'échelle aussi. La scène Blender mesure l'écart
+#    résiduel entre l'axe du genou de l'ossature et celui de la silhouette (tolérance ci-dessous).
+DECALAGE_GENOU_CM_160 = 2.9
+TOLERANCE_GENOU_CM = 0.2
+# 2. ÉPAULES (retour de Tony, 7 décembre 2026). Debout, bras le long du corps, la main de l'ossature
+#    touchait sa hanche : une fois les plaques posées, main/avant-bras et hanche/bassin
+#    s'interpénétreraient. On élargit l'entraxe des épaules de ELARGISSEMENT_EPAULES_CM_160
+#    (δ, total, cm à 1,60 m), δ/2 par côté, en allongeant les clavicules. La valeur retenue est la
+#    plus petite (au mm) qui donne JEU_MAIN_HANCHE_MIN_CM entre la main et la hanche / le bassin DE
+#    L'OSSATURE (os contre os : l'espace entre les os est celui des plaques), mesuré dans Blender sur
+#    les maillages (rapport `epaules`, docs/EXPLORATION-DUMMY13.md §4.5).
+ELARGISSEMENT_EPAULES_CM_160 = 0.0
+JEU_MAIN_HANCHE_MIN_CM = 2.0
+TAILLE_REFERENCE_CM = 160.0
+
+
+@dataclass(frozen=True)
+class Reglages:
+    """Les réglages de l'ossature, en cm à 1,60 m. Reglages(0, 0) = la figurine d'origine."""
+    genou_cm_160: float = DECALAGE_GENOU_CM_160
+    epaules_cm_160: float = ELARGISSEMENT_EPAULES_CM_160
+
+
+REGLAGES = Reglages()
+ORIGINE = Reglages(0.0, 0.0)
+
+# Où l'on allonge / raccourcit une pièce : une plage de son axe long (y local, cm de figurine) qui ne
+# porte AUCUN sommet. Les sommets sous la plage se déplacent de `bas`, ceux au-dessus de `haut`,
+# interpolation linéaire dedans : seules les faces qui traversent la plage s'étirent. Le script
+# Blender vérifie que la plage est vide de sommets avant d'étirer (sinon il échoue).
+#   cuisse   : œil de genou en bas (y = 0), siège de hanche en haut -> le bas descend (fémur + d)
+#   tibia    : œil de genou en haut (y = 0), bille de cheville en bas -> le haut descend (tibia - d)
+#   clavicule: cuvette (y = 0) au torse, bille d'épaule en y = 0,7 -> la bille s'éloigne (+ δ/2)
+PLAGES_VIDES = {
+    "frame-thigh-2x": (0.52, 1.44),         # aucun sommet entre y = 5,0 et 14,5 mm (STL)
+    "frame-shin-2x": (-2.34, -0.51),        # aucun sommet entre y = -23,5 et -5,0 mm
+    "frame-clavicle-2x": (0.4248, 0.4397),  # aucun sommet entre y = 4,243 et 4,402 mm
+}
+
+
+def hauteur_figurine(torse: str = "torse_feminin") -> float:
+    """Hauteur semelle -> sommet du crâne (cm de figurine) ; aucun réglage ne la change."""
+    R, C = REPERES, COQUES_LUES
+    ch = R[TORSES[torse]]
+    z = (C["sol_a_patte_pied"] - R["frame-ankle-2x"]["patte_pied"][1] - R["frame-shin-2x"]["bille"][1]
+         + ENTRAXE_CHARNIERE + R["frame-thigh-2x"]["siege_cuvette"][1] + R["frame-waist"]["bille"][1]
+         + R["frame-abdomen"]["bille"][1] + ch["cuvette_cou"][1] + R["frame-neck"]["bille_haut"][1]
+         + C["cuvette_tete_a_sommet"])
+    return round(z, 6)
+
+
+def vers_figurine(cm_160: float, torse: str = "torse_feminin") -> float:
+    """Une longueur donnée en cm à 1,60 m, ramenée en cm de figurine."""
+    return cm_160 * hauteur_figurine(torse) / TAILLE_REFERENCE_CM
+
+
+def etirement(piece: str, torse: str = "torse_feminin", reglages: Reglages = REGLAGES):
+    """(plage, déplacement_bas, déplacement_haut) en y local, ou None si la pièce n'est pas étirée."""
+    if piece == "frame-thigh-2x" and reglages.genou_cm_160:
+        return PLAGES_VIDES[piece], -vers_figurine(reglages.genou_cm_160, torse), 0.0
+    if piece == "frame-shin-2x" and reglages.genou_cm_160:
+        return PLAGES_VIDES[piece], 0.0, -vers_figurine(reglages.genou_cm_160, torse)
+    if piece == "frame-clavicle-2x" and reglages.epaules_cm_160:
+        return PLAGES_VIDES[piece], 0.0, vers_figurine(reglages.epaules_cm_160, torse) / 2
+    return None
+
+
+def etirer_y(y: float, etir) -> float:
+    """Image d'une ordonnée locale par l'étirement (identité si etir est None)."""
+    if etir is None:
+        return y
+    (a, b), ub, uh = etir
+    if y <= a:
+        return y + ub
+    if y >= b:
+        return y + uh
+    return y + ub + (uh - ub) * (y - a) / (b - a)
 
 
 # --------------------------------------------------------------------------------------------
@@ -244,23 +330,26 @@ class Figurine:
     torse: str
     reperes: dict  # nom -> (x, y, z), côté gauche (+X) pour les repères pairs
     hauteur: float
+    reglages: Reglages = ORIGINE
 
 
-def figurine(torse: str = "torse_feminin") -> Figurine:
-    """Assemble la chaîne debout et renvoie les centres d'articulation (côté gauche, +X)."""
+def figurine(torse: str = "torse_feminin", reglages: Reglages = REGLAGES) -> Figurine:
+    """Assemble la chaîne debout, bras le long du corps, et renvoie les centres (côté gauche, +X)."""
     if torse not in TORSES:
         raise ValueError(f"torse inconnu {torse!r}, attendu {sorted(TORSES)}")
     R, C = REPERES, COQUES_LUES
     ch = R[TORSES[torse]]
+    d = vers_figurine(reglages.genou_cm_160, torse)
+    e = vers_figurine(reglages.epaules_cm_160, torse) / 2
     y0 = -C["talon_a_cheville"]
     hx = R["frame-hips"]["bille_L"][0]
     z_cheville = C["sol_a_patte_pied"] - R["frame-ankle-2x"]["patte_pied"][1]
-    z_genou_bas = z_cheville - R["frame-shin-2x"]["bille"][1]
+    z_genou_bas = z_cheville - R["frame-shin-2x"]["bille"][1] - d
     z_genou_haut = z_genou_bas + ENTRAXE_CHARNIERE
-    z_hanche = z_genou_haut + R["frame-thigh-2x"]["siege_cuvette"][1]
+    z_hanche = z_genou_haut + R["frame-thigh-2x"]["siege_cuvette"][1] + d
     z_torse = z_hanche + R["frame-waist"]["bille"][1] + R["frame-abdomen"]["bille"][1]
     z_epaule = z_torse + ch["bille_L"][1]
-    x_epaule = ch["bille_L"][0] + R["frame-clavicle-2x"]["bille"][1]
+    x_epaule = ch["bille_L"][0] + R["frame-clavicle-2x"]["bille"][1] + e
     z_coude_haut = z_epaule - R["frame-upper-arm-2x"]["siege_cuvette"][1]
     z_coude_bas = z_coude_haut - ENTRAXE_CHARNIERE
     z_poignet = z_coude_bas + R["frame-forearm-2x"]["bille"][1]
@@ -287,7 +376,35 @@ def figurine(torse: str = "torse_feminin") -> Figurine:
         "menton": (0.0, y0, z_tete - C["cuvette_tete_a_menton"]),
         "sommet": (0.0, y0, z_tete + C["cuvette_tete_a_sommet"]),
     }
-    return Figurine(torse, rep, round(rep["sommet"][2], 6))
+    return Figurine(torse, rep, round(rep["sommet"][2], 6), reglages)
+
+
+def longueur_clavicule(torse: str = "torse_feminin", reglages: Reglages = REGLAGES) -> float:
+    """Entraxe cuvette -> bille de la clavicule (cm de figurine), allongement compris."""
+    r = figurine(torse, reglages).reperes
+    return r["epaule"][0] - r["clavicule"][0]
+
+
+# --------------------------------------------------------------------------------------------
+# Pose des bras : abduction dans le plan frontal (rotation autour de Y), mesurée depuis la verticale
+# --------------------------------------------------------------------------------------------
+def _rot_y(angle_deg: float):
+    a = math.radians(angle_deg)
+    c, s = math.cos(a), math.sin(a)
+    return ((c, 0.0, s), (0.0, 1.0, 0.0), (-s, 0.0, c))
+
+
+def _mat_vec(m, v):
+    return tuple(m[i][0] * v[0] + m[i][1] * v[1] + m[i][2] * v[2] for i in range(3))
+
+
+def _mat_mat(a, b):
+    return tuple(tuple(sum(a[i][k] * b[k][j] for k in range(3)) for j in range(3)) for i in range(3))
+
+
+def angle_rotation_y(cote: str, abduction_deg: float) -> float:
+    """Angle autour de +Y qui écarte le bras du côté `cote` de `abduction_deg` (vers l'extérieur)."""
+    return -abduction_deg if cote == "L" else abduction_deg
 
 
 # --------------------------------------------------------------------------------------------
@@ -322,23 +439,49 @@ class Placement:
     piece: str             # clé de REPERES
     orientation: str
     ancre: str             # repère local posé sur ...
-    monde: tuple           # ... ce point monde (cm de figurine)
+    monde: tuple           # ... ce point monde (cm de figurine), avant pose
+    etir: tuple | None = None   # étirement de la pièce (voir etirement())
+    pose: tuple = ()            # rotations successives ((pivot monde), angle autour de +Y en degrés)
 
     def colonnes(self):
         return ORIENTATIONS[self.orientation]
 
-    def vers_monde(self, p):
-        a = REPERES[self.piece][self.ancre]
-        d = [p[k] - a[k] for k in range(3)]
+    def local(self, p):
+        """Le point local après étirement de la pièce."""
+        return (p[0], etirer_y(p[1], self.etir), p[2])
+
+    def affine(self):
+        """(A, t) : point monde = A . local_étiré + t (pose comprise)."""
         cx, cy, cz = self.colonnes()
-        return tuple(self.monde[k] + d[0] * cx[k] + d[1] * cy[k] + d[2] * cz[k] for k in range(3))
+        A = tuple(tuple((cx, cy, cz)[j][i] for j in range(3)) for i in range(3))
+        a = self.local(REPERES[self.piece][self.ancre])
+        Aa = _mat_vec(A, a)
+        t = tuple(self.monde[i] - Aa[i] for i in range(3))
+        for pivot, ang in self.pose:
+            R = _rot_y(ang)
+            A = _mat_mat(R, A)
+            q = _mat_vec(R, tuple(t[k] - pivot[k] for k in range(3)))
+            t = tuple(pivot[i] + q[i] for i in range(3))
+        return A, t
+
+    def vers_monde(self, p):
+        A, t = self.affine()
+        q = _mat_vec(A, self.local(p))
+        return tuple(q[i] + t[i] for i in range(3))
 
     def repere_monde(self, nom):
         return self.vers_monde(REPERES[self.piece][nom])
 
 
-def placements(torse: str = "torse_feminin") -> list[Placement]:
-    f = figurine(torse)
+def placements(torse: str = "torse_feminin", reglages: Reglages = REGLAGES,
+               abduction=(0.0, 0.0)) -> list[Placement]:
+    """Pièces montées. `abduction` = (bras, avant-bras) en degrés depuis la verticale, plan frontal,
+    pour les deux côtés, ou {"L": (bras, avant-bras), "R": (...)} côté par côté.
+
+    Le bras entier tourne autour du centre de la rotule d'épaule ; si l'avant-bras a un autre angle,
+    avant-bras et main tournent en plus autour de l'œil bas du coude.
+    """
+    f = figurine(torse, reglages)
     r = f.reperes
     pq_torse = {"dummy13": "dummy13", "torse_feminin": "torse_feminin", "lady13": "lady13"}[torse]
     P = [
@@ -353,26 +496,41 @@ def placements(torse: str = "torse_feminin") -> list[Placement]:
         def m(k):
             x, y, z = r[k]
             return (s * x, y, z)
+
+        def et(piece):
+            return etirement(piece, torse, reglages)
+        ab_bras, ab_avant = abduction[c] if isinstance(abduction, dict) else abduction
+        pose_bras = ((m("epaule"), angle_rotation_y(c, ab_bras)),) if ab_bras else ()
+        pose_avant = pose_bras
+        if ab_avant != ab_bras:
+            pivot = m("coude_bas")
+            if ab_bras:
+                e0 = m("epaule")
+                q = _mat_vec(_rot_y(angle_rotation_y(c, ab_bras)), tuple(pivot[k] - e0[k] for k in range(3)))
+                pivot = tuple(e0[k] + q[k] for k in range(3))
+            pose_avant = pose_bras + ((pivot, angle_rotation_y(c, ab_avant - ab_bras)),)
+        cote = "left" if c == "L" else "right"
         P += [
             Placement(f"D13_clavicle.{c}", "dummy13/frame-clavicle-2x", "frame-clavicle-2x", f"clavicule.{c}",
-                      "cuvette", m("clavicule")),
+                      "cuvette", m("clavicule"), et("frame-clavicle-2x")),
             Placement(f"D13_shoulder.{c}", "dummy13/frame-hip-and-shoulder-4x", "frame-hip-and-shoulder-4x", "membre",
-                      "cuvette", m("epaule")),
+                      "cuvette", m("epaule"), None, pose_bras),
             Placement(f"D13_upper_arm.{c}", "dummy13/frame-upper-arm-2x", "frame-upper-arm-2x", "membre",
-                      "siege_cuvette", m("epaule")),
+                      "siege_cuvette", m("epaule"), None, pose_bras),
             Placement(f"D13_elbow.{c}", "dummy13/frame-knee-and-elbow-4x", "frame-knee-and-elbow-4x", "clip",
-                      "c_haut", m("coude_haut")),
+                      "c_haut", m("coude_haut"), None, pose_bras),
             Placement(f"D13_forearm.{c}", "dummy13/frame-forearm-2x", "frame-forearm-2x", "membre", "œil",
-                      m("coude_bas")),
-            Placement(f"D13_hand.{c}", f"dummy13/hand-open-{'left' if c == 'L' else 'right'}",
-                      f"hand-open-{'left' if c == 'L' else 'right'}", f"main.{c}", "cuvette", m("poignet")),
+                      m("coude_bas"), None, pose_avant),
+            Placement(f"D13_hand.{c}", f"dummy13/hand-open-{cote}", f"hand-open-{cote}", f"main.{c}", "cuvette",
+                      m("poignet"), None, pose_avant),
             Placement(f"D13_hip.{c}", "dummy13/frame-hip-and-shoulder-4x", "frame-hip-and-shoulder-4x", "membre",
                       "cuvette", m("hanche")),
             Placement(f"D13_thigh.{c}", "dummy13/frame-thigh-2x", "frame-thigh-2x", "membre", "siege_cuvette",
-                      m("hanche")),
+                      m("hanche"), et("frame-thigh-2x")),
             Placement(f"D13_knee.{c}", "dummy13/frame-knee-and-elbow-4x", "frame-knee-and-elbow-4x", "clip", "c_haut",
                       m("genou_haut")),
-            Placement(f"D13_shin.{c}", "dummy13/frame-shin-2x", "frame-shin-2x", "membre", "œil", m("genou_bas")),
+            Placement(f"D13_shin.{c}", "dummy13/frame-shin-2x", "frame-shin-2x", "membre", "œil", m("genou_bas"),
+                      et("frame-shin-2x")),
             Placement(f"D13_ankle.{c}", "dummy13/frame-ankle-2x", "frame-ankle-2x", "membre", "cuvette",
                       m("cheville")),
         ]
@@ -406,9 +564,10 @@ def liaisons(torse: str = "torse_feminin") -> list[tuple[tuple[str, str], tuple[
     return L
 
 
-def controler_assemblage(torse: str = "torse_feminin", tol: float = 1e-6) -> list[str]:
+def controler_assemblage(torse: str = "torse_feminin", tol: float = 1e-6, reglages: Reglages = REGLAGES,
+                         abduction=(0.0, 0.0)) -> list[str]:
     """Chaque liaison coïncide, chaque orientation est une rotation propre."""
-    P = {p.instance: p for p in placements(torse)}
+    P = {p.instance: p for p in placements(torse, reglages, abduction)}
     err = []
     for nom, m in sorted(ORIENTATIONS.items()):
         if abs(_det(m) - 1.0) > 1e-9:
@@ -425,9 +584,9 @@ def _ellipse_perimetre(a: float, b: float) -> float:
     return math.pi * (3 * (a + b) - math.sqrt((3 * a + b) * (a + 3 * b)))
 
 
-def mesures_figurine(torse: str = "torse_feminin") -> dict[str, float]:
-    """Les repères de la grille d'analyse, en cm de figurine (mêmes clés que la silhouette)."""
-    f = figurine(torse)
+def mesures_figurine(torse: str = "torse_feminin", reglages: Reglages = REGLAGES) -> dict[str, float]:
+    """Les repères de la grille d'analyse, en cm de figurine (mêmes clés que la silhouette), réglages compris."""
+    f = figurine(torse, reglages)
     r, H = f.reperes, f.hauteur
     z = {k: v[2] for k, v in r.items()}
     tete = z["sommet"] - z["menton"]
@@ -485,6 +644,39 @@ GRILLE = (
     ("membrure_cuisse", "section de membrure, cuisse", "frame-thigh-2x, largeur à mi-longueur"),
     ("membrure_bras", "section de membrure, bras", "frame-upper-arm-2x, largeur à mi-longueur"),
 )
+
+
+# Lignes de la grille dont la valeur « figurine » vient d'une COQUE (lue, jamais montée) : elles
+# disparaîtront avec les coques et n'ont pas la valeur de décision d'un centre d'articulation.
+LIGNES_ENVELOPPE = frozenset({"hauteur_tete", "hauteur_menton", "largeur_epaules", "largeur_bassin", "tour_taille",
+                              "epaisseur_cuisse", "epaisseur_bras"})
+# Où cercler un écart sur la planche : au repère, ou au milieu des deux repères d'un segment.
+LIEUX_ECART = {
+    "hauteur_epaule": ("epaule",), "hauteur_coude": ("coude",), "hauteur_poignet": ("poignet",),
+    "hauteur_genou": ("genou",), "hauteur_cheville": ("cheville",), "longueur_tibia": ("genou", "cheville"),
+    "longueur_bras": ("epaule", "coude"), "longueur_avant_bras": ("coude", "poignet"),
+    "ecart_centres_hanches": ("hanche",), "ecart_centres_epaules": ("epaule",),
+}
+
+
+def ecarts(fig: dict, sil: dict) -> list[dict]:
+    """Écarts silhouette - figurine mesurés des deux côtés (fraction de H et cm à 160), du plus grand au
+    plus petit en valeur absolue, chacun marqué « ossature » ou « enveloppe »."""
+    ff, fs = fractions(fig), fractions(sil)
+    lib = {c: l for c, l, _ in GRILLE}
+    out = []
+    for cle, _, _ in GRILLE:
+        if fs.get(cle) is None:
+            continue
+        e = fs[cle] - ff[cle]
+        out.append({"cle": cle, "libelle": lib[cle], "ecart_h": e, "ecart_cm_160": e * TAILLE_REFERENCE_CM,
+                    "nature": "enveloppe" if cle in LIGNES_ENVELOPPE else "ossature"})
+    return sorted(out, key=lambda r: (-abs(r["ecart_h"]), r["cle"]))
+
+
+def ecarts_retenus(fig: dict, sil: dict, n: int = 3) -> list[dict]:
+    """Les n plus grands écarts portés par l'ossature (centres et segments), cerclés sur la planche."""
+    return [r for r in ecarts(fig, sil) if r["nature"] == "ossature"][:n]
 
 
 def reference_anthropometrique() -> dict[str, float]:
