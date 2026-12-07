@@ -1,0 +1,34 @@
+ticket: FR3DV2-15
+projet: fr3dv2
+passe: 1
+titre: Ossature nue de Dummy 13 à 1,60 m, à côté d'une silhouette de 1,60 m
+date: 2026-12-07
+branche: fr3dv2-exploration-dummy13
+commit: 85a859a
+script: fr3d/blender/rendu_exploration.py
+echantillons: 128
+eclairage: doux
+cotes_affichees: false
+attribution: >
+  Ossature : Dummy 13 v1.0 et Dummy 13 Feminine torso, © 2024 Gabriel Rosiak (soozafone, Lucky 13 Toys),
+  CC BY 4.0, printables.com/model/981111 et printables.com/model/981895 — déshabillée (aucune coque),
+  mise à l'échelle et recolorée. Silhouette : Human Base Meshes v1.4.1, Blender Foundation, CC0.
+planches:
+  - fichier: face-repos-ossature.png
+    vue: face
+    pose: repos
+    sujet: ossature
+    legende: "de face, les centres de l'ossature tombent à hauteur humaine ; bassin et taille de la figurine sont ceux d'un mannequin, pas d'une femme"
+    largeur_px: 1920
+  - fichier: trois-quarts-repos-ossature.png
+    vue: trois-quarts
+    pose: repos
+    sujet: ossature
+    legende: "de trois-quarts, les clips de coude et de genou et les cuvettes de cheville débordent de la section du membre à cette échelle"
+    largeur_px: 1920
+  - fichier: profil-repos-ossature.png
+    vue: profil
+    pose: repos
+    sujet: ossature
+    legende: "de profil, l'ossature nue est une tige plate : toute l'épaisseur du corps viendra des plaques"
+    largeur_px: 1920
