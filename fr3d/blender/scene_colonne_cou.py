@@ -16,7 +16,8 @@ Ce que fait le script, dans l'ordre :
 4. à chaque fond de course du tronc (toutes les rotules de A1 à leur butée) : distance thorax / bassin, haut du
    corps / bas du corps (information) ; à chaque fond de course du cou : tête / thorax, tête / épaules ; dans
    toutes les poses : aucun contact entre deux pièces d'os différents (arbres BVH) ;
-5. non-régression de l'étape 3 : rotation interne d'épaule à sa butée (62°, coude 90°), membre / tronc ;
+5. non-régression de l'étape 3 : rotations interne et externe d'épaule à leur butée (coude 90°), membre / tronc
+   (marge FR3DV2-6 : 0,42 cm en rotation interne) ; membre / tête à chaque butée d'épaule ;
 6. pièces des modules sous la peau de la silhouette, au repos (distance signée, information) ;
 7. planches (cinq corps par planche : repos + silhouette à 40 %, puis flexion, extension, inclinaison gauche,
    rotation gauche), caméras, .blend (produit) et artefact JSON.
@@ -97,7 +98,14 @@ def mesures_silhouette(pts) -> dict:
                 "droit": sil.contour_lateral_cassure(N, bt["z_taille"], bt["z_debut_sein"], 0.25, -1.0)},
         }
     L = out["L"]
-    return {"cotes": out, "retenu": {
+    # axe du cou (plan médian : un seul côté), entre l'acromion et le menton ; sensibilité au pas et à la tranche
+    Nm = sil.Nuage(pts)
+    acr, men = art["details_silhouette"]["acromion"], art["mesures_silhouette_cm"]["hauteur_menton"]
+    cou = sil.axe_cou(Nm, acr, men, 0.25)
+    cou["sensibilite_y_axe"] = {f"pas {pas} / tranche ±{demi}": sil.axe_cou(Nm, acr, men, pas, demi)["y_axe"]
+                                for pas, demi in ((0.1, 0.4), (0.25, 0.6), (0.5, 0.4), (0.25, 0.3))}
+    return {"cotes": out, "cou": cou, "retenu": {
+        "axe_cou_y_cm": round(cou["y_axe"], 4),
         "profondeur_hanche_y_cm": round(L["profondeur_hanche"]["y"], 4),
         "base_thorax_z_cm": round(L["base_thorax"]["z"], 4),
         "hanche_z_cm": round(L["hanche_z"], 4),
@@ -149,6 +157,7 @@ def elements(coupes, gabarits, mat) -> list[El]:
             tronc, groupe = "thorax", "thorax"
         elif nom == "D13_head":
             tronc, groupe = "tete", "tete"
+            base = np.array(Matrix.Translation(Vector(A4.deplacement_tete()))) @ base   # chaîne cou-tête avancée
         elif nom.startswith("D13_clavicle."):
             tronc, groupe = "thorax", "clavicule"
         elif nom.startswith("D13_upper_arm."):
@@ -412,6 +421,19 @@ def main():
             r["butees_deg"] = butees[sujet][mv.nom]
             r["total_deg"] = round(math.fsum(butees[sujet][mv.nom]), 3)
             r["contacts_inattendus"] = pose.contacts_inattendus()
+            if sujet == "cou":
+                # continuité de la chaîne : bille dans sa coque à chaque rotule (jeu radial), membrure dans la tête
+                r["chaine"] = {}
+                for li in A4.liaisons():
+                    co = pose.sol[cv.nom_piece("sq", "cou", f"{li['nom']}_coque")]
+                    bi = pose.sol[cv.nom_piece("sq", "cou", f"{li['nom']}_bille")]
+                    r["chaine"][f"{li['nom']}_bille_coque_cm"] = sep.distance([co], [bi])[0]
+                mt, tt = pose.sol[cv.nom_piece("sq", "cou", "membrure_tete")], pose.sol["D13_head"]
+                r["chaine"]["membrure_tete_dans_la_tete"] = bool(mt.touche(tt))
+                if not r["chaine"]["membrure_tete_dans_la_tete"] or any(
+                        v is None or v <= 0 or v > A4.ROTULE.jeu_radial + 0.01
+                        for k, v in r["chaine"].items() if k.endswith("_cm")):
+                    erreurs.append(f"cou {mv.nom} : chaîne ouverte {r['chaine']}")
             resultats[sujet][mv.nom] = r
             erreurs += [f"{sujet} {mv.nom} : contact {x}" for x in r["contacts_inattendus"]]
             for g, v in r["distances_cm"].items():
@@ -420,19 +442,31 @@ def main():
             print(f"[{sujet}] {mv.nom} : {json.dumps(r, ensure_ascii=False)}")
 
     # --- 4. non-régression de l'étape 3 : rotation interne d'épaule à sa butée, coude 90°
-    bt2 = {c: {m.mouvement: m.butee_deg for m in am.mesurer(B2, c, precision_deg=B2.PRECISION_AMPLITUDE_DEG,
-                                                             seulement=("rotation_interne",))} for c in COTES}
-    ri = {}
+    #     (et rotation externe : elle ne doit pas se dégrader) ; membre / tête à chaque butée d'épaule (la tête a bougé)
+    bt2 = {c: {m.mouvement: m.butee_deg for m in am.mesurer(B2, c, precision_deg=B2.PRECISION_AMPLITUDE_DEG)}
+           for c in COTES}
+    ri, re_, tete_bras = {}, {}, {}
     for c in COTES:
-        pose = Pose(els, matrices_tronc(None, None, butees),
-                    {c: {"epaule": ("rotation_interne", bt2[c]["rotation_interne"]), "coude": 90.0}})
-        membre = pose.ou(lambda e, c=c: e.cote == c and e.bras != "fixe")
-        tronc = pose.ou(lambda e: e.groupe in ("thorax", "colonne", "cou", "bassin"))
-        dd, pp = sep.distance(membre, tronc)
-        ri[c] = {"butee_deg": bt2[c]["rotation_interne"], "membre_tronc_cm": dd, "paire": pp}
-        if dd is None or dd <= 0:
-            erreurs.append(f"épaule {c} rotation interne {bt2[c]['rotation_interne']}° : contact membre / tronc")
-    print(f"[colonne_cou] rotation interne d'épaule : {json.dumps(ri)}")
+        tete_bras[c] = {}
+        for mv in B2.MOUVEMENTS:
+            pose = Pose(els, matrices_tronc(None, None, butees),
+                        {c: {"epaule": (mv.nom, bt2[c][mv.nom]), "coude": sep.POSE_COUDE[mv.nom]}})
+            membre = pose.ou(lambda e, c=c: e.cote == c and e.bras != "fixe")
+            tronc = pose.ou(lambda e: e.groupe in ("thorax", "colonne", "cou", "bassin"))
+            dt, pt = sep.distance(membre, tronc)
+            dh, ph = sep.distance(membre, pose.ou(TETE))
+            tete_bras[c][mv.nom] = {"butee_deg": bt2[c][mv.nom], "membre_tete_cm": dh, "paire": ph}
+            if dh is None or dh <= 0:
+                erreurs.append(f"épaule {c} {mv.nom} : contact membre / tête")
+            if mv.nom in ("rotation_interne", "rotation_externe"):
+                (ri if mv.nom == "rotation_interne" else re_)[c] = {"butee_deg": bt2[c][mv.nom], "membre_tronc_cm": dt,
+                                                                   "paire": pt}
+        if ri[c]["membre_tronc_cm"] is None or ri[c]["membre_tronc_cm"] < cc.MARGE_EPAULE_TRONC_CM:
+            erreurs.append(f"épaule {c} rotation interne : membre / tronc {ri[c]['membre_tronc_cm']} cm < "
+                           f"{cc.MARGE_EPAULE_TRONC_CM} cm (FR3DV2-6)")
+        if re_[c]["membre_tronc_cm"] is None or re_[c]["membre_tronc_cm"] <= 0:
+            erreurs.append(f"épaule {c} rotation externe : contact membre / tronc")
+    print(f"[colonne_cou] épaule : RI {json.dumps(ri)} RE {json.dumps(re_)} tête {json.dumps(tete_bras)}")
 
     # --- 5. sous la peau (information)
     peau = {"colonne_A1": sous_la_peau(els, bvh_sil, "colonne"), "cou_A4": sous_la_peau(els, bvh_sil, "cou"),
@@ -443,10 +477,28 @@ def main():
 
     # --- 6. pivots, regard neutre
     tete = [e for e in els if e.nom == "D13_head"][0]
+    apres = np.array(tete.base)
+    avant = np.array(Matrix.Translation(-Vector(A4.deplacement_tete()))) @ apres   # la tête de Dummy 13 d'origine
+    Ph = {p.instance: p for p in d13.placements()}["D13_head"]
+    reps = {n: np.array([*Ph.local(d13.REPERES["frame-head"][n]), 1.0]) for n in ("cuvette", "patte_tete")}
+
+    def pts_tete(M):
+        return {n: v3((M @ q)[:3]) for n, q in reps.items()}
+    pa, pp_ = pts_tete(avant), pts_tete(apres)
+    # le regard : l'axe de la tête qui est -Y au repos, avant et après
+    loc_regard = np.linalg.inv(avant[:3, :3]) @ np.array([0.0, -1.0, 0.0])
+    regard = {"points_avant": pa, "points_apres": pp_,
+              "regard_avant": v3(avant[:3, :3] @ loc_regard), "regard_apres": v3(apres[:3, :3] @ loc_regard),
+              "ecart_orientation": float(np.max(np.abs(apres[:3, :3] - avant[:3, :3]))),
+              "ecart_hauteur_cm": round(max(abs(pp_[n][2] - pa[n][2]) for n in pa), 6),
+              "ecart_x_cm": round(max(abs(pp_[n][0] - pa[n][0]) for n in pa), 6),
+              "avancee_cm": round(pp_["cuvette"][1] - pa["cuvette"][1], 4)}
+    erreurs += [f"regard : {e}" for e in cc.controle_regard(regard)]
     pivots = {"pivot_bas_cou": v3(A4.centres()[0]), "pivot_tete": v3(A4.centres()[1]),
-              "ossature_cou": v3(A1.repere_ossature("cou")), "ossature_tete": v3(A1.repere_ossature("tete")),
+              "pivots_dummy13": [v3(p) for p in A4.pivots_dummy13()], "deplacement": v3(A4.deplacement_tete()),
               "tete_au_repos_matrice_identite": bool(np.allclose(p0.sol["D13_head"].co, tete.monde(np.eye(4)))),
-              "tete_axe_regard_repos": v3(np.array(tete.base)[:3, :3] @ np.array([0.0, 0.0, 1.0]))}
+              "regard": regard}
+    print(f"[colonne_cou] pivots : {json.dumps(pivots)}")
 
     # --- 7. planches
     ex.eclairage_et_sol(sc)
@@ -479,7 +531,7 @@ def main():
                        "butees_deg": None if mv == "repos" else butees[sujet][mv],
                        "rotules": [v3(z + D) for z in zone],
                        "zone": v3(np.mean(zone, axis=0) + D),
-                       "tete": v3(point(Mt["tete"], A1.repere_ossature("tete")) + D),
+                       "tete": v3(point(Mt["tete"], A4.centres()[1]) + D),
                        "base_thorax": v3(point(Mt["thorax"], A1.centre()) + D),
                        "hanche_silhouette": v3(np.array((mesures["cotes"]["L"]["hanche_x"],
                                                          mesures["retenu"]["profondeur_hanche_y_cm"],
@@ -518,6 +570,8 @@ def main():
         "colonne": resultats["colonne"],
         "cou": resultats["cou"],
         "epaule_rotation_interne": ri,
+        "epaule_rotation_externe": re_,
+        "epaule_membre_tete": tete_bras,
         "sous_la_peau": peau,
         "pivots": pivots,
         "cameras": cams,

@@ -1,0 +1,2910 @@
+{
+ "script": "fr3d/blender/rendu_colonne_cou.py",
+ "jeton": "2026-12-07T20:50:25",
+ "planches": {
+  "face-max-colonne.png": {
+   "largeur_px": 2880,
+   "hauteur_px": 1640,
+   "cercles": [
+    {
+     "role": "zone",
+     "centre": [
+      349.3,
+      726.6
+     ],
+     "rayon": 72
+    },
+    {
+     "role": "zone",
+     "centre": [
+      905.0,
+      735.1
+     ],
+     "rayon": 72
+    },
+    {
+     "role": "zone",
+     "centre": [
+      1460.7,
+      727.6
+     ],
+     "rayon": 72
+    },
+    {
+     "role": "zone",
+     "centre": [
+      2027.6,
+      728.4
+     ],
+     "rayon": 72
+    },
+    {
+     "role": "zone",
+     "centre": [
+      2572.1,
+      726.6
+     ],
+     "rayon": 72
+    }
+   ],
+   "textes": [
+    {
+     "texte": "repos (silhouette à 40 %)",
+     "boite": [
+      153.6,
+      24.6,
+      545.3,
+      60.7
+     ]
+    },
+    {
+     "texte": "flexion",
+     "boite": [
+      852.4,
+      24.7,
+      955.7,
+      52.1
+     ]
+    },
+    {
+     "texte": "4 rotules × 20,5°",
+     "boite": [
+      797.8,
+      70.6,
+      1010.6,
+      97.0
+     ]
+    },
+    {
+     "texte": "extension",
+     "boite": [
+      1385.4,
+      26.8,
+      1535.3,
+      52.1
+     ]
+    },
+    {
+     "texte": "4 rotules × 6,75°",
+     "boite": [
+      1353.5,
+      70.6,
+      1566.3,
+      97.0
+     ]
+    },
+    {
+     "texte": "inclinaison gauche",
+     "boite": [
+      1877.7,
+      25.1,
+      2156.1,
+      60.7
+     ]
+    },
+    {
+     "texte": "4 rotules × 9,25° ; bras G écarté de 18,0°",
+     "boite": [
+      1753.3,
+      70.6,
+      2277.9,
+      97.0
+     ]
+    },
+    {
+     "texte": "rotation gauche",
+     "boite": [
+      2450.8,
+      25.1,
+      2694.9,
+      60.7
+     ]
+    },
+    {
+     "texte": "4 rotules × 11,81°",
+     "boite": [
+      2457.1,
+      70.6,
+      2685.5,
+      97.0
+     ]
+    },
+    {
+     "texte": "Base du thorax mesurée sur la silhouette : 104,05 cm ; centre de hanche : y = -9,70 cm ; artefact fr3d/articulations/mesures_a1_a4.json.",
+     "boite": [
+      26.1,
+      1598.8,
+      1594.2,
+      1625.2
+     ]
+    },
+    {
+     "texte": "Inclinaison, bras pendant : le bras touche la hanche à 6,2° ; à 37,0°, il est écarté de 18,0° à l'épaule (mesuré, G = D).",
+     "boite": [
+      26.2,
+      1559.8,
+      1363.7,
+      1587.2
+     ]
+    },
+    {
+     "texte": "Distance minimale thorax–bassin à fond de course : flexion 12,36 cm ; extension 13,14 cm ; inclinaison gauche 13,02 cm ; inclinaison droite 13,02 cm ; rotation gauche 13,58 cm ; rotation droite 13,58 cm.",
+     "boite": [
+      26.2,
+      1522.8,
+      2380.8,
+      1549.2
+     ]
+    },
+    {
+     "texte": "Vue de face ; ossature nue de Dummy 13 + colonne A1 (4 rotules) + cou A4 + épaule, coude, poignet ; aucune coque.",
+     "boite": [
+      24.0,
+      1484.7,
+      1396.6,
+      1511.2
+     ]
+    },
+    {
+     "texte": "zone posée à fond de course ; amplitude mesurée (somme des rotules) dans l'étiquette reliée au cercle",
+     "boite": [
+      62.3,
+      1440.1,
+      1256.8,
+      1467.2
+     ]
+    },
+    {
+     "texte": "hanche → thorax 22,91 cm",
+     "boite": [
+      567.2,
+      593.4,
+      936.4,
+      620.7
+     ]
+    },
+    {
+     "texte": "base du thorax\nmesurée 104,05 cm",
+     "boite": [
+      675.4,
+      471.9,
+      940.9,
+      532.8
+     ]
+    },
+    {
+     "texte": "flexion 82,0°",
+     "boite": [
+      1017.3,
+      793.6,
+      1187.6,
+      822.2
+     ]
+    },
+    {
+     "texte": "extension 27,0°",
+     "boite": [
+      1590.1,
+      700.1,
+      1800.9,
+      728.7
+     ]
+    },
+    {
+     "texte": "inclinaison 37,0°",
+     "boite": [
+      2197.5,
+      714.0,
+      2415.6,
+      742.5
+     ]
+    },
+    {
+     "texte": "rotation 47,2°",
+     "boite": [
+      2242.9,
+      662.9,
+      2431.2,
+      691.5
+     ]
+    },
+    {
+     "texte": "rotule 4 =\nbase du thorax",
+     "boite": [
+      607.6,
+      795.2,
+      810.6,
+      852.7
+     ]
+    },
+    {
+     "texte": "rotule 1\n(sur le bassin)",
+     "boite": [
+      1093.9,
+      691.3,
+      1278.7,
+      755.9
+     ]
+    }
+   ],
+   "plaques": [
+    [
+     145.5,
+     19.0,
+     553.2,
+     61.0
+    ],
+    [
+     845.4,
+     19.0,
+     964.7,
+     61.0
+    ],
+    [
+     790.6,
+     66.0,
+     1019.5,
+     102.0
+    ],
+    [
+     1377.8,
+     19.0,
+     1543.7,
+     61.0
+    ],
+    [
+     1346.3,
+     66.0,
+     1575.2,
+     102.0
+    ],
+    [
+     1869.3,
+     19.0,
+     2163.6,
+     61.0
+    ],
+    [
+     1746.2,
+     66.0,
+     2286.7,
+     102.0
+    ],
+    [
+     2442.1,
+     19.0,
+     2702.2,
+     61.0
+    ],
+    [
+     2449.9,
+     66.0,
+     2694.4,
+     102.0
+    ],
+    [
+     16,
+     1593.0,
+     1600.1,
+     1627.0
+    ],
+    [
+     16,
+     1555.0,
+     1369.5,
+     1589.0
+    ],
+    [
+     16,
+     1517.0,
+     2386.7,
+     1551.0
+    ],
+    [
+     16,
+     1479.0,
+     1404.6,
+     1513.0
+    ],
+    [
+     54,
+     1435.0,
+     1264.5,
+     1469.0
+    ],
+    [
+     557.2,
+     587.6,
+     942.3,
+     625.6
+    ],
+    [
+     665.4,
+     466.5,
+     946.9,
+     537.0
+    ],
+    [
+     1009.0,
+     789.1,
+     1195.3,
+     827.1
+    ],
+    [
+     1580.7,
+     695.6,
+     1807.5,
+     733.6
+    ],
+    [
+     2187.6,
+     709.4,
+     2421.6,
+     747.4
+    ],
+    [
+     2232.6,
+     658.4,
+     2436.9,
+     696.4
+    ],
+    [
+     597.6,
+     790.1,
+     816.6,
+     860.6
+    ],
+    [
+     1083.7,
+     685.8,
+     1284.6,
+     756.3
+    ]
+   ],
+   "r_cercle_px": 70,
+   "enveloppe": {
+    "garde_px": 12.0,
+    "retrait_trait_px": 6.0,
+    "boites_sur_figure": [],
+    "traits": [
+     {
+      "cle": "0v",
+      "de": [
+       557.2,
+       625.6
+      ],
+      "a": [
+       412.3,
+       696.0
+      ],
+      "px_sur_figure": 0.0
+     },
+     {
+      "cle": "0base",
+      "de": [
+       665.4,
+       537.0
+      ],
+      "a": [
+       362.9,
+       677.9
+      ],
+      "px_sur_figure": 0.0
+     },
+     {
+      "cle": "1v",
+      "de": [
+       1009.0,
+       789.1
+      ],
+      "a": [
+       967.1,
+       767.4
+      ],
+      "px_sur_figure": 0.0
+     },
+     {
+      "cle": "2v",
+      "de": [
+       1580.7,
+       727.6
+      ],
+      "a": [
+       1530.7,
+       727.6
+      ],
+      "px_sur_figure": 0.0
+     },
+     {
+      "cle": "3v",
+      "de": [
+       2187.6,
+       728.4
+      ],
+      "a": [
+       2097.6,
+       728.4
+      ],
+      "px_sur_figure": 0.0
+     },
+     {
+      "cle": "4v",
+      "de": [
+       2436.9,
+       696.4
+      ],
+      "a": [
+       2503.8,
+       711.3
+      ],
+      "px_sur_figure": 0.0
+     },
+     {
+      "cle": "r4",
+      "de": [
+       816.6,
+       790.1
+      ],
+      "a": [
+       894.1,
+       717.9
+      ],
+      "px_sur_figure": 0.0
+     },
+     {
+      "cle": "r1",
+      "de": [
+       1083.7,
+       756.3
+      ],
+      "a": [
+       920.0,
+       767.9
+      ],
+      "px_sur_figure": 0.0
+     }
+    ]
+   }
+  },
+  "trois-quarts-max-colonne.png": {
+   "largeur_px": 2880,
+   "hauteur_px": 1640,
+   "cercles": [
+    {
+     "role": "zone",
+     "centre": [
+      311.6,
+      726.7
+     ],
+     "rayon": 72
+    },
+    {
+     "role": "zone",
+     "centre": [
+      850.2,
+      735.2
+     ],
+     "rayon": 72
+    },
+    {
+     "role": "zone",
+     "centre": [
+      1427.0,
+      727.7
+     ],
+     "rayon": 72
+    },
+    {
+     "role": "zone",
+     "centre": [
+      1984.0,
+      728.6
+     ],
+     "rayon": 72
+    },
+    {
+     "role": "zone",
+     "centre": [
+      2530.9,
+      726.7
+     ],
+     "rayon": 72
+    }
+   ],
+   "textes": [
+    {
+     "texte": "repos (silhouette à 40 %)",
+     "boite": [
+      152.1,
+      24.6,
+      543.8,
+      60.7
+     ]
+    },
+    {
+     "texte": "flexion",
+     "boite": [
+      850.0,
+      24.7,
+      953.3,
+      52.1
+     ]
+    },
+    {
+     "texte": "4 rotules × 20,5°",
+     "boite": [
+      795.4,
+      70.6,
+      1008.2,
+      97.0
+     ]
+    },
+    {
+     "texte": "extension",
+     "boite": [
+      1382.1,
+      26.8,
+      1532.1,
+      52.1
+     ]
+    },
+    {
+     "texte": "4 rotules × 6,75°",
+     "boite": [
+      1350.2,
+      70.6,
+      1563.1,
+      97.0
+     ]
+    },
+    {
+     "texte": "inclinaison gauche",
+     "boite": [
+      1873.6,
+      25.1,
+      2151.9,
+      60.7
+     ]
+    },
+    {
+     "texte": "4 rotules × 9,25° ; bras G écarté de 18,0°",
+     "boite": [
+      1749.2,
+      70.6,
+      2273.8,
+      97.0
+     ]
+    },
+    {
+     "texte": "rotation gauche",
+     "boite": [
+      2445.8,
+      25.1,
+      2689.9,
+      60.7
+     ]
+    },
+    {
+     "texte": "4 rotules × 11,81°",
+     "boite": [
+      2452.1,
+      70.6,
+      2680.5,
+      97.0
+     ]
+    },
+    {
+     "texte": "Base du thorax mesurée sur la silhouette : 104,05 cm ; centre de hanche : y = -9,70 cm ; artefact fr3d/articulations/mesures_a1_a4.json.",
+     "boite": [
+      26.1,
+      1598.8,
+      1594.2,
+      1625.2
+     ]
+    },
+    {
+     "texte": "Inclinaison, bras pendant : le bras touche la hanche à 6,2° ; à 37,0°, il est écarté de 18,0° à l'épaule (mesuré, G = D).",
+     "boite": [
+      26.2,
+      1559.8,
+      1363.7,
+      1587.2
+     ]
+    },
+    {
+     "texte": "Distance minimale thorax–bassin à fond de course : flexion 12,36 cm ; extension 13,14 cm ; inclinaison gauche 13,02 cm ; inclinaison droite 13,02 cm ; rotation gauche 13,58 cm ; rotation droite 13,58 cm.",
+     "boite": [
+      26.2,
+      1522.8,
+      2380.8,
+      1549.2
+     ]
+    },
+    {
+     "texte": "Vue de trois-quarts (avant gauche) ; ossature nue de Dummy 13 + colonne A1 (4 rotules) + cou A4 + épaule, coude, poignet ; aucune coque.",
+     "boite": [
+      24.0,
+      1484.7,
+      1661.2,
+      1511.2
+     ]
+    },
+    {
+     "texte": "zone posée à fond de course ; amplitude mesurée (somme des rotules) dans l'étiquette reliée au cercle",
+     "boite": [
+      62.3,
+      1440.1,
+      1256.8,
+      1467.2
+     ]
+    },
+    {
+     "texte": "hanche → thorax 22,91 cm",
+     "boite": [
+      512.2,
+      590.5,
+      881.3,
+      617.9
+     ]
+    },
+    {
+     "texte": "base du thorax\nmesurée 104,05 cm",
+     "boite": [
+      481.8,
+      776.4,
+      747.3,
+      837.2
+     ]
+    },
+    {
+     "texte": "flexion 82,0°",
+     "boite": [
+      979.8,
+      790.8,
+      1150.1,
+      819.4
+     ]
+    },
+    {
+     "texte": "extension 27,0°",
+     "boite": [
+      1536.4,
+      713.3,
+      1747.2,
+      741.8
+     ]
+    },
+    {
+     "texte": "inclinaison 37,0°",
+     "boite": [
+      2153.9,
+      714.1,
+      2371.9,
+      742.7
+     ]
+    },
+    {
+     "texte": "rotation 47,2°",
+     "boite": [
+      2661.2,
+      712.3,
+      2849.6,
+      740.9
+     ]
+    },
+    {
+     "texte": "rotule 4 =\nbase du thorax",
+     "boite": [
+      929.7,
+      596.0,
+      1132.7,
+      653.5
+     ]
+    },
+    {
+     "texte": "rotule 1\n(sur le bassin)",
+     "boite": [
+      1175.3,
+      596.0,
+      1360.2,
+      660.6
+     ]
+    }
+   ],
+   "plaques": [
+    [
+     144.0,
+     19.0,
+     551.7,
+     61.0
+    ],
+    [
+     843.0,
+     19.0,
+     962.3,
+     61.0
+    ],
+    [
+     788.2,
+     66.0,
+     1017.1,
+     102.0
+    ],
+    [
+     1374.5,
+     19.0,
+     1540.5,
+     61.0
+    ],
+    [
+     1343.1,
+     66.0,
+     1571.9,
+     102.0
+    ],
+    [
+     1865.1,
+     19.0,
+     2159.5,
+     61.0
+    ],
+    [
+     1742.0,
+     66.0,
+     2282.6,
+     102.0
+    ],
+    [
+     2437.1,
+     19.0,
+     2697.2,
+     61.0
+    ],
+    [
+     2444.9,
+     66.0,
+     2689.4,
+     102.0
+    ],
+    [
+     16,
+     1593.0,
+     1600.1,
+     1627.0
+    ],
+    [
+     16,
+     1555.0,
+     1369.5,
+     1589.0
+    ],
+    [
+     16,
+     1517.0,
+     2386.7,
+     1551.0
+    ],
+    [
+     16,
+     1479.0,
+     1669.2,
+     1513.0
+    ],
+    [
+     54,
+     1435.0,
+     1264.5,
+     1469.0
+    ],
+    [
+     502.1,
+     584.7,
+     887.3,
+     622.7
+    ],
+    [
+     471.8,
+     770.9,
+     753.3,
+     841.4
+    ],
+    [
+     971.5,
+     786.2,
+     1157.8,
+     824.2
+    ],
+    [
+     1527.0,
+     708.7,
+     1753.8,
+     746.7
+    ],
+    [
+     2144.0,
+     709.6,
+     2378.0,
+     747.6
+    ],
+    [
+     2650.9,
+     707.7,
+     2855.2,
+     745.7
+    ],
+    [
+     919.7,
+     590.9,
+     1138.7,
+     661.4
+    ],
+    [
+     1165.2,
+     590.6,
+     1366.0,
+     661.1
+    ]
+   ],
+   "r_cercle_px": 70,
+   "enveloppe": {
+    "garde_px": 12.0,
+    "retrait_trait_px": 6.0,
+    "boites_sur_figure": [],
+    "traits": [
+     {
+      "cle": "0v",
+      "de": [
+       502.1,
+       622.7
+      ],
+      "a": [
+       373.0,
+       693.2
+      ],
+      "px_sur_figure": 0.0
+     },
+     {
+      "cle": "0base",
+      "de": [
+       471.8,
+       770.9
+      ],
+      "a": [
+       324.8,
+       691.6
+      ],
+      "px_sur_figure": 0.0
+     },
+     {
+      "cle": "1v",
+      "de": [
+       971.5,
+       786.2
+      ],
+      "a": [
+       914.8,
+       762.4
+      ],
+      "px_sur_figure": 0.0
+     },
+     {
+      "cle": "2v",
+      "de": [
+       1527.0,
+       727.7
+      ],
+      "a": [
+       1497.0,
+       727.7
+      ],
+      "px_sur_figure": 0.0
+     },
+     {
+      "cle": "3v",
+      "de": [
+       2144.0,
+       728.6
+      ],
+      "a": [
+       2054.0,
+       728.6
+      ],
+      "px_sur_figure": 0.0
+     },
+     {
+      "cle": "4v",
+      "de": [
+       2650.9,
+       726.7
+      ],
+      "a": [
+       2600.9,
+       726.7
+      ],
+      "px_sur_figure": 0.0
+     },
+     {
+      "cle": "r4",
+      "de": [
+       919.7,
+       661.4
+      ],
+      "a": [
+       842.2,
+       701.1
+      ],
+      "px_sur_figure": 0.0
+     },
+     {
+      "cle": "r1",
+      "de": [
+       1165.2,
+       661.1
+      ],
+      "a": [
+       880.5,
+       764.0
+      ],
+      "px_sur_figure": 0.0
+     }
+    ]
+   }
+  },
+  "profil-max-colonne.png": {
+   "largeur_px": 2880,
+   "hauteur_px": 1640,
+   "cercles": [
+    {
+     "role": "zone",
+     "centre": [
+      249.4,
+      723.5
+     ],
+     "rayon": 72
+    },
+    {
+     "role": "zone",
+     "centre": [
+      800.2,
+      732.2
+     ],
+     "rayon": 72
+    },
+    {
+     "role": "zone",
+     "centre": [
+      1406.8,
+      724.5
+     ],
+     "rayon": 72
+    },
+    {
+     "role": "zone",
+     "centre": [
+      1972.7,
+      725.3
+     ],
+     "rayon": 72
+    },
+    {
+     "role": "zone",
+     "centre": [
+      2547.1,
+      723.5
+     ],
+     "rayon": 72
+    }
+   ],
+   "textes": [
+    {
+     "texte": "repos (silhouette à 40 %)",
+     "boite": [
+      106.7,
+      24.6,
+      498.4,
+      60.7
+     ]
+    },
+    {
+     "texte": "flexion",
+     "boite": [
+      824.2,
+      24.7,
+      927.6,
+      52.1
+     ]
+    },
+    {
+     "texte": "4 rotules × 20,5°",
+     "boite": [
+      769.7,
+      70.6,
+      982.5,
+      97.0
+     ]
+    },
+    {
+     "texte": "extension",
+     "boite": [
+      1376.0,
+      26.8,
+      1525.9,
+      52.1
+     ]
+    },
+    {
+     "texte": "4 rotules × 6,75°",
+     "boite": [
+      1344.1,
+      70.6,
+      1556.9,
+      97.0
+     ]
+    },
+    {
+     "texte": "inclinaison gauche",
+     "boite": [
+      1887.1,
+      25.1,
+      2165.4,
+      60.7
+     ]
+    },
+    {
+     "texte": "4 rotules × 9,25° ; bras G écarté de 18,0°",
+     "boite": [
+      1762.6,
+      70.6,
+      2287.2,
+      97.0
+     ]
+    },
+    {
+     "texte": "rotation gauche",
+     "boite": [
+      2478.8,
+      25.1,
+      2722.9,
+      60.7
+     ]
+    },
+    {
+     "texte": "4 rotules × 11,81°",
+     "boite": [
+      2485.1,
+      70.6,
+      2713.6,
+      97.0
+     ]
+    },
+    {
+     "texte": "Base du thorax mesurée sur la silhouette : 104,05 cm ; centre de hanche : y = -9,70 cm ; artefact fr3d/articulations/mesures_a1_a4.json.",
+     "boite": [
+      26.1,
+      1598.8,
+      1594.2,
+      1625.2
+     ]
+    },
+    {
+     "texte": "Inclinaison, bras pendant : le bras touche la hanche à 6,2° ; à 37,0°, il est écarté de 18,0° à l'épaule (mesuré, G = D).",
+     "boite": [
+      26.2,
+      1559.8,
+      1363.7,
+      1587.2
+     ]
+    },
+    {
+     "texte": "Distance minimale thorax–bassin à fond de course : flexion 12,36 cm ; extension 13,14 cm ; inclinaison gauche 13,02 cm ; inclinaison droite 13,02 cm ; rotation gauche 13,58 cm ; rotation droite 13,58 cm.",
+     "boite": [
+      26.2,
+      1522.8,
+      2380.8,
+      1549.2
+     ]
+    },
+    {
+     "texte": "Vue de profil (côté gauche) ; ossature nue de Dummy 13 + colonne A1 (4 rotules) + cou A4 + épaule, coude, poignet ; aucune coque.",
+     "boite": [
+      24.0,
+      1484.7,
+      1577.2,
+      1511.2
+     ]
+    },
+    {
+     "texte": "zone posée à fond de course ; amplitude mesurée (somme des rotules) dans l'étiquette reliée au cercle",
+     "boite": [
+      62.3,
+      1440.1,
+      1256.8,
+      1467.2
+     ]
+    },
+    {
+     "texte": "hanche → thorax 22,91 cm",
+     "boite": [
+      346.1,
+      760.2,
+      715.2,
+      787.6
+     ]
+    },
+    {
+     "texte": "base du thorax\nmesurée 104,05 cm",
+     "boite": [
+      476.7,
+      562.4,
+      742.2,
+      623.2
+     ]
+    },
+    {
+     "texte": "flexion 82,0°",
+     "boite": [
+      912.4,
+      790.8,
+      1082.7,
+      819.4
+     ]
+    },
+    {
+     "texte": "extension 27,0°",
+     "boite": [
+      1516.2,
+      710.0,
+      1726.9,
+      738.6
+     ]
+    },
+    {
+     "texte": "inclinaison 37,0°",
+     "boite": [
+      2082.6,
+      710.9,
+      2300.6,
+      739.5
+     ]
+    },
+    {
+     "texte": "rotation 47,2°",
+     "boite": [
+      2217.9,
+      659.8,
+      2406.2,
+      688.3
+     ]
+    },
+    {
+     "texte": "rotule 4 =\nbase du thorax",
+     "boite": [
+      838.9,
+      584.5,
+      1041.9,
+      641.9
+     ]
+    },
+    {
+     "texte": "rotule 1\n(sur le bassin)",
+     "boite": [
+      559.5,
+      809.2,
+      744.4,
+      873.8
+     ]
+    }
+   ],
+   "plaques": [
+    [
+     98.6,
+     19.0,
+     506.3,
+     61.0
+    ],
+    [
+     817.3,
+     19.0,
+     936.6,
+     61.0
+    ],
+    [
+     762.5,
+     66.0,
+     991.3,
+     102.0
+    ],
+    [
+     1368.4,
+     19.0,
+     1534.3,
+     61.0
+    ],
+    [
+     1336.9,
+     66.0,
+     1565.8,
+     102.0
+    ],
+    [
+     1878.6,
+     19.0,
+     2172.9,
+     61.0
+    ],
+    [
+     1755.5,
+     66.0,
+     2296.0,
+     102.0
+    ],
+    [
+     2470.1,
+     19.0,
+     2730.2,
+     61.0
+    ],
+    [
+     2478.0,
+     66.0,
+     2722.4,
+     102.0
+    ],
+    [
+     16,
+     1593.0,
+     1600.1,
+     1627.0
+    ],
+    [
+     16,
+     1555.0,
+     1369.5,
+     1589.0
+    ],
+    [
+     16,
+     1517.0,
+     2386.7,
+     1551.0
+    ],
+    [
+     16,
+     1479.0,
+     1585.2,
+     1513.0
+    ],
+    [
+     54,
+     1435.0,
+     1264.5,
+     1469.0
+    ],
+    [
+     336.0,
+     754.5,
+     721.2,
+     792.5
+    ],
+    [
+     466.8,
+     556.9,
+     748.3,
+     627.4
+    ],
+    [
+     904.1,
+     786.2,
+     1090.4,
+     824.2
+    ],
+    [
+     1506.8,
+     705.5,
+     1733.5,
+     743.5
+    ],
+    [
+     2072.7,
+     706.3,
+     2306.7,
+     744.3
+    ],
+    [
+     2207.5,
+     655.2,
+     2411.9,
+     693.2
+    ],
+    [
+     828.9,
+     579.3,
+     1047.9,
+     649.8
+    ],
+    [
+     549.4,
+     803.8,
+     750.2,
+     874.3
+    ]
+   ],
+   "r_cercle_px": 70,
+   "enveloppe": {
+    "garde_px": 12.0,
+    "retrait_trait_px": 6.0,
+    "boites_sur_figure": [],
+    "traits": [
+     {
+      "cle": "0v",
+      "de": [
+       336.0,
+       754.5
+      ],
+      "a": [
+       315.3,
+       747.0
+      ],
+      "px_sur_figure": 0.0
+     },
+     {
+      "cle": "0base",
+      "de": [
+       466.8,
+       627.4
+      ],
+      "a": [
+       264.0,
+       676.1
+      ],
+      "px_sur_figure": 0.0
+     },
+     {
+      "cle": "1v",
+      "de": [
+       904.1,
+       786.2
+      ],
+      "a": [
+       862.3,
+       764.5
+      ],
+      "px_sur_figure": 0.0
+     },
+     {
+      "cle": "2v",
+      "de": [
+       1506.8,
+       724.5
+      ],
+      "a": [
+       1476.8,
+       724.5
+      ],
+      "px_sur_figure": 0.0
+     },
+     {
+      "cle": "3v",
+      "de": [
+       2072.7,
+       725.3
+      ],
+      "a": [
+       2042.7,
+       725.3
+      ],
+      "px_sur_figure": 0.0
+     },
+     {
+      "cle": "4v",
+      "de": [
+       2411.9,
+       693.2
+      ],
+      "a": [
+       2478.8,
+       708.2
+      ],
+      "px_sur_figure": 0.0
+     },
+     {
+      "cle": "r4",
+      "de": [
+       828.9,
+       649.8
+      ],
+      "a": [
+       779.9,
+       693.9
+      ],
+      "px_sur_figure": 0.0
+     },
+     {
+      "cle": "r1",
+      "de": [
+       750.2,
+       803.8
+      ],
+      "a": [
+       810.4,
+       773.9
+      ],
+      "px_sur_figure": 0.0
+     }
+    ]
+   }
+  },
+  "face-max-cou.png": {
+   "largeur_px": 2880,
+   "hauteur_px": 1640,
+   "cercles": [
+    {
+     "role": "zone",
+     "centre": [
+      346.9,
+      504.1
+     ],
+     "rayon": 72
+    },
+    {
+     "role": "zone",
+     "centre": [
+      893.5,
+      507.1
+     ],
+     "rayon": 72
+    },
+    {
+     "role": "zone",
+     "centre": [
+      1440.0,
+      508.4
+     ],
+     "rayon": 72
+    },
+    {
+     "role": "zone",
+     "centre": [
+      1998.5,
+      506.6
+     ],
+     "rayon": 72
+    },
+    {
+     "role": "zone",
+     "centre": [
+      2533.1,
+      504.1
+     ],
+     "rayon": 72
+    }
+   ],
+   "textes": [
+    {
+     "texte": "repos (silhouette à 40 %)",
+     "boite": [
+      151.2,
+      24.6,
+      542.9,
+      60.7
+     ]
+    },
+    {
+     "texte": "flexion",
+     "boite": [
+      840.8,
+      24.7,
+      944.1,
+      52.1
+     ]
+    },
+    {
+     "texte": "2 rotules × 25,5°",
+     "boite": [
+      786.9,
+      70.6,
+      999.1,
+      97.0
+     ]
+    },
+    {
+     "texte": "extension",
+     "boite": [
+      1364.6,
+      26.8,
+      1514.6,
+      52.1
+     ]
+    },
+    {
+     "texte": "2 rotules × 30,5°",
+     "boite": [
+      1333.5,
+      70.6,
+      1545.6,
+      97.0
+     ]
+    },
+    {
+     "texte": "inclinaison gauche",
+     "boite": [
+      1847.8,
+      25.1,
+      2126.2,
+      60.7
+     ]
+    },
+    {
+     "texte": "2 rotules × 23,0°",
+     "boite": [
+      1880.0,
+      70.6,
+      2092.1,
+      97.0
+     ]
+    },
+    {
+     "texte": "rotation gauche",
+     "boite": [
+      2411.7,
+      25.1,
+      2655.8,
+      60.7
+     ]
+    },
+    {
+     "texte": "2 rotules × 40,56°",
+     "boite": [
+      2418.7,
+      70.6,
+      2646.5,
+      97.0
+     ]
+    },
+    {
+     "texte": "Butées mesurées rotule par rotule sur les maillages (dichotomie 0,1°) ; artefact fr3d/articulations/mesures_a1_a4.json.",
+     "boite": [
+      26.1,
+      1597.8,
+      1390.0,
+      1625.2
+     ]
+    },
+    {
+     "texte": "   inclinaison droite 4,75 cm / 9,36 cm ; rotation gauche 6,57 cm / 11,77 cm ; rotation droite 6,57 cm / 11,77 cm.",
+     "boite": [
+      49.5,
+      1560.8,
+      1325.8,
+      1587.2
+     ]
+    },
+    {
+     "texte": "Distance minimale tête–thorax / tête–épaules à fond de course : flexion 7,26 cm / 12,13 cm ; extension 2,73 cm / 7,80 cm ; inclinaison gauche 4,75 cm / 9,36 cm ;",
+     "boite": [
+      26.2,
+      1522.8,
+      1892.0,
+      1549.2
+     ]
+    },
+    {
+     "texte": "Vue de face ; cou A4 : 2 rotules sur l'axe du cou mesuré (y -11,37 cm), pivots aux hauteurs de Dummy 13 ; aucune coque.",
+     "boite": [
+      24.0,
+      1484.1,
+      1440.5,
+      1511.2
+     ]
+    },
+    {
+     "texte": "zone posée à fond de course ; amplitude mesurée (somme des rotules) dans l'étiquette reliée au cercle",
+     "boite": [
+      62.3,
+      1440.1,
+      1256.8,
+      1467.2
+     ]
+    },
+    {
+     "texte": "pivots avancés de 4,75 cm",
+     "boite": [
+      453.5,
+      465.0,
+      806.1,
+      496.1
+     ]
+    },
+    {
+     "texte": "axe du cou mesuré\n(y -11,37 cm)",
+     "boite": [
+      476.6,
+      381.9,
+      736.5,
+      446.6
+     ]
+    },
+    {
+     "texte": "flexion 51,0°",
+     "boite": [
+      1001.8,
+      492.6,
+      1172.1,
+      521.2
+     ]
+    },
+    {
+     "texte": "extension 61,0°",
+     "boite": [
+      1549.4,
+      493.9,
+      1760.1,
+      522.5
+     ]
+    },
+    {
+     "texte": "inclinaison 46,0°",
+     "boite": [
+      2108.5,
+      492.1,
+      2326.5,
+      520.7
+     ]
+    },
+    {
+     "texte": "rotation 81,1°",
+     "boite": [
+      2643.4,
+      489.7,
+      2831.7,
+      518.2
+     ]
+    },
+    {
+     "texte": "rotule haute =\npivot de tête",
+     "boite": [
+      985.5,
+      398.3,
+      1179.7,
+      462.9
+     ]
+    },
+    {
+     "texte": "rotule basse\n(pivot du cou)",
+     "boite": [
+      595.3,
+      298.3,
+      785.1,
+      362.9
+     ]
+    }
+   ],
+   "plaques": [
+    [
+     143.1,
+     19.0,
+     550.8,
+     61.0
+    ],
+    [
+     833.8,
+     19.0,
+     953.1,
+     61.0
+    ],
+    [
+     779.4,
+     66.0,
+     1007.5,
+     102.0
+    ],
+    [
+     1357.0,
+     19.0,
+     1523.0,
+     61.0
+    ],
+    [
+     1325.9,
+     66.0,
+     1554.1,
+     102.0
+    ],
+    [
+     1839.4,
+     19.0,
+     2133.7,
+     61.0
+    ],
+    [
+     1872.5,
+     66.0,
+     2100.6,
+     102.0
+    ],
+    [
+     2403.0,
+     19.0,
+     2663.1,
+     61.0
+    ],
+    [
+     2411.2,
+     66.0,
+     2654.9,
+     102.0
+    ],
+    [
+     16,
+     1593.0,
+     1395.8,
+     1627.0
+    ],
+    [
+     16,
+     1555.0,
+     1308.4,
+     1589.0
+    ],
+    [
+     16,
+     1517.0,
+     1897.9,
+     1551.0
+    ],
+    [
+     16,
+     1479.0,
+     1448.5,
+     1513.0
+    ],
+    [
+     54,
+     1435.0,
+     1264.5,
+     1469.0
+    ],
+    [
+     443.5,
+     459.2,
+     812.2,
+     497.2
+    ],
+    [
+     467.7,
+     376.5,
+     743.6,
+     447.0
+    ],
+    [
+     993.5,
+     488.1,
+     1179.8,
+     526.1
+    ],
+    [
+     1540.0,
+     489.4,
+     1766.7,
+     527.4
+    ],
+    [
+     2098.5,
+     487.6,
+     2332.6,
+     525.6
+    ],
+    [
+     2633.1,
+     485.1,
+     2837.4,
+     523.1
+    ],
+    [
+     975.6,
+     392.9,
+     1185.8,
+     463.4
+    ],
+    [
+     585.2,
+     292.8,
+     791.0,
+     363.3
+    ]
+   ],
+   "r_cercle_px": 70,
+   "enveloppe": {
+    "garde_px": 12.0,
+    "retrait_trait_px": 6.0,
+    "boites_sur_figure": [],
+    "traits": [
+     {
+      "cle": "0v",
+      "de": [
+       443.5,
+       497.2
+      ],
+      "a": [
+       416.8,
+       499.1
+      ],
+      "px_sur_figure": 0.0
+     },
+     {
+      "cle": "0axe",
+      "de": [
+       467.7,
+       447.0
+      ],
+      "a": [
+       361.6,
+       470.2
+      ],
+      "px_sur_figure": 0.0
+     },
+     {
+      "cle": "1v",
+      "de": [
+       993.5,
+       507.1
+      ],
+      "a": [
+       963.5,
+       507.1
+      ],
+      "px_sur_figure": 0.0
+     },
+     {
+      "cle": "2v",
+      "de": [
+       1540.0,
+       508.4
+      ],
+      "a": [
+       1510.0,
+       508.4
+      ],
+      "px_sur_figure": 0.0
+     },
+     {
+      "cle": "3v",
+      "de": [
+       2098.5,
+       506.6
+      ],
+      "a": [
+       2068.5,
+       506.6
+      ],
+      "px_sur_figure": 0.0
+     },
+     {
+      "cle": "4v",
+      "de": [
+       2633.1,
+       504.1
+      ],
+      "a": [
+       2603.1,
+       504.1
+      ],
+      "px_sur_figure": 0.0
+     },
+     {
+      "cle": "r2",
+      "de": [
+       975.6,
+       463.4
+      ],
+      "a": [
+       908.2,
+       476.5
+      ],
+      "px_sur_figure": 0.0
+     },
+     {
+      "cle": "r1",
+      "de": [
+       791.0,
+       363.3
+      ],
+      "a": [
+       885.8,
+       522.0
+      ],
+      "px_sur_figure": 0.0
+     }
+    ]
+   }
+  },
+  "trois-quarts-max-cou.png": {
+   "largeur_px": 2880,
+   "hauteur_px": 1640,
+   "cercles": [
+    {
+     "role": "zone",
+     "centre": [
+      306.3,
+      496.3
+     ],
+     "rayon": 72
+    },
+    {
+     "role": "zone",
+     "centre": [
+      856.7,
+      499.4
+     ],
+     "rayon": 72
+    },
+    {
+     "role": "zone",
+     "centre": [
+      1437.6,
+      500.7
+     ],
+     "rayon": 72
+    },
+    {
+     "role": "zone",
+     "centre": [
+      1995.1,
+      498.8
+     ],
+     "rayon": 72
+    },
+    {
+     "role": "zone",
+     "centre": [
+      2546.4,
+      496.3
+     ],
+     "rayon": 72
+    }
+   ],
+   "textes": [
+    {
+     "texte": "repos (silhouette à 40 %)",
+     "boite": [
+      153.4,
+      24.6,
+      545.1,
+      60.7
+     ]
+    },
+    {
+     "texte": "flexion",
+     "boite": [
+      856.5,
+      24.7,
+      959.8,
+      52.1
+     ]
+    },
+    {
+     "texte": "2 rotules × 25,5°",
+     "boite": [
+      802.7,
+      70.6,
+      1014.8,
+      97.0
+     ]
+    },
+    {
+     "texte": "extension",
+     "boite": [
+      1393.8,
+      26.8,
+      1543.8,
+      52.1
+     ]
+    },
+    {
+     "texte": "2 rotules × 30,5°",
+     "boite": [
+      1362.7,
+      70.6,
+      1574.8,
+      97.0
+     ]
+    },
+    {
+     "texte": "inclinaison gauche",
+     "boite": [
+      1890.5,
+      25.1,
+      2168.9,
+      60.7
+     ]
+    },
+    {
+     "texte": "2 rotules × 23,0°",
+     "boite": [
+      1922.7,
+      70.6,
+      2134.8,
+      97.0
+     ]
+    },
+    {
+     "texte": "rotation gauche",
+     "boite": [
+      2467.9,
+      25.1,
+      2712.0,
+      60.7
+     ]
+    },
+    {
+     "texte": "2 rotules × 40,56°",
+     "boite": [
+      2474.9,
+      70.6,
+      2702.6,
+      97.0
+     ]
+    },
+    {
+     "texte": "Butées mesurées rotule par rotule sur les maillages (dichotomie 0,1°) ; artefact fr3d/articulations/mesures_a1_a4.json.",
+     "boite": [
+      26.1,
+      1597.8,
+      1390.0,
+      1625.2
+     ]
+    },
+    {
+     "texte": "   inclinaison droite 4,75 cm / 9,36 cm ; rotation gauche 6,57 cm / 11,77 cm ; rotation droite 6,57 cm / 11,77 cm.",
+     "boite": [
+      49.5,
+      1560.8,
+      1325.8,
+      1587.2
+     ]
+    },
+    {
+     "texte": "Distance minimale tête–thorax / tête–épaules à fond de course : flexion 7,26 cm / 12,13 cm ; extension 2,73 cm / 7,80 cm ; inclinaison gauche 4,75 cm / 9,36 cm ;",
+     "boite": [
+      26.2,
+      1522.8,
+      1892.0,
+      1549.2
+     ]
+    },
+    {
+     "texte": "Vue de trois-quarts (avant gauche) ; cou A4 : 2 rotules sur l'axe du cou mesuré (y -11,37 cm), pivots aux hauteurs de Dummy 13 ; aucune coque.",
+     "boite": [
+      24.0,
+      1484.1,
+      1705.1,
+      1511.2
+     ]
+    },
+    {
+     "texte": "zone posée à fond de course ; amplitude mesurée (somme des rotules) dans l'étiquette reliée au cercle",
+     "boite": [
+      62.3,
+      1440.1,
+      1256.8,
+      1467.2
+     ]
+    },
+    {
+     "texte": "pivots avancés de 4,75 cm",
+     "boite": [
+      416.2,
+      483.1,
+      768.9,
+      514.2
+     ]
+    },
+    {
+     "texte": "axe du cou mesuré\n(y -11,37 cm)",
+     "boite": [
+      397.3,
+      383.7,
+      657.2,
+      448.4
+     ]
+    },
+    {
+     "texte": "flexion 51,0°",
+     "boite": [
+      965.0,
+      471.9,
+      1135.3,
+      500.5
+     ]
+    },
+    {
+     "texte": "extension 61,0°",
+     "boite": [
+      1547.0,
+      486.2,
+      1757.8,
+      514.8
+     ]
+    },
+    {
+     "texte": "inclinaison 46,0°",
+     "boite": [
+      2105.0,
+      484.4,
+      2323.0,
+      512.9
+     ]
+    },
+    {
+     "texte": "rotation 81,1°",
+     "boite": [
+      2656.7,
+      481.8,
+      2845.0,
+      510.4
+     ]
+    },
+    {
+     "texte": "rotule haute =\npivot de tête",
+     "boite": [
+      939.1,
+      389.9,
+      1133.3,
+      454.5
+     ]
+    },
+    {
+     "texte": "rotule basse\n(pivot du cou)",
+     "boite": [
+      588.5,
+      549.3,
+      778.4,
+      613.9
+     ]
+    }
+   ],
+   "plaques": [
+    [
+     145.3,
+     19.0,
+     553.0,
+     61.0
+    ],
+    [
+     849.5,
+     19.0,
+     968.8,
+     61.0
+    ],
+    [
+     795.1,
+     66.0,
+     1023.2,
+     102.0
+    ],
+    [
+     1386.2,
+     19.0,
+     1552.2,
+     61.0
+    ],
+    [
+     1355.1,
+     66.0,
+     1583.3,
+     102.0
+    ],
+    [
+     1882.1,
+     19.0,
+     2176.4,
+     61.0
+    ],
+    [
+     1915.2,
+     66.0,
+     2143.3,
+     102.0
+    ],
+    [
+     2459.2,
+     19.0,
+     2719.3,
+     61.0
+    ],
+    [
+     2467.4,
+     66.0,
+     2711.1,
+     102.0
+    ],
+    [
+     16,
+     1593.0,
+     1395.8,
+     1627.0
+    ],
+    [
+     16,
+     1555.0,
+     1308.4,
+     1589.0
+    ],
+    [
+     16,
+     1517.0,
+     1897.9,
+     1551.0
+    ],
+    [
+     16,
+     1479.0,
+     1713.1,
+     1513.0
+    ],
+    [
+     54,
+     1435.0,
+     1264.5,
+     1469.0
+    ],
+    [
+     406.3,
+     477.3,
+     774.9,
+     515.3
+    ],
+    [
+     388.4,
+     378.3,
+     664.3,
+     448.8
+    ],
+    [
+     956.7,
+     467.4,
+     1143.0,
+     505.4
+    ],
+    [
+     1537.6,
+     481.7,
+     1764.4,
+     519.7
+    ],
+    [
+     2095.1,
+     479.8,
+     2329.1,
+     517.8
+    ],
+    [
+     2646.4,
+     477.3,
+     2850.7,
+     515.3
+    ],
+    [
+     929.2,
+     384.4,
+     1139.4,
+     454.9
+    ],
+    [
+     578.4,
+     543.8,
+     784.2,
+     614.3
+    ]
+   ],
+   "r_cercle_px": 70,
+   "enveloppe": {
+    "garde_px": 12.0,
+    "retrait_trait_px": 6.0,
+    "boites_sur_figure": [],
+    "traits": [
+     {
+      "cle": "0v",
+      "de": [
+       406.3,
+       496.3
+      ],
+      "a": [
+       376.3,
+       496.3
+      ],
+      "px_sur_figure": 0.0
+     },
+     {
+      "cle": "0axe",
+      "de": [
+       388.4,
+       448.8
+      ],
+      "a": [
+       321.0,
+       461.9
+      ],
+      "px_sur_figure": 0.0
+     },
+     {
+      "cle": "1v",
+      "de": [
+       956.7,
+       499.4
+      ],
+      "a": [
+       926.7,
+       499.4
+      ],
+      "px_sur_figure": 0.0
+     },
+     {
+      "cle": "2v",
+      "de": [
+       1537.6,
+       500.7
+      ],
+      "a": [
+       1507.6,
+       500.7
+      ],
+      "px_sur_figure": 0.0
+     },
+     {
+      "cle": "3v",
+      "de": [
+       2095.1,
+       498.8
+      ],
+      "a": [
+       2065.1,
+       498.8
+      ],
+      "px_sur_figure": 0.0
+     },
+     {
+      "cle": "4v",
+      "de": [
+       2646.4,
+       496.3
+      ],
+      "a": [
+       2616.4,
+       496.3
+      ],
+      "px_sur_figure": 0.0
+     },
+     {
+      "cle": "r2",
+      "de": [
+       929.2,
+       454.9
+      ],
+      "a": [
+       861.8,
+       468.1
+      ],
+      "px_sur_figure": 0.0
+     },
+     {
+      "cle": "r1",
+      "de": [
+       784.2,
+       543.8
+      ],
+      "a": [
+       851.6,
+       530.7
+      ],
+      "px_sur_figure": 0.0
+     }
+    ]
+   }
+  },
+  "profil-max-cou.png": {
+   "largeur_px": 2880,
+   "hauteur_px": 1640,
+   "cercles": [
+    {
+     "role": "zone",
+     "centre": [
+      241.5,
+      477.0
+     ],
+     "rayon": 72
+    },
+    {
+     "role": "zone",
+     "centre": [
+      820.6,
+      480.2
+     ],
+     "rayon": 72
+    },
+    {
+     "role": "zone",
+     "centre": [
+      1445.4,
+      481.6
+     ],
+     "rayon": 72
+    },
+    {
+     "role": "zone",
+     "centre": [
+      2022.0,
+      479.6
+     ],
+     "rayon": 72
+    },
+    {
+     "role": "zone",
+     "centre": [
+      2615.5,
+      477.0
+     ],
+     "rayon": 72
+    }
+   ],
+   "textes": [
+    {
+     "texte": "repos (silhouette à 40 %)",
+     "boite": [
+      110.0,
+      24.6,
+      501.7,
+      60.7
+     ]
+    },
+    {
+     "texte": "flexion",
+     "boite": [
+      846.6,
+      24.7,
+      949.9,
+      52.1
+     ]
+    },
+    {
+     "texte": "2 rotules × 25,5°",
+     "boite": [
+      792.7,
+      70.6,
+      1004.8,
+      97.0
+     ]
+    },
+    {
+     "texte": "extension",
+     "boite": [
+      1417.4,
+      26.8,
+      1567.3,
+      52.1
+     ]
+    },
+    {
+     "texte": "2 rotules × 30,5°",
+     "boite": [
+      1386.2,
+      70.6,
+      1598.3,
+      97.0
+     ]
+    },
+    {
+     "texte": "inclinaison gauche",
+     "boite": [
+      1947.5,
+      25.1,
+      2225.9,
+      60.7
+     ]
+    },
+    {
+     "texte": "2 rotules × 23,0°",
+     "boite": [
+      1979.7,
+      70.6,
+      2191.8,
+      97.0
+     ]
+    },
+    {
+     "texte": "rotation gauche",
+     "boite": [
+      2558.4,
+      25.1,
+      2802.5,
+      60.7
+     ]
+    },
+    {
+     "texte": "2 rotules × 40,56°",
+     "boite": [
+      2565.4,
+      70.6,
+      2793.1,
+      97.0
+     ]
+    },
+    {
+     "texte": "Butées mesurées rotule par rotule sur les maillages (dichotomie 0,1°) ; artefact fr3d/articulations/mesures_a1_a4.json.",
+     "boite": [
+      26.1,
+      1597.8,
+      1390.0,
+      1625.2
+     ]
+    },
+    {
+     "texte": "   inclinaison droite 4,75 cm / 9,36 cm ; rotation gauche 6,57 cm / 11,77 cm ; rotation droite 6,57 cm / 11,77 cm.",
+     "boite": [
+      49.5,
+      1560.8,
+      1325.8,
+      1587.2
+     ]
+    },
+    {
+     "texte": "Distance minimale tête–thorax / tête–épaules à fond de course : flexion 7,26 cm / 12,13 cm ; extension 2,73 cm / 7,80 cm ; inclinaison gauche 4,75 cm / 9,36 cm ;",
+     "boite": [
+      26.2,
+      1522.8,
+      1892.0,
+      1549.2
+     ]
+    },
+    {
+     "texte": "Vue de profil (côté gauche) ; cou A4 : 2 rotules sur l'axe du cou mesuré (y -11,37 cm), pivots aux hauteurs de Dummy 13 ; aucune coque.",
+     "boite": [
+      24.0,
+      1484.1,
+      1621.1,
+      1511.2
+     ]
+    },
+    {
+     "texte": "zone posée à fond de course ; amplitude mesurée (somme des rotules) dans l'étiquette reliée au cercle",
+     "boite": [
+      62.3,
+      1440.1,
+      1256.8,
+      1467.2
+     ]
+    },
+    {
+     "texte": "pivots avancés de 4,75 cm",
+     "boite": [
+      351.4,
+      463.7,
+      704.1,
+      494.9
+     ]
+    },
+    {
+     "texte": "axe du cou mesuré\n(y -11,37 cm)",
+     "boite": [
+      335.3,
+      384.5,
+      595.3,
+      449.1
+     ]
+    },
+    {
+     "texte": "flexion 51,0°",
+     "boite": [
+      928.9,
+      465.8,
+      1099.2,
+      494.3
+     ]
+    },
+    {
+     "texte": "extension 61,0°",
+     "boite": [
+      1554.8,
+      467.1,
+      1765.5,
+      495.7
+     ]
+    },
+    {
+     "texte": "inclinaison 46,0°",
+     "boite": [
+      2131.9,
+      465.2,
+      2349.9,
+      493.7
+     ]
+    },
+    {
+     "texte": "rotation 81,1°",
+     "boite": [
+      2305.6,
+      418.4,
+      2493.9,
+      447.0
+     ]
+    },
+    {
+     "texte": "rotule haute =\npivot de tête",
+     "boite": [
+      898.2,
+      369.0,
+      1092.4,
+      433.6
+     ]
+    },
+    {
+     "texte": "rotule basse\n(pivot du cou)",
+     "boite": [
+      534.3,
+      509.8,
+      724.1,
+      574.4
+     ]
+    }
+   ],
+   "plaques": [
+    [
+     101.9,
+     19.0,
+     509.6,
+     61.0
+    ],
+    [
+     839.6,
+     19.0,
+     958.9,
+     61.0
+    ],
+    [
+     785.2,
+     66.0,
+     1013.3,
+     102.0
+    ],
+    [
+     1409.8,
+     19.0,
+     1575.7,
+     61.0
+    ],
+    [
+     1378.7,
+     66.0,
+     1606.8,
+     102.0
+    ],
+    [
+     1939.1,
+     19.0,
+     2233.4,
+     61.0
+    ],
+    [
+     1972.2,
+     66.0,
+     2200.3,
+     102.0
+    ],
+    [
+     2549.7,
+     19.0,
+     2809.8,
+     61.0
+    ],
+    [
+     2557.9,
+     66.0,
+     2801.6,
+     102.0
+    ],
+    [
+     16,
+     1593.0,
+     1395.8,
+     1627.0
+    ],
+    [
+     16,
+     1555.0,
+     1308.4,
+     1589.0
+    ],
+    [
+     16,
+     1517.0,
+     1897.9,
+     1551.0
+    ],
+    [
+     16,
+     1479.0,
+     1629.1,
+     1513.0
+    ],
+    [
+     54,
+     1435.0,
+     1264.5,
+     1469.0
+    ],
+    [
+     341.5,
+     458.0,
+     710.1,
+     496.0
+    ],
+    [
+     326.5,
+     379.1,
+     602.4,
+     449.6
+    ],
+    [
+     920.6,
+     461.2,
+     1106.9,
+     499.2
+    ],
+    [
+     1545.4,
+     462.6,
+     1772.2,
+     500.6
+    ],
+    [
+     2122.0,
+     460.6,
+     2356.0,
+     498.6
+    ],
+    [
+     2295.2,
+     413.9,
+     2499.6,
+     451.9
+    ],
+    [
+     888.3,
+     363.6,
+     1098.5,
+     434.1
+    ],
+    [
+     524.1,
+     504.4,
+     730.0,
+     574.9
+    ]
+   ],
+   "r_cercle_px": 70,
+   "enveloppe": {
+    "garde_px": 12.0,
+    "retrait_trait_px": 6.0,
+    "boites_sur_figure": [],
+    "traits": [
+     {
+      "cle": "0v",
+      "de": [
+       341.5,
+       477.0
+      ],
+      "a": [
+       311.5,
+       477.0
+      ],
+      "px_sur_figure": 0.0
+     },
+     {
+      "cle": "0axe",
+      "de": [
+       326.5,
+       443.6
+      ],
+      "a": [
+       256.5,
+       443.6
+      ],
+      "px_sur_figure": 0.0
+     },
+     {
+      "cle": "1v",
+      "de": [
+       920.6,
+       480.2
+      ],
+      "a": [
+       890.6,
+       480.2
+      ],
+      "px_sur_figure": 0.0
+     },
+     {
+      "cle": "2v",
+      "de": [
+       1545.4,
+       481.6
+      ],
+      "a": [
+       1515.4,
+       481.6
+      ],
+      "px_sur_figure": 0.0
+     },
+     {
+      "cle": "3v",
+      "de": [
+       2122.0,
+       479.6
+      ],
+      "a": [
+       2092.0,
+       479.6
+      ],
+      "px_sur_figure": 0.0
+     },
+     {
+      "cle": "4v",
+      "de": [
+       2499.6,
+       451.9
+      ],
+      "a": [
+       2547.1,
+       462.2
+      ],
+      "px_sur_figure": 0.0
+     },
+     {
+      "cle": "r2",
+      "de": [
+       888.3,
+       434.1
+      ],
+      "a": [
+       820.9,
+       447.2
+      ],
+      "px_sur_figure": 0.0
+     },
+     {
+      "cle": "r1",
+      "de": [
+       730.0,
+       510.4
+      ],
+      "a": [
+       820.0,
+       510.4
+      ],
+      "px_sur_figure": 0.0
+     }
+    ]
+   }
+  }
+ }
+}

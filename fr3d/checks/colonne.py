@@ -187,13 +187,39 @@ def controle_hauteur(avant: dict, apres: dict) -> list[str]:
     return err
 
 
-def controle_pivots_cou(centres_cou, cou_ossature, tete_ossature) -> list[str]:
-    """Les pivots du cou sont ceux de l'ossature (le pivot de tête étiqueté à la passe 1 ne bouge pas)."""
+def controle_pivots_cou(centres_cou, pivots_dummy13, axe_cou_y: float) -> list[str]:
+    """Les pivots du cou sont aux hauteurs de Dummy 13 (pivot de tête de la passe 1), dans le plan médian, et sur
+    l'axe du cou mesuré (y) : la chaîne cou-tête est translatée vers l'avant, rien d'autre."""
     err = []
-    for nom, a, b in (("pivot bas du cou", centres_cou[0], cou_ossature), ("pivot de tête", centres_cou[1], tete_ossature)):
-        if math.dist(a, b) > 1e-6:
-            err.append(f"{nom} déplacé : {tuple(round(x, 4) for x in a)} au lieu de {tuple(round(x, 4) for x in b)}")
+    for nom, a, b in (("pivot bas du cou", centres_cou[0], pivots_dummy13[0]),
+                      ("pivot de tête", centres_cou[1], pivots_dummy13[1])):
+        if abs(a[2] - b[2]) > 1e-6 or abs(a[0]) > 1e-9:
+            err.append(f"{nom} : hauteur ou plan médian changés ({tuple(round(x, 4) for x in a)})")
+        if abs(a[1] - axe_cou_y) > TOLERANCE_REPERE_CM:
+            err.append(f"{nom} : y {a[1]:.4f} cm, axe du cou mesuré {axe_cou_y:.4f} cm, écart "
+                       f"{a[1] - axe_cou_y:+.4f} cm > {TOLERANCE_REPERE_CM} cm")
     return err
+
+
+def controle_regard(regard: dict) -> list[str]:
+    """Regard au repos inchangé : même orientation de la tête, même hauteur (la tête n'est que translatée en y)."""
+    err = []
+    if regard["ecart_orientation"] > 1e-6:
+        err.append(f"orientation de la tête changée ({regard['ecart_orientation']:.2e})")
+    if abs(regard["ecart_hauteur_cm"]) > 1e-4:
+        err.append(f"hauteur de la tête changée de {regard['ecart_hauteur_cm']:+.4f} cm")
+    if abs(regard["ecart_x_cm"]) > 1e-4:
+        err.append(f"tête déplacée latéralement de {regard['ecart_x_cm']:+.4f} cm")
+    return err
+
+
+MARGE_EPAULE_TRONC_CM = 0.42   # FR3DV2-6 (coques) : marge cumulée bras + thorax en rotation interne d'épaule
+
+
+def controle_marge_epaule(ri: dict) -> list[str]:
+    return [f"{c} : rotation interne {r['butee_deg']}°, membre / tronc {r['membre_tronc_cm']} cm < "
+            f"{MARGE_EPAULE_TRONC_CM} cm (FR3DV2-6)" for c, r in sorted(ri.items())
+            if r["membre_tronc_cm"] is None or r["membre_tronc_cm"] < MARGE_EPAULE_TRONC_CM]
 
 
 def controle_scene_distances(art_poses: dict, butees_module: dict[str, list], groupes: tuple[str, ...]) -> list[str]:
@@ -217,4 +243,4 @@ def parametres_scene() -> dict:
     return {"A1": {"rotule": dataclasses.asdict(A1.ROTULE), "base_thorax": A1.HAUTEUR_BASE_THORAX_CM,
                    "y_axe": A1.PROFONDEUR_HANCHE_Y_CM, "rotules": A1.NOMBRE_ROTULES,
                    "premiere": A1.PREMIERE_ROTULE_SUR_HANCHE_CM},
-            "A4": {"rotule": dataclasses.asdict(A4.ROTULE), "rotules": A4.NOMBRE_ROTULES}}
+            "A4": {"rotule": dataclasses.asdict(A4.ROTULE), "rotules": A4.NOMBRE_ROTULES, "axe_cou_y": A4.AXE_COU_Y_CM}}

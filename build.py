@@ -199,20 +199,39 @@ def controles_colonne_cou(b: Build, rapport: dict):
                  else "la tête ne touche ni le thorax ni les épaules à fond de course")
         etape(f"{code} 5. {titre} (scène)", lignes, e)
 
-    # --- A4 6. pivots du cou inchangés, regard neutre
+    # --- A4 6. pivots du cou sur l'axe du cou mesuré, regard au repos inchangé
     pv = art["pivots"]
-    e = cc.controle_pivots_cou(A4.centres(), A1.repere_ossature("cou"), A1.repere_ossature("tete"))
+    cou = S["cou"]
+    e = cc.controle_pivots_cou(A4.centres(), A4.pivots_dummy13(), cou["y_axe"])
+    if abs(A4.AXE_COU_Y_CM - ret["axe_cou_y_cm"]) > 0.01:
+        e.append(f"AXE_COU_Y_CM {A4.AXE_COU_Y_CM} != mesure {ret['axe_cou_y_cm']}")
     if not pv["tete_au_repos_matrice_identite"]:
         e.append("scène : la tête n'est pas à sa place au repos")
-    etape("A4_cou 6. pivots du cou inchangés (pivot de tête de la passe 1), tête et regard au repos inchangés",
-          [f"pivot bas {tuple(round(x, 3) for x in A4.centres()[0])}, pivot de tête {tuple(round(x, 3) for x in A4.centres()[1])}",
-           f"tête de Dummy 13 au repos à sa place : {pv['tete_au_repos_matrice_identite']}"], e)
+    e += cc.controle_regard(pv["regard"])
+    rg = pv["regard"]
+    etape("A4_cou 6. pivots du cou sur l'axe du cou mesuré ; regard au repos inchangé (direction, hauteur)", [
+        f"axe du cou (tranche la plus étroite, {cou['z']:.2f} cm) : gorge y {cou['y_gorge']:.2f}, nuque y {cou['y_nuque']:.2f}, "
+        f"axe y {cou['y_axe']:.2f} cm ; sensibilité " + ", ".join(f"{v:.2f}" for v in cou["sensibilite_y_axe"].values()),
+        f"pivots de Dummy 13 y {A4.pivots_dummy13()[0][1]:.2f} -> {A4.centres()[0][1]:.2f} cm (avancée {-A4.deplacement_tete()[1]:.2f} cm), "
+        f"hauteurs {A4.centres()[0][2]:.2f} / {A4.centres()[1][2]:.2f} cm inchangées",
+        f"regard avant {rg['regard_avant']}, après {rg['regard_apres']} ; écart d'orientation {rg['ecart_orientation']:.1e}, "
+        f"de hauteur {rg['ecart_hauteur_cm']:+.4f} cm ; cuvette de tête z {rg['points_avant']['cuvette'][2]} -> "
+        f"{rg['points_apres']['cuvette'][2]}, patte de tête z {rg['points_avant']['patte_tete'][2]} -> {rg['points_apres']['patte_tete'][2]}"], e)
 
-    # --- non-régression de l'étape 3 (épaule) avec le nouveau tronc
-    ri = art["epaule_rotation_interne"]
-    etape("B2_epaule 5bis. rotation interne à sa butée (62°, assumée) : le membre ne touche pas le nouveau tronc (scène)",
-          [f"{c} : {r['butee_deg']}°, membre / tronc {cc.cm_h(r['membre_tronc_cm'])}" for c, r in sorted(ri.items())],
-          [f"{c} : contact membre / tronc" for c, r in sorted(ri.items()) if r["membre_tronc_cm"] is None or r["membre_tronc_cm"] <= 0])
+    # --- non-régression de l'étape 3 (épaule) avec le nouveau tronc et la tête avancée
+    ri, re_, tb = art["epaule_rotation_interne"], art["epaule_rotation_externe"], art["epaule_membre_tete"]
+    etape(f"B2_epaule 5bis. rotation interne : membre / tronc >= {cc.MARGE_EPAULE_TRONC_CM} cm (FR3DV2-6) ; rotation "
+          "externe et membre / tête sans contact (scène)",
+          [f"{c} : rotation interne {ri[c]['butee_deg']}° -> membre / tronc {cc.cm_h(ri[c]['membre_tronc_cm'])} "
+           f"({ri[c]['paire']}) ; rotation externe {re_[c]['butee_deg']}° -> {cc.cm_h(re_[c]['membre_tronc_cm'])}"
+           for c in sorted(ri)] +
+          [f"{c} : membre / tête à chaque butée : " + ", ".join(f"{m} {cc.cm_h(r['membre_tete_cm'])}" for m, r in tb[c].items())
+           for c in sorted(tb)],
+          cc.controle_marge_epaule(ri)
+          + [f"{c} : contact membre / tronc en rotation externe" for c, r in sorted(re_.items())
+             if r["membre_tronc_cm"] is None or r["membre_tronc_cm"] <= 0]
+          + [f"{c} {m} : contact membre / tête" for c in sorted(tb) for m, r in tb[c].items()
+             if r["membre_tete_cm"] is None or r["membre_tete_cm"] <= 0])
 
 
 def _butees(rapport: dict, cle: str) -> dict:

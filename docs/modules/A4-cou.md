@@ -7,10 +7,12 @@ Chiffres : `python build.py` (contrôles `A4_cou …`) et `fr3d/articulations/me
 ## 1. Principe mécanique
 
 Le mécanisme de la colonne (docs/modules/A1-lombaire.md §1) à **deux étages**, aux deux pivots du cou de Dummy 13,
-qui se partagent chaque mouvement à parts égales : rotule basse (pivot bas du cou, cuvette haute de la poitrine)
-et rotule haute (**pivot de tête étiqueté à la passe 1**, inchangé). Les pièces de l'os du bas de chaque rotule
-restent dans la sphère de la cuvette de Dummy 13 qui les coiffe (3,43 cm à 1,60 m, concentrique au pivot) : une
-rotation autour du pivot ne les en approche pas — c'est ce qui dimensionne le plateau (contrôle propre).
+qui se partagent chaque mouvement à parts égales : rotule basse (hauteur du pivot bas du cou de Dummy 13) et
+rotule haute (hauteur du **pivot de tête étiqueté à la passe 1**). Les deux pivots sont **avancés de 4,75 cm sur
+l'axe du cou mesuré** (`AXE_COU_Y_CM` = −11,37 cm) ; la tête de Dummy 13 est translatée d'autant (regard au repos
+inchangé), l'équerre `membrure_thorax` relie la rotule basse à la poitrine. Les pièces de l'os du bas de la rotule
+haute restent dans la sphère de la cuvette de la tête (3,43 cm à 1,60 m, concentrique au pivot) : une rotation
+autour du pivot ne les en approche pas — c'est ce qui dimensionne le plateau (contrôle propre).
 
 ## 2. Pièces
 
@@ -23,8 +25,10 @@ Par rotule `r1`, `r2` : bille, col, plateau, plots (**mâle**, os du bas) ; coqu
 
 | rotule | x | y | z | × H |
 |---|---:|---:|---:|---:|
-| r1 (pivot bas) | 0 | −6,62 | 133,18 | 0,8324 |
-| r2 (pivot de tête, passe 1) | 0 | −6,62 | 144,99 | 0,9062 |
+| r1 (pivot bas) | 0 | −11,37 | 133,18 | 0,8324 |
+| r2 (pivot de tête, passe 1) | 0 | −11,37 | 144,99 | 0,9062 |
+
+y = axe du cou mesuré ; Dummy 13 : y = −6,62 (sur la peau de la nuque).
 
 ## 4. Amplitudes
 
@@ -43,6 +47,7 @@ Voir docs/FR3DV2-4-colonne-cou.md §3.
 | `butee_inclinaison_deg` / `butee_torsion_deg` | 23 / 40,5 | ° par rotule, de chaque côté |
 | `RAYON_MEMBRURE` / `ENTREE_DUMMY13` | 0,55 / 2,0 | cm |
 | `RAYON_CUVETTE_DUMMY13_CM` / `GARDE_CUVETTE_CM` | 3,43 / 0,1 | cm |
+| `AXE_COU_Y_CM` (mesuré) | −11,37 | cm |
 
 Dérivés : doigt avant 0,858 cm sous le centre, arrière 0,764, latéraux 0,906 ; ergot 0,550 ; plots à 52,2° de
 l'ergot ; plateau Ø 4,46 cm décalé de 0,35 cm vers l'avant, son coin le plus loin à 3,30 cm du pivot (< 3,33).

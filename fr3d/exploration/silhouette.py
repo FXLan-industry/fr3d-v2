@@ -276,6 +276,28 @@ def base_thorax(N: Nuage, aisselle: float, H: float, pas: float, demi: float = D
             "perimetre": {k: round(v, 4) for k, v in sorted(per.items()) if taille - 1.0 <= k <= sein + 1.0}}
 
 
+def axe_cou(N: Nuage, acromion: float, menton: float, pas: float, demi: float = DEMI_TRANCHE) -> dict:
+    """Axe du cou en vue de profil, mesuré sur les sommets — FR3DV2-4, étape 4 (pivot de tête).
+
+    Le cou est la tranche la plus étroite du corps entre l'épaule et le menton : périmètre convexe minimal de la
+    grappe qui traverse le plan médian, entre la hauteur de l'acromion et celle du menton (à égalité, la plus
+    basse). Dans cette tranche, avant = gorge, arrière = nuque ; l'axe du cou est au milieu (y)."""
+    best = None
+    for z in _plage(acromion, menton, pas):
+        g = _grappe_torse(N.tranche(z, demi))
+        if not g:
+            continue
+        p = perimetre_convexe(g)
+        if best is None or p < best[0] - 1e-12:
+            best = (p, z, g)
+    if best is None:
+        raise ValueError("cou introuvable entre l'acromion et le menton")
+    p, z, g = best
+    ys = [q[1] for q in g]
+    return {"z": z, "perimetre": p, "y_gorge": min(ys), "y_nuque": max(ys), "y_axe": (min(ys) + max(ys)) / 2,
+            "epaisseur": max(ys) - min(ys)}
+
+
 def contour_lateral_cassure(N: Nuage, z0: float, z1: float, pas: float, signe: float = 1.0,
                             demi: float = DEMI_TRANCHE, marge: int = 4) -> float:
     """Contrôle (information) : cassure du contour latéral d'un côté (signe +1 gauche, -1 droit)."""

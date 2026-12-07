@@ -142,7 +142,8 @@ def _bord_vers(boite, cible):
 
 def placer_autour(demandes: list[dict], largeur_img: int, hauteur_img: int, hauteur_ligne: float, cercles=(),
                   obstacles=(), masque: Masque | None = None, ecart: float = 8.0, marge_figure: float = 10.0,
-                  distance_max: float = 900.0) -> list[Etiquette]:
+                  distance_max: float = 900.0, masque_traits: Masque | None = None,
+                  retrait_trait: float = 6.0) -> list[Etiquette]:
     """Place chaque libellé près de sa cible, hors des cercles, hors de la figure, sans chevaucher les autres.
 
     demandes : [{"cle", "texte", "largeur" (px du texte), "lignes", "cible" (x, y), "rayon" (rayon du cercle
@@ -151,6 +152,8 @@ def placer_autour(demandes: list[dict], largeur_img: int, hauteur_img: int, haut
     boîtes déjà dessinées (titres, légende). Le trait part du bord du libellé et s'arrête au bord du cercle
     (ou du point), dans la direction de son centre : rien n'est tracé sur l'articulation.
     Lève `EtiquetageImpossible` (avec la valeur) si un libellé ne tient nulle part dans le cadre.
+    `masque_traits` (facultatif) : parties que le trait ne doit JAMAIS traverser (tronc, bassin, cuisses),
+    hors des `retrait_trait` derniers px avant le cercle — une règle, pas une pénalité.
     """
     places: list[Etiquette] = []
     boites = [tuple(b) for b in obstacles]
@@ -187,6 +190,8 @@ def placer_autour(demandes: list[dict], largeur_img: int, hauteur_img: int, haut
                         res = _essayer(b, cx, cy, r, cercles, dedans, boites, places, masque, largeur_img,
                                        hauteur_img, ecart, marge_figure)
                         if res is None:
+                            continue
+                        if masque_traits is not None and _trait_sur(res[0], masque_traits, retrait_trait) > 0:
                             continue
                         cout += res[1]
                         if meilleur is None or cout < meilleur[0]:
@@ -230,6 +235,11 @@ def _essayer(b, cx, cy, r, cercles, dedans, boites, places, masque, largeur_img,
             if masque.occupe((x - 1, y - 1, x + 1, y + 1)):
                 penalite += 8 * 5.0
     return (bord, bout), penalite
+
+
+def _trait_sur(trait, masque: Masque, retrait: float) -> float:
+    from fr3d.render.mise_en_page import trait_sur_figure_px
+    return trait_sur_figure_px(trait[0], trait[1], masque.occupe, retrait)
 
 
 def _segment_coupe_segment(a, b, c, d) -> bool:

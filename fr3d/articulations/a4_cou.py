@@ -6,13 +6,19 @@ Principe. Le même mécanisme que la colonne (`rotule_butees.Rotule` : bille ret
 sur un plateau pour la flexion, l'extension et les inclinaisons, un ergot entre deux plots pour la rotation), à
 deux étages qui se partagent chaque mouvement à parts égales :
 
-- rotule basse (`r1`) au pivot bas du cou de Dummy 13 (cuvette haute de la poitrine), os `thorax` -> `cervicales` ;
-- rotule haute (`r2`) au PIVOT DE COU étiqueté à la passe 1 (cuvette de la tête, 144,99 cm), os `cervicales` ->
-  `tete`. Ni l'un ni l'autre pivot ne bouge ; la tête de Dummy 13 reste à sa place et à son orientation au repos
-  (regard −Y) : le contrôle le vérifie.
+- rotule basse (`r1`) à la hauteur du pivot bas du cou de Dummy 13 (cuvette haute de la poitrine, 133,18 cm), os
+  `thorax` -> `cervicales` ;
+- rotule haute (`r2`) à la hauteur du PIVOT DE COU étiqueté à la passe 1 (cuvette de la tête, 144,99 cm), os
+  `cervicales` -> `tete`.
+
+Les deux pivots sont AVANCÉS (décision de Tony, retour sur l'étape 4) : ceux de Dummy 13 (y = −6,62) étaient sur la
+peau de la nuque. Ils sont posés sur l'axe du cou MESURÉ sur la silhouette (`AXE_COU_Y_CM`, milieu gorge / nuque à
+la tranche la plus étroite du cou : fr3d.exploration.silhouette.axe_cou ; artefact mesures_a1_a4.json). La tête de
+Dummy 13 est translatée d'autant (`deplacement_tete`) : même orientation, même hauteur (regard au repos inchangé,
+contrôlé) ; une équerre (`membrure_thorax`) relie la rotule basse à la poitrine, qui ne bouge pas.
 
 Le cou de Dummy 13 (frame-neck : deux billes Ø 6 mm sur une tige) n'est plus monté, ce module le remplace. Les
-pièces de l'os du bas de chaque rotule restent DANS la sphère de la cuvette de Dummy 13 qui les coiffe (rayon
+pièces de l'os du bas de la rotule haute restent DANS la sphère de la cuvette de la tête qui les coiffe (rayon
 0,29 cm de figurine = 3,43 cm à 1,60 m, concentrique au pivot) : une rotation autour du pivot ne les en approche
 pas. C'est ce qui dimensionne le plateau (contrôle `controles_propres`) ; une première version (plateau 1,9 cm
 sous le centre, doigts à 1,6 cm) touchait la cuvette de la tête en flexion (scène).
@@ -48,6 +54,9 @@ CIBLES = {"flexion": 50.0, "extension": 60.0, "inclinaison_gauche": 45.0, "incli
 MARGE_BUTEE_DEG = 0.5
 RAYON_MEMBRURE = 0.55
 ENTREE_DUMMY13 = 2.0       # longueur des membrures qui entrent dans la poitrine et dans la tête (même os)
+# Axe du cou mesuré sur la silhouette (artefact mesures_a1_a4.json, `silhouette.retenu.axe_cou_y_cm`) ; le build
+# vérifie l'égalité à 0,01 cm près.
+AXE_COU_Y_CM = -11.37
 
 ROTULE = rb.Rotule(
     rayon_bille=0.7, jeu_radial=0.03, epaisseur_coque=0.3, couverture_deg=115.0, rayon_col=0.35,
@@ -81,9 +90,19 @@ def os_des_etages() -> list[str]:
     return ["thorax", "cervicales", "tete"]
 
 
-def centres() -> list[Vec]:
-    """Pivot bas (cuvette haute de la poitrine de Dummy 13) et pivot de tête (cuvette de la tête), inchangés."""
+def pivots_dummy13() -> list[Vec]:
+    """Les pivots du cou de Dummy 13 (avant le déplacement) : cuvette haute de la poitrine, cuvette de la tête."""
     return [A1.repere_ossature("cou"), A1.repere_ossature("tete")]
+
+
+def deplacement_tete() -> Vec:
+    """Translation de la chaîne cou-tête : des pivots de Dummy 13 à l'axe du cou mesuré (y seul)."""
+    return (0.0, AXE_COU_Y_CM - pivots_dummy13()[0][1], 0.0)
+
+
+def centres() -> list[Vec]:
+    """Pivot bas et pivot de tête : hauteurs de Dummy 13, sur l'axe du cou mesuré."""
+    return [(0.0, AXE_COU_Y_CM, p[2]) for p in pivots_dummy13()]
 
 
 def centre(cote=None) -> Vec:
@@ -100,7 +119,8 @@ def _brut() -> list[tuple[str, str, object]]:
     z_cour = p.z_couronne[1]
     dessous = p.profondeur_plateau + p.epaisseur_plateau
     b, h = C
-    out.append(("membrure_thorax", "thorax", rb.colonne_entre((0.0, b[1], b[2] - dessous - ENTREE_DUMMY13),
+    y0 = pivots_dummy13()[0][1]   # l'équerre part de la poitrine de Dummy 13, restée en place
+    out.append(("membrure_thorax", "thorax", rb.colonne_entre((0.0, y0, b[2] - dessous - ENTREE_DUMMY13),
                                                               (0.0, b[1], b[2] - dessous + 0.1), RAYON_MEMBRURE)))
     out.append(("membrure_cervicales", "cervicales", rb.colonne_entre((0.0, b[1], b[2] + z_cour - 0.1),
                                                                       (0.0, h[1], h[2] - dessous + 0.1), RAYON_MEMBRURE)))
@@ -120,7 +140,8 @@ def pieces(cote=None) -> list[Piece]:
 
 def os_du_module(cote=None) -> dict[str, tuple[Vec, Vec]]:
     C = centres()
-    sommet = A1.repere_ossature("sommet")
+    s = A1.repere_ossature("sommet")
+    sommet = (s[0], s[1] + deplacement_tete()[1], s[2])
     return {"cervicales": (C[0], C[1]), "tete": (C[1], sommet)}
 
 

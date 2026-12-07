@@ -234,14 +234,40 @@ class TestScene(unittest.TestCase):
 
 # ------------------------------------------------------------------------------------ exigence : cou
 class TestCou(unittest.TestCase):
-    def test_pivots_inchanges(self):
-        self.assertEqual(cc.controle_pivots_cou(A4.centres(), A1.repere_ossature("cou"), A1.repere_ossature("tete")), [])
+    def test_pivots_sur_l_axe_du_cou_mesure(self):
+        self.assertEqual(cc.controle_pivots_cou(A4.centres(), A4.pivots_dummy13(), A4.AXE_COU_Y_CM), [])
         self.assertAlmostEqual(A4.centres()[1][2], 144.99, delta=0.01)
+        self.assertAlmostEqual(A4.deplacement_tete()[1], A4.AXE_COU_Y_CM - A4.pivots_dummy13()[0][1], places=9)
 
-    def test_pivot_deplace_echoue(self):
+    def test_pivots_de_dummy13_echouent(self):
+        """Rouge : les pivots de Dummy 13 laissés sur la nuque (y −6,62) sont à 4,75 cm de l'axe du cou mesuré."""
+        e = cc.controle_pivots_cou(A4.pivots_dummy13(), A4.pivots_dummy13(), A4.AXE_COU_Y_CM)
+        self.assertEqual(len(e), 2)
+        self.assertIn("+4.75", e[0])
+
+    def test_pivot_abaisse_echoue(self):
         c = A4.centres()
-        bouge = [c[0], (c[1][0], c[1][1], c[1][2] - 1.0)]
-        self.assertTrue(cc.controle_pivots_cou(bouge, A1.repere_ossature("cou"), A1.repere_ossature("tete")))
+        self.assertTrue(cc.controle_pivots_cou([c[0], (c[1][0], c[1][1], c[1][2] - 1.0)], A4.pivots_dummy13(),
+                                               A4.AXE_COU_Y_CM))
+
+    def test_axe_du_cou_egal_a_la_mesure(self):
+        art = artefact()
+        if art is None:
+            self.skipTest("artefact de scène absent")
+        self.assertAlmostEqual(A4.AXE_COU_Y_CM, art["silhouette"]["retenu"]["axe_cou_y_cm"], delta=0.01)
+
+    def test_axe_du_cou_tranche_la_plus_etroite(self):
+        """Un cou synthétique (cylindres elliptiques) : l'axe est au milieu gorge / nuque de la tranche la plus fine."""
+        pts = []
+        for k in range(41):
+            z = 130.0 + 0.25 * k
+            a = 6.0 + 0.2 * abs(z - 134.0)
+            for m in range(48):
+                t = 2 * math.pi * m / 48
+                pts.append((a * math.cos(t), -11.0 + 5.0 * math.sin(t), z))
+        r = sil.axe_cou(sil.Nuage(pts), 130.0, 140.0, 0.25)
+        self.assertAlmostEqual(r["z"], 134.0, delta=0.01)
+        self.assertAlmostEqual(r["y_axe"], -11.0, delta=0.05)
 
     def test_plateau_dans_la_cuvette(self):
         """Rouge : la première version du cou (plateau 1,9 cm sous le pivot, doigts à 1,6, plots à 2,25 cm) sortait
@@ -255,6 +281,38 @@ class TestCou(unittest.TestCase):
         if art is None:
             self.skipTest("artefact de scène absent")
         self.assertTrue(art["pivots"]["tete_au_repos_matrice_identite"])
+        self.assertEqual(cc.controle_regard(art["pivots"]["regard"]), [])
+
+    def test_regard_change_echoue(self):
+        """Rouge : une tête basculée, ou abaissée, en même temps qu'avancée."""
+        base = {"ecart_orientation": 0.0, "ecart_hauteur_cm": 0.0, "ecart_x_cm": 0.0}
+        self.assertTrue(cc.controle_regard({**base, "ecart_orientation": 0.05}))
+        self.assertTrue(cc.controle_regard({**base, "ecart_hauteur_cm": -0.5}))
+
+    def test_chaine_du_cou_continue(self):
+        """À chaque fond de course du cou, chaque bille est dans sa coque (jeu radial) et la membrure dans la tête."""
+        art = artefact()
+        if art is None:
+            self.skipTest("artefact de scène absent")
+        for mv, r in art["cou"].items():
+            with self.subTest(mv):
+                self.assertTrue(r["chaine"]["membrure_tete_dans_la_tete"])
+                for k, v in r["chaine"].items():
+                    if k.endswith("_cm"):
+                        self.assertLessEqual(v, A4.ROTULE.jeu_radial + 0.01)
+                        self.assertGreater(v, 0.0)
+
+
+class TestMargeEpaule(unittest.TestCase):
+    def test_marge_tenue(self):
+        art = artefact()
+        if art is None:
+            self.skipTest("artefact de scène absent")
+        self.assertEqual(cc.controle_marge_epaule(art["epaule_rotation_interne"]), [])
+
+    def test_marge_de_l_etape_4_echoue(self):
+        """Rouge : la première colonne (ergot devant) laissait 0,19 cm en rotation interne, moins que 0,42 cm."""
+        self.assertTrue(cc.controle_marge_epaule({"L": {"butee_deg": 61.969, "membre_tronc_cm": 0.1863}}))
 
 
 if __name__ == "__main__":

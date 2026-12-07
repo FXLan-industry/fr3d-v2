@@ -95,12 +95,13 @@ poitrine (108,95) à la base du thorax (104,05). Épaules, cou, tête ne bougent
 La profondeur (a) est utilisée aussi : **l'axe de la colonne est posé à l'aplomb du centre de hanche mesuré**
 (y = −9,70), 3,08 cm devant le plan de l'ossature. Raison mesurée (scène, distance signée à la peau) : la taille et
 l'abdomen de Dummy 13 sortaient de la peau du dos de **6,58 cm** et **1,89 cm** ; les pièces de A1 sont toutes sous
-la peau, **à 1,07 cm au moins** (`equerre_thorax`).
+la peau, **à 0,66 cm au moins** (plateau de r4 ; 1,07 cm avant que l'ergot de torsion passe derrière l'axe, §8).
 
 ## 2. La colonne A1 — quatre rotules, jamais une seule charnière
 
 Quatre rotules à butées identiques (bille retenue dans une coque ; quatre doigts sur un plateau pour la flexion,
-l'extension et les inclinaisons ; un ergot entre deux plots pour la rotation), à 88,04 / 93,37 / 98,71 / 104,05 cm.
+l'extension et les inclinaisons ; un ergot entre deux plots pour la rotation, DERRIÈRE l'axe — l'avant reste libre
+pour l'avant-bras, §8), à 88,04 / 93,37 / 98,71 / 104,05 cm.
 Chaque mouvement est **réparti à parts égales** sur les quatre : le contrôle refuse une rotule seule ou une rotule
 qui porterait plus de la moitié d'un mouvement.
 
@@ -127,7 +128,7 @@ Thorax = poitrine de Dummy 13 + pièces des os `thorax` (A1, A4) ; bassin = bass
 | mouvement | thorax – bassin | paire la plus proche | haut du corps – bas du corps (information) |
 |---|---:|---|---:|
 | repos | 13,58 cm (0,0849 H) | | 2,98 cm (main – cuisse) |
-| flexion 82,0° | **11,75 cm (0,0734 H)** | ergot r4 / plot r1 | 11,75 cm |
+| flexion 82,0° | **12,36 cm (0,0773 H)** | doigt avant r4 / bille r1 | 11,79 cm |
 | extension 27,0° | **13,14 cm (0,0821 H)** | doigt arrière r4 / bille r1 | 4,65 cm |
 | inclinaison G 37,0° | **13,02 cm (0,0814 H)** | doigt gauche r4 / bille r1 | 0,67 cm, bras écarté de 18° |
 | inclinaison D 37,0° | **13,02 cm (0,0814 H)** | idem | 0,67 cm, bras écarté de 18° |
@@ -143,14 +144,15 @@ cuisse ; ici, sans coque, c'est l'épaule qui la décolle. Information de concep
 ### 2.3 Non-régression de l'étape 3
 
 Le tronc a changé (la colonne remplace l'abdomen) : rotation interne d'épaule à sa butée (61,97°, coude 90°),
-**membre – tronc 0,19 cm** (secteur de butée du poignet contre le plateau de r4), G = D : positif, plus serré
-qu'avant (0,42 cm contre l'abdomen de Dummy 13). Contrôle `B2_epaule 5bis.`.
+**membre – tronc 0,4236 cm** (bras de Dummy 13 contre sa poitrine), G = D, **≥ 0,42 cm exigés par FR3DV2-6** ;
+rotation externe 91,97°, 0,83 cm. La première colonne laissait 0,19 cm (§8). Contrôle `B2_epaule 5bis.`.
 
 ## 3. Le cou A4 — deux rotules aux pivots de Dummy 13
 
-Le même mécanisme, à deux étages : rotule basse au pivot bas du cou (133,18 cm), rotule haute au **pivot de tête
-étiqueté à la passe 1 (144,99 cm), inchangé** (contrôlé). Tête de Dummy 13 au repos à sa place, regard −Y
-(contrôlé dans la scène). Le cou de Dummy 13 (frame-neck) n'est plus monté.
+Le même mécanisme, à deux étages : rotule basse à la hauteur du pivot bas du cou (133,18 cm), rotule haute à la
+hauteur du **pivot de tête étiqueté à la passe 1 (144,99 cm)** ; les deux pivots sont **avancés de 4,75 cm, sur
+l'axe du cou mesuré** (y = −11,37 cm, §8), la tête de Dummy 13 translatée d'autant : regard au repos inchangé
+(contrôlé). Le cou de Dummy 13 (frame-neck) n'est plus monté.
 
 ### 3.1 Tableau de correspondance (mesuré : `A4_cou 4.`)
 
@@ -170,13 +172,16 @@ de Dummy 13.
 
 | mouvement | tête – thorax | tête – épaules |
 |---|---:|---:|
-| repos | 6,93 cm (0,0433 H) | 12,37 cm (0,0773 H) |
-| flexion 51,0° | **4,85 cm (0,0303 H)** | **9,62 cm (0,0601 H)** |
-| extension 61,0° | **4,59 cm (0,0287 H)** | **9,10 cm (0,0569 H)** |
-| inclinaison G 46,0° | **5,00 cm (0,0312 H)** | **9,39 cm (0,0587 H)** |
-| inclinaison D 46,0° | **5,00 cm (0,0312 H)** | **9,39 cm (0,0587 H)** |
-| rotation G 81,1° | **6,57 cm (0,0411 H)** | **10,95 cm (0,0685 H)** |
-| rotation D 81,1° | **6,57 cm (0,0411 H)** | **10,95 cm (0,0685 H)** |
+| repos | 6,75 cm (0,0422 H) | 11,94 cm (0,0746 H) |
+| flexion 51,0° | **7,26 cm (0,0454 H)** | **12,13 cm (0,0758 H)** |
+| extension 61,0° | **2,73 cm (0,0171 H)** | **7,80 cm (0,0487 H)** |
+| inclinaison G 46,0° | **4,75 cm (0,0297 H)** | **9,36 cm (0,0585 H)** |
+| inclinaison D 46,0° | **4,75 cm (0,0297 H)** | **9,36 cm (0,0585 H)** |
+| rotation G 81,1° | **6,57 cm (0,0411 H)** | **11,77 cm (0,0736 H)** |
+| rotation D 81,1° | **6,57 cm (0,0411 H)** | **11,77 cm (0,0736 H)** |
+
+Chaîne continue à chaque fond de course (mesuré) : chaque bille dans sa coque à 0,026 cm (le jeu radial, 0,03 cm,
+moins les facettes), la membrure de la tête dans la tête de Dummy 13.
 
 Tête de Dummy 13 nue (sa coque, le crâne, viendra avec le design) : ces distances seront consommées par les coques
 — à mesurer alors.
@@ -219,9 +224,10 @@ correctif** :
 | 5 | `A1_lombaire 4.`, `A4_cou 4.` | amplitudes mesurées ≥ visées, symétriques, butée sur la surface prévue | §2.1, §3.1 | `test_butee_trop_courte_echoue` (doigt à 15° : 60° < 80°) ; `test_doigt_sur_le_col_echoue` (première version du cou : le doigt arrière touche le col à 27,9°) |
 | 6 | `A1_lombaire 5.` | aucun contact thorax – bassin, toutes poses (scène) | §2.2 | `test_contact_ou_scene_mal_posee_echoue` : contact, ou scène posée ailleurs qu'aux butées |
 | 7 | `A4_cou 5.` + contrôles propres | la tête ne touche ni thorax ni épaules (scène) | §3.2 | `test_plateau_dans_la_cuvette` : la première version du cou, dont la scène a **mesuré le contact** tête / plateau en flexion et inclinaison |
-| 8 | `A4_cou 6.` | pivots du cou inchangés, tête au repos à sa place | 133,18 / 144,99 cm | `test_pivot_deplace_echoue` |
+| 8 | `A4_cou 6.` | pivots du cou sur l'axe du cou mesuré, hauteurs inchangées, regard au repos inchangé | y −11,37 ; 133,18 / 144,99 cm ; écarts 0 | `test_pivots_de_dummy13_echouent` (+4,75 cm), `test_pivot_abaisse_echoue`, `test_regard_change_echoue` |
 | — | `A1/A4 0.` | artefact de scène à jour | paramètres, réglages | `test_parametres_changes_perime` |
-| — | `B2_epaule 5bis.` | non-régression : rotation interne 62° | 0,19 cm | — (mesure) |
+| 9 | `B2_epaule 5bis.` | rotation interne : membre – tronc ≥ 0,42 cm (FR3DV2-6) ; rotation externe et membre – tête sans contact | 0,4236 cm ; RE 0,83 cm | `test_marge_de_l_etape_4_echoue` (0,19 cm de la première colonne) |
+| 10 | mise en page (`mise_en_page.json`) | cercles vides, rien sur la figure ni dans la garde, traits hors tronc / bassin / cuisse, rayon ≤ 1,6 × R | 0 erreur × 6 | `Enveloppe` (tests/test_planches_etiquettes.py) ; les anciennes planches : 175 erreurs (§8.1) |
 
 **Preuve du rouge sur la scène elle-même.** La première scène (cou : plateau 1,9 cm, doigts 1,6 cm ; bras pendant en
 inclinaison) est sortie en **68 erreurs**, dont :
@@ -251,29 +257,29 @@ changé), `python build.py --sans-blender` sort en **ÉCHEC, 8 erreurs** (5 test
 
 Avec le correctif : `python build.py` → **SUCCÈS en 1 061,8 s, 0 erreur** (191 tests, Blender compris).
 
-## 6. Ce qui reste ouvert (à trancher, à mesurer)
+## 6. Ce qui reste ouvert (assumé, à mesurer)
 
-- **Pivot de tête derrière la nuque.** Le pivot de tête de l'ossature (passe 1, laissé tel quel) est à y = −6,62 cm ;
-  la nuque de la silhouette est à y = −7,4 cm vers 142 cm : **le pivot est 0,8 cm hors de la peau**, et toute pièce
-  autour aussi (A4 : 2,58 cm hors de la peau au plus ; le cou de Dummy 13 retiré l'était de 3,48 cm). C'est toute la
-  chaîne cou-tête de Dummy 13 qui est en arrière du cou de la silhouette (milieu du cou à y ≈ −10,9 vers 136 cm).
-  Proposition : avancer cou et tête d'environ 4 cm — **décision de Tony** (le pivot est étiqueté).
-- **Centre de hanche trop en arrière** de 3,08 cm (± 1,6) : non corrigé (déplacer toute la jambe) ; la colonne en
-  tient compte en se posant à l'aplomb du point mesuré.
-- **Inclinaison bras pendant : 6,2°** seulement ; 37° demandent 18° d'abduction d'épaule (§2.2). Accepter (le bras
-  s'écarte), ou décaler la hanche de Dummy 13 — à trancher.
-- **Rotation interne d'épaule** : 0,19 cm du nouveau tronc (au lieu de 0,42) — une coque de ventre la consommera.
-- **Mouvements combinés** (flexion + rotation, etc.) : non mesurés.
-- **Coques** : aucune ; distances os nus.
+- **Centre de hanche trop en arrière** de 3,08 cm (± 1,6) : assumé, étape 5 ; la colonne se pose à l'aplomb du
+  point mesuré.
+- **Inclinaison bras pendant : 6,2°** ; 37° demandent 18° d'abduction d'épaule (§2.2) : assumé, noté pour les coques.
+- **Marge d'épaule** : 0,4236 cm en rotation interne, 0,0036 cm au-dessus du minimum de FR3DV2-6 — la limite est
+  désormais le bras contre la poitrine de Dummy 13 (étape 3), plus la colonne.
+- **Mouvements combinés** (flexion + rotation, etc.) : à mesurer.
+- **Coques** : aucune ; distances os nus. Les scènes des étapes 2 et 3 (coude, longueurs, épaule-poignet) montent
+  encore la tête de Dummy 13 à son ancienne place ; leurs distances membre / tête sont remesurées ici avec la tête
+  avancée (§8.3), leurs artefacts ne sont pas refaits.
 
 ## 7. Planches
 
 `content/rendus/FR3DV2-4-passe-4/` (128 échantillons, `rendus.yaml`) : `face-max-colonne.png`,
 `trois-quarts-max-colonne.png`, `profil-max-colonne.png`, `face-max-cou.png`, `trois-quarts-max-cou.png`,
 `profil-max-cou.png` — 2 880 × 1 640 px, cinq corps entiers par planche : repos (silhouette en calque à 40 %, base
-du thorax et centre de hanche mesurés marqués), puis flexion, extension, inclinaison gauche, rotation gauche à fond
-de course ; zone posée entourée, amplitude dans le cercle ; rotules désignées par une flèche ; aucune coque, aucun
-gros plan. Le côté droit (inclinaison, rotation) est le miroir, mesuré (tableaux ci-dessus).
+du thorax mesurée désignée, axe du cou mesuré désigné), puis flexion, extension, inclinaison gauche, rotation gauche
+à fond de course. Mise en page de docs/PUBLIER.md §3bis : cercle VIDE autour de la zone posée, valeur dans sa propre
+étiquette dans la marge grise, trait fin jusqu'au bord du cercle ; rotules désignées par une flèche ; aucune coque,
+aucun gros plan. Le côté droit (inclinaison, rotation) est le miroir, mesuré (tableaux ci-dessus). Le centre de
+hanche mesuré n'est plus désigné sur l'image : il est posé sur le bassin, aucun trait n'y va sans le traverser ; sa
+valeur est dans la légende.
 
 Tout rejouer :
 
@@ -289,3 +295,90 @@ python build.py
 Attribution : ossature Dummy 13 © 2024 Gabriel Rosiak (soozafone, Lucky 13 Toys), CC BY 4.0 — déshabillée,
 taille, abdomen, cou, pièce d'épaule et clip de coude retirés, membres coupés, réglée et recolorée ; silhouette
 Human Base Meshes v1.4.1, Blender Foundation, CC0.
+
+## 8. Correction avant fusion (retour de Tony, 7 décembre 2026)
+
+### 8.1 Étiquettes — la nouvelle mise en page, et la trace du rouge
+
+`main` (PR #11) contrôlait les cercles vides, les chevauchements et le cadre, mais pas l'enveloppe du modèle ni le
+trait : j'ai ajouté ces règles à `fr3d/render/mise_en_page.py` (`boites_sur_figure`, `trait_sur_figure_px`,
+plafond du rayon à 1,6 × R_CERCLE) et à `etiquettes.placer_autour` (`masque_traits` : un trait qui traverse le
+tronc, le bassin ou une cuisse de l'ossature est refusé, pas seulement pénalisé). Garde : 12 px de l'image maître.
+Je lis « diamètre plafonné à 1,6 × R_CERCLE » comme un **rayon** plafonné à 1,6 × R_CERCLE (un diamètre de 1,6 × R
+interdirait le cercle standard, de diamètre 2 R).
+
+**Rouge** — les six planches d'avant (valeurs dans les cercles), relevées et passées au même contrôle
+(`scratch` de la session, rendu d'origine rejoué sur la scène d'origine) : **175 erreurs** — 31 / 34 / 31 sur la
+colonne (face / trois-quarts / profil), 24 / 24 / 31 sur le cou ; par exemple :
+
+```
+[ancien] trois-quarts-max-colonne.png : 34 erreur(s)
+[ancien]     - texte « flexion » à moins de 12 px de la figure
+[ancien]     - plaque [806, 650, 894, 710] (fond opaque) sur le cercle zone #1 (850, 735) r 102
+[ancien]     - « rotule 4 = base du / thorax (104,05 cm) » chevauche « extension »
+```
+
+**Vert** — les six planches refaites (`rendu_colonne_cou.py`, contrôle avant chaque rendu ; `mise_en_page.json` lié
+aux PNG par un jeton, relu par `tests/test_planches_etiquettes.py::PlanchesEtape4`) :
+
+```
+[mise en page] face-max-colonne.png : 0 erreur(s)
+[mise en page] trois-quarts-max-colonne.png : 0 erreur(s)
+[mise en page] profil-max-colonne.png : 0 erreur(s)
+[mise en page] face-max-cou.png : 0 erreur(s)
+[mise en page] trois-quarts-max-cou.png : 0 erreur(s)
+[mise en page] profil-max-cou.png : 0 erreur(s)
+```
+
+Deux libellés n'ont pas trouvé de place sous ces règles et ont été retirés plutôt que de tricher : le pointeur
+« centre de hanche mesuré » (le point est sur le bassin) — sa valeur est dans la légende ; et les traits vers la
+colonne du corps au repos traversent la silhouette en calque (la colonne est dedans) : la silhouette compte pour la
+garde des boîtes, pas pour les traits.
+
+### 8.2 Pivot de tête — avancé sur l'axe du cou mesuré
+
+**Mesure** (`silhouette.axe_cou`) : la tranche la plus étroite du cou entre l'acromion (131,37 cm) et le menton
+(136,92 cm) est à **136,87 cm** (périmètre 36,43 cm) : gorge y = −17,10, nuque y = −5,65, **axe y = −11,37 cm**
+(sensibilité −11,37 / −11,43 cm). Le cou s'amincit jusqu'au menton : la tranche retenue est la plus haute sous le
+menton (à 137,5 cm, au-dessus du menton mesuré, l'axe serait à −11,81 cm).
+
+| | avant | après |
+|---|---:|---:|
+| pivot bas du cou | (0 ; −6,62 ; 133,18) | **(0 ; −11,37 ; 133,18)** |
+| pivot de tête (passe 1) | (0 ; −6,62 ; 144,99) | **(0 ; −11,37 ; 144,99)** |
+| avancée de la chaîne cou-tête | | **4,75 cm** |
+| regard au repos (axe de la tête qui pointe −Y) | (0 ; −1 ; 0) | **(0 ; −1 ; 0)** — écart d'orientation 0 |
+| hauteur : cuvette de tête / patte de tête | 144,99 / 154,21 cm | **144,99 / 154,21 cm** — écart 0,0000 cm |
+| hauteur totale | 160,00 cm | **160,00 cm** — aucun segment n'absorbe : translation horizontale |
+| pièces du cou sous la peau (distance signée max.) | +2,58 cm (dehors) | **−0,71 cm (dedans)** |
+
+La rotule basse est reliée à la poitrine de Dummy 13 (restée en place) par l'équerre `membrure_thorax`. Butées et
+distances remesurées après le déplacement : §3.1 et §3.2 — **toutes les butées tenues** (51,0 / 61,0 / 46,0 / 81,1°),
+toutes les distances positives ; la plus faible est **tête – thorax 2,73 cm en extension** (4,59 cm avant).
+
+### 8.3 Marge de l'épaule — 4,2 mm retrouvés sans toucher la rotation interne
+
+La rotation interne passait à 0,19 cm du tronc parce que le **plot de torsion** de la rotule r4, à l'avant de la
+colonne, était sur le chemin du poignet. Les plots et l'ergot sont passés **derrière l'axe** (`ergot_arriere`) :
+même mécanisme, mêmes butées de colonne (82,0 / 27,0 / 37,0 / 47,2°, remesurées).
+
+| rotation d'épaule (coude 90°) | butée | membre – tronc avant | après |
+|---|---:|---:|---:|
+| interne | 61,97° (inchangée) | 0,19 cm (poignet / plateau r4) | **0,4236 cm** (bras / poitrine de Dummy 13) |
+| externe | 91,97° (inchangée) | 0,83 cm | **0,83 cm** — pas de dégradation |
+
+Arbitrage : **aucun degré cédé** — la marge vient de la colonne, pas de l'épaule. Le minimum restant est celui de
+l'étape 3 (bras contre poitrine), 0,0036 cm au-dessus de 0,42. Membre – tête à chaque butée d'épaule, tête
+avancée (G = D) : flexion 7,95 cm, extension 15,95, abduction 7,40, rotation interne 15,95, externe 15,95 cm.
+Prix payé côté colonne : les plateaux de r1–r4 sont à 0,66 cm sous la peau du dos au plus près (1,07 cm avant).
+
+### 8.4 Rotation du cou en profil — angle de vue, pas un trou
+
+**Mesure** : à chaque fond de course du cou, rotation comprise, chaque bille est dans sa coque à **0,026 cm** (le
+jeu radial de 0,03 cm moins les facettes) et la membrure de la tête est dans la tête de Dummy 13 (contrôle de scène,
+test `test_chaine_du_cou_continue`). La chaîne ne s'ouvre pas.
+
+**Ce qu'on voyait** : la plaque blanche de l'étiquette « rotation 81,1° » était posée sur le cou, et la tête de Dummy
+13 tournée de 81° se présente par sa tranche, sur une membrure de Ø 1,1 cm. Avec le cercle vide, la membrure se lit
+de la rotule basse jusqu'à la tête (planche `profil-max-cou.png`, corps de droite) ; la pose reste la rotation à fond
+(81,1°), aucun gros plan.

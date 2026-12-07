@@ -67,6 +67,7 @@ ROTULE = rb.Rotule(
     rayon_bille=0.8, jeu_radial=0.03, epaisseur_coque=0.35, couverture_deg=115.0, rayon_col=0.4,
     profondeur_plateau=1.9, epaisseur_plateau=0.4, rayon_doigts=1.6, rayon_doigt=0.22, rayon_bout=0.3,
     rayon_plots=2.4, rayon_ergot=0.25, rayon_plot=0.25,
+    ergot_arriere=True,   # l'avant reste libre pour l'avant-bras en rotation interne d'épaule (FR3DV2-6 : 4,2 mm)
     butee_flexion_deg=CIBLES["flexion"] / NOMBRE_ROTULES + MARGE_BUTEE_DEG,
     butee_extension_deg=CIBLES["extension"] / NOMBRE_ROTULES + MARGE_BUTEE_DEG,
     butee_inclinaison_deg=CIBLES["inclinaison_gauche"] / NOMBRE_ROTULES + MARGE_BUTEE_DEG,

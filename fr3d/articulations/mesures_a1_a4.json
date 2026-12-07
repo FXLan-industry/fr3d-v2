@@ -162,7 +162,22 @@
         }
       }
     },
+    "cou": {
+      "z": 136.87399291992188,
+      "perimetre": 36.42861895010834,
+      "y_gorge": -17.09869384765625,
+      "y_nuque": -5.647938251495361,
+      "y_axe": -11.373316049575806,
+      "epaisseur": 11.450755596160889,
+      "sensibilite_y_axe": {
+        "pas 0.1 / tranche ±0.4": -11.373316049575806,
+        "pas 0.25 / tranche ±0.6": -11.434254884719849,
+        "pas 0.5 / tranche ±0.4": -11.373316049575806,
+        "pas 0.25 / tranche ±0.3": -11.373316049575806
+      }
+    },
     "retenu": {
+      "axe_cou_y_cm": -11.3733,
       "profondeur_hanche_y_cm": -9.6989,
       "base_thorax_z_cm": 104.05,
       "hanche_z_cm": 81.1367,
@@ -192,6 +207,7 @@
         "jeu_couronne": 0.15,
         "epaisseur_couronne": 0.35,
         "marge_ergot": 0.15,
+        "ergot_arriere": true,
         "segments": 32
       },
       "base_thorax": 104.05,
@@ -221,9 +237,11 @@
         "jeu_couronne": 0.15,
         "epaisseur_couronne": 0.35,
         "marge_ergot": 0.15,
+        "ergot_arriere": false,
         "segments": 32
       },
-      "rotules": 2
+      "rotules": 2,
+      "axe_cou_y": -11.37
     }
   },
   "ossature": {
@@ -398,8 +416,8 @@
     },
     "cou": {
       "distances_cm": {
-        "tete_thorax": 6.9286,
-        "tete_epaules": 12.3657
+        "tete_thorax": 6.7491,
+        "tete_epaules": 11.9425
       },
       "paires_les_plus_proches": {
         "tete_thorax": "D13_head / D13_chest",
@@ -410,12 +428,12 @@
   "colonne": {
     "flexion": {
       "distances_cm": {
-        "thorax_bassin": 11.7506,
-        "haut_du_corps_bas_du_corps": 11.7506
+        "thorax_bassin": 12.3601,
+        "haut_du_corps_bas_du_corps": 11.7915
       },
       "paires_les_plus_proches": {
-        "thorax_bassin": "FR2_sq_lombaire_r4_ergot / FR2_sq_lombaire_r1_plot_droit",
-        "haut_du_corps_bas_du_corps": "FR2_sq_lombaire_r4_ergot / FR2_sq_lombaire_r1_plot_droit"
+        "thorax_bassin": "FR2_sq_lombaire_r4_bout_avant / FR2_sq_lombaire_r1_bille",
+        "haut_du_corps_bas_du_corps": "D13_hand.L / D13_hip.L"
       },
       "butees_deg": [
         20.5,
@@ -532,11 +550,11 @@
   "cou": {
     "flexion": {
       "distances_cm": {
-        "tete_thorax": 4.8503,
-        "tete_epaules": 9.6203
+        "tete_thorax": 7.2648,
+        "tete_epaules": 12.1286
       },
       "paires_les_plus_proches": {
-        "tete_thorax": "D13_head / D13_chest",
+        "tete_thorax": "D13_head / FR2_sq_cou_r1_plot_droit",
         "tete_epaules": "D13_head / D13_clavicle.L"
       },
       "butees_deg": [
@@ -544,12 +562,17 @@
         25.5
       ],
       "total_deg": 51.0,
-      "contacts_inattendus": []
+      "contacts_inattendus": [],
+      "chaine": {
+        "r1_bille_coque_cm": 0.0258,
+        "r2_bille_coque_cm": 0.0258,
+        "membrure_tete_dans_la_tete": true
+      }
     },
     "extension": {
       "distances_cm": {
-        "tete_thorax": 4.5897,
-        "tete_epaules": 9.0977
+        "tete_thorax": 2.7332,
+        "tete_epaules": 7.7961
       },
       "paires_les_plus_proches": {
         "tete_thorax": "D13_head / D13_chest",
@@ -560,12 +583,17 @@
         30.5
       ],
       "total_deg": 61.0,
-      "contacts_inattendus": []
+      "contacts_inattendus": [],
+      "chaine": {
+        "r1_bille_coque_cm": 0.0258,
+        "r2_bille_coque_cm": 0.0258,
+        "membrure_tete_dans_la_tete": true
+      }
     },
     "inclinaison_gauche": {
       "distances_cm": {
-        "tete_thorax": 4.9994,
-        "tete_epaules": 9.3946
+        "tete_thorax": 4.7476,
+        "tete_epaules": 9.3564
       },
       "paires_les_plus_proches": {
         "tete_thorax": "D13_head / D13_chest",
@@ -576,12 +604,17 @@
         23.0
       ],
       "total_deg": 46.0,
-      "contacts_inattendus": []
+      "contacts_inattendus": [],
+      "chaine": {
+        "r1_bille_coque_cm": 0.0258,
+        "r2_bille_coque_cm": 0.0258,
+        "membrure_tete_dans_la_tete": true
+      }
     },
     "inclinaison_droite": {
       "distances_cm": {
-        "tete_thorax": 4.9994,
-        "tete_epaules": 9.3946
+        "tete_thorax": 4.7476,
+        "tete_epaules": 9.3564
       },
       "paires_les_plus_proches": {
         "tete_thorax": "D13_head / D13_chest",
@@ -592,28 +625,17 @@
         23.0
       ],
       "total_deg": 46.0,
-      "contacts_inattendus": []
+      "contacts_inattendus": [],
+      "chaine": {
+        "r1_bille_coque_cm": 0.0258,
+        "r2_bille_coque_cm": 0.0258,
+        "membrure_tete_dans_la_tete": true
+      }
     },
     "rotation_gauche": {
       "distances_cm": {
-        "tete_thorax": 6.5725,
-        "tete_epaules": 10.9529
-      },
-      "paires_les_plus_proches": {
-        "tete_thorax": "D13_head / D13_chest",
-        "tete_epaules": "D13_head / FR2_sq_epaule_butee_flexion.L"
-      },
-      "butees_deg": [
-        40.562,
-        40.562
-      ],
-      "total_deg": 81.124,
-      "contacts_inattendus": []
-    },
-    "rotation_droite": {
-      "distances_cm": {
-        "tete_thorax": 6.5725,
-        "tete_epaules": 10.9529
+        "tete_thorax": 6.5726,
+        "tete_epaules": 11.7708
       },
       "paires_les_plus_proches": {
         "tete_thorax": "D13_head / D13_chest",
@@ -624,28 +646,122 @@
         40.562
       ],
       "total_deg": 81.124,
-      "contacts_inattendus": []
+      "contacts_inattendus": [],
+      "chaine": {
+        "r1_bille_coque_cm": 0.0263,
+        "r2_bille_coque_cm": 0.0263,
+        "membrure_tete_dans_la_tete": true
+      }
+    },
+    "rotation_droite": {
+      "distances_cm": {
+        "tete_thorax": 6.5726,
+        "tete_epaules": 11.7708
+      },
+      "paires_les_plus_proches": {
+        "tete_thorax": "D13_head / D13_chest",
+        "tete_epaules": "D13_head / FR2_sq_epaule_butee_flexion.L"
+      },
+      "butees_deg": [
+        40.562,
+        40.562
+      ],
+      "total_deg": 81.124,
+      "contacts_inattendus": [],
+      "chaine": {
+        "r1_bille_coque_cm": 0.0262,
+        "r2_bille_coque_cm": 0.0263,
+        "membrure_tete_dans_la_tete": true
+      }
     }
   },
   "epaule_rotation_interne": {
     "L": {
       "butee_deg": 61.969,
-      "membre_tronc_cm": 0.1863,
-      "paire": "FR2_sq_poignet_secteur_butee.L / FR2_sq_lombaire_r4_plateau"
+      "membre_tronc_cm": 0.4236,
+      "paire": "D13_upper_arm.L / D13_chest"
     },
     "R": {
       "butee_deg": 61.969,
-      "membre_tronc_cm": 0.1863,
-      "paire": "FR2_sq_poignet_secteur_butee.R / FR2_sq_lombaire_r4_plateau"
+      "membre_tronc_cm": 0.4236,
+      "paire": "D13_upper_arm.R / D13_chest"
+    }
+  },
+  "epaule_rotation_externe": {
+    "L": {
+      "butee_deg": 91.969,
+      "membre_tronc_cm": 0.8329,
+      "paire": "D13_upper_arm.L / D13_chest"
+    },
+    "R": {
+      "butee_deg": 91.969,
+      "membre_tronc_cm": 0.8329,
+      "paire": "D13_upper_arm.R / D13_chest"
+    }
+  },
+  "epaule_membre_tete": {
+    "L": {
+      "flexion": {
+        "butee_deg": 181.969,
+        "membre_tete_cm": 7.9456,
+        "paire": "D13_upper_arm.L / D13_head"
+      },
+      "extension": {
+        "butee_deg": 52.031,
+        "membre_tete_cm": 15.9463,
+        "paire": "FR2_sq_epaule_cuvette_haut_arriere.L / D13_head"
+      },
+      "abduction": {
+        "butee_deg": 181.969,
+        "membre_tete_cm": 7.4013,
+        "paire": "D13_upper_arm.L / D13_head"
+      },
+      "rotation_interne": {
+        "butee_deg": 61.969,
+        "membre_tete_cm": 15.9517,
+        "paire": "FR2_sq_epaule_cuvette_haut_avant.L / D13_head"
+      },
+      "rotation_externe": {
+        "butee_deg": 91.969,
+        "membre_tete_cm": 15.9519,
+        "paire": "FR2_sq_epaule_cuvette_haut_arriere.L / D13_head"
+      }
+    },
+    "R": {
+      "flexion": {
+        "butee_deg": 181.969,
+        "membre_tete_cm": 7.9456,
+        "paire": "D13_upper_arm.R / D13_head"
+      },
+      "extension": {
+        "butee_deg": 52.031,
+        "membre_tete_cm": 15.9463,
+        "paire": "FR2_sq_epaule_cuvette_haut_arriere.R / D13_head"
+      },
+      "abduction": {
+        "butee_deg": 181.969,
+        "membre_tete_cm": 7.4013,
+        "paire": "D13_upper_arm.R / D13_head"
+      },
+      "rotation_interne": {
+        "butee_deg": 61.969,
+        "membre_tete_cm": 15.9517,
+        "paire": "FR2_sq_epaule_cuvette_haut_avant.R / D13_head"
+      },
+      "rotation_externe": {
+        "butee_deg": 91.969,
+        "membre_tete_cm": 15.9519,
+        "paire": "FR2_sq_epaule_cuvette_haut_arriere.R / D13_head"
+      }
     }
   },
   "sous_la_peau": {
     "colonne_A1": {
-      "distance_signee_max_cm": -1.0707,
-      "piece": "FR2_sq_lombaire_equerre_thorax"
+      "distance_signee_max_cm": -0.6607,
+      "piece": "FR2_sq_lombaire_r4_plateau"
     },
     "cou_A4": {
-      "distance_signee_max_cm": 2.5776,
+      "distance_signee_max_cm": -0.7126,
       "piece": "FR2_sq_cou_r2_plateau"
     },
     "dummy13_taille_retiree": {
@@ -661,30 +777,72 @@
   "pivots": {
     "pivot_bas_cou": [
       0.0,
-      -6.6174,
+      -11.37,
       133.1758
     ],
     "pivot_tete": [
       0.0,
-      -6.6174,
+      -11.37,
       144.9926
     ],
-    "ossature_cou": [
-      0.0,
-      -6.6174,
-      133.1758
+    "pivots_dummy13": [
+      [
+        0.0,
+        -6.6174,
+        133.1758
+      ],
+      [
+        0.0,
+        -6.6174,
+        144.9926
+      ]
     ],
-    "ossature_tete": [
+    "deplacement": [
       0.0,
-      -6.6174,
-      144.9926
+      -4.7526,
+      0.0
     ],
     "tete_au_repos_matrice_identite": true,
-    "tete_axe_regard_repos": [
-      11.8168,
-      0.0,
-      0.0
-    ]
+    "regard": {
+      "points_avant": {
+        "cuvette": [
+          0.0,
+          -6.6174,
+          144.9926
+        ],
+        "patte_tete": [
+          0.0,
+          -6.6174,
+          154.2098
+        ]
+      },
+      "points_apres": {
+        "cuvette": [
+          0.0,
+          -11.37,
+          144.9926
+        ],
+        "patte_tete": [
+          0.0,
+          -11.37,
+          154.2098
+        ]
+      },
+      "regard_avant": [
+        0.0,
+        -1.0,
+        0.0
+      ],
+      "regard_apres": [
+        0.0,
+        -1.0,
+        0.0
+      ],
+      "ecart_orientation": 0.0,
+      "ecart_hauteur_cm": 0.0,
+      "ecart_x_cm": 0.0,
+      "avancee_cm": -4.7526
+    }
   },
   "cameras": {
     "colonne_face": {

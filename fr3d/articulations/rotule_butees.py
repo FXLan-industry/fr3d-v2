@@ -10,7 +10,7 @@ Principe. Une rotule porte les trois rotations ; quatre DOIGTS et un ERGOT les b
 - femelle, os du haut : une coque sphérique creuse autour de la bille (`coque`), fond en haut, ouverte vers le
   bas, qui couvre plus d'une demi-sphère (`couverture_deg` > 90 : sa lèvre RETIENT la bille — emboîtement) ;
   au-dessus, une COURONNE (`couronne`) d'où pendent quatre doigts terminés par une sphère (`doigt_avant`,
-  `doigt_arriere`, `doigt_gauche`, `doigt_droit` + `bout_*`) et l'ergot (`ergot`, à l'avant).
+  `doigt_arriere`, `doigt_gauche`, `doigt_droit` + `bout_*`) et l'ergot (`ergot`, devant l'axe, ou derrière si `ergot_arriere`).
 
 Flexion (le haut part vers −Y) : le doigt avant descend vers le plateau ; extension : le doigt arrière ;
 inclinaison d'un côté : le doigt de ce côté. Torsion : les doigts tournent à hauteur constante, sans rien
@@ -56,7 +56,8 @@ class Rotule:
     butee_torsion_deg: float         # de chaque côté
     jeu_couronne: float = 0.15       # coque -> couronne
     epaisseur_couronne: float = 0.35
-    marge_ergot: float = 0.15        # garde de l'ergot au plateau en flexion, 1° au-delà de la butée
+    marge_ergot: float = 0.15        # garde de l'ergot au plateau, 1° au-delà de la butée qui le fait descendre
+    ergot_arriere: bool = False      # ergot et plots derrière l'axe (libère l'avant) ; sinon devant
     segments: int = 32
 
     @property
@@ -73,9 +74,15 @@ class Rotule:
         return (self.profondeur_plateau - self.rayon_bout - self.rayon_doigts * math.sin(t)) / math.cos(t)
 
     @property
+    def sens_ergot(self) -> float:
+        """-1 : ergot devant (−Y) ; +1 : derrière (+Y)."""
+        return 1.0 if self.ergot_arriere else -1.0
+
+    @property
     def profondeur_ergot(self) -> float:
-        """Bout de l'ergot : son arête avant reste à `marge_ergot` du plateau en flexion, 1° au-delà de la butée."""
-        t = math.radians(self.butee_flexion_deg + 1.0)
+        """Bout de l'ergot : son arête extérieure reste à `marge_ergot` du plateau quand son côté descend (flexion
+        si l'ergot est devant, extension s'il est derrière), 1° au-delà de la butée."""
+        t = math.radians((self.butee_extension_deg if self.ergot_arriere else self.butee_flexion_deg) + 1.0)
         return (self.profondeur_plateau - self.marge_ergot - (self.rayon_plots + self.rayon_ergot) * math.sin(t)) / math.cos(t)
 
     @property
@@ -98,19 +105,21 @@ class Rotule:
         return (180.0 - self.couverture_deg) - math.degrees(math.asin(self.rayon_col / self.r_int))
 
     def positions_plots(self) -> dict[str, tuple[float, float]]:
-        """(x, y) des plots, relatifs à l'axe : gauche (+X) et droit (−X), de part et d'autre de l'ergot (avant)."""
+        """(x, y) des plots, relatifs à l'axe, de part et d'autre de l'ergot. `plot_gauche` arrête la rotation
+        gauche (autour de +Z) : devant l'axe il est du côté +X, derrière l'axe du côté −X."""
         f = math.radians(self.azimut_plots_deg)
-        return {"plot_gauche": (self.rayon_plots * math.sin(f), -self.rayon_plots * math.cos(f)),
-                "plot_droit": (-self.rayon_plots * math.sin(f), -self.rayon_plots * math.cos(f))}
+        s = self.sens_ergot
+        x, y = self.rayon_plots * math.sin(f), s * self.rayon_plots * math.cos(f)
+        return {"plot_gauche": (-s * x, y), "plot_droit": (s * x, y)}
 
-    def disque(self, points: list[tuple[float, float, float]]) -> tuple[float, float]:
-        """(décalage vers l'avant, rayon) du plus petit disque centré sur le plan médian qui couvre des cercles
-        (x, y, r) ; décalage cherché par pas de 0,01 cm (clé stable : le plus petit rayon, puis le plus petit
-        décalage)."""
+    def disque(self, points: list[tuple[float, float, float]], sens: float = -1.0) -> tuple[float, float]:
+        """(décalage, rayon) du plus petit disque centré sur le plan médian qui couvre des cercles (x, y, r) ; le
+        centre est à y = sens x décalage (sens −1 : vers l'avant) ; décalage cherché par pas de 0,01 cm (clé
+        stable : le plus petit rayon, puis le plus petit décalage)."""
         best = None
         for k in range(0, 301):
             off = k * 0.01
-            R = max(math.hypot(x, y + off) + r for x, y, r in points)
+            R = max(math.hypot(x, y - sens * off) + r for x, y, r in points)
             if best is None or R < best[1] - 1e-12:
                 best = (off, R)
         return best
@@ -119,12 +128,12 @@ class Rotule:
         a, rb = self.rayon_doigts, self.rayon_bout + 0.1
         pts = [(0.0, a, rb), (a, 0.0, rb), (-a, 0.0, rb), (0.0, -a, rb)]
         pts += [(x, y, self.rayon_plot + 0.05) for x, y in self.positions_plots().values()]
-        return self.disque(pts)
+        return self.disque(pts, self.sens_ergot)
 
     def disque_couronne(self) -> tuple[float, float]:
         a, r = self.rayon_doigts, self.rayon_doigt + 0.05
         return self.disque([(0.0, a, r), (a, 0.0, r), (-a, 0.0, r), (0.0, -a, r),
-                            (0.0, -self.rayon_plots, self.rayon_ergot + 0.05)])
+                            (0.0, self.sens_ergot * self.rayon_plots, self.rayon_ergot + 0.05)], self.sens_ergot)
 
 
 DOIGTS = {  # nom -> (direction (x, y) depuis l'axe, mouvement qui l'amène sur le plateau)
@@ -146,7 +155,7 @@ def pieces_bas(p: Rotule, O: Vec) -> list[tuple[str, Maillage]]:
     off, R = p.disque_plateau()
     out = [("bille", sphere(p.rayon_bille, 2 * p.segments, p.segments).translate(O)),
            ("col_bille", cylindre(p.rayon_col, -d - e / 2, 0.0, p.segments // 2).translate(O)),
-           ("plateau", cylindre(R, -d - e, -d, 2 * p.segments).translate(add(O, (0.0, -off, 0.0))))]
+           ("plateau", cylindre(R, -d - e, -d, 2 * p.segments).translate(add(O, (0.0, p.sens_ergot * off, 0.0))))]
     for nom, (x, y) in sorted(p.positions_plots().items()):
         out.append((nom, cylindre(p.rayon_plot, -d - e / 2, p.z_haut_plots, p.segments // 2).translate(add(O, (x, y, 0.0)))))
     return out
@@ -158,14 +167,14 @@ def pieces_haut(p: Rotule, O: Vec) -> list[tuple[str, Maillage]]:
     off, R = p.disque_couronne()
     coque = calotte(p.r_int, p.r_ext, p.couverture_deg, p.segments, max(12, int(p.couverture_deg / 5)))
     out = [("coque", oriente(coque, (0.0, 0.0, -1.0), O)),   # fond en haut, ouverte vers le bas
-           ("couronne", cylindre(R, z0, z1, 2 * p.segments).translate(add(O, (0.0, -off, 0.0))))]
+           ("couronne", cylindre(R, z0, z1, 2 * p.segments).translate(add(O, (0.0, p.sens_ergot * off, 0.0))))]
     for nom, ((ux, uy), mv) in sorted(DOIGTS.items()):
         h = p.profondeur_bout(butee_de(p, mv))
         base = add(O, (ux * p.rayon_doigts, uy * p.rayon_doigts, 0.0))
         out.append((f"doigt_{nom}", cylindre(p.rayon_doigt, -h, z0 + p.epaisseur_couronne / 2, p.segments // 2).translate(base)))
         out.append((f"bout_{nom}", sphere(p.rayon_bout, p.segments, p.segments // 2).translate(add(base, (0.0, 0.0, -h)))))
     out.append(("ergot", cylindre(p.rayon_ergot, -p.profondeur_ergot, z0 + p.epaisseur_couronne / 2, p.segments // 2)
-                .translate(add(O, (0.0, -p.rayon_plots, 0.0)))))
+                .translate(add(O, (0.0, p.sens_ergot * p.rayon_plots, 0.0)))))
     return out
 
 

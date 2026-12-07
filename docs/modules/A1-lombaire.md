@@ -13,7 +13,8 @@ thorax, se partagent chaque mouvement à parts égales. Une rotule :
 - **mâle** (os du bas) : bille Ø 1,6 cm sur un col, qui sort d'un **plateau** ; deux **plots** sur le plateau ;
 - **femelle** (os du haut) : **coque** sphérique creuse autour de la bille, ouverte vers le bas, couverture 115° :
   sa lèvre retient la bille (emboîtement) ; une **couronne** au-dessus, d'où pendent **quatre doigts** (avant,
-  arrière, gauche, droit) terminés par une sphère, et un **ergot** à l'avant.
+  arrière, gauche, droit) terminés par une sphère, et un **ergot** derrière l'axe (`ergot_arriere` : l'avant reste
+  libre pour l'avant-bras en rotation interne d'épaule — marge FR3DV2-6).
 
 Flexion : le doigt avant descend sur le plateau ; extension : le doigt arrière ; inclinaison : le doigt du côté ;
 torsion : les doigts tournent à hauteur constante, l'ergot vient sur un plot. Chaque doigt est réglé en longueur
@@ -61,6 +62,7 @@ Voir docs/FR3DV2-4-colonne-cou.md §2 (tableau de correspondance, mesuré par `p
 | `profondeur_plateau` / `epaisseur_plateau` | 1,9 / 0,4 | cm | — |
 | `rayon_doigts` / `rayon_doigt` / `rayon_bout` | 1,6 / 0,22 / 0,3 | cm | — |
 | `rayon_plots` / `rayon_ergot` / `rayon_plot` | 2,4 / 0,25 / 0,25 | cm | — |
+| `ergot_arriere` | oui | — | — |
 | `butee_flexion_deg` / `butee_extension_deg` | 20,5 / 6,75 | ° par rotule | |
 | `butee_inclinaison_deg` / `butee_torsion_deg` | 9,25 / 11,75 | ° par rotule, de chaque côté | |
 | `NOMBRE_ROTULES` | 4 | — | 4 – 5 (un torse plus long : une rotule de plus) |
@@ -69,8 +71,8 @@ Voir docs/FR3DV2-4-colonne-cou.md §2 (tableau de correspondance, mesuré par `p
 | `PROFONDEUR_HANCHE_Y_CM` (mesurée) | −9,70 | cm | se remesure sur la silhouette |
 | `RAYON_MEMBRURE` | 0,7 | cm | |
 
-Dérivés (calculés) : doigt avant 1,110 cm sous le centre, arrière 1,422, latéraux 1,361 ; ergot 0,837 ; plots à
-23,7° de part et d'autre de l'ergot ; plateau Ø 4,74 cm décalé de 0,37 cm vers l'avant.
+Dérivés (calculés) : doigt avant 1,110 cm sous le centre, arrière 1,422, latéraux 1,361 ; ergot 1,405 (derrière) ;
+plots à 23,7° de part et d'autre de l'ergot ; plateau Ø 4,74 cm décalé de 0,37 cm vers l'arrière.
 
 ## 6. Contrôles
 
