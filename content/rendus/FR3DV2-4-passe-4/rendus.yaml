@@ -4,7 +4,7 @@ passe: 4
 titre: Colonne A1 (quatre rotules) et cou A4 (deux rotules) — positions extrêmes, segment hanche-thorax corrigé
 date: 2026-12-07
 branche: fr3dv2-4-colonne-cou
-commit: c1fa6f2
+commit: b97434a
 script: fr3d/blender/rendu_colonne_cou.py
 echantillons: 128
 eclairage: doux
@@ -13,7 +13,7 @@ note_cotes: >
   Angles mesurés rotule par rotule sur les maillages des modules (butées, dichotomie 0,1°) et sommés ; distances
   minimales os contre os à chaque fond de course, mesurées sur l'ossature posée ; base du thorax et profondeur du
   centre de hanche mesurées sur les sommets de la silhouette. Artefact fr3d/articulations/mesures_a1_a4.json (scène
-  fr3d/blender/scene_colonne_cou.py) au commit c1fa6f2. Aucune n'est à relever sur l'image. Silhouette en calque à
+  fr3d/blender/scene_colonne_cou.py) au commit b97434a. Aucune n'est à relever sur l'image. Silhouette en calque à
   40 % sur le premier corps (repos) seulement : en A-pose, elle ne peut pas suivre les poses. Mise en page de
   docs/PUBLIER.md §3bis : cercles vides, valeurs dans la marge, contrôlée (mise_en_page.json, 0 erreur).
 attribution: >

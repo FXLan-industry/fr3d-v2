@@ -382,3 +382,15 @@ test `test_chaine_du_cou_continue`). La chaîne ne s'ouvre pas.
 13 tournée de 81° se présente par sa tranche, sur une membrure de Ø 1,1 cm. Avec le cercle vide, la membrure se lit
 de la rotule basse jusqu'à la tête (planche `profil-max-cou.png`, corps de droite) ; la pose reste la rotation à fond
 (81,1°), aucun gros plan.
+
+### 8.5 Contrôles après correction
+
+`python build.py` → **SUCCÈS en 614,0 s, 0 erreur** (216 tests, Blender compris), dont :
+
+```
+[OK ] A4_cou 6. pivots du cou sur l'axe du cou mesuré ; regard au repos inchangé (direction, hauteur)
+[OK ] B2_epaule 5bis. rotation interne : membre / tronc >= 0.42 cm (FR3DV2-6) ; rotation externe et membre / tête sans contact (scène)
+        L : rotation interne 61.969° -> membre / tronc 0.42 cm (0.0026 H) (D13_upper_arm.L / D13_chest) ; rotation externe 91.969° -> 0.83 cm (0.0052 H)
+```
+
+Commit de la géométrie et des planches refaites : `b97434a`.
