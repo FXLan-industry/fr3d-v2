@@ -174,8 +174,11 @@ REPERES = {
     "frame-forearm-2x": {"œil": (0.0, 0.0, 0.25), "bille": (0.0, -1.5, 0.25)},
     "frame-ankle-2x": {"cuvette": (0.0, 0.0, 0.25), "patte_pied": (0.0, -0.55, 0.25)},
     "frame-head": {"cuvette": (0.0, 0.0, 0.25), "patte_tete": (0.0, 0.78, 0.25)},
-    "hand-open-left": {"cuvette": (0.0, 0.0, 0.0), "bout_doigts": (0.0, 1.528, 0.0)},
-    "hand-open-right": {"cuvette": (0.0, 0.0, 0.0), "bout_doigts": (0.0, 1.528, 0.0)},
+    # centroïde = centre de masse du solide (tétraèdres signés), relevé sur le STL (FR3DV2-4, coude)
+    "hand-open-left": {"cuvette": (0.0, 0.0, 0.0), "bout_doigts": (0.0, 1.528, 0.0),
+                       "centroide": (-0.03695, 0.52895, 0.00532)},
+    "hand-open-right": {"cuvette": (0.0, 0.0, 0.0), "bout_doigts": (0.0, 1.528, 0.0),
+                        "centroide": (0.03695, 0.52895, 0.00532)},
 }
 
 # Ce que seules les coques donnent (lu pour la hauteur et les enveloppes, jamais monté) :

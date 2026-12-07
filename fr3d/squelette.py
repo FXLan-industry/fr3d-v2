@@ -7,7 +7,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 
-from fr3d.articulations import c1_hanche
+from fr3d.articulations import b3_coude, c1_hanche
 from fr3d.conventions import COTES, nom_os
 from fr3d.measures.proportions import cote as mesure
 from fr3d.mesh.maillage import Vec
@@ -27,6 +27,11 @@ def os_du_squelette() -> list[Os]:
     for c in COTES:
         x, y, z = c1_hanche.centre(c)
         out.append(Os(nom_os("femur", c), nom_os("bassin"), (x, y, z), (x, y, mesure("hauteur_genou"))))
+        # B3 coude : posé sur l'ossature retenue (Dummy 13 réglée). L'humérus n'a pas encore de parent :
+        # l'épaule (B2) et la cage (D2) ne sont pas construites.
+        h, ab = b3_coude.os_du_module(c)["humerus"], b3_coude.os_du_module(c)["avant_bras"]
+        out.append(Os(nom_os("humerus", c), None, h[0], h[1]))
+        out.append(Os(nom_os("avant_bras", c), nom_os("humerus", c), ab[0], ab[1]))
     return sorted(out, key=lambda o: o.nom)
 
 

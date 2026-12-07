@@ -742,4 +742,5 @@ def main():
         raise SystemExit("contrôles en échec :\n  - " + "\n  - ".join(erreurs))
 
 
-main()
+if __name__ == "__main__":  # importable par les scripts du coude (FR3DV2-4)
+    main()

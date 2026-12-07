@@ -126,8 +126,14 @@ def controler(sc, arm) -> tuple[list[str], dict]:
         if obj.parent != arm or obj.parent_type != "BONE" or obj.parent_bone != attendu[n].os:
             erreurs.append(f"{n} : doit être attaché au seul os {attendu[n].os}")
         mw = obj.matrix_world
-        if any(abs(mw[i][j] - (1.0 if i == j else 0.0)) > 1e-6 for i in range(4) for j in range(4)):
-            erreurs.append(f"{n} : matrice monde non identité au repos")
+        # rotation à 1e-6 ; translation à PRECISION (1 µm) : Blender compose les matrices d'os en simple
+        # précision, et un os oblique (avant-bras du coude) à ~100 cm de l'origine laisse ~1e-5 cm d'arrondi
+        ecart_rot = max(abs(mw[i][j] - (1.0 if i == j else 0.0)) for i in range(3) for j in range(3))
+        ecart_tr = max(abs(mw[i][3]) for i in range(3))
+        if ecart_rot > 1e-6 or ecart_tr > cv.PRECISION or any(abs(mw[3][j] - (1.0 if j == 3 else 0.0)) > 1e-9
+                                                              for j in range(4)):
+            erreurs.append(f"{n} : matrice monde non identité au repos (rotation {ecart_rot:.1e}, "
+                           f"translation {ecart_tr:.1e} cm)")
         bm = bmesh.new()
         bm.from_mesh(obj.data)
         if not all(e.is_manifold and e.is_contiguous for e in bm.edges):
