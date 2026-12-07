@@ -44,8 +44,10 @@ POSES = {
         "jambes": {c: {"cheville": [["flexion_plantaire", 50.0]], "orteils": [["extension", 60.0]]} for c in ("L", "R")},
     },
     "fin_appui": {
-        "instant": "fin d'appui de la marche — FIN D'APPUI TALON DÉCOLLÉ (fin de l'appui terminal), pas le pré-envol",
-        "appui": "pied gauche à plat, au repos ; la jambe droite en fin d'appui ; corps non décalé",
+        "instant": "APPUI TERMINAL, TALON DÉCOLLÉ — un CLICHÉ D'ANGLES de la marche (bassin fixe, pied droit à 5,83 cm "
+                   "du sol), PAS UN APPUI ; pas le pré-envol",
+        "appui": "pied gauche à plat, au repos ; la jambe droite aux angles de l'appui terminal, talon décollé, son pied "
+                 "ne touche pas le sol (bassin fixe) ; corps non décalé",
         "verticale": "repos",
         "source": SOURCE_MARCHE,
         "jambes": {"R": {"hanche": [["extension", 20.0]], "genou": 10.0, "cheville": [["flexion_dorsale", 10.0]],
@@ -215,6 +217,9 @@ def controle_poses(poses: dict, butees_modules: dict, attendues: dict = POSES) -
             out.append(f"pose {nom} : angles de la scène {r.get('jambes')} != angles sourcés {ref['jambes']}")
         if not r.get("source") or not r.get("instant"):
             out.append(f"pose {nom} : source ou instant non écrit")
+        for k in ("instant", "appui"):
+            if r.get(k) != ref[k]:
+                out.append(f"pose {nom} : libellé « {k} » de l'artefact différent du code (scène à rejouer)")
         if r["contacts_inattendus"]:
             out.append(f"pose {nom} : contacts {r['contacts_inattendus']}")
         for c, pj in sorted(r["par_jambe"].items()):

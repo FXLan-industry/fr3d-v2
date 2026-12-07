@@ -196,7 +196,10 @@ class TestPoses(unittest.TestCase):
     def test_poses_d_acceptation(self):
         self.assertEqual(co.controle_poses(ART["poses"], butees_modules()), [])
         self.assertIn("Perry", ART["poses"]["fin_appui"]["source"])
-        self.assertIn("FIN D'APPUI TALON DÉCOLLÉ", ART["poses"]["fin_appui"]["instant"])
+        # étape 7 : « fin d'appui » renommé ; la clé `fin_appui` reste (FR3DV2-24), le libellé dit ce que c'est
+        self.assertIn("APPUI TERMINAL, TALON DÉCOLLÉ", ART["poses"]["fin_appui"]["instant"])
+        self.assertIn("PAS UN APPUI", ART["poses"]["fin_appui"]["instant"])
+        self.assertNotIn("fin d'appui", ART["poses"]["fin_appui"]["instant"].lower())
         self.assertIn("deux pieds", ART["poses"]["demi_pointe"]["appui"])
 
     def test_rouge_articulation_au_dela_de_sa_butee(self):
@@ -204,6 +207,13 @@ class TestPoses(unittest.TestCase):
         poses["demi_pointe"]["jambes"]["L"]["cheville"] = [["flexion_plantaire", 60.0]]   # butée de C3 : 51°
         e = co.controle_poses(ART["poses"], butees_modules(), poses)
         self.assertTrue(any("n'est pas sous la butée" in x for x in e))
+
+    def test_rouge_libelle_perime(self):
+        """Le libellé de l'artefact doit être celui du code : un renommage sans scène rejouée est rouge."""
+        casse = copie(ART["poses"])
+        casse["fin_appui"]["instant"] = "fin d'appui de la marche — FIN D'APPUI TALON DÉCOLLÉ"
+        e = co.controle_poses(casse, butees_modules())
+        self.assertTrue(any("libellé « instant »" in x for x in e))
 
     def test_rouge_contact_et_source_absente(self):
         casse = copie(ART["poses"])
