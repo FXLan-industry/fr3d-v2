@@ -1,0 +1,26 @@
+ticket: FR3DV2-15
+projet: fr3dv2
+passe: 3
+titre: Bras le long du corps — trois leviers anatomiques cumulés et jeu main-hanche os contre os
+date: 2026-12-07
+branche: fr3dv2-15-passe2
+commit: abe8b12
+script: fr3d/blender/rendu_exploration.py
+echantillons: 128
+eclairage: doux
+cotes_affichees: true
+note_cotes: >
+  Valeurs mesurées sur les maillages (jeu main-hanche en cm, valeur de chaque changement) ;
+  artefact fr3d/exploration/mesures_silhouette.json, champ leviers. Aucune n'est à relever sur l'image.
+attribution: >
+  Ossature : Dummy 13 v1.0 et Dummy 13 Feminine torso, © 2024 Gabriel Rosiak (soozafone, Lucky 13 Toys),
+  CC BY 4.0, printables.com/model/981111 et printables.com/model/981895 — déshabillée, attaches retirées,
+  genou, épaule, avant-bras et hanche réglés, mise à l'échelle et recolorée. Silhouette : Human Base
+  Meshes v1.4.1, Blender Foundation, CC0.
+planches:
+  - fichier: planche-ensemble-leviers.png
+    vue: face
+    pose: repos
+    sujet: leviers
+    legende: "1, 1+2, 1+2+3 côte à côte : la main touche le bassin à l'état 1, 2,5 cm de jeu dès l'angle de port du coude (pose de comparaison)"
+    largeur_px: 2880
