@@ -1,0 +1,112 @@
+ticket: FR3DV2-4
+projet: fr3dv2
+passe: 6
+titre: PR B — hanche C1 (rotule ajourée), genou C2 (charnière), cheville C3 (deux axes), butées et poses fonctionnelles
+date: 2026-12-08
+branche: fr3dv2-4-etape5-pr-b
+commit: dea5611
+script: fr3d/blender/rendu_jambes.py
+echantillons: 128
+eclairage: doux
+cotes_affichees: true
+note_cotes: >
+  Butées mesurées sur les maillages des modules (fr3d.checks.amplitudes, dichotomie 0,1°) ; distances os contre os
+  mesurées dans la scène (fr3d/blender/scene_jambes.py, artefact fr3d/articulations/mesures_c1_c3.json). Aucune valeur
+  n'est à relever sur l'image. Mise en page de docs/PUBLIER.md §3bis contrôlée avant chaque rendu (mise_en_page.json,
+  0 erreur sur les 15 planches, garde de 12 px).
+attribution: >
+  Ossature : Dummy 13 v1.0 et Dummy 13 Feminine torso, © 2024 Gabriel Rosiak (soozafone, Lucky 13 Toys),
+  CC BY 4.0, printables.com/model/981111 et printables.com/model/981895 — déshabillée, attaches retirées, taille,
+  abdomen, cou, pièces d'épaule et de hanche, clips de coude et de genou, pièce de cheville retirés, membres et bassin
+  coupés, réglée, mise à l'échelle et recolorée. Silhouette : Human Base Meshes v1.4.1, Blender Foundation, CC0.
+planches:
+  - fichier: face-max-hanche.png
+    vue: face
+    pose: max
+    sujet: hanche
+    legende: "hanche aux butées : flexion 121,4° / extension 20,6°, abduction 45,9° (bras écarté de 10,5°), adduction 9,0° (autre jambe au repos), rotations 35,9° / 45,9° genou à 90°"
+    largeur_px: 2880
+  - fichier: trois-quarts-max-hanche.png
+    vue: trois-quarts
+    pose: max
+    sujet: hanche
+    legende: "de trois-quarts : aucun contact os contre os à aucune butée ; la coque reste à 1,28 cm du bassin"
+    largeur_px: 2880
+  - fichier: profil-max-hanche.png
+    vue: profil
+    pose: max
+    sujet: hanche
+    legende: "de profil : centre de hanche à y −9,70 cm (± 1,59) ; flexion 121,4°, la cuisse à 7,68 cm de l'avant-bras"
+    largeur_px: 2880
+  - fichier: face-max-jambe.png
+    vue: face
+    pose: max
+    sujet: jambe
+    legende: "genou et cheville aux butées : genou 141,0° / 0,5° ; cheville 21,0° / 51,0° ; inversion / éversion 21,25°"
+    largeur_px: 2880
+  - fichier: trois-quarts-max-jambe.png
+    vue: trois-quarts
+    pose: max
+    sujet: jambe
+    legende: "de trois-quarts : la sous-talienne oblique (42° / 23°) sous la talo-crurale"
+    largeur_px: 2880
+  - fichier: profil-max-jambe.png
+    vue: profil
+    pose: max
+    sujet: jambe
+    legende: "de profil : genou fléchi à 141°, le tibia à 1,14 cm de la cuisse ; axe du genou 2,5 mm derrière la ligne hanche–cheville"
+    largeur_px: 2880
+  - fichier: face-90-assise.png
+    vue: face
+    pose: 90
+    sujet: assise
+    legende: "assise, hanche 90° et genou 90° : aucun contact, jambe à 4,03 cm du corps"
+    largeur_px: 1800
+  - fichier: trois-quarts-90-assise.png
+    vue: trois-quarts
+    pose: 90
+    sujet: assise
+    legende: "assise de trois-quarts"
+    largeur_px: 1800
+  - fichier: profil-90-assise.png
+    vue: profil
+    pose: 90
+    sujet: assise
+    legende: "assise de profil"
+    largeur_px: 1800
+  - fichier: face-140-genoux.png
+    vue: face
+    pose: 140
+    sujet: genoux
+    legende: "à genoux, genou 140° et flexion plantaire 50° : aucun contact, jambe à 3,44 cm du corps"
+    largeur_px: 1800
+  - fichier: trois-quarts-140-genoux.png
+    vue: trois-quarts
+    pose: 140
+    sujet: genoux
+    legende: "à genoux de trois-quarts"
+    largeur_px: 1800
+  - fichier: profil-140-genoux.png
+    vue: profil
+    pose: 140
+    sujet: genoux
+    legende: "à genoux de profil : le talon remonte derrière la cuisse"
+    largeur_px: 1800
+  - fichier: face-90-fente.png
+    vue: face
+    pose: 90
+    sujet: fente
+    legende: "fente : jambe avant 90° / 90°, jambe arrière en extension 20° ; aucun contact"
+    largeur_px: 1800
+  - fichier: trois-quarts-90-fente.png
+    vue: trois-quarts
+    pose: 90
+    sujet: fente
+    legende: "fente de trois-quarts : jambes à 4,03 et 2,93 cm du corps"
+    largeur_px: 1800
+  - fichier: profil-90-fente.png
+    vue: profil
+    pose: 90
+    sujet: fente
+    legende: "fente de profil"
+    largeur_px: 1800

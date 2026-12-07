@@ -1,0 +1,126 @@
+{
+  "echantillons": 128,
+  "jeton": "2026-12-08T00:22:16",
+  "planches": [
+    {
+      "fichier": "face-max-hanche.png",
+      "largeur_px": 2880,
+      "hauteur_px": 1640,
+      "web": "face-max-hanche-web.jpg",
+      "web_largeur_px": 1600,
+      "vue": "face"
+    },
+    {
+      "fichier": "trois-quarts-max-hanche.png",
+      "largeur_px": 2880,
+      "hauteur_px": 1640,
+      "web": "trois-quarts-max-hanche-web.jpg",
+      "web_largeur_px": 1600,
+      "vue": "trois-quarts"
+    },
+    {
+      "fichier": "profil-max-hanche.png",
+      "largeur_px": 2880,
+      "hauteur_px": 1640,
+      "web": "profil-max-hanche-web.jpg",
+      "web_largeur_px": 1600,
+      "vue": "profil"
+    },
+    {
+      "fichier": "face-max-jambe.png",
+      "largeur_px": 2880,
+      "hauteur_px": 1640,
+      "web": "face-max-jambe-web.jpg",
+      "web_largeur_px": 1600,
+      "vue": "face"
+    },
+    {
+      "fichier": "trois-quarts-max-jambe.png",
+      "largeur_px": 2880,
+      "hauteur_px": 1640,
+      "web": "trois-quarts-max-jambe-web.jpg",
+      "web_largeur_px": 1600,
+      "vue": "trois-quarts"
+    },
+    {
+      "fichier": "profil-max-jambe.png",
+      "largeur_px": 2880,
+      "hauteur_px": 1640,
+      "web": "profil-max-jambe-web.jpg",
+      "web_largeur_px": 1600,
+      "vue": "profil"
+    },
+    {
+      "fichier": "face-90-assise.png",
+      "largeur_px": 1800,
+      "hauteur_px": 1640,
+      "web": "face-90-assise-web.jpg",
+      "web_largeur_px": 1600,
+      "vue": "face"
+    },
+    {
+      "fichier": "trois-quarts-90-assise.png",
+      "largeur_px": 1800,
+      "hauteur_px": 1640,
+      "web": "trois-quarts-90-assise-web.jpg",
+      "web_largeur_px": 1600,
+      "vue": "trois-quarts"
+    },
+    {
+      "fichier": "profil-90-assise.png",
+      "largeur_px": 1800,
+      "hauteur_px": 1640,
+      "web": "profil-90-assise-web.jpg",
+      "web_largeur_px": 1600,
+      "vue": "profil"
+    },
+    {
+      "fichier": "face-140-genoux.png",
+      "largeur_px": 1800,
+      "hauteur_px": 1640,
+      "web": "face-140-genoux-web.jpg",
+      "web_largeur_px": 1600,
+      "vue": "face"
+    },
+    {
+      "fichier": "trois-quarts-140-genoux.png",
+      "largeur_px": 1800,
+      "hauteur_px": 1640,
+      "web": "trois-quarts-140-genoux-web.jpg",
+      "web_largeur_px": 1600,
+      "vue": "trois-quarts"
+    },
+    {
+      "fichier": "profil-140-genoux.png",
+      "largeur_px": 1800,
+      "hauteur_px": 1640,
+      "web": "profil-140-genoux-web.jpg",
+      "web_largeur_px": 1600,
+      "vue": "profil"
+    },
+    {
+      "fichier": "face-90-fente.png",
+      "largeur_px": 1800,
+      "hauteur_px": 1640,
+      "web": "face-90-fente-web.jpg",
+      "web_largeur_px": 1600,
+      "vue": "face"
+    },
+    {
+      "fichier": "trois-quarts-90-fente.png",
+      "largeur_px": 1800,
+      "hauteur_px": 1640,
+      "web": "trois-quarts-90-fente-web.jpg",
+      "web_largeur_px": 1600,
+      "vue": "trois-quarts"
+    },
+    {
+      "fichier": "profil-90-fente.png",
+      "largeur_px": 1800,
+      "hauteur_px": 1640,
+      "web": "profil-90-fente-web.jpg",
+      "web_largeur_px": 1600,
+      "vue": "profil"
+    }
+  ]
+}
