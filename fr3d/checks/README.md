@@ -10,6 +10,7 @@
 | `coude.py` | les six contrôles du coude à axe incliné (FR3DV2-4) : angle de port, symétrie, un seul DDL, jeu, main devant l'épaule, jeu main–hanche |
 | `epaule.py` | épaule B2 : rotule retenue (trois rotations, translations bloquées), butées propres (ou juste avant le corps, mesuré), jeux bille / coque et tige / lumière, distances à fond de course (scène) |
 | `poignet.py` | poignet B4 : deux DDL (un par étage du croisillon), jeux, coude B3 intact avec la prono-supination, distances à fond de course (scène) |
+| `colonne.py` | colonne A1 et cou A4 : butées mesurées rotule par rotule et sommées, répartition sur plusieurs rotules, cibles et symétrie, butée sur la surface prévue, segment hanche → thorax sur la silhouette, 160 cm tenus (segment qui absorbe), pivots du cou, distances à fond de course (scène) |
 
 Tous renvoient une liste d'erreurs (vide = conforme) et ne dépendent pas de l'ordre des sommets.
 Limite : la collision porte sur le maillage facetté ; un jeu inférieur à la flèche de corde n'est

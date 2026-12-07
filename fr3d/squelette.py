@@ -7,7 +7,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 
-from fr3d.articulations import b2_epaule, b3_coude, b4_poignet, c1_hanche
+from fr3d.articulations import a1_lombaire, a4_cou, b2_epaule, b3_coude, b4_poignet, c1_hanche
 from fr3d.conventions import COTES, nom_os
 from fr3d.measures.proportions import cote as mesure
 from fr3d.mesh.maillage import Vec
@@ -24,15 +24,23 @@ class Os:
 def os_du_squelette() -> list[Os]:
     h = mesure("hauteur_hanche")
     out = [Os(nom_os("bassin"), None, (0.0, 0.0, h), (0.0, 0.0, h + 10.0))]
+    # Tronc (FR3DV2-4, étape 4) : A1 colonne bassin -> lombaire_1..3 -> thorax ; A4 cou thorax -> cervicales -> tête.
+    parent = "bassin"
+    for nom, (t, q) in sorted(a1_lombaire.os_du_module().items(), key=lambda kv: a1_lombaire.os_des_etages().index(kv[0])):
+        out.append(Os(nom_os(nom), nom_os(parent), t, q))
+        parent = nom
+    for nom, (t, q) in sorted(a4_cou.os_du_module().items(), key=lambda kv: a4_cou.os_des_etages().index(kv[0])):
+        out.append(Os(nom_os(nom), nom_os(parent), t, q))
+        parent = nom
     for c in COTES:
         x, y, z = c1_hanche.centre(c)
         out.append(Os(nom_os("femur", c), nom_os("bassin"), (x, y, z), (x, y, mesure("hauteur_genou"))))
-        # Membre supérieur, posé sur l'ossature retenue (Dummy 13 réglée). La clavicule n'a pas encore de
-        # parent : la cage (D2) et le module clavicule / omoplate (B1) ne sont pas construits.
+        # Membre supérieur, posé sur l'ossature retenue (Dummy 13 réglée). La clavicule est portée par le thorax
+        # (étape 4) ; le module clavicule / omoplate (B1) n'est pas construit : elle y est fixe.
         # B2 épaule : clavicule -> humérus ; B3 coude : humérus -> avant-bras ; B4 : avant-bras -> radius
         # (prono-supination dans l'avant-bras) -> carpe (croisillon) -> main.
         cl = b2_epaule.os_du_module(c)["clavicule"]
-        out.append(Os(nom_os("clavicule", c), None, cl[0], cl[1]))
+        out.append(Os(nom_os("clavicule", c), nom_os("thorax"), cl[0], cl[1]))
         h, ab = b3_coude.os_du_module(c)["humerus"], b3_coude.os_du_module(c)["avant_bras"]
         out.append(Os(nom_os("humerus", c), nom_os("clavicule", c), h[0], h[1]))
         out.append(Os(nom_os("avant_bras", c), nom_os("humerus", c), ab[0], ab[1]))

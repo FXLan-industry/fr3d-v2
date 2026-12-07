@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import math
 import os
 import subprocess
 import sys
@@ -73,7 +74,10 @@ def geometrie_et_controles(b: Build) -> dict:
             cle = f"{f.code}_{f.slug}" + (f".{c}" if c else "")
             b.etape(f"{cle} : contrôles propres", mod.controles_propres(c))
             b.etape(f"{cle} : aucune collision au repos", amplitudes.collisions_repos(mod, c))
-            mesures = amplitudes.mesurer(mod, c, precision_deg=getattr(mod, "PRECISION_AMPLITUDE_DEG", 0.5))
+            precision = getattr(mod, "PRECISION_AMPLITUDE_DEG", 0.5)
+            # un module à plusieurs rotules (colonne, cou) mesure chaque rotule et additionne (fr3d.checks.colonne)
+            mesures = (mod.mesurer_amplitudes(c, precision_deg=precision) if hasattr(mod, "mesurer_amplitudes")
+                       else amplitudes.mesurer(mod, c, precision_deg=precision))
             print(f"        amplitudes mesurées ({f.statut}) :")
             for m in mesures:
                 print(f"          {m.ligne()}")
@@ -90,7 +94,125 @@ def geometrie_et_controles(b: Build) -> dict:
     controles_coude(b, rapport)
     controles_longueurs(b, rapport)
     controles_epaule_poignet(b, rapport)
+    controles_colonne_cou(b, rapport)
     return rapport
+
+
+def controles_colonne_cou(b: Build, rapport: dict):
+    """Colonne A1 et cou A4 (FR3DV2-4, étape 4) : un contrôle par exigence, sur les modules et sur l'artefact de
+    la scène (ossature entière, silhouette)."""
+    from fr3d.articulations import a1_lombaire as A1
+    from fr3d.articulations import a4_cou as A4
+    from fr3d.checks import colonne as cc
+    from fr3d.exploration import dummy13
+    mods = implementes()
+    if A1 not in mods or A4 not in mods:
+        return
+    rapport["colonne_cou"] = []
+
+    def etape(titre, lignes, erreurs):
+        for ligne in lignes:
+            print(f"        {ligne}")
+        b.etape(titre, erreurs)
+        rapport["colonne_cou"].append({"controle": titre, "mesures": lignes, "erreurs": erreurs})
+
+    chemin = RACINE / cc.ARTEFACT
+    art = json.loads(chemin.read_text(encoding="utf-8")) if chemin.is_file() else None
+    if art is None:
+        etape("A1/A4 : artefact de scène", [], [f"artefact de scène absent ({cc.ARTEFACT})"])
+        return
+    err = []
+    if art.get("parametres") != cc.parametres_scene():
+        err.append(f"artefact {cc.ARTEFACT} périmé : paramètres de A1 ou A4 changés, relancer la scène")
+    if art.get("ossature", {}).get("reglages") != dummy13.reglages_dict():
+        err.append(f"artefact {cc.ARTEFACT} périmé : réglages de l'ossature changés, relancer la scène")
+    err += [f"scène : {e}" for e in art.get("erreurs", [])]
+    etape("A1/A4 0. artefact de scène à jour, scène sans erreur", [f"{cc.ARTEFACT}, Blender {art.get('blender')}"], err)
+
+    # --- A1 1. les deux mesures de la silhouette, et les paramètres qui en viennent
+    S = art["silhouette"]
+    ret, L, R = S["retenu"], S["cotes"]["L"], S["cotes"]["R"]
+    H = cc.H
+    lignes = [
+        f"(a) profondeur du centre de hanche (axe cheville -> genou prolongé, vue de profil) : y = "
+        f"{L['profondeur_hanche']['y']:.2f} cm (G) / {R['profondeur_hanche']['y']:.2f} cm (D) ; "
+        f"{L['profondeur_hanche']['derriere_le_pli']:.2f} cm derrière le pli de l'aine, à "
+        f"{L['profondeur_hanche']['position_dans_l_epaisseur']:.1%} de l'épaisseur du bassin "
+        f"({L['profondeur_hanche']['epaisseur']:.2f} cm) ; ossature y = {A1.repere_ossature('hanche')[1]:.2f} cm",
+        f"    contrôles : milieu de l'épaisseur {L['profondeur_hanche']['controle_milieu_epaisseur']:.2f} cm, axe des "
+        f"tranches de cuisse {L['controle_axe_cuisse']['y']:.2f} cm",
+        f"(b) base du thorax (cassure du périmètre du tronc) : {L['base_thorax']['z']:.2f} cm = "
+        f"{L['base_thorax']['z'] / H:.4f} H (G = D : {R['base_thorax']['z']:.2f}) ; taille {L['base_thorax']['z_taille']:.2f}, "
+        f"sein {L['base_thorax']['z_debut_sein']:.2f} ; sensibilité "
+        + ", ".join(f"{v:.2f}" for v in L["base_thorax_sensibilite"].values()),
+        f"paramètres : HAUTEUR_BASE_THORAX_CM = {A1.HAUTEUR_BASE_THORAX_CM}, PROFONDEUR_HANCHE_Y_CM = {A1.PROFONDEUR_HANCHE_Y_CM}",
+    ]
+    err = []
+    if abs(A1.HAUTEUR_BASE_THORAX_CM - ret["base_thorax_z_cm"]) > 0.01:
+        err.append(f"HAUTEUR_BASE_THORAX_CM {A1.HAUTEUR_BASE_THORAX_CM} != mesure {ret['base_thorax_z_cm']}")
+    if abs(A1.PROFONDEUR_HANCHE_Y_CM - ret["profondeur_hanche_y_cm"]) > 0.01:
+        err.append(f"PROFONDEUR_HANCHE_Y_CM {A1.PROFONDEUR_HANCHE_Y_CM} != mesure {ret['profondeur_hanche_y_cm']}")
+    etape("A1 1. mesures de la silhouette : profondeur de hanche et base du thorax", lignes, err)
+
+    # --- A1 2. segment hanche -> thorax sur la silhouette, 160 cm tenus, segment qui absorbe
+    hanche = A1.hauteur_hanche()
+    torse, sommet = A1.repere_ossature("torse")[2], A1.repere_ossature("sommet")[2]
+    avant = cc.chaine_hauteur(hanche, torse, torse, sommet)
+    apres = cc.chaine_hauteur(hanche, A1.centre()[2], torse, sommet)
+    sa, sp = avant["segments_cm"], apres["segments_cm"]
+    etape("A1 2. segment hanche -> thorax sur la silhouette ; hauteur 160,00 cm, le thorax absorbe", [
+        f"segment hanche -> base du thorax : avant {sa['colonne']:.2f} cm, silhouette {ret['segment_hanche_thorax_cm']:.2f} cm "
+        f"({ret['segment_hanche_thorax_cm'] / H:.4f} H), après {sp['colonne']:.2f} cm ; écart avant "
+        f"{sa['colonne'] - ret['segment_hanche_thorax_cm']:+.2f} cm",
+        f"hauteur avant {avant['hauteur_cm']:.4f} cm, après {apres['hauteur_cm']:.4f} cm ; colonne "
+        f"{sp['colonne'] - sa['colonne']:+.4f} cm, thorax (équerre) {sp['thorax_equerre'] - sa['thorax_equerre']:+.4f} cm ; "
+        f"sol -> hanche et poitrine -> sommet inchangés"],
+        cc.controle_segment(A1.centre()[2], ret["base_thorax_z_cm"], hanche) + cc.controle_hauteur(avant, apres))
+
+    for mod, cle in ((A1, "colonne"), (A4, "cou")):
+        code = f"{mod.FICHE.code}_{mod.FICHE.slug}"
+        bt = cc.butees_par_rotule(mod)
+        mesures = cc.amplitudes_totales(mod)
+        etape(f"{code} 3. le mouvement se répartit sur {len(mod.liaisons())} rotules (jamais une seule charnière)",
+              [f"{mv} : " + " + ".join(f"{x:.2f}°" for x in v) + f" = {math.fsum(v):.2f}°" for mv, v in bt.items()],
+              cc.controle_plusieurs_segments(bt))
+        contacts = cc.premiers_contacts(mod)
+        etape(f"{code} 4. amplitudes visées atteintes (mesurées), symétriques, chaque butée sur la surface prévue",
+              [f"{m.mouvement} : visée {m.cible_deg:.0f}°, mesurée {m.butee_deg}°, écart {m.butee_deg - m.cible_deg:+.1f}°"
+               for m in mesures], cc.controle_cibles(mesures) + cc.controle_symetrie(mesures)
+              + cc.controle_contacts_prevus(contacts))
+        groupes = ("thorax_bassin",) if cle == "colonne" else ("tete_thorax", "tete_epaules")
+        lignes = []
+        for mv, r in sorted(art[cle].items()):
+            lignes.append(f"{mv} {r['total_deg']}° : " + ", ".join(f"{g.replace('_', ' / ')} {cc.cm_h(r['distances_cm'][g])}"
+                                                               for g in groupes)
+                          + ("" if cle == "cou" else f" ; haut / bas du corps {cc.cm_h(r['distances_cm']['haut_du_corps_bas_du_corps'])}"))
+            if r.get("bras"):
+                bb = r["bras"]
+                lignes.append(f"    bras {bb['cote']} pendant : il touche la hanche / la cuisse à "
+                              f"{bb['inclinaison_disponible_bras_pendant_deg']}° d'inclinaison ; à {r['total_deg']}°, "
+                              f"écarté de {bb['abduction_posee_deg']}° (abduction d'épaule ; nécessaire "
+                              f"{bb['abduction_necessaire_deg']}°)")
+        e = cc.controle_scene_distances(art[cle], bt, groupes)
+        e += [f"{mv} : contact {x}" for mv, r in sorted(art[cle].items()) for x in r["contacts_inattendus"]]
+        titre = ("aucun contact thorax / bassin à fond de course" if cle == "colonne"
+                 else "la tête ne touche ni le thorax ni les épaules à fond de course")
+        etape(f"{code} 5. {titre} (scène)", lignes, e)
+
+    # --- A4 6. pivots du cou inchangés, regard neutre
+    pv = art["pivots"]
+    e = cc.controle_pivots_cou(A4.centres(), A1.repere_ossature("cou"), A1.repere_ossature("tete"))
+    if not pv["tete_au_repos_matrice_identite"]:
+        e.append("scène : la tête n'est pas à sa place au repos")
+    etape("A4_cou 6. pivots du cou inchangés (pivot de tête de la passe 1), tête et regard au repos inchangés",
+          [f"pivot bas {tuple(round(x, 3) for x in A4.centres()[0])}, pivot de tête {tuple(round(x, 3) for x in A4.centres()[1])}",
+           f"tête de Dummy 13 au repos à sa place : {pv['tete_au_repos_matrice_identite']}"], e)
+
+    # --- non-régression de l'étape 3 (épaule) avec le nouveau tronc
+    ri = art["epaule_rotation_interne"]
+    etape("B2_epaule 5bis. rotation interne à sa butée (62°, assumée) : le membre ne touche pas le nouveau tronc (scène)",
+          [f"{c} : {r['butee_deg']}°, membre / tronc {cc.cm_h(r['membre_tronc_cm'])}" for c, r in sorted(ri.items())],
+          [f"{c} : contact membre / tronc" for c, r in sorted(ri.items()) if r["membre_tronc_cm"] is None or r["membre_tronc_cm"] <= 0])
 
 
 def _butees(rapport: dict, cle: str) -> dict:
