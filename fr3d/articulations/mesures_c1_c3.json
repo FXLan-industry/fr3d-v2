@@ -84,9 +84,33 @@
       "tete_metatarsiens_z": 1.8,
       "segments": 48
     },
+    "C4_orteils": {
+      "rayon_axe": 0.25,
+      "jeu_radial": 0.03,
+      "jeu_axial": 0.05,
+      "largeur_tenon": 1.6,
+      "rayon_tenon": 0.9,
+      "epaisseur_joue": 0.5,
+      "rayon_joue": 1.1,
+      "depassement_axe": 0.1,
+      "distance_pont": 1.7,
+      "angle_pont_deg": -35.0,
+      "rayon_pont": 0.4,
+      "rayon_bras_pont": 0.3,
+      "rayon_bec": 0.22,
+      "distance_pont_avant": 1.5,
+      "rayon_pont_avant": 0.4,
+      "rayon_phalanges": 0.45,
+      "bout_orteils_y": -22.0,
+      "bout_orteils_z": 1.0,
+      "butee_extension_deg": 61.0,
+      "butee_flexion_deg": 0.5,
+      "segments": 48
+    },
     "jambe": {
       "recul_axe_genou_cm": 0.25,
       "y_cheville_cm": -5.6298,
+      "inclinaison_pied_repos_deg": 0.0,
       "coupes": {
         "cuisse": {
           "bas": 0.6,
@@ -1013,8 +1037,8 @@
               "paire": "FR2_sq_cheville_joue_st_avant.L / D13_hand.L"
             },
             "autre_jambe": {
-              "cm": 14.0116,
-              "paire": "FR2_sq_cheville_avant_pied.L / FR2_sq_cheville_avant_pied.R"
+              "cm": 12.0402,
+              "paire": "FR2_sq_orteils_pont_avant.L / FR2_sq_orteils_axe.R"
             },
             "meme_jambe": {
               "cm": 0.559,
@@ -1163,8 +1187,8 @@
               "paire": "FR2_sq_cheville_joue_st_avant.R / D13_hand.R"
             },
             "autre_jambe": {
-              "cm": 14.0116,
-              "paire": "FR2_sq_cheville_avant_pied.R / FR2_sq_cheville_avant_pied.L"
+              "cm": 12.0402,
+              "paire": "FR2_sq_orteils_pont_avant.R / FR2_sq_orteils_axe.L"
             },
             "meme_jambe": {
               "cm": 0.559,
@@ -1893,7 +1917,7 @@
   "cameras": {
     "hanche_face": {
       "objet": "REF_camera_hanche_face",
-      "ortho_scale_cm": 467.413,
+      "ortho_scale_cm": 468.349,
       "resolution": [
         2880,
         1640
@@ -1901,7 +1925,7 @@
     },
     "hanche_trois-quarts": {
       "objet": "REF_camera_hanche_trois-quarts",
-      "ortho_scale_cm": 475.713,
+      "ortho_scale_cm": 476.457,
       "resolution": [
         2880,
         1640
@@ -1909,7 +1933,7 @@
     },
     "hanche_profil": {
       "objet": "REF_camera_hanche_profil",
-      "ortho_scale_cm": 449.222,
+      "ortho_scale_cm": 455.279,
       "resolution": [
         2880,
         1640
@@ -1917,7 +1941,7 @@
     },
     "jambe_face": {
       "objet": "REF_camera_jambe_face",
-      "ortho_scale_cm": 389.086,
+      "ortho_scale_cm": 400.927,
       "resolution": [
         2880,
         1640
@@ -1925,7 +1949,7 @@
     },
     "jambe_trois-quarts": {
       "objet": "REF_camera_jambe_trois-quarts",
-      "ortho_scale_cm": 389.086,
+      "ortho_scale_cm": 400.927,
       "resolution": [
         2880,
         1640
@@ -1933,7 +1957,7 @@
     },
     "jambe_profil": {
       "objet": "REF_camera_jambe_profil",
-      "ortho_scale_cm": 389.086,
+      "ortho_scale_cm": 400.927,
       "resolution": [
         2880,
         1640
@@ -1941,7 +1965,7 @@
     },
     "assise_face": {
       "objet": "REF_camera_assise_face",
-      "ortho_scale_cm": 176.298,
+      "ortho_scale_cm": 177.323,
       "resolution": [
         1800,
         1640
@@ -1949,7 +1973,7 @@
     },
     "assise_trois-quarts": {
       "objet": "REF_camera_assise_trois-quarts",
-      "ortho_scale_cm": 176.298,
+      "ortho_scale_cm": 177.323,
       "resolution": [
         1800,
         1640
@@ -1957,7 +1981,7 @@
     },
     "assise_profil": {
       "objet": "REF_camera_assise_profil",
-      "ortho_scale_cm": 176.298,
+      "ortho_scale_cm": 177.323,
       "resolution": [
         1800,
         1640
@@ -1989,7 +2013,7 @@
     },
     "fente_face": {
       "objet": "REF_camera_fente_face",
-      "ortho_scale_cm": 224.764,
+      "ortho_scale_cm": 225.789,
       "resolution": [
         1800,
         1640
@@ -1997,7 +2021,7 @@
     },
     "fente_trois-quarts": {
       "objet": "REF_camera_fente_trois-quarts",
-      "ortho_scale_cm": 224.764,
+      "ortho_scale_cm": 225.789,
       "resolution": [
         1800,
         1640
@@ -2005,7 +2029,7 @@
     },
     "fente_profil": {
       "objet": "REF_camera_fente_profil",
-      "ortho_scale_cm": 224.764,
+      "ortho_scale_cm": 225.789,
       "resolution": [
         1800,
         1640

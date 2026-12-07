@@ -1,0 +1,1281 @@
+{
+  "ticket": "FR3DV2-4",
+  "etape": "6 — C4 orteils",
+  "blender": "4.5.9 LTS",
+  "script": "fr3d/blender/scene_orteils.py",
+  "silhouette": {
+    "hauteur_mesuree_cm": 160.0,
+    "bundle_sha256": "3c121505651140ceb4d69fd1d8923f7788ffadd81672f5be14845a5f2c75c137"
+  },
+  "parametres": {
+    "C1_hanche": {
+      "rayon_rotule": 2.3,
+      "jeu_radial": 0.03,
+      "epaisseur_coque": 0.6,
+      "rayon_tige": 0.7,
+      "jeu_lumiere": 0.05,
+      "demi_angle_meridien_deg": 30.0,
+      "butee_flexion_deg": 121.0,
+      "butee_extension_deg": 21.0,
+      "butee_abduction_deg": 46.0,
+      "butee_adduction_deg": 9.0,
+      "butee_rotation_interne_deg": 36.0,
+      "butee_rotation_externe_deg": 46.0,
+      "rayon_fut": 1.1,
+      "distance_butees": 5.5,
+      "rayon_butee": 0.5,
+      "rayon_bras_butee": 0.4,
+      "recul_bras_butee": 0.35,
+      "pas_coque_deg": 3.0,
+      "segments": 48
+    },
+    "C2_genou": {
+      "rayon_axe": 0.6,
+      "jeu_radial": 0.03,
+      "jeu_axial": 0.05,
+      "largeur_tenon": 3.0,
+      "rayon_tenon": 2.0,
+      "epaisseur_joue": 0.9,
+      "depassement_vis": 0.15,
+      "rayon_tete_vis": 1.0,
+      "epaisseur_tete_vis": 0.4,
+      "rayon_ecrou": 0.95,
+      "epaisseur_ecrou": 0.5,
+      "rayon_pont": 1.0,
+      "rayon_fut_femur": 1.2,
+      "rayon_fut_tibia": 1.2,
+      "rayon_bec": 0.5,
+      "butee_flexion_deg": 141.0,
+      "butee_extension_deg": 0.5,
+      "segments": 64
+    },
+    "C3_cheville": {
+      "rayon_axe_tc": 0.45,
+      "jeu_radial": 0.03,
+      "jeu_axial": 0.05,
+      "largeur_tenon_tc": 2.2,
+      "rayon_tenon_tc": 1.6,
+      "epaisseur_joue": 0.6,
+      "depassement_axe": 0.15,
+      "distance_pont_tc": 2.6,
+      "rayon_pont_tc": 0.6,
+      "rayon_bec_tc": 0.4,
+      "rayon_fut_tibia": 1.0,
+      "butee_dorsale_deg": 21.0,
+      "butee_plantaire_deg": 51.0,
+      "rayon_axe_st": 0.4,
+      "longueur_bague": 2.0,
+      "rayon_bague": 1.0,
+      "epaisseur_joue_st": 0.5,
+      "rayon_joue_st": 0.8,
+      "distance_pont_st": 2.2,
+      "rayon_pont_st": 0.45,
+      "rayon_bec_st": 0.35,
+      "rayon_col": 0.5,
+      "distance_col": 2.2,
+      "butee_inversion_deg": 21.0,
+      "butee_eversion_deg": 21.0,
+      "rayon_patte": 0.6,
+      "longueur_patte": 0.8,
+      "rayon_barre": 0.6,
+      "talon_y": -1.46,
+      "talon_z": 2.2,
+      "tete_metatarsiens_y": -16.71,
+      "tete_metatarsiens_z": 1.8,
+      "segments": 48
+    },
+    "C4_orteils": {
+      "rayon_axe": 0.25,
+      "jeu_radial": 0.03,
+      "jeu_axial": 0.05,
+      "largeur_tenon": 1.6,
+      "rayon_tenon": 0.9,
+      "epaisseur_joue": 0.5,
+      "rayon_joue": 1.1,
+      "depassement_axe": 0.1,
+      "distance_pont": 1.7,
+      "angle_pont_deg": -35.0,
+      "rayon_pont": 0.4,
+      "rayon_bras_pont": 0.3,
+      "rayon_bec": 0.22,
+      "distance_pont_avant": 1.5,
+      "rayon_pont_avant": 0.4,
+      "rayon_phalanges": 0.45,
+      "bout_orteils_y": -22.0,
+      "bout_orteils_z": 1.0,
+      "butee_extension_deg": 61.0,
+      "butee_flexion_deg": 0.5,
+      "segments": 48
+    },
+    "jambe": {
+      "recul_axe_genou_cm": 0.25,
+      "y_cheville_cm": -5.6298,
+      "inclinaison_pied_repos_deg": 0.0,
+      "coupes": {
+        "cuisse": {
+          "bas": 0.6,
+          "haut": 1.85
+        },
+        "tibia": {
+          "haut": -0.6,
+          "bas": -2.2
+        },
+        "bassin_x": 0.47
+      }
+    }
+  },
+  "ossature": {
+    "reglages": {
+      "genou_cm_160": 2.9,
+      "epaules_cm_160": 0.0,
+      "epaule_haut_cm_160": 2.3,
+      "avant_bras_cm_160": 1.5,
+      "hanche_cm_160": 4.0,
+      "femur_cm_160": -3.454,
+      "avancee_hanche_cm_160": 3.0826
+    },
+    "retires_jambes": [
+      "D13_hip.",
+      "D13_knee.",
+      "D13_ankle."
+    ],
+    "coupes": {
+      "bassin": {
+        "plan_y_local_cm_figurine": -0.47,
+        "boucles_de_coupe": 1,
+        "ferme": true,
+        "sommets_apres": 5205
+      },
+      "cuisse": {
+        "bas": {
+          "plan_y_local_cm_figurine": 0.32344,
+          "boucles_de_coupe": 1,
+          "ferme": true,
+          "sommets_apres": 941,
+          "plan_y_origine": 0.6,
+          "note": "plan en coordonnées étirées"
+        },
+        "haut": {
+          "plan_y_local_cm_figurine": 1.85,
+          "boucles_de_coupe": 2,
+          "ferme": true,
+          "sommets_apres": 891,
+          "plan_y_origine": 1.85,
+          "note": "plan en coordonnées étirées"
+        }
+      },
+      "tibia": {
+        "haut": {
+          "plan_y_local_cm_figurine": -0.83334,
+          "boucles_de_coupe": 1,
+          "ferme": true,
+          "sommets_apres": 4160,
+          "plan_y_origine": -0.6,
+          "note": "plan en coordonnées étirées"
+        },
+        "bas": {
+          "plan_y_local_cm_figurine": -2.21877,
+          "boucles_de_coupe": 1,
+          "ferme": true,
+          "sommets_apres": 132,
+          "plan_y_origine": -2.2,
+          "note": "plan en coordonnées étirées"
+        }
+      }
+    },
+    "coques_dans_la_scene": []
+  },
+  "valeur_contact": -1.0,
+  "hauteur_reference_cm": 160.0,
+  "protocole": {
+    "autre_jambe": "au repos (debout) pendant chaque mesure de butée",
+    "exclus_de_la_distance": "pièces de C4 portées par le pied (tenon, axe, pont de butée) : leur contact est la butée (`butee_contact`)",
+    "sol": "plan z = 0 ; la hauteur de 160,00 cm se mesure depuis la semelle : rien ne passe dessous",
+    "paire_triviale": "à la butée, la paire la plus proche est orteils / barre du pied (même pied) : elle n'informe pas FR3DV2-24 ; ce qui l'informe, c'est l'axe, sa position, l'amplitude et le sol",
+    "equilibre": "hors critère : pas de modèle de masses"
+  },
+  "butees_modules_deg": {
+    "C4_orteils": {
+      "L": {
+        "extension": 61.0,
+        "flexion": 0.5
+      },
+      "R": {
+        "extension": 61.0,
+        "flexion": 0.5
+      }
+    }
+  },
+  "repos": {
+    "contacts_inattendus": [],
+    "sol": {
+      "point_bas_cm": 0.55,
+      "piece_la_plus_basse": "FR2_sq_orteils_bout.L",
+      "pieds": {
+        "L": {
+          "tete_metatarsiens": {
+            "axe_z": 1.8,
+            "dessous_z": 0.7
+          },
+          "bout_orteils": {
+            "centre_z": 1.0,
+            "dessous_z": 0.55
+          },
+          "talon": {
+            "centre_z": 2.2,
+            "dessous_z": 1.6
+          },
+          "point_bas": {
+            "z": 0.55,
+            "piece": "FR2_sq_orteils_bout.L"
+          }
+        },
+        "R": {
+          "tete_metatarsiens": {
+            "axe_z": 1.8,
+            "dessous_z": 0.7
+          },
+          "bout_orteils": {
+            "centre_z": 1.0,
+            "dessous_z": 0.55
+          },
+          "talon": {
+            "centre_z": 2.2,
+            "dessous_z": 1.6
+          },
+          "point_bas": {
+            "z": 0.55,
+            "piece": "FR2_sq_orteils_bout.R"
+          }
+        }
+      }
+    }
+  },
+  "axe": {
+    "L": {
+      "centre": [
+        9.4535,
+        -16.71,
+        1.8
+      ],
+      "direction": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "axe_de_l_extension": [
+        -1.0,
+        -0.0,
+        -0.0
+      ],
+      "definition": "axe transverse des 1re et 2e têtes (Bojsen-Møller 1979), parallèle à X",
+      "y_cm": -16.71,
+      "z_cm": 1.8,
+      "amplitude_deg": {
+        "extension": 61.0,
+        "flexion": 0.5
+      },
+      "dette": "axe oblique des têtes 2 à 5 non construit"
+    },
+    "R": {
+      "centre": [
+        -9.4535,
+        -16.71,
+        1.8
+      ],
+      "direction": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "axe_de_l_extension": [
+        -1.0,
+        0.0,
+        0.0
+      ],
+      "definition": "axe transverse des 1re et 2e têtes (Bojsen-Møller 1979), parallèle à X",
+      "y_cm": -16.71,
+      "z_cm": 1.8,
+      "amplitude_deg": {
+        "extension": 61.0,
+        "flexion": 0.5
+      },
+      "dette": "axe oblique des têtes 2 à 5 non construit"
+    }
+  },
+  "butees": {
+    "C4_orteils": {
+      "L": {
+        "extension": {
+          "distance_cm": 0.1601,
+          "paire": "FR2_sq_orteils_joue_mediale.L / FR2_sq_cheville_avant_pied.L",
+          "cible": "meme_jambe",
+          "par_cible": {
+            "tronc_bras": {
+              "cm": 58.165,
+              "paire": "FR2_sq_orteils_bout.L / D13_hand.L"
+            },
+            "autre_jambe": {
+              "cm": 16.107,
+              "paire": "FR2_sq_orteils_joue_mediale.L / FR2_sq_orteils_axe.R"
+            },
+            "meme_jambe": {
+              "cm": 0.1601,
+              "paire": "FR2_sq_orteils_joue_mediale.L / FR2_sq_cheville_avant_pied.L"
+            }
+          },
+          "segment_cm": 0.1601,
+          "segment_paire": "FR2_sq_orteils_joue_mediale.L / FR2_sq_cheville_avant_pied.L",
+          "segment_cible": "meme_jambe",
+          "contacts_inattendus": [],
+          "butee_deg": 61.0,
+          "pose": {
+            "orteils": [
+              [
+                "extension",
+                61.0
+              ]
+            ]
+          },
+          "butee_contact": [
+            "FR2_sq_orteils_bec_extension_laterale.L / FR2_sq_orteils_pont_butee.L",
+            "FR2_sq_orteils_bec_extension_mediale.L / FR2_sq_orteils_pont_butee.L"
+          ],
+          "premiere_collision_corps_deg": null,
+          "premiere_collision_paire": null,
+          "sol": {
+            "point_bas_cm": 0.4714,
+            "piece_la_plus_basse": "FR2_sq_orteils_bec_flexion_laterale.L",
+            "pieds": {
+              "L": {
+                "tete_metatarsiens": {
+                  "axe_z": 1.8,
+                  "dessous_z": 0.7
+                },
+                "bout_orteils": {
+                  "centre_z": 6.0389,
+                  "dessous_z": 5.5889
+                },
+                "talon": {
+                  "centre_z": 2.2,
+                  "dessous_z": 1.6
+                },
+                "point_bas": {
+                  "z": 0.4714,
+                  "piece": "FR2_sq_orteils_bec_flexion_laterale.L"
+                }
+              },
+              "R": {
+                "tete_metatarsiens": {
+                  "axe_z": 1.8,
+                  "dessous_z": 0.7
+                },
+                "bout_orteils": {
+                  "centre_z": 1.0,
+                  "dessous_z": 0.55
+                },
+                "talon": {
+                  "centre_z": 2.2,
+                  "dessous_z": 1.6
+                },
+                "point_bas": {
+                  "z": 0.55,
+                  "piece": "FR2_sq_orteils_bout.R"
+                }
+              }
+            }
+          }
+        },
+        "flexion": {
+          "distance_cm": 0.1604,
+          "paire": "FR2_sq_orteils_joue_mediale.L / FR2_sq_cheville_avant_pied.L",
+          "cible": "meme_jambe",
+          "par_cible": {
+            "tronc_bras": {
+              "cm": 60.5134,
+              "paire": "FR2_sq_orteils_bec_extension_laterale.L / D13_hand.L"
+            },
+            "autre_jambe": {
+              "cm": 16.107,
+              "paire": "FR2_sq_orteils_joue_mediale.L / FR2_sq_orteils_axe.R"
+            },
+            "meme_jambe": {
+              "cm": 0.1604,
+              "paire": "FR2_sq_orteils_joue_mediale.L / FR2_sq_cheville_avant_pied.L"
+            }
+          },
+          "segment_cm": 0.1604,
+          "segment_paire": "FR2_sq_orteils_joue_mediale.L / FR2_sq_cheville_avant_pied.L",
+          "segment_cible": "meme_jambe",
+          "contacts_inattendus": [],
+          "butee_deg": 0.5,
+          "pose": {
+            "orteils": [
+              [
+                "flexion",
+                0.5
+              ]
+            ]
+          },
+          "butee_contact": [
+            "FR2_sq_orteils_bec_flexion_laterale.L / FR2_sq_orteils_pont_butee.L",
+            "FR2_sq_orteils_bec_flexion_mediale.L / FR2_sq_orteils_pont_butee.L"
+          ],
+          "premiere_collision_corps_deg": null,
+          "premiere_collision_paire": null,
+          "sol": {
+            "point_bas_cm": 0.5039,
+            "piece_la_plus_basse": "FR2_sq_orteils_bout.L",
+            "pieds": {
+              "L": {
+                "tete_metatarsiens": {
+                  "axe_z": 1.8,
+                  "dessous_z": 0.7
+                },
+                "bout_orteils": {
+                  "centre_z": 0.9539,
+                  "dessous_z": 0.5039
+                },
+                "talon": {
+                  "centre_z": 2.2,
+                  "dessous_z": 1.6
+                },
+                "point_bas": {
+                  "z": 0.5039,
+                  "piece": "FR2_sq_orteils_bout.L"
+                }
+              },
+              "R": {
+                "tete_metatarsiens": {
+                  "axe_z": 1.8,
+                  "dessous_z": 0.7
+                },
+                "bout_orteils": {
+                  "centre_z": 1.0,
+                  "dessous_z": 0.55
+                },
+                "talon": {
+                  "centre_z": 2.2,
+                  "dessous_z": 1.6
+                },
+                "point_bas": {
+                  "z": 0.55,
+                  "piece": "FR2_sq_orteils_bout.R"
+                }
+              }
+            }
+          }
+        }
+      },
+      "R": {
+        "extension": {
+          "distance_cm": 0.1601,
+          "paire": "FR2_sq_orteils_joue_mediale.R / FR2_sq_cheville_avant_pied.R",
+          "cible": "meme_jambe",
+          "par_cible": {
+            "tronc_bras": {
+              "cm": 58.165,
+              "paire": "FR2_sq_orteils_bout.R / D13_hand.R"
+            },
+            "autre_jambe": {
+              "cm": 16.107,
+              "paire": "FR2_sq_orteils_joue_mediale.R / FR2_sq_orteils_axe.L"
+            },
+            "meme_jambe": {
+              "cm": 0.1601,
+              "paire": "FR2_sq_orteils_joue_mediale.R / FR2_sq_cheville_avant_pied.R"
+            }
+          },
+          "segment_cm": 0.1601,
+          "segment_paire": "FR2_sq_orteils_joue_mediale.R / FR2_sq_cheville_avant_pied.R",
+          "segment_cible": "meme_jambe",
+          "contacts_inattendus": [],
+          "butee_deg": 61.0,
+          "pose": {
+            "orteils": [
+              [
+                "extension",
+                61.0
+              ]
+            ]
+          },
+          "butee_contact": [
+            "FR2_sq_orteils_bec_extension_laterale.R / FR2_sq_orteils_pont_butee.R",
+            "FR2_sq_orteils_bec_extension_mediale.R / FR2_sq_orteils_pont_butee.R"
+          ],
+          "premiere_collision_corps_deg": null,
+          "premiere_collision_paire": null,
+          "sol": {
+            "point_bas_cm": 0.4714,
+            "piece_la_plus_basse": "FR2_sq_orteils_bec_flexion_laterale.R",
+            "pieds": {
+              "L": {
+                "tete_metatarsiens": {
+                  "axe_z": 1.8,
+                  "dessous_z": 0.7
+                },
+                "bout_orteils": {
+                  "centre_z": 1.0,
+                  "dessous_z": 0.55
+                },
+                "talon": {
+                  "centre_z": 2.2,
+                  "dessous_z": 1.6
+                },
+                "point_bas": {
+                  "z": 0.55,
+                  "piece": "FR2_sq_orteils_bout.L"
+                }
+              },
+              "R": {
+                "tete_metatarsiens": {
+                  "axe_z": 1.8,
+                  "dessous_z": 0.7
+                },
+                "bout_orteils": {
+                  "centre_z": 6.0389,
+                  "dessous_z": 5.5889
+                },
+                "talon": {
+                  "centre_z": 2.2,
+                  "dessous_z": 1.6
+                },
+                "point_bas": {
+                  "z": 0.4714,
+                  "piece": "FR2_sq_orteils_bec_flexion_laterale.R"
+                }
+              }
+            }
+          }
+        },
+        "flexion": {
+          "distance_cm": 0.1604,
+          "paire": "FR2_sq_orteils_joue_mediale.R / FR2_sq_cheville_avant_pied.R",
+          "cible": "meme_jambe",
+          "par_cible": {
+            "tronc_bras": {
+              "cm": 60.5134,
+              "paire": "FR2_sq_orteils_bec_extension_laterale.R / D13_hand.R"
+            },
+            "autre_jambe": {
+              "cm": 16.107,
+              "paire": "FR2_sq_orteils_joue_mediale.R / FR2_sq_orteils_axe.L"
+            },
+            "meme_jambe": {
+              "cm": 0.1604,
+              "paire": "FR2_sq_orteils_joue_mediale.R / FR2_sq_cheville_avant_pied.R"
+            }
+          },
+          "segment_cm": 0.1604,
+          "segment_paire": "FR2_sq_orteils_joue_mediale.R / FR2_sq_cheville_avant_pied.R",
+          "segment_cible": "meme_jambe",
+          "contacts_inattendus": [],
+          "butee_deg": 0.5,
+          "pose": {
+            "orteils": [
+              [
+                "flexion",
+                0.5
+              ]
+            ]
+          },
+          "butee_contact": [
+            "FR2_sq_orteils_bec_flexion_laterale.R / FR2_sq_orteils_pont_butee.R",
+            "FR2_sq_orteils_bec_flexion_mediale.R / FR2_sq_orteils_pont_butee.R"
+          ],
+          "premiere_collision_corps_deg": null,
+          "premiere_collision_paire": null,
+          "sol": {
+            "point_bas_cm": 0.5039,
+            "piece_la_plus_basse": "FR2_sq_orteils_bout.R",
+            "pieds": {
+              "L": {
+                "tete_metatarsiens": {
+                  "axe_z": 1.8,
+                  "dessous_z": 0.7
+                },
+                "bout_orteils": {
+                  "centre_z": 1.0,
+                  "dessous_z": 0.55
+                },
+                "talon": {
+                  "centre_z": 2.2,
+                  "dessous_z": 1.6
+                },
+                "point_bas": {
+                  "z": 0.55,
+                  "piece": "FR2_sq_orteils_bout.L"
+                }
+              },
+              "R": {
+                "tete_metatarsiens": {
+                  "axe_z": 1.8,
+                  "dessous_z": 0.7
+                },
+                "bout_orteils": {
+                  "centre_z": 0.9539,
+                  "dessous_z": 0.5039
+                },
+                "talon": {
+                  "centre_z": 2.2,
+                  "dessous_z": 1.6
+                },
+                "point_bas": {
+                  "z": 0.5039,
+                  "piece": "FR2_sq_orteils_bout.R"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "poses": {
+    "demi_pointe": {
+      "contacts_inattendus": [],
+      "par_jambe": {
+        "L": {
+          "distance_cm": 1.277,
+          "paire": "FR2_sq_hanche_coque_fond.L / D13_hips",
+          "cible": "tronc_bras",
+          "par_cible": {
+            "tronc_bras": {
+              "cm": 1.277,
+              "paire": "FR2_sq_hanche_coque_fond.L / D13_hips"
+            },
+            "autre_jambe": {
+              "cm": 12.9985,
+              "paire": "D13_shin.L / D13_shin.R"
+            }
+          }
+        },
+        "R": {
+          "distance_cm": 1.277,
+          "paire": "FR2_sq_hanche_coque_fond.R / D13_hips",
+          "cible": "tronc_bras",
+          "par_cible": {
+            "tronc_bras": {
+              "cm": 1.277,
+              "paire": "FR2_sq_hanche_coque_fond.R / D13_hips"
+            },
+            "autre_jambe": {
+              "cm": 12.9985,
+              "paire": "D13_shin.R / D13_shin.L"
+            }
+          }
+        }
+      },
+      "sol": {
+        "point_bas_cm": 0.701,
+        "piece_la_plus_basse": "FR2_sq_orteils_joue_laterale.L",
+        "pieds": {
+          "L": {
+            "tete_metatarsiens": {
+              "axe_z": 1.8,
+              "dessous_z": 0.7
+            },
+            "bout_orteils": {
+              "centre_z": 1.9308,
+              "dessous_z": 1.4808
+            },
+            "talon": {
+              "centre_z": 13.7393,
+              "dessous_z": 13.1393
+            },
+            "point_bas": {
+              "z": 0.701,
+              "piece": "FR2_sq_orteils_joue_laterale.L"
+            }
+          },
+          "R": {
+            "tete_metatarsiens": {
+              "axe_z": 1.8,
+              "dessous_z": 0.7
+            },
+            "bout_orteils": {
+              "centre_z": 1.9308,
+              "dessous_z": 1.4808
+            },
+            "talon": {
+              "centre_z": 13.7393,
+              "dessous_z": 13.1393
+            },
+            "point_bas": {
+              "z": 0.701,
+              "piece": "FR2_sq_orteils_joue_laterale.R"
+            }
+          }
+        }
+      },
+      "jambes": {
+        "L": {
+          "cheville": [
+            [
+              "flexion_plantaire",
+              50.0
+            ]
+          ],
+          "orteils": [
+            [
+              "extension",
+              60.0
+            ]
+          ]
+        },
+        "R": {
+          "cheville": [
+            [
+              "flexion_plantaire",
+              50.0
+            ]
+          ],
+          "orteils": [
+            [
+              "extension",
+              60.0
+            ]
+          ]
+        }
+      },
+      "decalage_vertical_cm": 6.1761,
+      "source": "pose définie par les butées (décision 7 de la critique : « MTP à sa butée ») : cheville à sa cible de flexion plantaire 50° (C3, table FR3DV2-4 ; butée 51°), orteils à leur cible d'extension 60° (C4, décision 5 ; butée mesurée ≈ 61°) — chaque articulation sous sa butée",
+      "instant": "appui sur la pointe du pied (demi-pointe) : talon levé, MTP à sa cible 60°, sous sa butée",
+      "appui": "deux pieds ; le corps monte jusqu'à ce que la tête des métatarsiens retrouve sa hauteur de repos",
+      "verticale": "tete_au_sol"
+    },
+    "fin_appui": {
+      "contacts_inattendus": [],
+      "par_jambe": {
+        "L": {
+          "distance_cm": 1.277,
+          "paire": "FR2_sq_hanche_coque_fond.L / D13_hips",
+          "cible": "tronc_bras",
+          "par_cible": {
+            "tronc_bras": {
+              "cm": 1.277,
+              "paire": "FR2_sq_hanche_coque_fond.L / D13_hips"
+            },
+            "autre_jambe": {
+              "cm": 12.9985,
+              "paire": "D13_thigh.L / D13_thigh.R"
+            }
+          }
+        },
+        "R": {
+          "distance_cm": 1.277,
+          "paire": "FR2_sq_hanche_coque_fond.R / D13_hips",
+          "cible": "tronc_bras",
+          "par_cible": {
+            "tronc_bras": {
+              "cm": 1.277,
+              "paire": "FR2_sq_hanche_coque_fond.R / D13_hips"
+            },
+            "autre_jambe": {
+              "cm": 12.9985,
+              "paire": "D13_thigh.R / D13_thigh.L"
+            }
+          }
+        }
+      },
+      "sol": {
+        "point_bas_cm": 0.55,
+        "piece_la_plus_basse": "FR2_sq_orteils_bout.L",
+        "pieds": {
+          "L": {
+            "tete_metatarsiens": {
+              "axe_z": 1.8,
+              "dessous_z": 0.7
+            },
+            "bout_orteils": {
+              "centre_z": 1.0,
+              "dessous_z": 0.55
+            },
+            "talon": {
+              "centre_z": 2.2,
+              "dessous_z": 1.6
+            },
+            "point_bas": {
+              "z": 0.55,
+              "piece": "FR2_sq_orteils_bout.L"
+            }
+          },
+          "R": {
+            "tete_metatarsiens": {
+              "axe_z": 6.9302,
+              "dessous_z": 5.8302
+            },
+            "bout_orteils": {
+              "centre_z": 8.8824,
+              "dessous_z": 8.4324
+            },
+            "talon": {
+              "centre_z": 12.5219,
+              "dessous_z": 11.9219
+            },
+            "point_bas": {
+              "z": 5.8302,
+              "piece": "FR2_sq_orteils_joue_laterale.R"
+            }
+          }
+        }
+      },
+      "jambes": {
+        "R": {
+          "hanche": [
+            [
+              "extension",
+              20.0
+            ]
+          ],
+          "genou": 10.0,
+          "cheville": [
+            [
+              "flexion_dorsale",
+              10.0
+            ]
+          ],
+          "orteils": [
+            [
+              "extension",
+              50.0
+            ]
+          ]
+        }
+      },
+      "decalage_vertical_cm": 0.0,
+      "source": "Umnov V.V., Zharkov D.S., Novikov V.A., Umnov D.V., « Hallux valgus in children. Biomechanical aspect: A literature review », Pediatric Traumatology, Orthopaedics and Reconstructive Surgery 2024;12(1):101-116, DOI 10.17816/PTORS626283 — appui terminal : « the hip joint extends up to 20° », le genou « flexion in it by 10° », la cheville « dorsoflexion within 10° » [16-19] ; « the first toe is in an extension position of 50–60° relative to the longitudinal axis of the first metatarsal bone » (appui terminal et pré-envol) [16, 22] ; [16] Perry J. Gait analysis: normal and pathological function. SLACK 1992 ; [22] Valmassy RL. Clinical biomechanics of the lower extremities. Mosby 1994",
+      "instant": "fin d'appui de la marche — FIN D'APPUI TALON DÉCOLLÉ (fin de l'appui terminal), pas le pré-envol",
+      "appui": "pied gauche à plat, au repos ; la jambe droite en fin d'appui ; corps non décalé",
+      "verticale": "repos"
+    }
+  },
+  "degagement": {
+    "C4_orteils": {
+      "L": {
+        "extension": {
+          "butee_deg": 61.0,
+          "cm": 0.1601,
+          "H": 0.001,
+          "paire": "FR2_sq_orteils_joue_mediale.L / FR2_sq_cheville_avant_pied.L",
+          "cible": "meme_jambe",
+          "pose": {
+            "orteils": [
+              [
+                "extension",
+                61.0
+              ]
+            ]
+          },
+          "segment_cm": 0.1601,
+          "segment_H": 0.001,
+          "segment_paire": "FR2_sq_orteils_joue_mediale.L / FR2_sq_cheville_avant_pied.L",
+          "bras": null
+        },
+        "flexion": {
+          "butee_deg": 0.5,
+          "cm": 0.1604,
+          "H": 0.001,
+          "paire": "FR2_sq_orteils_joue_mediale.L / FR2_sq_cheville_avant_pied.L",
+          "cible": "meme_jambe",
+          "pose": {
+            "orteils": [
+              [
+                "flexion",
+                0.5
+              ]
+            ]
+          },
+          "segment_cm": 0.1604,
+          "segment_H": 0.001,
+          "segment_paire": "FR2_sq_orteils_joue_mediale.L / FR2_sq_cheville_avant_pied.L",
+          "bras": null
+        }
+      },
+      "R": {
+        "extension": {
+          "butee_deg": 61.0,
+          "cm": 0.1601,
+          "H": 0.001,
+          "paire": "FR2_sq_orteils_joue_mediale.R / FR2_sq_cheville_avant_pied.R",
+          "cible": "meme_jambe",
+          "pose": {
+            "orteils": [
+              [
+                "extension",
+                61.0
+              ]
+            ]
+          },
+          "segment_cm": 0.1601,
+          "segment_H": 0.001,
+          "segment_paire": "FR2_sq_orteils_joue_mediale.R / FR2_sq_cheville_avant_pied.R",
+          "bras": null
+        },
+        "flexion": {
+          "butee_deg": 0.5,
+          "cm": 0.1604,
+          "H": 0.001,
+          "paire": "FR2_sq_orteils_joue_mediale.R / FR2_sq_cheville_avant_pied.R",
+          "cible": "meme_jambe",
+          "pose": {
+            "orteils": [
+              [
+                "flexion",
+                0.5
+              ]
+            ]
+          },
+          "segment_cm": 0.1604,
+          "segment_H": 0.001,
+          "segment_paire": "FR2_sq_orteils_joue_mediale.R / FR2_sq_cheville_avant_pied.R",
+          "bras": null
+        }
+      }
+    }
+  },
+  "sol": {
+    "plan": "z = 0 (semelle ; la hauteur de 160,00 cm se mesure depuis lui)",
+    "repos": {
+      "point_bas_cm": 0.55,
+      "piece_la_plus_basse": "FR2_sq_orteils_bout.L",
+      "pieds": {
+        "L": {
+          "tete_metatarsiens": {
+            "axe_z": 1.8,
+            "dessous_z": 0.7
+          },
+          "bout_orteils": {
+            "centre_z": 1.0,
+            "dessous_z": 0.55
+          },
+          "talon": {
+            "centre_z": 2.2,
+            "dessous_z": 1.6
+          },
+          "point_bas": {
+            "z": 0.55,
+            "piece": "FR2_sq_orteils_bout.L"
+          }
+        },
+        "R": {
+          "tete_metatarsiens": {
+            "axe_z": 1.8,
+            "dessous_z": 0.7
+          },
+          "bout_orteils": {
+            "centre_z": 1.0,
+            "dessous_z": 0.55
+          },
+          "talon": {
+            "centre_z": 2.2,
+            "dessous_z": 1.6
+          },
+          "point_bas": {
+            "z": 0.55,
+            "piece": "FR2_sq_orteils_bout.R"
+          }
+        }
+      }
+    },
+    "butees": {
+      "L": {
+        "extension": {
+          "point_bas_cm": 0.4714,
+          "piece_la_plus_basse": "FR2_sq_orteils_bec_flexion_laterale.L",
+          "pieds": {
+            "L": {
+              "tete_metatarsiens": {
+                "axe_z": 1.8,
+                "dessous_z": 0.7
+              },
+              "bout_orteils": {
+                "centre_z": 6.0389,
+                "dessous_z": 5.5889
+              },
+              "talon": {
+                "centre_z": 2.2,
+                "dessous_z": 1.6
+              },
+              "point_bas": {
+                "z": 0.4714,
+                "piece": "FR2_sq_orteils_bec_flexion_laterale.L"
+              }
+            },
+            "R": {
+              "tete_metatarsiens": {
+                "axe_z": 1.8,
+                "dessous_z": 0.7
+              },
+              "bout_orteils": {
+                "centre_z": 1.0,
+                "dessous_z": 0.55
+              },
+              "talon": {
+                "centre_z": 2.2,
+                "dessous_z": 1.6
+              },
+              "point_bas": {
+                "z": 0.55,
+                "piece": "FR2_sq_orteils_bout.R"
+              }
+            }
+          }
+        },
+        "flexion": {
+          "point_bas_cm": 0.5039,
+          "piece_la_plus_basse": "FR2_sq_orteils_bout.L",
+          "pieds": {
+            "L": {
+              "tete_metatarsiens": {
+                "axe_z": 1.8,
+                "dessous_z": 0.7
+              },
+              "bout_orteils": {
+                "centre_z": 0.9539,
+                "dessous_z": 0.5039
+              },
+              "talon": {
+                "centre_z": 2.2,
+                "dessous_z": 1.6
+              },
+              "point_bas": {
+                "z": 0.5039,
+                "piece": "FR2_sq_orteils_bout.L"
+              }
+            },
+            "R": {
+              "tete_metatarsiens": {
+                "axe_z": 1.8,
+                "dessous_z": 0.7
+              },
+              "bout_orteils": {
+                "centre_z": 1.0,
+                "dessous_z": 0.55
+              },
+              "talon": {
+                "centre_z": 2.2,
+                "dessous_z": 1.6
+              },
+              "point_bas": {
+                "z": 0.55,
+                "piece": "FR2_sq_orteils_bout.R"
+              }
+            }
+          }
+        }
+      },
+      "R": {
+        "extension": {
+          "point_bas_cm": 0.4714,
+          "piece_la_plus_basse": "FR2_sq_orteils_bec_flexion_laterale.R",
+          "pieds": {
+            "L": {
+              "tete_metatarsiens": {
+                "axe_z": 1.8,
+                "dessous_z": 0.7
+              },
+              "bout_orteils": {
+                "centre_z": 1.0,
+                "dessous_z": 0.55
+              },
+              "talon": {
+                "centre_z": 2.2,
+                "dessous_z": 1.6
+              },
+              "point_bas": {
+                "z": 0.55,
+                "piece": "FR2_sq_orteils_bout.L"
+              }
+            },
+            "R": {
+              "tete_metatarsiens": {
+                "axe_z": 1.8,
+                "dessous_z": 0.7
+              },
+              "bout_orteils": {
+                "centre_z": 6.0389,
+                "dessous_z": 5.5889
+              },
+              "talon": {
+                "centre_z": 2.2,
+                "dessous_z": 1.6
+              },
+              "point_bas": {
+                "z": 0.4714,
+                "piece": "FR2_sq_orteils_bec_flexion_laterale.R"
+              }
+            }
+          }
+        },
+        "flexion": {
+          "point_bas_cm": 0.5039,
+          "piece_la_plus_basse": "FR2_sq_orteils_bout.R",
+          "pieds": {
+            "L": {
+              "tete_metatarsiens": {
+                "axe_z": 1.8,
+                "dessous_z": 0.7
+              },
+              "bout_orteils": {
+                "centre_z": 1.0,
+                "dessous_z": 0.55
+              },
+              "talon": {
+                "centre_z": 2.2,
+                "dessous_z": 1.6
+              },
+              "point_bas": {
+                "z": 0.55,
+                "piece": "FR2_sq_orteils_bout.L"
+              }
+            },
+            "R": {
+              "tete_metatarsiens": {
+                "axe_z": 1.8,
+                "dessous_z": 0.7
+              },
+              "bout_orteils": {
+                "centre_z": 0.9539,
+                "dessous_z": 0.5039
+              },
+              "talon": {
+                "centre_z": 2.2,
+                "dessous_z": 1.6
+              },
+              "point_bas": {
+                "z": 0.5039,
+                "piece": "FR2_sq_orteils_bout.R"
+              }
+            }
+          }
+        }
+      }
+    },
+    "poses": {
+      "demi_pointe": {
+        "point_bas_cm": 0.701,
+        "piece_la_plus_basse": "FR2_sq_orteils_joue_laterale.L",
+        "pieds": {
+          "L": {
+            "tete_metatarsiens": {
+              "axe_z": 1.8,
+              "dessous_z": 0.7
+            },
+            "bout_orteils": {
+              "centre_z": 1.9308,
+              "dessous_z": 1.4808
+            },
+            "talon": {
+              "centre_z": 13.7393,
+              "dessous_z": 13.1393
+            },
+            "point_bas": {
+              "z": 0.701,
+              "piece": "FR2_sq_orteils_joue_laterale.L"
+            }
+          },
+          "R": {
+            "tete_metatarsiens": {
+              "axe_z": 1.8,
+              "dessous_z": 0.7
+            },
+            "bout_orteils": {
+              "centre_z": 1.9308,
+              "dessous_z": 1.4808
+            },
+            "talon": {
+              "centre_z": 13.7393,
+              "dessous_z": 13.1393
+            },
+            "point_bas": {
+              "z": 0.701,
+              "piece": "FR2_sq_orteils_joue_laterale.R"
+            }
+          }
+        }
+      },
+      "fin_appui": {
+        "point_bas_cm": 0.55,
+        "piece_la_plus_basse": "FR2_sq_orteils_bout.L",
+        "pieds": {
+          "L": {
+            "tete_metatarsiens": {
+              "axe_z": 1.8,
+              "dessous_z": 0.7
+            },
+            "bout_orteils": {
+              "centre_z": 1.0,
+              "dessous_z": 0.55
+            },
+            "talon": {
+              "centre_z": 2.2,
+              "dessous_z": 1.6
+            },
+            "point_bas": {
+              "z": 0.55,
+              "piece": "FR2_sq_orteils_bout.L"
+            }
+          },
+          "R": {
+            "tete_metatarsiens": {
+              "axe_z": 6.9302,
+              "dessous_z": 5.8302
+            },
+            "bout_orteils": {
+              "centre_z": 8.8824,
+              "dessous_z": 8.4324
+            },
+            "talon": {
+              "centre_z": 12.5219,
+              "dessous_z": 11.9219
+            },
+            "point_bas": {
+              "z": 5.8302,
+              "piece": "FR2_sq_orteils_joue_laterale.R"
+            }
+          }
+        }
+      }
+    },
+    "point_bas_global": {
+      "z_cm": 0.4714,
+      "piece": "FR2_sq_orteils_bec_flexion_laterale.L"
+    }
+  },
+  "cameras": {
+    "orteils_face": {
+      "objet": "REF_camera_orteils_face",
+      "ortho_scale_cm": 375.976,
+      "resolution": [
+        2880,
+        1640
+      ]
+    },
+    "orteils_trois-quarts": {
+      "objet": "REF_camera_orteils_trois-quarts",
+      "ortho_scale_cm": 375.976,
+      "resolution": [
+        2880,
+        1640
+      ]
+    },
+    "orteils_profil": {
+      "objet": "REF_camera_orteils_profil",
+      "ortho_scale_cm": 375.976,
+      "resolution": [
+        2880,
+        1640
+      ]
+    },
+    "demipointe_profil": {
+      "objet": "REF_camera_demipointe_profil",
+      "ortho_scale_cm": 391.273,
+      "resolution": [
+        2880,
+        1640
+      ]
+    }
+  },
+  "erreurs": []
+}

@@ -1,4 +1,5 @@
-"""Les jambes C1 / C2 / C3 montées sur l'ossature de Dummy 13 (FR3DV2-4, étape 5, PR B) — commun à toutes les scènes.
+"""Les jambes C1 / C2 / C3 (+ orteils C4, étape 6) montées sur l'ossature de Dummy 13 (FR3DV2-4, étape 5, PR B) —
+commun à toutes les scènes.
 
 Ce qui change dans l'ossature (fr3d/articulations/jambe.py) :
 - la pièce de hanche (`D13_hip.*`), le clip de genou (`D13_knee.*`) et la pièce de cheville (`D13_ankle.*`) de
@@ -6,10 +7,11 @@ Ce qui change dans l'ossature (fr3d/articulations/jambe.py) :
 - la barre de bassin perd ses deux billes latérales (plan local x = ±COUPE_BASSIN_X) ;
 - la cuisse et le tibia de Dummy 13 sont coupés à leurs deux bouts (plans locaux, plages vides de sommets), après
   leur étirement (l'objet coupé est déjà étiré : on ne l'étire pas une seconde fois) ;
-- les pièces des modules C1, C2, C3 (Python) sont posées à leur place.
+- les pièces des modules C1, C2, C3 et C4 (Python) sont posées à leur place.
 
-Chaque pièce porte un NIVEAU de jambe : `fixe` (bassin), `femur`, `tibia`, `talus`, `pied`. `matrices_jambe` donne la
-matrice monde de chaque niveau pour une pose (chaîne : hanche -> genou -> talo-crurale -> sous-talienne).
+Chaque pièce porte un NIVEAU de jambe : `fixe` (bassin), `femur`, `tibia`, `talus`, `pied`, `orteils`. `matrices_jambe`
+donne la matrice monde de chaque niveau pour une pose (chaîne : hanche -> genou -> talo-crurale -> sous-talienne ->
+métatarso-phalangienne).
 """
 from __future__ import annotations
 
@@ -21,14 +23,15 @@ from mathutils import Matrix, Vector
 from fr3d.articulations import c1_hanche as C1
 from fr3d.articulations import c2_genou as C2
 from fr3d.articulations import c3_cheville as C3
+from fr3d.articulations import c4_orteils as C4
 from fr3d.articulations import jambe as J
 from fr3d.blender import exploration_dummy13 as ex
 from fr3d.exploration import dummy13 as d13
 
 COTES = ("L", "R")
 RETIRES = ("D13_hip.", "D13_knee.", "D13_ankle.")
-NIVEAUX = ("fixe", "femur", "tibia", "talus", "pied")
-MODULES = (C1, C2, C3)
+NIVEAUX = ("fixe", "femur", "tibia", "talus", "pied", "orteils")
+MODULES = (C1, C2, C3, C4)
 DEJA_ETIRES = ("dummy13/frame-thigh-2x", "dummy13/frame-shin-2x")
 COUPEES = ("dummy13/frame-hips",) + DEJA_ETIRES
 NIVEAU_D13 = {"D13_thigh.": "femur", "D13_shin.": "tibia"}
@@ -78,7 +81,7 @@ def preparer_coupes(gabarits) -> tuple[dict, dict]:
 
 
 def pieces_modules() -> list:
-    """[(pièce, niveau de jambe, côté, groupe)] des modules C1, C2, C3 ; groupe « bassin » pour les pièces de C1 fixées
+    """[(pièce, niveau de jambe, côté, groupe)] des modules C1, C2, C3, C4 ; groupe « bassin » pour les pièces de C1 fixées
     au bassin, « jambes » pour le reste."""
     out = []
     for mod in MODULES:
@@ -124,7 +127,8 @@ def _axe(mod, nom, c):
 
 def matrices_jambe(c: str, pose: dict | None) -> dict:
     """pose : {"hanche": [(mouvement, angle), ...], "genou": angle de flexion, "cheville": [(mouvement, angle)],
-    "sous_talienne": [(mouvement, angle)]} -> matrice monde par niveau de la jambe du côté c."""
+    "sous_talienne": [(mouvement, angle)], "orteils": [(mouvement, angle)]} -> matrice monde par niveau de la jambe
+    du côté c."""
     pose = pose or {}
     I = np.eye(4)
     Th = I
@@ -141,7 +145,11 @@ def matrices_jambe(c: str, pose: dict | None) -> dict:
     M = {"fixe": I, "femur": Th}
     M["tibia"] = M["femur"] @ Tg
     M["talus"] = M["tibia"] @ Tc
+    To = I
+    for mv, a in pose.get("orteils", ()):
+        To = To @ rot4(C4.centre(c), _axe(C4, mv, c), a)
     M["pied"] = M["talus"] @ Ts
+    M["orteils"] = M["pied"] @ To
     return M
 
 
@@ -155,6 +163,8 @@ def pose_butee(mod, mouvement: str, angle: float) -> dict:
         return p
     if mod is C2:
         return {"genou": angle if mouvement == "flexion" else -angle}
+    if mod is C4:
+        return {"orteils": [(mouvement, angle)]}
     if mouvement in ("inversion", "eversion"):
         return {"sous_talienne": [(mouvement, angle)]}
     return {"cheville": [(mouvement, angle)]}
@@ -163,10 +173,12 @@ def pose_butee(mod, mouvement: str, angle: float) -> dict:
 def niveaux_mobiles(mod, mouvement: str) -> tuple[str, ...]:
     """Les niveaux qu'un mouvement fait tourner."""
     if mod is C1:
-        return ("femur", "tibia", "talus", "pied")
+        return ("femur", "tibia", "talus", "pied", "orteils")
     if mod is C2:
-        return ("tibia", "talus", "pied")
-    return ("pied",) if mouvement in ("inversion", "eversion") else ("talus", "pied")
+        return ("tibia", "talus", "pied", "orteils")
+    if mod is C4:
+        return ("orteils",)
+    return ("pied", "orteils") if mouvement in ("inversion", "eversion") else ("talus", "pied", "orteils")
 
 
 def niveau_fixe_liaison(mod, mouvement: str) -> str:
@@ -176,6 +188,8 @@ def niveau_fixe_liaison(mod, mouvement: str) -> str:
         return "fixe"
     if mod is C2:
         return "femur"
+    if mod is C4:
+        return "pied"
     return "talus" if mouvement in ("inversion", "eversion") else "tibia"
 
 

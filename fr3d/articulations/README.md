@@ -11,6 +11,10 @@
   hanche–cheville, vis de serrage ; fiche docs/modules/C2-genou.md.
 - `c3_cheville.py` : **provisoire** (mécanisme complet, mesuré) — deux charnières en série, talo-crurale puis
   sous-talienne oblique (42° / 23°) ; fiche docs/modules/C3-cheville.md.
+- `c4_orteils.py` : **provisoire** (mécanisme complet, mesuré) — charnière métatarso-phalangienne sur l'axe
+  transverse des 1re et 2e têtes, extension 60° (butée 61°), butée de flexion explicite à 0° ; fiche
+  docs/modules/C4-orteils.md. `mesures_c4.json` est l'artefact de sa scène Blender (`fr3d/blender/scene_orteils.py`) :
+  butées, plan du sol, deux poses d'acceptation, `degagement`, `axe` et `sol` pour FR3DV2-24.
 - `jambe.py` : les repères communs à C1, C2, C3 (centres, recul du genou, coupes des membrures de Dummy 13) — pas un
   module, sans FICHE. `mesures_c1_c3.json` est l'artefact de leur scène Blender (`fr3d/blender/scene_jambes.py`) :
   distances à chaque butée, poses fonctionnelles, section `degagement` pour FR3DV2-24.

@@ -1,0 +1,47 @@
+ticket: FR3DV2-4
+projet: fr3dv2
+passe: 7
+titre: Étape 6 — orteils C4 (charnière MTP sur l'axe transverse des 1re et 2e têtes), butées, sol, demi-pointe
+date: 2026-12-08
+branche: fr3dv2-4-etape6-c4
+commit: 095fd78
+script: fr3d/blender/rendu_orteils.py
+echantillons: 128
+eclairage: doux
+cotes_affichees: true
+note_cotes: >
+  Butées mesurées sur les maillages de C4 (fr3d.checks.amplitudes, dichotomie 0,1°) ; hauteurs au-dessus du sol et
+  distances mesurées dans la scène (fr3d/blender/scene_orteils.py, artefact fr3d/articulations/mesures_c4.json). Aucune
+  valeur n'est à relever sur l'image. Encarts du pied à échelle fixe ×4 dans la marge grise (orteils > 12 px dans
+  l'image -web). Mise en page de docs/PUBLIER.md §3bis contrôlée avant chaque rendu (mise_en_page.json, 0 erreur sur
+  les 4 planches, garde de 12 px, encarts compris).
+attribution: >
+  Ossature : Dummy 13 v1.0 et Dummy 13 Feminine torso, © 2024 Gabriel Rosiak (soozafone, Lucky 13 Toys),
+  CC BY 4.0, printables.com/model/981111 et printables.com/model/981895 — déshabillée, attaches retirées, taille,
+  abdomen, cou, pièces d'épaule et de hanche, clips de coude et de genou, pièce de cheville retirés, membres et bassin
+  coupés, réglée, mise à l'échelle et recolorée. Silhouette : Human Base Meshes v1.4.1, Blender Foundation, CC0.
+planches:
+  - fichier: face-max-orteils.png
+    vue: face
+    pose: max
+    sujet: orteils
+    legende: "orteils aux butées : extension 61,0° (G), flexion 0,5° (D, butée explicite à 0°) ; encarts ×4 du pied dans la marge"
+    largeur_px: 2880
+  - fichier: trois-quarts-max-orteils.png
+    vue: trois-quarts
+    pose: max
+    sujet: orteils
+    legende: "de trois-quarts, les mêmes butées ; rien ne descend sous le sol (0,47 cm au plus bas, extension pied à plat)"
+    largeur_px: 2880
+  - fichier: profil-max-orteils.png
+    vue: profil
+    pose: max
+    sujet: orteils
+    legende: "de profil : orteils au repos et en extension 61,0° autour de l'axe transverse des 1re et 2e têtes"
+    largeur_px: 2880
+  - fichier: profil-60-orteils.png
+    vue: profil
+    pose: 60
+    sujet: orteils
+    legende: "pied à plat contre demi-pointe (cheville 50°, MTP 60°) : la tête des métatarsiens reste au sol, le talon monte à 13,14 cm"
+    largeur_px: 2880

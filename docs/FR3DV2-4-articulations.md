@@ -50,7 +50,7 @@ d'ancrage, jamais une cote figée.
 | C1 | **Hanche** | 3 (rotule) | flexion 120°, extension 20°, abduction 45°, rotations 35/45 | marcher, s'asseoir |
 | C2 | **Genou** | 1 (charnière + vis) | 0–140° | marcher, s'agenouiller |
 | C3 | **Cheville** | 2 | dorsiflexion 20°, plantaire 50°, inversion/éversion 20° | poser le pied, pousser |
-| C4 | **Orteils** | 1 (MTP) | 45° | déroulé du pas |
+| C4 | **Orteils** | 1 (MTP) | extension 60° (45° = minimum fonctionnel de la marche, pas l'amplitude), flexion : butée à 0° | déroulé du pas |
 
 ### Interface
 
@@ -74,8 +74,12 @@ tôt**, et on garde les petites pièces pour la fin, quand les tolérances de la
 6. **B2 — Épaule**, puis **B1 — clavicule**.
 7. **B3 — Coude**, puis **B4 — poignet.**
 8. **A4, A5 — cou et base de tête.**
-9. **B5 — mains** (doigts ; phase 1 : un DDL par doigt, la main fine viendra après la marche).
-10. **C4 — orteils.**
+9. **C4 — orteils.**
+10. **B5 — mains** (doigts ; phase 1 : un DDL par doigt, la main fine viendra après la marche).
+
+Inversion de 9 et 10 (étape 6, décembre 2026) : la marche a besoin des orteils avant les mains — le déroulé du pas
+passe par la métatarso-phalangienne, pas par les doigts. La proposition du 7 décembre les avait dans l'ordre inverse,
+contre sa propre règle (« la marche d'abord ») ; la numérotation est corrigée, et `registre.ORDRE_CONSTRUCTION` avec.
 
 **Justification de l'ordre** : la marche est le geste qui valide le plus de choses à la fois
 (chaîne fermée, contact sol, équilibre, collisions). Elle n'a besoin que du bassin, de la hanche, du

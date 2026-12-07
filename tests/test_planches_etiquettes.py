@@ -268,5 +268,48 @@ class PlanchesEtape5PrB(unittest.TestCase):
                 self.assertTrue((DOSSIER_6 / nom.replace(".png", "-web.jpg")).is_file())
 
 
+DOSSIER_7 = RACINE / "content/rendus/FR3DV2-4-passe-7"
+PLANCHES_7 = [f"{v}-max-orteils.png" for v in ("face", "trois-quarts", "profil")] + ["profil-60-orteils.png"]
+
+
+class PlanchesEtape6Orteils(unittest.TestCase):
+    """Les planches de l'étape 6 (C4) : la mise en page de l'étape 5, plus un encart du pied par corps posé, dans la
+    marge grise, à échelle fixe, où les orteils dépassent 12 px dans l'image -web."""
+
+    def test_planches_conformes(self):
+        mep = json.loads((DOSSIER_7 / "mise_en_page.json").read_text(encoding="utf-8"))
+        self.assertEqual(sorted(mep["planches"]), sorted(PLANCHES_7))
+        rendu = json.loads((DOSSIER_7 / "rendu.json").read_text(encoding="utf-8"))
+        self.assertEqual(rendu["jeton"], mep["jeton"], "mise_en_page.json et les PNG ne sont pas du même passage")
+        self.assertEqual(rendu["echantillons"], 128)
+        facteurs = set()
+        for nom in PLANCHES_7:
+            with self.subTest(planche=nom):
+                page = mep["planches"][nom]
+                self.assertEqual(page["enveloppe"]["garde_px"], 12.0)
+                self.assertEqual(page["enveloppe"]["boites_sur_figure"], [])
+                self.assertTrue(page["cercles"])
+                self.assertEqual(len(page["encarts"]), 2)
+                self.assertEqual(mp.controler(page), [])
+                for e in page["encarts"]:
+                    self.assertGreater(e["orteils_px_web"], mp.SEUIL_PX_WEB)
+                    self.assertLess(e["orteils_px_web_sans_encart"], mp.SEUIL_PX_WEB)   # le problème que l'encart règle
+                    facteurs.add(e["facteur"])
+                self.assertTrue((DOSSIER_7 / nom).is_file())
+                self.assertTrue((DOSSIER_7 / nom.replace(".png", "-web.jpg")).is_file())
+        self.assertEqual(facteurs, {mep["facteur_encart"]})   # échelle fixe pour toute la passe
+
+    def test_rouge_encart(self):
+        mep = json.loads((DOSSIER_7 / "mise_en_page.json").read_text(encoding="utf-8"))
+        page = json.loads(json.dumps(mep["planches"]["profil-60-orteils.png"]))
+        page["encarts"][0]["orteils_px_web"] = 10.0          # sans agrandissement suffisant
+        page["encarts"][1]["sur_figure"] = True              # encart posé sur le modèle
+        page["encarts"][1]["boite"][2] = page["largeur_px"] + 5
+        e = mp.controler_encarts(page)
+        self.assertTrue(any("pas au-delà de 12" in x for x in e))
+        self.assertTrue(any("marge grise" in x for x in e))
+        self.assertTrue(any("sort du cadre" in x for x in e))
+
+
 if __name__ == "__main__":
     unittest.main()

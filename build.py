@@ -97,7 +97,116 @@ def geometrie_et_controles(b: Build) -> dict:
     controles_colonne_cou(b, rapport)
     controles_hanche_profondeur(b, rapport)
     controles_jambe(b, rapport)
+    controles_orteils(b, rapport)
     return rapport
+
+
+def controles_orteils(b: Build, rapport: dict):
+    """C4 orteils (FR3DV2-4 étape 6) : un contrôle par exigence, sur le module, la mesure du pied et l'artefact de la
+    scène (ossature entière)."""
+    from fr3d.articulations import c3_cheville as C3
+    from fr3d.articulations import c4_orteils as C4
+    from fr3d.articulations import jambe as J
+    from fr3d.checks import jambe as cj
+    from fr3d.checks import orteils as co
+    from fr3d.exploration import dummy13
+    from fr3d.exploration import pied as P
+    from fr3d.checks.orteils import sol_pieces_au_repos_et_aux_butees
+    rapport["orteils"] = []
+
+    def etape(titre, lignes, erreurs):
+        for ligne in lignes:
+            print(f"        {ligne}")
+        b.etape(titre, erreurs)
+        rapport["orteils"].append({"controle": titre, "mesures": lignes, "erreurs": erreurs})
+
+    g = {p.nom[:-2]: p.maillage.miroir_x().empreinte() for p in C4.pieces("L")}
+    etape("C4_orteils : le côté droit est le miroir exact du gauche", [f"{len(g)} pièces comparées par empreinte"],
+          [f"{p.nom} n'est pas le miroir" for p in C4.pieces("R") if p.maillage.empreinte() != g[p.nom[:-2]]])
+
+    # --- 1. tête des métatarsiens : la décision rejouée depuis les profils de coupe
+    lire = lambda p: json.loads((RACINE / p).read_text(encoding="utf-8"))  # noqa: E731
+    if not (RACINE / P.ARTEFACT).is_file():
+        etape("C4 1. tête des métatarsiens", [], [f"artefact absent ({P.ARTEFACT}) : fr3d/blender/mesure_pied.py"])
+    else:
+        ap = lire(P.ARTEFACT)
+        an = P.analyser(ap["profils"], J.cheville("L")[0])
+        d = an["decision"]
+        textes = {f: (RACINE / f).read_text(encoding="utf-8") for f in co.TEXTES_TETE}
+        lignes = [f"verdict : {d['verdict']} — {d['texte']}"]
+        for c, e in sorted(d["par_cote"].items()):
+            lignes.append(f"{c} : {e['etat']} ({e.get('raison') or ''}) ; renflement latéral {e['tete_5']} ± {e['u5']} cm")
+        for c, p in sorted(an["pli"].items()):
+            lignes.append(f"{c} : pli à la racine des orteils y {p['y']} ± {p['u_cm']} cm ({p['f']} L), "
+                          f"{p['distance_a_la_tete_cm']} cm devant la tête retenue")
+        lignes.append(f"C3 : tete_metatarsiens_y = {C3.PARAMS.tete_metatarsiens_y}, z = {C3.PARAMS.tete_metatarsiens_z} "
+                      "(hypothèse, dans l'épaisseur de l'avant-pied : "
+                      + ", ".join(f"{c} {e['dessous_z']}..{e['dessus_z']}" for c, e in sorted(an["hauteur_tete"]["par_cote"].items())) + ")")
+        etape("C4 1. tête des métatarsiens : décision rejouée (protocole commité avant la mesure), paramètre de C3",
+              lignes, co.controle_pied(ap, an, C3.PARAMS.tete_metatarsiens_y, C3.PARAMS.tete_metatarsiens_z, textes))
+
+    # --- 2. amplitudes
+    bt = _butees(rapport, "C4_orteils")
+    etape("C4 2. extension à 60° (+ ~1°), butée de flexion explicite à 0°, G = D",
+          [f"{c} : extension {bt[c]['extension']}° (cible 60° ; 45° = minimum fonctionnel de la marche), flexion "
+           f"{bt[c]['flexion']}° (butée à 0°, au jeu près)" for c in COTES], co.controle_amplitudes(bt))
+
+    # --- 4a. sol, en Python, sans Blender : pièces des jambes au repos et à chaque butée de C4
+    lignes, err = [], []
+    for ou, z, piece in sol_pieces_au_repos_et_aux_butees(bt):
+        lignes.append(f"{ou} : point le plus bas {z:.4f} cm ({piece})")
+        if z < 0.0:
+            err.append(f"{ou} : {piece} à z = {z:.4f} cm, sous le sol")
+    etape("C4 4a. plan du sol : rien sous z = 0 (pièces des jambes, repos et butées de C4, Python)", lignes, err)
+
+    # --- scène
+    chemin = RACINE / co.ARTEFACT
+    if not chemin.is_file():
+        etape("C4 0. artefact de scène", [], [f"artefact absent ({co.ARTEFACT})"])
+        return
+    art = json.loads(chemin.read_text(encoding="utf-8"))
+    err = []
+    if art.get("parametres") != cj.parametres_scene():
+        err.append(f"artefact {co.ARTEFACT} périmé : paramètres de C1 à C4 changés, relancer la scène")
+    if art.get("ossature", {}).get("reglages") != dummy13.reglages_dict():
+        err.append(f"artefact {co.ARTEFACT} périmé : réglages de l'ossature changés")
+    if art.get("ossature", {}).get("coques_dans_la_scene"):
+        err.append(f"coques dans la scène : {art['ossature']['coques_dans_la_scene']}")
+    err += [f"scène : {e}" for e in art.get("erreurs", [])]
+    etape("C4 0. artefact de scène à jour, scène sans erreur", [f"{co.ARTEFACT}, Blender {art.get('blender')}"], err)
+
+    lignes = [f"{c} {mv} {r['butee_deg']}° : {co.cm_h(r['distance_cm'])} ({r['paire']}, paire triviale du même pied) ; "
+              f"butée sur {', '.join(r['butee_contact'])}" for c in COTES
+              for mv, r in art["butees"]["C4_orteils"][c].items()]
+    etape("C4 3. aucun contact os contre os à la butée, paire nommée, butée sur une surface dédiée (scène)", lignes,
+          co.controle_scene(art["butees"], bt))
+
+    lignes = [f"{ou} : {z} cm ({piece})" for ou, z, piece in co.points_bas(art["sol"])]
+    err = co.controle_sol(art["sol"])
+    if art["sol"] != co.section_sol(art["repos"], art["butees"], art["poses"]):
+        err.append("section sol différente des mesures")
+    etape("C4 4b. plan du sol : rien sous z = 0, au repos, à chaque butée, dans chaque pose (scène)", lignes, err)
+
+    bm = {cle: _butees(rapport, cle) for cle in ("C1_hanche", "C2_genou", "C3_cheville", "C4_orteils")}
+    lignes = []
+    for nom, r in art["poses"].items():
+        lignes.append(f"{nom} ({r['instant']}) : " + ", ".join(
+            f"{c} tête {p['tete_metatarsiens']['dessous_z']} cm, bout des orteils {p['bout_orteils']['dessous_z']} cm, "
+            f"talon {p['talon']['dessous_z']} cm" for c, p in sorted(r["sol"]["pieds"].items()))
+            + f" ; corps décalé de {r['decalage_vertical_cm']} cm ; contacts {r['contacts_inattendus'] or 'aucun'}")
+    etape("C4 5. poses d'acceptation : angles sourcés, chaque articulation sous sa butée, aucun contact, sol nommé",
+          lignes, co.controle_poses(art["poses"], bm))
+
+    err = cj.controle_degagement(art.get("degagement", {}), {"C4_orteils": ["extension", "flexion"]})
+    if art.get("degagement") != cj.degagement(art["butees"], cj.H, ("C4_orteils",)):
+        err.append("section degagement différente des mesures de butée")
+    for k in ("axe", "sol"):
+        if k not in art:
+            err.append(f"clé « {k} » absente (FR3DV2-24 : l'axe et le sol, à part du maillage)")
+    ax = art.get("axe", {}).get("L", {})
+    etape("C4 6. dégagement par butée pour FR3DV2-24, axe et sol à part (mesures_c4.json)",
+          [f"axe {ax.get('direction')} en {ax.get('centre')} ; amplitude {ax.get('amplitude_deg')}",
+           f"point le plus bas : {art.get('sol', {}).get('point_bas_global')}"], err)
 
 
 def controles_jambe(b: Build, rapport: dict):
