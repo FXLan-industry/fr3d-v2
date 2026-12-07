@@ -40,7 +40,8 @@
       "epaule_haut_cm_160": 2.3,
       "avant_bras_cm_160": 1.5,
       "hanche_cm_160": 4.0,
-      "femur_cm_160": -3.454
+      "femur_cm_160": -3.454,
+      "avancee_hanche_cm_160": 3.0826
     },
     "elargissement_epaules_cm": 0.0,
     "amincissement_barre_cm": 0.0,
@@ -117,14 +118,14 @@
     },
     "coude": {
       "L": {
-        "jeu_main_hanche_cm": 2.981,
+        "jeu_main_hanche_cm": 3.4416,
         "piece_la_plus_proche": "D13_thigh.L",
-        "jeu_avant_bras_hanche_cm": 3.1364
+        "jeu_avant_bras_hanche_cm": 3.0895
       },
       "R": {
-        "jeu_main_hanche_cm": 2.981,
+        "jeu_main_hanche_cm": 3.4416,
         "piece_la_plus_proche": "D13_thigh.R",
-        "jeu_avant_bras_hanche_cm": 3.136
+        "jeu_avant_bras_hanche_cm": 3.0895
       }
     }
   },

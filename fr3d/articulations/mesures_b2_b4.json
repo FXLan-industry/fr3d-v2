@@ -119,7 +119,8 @@
       "epaule_haut_cm_160": 2.3,
       "avant_bras_cm_160": 1.5,
       "hanche_cm_160": 4.0,
-      "femur_cm_160": -3.454
+      "femur_cm_160": -3.454,
+      "avancee_hanche_cm_160": 3.0826
     },
     "coupes": {
       "clavicule": {
@@ -314,16 +315,16 @@
           "FR2_sq_epaule_cuvette_bande_avant.L / FR2_sq_epaule_tige.L"
         ],
         "distances_cm": {
-          "torse": 0.4236,
+          "torse": 0.0345,
           "tete": 8.6888,
           "clavicule": 0.5406
         },
         "paires_les_plus_proches": {
-          "torse": "D13_upper_arm.L / D13_chest",
+          "torse": "D13_forearm.L / D13_abdomen",
           "tete": "FR2_sq_epaule_cuvette_haut_avant.L / D13_neck",
           "clavicule": "FR2_sq_epaule_cuvette_calotte.L / D13_clavicle.L"
         },
-        "premiere_collision_corps_deg": 64.69
+        "premiere_collision_corps_deg": 62.16
       },
       "rotation_externe": {
         "butee_deg": 91.969,
@@ -406,16 +407,16 @@
           "FR2_sq_epaule_cuvette_bande_avant.R / FR2_sq_epaule_tige.R"
         ],
         "distances_cm": {
-          "torse": 0.4236,
+          "torse": 0.0345,
           "tete": 8.6898,
           "clavicule": 0.5406
         },
         "paires_les_plus_proches": {
-          "torse": "D13_upper_arm.R / D13_chest",
+          "torse": "D13_forearm.R / D13_abdomen",
           "tete": "FR2_sq_epaule_cuvette_haut_avant.R / D13_neck",
           "clavicule": "FR2_sq_epaule_cuvette_calotte.R / D13_clavicle.R"
         },
-        "premiere_collision_corps_deg": 64.69
+        "premiere_collision_corps_deg": 62.16
       },
       "rotation_externe": {
         "butee_deg": 91.969,
@@ -448,12 +449,12 @@
         "distances_cm": {
           "main_avant_bras": 1.0838,
           "poignet_corps": 8.3306,
-          "main_corps": 14.872
+          "main_corps": 13.3167
         },
         "paires_les_plus_proches": {
           "main_avant_bras": "FR2_sq_poignet_col_main.L / FR2_sq_poignet_butee_flexion.L",
           "poignet_corps": "FR2_sq_coude_tenon.L / D13_chest",
-          "main_corps": "D13_hand.L / D13_chest"
+          "main_corps": "D13_hand.L / D13_abdomen"
         },
         "poignet_corps_par_cible": {
           "torse": {
@@ -461,12 +462,12 @@
             "paire": "FR2_sq_coude_tenon.L / D13_chest"
           },
           "bassin": {
-            "cm": 15.1308,
-            "paire": "D13_forearm.L / D13_hip.L"
+            "cm": 14.627,
+            "paire": "D13_forearm.L / D13_hips"
           },
           "cuisse": {
-            "cm": 23.5724,
-            "paire": "D13_forearm.L / D13_thigh.L"
+            "cm": 22.9428,
+            "paire": "D13_hand.L / D13_thigh.L"
           }
         }
       },
@@ -479,12 +480,12 @@
         "distances_cm": {
           "main_avant_bras": 1.0805,
           "poignet_corps": 8.3306,
-          "main_corps": 21.7513
+          "main_corps": 20.7085
         },
         "paires_les_plus_proches": {
           "main_avant_bras": "FR2_sq_poignet_col_main.L / FR2_sq_poignet_butee_extension.L",
           "poignet_corps": "FR2_sq_coude_tenon.L / D13_chest",
-          "main_corps": "FR2_sq_poignet_joue_dorsale.L / D13_chest"
+          "main_corps": "FR2_sq_poignet_joue_dorsale.L / D13_abdomen"
         },
         "poignet_corps_par_cible": {
           "torse": {
@@ -492,11 +493,11 @@
             "paire": "FR2_sq_coude_tenon.L / D13_chest"
           },
           "bassin": {
-            "cm": 15.1308,
-            "paire": "D13_forearm.L / D13_hip.L"
+            "cm": 14.627,
+            "paire": "D13_forearm.L / D13_hips"
           },
           "cuisse": {
-            "cm": 23.5724,
+            "cm": 23.6848,
             "paire": "D13_forearm.L / D13_thigh.L"
           }
         }
@@ -522,11 +523,11 @@
             "paire": "FR2_sq_coude_tenon.L / D13_chest"
           },
           "bassin": {
-            "cm": 15.1308,
-            "paire": "D13_forearm.L / D13_hip.L"
+            "cm": 14.627,
+            "paire": "D13_forearm.L / D13_hips"
           },
           "cuisse": {
-            "cm": 23.5724,
+            "cm": 23.6848,
             "paire": "D13_forearm.L / D13_thigh.L"
           }
         }
@@ -539,12 +540,12 @@
         "distances_cm": {
           "main_avant_bras": 0.6562,
           "poignet_corps": 8.3306,
-          "main_corps": 22.079
+          "main_corps": 20.1516
         },
         "paires_les_plus_proches": {
           "main_avant_bras": "FR2_sq_poignet_col_main.L / FR2_sq_poignet_joue_cubitale.L",
           "poignet_corps": "FR2_sq_coude_tenon.L / D13_chest",
-          "main_corps": "FR2_sq_poignet_joue_palmaire.L / D13_chest"
+          "main_corps": "D13_hand.L / D13_hip.L"
         },
         "poignet_corps_par_cible": {
           "torse": {
@@ -552,11 +553,11 @@
             "paire": "FR2_sq_coude_tenon.L / D13_chest"
           },
           "bassin": {
-            "cm": 15.1308,
-            "paire": "D13_forearm.L / D13_hip.L"
+            "cm": 14.627,
+            "paire": "D13_forearm.L / D13_hips"
           },
           "cuisse": {
-            "cm": 23.5724,
+            "cm": 23.6848,
             "paire": "D13_forearm.L / D13_thigh.L"
           }
         }
@@ -569,12 +570,12 @@
         "distances_cm": {
           "main_avant_bras": 8.5703,
           "poignet_corps": 8.3306,
-          "main_corps": 22.0966
+          "main_corps": 20.9227
         },
         "paires_les_plus_proches": {
           "main_avant_bras": "FR2_sq_poignet_col_main.L / FR2_sq_poignet_collerette_basse.L",
           "poignet_corps": "FR2_sq_coude_tenon.L / D13_chest",
-          "main_corps": "FR2_sq_poignet_axe_v.L / D13_chest"
+          "main_corps": "FR2_sq_poignet_axe_v.L / D13_abdomen"
         },
         "poignet_corps_par_cible": {
           "torse": {
@@ -582,11 +583,11 @@
             "paire": "FR2_sq_coude_tenon.L / D13_chest"
           },
           "bassin": {
-            "cm": 15.1308,
-            "paire": "D13_forearm.L / D13_hip.L"
+            "cm": 14.627,
+            "paire": "D13_forearm.L / D13_hips"
           },
           "cuisse": {
-            "cm": 23.5724,
+            "cm": 23.6848,
             "paire": "D13_forearm.L / D13_thigh.L"
           }
         }
@@ -599,12 +600,12 @@
         "distances_cm": {
           "main_avant_bras": 8.5703,
           "poignet_corps": 8.3306,
-          "main_corps": 22.0893
+          "main_corps": 20.8209
         },
         "paires_les_plus_proches": {
           "main_avant_bras": "FR2_sq_poignet_col_main.L / FR2_sq_poignet_collerette_basse.L",
           "poignet_corps": "FR2_sq_coude_tenon.L / D13_chest",
-          "main_corps": "FR2_sq_poignet_joue_palmaire.L / D13_chest"
+          "main_corps": "FR2_sq_poignet_axe_v.L / D13_abdomen"
         },
         "poignet_corps_par_cible": {
           "torse": {
@@ -612,11 +613,11 @@
             "paire": "FR2_sq_coude_tenon.L / D13_chest"
           },
           "bassin": {
-            "cm": 15.1308,
-            "paire": "D13_forearm.L / D13_hip.L"
+            "cm": 14.627,
+            "paire": "D13_forearm.L / D13_hips"
           },
           "cuisse": {
-            "cm": 23.5724,
+            "cm": 23.6848,
             "paire": "D13_forearm.L / D13_thigh.L"
           }
         }
@@ -632,12 +633,12 @@
         "distances_cm": {
           "main_avant_bras": 1.0838,
           "poignet_corps": 8.3306,
-          "main_corps": 14.872
+          "main_corps": 13.3167
         },
         "paires_les_plus_proches": {
           "main_avant_bras": "FR2_sq_poignet_col_main.R / FR2_sq_poignet_butee_flexion.R",
           "poignet_corps": "FR2_sq_coude_tenon.R / D13_chest",
-          "main_corps": "D13_hand.R / D13_chest"
+          "main_corps": "D13_hand.R / D13_abdomen"
         },
         "poignet_corps_par_cible": {
           "torse": {
@@ -645,12 +646,12 @@
             "paire": "FR2_sq_coude_tenon.R / D13_chest"
           },
           "bassin": {
-            "cm": 15.1308,
-            "paire": "D13_forearm.R / D13_hip.R"
+            "cm": 14.6258,
+            "paire": "D13_forearm.R / D13_hips"
           },
           "cuisse": {
-            "cm": 23.5724,
-            "paire": "D13_forearm.R / D13_thigh.R"
+            "cm": 22.9428,
+            "paire": "D13_hand.R / D13_thigh.R"
           }
         }
       },
@@ -663,12 +664,12 @@
         "distances_cm": {
           "main_avant_bras": 1.0805,
           "poignet_corps": 8.3306,
-          "main_corps": 21.7513
+          "main_corps": 20.7085
         },
         "paires_les_plus_proches": {
           "main_avant_bras": "FR2_sq_poignet_col_main.R / FR2_sq_poignet_butee_extension.R",
           "poignet_corps": "FR2_sq_coude_tenon.R / D13_chest",
-          "main_corps": "FR2_sq_poignet_joue_dorsale.R / D13_chest"
+          "main_corps": "FR2_sq_poignet_joue_dorsale.R / D13_abdomen"
         },
         "poignet_corps_par_cible": {
           "torse": {
@@ -676,11 +677,11 @@
             "paire": "FR2_sq_coude_tenon.R / D13_chest"
           },
           "bassin": {
-            "cm": 15.1308,
-            "paire": "D13_forearm.R / D13_hip.R"
+            "cm": 14.6258,
+            "paire": "D13_forearm.R / D13_hips"
           },
           "cuisse": {
-            "cm": 23.5724,
+            "cm": 23.6848,
             "paire": "D13_forearm.R / D13_thigh.R"
           }
         }
@@ -706,11 +707,11 @@
             "paire": "FR2_sq_coude_tenon.R / D13_chest"
           },
           "bassin": {
-            "cm": 15.1308,
-            "paire": "D13_forearm.R / D13_hip.R"
+            "cm": 14.6258,
+            "paire": "D13_forearm.R / D13_hips"
           },
           "cuisse": {
-            "cm": 23.5724,
+            "cm": 23.6848,
             "paire": "D13_forearm.R / D13_thigh.R"
           }
         }
@@ -723,12 +724,12 @@
         "distances_cm": {
           "main_avant_bras": 0.6562,
           "poignet_corps": 8.3306,
-          "main_corps": 22.079
+          "main_corps": 20.1516
         },
         "paires_les_plus_proches": {
           "main_avant_bras": "FR2_sq_poignet_col_main.R / FR2_sq_poignet_joue_cubitale.R",
           "poignet_corps": "FR2_sq_coude_tenon.R / D13_chest",
-          "main_corps": "FR2_sq_poignet_joue_palmaire.R / D13_chest"
+          "main_corps": "D13_hand.R / D13_hip.R"
         },
         "poignet_corps_par_cible": {
           "torse": {
@@ -736,11 +737,11 @@
             "paire": "FR2_sq_coude_tenon.R / D13_chest"
           },
           "bassin": {
-            "cm": 15.1308,
-            "paire": "D13_forearm.R / D13_hip.R"
+            "cm": 14.6258,
+            "paire": "D13_forearm.R / D13_hips"
           },
           "cuisse": {
-            "cm": 23.5724,
+            "cm": 23.6848,
             "paire": "D13_forearm.R / D13_thigh.R"
           }
         }
@@ -753,12 +754,12 @@
         "distances_cm": {
           "main_avant_bras": 8.5703,
           "poignet_corps": 8.3306,
-          "main_corps": 22.0966
+          "main_corps": 20.9227
         },
         "paires_les_plus_proches": {
           "main_avant_bras": "FR2_sq_poignet_col_main.R / FR2_sq_poignet_collerette_basse.R",
           "poignet_corps": "FR2_sq_coude_tenon.R / D13_chest",
-          "main_corps": "FR2_sq_poignet_axe_v.R / D13_chest"
+          "main_corps": "FR2_sq_poignet_axe_v.R / D13_abdomen"
         },
         "poignet_corps_par_cible": {
           "torse": {
@@ -766,11 +767,11 @@
             "paire": "FR2_sq_coude_tenon.R / D13_chest"
           },
           "bassin": {
-            "cm": 15.1308,
-            "paire": "D13_forearm.R / D13_hip.R"
+            "cm": 14.6258,
+            "paire": "D13_forearm.R / D13_hips"
           },
           "cuisse": {
-            "cm": 23.5724,
+            "cm": 23.6848,
             "paire": "D13_forearm.R / D13_thigh.R"
           }
         }
@@ -783,12 +784,12 @@
         "distances_cm": {
           "main_avant_bras": 8.5703,
           "poignet_corps": 8.3306,
-          "main_corps": 22.0893
+          "main_corps": 20.8209
         },
         "paires_les_plus_proches": {
           "main_avant_bras": "FR2_sq_poignet_col_main.R / FR2_sq_poignet_tourillon.R",
           "poignet_corps": "FR2_sq_coude_tenon.R / D13_chest",
-          "main_corps": "FR2_sq_poignet_joue_palmaire.R / D13_chest"
+          "main_corps": "FR2_sq_poignet_axe_v.R / D13_abdomen"
         },
         "poignet_corps_par_cible": {
           "torse": {
@@ -796,11 +797,11 @@
             "paire": "FR2_sq_coude_tenon.R / D13_chest"
           },
           "bassin": {
-            "cm": 15.1308,
-            "paire": "D13_forearm.R / D13_hip.R"
+            "cm": 14.6258,
+            "paire": "D13_forearm.R / D13_hips"
           },
           "cuisse": {
-            "cm": 23.5724,
+            "cm": 23.6848,
             "paire": "D13_forearm.R / D13_thigh.R"
           }
         }
