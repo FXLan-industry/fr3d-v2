@@ -470,4 +470,5 @@ def main():
                                                    indent=2, ensure_ascii=False), encoding="utf-8")
 
 
-main()
+if __name__ == "__main__":  # importable par les scripts du coude (FR3DV2-4)
+    main()

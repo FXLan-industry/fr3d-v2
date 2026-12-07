@@ -1,0 +1,39 @@
+ticket: FR3DV2-4
+projet: fr3dv2
+passe: 1
+titre: Coude B3 — charnière unique à axe incliné, 15° d'angle de port, jeu main-hanche
+date: 2026-12-07
+branche: fr3dv2-4-coude-axe-incline
+commit: e0c454e
+script: fr3d/blender/rendu_coude.py
+echantillons: 128
+eclairage: doux
+cotes_affichees: true
+note_cotes: >
+  Valeurs mesurées sur les maillages (angle de port en degrés, jeu main-hanche en cm, position de la
+  main par rapport au centre d'épaule) ; artefact fr3d/articulations/mesures_b3_coude.json, scène
+  fr3d/blender/scene_coude.py au commit e0c454e. Aucune n'est à relever sur l'image.
+attribution: >
+  Ossature : Dummy 13 v1.0 et Dummy 13 Feminine torso, © 2024 Gabriel Rosiak (soozafone, Lucky 13 Toys),
+  CC BY 4.0, printables.com/model/981111 et printables.com/model/981895 — déshabillée, attaches retirées,
+  clip de coude retiré et œils de charnière coupés, genou, épaule, avant-bras et hanche réglés, mise à
+  l'échelle et recolorée. Silhouette : Human Base Meshes v1.4.1, Blender Foundation, CC0.
+planches:
+  - fichier: face-repos-coude.png
+    vue: face
+    pose: repos
+    sujet: coude
+    legende: "bras le long du corps, extension : angle de port mesuré 15,0° des deux côtés, jeu main-hanche 3,28 cm à gauche et à droite"
+    largeur_px: 1920
+  - fichier: trois-quarts-90-coude.png
+    vue: trois-quarts
+    pose: 90
+    sujet: coude
+    legende: "les deux coudes pliés à 90° autour de leur axe incliné"
+    largeur_px: 1920
+  - fichier: trois-quarts-max-coude.png
+    vue: trois-quarts
+    pose: max
+    sujet: coude
+    legende: "flexion maximale 145,0° (butée du module) : la main 16,3 cm devant l'épaule et 2,9 cm en dedans"
+    largeur_px: 1920

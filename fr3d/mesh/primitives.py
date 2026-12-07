@@ -103,6 +103,34 @@ def calotte(r_int: float, r_ext: float, couverture_deg: float, segments: int = 3
     return revolution(ext + inter, segments)
 
 
+def tube(r_int: float, r_ext: float, z0: float, z1: float, segments: int = 32) -> Maillage:
+    """Tube (cylindre percé) d'axe +Z entre z0 et z1 : solide fermé de genre 1, normales sortantes.
+
+    C'est la seule primitive qui ne touche pas l'axe : le profil (r, z) est un rectangle fermé
+    révolutionné, l'alésage est la face intérieure. Sert aux alésages des charnières.
+    """
+    if not 0.0 < r_int < r_ext:
+        raise ValueError("il faut 0 < r_int < r_ext")
+    if not z0 < z1:
+        raise ValueError("il faut z0 < z1")
+    if segments < 3:
+        raise ValueError("au moins 3 segments")
+    # profil parcouru dans le sens trigonométrique du plan (r, z) : normales sortantes
+    profil = [(r_int, z0), (r_ext, z0), (r_ext, z1), (r_int, z1)]
+    n = len(profil)
+    sommets: list[Vec] = []
+    for r, z in profil:
+        for j in range(segments):
+            t = 2.0 * math.pi * j / segments
+            sommets.append((r * math.cos(t), r * math.sin(t), z))
+
+    def idx(i: int, j: int) -> int:
+        return (i % n) * segments + (j % segments)
+
+    faces = [(idx(i, j), idx(i, j + 1), idx(i + 1, j + 1), idx(i + 1, j)) for i in range(n) for j in range(segments)]
+    return Maillage(tuple(sommets), tuple(faces))
+
+
 def oriente(m: Maillage, axe: Vec, origine: Vec) -> Maillage:
     """Amène l'axe local +Z de `m` sur `axe`, puis place l'origine locale en `origine`."""
     return m.transforme(rotation_vers((0.0, 0.0, 1.0), axe)).translate(origine)

@@ -541,8 +541,9 @@ main–hanche des deux côtés, épaules entourées), `face-repos-elargissement`
 ## 6. Ce qui reste ouvert
 
 - **Jeu main–hanche** (§4.9) : Tony a écarté l'élargissement des épaules ; 2 cm ne sont atteints
-  qu'avec 15° d'angle de port au coude, que la charnière actuelle ne donne pas → **coude à concevoir
-  autrement** (axe incliné ou rotule), ou main plus mince (épaisseur 9,8 cm = 0,061 H) : à trancher.
+  qu'avec 15° d'angle de port au coude, que la charnière actuelle ne donne pas → **tranché (FR3DV2-4)** :
+  charnière unique à axe incliné, module B3 (docs/modules/B3-coude.md) ; jeu main–hanche mesuré
+  3,28 cm des deux côtés (artefact fr3d/articulations/mesures_b3_coude.json).
 - **Fémur** plus long que la référence de 3,4 cm (genou sur la silhouette, hanche sur la référence) :
   à revoir quand le centre de hanche sera mesuré sur la silhouette.
 - **Centre de hanche de la silhouette** (et donc le fémur) : à mesurer — par une base mesh riggée, ou

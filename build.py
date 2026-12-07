@@ -73,7 +73,7 @@ def geometrie_et_controles(b: Build) -> dict:
             cle = f"{f.code}_{f.slug}" + (f".{c}" if c else "")
             b.etape(f"{cle} : contrôles propres", mod.controles_propres(c))
             b.etape(f"{cle} : aucune collision au repos", amplitudes.collisions_repos(mod, c))
-            mesures = amplitudes.mesurer(mod, c)
+            mesures = amplitudes.mesurer(mod, c, precision_deg=getattr(mod, "PRECISION_AMPLITUDE_DEG", 0.5))
             print(f"        amplitudes mesurées ({f.statut}) :")
             for m in mesures:
                 print(f"          {m.ligne()}")
@@ -87,7 +87,28 @@ def geometrie_et_controles(b: Build) -> dict:
                 "amplitudes": [{"mouvement": m.mouvement, "cible_deg": m.cible_deg, "butee_deg": m.butee_deg}
                                for m in mesures],
             }
+    controles_coude(b, rapport)
     return rapport
+
+
+def controles_coude(b: Build, rapport: dict):
+    """Les six contrôles du coude à axe incliné (FR3DV2-4), sur le module et sur l'artefact de scène."""
+    from fr3d.articulations import b3_coude
+    from fr3d.checks import coude
+    if b3_coude not in implementes():
+        return
+    butees = {c: [a["butee_deg"] for a in rapport["modules"][f"B3_coude.{c}"]["amplitudes"]
+                  if a["mouvement"] == "flexion"][0] for c in COTES}
+    if butees["L"] != butees["R"]:
+        b.etape("B3_coude : butées de flexion symétriques", [f"L {butees['L']}° != R {butees['R']}°"])
+    chemin = RACINE / coude.ARTEFACT
+    artefact = json.loads(chemin.read_text(encoding="utf-8")) if chemin.is_file() else None
+    rapport["coude"] = []
+    for titre, lignes, erreurs in coude.controler(b3_coude, butees["L"], artefact):
+        for ligne in lignes:
+            print(f"        {ligne}")
+        b.etape(f"B3_coude {titre}", erreurs)
+        rapport["coude"].append({"controle": titre, "mesures": lignes, "erreurs": erreurs})
 
 
 def trouver_blender() -> str | None:
