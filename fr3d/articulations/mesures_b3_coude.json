@@ -39,7 +39,8 @@
       "epaules_cm_160": 0.0,
       "epaule_haut_cm_160": 2.3,
       "avant_bras_cm_160": 1.5,
-      "hanche_cm_160": 4.0
+      "hanche_cm_160": 4.0,
+      "femur_cm_160": -3.454
     },
     "elargissement_epaules_cm": 0.0,
     "amincissement_barre_cm": 0.0,
@@ -105,25 +106,25 @@
     "plan": {
       "L": {
         "jeu_main_hanche_cm": -1.0,
-        "piece_la_plus_proche": "D13_hip.L",
+        "piece_la_plus_proche": "D13_hips",
         "jeu_avant_bras_hanche_cm": -1.0
       },
       "R": {
         "jeu_main_hanche_cm": -1.0,
-        "piece_la_plus_proche": "D13_hip.R",
+        "piece_la_plus_proche": "D13_hips",
         "jeu_avant_bras_hanche_cm": -1.0
       }
     },
     "coude": {
       "L": {
-        "jeu_main_hanche_cm": 3.2844,
+        "jeu_main_hanche_cm": 2.981,
         "piece_la_plus_proche": "D13_thigh.L",
-        "jeu_avant_bras_hanche_cm": 2.1443
+        "jeu_avant_bras_hanche_cm": 3.1364
       },
       "R": {
-        "jeu_main_hanche_cm": 3.2844,
+        "jeu_main_hanche_cm": 2.981,
         "piece_la_plus_proche": "D13_thigh.R",
-        "jeu_avant_bras_hanche_cm": 2.1445
+        "jeu_avant_bras_hanche_cm": 3.136
       }
     }
   },

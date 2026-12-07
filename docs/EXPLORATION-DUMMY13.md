@@ -16,8 +16,9 @@ Ce document est la grille d'analyse. Il ne crée aucun module d'articulation (c'
   poignet, coude, cheville, menton, épaule et écart des hanches tombent à 0,015 H au plus de la
   silhouette (table §3). Le seul centre à plus de 2,3 cm était le genou (+2,9 cm) : **décision de
   Tony (passe 2), le genou de l'ossature est abaissé de 2,9 cm** (`DECALAGE_GENOU_CM_160`, fémur
-  +2,9, tibia −2,9) ; écart résiduel mesuré sur l'axe : **+0,004 cm** (§4.5). Le centre de hanche
-  reste à mesurer (§3, lecture).
+  +2,9, tibia −2,9) ; écart résiduel mesuré sur l'axe : **+0,004 cm** (§4.5). Le centre de hanche est
+  **mesuré** depuis FR3DV2-4 « longueurs » (pli de l'aine en vue de profil, 81,14 cm = 0,507 H) et le
+  fémur corrigé en conséquence (docs/FR3DV2-4-longueurs.md).
 - **Passe 2 : la planche montre l'ossature DANS la silhouette** (calque à 40 %, A-pose identique des
   deux côtés, chaque articulation repérée, trois plus gros écarts cerclés), les attaches à boucle
   retirées par un critère géométrique (§4.7), et **le jeu main–hanche** : bras le long du corps,
@@ -87,14 +88,14 @@ deux dernières colonnes sont les mêmes rapports lus à 160 cm.
 | centre d'épaule | 0.799 | 0.799 | **+0.000** | 0.818 | 127.8 cm | 127.8 cm |
 | centre de coude | 0.635 | 0.631 | **-0.004** | 0.630 | 101.0 cm | 101.6 cm |
 | centre de poignet | 0.492 | 0.489 | **-0.004** | 0.485 | 78.2 cm | 78.8 cm |
-| centre de hanche | 0.529 | à remplir | +0.001 (réf.) | 0.530 | — | 84.6 cm |
+| centre de hanche | 0.507 | 0.507 | **-0.000** | 0.530 | 81.1 cm | 81.1 cm |
 | centre de genou | 0.263 | 0.263 | **-0.000** | 0.285 | 42.0 cm | 42.0 cm |
 | centre de cheville | 0.052 | 0.052 | **-0.000** | 0.039 | 8.2 cm | 8.3 cm |
-| longueur fémur | 0.266 | à remplir | -0.021 (réf.) | 0.245 | — | 42.6 cm |
+| longueur fémur | 0.245 | 0.245 | **+0.000** | 0.245 | 39.1 cm | 39.1 cm |
 | longueur tibia | 0.211 | 0.211 | **+0.000** | 0.246 | 33.8 cm | 33.7 cm |
 | longueur bras | 0.164 | 0.168 | **+0.004** | 0.188 | 26.8 cm | 26.2 cm |
 | longueur avant-bras | 0.142 | 0.143 | **+0.000** | 0.145 | 22.8 cm | 22.8 cm |
-| écart des centres de hanche | 0.118 | 0.122 | **+0.004** | — | 19.5 cm | 18.9 cm |
+| écart des centres de hanche | 0.118 | 0.116 | **-0.002** | — | 18.5 cm | 18.9 cm |
 | écart des centres d'épaule | 0.173 | 0.170 | **-0.003** | — | 27.2 cm | 27.7 cm |
 | largeur d'épaules (enveloppe) | 0.232 | 0.261 | **+0.028** | 0.259 | 41.7 cm | 37.2 cm |
 | largeur de bassin (enveloppe) | 0.177 | 0.222 | **+0.044** | 0.191 | 35.5 cm | 28.4 cm |
@@ -114,26 +115,31 @@ référence et marqué (réf.).
 
 La colonne « figurine » est **l'ossature réglée** (`fr3d.exploration.dummy13.REGLAGES`, passe 3 :
 genou abaissé de 2,9 cm, épaule remontée de 2,3 cm, avant-bras allongé de 1,5 cm, hanche remontée de
-4,0 cm, épaules non élargies — §4.5 et §4.9). Figurine d'origine (`ORIGINE`, passe 1) : genou 0,281 H,
+4,0 cm, épaules non élargies — §4.5 et §4.9 ; puis FR3DV2-4 « longueurs » : fémur corrigé de
+−3,454 cm, hanche à 81,14 cm sur la silhouette ; l'état de la passe 3 seul est `PASSE_3`). Figurine d'origine (`ORIGINE`, passe 1) : genou 0,281 H,
 épaule 0,784 H, coude 0,620 H, poignet 0,487 H, hanche 0,504 H, fémur 0,223 H, tibia 0,229 H,
 avant-bras 0,133 H. État de la passe 2 (`PASSE_2`, genou seul) : voir l'historique Git de ce fichier.
 
 1. **Hauteurs des centres : alignées.** Après le levier 1, épaule (0,000), poignet (−0,004), coude
-   (−0,004), cheville (0,000), écart des hanches (+0,004) : aucun centre mesuré à plus de 0,6 cm.
+   (−0,004), cheville (0,000), écart des hanches (+0,004 contre l'entraxe des cuisses ; −0,002 contre
+   les centres de hanche mesurés depuis FR3DV2-4 « longueurs ») : aucun centre mesuré à plus de 0,6 cm ;
+   hanche (0,000) depuis la correction du fémur.
 2. **Genou : réglé.** La figurine l'avait haut de 0,018 H (2,9 cm) ; Tony a tranché (passe 2) : c'est
    le centre de rotation qui doit tomber sur l'axe du genou de la silhouette, sinon la jambe plie au
    mauvais endroit. Après abaissement, genou et tibia coïncident (écart résiduel 0,04 mm, §4.5).
 3. **La tête** : la base mesh a une grosse tête (6,93 têtes, menton à 0,856 H) ; la figurine (7,74) est
    plus proche de la référence (7,69). Ce n'est pas un écart à corriger sur l'ossature : c'est la
    silhouette qui s'écarte de la moyenne.
-4. **Centre de hanche : à mesurer.** La peau ne le montre pas sur cette base mesh (la largeur maximale
-   du bassin tombe au niveau de l'entrejambe, 74,1 cm, et non au trochanter). Contre la référence, la
-   hanche de la figurine était **basse** de 0,026 H (4,2 cm) : le levier 1 la remonte de 4,0 cm
-   (reste −0,2 cm contre la référence). Le fémur (0,266 H, 42,6 cm) est alors **plus long que la
-   référence (0,245 H, 39,2 cm) de 3,4 cm** : ce n'est pas une contradiction entre les deux réglages
-   (le genou suit la silhouette, la hanche suit la référence, et la silhouette a le genou 3,6 cm plus
-   bas que la référence), mais c'est le mélange de deux sources ; il se lèvera quand le centre de
-   hanche sera mesuré sur la silhouette.
+4. **Centre de hanche : mesuré (FR3DV2-4 « longueurs », docs/FR3DV2-4-longueurs.md).** La vue de face
+   ne le montre pas sur cette base mesh (la largeur maximale du bassin tombe au niveau de l'entrejambe,
+   74,1 cm, et non au trochanter) ; la vue de profil, si : le **pli de l'aine** (point le plus en
+   arrière du contour avant, entre la cuisse et le bas-ventre) est à **81,14 cm = 0,507 H** ;
+   l'abscisse est lue sur l'axe mécanique cheville → genou prolongé (9,26 cm, entraxe 18,53 cm). En
+   passe 3, la hanche avait été remontée sur la référence D-C (84,59 cm) : fémur 42,6 cm, 3,4 cm de plus
+   que la référence, mélange de deux sources (genou sur la silhouette, hanche sur la référence). Le
+   fémur est désormais corrigé de −3,454 cm (`CORRECTION_FEMUR_CM_160`) : hanche et genou sur la
+   silhouette, fémur 39,13 cm = 0,245 H, la colonne lombaire absorbe, hauteur 160,00 cm. La table
+   ci-dessus est celle de l'ossature corrigée.
 5. **Enveloppe** (bassin +0,044, taille +0,100, épaules +0,024) : la figurine est un mannequin
    tubulaire. Ce sont ses coques qui donnent ces cotes ; elles ne sont pas reprises.
 
@@ -162,8 +168,9 @@ hanche de 4,0 cm sur la référence anthropométrique.
 **Ce que Pepper lisait à l'œil, confronté à la table.**
 - *Bassin nettement plus étroit* : **confirmé pour l'enveloppe** (28,4 contre 35,5 cm, +0,044 H),
   mais c'est une cote de coque ; les **centres** de hanche sont à 18,9 contre 19,5 cm (+0,004 H).
-- *Hanches un peu haut* : **non confirmé** — le centre de hanche de la silhouette n'est pas mesuré
-  (à mesurer) ; contre la référence D-C, la hanche de la figurine est au contraire **basse** de 4 cm.
+- *Hanches un peu haut* : **non confirmé en passe 2** (hanche de la figurine 80,6 cm, silhouette mesurée
+  depuis à 81,14 cm : 0,5 cm plus basse) ; c'est le levier 1 de la passe 3 (+4,0 cm sur la référence
+  D-C) qui l'avait rendue trop haute de 3,45 cm, corrigé par FR3DV2-4 « longueurs ».
   L'impression vient sans doute de l'entrejambe de la silhouette (74,1 cm), 6,5 cm sous les billes de
   hanche (80,6 cm) : ce n'est pas un centre articulaire.
 - *Épaules à peu près justes* : **à nuancer** — l'entraxe est juste (28,4 contre 27,2 cm, −0,007 H),
@@ -485,7 +492,8 @@ Les plus sûrs : hauteur, menton, poignet (étranglement de l'avant-bras ; main 
 l'axe, plausible), coude (milieu entre renflement de l'avant-bras et creux au-dessus du coude),
 cheville (renflement des malléoles), largeurs et tour de taille (63,1 cm à 101,8 cm de haut). Le moins
 sûr : le genou (cassure de l'axe frontal de la jambe, stable entre 42,0 et 42,5 cm sur trois plages).
-Le centre de hanche n'est pas lisible : à remplir.
+Centre de hanche : pli de l'aine en vue de profil (hauteur, ± 0,3 cm selon l'épaisseur des tranches)
+et axe mécanique cheville → genou prolongé en vue de face (abscisse) — docs/FR3DV2-4-longueurs.md §1.
 
 **Tout rejouer** (Blender 4.5.9, Cycles CPU) :
 
@@ -544,10 +552,9 @@ main–hanche des deux côtés, épaules entourées), `face-repos-elargissement`
   qu'avec 15° d'angle de port au coude, que la charnière actuelle ne donne pas → **tranché (FR3DV2-4)** :
   charnière unique à axe incliné, module B3 (docs/modules/B3-coude.md) ; jeu main–hanche mesuré
   3,28 cm des deux côtés (artefact fr3d/articulations/mesures_b3_coude.json).
-- **Fémur** plus long que la référence de 3,4 cm (genou sur la silhouette, hanche sur la référence) :
-  à revoir quand le centre de hanche sera mesuré sur la silhouette.
-- **Centre de hanche de la silhouette** (et donc le fémur) : à mesurer — par une base mesh riggée, ou
-  par décision sur la référence anthropométrique.
+- **Fémur** plus long que la référence de 3,4 cm → **tranché (FR3DV2-4 « longueurs »)** : centre de
+  hanche mesuré sur la silhouette (81,14 cm), fémur corrigé de −3,454 cm, colonne lombaire qui absorbe
+  (docs/FR3DV2-4-longueurs.md). Reste ouvert : l'abscisse du centre de hanche (0,2 cm trop large).
 - **Centre d'épaule** : le plus gros écart de l'ossature (2,3 cm trop bas), à confirmer sur une
   silhouette riggée avant FR3DV2-4.
 - **Amplitudes** de chaque liaison nue : à mesurer par balayage avec collisions (FR3DV2-4).

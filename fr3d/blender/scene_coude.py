@@ -131,13 +131,20 @@ def objet_maillage(nom, m, mat, coll):
     return o
 
 
-def monter(coll, gabarits, coupes, mat, module, angle_port: float, flexion: float, suffixe: str) -> dict:
+def monter(coll, gabarits, coupes, mat, module, angle_port: float, flexion: float, suffixe: str,
+           reglages: d13.Reglages = d13.REGLAGES, decal=(0.0, 0.0, 0.0)) -> dict:
     """L'ossature bras le long du corps, sans clip de coude, œils coupés, module posé.
 
+    `reglages` : l'état de l'ossature (FR3DV2-4 longueurs : avant / après la correction du fémur) ; le bras
+    n'en dépend pas (le torse ne bouge pas), le module reste au même centre. `decal` : translation de tout
+    le montage (planches côte à côte), appliquée après la pose.
     Renvoie {instance: (objet, mobile_du_cote | None)} ; instances du module : nom de pièce."""
-    f = d13.figurine()
+    f = d13.figurine(reglages=reglages)
     s = d13.TAILLE_REFERENCE_CM / f.hauteur
-    P = {p.instance: p for p in d13.placements()}
+    P = {p.instance: p for p in d13.placements(reglages=reglages)}
+    if any(abs(a - b) > 1e-9 for a, b in zip(f.reperes["coude"], d13.figurine().reperes["coude"])):
+        raise RuntimeError("le coude de ces réglages n'est pas au centre du module B3")
+    T = Matrix.Translation(Vector(decal))
     objets = {}
     poses = {}
     for c in COTES:
@@ -165,7 +172,7 @@ def monter(coll, gabarits, coupes, mat, module, angle_port: float, flexion: floa
         if mobile:
             pf, pp = poses[mobile]
             base = pf @ pp @ base
-        o.matrix_world = base
+        o.matrix_world = T @ base
         o.data.materials.clear()
         o.data.materials.append(mat)
         o["fr3d_instance"] = nom
@@ -175,8 +182,7 @@ def monter(coll, gabarits, coupes, mat, module, angle_port: float, flexion: floa
         for piece in module.pieces(c):
             o = objet_maillage(piece.nom + suffixe, piece.maillage, mat, coll)
             mobile = c if piece.os.startswith("FR2_os_avant_bras") else None
-            if mobile:
-                o.matrix_world = pf
+            o.matrix_world = T @ pf if mobile else T
             objets[piece.nom] = (o, mobile)
     bpy.context.view_layer.update()
     return objets

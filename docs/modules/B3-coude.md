@@ -136,15 +136,19 @@ correctif, `tests/test_coude.py`) :
 | 3 | un seul degré de liberté | rotation autour de l'axe libre (±10° à 60°) ; bloqués au jeu près : bascules **1,39°**, translation axiale **0,0492 cm**, radiale **0,0289 cm** ; goupille inclinée de **11,250°** (bras) et **3,750°** (avant-bras), à 0,000° de l'axe de rotation | 5 mouvements bloqués, inclinaison écrite ± 0,1° | conforme | rotule (C1 : bascules libres), axe non incliné |
 | 4 | jeu de fonctionnement, 0° → 145° tous les 5° | radial **0,0300 – 0,0306 cm**, axial **0,0500 cm**, aucune collision | > 0, constant à 0,0026 cm (flèches de corde) | conforme | jeu radial nul |
 | 5 | main en flexion maximale | module 145,0° et scène 145,0° : **16,25 cm devant** le centre d'épaule, **2,88 cm en dedans** (G et D) | devant (y) et en dedans (\|x\|) | conforme | axe non incliné (7,45 cm dehors), parts égales (0,58 cm dehors) |
-| 6 | jeu main–hanche os contre os, bras le long du corps | **G 3,28 cm, D 3,28 cm** (pièce la plus proche : cuisse) ; avant-bras–hanche 2,14 cm | ≥ 2,0 cm | conforme | charnière plane : contact des deux côtés |
+| 6 | jeu main–hanche os contre os, bras le long du corps | **G 2,98 cm, D 2,98 cm** (pièce la plus proche : cuisse) ; avant-bras–hanche 3,14 cm (ossature à fémur corrigé, FR3DV2-4 « longueurs » ; 3,28 et 2,14 cm avec la hanche de la passe 3) | ≥ 2,0 cm | conforme | charnière plane : contact des deux côtés |
 
 Contrôles communs : pièces fermées et orientées, aucune collision au repos, amplitudes mesurées,
 symétrie, résultat indépendant de l'ordre des sommets, empreinte identique en Python et dans Blender.
 Le build vérifie aussi que l'artefact de scène a été produit avec les paramètres courants du module
 (sinon : « artefact périmé, relancer la scène »).
 
-**Ce qui n'est pas mesuré ici** : la largeur du coude de la silhouette (frontale) — à mesurer ; la
-charnière fait 4,1 cm de large hors goupille.
+**Largeur frontale** (mesurée depuis, docs/FR3DV2-4-longueurs.md §3) : silhouette 7,63 cm (G) / 7,67 cm (D)
+au niveau du coude de l'ossature, chape B3 5,07 cm (goupille, joues, pont) : la pièce est 2,6 cm plus étroite
+que le coude, elle ne sort pas de la peau ; non reprise.
+
+Le build vérifie aussi que l'artefact de scène a été mesuré sur les réglages courants de l'ossature (la
+hauteur de hanche change le jeu main–hanche).
 
 ## 7. Images
 

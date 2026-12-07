@@ -88,7 +88,24 @@ def geometrie_et_controles(b: Build) -> dict:
                                for m in mesures],
             }
     controles_coude(b, rapport)
+    controles_longueurs(b, rapport)
     return rapport
+
+
+def controles_longueurs(b: Build, rapport: dict):
+    """Centre de hanche mesuré, fémur corrigé, genou / cheville revérifiés, 160 cm, largeur du coude
+    (FR3DV2-4 longueurs), sur l'ossature courante et sur l'artefact de scène."""
+    from fr3d.checks import longueurs
+    from fr3d.exploration import dummy13
+    sil = json.loads((RACINE / longueurs.SILHOUETTE).read_text(encoding="utf-8"))["mesures_silhouette_cm"]
+    chemin = RACINE / longueurs.ARTEFACT
+    artefact = json.loads(chemin.read_text(encoding="utf-8")) if chemin.is_file() else None
+    rapport["longueurs"] = []
+    for titre, lignes, erreurs in longueurs.controler(dummy13.REGLAGES, sil, artefact):
+        for ligne in lignes:
+            print(f"        {ligne}")
+        b.etape(f"longueurs {titre}", erreurs)
+        rapport["longueurs"].append({"controle": titre, "mesures": lignes, "erreurs": erreurs})
 
 
 def controles_coude(b: Build, rapport: dict):
