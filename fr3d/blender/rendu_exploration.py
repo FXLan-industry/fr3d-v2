@@ -179,6 +179,11 @@ class Calque2D:
         r1 = lambda p: [round(p[0], 1), round(p[1], 1)]  # noqa: E731
         self.traits.append({"texte": texte, "de": r1(de), "a": r1(a), "centre": r1(centre), "rayon": round(rayon, 1)})
 
+    def px_ortho(self, p) -> tuple:
+        """Même projection que `px`, écrite pour la caméra orthographique (celle de `px_sommets`)."""
+        v = Vector(p) - self.o
+        return (v.dot(self.droite) / self.k + self.w / 2, self.h / 2 - v.dot(self.haut) / self.k)
+
     def px_sommets(self, objets):
         """Projection (pixels) de tous les sommets évalués des objets — caméra orthographique."""
         import numpy as np
