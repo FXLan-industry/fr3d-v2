@@ -1,0 +1,54 @@
+{
+  "echantillons": 128,
+  "jeton": "2026-12-07T21:29:49",
+  "planches": [
+    {
+      "fichier": "face-max-colonne.png",
+      "largeur_px": 2880,
+      "hauteur_px": 1640,
+      "web": "face-max-colonne-web.jpg",
+      "web_largeur_px": 1600,
+      "vue": "face"
+    },
+    {
+      "fichier": "trois-quarts-max-colonne.png",
+      "largeur_px": 2880,
+      "hauteur_px": 1640,
+      "web": "trois-quarts-max-colonne-web.jpg",
+      "web_largeur_px": 1600,
+      "vue": "trois-quarts"
+    },
+    {
+      "fichier": "profil-max-colonne.png",
+      "largeur_px": 2880,
+      "hauteur_px": 1640,
+      "web": "profil-max-colonne-web.jpg",
+      "web_largeur_px": 1600,
+      "vue": "profil"
+    },
+    {
+      "fichier": "face-max-cou.png",
+      "largeur_px": 2880,
+      "hauteur_px": 1640,
+      "web": "face-max-cou-web.jpg",
+      "web_largeur_px": 1600,
+      "vue": "face"
+    },
+    {
+      "fichier": "trois-quarts-max-cou.png",
+      "largeur_px": 2880,
+      "hauteur_px": 1640,
+      "web": "trois-quarts-max-cou-web.jpg",
+      "web_largeur_px": 1600,
+      "vue": "trois-quarts"
+    },
+    {
+      "fichier": "profil-max-cou.png",
+      "largeur_px": 2880,
+      "hauteur_px": 1640,
+      "web": "profil-max-cou-web.jpg",
+      "web_largeur_px": 1600,
+      "vue": "profil"
+    }
+  ]
+}

@@ -65,6 +65,22 @@ Si une planche montre plusieurs vues côte à côte, on la nomme par ce qu'elle 
 `planche-ensemble-<sujet>.png`. Une planche d'ensemble ne remplace jamais les vues individuelles :
 elle les accompagne.
 
+### 3bis. Annotations : rien sur le modèle
+
+Règles (retours de Tony du 7 décembre 2026), contrôlées par `fr3d/render/mise_en_page.py` sur la mise en page
+relevée au rendu (`mise_en_page.json`, écrit au même passage que les PNG) ; une planche non conforme n'est pas
+rendue :
+
+- un cercle d'articulation est **vide** : trait seul, aucun remplissage, aucun texte ni fond blanc dedans ;
+- la valeur est dans **sa propre étiquette, dans la marge grise**, reliée au cercle par un **trait fin court** qui
+  s'arrête au bord du cercle (au plus la moitié de la distance cercle → bord du cadre) et **ne traverse ni tronc,
+  ni bassin, ni cuisse** (enveloppes convexes projetées des pièces de l'ossature) ;
+- **aucune boîte d'annotation** (texte, fond) **sur l'enveloppe projetée du modèle, ni à moins de la marge de
+  garde** (12 px de l'image maître), silhouette en calque comprise ;
+- **rayon d'un cercle plafonné à 1,6 × R_CERCLE** de la planche ; deux articulations éloignées = deux cercles
+  séparés, jamais un cercle fusionné ;
+- ce qui est petit se désigne par une flèche et un libellé court.
+
 ---
 
 ## 4. `rendus.yaml` — un fichier par passe

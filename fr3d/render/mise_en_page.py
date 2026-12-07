@@ -13,7 +13,9 @@ Règles (FR3DV2-4, retour de Tony du 2026-12-07 : « un texte avec un fond blanc
 - un cercle désigne une articulation : son rayon ne dépasse pas 1,6 × le rayon nominal (`rayon_ref`) ;
 - un trait de renvoi reste court et direct : pas plus long que la moitié de la distance entre le cercle (ou le
   point) qu'il désigne et le bord du cadre, mesurée dans sa direction ; et il ne traverse aucun polygone du corps
-  relevé (tronc, cuisses : enveloppes convexes projetées des pièces de l'ossature).
+  relevé (tronc, cuisses : enveloppes convexes projetées des pièces de l'ossature) ;
+- si le script de rendu a relevé l'enveloppe de la figure (`enveloppe`, FR3DV2-4 étape 4) : aucune boîte
+  d'annotation (texte, plaque) sur la figure projetée ni à moins de la marge de garde (silhouette comprise).
 """
 from __future__ import annotations
 
@@ -57,7 +59,23 @@ def controler(page: dict) -> list[str]:
     for t, b in textes + plaques:
         if b[0] < 0 or b[1] < 0 or b[2] > w or b[3] > h:
             err.append(f"« {t} » sort du cadre ({w} x {h}) : {[round(v) for v in b]}")
+    env = page.get("enveloppe")
+    if env is not None:
+        err += env["boites_sur_figure"]
     return err + controler_cercles(page) + controler_traits(page)
+
+
+def boites_sur_figure(page: dict, occupe, garde: float) -> list[str]:
+    """Boîtes (textes, plaques) qui touchent la figure projetée, garde comprise. `occupe(boite, marge)` : le
+    masque de la figure (fr3d.render.etiquettes.Masque.occupe), rendu au même passage que la planche."""
+    out = []
+    for t in page["textes"]:
+        if occupe(t["boite"], garde):
+            out.append(f"texte « {t['texte'].replace(chr(10), ' / ')} » à moins de {garde:.0f} px de la figure")
+    for p in page["plaques"]:
+        if occupe(p, garde):
+            out.append(f"plaque {[round(v) for v in p]} à moins de {garde:.0f} px de la figure")
+    return out
 
 
 def controler_cercles(page: dict) -> list[str]:

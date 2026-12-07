@@ -197,6 +197,118 @@ def centre_hanche(N: Nuage, entrejambe: float, genou_xyz, cheville_xyz, H: float
             "contour_profil": {round(z, 4): [round(a, 4), round(b, 4)] for z, (a, b) in sorted(prof.items())}}
 
 
+def profondeur_hanche(N: Nuage, z_hanche: float, x_hanche: float, genou_yz, cheville_yz, demi_bande: float = 1.5,
+                      demi: float = DEMI_TRANCHE) -> dict:
+    """Profondeur (y) du centre de hanche, mesurée sur les sommets — FR3DV2-4, colonne.
+
+    Méthode retenue (vue de PROFIL, la même construction que l'abscisse en vue de face) : l'axe mécanique du
+    membre inférieur passe par les centres de cheville, de genou et de hanche ; on prolonge la droite cheville ->
+    genou (centres des tranches de jambe, y = milieu de l'étendue avant-arrière, déjà mesurés) jusqu'à la hauteur
+    du pli de l'aine : son y est la profondeur du centre de hanche. Aucune valeur de table.
+
+    Ce qui situe ce point (sortie, pas entrée) : la bande sagittale de la silhouette qui passe par l'abscisse du
+    centre (|x - x_hanche| <= demi_bande), tranche de ± demi autour de la hauteur du pli : y avant (le pli de
+    l'aine, repère de surface), y arrière (la fesse), épaisseur du bassin, et la position du centre dans cette
+    épaisseur (0 = pli, 1 = fesse). Deux contrôles indépendants, non utilisés dans la valeur : le milieu de
+    l'épaisseur, et l'axe des tranches de cuisse (centres en y, de 6 % de H au-dessus du genou à 2 % de H sous
+    l'entrejambe) prolongé jusqu'au pli.
+    """
+    (gy, gz), (cy, cz) = genou_yz, cheville_yz
+    y = gy + (gy - cy) * (z_hanche - gz) / (gz - cz)
+    bande = [p for p in N.tranche(z_hanche, demi) if abs(p[0] - x_hanche) <= demi_bande]
+    if len(bande) < 4:
+        raise ValueError("bande sagittale vide à la hauteur du pli")
+    y_av, y_ar = min(p[1] for p in bande), max(p[1] for p in bande)
+    return {"y": y, "y_avant_pli": y_av, "y_arriere_fesse": y_ar, "epaisseur": y_ar - y_av,
+            "position_dans_l_epaisseur": (y - y_av) / (y_ar - y_av), "derriere_le_pli": y - y_av,
+            "controle_milieu_epaisseur": (y_av + y_ar) / 2}
+
+
+def axe_cuisse_profil(N: Nuage, z_hanche: float, z_genou: float, entrejambe: float, H: float, pas: float) -> dict:
+    """Contrôle de la profondeur de hanche : droite des centres (y) des tranches de cuisse prolongée au pli."""
+    zs, ys = [], []
+    for z in _plage(z_genou + 0.06 * H, entrejambe - 0.02 * H, pas):
+        g = _grappe_mediane_gauche(N.tranche(z))
+        if g:
+            yy = [p[1] for p in g]
+            zs.append(z)
+            ys.append((min(yy) + max(yy)) / 2)
+    mz, my, pente, _ = droite_moindres_carres(zs, ys)
+    return {"y": my + pente * (z_hanche - mz), "pente": pente, "tranches": len(zs)}
+
+
+SAUT_SEIN_CM_PAR_CM = 2.0   # croissance du périmètre au-delà de laquelle la tranche entre dans le sein
+FENETRE_SEIN_CM = 1.0       # la croissance est prise sur 1 cm de hauteur (le maillage est plus lâche que 0,5 cm)
+
+
+def base_thorax(N: Nuage, aisselle: float, H: float, pas: float, demi: float = DEMI_TRANCHE, marge: int = 4) -> dict:
+    """Hauteur de la base du thorax, mesurée sur les sommets — FR3DV2-4, colonne.
+
+    Périmètre du tronc (enveloppe convexe de la tranche qui traverse le plan médian : tour de mètre ruban,
+    les deux côtés et la profondeur à la fois). Il est minimal à la taille ; entre la taille et les côtes, le
+    tronc n'a pas d'os, il se creuse en courbe ; au-dessus, la cage thoracique le porte et le périmètre croît
+    en droite (le cône des côtes). La base du thorax est la **cassure** de ce périmètre : deux droites aux
+    moindres carrés, somme des résidus minimale (`cassure`, la méthode du genou), entre la taille et le début
+    du sein. Taille = périmètre minimal entre 58 % et 70 % de H (la définition de `tour_taille`) ; début du
+    sein = première tranche au-dessus de la taille où le périmètre croît de plus de SAUT_SEIN_CM_PAR_CM par cm,
+    mesuré sur FENETRE_SEIN_CM de hauteur (le cône des côtes croît de 1,1 cm par cm, le sein de plus de 3).
+
+    Pourquoi le périmètre et pas le contour latéral : la silhouette n'est pas symétrique ; le contour gauche
+    casse à 103,8 cm, le droit à 109,8 cm (sa pente change sous le sein). Le périmètre moyenne les deux côtés.
+    """
+    per = {}
+    for z in _plage(0.58 * H, aisselle, pas):
+        g = _grappe_torse(N.tranche(z, demi))
+        if g:
+            per[round(z, 4)] = perimetre_convexe(g)
+    zz = sorted(per)
+    taille = min((z for z in zz if z <= 0.70 * H), key=lambda z: (per[z], z))
+    sein = None
+    for a in zz:
+        b = min(zz, key=lambda z: abs(z - (a + FENETRE_SEIN_CM)))
+        if a > taille and b > a and (per[b] - per[a]) / (b - a) > SAUT_SEIN_CM_PAR_CM:
+            sein = a
+            break
+    if sein is None:
+        raise ValueError("début du sein introuvable : le périmètre ne bondit pas sous l'aisselle")
+    z = cassure(per, taille, sein, marge)
+    return {"z": z, "z_taille": taille, "perimetre_taille": per[taille], "z_debut_sein": sein,
+            "perimetre": {k: round(v, 4) for k, v in sorted(per.items()) if taille - 1.0 <= k <= sein + 1.0}}
+
+
+def axe_cou(N: Nuage, acromion: float, menton: float, pas: float, demi: float = DEMI_TRANCHE) -> dict:
+    """Axe du cou en vue de profil, mesuré sur les sommets — FR3DV2-4, étape 4 (pivot de tête).
+
+    Le cou est la tranche la plus étroite du corps entre l'épaule et le menton : périmètre convexe minimal de la
+    grappe qui traverse le plan médian, entre la hauteur de l'acromion et celle du menton (à égalité, la plus
+    basse). Dans cette tranche, avant = gorge, arrière = nuque ; l'axe du cou est au milieu (y)."""
+    best = None
+    for z in _plage(acromion, menton, pas):
+        g = _grappe_torse(N.tranche(z, demi))
+        if not g:
+            continue
+        p = perimetre_convexe(g)
+        if best is None or p < best[0] - 1e-12:
+            best = (p, z, g)
+    if best is None:
+        raise ValueError("cou introuvable entre l'acromion et le menton")
+    p, z, g = best
+    ys = [q[1] for q in g]
+    return {"z": z, "perimetre": p, "y_gorge": min(ys), "y_nuque": max(ys), "y_axe": (min(ys) + max(ys)) / 2,
+            "epaisseur": max(ys) - min(ys)}
+
+
+def contour_lateral_cassure(N: Nuage, z0: float, z1: float, pas: float, signe: float = 1.0,
+                            demi: float = DEMI_TRANCHE, marge: int = 4) -> float:
+    """Contrôle (information) : cassure du contour latéral d'un côté (signe +1 gauche, -1 droit)."""
+    lat = {}
+    for z in _plage(z0, z1, pas):
+        g = _grappe_torse(N.tranche(z, demi))
+        if g:
+            lat[round(z, 4)] = max(signe * p[0] for p in g)
+    return cassure(lat, z0, z1, marge)
+
+
 def largeur_frontale_segment(pts, a, b, distance: float, demi: float = DEMI_TRANCHE, rayon: float = 6.0) -> dict:
     """Largeur d'un segment de membre dans le plan FRONTAL, perpendiculairement à son axe.
 

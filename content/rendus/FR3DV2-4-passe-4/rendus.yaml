@@ -1,0 +1,60 @@
+ticket: FR3DV2-4
+projet: fr3dv2
+passe: 4
+titre: Colonne A1 (quatre rotules) et cou A4 (deux rotules) — positions extrêmes, segment hanche-thorax corrigé
+date: 2026-12-07
+branche: fr3dv2-4-colonne-cou
+commit: b97434a
+script: fr3d/blender/rendu_colonne_cou.py
+echantillons: 128
+eclairage: doux
+cotes_affichees: true
+note_cotes: >
+  Angles mesurés rotule par rotule sur les maillages des modules (butées, dichotomie 0,1°) et sommés ; distances
+  minimales os contre os à chaque fond de course, mesurées sur l'ossature posée ; base du thorax et profondeur du
+  centre de hanche mesurées sur les sommets de la silhouette. Artefact fr3d/articulations/mesures_a1_a4.json (scène
+  fr3d/blender/scene_colonne_cou.py) au commit b97434a. Aucune n'est à relever sur l'image. Silhouette en calque à
+  40 % sur le premier corps (repos) seulement : en A-pose, elle ne peut pas suivre les poses. Mise en page de
+  docs/PUBLIER.md §3bis : cercles vides, valeurs dans la marge, contrôlée (mise_en_page.json, 0 erreur).
+attribution: >
+  Ossature : Dummy 13 v1.0 et Dummy 13 Feminine torso, © 2024 Gabriel Rosiak (soozafone, Lucky 13 Toys),
+  CC BY 4.0, printables.com/model/981111 et printables.com/model/981895 — déshabillée, attaches retirées, taille,
+  abdomen, cou, pièce d'épaule et clip de coude retirés, membres coupés, réglée, mise à l'échelle et recolorée.
+  Silhouette : Human Base Meshes v1.4.1, Blender Foundation, CC0.
+planches:
+  - fichier: face-max-colonne.png
+    vue: face
+    pose: max
+    sujet: colonne
+    legende: "repos (silhouette 40 %, segment hanche-thorax 22,91 cm), puis flexion 82,0°, extension 27,0°, inclinaison 37,0° (bras écarté de 18°), rotation 47,2° — quatre rotules, thorax-bassin 12,36 à 13,58 cm"
+    largeur_px: 2880
+  - fichier: trois-quarts-max-colonne.png
+    vue: trois-quarts
+    pose: max
+    sujet: colonne
+    legende: "mêmes poses de trois-quarts ; la flexion se répartit sur les quatre rotules (4 × 20,5°)"
+    largeur_px: 2880
+  - fichier: profil-max-colonne.png
+    vue: profil
+    pose: max
+    sujet: colonne
+    legende: "de profil : la colonne est à l'aplomb du centre de hanche mesuré (y = −9,70 cm), la base du thorax à 104,05 cm"
+    largeur_px: 2880
+  - fichier: face-max-cou.png
+    vue: face
+    pose: max
+    sujet: cou
+    legende: "cou à deux rotules : flexion 51,0°, extension 61,0°, inclinaison 46,0°, rotation 81,1° ; tête-thorax 2,73 à 7,26 cm, tête-épaules 7,80 à 12,13 cm"
+    largeur_px: 2880
+  - fichier: trois-quarts-max-cou.png
+    vue: trois-quarts
+    pose: max
+    sujet: cou
+    legende: "mêmes poses de trois-quarts ; pivots du cou avancés de 4,75 cm sur l'axe du cou mesuré (y −11,37 cm), hauteurs inchangées"
+    largeur_px: 2880
+  - fichier: profil-max-cou.png
+    vue: profil
+    pose: max
+    sujet: cou
+    legende: "de profil : la tête est portée — à fond de rotation, la membrure du cou relie la rotule basse à la tête (bille dans sa coque à 0,026 cm)"
+    largeur_px: 2880

@@ -158,5 +158,63 @@ class PlanchesPasse3(unittest.TestCase):
                 self.assertEqual(mp.controler(page), [])
 
 
+DOSSIER_4 = RACINE / "content/rendus/FR3DV2-4-passe-4"
+PLANCHES_4 = [f"{v}-max-{s}.png" for s in ("colonne", "cou") for v in ("face", "trois-quarts", "profil")]
+
+
+class Enveloppe(unittest.TestCase):
+    """FR3DV2-4 étape 4, retour de Tony : aucune boîte d'annotation sur la figure projetée ni à moins de la garde
+    (le reste — cercles bornés, traits courts hors du tronc et des cuisses — est contrôlé par les règles de main)."""
+
+    def masque(self):
+        # figure : un rectangle de 40 x 60 px en (100..140, 100..160), image 400 x 300, cases de 1 px
+        return et.Masque([[100 <= i < 140 and 100 <= j < 160 for i in range(400)] for j in range(300)], echelle=1)
+
+    def page(self, **k):
+        p = {"largeur_px": 400, "hauteur_px": 300, "rayon_ref": 70, "cercles": [], "textes": [], "plaques": [],
+             "traits": [], "polygones": []}
+        p.update(k)
+        return p
+
+    def test_boite_hors_figure(self):
+        m = self.masque()
+        loin = self.page(textes=[{"texte": "flexion 82,0°", "boite": [200, 100, 260, 120]}])
+        self.assertEqual(mp.boites_sur_figure(loin, m.occupe, 12), [])
+
+    def test_boite_sur_la_figure_ou_dans_la_garde_echoue(self):
+        m = self.masque()
+        dessus = self.page(textes=[{"texte": "flexion 82,0°", "boite": [110, 110, 170, 130]}])
+        garde = self.page(plaques=[[150, 110, 200, 130]])   # à 10 px de la figure : dans la garde de 12 px
+        self.assertTrue(mp.boites_sur_figure(dessus, m.occupe, 12))
+        self.assertTrue(mp.boites_sur_figure(garde, m.occupe, 12))
+
+    def test_controleur_lit_l_enveloppe(self):
+        ok = self.page(enveloppe={"boites_sur_figure": []})
+        self.assertEqual(mp.controler(ok), [])
+        self.assertTrue(mp.controler(self.page(enveloppe={"boites_sur_figure": ["texte « x » sur la figure"]})))
+
+
+class PlanchesEtape4(unittest.TestCase):
+    """Les six planches de l'étape 4, relevées au rendu : cercles vides, rien sur la figure, traits hors du tronc."""
+
+    @classmethod
+    def setUpClass(cls):
+        f = DOSSIER_4 / "mise_en_page.json"
+        cls.mep = json.loads(f.read_text(encoding="utf-8")) if f.is_file() else None
+
+    def test_six_planches_conformes(self):
+        if self.mep is None:
+            self.skipTest("mise_en_page.json de l'étape 4 absent")
+        self.assertEqual(sorted(self.mep["planches"]), sorted(PLANCHES_4))
+        rendu = json.loads((DOSSIER_4 / "rendu.json").read_text(encoding="utf-8"))
+        self.assertEqual(rendu["jeton"], self.mep["jeton"], "mise_en_page.json et les PNG ne sont pas du même passage")
+        for nom in PLANCHES_4:
+            with self.subTest(planche=nom):
+                page = self.mep["planches"][nom]
+                self.assertIn("enveloppe", page)
+                self.assertTrue(page["cercles"])
+                self.assertEqual(mp.controler(page), [])
+
+
 if __name__ == "__main__":
     unittest.main()

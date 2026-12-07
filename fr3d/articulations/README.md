@@ -13,6 +13,14 @@
 - `b4_poignet.py` : **provisoire** (mécanisme complet, mesuré) — croisillon (deux DDL) et manchon de
   prono-supination dans l'avant-bras ; fiche docs/modules/B4-poignet.md. `mesures_b2_b4.json` est l'artefact de
   leur scène Blender (`fr3d/blender/scene_epaule_poignet.py`) : distances à chaque butée sur l'ossature entière.
+- `a1_lombaire.py` : **provisoire** (mécanisme complet, mesuré) — la colonne : quatre rotules à butées empilées
+  entre le bassin et la base du thorax (mesurée sur la silhouette), le mouvement réparti à parts égales (porte
+  aussi la torsion A3) ; fiche docs/modules/A1-lombaire.md.
+- `a4_cou.py` : **provisoire** (mécanisme complet, mesuré) — deux rotules à butées aux pivots du cou de Dummy 13
+  (pivot de tête inchangé) ; fiche docs/modules/A4-cou.md.
+- `rotule_butees.py` : la liaison commune à A1 et A4 (bille retenue dans une coque, quatre doigts sur un plateau,
+  un ergot entre deux plots) — pas un module, sans FICHE. `mesures_a1_a4.json` est l'artefact de leur scène
+  Blender (`fr3d/blender/scene_colonne_cou.py`) : mesures de la silhouette, distances à chaque fond de course.
 
 Ajouter un module = créer `<code>_<slug>.py` selon `base.py`, déclarer ses os dans
 `fr3d/squelette.py`, écrire sa fiche `docs/modules/<code>-<slug>.md`. Le build le prend
