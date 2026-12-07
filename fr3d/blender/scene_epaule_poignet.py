@@ -40,6 +40,8 @@ from mathutils import Matrix, Vector  # noqa: E402
 from mathutils.bvhtree import BVHTree  # noqa: E402
 
 from fr3d import conventions as cv  # noqa: E402
+from fr3d.articulations import a1_lombaire as A1  # noqa: E402
+from fr3d.articulations import a4_cou as A4  # noqa: E402
 from fr3d.articulations import b2_epaule as B2  # noqa: E402
 from fr3d.articulations import b3_coude as B3  # noqa: E402
 from fr3d.articulations import b4_poignet as B4  # noqa: E402
@@ -52,8 +54,12 @@ from fr3d.exploration import dummy13 as d13  # noqa: E402
 from fr3d.render.planches import VUES  # noqa: E402
 
 COTES = ("L", "R")
-TORSE = ("D13_chest", "D13_abdomen", "D13_waist", "D13_hips")
-TETE = ("D13_head", "D13_neck")
+# FR3DV2-4 étape 5, PR B (commit 1) : la scène monte la chaîne ACTUELLE du tronc, celle de l'étape 4 — la taille,
+# l'abdomen et le cou de Dummy 13 ne sont plus montés (A1 et A4 les remplacent), la tête est avancée sur l'axe du
+# cou. Avant ce commit, la rotation interne d'épaule se mesurait contre un abdomen de Dummy 13 qui n'existe plus.
+RETIRES = ("D13_waist", "D13_abdomen", "D13_neck")
+TORSE = ("D13_chest", "D13_hips")
+TETE = ("D13_head",)
 PAS_BALAYAGE = 2.0
 PRECISION = 0.05
 AU_DELA_DEG = 60.0          # balayage du membre au-delà de la butée, pour trouver la collision avec le corps
@@ -88,21 +94,24 @@ def arguments():
 
 
 # ------------------------------------------------------------------------------------ coupes
-def couper(gabarit, y0: float, garder: float, tol: float, co=None) -> dict:
-    """Coupe au plan local y = y0, garde le côté `garder` (+1 : y > y0), referme. `co` : coordonnées locales à
-    utiliser (déjà étirées). Échoue si un sommet est à moins de `tol` du plan ou si le résultat n'est pas fermé."""
+def couper(gabarit, y0: float, garder: float, tol: float, co=None, axe: int = 1) -> dict:
+    """Coupe au plan local y = y0 (ou x / z = y0 selon `axe`), garde le côté `garder` (+1 : au-delà de y0),
+    referme. `co` : coordonnées locales à utiliser (déjà étirées). Échoue si un sommet est à moins de `tol` du plan
+    ou si le résultat n'est pas fermé."""
     o = gabarit.copy()
     o.data = gabarit.data.copy()
     if co is not None:
         o.data.vertices.foreach_set("co", co.ravel())
         o.data.update()
     c0 = ex.coords_locales(o)
-    if np.any(np.abs(c0[:, 1] - y0) < tol):
-        raise RuntimeError(f"{gabarit.name} : un sommet à moins de {tol} cm du plan y = {y0}")
+    if np.any(np.abs(c0[:, axe] - y0) < tol):
+        raise RuntimeError(f"{gabarit.name} : un sommet à moins de {tol} cm du plan {'xyz'[axe]} = {y0}")
+    n = [0.0, 0.0, 0.0]
+    n[axe] = 1.0
     bm = bmesh.new()
     bm.from_mesh(o.data)
     r = bmesh.ops.bisect_plane(bm, geom=bm.verts[:] + bm.edges[:] + bm.faces[:], dist=1e-7,
-                               plane_co=(0.0, y0, 0.0), plane_no=(0.0, 1.0, 0.0),
+                               plane_co=tuple(y0 * v for v in n), plane_no=tuple(n),
                                clear_inner=garder > 0, clear_outer=garder < 0)
     bord = [e for e in bm.edges if e.is_boundary]
     from fr3d.blender.scene_coude import _boucles
@@ -116,8 +125,8 @@ def couper(gabarit, y0: float, garder: float, tol: float, co=None) -> dict:
     if not ferme or not r["geom_cut"]:
         raise RuntimeError(f"{gabarit.name} : coupe y = {y0} non refermée")
     reste = ex.coords_locales(o)
-    if np.any(garder * (reste[:, 1] - y0) < -1e-5):
-        raise RuntimeError(f"{gabarit.name} : matière au-delà du plan y = {y0}")
+    if np.any(garder * (reste[:, axe] - y0) < -1e-5):
+        raise RuntimeError(f"{gabarit.name} : matière au-delà du plan {'xyz'[axe]} = {y0}")
     return {"objet": o, "plan_y_local_cm_figurine": round(y0, 5), "boucles_de_coupe": boucles, "ferme": ferme,
             "sommets_apres": len(o.data.vertices)}
 
@@ -212,12 +221,14 @@ def elements(coupes, gabarits, mat) -> list[Element]:
     s = B3.echelle()
     P = {p.instance: p for p in d13.placements()}
     out = []
+    from fr3d.blender import jambes as jb
     for nom, p in sorted(P.items()):
-        if nom.startswith(("D13_elbow.", "D13_shoulder.")):
-            continue   # clip de coude (B3) et pièce d'épaule de Dummy 13 (B2) : remplacés
+        if nom.startswith(("D13_elbow.", "D13_shoulder.")) or nom in RETIRES or jb.retire(nom):
+            continue   # clip de coude (B3), pièce d'épaule (B2), taille / abdomen / cou (A1, A4), hanche / genou /
+            #            cheville (C1, C2, C3) : remplacés
         g = coupes.get(p.cle, gabarits[p.cle])
         me = g.data.copy()
-        if p.etir is not None and p.cle != "dummy13/frame-forearm-2x":   # l'avant-bras est déjà étiré puis coupé
+        if p.etir is not None and p.cle != "dummy13/frame-forearm-2x" and p.cle not in jb.DEJA_ETIRES:
             co = ex.etirer_np(ex.coords_locales(g), p.etir)
             me.vertices.foreach_set("co", co.ravel())
             me.update()
@@ -231,6 +242,7 @@ def elements(coupes, gabarits, mat) -> list[Element]:
             groupe = "torse"
         elif nom in TETE:
             groupe = "tete"
+            base = np.array(Matrix.Translation(Vector(A4.deplacement_tete()))) @ base   # chaîne cou-tête avancée
         elif nom.startswith("D13_clavicle."):
             groupe = "clavicule"
         elif nom.startswith("D13_upper_arm."):
@@ -247,6 +259,18 @@ def elements(coupes, gabarits, mat) -> list[Element]:
                 niveau = os_ if os_ in NIVEAUX else "fixe"
                 groupe = "membre" if niveau != "fixe" else ("articulation" if mod is B2 else "corps")
                 out.append(Element(piece.nom, maillage_blender(piece.nom, piece.maillage), np.eye(4), niveau, c, groupe, mat))
+    # la colonne A1 et le cou A4 (étape 4), fixes dans cette scène : le tronc (thorax, lombaires, bassin) est du torse,
+    # les cervicales et la tête sont de la tête (comme l'étaient le cou et la tête de Dummy 13)
+    for mod in (A1, A4):
+        for piece in mod.pieces():
+            os_ = piece.os.split("_os_")[1]
+            groupe = "tete" if os_ in ("cervicales", "tete") else "torse"
+            out.append(Element(piece.nom, maillage_blender(piece.nom, piece.maillage), np.eye(4), "fixe", None, groupe, mat))
+    # les jambes C1 / C2 / C3 (étape 5, PR B), fixes dans cette scène : les pièces de C1 fixées au bassin sont du torse
+    # (comme la barre de bassin), le reste est du corps
+    for piece, niveau, c, groupe, _ in jb.pieces_modules():
+        out.append(Element(piece.nom, maillage_blender(piece.nom, piece.maillage), np.eye(4), "fixe", c,
+                           "torse" if groupe == "bassin" else "corps", mat))
     return out
 
 
@@ -401,6 +425,10 @@ def main():
     bpy.data.objects.remove(s_obj, do_unlink=True)   # la silhouette n'est pas montrée (bras en A-pose : elle gênerait)
     gabarits, prep = ex.preparer_gabarits(Path(a.refs))
     coupes, info_coupes = preparer_coupes(gabarits)
+    from fr3d.blender import jambes as jb
+    coupes_j, info_j = jb.preparer_coupes(gabarits)   # jambes C1 / C2 / C3 (étape 5, PR B)
+    coupes.update(coupes_j)
+    info_coupes["jambes"] = info_j
     mat = ex.materiau(cv.MATERIAUX["sq"]["nom"], cv.MATERIAUX["sq"]["couleur"], cv.MATERIAUX["sq"]["rugosite"])
     els = elements(coupes, gabarits, mat)
 
@@ -468,13 +496,13 @@ def main():
                      and s.el.niveau in cp.NIVEAUX_POIGNET]
             par_cible = {}
             for k, noms in cp.cibles_poignet(c).items():
-                dk, pk = distance(poing, [sol[n] for n in noms])
+                dk, pk = distance(poing, [sol[n] for n in noms if n in sol])   # pièces montées (D13_hip : plus depuis C1)
                 par_cible[k] = {"cm": dk, "paire": pk}
             kmin = min(par_cible, key=lambda k: (math.inf if par_cible[k]["cm"] is None else par_cible[k]["cm"], k))
             dcps, pcps = par_cible[kmin]["cm"], par_cible[kmin]["paire"]
             # la main seule (ce que le poignet déplace) contre les mêmes cibles : la valeur qui suit la pose
             mains = [s for s in poing if s.el.niveau in cp.NIVEAUX_MAIN]
-            dmc, pmc = distance(mains, [sol[n] for v in cp.cibles_poignet(c).values() for n in v])
+            dmc, pmc = distance(mains, [sol[n] for v in cp.cibles_poignet(c).values() for n in v if n in sol])
             poignet[c][mv.nom] = {"butee_deg": butees["B4"][c][mv.nom], "butee_contact": premiers["B4"][c][mv.nom],
                                   "distances_cm": {"main_avant_bras": dm, "poignet_corps": dcps, "main_corps": dmc},
                                   "paires_les_plus_proches": {"main_avant_bras": pm, "poignet_corps": pcps,
@@ -552,7 +580,8 @@ def main():
         "script": "fr3d/blender/scene_epaule_poignet.py",
         "silhouette": {"hauteur_mesuree_cm": s_info["hauteur_mesuree_cm"], "bundle_sha256": ex.sha256(Path(a.bundle))},
         "parametres": ce.parametres_scene(),
-        "ossature": {"reglages": d13.reglages_dict(), "coupes": info_coupes,
+        "ossature": {"reglages": d13.reglages_dict(), "coupes": info_coupes, "retires": list(RETIRES),
+                     "tronc": "colonne A1 + cou A4 (étape 4), tête avancée sur l'axe du cou",
                      "piece_epaule_dummy13_montee": False, "clip_de_coude_monte": False,
                      "coques_dans_la_scene": sorted(o.name for o in bpy.data.objects if "fr3d_source" in o.keys()
                                                     and d13.classer(o["fr3d_source"]) == d13.COQUE),

@@ -106,7 +106,7 @@
     },
     "hauteur_cm": 160.00002,
     "etendue_z_cm": [
-      3.51551,
+      1.20381,
       150.33975
     ]
   },
@@ -139,17 +139,33 @@
       "L": {
         "jeu_main_hanche_cm": 3.4416,
         "piece_la_plus_proche": "D13_thigh.L",
-        "jeu_avant_bras_hanche_cm": 3.0895
+        "jeu_avant_bras_hanche_cm": 3.7894
       },
       "R": {
         "jeu_main_hanche_cm": 3.4416,
         "piece_la_plus_proche": "D13_thigh.R",
-        "jeu_avant_bras_hanche_cm": 3.0895
+        "jeu_avant_bras_hanche_cm": 3.7894
       }
     }
   },
   "contacts_nouveaux": [],
-  "contacts_disparus": [],
+  "contacts_disparus": [
+    "D13_abdomen / D13_chest",
+    "D13_abdomen / D13_waist",
+    "D13_ankle.L / D13_shin.L",
+    "D13_ankle.R / D13_shin.R",
+    "D13_chest / D13_neck",
+    "D13_head / D13_neck",
+    "D13_hip.L / D13_hips",
+    "D13_hip.L / D13_thigh.L",
+    "D13_hip.R / D13_hips",
+    "D13_hip.R / D13_thigh.R",
+    "D13_hips / D13_waist",
+    "D13_knee.L / D13_shin.L",
+    "D13_knee.L / D13_thigh.L",
+    "D13_knee.R / D13_shin.R",
+    "D13_knee.R / D13_thigh.R"
+  ],
   "coude_largeur": {
     "L": {
       "distance_depuis_epaule_cm": 26.2334,

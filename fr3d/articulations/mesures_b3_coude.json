@@ -60,8 +60,18 @@
         "sommets_apres": 6445,
         "boucles_de_coupe": 2,
         "ferme": true
+      },
+      "frame-hips": {
+        "jambes": true
+      },
+      "frame-thigh-2x": {
+        "jambes": true
+      },
+      "frame-shin-2x": {
+        "jambes": true
       }
     },
+    "jambes": "C1 / C2 / C3 (étape 5, PR B)",
     "coques_dans_la_scene": [],
     "coques_importees_puis_supprimees": [
       "armor-abdomen",
@@ -107,12 +117,12 @@
     "plan": {
       "L": {
         "jeu_main_hanche_cm": -1.0,
-        "piece_la_plus_proche": "D13_hips",
+        "piece_la_plus_proche": "D13_thigh.L",
         "jeu_avant_bras_hanche_cm": -1.0
       },
       "R": {
         "jeu_main_hanche_cm": -1.0,
-        "piece_la_plus_proche": "D13_hips",
+        "piece_la_plus_proche": "D13_thigh.R",
         "jeu_avant_bras_hanche_cm": -1.0
       }
     },
@@ -120,12 +130,12 @@
       "L": {
         "jeu_main_hanche_cm": 3.4416,
         "piece_la_plus_proche": "D13_thigh.L",
-        "jeu_avant_bras_hanche_cm": 3.0895
+        "jeu_avant_bras_hanche_cm": 3.7894
       },
       "R": {
         "jeu_main_hanche_cm": 3.4416,
         "piece_la_plus_proche": "D13_thigh.R",
-        "jeu_avant_bras_hanche_cm": 3.0895
+        "jeu_avant_bras_hanche_cm": 3.7894
       }
     }
   },

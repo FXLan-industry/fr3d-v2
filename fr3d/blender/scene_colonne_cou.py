@@ -45,6 +45,7 @@ from fr3d.articulations import b2_epaule as B2  # noqa: E402
 from fr3d.articulations import b3_coude as B3  # noqa: E402
 from fr3d.articulations import b4_poignet as B4  # noqa: E402
 from fr3d.blender import exploration_dummy13 as ex  # noqa: E402
+from fr3d.blender import jambes as jb  # noqa: E402
 from fr3d.blender import scene_epaule_poignet as sep  # noqa: E402
 from fr3d.checks import amplitudes as am  # noqa: E402
 from fr3d.checks import colonne as cc  # noqa: E402
@@ -114,11 +115,12 @@ def mesures_silhouette(pts) -> dict:
 
 # ------------------------------------------------------------------------------------ éléments
 class El:
-    """Un maillage : coordonnées locales, matrice de base, niveau du tronc, niveau du bras, côté, groupe."""
+    """Un maillage : coordonnées locales, matrice de base, niveau du tronc, niveau du bras, côté, groupe, niveau de
+    la jambe (FR3DV2-4 étape 5, PR B : `fixe`, `femur`, `tibia`, `talus`, `pied`)."""
 
-    def __init__(self, nom, me, base, tronc, bras, cote, groupe, mat, source=None):
+    def __init__(self, nom, me, base, tronc, bras, cote, groupe, mat, source=None, jambe="fixe"):
         self.nom, self.me, self.base, self.tronc, self.bras, self.cote, self.groupe = nom, me, base, tronc, bras, cote, groupe
-        self.source = source
+        self.source, self.jambe = source, jambe
         me.materials.clear()
         me.materials.append(mat)
         co = np.zeros(len(me.vertices) * 3)
@@ -132,17 +134,20 @@ class El:
         return self.local @ T[:3, :3].T + T[:3, 3]
 
 
-def elements(coupes, gabarits, mat, reglages: d13.Reglages = d13.REGLAGES) -> list[El]:
-    """`reglages` : l'ossature de Dummy 13 (étape 5, planche avant / après de la hanche ; défaut : courante)."""
+def elements(coupes, gabarits, mat, reglages: d13.Reglages = d13.REGLAGES, jambes: bool = True) -> list[El]:
+    """`reglages` : l'ossature de Dummy 13 (étape 5, planche avant / après de la hanche ; défaut : courante).
+    `jambes` : monte les jambes C1 / C2 / C3 (étape 5, PR B ; `coupes` doit alors contenir les coupes de
+    fr3d.blender.jambes) ; False : les jambes de Dummy 13 telles quelles (état d'avant la PR B)."""
     s = B3.echelle()
     P = {p.instance: p for p in d13.placements(reglages=reglages)}
     out = []
     for nom, p in sorted(P.items()):
-        if nom.startswith(("D13_elbow.", "D13_shoulder.")) or nom in RETIRES:
+        if nom.startswith(("D13_elbow.", "D13_shoulder.")) or nom in RETIRES or (jambes and jb.retire(nom)):
             continue
-        g = coupes.get(p.cle, gabarits[p.cle])
+        g = coupes.get(p.cle, gabarits[p.cle]) if (jambes or p.cle not in jb.COUPEES) else gabarits[p.cle]
         me = g.data.copy()
-        if p.etir is not None and p.cle != "dummy13/frame-forearm-2x":
+        deja = p.cle == "dummy13/frame-forearm-2x" or (jambes and p.cle in jb.DEJA_ETIRES)
+        if p.etir is not None and not deja:
             co = ex.etirer_np(ex.coords_locales(g), p.etir)
             me.vertices.foreach_set("co", co.ravel())
             me.update()
@@ -167,7 +172,11 @@ def elements(coupes, gabarits, mat, reglages: d13.Reglages = d13.REGLAGES) -> li
             tronc, groupe = "thorax", "membre"
             bras = "avant_bras" if nom.startswith("D13_forearm.") else "main"
             base = sep.rot4(B3.centre(c), ccoude.axe_port(c), B3.PARAMS.angle_port_deg) @ base
-        out.append(El(nom, me, base, tronc, bras, c, groupe, mat, p.cle))
+        out.append(El(nom, me, base, tronc, bras, c, groupe, mat, p.cle, jb.niveau_d13(nom) if jambes else "fixe"))
+    if jambes:   # C1, C2, C3 (étape 5, PR B)
+        for piece, niveau, c, groupe, _ in jb.pieces_modules():
+            out.append(El(piece.nom, sep.maillage_blender(piece.nom, piece.maillage), np.eye(4), "bassin", "fixe", c,
+                          groupe, mat, None, niveau))
     for mod in (B2, B3, B4):
         for c in COTES:
             for piece in mod.pieces(c):
@@ -204,18 +213,28 @@ def matrices_tronc(sujet: str | None, mouvement: str | None, butees: dict, facte
     return M
 
 
-def matrice_element(e, Mt, Mb) -> np.ndarray:
-    return Mt[e.tronc] @ (Mb[e.cote][e.bras] if e.cote else np.eye(4))
+def matrice_element(e, Mt, Mb, Mj=None) -> np.ndarray:
+    """Tronc, puis bras ou jambe du côté de l'élément (Mj : {côté: matrices de fr3d.blender.jambes.matrices_jambe})."""
+    M = Mt[e.tronc] @ (Mb[e.cote][e.bras] if e.cote else np.eye(4))
+    if Mj is not None and e.cote and e.jambe != "fixe":
+        M = M @ Mj[e.cote][e.jambe]
+    return M
+
+
+def matrices_jambes(jambes) -> dict:
+    return {c: jb.matrices_jambe(c, (jambes or {}).get(c)) for c in COTES}
 
 
 class Pose:
-    def __init__(self, els, Mt, bras=None, filtre=None):
-        """bras : {côté: dict de pose de bras (scene_epaule_poignet.matrices)} ; filtre : éléments à poser."""
+    def __init__(self, els, Mt, bras=None, filtre=None, jambes=None):
+        """bras : {côté: dict de pose de bras (scene_epaule_poignet.matrices)} ; jambes : {côté: pose de jambe
+        (fr3d.blender.jambes.matrices_jambe)} ; filtre : éléments à poser."""
         self.sol = {}
         Mb = {c: sep.matrices(c, (bras or {}).get(c, {})) for c in COTES}
+        Mj = matrices_jambes(jambes)
         for e in els:
             if filtre is None or filtre(e):
-                self.sol[e.nom] = sep.Solide(e, e.monde(matrice_element(e, Mt, Mb)))
+                self.sol[e.nom] = sep.Solide(e, e.monde(matrice_element(e, Mt, Mb, Mj)))
 
     def ou(self, pred):
         return [s for s in self.sol.values() if pred(s.el)]
@@ -224,7 +243,7 @@ class Pose:
         """Paires d'éléments de niveaux différents (tronc ou bras) qui se coupent."""
         sols = sorted(self.sol.values(), key=lambda s: s.el.nom)
         out = []
-        cle = lambda e: (e.tronc, e.bras, e.cote if e.bras != "fixe" else None)  # noqa: E731
+        cle = lambda e: (e.tronc, e.bras, e.jambe, e.cote if (e.bras, e.jambe) != ("fixe", "fixe") else None)  # noqa: E731
         for i, a in enumerate(sols):
             for b in sols[i + 1:]:
                 if cle(a.el) == cle(b.el):
@@ -331,14 +350,15 @@ def d13_sous_la_peau(gabarits, bvh_sil, nom) -> dict:
 
 
 # ------------------------------------------------------------------------------------ planches
-def instancier(coll, els, Mt, decal, suffixe, bras=None):
+def instancier(coll, els, Mt, decal, suffixe, bras=None, jambes=None):
     T = np.array(Matrix.Translation(Vector(decal)))
     Mb = {c: sep.matrices(c, (bras or {}).get(c, {})) for c in COTES}
+    Mj = matrices_jambes(jambes)
     objs = {}
     for e in els:
         o = bpy.data.objects.new(e.nom + suffixe, e.me)
         coll.objects.link(o)
-        o.matrix_world = Matrix((T @ matrice_element(e, Mt, Mb) @ e.base).tolist())
+        o.matrix_world = Matrix((T @ matrice_element(e, Mt, Mb, Mj) @ e.base).tolist())
         o["fr3d_instance"] = e.nom
         if e.source:
             o["fr3d_source_ossature"] = e.source
@@ -390,6 +410,9 @@ def main():
     print(f"[colonne_cou] silhouette : {json.dumps(mesures['retenu'])}")
     gabarits, prep = ex.preparer_gabarits(Path(a.refs))
     coupes, info_coupes = sep.preparer_coupes(gabarits)
+    coupes_j, info_coupes_j = jb.preparer_coupes(gabarits)   # jambes C1 / C2 / C3 (étape 5, PR B)
+    coupes.update(coupes_j)
+    info_coupes = {**info_coupes, "jambes": info_coupes_j}
     mat = ex.materiau(cv.MATERIAUX["sq"]["nom"], cv.MATERIAUX["sq"]["couleur"], cv.MATERIAUX["sq"]["rugosite"])
     els = elements(coupes, gabarits, mat)
 

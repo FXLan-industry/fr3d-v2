@@ -131,14 +131,24 @@ def objet_maillage(nom, m, mat, coll):
     return o
 
 
+def coupes_jambes(gabarits) -> dict:
+    """Les coupes de fr3d.blender.jambes (bassin, cuisse, tibia), au format de `couper_oeil` (clé = pièce)."""
+    from fr3d.blender import jambes as jb
+    objets, _ = jb.preparer_coupes(gabarits)
+    return {cle.split("/")[1]: {"objet": o, "jambes": True} for cle, o in objets.items()}
+
+
 def monter(coll, gabarits, coupes, mat, module, angle_port: float, flexion: float, suffixe: str,
-           reglages: d13.Reglages = d13.REGLAGES, decal=(0.0, 0.0, 0.0)) -> dict:
+           reglages: d13.Reglages = d13.REGLAGES, decal=(0.0, 0.0, 0.0), jambes: bool = True) -> dict:
     """L'ossature bras le long du corps, sans clip de coude, œils coupés, module posé.
 
     `reglages` : l'état de l'ossature (FR3DV2-4 longueurs : avant / après la correction du fémur) ; le bras
     n'en dépend pas (le torse ne bouge pas), le module reste au même centre. `decal` : translation de tout
     le montage (planches côte à côte), appliquée après la pose.
+    `jambes` (FR3DV2-4 étape 5, PR B) : hanche, genou, cheville C1 / C2 / C3 à la place de ceux de Dummy 13
+    (`coupes` contient alors les coupes de `coupes_jambes`) ; False : les jambes de Dummy 13 de l'époque.
     Renvoie {instance: (objet, mobile_du_cote | None)} ; instances du module : nom de pièce."""
+    from fr3d.blender import jambes as jb
     f = d13.figurine(reglages=reglages)
     s = d13.TAILLE_REFERENCE_CM / f.hauteur
     P = {p.instance: p for p in d13.placements(reglages=reglages)}
@@ -151,13 +161,17 @@ def monter(coll, gabarits, coupes, mat, module, angle_port: float, flexion: floa
         O = module.centre(c)
         flex = [m for m in module.MOUVEMENTS if m.nom == "flexion"][0].axe(c)
         poses[c] = (pose(O, flex, flexion), pose(O, cc.axe_port(c), angle_port))
+    from fr3d.articulations import a4_cou as A4
+    tronc_actuel = ("D13_waist", "D13_abdomen", "D13_neck")   # A1 et A4 les remplacent (étape 4)
     for nom, p in sorted(P.items()):
-        if nom.startswith("D13_elbow."):
-            continue  # l'ancien coude (clip en C double) n'est pas monté
-        g = coupes[p.piece]["objet"] if p.piece in coupes else gabarits[p.cle]
+        if nom.startswith("D13_elbow.") or (jambes and (jb.retire(nom) or nom in tronc_actuel)):
+            continue  # l'ancien coude (clip en C double), la hanche, le genou, la cheville de Dummy 13 : remplacés ;
+            #           avec les jambes C1 / C2 / C3 (PR B), toute la chaîne actuelle : colonne A1, cou A4
+        de_jambe = coupes.get(p.piece, {}).get("jambes", False)
+        g = coupes[p.piece]["objet"] if p.piece in coupes and (jambes or not de_jambe) else gabarits[p.cle]
         o = g.copy()
         o.data = g.data.copy()
-        if p.etir is not None:
+        if p.etir is not None and not (jambes and de_jambe and p.cle in jb.DEJA_ETIRES):
             co = ex.etirer_np(ex.coords_locales(o), p.etir)
             o.data.vertices.foreach_set("co", co.ravel())
             o.data.update()
@@ -172,6 +186,8 @@ def monter(coll, gabarits, coupes, mat, module, angle_port: float, flexion: floa
         if mobile:
             pf, pp = poses[mobile]
             base = pf @ pp @ base
+        if jambes and nom == "D13_head":
+            base = Matrix.Translation(Vector(A4.deplacement_tete())) @ base   # tête avancée sur l'axe du cou (étape 4)
         o.matrix_world = T @ base
         o.data.materials.clear()
         o.data.materials.append(mat)
@@ -184,8 +200,28 @@ def monter(coll, gabarits, coupes, mat, module, angle_port: float, flexion: floa
             mobile = c if piece.os.startswith("FR2_os_avant_bras") else None
             o.matrix_world = T @ pf if mobile else T
             objets[piece.nom] = (o, mobile)
+    if jambes:   # C1, C2, C3, et la colonne A1 et le cou A4, fixes dans cette scène
+        from fr3d.articulations import a1_lombaire as A1
+        for piece in A1.pieces() + A4.pieces():
+            o = objet_maillage(piece.nom + suffixe, piece.maillage, mat, coll)
+            o.matrix_world = T
+            objets[piece.nom] = (o, None)
+        for piece, *_ in jb.pieces_modules():
+            o = objet_maillage(piece.nom + suffixe, piece.maillage, mat, coll)
+            o.matrix_world = T
+            objets[piece.nom] = (o, None)
     bpy.context.view_layer.update()
     return objets
+
+
+def bassin(objets, c) -> list[str]:
+    """Le bassin et la cuisse du côté c, tels qu'ils sont montés : barre de bassin et cuisse de Dummy 13, pièce de
+    hanche de Dummy 13 (jambes d'avant la PR B) ou pièces de C1 et chape du genou C2 portées par le fémur."""
+    from fr3d.articulations import c1_hanche as C1
+    from fr3d.articulations import c2_genou as C2
+    noms = [b.format(c=c) for b in BASSIN] + [p.nom for p in C1.pieces(c)] + \
+        [p.nom for p in C2.pieces(c) if p.os.startswith("FR2_os_femur")]
+    return [n for n in noms if n in objets]
 
 
 def coords_monde(o) -> np.ndarray:
@@ -236,17 +272,16 @@ def repere(objets, P, inst, nom) -> Vector:
 
 # ------------------------------------------------------------------------------------ mesures
 def jeu_main_hanche(objets, c) -> dict:
-    sol = {k: Solide(objets[k][0]) for k in [a.format(c=c) for a in BASSIN + AVANT_BRAS]}
+    noms = bassin(objets, c)
+    sol = {k: Solide(objets[k][0]) for k in noms + [a.format(c=c) for a in AVANT_BRAS]}
     main = sol[f"D13_hand.{c}"]
     best = (math.inf, None, None)
-    for b in BASSIN:
-        k = b.format(c=c)
+    for k in noms:
         d, paire = ex.distance_min(main.co, main.bvh, sol[k].co, sol[k].bvh)
         if d < best[0]:
             best = (d, paire, k)
     av = [Solide(objets[k][0]) for k, (o, m) in objets.items() if m == c and k != f"D13_hand.{c}"]
-    jav = min(ex.distance_min(a.co, a.bvh, sol[b.format(c=c)].co, sol[b.format(c=c)].bvh)[0]
-              for a in av for b in BASSIN)
+    jav = min(ex.distance_min(a.co, a.bvh, sol[k].co, sol[k].bvh)[0] for a in av for k in noms)
     return {"jeu_main_hanche_cm": round(best[0], 4), "piece_la_plus_proche": best[2],
             "points": [list(map(float, best[1][0])), list(map(float, best[1][1]))] if best[1] else None,
             "jeu_avant_bras_hanche_cm": round(jav, 4)}
@@ -300,6 +335,7 @@ def main():
     coupes = {}
     for piece, (segment, signe) in COUPES.items():
         coupes[piece] = couper_oeil(gabarits[f"dummy13/{piece}"], segment, signe)
+    coupes.update(coupes_jambes(gabarits))   # hanche, genou, cheville C1 / C2 / C3 (étape 5, PR B)
     mat = ex.materiau(cv.MATERIAUX["sq"]["nom"], cv.MATERIAUX["sq"]["couleur"], cv.MATERIAUX["sq"]["rugosite"])
     P = {p.instance: p for p in d13.placements()}
     alpha = B3.PARAMS.angle_port_deg
@@ -368,7 +404,9 @@ def main():
             out[f"epaule.{c}"] = list(repere(objs, P, f"D13_shoulder.{c}", "cuvette"))
             out[f"coude.{c}"] = list(B3.centre(c))
             out[f"poignet.{c}"] = list(repere(objs, P, f"D13_hand.{c}", "cuvette"))
-            out[f"hanche.{c}"] = list(repere(objs, P, f"D13_hip.{c}", "cuvette"))
+            from fr3d.articulations import c1_hanche as C1
+            out[f"hanche.{c}"] = (list(repere(objs, P, f"D13_hip.{c}", "cuvette")) if f"D13_hip.{c}" in objs
+                                  else list(C1.centre(c)))
             m = Solide(objs[f"D13_hand.{c}"][0])
             out[f"main.{c}"] = [float(x) for x in centroide(m.co, m.tri)]
         return out
@@ -378,7 +416,7 @@ def main():
     t.write(json.dumps(annot, ensure_ascii=False))
     for o in gabarits.values():
         bpy.data.objects.remove(o, do_unlink=True)
-    for k in coupes:
+    for k in list(coupes):
         coupes[k] = {kk: v for kk, v in coupes[k].items() if kk != "objet"}
     sortie = Path(a.sortie)
     sortie.parent.mkdir(parents=True, exist_ok=True)
@@ -394,7 +432,7 @@ def main():
         "ossature": {"reglages": {k: getattr(d13.REGLAGES, k) for k in d13.REGLAGES.__dataclass_fields__},
                      "elargissement_epaules_cm": d13.ELARGISSEMENT_EPAULES_CM_160,
                      "amincissement_barre_cm": d13.AMINCISSEMENT_BARRE_CM_160,
-                     "clip_de_coude_monte": False, "coupes": coupes,
+                     "clip_de_coude_monte": False, "coupes": coupes, "jambes": "C1 / C2 / C3 (étape 5, PR B)",
                      "coques_dans_la_scene": sorted(o.name for o in bpy.data.objects if "fr3d_source" in o.keys()
                                                     and d13.classer(o["fr3d_source"]) == d13.COQUE),
                      **{k: v for k, v in prep.items() if k != "attaches"}},

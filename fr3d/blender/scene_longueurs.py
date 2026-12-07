@@ -67,6 +67,17 @@ def decalage(vue: str, etat: str) -> tuple:
     return tuple(droite * (-ECART if etat == "avant" else ECART))
 
 
+def centres_jambe(objs, P, c, r):
+    """Centres de hanche, genou, cheville : relus sur la pièce de hanche, le clip de genou et la pièce de cheville de
+    Dummy 13 (jambes d'avant la PR B), ou les centres des modules C1, C2, C3 (FR3DV2-4 étape 5, PR B : ces pièces de
+    Dummy 13 ne sont plus montées) — décalage du montage retiré dans les deux cas."""
+    if f"D13_hip.{c}" in objs:
+        return (r(f"D13_hip.{c}", "cuvette"), (r(f"D13_knee.{c}", "c_haut") + r(f"D13_knee.{c}", "c_bas")) / 2,
+                r(f"D13_ankle.{c}", "cuvette"))
+    from fr3d.articulations import jambe as J
+    return Vector(J.hanche(c)), Vector(J.genou(c)), Vector(J.cheville(c))
+
+
 def reperes_montage(objs, P, decal) -> dict:
     """Centres relus sur les objets posés (cm, repère du personnage : décalage retiré)."""
     D = Vector(decal)
@@ -75,9 +86,7 @@ def reperes_montage(objs, P, decal) -> dict:
         return scc.repere(objs, P, inst, nom) - D
     out = {}
     for c, _ in COTES:
-        h = r(f"D13_hip.{c}", "cuvette")
-        g = (r(f"D13_knee.{c}", "c_haut") + r(f"D13_knee.{c}", "c_bas")) / 2
-        ch = r(f"D13_ankle.{c}", "cuvette")
+        h, g, ch = centres_jambe(objs, P, c, r)
         out[c] = {"hanche": h.z, "genou": g.z, "cheville": ch.z, "hanche_x": abs(h.x),
                   "femur": h.z - g.z, "tibia": g.z - ch.z}
     return out
@@ -105,11 +114,17 @@ def mesurer_montage(objs, reglages, decal) -> dict:
 
 
 def contacts(objs) -> set:
+    """Paires de pièces qui se touchent ; deux pièces de jambe du même os (un fût dans son moignon, les pièces d'un
+    module sur un même os) ne sont pas un contact (FR3DV2-4 étape 5, PR B)."""
+    from fr3d.blender import jambes as jb
     sol = {k: scc.Solide(o) for k, (o, _) in sorted(objs.items())}
     noms = sorted(sol)
     out = set()
     for i, a in enumerate(noms):
         for b in noms[i + 1:]:
+            oa = jb.os_de(a)
+            if oa is not None and oa == jb.os_de(b):
+                continue
             if sol[a].touche(sol[b]):
                 out.add(f"{a.split('~')[0]} / {b.split('~')[0]}")
     return out
@@ -171,6 +186,7 @@ def main():
     # --- 2. ossature : gabarits nettoyés, œils de coude coupés (comme la scène du coude)
     gabarits, prep = ex.preparer_gabarits(Path(a.refs))
     coupes = {piece: scc.couper_oeil(gabarits[f"dummy13/{piece}"], seg, sg) for piece, (seg, sg) in scc.COUPES.items()}
+    coupes.update(scc.coupes_jambes(gabarits))   # C1 / C2 / C3 (étape 5, PR B) : montées dans l'état APRÈS
     mat = ex.materiau(cv.MATERIAUX["sq"]["nom"], cv.MATERIAUX["sq"]["couleur"], cv.MATERIAUX["sq"]["rugosite"])
     cal_mat = ex.materiau_calque("REF_mat_silhouette_calque", (0.86, 0.80, 0.74), ex.OPACITE_CALQUE)
     alpha = B3.PARAMS.angle_port_deg
@@ -179,7 +195,7 @@ def main():
     mesures, jeux, paires = {}, {}, {}
     for etat, rg in ETATS:
         coll = ex.collection(sc, f"MESURE_{etat}")
-        objs = scc.monter(coll, gabarits, coupes, mat, B3, alpha, 0.0, f"~m{etat}", rg)
+        objs = scc.monter(coll, gabarits, coupes, mat, B3, alpha, 0.0, f"~m{etat}", rg, jambes=etat == "apres")
         mesures[etat] = mesurer_montage(objs, rg, (0.0, 0.0, 0.0))
         jeux[etat] = {c: scc.jeu_main_hanche(objs, c) for c, _ in COTES}
         paires[etat] = contacts(objs)
@@ -208,10 +224,10 @@ def main():
             erreurs.append(f"{etat} : sommet {mesures[etat]['sommet_cm']} cm")
         if abs(mesures[etat]["hauteur_cm"] - d13.TAILLE_REFERENCE_CM) > lg.TOLERANCE_HAUTEUR:
             erreurs.append(f"{etat} : hauteur {mesures[etat]['hauteur_cm']} cm")
-    for i in (0, 1):
-        if abs(mesures["avant"]["etendue_z_cm"][i] - mesures["apres"]["etendue_z_cm"][i]) > lg.TOLERANCE_HAUTEUR:
-            erreurs.append(f"étendue verticale de l'ossature changée : {mesures['avant']['etendue_z_cm']} -> "
-                           f"{mesures['apres']['etendue_z_cm']}")
+    # le haut de l'ossature ne bouge pas ; le bas, si : depuis l'étape 5 (PR B), le pied de C3 (barres jusqu'au talon
+    # et à la tête des métatarsiens) remplace la pièce de cheville de Dummy 13 — consigné, pas contrôlé ici
+    if abs(mesures["avant"]["etendue_z_cm"][1] - mesures["apres"]["etendue_z_cm"][1]) > lg.TOLERANCE_HAUTEUR:
+        erreurs.append(f"haut de l'ossature changé : {mesures['avant']['etendue_z_cm']} -> {mesures['apres']['etendue_z_cm']}")
     for c, _ in COTES:
         j = jeux["apres"][c]["jeu_main_hanche_cm"]
         if j < d13.JEU_MAIN_HANCHE_MIN_CM:
@@ -226,7 +242,8 @@ def main():
         for etat, rg in ETATS:
             dec = decalage(vue, etat)
             coll = ex.collection(sc, f"LG_{vue}_{etat}")
-            objs = scc.monter(coll, gabarits, coupes, mat, B3, alpha, 0.0, f"~{vue}_{etat}", rg, dec)
+            objs = scc.monter(coll, gabarits, coupes, mat, B3, alpha, 0.0, f"~{vue}_{etat}", rg, dec,
+                              jambes=etat == "apres")
             cal = bpy.data.objects.new(f"REF_silhouette_{vue}_{etat}", s_obj.data.copy())
             cal.data.materials.clear()
             cal.data.materials.append(cal_mat)
@@ -239,10 +256,10 @@ def main():
             D = Vector(dec)
             art = {}
             for c, sg in COTES:
-                art[f"hanche.{c}"] = v3(scc.repere(objs, P, f"D13_hip.{c}", "cuvette"))
-                art[f"genou.{c}"] = v3((scc.repere(objs, P, f"D13_knee.{c}", "c_haut")
-                                        + scc.repere(objs, P, f"D13_knee.{c}", "c_bas")) / 2)
-                art[f"cheville.{c}"] = v3(scc.repere(objs, P, f"D13_ankle.{c}", "cuvette"))
+                h, g, ch = centres_jambe(objs, P, c, lambda i, n: scc.repere(objs, P, i, n) - D)
+                art[f"hanche.{c}"] = v3(h + D)
+                art[f"genou.{c}"] = v3(g + D)
+                art[f"cheville.{c}"] = v3(ch + D)
                 art[f"epaule.{c}"] = v3(scc.repere(objs, P, f"D13_shoulder.{c}", "cuvette"))
                 art[f"coude.{c}"] = v3(Vector(B3.centre(c)) + D)
                 art[f"femur_milieu.{c}"] = v3((Vector(art[f"hanche.{c}"]) + Vector(art[f"genou.{c}"])) / 2)

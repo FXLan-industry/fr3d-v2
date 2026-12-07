@@ -58,6 +58,14 @@ def separer(module, cote, mouvement=None):
     return fixes, mobiles
 
 
+def centre_de(module, mouvement, cote):
+    """Centre de rotation d'un mouvement : `module.centre_mouvement(nom, cote)` si le module a plusieurs axes en
+    série qui ne passent pas par le même point (cheville C3), sinon `module.centre(cote)`."""
+    if hasattr(module, "centre_mouvement"):
+        return module.centre_mouvement(mouvement.nom, cote)
+    return module.centre(cote)
+
+
 def _contact(fixes, mobiles, axe, angle, centre) -> bool:
     for m in mobiles:
         mm = m.maillage.tourne(axe, angle, centre)
@@ -92,11 +100,11 @@ def mesurer(module, cote: str, pas_deg: float | None = None, precision_deg: floa
     """`seulement` : noms des mouvements à mesurer (tests) ; par défaut tous."""
     pas_deg = pas_deg or getattr(module, "PAS_AMPLITUDE_DEG", 4.0)
     angle_max = getattr(module, "ANGLE_MAX_DEG", ANGLE_MAX)
-    c = module.centre(cote)
     out = []
     for mv in module.MOUVEMENTS:
         if seulement is not None and mv.nom not in seulement:
             continue
+        c = centre_de(module, mv, cote)
         fixes, mobiles = separer(module, cote, mv)
         axe = mv.axe(cote)
         libre, butee = 0.0, None

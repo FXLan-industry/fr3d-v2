@@ -183,8 +183,9 @@ class TestP1DeuxDDL(unittest.TestCase):
         self.assertEqual(cp.controle_deux_ddl(cp.degres_de_liberte_poignet(B4, "L")), [])
 
     def test_echoue_sur_une_rotule(self):
-        p = {q.nom.split("_")[-1][:-2]: q.maillage for q in c1_hanche.pieces("L")}
-        ddl = {"rotule": degres_de_liberte([p["cotyle"]], [p["tete"]], c1_hanche.centre("L"), (0.0, 1.0, 0.0))}
+        # une rotule nue (tête sphérique dans un cotyle à lèvre) : l'ancienne hanche d'essai de FR3DV2-3
+        from fr3d.mesh.primitives import calotte, sphere
+        ddl = {"rotule": degres_de_liberte([calotte(2.25, 2.75, 100.0)], [sphere(2.2)], (0.0, 0.0, 0.0), (0.0, 1.0, 0.0))}
         self.assertTrue(any("plus d'un degré" in e for e in cp.controle_deux_ddl(ddl)))
 
 
@@ -300,6 +301,40 @@ class TestP5PoignetCorps(unittest.TestCase):
         casse = json.loads(json.dumps(ARTEFACT["poignet"]))
         casse["L"]["flexion"]["poignet_corps_par_cible"]["bassin"]["cm"] = ce.CONTACT
         self.assertTrue(any("contact poignet / bassin" in x for x in cp.controle_scene(casse, BUTEES_B4)))
+
+
+class TestE5terRotationInterneChaineActuelle(unittest.TestCase):
+    """FR3DV2-4 étape 5, PR B (commit 1) : la rotation interne d'épaule rejouée contre la chaîne actuelle (A1, bassin
+    avancé). L'artefact de main (8158851) mesurait 0,0345 cm contre l'abdomen de Dummy 13, retiré depuis l'étape 4."""
+
+    @staticmethod
+    def artefact_de_main():
+        """La section utile de mesures_b2_b4.json tel que main (8158851) le versionnait."""
+        art = json.loads(json.dumps(ARTEFACT))
+        art["ossature"].pop("retires", None)
+        for c in COTES:
+            r = art["epaule"][c]["rotation_interne"]
+            r["distances_cm"]["torse"] = 0.0345
+            r["paires_les_plus_proches"]["torse"] = f"D13_forearm.{c} / D13_abdomen"
+        return art
+
+    def test_artefact_de_main_rouge(self):
+        e = ce.controle_rotation_interne_chaine(self.artefact_de_main())
+        self.assertTrue(any("monte encore D13_waist, D13_abdomen, D13_neck" in x for x in e), e)
+        self.assertEqual(sum("hors de la chaîne actuelle" in x for x in e), 2, e)
+        self.assertEqual(sum("< 0.42 cm" in x for x in e), 2, e)
+
+    def test_marge_sous_le_minimum_rouge(self):
+        art = json.loads(json.dumps(ARTEFACT))
+        art["epaule"]["R"]["rotation_interne"]["distances_cm"]["torse"] = 0.41
+        self.assertTrue(any(x.startswith("R : rotation interne") for x in ce.controle_rotation_interne_chaine(art)))
+
+    def test_artefact_vert_paire_nommee(self):
+        self.assertEqual(ce.controle_rotation_interne_chaine(ARTEFACT), [])
+        for c in COTES:
+            paire = ARTEFACT["epaule"][c]["rotation_interne"]["paires_les_plus_proches"]["torse"]
+            self.assertIn(" / ", paire)
+            self.assertFalse(any(p in paire for p in ce.PIECES_HORS_CHAINE), paire)
 
 
 class TestArtefactEtFiches(unittest.TestCase):

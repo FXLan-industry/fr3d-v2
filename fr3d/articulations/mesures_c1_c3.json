@@ -1,0 +1,2016 @@
+{
+  "ticket": "FR3DV2-4",
+  "etape": "5, PR B — hanche C1, genou C2, cheville C3",
+  "blender": "4.5.9 LTS",
+  "script": "fr3d/blender/scene_jambes.py",
+  "silhouette": {
+    "hauteur_mesuree_cm": 160.0,
+    "bundle_sha256": "3c121505651140ceb4d69fd1d8923f7788ffadd81672f5be14845a5f2c75c137"
+  },
+  "parametres": {
+    "C1_hanche": {
+      "rayon_rotule": 2.3,
+      "jeu_radial": 0.03,
+      "epaisseur_coque": 0.6,
+      "rayon_tige": 0.7,
+      "jeu_lumiere": 0.05,
+      "demi_angle_meridien_deg": 30.0,
+      "butee_flexion_deg": 121.0,
+      "butee_extension_deg": 21.0,
+      "butee_abduction_deg": 46.0,
+      "butee_adduction_deg": 9.0,
+      "butee_rotation_interne_deg": 36.0,
+      "butee_rotation_externe_deg": 46.0,
+      "rayon_fut": 1.1,
+      "distance_butees": 5.5,
+      "rayon_butee": 0.5,
+      "rayon_bras_butee": 0.4,
+      "recul_bras_butee": 0.35,
+      "pas_coque_deg": 3.0,
+      "segments": 48
+    },
+    "C2_genou": {
+      "rayon_axe": 0.6,
+      "jeu_radial": 0.03,
+      "jeu_axial": 0.05,
+      "largeur_tenon": 3.0,
+      "rayon_tenon": 2.0,
+      "epaisseur_joue": 0.9,
+      "depassement_vis": 0.15,
+      "rayon_tete_vis": 1.0,
+      "epaisseur_tete_vis": 0.4,
+      "rayon_ecrou": 0.95,
+      "epaisseur_ecrou": 0.5,
+      "rayon_pont": 1.0,
+      "rayon_fut_femur": 1.2,
+      "rayon_fut_tibia": 1.2,
+      "rayon_bec": 0.5,
+      "butee_flexion_deg": 141.0,
+      "butee_extension_deg": 0.5,
+      "segments": 64
+    },
+    "C3_cheville": {
+      "rayon_axe_tc": 0.45,
+      "jeu_radial": 0.03,
+      "jeu_axial": 0.05,
+      "largeur_tenon_tc": 2.2,
+      "rayon_tenon_tc": 1.6,
+      "epaisseur_joue": 0.6,
+      "depassement_axe": 0.15,
+      "distance_pont_tc": 2.6,
+      "rayon_pont_tc": 0.6,
+      "rayon_bec_tc": 0.4,
+      "rayon_fut_tibia": 1.0,
+      "butee_dorsale_deg": 21.0,
+      "butee_plantaire_deg": 51.0,
+      "rayon_axe_st": 0.4,
+      "longueur_bague": 2.0,
+      "rayon_bague": 1.0,
+      "epaisseur_joue_st": 0.5,
+      "rayon_joue_st": 0.8,
+      "distance_pont_st": 2.2,
+      "rayon_pont_st": 0.45,
+      "rayon_bec_st": 0.35,
+      "rayon_col": 0.5,
+      "distance_col": 2.2,
+      "butee_inversion_deg": 21.0,
+      "butee_eversion_deg": 21.0,
+      "rayon_patte": 0.6,
+      "longueur_patte": 0.8,
+      "rayon_barre": 0.6,
+      "talon_y": -1.46,
+      "talon_z": 2.2,
+      "tete_metatarsiens_y": -16.71,
+      "tete_metatarsiens_z": 1.8,
+      "segments": 48
+    },
+    "jambe": {
+      "recul_axe_genou_cm": 0.25,
+      "y_cheville_cm": -5.6298,
+      "coupes": {
+        "cuisse": {
+          "bas": 0.6,
+          "haut": 1.85
+        },
+        "tibia": {
+          "haut": -0.6,
+          "bas": -2.2
+        },
+        "bassin_x": 0.47
+      }
+    }
+  },
+  "ossature": {
+    "reglages": {
+      "genou_cm_160": 2.9,
+      "epaules_cm_160": 0.0,
+      "epaule_haut_cm_160": 2.3,
+      "avant_bras_cm_160": 1.5,
+      "hanche_cm_160": 4.0,
+      "femur_cm_160": -3.454,
+      "avancee_hanche_cm_160": 3.0826
+    },
+    "retires_jambes": [
+      "D13_hip.",
+      "D13_knee.",
+      "D13_ankle."
+    ],
+    "coupes": {
+      "bassin": {
+        "plan_y_local_cm_figurine": -0.47,
+        "boucles_de_coupe": 1,
+        "ferme": true,
+        "sommets_apres": 5205
+      },
+      "cuisse": {
+        "bas": {
+          "plan_y_local_cm_figurine": 0.32344,
+          "boucles_de_coupe": 1,
+          "ferme": true,
+          "sommets_apres": 941,
+          "plan_y_origine": 0.6,
+          "note": "plan en coordonnées étirées"
+        },
+        "haut": {
+          "plan_y_local_cm_figurine": 1.85,
+          "boucles_de_coupe": 2,
+          "ferme": true,
+          "sommets_apres": 891,
+          "plan_y_origine": 1.85,
+          "note": "plan en coordonnées étirées"
+        }
+      },
+      "tibia": {
+        "haut": {
+          "plan_y_local_cm_figurine": -0.83334,
+          "boucles_de_coupe": 1,
+          "ferme": true,
+          "sommets_apres": 4160,
+          "plan_y_origine": -0.6,
+          "note": "plan en coordonnées étirées"
+        },
+        "bas": {
+          "plan_y_local_cm_figurine": -2.21877,
+          "boucles_de_coupe": 1,
+          "ferme": true,
+          "sommets_apres": 132,
+          "plan_y_origine": -2.2,
+          "note": "plan en coordonnées étirées"
+        }
+      }
+    },
+    "coques_dans_la_scene": [],
+    "coques_importees_puis_supprimees": [
+      "armor-abdomen",
+      "armor-abdomen-female",
+      "armor-crotch",
+      "armor-foot-2x",
+      "armor-forearm-2x",
+      "armor-head",
+      "armor-hip-2x",
+      "armor-inner-chest",
+      "armor-inner-chest-female",
+      "armor-knee-2x",
+      "armor-neck",
+      "armor-outer-chest",
+      "armor-outer-chest-female",
+      "armor-shin-2x",
+      "armor-shoulder-2x",
+      "armor-thigh-2x",
+      "armor-toe-2x",
+      "armor-upper-arm-2x",
+      "armor-waist"
+    ],
+    "ossature_importee_non_montee": [
+      "dummy13/frame-chest",
+      "dummy13/hand-fist-left",
+      "dummy13/hand-fist-right",
+      "dummy13/hand-grip-left",
+      "dummy13/hand-grip-right",
+      "torse_feminin/frame-abdomen"
+    ]
+  },
+  "valeur_contact": -1.0,
+  "hauteur_reference_cm": 160.0,
+  "protocole": {
+    "autre_jambe": "fixée au repos (debout) pendant chaque mesure, adduction comprise",
+    "rotations_de_hanche": "genou fléchi à 90°",
+    "exclus_de_la_distance": "pièces du module qui portent la liaison côté fixe (leur contact est la butée : `butee_contact`)"
+  },
+  "butees_modules_deg": {
+    "C1_hanche": {
+      "L": {
+        "flexion": 121.406,
+        "extension": 20.625,
+        "abduction": 45.938,
+        "adduction": 9.0,
+        "rotation_interne": 35.906,
+        "rotation_externe": 45.938
+      },
+      "R": {
+        "flexion": 121.406,
+        "extension": 20.625,
+        "abduction": 45.938,
+        "adduction": 9.0,
+        "rotation_interne": 35.906,
+        "rotation_externe": 45.938
+      }
+    },
+    "C2_genou": {
+      "L": {
+        "flexion": 141.0,
+        "extension": 0.5
+      },
+      "R": {
+        "flexion": 141.0,
+        "extension": 0.5
+      }
+    },
+    "C3_cheville": {
+      "L": {
+        "flexion_dorsale": 21.0,
+        "flexion_plantaire": 51.0,
+        "inversion": 21.25,
+        "eversion": 21.25
+      },
+      "R": {
+        "flexion_dorsale": 21.0,
+        "flexion_plantaire": 51.0,
+        "inversion": 21.25,
+        "eversion": 21.25
+      }
+    }
+  },
+  "repos": {
+    "contacts_inattendus": []
+  },
+  "reperes": {
+    "L": {
+      "hanche": [
+        9.4535,
+        -9.7,
+        81.1368
+      ],
+      "genou": [
+        9.4535,
+        -7.2641,
+        42.004
+      ],
+      "cheville": [
+        9.4535,
+        -5.6298,
+        8.2718
+      ],
+      "sous_talienne": [
+        9.4535,
+        -5.3298,
+        4.7718
+      ],
+      "genou_distance_signee_ligne_cm": 0.2496,
+      "axe_genou": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "valgus_axe_horizontale_deg": 0.0,
+      "valgus_axe_perp_axe_mecanique_deg": 0.0,
+      "pied_silhouette": {
+        "talon_y": 0.036430589854717255,
+        "orteils_y": -22.90839385986328,
+        "longueur": 22.944824449718,
+        "sommets": 7193
+      },
+      "pied_c3": {
+        "talon_y": -1.46,
+        "tete_metatarsiens_y": -16.71
+      }
+    },
+    "R": {
+      "hanche": [
+        -9.4535,
+        -9.7,
+        81.1368
+      ],
+      "genou": [
+        -9.4535,
+        -7.2641,
+        42.004
+      ],
+      "cheville": [
+        -9.4535,
+        -5.6298,
+        8.2718
+      ],
+      "sous_talienne": [
+        -9.4535,
+        -5.3298,
+        4.7718
+      ],
+      "genou_distance_signee_ligne_cm": 0.2496,
+      "axe_genou": [
+        1.0,
+        -0.0,
+        -0.0
+      ],
+      "valgus_axe_horizontale_deg": 0.0,
+      "valgus_axe_perp_axe_mecanique_deg": 0.0,
+      "pied_silhouette": {
+        "talon_y": -0.03318420797586441,
+        "orteils_y": -22.834856033325195,
+        "longueur": 22.80167182534933,
+        "sommets": 7198
+      },
+      "pied_c3": {
+        "talon_y": -1.46,
+        "tete_metatarsiens_y": -16.71
+      }
+    }
+  },
+  "butees": {
+    "C1_hanche": {
+      "L": {
+        "flexion": {
+          "distance_cm": 1.277,
+          "paire": "FR2_sq_hanche_coque_fond.L / D13_hips",
+          "cible": "tronc_bras",
+          "par_cible": {
+            "tronc_bras": {
+              "cm": 1.277,
+              "paire": "FR2_sq_hanche_coque_fond.L / D13_hips"
+            },
+            "autre_jambe": {
+              "cm": 13.8365,
+              "paire": "FR2_sq_hanche_coque_fond.L / FR2_sq_hanche_coque_fond.R"
+            },
+            "meme_jambe": {
+              "cm": null,
+              "paire": null
+            }
+          },
+          "segment_cm": 7.6836,
+          "segment_paire": "D13_thigh.L / D13_forearm.L",
+          "segment_cible": "tronc_bras",
+          "contacts_inattendus": [],
+          "butee_deg": 121.406,
+          "pose": {
+            "hanche": [
+              [
+                "flexion",
+                121.406
+              ]
+            ]
+          },
+          "butee_contact": [
+            "FR2_sq_hanche_fut_femur.L / FR2_sq_hanche_butee_flexion.L"
+          ],
+          "premiere_collision_corps_deg": null,
+          "premiere_collision_paire": null
+        },
+        "extension": {
+          "distance_cm": 1.277,
+          "paire": "FR2_sq_hanche_coque_fond.L / D13_hips",
+          "cible": "tronc_bras",
+          "par_cible": {
+            "tronc_bras": {
+              "cm": 1.277,
+              "paire": "FR2_sq_hanche_coque_fond.L / D13_hips"
+            },
+            "autre_jambe": {
+              "cm": 12.9985,
+              "paire": "D13_thigh.L / D13_thigh.R"
+            },
+            "meme_jambe": {
+              "cm": null,
+              "paire": null
+            }
+          },
+          "segment_cm": 2.9279,
+          "segment_paire": "D13_thigh.L / D13_hand.L",
+          "segment_cible": "tronc_bras",
+          "contacts_inattendus": [],
+          "butee_deg": 20.625,
+          "pose": {
+            "hanche": [
+              [
+                "extension",
+                20.625
+              ]
+            ]
+          },
+          "butee_contact": [
+            "FR2_sq_hanche_fut_femur.L / FR2_sq_hanche_butee_extension.L"
+          ],
+          "premiere_collision_corps_deg": null,
+          "premiere_collision_paire": null
+        },
+        "abduction": {
+          "distance_cm": 0.3441,
+          "paire": "D13_thigh.L / D13_hand.L",
+          "cible": "tronc_bras",
+          "par_cible": {
+            "tronc_bras": {
+              "cm": 0.3441,
+              "paire": "D13_thigh.L / D13_hand.L"
+            },
+            "autre_jambe": {
+              "cm": 13.661,
+              "paire": "FR2_sq_hanche_coque_haut.L / FR2_sq_hanche_coque_fond.R"
+            },
+            "meme_jambe": {
+              "cm": null,
+              "paire": null
+            }
+          },
+          "segment_cm": 0.3441,
+          "segment_paire": "D13_thigh.L / D13_hand.L",
+          "segment_cible": "tronc_bras",
+          "contacts_inattendus": [],
+          "bras": {
+            "cote": "L",
+            "amplitude_disponible_bras_pendant_deg": 19.0,
+            "abduction_epaule_necessaire_deg": 9.94,
+            "abduction_epaule_posee_deg": 10.5
+          },
+          "butee_deg": 45.938,
+          "pose": {
+            "hanche": [
+              [
+                "abduction",
+                45.938
+              ]
+            ]
+          },
+          "butee_contact": [
+            "FR2_sq_hanche_coque_pole.L / FR2_sq_hanche_tige.L"
+          ],
+          "premiere_collision_corps_deg": 47.25,
+          "premiere_collision_paire": "D13_thigh.L / D13_hand.L"
+        },
+        "adduction": {
+          "distance_cm": 1.1049,
+          "paire": "FR2_sq_hanche_coque_fond.L / D13_hips",
+          "cible": "tronc_bras",
+          "par_cible": {
+            "tronc_bras": {
+              "cm": 1.1049,
+              "paire": "FR2_sq_hanche_coque_fond.L / D13_hips"
+            },
+            "autre_jambe": {
+              "cm": 2.6793,
+              "paire": "D13_shin.L / D13_shin.R"
+            },
+            "meme_jambe": {
+              "cm": null,
+              "paire": null
+            }
+          },
+          "segment_cm": 2.6793,
+          "segment_paire": "D13_shin.L / D13_shin.R",
+          "segment_cible": "autre_jambe",
+          "contacts_inattendus": [],
+          "butee_deg": 9.0,
+          "pose": {
+            "hanche": [
+              [
+                "adduction",
+                9.0
+              ]
+            ]
+          },
+          "butee_contact": [
+            "FR2_sq_hanche_coque_fond.L / FR2_sq_hanche_tige.L"
+          ],
+          "premiere_collision_corps_deg": 11.38,
+          "premiere_collision_paire": "D13_shin.L / D13_shin.R"
+        },
+        "rotation_interne": {
+          "distance_cm": 1.1072,
+          "paire": "FR2_sq_hanche_coque_bande.L / D13_hips",
+          "cible": "tronc_bras",
+          "par_cible": {
+            "tronc_bras": {
+              "cm": 1.1072,
+              "paire": "FR2_sq_hanche_coque_bande.L / D13_hips"
+            },
+            "autre_jambe": {
+              "cm": 11.3503,
+              "paire": "D13_thigh.L / D13_thigh.R"
+            },
+            "meme_jambe": {
+              "cm": null,
+              "paire": null
+            }
+          },
+          "segment_cm": 3.3893,
+          "segment_paire": "D13_thigh.L / D13_hand.L",
+          "segment_cible": "tronc_bras",
+          "contacts_inattendus": [],
+          "butee_deg": 35.906,
+          "pose": {
+            "hanche": [
+              [
+                "rotation_interne",
+                35.906
+              ]
+            ],
+            "genou": 90.0
+          },
+          "butee_contact": [
+            "FR2_sq_hanche_coque_bande.L / FR2_sq_hanche_tige.L"
+          ],
+          "premiere_collision_corps_deg": null,
+          "premiere_collision_paire": null
+        },
+        "rotation_externe": {
+          "distance_cm": 1.1068,
+          "paire": "FR2_sq_hanche_coque_bande.L / D13_hips",
+          "cible": "tronc_bras",
+          "par_cible": {
+            "tronc_bras": {
+              "cm": 1.1068,
+              "paire": "FR2_sq_hanche_coque_bande.L / D13_hips"
+            },
+            "autre_jambe": {
+              "cm": 6.8753,
+              "paire": "D13_shin.L / FR2_sq_genou_joue_mediale.R"
+            },
+            "meme_jambe": {
+              "cm": null,
+              "paire": null
+            }
+          },
+          "segment_cm": 4.9989,
+          "segment_paire": "D13_thigh.L / D13_hand.L",
+          "segment_cible": "tronc_bras",
+          "contacts_inattendus": [],
+          "butee_deg": 45.938,
+          "pose": {
+            "hanche": [
+              [
+                "rotation_externe",
+                45.938
+              ]
+            ],
+            "genou": 90.0
+          },
+          "butee_contact": [
+            "FR2_sq_hanche_coque_bande.L / FR2_sq_hanche_tige.L"
+          ],
+          "premiere_collision_corps_deg": 71.97,
+          "premiere_collision_paire": "D13_shin.L / FR2_sq_genou_joue_mediale.R"
+        }
+      },
+      "R": {
+        "flexion": {
+          "distance_cm": 1.277,
+          "paire": "FR2_sq_hanche_coque_fond.R / D13_hips",
+          "cible": "tronc_bras",
+          "par_cible": {
+            "tronc_bras": {
+              "cm": 1.277,
+              "paire": "FR2_sq_hanche_coque_fond.R / D13_hips"
+            },
+            "autre_jambe": {
+              "cm": 13.8365,
+              "paire": "FR2_sq_hanche_coque_fond.R / FR2_sq_hanche_coque_fond.L"
+            },
+            "meme_jambe": {
+              "cm": null,
+              "paire": null
+            }
+          },
+          "segment_cm": 7.6836,
+          "segment_paire": "D13_thigh.R / D13_forearm.R",
+          "segment_cible": "tronc_bras",
+          "contacts_inattendus": [],
+          "butee_deg": 121.406,
+          "pose": {
+            "hanche": [
+              [
+                "flexion",
+                121.406
+              ]
+            ]
+          },
+          "butee_contact": [
+            "FR2_sq_hanche_fut_femur.R / FR2_sq_hanche_butee_flexion.R"
+          ],
+          "premiere_collision_corps_deg": null,
+          "premiere_collision_paire": null
+        },
+        "extension": {
+          "distance_cm": 1.277,
+          "paire": "FR2_sq_hanche_coque_fond.R / D13_hips",
+          "cible": "tronc_bras",
+          "par_cible": {
+            "tronc_bras": {
+              "cm": 1.277,
+              "paire": "FR2_sq_hanche_coque_fond.R / D13_hips"
+            },
+            "autre_jambe": {
+              "cm": 12.9985,
+              "paire": "D13_thigh.R / D13_thigh.L"
+            },
+            "meme_jambe": {
+              "cm": null,
+              "paire": null
+            }
+          },
+          "segment_cm": 2.9279,
+          "segment_paire": "D13_thigh.R / D13_hand.R",
+          "segment_cible": "tronc_bras",
+          "contacts_inattendus": [],
+          "butee_deg": 20.625,
+          "pose": {
+            "hanche": [
+              [
+                "extension",
+                20.625
+              ]
+            ]
+          },
+          "butee_contact": [
+            "FR2_sq_hanche_fut_femur.R / FR2_sq_hanche_butee_extension.R"
+          ],
+          "premiere_collision_corps_deg": null,
+          "premiere_collision_paire": null
+        },
+        "abduction": {
+          "distance_cm": 0.3441,
+          "paire": "D13_thigh.R / D13_hand.R",
+          "cible": "tronc_bras",
+          "par_cible": {
+            "tronc_bras": {
+              "cm": 0.3441,
+              "paire": "D13_thigh.R / D13_hand.R"
+            },
+            "autre_jambe": {
+              "cm": 13.661,
+              "paire": "FR2_sq_hanche_coque_haut.R / FR2_sq_hanche_coque_fond.L"
+            },
+            "meme_jambe": {
+              "cm": null,
+              "paire": null
+            }
+          },
+          "segment_cm": 0.3441,
+          "segment_paire": "D13_thigh.R / D13_hand.R",
+          "segment_cible": "tronc_bras",
+          "contacts_inattendus": [],
+          "bras": {
+            "cote": "R",
+            "amplitude_disponible_bras_pendant_deg": 19.0,
+            "abduction_epaule_necessaire_deg": 9.94,
+            "abduction_epaule_posee_deg": 10.5
+          },
+          "butee_deg": 45.938,
+          "pose": {
+            "hanche": [
+              [
+                "abduction",
+                45.938
+              ]
+            ]
+          },
+          "butee_contact": [
+            "FR2_sq_hanche_coque_pole.R / FR2_sq_hanche_tige.R"
+          ],
+          "premiere_collision_corps_deg": 47.25,
+          "premiere_collision_paire": "D13_thigh.R / D13_hand.R"
+        },
+        "adduction": {
+          "distance_cm": 1.1049,
+          "paire": "FR2_sq_hanche_coque_fond.R / D13_hips",
+          "cible": "tronc_bras",
+          "par_cible": {
+            "tronc_bras": {
+              "cm": 1.1049,
+              "paire": "FR2_sq_hanche_coque_fond.R / D13_hips"
+            },
+            "autre_jambe": {
+              "cm": 2.6793,
+              "paire": "D13_shin.R / D13_shin.L"
+            },
+            "meme_jambe": {
+              "cm": null,
+              "paire": null
+            }
+          },
+          "segment_cm": 2.6793,
+          "segment_paire": "D13_shin.R / D13_shin.L",
+          "segment_cible": "autre_jambe",
+          "contacts_inattendus": [],
+          "butee_deg": 9.0,
+          "pose": {
+            "hanche": [
+              [
+                "adduction",
+                9.0
+              ]
+            ]
+          },
+          "butee_contact": [
+            "FR2_sq_hanche_coque_fond.R / FR2_sq_hanche_tige.R"
+          ],
+          "premiere_collision_corps_deg": 11.38,
+          "premiere_collision_paire": "D13_shin.R / D13_shin.L"
+        },
+        "rotation_interne": {
+          "distance_cm": 1.1072,
+          "paire": "FR2_sq_hanche_coque_bande.R / D13_hips",
+          "cible": "tronc_bras",
+          "par_cible": {
+            "tronc_bras": {
+              "cm": 1.1072,
+              "paire": "FR2_sq_hanche_coque_bande.R / D13_hips"
+            },
+            "autre_jambe": {
+              "cm": 11.3503,
+              "paire": "D13_thigh.R / D13_thigh.L"
+            },
+            "meme_jambe": {
+              "cm": null,
+              "paire": null
+            }
+          },
+          "segment_cm": 3.3893,
+          "segment_paire": "D13_thigh.R / D13_hand.R",
+          "segment_cible": "tronc_bras",
+          "contacts_inattendus": [],
+          "butee_deg": 35.906,
+          "pose": {
+            "hanche": [
+              [
+                "rotation_interne",
+                35.906
+              ]
+            ],
+            "genou": 90.0
+          },
+          "butee_contact": [
+            "FR2_sq_hanche_coque_bande.R / FR2_sq_hanche_tige.R"
+          ],
+          "premiere_collision_corps_deg": null,
+          "premiere_collision_paire": null
+        },
+        "rotation_externe": {
+          "distance_cm": 1.1068,
+          "paire": "FR2_sq_hanche_coque_bande.R / D13_hips",
+          "cible": "tronc_bras",
+          "par_cible": {
+            "tronc_bras": {
+              "cm": 1.1068,
+              "paire": "FR2_sq_hanche_coque_bande.R / D13_hips"
+            },
+            "autre_jambe": {
+              "cm": 6.8753,
+              "paire": "D13_shin.R / FR2_sq_genou_joue_mediale.L"
+            },
+            "meme_jambe": {
+              "cm": null,
+              "paire": null
+            }
+          },
+          "segment_cm": 4.9989,
+          "segment_paire": "D13_thigh.R / D13_hand.R",
+          "segment_cible": "tronc_bras",
+          "contacts_inattendus": [],
+          "butee_deg": 45.938,
+          "pose": {
+            "hanche": [
+              [
+                "rotation_externe",
+                45.938
+              ]
+            ],
+            "genou": 90.0
+          },
+          "butee_contact": [
+            "FR2_sq_hanche_coque_bande.R / FR2_sq_hanche_tige.R"
+          ],
+          "premiere_collision_corps_deg": 71.97,
+          "premiere_collision_paire": "D13_shin.R / FR2_sq_genou_joue_mediale.L"
+        }
+      }
+    },
+    "C2_genou": {
+      "L": {
+        "flexion": {
+          "distance_cm": 1.1375,
+          "paire": "D13_shin.L / D13_thigh.L",
+          "cible": "meme_jambe",
+          "par_cible": {
+            "tronc_bras": {
+              "cm": 9.5897,
+              "paire": "D13_shin.L / D13_hand.L"
+            },
+            "autre_jambe": {
+              "cm": 13.1807,
+              "paire": "D13_shin.L / D13_thigh.R"
+            },
+            "meme_jambe": {
+              "cm": 1.1375,
+              "paire": "D13_shin.L / D13_thigh.L"
+            }
+          },
+          "segment_cm": 1.1375,
+          "segment_paire": "D13_shin.L / D13_thigh.L",
+          "segment_cible": "meme_jambe",
+          "contacts_inattendus": [],
+          "butee_deg": 141.0,
+          "pose": {
+            "genou": 141.0
+          },
+          "butee_contact": [
+            "FR2_sq_genou_fut_tibia.L / FR2_sq_genou_pont_butee.L"
+          ],
+          "premiere_collision_corps_deg": 147.03,
+          "premiere_collision_paire": "D13_shin.L / D13_thigh.L"
+        },
+        "extension": {
+          "distance_cm": 7.5415,
+          "paire": "FR2_sq_genou_bec.L / D13_thigh.L",
+          "cible": "meme_jambe",
+          "par_cible": {
+            "tronc_bras": {
+              "cm": 20.6186,
+              "paire": "FR2_sq_genou_bec.L / D13_hand.L"
+            },
+            "autre_jambe": {
+              "cm": 12.9985,
+              "paire": "D13_shin.L / D13_shin.R"
+            },
+            "meme_jambe": {
+              "cm": 7.5415,
+              "paire": "FR2_sq_genou_bec.L / D13_thigh.L"
+            }
+          },
+          "segment_cm": 12.9985,
+          "segment_paire": "D13_shin.L / D13_shin.R",
+          "segment_cible": "autre_jambe",
+          "contacts_inattendus": [],
+          "butee_deg": 0.5,
+          "pose": {
+            "genou": -0.5
+          },
+          "butee_contact": [
+            "FR2_sq_genou_bec.L / FR2_sq_genou_pont_butee.L"
+          ],
+          "premiere_collision_corps_deg": null,
+          "premiere_collision_paire": null
+        }
+      },
+      "R": {
+        "flexion": {
+          "distance_cm": 1.1375,
+          "paire": "D13_shin.R / D13_thigh.R",
+          "cible": "meme_jambe",
+          "par_cible": {
+            "tronc_bras": {
+              "cm": 9.5897,
+              "paire": "D13_shin.R / D13_hand.R"
+            },
+            "autre_jambe": {
+              "cm": 13.1807,
+              "paire": "D13_shin.R / D13_thigh.L"
+            },
+            "meme_jambe": {
+              "cm": 1.1375,
+              "paire": "D13_shin.R / D13_thigh.R"
+            }
+          },
+          "segment_cm": 1.1375,
+          "segment_paire": "D13_shin.R / D13_thigh.R",
+          "segment_cible": "meme_jambe",
+          "contacts_inattendus": [],
+          "butee_deg": 141.0,
+          "pose": {
+            "genou": 141.0
+          },
+          "butee_contact": [
+            "FR2_sq_genou_fut_tibia.R / FR2_sq_genou_pont_butee.R"
+          ],
+          "premiere_collision_corps_deg": 147.03,
+          "premiere_collision_paire": "D13_shin.R / D13_thigh.R"
+        },
+        "extension": {
+          "distance_cm": 7.5415,
+          "paire": "FR2_sq_genou_bec.R / D13_thigh.R",
+          "cible": "meme_jambe",
+          "par_cible": {
+            "tronc_bras": {
+              "cm": 20.6186,
+              "paire": "FR2_sq_genou_bec.R / D13_hand.R"
+            },
+            "autre_jambe": {
+              "cm": 12.9985,
+              "paire": "D13_shin.R / D13_shin.L"
+            },
+            "meme_jambe": {
+              "cm": 7.5415,
+              "paire": "FR2_sq_genou_bec.R / D13_thigh.R"
+            }
+          },
+          "segment_cm": 12.9985,
+          "segment_paire": "D13_shin.R / D13_shin.L",
+          "segment_cible": "autre_jambe",
+          "contacts_inattendus": [],
+          "butee_deg": 0.5,
+          "pose": {
+            "genou": -0.5
+          },
+          "butee_contact": [
+            "FR2_sq_genou_bec.R / FR2_sq_genou_pont_butee.R"
+          ],
+          "premiere_collision_corps_deg": null,
+          "premiere_collision_paire": null
+        }
+      }
+    },
+    "C3_cheville": {
+      "L": {
+        "flexion_dorsale": {
+          "distance_cm": 4.3479,
+          "paire": "FR2_sq_cheville_bec_dorsal.L / D13_shin.L",
+          "cible": "meme_jambe",
+          "par_cible": {
+            "tronc_bras": {
+              "cm": 52.6698,
+              "paire": "FR2_sq_cheville_bec_dorsal.L / D13_hand.L"
+            },
+            "autre_jambe": {
+              "cm": 15.3248,
+              "paire": "FR2_sq_cheville_bec_inversion.L / FR2_sq_cheville_bec_inversion.R"
+            },
+            "meme_jambe": {
+              "cm": 4.3479,
+              "paire": "FR2_sq_cheville_bec_dorsal.L / D13_shin.L"
+            }
+          },
+          "segment_cm": 4.3479,
+          "segment_paire": "FR2_sq_cheville_bec_dorsal.L / D13_shin.L",
+          "segment_cible": "meme_jambe",
+          "contacts_inattendus": [],
+          "butee_deg": 21.0,
+          "pose": {
+            "cheville": [
+              [
+                "flexion_dorsale",
+                21.0
+              ]
+            ]
+          },
+          "butee_contact": [
+            "FR2_sq_cheville_bec_dorsal.L / FR2_sq_cheville_pont_butee.L"
+          ],
+          "premiere_collision_corps_deg": null,
+          "premiere_collision_paire": null
+        },
+        "flexion_plantaire": {
+          "distance_cm": 4.2869,
+          "paire": "FR2_sq_cheville_bec_plantaire.L / D13_shin.L",
+          "cible": "meme_jambe",
+          "par_cible": {
+            "tronc_bras": {
+              "cm": 52.6273,
+              "paire": "FR2_sq_cheville_bec_plantaire.L / D13_hand.L"
+            },
+            "autre_jambe": {
+              "cm": 15.5683,
+              "paire": "FR2_sq_cheville_bec_inversion.L / FR2_sq_cheville_joue_mediale.R"
+            },
+            "meme_jambe": {
+              "cm": 4.2869,
+              "paire": "FR2_sq_cheville_bec_plantaire.L / D13_shin.L"
+            }
+          },
+          "segment_cm": 4.2869,
+          "segment_paire": "FR2_sq_cheville_bec_plantaire.L / D13_shin.L",
+          "segment_cible": "meme_jambe",
+          "contacts_inattendus": [],
+          "butee_deg": 51.0,
+          "pose": {
+            "cheville": [
+              [
+                "flexion_plantaire",
+                51.0
+              ]
+            ]
+          },
+          "butee_contact": [
+            "FR2_sq_cheville_bec_plantaire.L / FR2_sq_cheville_pont_butee.L"
+          ],
+          "premiere_collision_corps_deg": null,
+          "premiere_collision_paire": null
+        },
+        "inversion": {
+          "distance_cm": 0.559,
+          "paire": "FR2_sq_cheville_joue_st_avant.L / FR2_sq_cheville_joue_mediale.L",
+          "cible": "meme_jambe",
+          "par_cible": {
+            "tronc_bras": {
+              "cm": 57.0077,
+              "paire": "FR2_sq_cheville_joue_st_avant.L / D13_hand.L"
+            },
+            "autre_jambe": {
+              "cm": 14.0116,
+              "paire": "FR2_sq_cheville_avant_pied.L / FR2_sq_cheville_avant_pied.R"
+            },
+            "meme_jambe": {
+              "cm": 0.559,
+              "paire": "FR2_sq_cheville_joue_st_avant.L / FR2_sq_cheville_joue_mediale.L"
+            }
+          },
+          "segment_cm": 0.559,
+          "segment_paire": "FR2_sq_cheville_joue_st_avant.L / FR2_sq_cheville_joue_mediale.L",
+          "segment_cible": "meme_jambe",
+          "contacts_inattendus": [],
+          "butee_deg": 21.25,
+          "pose": {
+            "sous_talienne": [
+              [
+                "inversion",
+                21.25
+              ]
+            ]
+          },
+          "butee_contact": [
+            "FR2_sq_cheville_pont_st.L / FR2_sq_cheville_bec_inversion.L"
+          ],
+          "premiere_collision_corps_deg": null,
+          "premiere_collision_paire": null
+        },
+        "eversion": {
+          "distance_cm": 0.5603,
+          "paire": "FR2_sq_cheville_joue_st_avant.L / FR2_sq_cheville_joue_mediale.L",
+          "cible": "meme_jambe",
+          "par_cible": {
+            "tronc_bras": {
+              "cm": 57.0077,
+              "paire": "FR2_sq_cheville_joue_st_avant.L / D13_hand.L"
+            },
+            "autre_jambe": {
+              "cm": 15.9444,
+              "paire": "FR2_sq_cheville_joue_st_avant.L / FR2_sq_cheville_axe_tc.R"
+            },
+            "meme_jambe": {
+              "cm": 0.5603,
+              "paire": "FR2_sq_cheville_joue_st_avant.L / FR2_sq_cheville_joue_mediale.L"
+            }
+          },
+          "segment_cm": 0.5603,
+          "segment_paire": "FR2_sq_cheville_joue_st_avant.L / FR2_sq_cheville_joue_mediale.L",
+          "segment_cible": "meme_jambe",
+          "contacts_inattendus": [],
+          "butee_deg": 21.25,
+          "pose": {
+            "sous_talienne": [
+              [
+                "eversion",
+                21.25
+              ]
+            ]
+          },
+          "butee_contact": [
+            "FR2_sq_cheville_pont_st.L / FR2_sq_cheville_bec_eversion.L"
+          ],
+          "premiere_collision_corps_deg": null,
+          "premiere_collision_paire": null
+        }
+      },
+      "R": {
+        "flexion_dorsale": {
+          "distance_cm": 4.3479,
+          "paire": "FR2_sq_cheville_bec_dorsal.R / D13_shin.R",
+          "cible": "meme_jambe",
+          "par_cible": {
+            "tronc_bras": {
+              "cm": 52.6698,
+              "paire": "FR2_sq_cheville_bec_dorsal.R / D13_hand.R"
+            },
+            "autre_jambe": {
+              "cm": 15.3248,
+              "paire": "FR2_sq_cheville_bec_inversion.R / FR2_sq_cheville_bec_inversion.L"
+            },
+            "meme_jambe": {
+              "cm": 4.3479,
+              "paire": "FR2_sq_cheville_bec_dorsal.R / D13_shin.R"
+            }
+          },
+          "segment_cm": 4.3479,
+          "segment_paire": "FR2_sq_cheville_bec_dorsal.R / D13_shin.R",
+          "segment_cible": "meme_jambe",
+          "contacts_inattendus": [],
+          "butee_deg": 21.0,
+          "pose": {
+            "cheville": [
+              [
+                "flexion_dorsale",
+                21.0
+              ]
+            ]
+          },
+          "butee_contact": [
+            "FR2_sq_cheville_bec_dorsal.R / FR2_sq_cheville_pont_butee.R"
+          ],
+          "premiere_collision_corps_deg": null,
+          "premiere_collision_paire": null
+        },
+        "flexion_plantaire": {
+          "distance_cm": 4.2869,
+          "paire": "FR2_sq_cheville_bec_plantaire.R / D13_shin.R",
+          "cible": "meme_jambe",
+          "par_cible": {
+            "tronc_bras": {
+              "cm": 52.6273,
+              "paire": "FR2_sq_cheville_bec_plantaire.R / D13_hand.R"
+            },
+            "autre_jambe": {
+              "cm": 15.5683,
+              "paire": "FR2_sq_cheville_bec_inversion.R / FR2_sq_cheville_joue_mediale.L"
+            },
+            "meme_jambe": {
+              "cm": 4.2869,
+              "paire": "FR2_sq_cheville_bec_plantaire.R / D13_shin.R"
+            }
+          },
+          "segment_cm": 4.2869,
+          "segment_paire": "FR2_sq_cheville_bec_plantaire.R / D13_shin.R",
+          "segment_cible": "meme_jambe",
+          "contacts_inattendus": [],
+          "butee_deg": 51.0,
+          "pose": {
+            "cheville": [
+              [
+                "flexion_plantaire",
+                51.0
+              ]
+            ]
+          },
+          "butee_contact": [
+            "FR2_sq_cheville_bec_plantaire.R / FR2_sq_cheville_pont_butee.R"
+          ],
+          "premiere_collision_corps_deg": null,
+          "premiere_collision_paire": null
+        },
+        "inversion": {
+          "distance_cm": 0.559,
+          "paire": "FR2_sq_cheville_joue_st_avant.R / FR2_sq_cheville_joue_mediale.R",
+          "cible": "meme_jambe",
+          "par_cible": {
+            "tronc_bras": {
+              "cm": 57.0077,
+              "paire": "FR2_sq_cheville_joue_st_avant.R / D13_hand.R"
+            },
+            "autre_jambe": {
+              "cm": 14.0116,
+              "paire": "FR2_sq_cheville_avant_pied.R / FR2_sq_cheville_avant_pied.L"
+            },
+            "meme_jambe": {
+              "cm": 0.559,
+              "paire": "FR2_sq_cheville_joue_st_avant.R / FR2_sq_cheville_joue_mediale.R"
+            }
+          },
+          "segment_cm": 0.559,
+          "segment_paire": "FR2_sq_cheville_joue_st_avant.R / FR2_sq_cheville_joue_mediale.R",
+          "segment_cible": "meme_jambe",
+          "contacts_inattendus": [],
+          "butee_deg": 21.25,
+          "pose": {
+            "sous_talienne": [
+              [
+                "inversion",
+                21.25
+              ]
+            ]
+          },
+          "butee_contact": [
+            "FR2_sq_cheville_pont_st.R / FR2_sq_cheville_bec_inversion.R"
+          ],
+          "premiere_collision_corps_deg": null,
+          "premiere_collision_paire": null
+        },
+        "eversion": {
+          "distance_cm": 0.5603,
+          "paire": "FR2_sq_cheville_joue_st_avant.R / FR2_sq_cheville_joue_mediale.R",
+          "cible": "meme_jambe",
+          "par_cible": {
+            "tronc_bras": {
+              "cm": 57.0077,
+              "paire": "FR2_sq_cheville_joue_st_avant.R / D13_hand.R"
+            },
+            "autre_jambe": {
+              "cm": 15.9444,
+              "paire": "FR2_sq_cheville_joue_st_avant.R / FR2_sq_cheville_axe_tc.L"
+            },
+            "meme_jambe": {
+              "cm": 0.5603,
+              "paire": "FR2_sq_cheville_joue_st_avant.R / FR2_sq_cheville_joue_mediale.R"
+            }
+          },
+          "segment_cm": 0.5603,
+          "segment_paire": "FR2_sq_cheville_joue_st_avant.R / FR2_sq_cheville_joue_mediale.R",
+          "segment_cible": "meme_jambe",
+          "contacts_inattendus": [],
+          "butee_deg": 21.25,
+          "pose": {
+            "sous_talienne": [
+              [
+                "eversion",
+                21.25
+              ]
+            ]
+          },
+          "butee_contact": [
+            "FR2_sq_cheville_pont_st.R / FR2_sq_cheville_bec_eversion.R"
+          ],
+          "premiere_collision_corps_deg": null,
+          "premiere_collision_paire": null
+        }
+      }
+    }
+  },
+  "poses_fonctionnelles": {
+    "assise": {
+      "jambes": {
+        "L": {
+          "hanche": [
+            [
+              "flexion",
+              90.0
+            ]
+          ],
+          "genou": 90.0
+        },
+        "R": {
+          "hanche": [
+            [
+              "flexion",
+              90.0
+            ]
+          ],
+          "genou": 90.0
+        }
+      },
+      "par_jambe": {
+        "L": {
+          "distance_cm": 1.277,
+          "paire": "FR2_sq_hanche_coque_fond.L / D13_hips",
+          "cible": "tronc_bras",
+          "par_cible": {
+            "tronc_bras": {
+              "cm": 1.277,
+              "paire": "FR2_sq_hanche_coque_fond.L / D13_hips"
+            },
+            "autre_jambe": {
+              "cm": 12.9985,
+              "paire": "D13_shin.L / D13_shin.R"
+            }
+          },
+          "segment_cm": 4.031,
+          "segment_paire": "D13_thigh.L / D13_hand.L",
+          "segment_cible": "tronc_bras"
+        },
+        "R": {
+          "distance_cm": 1.277,
+          "paire": "FR2_sq_hanche_coque_fond.R / D13_hips",
+          "cible": "tronc_bras",
+          "par_cible": {
+            "tronc_bras": {
+              "cm": 1.277,
+              "paire": "FR2_sq_hanche_coque_fond.R / D13_hips"
+            },
+            "autre_jambe": {
+              "cm": 12.9985,
+              "paire": "D13_shin.R / D13_shin.L"
+            }
+          },
+          "segment_cm": 4.031,
+          "segment_paire": "D13_thigh.R / D13_hand.R",
+          "segment_cible": "tronc_bras"
+        }
+      },
+      "contacts_inattendus": []
+    },
+    "genoux": {
+      "jambes": {
+        "L": {
+          "genou": 140.0,
+          "cheville": [
+            [
+              "flexion_plantaire",
+              50.0
+            ]
+          ]
+        },
+        "R": {
+          "genou": 140.0,
+          "cheville": [
+            [
+              "flexion_plantaire",
+              50.0
+            ]
+          ]
+        }
+      },
+      "par_jambe": {
+        "L": {
+          "distance_cm": 1.277,
+          "paire": "FR2_sq_hanche_coque_fond.L / D13_hips",
+          "cible": "tronc_bras",
+          "par_cible": {
+            "tronc_bras": {
+              "cm": 1.277,
+              "paire": "FR2_sq_hanche_coque_fond.L / D13_hips"
+            },
+            "autre_jambe": {
+              "cm": 12.9985,
+              "paire": "D13_shin.L / D13_shin.R"
+            }
+          },
+          "segment_cm": 3.4416,
+          "segment_paire": "D13_thigh.L / D13_hand.L",
+          "segment_cible": "tronc_bras"
+        },
+        "R": {
+          "distance_cm": 1.277,
+          "paire": "FR2_sq_hanche_coque_fond.R / D13_hips",
+          "cible": "tronc_bras",
+          "par_cible": {
+            "tronc_bras": {
+              "cm": 1.277,
+              "paire": "FR2_sq_hanche_coque_fond.R / D13_hips"
+            },
+            "autre_jambe": {
+              "cm": 12.9985,
+              "paire": "D13_shin.R / D13_shin.L"
+            }
+          },
+          "segment_cm": 3.4416,
+          "segment_paire": "D13_thigh.R / D13_hand.R",
+          "segment_cible": "tronc_bras"
+        }
+      },
+      "contacts_inattendus": []
+    },
+    "fente": {
+      "jambes": {
+        "L": {
+          "hanche": [
+            [
+              "flexion",
+              90.0
+            ]
+          ],
+          "genou": 90.0,
+          "cheville": [
+            [
+              "flexion_dorsale",
+              15.0
+            ]
+          ]
+        },
+        "R": {
+          "hanche": [
+            [
+              "extension",
+              20.0
+            ]
+          ],
+          "cheville": [
+            [
+              "flexion_dorsale",
+              20.0
+            ]
+          ]
+        }
+      },
+      "par_jambe": {
+        "L": {
+          "distance_cm": 1.277,
+          "paire": "FR2_sq_hanche_coque_fond.L / D13_hips",
+          "cible": "tronc_bras",
+          "par_cible": {
+            "tronc_bras": {
+              "cm": 1.277,
+              "paire": "FR2_sq_hanche_coque_fond.L / D13_hips"
+            },
+            "autre_jambe": {
+              "cm": 13.811,
+              "paire": "FR2_sq_hanche_coque_fond.L / FR2_sq_hanche_coque_fond.R"
+            }
+          },
+          "segment_cm": 4.031,
+          "segment_paire": "D13_thigh.L / D13_hand.L",
+          "segment_cible": "tronc_bras"
+        },
+        "R": {
+          "distance_cm": 1.277,
+          "paire": "FR2_sq_hanche_coque_fond.R / D13_hips",
+          "cible": "tronc_bras",
+          "par_cible": {
+            "tronc_bras": {
+              "cm": 1.277,
+              "paire": "FR2_sq_hanche_coque_fond.R / D13_hips"
+            },
+            "autre_jambe": {
+              "cm": 13.811,
+              "paire": "FR2_sq_hanche_coque_fond.R / FR2_sq_hanche_coque_fond.L"
+            }
+          },
+          "segment_cm": 2.9279,
+          "segment_paire": "D13_thigh.R / D13_hand.R",
+          "segment_cible": "tronc_bras"
+        }
+      },
+      "contacts_inattendus": []
+    }
+  },
+  "degagement": {
+    "C1_hanche": {
+      "L": {
+        "abduction": {
+          "butee_deg": 45.938,
+          "cm": 0.3441,
+          "H": 0.00215,
+          "paire": "D13_thigh.L / D13_hand.L",
+          "cible": "tronc_bras",
+          "pose": {
+            "hanche": [
+              [
+                "abduction",
+                45.938
+              ]
+            ]
+          },
+          "segment_cm": 0.3441,
+          "segment_H": 0.00215,
+          "segment_paire": "D13_thigh.L / D13_hand.L",
+          "bras": {
+            "abduction_epaule_deg": 10.5
+          }
+        },
+        "adduction": {
+          "butee_deg": 9.0,
+          "cm": 1.1049,
+          "H": 0.00691,
+          "paire": "FR2_sq_hanche_coque_fond.L / D13_hips",
+          "cible": "tronc_bras",
+          "pose": {
+            "hanche": [
+              [
+                "adduction",
+                9.0
+              ]
+            ]
+          },
+          "segment_cm": 2.6793,
+          "segment_H": 0.01675,
+          "segment_paire": "D13_shin.L / D13_shin.R",
+          "bras": null
+        },
+        "extension": {
+          "butee_deg": 20.625,
+          "cm": 1.277,
+          "H": 0.00798,
+          "paire": "FR2_sq_hanche_coque_fond.L / D13_hips",
+          "cible": "tronc_bras",
+          "pose": {
+            "hanche": [
+              [
+                "extension",
+                20.625
+              ]
+            ]
+          },
+          "segment_cm": 2.9279,
+          "segment_H": 0.0183,
+          "segment_paire": "D13_thigh.L / D13_hand.L",
+          "bras": null
+        },
+        "flexion": {
+          "butee_deg": 121.406,
+          "cm": 1.277,
+          "H": 0.00798,
+          "paire": "FR2_sq_hanche_coque_fond.L / D13_hips",
+          "cible": "tronc_bras",
+          "pose": {
+            "hanche": [
+              [
+                "flexion",
+                121.406
+              ]
+            ]
+          },
+          "segment_cm": 7.6836,
+          "segment_H": 0.04802,
+          "segment_paire": "D13_thigh.L / D13_forearm.L",
+          "bras": null
+        },
+        "rotation_externe": {
+          "butee_deg": 45.938,
+          "cm": 1.1068,
+          "H": 0.00692,
+          "paire": "FR2_sq_hanche_coque_bande.L / D13_hips",
+          "cible": "tronc_bras",
+          "pose": {
+            "hanche": [
+              [
+                "rotation_externe",
+                45.938
+              ]
+            ],
+            "genou": 90.0
+          },
+          "segment_cm": 4.9989,
+          "segment_H": 0.03124,
+          "segment_paire": "D13_thigh.L / D13_hand.L",
+          "bras": null
+        },
+        "rotation_interne": {
+          "butee_deg": 35.906,
+          "cm": 1.1072,
+          "H": 0.00692,
+          "paire": "FR2_sq_hanche_coque_bande.L / D13_hips",
+          "cible": "tronc_bras",
+          "pose": {
+            "hanche": [
+              [
+                "rotation_interne",
+                35.906
+              ]
+            ],
+            "genou": 90.0
+          },
+          "segment_cm": 3.3893,
+          "segment_H": 0.02118,
+          "segment_paire": "D13_thigh.L / D13_hand.L",
+          "bras": null
+        }
+      },
+      "R": {
+        "abduction": {
+          "butee_deg": 45.938,
+          "cm": 0.3441,
+          "H": 0.00215,
+          "paire": "D13_thigh.R / D13_hand.R",
+          "cible": "tronc_bras",
+          "pose": {
+            "hanche": [
+              [
+                "abduction",
+                45.938
+              ]
+            ]
+          },
+          "segment_cm": 0.3441,
+          "segment_H": 0.00215,
+          "segment_paire": "D13_thigh.R / D13_hand.R",
+          "bras": {
+            "abduction_epaule_deg": 10.5
+          }
+        },
+        "adduction": {
+          "butee_deg": 9.0,
+          "cm": 1.1049,
+          "H": 0.00691,
+          "paire": "FR2_sq_hanche_coque_fond.R / D13_hips",
+          "cible": "tronc_bras",
+          "pose": {
+            "hanche": [
+              [
+                "adduction",
+                9.0
+              ]
+            ]
+          },
+          "segment_cm": 2.6793,
+          "segment_H": 0.01675,
+          "segment_paire": "D13_shin.R / D13_shin.L",
+          "bras": null
+        },
+        "extension": {
+          "butee_deg": 20.625,
+          "cm": 1.277,
+          "H": 0.00798,
+          "paire": "FR2_sq_hanche_coque_fond.R / D13_hips",
+          "cible": "tronc_bras",
+          "pose": {
+            "hanche": [
+              [
+                "extension",
+                20.625
+              ]
+            ]
+          },
+          "segment_cm": 2.9279,
+          "segment_H": 0.0183,
+          "segment_paire": "D13_thigh.R / D13_hand.R",
+          "bras": null
+        },
+        "flexion": {
+          "butee_deg": 121.406,
+          "cm": 1.277,
+          "H": 0.00798,
+          "paire": "FR2_sq_hanche_coque_fond.R / D13_hips",
+          "cible": "tronc_bras",
+          "pose": {
+            "hanche": [
+              [
+                "flexion",
+                121.406
+              ]
+            ]
+          },
+          "segment_cm": 7.6836,
+          "segment_H": 0.04802,
+          "segment_paire": "D13_thigh.R / D13_forearm.R",
+          "bras": null
+        },
+        "rotation_externe": {
+          "butee_deg": 45.938,
+          "cm": 1.1068,
+          "H": 0.00692,
+          "paire": "FR2_sq_hanche_coque_bande.R / D13_hips",
+          "cible": "tronc_bras",
+          "pose": {
+            "hanche": [
+              [
+                "rotation_externe",
+                45.938
+              ]
+            ],
+            "genou": 90.0
+          },
+          "segment_cm": 4.9989,
+          "segment_H": 0.03124,
+          "segment_paire": "D13_thigh.R / D13_hand.R",
+          "bras": null
+        },
+        "rotation_interne": {
+          "butee_deg": 35.906,
+          "cm": 1.1072,
+          "H": 0.00692,
+          "paire": "FR2_sq_hanche_coque_bande.R / D13_hips",
+          "cible": "tronc_bras",
+          "pose": {
+            "hanche": [
+              [
+                "rotation_interne",
+                35.906
+              ]
+            ],
+            "genou": 90.0
+          },
+          "segment_cm": 3.3893,
+          "segment_H": 0.02118,
+          "segment_paire": "D13_thigh.R / D13_hand.R",
+          "bras": null
+        }
+      }
+    },
+    "C2_genou": {
+      "L": {
+        "extension": {
+          "butee_deg": 0.5,
+          "cm": 7.5415,
+          "H": 0.04713,
+          "paire": "FR2_sq_genou_bec.L / D13_thigh.L",
+          "cible": "meme_jambe",
+          "pose": {
+            "genou": -0.5
+          },
+          "segment_cm": 12.9985,
+          "segment_H": 0.08124,
+          "segment_paire": "D13_shin.L / D13_shin.R",
+          "bras": null
+        },
+        "flexion": {
+          "butee_deg": 141.0,
+          "cm": 1.1375,
+          "H": 0.00711,
+          "paire": "D13_shin.L / D13_thigh.L",
+          "cible": "meme_jambe",
+          "pose": {
+            "genou": 141.0
+          },
+          "segment_cm": 1.1375,
+          "segment_H": 0.00711,
+          "segment_paire": "D13_shin.L / D13_thigh.L",
+          "bras": null
+        }
+      },
+      "R": {
+        "extension": {
+          "butee_deg": 0.5,
+          "cm": 7.5415,
+          "H": 0.04713,
+          "paire": "FR2_sq_genou_bec.R / D13_thigh.R",
+          "cible": "meme_jambe",
+          "pose": {
+            "genou": -0.5
+          },
+          "segment_cm": 12.9985,
+          "segment_H": 0.08124,
+          "segment_paire": "D13_shin.R / D13_shin.L",
+          "bras": null
+        },
+        "flexion": {
+          "butee_deg": 141.0,
+          "cm": 1.1375,
+          "H": 0.00711,
+          "paire": "D13_shin.R / D13_thigh.R",
+          "cible": "meme_jambe",
+          "pose": {
+            "genou": 141.0
+          },
+          "segment_cm": 1.1375,
+          "segment_H": 0.00711,
+          "segment_paire": "D13_shin.R / D13_thigh.R",
+          "bras": null
+        }
+      }
+    },
+    "C3_cheville": {
+      "L": {
+        "eversion": {
+          "butee_deg": 21.25,
+          "cm": 0.5603,
+          "H": 0.0035,
+          "paire": "FR2_sq_cheville_joue_st_avant.L / FR2_sq_cheville_joue_mediale.L",
+          "cible": "meme_jambe",
+          "pose": {
+            "sous_talienne": [
+              [
+                "eversion",
+                21.25
+              ]
+            ]
+          },
+          "segment_cm": 0.5603,
+          "segment_H": 0.0035,
+          "segment_paire": "FR2_sq_cheville_joue_st_avant.L / FR2_sq_cheville_joue_mediale.L",
+          "bras": null
+        },
+        "flexion_dorsale": {
+          "butee_deg": 21.0,
+          "cm": 4.3479,
+          "H": 0.02717,
+          "paire": "FR2_sq_cheville_bec_dorsal.L / D13_shin.L",
+          "cible": "meme_jambe",
+          "pose": {
+            "cheville": [
+              [
+                "flexion_dorsale",
+                21.0
+              ]
+            ]
+          },
+          "segment_cm": 4.3479,
+          "segment_H": 0.02717,
+          "segment_paire": "FR2_sq_cheville_bec_dorsal.L / D13_shin.L",
+          "bras": null
+        },
+        "flexion_plantaire": {
+          "butee_deg": 51.0,
+          "cm": 4.2869,
+          "H": 0.02679,
+          "paire": "FR2_sq_cheville_bec_plantaire.L / D13_shin.L",
+          "cible": "meme_jambe",
+          "pose": {
+            "cheville": [
+              [
+                "flexion_plantaire",
+                51.0
+              ]
+            ]
+          },
+          "segment_cm": 4.2869,
+          "segment_H": 0.02679,
+          "segment_paire": "FR2_sq_cheville_bec_plantaire.L / D13_shin.L",
+          "bras": null
+        },
+        "inversion": {
+          "butee_deg": 21.25,
+          "cm": 0.559,
+          "H": 0.00349,
+          "paire": "FR2_sq_cheville_joue_st_avant.L / FR2_sq_cheville_joue_mediale.L",
+          "cible": "meme_jambe",
+          "pose": {
+            "sous_talienne": [
+              [
+                "inversion",
+                21.25
+              ]
+            ]
+          },
+          "segment_cm": 0.559,
+          "segment_H": 0.00349,
+          "segment_paire": "FR2_sq_cheville_joue_st_avant.L / FR2_sq_cheville_joue_mediale.L",
+          "bras": null
+        }
+      },
+      "R": {
+        "eversion": {
+          "butee_deg": 21.25,
+          "cm": 0.5603,
+          "H": 0.0035,
+          "paire": "FR2_sq_cheville_joue_st_avant.R / FR2_sq_cheville_joue_mediale.R",
+          "cible": "meme_jambe",
+          "pose": {
+            "sous_talienne": [
+              [
+                "eversion",
+                21.25
+              ]
+            ]
+          },
+          "segment_cm": 0.5603,
+          "segment_H": 0.0035,
+          "segment_paire": "FR2_sq_cheville_joue_st_avant.R / FR2_sq_cheville_joue_mediale.R",
+          "bras": null
+        },
+        "flexion_dorsale": {
+          "butee_deg": 21.0,
+          "cm": 4.3479,
+          "H": 0.02717,
+          "paire": "FR2_sq_cheville_bec_dorsal.R / D13_shin.R",
+          "cible": "meme_jambe",
+          "pose": {
+            "cheville": [
+              [
+                "flexion_dorsale",
+                21.0
+              ]
+            ]
+          },
+          "segment_cm": 4.3479,
+          "segment_H": 0.02717,
+          "segment_paire": "FR2_sq_cheville_bec_dorsal.R / D13_shin.R",
+          "bras": null
+        },
+        "flexion_plantaire": {
+          "butee_deg": 51.0,
+          "cm": 4.2869,
+          "H": 0.02679,
+          "paire": "FR2_sq_cheville_bec_plantaire.R / D13_shin.R",
+          "cible": "meme_jambe",
+          "pose": {
+            "cheville": [
+              [
+                "flexion_plantaire",
+                51.0
+              ]
+            ]
+          },
+          "segment_cm": 4.2869,
+          "segment_H": 0.02679,
+          "segment_paire": "FR2_sq_cheville_bec_plantaire.R / D13_shin.R",
+          "bras": null
+        },
+        "inversion": {
+          "butee_deg": 21.25,
+          "cm": 0.559,
+          "H": 0.00349,
+          "paire": "FR2_sq_cheville_joue_st_avant.R / FR2_sq_cheville_joue_mediale.R",
+          "cible": "meme_jambe",
+          "pose": {
+            "sous_talienne": [
+              [
+                "inversion",
+                21.25
+              ]
+            ]
+          },
+          "segment_cm": 0.559,
+          "segment_H": 0.00349,
+          "segment_paire": "FR2_sq_cheville_joue_st_avant.R / FR2_sq_cheville_joue_mediale.R",
+          "bras": null
+        }
+      }
+    }
+  },
+  "cameras": {
+    "hanche_face": {
+      "objet": "REF_camera_hanche_face",
+      "ortho_scale_cm": 467.413,
+      "resolution": [
+        2880,
+        1640
+      ]
+    },
+    "hanche_trois-quarts": {
+      "objet": "REF_camera_hanche_trois-quarts",
+      "ortho_scale_cm": 475.713,
+      "resolution": [
+        2880,
+        1640
+      ]
+    },
+    "hanche_profil": {
+      "objet": "REF_camera_hanche_profil",
+      "ortho_scale_cm": 449.222,
+      "resolution": [
+        2880,
+        1640
+      ]
+    },
+    "jambe_face": {
+      "objet": "REF_camera_jambe_face",
+      "ortho_scale_cm": 389.086,
+      "resolution": [
+        2880,
+        1640
+      ]
+    },
+    "jambe_trois-quarts": {
+      "objet": "REF_camera_jambe_trois-quarts",
+      "ortho_scale_cm": 389.086,
+      "resolution": [
+        2880,
+        1640
+      ]
+    },
+    "jambe_profil": {
+      "objet": "REF_camera_jambe_profil",
+      "ortho_scale_cm": 389.086,
+      "resolution": [
+        2880,
+        1640
+      ]
+    },
+    "assise_face": {
+      "objet": "REF_camera_assise_face",
+      "ortho_scale_cm": 176.298,
+      "resolution": [
+        1800,
+        1640
+      ]
+    },
+    "assise_trois-quarts": {
+      "objet": "REF_camera_assise_trois-quarts",
+      "ortho_scale_cm": 176.298,
+      "resolution": [
+        1800,
+        1640
+      ]
+    },
+    "assise_profil": {
+      "objet": "REF_camera_assise_profil",
+      "ortho_scale_cm": 176.298,
+      "resolution": [
+        1800,
+        1640
+      ]
+    },
+    "genoux_face": {
+      "objet": "REF_camera_genoux_face",
+      "ortho_scale_cm": 175.309,
+      "resolution": [
+        1800,
+        1640
+      ]
+    },
+    "genoux_trois-quarts": {
+      "objet": "REF_camera_genoux_trois-quarts",
+      "ortho_scale_cm": 175.309,
+      "resolution": [
+        1800,
+        1640
+      ]
+    },
+    "genoux_profil": {
+      "objet": "REF_camera_genoux_profil",
+      "ortho_scale_cm": 175.309,
+      "resolution": [
+        1800,
+        1640
+      ]
+    },
+    "fente_face": {
+      "objet": "REF_camera_fente_face",
+      "ortho_scale_cm": 224.764,
+      "resolution": [
+        1800,
+        1640
+      ]
+    },
+    "fente_trois-quarts": {
+      "objet": "REF_camera_fente_trois-quarts",
+      "ortho_scale_cm": 224.764,
+      "resolution": [
+        1800,
+        1640
+      ]
+    },
+    "fente_profil": {
+      "objet": "REF_camera_fente_profil",
+      "ortho_scale_cm": 224.764,
+      "resolution": [
+        1800,
+        1640
+      ]
+    }
+  },
+  "erreurs": []
+}

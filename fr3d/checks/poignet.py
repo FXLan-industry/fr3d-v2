@@ -176,7 +176,7 @@ def controle_b3_intact(r: dict) -> list[str]:
 NIVEAUX_POIGNET = ("avant_bras", "radius", "carpe", "main")
 NIVEAUX_MAIN = ("carpe", "main")   # la main seule : ce que la flexion et les inclinaisons du poignet déplacent
 CIBLES_POIGNET = {
-    "torse": ("D13_chest", "D13_abdomen", "D13_waist"),
+    "torse": ("D13_chest",),
     "bassin": ("D13_hips", "D13_hip.{c}"),
     "cuisse": ("D13_thigh.{c}",),
 }
@@ -185,7 +185,24 @@ HORS_POIGNET = ("clavicle", "_epaule_", "upper_arm", "D13_shoulder")
 
 
 def cibles_poignet(c: str) -> dict[str, tuple[str, ...]]:
-    return {k: tuple(n.format(c=c) for n in v) for k, v in CIBLES_POIGNET.items()}
+    """Les pièces de chaque cible, côté c. Depuis l'étape 5 (PR B, commit 1), le tronc est la chaîne actuelle : la
+    poitrine de Dummy 13 et la colonne A1 (la taille et l'abdomen de Dummy 13 ne sont plus montés) ; les pièces de
+    A1 portées par l'os bassin sont du bassin."""
+    from fr3d.articulations import a1_lombaire as A1
+    from fr3d.articulations import c1_hanche as C1
+    from fr3d.articulations import c2_genou as C2
+    out = {k: [n.format(c=c) for n in v] for k, v in CIBLES_POIGNET.items()}
+    for p in A1.pieces():
+        out["bassin" if p.os == "FR2_os_bassin" else "torse"].append(p.nom)
+    # la hanche C1 (étape 5, PR B) : ses pièces fixées au bassin sont du bassin ; la coque et le fût du fémur, et la
+    # chape du genou C2 (os fémur), sont de la cuisse
+    for mod in (C1, C2):
+        for p in mod.pieces(c):
+            if p.os == "FR2_os_bassin":
+                out["bassin"].append(p.nom)
+            elif p.os == f"FR2_os_femur.{c}":
+                out["cuisse"].append(p.nom)
+    return {k: tuple(sorted(v)) for k, v in out.items()}
 
 
 def controle_poignet_corps(r: dict, c: str) -> list[str]:

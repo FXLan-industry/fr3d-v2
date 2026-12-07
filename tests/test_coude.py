@@ -126,8 +126,9 @@ class Test3UnDegreDeLiberte(unittest.TestCase):
         self.assertLess(ddl["bascule u1 +"], cc.BASCULE_TEST_DEG)
 
     def test_echoue_sur_une_rotule(self):
-        p = {q.nom.split("_")[-1][:-2]: q.maillage for q in c1_hanche.pieces("L")}
-        ddl = cc.degres_de_liberte([p["cotyle"]], [p["tete"]], c1_hanche.centre("L"), (1.0, 0.0, 0.0))
+        # une rotule nue (tête sphérique dans un cotyle à lèvre) : l'ancienne hanche d'essai de FR3DV2-3
+        from fr3d.mesh.primitives import calotte, sphere
+        ddl = cc.degres_de_liberte([calotte(2.25, 2.75, 100.0)], [sphere(2.2)], (0.0, 0.0, 0.0), (1.0, 0.0, 0.0))
         bascules = {k: v for k, v in ddl.items() if k.startswith("bascule")}
         self.assertTrue(all(v is None for v in bascules.values()))  # la rotule bascule librement
         self.assertTrue(any("plus d'un degré" in e for e in cc.controle_un_ddl(ddl, cc.inclinaison_axe(B3, "L"), 11.25, 3.75)))

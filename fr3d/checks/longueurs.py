@@ -140,9 +140,12 @@ def controler(reglages: d13.Reglages, mesures_silhouette_cm: dict, artefact: dic
         lignes.append(f"scène : ossature de {sp['etendue_z_cm'][0]:.4f} à {sp['etendue_z_cm'][1]:.4f} cm après, "
                       f"{sa['etendue_z_cm'][0]:.4f} à {sa['etendue_z_cm'][1]:.4f} cm avant ; sommet (chaîne) "
                       f"{sa['sommet_cm']:.4f} -> {sp['sommet_cm']:.4f} cm")
-        for i_ in (0, 1):
-            if abs(sa["etendue_z_cm"][i_] - sp["etendue_z_cm"][i_]) > TOLERANCE_HAUTEUR:
-                err.append(f"scène : étendue verticale de l'ossature changée {sa['etendue_z_cm']} -> {sp['etendue_z_cm']}")
+        # le haut ne bouge pas ; le bas change depuis l'étape 5 (PR B) : le pied de C3 remplace la pièce de cheville
+        # de Dummy 13 (consigné) — il reste au-dessus du sol
+        if abs(sa["etendue_z_cm"][1] - sp["etendue_z_cm"][1]) > TOLERANCE_HAUTEUR:
+            err.append(f"scène : haut de l'ossature changé {sa['etendue_z_cm']} -> {sp['etendue_z_cm']}")
+        if sp["etendue_z_cm"][0] <= 0.0:
+            err.append(f"scène : l'ossature passe sous le sol ({sp['etendue_z_cm'][0]} cm)")
         for nom, sc in (("avant", sa), ("après", sp)):
             if abs(sc["sommet_cm"] - d13.TAILLE_REFERENCE_CM) > TOLERANCE_HAUTEUR:
                 err.append(f"scène {nom} : sommet {sc['sommet_cm']} cm")

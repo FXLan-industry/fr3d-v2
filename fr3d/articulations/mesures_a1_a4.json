@@ -242,6 +242,99 @@
       },
       "rotules": 2,
       "axe_cou_y": -11.37
+    },
+    "jambes": {
+      "C1_hanche": {
+        "rayon_rotule": 2.3,
+        "jeu_radial": 0.03,
+        "epaisseur_coque": 0.6,
+        "rayon_tige": 0.7,
+        "jeu_lumiere": 0.05,
+        "demi_angle_meridien_deg": 30.0,
+        "butee_flexion_deg": 121.0,
+        "butee_extension_deg": 21.0,
+        "butee_abduction_deg": 46.0,
+        "butee_adduction_deg": 9.0,
+        "butee_rotation_interne_deg": 36.0,
+        "butee_rotation_externe_deg": 46.0,
+        "rayon_fut": 1.1,
+        "distance_butees": 5.5,
+        "rayon_butee": 0.5,
+        "rayon_bras_butee": 0.4,
+        "recul_bras_butee": 0.35,
+        "pas_coque_deg": 3.0,
+        "segments": 48
+      },
+      "C2_genou": {
+        "rayon_axe": 0.6,
+        "jeu_radial": 0.03,
+        "jeu_axial": 0.05,
+        "largeur_tenon": 3.0,
+        "rayon_tenon": 2.0,
+        "epaisseur_joue": 0.9,
+        "depassement_vis": 0.15,
+        "rayon_tete_vis": 1.0,
+        "epaisseur_tete_vis": 0.4,
+        "rayon_ecrou": 0.95,
+        "epaisseur_ecrou": 0.5,
+        "rayon_pont": 1.0,
+        "rayon_fut_femur": 1.2,
+        "rayon_fut_tibia": 1.2,
+        "rayon_bec": 0.5,
+        "butee_flexion_deg": 141.0,
+        "butee_extension_deg": 0.5,
+        "segments": 64
+      },
+      "C3_cheville": {
+        "rayon_axe_tc": 0.45,
+        "jeu_radial": 0.03,
+        "jeu_axial": 0.05,
+        "largeur_tenon_tc": 2.2,
+        "rayon_tenon_tc": 1.6,
+        "epaisseur_joue": 0.6,
+        "depassement_axe": 0.15,
+        "distance_pont_tc": 2.6,
+        "rayon_pont_tc": 0.6,
+        "rayon_bec_tc": 0.4,
+        "rayon_fut_tibia": 1.0,
+        "butee_dorsale_deg": 21.0,
+        "butee_plantaire_deg": 51.0,
+        "rayon_axe_st": 0.4,
+        "longueur_bague": 2.0,
+        "rayon_bague": 1.0,
+        "epaisseur_joue_st": 0.5,
+        "rayon_joue_st": 0.8,
+        "distance_pont_st": 2.2,
+        "rayon_pont_st": 0.45,
+        "rayon_bec_st": 0.35,
+        "rayon_col": 0.5,
+        "distance_col": 2.2,
+        "butee_inversion_deg": 21.0,
+        "butee_eversion_deg": 21.0,
+        "rayon_patte": 0.6,
+        "longueur_patte": 0.8,
+        "rayon_barre": 0.6,
+        "talon_y": -1.46,
+        "talon_z": 2.2,
+        "tete_metatarsiens_y": -16.71,
+        "tete_metatarsiens_z": 1.8,
+        "segments": 48
+      },
+      "jambe": {
+        "recul_axe_genou_cm": 0.25,
+        "y_cheville_cm": -5.6298,
+        "coupes": {
+          "cuisse": {
+            "bas": 0.6,
+            "haut": 1.85
+          },
+          "tibia": {
+            "haut": -0.6,
+            "bas": -2.2
+          },
+          "bassin_x": 0.47
+        }
+      }
     }
   },
   "ossature": {
@@ -303,6 +396,50 @@
           "boucles_de_coupe": 1,
           "ferme": true,
           "sommets_apres": 1265
+        }
+      },
+      "jambes": {
+        "bassin": {
+          "plan_y_local_cm_figurine": -0.47,
+          "boucles_de_coupe": 1,
+          "ferme": true,
+          "sommets_apres": 5205
+        },
+        "cuisse": {
+          "bas": {
+            "plan_y_local_cm_figurine": 0.32344,
+            "boucles_de_coupe": 1,
+            "ferme": true,
+            "sommets_apres": 941,
+            "plan_y_origine": 0.6,
+            "note": "plan en coordonnées étirées"
+          },
+          "haut": {
+            "plan_y_local_cm_figurine": 1.85,
+            "boucles_de_coupe": 2,
+            "ferme": true,
+            "sommets_apres": 891,
+            "plan_y_origine": 1.85,
+            "note": "plan en coordonnées étirées"
+          }
+        },
+        "tibia": {
+          "haut": {
+            "plan_y_local_cm_figurine": -0.83334,
+            "boucles_de_coupe": 1,
+            "ferme": true,
+            "sommets_apres": 4160,
+            "plan_y_origine": -0.6,
+            "note": "plan en coordonnées étirées"
+          },
+          "bas": {
+            "plan_y_local_cm_figurine": -2.21877,
+            "boucles_de_coupe": 1,
+            "ferme": true,
+            "sommets_apres": 132,
+            "plan_y_origine": -2.2,
+            "note": "plan en coordonnées étirées"
+          }
         }
       }
     },
@@ -466,7 +603,7 @@
     "inclinaison_gauche": {
       "distances_cm": {
         "thorax_bassin": 13.0186,
-        "haut_du_corps_bas_du_corps": 0.674
+        "haut_du_corps_bas_du_corps": 0.6977
       },
       "paires_les_plus_proches": {
         "thorax_bassin": "FR2_sq_lombaire_r4_bout_gauche / FR2_sq_lombaire_r1_bille",
@@ -490,7 +627,7 @@
     "inclinaison_droite": {
       "distances_cm": {
         "thorax_bassin": 13.0186,
-        "haut_du_corps_bas_du_corps": 0.674
+        "haut_du_corps_bas_du_corps": 0.6977
       },
       "paires_les_plus_proches": {
         "thorax_bassin": "FR2_sq_lombaire_r4_bout_droit / FR2_sq_lombaire_r1_bille",
@@ -514,7 +651,7 @@
     "rotation_gauche": {
       "distances_cm": {
         "thorax_bassin": 13.58,
-        "haut_du_corps_bas_du_corps": 2.9852
+        "haut_du_corps_bas_du_corps": 3.6384
       },
       "paires_les_plus_proches": {
         "thorax_bassin": "FR2_sq_lombaire_r4_bout_arriere / FR2_sq_lombaire_r1_bille",
@@ -532,7 +669,7 @@
     "rotation_droite": {
       "distances_cm": {
         "thorax_bassin": 13.58,
-        "haut_du_corps_bas_du_corps": 2.9852
+        "haut_du_corps_bas_du_corps": 3.6384
       },
       "paires_les_plus_proches": {
         "thorax_bassin": "FR2_sq_lombaire_r4_bout_arriere / FR2_sq_lombaire_r1_bille",
