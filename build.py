@@ -361,6 +361,13 @@ def controles_epaule_poignet(b: Build, rapport: dict):
                           f"première collision avec le corps {rr['premiere_collision_corps_deg']}°")
     etape("B2_epaule 5. aucun contact à fond de course : membre / torse, membre / tête (scène)", lignes,
           err + epaule.controle_scene(art["epaule"], bt2))
+    etape(f"B2_epaule 5ter. rotation interne rejouée contre la chaîne actuelle (A1, bassin avancé) : membre / tronc "
+          f">= {epaule.marge_requise()} cm, paire nommée (scène de l'étape 3)",
+          [f"{c} : rotation interne {art['epaule'][c]['rotation_interne']['butee_deg']}° (coude 90°) -> membre / tronc "
+           f"{epaule.cm_h(art['epaule'][c]['rotation_interne']['distances_cm']['torse'])} "
+           f"({art['epaule'][c]['rotation_interne']['paires_les_plus_proches'].get('torse')})" for c in COTES]
+          + [f"pièces retirées de la scène : {', '.join(art.get('ossature', {}).get('retires', [])) or 'aucune'}"],
+          epaule.controle_rotation_interne_chaine(art))
     lignes = []
     for c in COTES:
         for mv, rr in art["poignet"][c].items():

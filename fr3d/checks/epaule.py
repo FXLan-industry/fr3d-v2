@@ -160,6 +160,39 @@ def controle_scene(scene: dict, butees: dict) -> list[str]:
     return out
 
 
+# --------------------------------------------------------------------------------- 5ter
+# FR3DV2-4 étape 5, PR B (commit 1). La rotation interne d'épaule se mesurait, dans la scène de l'étape 3, contre la
+# taille et l'abdomen de Dummy 13 : 0,0345 cm (avant-bras / abdomen) — contre des pièces qui ne sont plus dans
+# l'ossature depuis l'étape 4 (A1 les remplace). Le chiffre ne disait rien du vrai dégagement. Le contrôle exige que
+# la scène monte la chaîne actuelle (ces pièces retirées) et que la marge FR3DV2-6 tienne contre elle, paire nommée.
+PIECES_HORS_CHAINE = ("D13_waist", "D13_abdomen", "D13_neck")
+
+
+def marge_requise() -> float:
+    from fr3d.checks.colonne import MARGE_EPAULE_TRONC_CM
+    return MARGE_EPAULE_TRONC_CM
+
+
+def controle_rotation_interne_chaine(art: dict) -> list[str]:
+    """`art` : l'artefact de la scène de l'étape 3 (mesures_b2_b4.json)."""
+    out = []
+    retires = set(art.get("ossature", {}).get("retires", []))
+    manque = [p for p in PIECES_HORS_CHAINE if p not in retires]
+    if manque:
+        out.append(f"la scène monte encore {', '.join(manque)} : ce n'est pas la chaîne actuelle (A1, A4)")
+    marge = marge_requise()
+    for c in ("L", "R"):
+        r = art["epaule"][c]["rotation_interne"]
+        d, paire = r["distances_cm"]["torse"], r["paires_les_plus_proches"].get("torse")
+        if paire is None:
+            out.append(f"{c} : paire la plus proche non nommée")
+        elif any(p in paire for p in PIECES_HORS_CHAINE):
+            out.append(f"{c} : paire {paire} — une pièce hors de la chaîne actuelle")
+        if d is None or d < marge:
+            out.append(f"{c} : rotation interne {r['butee_deg']}°, membre / tronc {d} cm < {marge} cm (FR3DV2-6)")
+    return out
+
+
 def variante(module, retirer=(), ajouter=(), **changements):
     """Le même module avec d'autres paramètres, des pièces en moins (`retirer` : noms courts) ou en plus
     (`ajouter` : [(nom court, os court, maillage côté gauche)]) — pour les tests « sans le correctif »."""

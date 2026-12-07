@@ -40,6 +40,8 @@ from mathutils import Matrix, Vector  # noqa: E402
 from mathutils.bvhtree import BVHTree  # noqa: E402
 
 from fr3d import conventions as cv  # noqa: E402
+from fr3d.articulations import a1_lombaire as A1  # noqa: E402
+from fr3d.articulations import a4_cou as A4  # noqa: E402
 from fr3d.articulations import b2_epaule as B2  # noqa: E402
 from fr3d.articulations import b3_coude as B3  # noqa: E402
 from fr3d.articulations import b4_poignet as B4  # noqa: E402
@@ -52,8 +54,12 @@ from fr3d.exploration import dummy13 as d13  # noqa: E402
 from fr3d.render.planches import VUES  # noqa: E402
 
 COTES = ("L", "R")
-TORSE = ("D13_chest", "D13_abdomen", "D13_waist", "D13_hips")
-TETE = ("D13_head", "D13_neck")
+# FR3DV2-4 étape 5, PR B (commit 1) : la scène monte la chaîne ACTUELLE du tronc, celle de l'étape 4 — la taille,
+# l'abdomen et le cou de Dummy 13 ne sont plus montés (A1 et A4 les remplacent), la tête est avancée sur l'axe du
+# cou. Avant ce commit, la rotation interne d'épaule se mesurait contre un abdomen de Dummy 13 qui n'existe plus.
+RETIRES = ("D13_waist", "D13_abdomen", "D13_neck")
+TORSE = ("D13_chest", "D13_hips")
+TETE = ("D13_head",)
 PAS_BALAYAGE = 2.0
 PRECISION = 0.05
 AU_DELA_DEG = 60.0          # balayage du membre au-delà de la butée, pour trouver la collision avec le corps
@@ -213,8 +219,8 @@ def elements(coupes, gabarits, mat) -> list[Element]:
     P = {p.instance: p for p in d13.placements()}
     out = []
     for nom, p in sorted(P.items()):
-        if nom.startswith(("D13_elbow.", "D13_shoulder.")):
-            continue   # clip de coude (B3) et pièce d'épaule de Dummy 13 (B2) : remplacés
+        if nom.startswith(("D13_elbow.", "D13_shoulder.")) or nom in RETIRES:
+            continue   # clip de coude (B3), pièce d'épaule (B2), taille / abdomen / cou (A1, A4) : remplacés
         g = coupes.get(p.cle, gabarits[p.cle])
         me = g.data.copy()
         if p.etir is not None and p.cle != "dummy13/frame-forearm-2x":   # l'avant-bras est déjà étiré puis coupé
@@ -231,6 +237,7 @@ def elements(coupes, gabarits, mat) -> list[Element]:
             groupe = "torse"
         elif nom in TETE:
             groupe = "tete"
+            base = np.array(Matrix.Translation(Vector(A4.deplacement_tete()))) @ base   # chaîne cou-tête avancée
         elif nom.startswith("D13_clavicle."):
             groupe = "clavicule"
         elif nom.startswith("D13_upper_arm."):
@@ -247,6 +254,13 @@ def elements(coupes, gabarits, mat) -> list[Element]:
                 niveau = os_ if os_ in NIVEAUX else "fixe"
                 groupe = "membre" if niveau != "fixe" else ("articulation" if mod is B2 else "corps")
                 out.append(Element(piece.nom, maillage_blender(piece.nom, piece.maillage), np.eye(4), niveau, c, groupe, mat))
+    # la colonne A1 et le cou A4 (étape 4), fixes dans cette scène : le tronc (thorax, lombaires, bassin) est du torse,
+    # les cervicales et la tête sont de la tête (comme l'étaient le cou et la tête de Dummy 13)
+    for mod in (A1, A4):
+        for piece in mod.pieces():
+            os_ = piece.os.split("_os_")[1]
+            groupe = "tete" if os_ in ("cervicales", "tete") else "torse"
+            out.append(Element(piece.nom, maillage_blender(piece.nom, piece.maillage), np.eye(4), "fixe", None, groupe, mat))
     return out
 
 
@@ -552,7 +566,8 @@ def main():
         "script": "fr3d/blender/scene_epaule_poignet.py",
         "silhouette": {"hauteur_mesuree_cm": s_info["hauteur_mesuree_cm"], "bundle_sha256": ex.sha256(Path(a.bundle))},
         "parametres": ce.parametres_scene(),
-        "ossature": {"reglages": d13.reglages_dict(), "coupes": info_coupes,
+        "ossature": {"reglages": d13.reglages_dict(), "coupes": info_coupes, "retires": list(RETIRES),
+                     "tronc": "colonne A1 + cou A4 (étape 4), tête avancée sur l'axe du cou",
                      "piece_epaule_dummy13_montee": False, "clip_de_coude_monte": False,
                      "coques_dans_la_scene": sorted(o.name for o in bpy.data.objects if "fr3d_source" in o.keys()
                                                     and d13.classer(o["fr3d_source"]) == d13.COQUE),
