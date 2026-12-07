@@ -142,7 +142,7 @@ def _bord_vers(boite, cible):
 
 def placer_autour(demandes: list[dict], largeur_img: int, hauteur_img: int, hauteur_ligne: float, cercles=(),
                   obstacles=(), masque: Masque | None = None, ecart: float = 8.0, marge_figure: float = 10.0,
-                  distance_max: float = 900.0) -> list[Etiquette]:
+                  distance_max: float = 900.0, polygones=()) -> list[Etiquette]:
     """Place chaque libellé près de sa cible, hors des cercles, hors de la figure, sans chevaucher les autres.
 
     demandes : [{"cle", "texte", "largeur" (px du texte), "lignes", "cible" (x, y), "rayon" (rayon du cercle
@@ -150,77 +150,114 @@ def placer_autour(demandes: list[dict], largeur_img: int, hauteur_img: int, haut
     l'ordre. `cercles` : [((x, y), r)] — disques où rien ne s'écrit (cercles d'articulation) ; `obstacles` :
     boîtes déjà dessinées (titres, légende). Le trait part du bord du libellé et s'arrête au bord du cercle
     (ou du point), dans la direction de son centre : rien n'est tracé sur l'articulation.
+    Le trait reste court et direct (fr3d/render/mise_en_page.py) : hors du cercle désigné (`disque` de la
+    demande, par défaut (cible, rayon)), il ne dépasse pas la moitié de la distance cercle → bord du cadre et ne
+    traverse aucun des `polygones` (tronc, cuisses) ; faute de place du côté libre, le libellé passe au-dessus ou
+    au-dessous.
     Lève `EtiquetageImpossible` (avec la valeur) si un libellé ne tient nulle part dans le cadre.
     """
     places: list[Etiquette] = []
     boites = [tuple(b) for b in obstacles]
-    angles = sorted({a for k in range(0, 181, 15) for a in (k, -k)}, key=abs)
-    for d in demandes:
-        lignes = d.get("lignes", 1)
-        W = d["largeur"] + 16
-        H = hauteur_ligne * (1 + 1.25 * (lignes - 1)) + 12
-        cx, cy = d["cible"]
-        r = d["rayon"]
-        dedans = [(c, rr) for c, rr in cercles if (c[0] - cx) ** 2 + (c[1] - cy) ** 2 <= rr * rr]
-        meilleur = None
-        for dist in [r + 30 + 20 * k for k in range(int((distance_max - r) // 20))]:
-            if meilleur and dist > meilleur[0]:
-                break
-            for cote in ("droite", "gauche"):
-                s = 1 if cote == "droite" else -1
-                for a in angles:
-                    ux, uy = s * math.cos(math.radians(a)), math.sin(math.radians(a))
-                    px, py = cx + ux * dist, cy + uy * dist
-                    # la boîte touche le point d'ancrage par le bord tourné vers la cible, centrée ou décalée
-                    if abs(ux) >= 0.5:
-                        x0 = px if ux > 0 else px - W
-                        cands = [(x0, py - H / 2), (x0, py - H + 6), (x0, py - 6)]
-                    else:
-                        y0 = py if uy > 0 else py - H
-                        cands = [(px - W / 2, y0), (px - W + 12, y0), (px - 12, y0)]
-                    cout0 = dist + 4.0 * abs(a) + (60.0 if d.get("cote") and d["cote"] != cote else 0.0)
-                    for n, (x0, y0) in enumerate(cands):
-                        b = (x0, y0, x0 + W, y0 + H)
-                        cout = cout0 + 15.0 * n
-                        if meilleur and cout >= meilleur[0]:
-                            continue
-                        res = _essayer(b, cx, cy, r, cercles, dedans, boites, places, masque, largeur_img,
-                                       hauteur_img, ecart, marge_figure)
-                        if res is None:
-                            continue
-                        cout += res[1]
-                        if meilleur is None or cout < meilleur[0]:
-                            meilleur = (cout, b, cote, res[0])
-        if meilleur is None:
-            raise EtiquetageImpossible(f"libellé {d['cle']!r} (« {d['texte']} ») : aucune place hors des cercles "
-                                       f"et de la figure dans le cadre {largeur_img} x {hauteur_img}")
-        _, b, cote, trait = meilleur
-        e = Etiquette(d["cle"], d["texte"], (cx, cy), cote, b, trait)
-        places.append(e)
-        boites.append(b)
+    for d0 in demandes:
+        # `variantes` : autres mises en forme du même libellé (ex. sur deux lignes), essayées dans l'ordre
+        # seulement si la précédente ne trouve aucune place
+        essais = [d0] + [dict(d0, **v) for v in d0.get("variantes", ())]
+        for k, d in enumerate(essais):
+            try:
+                e = _placer_un(d, places, boites, cercles, masque, largeur_img, hauteur_img, hauteur_ligne, ecart,
+                               marge_figure, distance_max, polygones)
+            except EtiquetageImpossible:
+                if k == len(essais) - 1:
+                    raise
+                continue
+            places.append(e)
+            boites.append(e.boite)
+            break
     return places
 
 
-def _essayer(b, cx, cy, r, cercles, dedans, boites, places, masque, largeur_img, hauteur_img, ecart, marge_figure):
-    """(trait, pénalité) si la boîte `b` est admissible, None sinon. Pénalité : longueur du trait posée sur la
+ANGLES = sorted({a for k in range(0, 181, 15) for a in (k, -k)}, key=abs)
+
+
+def _placer_un(d, places, boites, cercles, masque, largeur_img, hauteur_img, hauteur_ligne, ecart, marge_figure,
+               distance_max, polygones) -> Etiquette:
+    lignes = d.get("lignes", 1)
+    W = d["largeur"] + 16
+    H = hauteur_ligne * (1 + 1.25 * (lignes - 1)) + 12
+    cx, cy = d["cible"]
+    r = d["rayon"]
+    dedans = [(c, rr) for c, rr in cercles if (c[0] - cx) ** 2 + (c[1] - cy) ** 2 <= rr * rr]
+    meilleur, refus = None, {}
+    for dist in [r + 30 + 20 * k for k in range(int((distance_max - r) // 20))]:
+        if meilleur and dist > meilleur[0]:
+            break
+        for cote in ("droite", "gauche"):
+            s = 1 if cote == "droite" else -1
+            for a in ANGLES:
+                ux, uy = s * math.cos(math.radians(a)), math.sin(math.radians(a))
+                px, py = cx + ux * dist, cy + uy * dist
+                # la boîte touche le point d'ancrage par le bord tourné vers la cible, centrée ou décalée
+                if abs(ux) >= 0.5:
+                    x0 = px if ux > 0 else px - W
+                    cands = [(x0, py - H / 2), (x0, py - H + 6), (x0, py - 6)]
+                else:
+                    y0 = py if uy > 0 else py - H
+                    cands = [(px - W / 2, y0), (px - W + 12, y0), (px - 12, y0)]
+                    # contre le bord du cadre, si l'articulation en est proche (la boîte reste au-dessus
+                    # ou au-dessous de l'articulation)
+                    cands += [(x, y0) for x in (11.0, largeur_img - 11.0 - W) if x <= px <= x + W]
+                cout0 = dist + 4.0 * abs(a) + (60.0 if d.get("cote") and d["cote"] != cote else 0.0)
+                for n, (x0, y0) in enumerate(cands):
+                    b = (x0, y0, x0 + W, y0 + H)
+                    cout = cout0 + 15.0 * n
+                    if meilleur and cout >= meilleur[0]:
+                        continue
+                    res = _essayer(b, cx, cy, r, cercles, dedans, boites, places, masque, largeur_img,
+                                   hauteur_img, ecart, marge_figure, d.get("disque", ((cx, cy), r)), polygones)
+                    if isinstance(res, str):
+                        refus[res] = refus.get(res, 0) + 1
+                        continue
+                    cout += res[1]
+                    if meilleur is None or cout < meilleur[0]:
+                        meilleur = (cout, b, cote, res[0])
+    if meilleur is None:
+        raise EtiquetageImpossible(
+            f"libellé {d['cle']!r} (« {d['texte']} ») : aucune place dans le cadre {largeur_img} x {hauteur_img} "
+            "(positions refusées : " + ", ".join(f"{k} {v}" for k, v in sorted(refus.items(), key=lambda x: -x[1]))
+            + ")")
+    _, b, cote, trait = meilleur
+    return Etiquette(d["cle"], d["texte"], (cx, cy), cote, b, trait)
+
+
+def _essayer(b, cx, cy, r, cercles, dedans, boites, places, masque, largeur_img, hauteur_img, ecart, marge_figure,
+             disque=None, polygones=()):
+    """(trait, pénalité) si la boîte `b` est admissible, sinon la raison du refus (texte). Pénalité : longueur du trait posée sur la
     figure (un trait qui barre le torse se lit mal)."""
     if b[0] < 10 or b[1] < 10 or b[2] > largeur_img - 10 or b[3] > hauteur_img - 10:
-        return None
+        return "hors du cadre"
     if any(recouvre(b, c, rr + ecart) for c, rr in cercles):
-        return None
+        return "sur un cercle"
     if any(not (b[2] + ecart <= o[0] or o[2] + ecart <= b[0] or b[3] + ecart <= o[1] or o[3] + ecart <= b[1])
            for o in boites):
-        return None
+        return "sur un autre libellé"
     if masque is not None and masque.occupe(b, marge_figure):
-        return None
+        return "sur la figure"
     bord = _bord_vers(b, (cx, cy))
     bout = _avant_point(bord, (cx, cy), r)
     if any(_segment_coupe_disque(bord, bout, c, rr) for c, rr in cercles if (c, rr) not in dedans):
-        return None
+        return "trait à travers un autre cercle"
     if any(_segment_coupe_boite(bord, bout, o) for o in boites):
-        return None
+        return "trait à travers un libellé"
     if any(_segment_coupe_segment(bord, bout, *e.trait) for e in places):
-        return None
+        return "trait qui croise un trait"
+    if disque is not None:
+        from fr3d.render import mise_en_page as mp
+        (dc, dr) = disque
+        de, a = mp.hors_disque(bord, bout, dc, dr)
+        if math.dist(de, a) > mp.longueur_max_trait(dc, dr, bord, largeur_img, hauteur_img):
+            return "trait trop long"
+        if math.dist(de, a) > 0 and any(mp.segment_traverse(de, a, p) for p in polygones):
+            return "trait à travers le tronc ou une cuisse"
     penalite = 0.0
     if masque is not None:
         n = max(1, int(math.dist(bord, bout) // 8))

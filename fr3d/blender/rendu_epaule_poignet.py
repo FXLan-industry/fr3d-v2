@@ -8,7 +8,9 @@ plan : `<vue>-max-epaule.png` et `<vue>-max-poignet.png` pour vue = face, trois-
 porte une position extrême par bras (G = gauche du personnage, D = droite) ; l'articulation posée est entourée
 d'un cercle VIDE ; l'amplitude mesurée est dans sa propre étiquette (« G flexion 81,9° »), posée hors de la
 figure et des cercles, reliée au cercle par un trait fin qui s'arrête au bord du cercle (rien n'est dessiné sur
-l'articulation) ; deux articulations trop proches partagent un cercle, avec deux traits et deux étiquettes. Ce
+l'articulation), court (≤ moitié de la distance cercle → bord du cadre) et jamais à travers le tronc ou une cuisse ;
+un cercle ne dépasse pas 1,6 × R_CERCLE ; deux articulations à moins d'un diamètre l'une de l'autre partagent un
+cercle, avec deux traits et deux étiquettes, sinon chacune a le sien. Ce
 qui est petit (manchon de prono-supination, croisillon, rotule) est désigné par une flèche et un libellé court.
 Placement : fr3d/render/etiquettes.py (`placer_autour`, silhouette rendue à 25 %) ; la mise en page relevée
 est écrite dans `mise_en_page.json` et contrôlée (fr3d/render/mise_en_page.py) avant chaque rendu : une
@@ -107,6 +109,30 @@ def masque_figure(sc, dossier: Path) -> et.Masque:
     return et.Masque(a.tolist(), echelle=sc.render.resolution_x / w)
 
 
+GROUPES_CORPS = {"tronc": ("D13_chest", "D13_waist", "D13_hips", "D13_hip.L", "D13_hip.R"),
+                 "cuisse G": ("D13_thigh.L",), "cuisse D": ("D13_thigh.R",)}
+
+
+def relever_corps(cal, sujet, vue, n):
+    """Polygones du corps que les traits ne traversent pas : tronc (avec le bassin) et cuisses, enveloppes
+    convexes des sommets projetés des pièces de l'ossature, pour chaque corps de la planche."""
+    from mathutils import Vector
+    for i in range(n):
+        objs = [o for c in bpy.data.collections if c.name == f"PL_{sujet}_{vue}_{i}" for o in c.all_objects
+                if o.type == "MESH"]
+        for nom, pieces in GROUPES_CORPS.items():
+            sel = [o for o in objs if o.name.split("~")[0] in pieces]
+            if not sel:
+                raise SystemExit(f"PL_{sujet}_{vue}_{i} : pièces {pieces} introuvables")
+            pts = cal.px_sommets(sel)
+            # contrôle de la projection rapide contre world_to_camera_view
+            o = sel[0]
+            q = cal.px(o.matrix_world @ Vector(o.data.vertices[0].co))
+            if math.dist(q, pts[0]) > 0.5:
+                raise SystemExit(f"projection incohérente : {q} != {tuple(pts[0])}")
+            cal.relever_polygone(f"{nom} (corps {i})", mp.enveloppe_convexe(pts.tolist()))
+
+
 def annoter(sc, cam, A, sujet, vue, masque):
     """Cercles vides sur les articulations ; chaque valeur dans sa propre étiquette, hors de la figure et des
     cercles, reliée au cercle par un trait fin (FR3DV2-4 : « je ne vois pas les poignets »)."""
@@ -127,20 +153,26 @@ def annoter(sc, cam, A, sujet, vue, masque):
         cal.cartouche(titres[1], cx, 88, H_TITRE, rx.NOIR, "CENTER")
         # de profil, le côté droit est derrière le corps : sa valeur est dans le titre
         poses = [(c, ann["poses"][c]) for c in cotes_visibles if ann["poses"].get(c)]
-        proches = len(poses) == 2 and math.dist(P[f"{lieu}.L"], P[f"{lieu}.R"]) < 2 * R_CERCLE + 10
+        ecart = math.dist(P[f"{lieu}.L"], P[f"{lieu}.R"]) if len(poses) == 2 else math.inf
+        # à moins d'un diamètre l'une de l'autre : un seul cercle (rayon extérieur ≤ 1,6 R), deux traits,
+        # deux étiquettes ; plus loin : un cercle par articulation, réduits juste assez pour ne pas se toucher
+        proches = ecart < 2 * R_CERCLE
+        r_seul = min(R_CERCLE, ecart / 2 - 8)
         if proches:
-            # deux articulations trop proches pour deux cercles : un seul cercle, deux traits, deux étiquettes
             a_, b_ = P[f"{lieu}.L"], P[f"{lieu}.R"]
             centre = ((a_[0] + b_[0]) / 2, (a_[1] + b_[1]) / 2)
-            r = math.dist(a_, b_) / 2 + R_CERCLE
-            cercles.append((centre, r))
+            cercles.append((centre, min(mp.FACTEUR_RAYON_MAX * R_CERCLE - 2, ecart / 2 + R_CERCLE)))
         for c, po in poses:
             p = P[f"{lieu}.{c}"]
             if not proches:
-                cercles.append((p, R_CERCLE))
+                cercles.append((p, r_seul))
             ce, rc = cercles[-1]
-            texte = f"{'G' if c == 'L' else 'D'} {COURT[po['mouvement']]} {fr(po['butee_deg'], 1)}°"
+            nom_mv = f"{'G' if c == 'L' else 'D'} {COURT[po['mouvement']]}"
+            texte = f"{nom_mv} {fr(po['butee_deg'], 1)}°"
+            texte2 = f"{nom_mv}\n{fr(po['butee_deg'], 1)}°"  # repli, plus étroit, si la ligne ne tient nulle part
             demandes.append({"cle": f"{i}{c}", "texte": texte, "largeur": cal.largeur_texte(texte, H_ETIQ),
+                             "variantes": [{"texte": texte2, "largeur": cal.largeur_texte(texte2, H_ETIQ),
+                                            "lignes": 2}],
                              "lignes": 1, "cible": ce, "rayon": rc, "valeur": True,
                              # l'étiquette va du côté de l'articulation, vers l'extérieur du corps
                              "cote": "droite" if p[0] >= (ce[0] if proches else cx) else "gauche"})
@@ -154,19 +186,27 @@ def annoter(sc, cam, A, sujet, vue, masque):
     else:
         items = [("rotule", "rotule B2\n(cuvette ajourée)", cal.px(corps[0]["art"]["epaule.L"]))]
     for k, t, p in items:
+        # la flèche entre dans le cercle d'articulation qui contient la pièce : c'est lui, sa cible lisible
+        autour = [(c, r) for c, r in cercles if math.dist(c, p) < r]
+        disque = min(autour, key=lambda cr: math.dist(cr[0], p)) if autour else (p, 0.0)
         demandes.append({"cle": k, "texte": t, "largeur": cal.largeur_texte(t, H_ETIQ), "lignes": t.count("\n") + 1,
-                         "cible": p, "rayon": rx.R_POINT + 6, "valeur": False, "cote": None})
+                         "cible": p, "rayon": rx.R_POINT + 6, "valeur": False, "cote": None, "disque": disque})
     legende(cal, A, sujet, vue)
+    cal.rayon_ref = R_CERCLE
+    relever_corps(cal, sujet, vue, len(corps))
     places = et.placer_autour(demandes, cal.w, cal.h, H_ETIQ, cercles=cercles, obstacles=list(cal.plaques),
-                              masque=masque)
+                              masque=masque, polygones=[p["points"] for p in cal.polygones])
     par_cle = {d["cle"]: d for d in demandes}
     for e in places:
-        valeur = par_cle[e.cle]["valeur"]
+        dm = par_cle[e.cle]
+        valeur = dm["valeur"]
         bord, bout = e.trait
         if valeur:
             cal.trait(bord, bout, 3, rx.ROUGE, 2)
+            cal.relever_trait(e.texte, bord, bout, dm["cible"], dm["rayon"])
         else:
             rl.fleche(cal, bord, e.point)
+            cal.relever_trait(e.texte, bord, e.point, e.point, 0.0)
         cal.plaque(e.boite)
         cal.texte(e.texte, e.boite[0] + 8, (e.boite[1] + e.boite[3]) / 2, H_ETIQ, rx.ROUGE if valeur else rx.NOIR, 2)
     return cal
@@ -231,7 +271,9 @@ def main():
             nom = nom_planche(vue, "max", sujet)
             pages[nom] = cal.mise_en_page()
             erreurs = mp.controler(pages[nom])
-            if erreurs:  # une planche où un libellé cache une articulation n'est pas rendue
+            if erreurs and a.sans_rendu:  # contrôle seul : on relève tout, le test dira ce qui ne va pas
+                print(f"[mise en page] {nom} : {len(erreurs)} erreur(s)")
+            elif erreurs:  # une planche où un libellé cache une articulation n'est pas rendue
                 raise SystemExit(f"{nom} : mise en page refusée :\n  " + "\n  ".join(erreurs))
             if not a.sans_rendu:
                 rx.rendre(sc, dossier, nom, faits, vue)
