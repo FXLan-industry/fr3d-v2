@@ -143,6 +143,16 @@ def maxima_locaux(profil: dict, z0: float, z1: float, rayon: int = 2) -> list[fl
     return out
 
 
+def angle_frontal(a, b) -> float:
+    """Angle (degrés) du segment a -> b avec la verticale descendante, projeté dans le plan frontal (X, Z).
+
+    Positif quand b est plus loin du plan médian que a (bras écarté vers l'extérieur).
+    """
+    dx = abs(b[0]) - abs(a[0])
+    dz = a[2] - b[2]
+    return math.degrees(math.atan2(dx, dz))
+
+
 METHODES = {
     "hauteur": "z max - z min des sommets",
     "hauteur_tete": "sommet - dessous du menton",
@@ -178,7 +188,7 @@ def mesurer(sommets, pas: float = 0.25) -> dict:
     entrejambe = min(p[2] for p in N.pts if abs(p[0]) < 0.75 and p[2] > sol + 0.3 * H)
 
     # --- jambe gauche, tranche par tranche : largeur X, centre X
-    jambe_l, jambe_d, jambe_cx = {}, {}, {}
+    jambe_l, jambe_d, jambe_cx, jambe_cy = {}, {}, {}, {}
     for z in _plage(sol + 0.5, entrejambe - 0.5, pas):
         g = _grappe_mediane_gauche(N.tranche(z))
         if g:
@@ -186,6 +196,7 @@ def mesurer(sommets, pas: float = 0.25) -> dict:
             jambe_l[round(z, 4)] = x1 - x0
             jambe_d[round(z, 4)] = y1 - y0
             jambe_cx[round(z, 4)] = (x0 + x1) / 2
+            jambe_cy[round(z, 4)] = (y0 + y1) / 2
 
     etranglement = min((w, z) for z, w in jambe_l.items() if sol + 0.04 * H <= z <= sol + 0.12 * H)[1]
     malleoles = maxima_locaux(jambe_l, sol + 0.03 * H, etranglement)
@@ -318,6 +329,16 @@ def mesurer(sommets, pas: float = 0.25) -> dict:
         "bout_doigts_z_apose": rel(bout_doigts),
         "inclinaison_bras_deg": math.degrees(inclinaison),
         "tour_taille_z": rel(tour_taille[1]),
+        # positions réelles (A-pose de la silhouette), cm, repère du nuage fourni
+        "epaule_apose_xyz": [c_epaule[0], c_epaule[1], rel(c_epaule[2])],
+        "coude_apose_xyz": [c_coude[0], c_coude[1], rel(c_coude[2])],
+        "poignet_apose_xyz": [c_poignet[0], c_poignet[1], rel(c_poignet[2])],
+        "genou_xyz": [jambe_cx[genou], jambe_cy[genou], rel(genou)],
+        "cheville_xyz": [jambe_cx[cheville], jambe_cy[cheville], rel(cheville)],
+        # angle de chaque segment avec la verticale, dans le plan frontal (X, Z), vers l'extérieur
+        "angle_bras_frontal_deg": angle_frontal(c_epaule, c_coude),
+        "angle_avant_bras_frontal_deg": angle_frontal(c_coude, c_poignet),
+        "angle_epaule_poignet_frontal_deg": angle_frontal(c_epaule, c_poignet),
     }
     return {"mesures": mesures, "details": details}
 
