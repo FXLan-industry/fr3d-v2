@@ -1,0 +1,22 @@
+{
+  "echantillons": 128,
+  "jeton": "2026-12-07T22:41:49",
+  "planches": [
+    {
+      "fichier": "face-repos-hanche.png",
+      "largeur_px": 2880,
+      "hauteur_px": 1640,
+      "web": "face-repos-hanche-web.jpg",
+      "web_largeur_px": 1600,
+      "vue": "face"
+    },
+    {
+      "fichier": "profil-repos-hanche.png",
+      "largeur_px": 2880,
+      "hauteur_px": 1640,
+      "web": "profil-repos-hanche-web.jpg",
+      "web_largeur_px": 1600,
+      "vue": "profil"
+    }
+  ]
+}
