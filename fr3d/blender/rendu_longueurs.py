@@ -75,7 +75,7 @@ def fleche(cal, a, b, couleur=rx.NOIR):
 def cercle_valeur(cal, c, lignes, interdits, autres, r=R_CERCLE, h=24):
     """Cercle rouge autour d'une zone modifiée, le nom et la valeur du changement à l'intérieur (deux lignes),
     sans couvrir aucun repère ni le chiffre d'un autre cercle."""
-    cal.anneau(c, r - 3, r + 2, rx.ROUGE, 3)
+    cal.anneau(c, r - 3, r + 2, rx.ROUGE, 3, role="zone")
     w = max(cal.largeur_texte(l, h) for l in lignes)
     hb = h * (1 + 1.25 * (len(lignes) - 1)) + 10
     for dy in (-0.55, 0.55, -0.45, 0.45, -0.25, 0.25, 0.0):
@@ -89,8 +89,7 @@ def cercle_valeur(cal, c, lignes, interdits, autres, r=R_CERCLE, h=24):
                 continue
             if any(et.recouvre(boite, p, rx.R_POINT + 3) for p in interdits):
                 continue
-            cal.poly([(boite[0], boite[1]), (boite[2], boite[1]), (boite[2], boite[3]), (boite[0], boite[3])],
-                     rx.BLANC, 1, force=1.25)
+            cal.plaque(boite)
             for i, l in enumerate(lignes):
                 cal.texte(l, x, boite[1] + 5 + h / 2 + i * 1.25 * h, h, rx.ROUGE, 2, "CENTER")
             return boite

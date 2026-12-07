@@ -1,0 +1,1689 @@
+{
+ "script": "fr3d/blender/rendu_epaule_poignet.py",
+ "jeton": "2026-12-07T19:25:19",
+ "planches": {
+  "face-max-epaule.png": {
+   "largeur_px": 2880,
+   "hauteur_px": 1640,
+   "cercles": [
+    {
+     "role": "articulation",
+     "centre": [
+      648.8,
+      654.5
+     ],
+     "rayon": 167.7
+    },
+    {
+     "role": "articulation",
+     "centre": [
+      1464.6,
+      654.5
+     ],
+     "rayon": 167.7
+    },
+    {
+     "role": "articulation",
+     "centre": [
+      2364.1,
+      654.5
+     ],
+     "rayon": 84
+    }
+   ],
+   "textes": [
+    {
+     "texte": "G : lever devant 182,0°",
+     "boite": [
+      443.6,
+      21.1,
+      853.3,
+      58.5
+     ]
+    },
+    {
+     "texte": "D : en arrière 52,0°",
+     "boite": [
+      476.0,
+      69.1,
+      822.0,
+      106.5
+     ]
+    },
+    {
+     "texte": "G : sur le côté 182,0°",
+     "boite": [
+      1273.5,
+      21.1,
+      1655.0,
+      58.5
+     ]
+    },
+    {
+     "texte": "D : rotation externe (coude 90°) 92,0°",
+     "boite": [
+      1119.8,
+      69.1,
+      1809.8,
+      111.4
+     ]
+    },
+    {
+     "texte": "G : rotation interne (coude 90°) 62,0°",
+     "boite": [
+      1940.5,
+      21.1,
+      2619.7,
+      63.4
+     ]
+    },
+    {
+     "texte": "D : repos",
+     "boite": [
+      2198.9,
+      71.1,
+      2363.4,
+      111.4
+     ]
+    },
+    {
+     "texte": "Butées mesurées sur les maillages (dichotomie 0,1°) ; distances : fr3d/articulations/mesures_b2_b4.json.",
+     "boite": [
+      26.3,
+      1596.6,
+      1330.7,
+      1626.5
+     ]
+    },
+    {
+     "texte": "Distance minimale membre–torse / membre–tête à la butée (G) : flexion 2,54 cm / 7,43 cm ; extension 2,15 cm / 8,78 cm ; abduction 2,56 cm / 6,91 cm ; rot. int. 0,42 cm / 8,69 cm ; rot. ext. 0,83 cm / 8,69 cm.",
+     "boite": [
+      26.4,
+      1557.7,
+      2664.6,
+      1586.5
+     ]
+    },
+    {
+     "texte": "Vue de face ; ossature nue de Dummy 13 + épaule B2, coude B3, poignet B4 ; aucune coque ; G = gauche du personnage.",
+     "boite": [
+      24.0,
+      1517.8,
+      1558.6,
+      1546.5
+     ]
+    },
+    {
+     "texte": "articulation posée à fond de course ; amplitude mesurée dans l'étiquette reliée au cercle",
+     "boite": [
+      62.8,
+      1471.0,
+      1176.3,
+      1500.5
+     ]
+    },
+    {
+     "texte": "G flexion 182,0°",
+     "boite": [
+      854.4,
+      637.8,
+      1108.6,
+      670.8
+     ]
+    },
+    {
+     "texte": "D extension 52,0°",
+     "boite": [
+      166.1,
+      637.8,
+      448.0,
+      670.8
+     ]
+    },
+    {
+     "texte": "G abduction 182,0°",
+     "boite": [
+      1670.2,
+      637.8,
+      1973.5,
+      670.8
+     ]
+    },
+    {
+     "texte": "D rot. ext. 92,0°",
+     "boite": [
+      1013.5,
+      688.4,
+      1270.5,
+      721.4
+     ]
+    },
+    {
+     "texte": "G rot. int. 62,0°",
+     "boite": [
+      2486.1,
+      637.8,
+      2733.5,
+      670.8
+     ]
+    },
+    {
+     "texte": "rotule B2\n(cuvette ajourée)",
+     "boite": [
+      883.0,
+      548.4,
+      1150.1,
+      623.3
+     ]
+    }
+   ],
+   "plaques": [
+    [
+     435.9,
+     17.0,
+     861.6,
+     63.0
+    ],
+    [
+     467.8,
+     65.0,
+     829.7,
+     111.0
+    ],
+    [
+     1265.8,
+     17.0,
+     1663.3,
+     63.0
+    ],
+    [
+     1111.6,
+     65.0,
+     1817.6,
+     111.0
+    ],
+    [
+     1932.8,
+     17.0,
+     2628.0,
+     63.0
+    ],
+    [
+     2190.2,
+     65.0,
+     2370.6,
+     111.0
+    ],
+    [
+     16,
+     1592.0,
+     1336.4,
+     1628.0
+    ],
+    [
+     16,
+     1552.0,
+     2670.2,
+     1588.0
+    ],
+    [
+     16,
+     1512.0,
+     1566.6,
+     1548.0
+    ],
+    [
+     54,
+     1466.0,
+     1183.5,
+     1502.0
+    ],
+    [
+     844.5,
+     633.5,
+     1114.6,
+     675.5
+    ],
+    [
+     155.1,
+     633.5,
+     453.0,
+     675.5
+    ],
+    [
+     1660.3,
+     633.5,
+     1979.6,
+     675.5
+    ],
+    [
+     1002.5,
+     684.1,
+     1275.5,
+     726.1
+    ],
+    [
+     2476.1,
+     633.5,
+     2739.6,
+     675.5
+    ],
+    [
+     872.5,
+     543.4,
+     1155.6,
+     622.9
+    ]
+   ]
+  },
+  "trois-quarts-max-epaule.png": {
+   "largeur_px": 2880,
+   "hauteur_px": 1640,
+   "cercles": [
+    {
+     "role": "articulation",
+     "centre": [
+      615.4,
+      654.5
+     ],
+     "rayon": 143.2
+    },
+    {
+     "role": "articulation",
+     "centre": [
+      1431.3,
+      654.5
+     ],
+     "rayon": 143.2
+    },
+    {
+     "role": "articulation",
+     "centre": [
+      2306.3,
+      654.5
+     ],
+     "rayon": 84
+    }
+   ],
+   "textes": [
+    {
+     "texte": "G : lever devant 182,0°",
+     "boite": [
+      438.5,
+      21.1,
+      848.3,
+      58.5
+     ]
+    },
+    {
+     "texte": "D : en arrière 52,0°",
+     "boite": [
+      471.0,
+      69.1,
+      817.0,
+      106.5
+     ]
+    },
+    {
+     "texte": "G : sur le côté 182,0°",
+     "boite": [
+      1268.5,
+      21.1,
+      1650.0,
+      58.5
+     ]
+    },
+    {
+     "texte": "D : rotation externe (coude 90°) 92,0°",
+     "boite": [
+      1114.8,
+      69.1,
+      1804.8,
+      111.4
+     ]
+    },
+    {
+     "texte": "G : rotation interne (coude 90°) 62,0°",
+     "boite": [
+      1935.4,
+      21.1,
+      2614.7,
+      63.4
+     ]
+    },
+    {
+     "texte": "D : repos",
+     "boite": [
+      2193.9,
+      71.1,
+      2358.4,
+      111.4
+     ]
+    },
+    {
+     "texte": "Butées mesurées sur les maillages (dichotomie 0,1°) ; distances : fr3d/articulations/mesures_b2_b4.json.",
+     "boite": [
+      26.3,
+      1596.6,
+      1330.7,
+      1626.5
+     ]
+    },
+    {
+     "texte": "Distance minimale membre–torse / membre–tête à la butée (G) : flexion 2,54 cm / 7,43 cm ; extension 2,15 cm / 8,78 cm ; abduction 2,56 cm / 6,91 cm ; rot. int. 0,42 cm / 8,69 cm ; rot. ext. 0,83 cm / 8,69 cm.",
+     "boite": [
+      26.4,
+      1557.7,
+      2664.6,
+      1586.5
+     ]
+    },
+    {
+     "texte": "Vue de trois-quarts (avant gauche) ; ossature nue de Dummy 13 + épaule B2, coude B3, poignet B4 ; aucune coque ; G = gauche du personnage.",
+     "boite": [
+      24.0,
+      1517.7,
+      1847.3,
+      1546.5
+     ]
+    },
+    {
+     "texte": "articulation posée à fond de course ; amplitude mesurée dans l'étiquette reliée au cercle",
+     "boite": [
+      62.8,
+      1471.0,
+      1176.3,
+      1500.5
+     ]
+    },
+    {
+     "texte": "G flexion 182,0°",
+     "boite": [
+      796.6,
+      637.8,
+      1050.7,
+      670.8
+     ]
+    },
+    {
+     "texte": "D extension 52,0°",
+     "boite": [
+      157.3,
+      637.8,
+      439.2,
+      670.8
+     ]
+    },
+    {
+     "texte": "G abduction 182,0°",
+     "boite": [
+      1612.4,
+      637.8,
+      1915.7,
+      670.8
+     ]
+    },
+    {
+     "texte": "D rot. ext. 92,0°",
+     "boite": [
+      1003.9,
+      578.5,
+      1260.9,
+      611.4
+     ]
+    },
+    {
+     "texte": "G rot. int. 62,0°",
+     "boite": [
+      2428.2,
+      637.8,
+      2675.7,
+      670.8
+     ]
+    },
+    {
+     "texte": "rotule B2\n(cuvette ajourée)",
+     "boite": [
+      825.2,
+      691.0,
+      1092.3,
+      765.9
+     ]
+    }
+   ],
+   "plaques": [
+    [
+     430.9,
+     17.0,
+     856.6,
+     63.0
+    ],
+    [
+     462.7,
+     65.0,
+     824.7,
+     111.0
+    ],
+    [
+     1260.8,
+     17.0,
+     1658.3,
+     63.0
+    ],
+    [
+     1106.5,
+     65.0,
+     1812.5,
+     111.0
+    ],
+    [
+     1927.7,
+     17.0,
+     2623.0,
+     63.0
+    ],
+    [
+     2185.1,
+     65.0,
+     2365.6,
+     111.0
+    ],
+    [
+     16,
+     1592.0,
+     1336.4,
+     1628.0
+    ],
+    [
+     16,
+     1552.0,
+     2670.2,
+     1588.0
+    ],
+    [
+     16,
+     1512.0,
+     1855.3,
+     1548.0
+    ],
+    [
+     54,
+     1466.0,
+     1183.5,
+     1502.0
+    ],
+    [
+     786.6,
+     633.5,
+     1056.8,
+     675.5
+    ],
+    [
+     146.4,
+     633.5,
+     444.3,
+     675.5
+    ],
+    [
+     1602.5,
+     633.5,
+     1921.7,
+     675.5
+    ],
+    [
+     992.9,
+     574.1,
+     1265.9,
+     616.1
+    ],
+    [
+     2418.3,
+     633.5,
+     2681.8,
+     675.5
+    ],
+    [
+     814.7,
+     686.0,
+     1097.8,
+     765.5
+    ]
+   ]
+  },
+  "profil-max-epaule.png": {
+   "largeur_px": 2880,
+   "hauteur_px": 1640,
+   "cercles": [
+    {
+     "role": "articulation",
+     "centre": [
+      622.8,
+      654.5
+     ],
+     "rayon": 84
+    },
+    {
+     "role": "articulation",
+     "centre": [
+      1438.6,
+      654.5
+     ],
+     "rayon": 84
+    },
+    {
+     "role": "articulation",
+     "centre": [
+      2254.4,
+      654.5
+     ],
+     "rayon": 84
+    }
+   ],
+   "textes": [
+    {
+     "texte": "G : lever devant 182,0°",
+     "boite": [
+      457.6,
+      21.1,
+      867.3,
+      58.5
+     ]
+    },
+    {
+     "texte": "D : en arrière 52,0°",
+     "boite": [
+      490.1,
+      69.1,
+      836.0,
+      106.5
+     ]
+    },
+    {
+     "texte": "G : sur le côté 182,0°",
+     "boite": [
+      1287.5,
+      21.1,
+      1669.0,
+      58.5
+     ]
+    },
+    {
+     "texte": "D : rotation externe (coude 90°) 92,0°",
+     "boite": [
+      1133.9,
+      69.1,
+      1823.9,
+      111.4
+     ]
+    },
+    {
+     "texte": "G : rotation interne (coude 90°) 62,0°",
+     "boite": [
+      1954.5,
+      21.1,
+      2633.7,
+      63.4
+     ]
+    },
+    {
+     "texte": "D : repos",
+     "boite": [
+      2213.0,
+      71.1,
+      2377.4,
+      111.4
+     ]
+    },
+    {
+     "texte": "Butées mesurées sur les maillages (dichotomie 0,1°) ; distances : fr3d/articulations/mesures_b2_b4.json.",
+     "boite": [
+      26.3,
+      1596.6,
+      1330.7,
+      1626.5
+     ]
+    },
+    {
+     "texte": "Distance minimale membre–torse / membre–tête à la butée (G) : flexion 2,54 cm / 7,43 cm ; extension 2,15 cm / 8,78 cm ; abduction 2,56 cm / 6,91 cm ; rot. int. 0,42 cm / 8,69 cm ; rot. ext. 0,83 cm / 8,69 cm.",
+     "boite": [
+      26.4,
+      1557.7,
+      2664.6,
+      1586.5
+     ]
+    },
+    {
+     "texte": "Vue de profil (côté gauche) ; ossature nue de Dummy 13 + épaule B2, coude B3, poignet B4 ; aucune coque ; G = gauche du personnage.",
+     "boite": [
+      24.0,
+      1517.7,
+      1755.7,
+      1546.5
+     ]
+    },
+    {
+     "texte": "articulation posée à fond de course ; amplitude mesurée dans l'étiquette reliée au cercle",
+     "boite": [
+      62.8,
+      1471.0,
+      1176.3,
+      1500.5
+     ]
+    },
+    {
+     "texte": "G flexion 182,0°",
+     "boite": [
+      250.6,
+      637.8,
+      504.7,
+      670.8
+     ]
+    },
+    {
+     "texte": "G abduction 182,0°",
+     "boite": [
+      1017.3,
+      637.8,
+      1320.6,
+      670.8
+     ]
+    },
+    {
+     "texte": "G rot. int. 62,0°",
+     "boite": [
+      1888.9,
+      637.8,
+      2136.4,
+      670.8
+     ]
+    },
+    {
+     "texte": "rotule B2\n(cuvette ajourée)",
+     "boite": [
+      773.4,
+      548.4,
+      1040.4,
+      623.3
+     ]
+    }
+   ],
+   "plaques": [
+    [
+     449.9,
+     17.0,
+     875.7,
+     63.0
+    ],
+    [
+     481.8,
+     65.0,
+     843.8,
+     111.0
+    ],
+    [
+     1279.9,
+     17.0,
+     1677.3,
+     63.0
+    ],
+    [
+     1125.6,
+     65.0,
+     1831.6,
+     111.0
+    ],
+    [
+     1946.8,
+     17.0,
+     2642.0,
+     63.0
+    ],
+    [
+     2204.2,
+     65.0,
+     2384.6,
+     111.0
+    ],
+    [
+     16,
+     1592.0,
+     1336.4,
+     1628.0
+    ],
+    [
+     16,
+     1552.0,
+     2670.2,
+     1588.0
+    ],
+    [
+     16,
+     1512.0,
+     1763.7,
+     1548.0
+    ],
+    [
+     54,
+     1466.0,
+     1183.5,
+     1502.0
+    ],
+    [
+     240.7,
+     633.5,
+     510.8,
+     675.5
+    ],
+    [
+     1007.3,
+     633.5,
+     1326.6,
+     675.5
+    ],
+    [
+     1878.9,
+     633.5,
+     2142.4,
+     675.5
+    ],
+    [
+     762.9,
+     543.4,
+     1045.9,
+     622.9
+    ]
+   ]
+  },
+  "face-max-poignet.png": {
+   "largeur_px": 2880,
+   "hauteur_px": 1640,
+   "cercles": [
+    {
+     "role": "articulation",
+     "centre": [
+      545.9,
+      636.6
+     ],
+     "rayon": 84
+    },
+    {
+     "role": "articulation",
+     "centre": [
+      306.4,
+      636.6
+     ],
+     "rayon": 84
+    },
+    {
+     "role": "articulation",
+     "centre": [
+      1601.5,
+      636.6
+     ],
+     "rayon": 84
+    },
+    {
+     "role": "articulation",
+     "centre": [
+      1362.0,
+      636.6
+     ],
+     "rayon": 84
+    },
+    {
+     "role": "articulation",
+     "centre": [
+      2657.0,
+      636.6
+     ],
+     "rayon": 84
+    },
+    {
+     "role": "articulation",
+     "centre": [
+      2417.5,
+      636.6
+     ],
+     "rayon": 84
+    }
+   ],
+   "textes": [
+    {
+     "texte": "G : flexion 81,9°",
+     "boite": [
+      281.9,
+      21.1,
+      569.8,
+      58.5
+     ]
+    },
+    {
+     "texte": "D : extension 72,0°",
+     "boite": [
+      255.7,
+      69.1,
+      597.2,
+      106.5
+     ]
+    },
+    {
+     "texte": "G : inclinaison côté pouce 22,1°",
+     "boite": [
+      1198.5,
+      21.1,
+      1764.3,
+      63.4
+     ]
+    },
+    {
+     "texte": "D : inclinaison côté auriculaire 32,1°",
+     "boite": [
+      1160.8,
+      69.1,
+      1803.2,
+      106.5
+     ]
+    },
+    {
+     "texte": "G : pronation 81,9°",
+     "boite": [
+      2365.2,
+      21.1,
+      2708.7,
+      63.4
+     ]
+    },
+    {
+     "texte": "D : supination 81,9°",
+     "boite": [
+      2362.6,
+      69.1,
+      2712.4,
+      111.4
+     ]
+    },
+    {
+     "texte": "Butées mesurées sur les maillages (dichotomie 0,1°) ; distances : fr3d/articulations/mesures_b2_b4.json.",
+     "boite": [
+      26.3,
+      1596.6,
+      1330.7,
+      1626.5
+     ]
+    },
+    {
+     "texte": "Distance minimale main–avant-bras à la butée (G) : flexion 1,08 cm ; extension 1,08 cm ; radiale 0,91 cm ; cubitale 0,66 cm ; pronation 8,57 cm ; supination 8,57 cm.",
+     "boite": [
+      26.4,
+      1557.7,
+      2096.4,
+      1586.5
+     ]
+    },
+    {
+     "texte": "Vue de face ; épaules au repos, coudes fléchis à 90° ; prono-supination dans l'avant-bras (manchon), pas au coude.",
+     "boite": [
+      24.0,
+      1516.6,
+      1459.7,
+      1546.5
+     ]
+    },
+    {
+     "texte": "articulation posée à fond de course ; amplitude mesurée dans l'étiquette reliée au cercle",
+     "boite": [
+      62.8,
+      1471.0,
+      1176.3,
+      1500.5
+     ]
+    },
+    {
+     "texte": "G flexion 81,9°",
+     "boite": [
+      667.9,
+      619.9,
+      902.5,
+      652.9
+     ]
+    },
+    {
+     "texte": "D extension 72,0°",
+     "boite": [
+      22.4,
+      893.8,
+      304.3,
+      926.8
+     ]
+    },
+    {
+     "texte": "G radiale 22,1°",
+     "boite": [
+      1723.4,
+      619.9,
+      1956.4,
+      652.9
+     ]
+    },
+    {
+     "texte": "D cubitale 32,1°",
+     "boite": [
+      995.5,
+      619.9,
+      1244.9,
+      652.9
+     ]
+    },
+    {
+     "texte": "G pronation 81,9°",
+     "boite": [
+      2131.6,
+      740.9,
+      2415.4,
+      778.3
+     ]
+    },
+    {
+     "texte": "D supination 81,9°",
+     "boite": [
+      2011.3,
+      619.9,
+      2300.5,
+      657.3
+     ]
+    },
+    {
+     "texte": "manchon de\nprono-supination",
+     "boite": [
+      2196.8,
+      287.1,
+      2463.6,
+      361.7
+     ]
+    },
+    {
+     "texte": "croisillon\n(poignet)",
+     "boite": [
+      2719.1,
+      477.5,
+      2859.4,
+      552.1
+     ]
+    }
+   ],
+   "plaques": [
+    [
+     274.2,
+     17.0,
+     578.1,
+     63.0
+    ],
+    [
+     247.4,
+     65.0,
+     604.9,
+     111.0
+    ],
+    [
+     1190.9,
+     17.0,
+     1772.6,
+     63.0
+    ],
+    [
+     1152.5,
+     65.0,
+     1810.9,
+     111.0
+    ],
+    [
+     2357.5,
+     17.0,
+     2717.0,
+     63.0
+    ],
+    [
+     2354.4,
+     65.0,
+     2720.1,
+     111.0
+    ],
+    [
+     16,
+     1592.0,
+     1336.4,
+     1628.0
+    ],
+    [
+     16,
+     1552.0,
+     2102.0,
+     1588.0
+    ],
+    [
+     16,
+     1512.0,
+     1467.7,
+     1548.0
+    ],
+    [
+     54,
+     1466.0,
+     1183.5,
+     1502.0
+    ],
+    [
+     657.9,
+     615.6,
+     908.5,
+     657.6
+    ],
+    [
+     11.5,
+     889.5,
+     309.4,
+     931.5
+    ],
+    [
+     1713.5,
+     615.6,
+     1962.4,
+     657.6
+    ],
+    [
+     984.5,
+     615.6,
+     1250.0,
+     657.6
+    ],
+    [
+     2121.7,
+     736.6,
+     2421.4,
+     778.6
+    ],
+    [
+     2000.3,
+     615.6,
+     2305.5,
+     657.6
+    ],
+    [
+     2186.6,
+     281.8,
+     2469.4,
+     361.3
+    ],
+    [
+     2709.5,
+     472.2,
+     2865.8,
+     551.7
+    ]
+   ]
+  },
+  "trois-quarts-max-poignet.png": {
+   "largeur_px": 2880,
+   "hauteur_px": 1640,
+   "cercles": [
+    {
+     "role": "articulation",
+     "centre": [
+      369.1,
+      636.6
+     ],
+     "rayon": 168.7
+    },
+    {
+     "role": "articulation",
+     "centre": [
+      1424.7,
+      636.6
+     ],
+     "rayon": 168.7
+    },
+    {
+     "role": "articulation",
+     "centre": [
+      2480.2,
+      636.6
+     ],
+     "rayon": 168.7
+    }
+   ],
+   "textes": [
+    {
+     "texte": "G : flexion 81,9°",
+     "boite": [
+      387.1,
+      21.1,
+      675.0,
+      58.5
+     ]
+    },
+    {
+     "texte": "D : extension 72,0°",
+     "boite": [
+      360.9,
+      69.1,
+      702.3,
+      106.5
+     ]
+    },
+    {
+     "texte": "G : inclinaison côté pouce 22,1°",
+     "boite": [
+      1303.7,
+      21.1,
+      1869.4,
+      63.4
+     ]
+    },
+    {
+     "texte": "D : inclinaison côté auriculaire 32,1°",
+     "boite": [
+      1265.9,
+      69.1,
+      1908.3,
+      106.5
+     ]
+    },
+    {
+     "texte": "G : pronation 81,9°",
+     "boite": [
+      2470.3,
+      21.1,
+      2813.9,
+      63.4
+     ]
+    },
+    {
+     "texte": "D : supination 81,9°",
+     "boite": [
+      2467.8,
+      69.1,
+      2817.6,
+      111.4
+     ]
+    },
+    {
+     "texte": "Butées mesurées sur les maillages (dichotomie 0,1°) ; distances : fr3d/articulations/mesures_b2_b4.json.",
+     "boite": [
+      26.3,
+      1596.6,
+      1330.7,
+      1626.5
+     ]
+    },
+    {
+     "texte": "Distance minimale main–avant-bras à la butée (G) : flexion 1,08 cm ; extension 1,08 cm ; radiale 0,91 cm ; cubitale 0,66 cm ; pronation 8,57 cm ; supination 8,57 cm.",
+     "boite": [
+      26.4,
+      1557.7,
+      2096.4,
+      1586.5
+     ]
+    },
+    {
+     "texte": "Vue de trois-quarts (avant gauche) ; épaules au repos, coudes fléchis à 90° ; prono-supination dans l'avant-bras (manchon), pas au coude.",
+     "boite": [
+      24.0,
+      1516.6,
+      1748.4,
+      1546.5
+     ]
+    },
+    {
+     "texte": "articulation posée à fond de course ; amplitude mesurée dans l'étiquette reliée au cercle",
+     "boite": [
+      62.8,
+      1471.0,
+      1176.3,
+      1500.5
+     ]
+    },
+    {
+     "texte": "G flexion 81,9°",
+     "boite": [
+      569.0,
+      670.8,
+      803.7,
+      703.8
+     ]
+    },
+    {
+     "texte": "D extension 72,0°",
+     "boite": [
+      666.6,
+      543.1,
+      948.5,
+      576.1
+     ]
+    },
+    {
+     "texte": "G radiale 22,1°",
+     "boite": [
+      1624.6,
+      670.8,
+      1857.6,
+      703.8
+     ]
+    },
+    {
+     "texte": "D cubitale 32,1°",
+     "boite": [
+      973.5,
+      604.9,
+      1223.0,
+      637.9
+     ]
+    },
+    {
+     "texte": "G pronation 81,9°",
+     "boite": [
+      2000.4,
+      670.8,
+      2284.2,
+      708.2
+     ]
+    },
+    {
+     "texte": "D supination 81,9°",
+     "boite": [
+      1996.0,
+      554.0,
+      2285.2,
+      591.4
+     ]
+    },
+    {
+     "texte": "manchon de\nprono-supination",
+     "boite": [
+      2081.2,
+      417.0,
+      2348.0,
+      491.5
+     ]
+    },
+    {
+     "texte": "croisillon\n(poignet)",
+     "boite": [
+      2717.4,
+      684.7,
+      2857.7,
+      759.3
+     ]
+    }
+   ],
+   "plaques": [
+    [
+     379.4,
+     17.0,
+     683.3,
+     63.0
+    ],
+    [
+     352.6,
+     65.0,
+     710.1,
+     111.0
+    ],
+    [
+     1296.0,
+     17.0,
+     1877.7,
+     63.0
+    ],
+    [
+     1257.7,
+     65.0,
+     1916.1,
+     111.0
+    ],
+    [
+     2462.6,
+     17.0,
+     2822.2,
+     63.0
+    ],
+    [
+     2459.5,
+     65.0,
+     2825.3,
+     111.0
+    ],
+    [
+     16,
+     1592.0,
+     1336.4,
+     1628.0
+    ],
+    [
+     16,
+     1552.0,
+     2102.0,
+     1588.0
+    ],
+    [
+     16,
+     1512.0,
+     1756.4,
+     1548.0
+    ],
+    [
+     54,
+     1466.0,
+     1183.5,
+     1502.0
+    ],
+    [
+     559.1,
+     666.5,
+     809.7,
+     708.5
+    ],
+    [
+     655.7,
+     538.8,
+     953.6,
+     580.8
+    ],
+    [
+     1614.6,
+     666.5,
+     1863.6,
+     708.5
+    ],
+    [
+     962.6,
+     600.6,
+     1228.0,
+     642.6
+    ],
+    [
+     1990.5,
+     666.5,
+     2290.2,
+     708.5
+    ],
+    [
+     1985.0,
+     549.7,
+     2290.2,
+     591.7
+    ],
+    [
+     2071.0,
+     411.6,
+     2353.8,
+     491.1
+    ],
+    [
+     2707.8,
+     679.4,
+     2864.1,
+     758.9
+    ]
+   ]
+  },
+  "profil-max-poignet.png": {
+   "largeur_px": 2880,
+   "hauteur_px": 1640,
+   "cercles": [
+    {
+     "role": "articulation",
+     "centre": [
+      311.8,
+      636.6
+     ],
+     "rayon": 84
+    },
+    {
+     "role": "articulation",
+     "centre": [
+      1367.4,
+      636.6
+     ],
+     "rayon": 84
+    },
+    {
+     "role": "articulation",
+     "centre": [
+      2422.9,
+      636.6
+     ],
+     "rayon": 84
+    }
+   ],
+   "textes": [
+    {
+     "texte": "G : flexion 81,9°",
+     "boite": [
+      397.0,
+      21.1,
+      684.8,
+      58.5
+     ]
+    },
+    {
+     "texte": "D : extension 72,0°",
+     "boite": [
+      370.7,
+      69.1,
+      712.2,
+      106.5
+     ]
+    },
+    {
+     "texte": "G : inclinaison côté pouce 22,1°",
+     "boite": [
+      1313.6,
+      21.1,
+      1879.3,
+      63.4
+     ]
+    },
+    {
+     "texte": "D : inclinaison côté auriculaire 32,1°",
+     "boite": [
+      1275.8,
+      69.1,
+      1918.2,
+      106.5
+     ]
+    },
+    {
+     "texte": "G : pronation 81,9°",
+     "boite": [
+      2480.2,
+      21.1,
+      2823.8,
+      63.4
+     ]
+    },
+    {
+     "texte": "D : supination 81,9°",
+     "boite": [
+      2477.7,
+      69.1,
+      2827.4,
+      111.4
+     ]
+    },
+    {
+     "texte": "Butées mesurées sur les maillages (dichotomie 0,1°) ; distances : fr3d/articulations/mesures_b2_b4.json.",
+     "boite": [
+      26.3,
+      1596.6,
+      1330.7,
+      1626.5
+     ]
+    },
+    {
+     "texte": "Distance minimale main–avant-bras à la butée (G) : flexion 1,08 cm ; extension 1,08 cm ; radiale 0,91 cm ; cubitale 0,66 cm ; pronation 8,57 cm ; supination 8,57 cm.",
+     "boite": [
+      26.4,
+      1557.7,
+      2096.4,
+      1586.5
+     ]
+    },
+    {
+     "texte": "Vue de profil (côté gauche) ; épaules au repos, coudes fléchis à 90° ; prono-supination dans l'avant-bras (manchon), pas au coude.",
+     "boite": [
+      24.0,
+      1516.6,
+      1656.8,
+      1546.5
+     ]
+    },
+    {
+     "texte": "articulation posée à fond de course ; amplitude mesurée dans l'étiquette reliée au cercle",
+     "boite": [
+      62.8,
+      1471.0,
+      1176.3,
+      1500.5
+     ]
+    },
+    {
+     "texte": "G flexion 81,9°",
+     "boite": [
+      167.5,
+      490.7,
+      402.1,
+      523.7
+     ]
+    },
+    {
+     "texte": "G radiale 22,1°",
+     "boite": [
+      976.3,
+      619.9,
+      1209.3,
+      652.9
+     ]
+    },
+    {
+     "texte": "G pronation 81,9°",
+     "boite": [
+      2018.8,
+      538.9,
+      2302.5,
+      576.3
+     ]
+    },
+    {
+     "texte": "manchon de\nprono-supination",
+     "boite": [
+      2087.6,
+      719.5,
+      2354.4,
+      794.0
+     ]
+    },
+    {
+     "texte": "croisillon\n(poignet)",
+     "boite": [
+      2381.5,
+      461.0,
+      2521.8,
+      535.6
+     ]
+    }
+   ],
+   "plaques": [
+    [
+     389.3,
+     17.0,
+     693.1,
+     63.0
+    ],
+    [
+     362.5,
+     65.0,
+     719.9,
+     111.0
+    ],
+    [
+     1305.9,
+     17.0,
+     1887.6,
+     63.0
+    ],
+    [
+     1267.5,
+     65.0,
+     1926.0,
+     111.0
+    ],
+    [
+     2472.5,
+     17.0,
+     2832.1,
+     63.0
+    ],
+    [
+     2469.4,
+     65.0,
+     2835.2,
+     111.0
+    ],
+    [
+     16,
+     1592.0,
+     1336.4,
+     1628.0
+    ],
+    [
+     16,
+     1552.0,
+     2102.0,
+     1588.0
+    ],
+    [
+     16,
+     1512.0,
+     1664.8,
+     1548.0
+    ],
+    [
+     54,
+     1466.0,
+     1183.5,
+     1502.0
+    ],
+    [
+     157.5,
+     486.4,
+     408.1,
+     528.4
+    ],
+    [
+     966.4,
+     615.6,
+     1215.4,
+     657.6
+    ],
+    [
+     2008.8,
+     534.6,
+     2308.6,
+     576.6
+    ],
+    [
+     2077.4,
+     714.1,
+     2360.1,
+     793.6
+    ],
+    [
+     2371.9,
+     455.7,
+     2528.2,
+     535.2
+    ]
+   ]
+  }
+ }
+}
