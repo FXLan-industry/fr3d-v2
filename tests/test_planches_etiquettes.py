@@ -4,6 +4,7 @@ La mise en page est relevée par le script de rendu (`mise_en_page.json`, écrit
 ce test la contrôle sans Blender, planche par planche (fr3d/render/mise_en_page.py).
 """
 import json
+import math
 import unittest
 from pathlib import Path
 
@@ -18,10 +19,37 @@ PLANCHES = [f"{v}-max-{s}.png" for s in ("epaule", "poignet") for v in ("face", 
 class Controleur(unittest.TestCase):
     """Le contrôle lui-même : il voit un texte dans un cercle, une plaque sur un cercle, deux libellés superposés."""
 
-    def page(self, textes=(), plaques=()):
-        return {"largeur_px": 1000, "hauteur_px": 600, "cercles": [{"role": "articulation", "centre": [500, 300],
-                                                                    "rayon": 80}],
-                "textes": [{"texte": f"t{i}", "boite": b} for i, b in enumerate(textes)], "plaques": list(plaques)}
+    def page(self, textes=(), plaques=(), rayon=80, traits=(), polygones=()):
+        return {"largeur_px": 1000, "hauteur_px": 600, "rayon_ref": 80,
+                "cercles": [{"role": "articulation", "centre": [500, 300], "rayon": rayon}],
+                "textes": [{"texte": f"t{i}", "boite": b} for i, b in enumerate(textes)], "plaques": list(plaques),
+                "traits": list(traits), "polygones": list(polygones)}
+
+    def trait(self, de, a=(580, 300), centre=(500, 300), rayon=80):
+        return {"texte": "G flexion", "de": list(de), "a": list(a), "centre": list(centre), "rayon": rayon}
+
+    def test_cercle_trop_grand(self):
+        self.assertEqual(mp.controler(self.page(rayon=128)), [])           # 1,6 × 80 = 128
+        self.assertTrue(any("rayon" in e for e in mp.controler(self.page(rayon=129))))
+
+    def test_trait_trop_long(self):
+        # vers la droite : bord du cercle à 580, cadre à 1000 -> au plus 210 px
+        self.assertEqual(mp.controler(self.page(traits=[self.trait((790, 300))])), [])
+        self.assertTrue(any("px >" in e for e in mp.controler(self.page(traits=[self.trait((800, 300))]))))
+
+    def test_trait_qui_traverse_le_tronc(self):
+        tronc = {"nom": "tronc (corps 0)", "points": [[650, 200], [700, 200], [700, 400], [650, 400]]}
+        self.assertTrue(any("traverse tronc" in e for e in
+                            mp.controler(self.page(traits=[self.trait((750, 300))], polygones=[tronc]))))
+        # la partie du trait dans le cercle désigné ne compte pas (flèche vers une pièce devant le torse)
+        dans = {"nom": "tronc (corps 0)", "points": [[540, 280], [560, 280], [560, 320], [540, 320]]}
+        self.assertEqual(mp.controler(self.page(traits=[self.trait((640, 300), a=(550, 300))], polygones=[dans])), [])
+
+    def test_enveloppe_et_point_dans_polygone(self):
+        env = mp.enveloppe_convexe([(0, 0), (10, 0), (10, 10), (0, 10), (5, 5), (5, 0)])
+        self.assertEqual(len(env), 4)
+        self.assertTrue(mp.dans_polygone((5, 5), env))
+        self.assertFalse(mp.dans_polygone((15, 5), env))
 
     def test_conforme(self):
         self.assertEqual(mp.controler(self.page(textes=[[600, 100, 700, 130]], plaques=[[592, 94, 708, 136]])), [])
@@ -49,8 +77,23 @@ class Placement(unittest.TestCase):
     """`placer_autour` : hors du cercle, hors de la figure, sans chevauchement ; échec bruyant sinon."""
 
     def page(self, places, cercles):
-        return {"largeur_px": 1000, "hauteur_px": 600, "cercles": [{"centre": c, "rayon": r} for c, r in cercles],
-                "textes": [{"texte": e.texte, "boite": list(e.boite)} for e in places], "plaques": []}
+        return {"largeur_px": 1000, "hauteur_px": 600, "rayon_ref": 100,
+                "cercles": [{"centre": c, "rayon": r} for c, r in cercles],
+                "textes": [{"texte": e.texte, "boite": list(e.boite)} for e in places], "plaques": [],
+                "traits": [{"texte": e.texte, "de": list(e.trait[0]), "a": list(e.trait[1]), "centre": list(e.point),
+                            "rayon": 100} for e in places], "polygones": []}
+
+    def test_trait_court_et_hors_du_tronc(self):
+        """Pas de place à gauche du cercle (bord du cadre) : l'étiquette ne traverse pas le tronc, elle passe
+        au-dessus ou au-dessous."""
+        cercles = [((150, 300), 80)]
+        tronc = [[240, 100], [400, 100], [400, 550], [240, 550]]
+        d = [{"cle": "D", "texte": "D extension 72,0°", "largeur": 170, "lignes": 1, "cible": (150, 300),
+              "rayon": 80, "cote": "droite"}]
+        e, = et.placer_autour(d, 1000, 600, 30, cercles=cercles, polygones=[tronc])
+        de, a = mp.hors_disque(*e.trait, (150, 300), 80)
+        self.assertFalse(mp.segment_traverse(de, a, tronc))
+        self.assertLessEqual(math.dist(de, a), mp.longueur_max_trait((150, 300), 80, e.trait[0], 1000, 600) + 0.5)
 
     def test_deux_etiquettes_un_cercle(self):
         cercles = [((500, 300), 100)]
