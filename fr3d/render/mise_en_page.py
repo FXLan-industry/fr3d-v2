@@ -9,9 +9,17 @@ Règles (FR3DV2-4, retour de Tony du 2026-12-07 : « un texte avec un fond blanc
   (marge 0 : toucher le disque compte) ;
 - aucune boîte n'en chevauche une autre (texte contre texte, plaque contre plaque ; un texte sur sa propre
   plaque est la règle, pas un chevauchement) ;
-- tout tient dans le cadre.
+- tout tient dans le cadre ;
+- un cercle désigne une articulation : son rayon ne dépasse pas 1,6 × le rayon nominal (`rayon_ref`) ;
+- un trait de renvoi reste court et direct : pas plus long que la moitié de la distance entre le cercle (ou le
+  point) qu'il désigne et le bord du cadre, mesurée dans sa direction ; et il ne traverse aucun polygone du corps
+  relevé (tronc, cuisses : enveloppes convexes projetées des pièces de l'ossature).
 """
 from __future__ import annotations
+
+import math
+
+FACTEUR_RAYON_MAX = 1.6
 
 
 def coupe_disque(boite, centre, rayon) -> bool:
@@ -49,4 +57,129 @@ def controler(page: dict) -> list[str]:
     for t, b in textes + plaques:
         if b[0] < 0 or b[1] < 0 or b[2] > w or b[3] > h:
             err.append(f"« {t} » sort du cadre ({w} x {h}) : {[round(v) for v in b]}")
+    return err + controler_cercles(page) + controler_traits(page)
+
+
+def controler_cercles(page: dict) -> list[str]:
+    """Aucun cercle au-delà de 1,6 × le rayon nominal : un cercle plus grand entoure le corps, plus l'articulation."""
+    ref = page.get("rayon_ref")
+    if ref is None:
+        return ["rayon nominal des cercles (rayon_ref) non relevé"]
+    return [f"cercle #{i} ({c['centre'][0]:.0f}, {c['centre'][1]:.0f}) : rayon {c['rayon']:.0f} px > "
+            f"{FACTEUR_RAYON_MAX} × {ref:.0f} = {FACTEUR_RAYON_MAX * ref:.0f} px"
+            for i, c in enumerate(page["cercles"]) if c["rayon"] > FACTEUR_RAYON_MAX * ref + 1e-6]
+
+
+def distance_au_cadre(centre, direction, w, h) -> float:
+    """Distance du centre au bord du cadre, le long de la direction (vecteur non nul)."""
+    dx, dy = direction
+    t = math.inf
+    if dx > 0:
+        t = min(t, (w - centre[0]) / dx)
+    elif dx < 0:
+        t = min(t, -centre[0] / dx)
+    if dy > 0:
+        t = min(t, (h - centre[1]) / dy)
+    elif dy < 0:
+        t = min(t, -centre[1] / dy)
+    return t * math.hypot(dx, dy)
+
+
+def longueur_max_trait(centre, rayon, de, w, h) -> float:
+    """Moitié de la distance entre le bord du cercle et le bord du cadre, dans la direction du libellé."""
+    d = (de[0] - centre[0], de[1] - centre[1])
+    if d == (0, 0):
+        return 0.0
+    n = math.hypot(*d)
+    return (distance_au_cadre(centre, (d[0] / n, d[1] / n), w, h) - rayon) / 2
+
+
+def dans_polygone(p, poly) -> bool:
+    """Point à l'intérieur d'un polygone simple (lancer de rayon, règle pair-impair ; robuste aux sommets presque
+    alignés que l'arrondi des coordonnées produit sur une enveloppe convexe)."""
+    x, y = p
+    dedans = False
+    n = len(poly)
+    for i in range(n):
+        (x1, y1), (x2, y2) = poly[i], poly[(i + 1) % n]
+        if (y1 > y) != (y2 > y) and x < x1 + (y - y1) * (x2 - x1) / (y2 - y1):
+            dedans = not dedans
+    return dedans
+
+
+def segment_traverse(a, b, poly) -> bool:
+    """Le segment [a, b] passe-t-il par l'intérieur du polygone ? (une extrémité dedans, ou un bord coupé)"""
+    xs = [p[0] for p in poly]
+    ys = [p[1] for p in poly]
+    if max(a[0], b[0]) < min(xs) or min(a[0], b[0]) > max(xs) or max(a[1], b[1]) < min(ys) or min(a[1], b[1]) > max(ys):
+        return False
+    if dans_polygone(a, poly) or dans_polygone(b, poly):
+        return True
+
+    def o(p, q, r):
+        return (q[0] - p[0]) * (r[1] - p[1]) - (q[1] - p[1]) * (r[0] - p[0])
+    n = len(poly)
+    for i in range(n):
+        c, d = poly[i], poly[(i + 1) % n]
+        if o(a, b, c) * o(a, b, d) < 0 and o(c, d, a) * o(c, d, b) < 0:
+            return True
+    return False
+
+
+def controler_traits(page: dict) -> list[str]:
+    """Traits de renvoi courts (≤ moitié de la distance cercle → bord du cadre) et qui ne traversent pas le corps."""
+    err = []
+    w, h = page["largeur_px"], page["hauteur_px"]
+    if "traits" not in page or "polygones" not in page:
+        return ["traits de renvoi ou polygones du corps non relevés"]
+    for t in page["traits"]:
+        if t["rayon"] <= 0:  # flèche vers une pièce : le cercle d'articulation qui la contient tient lieu de cible
+            autour = [c for c in page["cercles"] if math.dist(c["centre"], t["a"]) < c["rayon"]]
+            if autour:
+                c = min(autour, key=lambda c: math.dist(c["centre"], t["a"]))
+                t = dict(t, centre=c["centre"], rayon=c["rayon"])
+        de, a = hors_disque(t["de"], t["a"], t["centre"], t["rayon"])
+        nom = t["texte"].replace("\n", " ")
+        lg = math.dist(de, a)
+        mx = longueur_max_trait(t["centre"], t["rayon"], t["de"], w, h)
+        if lg > mx + 0.5:
+            err.append(f"trait de « {nom} » : {lg:.0f} px > {mx:.0f} px (moitié de la distance cercle → bord "
+                       f"du cadre)")
+        for p in page["polygones"]:
+            if lg > 0 and segment_traverse(de, a, p["points"]):
+                err.append(f"trait de « {nom} » traverse {p['nom']}")
     return err
+
+
+def hors_disque(de, a, centre, rayon):
+    """Partie du trait [de, a] située hors du disque (centre, rayon) qu'il désigne : à l'intérieur du cercle
+    d'articulation, le trait est la pointe d'une flèche vers une pièce, pas un renvoi qui barre le corps."""
+    if rayon <= 0 or math.dist(de, centre) <= rayon:
+        return de, (a if rayon <= 0 else de)
+    if math.dist(a, centre) >= rayon:
+        return de, a
+    dx, dy = a[0] - de[0], a[1] - de[1]
+    fx, fy = de[0] - centre[0], de[1] - centre[1]
+    A, B, C = dx * dx + dy * dy, 2 * (fx * dx + fy * dy), fx * fx + fy * fy - rayon * rayon
+    t = (-B - math.sqrt(max(0.0, B * B - 4 * A * C))) / (2 * A)
+    return de, (de[0] + t * dx, de[1] + t * dy)
+
+
+def enveloppe_convexe(points) -> list:
+    """Enveloppe convexe (chaîne monotone d'Andrew), sens trigonométrique, sans points alignés."""
+    pts = sorted(set((float(x), float(y)) for x, y in points))
+    if len(pts) < 3:
+        return pts
+
+    def croix(o, a, b):
+        return (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0])
+    bas, haut = [], []
+    for p in pts:
+        while len(bas) >= 2 and croix(bas[-2], bas[-1], p) <= 0:
+            bas.pop()
+        bas.append(p)
+    for p in reversed(pts):
+        while len(haut) >= 2 and croix(haut[-2], haut[-1], p) <= 0:
+            haut.pop()
+        haut.append(p)
+    return bas[:-1] + haut[:-1]

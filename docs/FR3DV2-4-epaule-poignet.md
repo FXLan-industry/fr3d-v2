@@ -216,18 +216,26 @@ axial 6 mm) → « le coude pivote autour de l'axe de l'avant-bras » ; une pron
 `trois-quarts-max-epaule.png`, `profil-max-epaule.png`, `face-max-poignet.png`, `trois-quarts-max-poignet.png`,
 `profil-max-poignet.png` — 2 880 px, trois corps entiers par planche, une position extrême par bras ; articulation
 posée entourée d'un cercle **vide** ; chaque amplitude dans sa propre étiquette (« G flexion 81,9° »), posée hors de
-la figure et des cercles et reliée au cercle par un trait fin qui s'arrête à son bord ; deux articulations trop
-proches pour deux cercles partagent un cercle, avec deux traits et deux étiquettes (G, D). Le manchon de
+la figure et des cercles et reliée au cercle par un trait fin qui s'arrête à son bord. Ce trait reste court : au plus
+la moitié de la distance entre le cercle et le bord du cadre, et jamais à travers le tronc (bassin compris) ni une
+cuisse. Faute de place du côté libre, l'étiquette passe au-dessus ou au-dessous ; en dernier recours, elle s'écrit
+sur deux lignes. Un cercle ne dépasse pas 1,6 × le rayon nominal. Deux articulations à moins d'un diamètre l'une de
+l'autre partagent un cercle, avec deux traits et deux étiquettes (G, D) ; plus loin, chacune a son cercle, réduit
+juste assez pour ne pas toucher l'autre. Le manchon de
 prono-supination, le croisillon et la rotule sont désignés par une flèche ; aucune coque, aucun gros plan. La
 silhouette n'est pas montrée : elle est en A-pose, ses bras auraient brouillé la lecture des bras posés.
 
 Mise en page contrôlée (retour de Tony, 2026-12-07 : « un texte avec un fond blanc écrit par-dessus, je ne vois pas
 les poignets ») : le script relève chaque cercle, chaque boîte de texte et chaque plaque opaque dans
 `mise_en_page.json` ; `tests/test_planches_etiquettes.py` (via `fr3d/render/mise_en_page.py`) refuse un texte ou
-une plaque qui touche le disque d'un cercle (marge 0), deux boîtes qui se chevauchent, une boîte hors du cadre, et
-une mise en page qui ne vient pas du même passage que les PNG. Le script de rendu applique le même contrôle avant
-chaque rendu. Sur l'ancienne mise en page (valeurs dans les cercles), le contrôle relève 67 erreurs sur les six
-planches.
+une plaque qui touche le disque d'un cercle (marge 0), deux boîtes qui se chevauchent, une boîte hors du cadre, un
+cercle de plus de 1,6 × le rayon nominal, un trait plus long que la moitié de la distance cercle → bord du cadre ou
+qui traverse le tronc ou une cuisse (enveloppes convexes projetées des pièces `chest`, `waist`, `hips`, `hip`,
+`thigh` ; la partie du trait dans le cercle désigné ne compte pas), et une mise en page qui ne vient pas du même
+passage que les PNG. Le script de rendu applique le même contrôle avant chaque rendu. Sur la première mise en page
+(valeurs dans les cercles), le contrôle relevait 67 erreurs ; sur la deuxième (cercles vides, mais un cercle
+fusionné qui entourait le buste), les deux contrôles ajoutés en relevaient 13 (7 cercles trop grands, 6 traits à
+travers le tronc).
 
 Tout rejouer :
 
