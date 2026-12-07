@@ -110,7 +110,12 @@ class TestCorrectionFemur(unittest.TestCase):
         # la cuisse raccourcit (moins étirée qu'en passe 3), la colonne se raccourcit moins : rien ne s'inverse
         (a, b), ub, uh = d.etirement("frame-thigh-2x")
         self.assertLess(ub, 0.0)
-        self.assertAlmostEqual(ub, -d.vers_figurine(d.DECALAGE_GENOU_CM_160 + d.REGLAGES.montee_hanche_cm_160))
+        # FR3DV2-4 étape 5, PR A : + l'allongement de la cuisse inclinée (hanche avancée, genou en place)
+        allonge = d.inclinaison_cuisse()["allongement"]
+        self.assertGreater(allonge, 0.0)
+        self.assertAlmostEqual(ub, -d.vers_figurine(d.DECALAGE_GENOU_CM_160 + d.REGLAGES.montee_hanche_cm_160) - allonge)
+        (a0, b0), ub0, _ = d.etirement("frame-thigh-2x", reglages=d.ETAPE_4)
+        self.assertAlmostEqual(ub0, -d.vers_figurine(d.DECALAGE_GENOU_CM_160 + d.REGLAGES.montee_hanche_cm_160))
         t, ab = d.absorption_colonne()
         self.assertGreater(t, 0.0)
         self.assertGreater(ab, 0.0)

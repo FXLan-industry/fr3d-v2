@@ -95,7 +95,27 @@ def geometrie_et_controles(b: Build) -> dict:
     controles_longueurs(b, rapport)
     controles_epaule_poignet(b, rapport)
     controles_colonne_cou(b, rapport)
+    controles_hanche_profondeur(b, rapport)
     return rapport
+
+
+def controles_hanche_profondeur(b: Build, rapport: dict):
+    """Profondeur du centre de hanche (FR3DV2-4 étape 5, PR A) : recoupement, décision, chaîne, segment, hauteur."""
+    from fr3d.articulations import a1_lombaire as A1
+    from fr3d.checks import hanche_profondeur as hp
+    from fr3d.exploration import pivot_photos as pp
+    rapport["hanche_profondeur"] = []
+    lire = lambda p: json.loads((RACINE / p).read_text(encoding="utf-8"))  # noqa: E731
+    if not (RACINE / pp.ARTEFACT).is_file():
+        b.etape("hanche (profondeur) : artefact", [f"artefact absent ({pp.ARTEFACT}) : python -m fr3d.exploration.pivot_photos --versionner"])
+        return
+    sums = hp.sha256sums((RACINE / "references/SHA256SUMS").read_text(encoding="utf-8"))
+    for titre, lignes, erreurs in hp.controler(lire(pp.ARTEFACT_SILHOUETTE), lire(pp.ARTEFACT),
+                                               lire("fr3d/exploration/mesures_silhouette.json"), sums, A1.centre()):
+        for ligne in lignes:
+            print(f"        {ligne}")
+        b.etape(f"hanche (profondeur) {titre}", erreurs)
+        rapport["hanche_profondeur"].append({"controle": titre, "mesures": lignes, "erreurs": erreurs})
 
 
 def controles_colonne_cou(b: Build, rapport: dict):

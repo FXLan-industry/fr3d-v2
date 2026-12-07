@@ -132,9 +132,10 @@ class El:
         return self.local @ T[:3, :3].T + T[:3, 3]
 
 
-def elements(coupes, gabarits, mat) -> list[El]:
+def elements(coupes, gabarits, mat, reglages: d13.Reglages = d13.REGLAGES) -> list[El]:
+    """`reglages` : l'ossature de Dummy 13 (étape 5, planche avant / après de la hanche ; défaut : courante)."""
     s = B3.echelle()
-    P = {p.instance: p for p in d13.placements()}
+    P = {p.instance: p for p in d13.placements(reglages=reglages)}
     out = []
     for nom, p in sorted(P.items()):
         if nom.startswith(("D13_elbow.", "D13_shoulder.")) or nom in RETIRES:
@@ -178,7 +179,7 @@ def elements(coupes, gabarits, mat) -> list[El]:
                 out.append(El(piece.nom, sep.maillage_blender(piece.nom, piece.maillage), np.eye(4), "thorax", bras, c,
                               groupe, mat))
     for mod, g in ((A1, "colonne"), (A4, "cou")):
-        for piece in mod.pieces():
+        for piece in (mod.pieces() if mod is A4 or reglages == d13.REGLAGES else A1.pieces_pour(reglages)):
             os_ = piece.os.split("_os_")[1]
             out.append(El(piece.nom, sep.maillage_blender(piece.nom, piece.maillage), np.eye(4), os_, "fixe", None,
                           g, mat))

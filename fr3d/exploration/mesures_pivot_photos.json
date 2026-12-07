@@ -1,0 +1,115 @@
+{
+  "methode": "anneau doré de hanche, position relative dans l'épaisseur du corps, reportée dans l'épaisseur du bassin de la silhouette (aucune cote relevée sur les planches)",
+  "reglages": {
+    "seuil_or_rb": 35,
+    "seuil_or_r": 90,
+    "rayons_px": [
+      12,
+      45
+    ],
+    "seuil_fond": 22,
+    "fusion_px": 4,
+    "rangees_controle": 20,
+    "saut_max_px": 3
+  },
+  "bande_bassin_silhouette_cm": {
+    "y_avant_pli": -18.080219268798828,
+    "y_arriere_fesse": 2.069903612136841
+  },
+  "planches": [
+    {
+      "planche": "references/ref-01-profil-droit-marche.jpg",
+      "sha256": "30553e7151dd8016c1837fc1122f5188673cb69395f2c247c33ce3addf64f35f",
+      "sens_de_marche": "+x",
+      "fenetre_px": [
+        500,
+        680,
+        610,
+        780
+      ],
+      "anneau_px": {
+        "cx": 552,
+        "cy": 727,
+        "r": 17,
+        "part_doree": 0.8417
+      },
+      "corps_px": [
+        476,
+        623
+      ],
+      "t": 0.4795,
+      "contour_libre": false,
+      "saut_max_px": 53,
+      "rangees_sans_corps": 0,
+      "sensibilite_t": {
+        "fond 15 / fusion 2 px": 0.483,
+        "fond 15 / fusion 4 px": 0.483,
+        "fond 15 / fusion 6 px": 0.5936,
+        "fond 15 / fusion 8 px": 0.5936,
+        "fond 22 / fusion 2 px": 0.4795,
+        "fond 22 / fusion 4 px": 0.4795,
+        "fond 22 / fusion 6 px": 0.5936,
+        "fond 22 / fusion 8 px": 0.5936,
+        "fond 30 / fusion 2 px": 0.4759,
+        "fond 30 / fusion 4 px": 0.4759,
+        "fond 30 / fusion 6 px": 0.4759,
+        "fond 30 / fusion 8 px": 0.5914
+      },
+      "y_cm": -8.4182,
+      "sensibilite_y_cm": [
+        -8.49,
+        -6.12
+      ],
+      "sensibilite_etendue_cm": 2.37,
+      "retenue": false
+    },
+    {
+      "planche": "references/ref-03-profil-gauche-marche.jpg",
+      "sha256": "a35850227a32cf20a64765c5cb85ade7f15d9b5bb63842b2b5f045c2b42595d4",
+      "sens_de_marche": "-x",
+      "fenetre_px": [
+        530,
+        680,
+        640,
+        790
+      ],
+      "anneau_px": {
+        "cx": 586,
+        "cy": 734,
+        "r": 17,
+        "part_doree": 0.7917
+      },
+      "corps_px": [
+        522,
+        669
+      ],
+      "t": 0.4384,
+      "contour_libre": false,
+      "saut_max_px": 88,
+      "rangees_sans_corps": 0,
+      "sensibilite_t": {
+        "fond 15 / fusion 2 px": 0.4384,
+        "fond 15 / fusion 4 px": 0.4384,
+        "fond 15 / fusion 6 px": 0.6466,
+        "fond 15 / fusion 8 px": 0.6466,
+        "fond 22 / fusion 2 px": 0.4384,
+        "fond 22 / fusion 4 px": 0.4384,
+        "fond 22 / fusion 6 px": 0.6466,
+        "fond 22 / fusion 8 px": 0.6466,
+        "fond 30 / fusion 2 px": 0.4088,
+        "fond 30 / fusion 4 px": 0.4375,
+        "fond 30 / fusion 6 px": 0.4375,
+        "fond 30 / fusion 8 px": 0.6494
+      },
+      "y_cm": -9.2464,
+      "sensibilite_y_cm": [
+        -9.84,
+        -4.99
+      ],
+      "sensibilite_etendue_cm": 4.85,
+      "retenue": false
+    }
+  ],
+  "y_independant_cm": null,
+  "planches_retenues": []
+}
