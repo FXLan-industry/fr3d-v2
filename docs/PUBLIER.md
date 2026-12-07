@@ -16,8 +16,9 @@ demande de décision**. Aucun agent ne touche au HTML ni au code du site.
    lit ; `planche_87_calotte.png` ne se lit pas.
 3. **Chaque fichier de rendu porte son artefact** : branche, commit, date, échantillons, script,
    largeur des images. Une planche publiée sans son commit n'est pas vérifiable.
-4. **Une décision tranchée ne se réécrit jamais.** On crée une nouvelle version à côté
-   (`-v2.yaml`), et l'ancienne reste.
+4. **Une décision tranchée ne se réécrit jamais**, hors le report unique de la réponse dans le bloc
+   `reponse` au moment où Tony tranche. Toute autre modification passe par une nouvelle version à
+   côté (`-v2.yaml`), et l'ancienne reste.
 5. **Tout chiffre publié cite son artefact** — commit, sortie de test, ou nom du fichier de mesure.
    Un chiffre sans provenance ne se publie pas.
 
