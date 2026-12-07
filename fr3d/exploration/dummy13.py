@@ -238,48 +238,77 @@ def table_encombrements(rapport: dict) -> str:
 
 
 # --------------------------------------------------------------------------------------------
-# Réglages de l'ossature (FR3DV2-15 passe 2) : deux adaptations assumées de la figurine
+# Réglages de l'ossature (FR3DV2-15) : adaptations assumées de la figurine, toutes nommées
 # --------------------------------------------------------------------------------------------
-# 1. GENOU (décision de Tony, 7 décembre 2026). Le centre de rotation du genou doit tomber sur l'axe
-#    du genou de la silhouette (entre condyles fémoraux et plateau tibial), sinon la jambe plie au
-#    mauvais endroit. On abaisse le genou : fémur allongé, tibia raccourci d'autant ; hanche,
-#    cheville et hauteur totale inchangées, donc l'échelle aussi. La scène Blender mesure l'écart
-#    résiduel entre l'axe du genou de l'ossature et celui de la silhouette (tolérance ci-dessous).
+# Toutes les longueurs sont en cm à 1,60 m (la fraction de H = valeur / 160). Valeur mesurée à côté.
+#
+# PASSE 2 — GENOU (décision de Tony, 7 décembre 2026). Le centre de rotation du genou doit tomber sur
+#    l'axe du genou de la silhouette, sinon la jambe plie au mauvais endroit : genou abaissé, fémur
+#    allongé et tibia raccourci d'autant. Écart d'origine mesuré : 44,904 - 42,000 = 2,9 cm (0,018 H).
 DECALAGE_GENOU_CM_160 = 2.9
 TOLERANCE_GENOU_CM = 0.2
-# 2. ÉPAULES (retour de Tony, 7 décembre 2026). Debout, bras le long du corps, la main de l'ossature
-#    touchait sa hanche : une fois les plaques posées, main/avant-bras et hanche/bassin
-#    s'interpénétreraient. On élargit l'entraxe des épaules de ELARGISSEMENT_EPAULES_CM_160
-#    (δ, total, cm à 1,60 m), δ/2 par côté, en allongeant les clavicules. La valeur retenue est la
-#    plus petite (au mm) qui donne JEU_MAIN_HANCHE_MIN_CM entre la main et la hanche / le bassin DE
-#    L'OSSATURE (os contre os : l'espace entre les os est celui des plaques), mesuré dans Blender sur
-#    les maillages (rapport `epaules`, docs/EXPLORATION-DUMMY13.md §4.5).
+# PASSE 2 — ÉPAULES : élargissement de l'entraxe (δ, total). Tony a tranché : on n'élargit pas
+#    (14,2 cm auraient rendu l'ossature plus large que le corps). Reste réglable.
 ELARGISSEMENT_EPAULES_CM_160 = 0.0
 JEU_MAIN_HANCHE_MIN_CM = 2.0
+#
+# PASSE 3 — LEVIER 1 : corrections anatomiques mesurées (table §3, docs/EXPLORATION-DUMMY13.md).
+#  - épaule remontée : le centre d'épaule de l'ossature est 2,3 cm sous celui de la silhouette
+#    (+0,0144 H mesuré). Obtenu en relevant la clavicule autour de sa rotule de torse (la figurine le
+#    permet : c'est une rotule), d'un angle tel que la bille d'épaule monte exactement de cette valeur ;
+#    le coude suit (le bras ne change pas de longueur).
+REMONTEE_EPAULE_CM_160 = 2.3
+#  - avant-bras allongé : l'avant-bras de l'ossature est 1,5 cm plus court (+0,0096 H mesuré).
+ALLONGEMENT_AVANT_BRAS_CM_160 = 1.5
+#  - hanche remontée : le centre de hanche est 4,0 cm sous la référence Drillis & Contini (0,530 H ;
+#    figurine 0,504 H, écart +0,026 H = 4,2 cm mesuré, arrondi à 4,0 par décision). Fémur allongé
+#    d'autant ; la hauteur totale restant 1,60 m, c'est la COLONNE LOMBAIRE (taille + abdomen) qui
+#    absorbe les 4,0 cm (raccourcie dans ses plages vides, PART_TAILLE pour la taille).
+REMONTEE_HANCHE_CM_160 = 4.0
+PART_TAILLE = 0.53  # part de l'absorption portée par frame-waist (plages vides : 2,76 et 2,44 mm)
+#
+# PASSE 3 — LEVIER 2 : angle de port du coude (valgus physiologique), en degrés, appliqué dans la
+#    pose de repos bras le long du corps SEULEMENT. C'est une POSE DE COMPARAISON : la double
+#    charnière du coude de Dummy 13 ne plie que d'avant en arrière, elle n'atteint pas cet angle.
+VALGUS_COUDE_DEG = 15.0
+#
+# PASSE 3 — LEVIER 3 : amincissement de la barre de bassin (total, cm à 1,60 m), si sa largeur
+#    extérieure os contre os dépasse la largeur bitrochantérienne de la silhouette. Mesuré : elle ne
+#    dépasse pas (rapport `leviers.barre`) -> 0, rien à amincir.
+AMINCISSEMENT_BARRE_CM_160 = 0.0
 TAILLE_REFERENCE_CM = 160.0
 
 
 @dataclass(frozen=True)
 class Reglages:
-    """Les réglages de l'ossature, en cm à 1,60 m. Reglages(0, 0) = la figurine d'origine."""
+    """Les réglages de l'ossature, en cm à 1,60 m. ORIGINE = la figurine telle quelle."""
     genou_cm_160: float = DECALAGE_GENOU_CM_160
     epaules_cm_160: float = ELARGISSEMENT_EPAULES_CM_160
+    epaule_haut_cm_160: float = REMONTEE_EPAULE_CM_160
+    avant_bras_cm_160: float = ALLONGEMENT_AVANT_BRAS_CM_160
+    hanche_cm_160: float = REMONTEE_HANCHE_CM_160
 
 
 REGLAGES = Reglages()
-ORIGINE = Reglages(0.0, 0.0)
+ORIGINE = Reglages(0.0, 0.0, 0.0, 0.0, 0.0)
+PASSE_2 = Reglages(DECALAGE_GENOU_CM_160, 0.0, 0.0, 0.0, 0.0)
 
 # Où l'on allonge / raccourcit une pièce : une plage de son axe long (y local, cm de figurine) qui ne
 # porte AUCUN sommet. Les sommets sous la plage se déplacent de `bas`, ceux au-dessus de `haut`,
 # interpolation linéaire dedans : seules les faces qui traversent la plage s'étirent. Le script
 # Blender vérifie que la plage est vide de sommets avant d'étirer (sinon il échoue).
-#   cuisse   : œil de genou en bas (y = 0), siège de hanche en haut -> le bas descend (fémur + d)
-#   tibia    : œil de genou en haut (y = 0), bille de cheville en bas -> le haut descend (tibia - d)
-#   clavicule: cuvette (y = 0) au torse, bille d'épaule en y = 0,7 -> la bille s'éloigne (+ δ/2)
+#   cuisse    : œil de genou en bas (y = 0), siège de hanche en haut -> le bas descend (genou + hanche)
+#   tibia     : œil de genou en haut (y = 0), bille de cheville en bas -> le haut descend (tibia - d)
+#   clavicule : cuvette (y = 0) au torse, bille d'épaule en y = 0,7 -> la bille s'éloigne (+ δ/2)
+#   avant-bras: œil de coude en haut (y = 0), bille de poignet en bas -> le bas descend
+#   taille, abdomen : cuvette en bas, bille en haut -> le haut descend (absorption de la hanche)
 PLAGES_VIDES = {
     "frame-thigh-2x": (0.52, 1.44),         # aucun sommet entre y = 5,0 et 14,5 mm (STL)
     "frame-shin-2x": (-2.34, -0.51),        # aucun sommet entre y = -23,5 et -5,0 mm
     "frame-clavicle-2x": (0.4248, 0.4397),  # aucun sommet entre y = 4,243 et 4,402 mm
+    "frame-forearm-2x": (-1.049, -0.501),   # aucun sommet entre y = -10,5 et -5,0 mm
+    "frame-waist": (0.3747, 0.6495),        # aucun sommet entre y = 3,742 et 6,5 mm
+    "frame-abdomen": (0.6061, 0.8495),      # aucun sommet entre y = 6,056 et 8,5 mm
 }
 
 
@@ -299,14 +328,26 @@ def vers_figurine(cm_160: float, torse: str = "torse_feminin") -> float:
     return cm_160 * hauteur_figurine(torse) / TAILLE_REFERENCE_CM
 
 
+def absorption_colonne(torse: str = "torse_feminin", reglages: Reglages = REGLAGES) -> tuple[float, float]:
+    """(raccourcissement de frame-waist, de frame-abdomen), cm de figurine : la hanche remonte, le torse non."""
+    a = vers_figurine(reglages.hanche_cm_160, torse)
+    return PART_TAILLE * a, (1 - PART_TAILLE) * a
+
+
 def etirement(piece: str, torse: str = "torse_feminin", reglages: Reglages = REGLAGES):
     """(plage, déplacement_bas, déplacement_haut) en y local, ou None si la pièce n'est pas étirée."""
-    if piece == "frame-thigh-2x" and reglages.genou_cm_160:
-        return PLAGES_VIDES[piece], -vers_figurine(reglages.genou_cm_160, torse), 0.0
+    v = lambda x: vers_figurine(x, torse)  # noqa: E731
+    if piece == "frame-thigh-2x" and (reglages.genou_cm_160 or reglages.hanche_cm_160):
+        return PLAGES_VIDES[piece], -v(reglages.genou_cm_160 + reglages.hanche_cm_160), 0.0
     if piece == "frame-shin-2x" and reglages.genou_cm_160:
-        return PLAGES_VIDES[piece], 0.0, -vers_figurine(reglages.genou_cm_160, torse)
+        return PLAGES_VIDES[piece], 0.0, -v(reglages.genou_cm_160)
     if piece == "frame-clavicle-2x" and reglages.epaules_cm_160:
-        return PLAGES_VIDES[piece], 0.0, vers_figurine(reglages.epaules_cm_160, torse) / 2
+        return PLAGES_VIDES[piece], 0.0, v(reglages.epaules_cm_160) / 2
+    if piece == "frame-forearm-2x" and reglages.avant_bras_cm_160:
+        return PLAGES_VIDES[piece], -v(reglages.avant_bras_cm_160), 0.0
+    if piece in ("frame-waist", "frame-abdomen") and reglages.hanche_cm_160:
+        a_t, a_a = absorption_colonne(torse, reglages)
+        return PLAGES_VIDES[piece], 0.0, -(a_t if piece == "frame-waist" else a_a)
     return None
 
 
@@ -320,6 +361,20 @@ def etirer_y(y: float, etir) -> float:
     if y >= b:
         return y + uh
     return y + ub + (uh - ub) * (y - a) / (b - a)
+
+
+def longueur_clavicule(torse: str = "torse_feminin", reglages: Reglages = REGLAGES) -> float:
+    """Entraxe cuvette -> bille de la clavicule (cm de figurine), allongement compris."""
+    return REPERES["frame-clavicle-2x"]["bille"][1] + vers_figurine(reglages.epaules_cm_160, torse) / 2
+
+
+def elevation_clavicule(torse: str = "torse_feminin", reglages: Reglages = REGLAGES) -> float:
+    """Angle (degrés) dont la clavicule se relève autour de sa rotule de torse pour remonter l'épaule."""
+    h = vers_figurine(reglages.epaule_haut_cm_160, torse)
+    L = longueur_clavicule(torse, reglages)
+    if h > L:
+        raise ValueError(f"remontée d'épaule {reglages.epaule_haut_cm_160} cm plus longue que la clavicule")
+    return math.degrees(math.asin(h / L))
 
 
 # --------------------------------------------------------------------------------------------
@@ -340,19 +395,24 @@ def figurine(torse: str = "torse_feminin", reglages: Reglages = REGLAGES) -> Fig
     R, C = REPERES, COQUES_LUES
     ch = R[TORSES[torse]]
     d = vers_figurine(reglages.genou_cm_160, torse)
-    e = vers_figurine(reglages.epaules_cm_160, torse) / 2
+    dh = vers_figurine(reglages.hanche_cm_160, torse)
+    a_t, a_a = absorption_colonne(torse, reglages)
+    L_cl = longueur_clavicule(torse, reglages)
+    th = math.radians(elevation_clavicule(torse, reglages))
     y0 = -C["talon_a_cheville"]
     hx = R["frame-hips"]["bille_L"][0]
     z_cheville = C["sol_a_patte_pied"] - R["frame-ankle-2x"]["patte_pied"][1]
     z_genou_bas = z_cheville - R["frame-shin-2x"]["bille"][1] - d
     z_genou_haut = z_genou_bas + ENTRAXE_CHARNIERE
-    z_hanche = z_genou_haut + R["frame-thigh-2x"]["siege_cuvette"][1] + d
-    z_torse = z_hanche + R["frame-waist"]["bille"][1] + R["frame-abdomen"]["bille"][1]
-    z_epaule = z_torse + ch["bille_L"][1]
-    x_epaule = ch["bille_L"][0] + R["frame-clavicle-2x"]["bille"][1] + e
+    z_hanche = z_genou_haut + R["frame-thigh-2x"]["siege_cuvette"][1] + d + dh
+    z_taille = z_hanche + R["frame-waist"]["bille"][1] - a_t
+    z_torse = z_taille + R["frame-abdomen"]["bille"][1] - a_a
+    z_clavicule = z_torse + ch["bille_L"][1]
+    z_epaule = z_clavicule + L_cl * math.sin(th)
+    x_epaule = ch["bille_L"][0] + L_cl * math.cos(th)
     z_coude_haut = z_epaule - R["frame-upper-arm-2x"]["siege_cuvette"][1]
     z_coude_bas = z_coude_haut - ENTRAXE_CHARNIERE
-    z_poignet = z_coude_bas + R["frame-forearm-2x"]["bille"][1]
+    z_poignet = z_coude_bas + R["frame-forearm-2x"]["bille"][1] - vers_figurine(reglages.avant_bras_cm_160, torse)
     z_cou = z_torse + ch["cuvette_cou"][1]
     z_tete = z_cou + R["frame-neck"]["bille_haut"][1]
     rep = {
@@ -362,9 +422,9 @@ def figurine(torse: str = "torse_feminin", reglages: Reglages = REGLAGES) -> Fig
         "genou": (hx, y0, (z_genou_bas + z_genou_haut) / 2),
         "hanche": (hx, y0, z_hanche),
         "bassin": (0.0, y0, z_hanche),
-        "taille": (0.0, y0, z_hanche + R["frame-waist"]["bille"][1]),
+        "taille": (0.0, y0, z_taille),
         "torse": (0.0, y0, z_torse),
-        "clavicule": (ch["bille_L"][0], y0, z_epaule),
+        "clavicule": (ch["bille_L"][0], y0, z_clavicule),
         "epaule": (x_epaule, y0, z_epaule),
         "coude_haut": (x_epaule, y0, z_coude_haut),
         "coude_bas": (x_epaule, y0, z_coude_bas),
@@ -377,12 +437,6 @@ def figurine(torse: str = "torse_feminin", reglages: Reglages = REGLAGES) -> Fig
         "sommet": (0.0, y0, z_tete + C["cuvette_tete_a_sommet"]),
     }
     return Figurine(torse, rep, round(rep["sommet"][2], 6), reglages)
-
-
-def longueur_clavicule(torse: str = "torse_feminin", reglages: Reglages = REGLAGES) -> float:
-    """Entraxe cuvette -> bille de la clavicule (cm de figurine), allongement compris."""
-    r = figurine(torse, reglages).reperes
-    return r["epaule"][0] - r["clavicule"][0]
 
 
 # --------------------------------------------------------------------------------------------
@@ -486,8 +540,10 @@ def placements(torse: str = "torse_feminin", reglages: Reglages = REGLAGES,
     pq_torse = {"dummy13": "dummy13", "torse_feminin": "torse_feminin", "lady13": "lady13"}[torse]
     P = [
         Placement("D13_hips", "dummy13/frame-hips", "frame-hips", "frontal", "bille_centre", r["bassin"]),
-        Placement("D13_waist", "dummy13/frame-waist", "frame-waist", "frontal", "cuvette", r["bassin"]),
-        Placement("D13_abdomen", "dummy13/frame-abdomen", "frame-abdomen", "frontal", "cuvette", r["taille"]),
+        Placement("D13_waist", "dummy13/frame-waist", "frame-waist", "frontal", "cuvette", r["bassin"],
+                  etirement("frame-waist", torse, reglages)),
+        Placement("D13_abdomen", "dummy13/frame-abdomen", "frame-abdomen", "frontal", "cuvette", r["taille"],
+                  etirement("frame-abdomen", torse, reglages)),
         Placement("D13_chest", f"{pq_torse}/{TORSES[torse]}", TORSES[torse], "frontal", "cuvette", r["torse"]),
         Placement("D13_neck", "dummy13/frame-neck", "frame-neck", "frontal", "bille_bas", r["cou"]),
         Placement("D13_head", "dummy13/frame-head", "frame-head", "membre", "cuvette", r["tete"]),
@@ -500,6 +556,8 @@ def placements(torse: str = "torse_feminin", reglages: Reglages = REGLAGES,
         def et(piece):
             return etirement(piece, torse, reglages)
         ab_bras, ab_avant = abduction[c] if isinstance(abduction, dict) else abduction
+        elev = elevation_clavicule(torse, reglages)
+        pose_clav = ((m("clavicule"), angle_rotation_y(c, elev)),) if elev else ()  # bout latéral relevé
         pose_bras = ((m("epaule"), angle_rotation_y(c, ab_bras)),) if ab_bras else ()
         pose_avant = pose_bras
         if ab_avant != ab_bras:
@@ -512,7 +570,7 @@ def placements(torse: str = "torse_feminin", reglages: Reglages = REGLAGES,
         cote = "left" if c == "L" else "right"
         P += [
             Placement(f"D13_clavicle.{c}", "dummy13/frame-clavicle-2x", "frame-clavicle-2x", f"clavicule.{c}",
-                      "cuvette", m("clavicule"), et("frame-clavicle-2x")),
+                      "cuvette", m("clavicule"), et("frame-clavicle-2x"), pose_clav),
             Placement(f"D13_shoulder.{c}", "dummy13/frame-hip-and-shoulder-4x", "frame-hip-and-shoulder-4x", "membre",
                       "cuvette", m("epaule"), None, pose_bras),
             Placement(f"D13_upper_arm.{c}", "dummy13/frame-upper-arm-2x", "frame-upper-arm-2x", "membre",
@@ -520,7 +578,7 @@ def placements(torse: str = "torse_feminin", reglages: Reglages = REGLAGES,
             Placement(f"D13_elbow.{c}", "dummy13/frame-knee-and-elbow-4x", "frame-knee-and-elbow-4x", "clip",
                       "c_haut", m("coude_haut"), None, pose_bras),
             Placement(f"D13_forearm.{c}", "dummy13/frame-forearm-2x", "frame-forearm-2x", "membre", "œil",
-                      m("coude_bas"), None, pose_avant),
+                      m("coude_bas"), et("frame-forearm-2x"), pose_avant),
             Placement(f"D13_hand.{c}", f"dummy13/hand-open-{cote}", f"hand-open-{cote}", f"main.{c}", "cuvette",
                       m("poignet"), None, pose_avant),
             Placement(f"D13_hip.{c}", "dummy13/frame-hip-and-shoulder-4x", "frame-hip-and-shoulder-4x", "membre",

@@ -96,7 +96,7 @@ class TestReglages(unittest.TestCase):
     """Genou abaissé, épaules élargies : constantes nommées, hanche / cheville / hauteur intactes."""
 
     def test_genou_abaisse_de_la_constante(self):
-        f, o = d.figurine(), d.figurine(reglages=d.ORIGINE)
+        f, o = d.figurine(reglages=d.PASSE_2), d.figurine(reglages=d.ORIGINE)
         s = d.TAILLE_REFERENCE_CM / f.hauteur
         self.assertEqual(d.DECALAGE_GENOU_CM_160, 2.9)
         self.assertAlmostEqual((o.reperes["genou"][2] - f.reperes["genou"][2]) * s, d.DECALAGE_GENOU_CM_160, places=9)
@@ -105,14 +105,32 @@ class TestReglages(unittest.TestCase):
         self.assertAlmostEqual(f.hauteur, o.hauteur)
 
     def test_femur_et_tibia(self):
-        m, m0 = d.mesures_figurine(), d.mesures_figurine(reglages=d.ORIGINE)
+        m2, m0, m = (d.mesures_figurine(reglages=r) for r in (d.PASSE_2, d.ORIGINE, d.REGLAGES))
         k = d.vers_figurine(d.DECALAGE_GENOU_CM_160)
-        self.assertAlmostEqual(m["longueur_femur"] - m0["longueur_femur"], k)
-        self.assertAlmostEqual(m0["longueur_tibia"] - m["longueur_tibia"], k)
+        self.assertAlmostEqual(m2["longueur_femur"] - m0["longueur_femur"], k)
+        self.assertAlmostEqual(m0["longueur_tibia"] - m2["longueur_tibia"], k)
+        # levier 1 : la hanche remonte, le genou ne bouge pas -> seul le fémur s'allonge
+        self.assertAlmostEqual(m["longueur_femur"] - m2["longueur_femur"], d.vers_figurine(d.REMONTEE_HANCHE_CM_160))
+        self.assertAlmostEqual(m["longueur_tibia"], m2["longueur_tibia"])
+
+    def test_levier_1_corrections_anatomiques(self):
+        f, f2 = d.figurine(), d.figurine(reglages=d.PASSE_2)
+        s = d.TAILLE_REFERENCE_CM / f.hauteur
+        dz = {k: (f.reperes[k][2] - f2.reperes[k][2]) * s for k in f.reperes}
+        self.assertAlmostEqual(f.hauteur, f2.hauteur)                       # 1,60 m : la colonne absorbe
+        self.assertAlmostEqual(dz["hanche"], d.REMONTEE_HANCHE_CM_160)
+        self.assertAlmostEqual(dz["epaule"], d.REMONTEE_EPAULE_CM_160)
+        self.assertAlmostEqual(dz["coude"], d.REMONTEE_EPAULE_CM_160)       # le coude suit
+        self.assertAlmostEqual(dz["poignet"], d.REMONTEE_EPAULE_CM_160 - d.ALLONGEMENT_AVANT_BRAS_CM_160)
+        for k in ("genou", "cheville", "torse", "cou", "tete", "sommet"):
+            self.assertAlmostEqual(dz[k], 0.0, places=9)
+        self.assertEqual(f.reperes["hanche"][0], f2.reperes["hanche"][0])  # hanches immobiles en largeur
+        self.assertEqual(d.controler_assemblage(), [])
+        self.assertEqual(d.controler_assemblage(abduction=(0.0, d.VALGUS_COUDE_DEG)), [])
 
     def test_epaules_elargies_symetriquement(self):
-        r = d.Reglages(d.DECALAGE_GENOU_CM_160, 10.0)
-        f, o = d.figurine(reglages=r), d.figurine(reglages=d.Reglages(d.DECALAGE_GENOU_CM_160, 0.0))
+        r = d.Reglages(d.DECALAGE_GENOU_CM_160, 10.0, 0.0, 0.0, 0.0)
+        f, o = d.figurine(reglages=r), d.figurine(reglages=d.PASSE_2)
         s = d.TAILLE_REFERENCE_CM / f.hauteur
         self.assertAlmostEqual((f.reperes["epaule"][0] - o.reperes["epaule"][0]) * s, 5.0)
         self.assertAlmostEqual((d.longueur_clavicule(reglages=r) - d.longueur_clavicule(reglages=d.ORIGINE)) * s, 5.0)

@@ -7,9 +7,10 @@ Planches (noms selon docs/PUBLIER.md §3) :
 - `<vue>-repos-ossature.png` : comparaison côte à côte, A-pose, silhouette opaque à gauche ;
 - `<vue>-repos-superposition.png` : la silhouette en calque à 40 % sur l'ossature en A-pose,
   chaque articulation repérée (point + étiquette), les trois plus gros écarts cerclés ;
-- `face-repos-brasaucorps.png` : bras le long du corps, réglages en vigueur, jeu main-hanche coté ;
-- `face-repos-elargissement.png` : idem avec l'élargissement d'épaules qui donne le jeu visé
-  (PROPOSITION, si elle diffère des réglages en vigueur).
+- `planche-ensemble-leviers.png` (passe 3) : bras le long du corps, les trois états des leviers
+  (1, 1+2, 1+2+3) côte à côte, même cadrage et même échelle, jeu main-hanche coté des deux côtés,
+  zones modifiées entourées avec la valeur du changement. (Les planches bras au corps de la passe 2
+  ont été rendues au commit 123f1af.)
 
 Les annotations sont des objets plats émissifs posés entre la caméra (orthographique) et la scène,
 calculés pour chaque vue puis supprimés ; leur placement est décidé par fr3d/render/etiquettes.py,
@@ -221,11 +222,10 @@ def poser_etiquettes(cal, items, fig_x, autres):
     return etq
 
 
-def cercle_ecart(cal, c, texte, interdits, autres_cercles=(), r=R_CERCLE):
+def cercle_ecart(cal, c, texte, interdits, autres_cercles=(), r=R_CERCLE, h=21):
     """Cercle rouge autour d'un écart, le chiffre à l'intérieur, sans couvrir aucun point ni le chiffre
     d'un autre cercle (`autres_cercles` = boîtes des chiffres déjà posés)."""
     cal.anneau(c, r - 3, r + 2, ROUGE, 3)
-    h = 21
     w = cal.largeur_texte(texte, h)
 
     def coins(boite):
@@ -274,7 +274,7 @@ def legende(cal, lignes_extra=(), silhouette=True):
 # ------------------------------------------------------------------------------------ vues
 def visibilite(sc, montrer: set):
     for c in bpy.data.collections:
-        if c.name.startswith("OSS_"):
+        if c.name.startswith(("OSS_", "TRI_")):
             c.hide_render = c.name not in montrer
     for nom in ("REF_silhouette", "REF_silhouette_calque"):
         bpy.data.objects[nom].hide_render = nom not in montrer
@@ -309,57 +309,85 @@ def annoter_superposition(sc, cam, A, vue):
     return cal
 
 
-def annoter_bras_au_corps(sc, cam, A, cle_art, cle_jeux, delta, propose):
+H_COTE = 44     # px de l'image maître (2 880) : 24 px une fois réduite à 1 600
+
+
+def annoter_triptyque(sc, cam, A):
+    """Trois états côte à côte (1, 1+2, 1+2+3), bras le long du corps : jeu des deux côtés, zones
+    modifiées entourées avec la valeur du changement dans le cercle."""
     cal = Calque2D(sc, cam)
-    art = A[cle_art]
-    art0 = A["bras_au_corps_origine"]
-    jeux = A[cle_jeux]
-    pts = {f"{k}.{c}": cal.px(art[f"{k}.{c}"]) for k in ("epaule", "poignet", "hanche") for c in ("L", "R")}
-    poser_points(cal, list(pts.values()))
-    interdits = list(pts.values())
-    # épaules : position d'origine (anneau) et position retenue (point), entourées
-    for c in ("L", "R"):
-        p0, p1 = cal.px(art0[f"epaule.{c}"]), pts[f"epaule.{c}"]
-        if delta:
-            cal.anneau(p0, R_POINT - 1, R_POINT + 3, BLEU, 3)
-            cal.trait(p0, p1, 3, BLEU, 2)
-            interdits.append(p0)
-        mid = ((p0[0] + p1[0]) / 2, (p0[1] + p1[1]) / 2)
-        r = max(70, abs(p1[0] - p0[0]) / 2 + 40)
-        cal.anneau(mid, r - 3, r + 2, ROUGE, 3)
-        txt = f"+{fr(delta / 2)} cm" if delta else "épaule inchangée"
-        boite = (mid[0] - 80, mid[1] - r - 46, mid[0] + 80, mid[1] - r - 10)
-        if any(et.recouvre(boite, p, R_POINT + 3) for p in interdits):
-            raise et.EtiquetageImpossible("le libellé d'épaule couvrirait une articulation")
-        cal.cartouche(txt, mid[0], mid[1] - r - 28, 26, ROUGE, "CENTER")
-    # cotes main - hanche, des deux côtés
-    fx = figure_x(cal, [bpy.data.objects["REF_silhouette_calque"]])
-    items = []
-    for c in ("L", "R"):
-        j = jeux[c]
-        if j["points"]:
-            a, b = cal.px(j["points"][0]), cal.px(j["points"][1])
-            cal.trait(a, b, 4, ROUGE, 3)
-            for q in (a, b):
-                cal.disque(q, 5, ROUGE, 4)
-            ancre = ((a[0] + b[0]) / 2, (a[1] + b[1]) / 2)
-            texte = f"jeu main–hanche\n{fr(j['valeur_cm'])} cm\n(os contre os)"
-        else:
-            ancre = pts[f"poignet.{c}"]
-            texte = "main–hanche :\nCONTACT\n(os contre os)"
-        items.append((f"jeu.{c}", texte, ancre, "droite" if ancre[0] > cal.w / 2 else "gauche"))
-    poser_etiquettes(cal, items, fx, interdits)
-    if propose:
-        titre(cal, [f"PROPOSITION, non appliquée — épaules élargies de δ = {fr(delta)} cm ({fr(delta / 160, 3)} H)",
-                    "bras le long du corps ; silhouette en calque à 40 % (elle reste en A-pose)",
-                    "c'est la plus petite largeur qui donne 2 cm de jeu main–hanche ; elle dépasse les épaules de la silhouette"])
-    else:
-        titre(cal, ["Bras le long du corps — ossature dans l'état retenu "
-                    f"(δ épaules = {fr(delta)} cm)",
-                    "silhouette en calque à 40 % (elle reste en A-pose) ; jeu mesuré os contre os",
-                    f"plus de contact à δ = {fr(A['epaules']['delta_sans_contact_cm'])} cm ; 2 cm de jeu à "
-                    f"δ = {fr(A['epaules']['delta_propose_cm'])} cm : à trancher (planche « élargissement »)"])
-    legende(cal, [("ecart", "épaule entourée : position retenue (point), d'origine (anneau bleu)")], silhouette=False)
+    T = A["triptyque"]
+    ch = T["changements"]
+    barre = ch["barre"]
+    titres = [
+        ("1 — corrections anatomiques mesurées",
+         f"épaule +{fr(ch['epaule_cm'])} cm, avant-bras +{fr(ch['avant_bras_cm'])} cm,", f"hanche +{fr(ch['hanche_cm'])} cm"),
+        (f"1 + 2 — angle de port du coude {fr(ch['valgus_deg'], 0)}°",
+         "pose de comparaison :", "la charnière du coude ne l'atteint pas"),
+        ("1 + 2 + 3 — barre de bassin",
+         f"barre {fr(barre['largeur_os_contre_os_cm'])} cm < {fr(barre['largeur_bitrochanterienne_silhouette_cm'])}"
+         " cm bitrochantérien :", "rien à amincir"),
+    ]
+    tous_points, boites_chiffres, cotes = [], [], []
+    for k, pan in enumerate(T["panneaux"]):
+        art = pan["art"]
+        pts = {key: cal.px(art[key]) for key in art
+               if key.split(".")[0] in ("epaule", "coude", "poignet", "hanche")}
+        poser_points(cal, list(pts.values()))
+        tous_points += list(pts.values())
+        x0 = pan["decalage"][0]
+        for c, sg in (("L", 1.0), ("R", -1.0)):
+            j = pan["jeux"][c]
+            if j["points"]:
+                a, b = cal.px(j["points"][0]), cal.px(j["points"][1])
+                cal.trait(a, b, 5, ROUGE, 3)
+                for q in (a, b):
+                    cal.disque(q, 6, ROUGE, 4)
+                ancre = ((a[0] + b[0]) / 2, (a[1] + b[1]) / 2)
+                texte = f"jeu {'G' if c == 'L' else 'D'}\n{fr(j['valeur_cm'])} cm"
+            else:
+                ancre = pts[f"poignet.{c}"]
+                texte = f"{'G' if c == 'L' else 'D'} : contact"
+            cotes.append((texte, ancre, cal.px((x0 + sg * 36.0, 0.0, 50.0)), sg))
+    # cotes : libellé sous la main, à l'extérieur de la jambe, trait vers la cote
+    for texte, ancre, pos, sg in cotes:
+        w = cal.largeur_texte(texte, H_COTE)
+        n = texte.count("\n") + 1
+        hb = H_COTE * (1 + 1.25 * (n - 1)) + 14
+        x0 = pos[0] - w / 2 - 8
+        boite = (x0, pos[1] - hb / 2, x0 + w + 16, pos[1] + hb / 2)
+        if any(et.recouvre(boite, p, R_POINT + 3) for p in tous_points):
+            raise et.EtiquetageImpossible(f"la cote {texte!r} couvrirait une articulation")
+        cal.trait((pos[0], boite[1]), ancre, 3, ROUGE, 2)
+        cal.poly([(boite[0], boite[1]), (boite[2], boite[1]), (boite[2], boite[3]), (boite[0], boite[3])],
+                 BLANC, 1, force=1.25)
+        cal.texte(texte, pos[0] - w / 2, pos[1], H_COTE, ROUGE, 2)
+    # zones modifiées, entourées, valeur dans le cercle
+    p1, p2, p3 = (pan["art"] for pan in T["panneaux"])
+    cercles = [
+        (p1["epaule.L"], f"+{fr(ch['epaule_cm'])} cm"),
+        (p1["avant_bras_milieu.L"], f"+{fr(ch['avant_bras_cm'])} cm"),
+        (p1["hanche.R"], f"+{fr(ch['hanche_cm'])} cm"),
+        (p2["coude.L"], f"{fr(ch['valgus_deg'], 0)}°"),
+        (p3["bassin_barre"], f"{fr(barre['amincissement_applique_cm'])} cm"),
+    ]
+    for pt, texte in cercles:
+        boites_chiffres.append(cercle_ecart(cal, cal.px(pt), texte, tous_points, boites_chiffres, r=95, h=30))
+    for k, pan in enumerate(T["panneaux"]):
+        cx = cal.px((pan["decalage"][0], 0.0, 0.0))[0]
+        cal.cartouche(titres[k][0], cx, 40, 40, NOIR, "CENTER")
+        cal.cartouche(titres[k][1], cx, 92, 30, NOIR, "CENTER")
+        cal.cartouche(titres[k][2], cx, 136, 30, NOIR, "CENTER")
+    dep = T["depart"]
+    etat0 = "contact des deux côtés" if all(v < 0 for v in dep.values()) else \
+        f"G {fr(dep['L'])} cm, D {fr(dep['R'])} cm"
+    y = cal.h - 36
+    for ligne in reversed([
+            "Face, bras le long du corps, même cadrage et même échelle ; silhouette en calque à 40 % (en A-pose) ; aucune coque.",
+            "Jeu = distance minimale réelle main ↔ barre de bassin / pivot de hanche / cuisse de l'ossature (os contre os).",
+            f"Départ (passe 2) : {etat0}. Cercles rouges : ce qui a changé, et de combien."]):
+        cal.cartouche(ligne, 24, y, 28)
+        y -= 46
     return cal
 
 
@@ -428,21 +456,16 @@ def main():
             cal = annoter_superposition(sc, sc.camera, A, vue)
             rendre(sc, dossier, nom, faits, vue)
             cal.vider()
-    nom = nom_planche("face", "repos", "brasaucorps")
+    nom = "planche-ensemble-leviers.png"   # docs/PUBLIER.md §3 : plusieurs états côte à côte
     if voulu(nom):
-        visibilite(sc, {"OSS_bras_au_corps", "REF_silhouette_calque"})
-        sc.camera = bpy.data.objects["REF_camera_calque_face"]
-        cal = annoter_bras_au_corps(sc, sc.camera, A, "bras_au_corps", "jeux", A["epaules"]["delta_cm"], False)
+        visibilite(sc, {"TRI_1", "TRI_2", "TRI_3"})
+        cam = bpy.data.objects[A["triptyque"]["camera"]["objet"]]
+        sc.camera = cam
+        sc.render.resolution_x, sc.render.resolution_y = A["triptyque"]["camera"]["resolution"]
+        cal = annoter_triptyque(sc, cam, A)
         rendre(sc, dossier, nom, faits, "face")
         cal.vider()
-    nom = nom_planche("face", "repos", "elargissement")
-    if A.get("bras_au_corps_propose") and voulu(nom):
-        visibilite(sc, {"OSS_bras_au_corps_propose", "REF_silhouette_calque"})
-        sc.camera = bpy.data.objects["REF_camera_calque_face"]
-        cal = annoter_bras_au_corps(sc, sc.camera, A, "bras_au_corps_propose", "jeux_propose",
-                                    A["epaules"]["delta_propose_cm"], True)
-        rendre(sc, dossier, nom, faits, "face")
-        cal.vider()
+        sc.render.resolution_x, sc.render.resolution_y = a.largeur, round(a.largeur * ratio)
     (dossier / "rendu.json").write_text(json.dumps({"echantillons": a.echantillons, "planches": faits},
                                                    indent=2, ensure_ascii=False), encoding="utf-8")
 

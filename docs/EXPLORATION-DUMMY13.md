@@ -21,8 +21,12 @@ Ce document est la grille d'analyse. Il ne crée aucun module d'articulation (c'
 - **Passe 2 : la planche montre l'ossature DANS la silhouette** (calque à 40 %, A-pose identique des
   deux côtés, chaque articulation repérée, trois plus gros écarts cerclés), les attaches à boucle
   retirées par un critère géométrique (§4.7), et **le jeu main–hanche** : bras le long du corps,
-  la main de l'ossature **touche** son bassin ; 2 cm de jeu demandent d'élargir les épaules de
-  14,2 cm, ce qui les rend plus larges que celles de la silhouette — **à trancher** (§4.6).
+  la main de l'ossature **touche** son bassin ; 2 cm de jeu demandaient d'élargir les épaules de
+  14,2 cm, plus large que la silhouette — **écarté par Tony** (§4.6).
+- **Passe 3 : trois leviers anatomiques** (§4.9) : épaule +2,3 cm, avant-bras +1,5 cm, hanche +4,0 cm
+  (la colonne lombaire absorbe, hauteur 160,00 cm), puis 15° d'angle de port au coude, puis la barre
+  de bassin (rien à amincir). **2 cm de jeu main–hanche ne sont atteints (2,52 cm) qu'avec l'angle de
+  port, que la charnière du coude actuelle ne permet pas.**
 - **Ce qui ne passe pas, ce sont les sections.** Toutes les rotules de la figurine ont la même bille
   Ø6,0 mm et le même clip de 9,6 mm, dimensionnés pour l'impression à 13 cm. Portés à 1,60 m (× 11,82),
   le clip du coude fait 11,3 cm de profondeur pour un coude de 6,4 cm, la bille du poignet 7,1 cm pour
@@ -80,19 +84,19 @@ deux dernières colonnes sont les mêmes rapports lus à 160 cm.
 |---|---:|---:|---:|---:|---:|---:|
 | hauteur de la tête | 0.129 | 0.144 | **+0.015** | 0.130 | 23.1 cm | 20.7 cm |
 | menton, depuis le sol | 0.871 | 0.856 | **-0.015** | 0.870 | 136.9 cm | 139.3 cm |
-| centre d'épaule | 0.784 | 0.799 | **+0.014** | 0.818 | 127.8 cm | 125.5 cm |
-| centre de coude | 0.620 | 0.631 | **+0.011** | 0.630 | 101.0 cm | 99.3 cm |
-| centre de poignet | 0.487 | 0.489 | **+0.001** | 0.485 | 78.2 cm | 78.0 cm |
-| centre de hanche | 0.504 | à remplir | +0.026 (réf.) | 0.530 | — | 80.6 cm |
+| centre d'épaule | 0.799 | 0.799 | **+0.000** | 0.818 | 127.8 cm | 127.8 cm |
+| centre de coude | 0.635 | 0.631 | **-0.004** | 0.630 | 101.0 cm | 101.6 cm |
+| centre de poignet | 0.492 | 0.489 | **-0.004** | 0.485 | 78.2 cm | 78.8 cm |
+| centre de hanche | 0.529 | à remplir | +0.001 (réf.) | 0.530 | — | 84.6 cm |
 | centre de genou | 0.263 | 0.263 | **-0.000** | 0.285 | 42.0 cm | 42.0 cm |
 | centre de cheville | 0.052 | 0.052 | **-0.000** | 0.039 | 8.2 cm | 8.3 cm |
-| longueur fémur | 0.241 | à remplir | +0.004 (réf.) | 0.245 | — | 38.6 cm |
+| longueur fémur | 0.266 | à remplir | -0.021 (réf.) | 0.245 | — | 42.6 cm |
 | longueur tibia | 0.211 | 0.211 | **+0.000** | 0.246 | 33.8 cm | 33.7 cm |
 | longueur bras | 0.164 | 0.168 | **+0.004** | 0.188 | 26.8 cm | 26.2 cm |
-| longueur avant-bras | 0.133 | 0.143 | **+0.010** | 0.145 | 22.8 cm | 21.3 cm |
+| longueur avant-bras | 0.142 | 0.143 | **+0.000** | 0.145 | 22.8 cm | 22.8 cm |
 | écart des centres de hanche | 0.118 | 0.122 | **+0.004** | — | 19.5 cm | 18.9 cm |
-| écart des centres d'épaule | 0.177 | 0.170 | **-0.007** | — | 27.2 cm | 28.4 cm |
-| largeur d'épaules (enveloppe) | 0.236 | 0.261 | **+0.024** | 0.259 | 41.7 cm | 37.8 cm |
+| écart des centres d'épaule | 0.173 | 0.170 | **-0.003** | — | 27.2 cm | 27.7 cm |
+| largeur d'épaules (enveloppe) | 0.232 | 0.261 | **+0.028** | 0.259 | 41.7 cm | 37.2 cm |
 | largeur de bassin (enveloppe) | 0.177 | 0.222 | **+0.044** | 0.191 | 35.5 cm | 28.4 cm |
 | tour de taille | 0.295 | 0.395 | **+0.100** | — | 63.1 cm | 47.2 cm |
 | épaisseur de cuisse (enveloppe) | 0.089 | 0.102 | **+0.013** | — | 16.3 cm | 14.2 cm |
@@ -108,12 +112,14 @@ référence et marqué (réf.).
 
 **Ce que la table montre déjà.**
 
-La colonne « figurine » est **l'ossature réglée** (`fr3d.exploration.dummy13.REGLAGES` : genou
-abaissé de 2,9 cm, épaules non élargies) ; la figurine d'origine avait le genou à 0,281 H (44,9 cm),
-le fémur à 0,223 H et le tibia à 0,229 H (`Reglages(0, 0)`, passe 1).
+La colonne « figurine » est **l'ossature réglée** (`fr3d.exploration.dummy13.REGLAGES`, passe 3 :
+genou abaissé de 2,9 cm, épaule remontée de 2,3 cm, avant-bras allongé de 1,5 cm, hanche remontée de
+4,0 cm, épaules non élargies — §4.5 et §4.9). Figurine d'origine (`ORIGINE`, passe 1) : genou 0,281 H,
+épaule 0,784 H, coude 0,620 H, poignet 0,487 H, hanche 0,504 H, fémur 0,223 H, tibia 0,229 H,
+avant-bras 0,133 H. État de la passe 2 (`PASSE_2`, genou seul) : voir l'historique Git de ce fichier.
 
-1. **Hauteurs des centres : alignées.** Poignet (+0,001), cheville (0,000), écart des hanches
-   (+0,004), bras (+0,004), coude (+0,011) : la charpente de Dummy 13 a des proportions humaines.
+1. **Hauteurs des centres : alignées.** Après le levier 1, épaule (0,000), poignet (−0,004), coude
+   (−0,004), cheville (0,000), écart des hanches (+0,004) : aucun centre mesuré à plus de 0,6 cm.
 2. **Genou : réglé.** La figurine l'avait haut de 0,018 H (2,9 cm) ; Tony a tranché (passe 2) : c'est
    le centre de rotation qui doit tomber sur l'axe du genou de la silhouette, sinon la jambe plie au
    mauvais endroit. Après abaissement, genou et tibia coïncident (écart résiduel 0,04 mm, §4.5).
@@ -122,12 +128,17 @@ le fémur à 0,223 H et le tibia à 0,229 H (`Reglages(0, 0)`, passe 1).
    silhouette qui s'écarte de la moyenne.
 4. **Centre de hanche : à mesurer.** La peau ne le montre pas sur cette base mesh (la largeur maximale
    du bassin tombe au niveau de l'entrejambe, 74,1 cm, et non au trochanter). Contre la référence, la
-   hanche de la figurine est **basse** de 0,026 H (≈ 4 cm) ; avec le genou abaissé, le fémur ne
-   s'écarte plus de la référence que de +0,004 H.
+   hanche de la figurine était **basse** de 0,026 H (4,2 cm) : le levier 1 la remonte de 4,0 cm
+   (reste −0,2 cm contre la référence). Le fémur (0,266 H, 42,6 cm) est alors **plus long que la
+   référence (0,245 H, 39,2 cm) de 3,4 cm** : ce n'est pas une contradiction entre les deux réglages
+   (le genou suit la silhouette, la hanche suit la référence, et la silhouette a le genou 3,6 cm plus
+   bas que la référence), mais c'est le mélange de deux sources ; il se lèvera quand le centre de
+   hanche sera mesuré sur la silhouette.
 5. **Enveloppe** (bassin +0,044, taille +0,100, épaules +0,024) : la figurine est un mannequin
    tubulaire. Ce sont ses coques qui donnent ces cotes ; elles ne sont pas reprises.
 
-**Les trois plus gros écarts, cerclés sur les planches de superposition.** En valeur absolue, les
+**Les trois plus gros écarts, cerclés sur les planches de superposition (passe 2, avant le levier
+1 ; ce sont eux que le levier 1 corrige).** En valeur absolue, les
 trois plus gros écarts de la table sont **tous des lignes d'enveloppe** : tour de taille +0,100 H
 (16,0 cm), largeur de bassin +0,044 H (7,1 cm), largeur d'épaules +0,024 H (3,9 cm). Leur valeur
 « figurine » est lue sur des **coques**, qui ne sont ni dans la scène ni sur l'image : elles
@@ -139,6 +150,14 @@ plus gros écarts **de l'ossature** (`dummy13.ecarts_retenus`, artefact `ecarts_
 | 1 | centre d'épaule (l'ossature est plus basse) | +0,0144 | 2,3 cm |
 | 2 | centre de coude (plus bas) | +0,0108 | 1,7 cm |
 | 3 | longueur d'avant-bras (plus court) | +0,0096 | 1,5 cm |
+
+Après le levier 1 (passe 3), les trois plus gros écarts de l'ossature sont : centre de poignet
+−0,0038 H (0,6 cm trop haut), longueur de bras +0,0036 H (0,6 cm), centre de coude −0,0036 H (0,6 cm
+trop haut) — l'épaule recalée sur la silhouette, le bras de la figurine (inchangé) est 0,6 cm plus
+court que celui de la silhouette, ce qui remonte coude et poignet d'autant.
+
+La lecture « hanches un peu haut » de Pepper ci-dessous date de la passe 2 ; le levier 1 a remonté la
+hanche de 4,0 cm sur la référence anthropométrique.
 
 **Ce que Pepper lisait à l'œil, confronté à la table.**
 - *Bassin nettement plus étroit* : **confirmé pour l'enveloppe** (28,4 contre 35,5 cm, +0,044 H),
@@ -360,6 +379,81 @@ le plan frontal autour de l'œil bas du coude : la double charnière du coude pl
 sagittal ; sur la figurine ce geste passe par le pivot axial du bras. À vérifier avec les amplitudes
 (FR3DV2-4).
 
+### 4.9 Passe 3 — trois leviers anatomiques, cumulés, et le jeu main–hanche
+
+Tony a tranché : **on n'élargit pas les épaules** (δ = `ELARGISSEMENT_EPAULES_CM_160` = 0). Trois
+leviers anatomiques, appliqués dans l'ordre et mesurés après chacun ; la main n'est **pas** modifiée.
+Artefact `leviers` (mesures_silhouette.json) ; planche `content/rendus/FR3DV2-15-passe-3/
+planche-ensemble-leviers.png`.
+
+**Paramètres nommés** (`fr3d/exploration/dummy13.py`, cm à 1,60 m ; fraction de H = valeur / 160) :
+
+| paramètre | défaut | × H | mesuré (passe 2) | ce qu'il fait |
+|---|---:|---:|---|---|
+| `REMONTEE_EPAULE_CM_160` | 2,3 cm | 0,0144 | épaule 2,3 cm sous la silhouette | clavicule relevée de 16,14° autour de sa rotule de torse ; le coude suit |
+| `ALLONGEMENT_AVANT_BRAS_CM_160` | 1,5 cm | 0,0094 | avant-bras 1,5 cm trop court | fût de l'avant-bras allongé (plage vide y −10,5..−5,0 mm) |
+| `REMONTEE_HANCHE_CM_160` | 4,0 cm | 0,025 | hanche 4,2 cm sous la réf. D-C | fémur +4,0 cm ; colonne lombaire −4,0 cm |
+| `PART_TAILLE` | 0,53 | — | plages vides 2,76 / 2,44 mm | part de l'absorption portée par la taille |
+| `VALGUS_COUDE_DEG` | 15° | — | (valeur anatomique demandée) | angle de port, pose bras le long du corps seulement |
+| `AMINCISSEMENT_BARRE_CM_160` | 0,0 cm | 0 | barre 26,0 < 35,5 cm | rien à amincir |
+
+**Levier 1 — corrections anatomiques mesurées.**
+- **Hauteur totale : 160,00 cm avant et après.** La hanche remonte de 4,0 cm, le torse ne bouge pas :
+  c'est la **colonne lombaire** qui absorbe — taille −2,12 cm, abdomen −1,88 cm (hanche → torse
+  28,36 → 24,36 cm), dans leurs plages vides de sommets. Cou, tête, sommet : inchangés.
+- **Épaule** : la remonter de 2,3 cm sans toucher au torse, c'est relever la clavicule de **16,14°**
+  autour de sa rotule de torse (la figurine a une rotule à cet endroit). Mesuré : centre d'épaule à
+  **127,795 cm, silhouette 127,798 cm : écart −0,003 cm** (≤ 2 mm). Conséquence en largeur, à dire :
+  le centre d'épaule rentre de **3,3 mm** par côté (14,18 → 13,85 cm), entraxe 28,36 → **27,71 cm**
+  (silhouette 27,24 cm) — plus près de la silhouette, mais un repère qui bouge de plus de 2 mm.
+- **Coude** : suit l'épaule (+2,3 cm) ; il tombe alors **0,57 cm au-dessus** du coude de la
+  silhouette (le bras de la figurine, inchangé, est 0,6 cm plus court). **Poignet** : +0,8 cm
+  (+2,3 − 1,5), **0,61 cm au-dessus** de la silhouette. Deux repères au-delà de 2 mm.
+- **Hanche** : 80,59 → **84,59 cm**, référence D-C 84,80 cm (écart −0,21 cm, l'arrondi à 4,0 cm).
+  **Centres de hanche immobiles en largeur** : x = 9,4535 cm avant et après.
+- **Fémur / tibia** : fémur 38,59 → **42,59 cm** (passe 1 : 35,7) ; tibia **33,73 cm** inchangé. Les
+  deux réglages ne se contredisent pas : le genou descend (passe 2), la hanche monte (passe 3), tous
+  deux allongent le fémur. Le fémur dépasse alors la référence D-C de 3,4 cm (voir §3, lecture 4).
+- **Contact nouveau** : à l'état 1, l'**avant-bras touche la cuisse** des deux côtés (la hanche
+  remontée amène le haut de la cuisse à hauteur d'avant-bras) ; il disparaît avec le levier 2.
+  Aucun autre contact nouveau entre pièces (contrôle par paires, arbres BVH).
+- En A-pose, le poignet s'écarte de celui de la silhouette de 5,35 / 5,45 cm (passe 2) → **5,19 /
+  5,34 cm** (G / D) : rien ne se dégrade.
+
+**Levier 2 — angle de port du coude, 15°.** Appliqué en tournant avant-bras et main dans le plan
+frontal autour de l'œil bas du clip de coude, **bras le long du corps seulement** (les vues en A-pose
+gardent leurs angles mesurés). **C'est une POSE DE COMPARAISON** : on montre où la main tombe ; la
+double charnière du coude de Dummy 13 ne plie que d'avant en arrière et **n'atteint pas 15°**. Si
+l'on veut ce port au repos, c'est une **conséquence de conception** pour FR3DV2-4 : axe de charnière
+incliné, ou rotule au coude.
+
+**Levier 3 — barre de bassin.** Largeur extérieure os contre os (`frame-hips` + pivots de hanche) :
+**26,00 cm**. Largeur bitrochantérienne de la silhouette (largeur maximale du corps, mains exclues,
+entre 12 cm sous et 2 cm au-dessus des centres de hanche ; atteinte à 73,6 cm) : **35,46 cm**.
+Écart : la barre est **9,46 cm plus étroite** — elle ne dépasse pas, **rien à amincir**, largeur
+après = 26,00 cm, centres de hanche inchangés (9,4535 cm). Le levier 3 ne change pas le jeu.
+
+**Levier 4 — la main, mesurée seulement** (main ouverte, bras le long du corps) : épaisseur
+(selon X, ce qui fait face à la hanche) **9,81 cm = 0,061 H** ; largeur (avant-arrière, pouce
+compris) **16,98 cm = 0,106 H** ; longueur 20,66 cm = 0,129 H. C'est l'épaisseur qui limite.
+
+**Jeu main–hanche, os contre os, posture droite, bras le long du corps** (distance minimale réelle
+entre les maillages ; *contact* = les maillages se coupent) :
+
+| état | gauche | droite | pièce la plus proche | avant-bras ↔ bassin | *main ↔ peau (info)* |
+|---|---:|---:|---|---:|---:|
+| départ (passe 2) | contact | contact | `frame-hips` | contact | −6,5 cm |
+| 1 (corrections anatomiques) | contact | contact | pivot de hanche | contact (cuisse) | −6,8 cm |
+| 1 + 2 (valgus 15°) | **2,52 cm** | **2,52 cm** | cuisse | 1,23 cm | −1,3 cm |
+| 1 + 2 + 3 (barre) | **2,52 cm** | **2,52 cm** | cuisse | 1,23 cm | −1,3 cm |
+
+**Où l'on atteint 2 cm : à 1 + 2 seulement, et le levier 2 est une pose que la charnière actuelle
+ne sait pas prendre.** Le levier 1 seul laisse le contact (la main passe du `frame-hips` au pivot de
+hanche, l'avant-bras touche la cuisse) ; le levier 3 n'a rien à retirer. Avec l'ossature telle
+qu'elle peut réellement se poser, **2 cm ne sont jamais atteints** ; ils le sont dès que le coude
+porte 15° d'angle de port, ce qui demande de **concevoir le coude autrement**. À noter aussi :
+l'**avant-bras** n'est qu'à 1,23 cm du bassin dans l'état 1 + 2 (sous les 2 cm).
+
 ## 5. Méthode et reproductibilité
 
 **Repères de la figurine.** Ajustement RANSAC de sphères et de cylindres d'axe Z sur les sommets des
@@ -446,10 +540,11 @@ main–hanche des deux côtés, épaules entourées), `face-repos-elargissement`
 
 ## 6. Ce qui reste ouvert
 
-- **Largeur d'épaules / jeu main–hanche** (§4.6) : bras au corps, la main touche le bassin de
-  l'ossature ; 2 cm de jeu demandent δ = 14,2 cm (0,089 H), ce qui rend l'ossature plus large que les
-  épaules de la silhouette. **À trancher par Tony** ; d'autres leviers (barre de hanche, main, angle
-  de port) restent à mesurer.
+- **Jeu main–hanche** (§4.9) : Tony a écarté l'élargissement des épaules ; 2 cm ne sont atteints
+  qu'avec 15° d'angle de port au coude, que la charnière actuelle ne donne pas → **coude à concevoir
+  autrement** (axe incliné ou rotule), ou main plus mince (épaisseur 9,8 cm = 0,061 H) : à trancher.
+- **Fémur** plus long que la référence de 3,4 cm (genou sur la silhouette, hanche sur la référence) :
+  à revoir quand le centre de hanche sera mesuré sur la silhouette.
 - **Centre de hanche de la silhouette** (et donc le fémur) : à mesurer — par une base mesh riggée, ou
   par décision sur la référence anthropométrique.
 - **Centre d'épaule** : le plus gros écart de l'ossature (2,3 cm trop bas), à confirmer sur une
