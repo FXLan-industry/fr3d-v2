@@ -3,7 +3,7 @@ projet: fr3dv2
 passe: 3
 titre: Bras le long du corps — trois leviers anatomiques cumulés et jeu main-hanche os contre os
 date: 2026-12-07
-branche: fr3dv2-15-passe2
+branche: fr3dv2-15-passe3
 commit: abe8b12
 script: fr3d/blender/rendu_exploration.py
 echantillons: 128
