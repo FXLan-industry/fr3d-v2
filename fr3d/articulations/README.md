@@ -4,7 +4,16 @@
   (la marche d'abord). Un test vérifie que le registre et le document disent la même chose.
 - `base.py` : le contrat d'un module — `FICHE`, `MOUVEMENTS`, `pieces(cote)`, `centre(cote)`,
   `controles_propres(cote)`.
-- `c1_hanche.py` : **provisoire**, exemple qui fait tourner la chaîne ; voir docs/MODULE.md.
+- `c1_hanche.py` : **provisoire** (mécanisme complet, mesuré) — rotule à coque ajourée (le mécanisme de B2 réglé
+  pour une hanche : bille fixe sur le bassin, coque percée de lumières sur le fémur), axe polaire = axe mécanique ;
+  fiche docs/modules/C1-hanche.md.
+- `c2_genou.py` : **provisoire** (mécanisme complet, mesuré) — charnière (un DDL), axe 2,5 mm derrière la ligne
+  hanche–cheville, vis de serrage ; fiche docs/modules/C2-genou.md.
+- `c3_cheville.py` : **provisoire** (mécanisme complet, mesuré) — deux charnières en série, talo-crurale puis
+  sous-talienne oblique (42° / 23°) ; fiche docs/modules/C3-cheville.md.
+- `jambe.py` : les repères communs à C1, C2, C3 (centres, recul du genou, coupes des membrures de Dummy 13) — pas un
+  module, sans FICHE. `mesures_c1_c3.json` est l'artefact de leur scène Blender (`fr3d/blender/scene_jambes.py`) :
+  distances à chaque butée, poses fonctionnelles, section `degagement` pour FR3DV2-24.
 - `b3_coude.py` : **provisoire** (mécanisme complet, mesuré) — charnière unique à axe incliné, 15° d'angle
   de port ; fiche docs/modules/B3-coude.md. `mesures_b3_coude.json` est l'artefact de sa scène Blender
   (`fr3d/blender/scene_coude.py`) : jeu main–hanche et flexion maximale sur l'ossature entière.

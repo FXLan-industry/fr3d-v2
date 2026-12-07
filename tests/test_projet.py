@@ -88,7 +88,7 @@ class TestHanche(unittest.TestCase):
 
     def test_jeu_trop_faible_refuse(self):
         from dataclasses import replace
-        self.assertTrue(c1_hanche.controles_propres("L", replace(c1_hanche.PARAMS, jeu=0.01)))
+        self.assertTrue(c1_hanche.controles_propres("L", replace(c1_hanche.PARAMS, jeu_radial=0.001)))
 
 
 class TestPlanches(unittest.TestCase):

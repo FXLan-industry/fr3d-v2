@@ -96,7 +96,99 @@ def geometrie_et_controles(b: Build) -> dict:
     controles_epaule_poignet(b, rapport)
     controles_colonne_cou(b, rapport)
     controles_hanche_profondeur(b, rapport)
+    controles_jambe(b, rapport)
     return rapport
+
+
+def controles_jambe(b: Build, rapport: dict):
+    """Hanche C1, genou C2, cheville C3 (FR3DV2-4 étape 5, PR B) : un contrôle par exigence, sur les modules et sur
+    l'artefact de la scène (ossature entière)."""
+    from fr3d.articulations import c1_hanche as C1
+    from fr3d.articulations import c2_genou as C2
+    from fr3d.articulations import c3_cheville as C3
+    from fr3d.articulations import jambe as J
+    from fr3d.checks import jambe as cj
+    from fr3d.exploration import dummy13
+    rapport["jambe"] = []
+
+    def etape(titre, lignes, erreurs):
+        for ligne in lignes:
+            print(f"        {ligne}")
+        b.etape(titre, erreurs)
+        rapport["jambe"].append({"controle": titre, "mesures": lignes, "erreurs": erreurs})
+
+    for mod in (C1, C2, C3):
+        g = {p.nom[:-2]: p.maillage.miroir_x().empreinte() for p in mod.pieces("L")}
+        err = [f"{p.nom} n'est pas le miroir de {p.nom[:-2]}.L" for p in mod.pieces("R") if p.maillage.empreinte() != g[p.nom[:-2]]]
+        etape(f"{mod.FICHE.code}_{mod.FICHE.slug} : le côté droit est le miroir exact du gauche",
+              [f"{len(g)} pièces comparées par empreinte"], err)
+    chemin = RACINE / cj.ARTEFACT
+    art = json.loads(chemin.read_text(encoding="utf-8")) if chemin.is_file() else None
+    if art is None:
+        etape("C1/C2/C3 0. artefact de scène", [], [f"artefact de scène absent ({cj.ARTEFACT})"])
+        return
+    err = []
+    if art.get("parametres") != cj.parametres_scene():
+        err.append(f"artefact {cj.ARTEFACT} périmé : paramètres de C1, C2 ou C3 changés, relancer la scène")
+    if art.get("ossature", {}).get("reglages") != dummy13.reglages_dict():
+        err.append(f"artefact {cj.ARTEFACT} périmé : réglages de l'ossature changés, relancer la scène")
+    err += [f"scène : {e}" for e in art.get("erreurs", [])]
+    etape("C1/C2/C3 0. artefact de scène à jour, scène sans erreur", [f"{cj.ARTEFACT}, Blender {art.get('blender')}"], err)
+
+    bt = {cle: _butees(rapport, cle) for cle in cj.MODULES}
+    prem = {c: {mv: r["premiere_collision_corps_deg"] for mv, r in art["butees"]["C1_hanche"][c].items()} for c in COTES}
+    lignes, err = [], []
+    for cle, mod in (("C1_hanche", C1), ("C2_genou", C2), ("C3_cheville", C3)):
+        cibles = C1.CIBLES if mod is C1 else {m.nom: m.cible_deg for m in mod.MOUVEMENTS}
+        for c in COTES:
+            lignes.append(f"{cle} {c} : " + ", ".join(
+                f"{mv} {v}° (visée {'à mesurer' if cibles[mv] is None else f'{cibles[mv]:.0f}°'})" for mv, v in bt[cle][c].items()))
+            err += [f"{c} : {e}" for e in cj.controle_amplitudes(cle, bt[cle][c], cibles, prem[c] if mod is C1 else None)]
+    a = art["butees"]["C1_hanche"]["L"]["adduction"]
+    lignes.append(f"adduction (protocole : autre jambe fixée au repos) : butée {a['butee_deg']}°, premier contact avec "
+                  f"le corps {a['premiere_collision_corps_deg']}°")
+    etape("C1/C2/C3 1. amplitudes mesurées, à la cible (adduction : avant le contact avec l'autre jambe), symétriques",
+          lignes, err + cj.controle_symetrie(bt))
+
+    lignes = []
+    for cle in cj.MODULES:
+        for c in COTES:
+            for mv, r in art["butees"][cle][c].items():
+                lignes.append(f"{cle} {c} {mv} {r['butee_deg']}° : {cj.cm_h(r['distance_cm'])} ({r['paire']}) ; butée sur "
+                              f"{', '.join(r['butee_contact']) or '—'}")
+    etape("C1/C2/C3 2. aucun contact os contre os à aucun fond de course, paire nommée, butée sur une surface dédiée "
+          "(scène)", lignes, cj.controle_scene(art["butees"], bt))
+
+    ds = J.distance_signee_genou_ligne()
+    v = C2.valgus_deg()
+    p = cj.profondeurs(J.genou("L")[1], J.cheville("L")[1],
+                       json.loads((RACINE / "fr3d/exploration/mesures_silhouette.json").read_text(encoding="utf-8"))["details_silhouette"])
+    etape("C2_genou 3. axe 2 à 3 mm derrière la ligne hanche–cheville ; valgus mesuré sur l'axe ; genou et cheville "
+          "en profondeur après construction",
+          [f"distance signée axe du genou / ligne hanche–cheville : {ds:+.4f} cm (derrière)",
+           f"valgus sur l'axe de la charnière : à l'horizontale {v['axe_horizontale_deg']}°, à la perpendiculaire de "
+           f"l'axe mécanique {v['axe_perpendiculaire_axe_mecanique_deg']}° (une charnière n'en a pas ; l'angle des "
+           "cuisses va aux coques)",
+           f"genou y : ossature {p['genou']['ossature']:.2f} cm, silhouette {p['genou']['silhouette']:.2f} cm, écart "
+           f"{p['genou']['ecart']:+.2f} cm (le recul voulu de l'axe)",
+           f"cheville y : ossature {p['cheville']['ossature']:.2f} cm, silhouette {p['cheville']['silhouette']:.2f} cm, "
+           f"écart {p['cheville']['ecart']:+.2f} cm"],
+          cj.controle_genou(ds, v) + cj.controle_profondeurs(p, J.RECUL_AXE_GENOU_CM))
+
+    attendus = {cle: sorted(art["butees"][cle]["L"]) for cle in cj.MODULES}
+    err = cj.controle_degagement(art.get("degagement", {}), attendus)
+    if art.get("degagement") != cj.degagement(art["butees"]):
+        err.append("section degagement différente des mesures de butée")
+    etape("C1/C2/C3 4. dégagement par butée pour FR3DV2-24 (clé stable, cm et fraction de H, paire du maillage, pose)",
+          [f"{sum(len(v) for x in art['degagement'].values() for v in x.values())} entrées "
+           f"({', '.join(cj.MODULES)} × G / D)"], err)
+
+    lignes = []
+    for nom, r in art["poses_fonctionnelles"].items():
+        lignes.append(f"{nom} : " + ", ".join(f"{c} {cj.cm_h(pj['distance_cm'])} ({pj['paire']})"
+                                              for c, pj in sorted(r["par_jambe"].items())))
+    etape("C1/C2/C3 5. poses fonctionnelles (assise, à genoux, fente) : aucun contact (scène)", lignes,
+          cj.controle_poses(art["poses_fonctionnelles"]))
 
 
 def controles_hanche_profondeur(b: Build, rapport: dict):

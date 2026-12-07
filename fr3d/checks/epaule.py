@@ -227,7 +227,9 @@ def parametres_de(module) -> dict:
 def parametres_scene() -> dict:
     """Ce que l'artefact de scène consigne pour savoir s'il est périmé : paramètres de B2, B3 et B4."""
     from fr3d.articulations import b2_epaule, b3_coude, b4_poignet
-    return {"B2": parametres_de(b2_epaule), "B3": parametres_de(b3_coude), "B4": parametres_de(b4_poignet)}
+    from fr3d.checks.jambe import parametres_scene as jambes   # jambes C1 / C2 / C3 dans la scène (étape 5, PR B)
+    return {"B2": parametres_de(b2_epaule), "B3": parametres_de(b3_coude), "B4": parametres_de(b4_poignet),
+            "jambes": jambes()}
 
 
 def cm_h(v: float | None) -> str:

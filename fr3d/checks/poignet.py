@@ -189,9 +189,19 @@ def cibles_poignet(c: str) -> dict[str, tuple[str, ...]]:
     poitrine de Dummy 13 et la colonne A1 (la taille et l'abdomen de Dummy 13 ne sont plus montés) ; les pièces de
     A1 portées par l'os bassin sont du bassin."""
     from fr3d.articulations import a1_lombaire as A1
+    from fr3d.articulations import c1_hanche as C1
+    from fr3d.articulations import c2_genou as C2
     out = {k: [n.format(c=c) for n in v] for k, v in CIBLES_POIGNET.items()}
     for p in A1.pieces():
         out["bassin" if p.os == "FR2_os_bassin" else "torse"].append(p.nom)
+    # la hanche C1 (étape 5, PR B) : ses pièces fixées au bassin sont du bassin ; la coque et le fût du fémur, et la
+    # chape du genou C2 (os fémur), sont de la cuisse
+    for mod in (C1, C2):
+        for p in mod.pieces(c):
+            if p.os == "FR2_os_bassin":
+                out["bassin"].append(p.nom)
+            elif p.os == f"FR2_os_femur.{c}":
+                out["cuisse"].append(p.nom)
     return {k: tuple(sorted(v)) for k, v in out.items()}
 
 

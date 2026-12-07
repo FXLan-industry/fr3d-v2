@@ -110,6 +110,99 @@
       "butee_radiale_deg": 22.0,
       "butee_cubitale_deg": 32.0,
       "segments": 48
+    },
+    "jambes": {
+      "C1_hanche": {
+        "rayon_rotule": 2.3,
+        "jeu_radial": 0.03,
+        "epaisseur_coque": 0.6,
+        "rayon_tige": 0.7,
+        "jeu_lumiere": 0.05,
+        "demi_angle_meridien_deg": 30.0,
+        "butee_flexion_deg": 121.0,
+        "butee_extension_deg": 21.0,
+        "butee_abduction_deg": 46.0,
+        "butee_adduction_deg": 9.0,
+        "butee_rotation_interne_deg": 36.0,
+        "butee_rotation_externe_deg": 46.0,
+        "rayon_fut": 1.1,
+        "distance_butees": 5.5,
+        "rayon_butee": 0.5,
+        "rayon_bras_butee": 0.4,
+        "recul_bras_butee": 0.35,
+        "pas_coque_deg": 3.0,
+        "segments": 48
+      },
+      "C2_genou": {
+        "rayon_axe": 0.6,
+        "jeu_radial": 0.03,
+        "jeu_axial": 0.05,
+        "largeur_tenon": 3.0,
+        "rayon_tenon": 2.0,
+        "epaisseur_joue": 0.9,
+        "depassement_vis": 0.15,
+        "rayon_tete_vis": 1.0,
+        "epaisseur_tete_vis": 0.4,
+        "rayon_ecrou": 0.95,
+        "epaisseur_ecrou": 0.5,
+        "rayon_pont": 1.0,
+        "rayon_fut_femur": 1.2,
+        "rayon_fut_tibia": 1.2,
+        "rayon_bec": 0.5,
+        "butee_flexion_deg": 141.0,
+        "butee_extension_deg": 0.5,
+        "segments": 64
+      },
+      "C3_cheville": {
+        "rayon_axe_tc": 0.45,
+        "jeu_radial": 0.03,
+        "jeu_axial": 0.05,
+        "largeur_tenon_tc": 2.2,
+        "rayon_tenon_tc": 1.6,
+        "epaisseur_joue": 0.6,
+        "depassement_axe": 0.15,
+        "distance_pont_tc": 2.6,
+        "rayon_pont_tc": 0.6,
+        "rayon_bec_tc": 0.4,
+        "rayon_fut_tibia": 1.0,
+        "butee_dorsale_deg": 21.0,
+        "butee_plantaire_deg": 51.0,
+        "rayon_axe_st": 0.4,
+        "longueur_bague": 2.0,
+        "rayon_bague": 1.0,
+        "epaisseur_joue_st": 0.5,
+        "rayon_joue_st": 0.8,
+        "distance_pont_st": 2.2,
+        "rayon_pont_st": 0.45,
+        "rayon_bec_st": 0.35,
+        "rayon_col": 0.5,
+        "distance_col": 2.2,
+        "butee_inversion_deg": 21.0,
+        "butee_eversion_deg": 21.0,
+        "rayon_patte": 0.6,
+        "longueur_patte": 0.8,
+        "rayon_barre": 0.6,
+        "talon_y": -1.46,
+        "talon_z": 2.2,
+        "tete_metatarsiens_y": -16.71,
+        "tete_metatarsiens_z": 1.8,
+        "segments": 48
+      },
+      "jambe": {
+        "recul_axe_genou_cm": 0.25,
+        "y_cheville_cm": -5.6298,
+        "coupes": {
+          "cuisse": {
+            "bas": 0.6,
+            "haut": 1.85
+          },
+          "tibia": {
+            "haut": -0.6,
+            "bas": -2.2
+          },
+          "bassin_x": 0.47
+        }
+      }
     }
   },
   "ossature": {
@@ -166,6 +259,50 @@
           "boucles_de_coupe": 1,
           "ferme": true,
           "sommets_apres": 1265
+        }
+      },
+      "jambes": {
+        "bassin": {
+          "plan_y_local_cm_figurine": -0.47,
+          "boucles_de_coupe": 1,
+          "ferme": true,
+          "sommets_apres": 5205
+        },
+        "cuisse": {
+          "bas": {
+            "plan_y_local_cm_figurine": 0.32344,
+            "boucles_de_coupe": 1,
+            "ferme": true,
+            "sommets_apres": 941,
+            "plan_y_origine": 0.6,
+            "note": "plan en coordonnées étirées"
+          },
+          "haut": {
+            "plan_y_local_cm_figurine": 1.85,
+            "boucles_de_coupe": 2,
+            "ferme": true,
+            "sommets_apres": 891,
+            "plan_y_origine": 1.85,
+            "note": "plan en coordonnées étirées"
+          }
+        },
+        "tibia": {
+          "haut": {
+            "plan_y_local_cm_figurine": -0.83334,
+            "boucles_de_coupe": 1,
+            "ferme": true,
+            "sommets_apres": 4160,
+            "plan_y_origine": -0.6,
+            "note": "plan en coordonnées étirées"
+          },
+          "bas": {
+            "plan_y_local_cm_figurine": -2.21877,
+            "boucles_de_coupe": 1,
+            "ferme": true,
+            "sommets_apres": 132,
+            "plan_y_origine": -2.2,
+            "note": "plan en coordonnées étirées"
+          }
         }
       }
     },
@@ -468,12 +605,12 @@
             "paire": "FR2_sq_coude_tenon.L / D13_chest"
           },
           "bassin": {
-            "cm": 14.627,
-            "paire": "D13_forearm.L / D13_hips"
+            "cm": 12.9688,
+            "paire": "D13_forearm.L / FR2_sq_hanche_butee_flexion.L"
           },
           "cuisse": {
-            "cm": 22.9428,
-            "paire": "D13_hand.L / D13_thigh.L"
+            "cm": 15.2406,
+            "paire": "D13_forearm.L / FR2_sq_hanche_coque_pole.L"
           }
         }
       },
@@ -486,12 +623,12 @@
         "distances_cm": {
           "main_avant_bras": 1.0805,
           "poignet_corps": 8.3306,
-          "main_corps": 21.2456
+          "main_corps": 20.6983
         },
         "paires_les_plus_proches": {
           "main_avant_bras": "FR2_sq_poignet_col_main.L / FR2_sq_poignet_butee_extension.L",
           "poignet_corps": "FR2_sq_coude_tenon.L / D13_chest",
-          "main_corps": "D13_hand.L / D13_hip.L"
+          "main_corps": "D13_hand.L / FR2_sq_hanche_butee_flexion.L"
         },
         "poignet_corps_par_cible": {
           "torse": {
@@ -499,12 +636,12 @@
             "paire": "FR2_sq_coude_tenon.L / D13_chest"
           },
           "bassin": {
-            "cm": 14.627,
-            "paire": "D13_forearm.L / D13_hips"
+            "cm": 12.9688,
+            "paire": "D13_forearm.L / FR2_sq_hanche_butee_flexion.L"
           },
           "cuisse": {
-            "cm": 23.6848,
-            "paire": "D13_forearm.L / D13_thigh.L"
+            "cm": 15.2406,
+            "paire": "D13_forearm.L / FR2_sq_hanche_coque_pole.L"
           }
         }
       },
@@ -529,12 +666,12 @@
             "paire": "FR2_sq_coude_tenon.L / D13_chest"
           },
           "bassin": {
-            "cm": 14.627,
-            "paire": "D13_forearm.L / D13_hips"
+            "cm": 12.9688,
+            "paire": "D13_forearm.L / FR2_sq_hanche_butee_flexion.L"
           },
           "cuisse": {
-            "cm": 23.6848,
-            "paire": "D13_forearm.L / D13_thigh.L"
+            "cm": 15.2406,
+            "paire": "D13_forearm.L / FR2_sq_hanche_coque_pole.L"
           }
         }
       },
@@ -546,12 +683,12 @@
         "distances_cm": {
           "main_avant_bras": 0.6562,
           "poignet_corps": 8.3306,
-          "main_corps": 20.1516
+          "main_corps": 19.6638
         },
         "paires_les_plus_proches": {
           "main_avant_bras": "FR2_sq_poignet_col_main.L / FR2_sq_poignet_joue_cubitale.L",
           "poignet_corps": "FR2_sq_coude_tenon.L / D13_chest",
-          "main_corps": "D13_hand.L / D13_hip.L"
+          "main_corps": "D13_hand.L / FR2_sq_hanche_butee_flexion.L"
         },
         "poignet_corps_par_cible": {
           "torse": {
@@ -559,12 +696,12 @@
             "paire": "FR2_sq_coude_tenon.L / D13_chest"
           },
           "bassin": {
-            "cm": 14.627,
-            "paire": "D13_forearm.L / D13_hips"
+            "cm": 12.9688,
+            "paire": "D13_forearm.L / FR2_sq_hanche_butee_flexion.L"
           },
           "cuisse": {
-            "cm": 23.6848,
-            "paire": "D13_forearm.L / D13_thigh.L"
+            "cm": 15.2406,
+            "paire": "D13_forearm.L / FR2_sq_hanche_coque_pole.L"
           }
         }
       },
@@ -589,12 +726,12 @@
             "paire": "FR2_sq_coude_tenon.L / D13_chest"
           },
           "bassin": {
-            "cm": 14.627,
-            "paire": "D13_forearm.L / D13_hips"
+            "cm": 12.9688,
+            "paire": "D13_forearm.L / FR2_sq_hanche_butee_flexion.L"
           },
           "cuisse": {
-            "cm": 23.6848,
-            "paire": "D13_forearm.L / D13_thigh.L"
+            "cm": 15.2406,
+            "paire": "D13_forearm.L / FR2_sq_hanche_coque_pole.L"
           }
         }
       },
@@ -619,12 +756,12 @@
             "paire": "FR2_sq_coude_tenon.L / D13_chest"
           },
           "bassin": {
-            "cm": 14.627,
-            "paire": "D13_forearm.L / D13_hips"
+            "cm": 12.9688,
+            "paire": "D13_forearm.L / FR2_sq_hanche_butee_flexion.L"
           },
           "cuisse": {
-            "cm": 23.6848,
-            "paire": "D13_forearm.L / D13_thigh.L"
+            "cm": 15.2406,
+            "paire": "D13_forearm.L / FR2_sq_hanche_coque_pole.L"
           }
         }
       }
@@ -652,12 +789,12 @@
             "paire": "FR2_sq_coude_tenon.R / D13_chest"
           },
           "bassin": {
-            "cm": 14.6258,
-            "paire": "D13_forearm.R / D13_hips"
+            "cm": 12.9688,
+            "paire": "D13_forearm.R / FR2_sq_hanche_butee_flexion.R"
           },
           "cuisse": {
-            "cm": 22.9428,
-            "paire": "D13_hand.R / D13_thigh.R"
+            "cm": 15.2406,
+            "paire": "D13_forearm.R / FR2_sq_hanche_coque_pole.R"
           }
         }
       },
@@ -670,12 +807,12 @@
         "distances_cm": {
           "main_avant_bras": 1.0805,
           "poignet_corps": 8.3306,
-          "main_corps": 21.2456
+          "main_corps": 20.6983
         },
         "paires_les_plus_proches": {
           "main_avant_bras": "FR2_sq_poignet_col_main.R / FR2_sq_poignet_butee_extension.R",
           "poignet_corps": "FR2_sq_coude_tenon.R / D13_chest",
-          "main_corps": "D13_hand.R / D13_hip.R"
+          "main_corps": "D13_hand.R / FR2_sq_hanche_butee_flexion.R"
         },
         "poignet_corps_par_cible": {
           "torse": {
@@ -683,12 +820,12 @@
             "paire": "FR2_sq_coude_tenon.R / D13_chest"
           },
           "bassin": {
-            "cm": 14.6258,
-            "paire": "D13_forearm.R / D13_hips"
+            "cm": 12.9688,
+            "paire": "D13_forearm.R / FR2_sq_hanche_butee_flexion.R"
           },
           "cuisse": {
-            "cm": 23.6848,
-            "paire": "D13_forearm.R / D13_thigh.R"
+            "cm": 15.2406,
+            "paire": "D13_forearm.R / FR2_sq_hanche_coque_pole.R"
           }
         }
       },
@@ -713,12 +850,12 @@
             "paire": "FR2_sq_coude_tenon.R / D13_chest"
           },
           "bassin": {
-            "cm": 14.6258,
-            "paire": "D13_forearm.R / D13_hips"
+            "cm": 12.9688,
+            "paire": "D13_forearm.R / FR2_sq_hanche_butee_flexion.R"
           },
           "cuisse": {
-            "cm": 23.6848,
-            "paire": "D13_forearm.R / D13_thigh.R"
+            "cm": 15.2406,
+            "paire": "D13_forearm.R / FR2_sq_hanche_coque_pole.R"
           }
         }
       },
@@ -730,12 +867,12 @@
         "distances_cm": {
           "main_avant_bras": 0.6562,
           "poignet_corps": 8.3306,
-          "main_corps": 20.1516
+          "main_corps": 19.6638
         },
         "paires_les_plus_proches": {
           "main_avant_bras": "FR2_sq_poignet_col_main.R / FR2_sq_poignet_joue_cubitale.R",
           "poignet_corps": "FR2_sq_coude_tenon.R / D13_chest",
-          "main_corps": "D13_hand.R / D13_hip.R"
+          "main_corps": "D13_hand.R / FR2_sq_hanche_butee_flexion.R"
         },
         "poignet_corps_par_cible": {
           "torse": {
@@ -743,12 +880,12 @@
             "paire": "FR2_sq_coude_tenon.R / D13_chest"
           },
           "bassin": {
-            "cm": 14.6258,
-            "paire": "D13_forearm.R / D13_hips"
+            "cm": 12.9688,
+            "paire": "D13_forearm.R / FR2_sq_hanche_butee_flexion.R"
           },
           "cuisse": {
-            "cm": 23.6848,
-            "paire": "D13_forearm.R / D13_thigh.R"
+            "cm": 15.2406,
+            "paire": "D13_forearm.R / FR2_sq_hanche_coque_pole.R"
           }
         }
       },
@@ -773,12 +910,12 @@
             "paire": "FR2_sq_coude_tenon.R / D13_chest"
           },
           "bassin": {
-            "cm": 14.6258,
-            "paire": "D13_forearm.R / D13_hips"
+            "cm": 12.9688,
+            "paire": "D13_forearm.R / FR2_sq_hanche_butee_flexion.R"
           },
           "cuisse": {
-            "cm": 23.6848,
-            "paire": "D13_forearm.R / D13_thigh.R"
+            "cm": 15.2406,
+            "paire": "D13_forearm.R / FR2_sq_hanche_coque_pole.R"
           }
         }
       },
@@ -803,12 +940,12 @@
             "paire": "FR2_sq_coude_tenon.R / D13_chest"
           },
           "bassin": {
-            "cm": 14.6258,
-            "paire": "D13_forearm.R / D13_hips"
+            "cm": 12.9688,
+            "paire": "D13_forearm.R / FR2_sq_hanche_butee_flexion.R"
           },
           "cuisse": {
-            "cm": 23.6848,
-            "paire": "D13_forearm.R / D13_thigh.R"
+            "cm": 15.2406,
+            "paire": "D13_forearm.R / FR2_sq_hanche_coque_pole.R"
           }
         }
       }
@@ -829,7 +966,7 @@
   "cameras": {
     "epaule_face": {
       "objet": "REF_camera_epaule_face",
-      "ortho_scale_cm": 476.579,
+      "ortho_scale_cm": 447.416,
       "resolution": [
         2880,
         1640
@@ -837,7 +974,7 @@
     },
     "epaule_trois-quarts": {
       "objet": "REF_camera_epaule_trois-quarts",
-      "ortho_scale_cm": 476.579,
+      "ortho_scale_cm": 447.416,
       "resolution": [
         2880,
         1640
@@ -845,7 +982,7 @@
     },
     "epaule_profil": {
       "objet": "REF_camera_epaule_profil",
-      "ortho_scale_cm": 476.579,
+      "ortho_scale_cm": 447.416,
       "resolution": [
         2880,
         1640
@@ -853,7 +990,7 @@
     },
     "poignet_face": {
       "objet": "REF_camera_poignet_face",
-      "ortho_scale_cm": 368.34,
+      "ortho_scale_cm": 356.875,
       "resolution": [
         2880,
         1640
@@ -861,7 +998,7 @@
     },
     "poignet_trois-quarts": {
       "objet": "REF_camera_poignet_trois-quarts",
-      "ortho_scale_cm": 368.34,
+      "ortho_scale_cm": 360.614,
       "resolution": [
         2880,
         1640
@@ -869,7 +1006,7 @@
     },
     "poignet_profil": {
       "objet": "REF_camera_poignet_profil",
-      "ortho_scale_cm": 368.34,
+      "ortho_scale_cm": 339.177,
       "resolution": [
         2880,
         1640

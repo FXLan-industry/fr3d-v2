@@ -183,8 +183,9 @@ class TestP1DeuxDDL(unittest.TestCase):
         self.assertEqual(cp.controle_deux_ddl(cp.degres_de_liberte_poignet(B4, "L")), [])
 
     def test_echoue_sur_une_rotule(self):
-        p = {q.nom.split("_")[-1][:-2]: q.maillage for q in c1_hanche.pieces("L")}
-        ddl = {"rotule": degres_de_liberte([p["cotyle"]], [p["tete"]], c1_hanche.centre("L"), (0.0, 1.0, 0.0))}
+        # une rotule nue (tête sphérique dans un cotyle à lèvre) : l'ancienne hanche d'essai de FR3DV2-3
+        from fr3d.mesh.primitives import calotte, sphere
+        ddl = {"rotule": degres_de_liberte([calotte(2.25, 2.75, 100.0)], [sphere(2.2)], (0.0, 0.0, 0.0), (0.0, 1.0, 0.0))}
         self.assertTrue(any("plus d'un degré" in e for e in cp.controle_deux_ddl(ddl)))
 
 

@@ -243,4 +243,11 @@ def parametres_scene() -> dict:
     return {"A1": {"rotule": dataclasses.asdict(A1.ROTULE), "base_thorax": A1.HAUTEUR_BASE_THORAX_CM,
                    "y_axe": A1.PROFONDEUR_HANCHE_Y_CM, "rotules": A1.NOMBRE_ROTULES,
                    "premiere": A1.PREMIERE_ROTULE_SUR_HANCHE_CM},
-            "A4": {"rotule": dataclasses.asdict(A4.ROTULE), "rotules": A4.NOMBRE_ROTULES, "axe_cou_y": A4.AXE_COU_Y_CM}}
+            "A4": {"rotule": dataclasses.asdict(A4.ROTULE), "rotules": A4.NOMBRE_ROTULES, "axe_cou_y": A4.AXE_COU_Y_CM},
+            # les jambes C1 / C2 / C3 sont dans la scène depuis l'étape 5 (PR B)
+            "jambes": _parametres_jambes()}
+
+
+def _parametres_jambes() -> dict:
+    from fr3d.checks.jambe import parametres_scene as pj
+    return pj()

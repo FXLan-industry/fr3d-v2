@@ -25,6 +25,9 @@ Un module `provisoire` peut avoir des écarts d'amplitude ; un module `livre` n'
 
 ## Exemple rempli — C1 Hanche
 
+> **Historique (FR3DV2-3).** Cette hanche d'essai est remplacée par la hanche de l'étape 5 (PR B) :
+> `docs/modules/C1-hanche.md`. L'exemple reste ici pour la forme de la fiche ; ses chiffres ne sont plus ceux du code.
+
 > ⚠️ **TOUTES LES VALEURS CI-DESSOUS SONT PROVISOIRES.** Cette hanche est une géométrie d'essai
 > qui fait tourner la chaîne build → contrôles → Blender. Ce n'est pas la hanche du projet :
 > aucune cote n'est validée, aucune ne vient d'une mesure. Elle sera remplacée par le ticket hanche,

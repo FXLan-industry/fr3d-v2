@@ -202,7 +202,11 @@ class TestArtefact(unittest.TestCase):
                     self.assertAlmostEqual(ART[etat]["reperes"][c][k], o[k], delta=1e-3, msg=f"{etat} {c} {k}")
             self.assertAlmostEqual(ART[etat]["sommet_cm"], 160.0, delta=1e-3)
             self.assertAlmostEqual(ART[etat]["hauteur_cm"], 160.0, delta=1e-3)
-        self.assertEqual(ART["avant"]["etendue_z_cm"], ART["apres"]["etendue_z_cm"])
+        # le haut ne bouge pas ; le bas est le pied de C3 depuis l'étape 5, PR B (au-dessus du sol, sous l'ancienne
+        # pièce de cheville de Dummy 13)
+        self.assertEqual(ART["avant"]["etendue_z_cm"][1], ART["apres"]["etendue_z_cm"][1])
+        self.assertGreater(ART["apres"]["etendue_z_cm"][0], 0.0)
+        self.assertLess(ART["apres"]["etendue_z_cm"][0], ART["avant"]["etendue_z_cm"][0])
 
     def test_jeu_main_hanche_apres(self):
         for c in ("L", "R"):
