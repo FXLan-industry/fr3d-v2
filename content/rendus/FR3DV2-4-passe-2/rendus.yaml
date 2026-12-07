@@ -1,0 +1,34 @@
+ticket: FR3DV2-4
+projet: fr3dv2
+passe: 2
+titre: Longueurs — centre de hanche mesuré sur la silhouette, fémur corrigé, avant / après
+date: 2026-12-07
+branche: fr3dv2-4-longueurs
+commit: 7ba3add
+script: fr3d/blender/rendu_longueurs.py
+echantillons: 128
+eclairage: doux
+cotes_affichees: true
+note_cotes: >
+  Valeurs mesurées sur les maillages posés (centres relus sur les objets, écarts au repère de la
+  silhouette, longueurs, hauteur totale, jeu main-hanche) ; artefacts fr3d/exploration/mesures_longueurs.json
+  (scène fr3d/blender/scene_longueurs.py) et fr3d/exploration/mesures_silhouette.json, au commit 7ba3add.
+  Aucune n'est à relever sur l'image.
+attribution: >
+  Ossature : Dummy 13 v1.0 et Dummy 13 Feminine torso, © 2024 Gabriel Rosiak (soozafone, Lucky 13 Toys),
+  CC BY 4.0, printables.com/model/981111 et printables.com/model/981895 — déshabillée, attaches retirées,
+  clip de coude retiré et œils de charnière coupés, genou, épaule, avant-bras, hanche et fémur réglés, mise à
+  l'échelle et recolorée. Silhouette : Human Base Meshes v1.4.1, Blender Foundation, CC0.
+planches:
+  - fichier: face-repos-longueurs.png
+    vue: face
+    pose: repos
+    sujet: longueurs
+    legende: "avant / après, même échelle : hanche −3,45 cm sur la silhouette (81,14 cm), fémur 42,59 → 39,13 cm, colonne +3,45 cm, hauteur 160,00 cm ; genou +0,04 mm, cheville +0,22 mm"
+    largeur_px: 2880
+  - fichier: profil-repos-longueurs.png
+    vue: profil
+    pose: repos
+    sujet: longueurs
+    legende: "même chose de profil ; la hauteur de hanche de la silhouette est mesurée au pli de l'aine (anneau vert sur la peau)"
+    largeur_px: 2880
