@@ -168,7 +168,10 @@
     "echelle": 11.816839,
     "reglages": {
       "genou_cm_160": 2.9,
-      "epaules_cm_160": 0.0
+      "epaules_cm_160": 0.0,
+      "epaule_haut_cm_160": 2.3,
+      "avant_bras_cm_160": 1.5,
+      "hanche_cm_160": 4.0
     },
     "objets_montes": [
       "D13_abdomen",
@@ -410,231 +413,264 @@
     "angle_bras_mesure_deg": 21.6665,
     "angle_avant_bras_mesure_deg": 27.2465,
     "L": {
-      "angle_bras_mesure_silhouette_deg": 21.6137,
-      "angle_avant_bras_mesure_silhouette_deg": 27.2784,
-      "angle_bras_mesure_deg": 21.6665,
-      "angle_avant_bras_mesure_deg": 27.2465,
       "angle_bras_applique_deg": 21.6665,
       "angle_avant_bras_applique_deg": 27.2465,
-      "angle_epaule_poignet_silhouette_deg": 24.1637,
-      "angle_epaule_poignet_ossature_deg": 23.7481,
-      "distance_epaule_poignet_ossature_cm": 47.451,
-      "poignet_ossature_vs_silhouette_cm": 5.3503,
-      "poignet_silhouette_xyz": [
-        68.547,
-        23.2054,
-        83.3867
-      ],
-      "coude_silhouette_xyz": [
-        58.4916,
-        29.4424,
-        102.8867
-      ],
-      "epaule_silhouette_xyz": [
-        48.6218,
-        28.6288,
-        127.7977
-      ],
-      "ecart_axe_bras_deg": 0.4156,
-      "poignet_ossature_vs_silhouette_sans_elargissement_cm": 5.3502
+      "distance_epaule_poignet_cm": 48.9483
     },
     "R": {
-      "angle_bras_mesure_silhouette_deg": 21.7193,
-      "angle_avant_bras_mesure_silhouette_deg": 27.2145,
-      "angle_bras_mesure_deg": 21.6665,
-      "angle_avant_bras_mesure_deg": 27.2465,
       "angle_bras_applique_deg": 21.6665,
       "angle_avant_bras_applique_deg": 27.2465,
-      "angle_epaule_poignet_silhouette_deg": 24.2032,
-      "angle_epaule_poignet_ossature_deg": 23.7481,
-      "distance_epaule_poignet_ossature_cm": 47.451,
-      "poignet_ossature_vs_silhouette_cm": 5.4542,
-      "poignet_silhouette_xyz": [
-        1.3381,
-        23.0483,
-        83.1367
-      ],
-      "coude_silhouette_xyz": [
-        11.4946,
-        29.3321,
-        102.8867
-      ],
-      "epaule_silhouette_xyz": [
-        21.4564,
-        28.6177,
-        127.8952
-      ],
-      "ecart_axe_bras_deg": 0.4551,
-      "poignet_ossature_vs_silhouette_sans_elargissement_cm": 5.4542
+      "distance_epaule_poignet_cm": 48.9483
     }
   },
-  "epaules": {
-    "constante": "fr3d.exploration.dummy13.ELARGISSEMENT_EPAULES_CM_160",
-    "delta_cm_160": 0.0,
-    "delta_fraction_h": 0.0,
-    "reference": "ossature contre ossature : main <-> frame-hips + pivot de hanche + cuisse, bras le long du corps",
-    "delta_sans_contact_cm_160": 10.2,
-    "delta_minimal_mesure_cm_160": 14.2,
-    "delta_minimal_fraction_h": 0.08875,
-    "essais": [
-      {
-        "delta_cm": 0,
-        "jeu_min_cm": -1.0
+  "leviers": {
+    "jeux": {
+      "depart": {
+        "L": {
+          "jeu_main_hanche_cm": -1.0,
+          "piece_la_plus_proche": "D13_hips",
+          "jeu_avant_bras_hanche_cm": -1.0,
+          "jeu_main_peau_silhouette_cm": -6.5113
+        },
+        "R": {
+          "jeu_main_hanche_cm": -1.0,
+          "piece_la_plus_proche": "D13_hips",
+          "jeu_avant_bras_hanche_cm": -1.0,
+          "jeu_main_peau_silhouette_cm": -6.4691
+        }
       },
-      {
-        "delta_cm": 1,
-        "jeu_min_cm": -1.0
+      "1": {
+        "L": {
+          "jeu_main_hanche_cm": -1.0,
+          "piece_la_plus_proche": "D13_hip.L",
+          "jeu_avant_bras_hanche_cm": -1.0,
+          "jeu_main_peau_silhouette_cm": -6.7568
+        },
+        "R": {
+          "jeu_main_hanche_cm": -1.0,
+          "piece_la_plus_proche": "D13_hip.R",
+          "jeu_avant_bras_hanche_cm": -1.0,
+          "jeu_main_peau_silhouette_cm": -6.764
+        }
       },
-      {
-        "delta_cm": 2,
-        "jeu_min_cm": -1.0
+      "1+2": {
+        "L": {
+          "jeu_main_hanche_cm": 2.5245,
+          "piece_la_plus_proche": "D13_thigh.L",
+          "jeu_avant_bras_hanche_cm": 1.2268,
+          "jeu_main_peau_silhouette_cm": -1.3249
+        },
+        "R": {
+          "jeu_main_hanche_cm": 2.5245,
+          "piece_la_plus_proche": "D13_thigh.R",
+          "jeu_avant_bras_hanche_cm": 1.227,
+          "jeu_main_peau_silhouette_cm": -1.2421
+        }
       },
-      {
-        "delta_cm": 3,
-        "jeu_min_cm": -1.0
-      },
-      {
-        "delta_cm": 4,
-        "jeu_min_cm": -1.0
-      },
-      {
-        "delta_cm": 5,
-        "jeu_min_cm": -1.0
-      },
-      {
-        "delta_cm": 6,
-        "jeu_min_cm": -1.0
-      },
-      {
-        "delta_cm": 7,
-        "jeu_min_cm": -1.0
-      },
-      {
-        "delta_cm": 8,
-        "jeu_min_cm": -1.0
-      },
-      {
-        "delta_cm": 9,
-        "jeu_min_cm": -1.0
-      },
-      {
-        "delta_cm": 10,
-        "jeu_min_cm": -1.0
-      },
-      {
-        "delta_cm": 10.1,
-        "jeu_min_cm": -1.0
-      },
-      {
-        "delta_cm": 10.2,
-        "jeu_min_cm": 0.0135
-      },
-      {
-        "delta_cm": 11,
-        "jeu_min_cm": 0.4135
-      },
-      {
-        "delta_cm": 12,
-        "jeu_min_cm": 0.9135
-      },
-      {
-        "delta_cm": 13,
-        "jeu_min_cm": 1.4135
-      },
-      {
-        "delta_cm": 14,
-        "jeu_min_cm": 1.9135
-      },
-      {
-        "delta_cm": 14.1,
-        "jeu_min_cm": 1.9635
-      },
-      {
-        "delta_cm": 14.2,
-        "jeu_min_cm": 2.0135
-      },
-      {
-        "delta_cm": 15,
-        "jeu_min_cm": 2.4135
+      "1+2+3": {
+        "L": {
+          "jeu_main_hanche_cm": 2.5245,
+          "piece_la_plus_proche": "D13_thigh.L",
+          "jeu_avant_bras_hanche_cm": 1.2268,
+          "jeu_main_peau_silhouette_cm": -1.3249
+        },
+        "R": {
+          "jeu_main_hanche_cm": 2.5245,
+          "piece_la_plus_proche": "D13_thigh.R",
+          "jeu_avant_bras_hanche_cm": 1.227,
+          "jeu_main_peau_silhouette_cm": -1.2421
+        }
       }
-    ],
-    "jeu_vise_cm": 2.0,
+    },
     "valeur_contact": -1.0,
-    "jeu_avant": {
-      "L": {
-        "jeu_main_hanche_cm": -1.0,
-        "piece_la_plus_proche": "D13_hips",
-        "jeu_avant_bras_hanche_cm": -1.0,
-        "jeu_main_peau_silhouette_cm": -6.5113
+    "contacts_nouveaux_par_rapport_au_depart": {
+      "depart": [],
+      "1": [
+        "D13_forearm.L / D13_thigh.L",
+        "D13_forearm.R / D13_thigh.R"
+      ],
+      "1+2": [],
+      "1+2+3": []
+    },
+    "contacts_disparus_par_rapport_au_depart": {
+      "depart": [],
+      "1": [
+        "D13_hand.L / D13_hips",
+        "D13_hand.R / D13_hips"
+      ],
+      "1+2": [
+        "D13_forearm.L / D13_hip.L",
+        "D13_forearm.L / D13_hips",
+        "D13_forearm.R / D13_hip.R",
+        "D13_forearm.R / D13_hips",
+        "D13_hand.L / D13_hip.L",
+        "D13_hand.L / D13_hips",
+        "D13_hand.L / D13_thigh.L",
+        "D13_hand.R / D13_hip.R",
+        "D13_hand.R / D13_hips",
+        "D13_hand.R / D13_thigh.R"
+      ],
+      "1+2+3": [
+        "D13_forearm.L / D13_hip.L",
+        "D13_forearm.L / D13_hips",
+        "D13_forearm.R / D13_hip.R",
+        "D13_forearm.R / D13_hips",
+        "D13_hand.L / D13_hip.L",
+        "D13_hand.L / D13_hips",
+        "D13_hand.L / D13_thigh.L",
+        "D13_hand.R / D13_hip.R",
+        "D13_hand.R / D13_hips",
+        "D13_hand.R / D13_thigh.R"
+      ]
+    },
+    "levier_1": {
+      "remontee_epaule_cm": 2.3,
+      "allongement_avant_bras_cm": 1.5,
+      "remontee_hanche_cm": 4.0,
+      "fractions_h": {
+        "epaule": 0.01437,
+        "avant_bras": 0.00937,
+        "hanche": 0.025
       },
-      "R": {
-        "jeu_main_hanche_cm": -1.0,
-        "piece_la_plus_proche": "D13_hips",
-        "jeu_avant_bras_hanche_cm": -1.0,
-        "jeu_main_peau_silhouette_cm": -6.4691
+      "hauteur_cm": {
+        "avant": 160.0,
+        "apres": 160.0
+      },
+      "absorption_colonne_cm": {
+        "taille": 2.12,
+        "abdomen": 1.88
+      },
+      "segments_cm": {
+        "femur": {
+          "avant": 38.5869,
+          "apres": 42.5869
+        },
+        "tibia": {
+          "avant": 33.7322,
+          "apres": 33.7322
+        },
+        "bras": {
+          "avant": 26.2334,
+          "apres": 26.2334
+        },
+        "avant_bras": {
+          "avant": 21.2703,
+          "apres": 22.7703
+        },
+        "colonne_hanche_torse": {
+          "avant": 28.3604,
+          "apres": 24.3604
+        },
+        "cou": {
+          "avant": 11.8168,
+          "apres": 11.8168
+        }
+      },
+      "clavicule": {
+        "elevation_deg": 16.1441,
+        "longueur_cm": 8.2718,
+        "centre_epaule_x_avant_cm": 14.1802,
+        "centre_epaule_x_apres_cm": 13.854,
+        "entraxe_epaules_apres_cm": 27.708,
+        "entraxe_epaules_silhouette_cm": 27.2436
+      },
+      "centres_hanche_x_cm": {
+        "avant": 9.453471,
+        "apres": 9.453471
+      },
+      "reperes": {
+        "epaule": {
+          "avant": 125.4948,
+          "apres": 127.7948,
+          "silhouette": 127.7977,
+          "ecart_apres_cm": -0.0029
+        },
+        "coude": {
+          "avant": 99.2614,
+          "apres": 101.5614,
+          "silhouette": 100.9904,
+          "ecart_apres_cm": 0.571
+        },
+        "poignet": {
+          "avant": 77.9911,
+          "apres": 78.7911,
+          "silhouette": 78.1811,
+          "ecart_apres_cm": 0.61
+        },
+        "hanche": {
+          "avant": 80.5908,
+          "apres": 84.5908,
+          "reference_drillis_contini": 84.8,
+          "ecart_apres_cm": -0.2092
+        },
+        "genou": {
+          "avant": 42.004,
+          "apres": 42.004,
+          "silhouette": 42.0,
+          "ecart_apres_cm": 0.004
+        },
+        "cou_pivot": {
+          "avant": 144.9926,
+          "apres": 144.9926
+        },
+        "sommet": {
+          "avant": 160.0,
+          "apres": 160.0
+        }
       }
     },
-    "jeu_apres": {
-      "L": {
-        "jeu_main_hanche_cm": -1.0,
-        "piece_la_plus_proche": "D13_hips",
-        "jeu_avant_bras_hanche_cm": -1.0,
-        "jeu_main_peau_silhouette_cm": -6.5113
-      },
-      "R": {
-        "jeu_main_hanche_cm": -1.0,
-        "piece_la_plus_proche": "D13_hips",
-        "jeu_avant_bras_hanche_cm": -1.0,
-        "jeu_main_peau_silhouette_cm": -6.4691
+    "levier_2": {
+      "valgus_deg": 15.0,
+      "nature": "pose de comparaison",
+      "pivot": "œil bas du clip de coude, rotation dans le plan frontal"
+    },
+    "barre": {
+      "largeur_os_contre_os_cm": 25.9957,
+      "largeur_bitrochanterienne_silhouette_cm": 35.4604,
+      "a_hauteur_cm": 73.59,
+      "methode": "largeur max. du corps de la silhouette (mains exclues) entre 12 cm sous et 2 cm au-dessus des centres de hanche de l'ossature",
+      "depassement_cm": -9.4647,
+      "amincissement_applique_cm": 0.0,
+      "largeur_apres_cm": 25.9957
+    },
+    "main": {
+      "epaisseur_x_cm": 9.8132,
+      "largeur_y_cm": 16.978,
+      "longueur_z_cm": 20.6611,
+      "fractions_h": {
+        "epaisseur": 0.06133,
+        "largeur": 0.10611,
+        "longueur": 0.12913
       }
     },
-    "jeu_avec_delta_minimal": {
-      "L": {
-        "jeu_main_hanche_cm": 2.0135,
-        "piece_la_plus_proche": "D13_thigh.L",
-        "jeu_avant_bras_hanche_cm": 5.3514,
-        "jeu_main_peau_silhouette_cm": -0.307
+    "poignet_apose_vs_silhouette_cm": {
+      "passe_2": {
+        "L": 5.3503,
+        "R": 5.4542
       },
-      "R": {
-        "jeu_main_hanche_cm": 2.0135,
-        "piece_la_plus_proche": "D13_thigh.R",
-        "jeu_avant_bras_hanche_cm": 5.0198,
-        "jeu_main_peau_silhouette_cm": -0.2328
+      "levier_1": {
+        "L": 5.1906,
+        "R": 5.3354
       }
-    },
-    "clavicule_avec_delta_minimal_cm_160": 15.3718,
-    "entraxe_epaules_avec_delta_minimal_cm": 42.5604,
-    "largeur_hors_tout_avec_delta_minimal_cm": 49.6504,
-    "clavicule_avant_cm_160": 8.2718,
-    "clavicule_apres_cm_160": 8.2718,
-    "entraxe_epaules_avant_cm": 28.3604,
-    "entraxe_epaules_apres_cm": 28.3604,
-    "entraxe_epaules_silhouette_cm": 27.2436,
-    "largeur_epaules_silhouette_cm": 41.7005,
-    "largeur_hors_tout_bras_au_corps_ossature_cm": 35.4504,
-    "axe_bras_vertical_ecart_deg": 0.0,
-    "poignet_apose_vs_silhouette_avec_delta_minimal_cm": {
-      "L": 8.6821,
-      "R": 8.6528
     }
   },
   "mesures_figurine_cm_de_figurine": {
     "hauteur": 13.54,
     "hauteur_tete": 1.75,
     "hauteur_menton": 11.79,
-    "hauteur_epaule": 10.62,
-    "hauteur_coude": 8.4,
-    "hauteur_poignet": 6.6,
-    "hauteur_hanche": 6.82,
+    "hauteur_epaule": 10.8146,
+    "hauteur_coude": 8.5946,
+    "hauteur_poignet": 6.6677,
+    "hauteur_hanche": 7.1585,
     "hauteur_genou": 3.5546,
     "hauteur_cheville": 0.7,
-    "longueur_femur": 3.2654,
+    "longueur_femur": 3.6039,
     "longueur_tibia": 2.8546,
     "longueur_bras": 2.22,
-    "longueur_avant_bras": 1.8,
+    "longueur_avant_bras": 1.9269,
     "ecart_centres_hanches": 1.6,
-    "ecart_centres_epaules": 2.4,
-    "largeur_epaules": 3.2,
+    "ecart_centres_epaules": 2.3448,
+    "largeur_epaules": 3.1448,
     "largeur_bassin": 2.4,
     "tour_taille": 3.9914,
     "epaisseur_cuisse": 1.2,
@@ -644,24 +680,24 @@
   },
   "ecarts_retenus": [
     {
-      "cle": "hauteur_epaule",
-      "libelle": "centre d'épaule",
-      "ecart_h": 0.01439,
-      "ecart_cm_160": 2.30292,
+      "cle": "hauteur_poignet",
+      "libelle": "centre de poignet",
+      "ecart_h": -0.00381,
+      "ecart_cm_160": -0.61003,
+      "nature": "ossature"
+    },
+    {
+      "cle": "longueur_bras",
+      "libelle": "longueur bras",
+      "ecart_h": 0.00359,
+      "ecart_cm_160": 0.57401,
       "nature": "ossature"
     },
     {
       "cle": "hauteur_coude",
       "libelle": "centre de coude",
-      "ecart_h": 0.01081,
-      "ecart_cm_160": 1.72891,
-      "nature": "ossature"
-    },
-    {
-      "cle": "longueur_avant_bras",
-      "libelle": "longueur avant-bras",
-      "ecart_h": 0.00962,
-      "ecart_cm_160": 1.53893,
+      "ecart_h": -0.00357,
+      "ecart_cm_160": -0.57109,
       "nature": "ossature"
     }
   ],
@@ -692,6 +728,14 @@
       "objet": "REF_camera_calque_profil",
       "ortho_scale_cm": 207.36
     }
+  },
+  "camera_triptyque": {
+    "objet": "REF_camera_triptyque",
+    "ortho_scale_cm": 442.202,
+    "resolution": [
+      2880,
+      1640
+    ]
   },
   "coques_dans_la_scene": [],
   "erreurs": []

@@ -305,9 +305,9 @@ BASSIN = ("D13_hips", "D13_hip.{c}", "D13_thigh.{c}")
 CONTACT = -1.0  # valeur conventionnelle : les maillages se coupent (interpénétration)
 
 
-def jeux_main_hanche(gabarits, torse, reglages, s, decal, sil_bvh=None):
+def jeux_main_hanche(gabarits, torse, reglages, s, decal, sil_bvh=None, abduction=(0.0, 0.0)):
     """Jeu main -> hanche/bassin DE L'OSSATURE, bras le long du corps, par côté (cm de scène)."""
-    P = {p.instance: p for p in d13.placements(torse, reglages)}
+    P = {p.instance: p for p in d13.placements(torse, reglages, abduction)}
     out = {}
     for c, _ in COTES:
         def pts(inst):
@@ -347,34 +347,36 @@ def jeu_signe(co, bvh) -> float:
     return m
 
 
-def recherche_epaules(gabarits, torse, s, decal, cible, pas, maxi=40.0):
-    """Plus petit élargissement total δ (cm à 1,60 m, au pas `pas`) qui donne (a) plus aucun contact,
-    (b) au moins `cible` de jeu, des deux côtés. Balayage au cm puis affinage au pas : le jeu ne fait
-    que croître avec δ (la main s'écarte, le bassin ne bouge pas)."""
-    essais = {}
+def contacts(gabarits, torse, reglages, s, abduction) -> set:
+    """Paires de pièces dont les maillages se coupent (les liaisons bille/cuvette en font partie)."""
+    P = {p.instance: p for p in d13.placements(torse, reglages, abduction)}
+    arbres = {}
+    for nom, p in sorted(P.items()):
+        co = monde_np(p, coords_locales(gabarits[p.cle]), s, (0.0, 0.0, 0.0))
+        arbres[nom] = (bvh_de(co, gabarits[p.cle]), co.min(0), co.max(0))
+    out = set()
+    noms = sorted(arbres)
+    for i, a in enumerate(noms):
+        for b in noms[i + 1:]:
+            (ta, la, ha), (tb, lb, hb) = arbres[a], arbres[b]
+            if np.any(ha < lb) or np.any(hb < la):
+                continue
+            if ta.overlap(tb):
+                out.add((a, b))
+    return out
 
-    def jeu(dlt):
-        dlt = round(dlt, 6)
-        if dlt not in essais:
-            j = jeux_main_hanche(gabarits, torse, d13.Reglages(d13.DECALAGE_GENOU_CM_160, dlt), s, decal)
-            essais[dlt] = min(j[c]["jeu_main_hanche_cm"] for c, _ in COTES)
-        return essais[dlt]
 
-    def premier(test):
-        k = 0
-        while k <= maxi and not test(jeu(k)):
-            k += 1
-        if k > maxi:
-            return None
-        lo = k - 1 if k > 0 else 0
-        n = 0
-        while n * pas < (k - lo) - 1e-9 and not test(jeu(lo + n * pas)):
-            n += 1
-        return round(lo + n * pas, 6)
-    sans_contact = premier(lambda v: v >= 0.0)
-    vise = premier(lambda v: v >= cible)
-    return {"delta_sans_contact_cm": sans_contact, "delta_jeu_vise_cm": vise,
-            "essais": [{"delta_cm": k, "jeu_min_cm": round(v, 4)} for k, v in sorted(essais.items())]}
+def largeur_silhouette(pts_sil, z0, z1, pas=0.25):
+    """Largeur du corps de la silhouette (mains et bras exclus) : maximum entre z0 et z1, et sa hauteur."""
+    N = sil.Nuage(pts_sil)
+    best = (0.0, None)
+    z = z0
+    while z <= z1:
+        w = sil.largeur_corps(N.tranche(z))
+        if w > best[0]:
+            best = (w, z)
+        z += pas
+    return best
 
 
 # ------------------------------------------------------------------------------------------ mise en scène
@@ -428,8 +430,32 @@ def cameras(sc, prefixe, pts_tous, echelle=None):
     return cams, echelle
 
 
+def camera_triptyque(sc, pts, largeur_px, hauteur_px):
+    """Caméra de face, orthographique, cadrant les trois états côte à côte avec la place des titres."""
+    xs, zs = [p[0] for p in pts], [p[2] for p in pts]
+    l, h = max(xs) - min(xs), max(zs) - min(zs)
+    # place des titres en haut, de la légende sous les pieds, des cotes sur les côtés
+    echelle = max(l + 90.0, 1.34 * h * largeur_px / hauteur_px)
+    cam = bpy.data.cameras.new("REF_camera_triptyque")
+    cam.type = "ORTHO"
+    cam.ortho_scale = echelle
+    cam.clip_start = 1.0
+    cam.clip_end = 10000.0
+    oc = bpy.data.objects.new("REF_camera_triptyque", cam)
+    d = Vector(VUES["face"]).normalized()
+    oc.location = Vector(((min(xs) + max(xs)) / 2, 0.0, (min(zs) + max(zs)) / 2 + 0.03 * h)) - d * 2000.0
+    oc.rotation_euler = d.to_track_quat("-Z", "Y").to_euler()
+    sc.collection.objects.link(oc)
+    return {"objet": oc.name, "ortho_scale_cm": round(echelle, 3), "resolution": [largeur_px, hauteur_px]}
+
+
 def v3(v):
     return [round(float(x), 4) for x in v]
+
+
+TRIPTYQUE = (2880, 1640)   # px : trois corps entiers côte à côte
+ECART_PANNEAUX = 135.0     # cm entre deux états (silhouette en A-pose : 76 cm ; place des cotes)
+ORIGINE_TRIPTYQUE = 400.0  # cm : loin des figures de comparaison
 
 
 def main():
@@ -457,140 +483,160 @@ def main():
     # 2. ossature : gabarits nettoyés
     gabarits, prep = preparer_gabarits(Path(args.refs))
     f = d13.figurine(torse, R)
+    f2 = d13.figurine(torse, d13.PASSE_2)
     s = TAILLE / f.hauteur
+    if abs(f.hauteur - f2.hauteur) > 1e-9:
+        raise RuntimeError(f"la hauteur a changé : {f2.hauteur} -> {f.hauteur} (cm de figurine)")
     mat = materiau(cv.MATERIAUX["sq"]["nom"], cv.MATERIAUX["sq"]["couleur"], cv.MATERIAUX["sq"]["rugosite"])
-
-    # 3. jeu main-hanche (ossature contre ossature), avant / après élargissement des épaules, et
-    #    recherche du plus petit élargissement qui donne le jeu visé — calculé à l'origine du repère
     origine = (0.0, 0.0, 0.0)
-    R0 = d13.Reglages(d13.DECALAGE_GENOU_CM_160, 0.0)
-    jeu_avant = jeux_main_hanche(gabarits, torse, R0, s, origine, sil_bvh)
-    jeu_apres = jeux_main_hanche(gabarits, torse, R, s, origine, sil_bvh)
-    recherche = recherche_epaules(gabarits, torse, s, origine, d13.JEU_MAIN_HANCHE_MIN_CM, PAS_RECHERCHE_EPAULES)
-    delta_min = recherche["delta_jeu_vise_cm"]
-    R_prop = d13.Reglages(d13.DECALAGE_GENOU_CM_160, delta_min) if delta_min is not None else None
-    jeu_prop = jeux_main_hanche(gabarits, torse, R_prop, s, origine, sil_bvh) if R_prop else None
+    erreurs = []
 
-    # 4. montages dans la scène
+    # 3. les leviers, cumulés, bras le long du corps : départ (passe 2), 1, 1+2, 1+2+3
+    valgus = (0.0, d13.VALGUS_COUDE_DEG)
+    etats = [("depart", d13.PASSE_2, (0.0, 0.0)), ("1", R, (0.0, 0.0)), ("1+2", R, valgus), ("1+2+3", R, valgus)]
+    jeux = {nom: jeux_main_hanche(gabarits, torse, rg, s, origine, sil_bvh, ab) for nom, rg, ab in etats}
+    paires = {nom: contacts(gabarits, torse, rg, s, ab) for nom, rg, ab in etats}
+    nouveaux = {nom: sorted(f"{a} / {b}" for a, b in paires[nom] - paires["depart"]) for nom, _, _ in etats}
+    perdus = {nom: sorted(f"{a} / {b}" for a, b in paires["depart"] - paires[nom]) for nom, _, _ in etats}
+
+    # 3a. repères après le levier 1 (bras le long du corps), contre la silhouette et la référence
+    r1, r0 = f.reperes, f2.reperes
+    z = lambda r, k: r[k][2] * s  # noqa: E731
+    sm = m["mesures"]
+    from fr3d.measures.proportions import RAPPORTS
+    reperes = {
+        "epaule": {"avant": z(r0, "epaule"), "apres": z(r1, "epaule"), "silhouette": sm["hauteur_epaule"]},
+        "coude": {"avant": z(r0, "coude"), "apres": z(r1, "coude"), "silhouette": sm["hauteur_coude"]},
+        "poignet": {"avant": z(r0, "poignet"), "apres": z(r1, "poignet"), "silhouette": sm["hauteur_poignet"]},
+        "hanche": {"avant": z(r0, "hanche"), "apres": z(r1, "hanche"),
+                   "reference_drillis_contini": RAPPORTS["hauteur_hanche"] * TAILLE},
+        "genou": {"avant": z(r0, "genou"), "apres": z(r1, "genou"), "silhouette": sm["hauteur_genou"]},
+        "cou_pivot": {"avant": z(r0, "tete"), "apres": z(r1, "tete")},
+        "sommet": {"avant": z(r0, "sommet"), "apres": z(r1, "sommet")},
+    }
+    for k, v in reperes.items():
+        ref = v.get("silhouette", v.get("reference_drillis_contini"))
+        v.update({kk: round(vv, 4) for kk, vv in v.items()})
+        if ref is not None:
+            v["ecart_apres_cm"] = round(v["apres"] - ref, 4)
+    seg = lambda r, a, b: (r[a][2] - r[b][2]) * s  # noqa: E731
+    levier1 = {
+        "remontee_epaule_cm": d13.REMONTEE_EPAULE_CM_160, "allongement_avant_bras_cm": d13.ALLONGEMENT_AVANT_BRAS_CM_160,
+        "remontee_hanche_cm": d13.REMONTEE_HANCHE_CM_160,
+        "fractions_h": {k: round(v / TAILLE, 5) for k, v in (("epaule", d13.REMONTEE_EPAULE_CM_160),
+                                                              ("avant_bras", d13.ALLONGEMENT_AVANT_BRAS_CM_160),
+                                                              ("hanche", d13.REMONTEE_HANCHE_CM_160))},
+        "hauteur_cm": {"avant": round(f2.hauteur * s, 4), "apres": round(f.hauteur * s, 4)},
+        "absorption_colonne_cm": {"taille": round(d13.absorption_colonne(torse, R)[0] * s, 4),
+                                  "abdomen": round(d13.absorption_colonne(torse, R)[1] * s, 4)},
+        "segments_cm": {k: {"avant": round(seg(r0, a, b), 4), "apres": round(seg(r1, a, b), 4)}
+                        for k, a, b in (("femur", "hanche", "genou"), ("tibia", "genou", "cheville"),
+                                        ("bras", "epaule", "coude"), ("avant_bras", "coude", "poignet"),
+                                        ("colonne_hanche_torse", "torse", "hanche"), ("cou", "tete", "cou"))},
+        "clavicule": {"elevation_deg": round(d13.elevation_clavicule(torse, R), 4),
+                      "longueur_cm": round(d13.longueur_clavicule(torse, R) * s, 4),
+                      "centre_epaule_x_avant_cm": round(r0["epaule"][0] * s, 4),
+                      "centre_epaule_x_apres_cm": round(r1["epaule"][0] * s, 4),
+                      "entraxe_epaules_apres_cm": round(2 * r1["epaule"][0] * s, 4),
+                      "entraxe_epaules_silhouette_cm": round(sm["ecart_centres_epaules"], 4)},
+        "centres_hanche_x_cm": {"avant": round(r0["hanche"][0] * s, 6), "apres": round(r1["hanche"][0] * s, 6)},
+        "reperes": reperes,
+    }
+    if abs(levier1["centres_hanche_x_cm"]["avant"] - levier1["centres_hanche_x_cm"]["apres"]) > 1e-6:
+        erreurs.append("les centres de hanche ont bougé en largeur")
+    if abs(reperes["epaule"]["apres"] - reperes["epaule"]["avant"] - d13.REMONTEE_EPAULE_CM_160) > 1e-3:
+        erreurs.append("l'épaule n'est pas remontée de la valeur réglée")
+
+    # 3b. levier 3 : barre de bassin os contre os contre largeur bitrochantérienne de la silhouette
+    P1 = {p.instance: p for p in d13.placements(torse, R)}
+    xb = np.concatenate([monde_np(P1[i], coords_locales(gabarits[P1[i].cle]), s, origine)[:, 0]
+                         for i in ("D13_hips", "D13_hip.L", "D13_hip.R")])
+    z_h = r1["hanche"][2] * s
+    bitro, z_bitro = largeur_silhouette(s_pts, z_h - 12.0, z_h + 2.0)
+    barre = {"largeur_os_contre_os_cm": round(float(xb.max() - xb.min()), 4),
+             "largeur_bitrochanterienne_silhouette_cm": round(bitro, 4), "a_hauteur_cm": round(z_bitro, 2),
+             "methode": "largeur max. du corps de la silhouette (mains exclues) entre 12 cm sous et 2 cm "
+                        "au-dessus des centres de hanche de l'ossature",
+             "depassement_cm": round(float(xb.max() - xb.min()) - bitro, 4),
+             "amincissement_applique_cm": d13.AMINCISSEMENT_BARRE_CM_160}
+    barre["largeur_apres_cm"] = round(barre["largeur_os_contre_os_cm"] - d13.AMINCISSEMENT_BARRE_CM_160, 4)
+    if barre["depassement_cm"] > 0 and not d13.AMINCISSEMENT_BARRE_CM_160:
+        erreurs.append(f"la barre de bassin dépasse la largeur bitrochantérienne de {barre['depassement_cm']} cm")
+
+    # 3c. levier 4 : la main, mesurée seulement (bras le long du corps : épaisseur selon X)
+    hm = monde_np(P1["D13_hand.L"], coords_locales(gabarits[P1["D13_hand.L"].cle]), s, origine)
+    ext = hm.max(0) - hm.min(0)
+    main_m = {"epaisseur_x_cm": round(float(ext[0]), 4), "largeur_y_cm": round(float(ext[1]), 4),
+              "longueur_z_cm": round(float(ext[2]), 4),
+              "fractions_h": {k: round(float(v) / TAILLE, 5) for k, v in zip(("epaisseur", "largeur", "longueur"), ext)}}
+
+    # 3d. le poignet en A-pose contre celui de la silhouette, avant / après le levier 1
+    poignet_apose = {}
+    for nom, rg in (("passe_2", d13.PASSE_2), ("levier_1", R)):
+        Pa = {p.instance: p for p in d13.placements(torse, rg, angles)}
+        poignet_apose[nom] = {}
+        for c, sg in COTES:
+            w = Vector(Pa[f"D13_hand.{c}"].repere_monde("cuvette")) * s
+            ms = m if c == "L" else m_d
+            p0 = Vector(ms["details"]["poignet_apose_xyz"])
+            p0 = Vector((sg * abs(p0.x), p0.y, p0.z))
+            poignet_apose[nom][c] = round((w - p0).length, 4)
+
+    # 4. montages dans la scène : A-pose (comparaison / superposition) et les trois états du triptyque
     c_apose = collection(sc, "OSS_apose")
     oss_a, P_a = monter(c_apose, gabarits, torse, R, angles, D_oss, mat)
-    c_corps = collection(sc, "OSS_bras_au_corps")
-    oss_c, P_c = monter(c_corps, gabarits, torse, R, (0.0, 0.0), D_oss, mat, suffixe="~corps")
-    c_avant = collection(sc, "OSS_bras_au_corps_sans_elargissement")  # pour situer l'épaule d'origine
-    oss_0, P_0 = monter(c_avant, gabarits, torse, R0, (0.0, 0.0), D_oss, mat, suffixe="~origine")
-    c_avant.hide_render = True
-    art_a, art_c, art_0 = articulations(oss_a, P_a), articulations(oss_c, P_c), articulations(oss_0, P_0)
-    art_p = None
-    if R_prop is not None and R_prop != R:
-        c_prop = collection(sc, "OSS_bras_au_corps_propose")  # proposition : δ qui donne le jeu visé
-        oss_p, P_p = monter(c_prop, gabarits, torse, R_prop, (0.0, 0.0), D_oss, mat, suffixe="~propose")
-        art_p = articulations(oss_p, P_p)
+    art_a = articulations(oss_a, P_a)
+    panneaux = []
+    pts_trip = []
+    cal_mat = materiau_calque("REF_mat_silhouette_calque", (0.86, 0.80, 0.74), OPACITE_CALQUE)
+    for k, (nom, rg, ab) in enumerate(etats[1:]):
+        dx = ORIGINE_TRIPTYQUE + (k - 1) * ECART_PANNEAUX
+        dec = (dx, 0.0, 0.0)
+        coll = collection(sc, f"TRI_{k + 1}")
+        oss, P = monter(coll, gabarits, torse, rg, ab, dec, mat, suffixe=f"~tri{k + 1}")
+        cal = bpy.data.objects.new(f"REF_silhouette_tri{k + 1}", s_obj.data.copy())
+        cal.data.materials.clear()
+        cal.data.materials.append(cal_mat)
+        cal.data.transform(Matrix.Translation(Vector(dec)))
+        cal.data.update()
+        cal.visible_shadow = False
+        coll.objects.link(cal)
+        pts_trip += sommets_monde(cal)
+        art = articulations(oss, P)
+        art["avant_bras_milieu.L"] = art["coude.L"].lerp(art["poignet.L"], 0.6)
+        art["avant_bras_milieu.R"] = art["coude.R"].lerp(art["poignet.R"], 0.6)
+        art["bassin_barre"] = (repere_scene(oss["D13_hips"], P["D13_hips"], "bille_centre"))
+        panneaux.append({"etat": nom, "decalage": list(dec), "art": {kk: v3(v) for kk, v in art.items()},
+                         "jeux": {c: {"valeur_cm": j["jeu_main_hanche_cm"], "piece": j["piece_la_plus_proche"],
+                                      "points": [v3(Vector(p) + Vector(dec)) for p in j["points"]] if j["points"] else None}
+                                  for c, j in jeux[nom].items()}})
     for o in gabarits.values():
         bpy.data.objects.remove(o, do_unlink=True)
 
     # 5. contrôles
-    erreurs = []
-    # 5a. genou : axe du clip de genou (milieu des deux axes) contre axe de la silhouette
     z_genou_sil = m["mesures"]["hauteur_genou"]
     genou = {c: {"z_ossature_cm": round(art_a[f"genou.{c}"].z, 4), "z_silhouette_cm": round(z_genou_sil, 4),
                  "ecart_residuel_cm": round(art_a[f"genou.{c}"].z - z_genou_sil, 4)} for c, _ in COTES}
     for c, g in genou.items():
         if abs(g["ecart_residuel_cm"]) > d13.TOLERANCE_GENOU_CM:
             erreurs.append(f"genou {c} : écart résiduel {g['ecart_residuel_cm']} cm > {d13.TOLERANCE_GENOU_CM}")
-    # 5b. pose : angle appliqué = angle mesuré, longueurs épaule->poignet égales, colinéarité
     pose = {"angle_bras_mesure_deg": round(angle_bras, 4), "angle_avant_bras_mesure_deg": round(angle_avant, 4)}
     for c, sg in COTES:
-        ms = m if c == "L" else m_d
-        e, co, p = art_a[f"epaule.{c}"], art_a[f"coude.{c}"], art_a[f"poignet.{c}"]
-        e0, co0, p0 = (Vector(ms["details"][k]) for k in ("epaule_apose_xyz", "coude_apose_xyz", "poignet_apose_xyz"))
-        if c == "R":
-            e0, co0, p0 = (Vector((-v.x, v.y, v.z)) for v in (e0, co0, p0))
-
-        def axe(inst, r1, r2):
-            a = repere_scene(oss_a[inst], P_a[inst], r1)
-            b = repere_scene(oss_a[inst], P_a[inst], r2)
+        def axe(inst, a1, a2):
+            a = repere_scene(oss_a[inst], P_a[inst], a1)
+            b = repere_scene(oss_a[inst], P_a[inst], a2)
             return sil.angle_frontal(Vector((sg * (a.x - D_oss[0]), a.y, a.z)), Vector((sg * (b.x - D_oss[0]), b.y, b.z)))
-        loc = [Vector((sg * (v.x - D_oss[0]), v.y, v.z)) for v in (e, co, p)]
-        pose[c] = {
-            "angle_bras_mesure_silhouette_deg": round(mesure_angles[c][0], 4),
-            "angle_avant_bras_mesure_silhouette_deg": round(mesure_angles[c][1], 4),
-            "angle_bras_mesure_deg": round(angle_bras, 4),
-            "angle_avant_bras_mesure_deg": round(angle_avant, 4),
-            # angle de l'axe des pièces posées : siège d'épaule -> œil du coude, œil -> bille du poignet
-            "angle_bras_applique_deg": round(axe(f"D13_upper_arm.{c}", "siege_cuvette", "œil"), 4),
-            "angle_avant_bras_applique_deg": round(axe(f"D13_forearm.{c}", "œil", "bille"), 4),
-            "angle_epaule_poignet_silhouette_deg": round(ms["details"]["angle_epaule_poignet_frontal_deg"], 4),
-            "angle_epaule_poignet_ossature_deg": round(sil.angle_frontal(loc[0], loc[2]), 4),
-            "distance_epaule_poignet_ossature_cm": round((p - e).length, 4),
-            "poignet_ossature_vs_silhouette_cm": round((p - (p0 + Vector(D_oss))).length, 4),
-            "poignet_silhouette_xyz": v3(p0 + Vector(D_oss)),
-            "coude_silhouette_xyz": v3(co0 + Vector(D_oss)),
-            "epaule_silhouette_xyz": v3(e0 + Vector(D_oss)),
-        }
-        q = pose[c]
-        for a_m, a_a in (("angle_bras_mesure_deg", "angle_bras_applique_deg"),
-                         ("angle_avant_bras_mesure_deg", "angle_avant_bras_applique_deg")):
-            if abs(q[a_m] - q[a_a]) > 1e-3:
-                erreurs.append(f"pose {c} : {a_a} {q[a_a]} != {a_m} {q[a_m]}")
-        q["ecart_axe_bras_deg"] = round(abs(q["angle_epaule_poignet_ossature_deg"] - q["angle_epaule_poignet_silhouette_deg"]), 4)
-        if q["ecart_axe_bras_deg"] > 1.0:
-            erreurs.append(f"pose {c} : axe du bras à {q['ecart_axe_bras_deg']}° de la silhouette (> 1°)")
-    if abs(pose["L"]["distance_epaule_poignet_ossature_cm"] - pose["R"]["distance_epaule_poignet_ossature_cm"]) > 1e-3:
-        erreurs.append("pose : distance épaule -> poignet différente à gauche et à droite")
-    # 5c. poignet A-pose sans élargissement (le décollement dû aux épaules)
-    P_a0 = {p.instance: p for p in d13.placements(torse, R0, angles)}
-    for c, _ in COTES:
-        A, t = P_a0[f"D13_hand.{c}"].affine()
-        w = Vector(D_oss) + s * (Vector(_mat(A) @ Vector(d13.REPERES[P_a0[f"D13_hand.{c}"].piece]["cuvette"])) + Vector(t))
-        pose[c]["poignet_ossature_vs_silhouette_sans_elargissement_cm"] = round(
-            (w - Vector(pose[c]["poignet_silhouette_xyz"])).length, 4)
-    # 5d. épaules : jeu visé, largeur comparée à la silhouette
-    epaules = {
-        "constante": "fr3d.exploration.dummy13.ELARGISSEMENT_EPAULES_CM_160",
-        "delta_cm_160": R.epaules_cm_160,
-        "delta_fraction_h": round(R.epaules_cm_160 / TAILLE, 5),
-        "reference": "ossature contre ossature : main <-> frame-hips + pivot de hanche + cuisse, bras le long du corps",
-        "delta_sans_contact_cm_160": recherche["delta_sans_contact_cm"],
-        "delta_minimal_mesure_cm_160": delta_min,
-        "delta_minimal_fraction_h": round(delta_min / TAILLE, 5) if delta_min is not None else None,
-        "essais": recherche["essais"],
-        "jeu_vise_cm": d13.JEU_MAIN_HANCHE_MIN_CM,
-        "valeur_contact": CONTACT,
-        "jeu_avant": _arrondir(jeu_avant),
-        "jeu_apres": _arrondir(jeu_apres),
-        "jeu_avec_delta_minimal": _arrondir(jeu_prop) if jeu_prop else None,
-        "clavicule_avec_delta_minimal_cm_160": round(d13.longueur_clavicule(torse, R_prop) * s, 4) if R_prop else None,
-        "entraxe_epaules_avec_delta_minimal_cm": round((art_p["epaule.L"] - art_p["epaule.R"]).length, 4) if art_p else None,
-        "largeur_hors_tout_avec_delta_minimal_cm": round(_largeur_x(oss_p), 4) if art_p else None,
-        "clavicule_avant_cm_160": round(d13.longueur_clavicule(torse, R0) * s, 4),
-        "clavicule_apres_cm_160": round(d13.longueur_clavicule(torse, R) * s, 4),
-        "entraxe_epaules_avant_cm": round((art_0["epaule.L"] - art_0["epaule.R"]).length, 4),
-        "entraxe_epaules_apres_cm": round((art_c["epaule.L"] - art_c["epaule.R"]).length, 4),
-        "entraxe_epaules_silhouette_cm": round(m["mesures"]["ecart_centres_epaules"], 4),
-        "largeur_epaules_silhouette_cm": round(m["mesures"]["largeur_epaules"], 4),
-        "largeur_hors_tout_bras_au_corps_ossature_cm": round(_largeur_x(oss_c), 4),
-        "axe_bras_vertical_ecart_deg": round(max(
-            abs(math.degrees(math.atan2(abs(art_c[f"poignet.{c}"].x - art_c[f"epaule.{c}"].x),
-                                        art_c[f"epaule.{c}"].z - art_c[f"poignet.{c}"].z))) for c, _ in COTES), 6),
-    }
-    # le poignet en A-pose avec l'élargissement minimal : de combien il s'écarte de celui de la silhouette
-    if R_prop is not None:
-        P_ap = {p.instance: p for p in d13.placements(torse, R_prop, angles)}
-        epaules["poignet_apose_vs_silhouette_avec_delta_minimal_cm"] = {}
-        for c, _ in COTES:
-            A, t = P_ap[f"D13_hand.{c}"].affine()
-            w = Vector(D_oss) + s * (_mat(A) @ Vector(d13.REPERES[P_ap[f"D13_hand.{c}"].piece]["cuvette"]) + Vector(t))
-            epaules["poignet_apose_vs_silhouette_avec_delta_minimal_cm"][c] = round(
-                (w - Vector(pose[c]["poignet_silhouette_xyz"])).length, 4)
-    for c, _ in COTES:
-        if R.epaules_cm_160 and jeu_apres[c]["jeu_main_hanche_cm"] < d13.JEU_MAIN_HANCHE_MIN_CM:
-            erreurs.append(f"jeu main-hanche {c} : {jeu_apres[c]['jeu_main_hanche_cm']:.3f} cm < "
-                           f"{d13.JEU_MAIN_HANCHE_MIN_CM} avec δ = {R.epaules_cm_160}")
+        pose[c] = {"angle_bras_applique_deg": round(axe(f"D13_upper_arm.{c}", "siege_cuvette", "œil"), 4),
+                   "angle_avant_bras_applique_deg": round(axe(f"D13_forearm.{c}", "œil", "bille"), 4),
+                   "distance_epaule_poignet_cm": round((art_a[f"poignet.{c}"] - art_a[f"epaule.{c}"]).length, 4)}
+        for a_m, a_a in ((angle_bras, "angle_bras_applique_deg"), (angle_avant, "angle_avant_bras_applique_deg")):
+            if abs(round(a_m, 4) - pose[c][a_a]) > 1e-3:
+                erreurs.append(f"pose {c} : {a_a} {pose[c][a_a]} != {a_m:.4f}")
 
     # 6. scène : silhouette opaque à côté, calque sur l'ossature ; sol, lumière, caméras
     s_calque = bpy.data.objects.new("REF_silhouette_calque", s_obj.data.copy())
     s_calque.data.materials.clear()
-    s_calque.data.materials.append(materiau_calque("REF_mat_silhouette_calque", (0.86, 0.80, 0.74), OPACITE_CALQUE))
+    s_calque.data.materials.append(cal_mat)
     s_calque.data.transform(Matrix.Translation(Vector(D_oss)))
     s_calque.data.update()
     s_calque.visible_shadow = False
@@ -600,44 +646,57 @@ def main():
     s_obj.data.update()
     eclairage_et_sol(sc)
     pts_oss = [q for o in oss_a.values() for q in sommets_monde(o)]
-    pts_sil = sommets_monde(s_obj)
-    cams, echelle = cameras(sc, "REF_camera", pts_sil + pts_oss)
+    cams, echelle = cameras(sc, "REF_camera", sommets_monde(s_obj) + pts_oss)
     cams_cal, _ = cameras(sc, "REF_camera_calque", sommets_monde(s_calque) + pts_oss, echelle)
+    cam_tri = camera_triptyque(sc, pts_trip, *TRIPTYQUE)
     sc.camera = bpy.data.objects["REF_camera_face"]
 
-    # 7. données d'annotation (lues par le script de rendu)
+    leviers = {
+        "jeux": {nom: {c: {k: (round(v, 4) if isinstance(v, float) else v) for k, v in r.items() if k != "points"}
+                       for c, r in j.items()} for nom, j in jeux.items()},
+        "valeur_contact": CONTACT,
+        "contacts_nouveaux_par_rapport_au_depart": nouveaux,
+        "contacts_disparus_par_rapport_au_depart": perdus,
+        "levier_1": levier1,
+        "levier_2": {"valgus_deg": d13.VALGUS_COUDE_DEG, "nature": "pose de comparaison",
+                     "pivot": "œil bas du clip de coude, rotation dans le plan frontal"},
+        "barre": barre,
+        "main": main_m,
+        "poignet_apose_vs_silhouette_cm": poignet_apose,
+    }
     fig_m = d13.mesures_figurine(torse, R)
-    sil_m = m["mesures"]
-    retenus = d13.ecarts_retenus(fig_m, sil_m)
+    retenus = d13.ecarts_retenus(fig_m, m["mesures"])
     lieux = []
     for r in retenus:
-        pts = [art_a[f"{k}.L"] for k in d13.LIEUX_ECART[r["cle"]]]
-        # un segment se cercle aux 7/10 vers son bout : le cercle ne recouvre pas celui de son articulation
-        p = pts[0] if len(pts) == 1 else pts[0].lerp(pts[1], 0.7)
-        lieux.append({**r, "point": v3(p)})
+        pl = [art_a[f"{k}.L"] for k in d13.LIEUX_ECART[r["cle"]]]
+        lieux.append({**r, "point": v3(pl[0] if len(pl) == 1 else pl[0].lerp(pl[1], 0.7))})
+    marques = {}
+    for c, sg in COTES:
+        ms = m if c == "L" else m_d
+        for k in ("epaule", "coude", "poignet"):
+            p0 = ms["details"][f"{k}_apose_xyz"]
+            marques[f"{k}.{c}"] = v3(Vector((sg * abs(p0[0]), p0[1], p0[2])) + Vector(D_oss))
+        for k in ("genou", "cheville"):
+            p0 = m["details"][f"{k}_xyz"]
+            marques[f"{k}.{c}"] = v3(Vector((sg * p0[0], p0[1], p0[2])) + Vector(D_oss))
     annot = {
         "apose": {k: v3(v) for k, v in art_a.items()},
-        "bras_au_corps": {k: v3(v) for k, v in art_c.items()},
-        "bras_au_corps_origine": {k: v3(v) for k, v in art_0.items()},
-        "silhouette": {
-            **{f"{k}.{c}": pose[c][f"{k}_silhouette_xyz"] for k in ("epaule", "coude", "poignet") for c, _ in COTES},
-            **{f"genou.{c}": v3(Vector((sg * m["details"]["genou_xyz"][0], *m["details"]["genou_xyz"][1:])) + Vector(D_oss))
-               for c, sg in COTES},
-            **{f"cheville.{c}": v3(Vector((sg * m["details"]["cheville_xyz"][0], *m["details"]["cheville_xyz"][1:]))
-                                   + Vector(D_oss)) for c, sg in COTES},
-        },
+        "silhouette": marques,
         "ecarts_retenus": lieux,
         "pose_angles": [angle_bras, angle_avant],
-        "jeux": _jeux_annot(jeu_apres, D_oss),
-        "bras_au_corps_propose": {k: v3(v) for k, v in art_p.items()} if art_p else None,
-        "jeux_propose": _jeux_annot(jeu_prop, D_oss) if jeu_prop else None,
-        "epaules": {"delta_cm": R.epaules_cm_160, "delta_propose_cm": delta_min,
-                    "delta_sans_contact_cm": recherche["delta_sans_contact_cm"],
-                    "contact": CONTACT},
-        "cameras": {"comparaison": cams, "calque": cams_cal},
+        "triptyque": {"panneaux": panneaux, "camera": cam_tri,
+                      "changements": {"epaule_cm": d13.REMONTEE_EPAULE_CM_160,
+                                      "avant_bras_cm": d13.ALLONGEMENT_AVANT_BRAS_CM_160,
+                                      "hanche_cm": d13.REMONTEE_HANCHE_CM_160, "valgus_deg": d13.VALGUS_COUDE_DEG,
+                                      "barre": barre},
+                      "depart": {c: jeux["depart"][c]["jeu_main_hanche_cm"] for c, _ in COTES}},
+        "contact": CONTACT,
     }
     t = bpy.data.texts.new("FR3D_annotations")
     t.write(json.dumps(annot, ensure_ascii=False))
+    for c in bpy.data.collections:
+        if c.name.startswith("TRI_"):
+            c.hide_render = True
 
     sortie = Path(args.sortie)
     sortie.parent.mkdir(parents=True, exist_ok=True)
@@ -655,7 +714,7 @@ def main():
             "torse": torse,
             "hauteur_figurine_cm_de_figurine": f.hauteur,
             "echelle": round(s, 6),
-            "reglages": {"genou_cm_160": R.genou_cm_160, "epaules_cm_160": R.epaules_cm_160},
+            "reglages": {k: getattr(R, k) for k in R.__dataclass_fields__},
             "objets_montes": sorted(oss_a),
             **prep,
             "liaisons_controlees": len(d13.liaisons(torse)),
@@ -665,11 +724,12 @@ def main():
         },
         "genou": genou,
         "pose": pose,
-        "epaules": epaules,
-        "mesures_figurine_cm_de_figurine": {k: round(v, 4) for k, v in d13.mesures_figurine(torse, R).items()},
+        "leviers": leviers,
+        "mesures_figurine_cm_de_figurine": {k: round(v, 4) for k, v in fig_m.items()},
         "ecarts_retenus": [{k: (round(v, 5) if isinstance(v, float) else v) for k, v in r.items()} for r in retenus],
         "cameras": cams,
         "cameras_calque": cams_cal,
+        "camera_triptyque": cam_tri,
         "coques_dans_la_scene": sorted(o.name for o in bpy.data.objects
                                        if "fr3d_source" in o.keys() and d13.classer(o["fr3d_source"]) == d13.COQUE),
         "erreurs": erreurs,
@@ -677,29 +737,9 @@ def main():
     Path(args.mesures).parent.mkdir(parents=True, exist_ok=True)
     Path(args.mesures).write_text(json.dumps(rapport, indent=2, ensure_ascii=False), encoding="utf-8")
     print(f"[exploration] silhouette {s_info['hauteur_mesuree_cm']} cm, ossature x{round(s, 6)}, "
-          f"genou {genou}, jeu avant {epaules['jeu_avant']}, apres {epaules['jeu_apres']}, delta min {delta_min}")
+          f"jeux {json.dumps(leviers['jeux'], ensure_ascii=False)}")
     if erreurs:
         raise SystemExit("contrôles en échec :\n  - " + "\n  - ".join(erreurs))
-
-
-def _jeux_annot(j, decal):
-    return {c: {"valeur_cm": r["jeu_main_hanche_cm"], "piece": r["piece_la_plus_proche"],
-                "points": [v3(Vector(p) + Vector(decal)) for p in r["points"]] if r["points"] else None}
-            for c, r in j.items()}
-
-
-def _mat(A):
-    return Matrix((A[0], A[1], A[2]))
-
-
-def _largeur_x(objets) -> float:
-    xs = [q[0] for o in objets.values() for q in sommets_monde(o)]
-    return max(xs) - min(xs)
-
-
-def _arrondir(j):
-    return {c: {k: (round(v, 4) if isinstance(v, float) else v) for k, v in r.items() if k != "points"}
-            for c, r in j.items()}
 
 
 main()
