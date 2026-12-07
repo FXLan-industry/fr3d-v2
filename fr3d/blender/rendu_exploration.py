@@ -77,6 +77,8 @@ class Calque2D:
         self.o = M.translation
         self.objets = []
         self.mats = {}
+        # mise en page relevée au fil du dessin (contrôlée hors Blender : fr3d/render/mise_en_page.py)
+        self.textes, self.plaques, self.cercles = [], [], []
         self.coll = bpy.data.collections.new("ANNOT")
         sc.collection.children.link(self.coll)
 
@@ -119,7 +121,10 @@ class Calque2D:
         me.from_pydata(vs, [], [list(range(len(vs)))])
         return self._objet("ANNOT_poly", me, couleur, force)
 
-    def anneau(self, c, r_in, r_out, couleur, couche, n=48):
+    def anneau(self, c, r_in, r_out, couleur, couche, n=48, role=None):
+        """`role` (ex. "articulation") : le disque de rayon `r_out` est relevé dans la mise en page."""
+        if role:
+            self.cercles.append({"role": role, "centre": [round(c[0], 1), round(c[1], 1)], "rayon": round(r_out, 1)})
         me = bpy.data.meshes.new("ANNOT_anneau")
         vs, fs = [], []
         for i in range(n):
@@ -143,7 +148,7 @@ class Calque2D:
         return self.poly([(a[0] + ox, a[1] + oy), (b[0] + ox, b[1] + oy), (b[0] - ox, b[1] - oy),
                           (a[0] - ox, a[1] - oy)], couleur, couche)
 
-    def texte(self, texte, x, y, hauteur_px, couleur, couche, align="LEFT"):
+    def texte(self, texte, x, y, hauteur_px, couleur, couche, align="LEFT", relever=True):
         cu = bpy.data.curves.new("ANNOT_texte", "FONT")
         cu.body = texte
         cu.align_x = align
@@ -151,10 +156,29 @@ class Calque2D:
         cu.size = hauteur_px * self.k * 1.3
         o = self._objet("ANNOT_texte", cu, couleur)
         o.matrix_world = Matrix.Translation(self.monde(x, y, couche)) @ self.rot.to_4x4()
+        if relever:
+            self.textes.append({"texte": texte, "boite": self.boite_px(o)})
         return o
 
+    def boite_px(self, o) -> list:
+        """Boîte englobante (pixels de l'image) des glyphes d'un objet texte."""
+        bpy.context.view_layer.update()
+        pts = [self.px(o.matrix_world @ Vector(c)) for c in o.bound_box]
+        return [round(min(p[0] for p in pts), 1), round(min(p[1] for p in pts), 1),
+                round(max(p[0] for p in pts), 1), round(max(p[1] for p in pts), 1)]
+
+    def plaque(self, boite, fond=BLANC):
+        """Fond opaque d'un libellé, relevé dans la mise en page."""
+        self.plaques.append([round(v, 1) for v in boite])
+        return self.poly([(boite[0], boite[1]), (boite[2], boite[1]), (boite[2], boite[3]), (boite[0], boite[3])],
+                         fond, 1, force=1.25)
+
+    def mise_en_page(self) -> dict:
+        return {"largeur_px": self.w, "hauteur_px": self.h, "cercles": self.cercles, "textes": self.textes,
+                "plaques": self.plaques}
+
     def largeur_texte(self, texte, hauteur_px) -> float:
-        o = self.texte(texte, 0, 0, hauteur_px, NOIR, 0)
+        o = self.texte(texte, 0, 0, hauteur_px, NOIR, 0, relever=False)
         bpy.context.view_layer.update()
         w = o.dimensions.x / self.k
         self.supprimer_dernier()
@@ -173,8 +197,7 @@ class Calque2D:
         w = self.largeur_texte(texte, hauteur_px)
         x0 = x - 8 if align == "LEFT" else (x - w - 8 if align == "RIGHT" else x - w / 2 - 8)
         boite = (x0, y - hauteur_px / 2 - 6, x0 + w + 16, y + hauteur_px / 2 + 6)
-        self.poly([(boite[0], boite[1]), (boite[2], boite[1]), (boite[2], boite[3]), (boite[0], boite[3])],
-                  fond, 1, force=1.25)
+        self.plaque(boite, fond)
         self.texte(texte, x, y, hauteur_px, couleur, 2, align)
         return boite
 
