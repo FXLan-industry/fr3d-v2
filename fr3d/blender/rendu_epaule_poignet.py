@@ -14,6 +14,7 @@ PNG maître + `-web.jpg` 1 600 px. Refuse de rendre si une coque est dans la sc�
 from __future__ import annotations
 
 import argparse
+import datetime
 import json
 import math
 import sys
@@ -51,6 +52,8 @@ def arguments():
     p.add_argument("--dossier", required=True)
     p.add_argument("--echantillons", type=int, default=16)
     p.add_argument("--seulement", default=None, help="sujet_vue : une seule planche (essais)")
+    p.add_argument("--sans-rendu", action="store_true",
+                   help="annote et écrit mise_en_page.json sans lancer Cycles (contrôle de la mise en page)")
     return p.parse_args(argv)
 
 
@@ -112,8 +115,7 @@ def annoter(sc, cam, A, sujet, vue):
     for e in et.placer(pts, cal.w, cal.h, fx, H_ETIQ, ecart_marge=30, rayon_point=rx.R_POINT + 3):
         a, _ = e.trait
         rl.fleche(cal, a, e.point)
-        cal.poly([(e.boite[0], e.boite[1]), (e.boite[2], e.boite[1]), (e.boite[2], e.boite[3]), (e.boite[0], e.boite[3])],
-                 rx.BLANC, 1, force=1.25)
+        cal.plaque(e.boite)
         cal.texte(e.texte, e.boite[0] + 8, (e.boite[1] + e.boite[3]) / 2, H_ETIQ, rx.NOIR, 2)
     # légende du bas : distances minimales mesurées à chaque butée (cm, os contre os)
     if sujet == "epaule":
@@ -159,7 +161,7 @@ def main():
     sc.render.image_settings.file_format = "PNG"
     dossier = Path(a.dossier)
     dossier.mkdir(parents=True, exist_ok=True)
-    faits = []
+    faits, pages = [], {}
     for sujet in ("epaule", "poignet"):
         for vue in ("face", "trois-quarts", "profil"):
             if a.seulement and a.seulement != f"{sujet}_{vue}":
@@ -169,9 +171,18 @@ def main():
             sc.camera = bpy.data.objects[cam["objet"]]
             visibilite(sujet, vue)
             cal = annoter(sc, sc.camera, A, sujet, vue)
-            rx.rendre(sc, dossier, nom_planche(vue, "max", sujet), faits, vue)
+            nom = nom_planche(vue, "max", sujet)
+            pages[nom] = cal.mise_en_page()
+            if not a.sans_rendu:
+                rx.rendre(sc, dossier, nom, faits, vue)
             cal.vider()
-    (dossier / "rendu.json").write_text(json.dumps({"echantillons": a.echantillons, "planches": faits},
+    jeton = datetime.datetime.now().isoformat(timespec="seconds")  # lie mise_en_page.json aux PNG de ce passage
+    (dossier / "mise_en_page.json").write_text(json.dumps({"script": "fr3d/blender/rendu_epaule_poignet.py",
+                                                           "jeton": jeton, "planches": pages},
+                                                          indent=1, ensure_ascii=False), encoding="utf-8")
+    if a.sans_rendu:
+        return
+    (dossier / "rendu.json").write_text(json.dumps({"echantillons": a.echantillons, "jeton": jeton, "planches": faits},
                                                    indent=2, ensure_ascii=False), encoding="utf-8")
 
 

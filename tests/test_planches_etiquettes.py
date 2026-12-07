@@ -1,0 +1,79 @@
+"""Planches FR3DV2-4 passe 3 : le cercle d'une articulation reste vide, aucun libellé n'en chevauche un autre.
+
+La mise en page est relevée par le script de rendu (`mise_en_page.json`, écrit au même passage que les PNG) ;
+ce test la contrôle sans Blender, planche par planche (fr3d/render/mise_en_page.py).
+"""
+import json
+import unittest
+from pathlib import Path
+
+from fr3d.render import mise_en_page as mp
+
+RACINE = Path(__file__).resolve().parents[1]
+DOSSIER = RACINE / "content/rendus/FR3DV2-4-passe-3"
+PLANCHES = [f"{v}-max-{s}.png" for s in ("epaule", "poignet") for v in ("face", "trois-quarts", "profil")]
+
+
+class Controleur(unittest.TestCase):
+    """Le contrôle lui-même : il voit un texte dans un cercle, une plaque sur un cercle, deux libellés superposés."""
+
+    def page(self, textes=(), plaques=()):
+        return {"largeur_px": 1000, "hauteur_px": 600, "cercles": [{"role": "articulation", "centre": [500, 300],
+                                                                    "rayon": 80}],
+                "textes": [{"texte": f"t{i}", "boite": b} for i, b in enumerate(textes)], "plaques": list(plaques)}
+
+    def test_conforme(self):
+        self.assertEqual(mp.controler(self.page(textes=[[600, 100, 700, 130]], plaques=[[592, 94, 708, 136]])), [])
+
+    def test_texte_dans_le_cercle(self):
+        self.assertTrue(any("sur le cercle" in e for e in mp.controler(self.page(textes=[[470, 290, 530, 310]]))))
+
+    def test_marge_nulle_toucher_le_disque_compte(self):
+        # coin exactement sur le bord du disque (500 + 80 = 580)
+        self.assertTrue(mp.controler(self.page(textes=[[580, 300, 680, 330]])))
+        self.assertEqual(mp.controler(self.page(textes=[[580.5, 300, 680, 330]])), [])
+
+    def test_plaque_qui_mord_le_cercle(self):
+        self.assertTrue(any("fond opaque" in e for e in mp.controler(self.page(plaques=[[560, 280, 700, 320]]))))
+
+    def test_libelles_superposes(self):
+        self.assertTrue(any("chevauche" in e for e in mp.controler(
+            self.page(textes=[[600, 100, 700, 130], [650, 120, 750, 150]]))))
+
+    def test_hors_cadre(self):
+        self.assertTrue(any("cadre" in e for e in mp.controler(self.page(textes=[[950, 100, 1010, 130]]))))
+
+
+class PlanchesPasse3(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        chemin = DOSSIER / "mise_en_page.json"
+        cls.mep = json.loads(chemin.read_text(encoding="utf-8")) if chemin.is_file() else None
+        r = DOSSIER / "rendu.json"
+        cls.rendu = json.loads(r.read_text(encoding="utf-8")) if r.is_file() else None
+
+    def test_mise_en_page_relevee_pour_les_six_planches(self):
+        self.assertIsNotNone(self.mep, "mise_en_page.json absent : relancer fr3d/blender/rendu_epaule_poignet.py")
+        self.assertEqual(sorted(self.mep["planches"]), sorted(PLANCHES))
+        for nom in PLANCHES:
+            self.assertTrue((DOSSIER / nom).is_file(), nom)
+
+    def test_meme_passage_que_les_images(self):
+        """mise_en_page.json et rendu.json viennent du même passage du script : la mise en page contrôlée est
+        celle des PNG."""
+        self.assertIsNotNone(self.mep)
+        self.assertIsNotNone(self.rendu)
+        self.assertEqual(self.mep.get("jeton"), self.rendu.get("jeton"))
+        self.assertIsNotNone(self.mep.get("jeton"))
+
+    def test_cercles_vides_et_libelles_separes(self):
+        self.assertIsNotNone(self.mep)
+        for nom in PLANCHES:
+            with self.subTest(planche=nom):
+                page = self.mep["planches"][nom]
+                self.assertTrue(page["cercles"], f"{nom} : aucun cercle d'articulation relevé")
+                self.assertEqual(mp.controler(page), [])
+
+
+if __name__ == "__main__":
+    unittest.main()

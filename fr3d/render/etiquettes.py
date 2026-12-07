@@ -10,6 +10,7 @@ largeur réelle de chaque texte ; ce module décide où va chaque libellé. Règ
 """
 from __future__ import annotations
 
+import math
 from dataclasses import dataclass
 
 
@@ -70,6 +71,143 @@ def placer(points: list[dict], largeur_img: int, hauteur_img: int, figure_x: tup
                                  (bord, _avant_point(bord, (p["x"], p["y"]), rayon_point + 4))))
     verifier(out, [e.point for e in out] + list(autres_points), rayon_point)
     return out
+
+
+class Masque:
+    """Occupation de l'image par la figure (silhouette des corps), sur une grille grossière.
+
+    `cases[j][i]` vrai si le pixel (i, j) de l'image réduite (facteur `echelle` : 1 case = `echelle` px de
+    l'image maître) est couvert. Requête en O(1) par table de sommes cumulées."""
+
+    def __init__(self, cases, echelle: float):
+        self.echelle = echelle
+        self.nj, self.ni = len(cases), len(cases[0]) if cases else 0
+        s = [[0] * (self.ni + 1) for _ in range(self.nj + 1)]
+        for j in range(self.nj):
+            ligne, acc = cases[j], 0
+            sj, sj1 = s[j], s[j + 1]
+            for i in range(self.ni):
+                acc += 1 if ligne[i] else 0
+                sj1[i + 1] = sj[i + 1] + acc
+        self.s = s
+
+    def occupe(self, boite, marge: float = 0.0) -> bool:
+        e = self.echelle
+        i0 = max(0, int((boite[0] - marge) // e))
+        j0 = max(0, int((boite[1] - marge) // e))
+        i1 = min(self.ni, int(-(-(boite[2] + marge) // e)))
+        j1 = min(self.nj, int(-(-(boite[3] + marge) // e)))
+        if i1 <= i0 or j1 <= j0:
+            return False
+        s = self.s
+        return s[j1][i1] - s[j0][i1] - s[j1][i0] + s[j0][i0] > 0
+
+
+def _segment_coupe_disque(a, b, c, r) -> bool:
+    dx, dy = b[0] - a[0], b[1] - a[1]
+    n2 = dx * dx + dy * dy
+    t = 0.0 if n2 == 0 else max(0.0, min(1.0, ((c[0] - a[0]) * dx + (c[1] - a[1]) * dy) / n2))
+    qx, qy = a[0] + t * dx, a[1] + t * dy
+    return (qx - c[0]) ** 2 + (qy - c[1]) ** 2 < r * r
+
+
+def _segment_coupe_boite(a, b, boite) -> bool:
+    """Liang-Barsky : le segment [a, b] traverse-t-il l'intérieur de la boîte ?"""
+    x0, y0, x1, y1 = boite
+    dx, dy = b[0] - a[0], b[1] - a[1]
+    t0, t1 = 0.0, 1.0
+    for p, q in ((-dx, a[0] - x0), (dx, x1 - a[0]), (-dy, a[1] - y0), (dy, y1 - a[1])):
+        if p == 0:
+            if q <= 0:
+                return False
+        else:
+            t = q / p
+            if p < 0:
+                t0 = max(t0, t)
+            else:
+                t1 = min(t1, t)
+            if t0 >= t1:
+                return False
+    return True
+
+
+def _bord_vers(boite, cible):
+    """Point du bord de la boîte le plus proche de la cible (départ du trait)."""
+    return (min(max(cible[0], boite[0]), boite[2]), min(max(cible[1], boite[1]), boite[3]))
+
+
+def placer_autour(demandes: list[dict], largeur_img: int, hauteur_img: int, hauteur_ligne: float, cercles=(),
+                  obstacles=(), masque: Masque | None = None, ecart: float = 8.0, marge_figure: float = 10.0,
+                  distance_max: float = 900.0) -> list[Etiquette]:
+    """Place chaque libellé près de sa cible, hors des cercles, hors de la figure, sans chevaucher les autres.
+
+    demandes : [{"cle", "texte", "largeur" (px du texte), "lignes", "cible" (x, y), "rayon" (rayon du cercle
+    autour de la cible, ou du point), "cote" ("gauche" | "droite" | None : côté préféré)}], placées dans
+    l'ordre. `cercles` : [((x, y), r)] — disques où rien ne s'écrit (cercles d'articulation) ; `obstacles` :
+    boîtes déjà dessinées (titres, légende). Le trait part du bord du libellé et s'arrête au bord du cercle
+    (ou du point), dans la direction de son centre : rien n'est tracé sur l'articulation.
+    Lève `EtiquetageImpossible` (avec la valeur) si un libellé ne tient nulle part dans le cadre.
+    """
+    places: list[Etiquette] = []
+    boites = [tuple(b) for b in obstacles]
+    angles = sorted({a for k in range(0, 181, 15) for a in (k, -k)}, key=abs)
+    for d in demandes:
+        lignes = d.get("lignes", 1)
+        W = d["largeur"] + 16
+        H = hauteur_ligne * (1 + 1.25 * (lignes - 1)) + 12
+        cx, cy = d["cible"]
+        r = d["rayon"]
+        dedans = [(c, rr) for c, rr in cercles if (c[0] - cx) ** 2 + (c[1] - cy) ** 2 <= rr * rr]
+        meilleur = None
+        for dist in [r + 30 + 30 * k for k in range(int((distance_max - r) // 30))]:
+            if meilleur and dist > meilleur[0]:
+                break
+            for cote in ("droite", "gauche"):
+                s = 1 if cote == "droite" else -1
+                for a in angles:
+                    ux, uy = s * math.cos(math.radians(a)), math.sin(math.radians(a))
+                    px, py = cx + ux * dist, cy + uy * dist
+                    if abs(ux) >= 0.4:
+                        x0 = px if ux > 0 else px - W
+                        b = (x0, py - H / 2, x0 + W, py + H / 2)
+                    else:
+                        y0 = py if uy > 0 else py - H
+                        b = (px - W / 2, y0, px + W / 2, y0 + H)
+                    cout = dist + 4.0 * abs(a) + (60.0 if d.get("cote") and d["cote"] != cote else 0.0)
+                    if meilleur and cout >= meilleur[0]:
+                        continue
+                    if b[0] < 10 or b[1] < 10 or b[2] > largeur_img - 10 or b[3] > hauteur_img - 10:
+                        continue
+                    if any(recouvre(b, c, rr + ecart) for c, rr in cercles):
+                        continue
+                    if any(not (b[2] + ecart <= o[0] or o[2] + ecart <= b[0] or b[3] + ecart <= o[1]
+                                or o[3] + ecart <= b[1]) for o in boites):
+                        continue
+                    if masque is not None and masque.occupe(b, marge_figure):
+                        continue
+                    bord = _bord_vers(b, (cx, cy))
+                    bout = _avant_point(bord, (cx, cy), r)
+                    if any(_segment_coupe_disque(bord, bout, c, rr) for c, rr in cercles if (c, rr) not in dedans):
+                        continue
+                    if any(_segment_coupe_boite(bord, bout, o) for o in boites):
+                        continue
+                    if any(_segment_coupe_segment(bord, bout, *e.trait) for e in places):
+                        continue
+                    meilleur = (cout, b, cote, (bord, bout))
+        if meilleur is None:
+            raise EtiquetageImpossible(f"libellé {d['cle']!r} (« {d['texte']} ») : aucune place hors des cercles "
+                                       f"et de la figure dans le cadre {largeur_img} x {hauteur_img}")
+        _, b, cote, trait = meilleur
+        e = Etiquette(d["cle"], d["texte"], (cx, cy), cote, b, trait)
+        places.append(e)
+        boites.append(b)
+    return places
+
+
+def _segment_coupe_segment(a, b, c, d) -> bool:
+    def o(p, q, r):
+        return (q[0] - p[0]) * (r[1] - p[1]) - (q[1] - p[1]) * (r[0] - p[0])
+    return (o(a, b, c) * o(a, b, d) < 0) and (o(c, d, a) * o(c, d, b) < 0)
 
 
 def _avant_point(a, b, retrait):
