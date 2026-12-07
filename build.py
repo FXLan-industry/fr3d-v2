@@ -89,7 +89,134 @@ def geometrie_et_controles(b: Build) -> dict:
             }
     controles_coude(b, rapport)
     controles_longueurs(b, rapport)
+    controles_epaule_poignet(b, rapport)
     return rapport
+
+
+def _butees(rapport: dict, cle: str) -> dict:
+    return {c: {a["mouvement"]: a["butee_deg"] for a in rapport["modules"][f"{cle}.{c}"]["amplitudes"]} for c in COTES}
+
+
+def controles_epaule_poignet(b: Build, rapport: dict):
+    """Épaule B2 et poignet B4 (FR3DV2-4, étape 3) : un contrôle par exigence, sur les modules et sur l'artefact
+    de la scène (ossature entière). Les contrôles coûteux (jeux, degrés de liberté) sont mesurés sur le côté
+    gauche ; le droit en est le miroir exact, vérifié pièce par pièce (empreintes)."""
+    from fr3d.articulations import b2_epaule, b3_coude, b4_poignet
+    from fr3d.checks import amplitudes as am
+    from fr3d.checks import epaule, poignet
+    from fr3d.exploration import dummy13
+    mods = implementes()
+    if b2_epaule not in mods or b4_poignet not in mods:
+        return
+    rapport["epaule_poignet"] = []
+
+    def etape(titre, lignes, erreurs):
+        for ligne in lignes:
+            print(f"        {ligne}")
+        b.etape(titre, erreurs)
+        rapport["epaule_poignet"].append({"controle": titre, "mesures": lignes, "erreurs": erreurs})
+
+    for mod in (b2_epaule, b4_poignet):
+        g = {p.nom[:-2]: p.maillage.miroir_x().empreinte() for p in mod.pieces("L")}
+        err = [f"{p.nom} n'est pas le miroir de {p.nom[:-2]}.L" for p in mod.pieces("R") if p.maillage.empreinte() != g[p.nom[:-2]]]
+        etape(f"{mod.FICHE.code}_{mod.FICHE.slug} : le côté droit est le miroir exact du gauche",
+              [f"{len(g)} pièces comparées par empreinte"], err)
+
+    bt2, bt4 = _butees(rapport, "B2_epaule"), _butees(rapport, "B4_poignet")
+    # --- ÉPAULE
+    tr = epaule.translations_libres(b2_epaule, "L")
+    etape("B2_epaule 1. rotule : trois rotations libres, translations bloquées (emboîtement)",
+          [f"rotations mesurées : X (flexion {bt2['L']['flexion']}° / extension {bt2['L']['extension']}°), "
+           f"Y (abduction {bt2['L']['abduction']}°), Z (rotation interne {bt2['L']['rotation_interne']}° / externe "
+           f"{bt2['L']['rotation_externe']}°)",
+           "translations libres (cm) : " + ", ".join(f"{k} {v}" for k, v in tr.items())],
+          epaule.controle_rotule(tr, bt2["L"]))
+    chemin = RACINE / epaule.ARTEFACT
+    art = json.loads(chemin.read_text(encoding="utf-8")) if chemin.is_file() else None
+    lignes, err = [], []
+    for c in COTES:
+        limites = {mv: r["premiere_collision_corps_deg"] for mv, r in art["epaule"][c].items()} if art else {}
+        ms = [am.Mesure(m.nom, m.cible_deg, bt2[c][m.nom], b2_epaule.ANGLE_MAX_DEG) for m in b2_epaule.MOUVEMENTS]
+        lignes += [f"{c} : " + ", ".join(
+            f"{m.mouvement} {m.butee_deg}° (visée {m.cible_deg:.0f}°"
+            + (f" ; ÉCART JUSTIFIÉ : le membre touche le corps à {limites[m.mouvement]}°)" if epaule.ecart_justifie(m, limites)
+               else ")") for m in ms)]
+        err += [f"{c} : {e}" for e in epaule.controle_butees(ms, limites)]
+    etape("B2_epaule 2. butées propres, mesurées, à l'amplitude visée ou avant le corps", lignes, err)
+    j = epaule.jeux(b2_epaule, "L", bt2["L"])
+    tol = epaule.tolerance_constance(b2_epaule)
+    etape("B2_epaule 3-4. jeux de fonctionnement : bille / coque constant, tige / lumière jamais nul",
+          [f"bille / coque : {j['radial']['min_cm']}..{j['radial']['max_cm']} cm (0, mi-course, butée de chaque mouvement ; "
+           f"constance à {tol:.4f} cm)"] +
+          [f"tige / lumière, {k} : {v['min_cm']} cm au plus serré (de 0° à 1° de la butée, tous les 15°)"
+           for k, v in sorted(j["lumiere"].items())], epaule.controle_jeux(j, tol, epaule.seuil_lumiere(b2_epaule)))
+
+    # --- POIGNET
+    ddl = poignet.degres_de_liberte_poignet(b4_poignet, "L")
+    etape("B4_poignet 1. croisillon : deux degrés de liberté, un par étage",
+          [f"{k} : {poignet.resume_ddl(v)}" for k, v in sorted(ddl.items())], poignet.controle_deux_ddl(ddl))
+    lignes, err = [], []
+    for c in COTES:
+        ms = [am.Mesure(m.nom, m.cible_deg, bt4[c][m.nom]) for m in b4_poignet.MOUVEMENTS]
+        lignes += [f"{c} : " + ", ".join(f"{m.mouvement} {m.butee_deg}° (visée {m.cible_deg:.0f}°)" for m in ms)]
+        err += [f"{c} : {e}" for e in epaule.controle_butees(ms)]
+    etape("B4_poignet 2. butées propres, mesurées, à l'amplitude visée", lignes, err)
+    j = poignet.jeux(b4_poignet, "L", bt4["L"])
+    tol = poignet.tolerance_constance(b4_poignet)
+    etape("B4_poignet 3. jeux de fonctionnement jamais nuls, radiaux constants",
+          [f"{k} : {v['min_cm']}..{v['max_cm']} cm" for k, v in sorted(j.items())] + [f"constance à {tol:.4f} cm"],
+          poignet.controle_jeux(j, tol))
+    butee_b3 = rapport["modules"]["B3_coude.L"]["amplitudes"][0]["butee_deg"]
+    r = poignet.b3_intact(b3_coude, b4_poignet, "L", butee_b3)
+    d = r["ddl_coude"]
+    etape("B4_poignet 4. prono-supination dans l'avant-bras : le coude B3 reste une charnière à un degré de liberté",
+          [f"os entraînés par la prono-supination : {', '.join(sorted({n for m in b4_poignet.MOUVEMENTS if m.os_mobiles and 'radius' in m.os_mobiles for n in m.os_mobiles}))} "
+           f"(aucun os de B3 : {r['os_b3_entraines_par_la_prono_supination'] or 'aucun'})",
+           f"angle de port mesuré sur les fûts de B3, extension : {r['angle_port_deg']:.3f}°",
+           f"tenon de B3 + pièces de B4 portées par l'avant-bras : {poignet.resume_ddl(d)}",
+           f"rotation du tenon autour de l'axe de l'avant-bras, au coude : bloquée à {r['pivot_coude_autour_de_f'][0]}° / "
+           f"{r['pivot_coude_autour_de_f'][1]}°",
+           f"chaîne B3 + B4 sur la flexion du coude 0..{butee_b3}° : contacts B4 / humérus {r['contacts_b4_humerus_deg'] or 'aucun'}"],
+          poignet.controle_b3_intact(r))
+
+    # --- SCÈNE : distances à fond de course
+    chemin = RACINE / epaule.ARTEFACT
+    if not chemin.is_file():
+        etape("B2/B4 5. aucun contact à fond de course (scène)", [], [f"artefact de scène absent ({epaule.ARTEFACT})"])
+        return
+    art = json.loads(chemin.read_text(encoding="utf-8"))
+    err = []
+    if art.get("parametres") != epaule.parametres_scene():
+        err.append(f"artefact {epaule.ARTEFACT} périmé : paramètres de B2 ou B4 changés, relancer la scène")
+    if art.get("ossature", {}).get("reglages") != dummy13.reglages_dict():
+        err.append(f"artefact {epaule.ARTEFACT} périmé : réglages de l'ossature changés, relancer la scène")
+    if art.get("erreurs"):
+        err += [f"scène : {e}" for e in art["erreurs"]]
+    lignes = []
+    for c in COTES:
+        for mv, rr in art["epaule"][c].items():
+            dd = rr["distances_cm"]
+            lignes.append(f"{c} épaule {mv} {rr['butee_deg']}° : torse {epaule.cm_h(dd['torse'])}, tête {epaule.cm_h(dd['tete'])} ; "
+                          f"première collision avec le corps {rr['premiere_collision_corps_deg']}°")
+    etape("B2_epaule 5. aucun contact à fond de course : membre / torse, membre / tête (scène)", lignes,
+          err + epaule.controle_scene(art["epaule"], bt2))
+    lignes = []
+    for c in COTES:
+        for mv, rr in art["poignet"][c].items():
+            lignes.append(f"{c} poignet {mv} {rr['butee_deg']}° : " + ", ".join(
+                f"{k} {epaule.cm_h(v)}" for k, v in sorted(rr["distances_cm"].items())))
+    etape("B4_poignet 5. aucun contact à fond de course : main / avant-bras, membre / corps (scène)", lignes,
+          poignet.controle_scene(art["poignet"], bt4))
+    lignes, err = [], []
+    for c in COTES:
+        a = art["b3_dans_la_scene"][c]
+        lignes.append(f"{c} : angle de port sur les fûts de B3, extension {a['extension_deg']}°, pronation à fond "
+                      f"{a['pronation_deg']}°, supination à fond {a['supination_deg']}°")
+        for k in ("extension_deg", "pronation_deg", "supination_deg"):
+            if abs(a[k] - 15.0) > 0.5:
+                err.append(f"{c} : angle de port {k} {a[k]}° hors de 15° ± 0,5°")
+    etape("B4_poignet 4bis. angle de port de B3 dans la scène, prono-supination à fond", lignes, err)
+
 
 
 def controles_longueurs(b: Build, rapport: dict):

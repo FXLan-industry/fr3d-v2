@@ -1,0 +1,58 @@
+ticket: FR3DV2-4
+projet: fr3dv2
+passe: 3
+titre: Épaule B2 (rotule ajourée) et poignet B4 (croisillon, prono-supination dans l'avant-bras) — positions extrêmes
+date: 2026-12-07
+branche: fr3dv2-4-epaule-poignet
+commit: 59b5571
+script: fr3d/blender/rendu_epaule_poignet.py
+echantillons: 128
+eclairage: doux
+cotes_affichees: true
+note_cotes: >
+  Angles mesurés sur les maillages des modules (butées, dichotomie 0,1°) et distances minimales os contre os à
+  chaque butée, mesurées sur l'ossature posée ; artefact fr3d/articulations/mesures_b2_b4.json (scène
+  fr3d/blender/scene_epaule_poignet.py) au commit 59b5571. Aucune n'est à relever sur l'image. Silhouette non
+  montrée : en A-pose, ses bras brouilleraient la lecture des bras posés.
+attribution: >
+  Ossature : Dummy 13 v1.0 et Dummy 13 Feminine torso, © 2024 Gabriel Rosiak (soozafone, Lucky 13 Toys),
+  CC BY 4.0, printables.com/model/981111 et printables.com/model/981895 — déshabillée, attaches retirées, pièce
+  d'épaule et clip de coude retirés, clavicule, bras, avant-bras et main coupés, réglée, mise à l'échelle et
+  recolorée. Silhouette (mesures) : Human Base Meshes v1.4.1, Blender Foundation, CC0.
+planches:
+  - fichier: face-max-epaule.png
+    vue: face
+    pose: max
+    sujet: epaule
+    legende: "trois corps, un bras par position extrême : lever devant 182,0°, en arrière 52,0°, sur le côté 182,0°, rotation externe 92,0° et interne 62,0° (coude à 90°) ; distance au torse 0,42 à 2,56 cm, à la tête 6,91 à 8,78 cm"
+    largeur_px: 2880
+  - fichier: trois-quarts-max-epaule.png
+    vue: trois-quarts
+    pose: max
+    sujet: epaule
+    legende: "mêmes poses de trois-quarts ; la rotation interne est bornée à 62,0° : au-delà, l'avant-bras touche l'abdomen (64,7°)"
+    largeur_px: 2880
+  - fichier: profil-max-epaule.png
+    vue: profil
+    pose: max
+    sujet: epaule
+    legende: "de profil : bras levé devant à 182,0°, l'autre en arrière à 52,0°"
+    largeur_px: 2880
+  - fichier: face-max-poignet.png
+    vue: face
+    pose: max
+    sujet: poignet
+    legende: "coudes à 90° : flexion 81,9° / extension 72,0°, inclinaisons 22,1° (pouce) / 32,1° (auriculaire), pronation / supination 81,9° dans l'avant-bras"
+    largeur_px: 2880
+  - fichier: trois-quarts-max-poignet.png
+    vue: trois-quarts
+    pose: max
+    sujet: poignet
+    legende: "mêmes poses de trois-quarts ; le manchon de prono-supination et le croisillon désignés ; main / avant-bras 0,66 à 8,57 cm à la butée"
+    largeur_px: 2880
+  - fichier: profil-max-poignet.png
+    vue: profil
+    pose: max
+    sujet: poignet
+    legende: "de profil, côté gauche : les poignets du côté gauche à fond de course"
+    largeur_px: 2880
