@@ -44,6 +44,7 @@ from fr3d.blender import scene_colonne_cou as scc  # noqa: E402
 from fr3d.blender import scene_epaule_poignet as sep  # noqa: E402
 from fr3d.checks import amplitudes as am  # noqa: E402
 from fr3d.checks import jambe as cj  # noqa: E402
+from fr3d.checks.ossature import declaration as declaration_ossature  # noqa: E402
 from fr3d.exploration import dummy13 as d13  # noqa: E402
 from fr3d.render.planches import VUES  # noqa: E402
 
@@ -269,7 +270,8 @@ def camera(sc, nom, vue, pts, resolution) -> dict:
     oc.location = centre - d * 2000.0
     oc.rotation_euler = d.to_track_quat("-Z", "Y").to_euler()
     sc.collection.objects.link(oc)
-    return {"objet": nom, "ortho_scale_cm": round(echelle, 3), "resolution": list(resolution)}
+    return {"objet": nom, "ortho_scale_cm": round(echelle, 3), "resolution": list(resolution),
+            **ex.releve_camera(oc, vue)}
 
 
 def v3(v):
@@ -442,7 +444,8 @@ def main():
         "script": "fr3d/blender/scene_jambes.py",
         "silhouette": {"hauteur_mesuree_cm": s_info["hauteur_mesuree_cm"], "bundle_sha256": ex.sha256(Path(a.bundle))},
         "parametres": cj.parametres_scene(),
-        "ossature": {"reglages": d13.reglages_dict(), "retires_jambes": list(jb.RETIRES), "coupes": info_j,
+        "ossature": {**declaration_ossature([e.nom for e in els]),
+                     "reglages": d13.reglages_dict(), "retires_jambes": list(jb.RETIRES), "coupes": info_j,
                      "coques_dans_la_scene": sorted(o.name for o in bpy.data.objects if "fr3d_source" in o.keys()
                                                     and d13.classer(o["fr3d_source"]) == d13.COQUE),
                      **{k: v for k, v in prep.items() if k != "attaches"}},

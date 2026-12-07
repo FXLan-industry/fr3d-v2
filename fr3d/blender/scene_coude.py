@@ -1,5 +1,10 @@
 """Scène FR3DV2-4 — le coude à axe incliné monté sur l'ossature nue de Dummy 13, mesuré os contre os.
 
+SCÈNE HISTORIQUE, GELÉE (FR3DV2-4 étape 8, PR A ; docs/FR3DV2-4-etape8-pr-a.md § 5) : elle monte l'avant-bras et la main
+de Dummy 13 en un bloc rigide, sans B4, et prend le poignet sur le repère `cuvette` de la main de Dummy 13. Son
+artefact est contrôlé par son empreinte (fr3d.checks.ossature) ; l'angle de port et le jeu main–hanche sont mesurés
+dans la scène pivot (fr3d/blender/scene_mains.py). Elle refuse de tourner sans `--rejouer-historique`.
+
     blender -b --factory-startup --python-exit-code 1 --python fr3d/blender/scene_coude.py -- \
         --refs C:/Sessions/_refs/fr3dv2-dummy13 \
         --bundle <dossier>/human_base_meshes_bundle.blend \
@@ -41,6 +46,8 @@ from fr3d import conventions as cv  # noqa: E402
 from fr3d.articulations import b3_coude as B3  # noqa: E402
 from fr3d.blender import exploration_dummy13 as ex  # noqa: E402
 from fr3d.checks import coude as cc  # noqa: E402
+from fr3d.checks.ossature import HISTORIQUE  # noqa: E402
+from fr3d.checks.ossature import declaration as declaration_ossature  # noqa: E402
 from fr3d.exploration import dummy13 as d13  # noqa: E402
 
 COTES = ("L", "R")
@@ -58,7 +65,12 @@ def arguments():
     p.add_argument("--bundle", required=True)
     p.add_argument("--sortie", required=True)
     p.add_argument("--mesures", required=True)
-    return p.parse_args(argv)
+    p.add_argument("--rejouer-historique", action="store_true",
+                   help="scène historique, gelée (FR3DV2-4 étape 8) : refuse de tourner sans ce drapeau")
+    a = p.parse_args(argv)
+    if not a.rejouer_historique:
+        raise SystemExit(f"scène historique, gelée : {HISTORIQUE} (--rejouer-historique pour passer outre)")
+    return a
 
 
 # ------------------------------------------------------------------------------------ coupe des œils
@@ -429,7 +441,8 @@ def main():
         "script": "fr3d/blender/scene_coude.py",
         "silhouette": {"hauteur_mesuree_cm": s_info["hauteur_mesuree_cm"], "bundle_sha256": ex.sha256(Path(a.bundle))},
         "parametres": cc.parametres_de(B3),
-        "ossature": {"reglages": {k: getattr(d13.REGLAGES, k) for k in d13.REGLAGES.__dataclass_fields__},
+        "ossature": {**declaration_ossature(list(ext), statut="historique"), "historique": HISTORIQUE,
+                     "reglages": {k: getattr(d13.REGLAGES, k) for k in d13.REGLAGES.__dataclass_fields__},
                      "elargissement_epaules_cm": d13.ELARGISSEMENT_EPAULES_CM_160,
                      "amincissement_barre_cm": d13.AMINCISSEMENT_BARRE_CM_160,
                      "clip_de_coude_monte": False, "coupes": coupes, "jambes": "C1 / C2 / C3 (étape 5, PR B)",

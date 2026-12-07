@@ -34,6 +34,10 @@
     }
   },
   "ossature": {
+    "main": "dummy13",
+    "droite": "copie",
+    "statut_scene": "historique",
+    "historique": "monte l'avant-bras et la main de Dummy 13 en un bloc rigide, sans B4, et prend le poignet sur le repère `cuvette` de la main de Dummy 13 : la réparer serait refaire scene_epaule_poignet. Gelée au SHA 5c91e7a ; ce qu'elle possédait encore (angle de port de B3, jeu main–hanche) est mesuré dans la scène pivot (scene_mains), l'ancre « B5 8 » lit toujours son artefact gelé.",
     "reglages": {
       "genou_cm_160": 2.9,
       "epaules_cm_160": 0.0,
@@ -185,15 +189,96 @@
   "cameras": {
     "face": {
       "objet": "REF_camera_coude_face",
-      "ortho_scale_cm": 246.154
+      "ortho_scale_cm": 246.154,
+      "vue": "face",
+      "matrice_monde": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          8e-06
+        ],
+        [
+          0.0,
+          -0.0,
+          -1.0,
+          -2000.0
+        ],
+        [
+          0.0,
+          1.0,
+          -0.0,
+          80.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
     },
     "trois-quarts": {
       "objet": "REF_camera_coude_trois-quarts",
-      "ortho_scale_cm": 246.154
+      "ortho_scale_cm": 246.154,
+      "vue": "trois-quarts",
+      "matrice_monde": [
+        [
+          0.707107,
+          -0.0,
+          0.707107,
+          1405.910156
+        ],
+        [
+          0.707107,
+          -0.0,
+          -0.707107,
+          -1422.516846
+        ],
+        [
+          0.0,
+          1.0,
+          -0.0,
+          80.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
     },
     "profil": {
       "objet": "REF_camera_coude_profil",
-      "ortho_scale_cm": 246.154
+      "ortho_scale_cm": 246.154,
+      "vue": "profil",
+      "matrice_monde": [
+        [
+          -0.0,
+          0.0,
+          1.0,
+          2000.0
+        ],
+        [
+          1.0,
+          0.0,
+          0.0,
+          -11.138105
+        ],
+        [
+          0.0,
+          1.0,
+          -0.0,
+          80.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
     }
   },
   "erreurs": []

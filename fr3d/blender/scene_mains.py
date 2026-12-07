@@ -27,6 +27,7 @@ import argparse
 import json
 import math
 import sys
+import time
 from pathlib import Path
 
 RACINE = Path(__file__).resolve().parents[2]
@@ -46,6 +47,8 @@ from fr3d.blender import scene_epaule_poignet as sep  # noqa: E402
 from fr3d.blender import scene_jambes as sj  # noqa: E402
 from fr3d.checks import main as cm  # noqa: E402
 from fr3d.checks import poignet as cp  # noqa: E402
+from fr3d.checks.ossature import SCENES  # noqa: E402
+from fr3d.checks.ossature import declaration as declaration_ossature  # noqa: E402
 from fr3d.exploration import dummy13 as d13  # noqa: E402
 from fr3d.render.planches import VUES  # noqa: E402
 
@@ -58,6 +61,7 @@ COUDE_POSES_DEG = 90.0
 BRAS = {"coude_90": {"coude": COUDE_POSES_DEG}, "abduction_20": {"epaule": ("abduction", 20.0)}}
 BRAS_PLANCHES = "abduction_20"
 ART_B2_B4 = RACINE / "fr3d/articulations/mesures_b2_b4.json"
+DROITE_SCENE = SCENES["fr3d/articulations/mesures_b5.json"]["droite"]   # « miroir » (FR3DV2-4 étape 8, PR A)
 
 
 def arguments():
@@ -210,8 +214,33 @@ def degagement_butee(els, c, joint, sens, butee) -> dict:
 
 
 # ------------------------------------------------------------------------------------ scène
+class Cout:
+    """Coût de chaque étape de la scène (FR3DV2-4 étape 8, PR A, point 4) : durée et compteurs BVH
+    (fr3d.blender.scene_epaule_poignet.COMPTEURS)."""
+
+    def __init__(self):
+        self.t0 = time.perf_counter()
+        self.etapes = {}
+
+    def mesurer(self, nom, f, *args, **kw):
+        c0 = dict(sep.COMPTEURS)
+        t = time.perf_counter()
+        r = f(*args, **kw)
+        self.etapes[nom] = {"duree_s": round(time.perf_counter() - t, 2),
+                            **{k: sep.COMPTEURS[k] - c0[k] for k in sep.COMPTEURS}}
+        print(f"[cout] {nom} : {json.dumps(self.etapes[nom])}")
+        return r
+
+    def rapport(self, els, els0) -> dict:
+        n = lambda L, c: sum(1 for e in L if e.cote == c and est_main(e))  # noqa: E731
+        return {"duree_totale_s": round(time.perf_counter() - self.t0, 1), "etapes": self.etapes,
+                "pieces_de_main_par_cote": {"b5": n(els, "L"), "dummy13": n(els0, "L")},
+                "elements": {"b5": len(els), "dummy13": len(els0)}}
+
+
 def main():
     a = arguments()
+    cout = Cout()
     sc = ex.scene_vide()
     erreurs = []
     s_obj, _, s_info = ex.silhouette(sc, Path(a.bundle), 2)
@@ -221,7 +250,10 @@ def main():
     coupes_j, _ = jb.preparer_coupes(gabarits)
     coupes.update(coupes_j)
     mat = ex.materiau(cv.MATERIAUX["sq"]["nom"], cv.MATERIAUX["sq"]["couleur"], cv.MATERIAUX["sq"]["rugosite"])
-    els0 = scc.elements(coupes, gabarits, mat)                     # avec la main de Dummy 13 (avant)
+    # FR3DV2-4 étape 8, PR A : le côté droit de Dummy 13 est le MIROIR du gauche dans cette scène (B5 est un miroir
+    # exact ; ses mesures « corps » ne sont comparables à gauche et à droite que contre un corps miroir — la cuisse et
+    # le bras de Dummy 13 ne le sont pas en « copie », docs/FR3DV2-4-etape8-pr-a.md § 3)
+    els0 = scc.elements(coupes, gabarits, mat, droite=DROITE_SCENE)  # avec la main de Dummy 13 (avant)
     corps = [e for e in els0 if not e.nom.startswith("D13_hand.")]
     els = corps + elements_b5(mat)                                 # avec B5 (après)
 
@@ -237,18 +269,29 @@ def main():
     print(f"[mains] butées {json.dumps(butees)}")
 
     # --- 3. repos
-    sol_b5, sol_d13 = poser(els), poser(els0)
-    repos = {"contacts_main_corps": contacts_main_corps(sol_b5), "sol": point_bas(sol_b5),
-             "jeu_main_cuisse": {c: {"avant_dummy13": jeu_main_cuisse(sol_d13, c, [sol_d13[f"D13_hand.{c}"]]),
-                                     "apres_b5": jeu_main_cuisse(sol_b5, c, [s for s in sol_b5.values()
-                                                                            if hasattr(s.el, "os_b5") and s.el.cote == c])}
+    sol_b5, sol_d13 = cout.mesurer("poser_repos_b5", poser, els), cout.mesurer("poser_repos_dummy13", poser, els0)
+    repos = {"contacts_main_corps": cout.mesurer("contacts_repos_b5", contacts_main_corps, sol_b5),
+             "sol": point_bas(sol_b5),
+             "jeu_main_cuisse": {c: {"avant_dummy13": cout.mesurer(f"jeu_main_cuisse_dummy13_{c}", jeu_main_cuisse,
+                                                                    sol_d13, c, [sol_d13[f"D13_hand.{c}"]]),
+                                     "apres_b5": cout.mesurer(f"jeu_main_cuisse_b5_{c}", jeu_main_cuisse, sol_b5, c,
+                                                              [s for s in sol_b5.values()
+                                                               if hasattr(s.el, "os_b5") and s.el.cote == c])}
                                  for c in COTES}}
     erreurs += [f"repos : contact {x}" for x in repos["contacts_main_corps"]]
     print(f"[mains] repos {json.dumps(repos, ensure_ascii=False)}")
+    # ce que les scènes historiques (scene_coude, scene_longueurs) possédaient encore, mesuré dans la scène pivot
+    # (FR3DV2-4 étape 8, PR A, point 5) : angle de port de B3 sur ses fûts, bras pendants (extension) ; le jeu
+    # main–hanche est `repos.jeu_main_cuisse` (« avant » = la paire de l'étape 4, ancre du contrôle B5 8)
+    b3_pivot = {c: {"angle_port_deg": sep.angle_port_scene(sol_b5, c)} for c in COTES}
+    for c in COTES:
+        if abs(b3_pivot[c]["angle_port_deg"] - 15.0) > 0.5:
+            erreurs.append(f"{c} : angle de port de B3 dans la scène pivot {b3_pivot[c]['angle_port_deg']}°")
 
     # --- 4. poignet B4 avec l'ancienne et la nouvelle main
     b4 = json.loads(ART_B2_B4.read_text(encoding="utf-8"))["butees_modules_deg"]["B4"]
-    poignet = {"avant_dummy13": mesurer_poignet(els0, b4, "dummy13"), "apres_b5": mesurer_poignet(els, b4, "b5")}
+    poignet = {"avant_dummy13": cout.mesurer("poignet_b4_dummy13", mesurer_poignet, els0, b4, "dummy13"),
+               "apres_b5": cout.mesurer("poignet_b4_b5", mesurer_poignet, els, b4, "b5")}
     for c in COTES:
         for mv, r in poignet["apres_b5"][c].items():
             for k, v in r["distances_cm"].items():
@@ -264,8 +307,9 @@ def main():
     for nom, pm in poses_main.items():
         poses[nom] = {"mains": pm, "bras": {}}
         for nb, pb in BRAS.items():
-            sol = poser(els, {c: pb for c in COTES}, pm)
-            poses[nom]["bras"][nb] = {"pose_bras": pb, "contacts_main_corps": contacts_main_corps(sol),
+            sol = cout.mesurer(f"poser_{nom}_{nb}", poser, els, {c: pb for c in COTES}, pm)
+            poses[nom]["bras"][nb] = {"pose_bras": pb,
+                                      "contacts_main_corps": cout.mesurer(f"contacts_{nom}_{nb}", contacts_main_corps, sol),
                                       "sol": point_bas(sol)}
             erreurs += [f"pose {nom} ({nb}) : contact {x}" for x in poses[nom]["bras"][nb]["contacts_main_corps"]]
             if poses[nom]["bras"][nb]["sol"]["z_cm"] < 0:
@@ -277,7 +321,8 @@ def main():
     for c in COTES:
         for j in cm.joints():
             for sens in ("flexion", "extension"):
-                r = degagement_butee(els, c, j, sens, butees[c][f"{j}_{sens}"])
+                r = cout.mesurer(f"degagement_{c}_{j}_{sens}", degagement_butee, els, c, j, sens,
+                                 butees[c][f"{j}_{sens}"])
                 r["butee_contact"] = contacts_butee[c][f"{j}_{sens}"]
                 resultats["B5_main"][c][f"{j}_{sens}"] = r
                 if r["distance_cm"] is None or r["distance_cm"] <= cm.PLANCHER_CM:
@@ -365,7 +410,8 @@ def main():
         "script": "fr3d/blender/scene_mains.py",
         "silhouette": {"hauteur_mesuree_cm": s_info["hauteur_mesuree_cm"], "bundle_sha256": ex.sha256(Path(a.bundle))},
         "parametres": cm.parametres_scene(),
-        "ossature": {"reglages": d13.reglages_dict(), "main_dummy13_montee": False,
+        "ossature": {**declaration_ossature([e.nom for e in els], droite=DROITE_SCENE),
+                     "reglages": d13.reglages_dict(), "main_dummy13_montee": False,
                      "main_dummy13": "gardée à part pour les mesures « avant » (coupée comme à l'étape 3)",
                      "coques_dans_la_scene": sorted(o.name for o in bpy.data.objects if "fr3d_source" in o.keys()
                                                     and d13.classer(o["fr3d_source"]) == d13.COQUE)},
@@ -387,6 +433,7 @@ def main():
         "modele": {**modele, **cm.en_h(modele)},
         "butees_modules_deg": {"B5_main": butees},
         "repos": repos,
+        "b3_scene_pivot": b3_pivot,
         "poignet_b4": poignet,
         "poing": po,
         "pince": pi,
@@ -399,6 +446,9 @@ def main():
     }
     Path(a.mesures).parent.mkdir(parents=True, exist_ok=True)
     Path(a.mesures).write_text(json.dumps(rapport, indent=2, ensure_ascii=False, default=float) + "\n", encoding="utf-8")
+    # coût BVH : produit du passage (durées non reproductibles), à côté du .blend, jamais dans l'artefact versionné
+    (sortie.parent / "cout_bvh.json").write_text(json.dumps(cout.rapport(els, els0), indent=2, ensure_ascii=False),
+                                                 encoding="utf-8")
     print(f"[mains] erreurs : {erreurs}")
     if erreurs:
         raise SystemExit("contrôles en échec :\n  - " + "\n  - ".join(erreurs))

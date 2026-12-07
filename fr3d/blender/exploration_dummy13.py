@@ -401,6 +401,14 @@ def eclairage_et_sol(sc):
         sc.collection.objects.link(lo)
 
 
+def releve_camera(oc, vue: str) -> dict:
+    """Ce qu'un artefact garde d'une caméra de planche (FR3DV2-4 étape 8, PR A) : la vue demandée et la matrice monde
+    de l'objet (repère Blender, la caméra regarde son −Z local, haut = +Y local), pour que le contrôle de vue
+    (fr3d.render.vues) dise après coup, sans le .blend, ce que la caméra voyait."""
+    M = oc.matrix_basis   # objet sans parent : matrice monde, calculée depuis location / rotation / échelle
+    return {"vue": vue, "matrice_monde": [[round(float(M[i][j]), 6) for j in range(4)] for i in range(4)]}
+
+
 def cameras(sc, prefixe, pts_tous, echelle=None):
     sc.render.resolution_x, sc.render.resolution_y = RESOLUTION
     ratio = RESOLUTION[0] / RESOLUTION[1]
@@ -426,7 +434,7 @@ def cameras(sc, prefixe, pts_tous, echelle=None):
         oc.location = centre - d * 2000.0
         oc.rotation_euler = d.to_track_quat("-Z", "Y").to_euler()
         sc.collection.objects.link(oc)
-        cams[vue] = {"objet": oc.name, "ortho_scale_cm": round(echelle, 3)}
+        cams[vue] = {"objet": oc.name, "ortho_scale_cm": round(echelle, 3), **releve_camera(oc, vue)}
     return cams, echelle
 
 
@@ -446,7 +454,8 @@ def camera_triptyque(sc, pts, largeur_px, hauteur_px):
     oc.location = Vector(((min(xs) + max(xs)) / 2, 0.0, (min(zs) + max(zs)) / 2 + 0.03 * h)) - d * 2000.0
     oc.rotation_euler = d.to_track_quat("-Z", "Y").to_euler()
     sc.collection.objects.link(oc)
-    return {"objet": oc.name, "ortho_scale_cm": round(echelle, 3), "resolution": [largeur_px, hauteur_px]}
+    return {"objet": oc.name, "ortho_scale_cm": round(echelle, 3), "resolution": [largeur_px, hauteur_px],
+            **releve_camera(oc, "face")}
 
 
 def v3(v):

@@ -50,6 +50,7 @@ from fr3d.checks import amplitudes as am  # noqa: E402
 from fr3d.checks import coude as cc  # noqa: E402
 from fr3d.checks import epaule as ce  # noqa: E402
 from fr3d.checks import poignet as cp  # noqa: E402
+from fr3d.checks.ossature import declaration as declaration_ossature  # noqa: E402
 from fr3d.exploration import dummy13 as d13  # noqa: E402
 from fr3d.render.planches import VUES  # noqa: E402
 
@@ -275,6 +276,11 @@ def elements(coupes, gabarits, mat) -> list[Element]:
 
 
 # ------------------------------------------------------------------------------------ mesures
+# Compteurs du coût BVH (FR3DV2-4 étape 8, PR A, point 4) : lus et remis à zéro par les scènes qui mesurent leur coût.
+COMPTEURS = {"bvh_construits": 0, "sommets_bvh": 0, "touche": 0, "touche_bvh": 0, "distance": 0,
+             "paires_candidates": 0, "paires_bvh": 0, "find_nearest": 0}
+
+
 class Solide:
     def __init__(self, el: Element, co: np.ndarray):
         self.el = el
@@ -284,10 +290,14 @@ class Solide:
         self.co = co
         self.lo, self.hi = co.min(0), co.max(0)
         self.bvh = BVHTree.FromPolygons([tuple(v) for v in co], self.el.tri, epsilon=0.0)
+        COMPTEURS["bvh_construits"] += 1
+        COMPTEURS["sommets_bvh"] += len(co)
 
     def touche(self, autre) -> bool:
+        COMPTEURS["touche"] += 1
         if np.any(self.hi < autre.lo) or np.any(autre.hi < self.lo):
             return False
+        COMPTEURS["touche_bvh"] += 1
         return bool(self.bvh.overlap(autre.bvh))
 
 
@@ -302,9 +312,13 @@ def distance(A: list[Solide], B: list[Solide]) -> tuple[float, str | None]:
     best = (math.inf, None)
     paires = sorted(((float(np.linalg.norm(np.maximum(0, np.maximum(a.lo - b.hi, b.lo - a.hi)))), a, b) for a in A for b in B),
                     key=lambda x: (x[0], x[1].el.nom, x[2].el.nom))
+    COMPTEURS["distance"] += 1
+    COMPTEURS["paires_candidates"] += len(paires)
     for borne, a, b in paires:
         if borne >= best[0]:
             break
+        COMPTEURS["paires_bvh"] += 1
+        COMPTEURS["find_nearest"] += len(a.co) + len(b.co)
         d, _ = ex.distance_min(a.co, a.bvh, b.co, b.bvh)
         if d < best[0]:
             best = (d, f"{a.el.nom} / {b.el.nom}")
@@ -409,7 +423,8 @@ def camera(sc, nom, vue, pts) -> dict:
     oc.location = centre - d * 2000.0
     oc.rotation_euler = d.to_track_quat("-Z", "Y").to_euler()
     sc.collection.objects.link(oc)
-    return {"objet": nom, "ortho_scale_cm": round(echelle, 3), "resolution": list(RESOLUTION)}
+    return {"objet": nom, "ortho_scale_cm": round(echelle, 3), "resolution": list(RESOLUTION),
+            **ex.releve_camera(oc, vue)}
 
 
 def v3(v):
@@ -580,7 +595,8 @@ def main():
         "script": "fr3d/blender/scene_epaule_poignet.py",
         "silhouette": {"hauteur_mesuree_cm": s_info["hauteur_mesuree_cm"], "bundle_sha256": ex.sha256(Path(a.bundle))},
         "parametres": ce.parametres_scene(),
-        "ossature": {"reglages": d13.reglages_dict(), "coupes": info_coupes, "retires": list(RETIRES),
+        "ossature": {**declaration_ossature([e.nom for e in els]),
+                     "reglages": d13.reglages_dict(), "coupes": info_coupes, "retires": list(RETIRES),
                      "tronc": "colonne A1 + cou A4 (étape 4), tête avancée sur l'axe du cou",
                      "piece_epaule_dummy13_montee": False, "clip_de_coude_monte": False,
                      "coques_dans_la_scene": sorted(o.name for o in bpy.data.objects if "fr3d_source" in o.keys()

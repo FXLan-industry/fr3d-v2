@@ -1,5 +1,9 @@
 """Scène FR3DV2-4 « longueurs » — fémur corrigé sur le centre de hanche mesuré, avant / après, mesuré os par os.
 
+SCÈNE HISTORIQUE, GELÉE (FR3DV2-4 étape 8, PR A ; docs/FR3DV2-4-etape8-pr-a.md § 5) : elle monte l'ossature par
+fr3d.blender.scene_coude.monter (avant-bras et main de Dummy 13 rigides, sans B4). Artefact contrôlé par son empreinte ;
+refuse de tourner sans `--rejouer-historique`.
+
     blender -b --factory-startup --python-exit-code 1 --python fr3d/blender/scene_longueurs.py -- \
         --refs C:/Sessions/_refs/fr3dv2-dummy13 \
         --bundle <dossier>/human_base_meshes_bundle.blend \
@@ -39,6 +43,8 @@ from fr3d.articulations import b3_coude as B3  # noqa: E402
 from fr3d.blender import exploration_dummy13 as ex  # noqa: E402
 from fr3d.blender import scene_coude as scc  # noqa: E402
 from fr3d.checks import longueurs as lg  # noqa: E402
+from fr3d.checks.ossature import HISTORIQUE  # noqa: E402
+from fr3d.checks.ossature import declaration as declaration_ossature  # noqa: E402
 from fr3d.exploration import dummy13 as d13  # noqa: E402
 from fr3d.exploration import silhouette as sil  # noqa: E402
 from fr3d.render.planches import VUES  # noqa: E402
@@ -57,7 +63,12 @@ def arguments():
     p.add_argument("--bundle", required=True)
     p.add_argument("--sortie", required=True)
     p.add_argument("--mesures", required=True)
-    return p.parse_args(argv)
+    p.add_argument("--rejouer-historique", action="store_true",
+                   help="scène historique, gelée (FR3DV2-4 étape 8) : refuse de tourner sans ce drapeau")
+    a = p.parse_args(argv)
+    if not a.rejouer_historique:
+        raise SystemExit(f"scène historique, gelée : {HISTORIQUE} (--rejouer-historique pour passer outre)")
+    return a
 
 
 def decalage(vue: str, etat: str) -> tuple:
@@ -149,7 +160,8 @@ def camera(sc, nom, vue, pts) -> dict:
     oc.location = centre - d * 2000.0
     oc.rotation_euler = d.to_track_quat("-Z", "Y").to_euler()
     sc.collection.objects.link(oc)
-    return {"objet": nom, "ortho_scale_cm": round(echelle, 3), "resolution": list(RESOLUTION)}
+    return {"objet": nom, "ortho_scale_cm": round(echelle, 3), "resolution": list(RESOLUTION),
+            **ex.releve_camera(oc, vue)}
 
 
 def v3(v):
@@ -319,7 +331,8 @@ def main():
         "contacts_disparus": disparus,
         "coude_largeur": coude_largeur,
         "coude_b3_largeur_cm": round(b3_larg, 4),
-        "ossature": {"clip_de_coude_monte": False, "coques_dans_la_scene":
+        "ossature": {**declaration_ossature(list(objs), statut="historique"), "historique": HISTORIQUE,
+                     "clip_de_coude_monte": False, "coques_dans_la_scene":
                      sorted(o.name for o in bpy.data.objects if "fr3d_source" in o.keys()
                             and d13.classer(o["fr3d_source"]) == d13.COQUE),
                      **{k: v for k, v in prep.items() if k != "attaches"}},
