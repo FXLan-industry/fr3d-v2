@@ -124,3 +124,121 @@ seule la longueur totale (§ 1.2) est contrôlée.
   ne traverse ni la paume, ni son voisin.
 - **Simple précision** : Blender stocke en float32 ; une distance mesurée sous **0,001 cm** compte comme un contact.
   On ne compare jamais à zéro absolu.
+
+## 2. La mesure, et ce que dit la règle
+
+Le § 1 a été commité seul (`037f6ab`), puis la règle est devenue du code **avant que la main n'existe** (`e0d9d4d`,
+`fr3d/checks/main.py`) : le rouge sur Dummy 13 est constaté là, la main B5 vient ensuite (`45c7e43`). Contrôle
+`B5 1.` du build :
+
+| | longueur | largeur de paume | épaisseur de paume | verdict |
+|---|---:|---:|---:|---|
+| référence | 17,23 ± 0,54 cm (0,1077 H) | ≤ 7,68 cm (0,0480 H) | ≤ 3,0 cm (0,0188 H, hypothèse) | |
+| **Dummy 13** (`hand-open`) | **18,06 cm** (0,1129 H) | à mesurer | **9,81 cm** (0,0613 H) | **ROUGE** : longueur hors tolérance (+0,82 cm), épaisseur × 3,3 |
+| **B5** | **17,23 cm** (0,1077 H) | **6,45 cm** (0,0403 H) | **1,26 cm** (0,0079 H) | conforme |
+
+Sortie du rouge, telle quelle : `longueur 18.06 cm : hors de 17.23 ± 0.54 cm (silhouette, incertitude de la méthode)`
+et `épaisseur de paume 9.81 cm > plafond 3.00 cm`. Contrôles croisés : 0,108 H = 17,28 cm ; ANSUR II 17,79 cm.
+
+La largeur et l'épaisseur de B5 sont celles d'une **ossature**, sous la peau : elles sont sous les plafonds, pas
+égales. Ce qui est contrôlé, c'est qu'aucune pièce ne dépasse la main d'une femme de 1,60 m.
+
+**Précision ajoutée après la première mesure de la pince, écrite comme telle.** Le § 1.9 définissait la pince par la
+position du bout du pouce sur l'axe du bout de l'index. La première solution trouvée la satisfaisait avec le pouce à
+**112°** de l'opposition : le contact tombait sur le flanc du pouce, pas sur son bout. Le contrôle exige désormais que
+le contact soit sur les deux calottes (face à face < 90°) ; la solution retenue est à 17,4°. Le dessin du pouce (centre
+de l'opposition, angle au repos, plan de flexion, axe d'opposition) a été choisi par une recherche sur grille puis Newton
+(`fr3d.checks.main.resoudre_pince`) pour qu'une pince bout à bout existe à 0,9, 1 et 1,1 fois la longueur.
+
+## 3. B5 construit
+
+Fiche : `docs/modules/B5-main.md`. Toutes les butées sont sur bec / pont (contrôlé), G = D :
+
+| charnière | cible | butée mesurée | extension |
+|---|---:|---:|---:|
+| MCP | 90° | 90,69° | 0,5° |
+| IPP | 100° | 100,69° | 0,5° |
+| IPD | 70° | 70,69° | 0,5° |
+| MCP / IP du pouce (choix) | 60° / 80° | 60,56° / 80,56° | 0,5° |
+
+## 4. Poing — annoncé avant la planche : c'est un **poing carré**
+
+Un degré de liberté par doigt, MCP = 0,9 IPP, IPD = 0,7 IPP : les quatre doigts se plient ensemble, en angles droits.
+**La paume n'arrête aucun doigt** (aucun contact paume / doigt sur toute la course) : la fin de course est celle des
+butées, t = 100,69°, soit **MCP 90,62°, IPP 100,69°, IPD 70,48°** face aux cibles 90 / 100 / 70°. La règle « la paume
+l'emporte » est en place et testée (`test_rouge_la_paume_l_emporte` : avec une paume de 7 cm, les doigts s'arrêtent sur
+elle avant les butées) ; avec une ossature de 1,26 cm d'épaisseur, elle ne joue pas. Le pouce reste au repos au poing.
+
+## 5. Pince pouce–index bout à bout
+
+Index t = 62,18° (MCP 55,96°, IPP 62,18°, IPD 43,53°), opposition 101,15°, flexion du pouce 49,04° (IP 65,38°) ; bouts
+à 0,05 cm, face à face 17,4°, aucune interpénétration. À 0,9 et 1,1 fois la longueur : résolue aussi (contrôle `B5 5.`,
+test `test_pince_survit_aux_longueurs`). La **pince pulpe contre pulpe est impossible** sous ce couplage (IPD tendue,
+IPP fléchie) : dette FR3DV2-16.
+
+## 6. Collisions et dégagement — `fr3d/articulations/mesures_b5.json`
+
+- **Interpénétration** (binaire, `fr3d/checks/collisions.py`) : aucune au repos, au poing, à la pince, à l'opposition
+  0 à 120°, ni sur le corps entier (repos, et chaque pose de main coude à 90° et bras écartés de 20°).
+- **Exclusions** : 15 paires d'os par côté (paume / p1, p1 / p2, p2 / p3 de chaque doigt ; paume / métacarpien du pouce /
+  p1 / p2), écrites dans `exclusions` de l'artefact ; contrôlé égal au code.
+- **float32** : une distance sous 0,001 cm compte comme un contact.
+- **`degagement`** : `B5_main` / côté / `<charnière>_<sens>` -> `butee_deg`, `cm`, `H`, `paire`, `cible` (`main` ou
+  `corps`), `pose`, `segment_*` — même structure que `mesures_c1_c3.json` et `mesures_c4.json` (même fonction). La plus
+  serrée : **MCP du majeur à sa butée de flexion, bras pendant : 0,25 cm** (0,0015 H) entre le bout du majeur et la
+  membrure de cuisse de Dummy 13 — le poing complet, lui, se replie et s'en éloigne. À reprendre par FR3DV2-24 avec les
+  coques.
+
+## 7. Non-régression
+
+La scène `fr3d/blender/scene_mains.py` monte l'ossature entière **sans la main de Dummy 13** et mesure la nouvelle
+main ; elle garde la main de Dummy 13 à part pour mesurer « avant » de la même façon, et le build vérifie que ces
+mesures « avant » reproduisent les artefacts des étapes précédentes (même paire, au 1e-3 cm près).
+
+| chiffre acquis | avant | après | explication |
+|---|---:|---:|---|
+| jeu main–cuisse au repos | 3,4416 cm (`D13_hand / D13_thigh`, reproduit) | **7,9311 cm** (`pouce_mcp_joue_r / D13_thigh`) | **la main change** : ossature de 1,26 cm d'épaisseur au lieu d'un bloc de 9,81 cm ; la plus proche du corps entier est `pouce_cmc_manchon / hanche_coque_bas`, 7,50 cm |
+| butées du poignet B4 | 81,94 / 72,0 / 22,1 / 32,1 / 81,94 / 81,94° | **inchangées** | B4 n'est pas modifié |
+| jeu main / avant-bras aux 6 butées de B4 | 1,0838 / 1,0805 / 0,9055 / 0,6562 / 8,5703 / 8,5703 cm | **identiques** | même paire (`poignet_col_main / joues, butée de flexion`) ; voir le rouge ci-dessous |
+| main / corps aux butées de B4 | 13,97 à 21,46 cm | 19,05 à 21,46 cm | la main change ; aucun contact |
+| hauteur, hanche -> thorax, rotation interne d'épaule, axe du genou, butées C1 à C4, sol | 160,00 cm, 22,91 cm, 0,4236 cm, 0,2496 cm, … | **inchangés** | aucun de leurs paramètres ni de leurs artefacts ne change (contrôles du build verts) ; point bas de la scène des mains : 0,55 cm (`orteils_bout`), rien sous z = 0 |
+
+**Rouge en cours de route.** À la première passe de la scène, la paume commençait à 2,2 cm de W : aux inclinaisons du
+poignet, elle s'approchait des joues du radius — main / avant-bras 0,9055 -> **0,7143 cm** (radiale) et 0,6562 ->
+**0,4481 cm** (cubitale), paire `main_paume / poignet_joue_*`. Reculée à 2,7 cm, les jeux redeviennent ceux de l'étape
+3, et le contrôle `B5 9.` exige désormais l'égalité.
+
+**Ce qui n'est pas rejoué** : les scènes des étapes 2 à 6 (coude, longueurs, épaule-poignet, colonne-cou, jambes,
+orteils) montent toujours la main de Dummy 13. Leurs artefacts et leurs contrôles ne changent pas ; la nouvelle main est
+mesurée dans sa scène, contre les mêmes paires. Les faire passer à B5 est une proposition au ticket (§ 9).
+
+## 8. Planches — `content/rendus/FR3DV2-4-passe-8/`
+
+`fr3d/blender/rendu_mains.py`, 128 échantillons, PNG maître 2 880 × 1 640 + `-web.jpg` 1 600 px, aucune coque :
+`face-` et `trois-quarts-repos-main.png` (main ouverte), `-max-poing.png`, `-62-pince.png` — corps entiers, bras écartés
+de 20° (le plan de flexion des doigts est celui de la vue de face) — et `face-repos-comparaison.png` (Dummy 13 et B5 à la
+même échelle). Sur chaque planche de corps, un **encart ×8** de la main gauche dans la marge grise : ×8 est le plus
+petit entier pour lequel le bout des doigts (Ø 0,44 cm) dépasse 12 px dans l'image -web (13,6 px ; 1,7 px sans encart).
+Phrase sur chaque planche : « Main mécanique provisoire, la forme fine viendra avec FR3DV2-16 ». Contrôle automatique
+(`fr3d/render/mise_en_page.py`) : 0 erreur sur les 7 planches (`mise_en_page.json`).
+
+Première mise en page refusée par le contrôle : la planche de comparaison n'avait pas relevé son rayon de cercle
+(« rayon nominal des cercles (rayon_ref) non relevé »). Première passe de rendu jugée illisible (coude à 90°, la main
+pointe vers la caméra : la pince ne se voyait pas) : les planches sont passées bras écartés de 20°, et la scène mesure
+les contacts dans les deux positions.
+
+Attributions : Dummy 13 © 2024 Gabriel Rosiak, CC BY 4.0 ; Human Base Meshes, Blender Foundation, CC0.
+
+## 9. Ouvert (dettes assumées, « à mesurer »)
+
+- **Épaisseur de paume : source manquante** (aucune table féminine citée) — le plafond de 3,0 cm est une hypothèse.
+- Coefficients de Buchholz 1992 : non relus dans le texte primaire. Coefficient 0,108 H : non relu. Cibles AMA : lues
+  sur reproductions des figures, pas dans le livre. Rijpkema & Girard : 2/3 vu dans l'index, article non ouvert.
+- Largeur de la main de Dummy 13 aux têtes métacarpiennes : à mesurer (hors du rouge).
+- Pince pulpe contre pulpe : impossible sous ce couplage — FR3DV2-16.
+- Butée dédiée de l'opposition du pouce : non construite (0 à 120° libres, sans interpénétration).
+- Doigts parallèles (pas de convergence vers le scaphoïde au poing), pas d'abduction des doigts.
+- W identifié au pli du poignet : hypothèse.
+- Scènes des étapes 2 à 6 encore montées avec la main de Dummy 13 (§ 7).
+- B5 reste `provisoire` jusqu'à validation sur images. Dettes closes non rouvertes : adduction C1 9,0°, vis du genou
+  C2, résolution bassin–sol (FR3DV2-5), bande 70–79 % de la tête des métatarsiens.

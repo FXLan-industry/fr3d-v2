@@ -81,8 +81,11 @@ def controler_encarts(page: dict) -> list[str]:
             err.append(f"{nom} sort du cadre ({w} x {h}) : {[round(v) for v in b]}")
         if e.get("sur_figure"):
             err.append(f"{nom} : sur la figure (ou à moins de la garde) — il doit rester dans la marge grise")
-        if not e.get("orteils_px_web", 0.0) > SEUIL_PX_WEB:
-            err.append(f"{nom} : orteils {e.get('orteils_px_web')} px dans l'image -web, pas au-delà de {SEUIL_PX_WEB} px")
+        # étape 7 (mains) : la pièce la plus fine se nomme (`piece_fine`, `piece_fine_px_web`) ; étape 6 : les orteils
+        piece = e.get("piece_fine", "orteils")
+        px = e.get("piece_fine_px_web", e.get("orteils_px_web", 0.0))
+        if not px > SEUIL_PX_WEB:
+            err.append(f"{nom} : {piece} {px} px dans l'image -web, pas au-delà de {SEUIL_PX_WEB} px")
     return err
 
 
