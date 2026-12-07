@@ -31,8 +31,13 @@ L'ancien projet (`friday3d`, tickets `FR3D-*`) est **clos** ; son document de cl
 | dossier | contenu |
 |---|---|
 | `references/` | les planches de référence du design (JPEG) |
-| `docs/` | notes de méthode, schémas, mesures |
-| `tools/` | code Blender et outils de build (à venir) |
+| `docs/` | notes de méthode, schémas, mesures ; règles dans `CONVENTIONS.md`, fiche type dans `MODULE.md` |
+| `fr3d/` | le code : géométrie, mesures, un fichier par articulation, contrôles, rendus, scripts Blender |
+| `tests/` | tests sans Blender |
+| `content/` | ce que le site publie (docs/PUBLIER.md) |
+
+Build et contrôles, une seule commande (Blender 4.5.9 LTS) : `python build.py`
+(`--sans-blender` pour la CI, `--rendu-controle` pour trois planches à 16 échantillons).
 
 ## Suivi
 

@@ -1,0 +1,23 @@
+name: controles
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  build-sans-blender:
+    # Dépôt public : runner hébergé par GitHub (gratuit), jamais un runner auto-hébergé
+    # sur lequel une PR externe pourrait exécuter du code.
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"  # la version du Python de Blender 4.5.9
+      - name: python build.py --sans-blender
+        run: python build.py --sans-blender
