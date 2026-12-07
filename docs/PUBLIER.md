@@ -73,7 +73,8 @@ rendue :
 
 - un cercle d'articulation est **vide** : trait seul, aucun remplissage, aucun texte ni fond blanc dedans ;
 - la valeur est dans **sa propre étiquette, dans la marge grise**, reliée au cercle par un **trait fin court** qui
-  s'arrête au bord du cercle et **ne traverse ni tronc, ni bassin, ni cuisse** ;
+  s'arrête au bord du cercle (au plus la moitié de la distance cercle → bord du cadre) et **ne traverse ni tronc,
+  ni bassin, ni cuisse** (enveloppes convexes projetées des pièces de l'ossature) ;
 - **aucune boîte d'annotation** (texte, fond) **sur l'enveloppe projetée du modèle, ni à moins de la marge de
   garde** (12 px de l'image maître), silhouette en calque comprise ;
 - **rayon d'un cercle plafonné à 1,6 × R_CERCLE** de la planche ; deux articulations éloignées = deux cercles

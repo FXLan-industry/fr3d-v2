@@ -79,6 +79,7 @@ class Calque2D:
         self.mats = {}
         # mise en page relevée au fil du dessin (contrôlée hors Blender : fr3d/render/mise_en_page.py)
         self.textes, self.plaques, self.cercles = [], [], []
+        self.traits, self.polygones, self.rayon_ref = [], [], None
         self.coll = bpy.data.collections.new("ANNOT")
         sc.collection.children.link(self.coll)
 
@@ -173,9 +174,40 @@ class Calque2D:
         return self.poly([(boite[0], boite[1]), (boite[2], boite[1]), (boite[2], boite[3]), (boite[0], boite[3])],
                          fond, 1, force=1.25)
 
+    def relever_trait(self, texte, de, a, centre, rayon):
+        """Trait de renvoi du libellé `texte` : de son bord `de` à son bout `a`, vers le cercle (centre, rayon)."""
+        r1 = lambda p: [round(p[0], 1), round(p[1], 1)]  # noqa: E731
+        self.traits.append({"texte": texte, "de": r1(de), "a": r1(a), "centre": r1(centre), "rayon": round(rayon, 1)})
+
+    def px_ortho(self, p) -> tuple:
+        """Même projection que `px`, écrite pour la caméra orthographique (celle de `px_sommets`)."""
+        v = Vector(p) - self.o
+        return (v.dot(self.droite) / self.k + self.w / 2, self.h / 2 - v.dot(self.haut) / self.k)
+
+    def px_sommets(self, objets):
+        """Projection (pixels) de tous les sommets évalués des objets — caméra orthographique."""
+        import numpy as np
+        dg = bpy.context.evaluated_depsgraph_get()
+        o_, d_, h_ = np.array(self.o), np.array(self.droite), np.array(self.haut)
+        out = []
+        for ob in objets:
+            ev = ob.evaluated_get(dg)
+            me = ev.to_mesh()
+            co = np.empty(len(me.vertices) * 3, dtype=np.float64)
+            me.vertices.foreach_get("co", co)
+            ev.to_mesh_clear()
+            co = co.reshape(-1, 3)
+            M = np.array(ob.matrix_world)
+            mw = co @ M[:3, :3].T + M[:3, 3] - o_
+            out.append(np.stack([mw @ d_ / self.k + self.w / 2, self.h / 2 - mw @ h_ / self.k], axis=1))
+        return np.concatenate(out) if out else np.zeros((0, 2))
+
+    def relever_polygone(self, nom, points):
+        self.polygones.append({"nom": nom, "points": [[round(x, 1), round(y, 1)] for x, y in points]})
+
     def mise_en_page(self) -> dict:
-        return {"largeur_px": self.w, "hauteur_px": self.h, "cercles": self.cercles, "textes": self.textes,
-                "plaques": self.plaques}
+        return {"largeur_px": self.w, "hauteur_px": self.h, "rayon_ref": self.rayon_ref, "cercles": self.cercles,
+                "textes": self.textes, "plaques": self.plaques, "traits": self.traits, "polygones": self.polygones}
 
     def largeur_texte(self, texte, hauteur_px) -> float:
         o = self.texte(texte, 0, 0, hauteur_px, NOIR, 0, relever=False)

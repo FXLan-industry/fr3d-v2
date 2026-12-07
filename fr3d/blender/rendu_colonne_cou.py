@@ -9,12 +9,13 @@ la silhouette en calque à 40 % et les mesures (base du thorax, centre de hanche
 flexion, extension, inclinaison gauche, rotation gauche à fond de course (la droite est le miroir, mesurée).
 
 Mise en page (docs/PUBLIER.md §3bis, la même que l'étape 3) : la zone posée est entourée d'un cercle VIDE (trait
-seul) ; la valeur est dans sa propre étiquette, dans la marge grise, reliée au cercle par un trait fin qui s'arrête
-au bord du cercle et ne traverse ni tronc, ni bassin, ni cuisse ; ce qui est petit (rotules, mesures) est désigné
-par une flèche. Placement : fr3d/render/etiquettes.py (`placer_autour`) avec deux masques rendus à 25 % : la
-figure entière (aucune boîte à moins de GARDE_PX) et le tronc + bassin + cuisses (aucun trait). La mise en page
-relevée est écrite dans `mise_en_page.json` avec ses relevés d'enveloppe et contrôlée (fr3d/render/mise_en_page.py)
-avant chaque rendu : une planche non conforme n'est pas rendue. Tous les chiffres viennent de l'annotation
+seul, rayon ≤ 1,6 × R_CERCLE) ; la valeur est dans sa propre étiquette, dans la marge grise, reliée au cercle par
+un trait fin et court qui s'arrête au bord du cercle et ne traverse ni tronc, ni bassin, ni cuisse (enveloppes
+convexes relevées par `rendu_epaule_poignet.relever_corps`) ; ce qui est petit (rotules, mesures) est désigné par
+une flèche. Placement : fr3d/render/etiquettes.py (`placer_autour`) avec le masque de la figure entière rendu à
+25 % (silhouette comprise) : aucune boîte à moins de GARDE_PX. La mise en page relevée est écrite dans
+`mise_en_page.json` avec le relevé d'enveloppe et contrôlée (fr3d/render/mise_en_page.py) avant chaque rendu :
+une planche non conforme n'est pas rendue. Tous les chiffres viennent de l'annotation
 `FR3D_colonne_cou` écrite par fr3d/blender/scene_colonne_cou.py (mêmes valeurs que
 fr3d/articulations/mesures_a1_a4.json). PNG maître + `-web.jpg` 1 600 px. Refuse de rendre si une coque est dans
 la scène.
@@ -46,7 +47,6 @@ H_TITRE = 30
 H_ETIQ = 26
 R_CERCLE = 70
 GARDE_PX = 12.0            # aucune boîte d'annotation à moins de GARDE_PX de la figure (silhouette comprise)
-RETRAIT_TRAIT_PX = 6.0     # le trait peut toucher la figure dans ses 6 derniers px, au bord du cercle
 MARGE_CADRAGE = 1.10       # la silhouette (profil) déborde des pièces d'ossature qui ont fixé le cadrage
 TITRE = {"repos": "repos (silhouette à 40 %)", "flexion": "flexion", "extension": "extension",
          "inclinaison_gauche": "inclinaison gauche", "rotation_gauche": "rotation gauche"}
@@ -70,26 +70,10 @@ def visibilite(sujet: str, vue: str):
             c.hide_render = not c.name.startswith(f"PL_{sujet}_{vue}_")
 
 
-def tronc_bassin_cuisse(o) -> bool:
-    """Ce qu'un trait d'étiquette ne traverse jamais : tronc (poitrine, colonne), bassin, cuisses de l'ossature.
-    La silhouette (calque à 40 %, corps au repos) n'en fait pas partie : la colonne est dedans, tout trait vers elle
-    traverse la peau ; mais aucune boîte ne s'en approche à moins de GARDE_PX (masque de la figure entière)."""
-    n = o.get("fr3d_instance", o.name.split("~")[0])
-    return n in ("D13_chest", "D13_hips") or n.startswith(("D13_hip.", "D13_thigh.", "FR2_sq_lombaire_"))
-
-
-def masque_parties(sc, dossier, garder):
-    """Masque de la planche courante réduit aux objets `garder(o)`."""
-    visibles = [o for c in bpy.data.collections if c.name.startswith("PL_") and not c.hide_render
-                for o in c.all_objects]
-    caches = [o for o in visibles if not garder(o) and not o.hide_render]
-    for o in caches:
-        o.hide_render = True
-    try:
-        return rep.masque_figure(sc, dossier)
-    finally:
-        for o in caches:
-            o.hide_render = False
+def disque_de(p, cercles):
+    """Le cercle de zone qui contient le point désigné par une flèche (sa cible lisible), sinon le point."""
+    autour = [(c, r) for c, r in cercles if math.dist(c, p) < r]
+    return min(autour, key=lambda cr: math.dist(cr[0], p)) if autour else (p, 0.0)
 
 
 def cm(v):
@@ -100,7 +84,7 @@ def deg(v):
     return fr(v, 2 if abs(v * 10 - round(v * 10)) > 1e-6 else 1)
 
 
-def annoter(sc, cam, A, sujet, vue, masque, masque_traits):
+def annoter(sc, cam, A, sujet, vue, masque):
     cal = rx.Calque2D(sc, cam)
     corps = A["planches"][sujet][vue]
     S = A["silhouette"]
@@ -111,25 +95,22 @@ def annoter(sc, cam, A, sujet, vue, masque, masque_traits):
         n = len(ann["butees_deg"] or [])
         z = cal.px(ann["zone"])
         rot = [cal.px(p) for p in ann["rotules"]]
-        r = min(mp.PLAFOND_RAYON * R_CERCLE, max(R_CERCLE, max(math.dist(z, p) for p in rot) + 26))
+        r = min(mp.FACTEUR_RAYON_MAX * R_CERCLE - 2, max(R_CERCLE, max(math.dist(z, p) for p in rot) + 26))
         cercles.append((z, r))
         if mv == "repos":
             cal.cartouche(TITRE[mv], cx, 40, H_TITRE, rx.NOIR, "CENTER")
+            # une seule étiquette par cercle : la mesure et ce qu'elle décide (le point mesuré est marqué dans le
+            # cercle ; le centre de hanche mesuré, sur le bassin, est dans la légende du bas)
             if sujet == "colonne":
-                texte = f"hanche → thorax {fr(S['segment_hanche_thorax_cm'], 2)} cm"
-                # le centre de hanche mesuré est sur le bassin : aucun trait n'y va sans le traverser — sa valeur
-                # est dans la légende du bas
-                pts = [("base", f"base du thorax\nmesurée {fr(S['base_thorax_z_cm'], 2)} cm", cal.px(ann["base_thorax"]))]
+                texte = (f"base du thorax mesurée {fr(S['base_thorax_z_cm'], 2)} cm\n"
+                         f"hanche → thorax {fr(S['segment_hanche_thorax_cm'], 2)} cm")
+                rx.poser_points(cal, [cal.px(ann["base_thorax"])])
             else:
-                texte = f"pivots avancés de {fr(-A['deplacement_tete_cm'], 2)} cm"
-                pts = [("axe", f"axe du cou mesuré\n(y {fr(S['axe_cou_y_cm'], 2)} cm)", cal.px(ann["tete"]))]
-            demandes.append({"cle": f"{i}v", "texte": texte, "largeur": cal.largeur_texte(texte, H_ETIQ), "lignes": 1,
-                             "cible": z, "rayon": r, "valeur": True, "cote": "droite"})
-            for k, t, p in pts:
-                rx.poser_points(cal, [p])
-                demandes.append({"cle": f"{i}{k}", "texte": t, "largeur": cal.largeur_texte(t, H_ETIQ),
-                                 "lignes": t.count("\n") + 1, "cible": p, "rayon": rx.R_POINT + 6, "valeur": False,
-                                 "cote": "droite"})
+                texte = (f"axe du cou mesuré (y {fr(S['axe_cou_y_cm'], 2)} cm)\n"
+                         f"pivots avancés de {fr(-A['deplacement_tete_cm'], 2)} cm")
+                rx.poser_points(cal, [cal.px(ann["tete"])])
+            demandes.append({"cle": f"{i}v", "texte": texte, "largeur": cal.largeur_texte(texte, H_ETIQ), "lignes": 2,
+                             "cible": z, "rayon": r, "valeur": True, "cote": "gauche"})   # côté du cadre, loin du voisin
             continue
         tot = ann["total_deg"]
         cal.cartouche(TITRE[mv], cx, 40, H_TITRE, rx.NOIR, "CENTER")
@@ -145,33 +126,37 @@ def annoter(sc, cam, A, sujet, vue, masque, masque_traits):
     # renvois : ce qui est petit (les rotules) sur le corps en flexion
     ann = corps[1]
     if sujet == "colonne":
-        items = [("r4", "rotule 4 =\nbase du thorax", cal.px(ann["rotules"][3])),
-                 ("r1", "rotule 1\n(sur le bassin)", cal.px(ann["rotules"][0]))]
+        # rotule 1 : posée sur le bassin, aucune flèche n'y va sans le traverser ; le sous-titre compte les rotules
+        items = [("r4", "rotule 4 =\nbase du thorax", cal.px(ann["rotules"][3]))]
     else:
         items = [("r2", "rotule haute =\npivot de tête", cal.px(ann["rotules"][1])),
                  ("r1", "rotule basse\n(pivot du cou)", cal.px(ann["rotules"][0]))]
+    court = {"r4": "rotule 4", "r1": "rotule 1", "r2": "rotule haute", "r1c": "rotule basse"}
     for k, t, p in items:
+        c = court["r1c" if sujet == "cou" and k == "r1" else k]   # repli si le libellé long ne tient nulle part
         demandes.append({"cle": k, "texte": t, "largeur": cal.largeur_texte(t, H_ETIQ), "lignes": t.count("\n") + 1,
-                         "cible": p, "rayon": rx.R_POINT + 6, "valeur": False, "cote": None})
+                         "variantes": [{"texte": c, "largeur": cal.largeur_texte(c, H_ETIQ), "lignes": 1}],
+                         "cible": p, "rayon": rx.R_POINT + 6, "valeur": False, "cote": None,
+                         "disque": disque_de(p, cercles)})
     legende(cal, A, sujet, vue)
+    cal.rayon_ref = R_CERCLE
+    rep.relever_corps(cal, sujet, vue, len(corps))
     places = et.placer_autour(demandes, cal.w, cal.h, H_ETIQ, cercles=cercles, obstacles=list(cal.plaques),
-                              masque=masque, marge_figure=GARDE_PX + 2, masque_traits=masque_traits,
-                              retrait_trait=RETRAIT_TRAIT_PX)
+                              masque=masque, marge_figure=GARDE_PX + 2, polygones=[q["points"] for q in cal.polygones])
     par_cle = {d["cle"]: d for d in demandes}
-    traits = []
     for e in places:
-        valeur = par_cle[e.cle]["valeur"]
+        dm = par_cle[e.cle]
         bord, bout = e.trait
-        if valeur:
+        if dm["valeur"]:
             cal.trait(bord, bout, 3, rx.ROUGE, 2)
+            cal.relever_trait(e.texte, bord, bout, dm["cible"], dm["rayon"])
         else:
             rl.fleche(cal, bord, e.point)
+            cal.relever_trait(e.texte, bord, e.point, e.point, 0.0)
         cal.plaque(e.boite)
-        cal.texte(e.texte, e.boite[0] + 8, (e.boite[1] + e.boite[3]) / 2, H_ETIQ, rx.ROUGE if valeur else rx.NOIR, 2)
-        traits.append({"cle": e.cle, "de": [round(v, 1) for v in bord], "a": [round(v, 1) for v in bout],
-                       "px_sur_figure": round(mp.trait_sur_figure_px(bord, bout, masque_traits.occupe,
-                                                                     RETRAIT_TRAIT_PX), 1)})
-    return cal, traits
+        cal.texte(e.texte, e.boite[0] + 8, (e.boite[1] + e.boite[3]) / 2, H_ETIQ,
+                  rx.ROUGE if dm["valeur"] else rx.NOIR, 2)
+    return cal
 
 
 def legende(cal, A, sujet, vue):
@@ -241,14 +226,11 @@ def main():
             sc.camera.data.ortho_scale = cam["ortho_scale_cm"] * MARGE_CADRAGE
             visibilite(sujet, vue)
             masque = rep.masque_figure(sc, dossier)
-            masque_traits = masque_parties(sc, dossier, tronc_bassin_cuisse)
-            cal, traits = annoter(sc, sc.camera, A, sujet, vue, masque, masque_traits)
+            cal = annoter(sc, sc.camera, A, sujet, vue, masque)
             nom = nom_planche(vue, "max", sujet)
             page = cal.mise_en_page()
-            page["r_cercle_px"] = R_CERCLE
-            page["enveloppe"] = {"garde_px": GARDE_PX, "retrait_trait_px": RETRAIT_TRAIT_PX,
-                                 "boites_sur_figure": mp.boites_sur_figure(page, masque.occupe, GARDE_PX),
-                                 "traits": traits}
+            page["enveloppe"] = {"garde_px": GARDE_PX,
+                                 "boites_sur_figure": mp.boites_sur_figure(page, masque.occupe, GARDE_PX)}
             pages[nom] = page
             erreurs = mp.controler(page)
             print(f"[mise en page] {nom} : {len(erreurs)} erreur(s)")

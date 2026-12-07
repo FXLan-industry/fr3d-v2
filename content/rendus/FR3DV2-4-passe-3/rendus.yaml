@@ -5,7 +5,7 @@ titre: Épaule B2 (rotule ajourée) et poignet B4 (croisillon, prono-supination 
 date: 2026-12-07
 branche: fr3dv2-4-planches-etiquettes
 commit: 59b5571
-commit_annotations: e8a0442
+commit_annotations: f110ec1
 script: fr3d/blender/rendu_epaule_poignet.py
 echantillons: 128
 eclairage: doux
@@ -19,6 +19,8 @@ note_annotations: >
   Re-rendu le 2026-12-07 (retour de Tony : « un texte avec un fond blanc écrit par-dessus, je ne vois pas les
   poignets ») : géométrie et mesures inchangées (commit 59b5571, artefact identique) ; cercles vides, chaque
   amplitude dans sa propre étiquette hors de la figure, reliée au cercle par un trait fin (commit e8a0442).
+  Puis (commit f110ec1) : cercles bornés à 1,6 × le rayon nominal, fusion seulement à moins d'un diamètre ;
+  traits courts (≤ moitié de la distance cercle → bord du cadre) qui ne traversent ni le tronc ni une cuisse.
   Mise en page relevée dans mise_en_page.json et contrôlée par tests/test_planches_etiquettes.py.
 attribution: >
   Ossature : Dummy 13 v1.0 et Dummy 13 Feminine torso, © 2024 Gabriel Rosiak (soozafone, Lucky 13 Toys),

@@ -300,16 +300,17 @@ Human Base Meshes v1.4.1, Blender Foundation, CC0.
 
 ### 8.1 Étiquettes — la nouvelle mise en page, et la trace du rouge
 
-`main` (PR #11) contrôlait les cercles vides, les chevauchements et le cadre, mais pas l'enveloppe du modèle ni le
-trait : j'ai ajouté ces règles à `fr3d/render/mise_en_page.py` (`boites_sur_figure`, `trait_sur_figure_px`,
-plafond du rayon à 1,6 × R_CERCLE) et à `etiquettes.placer_autour` (`masque_traits` : un trait qui traverse le
-tronc, le bassin ou une cuisse de l'ossature est refusé, pas seulement pénalisé). Garde : 12 px de l'image maître.
-Je lis « diamètre plafonné à 1,6 × R_CERCLE » comme un **rayon** plafonné à 1,6 × R_CERCLE (un diamètre de 1,6 × R
-interdirait le cercle standard, de diamètre 2 R).
+Le contrôle de `main` (PR #11 puis #14, fusionnée pendant cette correction) vérifie les cercles vides, les
+chevauchements, le cadre, le rayon des cercles (≤ 1,6 × `rayon_ref`) et les traits (courts : ≤ moitié de la
+distance cercle → bord du cadre ; jamais à travers les enveloppes convexes du tronc et des cuisses). Il ne
+vérifiait pas qu'aucune boîte d'annotation ne touche la figure : je l'ai ajouté (`mise_en_page.boites_sur_figure`,
+relevé `enveloppe` de la page) — masque de la figure entière, silhouette en calque comprise, garde 12 px de l'image
+maître. Le script de l'étape 4 suit désormais exactement le mécanisme de l'étape 3 (`relever_corps`,
+`relever_trait`, `placer_autour(polygones=…)`).
 
-**Rouge** — les six planches d'avant (valeurs dans les cercles), relevées et passées au même contrôle
-(`scratch` de la session, rendu d'origine rejoué sur la scène d'origine) : **175 erreurs** — 31 / 34 / 31 sur la
-colonne (face / trois-quarts / profil), 24 / 24 / 31 sur le cou ; par exemple :
+**Rouge 1** — les six planches d'origine (valeurs dans les cercles), relevées et passées au contrôle (rendu
+d'origine rejoué sur la scène d'origine, script de la session) : **175 erreurs** — 31 / 34 / 31 sur la colonne
+(face / trois-quarts / profil), 24 / 24 / 31 sur le cou ; par exemple :
 
 ```
 [ancien] trois-quarts-max-colonne.png : 34 erreur(s)
@@ -318,8 +319,12 @@ colonne (face / trois-quarts / profil), 24 / 24 / 31 sur le cou ; par exemple :
 [ancien]     - « rotule 4 = base du / thorax (104,05 cm) » chevauche « extension »
 ```
 
-**Vert** — les six planches refaites (`rendu_colonne_cou.py`, contrôle avant chaque rendu ; `mise_en_page.json` lié
-aux PNG par un jeton, relu par `tests/test_planches_etiquettes.py::PlanchesEtape4`) :
+**Rouge 2** — une première version refaite (commit `b97434a`, avant la fusion de #14) passée au contrôle de #14 :
+6 planches sur 6 refusées (`rayon nominal des cercles (rayon_ref) non relevé`, `traits de renvoi ou polygones du
+corps non relevés`) — test `PlanchesEtape4`.
+
+**Vert** — les six planches refaites (`rendu_colonne_cou.py`, contrôle avant chaque rendu, `mise_en_page.json` lié
+aux PNG par un jeton et relu par `tests/test_planches_etiquettes.py::PlanchesEtape4`) :
 
 ```
 [mise en page] face-max-colonne.png : 0 erreur(s)
@@ -330,10 +335,11 @@ aux PNG par un jeton, relu par `tests/test_planches_etiquettes.py::PlanchesEtape
 [mise en page] profil-max-cou.png : 0 erreur(s)
 ```
 
-Deux libellés n'ont pas trouvé de place sous ces règles et ont été retirés plutôt que de tricher : le pointeur
-« centre de hanche mesuré » (le point est sur le bassin) — sa valeur est dans la légende ; et les traits vers la
-colonne du corps au repos traversent la silhouette en calque (la colonne est dedans) : la silhouette compte pour la
-garde des boîtes, pas pour les traits.
+Ce que ces règles ont coûté, dit plutôt que contourné : le centre de hanche mesuré et la rotule 1 sont posés sur le
+bassin — aucune flèche n'y va sans le traverser : la valeur de hanche est dans la légende, la rotule 1 dans le
+sous-titre (« 4 rotules × 20,5° ») ; la base du thorax et le segment hanche → thorax partagent une étiquette (même
+cercle). En trois-quarts, l'étiquette du corps au repos n'a de place qu'à sa droite, entre lui et le corps en
+flexion (la marge gauche est trop étroite).
 
 ### 8.2 Pivot de tête — avancé sur l'axe du cou mesuré
 
@@ -385,7 +391,7 @@ de la rotule basse jusqu'à la tête (planche `profil-max-cou.png`, corps de dro
 
 ### 8.5 Contrôles après correction
 
-`python build.py` → **SUCCÈS en 614,0 s, 0 erreur** (216 tests, Blender compris), dont :
+`python build.py` → **SUCCÈS en 619,1 s, 0 erreur** (219 tests, Blender compris, `main` à jour avec #14), dont :
 
 ```
 [OK ] A4_cou 6. pivots du cou sur l'axe du cou mesuré ; regard au repos inchangé (direction, hauteur)
@@ -393,4 +399,4 @@ de la rotule basse jusqu'à la tête (planche `profil-max-cou.png`, corps de dro
         L : rotation interne 61.969° -> membre / tronc 0.42 cm (0.0026 H) (D13_upper_arm.L / D13_chest) ; rotation externe 91.969° -> 0.83 cm (0.0052 H)
 ```
 
-Commit de la géométrie et des planches refaites : `b97434a`.
+Géométrie corrigée : `b97434a` ; planches refaites aux règles de #14 : le commit de fusion qui suit.
