@@ -1,0 +1,66 @@
+ticket: FR3DV2-4
+projet: fr3dv2
+passe: 8
+titre: Étape 7 — mains B5 (phase 1) : main mécanique provisoire, poing carré, pince pouce–index bout à bout
+date: 2026-12-08
+branche: fr3dv2-4-etape7-b5
+commit: 45c7e43
+script: fr3d/blender/rendu_mains.py
+echantillons: 128
+eclairage: doux
+cotes_affichees: true
+note_cotes: >
+  Main mécanique provisoire, la forme fine viendra avec FR3DV2-16 : elle ne se juge pas comme un design. Angles des
+  butées mesurés sur les maillages de B5 (dichotomie 0,1°), pince résolue, longueurs du protocole
+  (docs/FR3DV2-4-etape7-b5.md § 1) ; artefact fr3d/articulations/mesures_b5.json (fr3d/blender/scene_mains.py). Aucune
+  valeur n'est à relever sur l'image. Bras écartés de 20° (abduction d'épaule) : le plan de flexion des doigts est celui
+  de la vue de face. Encart ×8 de la main gauche dans la marge grise (bout des doigts > 12 px dans l'image -web).
+  Mise en page de docs/PUBLIER.md §3bis contrôlée avant chaque rendu (mise_en_page.json, 0 erreur sur les 7 planches).
+attribution: >
+  Ossature : Dummy 13 v1.0 et Dummy 13 Feminine torso, © 2024 Gabriel Rosiak (soozafone, Lucky 13 Toys),
+  CC BY 4.0, printables.com/model/981111 et printables.com/model/981895 — déshabillée, attaches retirées, main
+  remplacée par B5, pièces réglées, mises à l'échelle et recolorées. Silhouette : Human Base Meshes v1.4.1, Blender
+  Foundation, CC0.
+planches:
+  - fichier: face-repos-main.png
+    vue: face
+    pose: repos
+    sujet: main
+    legende: "main ouverte : 17,23 cm du poignet au bout du majeur, comme la silhouette ; encart ×8 de la main gauche"
+    largeur_px: 2880
+  - fichier: trois-quarts-repos-main.png
+    vue: trois-quarts
+    pose: repos
+    sujet: main
+    legende: "de trois-quarts, main ouverte : une pièce par phalange, une charnière à butées par articulation"
+    largeur_px: 2880
+  - fichier: face-max-poing.png
+    vue: face
+    pose: max
+    sujet: poing
+    legende: "poing carré : la paume n'arrête aucun doigt, ce sont les butées (MCP 90,6°, IPP 100,7°, IPD 70,5°)"
+    largeur_px: 2880
+  - fichier: trois-quarts-max-poing.png
+    vue: trois-quarts
+    pose: max
+    sujet: poing
+    legende: "de trois-quarts, le poing : un degré de liberté par doigt, les quatre doigts se plient ensemble"
+    largeur_px: 2880
+  - fichier: face-62-pince.png
+    vue: face
+    pose: 62
+    sujet: pince
+    legende: "pince pouce–index bout à bout : index plié à 62° (IPP), pouce opposé à 101° et fléchi à 49°"
+    largeur_px: 2880
+  - fichier: trois-quarts-62-pince.png
+    vue: trois-quarts
+    pose: 62
+    sujet: pince
+    legende: "de trois-quarts, la pince : les bouts à 0,05 cm, face à face ; les autres doigts restent tendus"
+    largeur_px: 2880
+  - fichier: face-repos-comparaison.png
+    vue: face
+    pose: repos
+    sujet: comparaison
+    legende: "même échelle : la main de Dummy 13 (18,06 cm, 9,81 cm d'épaisseur, un seul maillage) et la main B5"
+    largeur_px: 2880

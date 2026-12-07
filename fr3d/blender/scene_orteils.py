@@ -15,7 +15,8 @@ Ce que fait le script, dans l'ordre :
 4. PLAN DU SOL : rien ne descend sous z = 0 — au repos, à chaque butée, dans chaque pose ; hauteur de chaque point bas
    (tête des métatarsiens, bout des orteils, talon, point le plus bas de chaque pied) au-dessus de z = 0 ;
 5. deux poses d'acceptation, angles d'une source citée (POSES) : « appui sur la pointe du pied » (demi-pointe, deux
-   pieds, talon levé, MTP à 60°, la cible, sous sa butée) et « fin d'appui de la marche » (fin d'appui talon décollé) ;
+   pieds, talon levé, MTP à 60°, la cible, sous sa butée) et « appui terminal, talon décollé » (un cliché d'angles de
+   la marche, bassin fixe, pied droit au-dessus du sol : pas un appui) ;
    aucun contact os contre os, ce qui touche le sol nommé ; l'équilibre est HORS critère (pas de modèle de masses) ;
 6. corps des planches, caméras, .blend (produit) et artefact JSON (versionné), `degagement` pour FR3DV2-24, `sol` à
    part (le sol n'est pas une pièce du maillage), `axe` (position, direction, amplitude).

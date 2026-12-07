@@ -1,0 +1,62 @@
+{
+  "echantillons": 128,
+  "jeton": "2026-12-08T04:27:14",
+  "planches": [
+    {
+      "fichier": "face-repos-main.png",
+      "largeur_px": 2880,
+      "hauteur_px": 1640,
+      "web": "face-repos-main-web.jpg",
+      "web_largeur_px": 1600,
+      "vue": "face"
+    },
+    {
+      "fichier": "trois-quarts-repos-main.png",
+      "largeur_px": 2880,
+      "hauteur_px": 1640,
+      "web": "trois-quarts-repos-main-web.jpg",
+      "web_largeur_px": 1600,
+      "vue": "trois-quarts"
+    },
+    {
+      "fichier": "face-max-poing.png",
+      "largeur_px": 2880,
+      "hauteur_px": 1640,
+      "web": "face-max-poing-web.jpg",
+      "web_largeur_px": 1600,
+      "vue": "face"
+    },
+    {
+      "fichier": "trois-quarts-max-poing.png",
+      "largeur_px": 2880,
+      "hauteur_px": 1640,
+      "web": "trois-quarts-max-poing-web.jpg",
+      "web_largeur_px": 1600,
+      "vue": "trois-quarts"
+    },
+    {
+      "fichier": "face-62-pince.png",
+      "largeur_px": 2880,
+      "hauteur_px": 1640,
+      "web": "face-62-pince-web.jpg",
+      "web_largeur_px": 1600,
+      "vue": "face"
+    },
+    {
+      "fichier": "trois-quarts-62-pince.png",
+      "largeur_px": 2880,
+      "hauteur_px": 1640,
+      "web": "trois-quarts-62-pince-web.jpg",
+      "web_largeur_px": 1600,
+      "vue": "trois-quarts"
+    },
+    {
+      "fichier": "face-repos-comparaison.png",
+      "largeur_px": 2880,
+      "hauteur_px": 1640,
+      "web": "face-repos-comparaison-web.jpg",
+      "web_largeur_px": 1600,
+      "vue": "face"
+    }
+  ]
+}

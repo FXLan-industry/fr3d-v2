@@ -143,7 +143,7 @@ l'ossature, au repos, à chaque butée, dans chaque pose ; clé `sol` de `mesure
 | extension 61,0°, pied à plat | **0,47 cm**, le minimum | `FR2_sq_orteils_bec_flexion_laterale` |
 | flexion 0,5° | 0,50 cm | `FR2_sq_orteils_bout` |
 | demi-pointe | 0,70 cm | `FR2_sq_orteils_joue_laterale` (sous la tête) |
-| fin d'appui | 0,55 cm | `FR2_sq_orteils_bout.L` (pied d'appui) |
+| appui terminal, talon décollé (cliché d'angles) | 0,55 cm | `FR2_sq_orteils_bout.L` (pied gauche, à plat) |
 
 **Rouge** : à la première passe de la scène, le pont de butée était posé sur la barre du pied. À l'extension 61°, le
 bec de flexion pointait vers le sol, à **0,09 cm** de z = 0. Le contrôle était vert, mais une coque serait passée
@@ -164,8 +164,10 @@ métatarsiens retrouve sa hauteur de repos : 6,18 cm. Ce qui touche le sol : **l
 1,48 cm : les orteils sont levés de 10° (60° − 50°), parce que la cheville s'arrête à 51°. Pour des orteils à plat, il
 faudrait 60° de flexion plantaire.
 
-**« Fin d'appui de la marche » : l'instant retenu est la FIN D'APPUI TALON DÉCOLLÉ (fin de l'appui terminal), pas le
-pré-envol.** Jambe droite ; jambe gauche au repos, pied à plat ; corps non décalé. Angles : **hanche en extension 20°,
+**« Appui terminal, talon décollé » — un CLICHÉ D'ANGLES, PAS UN APPUI.** (Renommé à l'étape 7 : l'ancien nom « fin
+d'appui » laissait croire que le pied droit portait le corps. Il ne touche pas le sol : bassin fixe, tête des
+métatarsiens droite à **5,83 cm** du sol. La clé de l'artefact reste `fin_appui`, pour FR3DV2-24.) L'instant est celui de
+l'appui terminal, talon décollé, pas le pré-envol. Jambe droite ; jambe gauche au repos, pied à plat ; corps non décalé. Angles : **hanche en extension 20°,
 genou fléchi 10°, cheville en flexion dorsale 10°, MTP en extension 50°**. Source : Umnov V.V. et al., « Hallux valgus
 in children. Biomechanical aspect: A literature review », *Pediatric Traumatology, Orthopaedics and Reconstructive
 Surgery* 2024;12(1):101–116, DOI 10.17816/PTORS626283, texte lu en entier. L'article cite Perry J., *Gait analysis:
@@ -246,8 +248,8 @@ Attributions : Dummy 13 © 2024 Gabriel Rosiak, CC BY 4.0 ; Human Base Meshes, B
 - Axe oblique des têtes 2 à 5 (« low gear ») : non construit.
 - Protocole : la fenêtre en x coupe le bord latéral (pied de la silhouette tourné en dehors) ; à reprendre dans le
   prochain protocole, AVANT une nouvelle mesure.
-- Fin d'appui : bassin fixe, jambe d'appui tendue, le pied droit ne touche pas le sol ; les poses à bassin mobile
-  viendront avec un modèle de marche.
+- Appui terminal, talon décollé : un cliché d'angles, pas un appui — bassin fixe, jambe gauche tendue, le pied droit
+  ne touche pas le sol (5,83 cm) ; les poses à bassin mobile viendront avec un modèle de marche.
 - Demi-pointe : orteils à 10° du sol (cheville limitée à 51°).
 - Talons de `ref-01` : à Tony (le paramètre est prêt, `INCLINAISON_PIED_REPOS_DEG`).
 - C4 reste `provisoire` jusqu'à validation sur images. Dettes closes non rouvertes : adduction de hanche 9,0°, rotation

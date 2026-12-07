@@ -15,6 +15,11 @@
   transverse des 1re et 2e têtes, extension 60° (butée 61°), butée de flexion explicite à 0° ; fiche
   docs/modules/C4-orteils.md. `mesures_c4.json` est l'artefact de sa scène Blender (`fr3d/blender/scene_orteils.py`) :
   butées, plan du sol, deux poses d'acceptation, `degagement`, `axe` et `sol` pour FR3DV2-24.
+- `b5_main.py` : **provisoire** (main MÉCANIQUE, mesurée ; la forme fine viendra avec FR3DV2-16) — paume, métacarpiens
+  et phalanges en primitives, une pièce et un os par phalange, charnières à butées dédiées (MCP 90°, IPP 100°, IPD 70°,
+  +1° au plus, extension à 0°), un DDL par doigt (IPD = 0,70 IPP, MCP = 0,90 IPP), deux pour le pouce (opposition,
+  flexion) ; remplace la main de Dummy 13 ; fiche docs/modules/B5-main.md. `mesures_b5.json` est l'artefact de sa
+  scène Blender (`fr3d/blender/scene_mains.py`) : butées, poing, pince, jeux avant / après, `degagement`, `exclusions`.
 - `jambe.py` : les repères communs à C1, C2, C3 (centres, recul du genou, coupes des membrures de Dummy 13) — pas un
   module, sans FICHE. `mesures_c1_c3.json` est l'artefact de leur scène Blender (`fr3d/blender/scene_jambes.py`) :
   distances à chaque butée, poses fonctionnelles, section `degagement` pour FR3DV2-24.
