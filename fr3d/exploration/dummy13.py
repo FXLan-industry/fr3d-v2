@@ -1,0 +1,545 @@
+"""Dummy 13 / Lady 13 : l'ossature nue de la figurine, relevée sur ses fichiers, en Python pur.
+
+Ce module ne contient AUCUNE géométrie de la figurine : seulement des repères relevés sur les
+STL (centres de rotule, axes de charnière) et la chaîne qui les relie, en **centimètres de
+figurine** (CONVENTIONS §1 : le code ne parle qu'en cm ; 0.30 = 3,0 mm sur la figurine).
+
+D'où viennent les chiffres : chaque repère porte sa provenance (fichier + entité détectée).
+Les centres ont été mesurés par ajustement de sphères et de cylindres (RANSAC puis moindres
+carrés) sur les sommets des STL d'origine ; la méthode et les sorties brutes sont dans
+docs/EXPLORATION-DUMMY13.md §6.
+
+La figurine est debout, jambes et bras tendus vers le bas, repère du projet : Z en haut,
+regard -Y, +X = gauche, origine au sol à mi-distance des talons.
+"""
+from __future__ import annotations
+
+import math
+from dataclasses import dataclass
+
+# --------------------------------------------------------------------------------------------
+# Sources et licences (l'attribution reste dans le dépôt public)
+# --------------------------------------------------------------------------------------------
+SOURCES = {
+    "dummy13": {
+        "titre": "Dummy 13 - version 1.0",
+        "auteur": "Gabriel Rosiak (soozafone, Lucky 13 Toys)",
+        "licence": "CC BY 4.0",
+        "url": "https://www.printables.com/model/981111",
+        "dossier": "dummy-13-version-10",
+    },
+    "torse_feminin": {
+        "titre": "Dummy 13 - feminine torso",
+        "auteur": "Gabriel Rosiak (soozafone, Lucky 13 Toys)",
+        "licence": "CC BY 4.0",
+        "url": "https://www.printables.com/model/981895",
+        "dossier": "dummy-13-feminine-torso",
+    },
+    "lady13": {
+        "titre": "Lady 13 v1.0",
+        "auteur": "Jac (remix de Dummy 13 v1.0 de soozafone)",
+        "licence": "CC BY-SA 4.0",
+        "url": "https://www.printables.com/model/1397754",
+        "dossier": "lady-13-v10",
+    },
+}
+
+# --------------------------------------------------------------------------------------------
+# Catalogue exact des fichiers : ossature ou coque. Aucun classement approximatif par nom :
+# une clé absente de ce catalogue est une erreur (voir classer()).
+# --------------------------------------------------------------------------------------------
+OSSATURE = "ossature"
+COQUE = "coque"
+
+CATALOGUE: dict[str, tuple[str, str]] = {
+    # Dummy 13 v1.0, "Individual parts - frame"
+    "dummy13/frame-abdomen": (OSSATURE, "dummy13"),
+    "dummy13/frame-ankle-2x": (OSSATURE, "dummy13"),
+    "dummy13/frame-chest": (OSSATURE, "dummy13"),
+    "dummy13/frame-clavicle-2x": (OSSATURE, "dummy13"),
+    "dummy13/frame-forearm-2x": (OSSATURE, "dummy13"),
+    "dummy13/frame-head": (OSSATURE, "dummy13"),
+    "dummy13/frame-hip-and-shoulder-4x": (OSSATURE, "dummy13"),
+    "dummy13/frame-hips": (OSSATURE, "dummy13"),
+    "dummy13/frame-knee-and-elbow-4x": (OSSATURE, "dummy13"),
+    "dummy13/frame-neck": (OSSATURE, "dummy13"),
+    "dummy13/frame-shin-2x": (OSSATURE, "dummy13"),
+    "dummy13/frame-thigh-2x": (OSSATURE, "dummy13"),
+    "dummy13/frame-upper-arm-2x": (OSSATURE, "dummy13"),
+    "dummy13/frame-waist": (OSSATURE, "dummy13"),
+    "dummy13/hand-fist-left": (OSSATURE, "dummy13"),
+    "dummy13/hand-fist-right": (OSSATURE, "dummy13"),
+    "dummy13/hand-grip-left": (OSSATURE, "dummy13"),
+    "dummy13/hand-grip-right": (OSSATURE, "dummy13"),
+    "dummy13/hand-open-left": (OSSATURE, "dummy13"),
+    "dummy13/hand-open-right": (OSSATURE, "dummy13"),
+    # Dummy 13 v1.0, "Individual parts - armor"
+    "dummy13/armor-abdomen": (COQUE, "dummy13"),
+    "dummy13/armor-crotch": (COQUE, "dummy13"),
+    "dummy13/armor-foot-2x": (COQUE, "dummy13"),
+    "dummy13/armor-forearm-2x": (COQUE, "dummy13"),
+    "dummy13/armor-head": (COQUE, "dummy13"),
+    "dummy13/armor-hip-2x": (COQUE, "dummy13"),
+    "dummy13/armor-inner-chest": (COQUE, "dummy13"),
+    "dummy13/armor-knee-2x": (COQUE, "dummy13"),
+    "dummy13/armor-neck": (COQUE, "dummy13"),
+    "dummy13/armor-outer-chest": (COQUE, "dummy13"),
+    "dummy13/armor-shin-2x": (COQUE, "dummy13"),
+    "dummy13/armor-shoulder-2x": (COQUE, "dummy13"),
+    "dummy13/armor-thigh-2x": (COQUE, "dummy13"),
+    "dummy13/armor-toe-2x": (COQUE, "dummy13"),
+    "dummy13/armor-upper-arm-2x": (COQUE, "dummy13"),
+    "dummy13/armor-waist": (COQUE, "dummy13"),
+    # Torse féminin officiel
+    "torse_feminin/frame-abdomen": (OSSATURE, "torse_feminin"),
+    "torse_feminin/frame-chest-female": (OSSATURE, "torse_feminin"),
+    "torse_feminin/armor-abdomen-female": (COQUE, "torse_feminin"),
+    "torse_feminin/armor-inner-chest-female": (COQUE, "torse_feminin"),
+    "torse_feminin/armor-outer-chest-female": (COQUE, "torse_feminin"),
+    # Lady 13 : objets du female-frame.blend (le reste du fichier est une grappe d'impression)
+    "lady13/F_Chest": (OSSATURE, "lady13"),
+}
+
+# Fichiers source des clés du catalogue (relatifs au dossier des références).
+SOUS_DOSSIER = {
+    ("dummy13", OSSATURE): "dummy-13-version-10/Individual parts - frame",
+    ("dummy13", COQUE): "dummy-13-version-10/Individual parts - armor",
+    ("torse_feminin", OSSATURE): "dummy-13-feminine-torso",
+    ("torse_feminin", COQUE): "dummy-13-feminine-torso",
+}
+
+
+class ObjetInclassable(ValueError):
+    """Un objet importé n'est ni une coque ni une pièce d'ossature connue."""
+
+
+def classer(cle: str) -> str:
+    """'ossature' ou 'coque' pour une clé exacte du catalogue ; lève ObjetInclassable sinon."""
+    try:
+        return CATALOGUE[cle][0]
+    except KeyError:
+        raise ObjetInclassable(
+            f"objet {cle!r} : ni coque ni ossature au catalogue de fr3d/exploration/dummy13.py ; "
+            "ajoutez-le explicitement, aucun classement par nom approché") from None
+
+
+def trier(cles: list[str]) -> tuple[list[str], list[str]]:
+    """Sépare des clés en (ossature, coques). Échoue sur la première clé inconnue, en les listant toutes."""
+    inconnues = sorted(c for c in cles if c not in CATALOGUE)
+    if inconnues:
+        raise ObjetInclassable(f"{len(inconnues)} objet(s) ni coque ni ossature : {inconnues}")
+    oss = sorted(c for c in cles if CATALOGUE[c][0] == OSSATURE)
+    coq = sorted(c for c in cles if CATALOGUE[c][0] == COQUE)
+    return oss, coq
+
+
+def chemin_source(cle: str) -> str:
+    """Chemin relatif (au dossier des références) du STL d'une clé du catalogue."""
+    paquet, nom = cle.split("/", 1)
+    if paquet == "lady13":
+        raise ValueError("les objets Lady 13 viennent de female-frame.blend, pas d'un STL")
+    return f"{SOUS_DOSSIER[(paquet, classer(cle))]}/{nom}.stl"
+
+
+# --------------------------------------------------------------------------------------------
+# Repères relevés sur les STL (cm de figurine, repère propre de chaque pièce telle qu'exportée :
+# axe long = Y, épaisseur = Z). Provenance : sortie de la détection, docs §6.
+# --------------------------------------------------------------------------------------------
+RAYON_BILLE = 0.300        # billes Ø6,0 mm : sphères r = 3,000 mm, hips/waist/abdomen/chest/neck/clavicle/forearm/shin
+RAYON_CUVETTE = 0.290      # cuvettes r = 2,90 mm (épaule, cou, tête, cheville, mains) ; 2,85 mm au bas du torse
+RAYON_ŒIL = 0.250          # bossage des charnières de genou/coude r = 2,50 mm ; clip en C r = 2,40 mm (serrage 0,1 mm)
+ENTRAXE_CHARNIERE = 0.600  # frame-knee-and-elbow-4x : deux C à 6,0 mm d'entraxe
+
+REPERES = {
+    # pièce : {repère : (x, y, z) local, cm}
+    "frame-hips": {"bille_centre": (0.0, 0.0, 0.0), "bille_L": (0.8, 0.0, 0.0), "bille_R": (-0.8, 0.0, 0.0)},
+    "frame-waist": {"cuvette": (0.0, 0.0, 0.0), "bille": (0.0, 1.1, 0.0)},
+    "frame-abdomen": {"cuvette": (0.0, 0.0, 0.0), "bille": (0.0, 1.3, 0.0)},
+    "frame-chest": {"cuvette": (0.0, 0.0, 0.0), "bille_L": (0.6, 1.4, 0.0), "bille_R": (-0.6, 1.4, 0.0),
+                    "cuvette_cou": (0.0, 2.0, 0.0)},
+    "frame-chest-female": {"cuvette": (0.0, 0.0, 0.0), "bille_L": (0.5, 1.4, 0.0), "bille_R": (-0.5, 1.4, 0.0),
+                           "cuvette_cou": (0.0, 2.05, 0.0)},
+    # Lady 13 F_Chest : mesuré dans female-frame.blend, ramené à sa cuvette basse
+    "F_Chest": {"cuvette": (0.0, 0.0, 0.0), "bille_L": (0.498, 1.4, 0.0), "bille_R": (-0.498, 1.4, 0.0),
+                "cuvette_cou": (0.0, 2.0, 0.0)},
+    "frame-clavicle-2x": {"cuvette": (0.0, 0.0, 0.0), "bille": (0.0, 0.7, 0.0)},
+    "frame-neck": {"bille_bas": (0.0, 0.0, 0.0), "bille_haut": (0.0, 1.0, 0.0)},
+    # cuvette + tige à collerette ; la face haute de la collerette (y = -0,76) bute sous la paroi de la
+    # fenêtre du membre (bras y = 1,16 ; cuisse y = 1,96) -> pivot axial (« swivel »)
+    "frame-hip-and-shoulder-4x": {"cuvette": (0.0, 0.0, 0.25), "collerette_haut": (0.0, -0.76, 0.25)},
+    "frame-thigh-2x": {"œil": (0.0, 0.0, 0.25), "siege_cuvette": (0.0, 2.72, 0.25)},
+    "frame-upper-arm-2x": {"œil": (0.0, 0.0, 0.25), "siege_cuvette": (0.0, 1.92, 0.25)},
+    "frame-knee-and-elbow-4x": {"c_haut": (0.0, 0.0, 0.14), "c_bas": (0.6, 0.0, 0.14)},
+    "frame-shin-2x": {"œil": (0.0, 0.0, 0.25), "bille": (0.0, -2.8, 0.25)},
+    "frame-forearm-2x": {"œil": (0.0, 0.0, 0.25), "bille": (0.0, -1.5, 0.25)},
+    "frame-ankle-2x": {"cuvette": (0.0, 0.0, 0.25), "patte_pied": (0.0, -0.55, 0.25)},
+    "frame-head": {"cuvette": (0.0, 0.0, 0.25), "patte_tete": (0.0, 0.78, 0.25)},
+    "hand-open-left": {"cuvette": (0.0, 0.0, 0.0), "bout_doigts": (0.0, 1.528, 0.0)},
+    "hand-open-right": {"cuvette": (0.0, 0.0, 0.0), "bout_doigts": (0.0, 1.528, 0.0)},
+}
+
+# Ce que seules les coques donnent (lu pour la hauteur et les enveloppes, jamais monté) :
+COQUES_LUES = {
+    "sol_a_patte_pied": 0.15,   # armor-foot-2x : la patte de cheville s'enclipse à 1,5 mm au-dessus de la semelle
+    "talon_a_cheville": 0.56,   # armor-foot-2x : axe du puits de cheville à 5,6 mm devant le talon
+    "cuvette_tete_a_sommet": 1.27,  # armor-head : origine = centre de la cuvette de tête, sommet à +12,7 mm
+    "cuvette_tete_a_menton": 0.48,  # armor-head : bas de la coque à -4,8 mm
+    "coque_cuisse": (1.20, 0.90),       # armor-thigh-2x, section hors-tout (mm 12,0 x 9,0)
+    "coque_bras": (0.80, 0.70),         # armor-upper-arm-2x (8,0 x 7,0)
+    "coque_epaule_largeur": 0.80,       # armor-shoulder-2x
+    "coque_hanche_largeur": 0.80,       # armor-hip-2x
+    "coque_abdomen_feminin": (1.40, 1.134),  # armor-abdomen-female (14,0 x 11,34)
+}
+
+# Sections de membrure à mi-longueur (largeur, épaisseur), relevées sur les sommets.
+SECTIONS = {
+    "cuisse": (0.50, 0.31),      # frame-thigh-2x
+    "tibia": (0.50, 0.50),       # frame-shin-2x
+    "bras": (0.50, 0.31),        # frame-upper-arm-2x
+    "avant_bras": (0.50, 0.31),  # frame-forearm-2x
+    "taille": (0.73, 0.50),      # frame-waist
+    "abdomen": (0.656, 0.50),    # frame-abdomen
+    "cou": (0.49, 0.49),         # frame-neck (col Ø4,9 entre les billes)
+    "clavicule": (0.74, 0.50),   # frame-clavicle-2x
+}
+
+TORSES = {"dummy13": "frame-chest", "torse_feminin": "frame-chest-female", "lady13": "F_Chest"}
+
+# Encombrement hors-tout des articulations nues, dans le plan où elles croisent le membre
+# (cm de figurine, boîtes englobantes des STL), comparé à la section de la silhouette au même endroit.
+# Toutes ces pièces sont larges dans le plan de flexion (sagittal) : on compare donc à la
+# PROFONDEUR (avant-arrière) de la silhouette ; la bille, sphérique, au diamètre équivalent du poignet.
+ENCOMBREMENTS = (
+    # clé, libellé, cote figurine, provenance, clé de section silhouette (details de la mesure)
+    ("poignet", "poignet : bille d'avant-bras dans la cuvette de main", 0.60, "bille Ø6,0 mm (frame-forearm-2x)",
+     "section_poignet_diametre_equivalent"),
+    ("coude", "coude : clip en C double", 0.96, "frame-knee-and-elbow-4x, 9,6 mm hors-tout",
+     "section_coude_profondeur"),
+    ("bras", "bras : membrure", 0.50, "frame-upper-arm-2x, 5,0 mm", "section_bras_profondeur"),
+    ("genou", "genou : clip en C double", 0.96, "frame-knee-and-elbow-4x, 9,6 mm hors-tout",
+     "section_genou_profondeur"),
+    ("cheville", "cheville : cuvette de cheville", 0.90, "frame-ankle-2x, 9,0 mm hors-tout",
+     "section_cheville_profondeur"),
+    ("cuisse", "cuisse : membrure", 0.50, "frame-thigh-2x, 5,0 mm", "section_cuisse_profondeur"),
+)
+
+
+def table_encombrements(rapport: dict) -> str:
+    """Articulation nue portée à 160 cm contre la section de la silhouette au même endroit."""
+    s = 160.0 / mesures_figurine(rapport["ossature"]["torse"])["hauteur"]
+    sec = {**rapport["details_silhouette"], **rapport["mesures_silhouette_cm"]}
+    lignes = ["| où | pièce de la figurine (provenance) | à 160 cm | section de la silhouette | jeu par côté |",
+              "|---|---|---:|---:|---:|"]
+    for _, libelle, cote, prov, cle in ENCOMBREMENTS:
+        a, b = cote * s, sec[cle]
+        lignes.append(f"| {libelle} | {prov} | {a:.1f} cm | {b:.1f} cm | **{(b - a) / 2:+.1f} cm** |")
+    return "\n".join(lignes)
+
+
+# --------------------------------------------------------------------------------------------
+# La chaîne : centres d'articulation de la figurine debout (cm de figurine)
+# --------------------------------------------------------------------------------------------
+@dataclass(frozen=True)
+class Figurine:
+    torse: str
+    reperes: dict  # nom -> (x, y, z), côté gauche (+X) pour les repères pairs
+    hauteur: float
+
+
+def figurine(torse: str = "torse_feminin") -> Figurine:
+    """Assemble la chaîne debout et renvoie les centres d'articulation (côté gauche, +X)."""
+    if torse not in TORSES:
+        raise ValueError(f"torse inconnu {torse!r}, attendu {sorted(TORSES)}")
+    R, C = REPERES, COQUES_LUES
+    ch = R[TORSES[torse]]
+    y0 = -C["talon_a_cheville"]
+    hx = R["frame-hips"]["bille_L"][0]
+    z_cheville = C["sol_a_patte_pied"] - R["frame-ankle-2x"]["patte_pied"][1]
+    z_genou_bas = z_cheville - R["frame-shin-2x"]["bille"][1]
+    z_genou_haut = z_genou_bas + ENTRAXE_CHARNIERE
+    z_hanche = z_genou_haut + R["frame-thigh-2x"]["siege_cuvette"][1]
+    z_torse = z_hanche + R["frame-waist"]["bille"][1] + R["frame-abdomen"]["bille"][1]
+    z_epaule = z_torse + ch["bille_L"][1]
+    x_epaule = ch["bille_L"][0] + R["frame-clavicle-2x"]["bille"][1]
+    z_coude_haut = z_epaule - R["frame-upper-arm-2x"]["siege_cuvette"][1]
+    z_coude_bas = z_coude_haut - ENTRAXE_CHARNIERE
+    z_poignet = z_coude_bas + R["frame-forearm-2x"]["bille"][1]
+    z_cou = z_torse + ch["cuvette_cou"][1]
+    z_tete = z_cou + R["frame-neck"]["bille_haut"][1]
+    rep = {
+        "cheville": (hx, y0, z_cheville),
+        "genou_bas": (hx, y0, z_genou_bas),
+        "genou_haut": (hx, y0, z_genou_haut),
+        "genou": (hx, y0, (z_genou_bas + z_genou_haut) / 2),
+        "hanche": (hx, y0, z_hanche),
+        "bassin": (0.0, y0, z_hanche),
+        "taille": (0.0, y0, z_hanche + R["frame-waist"]["bille"][1]),
+        "torse": (0.0, y0, z_torse),
+        "clavicule": (ch["bille_L"][0], y0, z_epaule),
+        "epaule": (x_epaule, y0, z_epaule),
+        "coude_haut": (x_epaule, y0, z_coude_haut),
+        "coude_bas": (x_epaule, y0, z_coude_bas),
+        "coude": (x_epaule, y0, (z_coude_haut + z_coude_bas) / 2),
+        "poignet": (x_epaule, y0, z_poignet),
+        "bout_doigts": (x_epaule, y0, z_poignet - R["hand-open-left"]["bout_doigts"][1]),
+        "cou": (0.0, y0, z_cou),
+        "tete": (0.0, y0, z_tete),
+        "menton": (0.0, y0, z_tete - C["cuvette_tete_a_menton"]),
+        "sommet": (0.0, y0, z_tete + C["cuvette_tete_a_sommet"]),
+    }
+    return Figurine(torse, rep, round(rep["sommet"][2], 6))
+
+
+# --------------------------------------------------------------------------------------------
+# Placement des pièces d'ossature : orientation (images des axes locaux x, y, z dans le monde)
+# et ancre (repère local -> point monde). Rotations propres (déterminant +1), aucun miroir :
+# la figurine utilise la même pièce à gauche et à droite.
+# --------------------------------------------------------------------------------------------
+ORIENTATIONS = {
+    # plaques du tronc dans le plan frontal : axe long vers le haut, épaisseur d'avant en arrière
+    "frontal": ((1, 0, 0), (0, 0, 1), (0, -1, 0)),
+    # membres : axe long vers le haut, épaisseur selon X -> les charnières (axe Z local) sont latérales
+    "membre": ((0, 1, 0), (0, 0, 1), (1, 0, 0)),
+    # clip de genou/coude : ses deux C empilés verticalement (x local vers le bas), axes latéraux
+    "clip": ((0, 0, -1), (0, 1, 0), (1, 0, 0)),
+    "clavicule.L": ((0, 0, -1), (1, 0, 0), (0, -1, 0)),
+    "clavicule.R": ((0, 0, 1), (-1, 0, 0), (0, -1, 0)),
+    # mains pendantes, pouce vers l'avant (-Y) : le pouce est côté -x local à gauche, +x local à droite
+    "main.L": ((0, 1, 0), (0, 0, -1), (-1, 0, 0)),
+    "main.R": ((0, -1, 0), (0, 0, -1), (1, 0, 0)),
+}
+
+
+def _det(m):
+    (a, b, c), (d, e, f), (g, h, i) = m
+    return a * (e * i - f * h) - b * (d * i - f * g) + c * (d * h - e * g)
+
+
+@dataclass(frozen=True)
+class Placement:
+    instance: str          # nom de l'objet dans la scène
+    cle: str               # clé du catalogue (fichier source)
+    piece: str             # clé de REPERES
+    orientation: str
+    ancre: str             # repère local posé sur ...
+    monde: tuple           # ... ce point monde (cm de figurine)
+
+    def colonnes(self):
+        return ORIENTATIONS[self.orientation]
+
+    def vers_monde(self, p):
+        a = REPERES[self.piece][self.ancre]
+        d = [p[k] - a[k] for k in range(3)]
+        cx, cy, cz = self.colonnes()
+        return tuple(self.monde[k] + d[0] * cx[k] + d[1] * cy[k] + d[2] * cz[k] for k in range(3))
+
+    def repere_monde(self, nom):
+        return self.vers_monde(REPERES[self.piece][nom])
+
+
+def placements(torse: str = "torse_feminin") -> list[Placement]:
+    f = figurine(torse)
+    r = f.reperes
+    pq_torse = {"dummy13": "dummy13", "torse_feminin": "torse_feminin", "lady13": "lady13"}[torse]
+    P = [
+        Placement("D13_hips", "dummy13/frame-hips", "frame-hips", "frontal", "bille_centre", r["bassin"]),
+        Placement("D13_waist", "dummy13/frame-waist", "frame-waist", "frontal", "cuvette", r["bassin"]),
+        Placement("D13_abdomen", "dummy13/frame-abdomen", "frame-abdomen", "frontal", "cuvette", r["taille"]),
+        Placement("D13_chest", f"{pq_torse}/{TORSES[torse]}", TORSES[torse], "frontal", "cuvette", r["torse"]),
+        Placement("D13_neck", "dummy13/frame-neck", "frame-neck", "frontal", "bille_bas", r["cou"]),
+        Placement("D13_head", "dummy13/frame-head", "frame-head", "membre", "cuvette", r["tete"]),
+    ]
+    for c, s in (("L", 1.0), ("R", -1.0)):
+        def m(k):
+            x, y, z = r[k]
+            return (s * x, y, z)
+        P += [
+            Placement(f"D13_clavicle.{c}", "dummy13/frame-clavicle-2x", "frame-clavicle-2x", f"clavicule.{c}",
+                      "cuvette", m("clavicule")),
+            Placement(f"D13_shoulder.{c}", "dummy13/frame-hip-and-shoulder-4x", "frame-hip-and-shoulder-4x", "membre",
+                      "cuvette", m("epaule")),
+            Placement(f"D13_upper_arm.{c}", "dummy13/frame-upper-arm-2x", "frame-upper-arm-2x", "membre",
+                      "siege_cuvette", m("epaule")),
+            Placement(f"D13_elbow.{c}", "dummy13/frame-knee-and-elbow-4x", "frame-knee-and-elbow-4x", "clip",
+                      "c_haut", m("coude_haut")),
+            Placement(f"D13_forearm.{c}", "dummy13/frame-forearm-2x", "frame-forearm-2x", "membre", "œil",
+                      m("coude_bas")),
+            Placement(f"D13_hand.{c}", f"dummy13/hand-open-{'left' if c == 'L' else 'right'}",
+                      f"hand-open-{'left' if c == 'L' else 'right'}", f"main.{c}", "cuvette", m("poignet")),
+            Placement(f"D13_hip.{c}", "dummy13/frame-hip-and-shoulder-4x", "frame-hip-and-shoulder-4x", "membre",
+                      "cuvette", m("hanche")),
+            Placement(f"D13_thigh.{c}", "dummy13/frame-thigh-2x", "frame-thigh-2x", "membre", "siege_cuvette",
+                      m("hanche")),
+            Placement(f"D13_knee.{c}", "dummy13/frame-knee-and-elbow-4x", "frame-knee-and-elbow-4x", "clip", "c_haut",
+                      m("genou_haut")),
+            Placement(f"D13_shin.{c}", "dummy13/frame-shin-2x", "frame-shin-2x", "membre", "œil", m("genou_bas")),
+            Placement(f"D13_ankle.{c}", "dummy13/frame-ankle-2x", "frame-ankle-2x", "membre", "cuvette",
+                      m("cheville")),
+        ]
+    return sorted(P, key=lambda p: p.instance)
+
+
+# Paires (instance, repère) qui doivent coïncider une fois montées : c'est la preuve que la chaîne
+# est fermée, rejouée en Python (tests) et dans Blender (scène).
+def liaisons(torse: str = "torse_feminin") -> list[tuple[tuple[str, str], tuple[str, str]]]:
+    L = [
+        (("D13_hips", "bille_centre"), ("D13_waist", "cuvette")),
+        (("D13_waist", "bille"), ("D13_abdomen", "cuvette")),
+        (("D13_abdomen", "bille"), ("D13_chest", "cuvette")),
+        (("D13_chest", "cuvette_cou"), ("D13_neck", "bille_bas")),
+        (("D13_neck", "bille_haut"), ("D13_head", "cuvette")),
+    ]
+    for c in ("L", "R"):
+        L += [
+            (("D13_chest", f"bille_{c}"), (f"D13_clavicle.{c}", "cuvette")),
+            ((f"D13_clavicle.{c}", "bille"), (f"D13_shoulder.{c}", "cuvette")),
+            ((f"D13_shoulder.{c}", "cuvette"), (f"D13_upper_arm.{c}", "siege_cuvette")),
+            ((f"D13_upper_arm.{c}", "œil"), (f"D13_elbow.{c}", "c_haut")),
+            ((f"D13_elbow.{c}", "c_bas"), (f"D13_forearm.{c}", "œil")),
+            ((f"D13_forearm.{c}", "bille"), (f"D13_hand.{c}", "cuvette")),
+            (("D13_hips", f"bille_{c}"), (f"D13_hip.{c}", "cuvette")),
+            ((f"D13_hip.{c}", "cuvette"), (f"D13_thigh.{c}", "siege_cuvette")),
+            ((f"D13_thigh.{c}", "œil"), (f"D13_knee.{c}", "c_haut")),
+            ((f"D13_knee.{c}", "c_bas"), (f"D13_shin.{c}", "œil")),
+            ((f"D13_shin.{c}", "bille"), (f"D13_ankle.{c}", "cuvette")),
+        ]
+    return L
+
+
+def controler_assemblage(torse: str = "torse_feminin", tol: float = 1e-6) -> list[str]:
+    """Chaque liaison coïncide, chaque orientation est une rotation propre."""
+    P = {p.instance: p for p in placements(torse)}
+    err = []
+    for nom, m in sorted(ORIENTATIONS.items()):
+        if abs(_det(m) - 1.0) > 1e-9:
+            err.append(f"orientation {nom} : déterminant {_det(m)} (rotation propre attendue)")
+    for (i1, r1), (i2, r2) in liaisons(torse):
+        a, b = P[i1].repere_monde(r1), P[i2].repere_monde(r2)
+        if math.dist(a, b) > tol:
+            err.append(f"{i1}.{r1} {a} != {i2}.{r2} {b}")
+    return err
+
+
+def _ellipse_perimetre(a: float, b: float) -> float:
+    """Ramanujan, a et b = demi-axes."""
+    return math.pi * (3 * (a + b) - math.sqrt((3 * a + b) * (a + 3 * b)))
+
+
+def mesures_figurine(torse: str = "torse_feminin") -> dict[str, float]:
+    """Les repères de la grille d'analyse, en cm de figurine (mêmes clés que la silhouette)."""
+    f = figurine(torse)
+    r, H = f.reperes, f.hauteur
+    z = {k: v[2] for k, v in r.items()}
+    tete = z["sommet"] - z["menton"]
+    ab = COQUES_LUES["coque_abdomen_feminin"]
+    return {
+        "hauteur": H,
+        "hauteur_tete": tete,
+        "hauteur_menton": z["menton"],
+        "hauteur_epaule": z["epaule"],
+        "hauteur_coude": z["coude"],
+        "hauteur_poignet": z["poignet"],
+        "hauteur_hanche": z["hanche"],
+        "hauteur_genou": z["genou"],
+        "hauteur_cheville": z["cheville"],
+        "longueur_femur": z["hanche"] - z["genou"],
+        "longueur_tibia": z["genou"] - z["cheville"],
+        "longueur_bras": z["epaule"] - z["coude"],
+        "longueur_avant_bras": z["coude"] - z["poignet"],
+        "ecart_centres_hanches": 2 * r["hanche"][0],
+        "ecart_centres_epaules": 2 * r["epaule"][0],
+        "largeur_epaules": 2 * r["epaule"][0] + COQUES_LUES["coque_epaule_largeur"],
+        "largeur_bassin": 2 * r["hanche"][0] + COQUES_LUES["coque_hanche_largeur"],
+        "tour_taille": _ellipse_perimetre(ab[0] / 2, ab[1] / 2),
+        "epaisseur_cuisse": COQUES_LUES["coque_cuisse"][0],
+        "epaisseur_bras": COQUES_LUES["coque_bras"][0],
+        "membrure_cuisse": SECTIONS["cuisse"][0],
+        "membrure_bras": SECTIONS["bras"][0],
+    }
+
+
+# --------------------------------------------------------------------------------------------
+# La grille d'analyse : libellés, méthodes, et table des écarts en fraction de hauteur
+# --------------------------------------------------------------------------------------------
+GRILLE = (
+    # clé, libellé, méthode côté figurine (la méthode côté silhouette : fr3d.exploration.silhouette.METHODES)
+    ("hauteur_tete", "hauteur de la tête", "coque de tête lue : sommet - menton"),
+    ("hauteur_menton", "menton, depuis le sol", "cuvette de tête - 4,8 mm (coque lue)"),
+    ("hauteur_epaule", "centre d'épaule", "bille de clavicule = rotule d'épaule"),
+    ("hauteur_coude", "centre de coude", "milieu des deux axes du clip en C"),
+    ("hauteur_poignet", "centre de poignet", "bille d'avant-bras"),
+    ("hauteur_hanche", "centre de hanche", "bille latérale de frame-hips"),
+    ("hauteur_genou", "centre de genou", "milieu des deux axes du clip en C"),
+    ("hauteur_cheville", "centre de cheville", "bille de tibia"),
+    ("longueur_femur", "longueur fémur", "hanche -> genou"),
+    ("longueur_tibia", "longueur tibia", "genou -> cheville"),
+    ("longueur_bras", "longueur bras", "épaule -> coude"),
+    ("longueur_avant_bras", "longueur avant-bras", "coude -> poignet"),
+    ("ecart_centres_hanches", "écart des centres de hanche", "entraxe des billes de frame-hips"),
+    ("ecart_centres_epaules", "écart des centres d'épaule", "entraxe des billes de clavicule"),
+    ("largeur_epaules", "largeur d'épaules (enveloppe)", "entraxe d'épaules + coque d'épaule (estimé)"),
+    ("largeur_bassin", "largeur de bassin (enveloppe)", "entraxe de hanches + coque de hanche (estimé)"),
+    ("tour_taille", "tour de taille", "ellipse de la coque d'abdomen féminine (estimé)"),
+    ("epaisseur_cuisse", "épaisseur de cuisse (enveloppe)", "coque de cuisse, hors-tout"),
+    ("epaisseur_bras", "épaisseur de bras (enveloppe)", "coque de bras, hors-tout"),
+    ("membrure_cuisse", "section de membrure, cuisse", "frame-thigh-2x, largeur à mi-longueur"),
+    ("membrure_bras", "section de membrure, bras", "frame-upper-arm-2x, largeur à mi-longueur"),
+)
+
+
+def reference_anthropometrique() -> dict[str, float]:
+    """Fractions de H de Drillis & Contini (fr3d/measures/proportions.py), pour les repères qu'elles définissent.
+
+    Attention : leur « épaule » est l'acromion (peau), pas le centre articulaire.
+    """
+    from fr3d.measures.proportions import RAPPORTS as R
+    return {
+        "hauteur_tete": 1.0 - R["hauteur_menton"],
+        "hauteur_menton": R["hauteur_menton"],
+        "hauteur_epaule": R["hauteur_epaule"],
+        "hauteur_coude": R["hauteur_coude"],
+        "hauteur_poignet": R["hauteur_poignet"],
+        "hauteur_hanche": R["hauteur_hanche"],
+        "hauteur_genou": R["hauteur_genou"],
+        "hauteur_cheville": R["hauteur_cheville"],
+        "longueur_femur": R["hauteur_hanche"] - R["hauteur_genou"],
+        "longueur_tibia": R["hauteur_genou"] - R["hauteur_cheville"],
+        "longueur_bras": R["hauteur_epaule"] - R["hauteur_coude"],
+        "longueur_avant_bras": R["hauteur_coude"] - R["hauteur_poignet"],
+        "largeur_epaules": R["largeur_epaules"],
+        "largeur_bassin": R["largeur_hanches"],
+    }
+
+
+def fractions(mesures: dict) -> dict:
+    H = mesures["hauteur"]
+    return {k: (None if v is None else v / H) for k, v in mesures.items() if k != "hauteur"}
+
+
+def table_markdown(fig: dict, sil: dict | None) -> str:
+    """Figurine à gauche, silhouette à droite, écart en fraction de hauteur (silhouette - figurine).
+
+    Quand la silhouette ne donne pas un repère, la case dit « à remplir » et l'écart est pris contre
+    la référence anthropométrique, marqué (réf.).
+    """
+    ff = fractions(fig)
+    fs = fractions(sil) if sil else {}
+    dc = reference_anthropometrique()
+    lignes = [
+        "| repère | figurine (× H) | silhouette (× H) | écart sil. - fig. (× H) | réf. D-C (× H) "
+        "| silhouette à 160 cm | figurine portée à 160 cm |",
+        "|---|---:|---:|---:|---:|---:|---:|",
+    ]
+    for cle, libelle, _ in GRILLE:
+        a, b, r = ff[cle], fs.get(cle), dc.get(cle)
+        rc = f"{r:.3f}" if r is not None else "—"
+        if b is not None:
+            lignes.append(f"| {libelle} | {a:.3f} | {b:.3f} | **{b - a:+.3f}** | {rc} | {b * 160:.1f} cm | {a * 160:.1f} cm |")
+        elif r is not None:
+            lignes.append(f"| {libelle} | {a:.3f} | à remplir | {r - a:+.3f} (réf.) | {rc} | — | {a * 160:.1f} cm |")
+        else:
+            lignes.append(f"| {libelle} | {a:.3f} | — | — | {rc} | — | {a * 160:.1f} cm |")
+    nt_f = fig["hauteur"] / fig["hauteur_tete"]
+    nt = f"{sil['hauteur'] / sil['hauteur_tete']:.2f}" if sil else "à remplir"
+    lignes.append(f"| **rapport en têtes** (H / tête) | {nt_f:.2f} | {nt} | | {1 / dc['hauteur_tete']:.2f} | | |")
+    return "\n".join(lignes)

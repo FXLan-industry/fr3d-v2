@@ -1,0 +1,321 @@
+# Exploration Dummy 13 / Lady 13 — ce qu'on reprend, ce qui ne passe pas (FR3DV2-15)
+
+**Doctrine (Tony, 7 décembre 2026).** Friday3D est un personnage virtuel : rien n'est imprimé, 13 cm ou
+1,60 m n'est qu'une mise à l'échelle. On reprend **l'ossature nue** de Dummy 13 telle quelle
+(emplacements et types d'articulations, amplitudes, membrures) à l'échelle 1,60 m, **sans aucune de
+ses coques** ; nos propres plaques viendront dessus. Le seul vrai travail d'adaptation, ce sont les
+**proportions**.
+
+Ce document est la grille d'analyse. Il ne crée aucun module d'articulation (c'est FR3DV2-4).
+
+---
+
+## 1. En bref
+
+- **Les centres d'articulation de la figurine sont déjà presque humains.** Rapportés à la hauteur,
+  poignet, coude, cheville, menton, épaule et écart des hanches tombent à 0,015 H au plus de la
+  silhouette (table §3). Le squelette de Dummy 13 se transporte tel quel : à 1,60 m, aucun centre
+  mesuré n'est à plus de 2,9 cm (0,018 H) de celui de la silhouette ; le plus grand écart est le
+  genou, et le centre de hanche reste à remplir (§3, lecture).
+- **Ce qui ne passe pas, ce sont les sections.** Toutes les rotules de la figurine ont la même bille
+  Ø6,0 mm et le même clip de 9,6 mm, dimensionnés pour l'impression à 13 cm. Portés à 1,60 m (× 11,82),
+  le clip du coude fait 11,3 cm de profondeur pour un coude de 6,4 cm, la bille du poignet 7,1 cm pour
+  un poignet de 5,4 cm, la cuvette de cheville 10,6 cm pour une cheville de 7,2 cm (table §4.3). À
+  l'échelle uniforme, l'ossature **sort de la silhouette** au poignet, au coude et à la cheville.
+  Conséquence pour FR3DV2-4 : on garde les centres, les types et l'ordre des liaisons, et on
+  **redimensionne les sections par articulation** (ce que le virtuel permet : aucune contrainte
+  d'impression ne fixe plus Ø6 mm partout).
+- **L'enveloppe de la figurine n'est pas féminine** : bassin 0,177 H contre 0,222 H, taille
+  (périmètre) 0,295 H contre 0,395 H. Ce sont des cotes de coques : elles disparaissent avec les
+  coques, et ce sont nos plaques qui porteront la silhouette.
+
+## 2. Ce qu'on a trouvé dans les fichiers
+
+Fichiers reçus le 7 décembre 2026, décompressés dans `C:\Sessions\_refs\fr3dv2-dummy13\` (hors dépôt,
+empreintes dans son `SHA256SUMS`) :
+
+| paquet | dossier | utile ici |
+|---|---|---|
+| Dummy 13 v1.0 | `dummy-13-version-10/Individual parts - frame/` | 14 pièces d'ossature + 6 mains, en STL, **en mm, à plat, axe long = Y**, origine sur un centre d'articulation |
+| Torse féminin officiel | `dummy-13-feminine-torso/` | `frame-chest-female.stl` (ossature) ; `frame-abdomen.stl` identique à celui de Dummy 13 |
+| Lady 13 v1.0 | `lady-13-v10/` | voir ci-dessous |
+
+**`female-frame.blend` n'est pas une ossature montée** : c'est la grappe d'impression (un seul objet
+`Frame`, 82 970 sommets, pièces à plat sur un cadre de 125 × 97 mm) plus un torse `F_Chest` et deux
+étiquettes gravées. Comparée sommet à sommet à `runner-frame.stl` de Dummy 13 (KD-tree, tolérance
+0,02 mm), **99,77 % des sommets de la grappe Lady 13 sont ceux de Dummy 13** : Lady 13 = ossature de
+Dummy 13 + un autre torse. Ce torse `F_Chest` (16,0 × 24,45 mm) diffère des deux torses officiels
+(billes de clavicule à ±4,98 mm au lieu de ±6,0 ou ±5,0 ; cuvette du cou à 20,0 mm).
+
+**Licence de Lady 13 : CC BY-SA 4.0, auteur « Jac »** (pas soozafone, pas CC BY). La planche monte
+donc l'ossature de Dummy 13 avec le **torse féminin officiel** de soozafone (CC BY 4.0) ; Lady 13 ne
+change que trois chiffres de la table (H = 13,49 cm au lieu de 13,54 ; entraxe d'épaules 2,396 cm au
+lieu de 2,40), donnés par `fr3d.exploration.dummy13.mesures_figurine("lady13")`.
+
+Aucune pièce de la figurine n'est versionnée : le dépôt ne garde que les **repères relevés** (centres,
+axes, sections), dans `fr3d/exploration/dummy13.py`.
+
+## 3. Proportions — figurine à gauche, silhouette à droite
+
+La silhouette est la base mesh **féminine réaliste** du bundle officiel Blender *Human Base Meshes*
+v1.4.1 (CC0, `GEO-body_female_realistic`, multirésolution figée au niveau 2, 169 362 sommets). Hauteur
+d'origine mesurée sur les sommets : **163,94 cm** ; posée Z en haut, regard −Y, origine au sol à
+mi-distance des talons, puis mise à l'échelle **en déplaçant les sommets** : hauteur re-mesurée sur
+les sommets **160,00 cm** (artefact `fr3d/exploration/mesures_silhouette.json`, champ
+`silhouette.hauteur_mesuree_cm`).
+
+La figurine est mesurée debout, membres tendus : H = **13,54 cm** de la semelle au sommet du crâne
+(chaîne §4.1). Tout est en **fraction de H** : un rapport se transporte, une cote absolue non. Écart =
+silhouette − figurine ; **positif = la silhouette est plus haute / plus longue / plus large**. Les
+deux dernières colonnes sont les mêmes rapports lus à 160 cm.
+
+<!-- table générée : python -m fr3d.exploration.table (artefact fr3d/exploration/mesures_silhouette.json) -->
+| repère | figurine (× H) | silhouette (× H) | écart sil. - fig. (× H) | réf. D-C (× H) | silhouette à 160 cm | figurine portée à 160 cm |
+|---|---:|---:|---:|---:|---:|---:|
+| hauteur de la tête | 0.129 | 0.144 | **+0.015** | 0.130 | 23.1 cm | 20.7 cm |
+| menton, depuis le sol | 0.871 | 0.856 | **-0.015** | 0.870 | 136.9 cm | 139.3 cm |
+| centre d'épaule | 0.784 | 0.799 | **+0.014** | 0.818 | 127.8 cm | 125.5 cm |
+| centre de coude | 0.620 | 0.631 | **+0.011** | 0.630 | 101.0 cm | 99.3 cm |
+| centre de poignet | 0.487 | 0.489 | **+0.001** | 0.485 | 78.2 cm | 78.0 cm |
+| centre de hanche | 0.504 | à remplir | +0.026 (réf.) | 0.530 | — | 80.6 cm |
+| centre de genou | 0.281 | 0.263 | **-0.018** | 0.285 | 42.0 cm | 44.9 cm |
+| centre de cheville | 0.052 | 0.052 | **-0.000** | 0.039 | 8.2 cm | 8.3 cm |
+| longueur fémur | 0.223 | à remplir | +0.022 (réf.) | 0.245 | — | 35.7 cm |
+| longueur tibia | 0.229 | 0.211 | **-0.018** | 0.246 | 33.8 cm | 36.6 cm |
+| longueur bras | 0.164 | 0.168 | **+0.004** | 0.188 | 26.8 cm | 26.2 cm |
+| longueur avant-bras | 0.133 | 0.143 | **+0.010** | 0.145 | 22.8 cm | 21.3 cm |
+| écart des centres de hanche | 0.118 | 0.122 | **+0.004** | — | 19.5 cm | 18.9 cm |
+| écart des centres d'épaule | 0.177 | 0.170 | **-0.007** | — | 27.2 cm | 28.4 cm |
+| largeur d'épaules (enveloppe) | 0.236 | 0.261 | **+0.024** | 0.259 | 41.7 cm | 37.8 cm |
+| largeur de bassin (enveloppe) | 0.177 | 0.222 | **+0.044** | 0.191 | 35.5 cm | 28.4 cm |
+| tour de taille | 0.295 | 0.395 | **+0.100** | — | 63.1 cm | 47.2 cm |
+| épaisseur de cuisse (enveloppe) | 0.089 | 0.102 | **+0.013** | — | 16.3 cm | 14.2 cm |
+| épaisseur de bras (enveloppe) | 0.059 | 0.045 | **-0.014** | — | 7.2 cm | 9.5 cm |
+| section de membrure, cuisse | 0.037 | — | — | — | — | 5.9 cm |
+| section de membrure, bras | 0.037 | — | — | — | — | 5.9 cm |
+| **rapport en têtes** (H / tête) | 7.74 | 6.93 | | 7.69 | | |
+
+« réf. D-C » : rapports de Drillis & Contini repris par Winter (déjà dans `fr3d/measures/proportions.py`) —
+moyenne humaine, pas une mesure de la silhouette ; leur « épaule » est l'**acromion** (peau), pas le
+centre articulaire. Quand la silhouette ne donne pas un repère, l'écart est pris contre cette
+référence et marqué (réf.).
+
+**Ce que la table montre déjà.**
+
+1. **Hauteurs des centres : alignées.** Poignet (+0,001), cheville (0,000), écart des hanches
+   (+0,004), bras (+0,004), coude (+0,011) : la charpente de Dummy 13 a des proportions humaines.
+2. **Le genou de la figurine est haut de 0,018 H (≈ 3 cm)** par rapport à la silhouette, et son tibia
+   plus long d'autant. Mais la silhouette est ici la mesure la moins sûre (cassure de l'axe de jambe,
+   §5) et la figurine coïncide avec la référence D-C (0,281 contre 0,285) : **à trancher** avant
+   FR3DV2-4, pas à corriger d'office.
+3. **La tête** : la base mesh a une grosse tête (6,93 têtes, menton à 0,856 H) ; la figurine (7,74) est
+   plus proche de la référence (7,69). Ce n'est pas un écart à corriger sur l'ossature : c'est la
+   silhouette qui s'écarte de la moyenne.
+4. **Centre de hanche : à remplir.** La peau ne le montre pas sur cette base mesh (la largeur maximale
+   du bassin tombe au niveau de l'entrejambe, 74,1 cm, et non au trochanter). Contre la référence, la
+   hanche de la figurine est basse de 0,026 H (≈ 4 cm) et son fémur court d'autant.
+5. **Enveloppe** (bassin +0,044, taille +0,100, épaules +0,024) : la figurine est un mannequin
+   tubulaire. Ce sont ses coques qui donnent ces cotes ; elles ne sont pas reprises.
+
+## 4. Charpente nue
+
+### 4.1 La chaîne, de la semelle au crâne
+
+Centres mesurés sur les STL (§5), en mm de figurine ; à 1,60 m, multiplier par 11,817
+(`ossature.echelle` dans l'artefact). Les deux seules cotes qui viennent des coques — semelle et
+sommet du crâne — sont **lues** sur `armor-foot-2x` et `armor-head`, jamais montées.
+
+| maillon | de → à | mm | source |
+|---|---|---:|---|
+| pied (coque lue) | semelle → patte de cheville | 1,5 | `armor-foot-2x` : logement de la patte, à 5,6 mm devant le talon |
+| cheville | patte → centre de la cuvette | 5,5 | `frame-ankle-2x` (patte à boucle r 1,5 / trou r 0,66) |
+| tibia | bille → œil de genou | 28,0 | `frame-shin-2x` |
+| genou | œil bas → œil haut | 6,0 | `frame-knee-and-elbow-4x` (deux C, entraxe 6,0) |
+| cuisse + pivot | œil → centre de hanche | 27,2 | `frame-thigh-2x` (fenêtre du pivot) + `frame-hip-and-shoulder-4x` |
+| taille | bille du bassin → bille | 11,0 | `frame-waist` |
+| abdomen | → bille | 13,0 | `frame-abdomen` |
+| torse | cuvette → billes de clavicule / cuvette du cou | 14,0 / 20,5 | `frame-chest-female` (Dummy 13 : 14,0 / 20,0) |
+| clavicule | → bille d'épaule (latéral) | 7,0 | `frame-clavicle-2x` |
+| bras + pivot | centre d'épaule → œil de coude | 19,2 | `frame-upper-arm-2x` + `frame-hip-and-shoulder-4x` |
+| coude | œil haut → œil bas | 6,0 | `frame-knee-and-elbow-4x` |
+| avant-bras | œil → bille de poignet | 15,0 | `frame-forearm-2x` |
+| cou | bille → bille | 10,0 | `frame-neck` |
+| tête (coque lue) | cuvette → sommet / menton | +12,7 / −4,8 | `armor-head` (origine = centre de la cuvette, ±1 mm) |
+
+Centre de hanche 68,2 mm, d'épaule 106,2 mm, H = 135,4 mm. Entraxe des hanches 16,0 mm ; des épaules
+24,0 mm (torse féminin), 26,0 (Dummy 13), 23,96 (Lady 13).
+
+**Le pivot hanche/épaule (« swivel »)** : `frame-hip-and-shoulder-4x` est une cuvette prolongée d'une
+tige à collerette (Ø6 mm, 2,3 mm d'épaisseur). La collerette coulisse dans la fenêtre à ressort en
+haut de la cuisse ou du bras et sa face haute (y = −7,6 mm) bute sous la paroi de la fenêtre
+(bras y = 11,6 mm). Le haut de la cuisse est **le même dessin que le haut du bras, décalé de
+8,0 mm** (549 sommets identiques après décalage, 0 à ±0,5 mm) : d'où 19,2 et 27,2 mm.
+
+Le montage est rejoué et contrôlé : 27 liaisons (bille ↔ cuvette, œil ↔ clip) coïncident à 1e-6 cm
+en Python (`controler_assemblage`, test unitaire) et à 1e-3 cm dans Blender (`liaisons_en_erreur: []`).
+
+### 4.2 Articulations : emplacement et type
+
+| articulation | type | degrés de liberté | pièces |
+|---|---|---|---|
+| cou bas, cou haut | rotule (bille Ø6 dans cuvette r 2,90) | 3 + 3 | `frame-chest(-female)` ↔ `frame-neck` ↔ `frame-head` |
+| épaule | rotule + pivot axial du bras | 3 + 1 | bille de clavicule ↔ `frame-hip-and-shoulder-4x` ↔ fenêtre de `frame-upper-arm-2x` |
+| clavicule | rotule | 3 | bille du torse ↔ `frame-clavicle-2x` |
+| coude | **double charnière** (clip en C sur deux yeux r 2,50, serrage 0,1 mm) | 1 + 1 | `frame-upper-arm-2x` ↔ `frame-knee-and-elbow-4x` ↔ `frame-forearm-2x` |
+| poignet | rotule | 3 | bille d'avant-bras ↔ cuvette de main |
+| taille, abdomen (rachis) | deux rotules en série | 3 + 3 | bassin ↔ `frame-waist` ↔ `frame-abdomen` ↔ torse |
+| hanche | rotule + pivot axial de la cuisse | 3 + 1 | bille latérale de `frame-hips` ↔ `frame-hip-and-shoulder-4x` ↔ `frame-thigh-2x` |
+| genou | **double charnière** | 1 + 1 | `frame-thigh-2x` ↔ clip ↔ `frame-shin-2x` |
+| cheville | rotule + charnière de la patte dans le pied | 3 + 1 | bille de tibia ↔ `frame-ankle-2x` ↔ (coque de pied) |
+| orteils | charnière **portée par les coques** (`armor-foot` ↔ `armor-toe`) | 1 | hors ossature : à recréer dans nos plaques ou dans l'ossature |
+
+Rotules à bille unique Ø6,0 mm partout ; cuvettes r 2,90 mm (r 2,85 au bas du torse et de la taille).
+
+**Amplitudes : non mesurées dans cette passe.** Les butées de la figurine sont des contacts
+pièce-contre-pièce (ouverture des cuvettes, fond des clips, coques) : les chiffrer demande de balayer
+chaque liaison en détectant les collisions, ce qui est le métier de `fr3d/checks/amplitudes.py` et de
+FR3DV2-4. Aucune amplitude n'est donc publiée ici ; aucune n'est inventée. Les coques limitant une
+partie des amplitudes de la figurine (genou, coude), celles de l'ossature nue seront **plus grandes**
+que celles de Dummy 13 habillé.
+
+### 4.3 Sections de membrure, et ce qu'elles deviennent à 1,60 m
+
+Sections à mi-longueur (largeur × épaisseur, mm de figurine) : cuisse 5,0 × 3,1 ; tibia 5,0 × 5,0 ;
+bras 5,0 × 3,1 ; avant-bras 5,0 × 3,1 ; taille 7,3 × 5,0 ; abdomen 6,6 × 5,0 ; col du cou Ø4,9 ;
+clavicule 7,4 × 5,0. À 1,60 m : × 11,82 (5,0 mm → 5,9 cm).
+
+Les pièces sont larges dans le **plan de flexion** (sagittal) : on les compare à la **profondeur**
+(avant-arrière) de la silhouette au même endroit ; la bille du poignet, sphérique, au diamètre
+équivalent du poignet (périmètre / π). Jeu par côté = (section − pièce) / 2 ; **négatif = la pièce
+nue sort de la peau**.
+
+<!-- table générée : python -m fr3d.exploration.table -->
+| où | pièce de la figurine (provenance) | à 160 cm | section de la silhouette | jeu par côté |
+|---|---|---:|---:|---:|
+| poignet : bille d'avant-bras dans la cuvette de main | bille Ø6,0 mm (frame-forearm-2x) | 7.1 cm | 5.4 cm | **-0.8 cm** |
+| coude : clip en C double | frame-knee-and-elbow-4x, 9,6 mm hors-tout | 11.3 cm | 6.4 cm | **-2.5 cm** |
+| bras : membrure | frame-upper-arm-2x, 5,0 mm | 5.9 cm | 7.2 cm | **+0.6 cm** |
+| genou : clip en C double | frame-knee-and-elbow-4x, 9,6 mm hors-tout | 11.3 cm | 10.8 cm | **-0.3 cm** |
+| cheville : cuvette de cheville | frame-ankle-2x, 9,0 mm hors-tout | 10.6 cm | 7.2 cm | **-1.7 cm** |
+| cuisse : membrure | frame-thigh-2x, 5,0 mm | 5.9 cm | 16.2 cm | **+5.2 cm** |
+
+**Lecture.** La cuisse a 5 cm de jeu par côté : de la place pour une plaque et un recouvrement. Le
+bras n'en a que 0,6 cm. Coude, cheville et poignet sont **en dehors** : ce sont les trois articulations
+où la section devra être redessinée (bille plus petite au poignet, clip plus mince ou plus court au
+coude, cuvette de cheville plus étroite), le centre restant où il est.
+
+### 4.4 Où les plaques se fixent sur la figurine (points de montage)
+
+Lu sur le guide d'assemblage v1.0 et la géométrie des coques ; **la forme des coques ne nous
+intéresse pas**, seulement la manière dont elles tiennent sur l'ossature.
+
+| point de montage | sur quelle pièce | principe |
+|---|---|---|
+| tête | `frame-head` : patte à boucle au-dessus de la cuvette (y = 7,0–7,8 mm, bossages r 1,9) | **clipsage** dans une fente de 6,5 mm de la coque de tête |
+| cou | `frame-neck` | clipsage de la coque de cou (notes v1.0 : « neck frame to neck armor ») |
+| torse | `frame-chest(-female)` | **pris en sandwich** entre coque intérieure et coque extérieure de poitrine |
+| bassin | `frame-hips`, `frame-waist` | la taille s'emboîte dans la coque de taille ; l'entrejambe se clipse dans la coque de taille |
+| bras, avant-bras, cuisse, tibia | les membrures | **fourreau** : la membrure entre dans la coque par le bout (étapes 8, 9, 18, 19 du guide) |
+| genou | `frame-knee-and-elbow-4x` | clipsage de la rotule (coque de genou) sur le clip |
+| cheville | `frame-ankle-2x` : patte à boucle sous la cuvette | **clipsage** dans le pied, à 1,5 mm au-dessus de la semelle |
+
+**Jeu prévu entre membrure et plaque sur la figurine** : la coque de cuisse fait 12,0 × 9,0 mm
+hors-tout autour d'une membrure de 5,0 × 3,1 mm, celle du bras 8,0 × 7,0 mm autour de 5,0 × 3,1 mm.
+Le jeu intérieur exact (épaisseur de paroi) n'est pas relevé dans cette passe.
+
+## 5. Méthode et reproductibilité
+
+**Repères de la figurine.** Ajustement RANSAC de sphères et de cylindres d'axe Z sur les sommets des
+STL, puis moindres carrés (script de la passe, hors dépôt). Sorties utiles, en mm, repère de la pièce :
+
+```
+frame-hips            billes r 3.000 en (-8,0,0) (0,0,0) (8,0,0)
+frame-waist           cuvette r 2.85 en (0,0,0) ; bille r 3.000 en (0,11,0)
+frame-abdomen         cuvette r 2.85 en (0,0,0) ; bille r 3.000 en (0,13,0)
+frame-chest           cuvette r 2.85 en (0,0,0) ; billes r 3.0 en (±6,14,0) ; cuvette r 2.90 en (0,20,0)
+frame-chest-female    cuvette r 2.85 en (0,0,0) ; billes r 3.0 en (±5,14,0) ; cuvette r 2.90 en (0,20.5,0)
+Lady 13 F_Chest       cuvette r 2.85 en (-7.6,20.31) ; billes en (-12.58|-2.62, 34.31) ; cuvette r 2.90 en (-7.6,40.31)
+frame-clavicle-2x     cuvette r 2.90 en (0,0,0) ; bille r 3.000 en (0,7,0)
+frame-hip-and-shoulder cuvette r 2.90 en (0,0,2.5) ; collerette y -9.9 .. -7.6
+frame-thigh-2x        œil r 2.50 en (0,0,2.5) ; haut = haut du bras + 8.0
+frame-upper-arm-2x    œil r 2.50 en (0,0,2.5) ; paroi de fenêtre y 11.6, haut 14.0
+frame-knee-and-elbow  deux C r 2.40 en (0,0) et (6,0), épaisseur 2.8
+frame-shin-2x         œil r 2.50 en (0,0,2.5) ; bille r 3.000 en (0,-28,2.5)
+frame-forearm-2x      œil r 2.50 en (0,0,2.5) ; bille r 3.000 en (0,-15,2.5)
+frame-ankle-2x        cuvette r 2.90 en (0,0,2.5) ; patte r 1.5 / trou r 0.66 en (0,-5.5)
+frame-neck            billes r 3.000 en (0,0,0) et (0,10,0)
+frame-head            cuvette r 2.90 en (0,0,2.5) ; patte en y 7.0 .. 7.8
+hand-open-left/right  cuvette r 2.90 en (0,0,0)
+```
+
+**Repères de la silhouette.** Une peau ne montre pas les centres articulaires : ce sont des repères
+cutanés mesurés par tranches horizontales (`fr3d/exploration/silhouette.py`, `METHODES`, ±1 à 2 cm).
+Les plus sûrs : hauteur, menton, poignet (étranglement de l'avant-bras ; main de 17,2 cm le long de
+l'axe, plausible), coude (milieu entre renflement de l'avant-bras et creux au-dessus du coude),
+cheville (renflement des malléoles), largeurs et tour de taille (63,1 cm à 101,8 cm de haut). Le moins
+sûr : le genou (cassure de l'axe frontal de la jambe, stable entre 42,0 et 42,5 cm sur trois plages).
+Le centre de hanche n'est pas lisible : à remplir.
+
+**Tout rejouer** (Blender 4.5.9, Cycles CPU) :
+
+```
+# 1. scène + mesures (déshabillage inclus) -> out/exploration-dummy13/
+blender -b --factory-startup --python-exit-code 1 --python fr3d/blender/exploration_dummy13.py -- \
+    --refs <dossier des références Dummy 13> \
+    --bundle <human-base-meshes-bundle-v1.4.1>/human_base_meshes_bundle.blend \
+    --sortie out/exploration-dummy13/exploration-dummy13.blend --mesures out/exploration-dummy13/mesures.json
+# 2. tables du document, et versionnement de l'artefact
+python -m fr3d.exploration.table out/exploration-dummy13/mesures.json --versionner
+# 3. planches : 16 échantillons pour le cadrage, 128 pour la planche
+blender -b out/exploration-dummy13/exploration-dummy13.blend --python-exit-code 1 \
+    --python fr3d/blender/rendu_exploration.py -- --dossier <dossier> --echantillons 128 --largeur 1920
+```
+
+Bundle : `https://download.blender.org/demo/asset-bundles/human-base-meshes/human-base-meshes-bundle-v1.4.1.zip`
+(zip SHA-256 `811f43accbb31a88266d932f8f5563b2d13586fca0ba2693aad1f5fe582b3515`, `.blend` SHA-256
+`3c121505651140ceb4d69fd1d8923f7788ffadd81672f5be14845a5f2c75c137`, consigné dans l'artefact).
+
+**Le déshabillage** (`fr3d/blender/deshabillage.py`) : `importer_stl()` importe **tous** les fichiers
+du catalogue — ossature *et* coques — et marque chaque objet de la clé exacte de son fichier ;
+`deshabiller()` supprime les coques de `bpy.data` (pas un masquage) et garde l'ossature. Le
+classement se fait contre le catalogue explicite de `fr3d/exploration/dummy13.py` : un objet sans clé,
+ou dont la clé n'y figure pas (le support `adapter-stand`, une étiquette de grappe, un `.001`),
+**fait échouer l'appel** (`ObjetInclassable`). Dernière exécution : 19 coques importées puis
+supprimées, 28 instances d'ossature montées, `coques_dans_la_scene: []` ; le script de rendu refuse
+de rendre si une coque est présente.
+
+**La scène** : silhouette en (−35, −35) cm, ossature en (+35, +35) cm — la diagonale garde la
+silhouette à gauche dans les trois vues. Trois caméras fixes, **orthographiques** (aucune perspective :
+une hauteur se compare directement d'une figure à l'autre), même échelle de cadrage pour les trois
+vues (207,4 cm). Sol, deux soleils larges (35°) et un fond gris : éclairage doux.
+
+## 6. Ce qui reste ouvert
+
+- **Centre de hanche de la silhouette** (et donc le fémur) : à remplir — par une base mesh riggée, ou
+  par décision sur la référence anthropométrique.
+- **Genou** : figurine 0,281 H, silhouette 0,263 H, référence 0,285 H. À trancher sur image avant
+  FR3DV2-4.
+- **Amplitudes** de chaque liaison nue : à mesurer par balayage avec collisions (FR3DV2-4).
+- **Sections au poignet, au coude, à la cheville** : à redessiner, centres conservés (§4.3).
+- **Orteils** : la charnière est dans les coques de la figurine ; à placer chez nous.
+- La silhouette retenue a une tête forte (6,93 têtes) : si le gabarit final de Friday (1,60 m, 48 kg)
+  impose d'autres rapports, la table se régénère sur une autre silhouette sans toucher au code.
+
+## 7. Attribution
+
+Ce dépôt est public ; ces mentions y restent.
+
+- **Dummy 13 — version 1.0** © 2024 Gabriel Rosiak (soozafone, Lucky 13 Toys), sous licence
+  **CC BY 4.0** — https://www.printables.com/model/981111 (et lucky13toys.com).
+- **Dummy 13 — Feminine torso** © 2024 Gabriel Rosiak (soozafone, Lucky 13 Toys), **CC BY 4.0** —
+  https://www.printables.com/model/981895. La planche FR3DV2-15 montre l'ossature de ces deux
+  modèles, déshabillée, mise à l'échelle et recolorée : c'est une adaptation, sous la même
+  attribution.
+- **Lady 13 v1.0** par Jac, remix de Dummy 13, sous licence **CC BY-SA 4.0** —
+  https://www.printables.com/model/1397754. Seules des mesures en sont tirées (aucune géométrie
+  montée, aucune image) ; **si une géométrie de Lady 13 devait un jour être reprise, l'œuvre dérivée
+  serait sous CC BY-SA 4.0** (partage à l'identique).
+- **Human Base Meshes v1.4.1** — Blender Foundation / Blender Studio et communauté, **CC0** (domaine
+  public, README du bundle) — https://download.blender.org/demo/asset-bundles/human-base-meshes/.
+  Le fichier contient aussi un texte « License » hérité d'un autre asset (Rain Rig, CC BY 4.0) qui ne
+  concerne pas les base meshes ; on crédite la Blender Foundation par précaution.

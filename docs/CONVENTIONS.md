@@ -89,6 +89,7 @@ une pièce porte exactement le matériau de sa couche, le build le vérifie.
 | `fr3d/squelette.py` | os de l'armature (nom, parent, tête, queue) | non |
 | `fr3d/checks/` | maillages fermés/orientés, collisions, amplitudes, règle d'ordre des sommets | non |
 | `fr3d/render/` | vues, cadrage large, noms de planches | non |
+| `fr3d/exploration/` | études de références (repères relevés, mesures, tables) — aucune géométrie du personnage | non |
 | `fr3d/blender/` | les **seuls** scripts qui importent `bpy` : construire le .blend, rendre | oui |
 | `tests/` | tests `unittest`, sans Blender | non |
 | `build.py` | la commande unique | — |

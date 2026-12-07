@@ -1,0 +1,307 @@
+{
+  "blender": "4.5.9 LTS",
+  "fichier": "exploration-dummy13.blend",
+  "silhouette": {
+    "objet_bundle": "GEO-body_female_realistic",
+    "niveau_multires": 2,
+    "sommets": 169362,
+    "hauteur_brute_cm": 163.9445,
+    "hauteur_mesuree_cm": 160.0,
+    "z_min_cm": 0.0,
+    "x_etendue_cm": [
+      -41.101,
+      41.101
+    ],
+    "y_etendue_cm": [
+      -25.015,
+      2.739
+    ],
+    "bundle_sha256": "3c121505651140ceb4d69fd1d8923f7788ffadd81672f5be14845a5f2c75c137"
+  },
+  "mesures_silhouette_cm": {
+    "hauteur": 160.0,
+    "hauteur_tete": 23.0813,
+    "hauteur_menton": 136.9187,
+    "hauteur_epaule": 127.7977,
+    "hauteur_coude": 100.9904,
+    "hauteur_poignet": 78.1811,
+    "hauteur_hanche": null,
+    "hauteur_genou": 42.0,
+    "hauteur_cheville": 8.25,
+    "longueur_femur": null,
+    "longueur_tibia": 33.75,
+    "longueur_bras": 26.8074,
+    "longueur_avant_bras": 22.8092,
+    "ecart_centres_hanches": 19.4766,
+    "ecart_centres_epaules": 27.2436,
+    "largeur_epaules": 41.7005,
+    "largeur_bassin": 35.4604,
+    "tour_taille": 63.1279,
+    "epaisseur_cuisse": 16.2748,
+    "epaisseur_bras": 7.1525
+  },
+  "methodes_silhouette": {
+    "hauteur": "z max - z min des sommets",
+    "hauteur_tete": "sommet - dessous du menton",
+    "hauteur_menton": "plan médian (|x| < 1 cm) : point le plus bas situé à plus de 2 cm en avant de la gorge",
+    "hauteur_epaule": "sur l'axe du bras (droite des centres de tranche), un rayon de bras sous l'acromion",
+    "hauteur_coude": "milieu entre renflement de l'avant-bras et creux au-dessus du coude (périmètres), ramené bras pendant : épaule - longueur du bras",
+    "hauteur_poignet": "bout distal de l'étranglement de l'avant-bras (périmètre < 1,10 x min.), ramené bras pendant",
+    "hauteur_hanche": "non lisible sur la peau : à remplir",
+    "hauteur_genou": "cassure de l'axe frontal de la jambe (valgus physiologique)",
+    "hauteur_cheville": "malléole : renflement local de la largeur de jambe au-dessus du pied",
+    "longueur_femur": "à remplir (dépend du centre de hanche)",
+    "longueur_tibia": "genou -> cheville",
+    "longueur_bras": "centre d'épaule -> coude, le long de l'axe",
+    "longueur_avant_bras": "coude -> poignet, le long de l'axe",
+    "ecart_centres_hanches": "entraxe des deux cuisses, 3 % de H sous l'entrejambe",
+    "ecart_centres_epaules": "2 x l'abscisse du centre d'épaule",
+    "largeur_epaules": "largeur du corps 3 % de H sous l'acromion (deltoïdes)",
+    "largeur_bassin": "largeur max. du corps de -3 % à +10 % de H autour de l'entrejambe",
+    "tour_taille": "périmètre convexe minimal du torse entre 58 % et 70 % de H",
+    "epaisseur_cuisse": "largeur max. de la cuisse entre -6 % et -1 % de H sous l'entrejambe",
+    "epaisseur_bras": "largeur du bras 4 % de H sous l'aisselle, x cos(inclinaison du bras)"
+  },
+  "details_silhouette": {
+    "entrejambe": 74.13672637939453,
+    "largeur_bassin_z": 74.08672637939453,
+    "aisselle": 114.63672637939453,
+    "acromion": 131.37399291992188,
+    "gorge": 132.0,
+    "etranglement_cheville": 11.75,
+    "section_poignet_diametre_equivalent": 5.4426264943534,
+    "section_coude_profondeur": 6.414029836654663,
+    "section_bras_profondeur": 7.154545545578003,
+    "section_genou_profondeur": 10.824485063552856,
+    "section_cheville_profondeur": 7.19278347492218,
+    "section_cuisse_profondeur": 16.246041297912598,
+    "coude_z_apose": 102.8867,
+    "avant_bras_renflement_z_apose": 99.3867,
+    "bras_creux_z_apose": 106.1367,
+    "longueur_main_le_long_de_l_axe": 17.233305702469384,
+    "poignet_z_apose": 83.3867,
+    "bout_doigts_z_apose": 67.3867,
+    "inclinaison_bras_deg": 21.807877795329027,
+    "tour_taille_z": 101.8
+  },
+  "ossature": {
+    "torse": "torse_feminin",
+    "hauteur_figurine_cm_de_figurine": 13.54,
+    "echelle": 11.816839,
+    "objets_montes": [
+      "D13_abdomen",
+      "D13_ankle.L",
+      "D13_ankle.R",
+      "D13_chest",
+      "D13_clavicle.L",
+      "D13_clavicle.R",
+      "D13_elbow.L",
+      "D13_elbow.R",
+      "D13_forearm.L",
+      "D13_forearm.R",
+      "D13_hand.L",
+      "D13_hand.R",
+      "D13_head",
+      "D13_hip.L",
+      "D13_hip.R",
+      "D13_hips",
+      "D13_knee.L",
+      "D13_knee.R",
+      "D13_neck",
+      "D13_shin.L",
+      "D13_shin.R",
+      "D13_shoulder.L",
+      "D13_shoulder.R",
+      "D13_thigh.L",
+      "D13_thigh.R",
+      "D13_upper_arm.L",
+      "D13_upper_arm.R",
+      "D13_waist"
+    ],
+    "coques_importees_puis_supprimees": [
+      "armor-abdomen",
+      "armor-abdomen-female",
+      "armor-crotch",
+      "armor-foot-2x",
+      "armor-forearm-2x",
+      "armor-head",
+      "armor-hip-2x",
+      "armor-inner-chest",
+      "armor-inner-chest-female",
+      "armor-knee-2x",
+      "armor-neck",
+      "armor-outer-chest",
+      "armor-outer-chest-female",
+      "armor-shin-2x",
+      "armor-shoulder-2x",
+      "armor-thigh-2x",
+      "armor-toe-2x",
+      "armor-upper-arm-2x",
+      "armor-waist"
+    ],
+    "ossature_importee_non_montee": [
+      "frame-abdomen",
+      "frame-abdomen.001",
+      "frame-ankle-2x",
+      "frame-chest",
+      "frame-chest-female",
+      "frame-clavicle-2x",
+      "frame-forearm-2x",
+      "frame-head",
+      "frame-hip-and-shoulder-4x",
+      "frame-hips",
+      "frame-knee-and-elbow-4x",
+      "frame-neck",
+      "frame-shin-2x",
+      "frame-thigh-2x",
+      "frame-upper-arm-2x",
+      "frame-waist",
+      "hand-fist-left",
+      "hand-fist-right",
+      "hand-grip-left",
+      "hand-grip-right",
+      "hand-open-left",
+      "hand-open-right"
+    ],
+    "liaisons_controlees": 27,
+    "liaisons_en_erreur": [],
+    "sommet_ossature_cm": 155.628,
+    "bas_ossature_cm": -0.0,
+    "reperes_a_160_cm": {
+      "bassin": [
+        35.0,
+        28.383,
+        80.591
+      ],
+      "bout_doigts": [
+        49.18,
+        28.383,
+        59.935
+      ],
+      "cheville": [
+        44.453,
+        28.383,
+        8.272
+      ],
+      "clavicule": [
+        40.908,
+        28.383,
+        125.495
+      ],
+      "cou": [
+        35.0,
+        28.383,
+        133.176
+      ],
+      "coude": [
+        49.18,
+        28.383,
+        99.261
+      ],
+      "coude_bas": [
+        49.18,
+        28.383,
+        95.716
+      ],
+      "coude_haut": [
+        49.18,
+        28.383,
+        102.806
+      ],
+      "epaule": [
+        49.18,
+        28.383,
+        125.495
+      ],
+      "genou": [
+        44.453,
+        28.383,
+        44.904
+      ],
+      "genou_bas": [
+        44.453,
+        28.383,
+        41.359
+      ],
+      "genou_haut": [
+        44.453,
+        28.383,
+        48.449
+      ],
+      "hanche": [
+        44.453,
+        28.383,
+        80.591
+      ],
+      "menton": [
+        35.0,
+        28.383,
+        139.321
+      ],
+      "poignet": [
+        49.18,
+        28.383,
+        77.991
+      ],
+      "sommet": [
+        35.0,
+        28.383,
+        160.0
+      ],
+      "taille": [
+        35.0,
+        28.383,
+        93.589
+      ],
+      "tete": [
+        35.0,
+        28.383,
+        144.993
+      ],
+      "torse": [
+        35.0,
+        28.383,
+        108.951
+      ]
+    }
+  },
+  "mesures_figurine_cm_de_figurine": {
+    "hauteur": 13.54,
+    "hauteur_tete": 1.75,
+    "hauteur_menton": 11.79,
+    "hauteur_epaule": 10.62,
+    "hauteur_coude": 8.4,
+    "hauteur_poignet": 6.6,
+    "hauteur_hanche": 6.82,
+    "hauteur_genou": 3.8,
+    "hauteur_cheville": 0.7,
+    "longueur_femur": 3.02,
+    "longueur_tibia": 3.1,
+    "longueur_bras": 2.22,
+    "longueur_avant_bras": 1.8,
+    "ecart_centres_hanches": 1.6,
+    "ecart_centres_epaules": 2.4,
+    "largeur_epaules": 3.2,
+    "largeur_bassin": 2.4,
+    "tour_taille": 3.9914,
+    "epaisseur_cuisse": 1.2,
+    "epaisseur_bras": 0.8,
+    "membrure_cuisse": 0.5,
+    "membrure_bras": 0.5
+  },
+  "cameras": {
+    "face": {
+      "objet": "REF_camera_face",
+      "ortho_scale_cm": 207.36
+    },
+    "trois-quarts": {
+      "objet": "REF_camera_trois-quarts",
+      "ortho_scale_cm": 207.36
+    },
+    "profil": {
+      "objet": "REF_camera_profil",
+      "ortho_scale_cm": 207.36
+    }
+  },
+  "coques_dans_la_scene": []
+}
