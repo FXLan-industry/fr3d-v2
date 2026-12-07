@@ -320,9 +320,33 @@
         "tete_metatarsiens_z": 1.8,
         "segments": 48
       },
+      "C4_orteils": {
+        "rayon_axe": 0.25,
+        "jeu_radial": 0.03,
+        "jeu_axial": 0.05,
+        "largeur_tenon": 1.6,
+        "rayon_tenon": 0.9,
+        "epaisseur_joue": 0.5,
+        "rayon_joue": 1.1,
+        "depassement_axe": 0.1,
+        "distance_pont": 1.7,
+        "angle_pont_deg": -35.0,
+        "rayon_pont": 0.4,
+        "rayon_bras_pont": 0.3,
+        "rayon_bec": 0.22,
+        "distance_pont_avant": 1.5,
+        "rayon_pont_avant": 0.4,
+        "rayon_phalanges": 0.45,
+        "bout_orteils_y": -22.0,
+        "bout_orteils_z": 1.0,
+        "butee_extension_deg": 61.0,
+        "butee_flexion_deg": 0.5,
+        "segments": 48
+      },
       "jambe": {
         "recul_axe_genou_cm": 0.25,
         "y_cheville_cm": -5.6298,
+        "inclinaison_pied_repos_deg": 0.0,
         "coupes": {
           "cuisse": {
             "bas": 0.6,

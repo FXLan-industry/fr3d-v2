@@ -7,7 +7,8 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 
-from fr3d.articulations import a1_lombaire, a4_cou, b2_epaule, b3_coude, b4_poignet, c1_hanche, c2_genou, c3_cheville
+from fr3d.articulations import (a1_lombaire, a4_cou, b2_epaule, b3_coude, b4_poignet, c1_hanche, c2_genou, c3_cheville,
+                                 c4_orteils)
 from fr3d.conventions import COTES, nom_os
 from fr3d.measures.proportions import cote as mesure
 from fr3d.mesh.maillage import Vec
@@ -34,7 +35,7 @@ def os_du_squelette() -> list[Os]:
         parent = nom
     for c in COTES:
         # Membre inférieur (FR3DV2-4 étape 5, PR B) : C1 hanche bassin -> fémur ; C2 genou fémur -> tibia ;
-        # C3 cheville tibia -> talus (talo-crurale) -> pied (sous-talienne).
+        # C3 cheville tibia -> talus (talo-crurale) -> pied (sous-talienne) ; C4 pied -> orteils.
         f = c1_hanche.os_du_module(c)["femur"]
         out.append(Os(nom_os("femur", c), nom_os("bassin"), f[0], f[1]))
         t = c2_genou.os_du_module(c)["tibia"]
@@ -44,6 +45,9 @@ def os_du_squelette() -> list[Os]:
             t = c3_cheville.os_du_module(c)[nom]
             out.append(Os(nom_os(nom, c), nom_os(parent, c), t[0], t[1]))
             parent = nom
+        # C4 orteils (étape 6) : pied -> orteils (métatarso-phalangienne, axe transverse des 1re et 2e têtes)
+        t = c4_orteils.os_du_module(c)["orteils"]
+        out.append(Os(nom_os("orteils", c), nom_os("pied", c), t[0], t[1]))
         # Membre supérieur, posé sur l'ossature retenue (Dummy 13 réglée). La clavicule est portée par le thorax
         # (étape 4) ; le module clavicule / omoplate (B1) n'est pas construit : elle y est fixe.
         # B2 épaule : clavicule -> humérus ; B3 coude : humérus -> avant-bras ; B4 : avant-bras -> radius

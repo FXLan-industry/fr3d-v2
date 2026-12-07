@@ -27,16 +27,20 @@ CHAMPS_DEGAGEMENT = ("butee_deg", "cm", "H", "paire", "cible", "pose", "segment_
 
 
 def modules():
-    from fr3d.articulations import c1_hanche, c2_genou, c3_cheville
-    return {"C1_hanche": c1_hanche, "C2_genou": c2_genou, "C3_cheville": c3_cheville}
+    """Les modules montés dans la jambe de TOUTES les scènes : C1, C2, C3, et C4 depuis l'étape 6 (ses pièces sont
+    dans l'ossature ; ses contrôles sont dans fr3d.checks.orteils, son artefact mesures_c4.json)."""
+    from fr3d.articulations import c1_hanche, c2_genou, c3_cheville, c4_orteils
+    return {"C1_hanche": c1_hanche, "C2_genou": c2_genou, "C3_cheville": c3_cheville, "C4_orteils": c4_orteils}
 
 
 def parametres_scene() -> dict:
-    """Ce que l'artefact consigne pour savoir s'il est périmé : paramètres de C1, C2, C3 et repères de la jambe."""
+    """Ce que l'artefact consigne pour savoir s'il est périmé : paramètres de C1, C2, C3, C4 et repères de la jambe."""
     from fr3d.articulations import jambe as J
     from fr3d.checks.epaule import parametres_de
     out = {k: parametres_de(m) for k, m in modules().items()}
+    from fr3d.articulations import c4_orteils as C4
     out["jambe"] = {"recul_axe_genou_cm": J.RECUL_AXE_GENOU_CM, "y_cheville_cm": J.Y_CHEVILLE_SILHOUETTE_CM,
+                    "inclinaison_pied_repos_deg": C4.INCLINAISON_PIED_REPOS_DEG,
                     "coupes": {"cuisse": J.COUPE_CUISSE, "tibia": J.COUPE_TIBIA, "bassin_x": J.COUPE_BASSIN_X}}
     return out
 
@@ -147,11 +151,12 @@ def controle_pied(reperes: dict, rayon_barre: float) -> list[str]:
 
 
 # --------------------------------------------------------------------------------- 5
-def degagement(resultats: dict, h: float = H) -> dict:
+def degagement(resultats: dict, h: float = H, modules: tuple = MODULES) -> dict:
     """Section `degagement` de l'artefact, lisible par un balayage d'enveloppe (FR3DV2-24) : clé
-    `<code>_<module>` / côté / mouvement -> butée, distance (cm et fraction de H), paire du maillage, cible, pose."""
+    `<code>_<module>` / côté / mouvement -> butée, distance (cm et fraction de H), paire du maillage, cible, pose.
+    `modules` : ("C4_orteils",) pour mesures_c4.json (étape 6), même structure."""
     out = {}
-    for cle in MODULES:
+    for cle in modules:
         out[cle] = {}
         for c in ("L", "R"):
             out[cle][c] = {}

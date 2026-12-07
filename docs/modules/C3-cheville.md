@@ -34,7 +34,8 @@ Chaque butée porte sur une **surface dédiée**, jamais sur un axe : becs du ta
 | `axe_st`, `joue_st_avant`, `joue_st_arriere`, `bras_joue_st_*`, `pont_st` | **femelle** sous-talienne | `FR2_os_pied` |
 | `patte`, `noeud`, `talon`, `avant_pied` | le pied jusqu'au talon et à la tête des métatarsiens | pied |
 
-Les orteils (C4) ne sont pas construits. La pièce de cheville de Dummy 13 n'est plus montée.
+Les orteils sont le module C4 (étape 6, `docs/modules/C4-orteils.md`) : la barre `avant_pied` entre dans son tenon,
+C3 n'a pas changé. La pièce de cheville de Dummy 13 n'est plus montée.
 
 ## 3. Centres
 
@@ -53,10 +54,20 @@ pièce par côté ne serait justifiée qu'au-delà du plateau.
 la silhouette (écart résiduel **0,00 cm**). C'est la liaison qui résorbe l'écart : le fût du tibia de C3 rejoint le
 tibia de Dummy 13, qui ne bouge pas.
 
-**Pied.** Repères sur le pied de la silhouette mesuré dans la scène (talon y +0,04 cm, bout des orteils −22,91 cm,
-22,94 cm ; côté droit 22,80 cm) : barre du talon jusqu'à y −1,46 (1,5 cm devant l'arrière du talon), tête des
-métatarsiens à y −16,71 (73 % de la longueur du pied depuis le talon — proportion usuelle, **hypothèse à mesurer avec
-C4**). Contrôlé : les barres restent dans le pied de la silhouette.
+**Pied.** Repères sur le pied de la silhouette relevé dans la scène (talon y +0,04 cm, bout des orteils −22,91 cm,
+22,94 cm ; côté droit 22,80 cm) : barre du talon jusqu'à y −1,46 (1,5 cm devant l'arrière du talon), barre de
+l'avant-pied jusqu'à la tête des métatarsiens, y −16,71, z 1,8.
+Tête des métatarsiens (étape 6, avec C4) : NON MESURABLE sur la silhouette, hypothèse source gardée.
+Protocole commité avant la mesure, règle de décision et chiffres : `docs/FR3DV2-4-etape6-c4.md` ; artefact
+`fr3d/exploration/mesures_pied.json`. Le bord médial du pied de la silhouette n'a pas de renflement (monotone) : la
+règle s'arrête à l'étape 1 et garde 73 % de la longueur du pied depuis le talon (y −16,71) ; z = 1,8 cm reste une
+hypothèse (une peau ne dit pas où est le centre d'un os). Le paramètre `tete_metatarsiens_y` n'a donc pas changé ;
+le build rejoue la décision (`C4 1.`). Contrôlé : les barres restent dans le pied de la silhouette.
+
+**Inclinaison du pied au repos (décision 8 de l'étape 6)** : 0° — pied à plat, talon à 0. C'est un paramètre documenté
+(`c4_orteils.INCLINAISON_PIED_REPOS_DEG`, `pose_talon`, `hauteur_talon`) : un talon plus haut se règle par une pose
+(flexion plantaire de la cheville et extension des orteils du même angle, le pied pivote sur la tête des métatarsiens)
+sans reconstruire C3 ni C4. Voir `docs/modules/C4-orteils.md` § 5.
 
 ## 4. Amplitudes (mesurées, dichotomie 0,1°)
 

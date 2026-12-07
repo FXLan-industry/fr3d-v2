@@ -40,10 +40,10 @@ MODULES = (
     Entree("D2", "cage", "Cage thoracique", "interface"),
 )
 
-# La marche d'abord (FR3DV2-4 §3).
+# La marche d'abord (FR3DV2-4 §3) : C4 (orteils) avant B5 (mains) — la marche a besoin des orteils (étape 6).
 ORDRE_CONSTRUCTION = (
     "D1", "C1", "C2", "C3", "A1", "A2", "A3", "D2",
-    "B2", "B1", "B3", "B4", "A4", "A5", "B5", "C4",
+    "B2", "B1", "B3", "B4", "A4", "A5", "C4", "B5",
 )
 
 

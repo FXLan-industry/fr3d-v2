@@ -24,7 +24,7 @@ Pièces :
   bras (`bras_joue_st_*`), et l'axe sous-talien (`axe_st`) ;
 - pied : bague sous-talienne (`bague_st`) sur l'axe, entre les joues, deux becs (`bec_inversion`, `bec_eversion`)
   vers le pont sous-talien, une patte (`patte`) et deux barres jusqu'au talon (`talon`) et à la tête des métatarsiens
-  (`avant_pied`). Les orteils (C4) ne sont pas construits.
+  (`avant_pied`), où C4 (orteils, étape 6) pose son axe.
 Chaque butée porte sur une surface dédiée : becs contre ponts, jamais l'axe.
 
 Sections : la chape fait Ø 3,2 cm pour une cheville de 7,19 cm de profondeur (mesures_silhouette.json,
@@ -98,8 +98,8 @@ class Parametres:
     # `pied_silhouette` : talon y +0,04, bout des orteils y −22,91, longueur 22,94 cm, côté gauche) :
     talon_y: float = -1.46             # talon : 1,5 cm devant l'arrière du talon de la silhouette (la barre y reste)
     talon_z: float = 2.2
-    tete_metatarsiens_y: float = -16.71  # tête des métatarsiens : 73 % de la longueur du pied depuis le talon
-    tete_metatarsiens_z: float = 1.8     # (proportion usuelle de l'avant-pied ; hypothèse, à mesurer avec C4)
+    tete_metatarsiens_y: float = -16.71  # tête des métatarsiens : 73 % de la longueur du pied depuis le talon ;
+    tete_metatarsiens_z: float = 1.8     # non mesurable sur la silhouette (étape 6, mesures_pied.json) : hypothèse
     segments: int = 48
 
     @property
@@ -215,6 +215,15 @@ def tete_metatarsiens(cote: str = "L") -> Vec:
     return J._miroir((x, PARAMS.tete_metatarsiens_y, PARAMS.tete_metatarsiens_z), cote)
 
 
+def noeud(cote: str = "L", p: "Parametres" = None) -> Vec:
+    """Le noeud du pied, d'où partent les barres `talon` et `avant_pied` (au bout de la patte, sous le pont sous-talien).
+    Lu par C4 : la barre `avant_pied` va du noeud à la tête des métatarsiens, l'axe de C4."""
+    p = p or PARAMS
+    bas = _repere_st()["e1"]
+    n = add(centre_sous_talien("L"), scale(bas, p.distance_pont_st + p.longueur_patte))
+    return J._miroir(n, cote)
+
+
 def _barre(a: Vec, b: Vec, r: float, seg: int):
     v = sub(b, a)
     return oriente(cylindre(r, 0.0, norm(v), seg), v, a)
@@ -286,12 +295,12 @@ def _pieces_gauche(p: Parametres) -> list[tuple[str, str, object]]:
     for nom, sg in (("bras_joue_st_avant", 1.0), ("bras_joue_st_arriere", -1.0)):
         c = add(Q, scale(u, sg * (p.s0 + p.epaisseur_joue_st / 2)))
         out.append((nom, "pied", oriente(cylindre(p.epaisseur_joue_st / 2, 0.0, ds, seg // 2), bas, c)))
-    noeud = add(pont_st, scale(bas, p.longueur_patte))   # la patte prolonge le rayon du pont, vers le sol
+    nd = add(pont_st, scale(bas, p.longueur_patte))   # la patte prolonge le rayon du pont, vers le sol (= noeud())
     out += [
-        ("patte", "pied", _barre(pont_st, noeud, p.rayon_patte, seg // 2)),
-        ("noeud", "pied", sphere(p.rayon_barre + 0.1, seg // 2, seg // 4).translate(noeud)),
-        ("talon", "pied", _barre(noeud, talon("L"), p.rayon_barre, seg // 2)),
-        ("avant_pied", "pied", _barre(noeud, tete_metatarsiens("L"), p.rayon_barre, seg // 2)),
+        ("patte", "pied", _barre(pont_st, nd, p.rayon_patte, seg // 2)),
+        ("noeud", "pied", sphere(p.rayon_barre + 0.1, seg // 2, seg // 4).translate(nd)),
+        ("talon", "pied", _barre(nd, talon("L"), p.rayon_barre, seg // 2)),
+        ("avant_pied", "pied", _barre(nd, tete_metatarsiens("L"), p.rayon_barre, seg // 2)),
     ]
     return out
 

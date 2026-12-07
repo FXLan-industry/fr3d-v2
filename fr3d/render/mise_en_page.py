@@ -62,7 +62,28 @@ def controler(page: dict) -> list[str]:
     env = page.get("enveloppe")
     if env is not None:
         err += env["boites_sur_figure"]
-    return err + controler_cercles(page) + controler_traits(page)
+    return err + controler_cercles(page) + controler_traits(page) + controler_encarts(page)
+
+
+SEUIL_PX_WEB = 12.0   # sur le -web.jpg de 1 600 px : en dessous, une pièce ne se lit pas sur un téléphone
+
+
+def controler_encarts(page: dict) -> list[str]:
+    """Encarts (FR3DV2-4 étape 6) : une copie agrandie d'une zone (le pied) posée dans la marge grise, à échelle fixe.
+    Chaque encart : dans le cadre ; hors de la figure (garde comprise, relevé sur le masque d'AVANT l'encart) ; sa plus
+    petite pièce à lire (le diamètre des phalanges) au-delà de SEUIL_PX_WEB px dans l'image -web."""
+    err = []
+    w, h = page["largeur_px"], page["hauteur_px"]
+    for e in page.get("encarts", []):
+        b = e["boite"]
+        nom = f"encart « {e.get('nom', '?')} » ×{e.get('facteur')}"
+        if b[0] < 0 or b[1] < 0 or b[2] > w or b[3] > h:
+            err.append(f"{nom} sort du cadre ({w} x {h}) : {[round(v) for v in b]}")
+        if e.get("sur_figure"):
+            err.append(f"{nom} : sur la figure (ou à moins de la garde) — il doit rester dans la marge grise")
+        if not e.get("orteils_px_web", 0.0) > SEUIL_PX_WEB:
+            err.append(f"{nom} : orteils {e.get('orteils_px_web')} px dans l'image -web, pas au-delà de {SEUIL_PX_WEB} px")
+    return err
 
 
 def boites_sur_figure(page: dict, occupe, garde: float) -> list[str]:

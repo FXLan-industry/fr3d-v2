@@ -121,8 +121,11 @@ def mesurer_pose(els, c, mod, mouvement, pose_j, bras=None) -> dict:
     propres = {p.nom for p in mod.pieces(c)}
     pose = scc.Pose(els, scc.matrices_tronc(None, None, {}), bras, None, {c: pose_j})
     mob = pose.ou(lambda e: e.cote == c and e.jambe in niveaux)
-    # le pied n'a que les pièces de C3 : son segment est le module lui-même
-    seg = [s for s in mob if s.el.nom not in propres] or mob
+    # le pied n'a pas de membrure de Dummy 13 : son segment est ce qui bouge, module compris (étape 6 : sans cette
+    # règle, les pièces de C4 seules restaient le « segment » de C3 — segment_cm aurait mesuré les orteils)
+    seg = [s for s in mob if s.el.nom not in propres]
+    if not any(s.el.nom.startswith("D13_") for s in seg):
+        seg = mob
     par, par_seg = {}, {}
     for k, v in cibles(pose, c, niveaux, exclus).items():
         d, p = sep.distance(mob, v) if v else (None, None)
