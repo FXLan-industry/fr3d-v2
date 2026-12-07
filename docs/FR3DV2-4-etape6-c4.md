@@ -27,15 +27,17 @@ et en fraction de L depuis le talon : `f = (y_t − y) / L`.
 
 - Sommets du pied : `| |x| − x_cheville | < 6 cm` et `z < 6 cm` (x_cheville = 9,45 cm), fenêtre
   `0,45 L ≤ f ≤ 0,95 L` (l'avant-pied ; la jambe n'y descend pas).
-- Tranches en y de **b = 0,2 cm**. Par tranche : bord médial `m(y) = min |x|`, bord latéral `l(y) = max |x|`, dessous
-  `s(y) = min z`, dessus `d(y) = max z`.
+- Tranches en y de **b = 0,2 cm** : chaque tranche est une **coupe exacte** du maillage par le plan `y = constante`
+  (intersection des arêtes avec le plan, pas un tri de sommets : la densité du maillage ne crée pas de trou). Par
+  coupe : bord médial `m(y) = min |x|`, bord latéral `l(y) = max |x|`, dessous `s(y) = min z`, dessus `d(y) = max z`.
 - **Renflement** = extremum local strict sur ± 1 cm (5 tranches de part et d'autre) : minimum de `m` (le bord médial
   avance vers le plan médian), maximum de `l`, maximum de `s` (le sillon soulève la semelle). Parmi les extremums
   locaux de la fenêtre, le plus marqué. Il doit avoir un **relief d'au moins δ = 0,1 cm** de chaque côté dans les
   3 cm voisins (sinon la courbe est monotone : pas de renflement).
 - **Plateau** = les tranches contiguës autour de l'extremum dont la valeur reste à moins de **δ = 0,1 cm** de
   l'extremum (δ : le plus petit relief qu'on prétend lire sur une peau ; il est fixé ici, pas après).
-- **Incertitude** sur la position = demi-longueur du plateau + b / 2.
+- **Position** lue = le milieu du plateau ; **incertitude** = demi-longueur du plateau + b / 2 (± u couvre tout
+  le plateau).
 
 ### 1.3 Incertitude maximale tolérée : **± 0,5 cm**
 
