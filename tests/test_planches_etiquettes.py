@@ -7,6 +7,7 @@ import json
 import unittest
 from pathlib import Path
 
+from fr3d.render import etiquettes as et
 from fr3d.render import mise_en_page as mp
 
 RACINE = Path(__file__).resolve().parents[1]
@@ -42,6 +43,45 @@ class Controleur(unittest.TestCase):
 
     def test_hors_cadre(self):
         self.assertTrue(any("cadre" in e for e in mp.controler(self.page(textes=[[950, 100, 1010, 130]]))))
+
+
+class Placement(unittest.TestCase):
+    """`placer_autour` : hors du cercle, hors de la figure, sans chevauchement ; échec bruyant sinon."""
+
+    def page(self, places, cercles):
+        return {"largeur_px": 1000, "hauteur_px": 600, "cercles": [{"centre": c, "rayon": r} for c, r in cercles],
+                "textes": [{"texte": e.texte, "boite": list(e.boite)} for e in places], "plaques": []}
+
+    def test_deux_etiquettes_un_cercle(self):
+        cercles = [((500, 300), 100)]
+        # figure : bande verticale 450..550 (un tronc) sur toute la hauteur
+        cases = [[450 <= i * 10 < 550 for i in range(100)] for _ in range(60)]
+        m = et.Masque(cases, echelle=10)
+        d = [{"cle": "G", "texte": "G flexion 81,9°", "largeur": 150, "lignes": 1, "cible": (500, 300), "rayon": 100,
+              "cote": "droite"},
+             {"cle": "D", "texte": "D extension 72,0°", "largeur": 170, "lignes": 1, "cible": (500, 300),
+              "rayon": 100, "cote": "gauche"}]
+        places = et.placer_autour(d, 1000, 600, 30, cercles=cercles, masque=m)
+        self.assertEqual(mp.controler(self.page(places, cercles)), [])
+        g, dd = places
+        self.assertGreater(g.boite[0], 600)      # à droite, hors du cercle
+        self.assertLess(dd.boite[2], 400)        # à gauche
+        for e in places:
+            self.assertFalse(m.occupe(e.boite))
+            bout = e.trait[1]                    # le trait s'arrête au bord du cercle
+            self.assertAlmostEqual(((bout[0] - 500) ** 2 + (bout[1] - 300) ** 2) ** 0.5, 100, delta=0.5)
+
+    def test_pas_de_place_echec_bruyant(self):
+        d = [{"cle": "x", "texte": "flexion 81,9°", "largeur": 400, "lignes": 1, "cible": (100, 100), "rayon": 90}]
+        with self.assertRaises(et.EtiquetageImpossible) as cm:
+            et.placer_autour(d, 300, 200, 30, cercles=[((100, 100), 90)])
+        self.assertIn("flexion 81,9°", str(cm.exception))
+
+    def test_masque(self):
+        m = et.Masque([[False, True], [False, False]], echelle=4)
+        self.assertTrue(m.occupe((4, 0, 8, 4)))
+        self.assertFalse(m.occupe((0, 4, 8, 8)))
+        self.assertTrue(m.occupe((0, 4, 3, 8), marge=2))
 
 
 class PlanchesPasse3(unittest.TestCase):

@@ -7,6 +7,10 @@ largeur réelle de chaque texte ; ce module décide où va chaque libellé. Règ
   droite de la figure, et un trait le relie à son point ;
 - deux libellés d'une même marge ne se chevauchent pas ;
 - tout échec est bruyant (`EtiquetageImpossible`) : une planche illisible n'est pas rendue.
+
+`placer` range les libellés en colonnes dans les marges de la figure ; `placer_autour` les pose librement
+autour de leur cible (cercle d'articulation), hors des cercles, hors de la silhouette (`Masque`) et des
+autres libellés, avec un trait qui s'arrête au bord du cercle.
 """
 from __future__ import annotations
 
@@ -159,7 +163,7 @@ def placer_autour(demandes: list[dict], largeur_img: int, hauteur_img: int, haut
         r = d["rayon"]
         dedans = [(c, rr) for c, rr in cercles if (c[0] - cx) ** 2 + (c[1] - cy) ** 2 <= rr * rr]
         meilleur = None
-        for dist in [r + 30 + 30 * k for k in range(int((distance_max - r) // 30))]:
+        for dist in [r + 30 + 20 * k for k in range(int((distance_max - r) // 20))]:
             if meilleur and dist > meilleur[0]:
                 break
             for cote in ("droite", "gauche"):
@@ -167,33 +171,26 @@ def placer_autour(demandes: list[dict], largeur_img: int, hauteur_img: int, haut
                 for a in angles:
                     ux, uy = s * math.cos(math.radians(a)), math.sin(math.radians(a))
                     px, py = cx + ux * dist, cy + uy * dist
-                    if abs(ux) >= 0.4:
+                    # la boîte touche le point d'ancrage par le bord tourné vers la cible, centrée ou décalée
+                    if abs(ux) >= 0.5:
                         x0 = px if ux > 0 else px - W
-                        b = (x0, py - H / 2, x0 + W, py + H / 2)
+                        cands = [(x0, py - H / 2), (x0, py - H + 6), (x0, py - 6)]
                     else:
                         y0 = py if uy > 0 else py - H
-                        b = (px - W / 2, y0, px + W / 2, y0 + H)
-                    cout = dist + 4.0 * abs(a) + (60.0 if d.get("cote") and d["cote"] != cote else 0.0)
-                    if meilleur and cout >= meilleur[0]:
-                        continue
-                    if b[0] < 10 or b[1] < 10 or b[2] > largeur_img - 10 or b[3] > hauteur_img - 10:
-                        continue
-                    if any(recouvre(b, c, rr + ecart) for c, rr in cercles):
-                        continue
-                    if any(not (b[2] + ecart <= o[0] or o[2] + ecart <= b[0] or b[3] + ecart <= o[1]
-                                or o[3] + ecart <= b[1]) for o in boites):
-                        continue
-                    if masque is not None and masque.occupe(b, marge_figure):
-                        continue
-                    bord = _bord_vers(b, (cx, cy))
-                    bout = _avant_point(bord, (cx, cy), r)
-                    if any(_segment_coupe_disque(bord, bout, c, rr) for c, rr in cercles if (c, rr) not in dedans):
-                        continue
-                    if any(_segment_coupe_boite(bord, bout, o) for o in boites):
-                        continue
-                    if any(_segment_coupe_segment(bord, bout, *e.trait) for e in places):
-                        continue
-                    meilleur = (cout, b, cote, (bord, bout))
+                        cands = [(px - W / 2, y0), (px - W + 12, y0), (px - 12, y0)]
+                    cout0 = dist + 4.0 * abs(a) + (60.0 if d.get("cote") and d["cote"] != cote else 0.0)
+                    for n, (x0, y0) in enumerate(cands):
+                        b = (x0, y0, x0 + W, y0 + H)
+                        cout = cout0 + 15.0 * n
+                        if meilleur and cout >= meilleur[0]:
+                            continue
+                        res = _essayer(b, cx, cy, r, cercles, dedans, boites, places, masque, largeur_img,
+                                       hauteur_img, ecart, marge_figure)
+                        if res is None:
+                            continue
+                        cout += res[1]
+                        if meilleur is None or cout < meilleur[0]:
+                            meilleur = (cout, b, cote, res[0])
         if meilleur is None:
             raise EtiquetageImpossible(f"libellé {d['cle']!r} (« {d['texte']} ») : aucune place hors des cercles "
                                        f"et de la figure dans le cadre {largeur_img} x {hauteur_img}")
@@ -202,6 +199,37 @@ def placer_autour(demandes: list[dict], largeur_img: int, hauteur_img: int, haut
         places.append(e)
         boites.append(b)
     return places
+
+
+def _essayer(b, cx, cy, r, cercles, dedans, boites, places, masque, largeur_img, hauteur_img, ecart, marge_figure):
+    """(trait, pénalité) si la boîte `b` est admissible, None sinon. Pénalité : longueur du trait posée sur la
+    figure (un trait qui barre le torse se lit mal)."""
+    if b[0] < 10 or b[1] < 10 or b[2] > largeur_img - 10 or b[3] > hauteur_img - 10:
+        return None
+    if any(recouvre(b, c, rr + ecart) for c, rr in cercles):
+        return None
+    if any(not (b[2] + ecart <= o[0] or o[2] + ecart <= b[0] or b[3] + ecart <= o[1] or o[3] + ecart <= b[1])
+           for o in boites):
+        return None
+    if masque is not None and masque.occupe(b, marge_figure):
+        return None
+    bord = _bord_vers(b, (cx, cy))
+    bout = _avant_point(bord, (cx, cy), r)
+    if any(_segment_coupe_disque(bord, bout, c, rr) for c, rr in cercles if (c, rr) not in dedans):
+        return None
+    if any(_segment_coupe_boite(bord, bout, o) for o in boites):
+        return None
+    if any(_segment_coupe_segment(bord, bout, *e.trait) for e in places):
+        return None
+    penalite = 0.0
+    if masque is not None:
+        n = max(1, int(math.dist(bord, bout) // 8))
+        for k in range(n):
+            t = (k + 0.5) / n
+            x, y = bord[0] + t * (bout[0] - bord[0]), bord[1] + t * (bout[1] - bord[1])
+            if masque.occupe((x - 1, y - 1, x + 1, y + 1)):
+                penalite += 8 * 5.0
+    return (bord, bout), penalite
 
 
 def _segment_coupe_segment(a, b, c, d) -> bool:

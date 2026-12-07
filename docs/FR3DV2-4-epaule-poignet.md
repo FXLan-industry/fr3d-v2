@@ -215,9 +215,19 @@ axial 6 mm) → « le coude pivote autour de l'axe de l'avant-bras » ; une pron
 `content/rendus/FR3DV2-4-passe-3/` (128 échantillons, `rendus.yaml`) : `face-max-epaule.png`,
 `trois-quarts-max-epaule.png`, `profil-max-epaule.png`, `face-max-poignet.png`, `trois-quarts-max-poignet.png`,
 `profil-max-poignet.png` — 2 880 px, trois corps entiers par planche, une position extrême par bras ; articulation
-posée entourée, amplitude dans le cercle ; le manchon de prono-supination et la rotule désignés par une flèche ;
-aucune coque, aucun gros plan. La silhouette n'est pas montrée : elle est en A-pose, ses bras auraient brouillé la
-lecture des bras posés.
+posée entourée d'un cercle **vide** ; chaque amplitude dans sa propre étiquette (« G flexion 81,9° »), posée hors de
+la figure et des cercles et reliée au cercle par un trait fin qui s'arrête à son bord ; deux articulations trop
+proches pour deux cercles partagent un cercle, avec deux traits et deux étiquettes (G, D). Le manchon de
+prono-supination, le croisillon et la rotule sont désignés par une flèche ; aucune coque, aucun gros plan. La
+silhouette n'est pas montrée : elle est en A-pose, ses bras auraient brouillé la lecture des bras posés.
+
+Mise en page contrôlée (retour de Tony, 2026-12-07 : « un texte avec un fond blanc écrit par-dessus, je ne vois pas
+les poignets ») : le script relève chaque cercle, chaque boîte de texte et chaque plaque opaque dans
+`mise_en_page.json` ; `tests/test_planches_etiquettes.py` (via `fr3d/render/mise_en_page.py`) refuse un texte ou
+une plaque qui touche le disque d'un cercle (marge 0), deux boîtes qui se chevauchent, une boîte hors du cadre, et
+une mise en page qui ne vient pas du même passage que les PNG. Le script de rendu applique le même contrôle avant
+chaque rendu. Sur l'ancienne mise en page (valeurs dans les cercles), le contrôle relève 67 erreurs sur les six
+planches.
 
 Tout rejouer :
 

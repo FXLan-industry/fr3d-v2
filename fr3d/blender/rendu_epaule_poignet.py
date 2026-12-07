@@ -5,11 +5,17 @@
 
 Six planches (docs/PUBLIER.md §3), 2 880 px de large, trois corps entiers côte à côte, aucune coque, aucun gros
 plan : `<vue>-max-epaule.png` et `<vue>-max-poignet.png` pour vue = face, trois-quarts, profil. Chaque corps
-porte une position extrême par bras (G = gauche du personnage, D = droite) ; l'articulation posée est entourée,
-l'amplitude mesurée dans le cercle ; ce qui est petit (manchon de prono-supination) est désigné par une flèche
-et un libellé court. Tous les chiffres viennent de l'annotation `FR3D_epaule_poignet` écrite par
-fr3d/blender/scene_epaule_poignet.py (mêmes valeurs que fr3d/articulations/mesures_b2_b4.json).
-PNG maître + `-web.jpg` 1 600 px. Refuse de rendre si une coque est dans la scène.
+porte une position extrême par bras (G = gauche du personnage, D = droite) ; l'articulation posée est entourée
+d'un cercle VIDE ; l'amplitude mesurée est dans sa propre étiquette (« G flexion 81,9° »), posée hors de la
+figure et des cercles, reliée au cercle par un trait fin qui s'arrête au bord du cercle (rien n'est dessiné sur
+l'articulation) ; deux articulations trop proches partagent un cercle, avec deux traits et deux étiquettes. Ce
+qui est petit (manchon de prono-supination, croisillon, rotule) est désigné par une flèche et un libellé court.
+Placement : fr3d/render/etiquettes.py (`placer_autour`, silhouette rendue à 25 %) ; la mise en page relevée
+est écrite dans `mise_en_page.json` et contrôlée (fr3d/render/mise_en_page.py) avant chaque rendu : une
+planche où un libellé toucherait un cercle n'est pas rendue. Tous les chiffres viennent de l'annotation
+`FR3D_epaule_poignet` écrite par fr3d/blender/scene_epaule_poignet.py (mêmes valeurs que
+fr3d/articulations/mesures_b2_b4.json). PNG maître + `-web.jpg` 1 600 px. Refuse de rendre si une coque est
+dans la scène.
 """
 from __future__ import annotations
 
@@ -29,6 +35,7 @@ from fr3d.blender import rendu_exploration as rx  # noqa: E402
 from fr3d.blender import rendu_longueurs as rl  # noqa: E402
 from fr3d.exploration.dummy13 import COQUE, classer  # noqa: E402
 from fr3d.render import etiquettes as et  # noqa: E402
+from fr3d.render import mise_en_page as mp  # noqa: E402
 from fr3d.render.planches import nom_planche  # noqa: E402
 
 fr = rx.fr
@@ -67,14 +74,49 @@ def cm(v):
     return "contact" if v is None or v <= -1.0 else f"{fr(v, 2)} cm"
 
 
-def annoter(sc, cam, A, sujet, vue):
+def masque_figure(sc, dossier: Path) -> et.Masque:
+    """Silhouette des corps visibles (planche courante), rendue à 25 % en 1 échantillon, fond transparent :
+    les libellés se posent hors de la figure. Les réglages de rendu sont restitués."""
+    import numpy as np
+    r, cy = sc.render, sc.cycles
+    sauve = (r.resolution_percentage, r.film_transparent, cy.samples, cy.use_denoising, r.filepath,
+             r.image_settings.color_mode)
+    visibles = {o for c in bpy.data.collections if c.name.startswith("PL_") and not c.hide_render
+                for o in c.all_objects}
+    caches = [o for o in sc.objects if o not in visibles and not o.hide_render and o.type != "CAMERA"
+              and o.type != "LIGHT"]
+    for o in caches:
+        o.hide_render = True
+    tmp = (dossier / "_masque_tmp.png").resolve()
+    try:
+        r.resolution_percentage, r.film_transparent, cy.samples, cy.use_denoising = 25, True, 1, False
+        r.image_settings.color_mode = "RGBA"
+        r.filepath = str(tmp)
+        bpy.ops.render.render(write_still=True)
+        img = bpy.data.images.load(str(tmp))
+        w, h = img.size
+        a = np.array(img.pixels[:], dtype=np.float32).reshape(h, w, 4)[::-1, :, 3] > 0.05  # lignes du haut en bas
+        bpy.data.images.remove(img)
+    finally:
+        (r.resolution_percentage, r.film_transparent, cy.samples, cy.use_denoising, r.filepath,
+         r.image_settings.color_mode) = sauve
+        for o in caches:
+            o.hide_render = False
+        tmp.unlink(missing_ok=True)
+    print(f"[masque] {w} x {h}, {int(a.sum())} px de figure")
+    return et.Masque(a.tolist(), echelle=sc.render.resolution_x / w)
+
+
+def annoter(sc, cam, A, sujet, vue, masque):
+    """Cercles vides sur les articulations ; chaque valeur dans sa propre étiquette, hors de la figure et des
+    cercles, reliée au cercle par un trait fin (FR3DV2-4 : « je ne vois pas les poignets »)."""
     cal = rx.Calque2D(sc, cam)
     corps = A["planches"][sujet][vue]
-    interdits, boites = [], []
     cotes_visibles = ("L", "R") if vue != "profil" else ("L",)
+    lieu = "epaule" if sujet == "epaule" else "poignet"
+    cercles, demandes = [], []
     for i, ann in enumerate(corps):
         P = {k: cal.px(v) for k, v in ann["art"].items()}
-        lieu = "epaule" if sujet == "epaule" else "poignet"
         cx = cal.px(ann["decalage"])[0]
         titres = []
         for c in ("L", "R"):
@@ -83,41 +125,55 @@ def annoter(sc, cam, A, sujet, vue):
             titres.append(f"{g} : {LONG[sujet][po['mouvement']]} {fr(po['butee_deg'], 1)}°" if po else f"{g} : repos")
         cal.cartouche(titres[0], cx, 40, H_TITRE, rx.NOIR, "CENTER")
         cal.cartouche(titres[1], cx, 88, H_TITRE, rx.NOIR, "CENTER")
-        poses = [(c, ann["poses"][c]) for c in cotes_visibles if ann["poses"].get(c)]
         # de profil, le côté droit est derrière le corps : sa valeur est dans le titre
-        if len(poses) == 2 and math.dist(P[f"{lieu}.L"], P[f"{lieu}.R"]) < 2 * R_CERCLE + 10:
-            # les deux articulations trop proches pour deux cercles : un seul cercle, les deux valeurs dedans
+        poses = [(c, ann["poses"][c]) for c in cotes_visibles if ann["poses"].get(c)]
+        proches = len(poses) == 2 and math.dist(P[f"{lieu}.L"], P[f"{lieu}.R"]) < 2 * R_CERCLE + 10
+        if proches:
+            # deux articulations trop proches pour deux cercles : un seul cercle, deux traits, deux étiquettes
             a_, b_ = P[f"{lieu}.L"], P[f"{lieu}.R"]
             centre = ((a_[0] + b_[0]) / 2, (a_[1] + b_[1]) / 2)
-            r = max(150.0, math.dist(a_, b_) / 2 + R_CERCLE * 0.8)
-            lignes = [f"{'G' if c == 'L' else 'D'} {COURT[po['mouvement']]} {fr(po['butee_deg'], 1)}°" for c, po in poses]
-            boites.append(rl.cercle_valeur(cal, centre, lignes, interdits, boites, r=r, h=22))
-        else:
-            for c, po in poses:
-                boites.append(rl.cercle_valeur(cal, P[f"{lieu}.{c}"], [COURT[po["mouvement"]], f"{fr(po['butee_deg'], 1)}°"],
-                                               interdits, boites, r=R_CERCLE, h=22))
-    # flèches : le manchon de prono-supination (petit) sur la planche du poignet, corps de droite
-    items = []
+            r = math.dist(a_, b_) / 2 + R_CERCLE
+            cercles.append((centre, r))
+        for c, po in poses:
+            p = P[f"{lieu}.{c}"]
+            if not proches:
+                cercles.append((p, R_CERCLE))
+            ce, rc = cercles[-1]
+            texte = f"{'G' if c == 'L' else 'D'} {COURT[po['mouvement']]} {fr(po['butee_deg'], 1)}°"
+            demandes.append({"cle": f"{i}{c}", "texte": texte, "largeur": cal.largeur_texte(texte, H_ETIQ),
+                             "lignes": 1, "cible": ce, "rayon": rc, "valeur": True,
+                             # l'étiquette va du côté de l'articulation, vers l'extérieur du corps
+                             "cote": "droite" if p[0] >= (ce[0] if proches else cx) else "gauche"})
+    for c, r in cercles:
+        cal.anneau(c, r - 3, r + 2, rx.ROUGE, 3, role="articulation")
+    # renvois : ce qui est petit (manchon de prono-supination, croisillon, rotule) désigné par une flèche
     if sujet == "poignet":
         ann = corps[2]
-        items.append(("manchon", "manchon de\nprono-supination", cal.px(ann["art"]["manchon.L"]), "gauche"))
-        items.append(("croisillon", "croisillon\n(poignet)", cal.px(ann["art"]["poignet.L"]), "gauche"))
-        corps_fleche = 2
+        items = [("manchon", "manchon de\nprono-supination", cal.px(ann["art"]["manchon.L"])),
+                 ("croisillon", "croisillon\n(poignet)", cal.px(ann["art"]["poignet.L"]))]
     else:
-        ann = corps[0]
-        items.append(("rotule", "rotule B2\n(cuvette ajourée)", cal.px(ann["art"]["epaule.L"]), "gauche"))
-        corps_fleche = 0
-    # les libellés vont dans la marge gauche du corps désigné (entre deux corps pour le poignet)
-    objs = [o for c in bpy.data.collections if c.name == f"PL_{sujet}_{vue}_{corps_fleche}" for o in c.objects]
-    fx = rx.figure_x(cal, objs)
-    pts = [{"cle": k, "texte": t, "x": p[0], "y": p[1], "largeur": cal.largeur_texte(t, H_ETIQ),
-            "lignes": t.count("\n") + 1, "cote": cote} for k, t, p, cote in items]
-    for e in et.placer(pts, cal.w, cal.h, fx, H_ETIQ, ecart_marge=30, rayon_point=rx.R_POINT + 3):
-        a, _ = e.trait
-        rl.fleche(cal, a, e.point)
+        items = [("rotule", "rotule B2\n(cuvette ajourée)", cal.px(corps[0]["art"]["epaule.L"]))]
+    for k, t, p in items:
+        demandes.append({"cle": k, "texte": t, "largeur": cal.largeur_texte(t, H_ETIQ), "lignes": t.count("\n") + 1,
+                         "cible": p, "rayon": rx.R_POINT + 6, "valeur": False, "cote": None})
+    legende(cal, A, sujet, vue)
+    places = et.placer_autour(demandes, cal.w, cal.h, H_ETIQ, cercles=cercles, obstacles=list(cal.plaques),
+                              masque=masque)
+    par_cle = {d["cle"]: d for d in demandes}
+    for e in places:
+        valeur = par_cle[e.cle]["valeur"]
+        bord, bout = e.trait
+        if valeur:
+            cal.trait(bord, bout, 3, rx.ROUGE, 2)
+        else:
+            rl.fleche(cal, bord, e.point)
         cal.plaque(e.boite)
-        cal.texte(e.texte, e.boite[0] + 8, (e.boite[1] + e.boite[3]) / 2, H_ETIQ, rx.NOIR, 2)
-    # légende du bas : distances minimales mesurées à chaque butée (cm, os contre os)
+        cal.texte(e.texte, e.boite[0] + 8, (e.boite[1] + e.boite[3]) / 2, H_ETIQ, rx.ROUGE if valeur else rx.NOIR, 2)
+    return cal
+
+
+def legende(cal, A, sujet, vue):
+    """Légende du bas : distances minimales mesurées à chaque butée (cm, os contre os)."""
     if sujet == "epaule":
         r = A["epaule"]
         lignes = [
@@ -141,8 +197,8 @@ def annoter(sc, cam, A, sujet, vue):
         cal.cartouche(ligne, 24, y, 24)
         y -= 40
     cal.anneau((36, y - 6), 11, 15, rx.ROUGE, 3)
-    cal.cartouche("articulation posée à fond de course, amplitude mesurée", 62, y - 6, 24)
-    return cal
+    cal.cartouche("articulation posée à fond de course ; amplitude mesurée dans l'étiquette reliée au cercle",
+                  62, y - 6, 24)
 
 
 def main():
@@ -170,9 +226,13 @@ def main():
             sc.render.resolution_x, sc.render.resolution_y = cam["resolution"]
             sc.camera = bpy.data.objects[cam["objet"]]
             visibilite(sujet, vue)
-            cal = annoter(sc, sc.camera, A, sujet, vue)
+            masque = masque_figure(sc, dossier)
+            cal = annoter(sc, sc.camera, A, sujet, vue, masque)
             nom = nom_planche(vue, "max", sujet)
             pages[nom] = cal.mise_en_page()
+            erreurs = mp.controler(pages[nom])
+            if erreurs:  # une planche où un libellé cache une articulation n'est pas rendue
+                raise SystemExit(f"{nom} : mise en page refusée :\n  " + "\n  ".join(erreurs))
             if not a.sans_rendu:
                 rx.rendre(sc, dossier, nom, faits, vue)
             cal.vider()
