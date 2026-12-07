@@ -34,6 +34,7 @@ fr = rx.fr
 H_TITRE = 30
 H_ETIQ = 26
 R_CERCLE = 78
+R_CERCLE_COU = 135     # la tête nue de Dummy 13 est petite : le libellé va au bord du cercle, pas sur elle
 MARGE_CADRAGE = 1.10   # la silhouette (profil) déborde des pièces d'ossature qui ont fixé le cadrage
 TITRE = {"repos": "repos (silhouette à 40 %)", "flexion": "flexion", "extension": "extension",
          "inclinaison_gauche": "inclinaison gauche", "rotation_gauche": "rotation gauche"}
@@ -90,8 +91,14 @@ def annoter(sc, cam, A, sujet, vue):
         if ann.get("bras") and ann["bras"]["abduction_posee_deg"]:
             sous += f" ; bras G écarté de {fr(ann['bras']['abduction_posee_deg'], 1)}°"
         cal.cartouche(sous, cx, 84, H_TITRE - 6, rx.NOIR, "CENTER")
-        boites.append(rl.cercle_valeur(cal, cal.px(ann["zone"]), [COURT[mv], f"{fr(tot, 1)}°"], interdits, boites,
-                                       r=R_CERCLE if sujet == "cou" else R_CERCLE + 22, h=22))
+        r = R_CERCLE + 22 if sujet == "colonne" else R_CERCLE_COU
+        lignes = [COURT[mv], f"{fr(tot, 1)}°"]
+        try:   # au cou : le libellé évite la tête et les pivots ; s'il ne trouve pas de place, il évite la tête seule
+            proteges = interdits + ([cal.px(ann["tete"])] + [cal.px(p) for p in ann["rotules"]] if sujet == "cou" else [])
+            boites.append(rl.cercle_valeur(cal, cal.px(ann["zone"]), lignes, proteges, boites, r=r, h=22))
+        except et.EtiquetageImpossible:
+            proteges = interdits + ([cal.px(ann["tete"])] if sujet == "cou" else [])
+            boites.append(rl.cercle_valeur(cal, cal.px(ann["zone"]), lignes, proteges, boites, r=r, h=22))
     # flèches : ce qui est petit (les rotules) sur le corps de flexion ; les mesures sur le corps au repos
     items = []
     ann = corps[1]

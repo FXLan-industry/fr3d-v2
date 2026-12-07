@@ -235,7 +235,21 @@ colonne inclinaison_gauche : contact D13_hip.L / FR2_sq_poignet_pont_main.L
 
 C'est ce rouge qui a fait resserrer la rotule du cou dans la cuvette de la tête et mesurer l'abduction du bras.
 
-PREUVE_BUILD
+**Preuve du rouge sur le build.** Avec `HAUTEUR_BASE_THORAX_CM = 108.95` (la base de Dummy 13, seul ce chiffre
+changé), `python build.py --sans-blender` sort en **ÉCHEC, 8 erreurs** (5 tests unitaires en échec :
+`test_segment_corrige`, `test_segment_sans_correctif_echoue`, `test_hauteur_sans_absorption_echoue`,
+`test_parametres_egaux_a_la_mesure`, `test_artefact_a_jour_et_sans_erreur`), dont :
+
+```
+[ÉCHEC] A1/A4 0. artefact de scène à jour, scène sans erreur
+        - artefact fr3d/articulations/mesures_a1_a4.json périmé : paramètres de A1 ou A4 changés, relancer la scène
+[ÉCHEC] A1 1. mesures de la silhouette : profondeur de hanche et base du thorax
+        - HAUTEUR_BASE_THORAX_CM 108.95 != mesure 104.05
+[ÉCHEC] A1 2. segment hanche -> thorax sur la silhouette ; hauteur 160,00 cm, le thorax absorbe
+        - segment hanche -> thorax : ossature 27.8132 cm, silhouette 22.9132 cm, écart +4.9000 cm > 0.2 cm
+```
+
+Avec le correctif : `python build.py` → **SUCCÈS en 1 061,8 s, 0 erreur** (191 tests, Blender compris).
 
 ## 6. Ce qui reste ouvert (à trancher, à mesurer)
 
