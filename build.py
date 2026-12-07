@@ -345,8 +345,10 @@ def controles_epaule_poignet(b: Build, rapport: dict):
     for c in COTES:
         for mv, rr in art["poignet"][c].items():
             lignes.append(f"{c} poignet {mv} {rr['butee_deg']}° : " + ", ".join(
-                f"{k} {epaule.cm_h(v)}" for k, v in sorted(rr["distances_cm"].items())))
-    etape("B4_poignet 5. aucun contact à fond de course : main / avant-bras, membre / corps (scène)", lignes,
+                f"{k} {epaule.cm_h(v)}" for k, v in sorted(rr["distances_cm"].items()))
+                + " ; paires : " + ", ".join(f"{k} = {p}" for k, p in sorted(rr["paires_les_plus_proches"].items())))
+    etape("B4_poignet 5. aucun contact à fond de course : main / avant-bras, poignet (main + avant-bras) / torse, "
+          "bassin, cuisse — clavicule exclue, paire nommée (scène)", lignes,
           poignet.controle_scene(art["poignet"], bt4))
     lignes, err = [], []
     for c in COTES:

@@ -254,6 +254,54 @@ class TestP5Scene(unittest.TestCase):
         self.assertTrue(any("contact main_avant_bras" in e for e in cp.controle_scene(casse, BUTEES_B4)))
 
 
+class TestP5PoignetCorps(unittest.TestCase):
+    """FR3DV2-4 étape 5, PR A : la mesure poignet / corps mesure le poignet (main + avant-bras contre torse, bassin,
+    cuisse ; clavicule exclue) ; l'ancienne mesure « membre / corps » (bras entier, clavicule comprise) est rouge."""
+
+    # L'ancienne mesure, telle que main (e902859) la versionnait dans mesures_b2_b4.json : 0,5406 cm, même paire
+    # (cuvette d'épaule / clavicule) dans les six poses et des deux côtés.
+    @staticmethod
+    def ancienne():
+        out = {}
+        for c in COTES:
+            out[c] = {mv: {"butee_deg": BUTEES_B4[c][mv],
+                           "distances_cm": {"main_avant_bras": 1.0, "membre_corps": 0.5406},
+                           "paires_les_plus_proches": {"main_avant_bras": "x / y",
+                                                       "membre_corps": f"FR2_sq_epaule_cuvette_calotte.{c} / D13_clavicle.{c}"}}
+                      for mv in BUTEES_B4[c]}
+        return out
+
+    def test_ancienne_mesure_rouge(self):
+        e = cp.controle_scene(self.ancienne(), BUTEES_B4)
+        self.assertEqual(sum("mesure poignet / corps absente" in x for x in e), 12, e)
+
+    def test_ancienne_paire_rouge_meme_sous_le_nouveau_nom(self):
+        # l'ancienne valeur renommée « poignet_corps » sans changer la mesure : la paire la trahit
+        anc = self.ancienne()
+        for c in COTES:
+            for r in anc[c].values():
+                r["distances_cm"]["poignet_corps"] = r["distances_cm"].pop("membre_corps")
+                r["paires_les_plus_proches"]["poignet_corps"] = r["paires_les_plus_proches"].pop("membre_corps")
+        e = cp.controle_scene(anc, BUTEES_B4)
+        self.assertTrue(any("n'est ni la main ni l'avant-bras" in x for x in e), e)
+        self.assertTrue(any("clavicule exclue" in x for x in e), e)
+
+    def test_nouvelle_mesure_verte_paire_nommee(self):
+        self.assertEqual(cp.controle_scene(ARTEFACT["poignet"], BUTEES_B4), [])
+        for c in COTES:
+            for mv, r in ARTEFACT["poignet"][c].items():
+                a, _, b = r["paires_les_plus_proches"]["poignet_corps"].partition(" / ")
+                self.assertNotIn("clavicle", a + b, f"{c} {mv}")
+                self.assertEqual(set(r["poignet_corps_par_cible"]), {"torse", "bassin", "cuisse"})
+        # la main seule suit la pose du poignet : sa distance au corps n'est pas la même dans les six poses
+        self.assertGreater(len({r["distances_cm"]["main_corps"] for r in ARTEFACT["poignet"]["L"].values()}), 1)
+
+    def test_echoue_sur_un_contact_poignet_bassin(self):
+        casse = json.loads(json.dumps(ARTEFACT["poignet"]))
+        casse["L"]["flexion"]["poignet_corps_par_cible"]["bassin"]["cm"] = ce.CONTACT
+        self.assertTrue(any("contact poignet / bassin" in x for x in cp.controle_scene(casse, BUTEES_B4)))
+
+
 class TestArtefactEtFiches(unittest.TestCase):
     def test_artefact_a_jour(self):
         self.assertEqual(ARTEFACT["parametres"], ce.parametres_scene())

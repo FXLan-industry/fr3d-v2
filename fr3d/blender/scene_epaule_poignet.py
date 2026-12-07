@@ -14,7 +14,8 @@ Ce que fait le script, dans l'ordre :
    cuvette part) ; les pièces des modules B2, B3, B4 (Python) sont posées à leur place ;
 2. butées des modules MESURÉES sur leurs maillages (fr3d.checks.amplitudes, comme le build) ;
 3. à chaque butée, sur les maillages posés (arbres BVH) : distance minimale membre / torse, membre / tête,
-   membre / clavicule, et pour le poignet main / avant-bras et membre / corps ; première collision du membre
+   membre / clavicule, et pour le poignet main / avant-bras et poignet / corps (main et avant-bras contre torse,
+   bassin, cuisse, clavicule exclue, paire nommée — FR3DV2-4 étape 5, PR A) ; première collision du membre
    avec le corps quand on continue le mouvement au-delà de la butée (balayage 1°, dichotomie 0,05°) ;
 4. angle de port du coude B3 mesuré sur ses fûts, en extension, prono-supination à fond (pronation, supination) ;
 5. corps des planches (trois par planche, une planche par vue), caméras, .blend (produit) et artefact JSON.
@@ -461,14 +462,28 @@ def main():
             fixes = ("avant_bras",) if mv.nom in ("pronation", "supination") else ("avant_bras", "radius")
             avb = [s for s in sol.values() if s.el.cote == c and s.el.niveau in fixes]
             dm, pm = distance(main_, avb)
-            corps = [s for s in sol.values() if s.el.groupe in ("torse", "tete", "clavicule", "corps")]
-            dcps, pcps = distance(membre(sol, c), corps)
+            # poignet / corps (FR3DV2-4 étape 5, PR A) : la main et l'avant-bras du côté c contre le torse, le bassin
+            # et la cuisse — la clavicule n'y est pas (elle touche le bras par conception et masquait la mesure)
+            poing = [s for s in sol.values() if s.el.cote == c and s.el.groupe == "membre"
+                     and s.el.niveau in cp.NIVEAUX_POIGNET]
+            par_cible = {}
+            for k, noms in cp.cibles_poignet(c).items():
+                dk, pk = distance(poing, [sol[n] for n in noms])
+                par_cible[k] = {"cm": dk, "paire": pk}
+            kmin = min(par_cible, key=lambda k: (math.inf if par_cible[k]["cm"] is None else par_cible[k]["cm"], k))
+            dcps, pcps = par_cible[kmin]["cm"], par_cible[kmin]["paire"]
+            # la main seule (ce que le poignet déplace) contre les mêmes cibles : la valeur qui suit la pose
+            mains = [s for s in poing if s.el.niveau in cp.NIVEAUX_MAIN]
+            dmc, pmc = distance(mains, [sol[n] for v in cp.cibles_poignet(c).values() for n in v])
             poignet[c][mv.nom] = {"butee_deg": butees["B4"][c][mv.nom], "butee_contact": premiers["B4"][c][mv.nom],
-                                  "distances_cm": {"main_avant_bras": dm, "membre_corps": dcps},
-                                  "paires_les_plus_proches": {"main_avant_bras": pm, "membre_corps": pcps}}
-            for k, v in (("main / avant-bras", dm), ("membre / corps", dcps)):
+                                  "distances_cm": {"main_avant_bras": dm, "poignet_corps": dcps, "main_corps": dmc},
+                                  "paires_les_plus_proches": {"main_avant_bras": pm, "poignet_corps": pcps,
+                                                              "main_corps": pmc},
+                                  "poignet_corps_par_cible": par_cible}
+            for k, v in (("main / avant-bras", dm), ("poignet / corps", dcps), ("main / corps", dmc)):
                 if v is None or v <= 0:
                     erreurs.append(f"poignet {c} {mv.nom} : contact {k} à la butée")
+            erreurs += [f"poignet {c} {mv.nom} : {e}" for e in cp.controle_poignet_corps(poignet[c][mv.nom], c)]
             print(f"[poignet] {c} {mv.nom} : {json.dumps(poignet[c][mv.nom], ensure_ascii=False)}")
 
     # --- 5. coude B3 dans la scène, prono-supination à fond

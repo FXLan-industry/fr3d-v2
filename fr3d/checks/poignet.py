@@ -14,8 +14,12 @@
    l'axe de la charnière (bascules, dont la rotation autour de l'axe de l'avant-bras, et translations
    bloquées) ; (d) aucune pièce de B4 ne touche une pièce de l'humérus sur toute la flexion du coude : la
    butée de B3 reste la sienne ;
-5. aucun contact à fond de course (scène Blender) : main contre avant-bras, et membre contre corps,
-   distance minimale mesurée et strictement positive à chaque butée.
+5. aucun contact à fond de course (scène Blender) : main contre avant-bras, et POIGNET contre corps — la main et
+   l'avant-bras (tout ce que porte le coude, côté mesuré) contre le torse, le bassin et la cuisse, SANS la
+   clavicule —, distance minimale mesurée et strictement positive à chaque butée, paire la plus proche nommée et
+   vérifiée (FR3DV2-4 étape 5, PR A : l'ancienne mesure « membre / corps » prenait le bras entier et la
+   clavicule ; sa paire était toujours cuvette d'épaule / clavicule, à 0,5406 cm, quelle que soit la pose du
+   poignet : le contrôle ne pouvait jamais passer au rouge).
 """
 from __future__ import annotations
 
@@ -166,6 +170,65 @@ def controle_b3_intact(r: dict) -> list[str]:
 
 
 # --------------------------------------------------------------------------------- 5
+# Ce qui est mesuré au poignet : la main et l'avant-bras du côté mesuré (niveaux de la chaîne portés par le coude)
+# contre ces pièces de Dummy 13 — {c} = le côté mesuré. La clavicule n'y est pas : elle touche le bras par
+# conception (cuvette d'épaule), elle masquait tout (0,5406 cm dans les six poses).
+NIVEAUX_POIGNET = ("avant_bras", "radius", "carpe", "main")
+NIVEAUX_MAIN = ("carpe", "main")   # la main seule : ce que la flexion et les inclinaisons du poignet déplacent
+CIBLES_POIGNET = {
+    "torse": ("D13_chest", "D13_abdomen", "D13_waist"),
+    "bassin": ("D13_hips", "D13_hip.{c}"),
+    "cuisse": ("D13_thigh.{c}",),
+}
+# Ce qui, dans la paire la plus proche, trahirait une mesure qui n'est pas au poignet.
+HORS_POIGNET = ("clavicle", "_epaule_", "upper_arm", "D13_shoulder")
+
+
+def cibles_poignet(c: str) -> dict[str, tuple[str, ...]]:
+    return {k: tuple(n.format(c=c) for n in v) for k, v in CIBLES_POIGNET.items()}
+
+
+def controle_poignet_corps(r: dict, c: str) -> list[str]:
+    """La mesure poignet / corps d'une pose : présente, positive, et sa paire est bien (main ou avant-bras) /
+    (torse, bassin ou cuisse) — sinon ce n'est pas une mesure du poignet."""
+    d = r.get("distances_cm", {}).get("poignet_corps")
+    paire = r.get("paires_les_plus_proches", {}).get("poignet_corps")
+    if d is None or paire is None:
+        return ["mesure poignet / corps absente (main et avant-bras contre torse, bassin, cuisse)"]
+    out = []
+    if d <= 0.0:
+        out.append(f"contact poignet / corps à la butée ({paire})")
+    a, _, b = paire.partition(" / ")
+    cibles = {n for v in cibles_poignet(c).values() for n in v}
+    if any(h in a for h in HORS_POIGNET) or not (a.startswith(("D13_hand.", "D13_forearm.", "FR2_sq_poignet_",
+                                                               "FR2_sq_coude_")) and a.endswith(f".{c}")):
+        out.append(f"paire la plus proche {paire!r} : {a!r} n'est ni la main ni l'avant-bras du côté {c}")
+    if b not in cibles:
+        out.append(f"paire la plus proche {paire!r} : {b!r} n'est ni le torse, ni le bassin, ni la cuisse "
+                   f"(clavicule exclue)")
+    par = r.get("poignet_corps_par_cible", {})
+    manque = sorted(set(CIBLES_POIGNET) - set(par))
+    if manque:
+        out.append(f"distances par cible absentes : {manque}")
+    for k, v in sorted(par.items()):
+        if v["cm"] is None or v["cm"] <= 0.0:
+            out.append(f"contact poignet / {k} ({v['paire']})")
+    if par and not manque and abs(min(v["cm"] for v in par.values()) - d) > 1e-6:
+        out.append(f"poignet / corps {d} cm != minimum des cibles {min(v['cm'] for v in par.values())} cm")
+    # la main seule : présente, positive, paire main / (torse, bassin, cuisse)
+    dm = r.get("distances_cm", {}).get("main_corps")
+    pm = r.get("paires_les_plus_proches", {}).get("main_corps")
+    if dm is None or pm is None:
+        out.append("mesure main / corps absente (la main seule contre torse, bassin, cuisse)")
+    else:
+        a, _, b = pm.partition(" / ")
+        if not (a.startswith(("D13_hand.", "FR2_sq_poignet_")) and a.endswith(f".{c}")) or b not in cibles:
+            out.append(f"paire main / corps {pm!r} : attendu main du côté {c} / torse, bassin ou cuisse")
+        if dm < d - 1e-6:
+            out.append(f"main / corps {dm} cm < poignet / corps {d} cm : la main fait partie du poignet")
+    return out
+
+
 def controle_scene(scene: dict, butees: dict) -> list[str]:
     out = []
     for c in ("L", "R"):
@@ -173,6 +236,7 @@ def controle_scene(scene: dict, butees: dict) -> list[str]:
             for cible, d in sorted(r["distances_cm"].items()):
                 if d is None or d <= 0.0:
                     out.append(f"{c} {mv} : contact {cible} à la butée ({d})")
+            out += [f"{c} {mv} : {e}" for e in controle_poignet_corps(r, c)]
             if abs(r["butee_deg"] - butees[c][mv]) > 0.05:
                 out.append(f"{c} {mv} : scène posée à {r['butee_deg']}° au lieu de la butée mesurée {butees[c][mv]}°")
     return out
