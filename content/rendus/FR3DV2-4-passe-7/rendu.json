@@ -1,0 +1,38 @@
+{
+  "echantillons": 128,
+  "jeton": "2026-12-08T01:47:33",
+  "planches": [
+    {
+      "fichier": "face-max-orteils.png",
+      "largeur_px": 2880,
+      "hauteur_px": 1640,
+      "web": "face-max-orteils-web.jpg",
+      "web_largeur_px": 1600,
+      "vue": "face"
+    },
+    {
+      "fichier": "trois-quarts-max-orteils.png",
+      "largeur_px": 2880,
+      "hauteur_px": 1640,
+      "web": "trois-quarts-max-orteils-web.jpg",
+      "web_largeur_px": 1600,
+      "vue": "trois-quarts"
+    },
+    {
+      "fichier": "profil-max-orteils.png",
+      "largeur_px": 2880,
+      "hauteur_px": 1640,
+      "web": "profil-max-orteils-web.jpg",
+      "web_largeur_px": 1600,
+      "vue": "profil"
+    },
+    {
+      "fichier": "profil-60-orteils.png",
+      "largeur_px": 2880,
+      "hauteur_px": 1640,
+      "web": "profil-60-orteils-web.jpg",
+      "web_largeur_px": 1600,
+      "vue": "profil"
+    }
+  ]
+}
