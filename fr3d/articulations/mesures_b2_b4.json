@@ -1,0 +1,681 @@
+{
+  "ticket": "FR3DV2-4",
+  "etape": "3 — épaule B2 et poignet B4 (prono-supination dans l'avant-bras)",
+  "blender": "4.5.9 LTS",
+  "script": "fr3d/blender/scene_epaule_poignet.py",
+  "silhouette": {
+    "hauteur_mesuree_cm": 160.0,
+    "bundle_sha256": "3c121505651140ceb4d69fd1d8923f7788ffadd81672f5be14845a5f2c75c137"
+  },
+  "parametres": {
+    "B2": {
+      "rayon_rotule": 2.0,
+      "jeu_radial": 0.03,
+      "epaisseur_cuvette": 0.6,
+      "rayon_tige": 0.6,
+      "jeu_lumiere": 0.05,
+      "demi_angle_meridien_deg": 30.0,
+      "colatitude_disque_deg": 42.0,
+      "butee_flexion_deg": 182.0,
+      "butee_extension_deg": 52.0,
+      "butee_abduction_deg": 182.0,
+      "butee_rotation_interne_deg": 62.0,
+      "butee_rotation_externe_deg": 92.0,
+      "rayon_fut": 0.9,
+      "distance_butees": 5.0,
+      "rayon_butee": 0.5,
+      "rayon_bras_butee": 0.4,
+      "recul_bras_butee": 0.35,
+      "pas_coque_deg": 3.0,
+      "segments": 48
+    },
+    "B3": {
+      "angle_port_deg": 15.0,
+      "part_humerale": 0.75,
+      "rayon_axe": 0.5,
+      "jeu_radial": 0.03,
+      "jeu_axial": 0.05,
+      "largeur_tenon": 2.4,
+      "rayon_tenon": 1.8,
+      "epaisseur_joue": 0.8,
+      "depassement_axe": 0.15,
+      "rayon_pont": 0.8,
+      "rayon_fut_bras": 0.8,
+      "rayon_fut_avant_bras": 0.8,
+      "rayon_bec": 0.45,
+      "butee_flexion_deg": 145.0,
+      "butee_extension_deg": 1.0,
+      "segments": 64
+    },
+    "B4": {
+      "rayon_tourillon": 0.6,
+      "jeu_radial": 0.03,
+      "jeu_axial": 0.05,
+      "s_tourillon": [
+        9.0,
+        15.6
+      ],
+      "s_collerette_haute": [
+        11.6,
+        12.2
+      ],
+      "rayon_collerette_haute": 1.4,
+      "s_collerette_basse": [
+        15.0,
+        15.6
+      ],
+      "rayon_collerette_basse": 1.0,
+      "rayon_manchon": 1.1,
+      "secteur_rayons": [
+        1.15,
+        1.8
+      ],
+      "s_secteur": [
+        11.6,
+        13.4
+      ],
+      "s_ergot": 12.9,
+      "rayon_ergot": 0.3,
+      "ergot_rayons": [
+        0.9,
+        1.6
+      ],
+      "rayon_chambre": 1.5,
+      "epaisseur_fond": 0.55,
+      "rayon_fut_radius": 0.8,
+      "butee_pronation_deg": 82.0,
+      "butee_supination_deg": 82.0,
+      "rayon_axe": 0.3,
+      "j0_v": 1.6,
+      "epaisseur_joue": 0.5,
+      "rayon_joue_v": 0.75,
+      "j0_w": 0.9,
+      "epaisseur_joue_w": 0.45,
+      "rayon_joue_w": 0.7,
+      "rayon_bloc": 0.55,
+      "depassement_axe": 0.15,
+      "distance_pont_poignet": 1.9,
+      "rayon_pont_poignet": 0.35,
+      "distance_pont_main": 1.4,
+      "rayon_pont_main": 0.3,
+      "rayon_col_main": 0.3,
+      "fin_col_main": 2.0,
+      "rayon_fut_main": 0.45,
+      "longueur_ergot_inclinaison": 1.5,
+      "rayon_ergot_inclinaison": 0.2,
+      "distance_butees": 2.0,
+      "rayon_butee": 0.3,
+      "butee_flexion_deg": 82.0,
+      "butee_extension_deg": 72.0,
+      "butee_radiale_deg": 22.0,
+      "butee_cubitale_deg": 32.0,
+      "segments": 48
+    }
+  },
+  "ossature": {
+    "reglages": {
+      "genou_cm_160": 2.9,
+      "epaules_cm_160": 0.0,
+      "epaule_haut_cm_160": 2.3,
+      "avant_bras_cm_160": 1.5,
+      "hanche_cm_160": 4.0,
+      "femur_cm_160": -3.454
+    },
+    "coupes": {
+      "clavicule": {
+        "plan_y_local_cm_figurine": 0.432,
+        "boucles_de_coupe": 1,
+        "ferme": true,
+        "sommets_apres": 6648
+      },
+      "bras_coude": {
+        "plan_y_local_cm_figurine": 0.575,
+        "boucles_de_coupe": 1,
+        "ferme": true,
+        "sommets_apres": 1033
+      },
+      "bras_epaule": {
+        "plan_y_local_cm_figurine": 1.05,
+        "boucles_de_coupe": 2,
+        "ferme": true,
+        "sommets_apres": 973
+      },
+      "avant_bras_coude": {
+        "plan_y_local_cm_figurine": -0.375,
+        "boucles_de_coupe": 2,
+        "ferme": true,
+        "sommets_apres": 6445
+      },
+      "avant_bras_bas": {
+        "plan_y_local_cm_figurine": -0.63088,
+        "boucles_de_coupe": 1,
+        "ferme": true,
+        "sommets_apres": 268,
+        "note": "plan en coordonnées étirées"
+      },
+      "main": {
+        "left": {
+          "plan_y_local_cm_figurine": 0.2979,
+          "boucles_de_coupe": 1,
+          "ferme": true,
+          "sommets_apres": 1264
+        },
+        "right": {
+          "plan_y_local_cm_figurine": 0.2979,
+          "boucles_de_coupe": 1,
+          "ferme": true,
+          "sommets_apres": 1265
+        }
+      }
+    },
+    "piece_epaule_dummy13_montee": false,
+    "clip_de_coude_monte": false,
+    "coques_dans_la_scene": [],
+    "coques_importees_puis_supprimees": [
+      "armor-abdomen",
+      "armor-abdomen-female",
+      "armor-crotch",
+      "armor-foot-2x",
+      "armor-forearm-2x",
+      "armor-head",
+      "armor-hip-2x",
+      "armor-inner-chest",
+      "armor-inner-chest-female",
+      "armor-knee-2x",
+      "armor-neck",
+      "armor-outer-chest",
+      "armor-outer-chest-female",
+      "armor-shin-2x",
+      "armor-shoulder-2x",
+      "armor-thigh-2x",
+      "armor-toe-2x",
+      "armor-upper-arm-2x",
+      "armor-waist"
+    ],
+    "ossature_importee_non_montee": [
+      "dummy13/frame-chest",
+      "dummy13/hand-fist-left",
+      "dummy13/hand-fist-right",
+      "dummy13/hand-grip-left",
+      "dummy13/hand-grip-right",
+      "torse_feminin/frame-abdomen"
+    ]
+  },
+  "valeur_contact": -1.0,
+  "hauteur_reference_cm": 160.0,
+  "butees_modules_deg": {
+    "B2": {
+      "L": {
+        "flexion": 181.969,
+        "extension": 52.031,
+        "abduction": 181.969,
+        "rotation_interne": 61.969,
+        "rotation_externe": 91.969
+      },
+      "R": {
+        "flexion": 181.969,
+        "extension": 52.031,
+        "abduction": 181.969,
+        "rotation_interne": 61.969,
+        "rotation_externe": 91.969
+      }
+    },
+    "B4": {
+      "L": {
+        "flexion": 81.938,
+        "extension": 72.0,
+        "inclinaison_radiale": 22.125,
+        "inclinaison_cubitale": 32.125,
+        "pronation": 81.938,
+        "supination": 81.938
+      },
+      "R": {
+        "flexion": 81.938,
+        "extension": 72.0,
+        "inclinaison_radiale": 22.125,
+        "inclinaison_cubitale": 32.125,
+        "pronation": 81.938,
+        "supination": 81.938
+      }
+    }
+  },
+  "repos": {
+    "L": {
+      "membre_torse": 2.1047,
+      "membre_tete": 9.0518,
+      "membre_clavicule": 0.5406
+    },
+    "R": {
+      "membre_torse": 2.1029,
+      "membre_tete": 9.0513,
+      "membre_clavicule": 0.5406
+    }
+  },
+  "epaule": {
+    "L": {
+      "flexion": {
+        "butee_deg": 181.969,
+        "coude_deg": 0.0,
+        "butee_contact": [
+          "FR2_sq_epaule_fut_humerus.L / FR2_sq_epaule_butee_flexion.L"
+        ],
+        "distances_cm": {
+          "torse": 2.539,
+          "tete": 7.4323,
+          "clavicule": 0.8484
+        },
+        "paires_les_plus_proches": {
+          "torse": "FR2_sq_epaule_cuvette_haut_avant.L / D13_chest",
+          "tete": "D13_upper_arm.L / D13_neck",
+          "clavicule": "FR2_sq_epaule_cuvette_haut_avant.L / D13_clavicle.L"
+        },
+        "premiere_collision_corps_deg": null
+      },
+      "extension": {
+        "butee_deg": 52.031,
+        "coude_deg": 0.0,
+        "butee_contact": [
+          "FR2_sq_epaule_fut_humerus.L / FR2_sq_epaule_butee_extension.L"
+        ],
+        "distances_cm": {
+          "torse": 2.1515,
+          "tete": 8.7791,
+          "clavicule": 0.5727
+        },
+        "paires_les_plus_proches": {
+          "torse": "FR2_sq_epaule_cuvette_calotte.L / D13_chest",
+          "tete": "FR2_sq_epaule_cuvette_haut_arriere.L / D13_neck",
+          "clavicule": "FR2_sq_epaule_cuvette_calotte.L / D13_clavicle.L"
+        },
+        "premiere_collision_corps_deg": null
+      },
+      "abduction": {
+        "butee_deg": 181.969,
+        "coude_deg": 0.0,
+        "butee_contact": [
+          "FR2_sq_epaule_cuvette_calotte.L / FR2_sq_epaule_tige.L"
+        ],
+        "distances_cm": {
+          "torse": 2.5632,
+          "tete": 6.9079,
+          "clavicule": 0.8667
+        },
+        "paires_les_plus_proches": {
+          "torse": "FR2_sq_epaule_cuvette_bande_avant.L / D13_chest",
+          "tete": "D13_upper_arm.L / D13_neck",
+          "clavicule": "FR2_sq_epaule_cuvette_bande_arriere.L / D13_clavicle.L"
+        },
+        "premiere_collision_corps_deg": 202.38
+      },
+      "rotation_interne": {
+        "butee_deg": 61.969,
+        "coude_deg": 90.0,
+        "butee_contact": [
+          "FR2_sq_epaule_cuvette_bande_avant.L / FR2_sq_epaule_tige.L"
+        ],
+        "distances_cm": {
+          "torse": 0.4236,
+          "tete": 8.6888,
+          "clavicule": 0.5406
+        },
+        "paires_les_plus_proches": {
+          "torse": "D13_upper_arm.L / D13_chest",
+          "tete": "FR2_sq_epaule_cuvette_haut_avant.L / D13_neck",
+          "clavicule": "FR2_sq_epaule_cuvette_calotte.L / D13_clavicle.L"
+        },
+        "premiere_collision_corps_deg": 64.69
+      },
+      "rotation_externe": {
+        "butee_deg": 91.969,
+        "coude_deg": 90.0,
+        "butee_contact": [
+          "FR2_sq_epaule_cuvette_bande_arriere.L / FR2_sq_epaule_tige.L"
+        ],
+        "distances_cm": {
+          "torse": 0.8329,
+          "tete": 8.6885,
+          "clavicule": 0.542
+        },
+        "paires_les_plus_proches": {
+          "torse": "D13_upper_arm.L / D13_chest",
+          "tete": "FR2_sq_epaule_cuvette_haut_arriere.L / D13_neck",
+          "clavicule": "FR2_sq_epaule_cuvette_calotte.L / D13_clavicle.L"
+        },
+        "premiere_collision_corps_deg": null
+      }
+    },
+    "R": {
+      "flexion": {
+        "butee_deg": 181.969,
+        "coude_deg": 0.0,
+        "butee_contact": [
+          "FR2_sq_epaule_fut_humerus.R / FR2_sq_epaule_butee_flexion.R"
+        ],
+        "distances_cm": {
+          "torse": 2.5387,
+          "tete": 7.4333,
+          "clavicule": 0.8484
+        },
+        "paires_les_plus_proches": {
+          "torse": "FR2_sq_epaule_cuvette_haut_avant.R / D13_chest",
+          "tete": "D13_upper_arm.R / D13_neck",
+          "clavicule": "FR2_sq_epaule_cuvette_haut_avant.R / D13_clavicle.R"
+        },
+        "premiere_collision_corps_deg": null
+      },
+      "extension": {
+        "butee_deg": 52.031,
+        "coude_deg": 0.0,
+        "butee_contact": [
+          "FR2_sq_epaule_fut_humerus.R / FR2_sq_epaule_butee_extension.R"
+        ],
+        "distances_cm": {
+          "torse": 2.1505,
+          "tete": 8.78,
+          "clavicule": 0.5728
+        },
+        "paires_les_plus_proches": {
+          "torse": "FR2_sq_epaule_cuvette_calotte.R / D13_chest",
+          "tete": "FR2_sq_epaule_cuvette_haut_arriere.R / D13_neck",
+          "clavicule": "FR2_sq_epaule_cuvette_calotte.R / D13_clavicle.R"
+        },
+        "premiere_collision_corps_deg": null
+      },
+      "abduction": {
+        "butee_deg": 181.969,
+        "coude_deg": 0.0,
+        "butee_contact": [
+          "FR2_sq_epaule_cuvette_calotte.R / FR2_sq_epaule_tige.R"
+        ],
+        "distances_cm": {
+          "torse": 2.5615,
+          "tete": 6.9077,
+          "clavicule": 0.8667
+        },
+        "paires_les_plus_proches": {
+          "torse": "FR2_sq_epaule_cuvette_bande_avant.R / D13_chest",
+          "tete": "D13_upper_arm.R / D13_neck",
+          "clavicule": "FR2_sq_epaule_cuvette_bande_avant.R / D13_clavicle.R"
+        },
+        "premiere_collision_corps_deg": 201.56
+      },
+      "rotation_interne": {
+        "butee_deg": 61.969,
+        "coude_deg": 90.0,
+        "butee_contact": [
+          "FR2_sq_epaule_cuvette_bande_avant.R / FR2_sq_epaule_tige.R"
+        ],
+        "distances_cm": {
+          "torse": 0.4236,
+          "tete": 8.6898,
+          "clavicule": 0.5406
+        },
+        "paires_les_plus_proches": {
+          "torse": "D13_upper_arm.R / D13_chest",
+          "tete": "FR2_sq_epaule_cuvette_haut_avant.R / D13_neck",
+          "clavicule": "FR2_sq_epaule_cuvette_calotte.R / D13_clavicle.R"
+        },
+        "premiere_collision_corps_deg": 64.69
+      },
+      "rotation_externe": {
+        "butee_deg": 91.969,
+        "coude_deg": 90.0,
+        "butee_contact": [
+          "FR2_sq_epaule_cuvette_bande_arriere.R / FR2_sq_epaule_tige.R"
+        ],
+        "distances_cm": {
+          "torse": 0.8329,
+          "tete": 8.6895,
+          "clavicule": 0.542
+        },
+        "paires_les_plus_proches": {
+          "torse": "D13_upper_arm.R / D13_chest",
+          "tete": "FR2_sq_epaule_cuvette_haut_arriere.R / D13_neck",
+          "clavicule": "FR2_sq_epaule_cuvette_calotte.R / D13_clavicle.R"
+        },
+        "premiere_collision_corps_deg": null
+      }
+    }
+  },
+  "poignet": {
+    "L": {
+      "flexion": {
+        "butee_deg": 81.938,
+        "butee_contact": [
+          "FR2_sq_poignet_bras_main_palmaire.L / FR2_sq_poignet_butee_flexion.L",
+          "FR2_sq_poignet_pont_main.L / FR2_sq_poignet_butee_flexion.L"
+        ],
+        "distances_cm": {
+          "main_avant_bras": 1.0838,
+          "membre_corps": 0.5406
+        },
+        "paires_les_plus_proches": {
+          "main_avant_bras": "FR2_sq_poignet_col_main.L / FR2_sq_poignet_butee_flexion.L",
+          "membre_corps": "FR2_sq_epaule_cuvette_calotte.L / D13_clavicle.L"
+        }
+      },
+      "extension": {
+        "butee_deg": 72.0,
+        "butee_contact": [
+          "FR2_sq_poignet_bras_main_dorsal.L / FR2_sq_poignet_butee_extension.L",
+          "FR2_sq_poignet_pont_main.L / FR2_sq_poignet_butee_extension.L"
+        ],
+        "distances_cm": {
+          "main_avant_bras": 1.0805,
+          "membre_corps": 0.5406
+        },
+        "paires_les_plus_proches": {
+          "main_avant_bras": "FR2_sq_poignet_col_main.L / FR2_sq_poignet_butee_extension.L",
+          "membre_corps": "FR2_sq_epaule_cuvette_calotte.L / D13_clavicle.L"
+        }
+      },
+      "inclinaison_radiale": {
+        "butee_deg": 22.125,
+        "butee_contact": [
+          "FR2_sq_poignet_pont_main.L / FR2_sq_poignet_ergot_radial.L"
+        ],
+        "distances_cm": {
+          "main_avant_bras": 0.9055,
+          "membre_corps": 0.5406
+        },
+        "paires_les_plus_proches": {
+          "main_avant_bras": "FR2_sq_poignet_col_main.L / FR2_sq_poignet_joue_radiale.L",
+          "membre_corps": "FR2_sq_epaule_cuvette_calotte.L / D13_clavicle.L"
+        }
+      },
+      "inclinaison_cubitale": {
+        "butee_deg": 32.125,
+        "butee_contact": [
+          "FR2_sq_poignet_pont_main.L / FR2_sq_poignet_ergot_cubital.L"
+        ],
+        "distances_cm": {
+          "main_avant_bras": 0.6562,
+          "membre_corps": 0.5406
+        },
+        "paires_les_plus_proches": {
+          "main_avant_bras": "FR2_sq_poignet_col_main.L / FR2_sq_poignet_joue_cubitale.L",
+          "membre_corps": "FR2_sq_epaule_cuvette_calotte.L / D13_clavicle.L"
+        }
+      },
+      "pronation": {
+        "butee_deg": 81.938,
+        "butee_contact": [
+          "FR2_sq_poignet_ergot.L / FR2_sq_poignet_secteur_butee.L"
+        ],
+        "distances_cm": {
+          "main_avant_bras": 8.5703,
+          "membre_corps": 0.5406
+        },
+        "paires_les_plus_proches": {
+          "main_avant_bras": "FR2_sq_poignet_col_main.L / FR2_sq_poignet_collerette_basse.L",
+          "membre_corps": "FR2_sq_epaule_cuvette_calotte.L / D13_clavicle.L"
+        }
+      },
+      "supination": {
+        "butee_deg": 81.938,
+        "butee_contact": [
+          "FR2_sq_poignet_ergot.L / FR2_sq_poignet_secteur_butee.L"
+        ],
+        "distances_cm": {
+          "main_avant_bras": 8.5703,
+          "membre_corps": 0.5406
+        },
+        "paires_les_plus_proches": {
+          "main_avant_bras": "FR2_sq_poignet_col_main.L / FR2_sq_poignet_collerette_basse.L",
+          "membre_corps": "FR2_sq_epaule_cuvette_calotte.L / D13_clavicle.L"
+        }
+      }
+    },
+    "R": {
+      "flexion": {
+        "butee_deg": 81.938,
+        "butee_contact": [
+          "FR2_sq_poignet_bras_main_palmaire.R / FR2_sq_poignet_butee_flexion.R",
+          "FR2_sq_poignet_pont_main.R / FR2_sq_poignet_butee_flexion.R"
+        ],
+        "distances_cm": {
+          "main_avant_bras": 1.0838,
+          "membre_corps": 0.5406
+        },
+        "paires_les_plus_proches": {
+          "main_avant_bras": "FR2_sq_poignet_col_main.R / FR2_sq_poignet_butee_flexion.R",
+          "membre_corps": "FR2_sq_epaule_cuvette_calotte.R / D13_clavicle.R"
+        }
+      },
+      "extension": {
+        "butee_deg": 72.0,
+        "butee_contact": [
+          "FR2_sq_poignet_bras_main_dorsal.R / FR2_sq_poignet_butee_extension.R",
+          "FR2_sq_poignet_pont_main.R / FR2_sq_poignet_butee_extension.R"
+        ],
+        "distances_cm": {
+          "main_avant_bras": 1.0805,
+          "membre_corps": 0.5406
+        },
+        "paires_les_plus_proches": {
+          "main_avant_bras": "FR2_sq_poignet_col_main.R / FR2_sq_poignet_butee_extension.R",
+          "membre_corps": "FR2_sq_epaule_cuvette_calotte.R / D13_clavicle.R"
+        }
+      },
+      "inclinaison_radiale": {
+        "butee_deg": 22.125,
+        "butee_contact": [
+          "FR2_sq_poignet_pont_main.R / FR2_sq_poignet_ergot_radial.R"
+        ],
+        "distances_cm": {
+          "main_avant_bras": 0.9055,
+          "membre_corps": 0.5406
+        },
+        "paires_les_plus_proches": {
+          "main_avant_bras": "FR2_sq_poignet_col_main.R / FR2_sq_poignet_joue_radiale.R",
+          "membre_corps": "FR2_sq_epaule_cuvette_calotte.R / D13_clavicle.R"
+        }
+      },
+      "inclinaison_cubitale": {
+        "butee_deg": 32.125,
+        "butee_contact": [
+          "FR2_sq_poignet_pont_main.R / FR2_sq_poignet_ergot_cubital.R"
+        ],
+        "distances_cm": {
+          "main_avant_bras": 0.6562,
+          "membre_corps": 0.5406
+        },
+        "paires_les_plus_proches": {
+          "main_avant_bras": "FR2_sq_poignet_col_main.R / FR2_sq_poignet_joue_cubitale.R",
+          "membre_corps": "FR2_sq_epaule_cuvette_calotte.R / D13_clavicle.R"
+        }
+      },
+      "pronation": {
+        "butee_deg": 81.938,
+        "butee_contact": [
+          "FR2_sq_poignet_ergot.R / FR2_sq_poignet_secteur_butee.R"
+        ],
+        "distances_cm": {
+          "main_avant_bras": 8.5703,
+          "membre_corps": 0.5406
+        },
+        "paires_les_plus_proches": {
+          "main_avant_bras": "FR2_sq_poignet_col_main.R / FR2_sq_poignet_collerette_basse.R",
+          "membre_corps": "FR2_sq_epaule_cuvette_calotte.R / D13_clavicle.R"
+        }
+      },
+      "supination": {
+        "butee_deg": 81.938,
+        "butee_contact": [
+          "FR2_sq_poignet_ergot.R / FR2_sq_poignet_secteur_butee.R"
+        ],
+        "distances_cm": {
+          "main_avant_bras": 8.5703,
+          "membre_corps": 0.5406
+        },
+        "paires_les_plus_proches": {
+          "main_avant_bras": "FR2_sq_poignet_col_main.R / FR2_sq_poignet_tourillon.R",
+          "membre_corps": "FR2_sq_epaule_cuvette_calotte.R / D13_clavicle.R"
+        }
+      }
+    }
+  },
+  "b3_dans_la_scene": {
+    "L": {
+      "extension_deg": 15.0,
+      "pronation_deg": 15.0,
+      "supination_deg": 15.0
+    },
+    "R": {
+      "extension_deg": 15.0,
+      "pronation_deg": 15.0,
+      "supination_deg": 15.0
+    }
+  },
+  "cameras": {
+    "epaule_face": {
+      "objet": "REF_camera_epaule_face",
+      "ortho_scale_cm": 476.579,
+      "resolution": [
+        2880,
+        1640
+      ]
+    },
+    "epaule_trois-quarts": {
+      "objet": "REF_camera_epaule_trois-quarts",
+      "ortho_scale_cm": 476.579,
+      "resolution": [
+        2880,
+        1640
+      ]
+    },
+    "epaule_profil": {
+      "objet": "REF_camera_epaule_profil",
+      "ortho_scale_cm": 476.579,
+      "resolution": [
+        2880,
+        1640
+      ]
+    },
+    "poignet_face": {
+      "objet": "REF_camera_poignet_face",
+      "ortho_scale_cm": 368.34,
+      "resolution": [
+        2880,
+        1640
+      ]
+    },
+    "poignet_trois-quarts": {
+      "objet": "REF_camera_poignet_trois-quarts",
+      "ortho_scale_cm": 368.34,
+      "resolution": [
+        2880,
+        1640
+      ]
+    },
+    "poignet_profil": {
+      "objet": "REF_camera_poignet_profil",
+      "ortho_scale_cm": 368.34,
+      "resolution": [
+        2880,
+        1640
+      ]
+    }
+  },
+  "erreurs": []
+}

@@ -41,6 +41,9 @@ class Mouvement:
     nom: str
     axe_gauche: Vec      # axe de rotation pour le côté L ; le côté R est son miroir
     cible_deg: float     # amplitude cible humaine (FR3DV2-4)
+    # os (sans préfixe ni côté) entraînés par ce mouvement ; None = le seul os mobile de la fiche.
+    # Sert aux modules à plusieurs étages (poignet : croisillon puis main ; prono-supination).
+    os_mobiles: tuple[str, ...] | None = None
 
     def axe(self, cote: str) -> Vec:
         """Miroir d'un axe (vecteur axial) par le plan X=0 : (x, y, z) -> (x, -y, -z)."""
