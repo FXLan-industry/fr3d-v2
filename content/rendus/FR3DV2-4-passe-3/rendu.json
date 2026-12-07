@@ -1,0 +1,53 @@
+{
+  "echantillons": 128,
+  "planches": [
+    {
+      "fichier": "face-max-epaule.png",
+      "largeur_px": 2880,
+      "hauteur_px": 1640,
+      "web": "face-max-epaule-web.jpg",
+      "web_largeur_px": 1600,
+      "vue": "face"
+    },
+    {
+      "fichier": "trois-quarts-max-epaule.png",
+      "largeur_px": 2880,
+      "hauteur_px": 1640,
+      "web": "trois-quarts-max-epaule-web.jpg",
+      "web_largeur_px": 1600,
+      "vue": "trois-quarts"
+    },
+    {
+      "fichier": "profil-max-epaule.png",
+      "largeur_px": 2880,
+      "hauteur_px": 1640,
+      "web": "profil-max-epaule-web.jpg",
+      "web_largeur_px": 1600,
+      "vue": "profil"
+    },
+    {
+      "fichier": "face-max-poignet.png",
+      "largeur_px": 2880,
+      "hauteur_px": 1640,
+      "web": "face-max-poignet-web.jpg",
+      "web_largeur_px": 1600,
+      "vue": "face"
+    },
+    {
+      "fichier": "trois-quarts-max-poignet.png",
+      "largeur_px": 2880,
+      "hauteur_px": 1640,
+      "web": "trois-quarts-max-poignet-web.jpg",
+      "web_largeur_px": 1600,
+      "vue": "trois-quarts"
+    },
+    {
+      "fichier": "profil-max-poignet.png",
+      "largeur_px": 2880,
+      "hauteur_px": 1640,
+      "web": "profil-max-poignet-web.jpg",
+      "web_largeur_px": 1600,
+      "vue": "profil"
+    }
+  ]
+}
