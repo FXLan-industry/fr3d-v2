@@ -125,11 +125,10 @@ def relever_corps(cal, sujet, vue, n):
             if not sel:
                 raise SystemExit(f"PL_{sujet}_{vue}_{i} : pièces {pieces} introuvables")
             pts = cal.px_sommets(sel)
-            # contrôle de la projection rapide contre world_to_camera_view
-            o = sel[0]
-            q = cal.px(o.matrix_world @ Vector(o.data.vertices[0].co))
-            if math.dist(q, pts[0]) > 0.5:
-                raise SystemExit(f"projection incohérente : {q} != {tuple(pts[0])}")
+            # contrôle de la projection rapide (orthographique) contre world_to_camera_view, sur l'origine
+            p = Vector(sel[0].matrix_world.translation)
+            if math.dist(cal.px(p), cal.px_ortho(p)) > 0.5:
+                raise SystemExit(f"projection incohérente : {cal.px(p)} != {cal.px_ortho(p)}")
             cal.relever_polygone(f"{nom} (corps {i})", mp.enveloppe_convexe(pts.tolist()))
 
 
