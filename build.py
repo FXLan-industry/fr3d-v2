@@ -98,7 +98,197 @@ def geometrie_et_controles(b: Build) -> dict:
     controles_hanche_profondeur(b, rapport)
     controles_jambe(b, rapport)
     controles_orteils(b, rapport)
+    controles_main(b, rapport)
     return rapport
+
+
+def controles_main(b: Build, rapport: dict):
+    """B5 main (FR3DV2-4 étape 7) : un contrôle par exigence — protocole de proportions (et son rouge sur la main de
+    Dummy 13), couplage, butées, poing, pince, interpénétration, puis l'artefact de la scène (ossature entière)."""
+    from fr3d.articulations import b5_main as B5
+    from fr3d.checks import epaule
+    from fr3d.checks import jambe as cj
+    from fr3d.checks import main as cm
+    from fr3d.exploration import dummy13
+    if B5 not in implementes():
+        return
+    rapport["main"] = []
+
+    def etape(titre, lignes, erreurs):
+        for ligne in lignes:
+            print(f"        {ligne}")
+        b.etape(titre, erreurs)
+        rapport["main"].append({"controle": titre, "mesures": lignes, "erreurs": erreurs})
+
+    g = {p.nom[:-2]: p.maillage.miroir_x().empreinte() for p in B5.pieces("L")}
+    etape("B5_main : le côté droit est le miroir exact du gauche, chaque phalange est une pièce nommée",
+          [f"{len(g)} pièces comparées par empreinte ; phalanges : "
+           + ", ".join(sorted(n for n in g if n.endswith(("_p1", "_p2", "_p3")) and "pouce" not in n)[:3]) + "…"],
+          [f"{p.nom} n'est pas le miroir" for p in B5.pieces("R") if p.maillage.empreinte() != g[p.nom[:-2]]]
+          + [f"phalange {d}_{ph} absente" for d in B5.DOIGTS for ph in B5.PHALANGES
+             if f"FR2_sq_main_{d}_{ph}" not in g])
+
+    # --- 1. proportions : protocole commité avant la mesure (docs/FR3DV2-4-etape7-b5.md § 1)
+    sil = json.loads((RACINE / "fr3d/exploration/mesures_silhouette.json").read_text(encoding="utf-8"))
+    ref = cm.reference(sil)
+    m, d = cm.mesures_modele(), cm.mesures_dummy13(sil)
+    rouge = cm.controle_proportions(d, ref)
+    hh = cm.en_h(m)
+    lignes = [f"référence : longueur {ref['longueur_cm']} ± {ref['tolerance_cm']} cm (silhouette ; 2 tranches de 0,25 cm "
+              f"/ cos {sil['details_silhouette']['inclinaison_bras_deg']:.2f}°) ; largeur <= {ref['largeur_max_cm']} cm "
+              f"(ANSUR II, femmes) ; épaisseur <= {ref['epaisseur_max_cm']} cm (HYPOTHÈSE, source manquante)",
+              f"contrôles croisés : 0,108 H = {ref['controles_croises_cm']['drillis_contini_0_108_H']} cm ; ANSUR II "
+              f"{ref['controles_croises_cm']['ansur_ii_femmes']} cm",
+              f"B5 : longueur {m['longueur_cm']} cm ({hh['longueur_H']} H), largeur de paume {m['largeur_paume_cm']} cm "
+              f"({hh['largeur_paume_H']} H), épaisseur {m['epaisseur_paume_cm']} cm ({hh['epaisseur_paume_H']} H)",
+              f"Dummy 13 (rouge attendu) : longueur {d['longueur_cm']} cm, épaisseur {d['epaisseur_paume_cm']} cm -> "
+              + " ; ".join(rouge)]
+    err = cm.controle_proportions(m, ref)
+    if not rouge:
+        err.append("la règle ne rejette pas la main de Dummy 13 : elle ne contrôle rien")
+    etape("B5 1. proportions de la main selon le protocole (longueur, largeur, épaisseur, fraction de H) ; rouge sur "
+          "Dummy 13", lignes, err)
+
+    # --- 2. couplage
+    etape("B5 2. un degré de liberté par doigt : IPD/IPP 0,70 (Rijpkema & Girard), MCP/IPP 0,90 (choix de conception) ; "
+          "pouce à deux degrés de liberté",
+          [f"IPD = {B5.RAPPORT_IPD_IPP} IPP ; MCP = {B5.RAPPORT_MCP_IPP} IPP (choix de conception, aucun couplage "
+           f"anatomique fixe) ; pouce : opposition + flexion (IP = {B5.RAPPORT_IP_MCP_POUCE:.3f} MCP)"],
+          B5.controles_propres("L")
+          + ([] if {m_.nom for m_ in B5.MOUVEMENTS} >= {"pouce_opposition", "pouce_flexion"} else ["pouce : il faut deux DDL"]))
+
+    # --- 3. butées mesurées (boucle générale du build : rapport["modules"]["B5_main.<côté>"])
+    bt = _butees(rapport, "B5_main")
+    ms = {c: [amplitudes.Mesure(a["mouvement"], a["cible_deg"], a["butee_deg"])
+              for a in rapport["modules"][f"B5_main.{c}"]["amplitudes"]] for c in COTES}
+    lignes = [f"{c} : " + ", ".join(f"{k.replace('_flexion', '')} {v}°" for k, v in bt[c].items() if k.endswith("flexion")
+                                    and k.startswith(("majeur", "pouce"))) + " ; extensions "
+              + ", ".join(sorted({f'{v}°' for k, v in bt[c].items() if k.endswith('extension')})) for c in COTES]
+    err = cm.controle_butees(ms["L"]) + cm.controle_butees(ms["R"])
+    err += [f"{k} : L {bt['L'][k]}° != R {bt['R'][k]}°" for k in bt["L"] if bt["L"][k] != bt["R"].get(k)]
+    etape("B5 3. butées MCP 90°, IPP 100°, IPD 70° (AMA, actives) à +1° au plus ; extension à 0° (pas d'hyperextension) ; "
+          "G = D", lignes, err)
+
+    # --- 4. poing
+    po = cm.poing("L", butees=bt["L"])
+    inter = cm.interpenetrations(cm.poser(cm.pose_poing(po)))
+    lignes = [f"{dg} : fin de course t = {r['t_fin_deg']}° ({r['arret']}) ; MCP {r['angles_deg']['mcp']}° / IPP "
+              f"{r['angles_deg']['ipp']}° / IPD {r['angles_deg']['ipd']}° face aux cibles 90 / 100 / 70°"
+              for dg, r in po.items()] + [f"interpénétrations au poing : {inter or 'aucune'}"]
+    etape("B5 4. poing : la paume l'emporte sur les cibles (angles rapportés, pas substitués) ; aucune interpénétration",
+          lignes, [f"poing : {x}" for x in inter])
+
+    # --- 5. pince bout à bout, résolue, à trois longueurs
+    lignes, err = [], []
+    for k in (1.0, 0.9, 1.1):
+        p = B5.avec_longueur(B5.PARAMS.longueur_main * k)
+        s = cm.resoudre_pince("L", p)
+        inter = cm.interpenetrations(cm.poser(cm.pose_pince(s), "L", p))
+        lignes.append(f"longueur × {k} : résidu {s['residu_cm']} cm ; index t {s['t_index_deg']}° ; pouce opposition "
+                      f"{s['opposition_deg']}°, flexion {s['flexion_pouce_deg']}° ; bouts à {s['distance_bouts_cm']} cm, "
+                      f"face à face {s['face_a_face_deg']}° ; interpénétrations {inter or 'aucune'}")
+        if not s["ok"]:
+            err.append(f"× {k} : pas de pince (résidu {s['residu_cm']} cm)")
+        if s["face_a_face_deg"] >= 90.0:
+            err.append(f"× {k} : contact hors des bouts (face à face {s['face_a_face_deg']}°)")
+        if s["distance_bouts_cm"] <= cm.PLANCHER_CM:
+            err.append(f"× {k} : bouts en contact dur")
+        err += [f"× {k} : {x}" for x in inter]
+    lignes.append("pince pulpe contre pulpe : impossible sous ce couplage (IPD tendue exigée) — dette FR3DV2-16")
+    etape("B5 5. pince pouce–index bout à bout, résolue, qui survit à ± 10 % de longueur", lignes, err)
+
+    # --- 6. interpénétration (binaire) : repos et opposition du pouce
+    lignes, err = [f"exclusions ({len(cm.exclusions('L'))} paires d'os qui partagent un axe), écrites dans "
+                   f"{cm.ARTEFACT}"], []
+    for nom, pose in (("repos", None), ("opposition 60°", {"pouce": {"opposition": 60.0}}),
+                      ("opposition 120°", {"pouce": {"opposition": 120.0}})):
+        x = cm.interpenetrations(cm.poser(pose))
+        lignes.append(f"{nom} : {x or 'aucune'}")
+        err += [f"{nom} : {y}" for y in x]
+    etape("B5 6. aucune interpénétration : un doigt ne traverse ni la paume ni son voisin (exclusions écrites)", lignes,
+          err)
+
+    # --- 7. scène
+    chemin = RACINE / cm.ARTEFACT
+    if not chemin.is_file():
+        etape("B5 7. artefact de scène", [], [f"artefact absent ({cm.ARTEFACT}) : fr3d/blender/scene_mains.py"])
+        return
+    art = json.loads(chemin.read_text(encoding="utf-8"))
+    err = []
+    if art.get("parametres") != cm.parametres_scene():
+        err.append(f"artefact {cm.ARTEFACT} périmé : paramètres changés, relancer la scène")
+    if art.get("ossature", {}).get("reglages") != dummy13.reglages_dict():
+        err.append(f"artefact {cm.ARTEFACT} périmé : réglages de l'ossature changés")
+    if art.get("ossature", {}).get("coques_dans_la_scene"):
+        err.append(f"coques dans la scène : {art['ossature']['coques_dans_la_scene']}")
+    if art.get("exclusions") != {c: cm.exclusions(c) for c in COTES}:
+        err.append("liste d'exclusions de l'artefact différente du code")
+    if art.get("butees_modules_deg", {}).get("B5_main") != bt:
+        err.append("butées de la scène différentes de celles du build")
+    err += [f"scène : {e}" for e in art.get("erreurs", [])]
+    etape("B5 7. artefact de scène à jour, sans erreur, sans coque ; exclusions et butées identiques au build",
+          [f"{cm.ARTEFACT}, Blender {art.get('blender')}"], err)
+
+    coude = json.loads((RACINE / "fr3d/articulations/mesures_b3_coude.json").read_text(encoding="utf-8"))
+    lignes, err = [], []
+    for c in COTES:
+        j = art["repos"]["jeu_main_cuisse"][c]
+        ref_c = coude["jeu_main_hanche"]["coude"][c]["jeu_main_hanche_cm"]
+        lignes.append(f"{c} : main–cuisse avant (Dummy 13) {epaule.cm_h(j['avant_dummy13']['cuisse_cm'])} "
+                      f"({j['avant_dummy13']['paire_cuisse']}), après (B5) {epaule.cm_h(j['apres_b5']['cuisse_cm'])} "
+                      f"({j['apres_b5']['paire_cuisse']}) ; main–corps après {epaule.cm_h(j['apres_b5']['corps_cm'])} "
+                      f"({j['apres_b5']['paire_corps']})")
+        if abs(j["avant_dummy13"]["cuisse_cm"] - ref_c) > 1e-3:
+            err.append(f"{c} : la mesure « avant » ({j['avant_dummy13']['cuisse_cm']}) ne reproduit pas "
+                       f"mesures_b3_coude.json ({ref_c}) : avant / après non comparables")
+        if j["apres_b5"]["cuisse_cm"] is None or j["apres_b5"]["cuisse_cm"] < dummy13.JEU_MAIN_HANCHE_MIN_CM:
+            err.append(f"{c} : jeu main–cuisse {j['apres_b5']['cuisse_cm']} cm < {dummy13.JEU_MAIN_HANCHE_MIN_CM} cm")
+    lignes.append(f"repos : contacts main / corps {art['repos']['contacts_main_corps'] or 'aucun'} ; point bas "
+                  f"{art['repos']['sol']}")
+    etape("B5 8. jeu main–cuisse au repos mesuré avec la nouvelle main, avant / après (la paire de l'étape 4 reproduite)",
+          lignes, err + [f"repos : contact {x}" for x in art["repos"]["contacts_main_corps"]])
+
+    b24 = json.loads((RACINE / epaule.ARTEFACT).read_text(encoding="utf-8"))
+    lignes, err = [], []
+    for c in COTES:
+        for mv, r in art["poignet_b4"]["apres_b5"][c].items():
+            av = art["poignet_b4"]["avant_dummy13"][c][mv]
+            ref3 = b24["poignet"][c][mv]
+            lignes.append(f"{c} {mv} {r['butee_deg']}° : main / avant-bras {av['distances_cm']['main_avant_bras']} -> "
+                          f"{r['distances_cm']['main_avant_bras']} cm ; poignet / corps {av['distances_cm']['poignet_corps']}"
+                          f" -> {r['distances_cm']['poignet_corps']} ; main / corps {av['distances_cm']['main_corps']} -> "
+                          f"{r['distances_cm']['main_corps']} ({r['paires_les_plus_proches']['main_corps']})")
+            if r["butee_deg"] != b24["butees_modules_deg"]["B4"][c][mv]:
+                err.append(f"{c} {mv} : butée de B4 changée")
+            for k in ("main_avant_bras", "poignet_corps", "main_corps"):
+                if abs(av["distances_cm"][k] - ref3["distances_cm"][k]) > 1e-3:
+                    err.append(f"{c} {mv} {k} : « avant » {av['distances_cm'][k]} != étape 3 {ref3['distances_cm'][k]}")
+                if r["distances_cm"][k] is None or r["distances_cm"][k] <= cm.PLANCHER_CM:
+                    err.append(f"{c} {mv} {k} : contact avec la nouvelle main")
+            # jeux main / avant-bras du poignet inchangés par la nouvelle main (la paume ne s'approche pas de B4)
+            if abs(r["distances_cm"]["main_avant_bras"] - av["distances_cm"]["main_avant_bras"]) > 1e-3:
+                err.append(f"{c} {mv} : jeu main / avant-bras {av['distances_cm']['main_avant_bras']} -> "
+                           f"{r['distances_cm']['main_avant_bras']} cm ({r['paires_les_plus_proches']['main_avant_bras']})")
+    etape("B5 9. poignet B4 intact : butées et jeux main / avant-bras inchangés avec la nouvelle main (avant = étape 3 "
+          "reproduite)",
+          lignes, err)
+
+    lignes = [f"{nom}, {nb} : contacts main / corps {r['contacts_main_corps'] or 'aucun'} ; point bas "
+              f"{r['sol']['z_cm']} cm ({r['sol']['piece']})" for nom, x in art["poses"].items() for nb, r in x["bras"].items()]
+    err = [f"{nom} {nb} : {y}" for nom, x in art["poses"].items() for nb, r in x["bras"].items()
+           for y in r["contacts_main_corps"]]
+    err += [f"{nom} {nb} : sous le sol" for nom, x in art["poses"].items() for nb, r in x["bras"].items()
+            if r["sol"]["z_cm"] < 0]
+    etape("B5 10. main ouverte, poing, pince sur le corps entier (coude à 90° ; bras écartés de 20°) : aucun contact, "
+          "rien sous z = 0", lignes, err)
+
+    attendus = {"B5_main": sorted(bt["L"])}
+    err = cj.controle_degagement(art.get("degagement", {}), attendus)
+    if art.get("degagement") != cj.degagement(art["butees"], cj.H, ("B5_main",)):
+        err.append("section degagement différente des mesures de butée")
+    dmin = min(((e["cm"], k, e["paire"]) for k, e in art["degagement"]["B5_main"]["L"].items()), key=lambda x: x[0])
+    etape("B5 11. dégagement par butée pour FR3DV2-24 (cm et fraction de H, paire nommée, exclusions écrites)",
+          [f"{len(bt['L'])} butées par côté ; la plus serrée : {dmin[1]} {dmin[0]} cm ({dmin[2]})"], err)
 
 
 def controles_orteils(b: Build, rapport: dict):

@@ -7,8 +7,8 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 
-from fr3d.articulations import (a1_lombaire, a4_cou, b2_epaule, b3_coude, b4_poignet, c1_hanche, c2_genou, c3_cheville,
-                                 c4_orteils)
+from fr3d.articulations import (a1_lombaire, a4_cou, b2_epaule, b3_coude, b4_poignet, b5_main, c1_hanche, c2_genou,
+                                 c3_cheville, c4_orteils)
 from fr3d.conventions import COTES, nom_os
 from fr3d.measures.proportions import cote as mesure
 from fr3d.mesh.maillage import Vec
@@ -61,6 +61,9 @@ def os_du_squelette() -> list[Os]:
         for nom, (t, q) in sorted(b4_poignet.os_du_module(c).items(), key=lambda kv: ("radius", "carpe", "main").index(kv[0])):
             out.append(Os(nom_os(nom, c), nom_os(parent, c), t, q))
             parent = nom
+        # B5 main (étape 7) : main (B4) -> p1 -> p2 -> p3 pour chaque doigt ; main -> métacarpien du pouce -> p1 -> p2
+        for nom, (t, q, par) in sorted(b5_main.os_du_module(c).items()):
+            out.append(Os(nom_os(nom, c), nom_os(par, c), t, q))
     return sorted(out, key=lambda o: o.nom)
 
 
