@@ -190,6 +190,10 @@
   },
   "coude_b3_largeur_cm": 5.0727,
   "ossature": {
+    "main": "dummy13",
+    "droite": "copie",
+    "statut_scene": "historique",
+    "historique": "monte l'avant-bras et la main de Dummy 13 en un bloc rigide, sans B4, et prend le poignet sur le repère `cuvette` de la main de Dummy 13 : la réparer serait refaire scene_epaule_poignet. Gelée au SHA 5c91e7a ; ce qu'elle possédait encore (angle de port de B3, jeu main–hanche) est mesuré dans la scène pivot (scene_mains), l'ancre « B5 8 » lit toujours son artefact gelé.",
     "clip_de_coude_monte": false,
     "coques_dans_la_scene": [],
     "coques_importees_puis_supprimees": [
@@ -229,6 +233,33 @@
       "resolution": [
         2880,
         1800
+      ],
+      "vue": "face",
+      "matrice_monde": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          8e-06
+        ],
+        [
+          0.0,
+          -0.0,
+          -1.0,
+          -2000.0
+        ],
+        [
+          0.0,
+          1.0,
+          -0.0,
+          83.199997
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
       ]
     },
     "profil": {
@@ -237,6 +268,33 @@
       "resolution": [
         2880,
         1800
+      ],
+      "vue": "profil",
+      "matrice_monde": [
+        [
+          -0.0,
+          0.0,
+          1.0,
+          2000.0
+        ],
+        [
+          1.0,
+          0.0,
+          0.0,
+          -11.138107
+        ],
+        [
+          0.0,
+          1.0,
+          -0.0,
+          83.199997
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
       ]
     }
   },

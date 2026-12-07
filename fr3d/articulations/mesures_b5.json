@@ -299,6 +299,9 @@
     }
   },
   "ossature": {
+    "main": "b5",
+    "droite": "miroir",
+    "statut_scene": "vivante",
     "reglages": {
       "genou_cm_160": 2.9,
       "epaules_cm_160": 0.0,
@@ -555,6 +558,14 @@
           "paire_corps": "FR2_sq_main_pouce_cmc_manchon.R / FR2_sq_hanche_coque_bas.R"
         }
       }
+    }
+  },
+  "b3_scene_pivot": {
+    "L": {
+      "angle_port_deg": 15.0
+    },
+    "R": {
+      "angle_port_deg": 15.0
     }
   },
   "poignet_b4": {
@@ -2827,7 +2838,7 @@
         },
         "annulaire_mcp_flexion": {
           "butee_deg": 90.688,
-          "distance_cm": 0.2858,
+          "distance_cm": 0.3594,
           "paire": "FR2_sq_main_annulaire_bout.R / D13_thigh.R",
           "cible": "corps",
           "pose": {
@@ -2843,7 +2854,7 @@
               "paire": "FR2_sq_main_annulaire_mcp_tenon.R / FR2_sq_main_majeur_mcp_tenon.R"
             },
             "corps": {
-              "cm": 0.2858,
+              "cm": 0.3594,
               "paire": "FR2_sq_main_annulaire_bout.R / D13_thigh.R"
             }
           },
@@ -3925,8 +3936,8 @@
         },
         "annulaire_mcp_flexion": {
           "butee_deg": 90.688,
-          "cm": 0.2858,
-          "H": 0.00179,
+          "cm": 0.3594,
+          "H": 0.00225,
           "paire": "FR2_sq_main_annulaire_bout.R / D13_thigh.R",
           "cible": "corps",
           "pose": {
@@ -4502,6 +4513,33 @@
       "resolution": [
         2880,
         1640
+      ],
+      "vue": "face",
+      "matrice_monde": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          -0.0,
+          -1.0,
+          -2000.0
+        ],
+        [
+          0.0,
+          1.0,
+          -0.0,
+          76.942764
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
       ]
     },
     "ouverte_trois-quarts": {
@@ -4510,6 +4548,33 @@
       "resolution": [
         2880,
         1640
+      ],
+      "vue": "trois-quarts",
+      "matrice_monde": [
+        [
+          0.707107,
+          -0.0,
+          0.707107,
+          1409.447754
+        ],
+        [
+          0.707107,
+          -0.0,
+          -0.707107,
+          -1418.979248
+        ],
+        [
+          0.0,
+          1.0,
+          -0.0,
+          76.942764
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
       ]
     },
     "poing_face": {
@@ -4518,6 +4583,33 @@
       "resolution": [
         2880,
         1640
+      ],
+      "vue": "face",
+      "matrice_monde": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          -0.0,
+          -1.0,
+          -2000.0
+        ],
+        [
+          0.0,
+          1.0,
+          -0.0,
+          76.942764
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
       ]
     },
     "poing_trois-quarts": {
@@ -4526,6 +4618,33 @@
       "resolution": [
         2880,
         1640
+      ],
+      "vue": "trois-quarts",
+      "matrice_monde": [
+        [
+          0.707107,
+          -0.0,
+          0.707107,
+          1408.649536
+        ],
+        [
+          0.707107,
+          -0.0,
+          -0.707107,
+          -1419.777466
+        ],
+        [
+          0.0,
+          1.0,
+          -0.0,
+          76.942764
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
       ]
     },
     "pince_face": {
@@ -4534,6 +4653,33 @@
       "resolution": [
         2880,
         1640
+      ],
+      "vue": "face",
+      "matrice_monde": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          -0.0,
+          -1.0,
+          -2000.0
+        ],
+        [
+          0.0,
+          1.0,
+          -0.0,
+          76.942764
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
       ]
     },
     "pince_trois-quarts": {
@@ -4542,6 +4688,33 @@
       "resolution": [
         2880,
         1640
+      ],
+      "vue": "trois-quarts",
+      "matrice_monde": [
+        [
+          0.707107,
+          -0.0,
+          0.707107,
+          1410.825684
+        ],
+        [
+          0.707107,
+          -0.0,
+          -0.707107,
+          -1417.601318
+        ],
+        [
+          0.0,
+          1.0,
+          -0.0,
+          76.942764
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
       ]
     },
     "comparaison_face": {
@@ -4550,6 +4723,33 @@
       "resolution": [
         2880,
         1640
+      ],
+      "vue": "face",
+      "matrice_monde": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          23.240204
+        ],
+        [
+          0.0,
+          -0.0,
+          -1.0,
+          -2000.0
+        ],
+        [
+          0.0,
+          1.0,
+          -0.0,
+          70.341766
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
       ]
     }
   },

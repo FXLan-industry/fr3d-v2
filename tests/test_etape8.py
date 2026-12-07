@@ -1,0 +1,167 @@
+"""FR3DV2-4 étape 8, PR A : contrôles d'ossature montée, de symétrie miroir, de ligne de base et de vue des planches.
+Chaque contrôle a son rouge : il échoue sur un artefact ou une planche fabriqués pour être faux, ou sur la ligne de
+base 5c91e7a elle-même."""
+import copy
+import json
+import unittest
+from pathlib import Path
+
+from fr3d.checks import ossature as co
+from fr3d.render import vues
+from fr3d.render.planches import VUES
+
+RACINE = Path(__file__).resolve().parents[1]
+BASE = RACINE / co.DOSSIER_LIGNE_DE_BASE
+B5 = "fr3d/articulations/mesures_b5.json"
+
+
+def base(p):
+    return co.lire_json(BASE / p.replace("/", "__"))
+
+
+class TestOssatureMontee(unittest.TestCase):
+    def test_main_montee(self):
+        self.assertEqual(co.main_montee(["D13_hand.L", "D13_thigh.L"]), "dummy13")
+        self.assertEqual(co.main_montee(["FR2_sq_main_paume.L", "D13_thigh.L"]), "b5")
+        self.assertEqual(co.main_montee(["D13_thigh.L"]), "aucune")
+        with self.assertRaises(ValueError):
+            co.main_montee(["FR2_sq_main_paume.L", "D13_hand.R"])
+
+    def test_rouge_sur_les_artefacts_d_avant_5c91e7a(self):
+        """Tous les artefacts tels qu'à 5c91e7a (copies de la ligne de base) n'ont pas le champ : rouge."""
+        for p, att in co.SCENES.items():
+            e = co.controle_ossature(p, base(p), att)
+            self.assertTrue(any("ossature.main absent" in x for x in e), (p, e))
+
+    def test_rouge_scene_rejouee_avec_l_ancienne_main(self):
+        art = co.lire_json(RACINE / B5)
+        faux = copy.deepcopy(art)
+        faux["ossature"]["main"] = "dummy13"
+        self.assertTrue(co.controle_ossature(B5, faux, co.SCENES[B5]))
+        self.assertEqual(co.controle_ossature(B5, art, co.SCENES[B5]), [])
+
+    def test_rouge_table_changee_scene_non_rejouee(self):
+        """La PR B passera une scène vivante à « b5 » : son artefact actuel devient rouge tant qu'elle n'est pas rejouée."""
+        p = "fr3d/articulations/mesures_a1_a4.json"
+        att = dict(co.SCENES[p], main="b5")
+        self.assertTrue(co.controle_ossature(p, co.lire_json(RACINE / p), att))
+
+    def test_artefacts_actuels_conformes(self):
+        for p, att in co.SCENES.items():
+            self.assertEqual(co.controle_ossature(p, co.lire_json(RACINE / p), att), [], p)
+
+    def test_geles(self):
+        for p, sha in co.GELES.items():
+            self.assertEqual(co.sha256(RACINE / p), sha, p)
+            self.assertEqual(co.SCENES[p]["statut"], "historique")
+
+
+class TestSymetrie(unittest.TestCase):
+    def test_miroir_nom(self):
+        self.assertEqual(co.miroir_nom("FR2_sq_main_a.L / D13_thigh.L"), "FR2_sq_main_a.R / D13_thigh.R")
+        self.assertEqual(co.miroir_nom("FR2_os_main.R"), "FR2_os_main.L")
+        self.assertEqual(co.miroir_nom("x.Lateral"), "x.Lateral")
+
+    def test_tolerance_de_calcul(self):
+        self.assertEqual(co.ecarts_symetrie({"a": 1.0}, {"a": 1.0001}), [])
+        self.assertEqual(len(co.ecarts_symetrie({"a": 1.0}, {"a": 1.0003})), 1)
+        self.assertEqual(len(co.ecarts_symetrie({"p": "x.L / y.L"}, {"p": "x.R / y.L"})), 1)
+        self.assertEqual(co.ecarts_symetrie({"sol": {"z": 1}}, {"sol": {"z": 2}}), [])
+
+    def test_rouge_annulaire_sur_la_ligne_de_base(self):
+        """Le contrôle échoue sur mesures_b5.json de 5c91e7a : l'annulaire, 0,3594 cm à gauche, 0,2858 à droite."""
+        _, err = co.controle_symetrie_b5(base(B5))
+        # la section b3_scene_pivot n'existait pas à 5c91e7a (ajoutée par cette PR) : elle est absente, à part
+        err = [e for e in err if not e.startswith("b3_scene_pivot")]
+        self.assertEqual(len(err), 4, err)
+        self.assertTrue(all("annulaire_mcp_flexion" in e for e in err), err)
+        self.assertTrue(any("0.3594" in e and "0.2858" in e for e in err), err)
+
+    def test_vert_apres_correctif(self):
+        _, err = co.controle_symetrie_b5(co.lire_json(RACINE / B5))
+        self.assertEqual(err, [])
+
+
+class TestLigneDeBase(unittest.TestCase):
+    def test_copies_integres(self):
+        for ligne in (BASE / "SHA256SUMS").read_text(encoding="utf-8").splitlines():
+            h, nom, chemin, *_ = ligne.split()
+            self.assertEqual(co.sha256(BASE / nom), h, nom)
+            self.assertIn(chemin, co.SCENES)
+
+    def test_rouge_chiffre_non_declare(self):
+        art = co.lire_json(RACINE / B5)
+        faux = copy.deepcopy(art)
+        faux["butees"]["B5_main"]["L"]["majeur_mcp_flexion"]["distance_cm"] += 0.01
+        r = co.ecarts_ligne_de_base(base(B5), faux, co.AJOUTS, co.DELTAS_DECLARES[B5])
+        self.assertEqual([x[0] for x in r["non_declares"]], ["butees/B5_main/L/majeur_mcp_flexion/distance_cm"])
+
+    def test_seul_l_annulaire_bouge(self):
+        for p in co.SCENES:
+            r = co.ecarts_ligne_de_base(base(p), co.lire_json(RACINE / p), co.AJOUTS, co.DELTAS_DECLARES.get(p))
+            self.assertEqual(r["non_declares"], [], p)
+            self.assertEqual(len(r["declares"]), len(co.DELTAS_DECLARES.get(p, {})), p)
+
+
+class TestVues(unittest.TestCase):
+    def test_mesure_des_quatre_vues(self):
+        m = {v: vues.mesurer(vues.rotation_camera(d)) for v, d in VUES.items()}
+        self.assertEqual((m["face"]["vue"], m["face"]["gauche_du_personnage_dans_l_image"]), ("face", "à droite"))
+        self.assertEqual((m["dos"]["vue"], m["dos"]["gauche_du_personnage_dans_l_image"]), ("dos", "à gauche"))
+        self.assertEqual((m["profil"]["vue"], m["profil"]["cote"]), ("profil", "gauche"))
+        self.assertEqual((m["trois-quarts"]["vue"], m["trois-quarts"]["cote"]), ("trois-quarts", "avant gauche"))
+        self.assertAlmostEqual(m["trois-quarts"]["azimut_deg"], 45.0)
+
+    def test_textes(self):
+        self.assertEqual(vues.vues_citees("les bouts à 0,05 cm, face à face"), [])
+        self.assertEqual(vues.vues_citees("Vue de face ; ossature nue"), ["face"])
+        self.assertEqual(vues.vues_citees("de profil, côté gauche"), ["profil"])
+        self.assertEqual(vues.cote_cite("Vue de trois-quarts (avant gauche)"), "gauche")
+
+    def _planche(self, vue_cam, **kw):
+        p = {"fichier": "face-max-poing.png", "vue": "face", "legende": "poing carré"}
+        p.update(kw)
+        return vues.controler_planche("X", p, {"objet": "cam", "source": "test", "matrice":
+                                               vues.rotation_camera(VUES[vue_cam])}, kw.get("page"))
+
+    def test_rouge_camera_de_dos_legende_de_face(self):
+        _, e = self._planche("dos")
+        self.assertTrue(any("vue mesurée « dos »" in x for x in e), e)
+        _, e = self._planche("face")
+        self.assertEqual(e, [])
+
+    def test_rouge_legende_qui_cite_une_autre_vue(self):
+        _, e = self._planche("face", legende="de profil, le poing")
+        self.assertTrue(e)
+        page = {"textes": [{"texte": "Vue de dos ; ossature"}], "traits": []}
+        _, e = self._planche("face", page=page)
+        self.assertTrue(e)
+
+    def test_rouge_etiquettes_g_d_inversees(self):
+        page = {"textes": [], "traits": [{"texte": "G poing", "centre": [500, 0]}, {"texte": "D poing", "centre": [900, 0]}]}
+        _, e = self._planche("face", page=page)
+        self.assertTrue(any("G à gauche de D" in x for x in e), e)
+
+    def test_lire_rendus_yaml(self):
+        y = vues.lire_rendus_yaml((RACINE / "content/rendus/FR3DV2-4-passe-8/rendus.yaml").read_text(encoding="utf-8"))
+        self.assertEqual(y["passe"], "8")
+        self.assertEqual(len(y["planches"]), 7)
+        self.assertTrue(all({"fichier", "vue", "legende"} <= set(p) for p in y["planches"]))
+
+    def test_toutes_les_planches_publiees(self):
+        lignes, err, n = vues.controler(RACINE)
+        self.assertEqual(err, [])
+        pngs = sum(1 for d in (RACINE / "content/rendus").iterdir() for f in d.glob("*.png"))
+        self.assertEqual(n["planches"], pngs)
+
+    def test_poing_tranche_par_la_mesure(self):
+        lignes, _, _ = vues.controler(RACINE)
+        poing = [x for x in lignes if "face-max-poing.png" in x]
+        self.assertEqual(len(poing), 1)
+        self.assertIn("vue mesurée face", poing[0])
+        self.assertIn("relevée", poing[0])
+        self.assertIn("G à droite de D", poing[0])
+
+
+if __name__ == "__main__":
+    unittest.main()

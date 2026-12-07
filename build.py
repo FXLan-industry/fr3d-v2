@@ -99,7 +99,105 @@ def geometrie_et_controles(b: Build) -> dict:
     controles_jambe(b, rapport)
     controles_orteils(b, rapport)
     controles_main(b, rapport)
+    controles_etape8(b, rapport)
     return rapport
+
+
+def controles_etape8(b: Build, rapport: dict):
+    """FR3DV2-4 étape 8, PR A (docs/FR3DV2-4-etape8-pr-a.md) : ossature montée par chaque scène, gel des scènes
+    historiques, ligne de base 5c91e7a, symétrie miroir de B5, vue de chaque planche publiée, B3 dans la scène pivot."""
+    from fr3d.checks import ossature as co
+    from fr3d.render import vues
+    rapport["etape8"] = []
+
+    def etape(titre, lignes, erreurs):
+        for ligne in lignes:
+            print(f"        {ligne}")
+        b.etape(titre, erreurs)
+        rapport["etape8"].append({"controle": titre, "mesures": lignes, "erreurs": erreurs})
+
+    arts = {p: (co.lire_json(RACINE / p) if (RACINE / p).is_file() else None) for p in co.SCENES}
+
+    # --- 1. ossature montée (main, côté droit) : déclarée par l'artefact, attendue par la table
+    lignes, err = [], []
+    for p, att in co.SCENES.items():
+        if arts[p] is None:
+            err.append(f"{p} : artefact absent")
+            continue
+        o = arts[p].get("ossature", {})
+        lignes.append(f"{p} : main « {o.get('main', 'ABSENT')} », droite « {o.get('droite', 'ABSENT')} », scène "
+                      f"{o.get('statut_scene', 'ABSENT')} (attendu {att['main']} / {att['droite']} / {att['statut']})")
+        err += co.controle_ossature(p, arts[p], att)
+    etape("étape 8 — 1. chaque artefact déclare la main et le côté droit qu'il a montés, égaux à ceux de sa scène",
+          lignes, err)
+
+    # --- 5. scènes historiques gelées : empreinte
+    lignes, err = [], []
+    for p, sha in co.GELES.items():
+        s = co.sha256(RACINE / p)
+        lignes.append(f"{p} : sha256 {s[:16]}… (gelé : {(sha or 'NON FIXÉ')[:16]}…) — {co.SCENES[p]['script']}")
+        if s != sha:
+            err.append(f"{p} : l'artefact d'une scène historique a changé (sha256 {s[:16]}… ≠ {(sha or 'non fixé')[:16]}…)")
+    etape("étape 8 — 5. scene_coude et scene_longueurs gelées (historiques) : artefacts inchangés", lignes, err)
+
+    # --- 6. ligne de base 5c91e7a : copies intègres, et seuls les écarts déclarés
+    base = RACINE / co.DOSSIER_LIGNE_DE_BASE
+    sums = {}
+    if (base / "SHA256SUMS").is_file():
+        for ligne in (base / "SHA256SUMS").read_text(encoding="utf-8").splitlines():
+            h, nom, chemin, *_ = ligne.split()
+            sums[chemin] = (h, nom)
+    lignes, err = [], []
+    for p in co.SCENES:
+        if p not in sums:
+            err.append(f"{p} : absent de la ligne de base {co.LIGNE_DE_BASE}")
+            continue
+        h, nom = sums[p]
+        if co.sha256(base / nom) != h:
+            err.append(f"copie de ligne de base {nom} altérée")
+            continue
+        if arts[p] is None:
+            continue
+        r = co.ecarts_ligne_de_base(co.lire_json(base / nom), arts[p], co.AJOUTS, co.DELTAS_DECLARES.get(p))
+        lignes.append(f"{p} : {r['ajouts']} champ(s) ajouté(s) (déclaration, caméras), {len(r['declares'])} écart(s) "
+                      f"déclaré(s), {len(r['non_declares'])} non déclaré(s)")
+        lignes += [f"    DÉCLARÉ {s} : {a} -> {v} ({co.CAUSE_ANNULAIRE[:60]}…)" for s, a, v in r["declares"]]
+        err += [f"{p} : {s} : {a} -> {v} (écart non déclaré à la ligne de base {co.LIGNE_DE_BASE})"
+                for s, a, v in r["non_declares"]]
+        for s in co.DELTAS_DECLARES.get(p, {}):
+            if s not in {x[0] for x in r["declares"]}:
+                err.append(f"{p} : écart déclaré {s} {co.DELTAS_DECLARES[p][s]} non constaté")
+    etape(f"étape 8 — 6. ligne de base {co.LIGNE_DE_BASE} : aucun chiffre ne bouge hors des écarts déclarés", lignes, err)
+
+    # --- 3. symétrie miroir de B5, mesure par mesure
+    b5 = arts["fr3d/articulations/mesures_b5.json"]
+    if b5 is not None:
+        lignes, err = co.controle_symetrie_b5(b5)
+        etape(f"étape 8 — 3. B5 miroir exact : mesures gauche = droite, mouvement par mouvement (tolérance de calcul "
+              f"{co.TOLERANCE_SYMETRIE_CM} cm)", lignes, err)
+
+        # --- 5bis. ce que les scènes historiques possédaient encore, mesuré dans la scène pivot
+        coude = arts["fr3d/articulations/mesures_b3_coude.json"]
+        lignes, err = [], []
+        for c in COTES:
+            ap = (b5.get("b3_scene_pivot") or {}).get(c, {}).get("angle_port_deg")
+            ref = coude["angle_de_port_deg"][c]["futs_deg"]
+            lignes.append(f"{c} : angle de port de B3 dans la scène pivot {ap}° ; scène historique {ref}°")
+            if ap is None or abs(ap - 15.0) > 0.5:
+                err.append(f"{c} : angle de port {ap}° hors de 15° ± 0,5°")
+            elif abs(ap - ref) > 1e-3:
+                err.append(f"{c} : angle de port {ap}° ≠ scène historique {ref}°")
+        j = b5["repos"]["jeu_main_cuisse"]
+        lignes.append("jeu main–hanche « avant » (main de Dummy 13) : " + ", ".join(
+            f"{c} {j[c]['avant_dummy13']['cuisse_cm']} cm" for c in COTES) + " — ancre du contrôle B5 8 (scène gelée)")
+        etape("étape 8 — 5bis. angle de port de B3 et jeu main–hanche mesurés dans la scène pivot (scene_mains)",
+              lignes, err)
+
+    # --- 2. vue de chaque planche publiée
+    lignes, err, n = vues.controler(RACINE)
+    etape(f"étape 8 — 2. vue de chaque planche publiée mesurée sur sa caméra ({n['planches']} planches, {n['passes']} "
+          f"passes ; caméras relevées {n['relevees']}, reconstruites {n['reconstruites']}) : vue déclarée et légende "
+          "concordent", lignes, err)
 
 
 def controles_main(b: Build, rapport: dict):

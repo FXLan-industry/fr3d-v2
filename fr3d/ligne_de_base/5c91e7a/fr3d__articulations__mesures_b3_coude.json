@@ -1,0 +1,200 @@
+{
+  "ticket": "FR3DV2-4",
+  "module": "B3 coude",
+  "blender": "4.5.9 LTS",
+  "script": "fr3d/blender/scene_coude.py",
+  "silhouette": {
+    "hauteur_mesuree_cm": 160.0,
+    "bundle_sha256": "3c121505651140ceb4d69fd1d8923f7788ffadd81672f5be14845a5f2c75c137"
+  },
+  "parametres": {
+    "angle_port_deg": 15.0,
+    "part_humerale": 0.75,
+    "rayon_axe": 0.5,
+    "jeu_radial": 0.03,
+    "jeu_axial": 0.05,
+    "largeur_tenon": 2.4,
+    "rayon_tenon": 1.8,
+    "epaisseur_joue": 0.8,
+    "depassement_axe": 0.15,
+    "rayon_pont": 0.8,
+    "rayon_fut_bras": 0.8,
+    "rayon_fut_avant_bras": 0.8,
+    "rayon_bec": 0.45,
+    "butee_flexion_deg": 145.0,
+    "butee_extension_deg": 1.0,
+    "segments": 64,
+    "coupe_oeil": {
+      "bras": 0.575,
+      "avant_bras": 0.375
+    },
+    "recouvrement": {
+      "bras": 0.5,
+      "avant_bras": 2.0
+    }
+  },
+  "ossature": {
+    "reglages": {
+      "genou_cm_160": 2.9,
+      "epaules_cm_160": 0.0,
+      "epaule_haut_cm_160": 2.3,
+      "avant_bras_cm_160": 1.5,
+      "hanche_cm_160": 4.0,
+      "femur_cm_160": -3.454,
+      "avancee_hanche_cm_160": 3.0826
+    },
+    "elargissement_epaules_cm": 0.0,
+    "amincissement_barre_cm": 0.0,
+    "clip_de_coude_monte": false,
+    "coupes": {
+      "frame-upper-arm-2x": {
+        "plan_y_local_cm_figurine": 0.575,
+        "sommets_avant": 1844,
+        "sommets_apres": 1033,
+        "boucles_de_coupe": 1,
+        "ferme": true
+      },
+      "frame-forearm-2x": {
+        "plan_y_local_cm_figurine": -0.375,
+        "sommets_avant": 7097,
+        "sommets_apres": 6445,
+        "boucles_de_coupe": 2,
+        "ferme": true
+      },
+      "frame-hips": {
+        "jambes": true
+      },
+      "frame-thigh-2x": {
+        "jambes": true
+      },
+      "frame-shin-2x": {
+        "jambes": true
+      }
+    },
+    "jambes": "C1 / C2 / C3 (étape 5, PR B)",
+    "coques_dans_la_scene": [],
+    "coques_importees_puis_supprimees": [
+      "armor-abdomen",
+      "armor-abdomen-female",
+      "armor-crotch",
+      "armor-foot-2x",
+      "armor-forearm-2x",
+      "armor-head",
+      "armor-hip-2x",
+      "armor-inner-chest",
+      "armor-inner-chest-female",
+      "armor-knee-2x",
+      "armor-neck",
+      "armor-outer-chest",
+      "armor-outer-chest-female",
+      "armor-shin-2x",
+      "armor-shoulder-2x",
+      "armor-thigh-2x",
+      "armor-toe-2x",
+      "armor-upper-arm-2x",
+      "armor-waist"
+    ],
+    "ossature_importee_non_montee": [
+      "dummy13/frame-chest",
+      "dummy13/hand-fist-left",
+      "dummy13/hand-fist-right",
+      "dummy13/hand-grip-left",
+      "dummy13/hand-grip-right",
+      "torse_feminin/frame-abdomen"
+    ]
+  },
+  "angle_de_port_deg": {
+    "L": {
+      "futs_deg": 15.0,
+      "epaule_coude_poignet_deg": 15.0
+    },
+    "R": {
+      "futs_deg": 15.0,
+      "epaule_coude_poignet_deg": 15.0
+    }
+  },
+  "jeu_main_hanche": {
+    "plan": {
+      "L": {
+        "jeu_main_hanche_cm": -1.0,
+        "piece_la_plus_proche": "D13_thigh.L",
+        "jeu_avant_bras_hanche_cm": -1.0
+      },
+      "R": {
+        "jeu_main_hanche_cm": -1.0,
+        "piece_la_plus_proche": "D13_thigh.R",
+        "jeu_avant_bras_hanche_cm": -1.0
+      }
+    },
+    "coude": {
+      "L": {
+        "jeu_main_hanche_cm": 3.4416,
+        "piece_la_plus_proche": "D13_thigh.L",
+        "jeu_avant_bras_hanche_cm": 3.7894
+      },
+      "R": {
+        "jeu_main_hanche_cm": 3.4416,
+        "piece_la_plus_proche": "D13_thigh.R",
+        "jeu_avant_bras_hanche_cm": 3.7894
+      }
+    }
+  },
+  "valeur_contact": -1.0,
+  "flexion_max": {
+    "L": {
+      "flexion_deg": 145.0,
+      "premier_contact": [
+        "FR2_sq_coude_fut_avant_bras.L / FR2_sq_coude_pont.L"
+      ],
+      "centroide_main": [
+        10.9768,
+        -22.8721,
+        125.4342
+      ],
+      "centre_epaule": [
+        13.854,
+        -6.6174,
+        127.7948
+      ],
+      "en_avant_cm": 16.2547,
+      "en_dedans_cm": 2.8772
+    },
+    "R": {
+      "flexion_deg": 145.0,
+      "premier_contact": [
+        "FR2_sq_coude_fut_avant_bras.R / FR2_sq_coude_pont.R"
+      ],
+      "centroide_main": [
+        -10.9768,
+        -22.8721,
+        125.4342
+      ],
+      "centre_epaule": [
+        -13.854,
+        -6.6174,
+        127.7948
+      ],
+      "en_avant_cm": 16.2547,
+      "en_dedans_cm": 2.8772
+    }
+  },
+  "poses_rendues_deg": {
+    "90": 90.0,
+    "max": 145.0
+  },
+  "cameras": {
+    "face": {
+      "objet": "REF_camera_coude_face",
+      "ortho_scale_cm": 246.154
+    },
+    "trois-quarts": {
+      "objet": "REF_camera_coude_trois-quarts",
+      "ortho_scale_cm": 246.154
+    },
+    "profil": {
+      "objet": "REF_camera_coude_profil",
+      "ortho_scale_cm": 246.154
+    }
+  },
+  "erreurs": []
+}

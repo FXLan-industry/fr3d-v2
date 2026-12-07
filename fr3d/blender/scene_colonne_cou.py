@@ -50,6 +50,8 @@ from fr3d.blender import scene_epaule_poignet as sep  # noqa: E402
 from fr3d.checks import amplitudes as am  # noqa: E402
 from fr3d.checks import colonne as cc  # noqa: E402
 from fr3d.checks import coude as ccoude  # noqa: E402
+from fr3d.checks import ossature as co_ossature  # noqa: E402
+from fr3d.checks.ossature import DROITE  # noqa: E402
 from fr3d.exploration import dummy13 as d13  # noqa: E402
 from fr3d.exploration import silhouette as sil  # noqa: E402
 from fr3d.render.planches import VUES  # noqa: E402
@@ -134,10 +136,19 @@ class El:
         return self.local @ T[:3, :3].T + T[:3, 3]
 
 
-def elements(coupes, gabarits, mat, reglages: d13.Reglages = d13.REGLAGES, jambes: bool = True) -> list[El]:
+def elements(coupes, gabarits, mat, reglages: d13.Reglages = d13.REGLAGES, jambes: bool = True,
+             droite: str = "copie") -> list[El]:
     """`reglages` : l'ossature de Dummy 13 (étape 5, planche avant / après de la hanche ; défaut : courante).
     `jambes` : monte les jambes C1 / C2 / C3 (étape 5, PR B ; `coupes` doit alors contenir les coupes de
-    fr3d.blender.jambes) ; False : les jambes de Dummy 13 telles quelles (état d'avant la PR B)."""
+    fr3d.blender.jambes) ; False : les jambes de Dummy 13 telles quelles (état d'avant la PR B).
+    `droite` (FR3DV2-4 étape 8, PR A) : « copie » = la pièce droite de Dummy 13 est la MÊME pièce que la gauche, posée
+    par une rotation propre (la figurine imprime deux fois la même pièce ; d13.placements) ; « miroir » = la pièce droite
+    est le miroir par X = 0 de la gauche (docs/CONVENTIONS.md § 2), pour toute pièce dont les deux côtés viennent du même
+    fichier (les mains de Dummy 13, deux fichiers, ne changent pas). La cuisse et le bras de Dummy 13 ne sont pas
+    symétriques dans leur épaisseur (0,3545 cm d'écart de Hausdorff au miroir) : en « copie », une mesure qui tombe sur
+    cette zone diffère à gauche et à droite (docs/FR3DV2-4-etape8-pr-a.md § 3)."""
+    if droite not in DROITE:
+        raise ValueError(f"droite = {droite!r}, attendu {DROITE}")
     s = B3.echelle()
     P = {p.instance: p for p in d13.placements(reglages=reglages)}
     out = []
@@ -151,10 +162,16 @@ def elements(coupes, gabarits, mat, reglages: d13.Reglages = d13.REGLAGES, jambe
             co = ex.etirer_np(ex.coords_locales(g), p.etir)
             me.vertices.foreach_set("co", co.ravel())
             me.update()
-        A, t = p.affine()
+        gauche = P.get(nom[:-2] + ".L") if nom.endswith(".R") else None
+        if droite == "miroir" and gauche is not None and gauche.cle == p.cle:
+            A, t = gauche.affine()
+            S = np.diag((-1.0, 1.0, 1.0, 1.0))   # symétrie par X = 0 : la pièce droite est le miroir de la gauche
+        else:
+            A, t = p.affine()
+            S = np.eye(4)
         M = np.array(((A[0][0], A[0][1], A[0][2], t[0]), (A[1][0], A[1][1], A[1][2], t[1]),
                       (A[2][0], A[2][1], A[2][2], t[2]), (0, 0, 0, 1)))
-        base = np.array(Matrix.Scale(s, 4)) @ M
+        base = S @ np.array(Matrix.Scale(s, 4)) @ M
         c = nom[-1] if nom[-2:] in (".L", ".R") else None
         tronc, bras, groupe = "bassin", "fixe", "jambes"
         if nom == "D13_hips" or nom.startswith("D13_hip."):
@@ -385,7 +402,8 @@ def camera(sc, nom, vue, pts) -> dict:
     oc.location = centre - d * 2000.0
     oc.rotation_euler = d.to_track_quat("-Z", "Y").to_euler()
     sc.collection.objects.link(oc)
-    return {"objet": nom, "ortho_scale_cm": round(echelle, 3), "resolution": list(RESOLUTION)}
+    return {"objet": nom, "ortho_scale_cm": round(echelle, 3), "resolution": list(RESOLUTION),
+            **ex.releve_camera(oc, vue)}
 
 
 def v3(v):
@@ -583,7 +601,8 @@ def main():
         "silhouette": {"hauteur_mesuree_cm": s_info["hauteur_mesuree_cm"], "bundle_sha256": ex.sha256(Path(a.bundle)),
                        **mesures},
         "parametres": cc.parametres_scene(),
-        "ossature": {"reglages": d13.reglages_dict(), "retires": list(RETIRES), "coupes_bras": info_coupes,
+        "ossature": {**co_ossature.declaration([e.nom for e in els]),
+                     "reglages": d13.reglages_dict(), "retires": list(RETIRES), "coupes_bras": info_coupes,
                      "coques_dans_la_scene": sorted(o.name for o in bpy.data.objects if "fr3d_source" in o.keys()
                                                     and d13.classer(o["fr3d_source"]) == d13.COQUE),
                      **{k: v for k, v in prep.items() if k != "attaches"}},
