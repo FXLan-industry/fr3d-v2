@@ -1,0 +1,69 @@
+ticket: FR3DV2-15
+projet: fr3dv2
+passe: 2
+titre: Ossature nue de Dummy 13 dans la silhouette de 1,60 m — genou réglé, A-pose, jeu main-hanche
+date: 2026-12-07
+branche: fr3dv2-15-passe2
+commit: 123f1af
+script: fr3d/blender/rendu_exploration.py
+echantillons: 128
+eclairage: doux
+cotes_affichees: true
+note_cotes: >
+  Les seules valeurs affichées sont des mesures faites sur les maillages (écarts en fraction de H,
+  jeu main-hanche en cm, élargissement d'épaule) ; artefact fr3d/exploration/mesures_silhouette.json.
+  Aucune n'est à relever sur l'image.
+attribution: >
+  Ossature : Dummy 13 v1.0 et Dummy 13 Feminine torso, © 2024 Gabriel Rosiak (soozafone, Lucky 13 Toys),
+  CC BY 4.0, printables.com/model/981111 et printables.com/model/981895 — déshabillée (aucune coque),
+  attaches à boucle retirées, genou abaissé, mise à l'échelle et recolorée. Silhouette : Human Base
+  Meshes v1.4.1, Blender Foundation, CC0.
+planches:
+  - fichier: face-repos-ossature.png
+    vue: face
+    pose: repos
+    sujet: ossature
+    legende: "comparaison en A-pose des deux côtés (bras 21,7°, avant-bras 27,2°, mesurés sur la silhouette)"
+    largeur_px: 1920
+  - fichier: trois-quarts-repos-ossature.png
+    vue: trois-quarts
+    pose: repos
+    sujet: ossature
+    legende: "de trois-quarts, coudes, poignets et mains se comparent enfin : même pose des deux côtés"
+    largeur_px: 1920
+  - fichier: profil-repos-ossature.png
+    vue: profil
+    pose: repos
+    sujet: ossature
+    legende: "de profil, plus aucune boucle au crâne, aux chevilles ni au dos des clips de genou et de coude"
+    largeur_px: 1920
+  - fichier: face-repos-superposition.png
+    vue: face
+    pose: repos
+    sujet: superposition
+    legende: "l'ossature dans la silhouette à 40 % : genou et cheville sur leurs repères, épaule et coude un peu bas (cerclés)"
+    largeur_px: 1920
+  - fichier: trois-quarts-repos-superposition.png
+    vue: trois-quarts
+    pose: repos
+    sujet: superposition
+    legende: "de trois-quarts, les trois plus gros écarts de l'ossature sont tous au bras : épaule, coude, avant-bras"
+    largeur_px: 1920
+  - fichier: profil-repos-superposition.png
+    vue: profil
+    pose: repos
+    sujet: superposition
+    legende: "de profil, le pivot de cou en haut de la colonne : le crâne viendra avec la coque"
+    largeur_px: 1920
+  - fichier: face-repos-brasaucorps.png
+    vue: face
+    pose: repos
+    sujet: brasaucorps
+    legende: "bras le long du corps, ossature retenue : la main touche le bassin de l'ossature des deux côtés"
+    largeur_px: 1920
+  - fichier: face-repos-elargissement.png
+    vue: face
+    pose: repos
+    sujet: elargissement
+    legende: "proposition non appliquée : 2 cm de jeu demandent 14,2 cm d'épaules en plus, plus large que la silhouette"
+    largeur_px: 1920
