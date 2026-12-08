@@ -64,10 +64,11 @@ règle s'arrête à l'étape 1 et garde 73 % de la longueur du pied depuis le ta
 hypothèse (une peau ne dit pas où est le centre d'un os). Le paramètre `tete_metatarsiens_y` n'a donc pas changé ;
 le build rejoue la décision (`C4 1.`). Contrôlé : les barres restent dans le pied de la silhouette.
 
-**Inclinaison du pied au repos (décision 8 de l'étape 6)** : 0° — pied à plat, talon à 0. C'est un paramètre documenté
-(`c4_orteils.INCLINAISON_PIED_REPOS_DEG`, `pose_talon`, `hauteur_talon`) : un talon plus haut se règle par une pose
-(flexion plantaire de la cheville et extension des orteils du même angle, le pied pivote sur la tête des métatarsiens)
-sans reconstruire C3 ni C4. Voir `docs/modules/C4-orteils.md` § 5.
+**Inclinaison du pied au repos (décision 8 de l'étape 6)** : 0° — pied à plat, talon à 0, inchangée par la passe du
+pied. Le talon de 4 à 5 cm (décision de Tony, 2026-12-08) est une **pose mesurée**, `c4_orteils.pose_talon(hauteur)` :
+la cheville fournit une flexion plantaire de 13,8191° (4 cm) ou 17,3718° (5 cm), soit 28 % et 35 % de sa cible de
+50° ; il reste 37,18° et 33,63° avant la butée de 51°. C3 n'est pas reconstruit. Voir `docs/modules/C4-orteils.md` § 5
+et `docs/FR3DV2-4-passe-pied.md`.
 
 ## 4. Amplitudes (mesurées, dichotomie 0,1°)
 

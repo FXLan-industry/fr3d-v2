@@ -45,6 +45,7 @@ from fr3d.articulations import a4_cou as A4  # noqa: E402
 from fr3d.articulations import b2_epaule as B2  # noqa: E402
 from fr3d.articulations import b3_coude as B3  # noqa: E402
 from fr3d.articulations import b4_poignet as B4  # noqa: E402
+from fr3d.blender import cadre_scene as cs  # noqa: E402
 from fr3d.blender import exploration_dummy13 as ex  # noqa: E402
 from fr3d.checks import amplitudes as am  # noqa: E402
 from fr3d.checks import coude as cc  # noqa: E402
@@ -463,27 +464,10 @@ def instancier(coll, els, poses: dict, decal, mat, suffixe):
     return objs
 
 
-def camera(sc, nom, vue, pts) -> dict:
-    d = Vector(VUES[vue]).normalized()
-    haut = Vector((0, 0, 1))
-    droite = d.cross(haut).normalized()
-    us = [Vector(p).dot(droite) for p in pts]
-    zs = [p[2] for p in pts]
-    w, h = max(us) - min(us), max(zs) - min(zs)
-    ratio = RESOLUTION[0] / RESOLUTION[1]
-    echelle = max(1.10 * w, h / PART_CORPS * ratio)
-    cam = bpy.data.cameras.new(nom)
-    cam.type = "ORTHO"
-    cam.ortho_scale = echelle
-    cam.clip_start = 1.0
-    cam.clip_end = 10000.0
-    oc = bpy.data.objects.new(nom, cam)
-    centre = droite * ((min(us) + max(us)) / 2) + haut * ((min(zs) + max(zs)) / 2 + 0.01 * h)
-    oc.location = centre - d * 2000.0
-    oc.rotation_euler = d.to_track_quat("-Z", "Y").to_euler()
-    sc.collection.objects.link(oc)
-    return {"objet": nom, "ortho_scale_cm": round(echelle, 3), "resolution": list(RESOLUTION),
-            **ex.releve_camera(oc, vue)}
+def camera(sc, nom, vue, points: dict, objets) -> dict:
+    """Caméra de planche cadrée sur l'ossature (passe du pied : fr3d.blender.cadre_scene) ; composition inchangée
+    (PART_CORPS, marge de largeur 1,10)."""
+    return cs.camera(sc, nom, vue, points, objets, RESOLUTION, PART_CORPS, 1.10)
 
 
 def v3(v):
@@ -735,13 +719,15 @@ def main():
         for vue in ("face", "trois-quarts", "profil"):
             d = Vector(VUES[vue]).normalized()
             droite = d.cross(Vector((0, 0, 1))).normalized()
-            pts, corps_annot = [], []
+            pts, corps_annot, objets = {}, [], []
             for i, spec in enumerate(corps):
                 dec = tuple(droite * ((i - 1) * ECART))
                 coll = ex.collection(sc, f"PL_{sujet}_{vue}_{i}")
                 poses = {c: pose_de(*spec[c], butees, c) if spec[c] else {} for c in COTES}
                 objs = instancier(coll, els, poses, dec, mat, f"~{sujet}_{vue}_{i}")
-                pts += [q for o in objs.values() if o.get("fr3d_source_ossature") for q in ex.sommets_monde(o)]
+                pts.update(cs.points_ossature(objs.values()))      # ossature seule (passe du pied)
+                pts[f"crane:corps_{i}"] = [cs.sommet_crane(np.eye(4), dec)]   # tronc au repos dans cette scène
+                objets += list(objs.values())
                 D = Vector(dec)
                 M = {c: matrices(c, poses[c]) for c in COTES}
 
@@ -763,13 +749,14 @@ def main():
                         ann["poses"][c] = {"sujet": spec[c][0], "mouvement": spec[c][1],
                                            "butee_deg": butees["B2" if spec[c][0] == "epaule" else "B4"][c][spec[c][1]]}
                 corps_annot.append(ann)
-            cam = camera(sc, f"REF_camera_{sujet}_{vue}", vue, pts)
+            cam = camera(sc, f"REF_camera_{sujet}_{vue}", vue, pts, objets)
             cams[f"{sujet}_{vue}"] = cam
             annot["planches"][sujet][vue] = corps_annot
     for o in list(gabarits.values()) + list(coupes.values()):
         bpy.data.objects.remove(o, do_unlink=True)
     sc.render.resolution_x, sc.render.resolution_y = RESOLUTION
     annot.update({"cameras": cams, "epaule": epaule, "poignet": poignet, "b3": b3, "butees": butees})
+    erreurs += cs.erreurs_debord(cams)
     t = bpy.data.texts.new("FR3D_epaule_poignet")
     t.write(json.dumps(annot, ensure_ascii=False))
     sortie = Path(a.sortie)

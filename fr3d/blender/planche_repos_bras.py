@@ -183,7 +183,7 @@ def construire(a, ang):
             D = np.array(dec)
             corps.append({"cle": k, "titre": titre, "decalage": list(dec),
                           "temoins": {c: [list(np.array(t) + D) for t in mesures[k][c]["temoins"]] for c in COTES}})
-        cams[vue] = scc.camera(sc, f"REF_camera_{SUJET}_{vue}", vue, pts)
+        cams[vue] = scc.camera_historique(sc, f"REF_camera_{SUJET}_{vue}", vue, pts)
         annot[vue] = corps
     coques = sorted(o.name for o in bpy.data.objects if "fr3d_source" in o.keys()
                     and d13.classer(o["fr3d_source"]) == d13.COQUE)

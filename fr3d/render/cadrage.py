@@ -99,6 +99,78 @@ def cadre(points: dict, d, resolution: tuple) -> dict:
             "pieces_provisoires": refus}
 
 
+# ------------------------------------------------------------------------- scènes vivantes (passe du pied)
+# Les cinq scènes vivantes (scene_colonne_cou, scene_epaule_poignet, scene_jambes, scene_orteils, scene_mains) cadraient
+# leurs planches sur les sommets de TOUTES les pièces montées, celles de Dummy 13 comprises (dette de la PR C, § 10).
+# Depuis la passe du pied, elles gardent leur composition (plusieurs corps côte à côte, part de hauteur, marge de
+# largeur : leurs constantes ne changent pas) mais les POINTS du cadre viennent de l'ossature seule :
+#   - les sommets posés des pièces des modules (`FR2_*`) : l'enveloppe des os construits ;
+#   - des points nommés : le sommet du crâne posé (queue de l'os `tete`, 160,00 cm au repos), seul repère de la
+#     hauteur qui ne soit pas porté par une pièce, et ce que la scène désigne (articulation visée, repère de mesure).
+# Une source `D13_*` est refusée (ValueError). Les pièces provisoires n'entrent que dans le CONTRÔLE de débord
+# (`debord`) : une pièce de Dummy 13 qui sortirait de l'image fait échouer la scène, elle ne recadre jamais.
+REGLE_SCENE = ("points = sommets posés des pièces FR2_* + points nommés (sommet du crâne posé, repères de la scène), "
+               f"aucune pièce {'/'.join(PROVISOIRES)} ; échelle = max(marge_largeur × étendue horizontale, hauteur / "
+               "part_corps × largeur/hauteur de l'image) ; centre = milieu de l'étendue, relevé de 1 % de la hauteur ; "
+               "constantes de composition de chaque scène inchangées ; débord des pièces provisoires contrôlé, jamais "
+               "cadré")
+
+
+def cadre_scene(points: dict, d, resolution: tuple, part_corps: float, marge_largeur: float) -> dict:
+    """Le cadre d'une caméra de scène vivante, calculé sur l'ossature : `points` = {source: [(x, y, z), …]}, source =
+    nom d'une pièce FR2_* ou d'un point nommé (« crane:… », « repere:… »). Même composition que les caméras historiques
+    des scènes (part de hauteur `part_corps`, marge de largeur `marge_largeur`), mais aucune source provisoire."""
+    sources = sorted(points)
+    refus = [s for s in sources if provisoire(s) or provisoire(s.split(":", 1)[-1])]
+    if refus:
+        raise ValueError(f"cadre calculé sur des pièces provisoires : {refus[:5]}")
+    if not sources:
+        raise ValueError("cadre sans point d'ossature")
+    r, _ = axes_image(d)
+    us, zs = [], []
+    for s in sources:
+        for p in points[s]:
+            us.append(sum(p[i] * r[i] for i in range(3)))
+            zs.append(p[2])
+    w, h = max(us) - min(us), max(zs) - min(zs)
+    ratio = resolution[0] / resolution[1]
+    echelle = max(marge_largeur * w, h / part_corps * ratio)
+    uc = (min(us) + max(us)) / 2
+    zc = (min(zs) + max(zs)) / 2 + 0.01 * h
+    centre = [uc * r[i] + (zc if i == 2 else 0.0) for i in range(3)]
+    nommes = sorted(s for s in sources if ":" in s)
+    return {"source": SOURCE, "regle": REGLE_SCENE, "composition": {"part_corps": part_corps,
+                                                                     "marge_largeur": marge_largeur},
+            "echelle_cm": round(echelle, 3), "centre": [round(x, 4) for x in centre],
+            "etendue_cm": [round(w, 3), round(h, 3)], "points": len(us), "sources": len(sources),
+            "points_nommes": nommes,
+            "familles": sorted({"_".join(s.split("_")[:3]) for s in sources if ":" not in s}),
+            "pieces_provisoires": []}
+
+
+def debord(cadre_: dict, d, resolution: tuple, objets: dict) -> dict:
+    """Contrôle (pas un calcul de cadre) : la plus petite marge, en cm du plan des corps et en px de l'image maître,
+    entre un sommet de N'IMPORTE QUELLE pièce montée (Dummy 13 comprise) et le bord de l'image ; négative = la pièce
+    sort de l'image. `objets` = {nom: [(x, y, z), …]}."""
+    r, _ = axes_image(d)
+    w_px, h_px = resolution
+    k = cadre_["echelle_cm"] / max(w_px, h_px)           # cm par px
+    demi_l, demi_h = w_px * k / 2, h_px * k / 2
+    c = cadre_["centre"]
+    uc = sum(c[i] * r[i] for i in range(3))
+    zc = c[2]
+    pire = None
+    for nom in sorted(objets):
+        for p in objets[nom]:
+            u = sum(p[i] * r[i] for i in range(3)) - uc
+            z = p[2] - zc
+            m = min(demi_l - abs(u), demi_h - abs(z))
+            if pire is None or m < pire[0]:
+                pire = (m, nom)
+    return {"marge_min_cm": round(pire[0], 3), "marge_min_px": round(pire[0] / k, 1), "objet": pire[1],
+            "provisoire": provisoire(pire[1])}
+
+
 def marge_figure_px(occupe, echelle: float) -> dict:
     """Marge (px de l'image maître) entre la figure rendue et chaque bord de l'image. `occupe` : masque (lignes du haut
     en bas, booléens) rendu à une résolution réduite ; `echelle` = px maître par px de masque."""

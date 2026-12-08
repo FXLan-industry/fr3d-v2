@@ -45,6 +45,7 @@ from fr3d.articulations import b2_epaule as B2  # noqa: E402
 from fr3d.articulations import b3_coude as B3  # noqa: E402
 from fr3d.articulations import b4_poignet as B4  # noqa: E402
 from fr3d.articulations import b5_main as B5  # noqa: E402
+from fr3d.blender import cadre_scene as cs  # noqa: E402
 from fr3d.blender import exploration_dummy13 as ex  # noqa: E402
 from fr3d.blender import jambes as jb  # noqa: E402
 from fr3d.blender import scene_epaule_poignet as sep  # noqa: E402
@@ -408,7 +409,16 @@ def instancier(coll, els, Mt, decal, suffixe, bras=None, jambes=None):
     return objs
 
 
-def camera(sc, nom, vue, pts) -> dict:
+def camera(sc, nom, vue, points: dict, objets) -> dict:
+    """Caméra de planche cadrée sur l'ossature (passe du pied : fr3d.blender.cadre_scene) ; composition inchangée
+    (PART_CORPS, marge de largeur 1,06)."""
+    return cs.camera(sc, nom, vue, points, objets, RESOLUTION, PART_CORPS, 1.06)
+
+
+def camera_historique(sc, nom, vue, pts) -> dict:
+    """HISTORIQUE — la caméra des passes publiées et gelées (planche_hanche, passe 5 ; planche_repos_bras, passe 9) :
+    elle cadre les points que lui passe l'appelant (pièces de Dummy 13 comprises). Aucune scène vivante ne l'appelle
+    (contrôle « passe du pied — 3. ») ; ces planches ne sont jamais re-rendues (étape 8 — 13.)."""
     d = Vector(VUES[vue]).normalized()
     haut = Vector((0, 0, 1))
     droite = d.cross(haut).normalized()
@@ -703,13 +713,15 @@ def main():
         for vue in ("face", "trois-quarts", "profil"):
             d = Vector(VUES[vue]).normalized()
             droite = d.cross(Vector((0, 0, 1))).normalized()
-            pts, corps = [], []
+            pts, corps, objets = {}, [], []
             for i, mv in enumerate(POSES_PLANCHE):
                 dec = tuple(droite * ((i - 2) * ECART))
                 coll = ex.collection(sc, f"PL_{sujet}_{vue}_{i}")
                 Mt = matrices_tronc(None if mv == "repos" else sujet, None if mv == "repos" else mv, butees)
                 objs = instancier(coll, els, Mt, dec, f"~{sujet}_{vue}_{i}", bras_poses.get((sujet, mv)))
-                pts += [q for o in objs.values() if o.get("fr3d_source_ossature") for q in ex.sommets_monde(o)]
+                pts.update(cs.points_ossature(objs.values()))      # ossature seule (passe du pied)
+                pts[f"crane:corps_{i}"] = [cs.sommet_crane(Mt["tete"], dec)]
+                objets += list(objs.values())
                 if mv == "repos":
                     so = bpy.data.objects.new(f"REF_silhouette~{sujet}_{vue}", me_sil)
                     so.data.materials.clear()
@@ -731,13 +743,14 @@ def main():
                                                          mesures["retenu"]["hanche_z_cm"])) + D),
                        "hanche_ossature": v3(np.array(A1.repere_ossature("hanche")) + D)}
                 corps.append(ann)
-            cams[f"{sujet}_{vue}"] = camera(sc, f"REF_camera_{sujet}_{vue}", vue, pts)
+            cams[f"{sujet}_{vue}"] = camera(sc, f"REF_camera_{sujet}_{vue}", vue, pts, objets)
             annot["planches"][sujet][vue] = corps
     bpy.data.objects.remove(s_obj, do_unlink=True)
     for o in list(gabarits.values()) + list(coupes.values()):
         bpy.data.objects.remove(o, do_unlink=True)
     sc.render.resolution_x, sc.render.resolution_y = RESOLUTION
     annot.update({"cameras": cams, "resultats": resultats, "butees": butees, "silhouette": mesures["retenu"]})
+    erreurs += cs.erreurs_debord(cams)
     t = bpy.data.texts.new("FR3D_colonne_cou")
     t.write(json.dumps(annot, ensure_ascii=False))
     sortie = Path(a.sortie)

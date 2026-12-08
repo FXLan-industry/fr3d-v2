@@ -6791,18 +6791,64 @@
   "cameras": {
     "colonne_face": {
       "objet": "REF_camera_colonne_face",
-      "ortho_scale_cm": 479.488,
+      "ortho_scale_cm": 493.584,
       "resolution": [
         2880,
         1640
       ],
+      "cadre": {
+        "source": "ossature",
+        "regle": "points = sommets posés des pièces FR2_* + points nommés (sommet du crâne posé, repères de la scène), aucune pièce D13_ ; échelle = max(marge_largeur × étendue horizontale, hauteur / part_corps × largeur/hauteur de l'image) ; centre = milieu de l'étendue, relevé de 1 % de la hauteur ; constantes de composition de chaque scène inchangées ; débord des pièces provisoires contrôlé, jamais cadré",
+        "composition": {
+          "part_corps": 0.7,
+          "marge_largeur": 1.06
+        },
+        "echelle_cm": 493.584,
+        "centre": [
+          -1.5481,
+          0.0,
+          81.8695
+        ],
+        "etendue_cm": [
+          465.645,
+          159.45
+        ],
+        "points": 526885,
+        "sources": 2965,
+        "points_nommes": [
+          "crane:corps_0",
+          "crane:corps_1",
+          "crane:corps_2",
+          "crane:corps_3",
+          "crane:corps_4"
+        ],
+        "familles": [
+          "FR2_sq_cheville",
+          "FR2_sq_cou",
+          "FR2_sq_coude",
+          "FR2_sq_epaule",
+          "FR2_sq_genou",
+          "FR2_sq_hanche",
+          "FR2_sq_lombaire",
+          "FR2_sq_main",
+          "FR2_sq_orteils",
+          "FR2_sq_poignet"
+        ],
+        "pieces_provisoires": [],
+        "debord": {
+          "marge_min_cm": 13.969,
+          "marge_min_px": 81.5,
+          "objet": "FR2_sq_main_majeur_bout.R~colonne_face_0",
+          "provisoire": false
+        }
+      },
       "vue": "face",
       "matrice_monde": [
         [
           1.0,
           0.0,
           0.0,
-          -3.381042
+          -1.5481
         ],
         [
           0.0,
@@ -6814,7 +6860,7 @@
           0.0,
           1.0,
           -0.0,
-          84.091881
+          81.869499
         ],
         [
           0.0,
@@ -6826,30 +6872,76 @@
     },
     "colonne_trois-quarts": {
       "objet": "REF_camera_colonne_trois-quarts",
-      "ortho_scale_cm": 480.015,
+      "ortho_scale_cm": 493.831,
       "resolution": [
         2880,
         1640
       ],
+      "cadre": {
+        "source": "ossature",
+        "regle": "points = sommets posés des pièces FR2_* + points nommés (sommet du crâne posé, repères de la scène), aucune pièce D13_ ; échelle = max(marge_largeur × étendue horizontale, hauteur / part_corps × largeur/hauteur de l'image) ; centre = milieu de l'étendue, relevé de 1 % de la hauteur ; constantes de composition de chaque scène inchangées ; débord des pièces provisoires contrôlé, jamais cadré",
+        "composition": {
+          "part_corps": 0.7,
+          "marge_largeur": 1.06
+        },
+        "echelle_cm": 493.831,
+        "centre": [
+          -3.9072,
+          -3.9072,
+          81.8695
+        ],
+        "etendue_cm": [
+          465.878,
+          159.45
+        ],
+        "points": 526885,
+        "sources": 2965,
+        "points_nommes": [
+          "crane:corps_0",
+          "crane:corps_1",
+          "crane:corps_2",
+          "crane:corps_3",
+          "crane:corps_4"
+        ],
+        "familles": [
+          "FR2_sq_cheville",
+          "FR2_sq_cou",
+          "FR2_sq_coude",
+          "FR2_sq_epaule",
+          "FR2_sq_genou",
+          "FR2_sq_hanche",
+          "FR2_sq_lombaire",
+          "FR2_sq_main",
+          "FR2_sq_orteils",
+          "FR2_sq_poignet"
+        ],
+        "pieces_provisoires": [],
+        "debord": {
+          "marge_min_cm": 13.976,
+          "marge_min_px": 81.5,
+          "objet": "FR2_sq_main_pouce_bout.R~colonne_trois-quarts_0",
+          "provisoire": false
+        }
+      },
       "vue": "trois-quarts",
       "matrice_monde": [
         [
           0.707107,
           -0.0,
           0.707107,
-          1411.547974
+          1410.306274
         ],
         [
           0.707107,
           -0.0,
           -0.707107,
-          -1416.879028
+          -1418.120728
         ],
         [
           0.0,
           1.0,
           -0.0,
-          84.091881
+          81.869499
         ],
         [
           0.0,
@@ -6861,11 +6953,57 @@
     },
     "colonne_profil": {
       "objet": "REF_camera_colonne_profil",
-      "ortho_scale_cm": 471.746,
+      "ortho_scale_cm": 481.474,
       "resolution": [
         2880,
         1640
       ],
+      "cadre": {
+        "source": "ossature",
+        "regle": "points = sommets posés des pièces FR2_* + points nommés (sommet du crâne posé, repères de la scène), aucune pièce D13_ ; échelle = max(marge_largeur × étendue horizontale, hauteur / part_corps × largeur/hauteur de l'image) ; centre = milieu de l'étendue, relevé de 1 % de la hauteur ; constantes de composition de chaque scène inchangées ; débord des pièces provisoires contrôlé, jamais cadré",
+        "composition": {
+          "part_corps": 0.7,
+          "marge_largeur": 1.06
+        },
+        "echelle_cm": 481.474,
+        "centre": [
+          0.0,
+          -5.3396,
+          81.8695
+        ],
+        "etendue_cm": [
+          454.221,
+          159.45
+        ],
+        "points": 526885,
+        "sources": 2965,
+        "points_nommes": [
+          "crane:corps_0",
+          "crane:corps_1",
+          "crane:corps_2",
+          "crane:corps_3",
+          "crane:corps_4"
+        ],
+        "familles": [
+          "FR2_sq_cheville",
+          "FR2_sq_cou",
+          "FR2_sq_coude",
+          "FR2_sq_epaule",
+          "FR2_sq_genou",
+          "FR2_sq_hanche",
+          "FR2_sq_lombaire",
+          "FR2_sq_main",
+          "FR2_sq_orteils",
+          "FR2_sq_poignet"
+        ],
+        "pieces_provisoires": [],
+        "debord": {
+          "marge_min_cm": 13.627,
+          "marge_min_px": 81.5,
+          "objet": "FR2_sq_main_auriculaire_ipd_joue_c.L~colonne_profil_4",
+          "provisoire": false
+        }
+      },
       "vue": "profil",
       "matrice_monde": [
         [
@@ -6878,13 +7016,13 @@
           1.0,
           0.0,
           0.0,
-          -4.165901
+          -5.3396
         ],
         [
           0.0,
           1.0,
           -0.0,
-          84.091881
+          81.869499
         ],
         [
           0.0,
@@ -6896,11 +7034,57 @@
     },
     "cou_face": {
       "objet": "REF_camera_cou_face",
-      "ortho_scale_cm": 486.656,
+      "ortho_scale_cm": 496.866,
       "resolution": [
         2880,
         1640
       ],
+      "cadre": {
+        "source": "ossature",
+        "regle": "points = sommets posés des pièces FR2_* + points nommés (sommet du crâne posé, repères de la scène), aucune pièce D13_ ; échelle = max(marge_largeur × étendue horizontale, hauteur / part_corps × largeur/hauteur de l'image) ; centre = milieu de l'étendue, relevé de 1 % de la hauteur ; constantes de composition de chaque scène inchangées ; débord des pièces provisoires contrôlé, jamais cadré",
+        "composition": {
+          "part_corps": 0.7,
+          "marge_largeur": 1.06
+        },
+        "echelle_cm": 496.866,
+        "centre": [
+          0.0,
+          0.0,
+          81.8695
+        ],
+        "etendue_cm": [
+          468.742,
+          159.45
+        ],
+        "points": 526885,
+        "sources": 2965,
+        "points_nommes": [
+          "crane:corps_0",
+          "crane:corps_1",
+          "crane:corps_2",
+          "crane:corps_3",
+          "crane:corps_4"
+        ],
+        "familles": [
+          "FR2_sq_cheville",
+          "FR2_sq_cou",
+          "FR2_sq_coude",
+          "FR2_sq_epaule",
+          "FR2_sq_genou",
+          "FR2_sq_hanche",
+          "FR2_sq_lombaire",
+          "FR2_sq_main",
+          "FR2_sq_orteils",
+          "FR2_sq_poignet"
+        ],
+        "pieces_provisoires": [],
+        "debord": {
+          "marge_min_cm": 14.062,
+          "marge_min_px": 81.5,
+          "objet": "FR2_sq_main_majeur_bout.L~cou_face_4",
+          "provisoire": false
+        }
+      },
       "vue": "face",
       "matrice_monde": [
         [
@@ -6919,7 +7103,7 @@
           0.0,
           1.0,
           -0.0,
-          84.091881
+          81.869499
         ],
         [
           0.0,
@@ -6931,30 +7115,76 @@
     },
     "cou_trois-quarts": {
       "objet": "REF_camera_cou_trois-quarts",
-      "ortho_scale_cm": 478.087,
+      "ortho_scale_cm": 490.373,
       "resolution": [
         2880,
         1640
       ],
+      "cadre": {
+        "source": "ossature",
+        "regle": "points = sommets posés des pièces FR2_* + points nommés (sommet du crâne posé, repères de la scène), aucune pièce D13_ ; échelle = max(marge_largeur × étendue horizontale, hauteur / part_corps × largeur/hauteur de l'image) ; centre = milieu de l'étendue, relevé de 1 % de la hauteur ; constantes de composition de chaque scène inchangées ; débord des pièces provisoires contrôlé, jamais cadré",
+        "composition": {
+          "part_corps": 0.7,
+          "marge_largeur": 1.06
+        },
+        "echelle_cm": 490.373,
+        "centre": [
+          -5.0606,
+          -5.0606,
+          81.8695
+        ],
+        "etendue_cm": [
+          462.616,
+          159.45
+        ],
+        "points": 526885,
+        "sources": 2965,
+        "points_nommes": [
+          "crane:corps_0",
+          "crane:corps_1",
+          "crane:corps_2",
+          "crane:corps_3",
+          "crane:corps_4"
+        ],
+        "familles": [
+          "FR2_sq_cheville",
+          "FR2_sq_cou",
+          "FR2_sq_coude",
+          "FR2_sq_epaule",
+          "FR2_sq_genou",
+          "FR2_sq_hanche",
+          "FR2_sq_lombaire",
+          "FR2_sq_main",
+          "FR2_sq_orteils",
+          "FR2_sq_poignet"
+        ],
+        "pieces_provisoires": [],
+        "debord": {
+          "marge_min_cm": 13.879,
+          "marge_min_px": 81.5,
+          "objet": "FR2_sq_main_pouce_bout.R~cou_trois-quarts_0",
+          "provisoire": false
+        }
+      },
       "vue": "trois-quarts",
       "matrice_monde": [
         [
           0.707107,
           -0.0,
           0.707107,
-          1410.904785
+          1409.152954
         ],
         [
           0.707107,
           -0.0,
           -0.707107,
-          -1417.522217
+          -1419.274048
         ],
         [
           0.0,
           1.0,
           -0.0,
-          84.091881
+          81.869499
         ],
         [
           0.0,
@@ -6966,11 +7196,57 @@
     },
     "cou_profil": {
       "objet": "REF_camera_cou_profil",
-      "ortho_scale_cm": 460.885,
+      "ortho_scale_cm": 467.544,
       "resolution": [
         2880,
         1640
       ],
+      "cadre": {
+        "source": "ossature",
+        "regle": "points = sommets posés des pièces FR2_* + points nommés (sommet du crâne posé, repères de la scène), aucune pièce D13_ ; échelle = max(marge_largeur × étendue horizontale, hauteur / part_corps × largeur/hauteur de l'image) ; centre = milieu de l'étendue, relevé de 1 % de la hauteur ; constantes de composition de chaque scène inchangées ; débord des pièces provisoires contrôlé, jamais cadré",
+        "composition": {
+          "part_corps": 0.7,
+          "marge_largeur": 1.06
+        },
+        "echelle_cm": 467.544,
+        "centre": [
+          0.0,
+          -11.9106,
+          81.8695
+        ],
+        "etendue_cm": [
+          441.079,
+          159.45
+        ],
+        "points": 526885,
+        "sources": 2965,
+        "points_nommes": [
+          "crane:corps_0",
+          "crane:corps_1",
+          "crane:corps_2",
+          "crane:corps_3",
+          "crane:corps_4"
+        ],
+        "familles": [
+          "FR2_sq_cheville",
+          "FR2_sq_cou",
+          "FR2_sq_coude",
+          "FR2_sq_epaule",
+          "FR2_sq_genou",
+          "FR2_sq_hanche",
+          "FR2_sq_lombaire",
+          "FR2_sq_main",
+          "FR2_sq_orteils",
+          "FR2_sq_poignet"
+        ],
+        "pieces_provisoires": [],
+        "debord": {
+          "marge_min_cm": 13.233,
+          "marge_min_px": 81.5,
+          "objet": "FR2_sq_cheville_talon.L~cou_profil_4",
+          "provisoire": false
+        }
+      },
       "vue": "profil",
       "matrice_monde": [
         [
@@ -6983,13 +7259,13 @@
           1.0,
           0.0,
           0.0,
-          -9.289131
+          -11.9106
         ],
         [
           0.0,
           1.0,
           -0.0,
-          84.091881
+          81.869499
         ],
         [
           0.0,

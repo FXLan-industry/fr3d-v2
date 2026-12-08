@@ -1,0 +1,1346 @@
+{
+ "commit": "3fd1784",
+ "regle": "caméras des planches publiées et gelées (FR3DV2-4 passes 3, 4, 6, 7, 8, 9), telles que relevées par les scènes vivantes à 3fd1784, avant la migration du cadre sur l'ossature (passe du pied) ; ce sont les caméras qui ont rendu ces images : jamais réécrites",
+ "artefacts": {
+  "fr3d/articulations/mesures_a1_a4.json": {
+   "colonne_face": {
+    "objet": "REF_camera_colonne_face",
+    "ortho_scale_cm": 479.488,
+    "resolution": [
+     2880,
+     1640
+    ],
+    "vue": "face",
+    "matrice_monde": [
+     [
+      1.0,
+      0.0,
+      0.0,
+      -3.381042
+     ],
+     [
+      0.0,
+      -0.0,
+      -1.0,
+      -2000.0
+     ],
+     [
+      0.0,
+      1.0,
+      -0.0,
+      84.091881
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    ]
+   },
+   "colonne_trois-quarts": {
+    "objet": "REF_camera_colonne_trois-quarts",
+    "ortho_scale_cm": 480.015,
+    "resolution": [
+     2880,
+     1640
+    ],
+    "vue": "trois-quarts",
+    "matrice_monde": [
+     [
+      0.707107,
+      -0.0,
+      0.707107,
+      1411.547974
+     ],
+     [
+      0.707107,
+      -0.0,
+      -0.707107,
+      -1416.879028
+     ],
+     [
+      0.0,
+      1.0,
+      -0.0,
+      84.091881
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    ]
+   },
+   "colonne_profil": {
+    "objet": "REF_camera_colonne_profil",
+    "ortho_scale_cm": 471.746,
+    "resolution": [
+     2880,
+     1640
+    ],
+    "vue": "profil",
+    "matrice_monde": [
+     [
+      -0.0,
+      0.0,
+      1.0,
+      2000.0
+     ],
+     [
+      1.0,
+      0.0,
+      0.0,
+      -4.165901
+     ],
+     [
+      0.0,
+      1.0,
+      -0.0,
+      84.091881
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    ]
+   },
+   "cou_face": {
+    "objet": "REF_camera_cou_face",
+    "ortho_scale_cm": 486.656,
+    "resolution": [
+     2880,
+     1640
+    ],
+    "vue": "face",
+    "matrice_monde": [
+     [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      -0.0,
+      -1.0,
+      -2000.0
+     ],
+     [
+      0.0,
+      1.0,
+      -0.0,
+      84.091881
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    ]
+   },
+   "cou_trois-quarts": {
+    "objet": "REF_camera_cou_trois-quarts",
+    "ortho_scale_cm": 478.087,
+    "resolution": [
+     2880,
+     1640
+    ],
+    "vue": "trois-quarts",
+    "matrice_monde": [
+     [
+      0.707107,
+      -0.0,
+      0.707107,
+      1410.904785
+     ],
+     [
+      0.707107,
+      -0.0,
+      -0.707107,
+      -1417.522217
+     ],
+     [
+      0.0,
+      1.0,
+      -0.0,
+      84.091881
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    ]
+   },
+   "cou_profil": {
+    "objet": "REF_camera_cou_profil",
+    "ortho_scale_cm": 460.885,
+    "resolution": [
+     2880,
+     1640
+    ],
+    "vue": "profil",
+    "matrice_monde": [
+     [
+      -0.0,
+      0.0,
+      1.0,
+      2000.0
+     ],
+     [
+      1.0,
+      0.0,
+      0.0,
+      -9.289131
+     ],
+     [
+      0.0,
+      1.0,
+      -0.0,
+      84.091881
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    ]
+   }
+  },
+  "fr3d/articulations/mesures_b2_b4.json": {
+   "epaule_face": {
+    "objet": "REF_camera_epaule_face",
+    "ortho_scale_cm": 377.152,
+    "resolution": [
+     2880,
+     1640
+    ],
+    "vue": "face",
+    "matrice_monde": [
+     [
+      1.0,
+      0.0,
+      0.0,
+      -0.208824
+     ],
+     [
+      0.0,
+      -0.0,
+      -1.0,
+      -2000.0
+     ],
+     [
+      0.0,
+      1.0,
+      -0.0,
+      91.811882
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    ]
+   },
+   "epaule_trois-quarts": {
+    "objet": "REF_camera_epaule_trois-quarts",
+    "ortho_scale_cm": 377.152,
+    "resolution": [
+     2880,
+     1640
+    ],
+    "vue": "trois-quarts",
+    "matrice_monde": [
+     [
+      0.707107,
+      -0.0,
+      0.707107,
+      1411.529663
+     ],
+     [
+      0.707107,
+      -0.0,
+      -0.707107,
+      -1416.897339
+     ],
+     [
+      0.0,
+      1.0,
+      -0.0,
+      91.811882
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    ]
+   },
+   "epaule_profil": {
+    "objet": "REF_camera_epaule_profil",
+    "ortho_scale_cm": 377.152,
+    "resolution": [
+     2880,
+     1640
+    ],
+    "vue": "profil",
+    "matrice_monde": [
+     [
+      -0.0,
+      0.0,
+      1.0,
+      2000.0
+     ],
+     [
+      1.0,
+      0.0,
+      0.0,
+      -9.289131
+     ],
+     [
+      0.0,
+      1.0,
+      -0.0,
+      91.811882
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    ]
+   },
+   "poignet_face": {
+    "objet": "REF_camera_poignet_face",
+    "ortho_scale_cm": 339.177,
+    "resolution": [
+     2880,
+     1640
+    ],
+    "vue": "face",
+    "matrice_monde": [
+     [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      -0.0,
+      -1.0,
+      -2000.0
+     ],
+     [
+      0.0,
+      1.0,
+      -0.0,
+      84.091881
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    ]
+   },
+   "poignet_trois-quarts": {
+    "objet": "REF_camera_poignet_trois-quarts",
+    "ortho_scale_cm": 339.177,
+    "resolution": [
+     2880,
+     1640
+    ],
+    "vue": "trois-quarts",
+    "matrice_monde": [
+     [
+      0.707107,
+      -0.0,
+      0.707107,
+      1408.967041
+     ],
+     [
+      0.707107,
+      -0.0,
+      -0.707107,
+      -1419.459961
+     ],
+     [
+      0.0,
+      1.0,
+      -0.0,
+      84.091881
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    ]
+   },
+   "poignet_profil": {
+    "objet": "REF_camera_poignet_profil",
+    "ortho_scale_cm": 339.177,
+    "resolution": [
+     2880,
+     1640
+    ],
+    "vue": "profil",
+    "matrice_monde": [
+     [
+      -0.0,
+      0.0,
+      1.0,
+      2000.0
+     ],
+     [
+      1.0,
+      0.0,
+      0.0,
+      -9.83889
+     ],
+     [
+      0.0,
+      1.0,
+      -0.0,
+      84.091881
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    ]
+   }
+  },
+  "fr3d/articulations/mesures_c1_c3.json": {
+   "hanche_face": {
+    "objet": "REF_camera_hanche_face",
+    "ortho_scale_cm": 465.277,
+    "resolution": [
+     2880,
+     1640
+    ],
+    "vue": "face",
+    "matrice_monde": [
+     [
+      1.0,
+      0.0,
+      0.0,
+      5.099457
+     ],
+     [
+      0.0,
+      -0.0,
+      -1.0,
+      -2000.0
+     ],
+     [
+      0.0,
+      1.0,
+      -0.0,
+      76.942764
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    ]
+   },
+   "hanche_trois-quarts": {
+    "objet": "REF_camera_hanche_trois-quarts",
+    "ortho_scale_cm": 477.98,
+    "resolution": [
+     2880,
+     1640
+    ],
+    "vue": "trois-quarts",
+    "matrice_monde": [
+     [
+      0.707107,
+      -0.0,
+      0.707107,
+      1419.161621
+     ],
+     [
+      0.707107,
+      -0.0,
+      -0.707107,
+      -1409.265381
+     ],
+     [
+      0.0,
+      1.0,
+      -0.0,
+      76.942764
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    ]
+   },
+   "hanche_profil": {
+    "objet": "REF_camera_hanche_profil",
+    "ortho_scale_cm": 455.279,
+    "resolution": [
+     2880,
+     1640
+    ],
+    "vue": "profil",
+    "matrice_monde": [
+     [
+      -0.0,
+      0.0,
+      1.0,
+      2000.0
+     ],
+     [
+      1.0,
+      0.0,
+      0.0,
+      2.304413
+     ],
+     [
+      0.0,
+      1.0,
+      -0.0,
+      76.942764
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    ]
+   },
+   "jambe_face": {
+    "objet": "REF_camera_jambe_face",
+    "ortho_scale_cm": 400.927,
+    "resolution": [
+     2880,
+     1640
+    ],
+    "vue": "face",
+    "matrice_monde": [
+     [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      -0.0,
+      -1.0,
+      -2000.0
+     ],
+     [
+      0.0,
+      1.0,
+      -0.0,
+      72.030975
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    ]
+   },
+   "jambe_trois-quarts": {
+    "objet": "REF_camera_jambe_trois-quarts",
+    "ortho_scale_cm": 400.927,
+    "resolution": [
+     2880,
+     1640
+    ],
+    "vue": "trois-quarts",
+    "matrice_monde": [
+     [
+      0.707107,
+      -0.0,
+      0.707107,
+      1409.152832
+     ],
+     [
+      0.707107,
+      -0.0,
+      -0.707107,
+      -1419.27417
+     ],
+     [
+      0.0,
+      1.0,
+      -0.0,
+      72.030975
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    ]
+   },
+   "jambe_profil": {
+    "objet": "REF_camera_jambe_profil",
+    "ortho_scale_cm": 400.927,
+    "resolution": [
+     2880,
+     1640
+    ],
+    "vue": "profil",
+    "matrice_monde": [
+     [
+      -0.0,
+      0.0,
+      1.0,
+      2000.0
+     ],
+     [
+      1.0,
+      0.0,
+      0.0,
+      -11.740067
+     ],
+     [
+      0.0,
+      1.0,
+      -0.0,
+      72.030975
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    ]
+   },
+   "assise_face": {
+    "objet": "REF_camera_assise_face",
+    "ortho_scale_cm": 177.323,
+    "resolution": [
+     1800,
+     1640
+    ],
+    "vue": "face",
+    "matrice_monde": [
+     [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      -0.0,
+      -1.0,
+      -2000.0
+     ],
+     [
+      0.0,
+      1.0,
+      -0.0,
+      94.924248
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    ]
+   },
+   "assise_trois-quarts": {
+    "objet": "REF_camera_assise_trois-quarts",
+    "ortho_scale_cm": 177.323,
+    "resolution": [
+     1800,
+     1640
+    ],
+    "vue": "trois-quarts",
+    "matrice_monde": [
+     [
+      0.707107,
+      -0.0,
+      0.707107,
+      1400.802002
+     ],
+     [
+      0.707107,
+      -0.0,
+      -0.707107,
+      -1427.625
+     ],
+     [
+      0.0,
+      1.0,
+      -0.0,
+      94.924248
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    ]
+   },
+   "assise_profil": {
+    "objet": "REF_camera_assise_profil",
+    "ortho_scale_cm": 177.323,
+    "resolution": [
+     1800,
+     1640
+    ],
+    "vue": "profil",
+    "matrice_monde": [
+     [
+      -0.0,
+      0.0,
+      1.0,
+      2000.0
+     ],
+     [
+      1.0,
+      0.0,
+      0.0,
+      -32.74593
+     ],
+     [
+      0.0,
+      1.0,
+      -0.0,
+      94.924248
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    ]
+   },
+   "genoux_face": {
+    "objet": "REF_camera_genoux_face",
+    "ortho_scale_cm": 175.309,
+    "resolution": [
+     1800,
+     1640
+    ],
+    "vue": "face",
+    "matrice_monde": [
+     [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      -0.0,
+      -1.0,
+      -2000.0
+     ],
+     [
+      0.0,
+      1.0,
+      -0.0,
+      95.553825
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    ]
+   },
+   "genoux_trois-quarts": {
+    "objet": "REF_camera_genoux_trois-quarts",
+    "ortho_scale_cm": 175.309,
+    "resolution": [
+     1800,
+     1640
+    ],
+    "vue": "trois-quarts",
+    "matrice_monde": [
+     [
+      0.707107,
+      -0.0,
+      0.707107,
+      1413.677368
+     ],
+     [
+      0.707107,
+      -0.0,
+      -0.707107,
+      -1414.749634
+     ],
+     [
+      0.0,
+      1.0,
+      -0.0,
+      95.553825
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    ]
+   },
+   "genoux_profil": {
+    "objet": "REF_camera_genoux_profil",
+    "ortho_scale_cm": 175.309,
+    "resolution": [
+     1800,
+     1640
+    ],
+    "vue": "profil",
+    "matrice_monde": [
+     [
+      -0.0,
+      0.0,
+      1.0,
+      2000.0
+     ],
+     [
+      1.0,
+      0.0,
+      0.0,
+      4.546735
+     ],
+     [
+      0.0,
+      1.0,
+      -0.0,
+      95.553825
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    ]
+   },
+   "fente_face": {
+    "objet": "REF_camera_fente_face",
+    "ortho_scale_cm": 225.789,
+    "resolution": [
+     1800,
+     1640
+    ],
+    "vue": "face",
+    "matrice_monde": [
+     [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      -0.0,
+      -1.0,
+      -2000.0
+     ],
+     [
+      0.0,
+      1.0,
+      -0.0,
+      79.778099
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    ]
+   },
+   "fente_trois-quarts": {
+    "objet": "REF_camera_fente_trois-quarts",
+    "ortho_scale_cm": 225.789,
+    "resolution": [
+     1800,
+     1640
+    ],
+    "vue": "trois-quarts",
+    "matrice_monde": [
+     [
+      0.707107,
+      -0.0,
+      0.707107,
+      1405.19812
+     ],
+     [
+      0.707107,
+      -0.0,
+      -0.707107,
+      -1423.228882
+     ],
+     [
+      0.0,
+      1.0,
+      -0.0,
+      79.778099
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    ]
+   },
+   "fente_profil": {
+    "objet": "REF_camera_fente_profil",
+    "ortho_scale_cm": 225.789,
+    "resolution": [
+     1800,
+     1640
+    ],
+    "vue": "profil",
+    "matrice_monde": [
+     [
+      -0.0,
+      0.0,
+      1.0,
+      2000.0
+     ],
+     [
+      1.0,
+      0.0,
+      0.0,
+      -21.019211
+     ],
+     [
+      0.0,
+      1.0,
+      -0.0,
+      79.778099
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    ]
+   }
+  },
+  "fr3d/articulations/mesures_c4.json": {
+   "orteils_face": {
+    "objet": "REF_camera_orteils_face",
+    "ortho_scale_cm": 375.976,
+    "resolution": [
+     2880,
+     1640
+    ],
+    "vue": "face",
+    "matrice_monde": [
+     [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      -0.0,
+      -1.0,
+      -2000.0
+     ],
+     [
+      0.0,
+      1.0,
+      -0.0,
+      76.904259
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    ]
+   },
+   "orteils_trois-quarts": {
+    "objet": "REF_camera_orteils_trois-quarts",
+    "ortho_scale_cm": 375.976,
+    "resolution": [
+     2880,
+     1640
+    ],
+    "vue": "trois-quarts",
+    "matrice_monde": [
+     [
+      0.707107,
+      -0.0,
+      0.707107,
+      1409.152832
+     ],
+     [
+      0.707107,
+      -0.0,
+      -0.707107,
+      -1419.27417
+     ],
+     [
+      0.0,
+      1.0,
+      -0.0,
+      76.904259
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    ]
+   },
+   "orteils_profil": {
+    "objet": "REF_camera_orteils_profil",
+    "ortho_scale_cm": 375.976,
+    "resolution": [
+     2880,
+     1640
+    ],
+    "vue": "profil",
+    "matrice_monde": [
+     [
+      -0.0,
+      0.0,
+      1.0,
+      2000.0
+     ],
+     [
+      1.0,
+      0.0,
+      0.0,
+      -11.910591
+     ],
+     [
+      0.0,
+      1.0,
+      -0.0,
+      76.904259
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    ]
+   },
+   "demipointe_profil": {
+    "objet": "REF_camera_demipointe_profil",
+    "ortho_scale_cm": 391.273,
+    "resolution": [
+     2880,
+     1640
+    ],
+    "vue": "profil",
+    "matrice_monde": [
+     [
+      -0.0,
+      0.0,
+      1.0,
+      2000.0
+     ],
+     [
+      1.0,
+      0.0,
+      0.0,
+      -10.154486
+     ],
+     [
+      0.0,
+      1.0,
+      -0.0,
+      80.092575
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    ]
+   }
+  },
+  "fr3d/articulations/mesures_b5.json": {
+   "ouverte_face": {
+    "objet": "REF_camera_ouverte_face",
+    "ortho_scale_cm": 375.779,
+    "resolution": [
+     2880,
+     1640
+    ],
+    "vue": "face",
+    "matrice_monde": [
+     [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      -0.0,
+      -1.0,
+      -2000.0
+     ],
+     [
+      0.0,
+      1.0,
+      -0.0,
+      76.942764
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    ]
+   },
+   "ouverte_trois-quarts": {
+    "objet": "REF_camera_ouverte_trois-quarts",
+    "ortho_scale_cm": 375.779,
+    "resolution": [
+     2880,
+     1640
+    ],
+    "vue": "trois-quarts",
+    "matrice_monde": [
+     [
+      0.707107,
+      -0.0,
+      0.707107,
+      1409.447754
+     ],
+     [
+      0.707107,
+      -0.0,
+      -0.707107,
+      -1418.979248
+     ],
+     [
+      0.0,
+      1.0,
+      -0.0,
+      76.942764
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    ]
+   },
+   "poing_face": {
+    "objet": "REF_camera_poing_face",
+    "ortho_scale_cm": 375.779,
+    "resolution": [
+     2880,
+     1640
+    ],
+    "vue": "face",
+    "matrice_monde": [
+     [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      -0.0,
+      -1.0,
+      -2000.0
+     ],
+     [
+      0.0,
+      1.0,
+      -0.0,
+      76.942764
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    ]
+   },
+   "poing_trois-quarts": {
+    "objet": "REF_camera_poing_trois-quarts",
+    "ortho_scale_cm": 375.779,
+    "resolution": [
+     2880,
+     1640
+    ],
+    "vue": "trois-quarts",
+    "matrice_monde": [
+     [
+      0.707107,
+      -0.0,
+      0.707107,
+      1408.649536
+     ],
+     [
+      0.707107,
+      -0.0,
+      -0.707107,
+      -1419.777466
+     ],
+     [
+      0.0,
+      1.0,
+      -0.0,
+      76.942764
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    ]
+   },
+   "pince_face": {
+    "objet": "REF_camera_pince_face",
+    "ortho_scale_cm": 375.779,
+    "resolution": [
+     2880,
+     1640
+    ],
+    "vue": "face",
+    "matrice_monde": [
+     [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      -0.0,
+      -1.0,
+      -2000.0
+     ],
+     [
+      0.0,
+      1.0,
+      -0.0,
+      76.942764
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    ]
+   },
+   "pince_trois-quarts": {
+    "objet": "REF_camera_pince_trois-quarts",
+    "ortho_scale_cm": 375.779,
+    "resolution": [
+     2880,
+     1640
+    ],
+    "vue": "trois-quarts",
+    "matrice_monde": [
+     [
+      0.707107,
+      -0.0,
+      0.707107,
+      1410.825684
+     ],
+     [
+      0.707107,
+      -0.0,
+      -0.707107,
+      -1417.601318
+     ],
+     [
+      0.0,
+      1.0,
+      -0.0,
+      76.942764
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    ]
+   },
+   "comparaison_face": {
+    "objet": "REF_camera_comparaison_face",
+    "ortho_scale_cm": 49.332,
+    "resolution": [
+     2880,
+     1640
+    ],
+    "vue": "face",
+    "matrice_monde": [
+     [
+      1.0,
+      0.0,
+      0.0,
+      23.240204
+     ],
+     [
+      0.0,
+      -0.0,
+      -1.0,
+      -2000.0
+     ],
+     [
+      0.0,
+      1.0,
+      -0.0,
+      70.341766
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    ]
+   }
+  }
+ }
+}

@@ -97,7 +97,9 @@ class TestLigneDeBase(unittest.TestCase):
         art = co.lire_json(RACINE / B5)
         faux = copy.deepcopy(art)
         faux["butees"]["B5_main"]["L"]["majeur_mcp_flexion"]["distance_cm"] += 0.01
-        r = co.ecarts_ligne_de_base(base(B5), faux, co.AJOUTS, co.DELTAS_DECLARES[B5])
+        # la déclaration complète du build (ajouts de l'artefact, cadrages : passe du pied) : seul le chiffre faussé reste
+        r = co.ecarts_ligne_de_base(base(B5), faux, co.AJOUTS + co.AJOUTS_PAR_ARTEFACT.get(B5, ()),
+                                    co.DELTAS_DECLARES[B5], co.CADRAGE)
         self.assertEqual([x[0] for x in r["non_declares"]], ["butees/B5_main/L/majeur_mcp_flexion/distance_cm"])
 
     def test_rien_ne_bouge_sans_declaration(self):
@@ -108,7 +110,7 @@ class TestLigneDeBase(unittest.TestCase):
                        if d["avant"] != d["apres"]}
             r = co.ecarts_ligne_de_base(base(p), art, co.AJOUTS + co.AJOUTS_PAR_ARTEFACT.get(p, ()),
                                         {**co.DELTAS_DECLARES.get(p, {}), **mesures},
-                                        co.CADRAGE if "avant_apres" in art else ())
+                                        co.CADRAGE if p not in co.GELES else ())
             self.assertEqual(r["non_declares"], [], p)
             self.assertEqual(len(r["declares"]), len(co.DELTAS_DECLARES.get(p, {})) + len(mesures), p)
 

@@ -38,6 +38,7 @@ from fr3d.articulations import c1_hanche as C1  # noqa: E402
 from fr3d.articulations import c2_genou as C2  # noqa: E402
 from fr3d.articulations import c3_cheville as C3  # noqa: E402
 from fr3d.articulations import jambe as J  # noqa: E402
+from fr3d.blender import cadre_scene as cs  # noqa: E402
 from fr3d.blender import exploration_dummy13 as ex  # noqa: E402
 from fr3d.blender import jambes as jb  # noqa: E402
 from fr3d.blender import scene_colonne_cou as scc  # noqa: E402
@@ -254,27 +255,10 @@ def angle_entre(u, v) -> float:
     return float(np.degrees(np.arccos(np.clip(u @ v / np.linalg.norm(u) / np.linalg.norm(v), -1, 1))))
 
 
-def camera(sc, nom, vue, pts, resolution) -> dict:
-    d = Vector(VUES[vue]).normalized()
-    haut = Vector((0, 0, 1))
-    droite = d.cross(haut).normalized()
-    us = [Vector(p).dot(droite) for p in pts]
-    zs = [p[2] for p in pts]
-    w, h = max(us) - min(us), max(zs) - min(zs)
-    ratio = resolution[0] / resolution[1]
-    echelle = max(1.06 * w, h / PART_CORPS * ratio)
-    cam = bpy.data.cameras.new(nom)
-    cam.type = "ORTHO"
-    cam.ortho_scale = echelle
-    cam.clip_start = 1.0
-    cam.clip_end = 10000.0
-    oc = bpy.data.objects.new(nom, cam)
-    centre = droite * ((min(us) + max(us)) / 2) + haut * ((min(zs) + max(zs)) / 2 + 0.01 * h)
-    oc.location = centre - d * 2000.0
-    oc.rotation_euler = d.to_track_quat("-Z", "Y").to_euler()
-    sc.collection.objects.link(oc)
-    return {"objet": nom, "ortho_scale_cm": round(echelle, 3), "resolution": list(resolution),
-            **ex.releve_camera(oc, vue)}
+def camera(sc, nom, vue, points: dict, objets, resolution) -> dict:
+    """Caméra de planche cadrée sur l'ossature (passe du pied : fr3d.blender.cadre_scene) ; composition inchangée
+    (PART_CORPS, marge de largeur 1,06). Utilisée aussi par scene_orteils et scene_mains."""
+    return cs.camera(sc, nom, vue, points, objets, resolution, PART_CORPS, 1.06)
 
 
 def v3(v):
@@ -407,7 +391,7 @@ def main():
         for vue in ("face", "trois-quarts", "profil"):
             d = Vector(VUES[vue]).normalized()
             droite = d.cross(Vector((0, 0, 1))).normalized()
-            pts, liste = [], []
+            pts, liste, objets = {}, [], []
             n = len(corps)
             for i, spec in enumerate(corps):
                 dec = tuple(droite * ((i - (n - 1) / 2) * ECART))
@@ -422,8 +406,9 @@ def main():
                 for c, (m, mv) in poses_c.items():
                     bras.update(bras_poses.get((m, c, mv)) or {})
                 objs = scc.instancier(coll, els, Mt0, dec, f"~{sujet}_{vue}_{i}", bras or None, jambes)
-                pts += [q for o in objs.values() if o.get("fr3d_source_ossature") or "_sq_" in o.name
-                        for q in ex.sommets_monde(o)]
+                pts.update(cs.points_ossature(objs.values()))      # ossature seule (passe du pied)
+                pts[f"crane:corps_{i}"] = [cs.sommet_crane(Mt0["tete"], dec)]
+                objets += list(objs.values())
                 if sujet not in POSES and i == 0:
                     so = bpy.data.objects.new(f"REF_silhouette~{sujet}_{vue}", me_sil)
                     so.data.materials.clear()
@@ -449,7 +434,7 @@ def main():
                                            "segment_cm": r["segment_cm"], "segment_paire": r["segment_paire"],
                                            "bras": r.get("bras")}
                 liste.append(ann)
-            cams[f"{sujet}_{vue}"] = camera(sc, f"REF_camera_{sujet}_{vue}", vue, pts,
+            cams[f"{sujet}_{vue}"] = camera(sc, f"REF_camera_{sujet}_{vue}", vue, pts, objets,
                                             RESOLUTION_POSE if sujet in POSES else RESOLUTION)
             annot["planches"][sujet][vue] = liste
     bpy.data.objects.remove(s_obj, do_unlink=True)
@@ -458,6 +443,7 @@ def main():
     sc.render.resolution_x, sc.render.resolution_y = RESOLUTION
     annot.update({"cameras": cams, "resultats": resultats, "fonctionnelles": fonctionnelles, "butees": butees,
                   "reperes": reperes, "titres_poses": TITRES_POSES})
+    erreurs += cs.erreurs_debord(cams)
     t = bpy.data.texts.new("FR3D_jambes")
     t.write(json.dumps(annot, ensure_ascii=False, default=float))
     sortie = Path(a.sortie)

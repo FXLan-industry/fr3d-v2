@@ -206,21 +206,131 @@ def os_du_module(cote: str) -> dict[str, tuple[Vec, Vec]]:
     return {"orteils": (centre(cote), bout_orteils(cote))}
 
 
-# ----------------------------------------------------------------------------------- talon (décision 8)
-def pose_talon(alpha_deg: float) -> dict:
-    """Talon levé de alpha : la cheville en flexion plantaire de alpha, les orteils en extension de alpha (ils restent
-    à plat), le pied pivote sur la tête des métatarsiens qui reste au sol (la jambe reste verticale)."""
-    if alpha_deg == 0:
-        return {}
-    return {"cheville": [("flexion_plantaire", alpha_deg)], "orteils": [("extension", alpha_deg)]}
+# ----------------------------------------------------------------------------------- talon (décision 8, passe du pied)
+# Décision de Tony (2026-12-08, passe du pied) : 1,60 m pour l'ossature PIEDS NUS, mesurée depuis la semelle ; talon
+# de 4 à 5 cm (chaussure de ville sobre) ; 7 cm écarté. Le REPOS reste pied à plat (INCLINAISON_PIED_REPOS_DEG = 0) :
+# une ossature nue posée sur un talon flotterait, aucune chaussure n'est construite avant FR3DV2-24. La pose talonnée
+# est une POSE MESURÉE, produite par `pose_talon(hauteur)`.
+HAUTEURS_TALON_CM = (4.0, 5.0)        # décision de Tony, 2026-12-08
+HAUTEUR_TALON_ECARTEE_CM = 7.0        # « trop haut » (Tony, 2026-12-08) : aucune pose n'est produite pour elle
+# Arrière du talon (cm, y), côté gauche : le pied de la silhouette relevé dans la scène des jambes
+# (fr3d/articulations/mesures_c1_c3.json, reperes/L/pied_silhouette/talon_y = 0.036430589…, arrondi à 1e-4 ; contrôlé
+# par le build). C'est un chiffre de MAILLAGE, pas une cote d'image. Le côté droit est le miroir (pièce commune).
+TALON_ARRIERE_Y = 0.0364
+ARTEFACT_TALON = ("fr3d/articulations/mesures_c1_c3.json", "reperes/L/pied_silhouette/talon_y")
+PRECISION_POSE_DEG = 1e-4             # les angles d'une pose talonnée sont écrits au 1e-4°
+
+
+def appui_avant(cote: str = "L") -> Vec:
+    """Appui de l'avant-pied : le point du sol (z = 0) à l'aplomb de l'axe de la MTP (sous la tête des
+    métatarsiens). C'est le seul appui de la pose talonnée : le pied tourne autour de lui."""
+    M = centre(cote)
+    return (M[0], M[1], 0.0)
+
+
+def talon_semelle(cote: str = "L") -> Vec:
+    """Assise du talon : le point du sol (z = 0, au repos) sous l'arrière du talon de la silhouette."""
+    return (centre(cote)[0], TALON_ARRIERE_Y, 0.0)
+
+
+def levier_talon_cm() -> float:
+    """Distance, au repos, de l'assise du talon à l'appui de l'avant-pied (sur le sol) : le bras de levier qui convertit
+    une hauteur de talon en inclinaison du pied."""
+    return TALON_ARRIERE_Y - appui_avant("L")[1]
+
+
+def inclinaison_talon_deg(hauteur_cm: float) -> float:
+    """Inclinaison du pied (°) qui porte l'assise du talon à `hauteur_cm` au-dessus de l'appui de l'avant-pied :
+    asin(h / levier), arrondie au 1e-4°."""
+    L = levier_talon_cm()
+    if not 0.0 <= hauteur_cm < L:
+        raise ValueError(f"hauteur de talon {hauteur_cm} cm hors de [0 ; {L:.2f}[")
+    return round(math.degrees(math.asin(hauteur_cm / L)), 4)
+
+
+def _rot_x(v: Vec, alpha_deg: float) -> Vec:
+    """Rotation de alpha autour de +X (y vers z) : un point derrière l'appui (y > 0) monte — le sens de la flexion
+    plantaire de la cheville qui lève le talon."""
+    a = math.radians(alpha_deg)
+    return (v[0], v[1] * math.cos(a) - v[2] * math.sin(a), v[1] * math.sin(a) + v[2] * math.cos(a))
+
+
+def pied_pose(p: Vec, alpha_deg: float, cote: str = "L") -> Vec:
+    """Un point lié au pied (niveau `pied` de la jambe), dans la pose talonnée : tourné de alpha autour de l'appui de
+    l'avant-pied."""
+    B = appui_avant(cote)
+    return add(B, _rot_x(sub(p, B), alpha_deg))
+
+
+def pose_talon(hauteur_cm: float, cote: str = "L") -> dict:
+    """La pose talonnée de l'ossature nue pour un talon de `hauteur_cm` (mesurée sous l'assise du talon, depuis
+    l'appui de l'avant-pied) — géométrie et mesure de la pose, PAS une chaussure (FR3DV2-24).
+
+    Chaîne (jambe verticale, genou et hanche au repos) :
+    - le pied tourne de alpha = asin(h / levier) autour de l'APPUI DE L'AVANT-PIED (sous l'axe de la MTP), seul appui :
+      l'assise du talon monte à h ;
+    - la cheville (talo-crurale) fournit cette rotation : flexion plantaire de alpha ;
+    - les orteils restent parallèles au sol : extension de alpha à la MTP ;
+    - le corps entier (bassin, tronc, les deux jambes) est TRANSLATÉ de ce dont monte la cheville quand le pied tourne
+      autour de l'appui : `translation_cm` (y, z) ; c'est la position du bassin.
+    Renvoie aussi la course consommée (`course_talon`). h = 0 : le repos (pied à plat)."""
+    a = inclinaison_talon_deg(hauteur_cm)
+    A = J.cheville(cote)
+    Ap = pied_pose(A, a, cote)
+    t = (0.0, Ap[1] - A[1], Ap[2] - A[2])
+    H0 = J.hanche(cote)
+    jambe = ({} if a == 0 else
+             {"cheville": [["flexion_plantaire", a]], "orteils": [["extension", a]]})
+    return {
+        "hauteur_cm": hauteur_cm,
+        "levier_cm": round(levier_talon_cm(), 4),
+        "inclinaison_deg": a,
+        "jambe": jambe,
+        "translation_cm": [round(x, 4) for x in t],
+        "bassin": {"hanche_repos": [round(x, 4) for x in H0],
+                   "hanche_pose": [round(H0[k] + t[k], 4) for k in range(3)]},
+        "cheville": [round(x, 4) for x in Ap],
+        "appui_avant": [round(x, 4) for x in appui_avant(cote)],
+        "talon_semelle": [round(x, 4) for x in pied_pose(talon_semelle(cote), a, cote)],
+        "tete_metatarsiens": [round(x, 4) for x in pied_pose(centre(cote), a, cote)],
+        "course": course_talon(a),
+    }
 
 
 def hauteur_talon(alpha_deg: float, cote: str = "L") -> float:
-    """Élévation du talon de C3 (cm) quand le pied pivote de alpha sur la tête des métatarsiens restée au sol."""
-    M, T = centre(cote), C3.talon(cote)
-    d = math.hypot(T[1] - M[1], T[2] - M[2])
-    a0 = math.atan2(T[2] - M[2], T[1] - M[1])
-    return d * math.sin(a0 + math.radians(alpha_deg)) - (T[2] - M[2])
+    """Élévation (cm) de l'assise du talon quand le pied tourne de alpha autour de l'appui de l'avant-pied."""
+    return pied_pose(talon_semelle(cote), alpha_deg, cote)[2]
+
+
+def course_talon(alpha_deg: float, butee_mtp_deg: float | None = None, butee_cheville_deg: float | None = None) -> dict:
+    """Ce que la pose talonnée prend à la MTP et à la cheville, et ce qui reste.
+
+    Hypothèse de lecture (écrite) : la chaussure garde l'avant-pied et les orteils à plat ; pendant l'appui terminal
+    et la pointe, le pied tourne EN PLUS de l'inclinaison du talon, autour de l'appui de l'avant-pied — la MTP doit donc
+    fournir alpha + le roulement. Ce qui reste pour le roulement = butée − alpha.
+    Besoins (sources du dépôt) : MTP 45° = minimum fonctionnel de la marche (décision 5, C4) ; MTP 50–60° à l'appui
+    terminal (Umnov 2024 citant Perry 1992 : `fr3d.checks.orteils.SOURCE_MARCHE`) ; pointe (demi-pointe) : MTP 60°,
+    cheville 50° (`SOURCE_DEMI_POINTE`). Le besoin de flexion plantaire du pré-envol n'a pas de source lue dans le
+    dépôt : « à mesurer »."""
+    bm = PARAMS.butee_extension_deg if butee_mtp_deg is None else butee_mtp_deg
+    cible_ch = [m for m in C3.MOUVEMENTS if m.nom == "flexion_plantaire"][0].cible_deg
+    bc = C3.PARAMS.butee_plantaire_deg if butee_cheville_deg is None else butee_cheville_deg
+    reste_mtp = round(bm - alpha_deg, 4)
+    return {
+        "inclinaison_deg": alpha_deg,
+        "mtp": {"cible_deg": CIBLE_EXTENSION_DEG, "butee_deg": bm, "consommee_deg": alpha_deg,
+                "part_de_la_cible": round(alpha_deg / CIBLE_EXTENSION_DEG, 4),
+                "reste_a_la_cible_deg": round(CIBLE_EXTENSION_DEG - alpha_deg, 4), "reste_a_la_butee_deg": reste_mtp,
+                "minimum_fonctionnel_marche_deg": MINIMUM_FONCTIONNEL_MARCHE_DEG,
+                "minimum_tenu": reste_mtp >= MINIMUM_FONCTIONNEL_MARCHE_DEG,
+                "appui_terminal_deg": [50.0, 60.0],
+                "manque_appui_terminal_deg": [round(max(0.0, x - reste_mtp), 4) for x in (50.0, 60.0)]},
+        "cheville": {"cible_deg": cible_ch, "butee_deg": bc, "consommee_deg": alpha_deg,
+                     "part_de_la_cible": round(alpha_deg / cible_ch, 4),
+                     "reste_a_la_cible_deg": round(cible_ch - alpha_deg, 4),
+                     "reste_a_la_butee_deg": round(bc - alpha_deg, 4),
+                     "pre_envol": "à mesurer (aucune source lue dans le dépôt)"},
+    }
 
 
 # ----------------------------------------------------------------------------------- contrôles
