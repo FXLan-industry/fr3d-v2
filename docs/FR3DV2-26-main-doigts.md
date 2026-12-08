@@ -73,7 +73,7 @@ les résout ; ce qu'il ne résolvait pas, c'était la main elle-même, côté `A
 
 | segment | `δ_s` (pas de peau) | raison |
 |---|---:|---|
-| `main.L` (paume, métacarpiens, support du pouce) | **0,5 cm** | plaque de 1,2 cm d'épaisseur, barres de rayon 0,28 cm : le pas des autres segments (`h`) donne déjà ≥ 2 nœuds par épaisseur de plaque |
+| `main.L` (paume, métacarpiens, support du pouce) | ~~0,5 cm~~ **0,1 cm (révision 1, § 2.8)** | *passe 1 :* plaque de 1,2 cm d'épaisseur, barres de rayon 0,28 cm : le pas des autres segments (`h`) donne déjà ≥ 2 nœuds par épaisseur de plaque |
 | `doigts.L` (phalanges, charnières, pouce) | **0,1 cm** | **5 fois plus fin**. Il doit résoudre : la phalange distale (rayon 0,22 cm, circonférence 1,38 cm → ≈ 14 échantillons par tour) ; le **bec** de butée (rayon 0,10 cm : un échantillon au moins sur son arrondi) ; les joues de charnière (0,20 cm) ; et le seuil lui-même (`2 m = 0,35 cm` : le pas doit être ≤ m = 0,175 cm pour qu'une poche de la taille du seuil ne passe pas entre deux échantillons) |
 
 Le pas radial `δ_r = 0,05 cm` est le même pour les deux (≤ m / 3).
@@ -130,6 +130,89 @@ retirent ; le décompte des nœuds retirés par plusieurs poses.
 **La dette de phase 2 ne se rouvre pas** : les poses admissibles hors table (§ 7.6 de FR3DV2-24) restent en phase 2 ;
 on ne retourne pas au balayage pour elles.
 
+## Révision 1 (décisions de Pepper, 2026-12-09) — écrite et commitée avant tout chiffre d'enveloppe
+
+Après la première passe (§ 5, arrêtée), Pepper a tranché deux points de méthode. Les §§ 2.8 à 2.10 ci-dessous **remplacent**
+la lecture du corps du § 2.2 (condition 2), la ligne `main.L` du tableau du § 2.4, et la règle d'arrêt du § 2.5. **Le
+reste des §§ 2.1 à 2.7 est inchangé.** Les chiffres de la passe refaite viennent dans un commit séparé (§ 7).
+
+### 2.8 La silhouette lue sur son maillage, par BVH, au pas des doigts
+
+**Ce qui change, exactement.** Seule la **condition 2** du § 2.2 (« le nœud est dans le corps ») change de lecture :
+
+| | avant (§ 5) | révision 1 |
+|---|---|---|
+| source | champ de distance signée de la silhouette, **pas 0,5 cm** (cache FR3DV2-24), lu en trilinéaire | **maillage de la silhouette** (arbre BVH de `site_scene`, le même maillage que celui dont le champ était tiré) |
+| signe au point de peau `p` | celui du champ interpolé | **parité** de trois rayons parallèles aux axes, vote à 2 sur 3 (la règle de `dedans_vote`, qui fait le champ lui-même) |
+| le long de la normale | valeur du champ à chaque nœud | **croisements exacts** du maillage par le rayon `p + t n`, de `t = 0` au plafond + 0,1 cm ; `p + t n` est dans le corps si `dedans(p)` XOR (nombre de croisements dans `]0 ; t]` impair) |
+| erreur sur la position de la peau | de l'ordre de la demi-maille (≤ 0,25 cm), **plus que le rayon d'une phalange** | aucune hors l'arrondi au pas radial : ≤ `δ_r = 0,05 cm` |
+
+**Pas.** `δ_s = 0,1 cm` et `δ_r = 0,05 cm`, **pour `main.L` comme pour `doigts.L`** : la paume passe de 0,5 à 0,1 cm (12 236
+échantillons au lieu de 430), le tableau du § 2.4 est révisé en ce sens. La lecture BVH ne vaudrait rien sur une peau de
+paume échantillonnée à 0,5 cm, plus grossière que l'écart à mesurer.
+
+**Ce qui ne change pas** : la condition 1 (ossature propre, `d_A` par BVH, déjà exacte) ; la condition 3 (voisins : champs
+du cache à 0,5 cm, sauf `main.L / doigts.L` en BVH exact, § 2.3) ; les poses et les niveaux (§§ 2.3, 2.5) ; **le seuil
+fixe `2 m = 0,35 cm`, la marge `m = 0,175 cm`** ; la **règle prudente** (§ 2.6 : min de la marge admissible observée et
+de la borne réelle ; pas de borne réelle → « non prouvé ») ; **les trois statuts** (`contact mesuré`, `non prouvée,
+retirée par prudence`, `retirée sur mesure, pose de la table hors balayage`) ; statut de grille et `prudence_appliquee`
+séparés ; le **plancher de −1 cm de la révision 5 bis** (le champ `s` est lu dans `[−1 ; plafond]`) ; les critères de
+`ℓ` (0,25 cm) et du champ (p99 0,25 cm) ; le traitement de la table (§ 2.7).
+
+**Le critère qui dit si la lecture est assez fine — posé ici, avant le chiffre** (`fr3d/checks/enveloppes.critere_lecture`).
+La lecture BVH est retenue pour un segment si les trois tiennent :
+- **(a) accord avec le champ là où le champ est sûr** : sur tous les nœuds radiaux évalués où le champ à 0,5 cm vaut
+  `|corps| ≥ h = 0,5 cm` (au-delà de l'erreur d'interpolation, ≤ h·√3/2 = 0,43 cm), le statut dedans/dehors BVH est le
+  même que le signe du champ : **0 désaccord admis** (un désaccord serait une faute de parité, pas une finesse) ;
+- **(b) stabilité au demi-pas radial** : la longueur libre des conditions fixes (1 et 2, indépendantes de la pose)
+  `ℓ_fixe` recalculée avec `δ_r / 2 = 0,025 cm` ne s'écarte, **sur aucun échantillon**, de plus d'un pas radial
+  (`0,05 cm`) de celle à `δ_r`. Au-delà, une peau ou une ossature plus fine que `δ_r` passe entre deux nœuds ;
+- **(c) parité nette** : le vote de parité au point de peau est **unanime (3 sur 3) sur ≥ 99 %** des échantillons.
+
+Un segment dont la lecture ne tient pas le critère **s'arrête** (artefact d'arrêt, motif « § 2.8 »), rien n'est publié.
+
+**Diagnostic publié avec la lecture** (pour lecture, ne juge rien) : nombre d'échantillons de peau **hors du corps** à
+`t = 0` (l'ossature B5 dépasse la peau de référence) et de combien (distance exacte à la silhouette, moyenne / médiane /
+max). **Si `ℓ` reste nul après cette révision**, rien n'est ajusté : c'est la question du **dimensionnement de B5 face à
+la peau de référence** qui s'ouvre (rayon des phalanges contre doigts de la silhouette), posée dans le rapport — pas avant.
+
+**La main pendante contre la cuisse (cause secondaire du § 5.2) reste telle quelle** : si la main se vide encore, on le
+mesure (voisin qui arrête `ℓ`, par niveau) ; la pose n'est pas déplacée pour faire passer un contrôle.
+
+### 2.9 Juge du volume : 1 % relatif, et un plancher absolu
+
+1 % d'un volume de 0,3 cm³ est sous ce que la grille sait résoudre. On **garde** le 1 % relatif et on ajoute un
+**plancher absolu**, fixé ici avant les chiffres : **plancher = surface de peau du segment × δ_s / 10**.
+
+**Surface de peau** : Σ sur les pièces du site de (aire de la pièce × part des tirages uniformes par aire qui sont de la
+peau, § 2.1 « peau, pas soudure »), graine 26. Calcul sur la seule géométrie B5 (ni silhouette, ni poses, ni cache) :
+`enveloppes_surface.py --surface` → `out/surface/surfaces.json`.
+
+| segment | aire brute des pièces | tirages (dont peau) | **surface de peau** | δ_s | **plancher = S × δ_s / 10** |
+|---|---:|---:|---:|---:|---:|
+| `doigts.L` | 202,79 cm² | 81 174 (70 374) | **175,81 cm²** | 0,1 cm | **1,758 cm³** |
+| `main.L` | 143,08 cm² | 57 250 (48 015) | **120,00 cm²** | 0,1 cm | **1,200 cm³** |
+
+**Le volume converge entre n et n+1 si l'écart passe sous l'UN des deux** : `|ΔV| / V_n ≤ 1 %` **ou** `|ΔV| ≤ plancher`.
+Sinon la règle d'arrêt du § 2.5 joue (le segment s'arrête et se discute, rien n'est publié).
+
+**Le plancher ne dispense de rien** : `ℓ` (max |Δℓ| ≤ 0,25 cm) et le champ (p99 ≤ 0,25 cm) restent **obligatoires tous les
+deux**, chacun avec son critère ; ils seuls décident `convergé` / `non convergé` (§ 2.5) et les poches (§ 2.6). Le volume
+ne fait qu'arrêter.
+
+*Constat écrit avant les chiffres* : le plancher des doigts (1,758 cm³) dépasse le volume entier mesuré au niveau 0 lors de
+la passe 1 (1,114 cm³, § 5.1, silhouette au champ). Si la passe refaite donne des volumes du même ordre, **le volume ne
+pourra plus arrêter `doigts.L`** et ce sont `ℓ` et le champ seuls qui jugeront. C'est l'effet voulu de la décision
+(« 1 % de 0,3 cm³ est sous la résolution »), pas un contournement.
+
+### 2.10 Contrôle 9, ce qui s'ajoute
+
+Pour chaque segment publié : la lecture est celle de la règle et tient le critère du § 2.8 ; `surface_cm2` et
+`plancher_volume_cm3` sont publiés et `plancher = surface × δ_s / 10` ; aucun pas jugé n'a un volume qui bouge au-dessus
+des deux seuils (sinon la règle d'arrêt aurait dû jouer). Pour un segment arrêté : l'arrêt est justifié par un pas dont le
+volume dépasse **les deux** seuils (plancher recalculé depuis la surface publiée), **ou** par une lecture qui ne tient pas
+le critère. Chaque vérification a son test rouge (`tests/test_enveloppes_surface.py`).
+
 ## 3. Contrôle 9 (build, Python pur, sur l'artefact)
 
 Pour chaque segment surfacique : pas `δ_s`, `δ_r`, marge et seuil = ceux de la règle ; statut de grille redonné par le
@@ -144,7 +227,7 @@ Aucune coque dessinée, aucune pièce déplacée. Les doigts restent au repos (B
 doigts sont une dette nommée, elles ne sont pas inventées ici). Pas de preuve de complétude. Pas de nouveau balayage :
 seules les poses déjà évaluées sont relues ; le budget de temps (§ 5) en dépend.
 
-## 5. Résultats — la règle d'arrêt a joué pour les deux segments
+## 5. Résultats de la passe 1 (avant la révision 1) — la règle d'arrêt a joué pour les deux segments
 
 *Écrit après le commit de la méthode (`4f88a38`).* Calcul : `fr3d/blender/enveloppes_surface.py`, un processus Blender
 par segment, sur le cache et les résultats de FR3DV2-24 (aucun balayage neuf) : **58 s** (`main.L`) et **75 s**

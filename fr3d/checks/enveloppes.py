@@ -50,15 +50,45 @@ REGLE = {
 # FR3DV2-26 (docs/FR3DV2-26-main-doigts.md, §§ 2.1-2.6) : main.L et doigts.L par échantillonnage de surface
 REGLE_SURFACE = {
     "segments": ["doigts.L", "main.L"],
-    "pas_peau_cm": {"main.L": 0.5, "doigts.L": 0.1},   # § 2.4 : doigts 5 fois plus fins (phalange r 0,22, bec r 0,10)
+    # révision 1 (Pepper, § 2.8) : la silhouette est lue sur son maillage (BVH), au pas des doigts, POUR LES DEUX segments
+    "pas_peau_cm": {"main.L": 0.1, "doigts.L": 0.1},
     "pas_radial_cm": 0.05,
     "plafond_cm": 4.5,
     "sur_echantillonnage": 4.0,   # points tirés par case avant d'en garder un
     "graine": 26,
     "bloc_cm": 1.0,               # élagage seulement
-    "volume_arret_relatif": 0.01,  # § 2.5 : un segment qui bouge de plus de 1 % s'arrête et se discute
+    "lecture_silhouette": "maillage (BVH) : parité au point de peau, croisements exacts le long de la normale",
+    "volume_arret_relatif": 0.01,  # § 2.5 : un segment qui bouge de plus de 1 % s'arrête et se discute…
+    "plancher_volume_fraction_pas": 0.1,   # … sauf sous le plancher absolu surface × δ_s / 10 (§ 2.9, révision 1)
     "artefact_arret": "fr3d/articulations/enveloppes_main_doigts_arret.json",
 }
+
+
+def plancher_volume(surface_cm2: float, pas_peau_cm: float) -> float:
+    """§ 2.9 : plancher absolu du juge du volume = surface du segment × un dixième du pas de peau (cm³)."""
+    return surface_cm2 * pas_peau_cm * REGLE_SURFACE["plancher_volume_fraction_pas"]
+
+
+CRITERE_LECTURE = {"desaccords_champ_sur_max": 0, "vote_unanime_min": 0.99}
+
+
+def critere_lecture(lec: dict) -> bool:
+    """§ 2.8 (posé avant les chiffres) : la lecture BVH est assez fine si (a) elle ne contredit jamais le champ à 0,5 cm là
+    où celui-ci est sûr (|corps| ≥ h), (b) la longueur libre des conditions fixes ℓ_fixe ne bouge pas de plus d'un pas
+    radial δ_r quand δ_r est divisé par deux, (c) le vote de parité au point de peau est unanime sur ≥ 99 % des
+    échantillons."""
+    try:
+        return (lec["desaccords_champ_sur"] <= CRITERE_LECTURE["desaccords_champ_sur_max"]
+                and lec["l_fixe_ecart_demi_pas_max_cm"] <= REGLE_SURFACE["pas_radial_cm"] + 1e-9
+                and lec["vote_unanime_fraction"] >= CRITERE_LECTURE["vote_unanime_min"])
+    except (KeyError, TypeError):
+        return False
+
+
+def volume_converge(pas: dict, plancher_cm3: float) -> bool:
+    """§ 2.9 : le volume converge si l'écart passe sous 1 % OU sous le plancher absolu. Ne dispense ni de ℓ ni du champ."""
+    return (abs(pas["volume_ecart_relatif"]) <= REGLE_SURFACE["volume_arret_relatif"] + 1e-12
+            or abs(pas["volume_ecart_absolu_cm3"]) <= plancher_cm3 + 1e-12)
 
 
 def converge_surface(pas: dict) -> bool:
@@ -1097,13 +1127,23 @@ def controle_surfacique(art: dict, arret: dict | None = None) -> tuple[list[str]
         if s in surf:
             continue
         a = arretes.get(s)
-        ok = a and any(abs(p.get("volume_ecart_relatif", 0)) > REGLE_SURFACE["volume_arret_relatif"]
-                       for p in a.get("pas_qui_arretent", []))
+        pl = None
+        if a and a.get("surface_cm2") is not None:
+            pl = plancher_volume(a["surface_cm2"], a.get("pas_peau_cm", -1))
+        ok = (a and pl is not None and abs(a.get("plancher_volume_cm3", -1) - pl) <= 1e-6
+              and (any(not volume_converge(p, pl) for p in a.get("pas_qui_arretent", []))
+                   or not critere_lecture(a.get("lecture") or {})))
         if not ok:
-            err.append(f"{s} : enveloppe surfacique absente, sans arrêt justifié (§ 2.5)")
+            err.append(f"{s} : enveloppe surfacique absente, sans arrêt justifié (§ 2.5, plancher § 2.9)")
+            continue
+        if not a.get("pas_qui_arretent"):
+            lignes.append(f"{s} : ARRÊTÉ par le critère de lecture § 2.8 ({a.get('lecture')}) — non publié")
+            if s in art.get("segments", {}) and art["segments"][s].get("statut") != "reporté":
+                err.append(f"{s} : arrêté en surfacique mais publié en volumique ({art['segments'][s].get('statut')})")
             continue
         p = a["pas_qui_arretent"][0]
         lignes.append(f"{s} : ARRÊTÉ par la règle § 2.5 au pas {p['pas']} (volume {100 * p['volume_ecart_relatif']:+.1f} %, "
+                      f"{p['volume_ecart_absolu_cm3']:+.3f} cm³ > plancher {pl:.3f} cm³, "
                       f"ℓ max {p['l_variation_max_cm']} cm, p99 {p['champ_p99_cm']} cm) — non publié, à discuter")
         if s in art.get("segments", {}) and art["segments"][s].get("statut") != "reporté":
             err.append(f"{s} : arrêté en surfacique mais publié en volumique ({art['segments'][s].get('statut')})")
@@ -1120,6 +1160,16 @@ def controle_surfacique(art: dict, arret: dict | None = None) -> tuple[list[str]
             continue
         n_attendu = 2 if converge_surface(conv[0]) else 3
         dernier = conv[n - 2]
+        lec = e.get("lecture") or {}
+        if lec.get("silhouette") != REGLE_SURFACE["lecture_silhouette"] or not critere_lecture(lec):
+            err.append(f"{s} : lecture de la silhouette non conforme ou critère de finesse non tenu (§ 2.8) : {lec}")
+        pl = plancher_volume(e.get("surface_cm2", -1.0), e.get("pas_peau_cm", 0.0))
+        if e.get("surface_cm2") is None or abs(e.get("plancher_volume_cm3", -1) - pl) > 1e-6:
+            err.append(f"{s} : plancher de volume {e.get('plancher_volume_cm3')} ≠ surface × δ_s / 10 ({pl:.4f}) (§ 2.9)")
+        for p in conv[:n_attendu - 1]:
+            if not volume_converge(p, pl):
+                err.append(f"{s} : publié alors que le volume bouge au pas {p['pas']} ({p['volume_ecart_relatif']:+.3%}, "
+                           f"{p.get('volume_ecart_absolu_cm3')} cm³ > plancher {pl:.4f}) — la règle d'arrêt joue (§ 2.5)")
         statut = "convergé" if converge_surface(dernier) else STATUT_NON_CONVERGE
         if n != n_attendu or e.get("statut") != statut:
             err.append(f"{s} : statut « {e.get('statut')} » au niveau {n}, la règle donne « {statut} » au niveau {n_attendu}")

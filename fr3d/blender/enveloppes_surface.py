@@ -41,6 +41,7 @@ def arguments():
     p.add_argument("--resultats")
     p.add_argument("--segment")
     p.add_argument("--sortie")
+    p.add_argument("--surface", action="store_true", help="§ 2.9 : surfaces et planchers seuls (avant les chiffres)")
     p.add_argument("--assembler", nargs="*", help="sorties à réunir dans l'artefact (Python pur)")
     p.add_argument("--artefact", default=str(RACINE / ce.ARTEFACT))
     return p.parse_args(argv)
@@ -73,8 +74,12 @@ def echantillons(site, pas, rng):
         N.append(nn)
         piece.append(np.full(n_pts, ip))
     P, N, piece = np.concatenate(P), np.concatenate(N), np.concatenate(piece)
-    # orientation : la normale de facette du maillage est sortante si le maillage est bien orienté ; on le vérifie par
-    # le signe du BVH de la pièce (un point à +0,02 cm doit être dehors)
+    aires = np.array([float(np.linalg.norm(np.cross(co[tri[:, 1]] - co[tri[:, 0]], co[tri[:, 2]] - co[tri[:, 0]]),
+                                           axis=1).sum() / 2) for (_, co, tri, _, _, _) in pieces])
+    peau_tir = est_peau(P, N, piece, pieces)
+    # § 2.9 : surface du segment = Σ aire de la pièce × part des tirages (uniformes par aire) qui sont de la peau
+    frac = np.array([peau_tir[piece == j].mean() if (piece == j).any() else 0.0 for j in range(len(pieces))])
+    surface = float((aires * frac).sum())
     # un par case : le plus proche du centre
     cle = np.floor(P / pas).astype(np.int64)
     centre = (cle + 0.5) * pas
@@ -84,8 +89,17 @@ def echantillons(site, pas, rng):
     prem = np.ones(len(cs), bool)
     prem[1:] = np.any(cs[1:] != cs[:-1], axis=1)
     garde = ordre[prem]
+    peau = peau_tir[garde]
     P, N, piece = P[garde], N[garde], piece[garde]
-    # peau, pas soudure
+    journal(f"  {site.nom} : {len(P)} cases, {int(peau.sum())} points de peau, {len(pieces)} pièces, "
+            f"surface {surface:.2f} cm² (aire brute {aires.sum():.2f})")
+    info = {"surface_cm2": round(surface, 3), "aire_brute_cm2": round(float(aires.sum()), 3),
+            "tirages": int(len(peau_tir)), "tirages_peau": int(peau_tir.sum())}
+    return P[peau], N[peau], piece[peau], [p[0] for p in pieces], info
+
+
+def est_peau(P, N, piece, pieces):
+    """Peau, pas soudure : un point qui tombe dans une autre pièce du site (à 0,02 cm le long de sa normale) est écarté."""
     from mathutils import Vector
     peau = np.ones(len(P), bool)
     Q = P + 0.02 * N
@@ -95,8 +109,93 @@ def echantillons(site, pas, rng):
             r = bvh.find_nearest(Vector(Q[i]))
             if r[0] is not None and (Vector(Q[i]) - r[0]).dot(r[1]) < 0:
                 peau[i] = False
-    journal(f"  {site.nom} : {len(P)} cases, {int(peau.sum())} points de peau, {len(pieces)} pièces")
-    return P[peau], N[peau], piece[peau], [p[0] for p in pieces]
+    return peau
+
+
+# ------------------------------------------------------------------------------------------------ silhouette par BVH (§ 2.8)
+class SilhouetteBVH:
+    """Le corps lu sur son MAILLAGE (révision 1, § 2.8) : pour chaque échantillon de peau p (repère de la référence),
+    dedans/dehors en p par parité de rayons parallèles aux axes (vote à 2 sur 3, comme `dedans_vote`), puis les
+    croisements EXACTS du maillage le long de la normale n jusqu'au plafond. Un point p + t n est dans le corps si
+    dedans(p) XOR (nombre de croisements dans ]0 ; t] impair). Aucun champ, aucune maille."""
+
+    def __init__(self, bvh, P, N, T_ref, portee):
+        from mathutils import Vector
+        from fr3d.blender.enveloppes import DECALAGE_RAYON
+        R, o = T_ref[:3, :3], T_ref[:3, 3]
+        Pr, Nr = P @ R.T + o, N @ R.T
+        self.dedans0 = np.zeros(len(P), bool)
+        self.unanime = np.zeros(len(P), bool)
+        self.crois = []
+        for i in range(len(P)):
+            p = Pr[i].tolist()
+            votes = 0
+            for a in range(3):
+                d = [0.0, 0.0, 0.0]
+                d[a] = 1.0
+                q = [p[0] + (DECALAGE_RAYON[0] if a != 0 else 0.0), p[1] + (DECALAGE_RAYON[1] if a != 1 else 0.0), p[2]]
+                n = 0
+                while n < 1000:
+                    r = bvh.ray_cast(q, d, 400.0)
+                    if r[0] is None:
+                        break
+                    n += 1
+                    q = [r[0][0] + 1e-5 * d[0], r[0][1] + 1e-5 * d[1], r[0][2] + 1e-5 * d[2]]
+                votes += n % 2
+            self.dedans0[i] = votes >= 2
+            self.unanime[i] = votes in (0, 3)
+            d = Nr[i].tolist()
+            ts, t, q = [], 0.0, list(p)
+            while t < portee and len(ts) < 1000:
+                r = bvh.ray_cast(q, d, portee - t)
+                if r[0] is None:
+                    break
+                dt = (r[0] - Vector(q)).length
+                t += dt
+                ts.append(t)
+                q = [r[0][0] + 1e-5 * d[0], r[0][1] + 1e-5 * d[1], r[0][2] + 1e-5 * d[2]]
+                t += 1e-5
+            self.crois.append(np.asarray(ts))
+        # profondeur de l'ossature hors de la peau, au point de peau (dimensionnement de B5, § 2.8) : distance exacte
+        self.dist_peau = np.array([bvh.find_nearest(Vector(x))[3] for x in Pr.tolist()], np.float32)
+
+    def dedans(self, i, t):
+        """Statut corps des points p_i + t n_i (i : indices d'échantillons, t : abscisses)."""
+        out = np.empty(len(i), bool)
+        for j, (e, tt) in enumerate(zip(i.tolist(), np.broadcast_to(t, len(i)).tolist())):
+            c = self.crois[e]
+            out[j] = self.dedans0[e] ^ (int(np.searchsorted(c, tt, side="right")) % 2 == 1)
+        return out
+
+
+def conditions_fixes(P, N, site_bvh, silB, dr, sil_champ=None, T_ref=None):
+    """Conditions 1 et 2 du § 2.2, indépendantes de la pose : premier rang k1 non libre (ossature propre ou corps)."""
+    kmax = int(round(RS["plafond_cm"] / dr))
+    actif = np.ones(len(P), bool)
+    k1 = np.full(len(P), kmax + 1, np.int32)
+    cause = np.full(len(P), "portée", object)
+    lignes, desacc, sur = [], 0, 0
+    for k in range(1, kmax + 1):
+        i = np.nonzero(actif)[0]
+        if not len(i):
+            break
+        X = P[i] + k * dr * N[i]
+        dA = distance_signee(site_bvh, X)
+        corps_ok = silB.dedans(i, k * dr)
+        if sil_champ is not None:
+            v = sil_champ.lire(X @ T_ref[:3, :3].T + T_ref[:3, 3])
+            sur_ = np.abs(v) >= sil_champ.h
+            sur += int(sur_.sum())
+            desacc += int((sur_ & ((v >= 0) != corps_ok)).sum())
+        bad_os, bad_sil = dA < 0, ~corps_ok
+        bad = bad_os | bad_sil
+        k1[i[bad]] = k
+        cause[i[bad & bad_os]] = "ossature propre"
+        cause[i[bad & ~bad_os]] = "silhouette"
+        actif[i[bad]] = False
+        ok = i[~bad]
+        lignes.append((ok, np.full(len(ok), k, np.int32), X[~bad], dA[~bad]))
+    return k1, cause, lignes, {"noeuds_champ_sur": sur, "desaccords_champ_sur": desacc}
 
 
 def distance_signee(bvh, X):
@@ -114,28 +213,11 @@ class Noeuds:
     """Les nœuds radiaux x = p + t n d'un segment, tronqués au premier nœud hors du corps ou dans l'ossature propre
     (conditions 1 et 2 du § 2.2, indépendantes de la pose) — duck-typing de Segment pour enveloppes.balayer."""
 
-    def __init__(self, P, N, site_bvh, sil, T_ref):
+    def __init__(self, P, N, site_bvh, silB, T_ref, sil_champ):
         dr = RS["pas_radial_cm"]
-        kmax = int(round(RS["plafond_cm"] / dr))
-        actif = np.ones(len(P), bool)
-        self.k1_fixe = np.full(len(P), kmax + 1, np.int32)    # premier rang non libre pour une raison fixe
-        self.cause_fixe = np.full(len(P), "portée", object)
-        lignes = []
-        for k in range(1, kmax + 1):
-            i = np.nonzero(actif)[0]
-            if not len(i):
-                break
-            X = P[i] + k * dr * N[i]
-            dA = distance_signee(site_bvh, X)
-            corps = sil.lire(X @ T_ref[:3, :3].T + T_ref[:3, 3])
-            bad_os, bad_sil = dA < 0, corps < 0
-            bad = bad_os | bad_sil
-            self.k1_fixe[i[bad]] = k
-            self.cause_fixe[i[bad & bad_os]] = "ossature propre"
-            self.cause_fixe[i[bad & ~bad_os]] = "silhouette"
-            actif[i[bad]] = False
-            ok = i[~bad]
-            lignes.append((ok, np.full(len(ok), k, np.int32), X[~bad], dA[~bad]))
+        # premier rang non libre pour une raison fixe ; le corps est lu sur son maillage (silB), le champ à 0,5 cm ne
+        # sert qu'au critère (a) du § 2.8 (accord là où il est sûr)
+        self.k1_fixe, self.cause_fixe, lignes, self.accord = conditions_fixes(P, N, site_bvh, silB, dr, sil_champ, T_ref)
         self.ech = np.concatenate([l[0] for l in lignes]) if lignes else np.zeros(0, np.int64)
         self.rang = np.concatenate([l[1] for l in lignes]) if lignes else np.zeros(0, np.int32)
         X = np.concatenate([l[2] for l in lignes]) if lignes else np.zeros((0, 3))
@@ -209,10 +291,32 @@ def calcul_segment(a):
     site = sc["sites"][seg]
     T_ref = env.npm(cin.monde(seg, ctx["ref"]["q"]))
     pas = RS["pas_peau_cm"][seg]
-    P, N, piece, noms_pieces = echantillons(site, pas, np.random.default_rng(RS["graine"]))
+    P, N, piece, noms_pieces, info_peau = echantillons(site, pas, np.random.default_rng(RS["graine"]))
     t0 = time.time()
-    nd = Noeuds(P, N, site.bvh, ctx["sil"], T_ref)
-    journal(f"{seg} : {len(P)} échantillons, {len(nd.X)} nœuds radiaux libres des conditions fixes ({time.time() - t0:.0f} s)")
+    silB = SilhouetteBVH(sc["sil_bvh"], P, N, T_ref, RS["plafond_cm"] + 0.1)
+    journal(f"{seg} : silhouette BVH lue en {time.time() - t0:.0f} s ; {int((~silB.dedans0).sum())} points de peau hors "
+            f"du corps, vote unanime {silB.unanime.mean():.4f}")
+    t0 = time.time()
+    nd = Noeuds(P, N, site.bvh, silB, T_ref, ctx["sil"])
+    # critère (b) du § 2.8 : δ_r / 2 sur les conditions fixes
+    dr = RS["pas_radial_cm"]
+    k1_demi = conditions_fixes(P, N, site.bvh, silB, dr / 2)[0]
+    ecart = np.abs((nd.k1_fixe - 1) * dr - (k1_demi - 1) * dr / 2)
+    hors = ~silB.dedans0
+    lecture = {"silhouette": RS["lecture_silhouette"], **nd.accord,
+               "vote_unanime_fraction": round(float(silB.unanime.mean()), 5),
+               "l_fixe_ecart_demi_pas_max_cm": round(float(ecart.max()), 4),
+               "l_fixe_ecart_demi_pas_p99_cm": round(float(np.percentile(ecart, 99)), 4),
+               "echantillons_hors_du_corps": int(hors.sum()),
+               "ossature_hors_peau_cm": ({"moyen": round(float(silB.dist_peau[hors].mean()), 4),
+                                          "p50": round(float(np.percentile(silB.dist_peau[hors], 50)), 4),
+                                          "max": round(float(silB.dist_peau[hors].max()), 4)} if hors.any() else None),
+               "ossature_sous_peau_cm": ({"moyen": round(float(silB.dist_peau[~hors].mean()), 4),
+                                          "p50": round(float(np.percentile(silB.dist_peau[~hors], 50)), 4)}
+                                         if (~hors).any() else None)}
+    lecture["tenue"] = ce.critere_lecture(lecture)
+    journal(f"{seg} : {len(P)} échantillons, {len(nd.X)} nœuds radiaux libres des conditions fixes "
+            f"({time.time() - t0:.0f} s) ; lecture {lecture}")
     seuil = ce.seuil_fixe()
     dossier = Path(a.resultats)
     par_paire, comptes = {}, {}
@@ -263,6 +367,7 @@ def calcul_segment(a):
              **{f"obs|{i}": v for i, v in enumerate(observe.values())})
     Path(a.sortie + ".json").write_text(json.dumps({
         "segment": seg, "pas_peau_cm": pas, "noms_pieces": noms_pieces, "paires": comptes, "classement": classes,
+        "peau_info": info_peau, "lecture": lecture,
         "observe": list(observe.keys()), "duree_s": round(time.time() - DEBUT, 1)}, ensure_ascii=False, default=float),
         encoding="utf-8")
     journal(f"{seg} : écrit {a.sortie}")
@@ -311,7 +416,8 @@ def assembler(sorties, chemin_artefact):
             l_k, k1, cause = longueur_libre(nd, s_k, seuil)
             L[k], S[k] = l_k, s_k
             niveaux.append({"niveau": k, "volume_cm3": round(float(l_k.sum()) * meta["pas_peau_cm"] ** 2, 3),
-                            "l_moyen_cm": round(float(l_k.mean()), 4), "l_nul": int((l_k == 0).sum())})
+                            "l_moyen_cm": round(float(l_k.mean()), 4), "l_max_cm": round(float(l_k.max()), 4),
+                            "l_nul": int((l_k == 0).sum())})
         plaf = RS["plafond_cm"]
 
         bas = ce.REGLE["champ_suivi_bas_cm"]   # révision 5 bis : s lu dans [−1 ; plafond] (nœud figé en dessous)
@@ -326,6 +432,10 @@ def assembler(sorties, chemin_artefact):
                     "champ_p99_cm": round(float(np.percentile(ds, 99)) if len(ds) else 0.0, 4),
                     "champ_max_cm": round(float(ds.max()) if len(ds) else 0.0, 4), "noeuds_suivis": int(suivi.sum()),
                     "volume_ecart_relatif": round((v1 - v0) / v0, 5) if v0 else 0.0,
+                    "volume_ecart_absolu_cm3": round(v1 - v0, 4),
+                    "l_moyen_cm": [niveaux[n]["l_moyen_cm"], niveaux[n + 1]["l_moyen_cm"]],
+                    "l_max_cm": [niveaux[n]["l_max_cm"], niveaux[n + 1]["l_max_cm"]],
+                    "l_nul": [niveaux[n]["l_nul"], niveaux[n + 1]["l_nul"]],
                     "echantillons_qui_bougent": int((dl > ce.REGLE["seuil_carte_cm"] + 1e-9).sum())}
         conv = [pas_(1), pas_(2)]
         n_der = 2 if ce.converge_surface(conv[0]) else 3
@@ -343,9 +453,17 @@ def assembler(sorties, chemin_artefact):
                            "cause": {x: int((c == x).sum()) for x in sorted(set(c.tolist()))},
                            "voisin_qui_arrete": dict(sorted(vz.items(), key=lambda t: -t[1]))})
         juges = conv[:n_der - 1]
-        arret = [p for p in juges if abs(p["volume_ecart_relatif"]) > RS["volume_arret_relatif"]]
-        if arret:
-            stops[seg] = {"regle": "§ 2.5 : volume > 1 % entre n et n+1 — le segment s'arrête et se discute",
+        surface = meta["peau_info"]["surface_cm2"]
+        plancher = round(ce.plancher_volume(surface, meta["pas_peau_cm"]), 6)
+        for p in conv:
+            p["volume_converge"] = ce.volume_converge(p, plancher)
+        arret = [p for p in juges if not ce.volume_converge(p, plancher)]
+        commun = {"surface_cm2": surface, "plancher_volume_cm3": plancher, "lecture": meta["lecture"],
+                  "peau_info": meta["peau_info"]}
+        if arret or not ce.critere_lecture(meta["lecture"]):
+            stops[seg] = {"regle": ("§ 2.5 + § 2.9 : volume > 1 % ET > plancher entre n et n+1 — le segment s'arrête"
+                                    if arret else "§ 2.8 : critère de finesse de la lecture non tenu — le segment s'arrête"),
+                          **commun,
                           "pas_qui_arretent": arret, "niveaux": niveaux, "convergence": conv, "causes": causes,
                           "echantillons": int(len(z["P"])), "noeuds_radiaux": int(len(nd.ech)),
                           "pas_peau_cm": meta["pas_peau_cm"], "paires": meta["paires"],
@@ -419,7 +537,8 @@ def assembler(sorties, chemin_artefact):
             par_zone.setdefault(zz, []).append(l)
         out[seg] = {
             "methode": "échantillonnage de surface (FR3DV2-26)", "pas_peau_cm": meta["pas_peau_cm"],
-            "pas_radial_cm": dr, "marge_cm": ce.marge(), "seuil_cm": seuil, "plafond_cm": plaf,
+            "pas_radial_cm": dr, "marge_cm": ce.marge(), "seuil_cm": seuil, "plafond_cm": plaf, **commun,
+            "causes": causes,
             "echantillons": len(P), "noeuds_radiaux": int(len(nd.ech)), "paires": meta["paires"],
             "niveaux": niveaux, "convergence": conv, "niveau_retenu": n_der, "statut": statut,
             "prudence_appliquee": " + ".join(prudence) if prudence else "aucune",
@@ -461,9 +580,26 @@ def assembler(sorties, chemin_artefact):
               [(x["entree"][:60], len(x["noeuds"])) for x in e["poses_hors_balayage"]["entrees"]])
 
 
+def mode_surface(a):
+    """§ 2.9 : surface de peau de chaque segment (et le plancher qui en découle), AVANT tout chiffre d'enveloppe. Ne lit
+    ni le cache, ni les poses, ni la silhouette : la géométrie B5 seule."""
+    from fr3d.blender import enveloppes as env
+    sc = env.site_scene(a)
+    out = {}
+    for seg in RS["segments"]:
+        pas = RS["pas_peau_cm"][seg]
+        P, _, _, _, info = echantillons(sc["sites"][seg], pas, np.random.default_rng(RS["graine"]))
+        out[seg] = {**info, "pas_peau_cm": pas, "echantillons": int(len(P)),
+                    "plancher_volume_cm3": round(ce.plancher_volume(info["surface_cm2"], pas), 4)}
+    Path(a.sortie).write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding="utf-8")
+    journal(f"surfaces : {out}")
+
+
 def main():
     a = arguments()
-    if a.assembler:
+    if a.surface:
+        mode_surface(a)
+    elif a.assembler:
         assembler(a.assembler, a.artefact)
     else:
         calcul_segment(a)
