@@ -745,7 +745,17 @@ class RougeRecoupement(unittest.TestCase):
 
     def test_rouge_pose_couverte_qui_contredit(self):
         a = art_jouet()
-        a["recoupement"]["classement_controle_8"] = [{"entree": "X", "cas": 0}]
+        a["recoupement"]["classement_controle_8"] = [{"entree": "X", "segment": "thorax", "cas": 0, "noeuds_retires": 3}]
+        self.assertTrue(ce.controle_recoupement(a, TABLE_VIDE)[1])
+
+    def test_cas_0_qui_ne_retire_rien(self):
+        a = art_jouet()
+        a["recoupement"]["classement_controle_8"] = [{"entree": "X", "segment": "thorax", "cas": 0, "noeuds_retires": 0}]
+        self.assertEqual(ce.controle_recoupement(a, TABLE_VIDE)[1], [])
+
+    def test_rouge_cas_0_sans_decompte(self):
+        a = art_jouet()
+        a["recoupement"]["classement_controle_8"] = [{"entree": "X", "segment": "thorax", "cas": 0}]
         self.assertTrue(ce.controle_recoupement(a, TABLE_VIDE)[1])
 
     def test_rouge_temoin_de_la_table_oublie(self):

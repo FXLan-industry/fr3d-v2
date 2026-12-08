@@ -949,3 +949,311 @@ contradictions à **0**, parce que l'enveloppe a été corrigée. Ajouts :
 538 tests unitaires OK, contrôles FR3DV2-24 1 à 8 verts, vue régénérée identique, scène sans erreur (vérification
 exacte : 261 mesures, minimum 0,38 cm). Après la traçabilité par pose et par case (2026-12-09) :
 **`== SUCCÈS en 1019.9 s : 0 erreur(s) ==`**, 545 tests.
+
+**Dette ouverte, tranchée par Pepper le 2026-12-09 : les poses admissibles hors table vont en phase 2.**
+La règle ne change pas — une pose admissible non couverte par le balayage est payée par l'enveloppe. Mais l'arbitrage
+s'arrête là : **on ne retourne pas au balayage pour ces paires maintenant**. Les poses admissibles que la table des
+dégagements ne porte pas **ne sont pas connues**, et c'est une **dette de phase 2** (non-interpénétration, sous-couche
+souple), pas un reste de la phase 1. L'enveloppe de la tête reste donc trop généreuse là où la table n'a pas de témoin,
+et c'est écrit comme un choix assumé, pas comme un oubli.
+
+**Premier cas connu : `avant_bras.L`.** Sa preuve de complétude n'existe pas (§ 7.4) ; ses six poches sont sorties par
+prudence, dont un contact mesuré, et la zone avant-bras / hanche est une zone de compression — donc place de la
+sous-couche souple, jamais de coque rigide. Les paires hors zone de compression suivent (`bras levé contre la tête`,
+`coude fléchi contre la poitrine`) : elles ne reviennent pas au balayage dans cette phase.
+
+### 7.7 Toutes les entrées de la table passées par la règle (2026-12-09) — sans asymétrie
+
+**Pourquoi.** Le § 7.6 n'avait passé par la règle (§ 7.5 cas 2, règle prudente § 3.9) que les 9 entrées qui
+contredisaient le contrôle 8. Les autres entrées de la table qui touchent un segment calculé ne contredisaient pas le
+recoupement **à leur témoin**, mais leur pose pouvait entailler l'enveloppe **ailleurs**.
+
+**Le compte.** L'unité de classement est le couple (entrée de la table, segment calculé qui porte un de ses témoins),
+comme le recoupement. Il y a **232 unités**, issues de **154 entrées distinctes** : une entrée a jusqu'à deux témoins.
+Les « 223 » du brief, ce sont 232 − 9. Les 232 sont toutes classées ici, les 9 du § 7.6 comprises.
+
+**Méthode.** C'est exactement celle des 9, sur le cache et sans nouveau balayage : `classer_recoupement` appliqué à
+toutes les unités (`unites_de_la_table`).
+1. **La pose est traduite en DDL du modèle.** Le traducteur lit désormais les 5 formes de la table : A1 et A4
+   (mouvements totaux, bras pendants ou écartés), B2 (épaule, un ou deux mouvements, coude), B3 (coude, pronation),
+   B4 (coude, flexion, inclinaison, pronation, déjà signées dans la convention des DDL). Une clé inconnue arrête le
+   calcul : rien n'est ignoré en silence.
+2. **Chaque valeur est comparée à sa butée.**
+3. **La pénétration est mesurée** sur toutes les paires du chemin (§ 2.2, τ = 0,3 cm).
+4. **On vérifie si la paire est une zone de compression** (révision 3) **et si la pose est dans le domaine balayé.**
+5. **Cas 2** (admissible, non balayée) : la marge observée à la pose fait sortir les nœuds sous le seuil, avec la
+   traçabilité du § 7.6 (par entrée, par nœud, par case).
+6. **Cas 0** (admissible et couverte) : la même marge est calculée, et **l'assemblage s'arrête** si elle retire un seul
+   nœud du gabarit publié. Chaque cas 0 porte son décompte (`noeuds_retires`). Le contrôle 8 refuse un cas 0 qui
+   retire un nœud, ou qui n'a pas de décompte ; tests rouges.
+
+**Résultat.**
+
+| | unités | dont les 9 du § 7.6 | nœuds retirés |
+|---|---:|---:|---|
+| cas 0 : admissible et couverte | **123** | 0 | **0** pour chacune (vérifié par l'assemblage) |
+| cas 1 : inadmissible | **0** | 0 | — (aucune butée dépassée, aucune pénétration ≥ τ) |
+| cas 2 qui retire des nœuds | **13** | 9 | voir ci-dessous |
+| cas 2 qui ne retire rien | **96** | 0 | 0 |
+| cas 3 : hors modèle | **0** | 0 | — |
+
+**Les 4 cas 2 nouveaux qui retirent des nœuds** sont tous le **bras levé contre la tête** (B2 en butée, coude
+tendu) : bras.L abduction (405 nœuds, 20 cases), bras.L flexion (116 nœuds, 13 cases), bras.R abduction (311 nœuds,
+21 cases), bras.R flexion (58 nœuds, 7 cases). **Tous ces nœuds étaient déjà retirés** par les poses de l'avant-bras
+du § 7.6 (entrées 2 à 5) : aucun n'est retiré par l'une de ces 4 entrées seule. La tête compte toujours 7 392 nœuds
+retirés, dont **4 780** (au lieu de 4 600) par plusieurs poses.
+
+**Volumes par segment : aucune perte nouvelle.** Les 223 unités ajoutées ne retirent aucun nœud qui ne l'était déjà.
+
+| segment | volume publié (cm³) | nœuds retirés par la table | dont par plusieurs poses | perte due aux 223 nouvelles unités |
+|---|---:|---:|---:|---:|
+| tête | 1 477,9 | 7 392 | 4 780 | **0** |
+| thorax | 4 544,5 | 727 | 727 | **0** |
+| cuisse.L | 760,8 | 805 | 0 | **0** |
+| avant_bras.L, bassin, bras.L, cou, main.L, pied.L, tibia.L | inchangés | 0 | 0 | **0** |
+
+**Ce qui le rend décidable (pour Pepper).**
+- 13 unités cas 2 retirent des nœuds. 9 sont celles du § 7.6 ; les 4 autres ne retirent que des nœuds déjà retirés.
+- 96 unités cas 2 ne retirent rien.
+- Les segments qui paient sont la **tête** (−38 %, tout entier par le bras levé), puis la **cuisse.L** et le
+  **thorax**. Le volume perdu de plus, avec les 223 entrées restantes, est **nul**.
+
+**Le tableau complet** suit : les 232 unités, triées par segment puis par entrée. Les cases sont groupées par station
+(« t 0,6 s10,11 » = stations t = 0,6, secteurs 10 et 11). La liste des nœuds de chaque unité, et leur case une par
+une, est dans l'artefact : `segments.<segment>.poses_hors_balayage.entrees` et
+`recoupement.classement_controle_8`, avec pour chaque unité la pose, les butées, la pénétration et la décision.
+
+| # | entrée | paire | segment qui paie | cas | raison | cases touchées | nœuds retirés | statut de la case |
+|---:|---|---|---|---:|---|---|---:|---|
+| 1 | A1_lombaire/centre/inclinaison_gauche/D13_forearm.L / FR2_sq_hanche_rotule.L | avant_bras.L / bassin | avant_bras.L | 2 | zone bras_hanche.L, pose hors des DDL balayés | — | 0 | — (0 nœud) |
+| 2 | A1_lombaire/centre/rotation_droite/FR2_sq_poignet_secteur_butee.L / FR2_sq_hanche_butee_flexion.L | avant_bras.L / bassin | avant_bras.L | 0 | zone bras_hanche.L, pose dans la boîte balayée | — | 0 | — (couverte, 0 nœud) |
+| 3 | B2_epaule/L/abduction+rotation_externe/D13_forearm.L / D13_head | avant_bras.L / tete | avant_bras.L | 2 | paire hors zones de compression | — | 0 | — (0 nœud) |
+| 4 | B2_epaule/L/abduction+rotation_externe/D13_forearm.L / FR2_sq_hanche_coque_pole.L | avant_bras.L / cuisse.L | avant_bras.L | 2 | zone bras_hanche.L, pose hors des DDL balayés | — | 0 | — (0 nœud) |
+| 5 | B2_epaule/L/flexion+rotation_interne/D13_forearm.L / D13_head | avant_bras.L / tete | avant_bras.L | 2 | paire hors zones de compression | — | 0 | — (0 nœud) |
+| 6 | B2_epaule/L/flexion+rotation_interne/D13_forearm.L / FR2_sq_hanche_coque_pole.L | avant_bras.L / cuisse.L | avant_bras.L | 2 | zone bras_hanche.L, pose hors des DDL balayés | — | 0 | — (0 nœud) |
+| 7 | B2_epaule/L/rotation_externe/D13_forearm.L / FR2_sq_hanche_coque_pole.L | avant_bras.L / cuisse.L | avant_bras.L | 2 | zone bras_hanche.L, pose hors des DDL balayés | — | 0 | — (0 nœud) |
+| 8 | B2_epaule/L/rotation_interne/D13_forearm.L / FR2_sq_hanche_coque_pole.L | avant_bras.L / cuisse.L | avant_bras.L | 2 | zone bras_hanche.L, pose hors des DDL balayés | — | 0 | — (0 nœud) |
+| 9 | B3_coude/L/flexion+pronation/D13_forearm.L / D13_chest | avant_bras.L / thorax | avant_bras.L | 2 | paire hors zones de compression | — | 0 | — (0 nœud) |
+| 10 | B3_coude/L/flexion+pronation/D13_forearm.L / D13_upper_arm.L | avant_bras.L / bras.L | avant_bras.L | 0 | zone coude.L, pose dans la boîte balayée | — | 0 | — (couverte, 0 nœud) |
+| 11 | B3_coude/L/flexion/D13_forearm.L / D13_chest | avant_bras.L / thorax | avant_bras.L | 2 | paire hors zones de compression | — | 0 | — (0 nœud) |
+| 12 | B3_coude/L/flexion/D13_forearm.L / D13_upper_arm.L | avant_bras.L / bras.L | avant_bras.L | 0 | zone coude.L, pose dans la boîte balayée | — | 0 | — (couverte, 0 nœud) |
+| 13 | B3_coude/L/hyperextension/D13_forearm.L / D13_upper_arm.L | avant_bras.L / bras.L | avant_bras.L | 0 | zone coude.L, pose dans la boîte balayée | — | 0 | — (couverte, 0 nœud) |
+| 14 | B3_coude/L/hyperextension/D13_forearm.L / FR2_sq_cou_r1_bout_gauche | avant_bras.L / cou | avant_bras.L | 2 | paire hors zones de compression | — | 0 | — (0 nœud) |
+| 15 | B4_poignet/L/extension+inclinaison_radiale/FR2_sq_main_paume.L / D13_forearm.L | avant_bras.L / main.L | avant_bras.L | 0 | zone poignet.L, pose dans la boîte balayée | — | 0 | — (couverte, 0 nœud) |
+| 16 | B4_poignet/L/extension/FR2_sq_main_paume.L / D13_forearm.L | avant_bras.L / main.L | avant_bras.L | 0 | zone poignet.L, pose dans la boîte balayée | — | 0 | — (couverte, 0 nœud) |
+| 17 | B4_poignet/L/flexion+inclinaison_cubitale/FR2_sq_main_pouce_cmc_manchon.L / D13_forearm.L | avant_bras.L / doigts.L | avant_bras.L | 0 | zone poignet.L, pose dans la boîte balayée | — | 0 | — (couverte, 0 nœud) |
+| 18 | B4_poignet/L/flexion/FR2_sq_main_pouce_cmc_manchon.L / D13_forearm.L | avant_bras.L / doigts.L | avant_bras.L | 0 | zone poignet.L, pose dans la boîte balayée | — | 0 | — (couverte, 0 nœud) |
+| 19 | B4_poignet/L/inclinaison_cubitale/FR2_sq_main_paume.L / D13_forearm.L | avant_bras.L / main.L | avant_bras.L | 0 | zone poignet.L, pose dans la boîte balayée | — | 0 | — (couverte, 0 nœud) |
+| 20 | B4_poignet/L/inclinaison_radiale/FR2_sq_main_pouce_cmc_axe.L / D13_forearm.L | avant_bras.L / main.L | avant_bras.L | 0 | zone poignet.L, pose dans la boîte balayée | — | 0 | — (couverte, 0 nœud) |
+| 21 | B4_poignet/L/pronation/FR2_sq_main_pouce_cmc_axe.L / D13_forearm.L | avant_bras.L / main.L | avant_bras.L | 0 | zone poignet.L, pose dans la boîte balayée | — | 0 | — (couverte, 0 nœud) |
+| 22 | B4_poignet/L/supination/FR2_sq_main_pouce_cmc_axe.L / D13_forearm.L | avant_bras.L / main.L | avant_bras.L | 0 | zone poignet.L, pose dans la boîte balayée | — | 0 | — (couverte, 0 nœud) |
+| 23 | A1_lombaire/centre/extension+rotation_gauche/D13_chest / D13_hips | bassin / thorax | bassin | 0 | zone taille, pose dans la boîte balayée | — | 0 | — (couverte, 0 nœud) |
+| 24 | A1_lombaire/centre/extension+rotation_gauche/FR2_sq_poignet_butee_flexion.L / FR2_sq_hanche_butee_extension.L | bassin / radius.L | bassin | 0 | zone bras_hanche.L, pose dans la boîte balayée | — | 0 | — (couverte, 0 nœud) |
+| 25 | A1_lombaire/centre/extension/D13_chest / D13_hips | bassin / thorax | bassin | 0 | zone taille, pose dans la boîte balayée | — | 0 | — (couverte, 0 nœud) |
+| 26 | A1_lombaire/centre/extension/FR2_sq_poignet_fond.L / FR2_sq_hanche_butee_flexion.L | bassin / radius.L | bassin | 0 | zone bras_hanche.L, pose dans la boîte balayée | — | 0 | — (couverte, 0 nœud) |
+| 27 | A1_lombaire/centre/flexion+rotation_gauche/D13_chest / FR2_sq_hanche_butee_flexion.R | bassin / thorax | bassin | 0 | zone taille, pose dans la boîte balayée | — | 0 | — (couverte, 0 nœud) |
+| 28 | A1_lombaire/centre/flexion+rotation_gauche/D13_forearm.R / FR2_sq_hanche_butee_flexion.R | avant_bras.R / bassin | bassin | 0 | zone bras_hanche.R, pose dans la boîte balayée | — | 0 | — (couverte, 0 nœud) |
+| 29 | A1_lombaire/centre/flexion/D13_chest / FR2_sq_hanche_butee_flexion.L | bassin / thorax | bassin | 0 | zone taille, pose dans la boîte balayée | — | 0 | — (couverte, 0 nœud) |
+| 30 | A1_lombaire/centre/flexion/FR2_sq_poignet_butee_flexion.L / FR2_sq_hanche_rotule.L | bassin / radius.L | bassin | 0 | zone bras_hanche.L, pose dans la boîte balayée | — | 0 | — (couverte, 0 nœud) |
+| 31 | A1_lombaire/centre/inclinaison_droite/D13_chest / FR2_sq_hanche_butee_flexion.R | bassin / thorax | bassin | 0 | zone taille, pose dans la boîte balayée | — | 0 | — (couverte, 0 nœud) |
+| 32 | A1_lombaire/centre/inclinaison_droite/D13_forearm.R / FR2_sq_hanche_rotule.R | avant_bras.R / bassin | bassin | 2 | zone bras_hanche.R, pose hors des DDL balayés | — | 0 | — (0 nœud) |
+| 33 | A1_lombaire/centre/inclinaison_gauche/D13_chest / FR2_sq_hanche_butee_flexion.L | bassin / thorax | bassin | 0 | zone taille, pose dans la boîte balayée | — | 0 | — (couverte, 0 nœud) |
+| 34 | A1_lombaire/centre/inclinaison_gauche/D13_forearm.L / FR2_sq_hanche_rotule.L | avant_bras.L / bassin | bassin | 2 | zone bras_hanche.L, pose hors des DDL balayés | — | 0 | — (0 nœud) |
+| 35 | A1_lombaire/centre/rotation_droite/D13_chest / FR2_sq_hanche_butee_flexion.L | bassin / thorax | bassin | 0 | zone taille, pose dans la boîte balayée | — | 0 | — (couverte, 0 nœud) |
+| 36 | A1_lombaire/centre/rotation_droite/FR2_sq_poignet_secteur_butee.L / FR2_sq_hanche_butee_flexion.L | avant_bras.L / bassin | bassin | 0 | zone bras_hanche.L, pose dans la boîte balayée | — | 0 | — (couverte, 0 nœud) |
+| 37 | A1_lombaire/centre/rotation_gauche/D13_chest / FR2_sq_hanche_butee_flexion.R | bassin / thorax | bassin | 0 | zone taille, pose dans la boîte balayée | — | 0 | — (couverte, 0 nœud) |
+| 38 | A1_lombaire/centre/rotation_gauche/FR2_sq_poignet_secteur_butee.R / FR2_sq_hanche_butee_flexion.R | avant_bras.R / bassin | bassin | 0 | zone bras_hanche.R, pose dans la boîte balayée | — | 0 | — (couverte, 0 nœud) |
+| 39 | B3_coude/L/hyperextension/FR2_sq_poignet_butee_flexion.L / FR2_sq_hanche_rotule.L | bassin / radius.L | bassin | 2 | zone bras_hanche.L, pose hors des DDL balayés | — | 0 | — (0 nœud) |
+| 40 | B3_coude/R/hyperextension/FR2_sq_poignet_butee_flexion.R / FR2_sq_hanche_rotule.R | bassin / radius.R | bassin | 2 | zone bras_hanche.R, pose hors des DDL balayés | — | 0 | — (0 nœud) |
+| 41 | B4_poignet/L/extension/FR2_sq_main_paume.L / FR2_sq_hanche_butee_flexion.L | bassin / main.L | bassin | 2 | zone bras_hanche.L, pose hors des DDL balayés | — | 0 | — (0 nœud) |
+| 42 | B4_poignet/L/flexion+inclinaison_cubitale/FR2_sq_main_auriculaire_ipd_joue_c.L / FR2_sq_hanche_butee_flexion.L | bassin / doigts.L | bassin | 2 | zone bras_hanche.L, pose hors des DDL balayés | — | 0 | — (0 nœud) |
+| 43 | B4_poignet/L/inclinaison_cubitale/FR2_sq_main_paume.L / FR2_sq_hanche_butee_flexion.L | bassin / main.L | bassin | 2 | zone bras_hanche.L, pose hors des DDL balayés | — | 0 | — (0 nœud) |
+| 44 | B4_poignet/L/supination/FR2_sq_main_paume.L / FR2_sq_hanche_butee_flexion.L | bassin / main.L | bassin | 2 | zone bras_hanche.L, pose hors des DDL balayés | — | 0 | — (0 nœud) |
+| 45 | B4_poignet/R/extension/FR2_sq_main_paume.R / FR2_sq_hanche_butee_flexion.R | bassin / main.R | bassin | 2 | zone bras_hanche.R, pose hors des DDL balayés | — | 0 | — (0 nœud) |
+| 46 | B4_poignet/R/flexion+inclinaison_cubitale/FR2_sq_main_auriculaire_ipd_joue_c.R / FR2_sq_hanche_butee_flexion.R | bassin / doigts.R | bassin | 2 | zone bras_hanche.R, pose hors des DDL balayés | — | 0 | — (0 nœud) |
+| 47 | B4_poignet/R/inclinaison_cubitale/FR2_sq_main_paume.R / FR2_sq_hanche_butee_flexion.R | bassin / main.R | bassin | 2 | zone bras_hanche.R, pose hors des DDL balayés | — | 0 | — (0 nœud) |
+| 48 | B4_poignet/R/supination/FR2_sq_main_paume.R / FR2_sq_hanche_butee_flexion.R | bassin / main.R | bassin | 2 | zone bras_hanche.R, pose hors des DDL balayés | — | 0 | — (0 nœud) |
+| 49 | B2_epaule/L/abduction+rotation_externe/D13_upper_arm.L / D13_chest | bras.L / thorax | bras.L | 0 | zone aisselle.L, pose dans la boîte balayée | — | 0 | — (couverte, 0 nœud) |
+| 50 | B2_epaule/L/abduction+rotation_externe/D13_upper_arm.L / D13_clavicle.L | bras.L / thorax | bras.L | 0 | zone aisselle.L, pose dans la boîte balayée | — | 0 | — (couverte, 0 nœud) |
+| 51 | B2_epaule/L/abduction/D13_upper_arm.L / D13_chest | bras.L / thorax | bras.L | 0 | zone aisselle.L, pose dans la boîte balayée | — | 0 | — (couverte, 0 nœud) |
+| 52 | B2_epaule/L/abduction/D13_upper_arm.L / D13_clavicle.L | bras.L / thorax | bras.L | 0 | zone aisselle.L, pose dans la boîte balayée | — | 0 | — (couverte, 0 nœud) |
+| 53 | B2_epaule/L/abduction/D13_upper_arm.L / D13_head | bras.L / tete | bras.L | 2 | paire hors zones de compression | — | 0 | — (0 nœud) |
+| 54 | B2_epaule/L/abduction/D13_upper_arm.L / D13_upper_arm.R | bras.L / bras.R | bras.L | 2 | paire hors zones de compression | — | 0 | — (0 nœud) |
+| 55 | B2_epaule/L/extension/D13_upper_arm.L / D13_chest | bras.L / thorax | bras.L | 0 | zone aisselle.L, pose dans la boîte balayée | — | 0 | — (couverte, 0 nœud) |
+| 56 | B2_epaule/L/extension/D13_upper_arm.L / D13_clavicle.L | bras.L / thorax | bras.L | 0 | zone aisselle.L, pose dans la boîte balayée | — | 0 | — (couverte, 0 nœud) |
+| 57 | B2_epaule/L/extension/D13_upper_arm.L / D13_upper_arm.R | bras.L / bras.R | bras.L | 2 | paire hors zones de compression | — | 0 | — (0 nœud) |
+| 58 | B2_epaule/L/extension/D13_upper_arm.L / FR2_sq_cou_r1_bout_gauche | bras.L / cou | bras.L | 2 | paire hors zones de compression | — | 0 | — (0 nœud) |
+| 59 | B2_epaule/L/flexion+rotation_interne/D13_upper_arm.L / D13_chest | bras.L / thorax | bras.L | 0 | zone aisselle.L, pose dans la boîte balayée | — | 0 | — (couverte, 0 nœud) |
+| 60 | B2_epaule/L/flexion+rotation_interne/D13_upper_arm.L / D13_clavicle.L | bras.L / thorax | bras.L | 0 | zone aisselle.L, pose dans la boîte balayée | — | 0 | — (couverte, 0 nœud) |
+| 61 | B2_epaule/L/flexion/D13_upper_arm.L / D13_chest | bras.L / thorax | bras.L | 0 | zone aisselle.L, pose dans la boîte balayée | — | 0 | — (couverte, 0 nœud) |
+| 62 | B2_epaule/L/flexion/D13_upper_arm.L / D13_clavicle.L | bras.L / thorax | bras.L | 0 | zone aisselle.L, pose dans la boîte balayée | — | 0 | — (couverte, 0 nœud) |
+| 63 | B2_epaule/L/flexion/D13_upper_arm.L / D13_head | bras.L / tete | bras.L | 2 | paire hors zones de compression | — | 0 | — (0 nœud) |
+| 64 | B2_epaule/L/flexion/D13_upper_arm.L / D13_upper_arm.R | bras.L / bras.R | bras.L | 2 | paire hors zones de compression | — | 0 | — (0 nœud) |
+| 65 | B2_epaule/L/rotation_externe/D13_upper_arm.L / D13_chest | bras.L / thorax | bras.L | 0 | zone aisselle.L, pose dans la boîte balayée | — | 0 | — (couverte, 0 nœud) |
+| 66 | B2_epaule/L/rotation_externe/D13_upper_arm.L / D13_clavicle.L | bras.L / thorax | bras.L | 0 | zone aisselle.L, pose dans la boîte balayée | — | 0 | — (couverte, 0 nœud) |
+| 67 | B2_epaule/L/rotation_externe/D13_upper_arm.L / D13_upper_arm.R | bras.L / bras.R | bras.L | 2 | paire hors zones de compression | — | 0 | — (0 nœud) |
+| 68 | B2_epaule/L/rotation_externe/D13_upper_arm.L / FR2_sq_cou_r1_bout_gauche | bras.L / cou | bras.L | 2 | paire hors zones de compression | — | 0 | — (0 nœud) |
+| 69 | B2_epaule/L/rotation_interne/D13_upper_arm.L / D13_chest | bras.L / thorax | bras.L | 0 | zone aisselle.L, pose dans la boîte balayée | — | 0 | — (couverte, 0 nœud) |
+| 70 | B2_epaule/L/rotation_interne/D13_upper_arm.L / D13_clavicle.L | bras.L / thorax | bras.L | 0 | zone aisselle.L, pose dans la boîte balayée | — | 0 | — (couverte, 0 nœud) |
+| 71 | B2_epaule/L/rotation_interne/D13_upper_arm.L / FR2_sq_cou_r1_bout_gauche | bras.L / cou | bras.L | 2 | paire hors zones de compression | — | 0 | — (0 nœud) |
+| 72 | B2_epaule/R/abduction+rotation_externe/FR2_sq_main_pouce_bout.R / FR2_sq_epaule_cuvette_haut_avant.L | bras.L / doigts.R | bras.L | 2 | paire hors zones de compression | — | 0 | — (0 nœud) |
+| 73 | B2_epaule/R/abduction/D13_upper_arm.R / D13_upper_arm.L | bras.L / bras.R | bras.L | 2 | paire hors zones de compression | — | 0 | — (0 nœud) |
+| 74 | B2_epaule/R/extension/D13_upper_arm.R / D13_upper_arm.L | bras.L / bras.R | bras.L | 2 | paire hors zones de compression | — | 0 | — (0 nœud) |
+| 75 | B2_epaule/R/flexion+rotation_interne/FR2_sq_main_pouce_bout.R / FR2_sq_epaule_cuvette_haut_arriere.L | bras.L / doigts.R | bras.L | 2 | paire hors zones de compression | — | 0 | — (0 nœud) |
+| 76 | B2_epaule/R/flexion/D13_upper_arm.R / D13_upper_arm.L | bras.L / bras.R | bras.L | 2 | paire hors zones de compression | — | 0 | — (0 nœud) |
+| 77 | B2_epaule/R/rotation_externe/D13_upper_arm.R / D13_upper_arm.L | bras.L / bras.R | bras.L | 2 | paire hors zones de compression | — | 0 | — (0 nœud) |
+| 78 | B2_epaule/R/rotation_interne/FR2_sq_main_pouce_ip_joue_r.R / D13_upper_arm.L | bras.L / doigts.R | bras.L | 2 | paire hors zones de compression | — | 0 | — (0 nœud) |
+| 79 | B3_coude/L/flexion+pronation/D13_forearm.L / D13_upper_arm.L | avant_bras.L / bras.L | bras.L | 0 | zone coude.L, pose dans la boîte balayée | — | 0 | — (couverte, 0 nœud) |
+| 80 | B3_coude/L/flexion/D13_forearm.L / D13_upper_arm.L | avant_bras.L / bras.L | bras.L | 0 | zone coude.L, pose dans la boîte balayée | — | 0 | — (couverte, 0 nœud) |
+| 81 | B3_coude/L/hyperextension/D13_forearm.L / D13_upper_arm.L | avant_bras.L / bras.L | bras.L | 0 | zone coude.L, pose dans la boîte balayée | — | 0 | — (couverte, 0 nœud) |
+| 82 | B2_epaule/L/extension/D13_upper_arm.L / FR2_sq_cou_r1_bout_gauche | bras.L / cou | cou | 2 | paire hors zones de compression | — | 0 | — (0 nœud) |
+| 83 | B2_epaule/L/rotation_externe/D13_upper_arm.L / FR2_sq_cou_r1_bout_gauche | bras.L / cou | cou | 2 | paire hors zones de compression | — | 0 | — (0 nœud) |
+| 84 | B2_epaule/L/rotation_interne/D13_upper_arm.L / FR2_sq_cou_r1_bout_gauche | bras.L / cou | cou | 2 | paire hors zones de compression | — | 0 | — (0 nœud) |
+| 85 | B2_epaule/R/extension/D13_upper_arm.R / FR2_sq_cou_r1_bout_droit | bras.R / cou | cou | 2 | paire hors zones de compression | — | 0 | — (0 nœud) |
+| 86 | B2_epaule/R/rotation_externe/D13_upper_arm.R / FR2_sq_cou_r1_bout_droit | bras.R / cou | cou | 2 | paire hors zones de compression | — | 0 | — (0 nœud) |
+| 87 | B2_epaule/R/rotation_interne/D13_upper_arm.R / FR2_sq_cou_r1_bout_droit | bras.R / cou | cou | 2 | paire hors zones de compression | — | 0 | — (0 nœud) |
+| 88 | B3_coude/L/flexion+pronation/FR2_sq_main_pouce_ip_joue_c.L / FR2_sq_cou_r1_ergot | cou / doigts.L | cou | 2 | paire hors zones de compression | — | 0 | — (0 nœud) |
+| 89 | B3_coude/L/flexion/FR2_sq_main_pouce_bout.L / FR2_sq_cou_r1_couronne | cou / doigts.L | cou | 2 | paire hors zones de compression | — | 0 | — (0 nœud) |
+| 90 | B3_coude/L/hyperextension/D13_forearm.L / FR2_sq_cou_r1_bout_gauche | avant_bras.L / cou | cou | 2 | paire hors zones de compression | — | 0 | — (0 nœud) |
+| 91 | B3_coude/R/flexion+pronation/FR2_sq_main_pouce_ip_joue_c.R / FR2_sq_cou_r1_ergot | cou / doigts.R | cou | 2 | paire hors zones de compression | — | 0 | — (0 nœud) |
+| 92 | B3_coude/R/flexion/FR2_sq_main_pouce_bout.R / FR2_sq_cou_r1_couronne | cou / doigts.R | cou | 2 | paire hors zones de compression | — | 0 | — (0 nœud) |
+| 93 | B3_coude/R/hyperextension/D13_forearm.R / FR2_sq_cou_r1_bout_droit | avant_bras.R / cou | cou | 2 | paire hors zones de compression | — | 0 | — (0 nœud) |
+| 94 | A1_lombaire/centre/extension+rotation_gauche/FR2_sq_main_auriculaire_mcp_joue_c.L / D13_thigh.L | cuisse.L / main.L | cuisse.L | 0 | zone bras_hanche.L, pose dans la boîte balayée | — | 0 | — (couverte, 0 nœud) |
+| 95 | A1_lombaire/centre/extension/D13_chest / FR2_sq_hanche_coque_haut.L | cuisse.L / thorax | cuisse.L | 2 | paire hors zones de compression | — | 0 | — (0 nœud) |
+| 96 | A1_lombaire/centre/extension/FR2_sq_poignet_fond.L / FR2_sq_hanche_coque_haut.L | cuisse.L / radius.L | cuisse.L | 0 | zone bras_hanche.L, pose dans la boîte balayée | — | 0 | — (couverte, 0 nœud) |
+| 97 | A1_lombaire/centre/flexion+rotation_gauche/FR2_sq_poignet_butee_flexion.L / FR2_sq_hanche_coque_bande.L | cuisse.L / radius.L | cuisse.L | 0 | zone bras_hanche.L, pose dans la boîte balayée | — | 0 | — (couverte, 0 nœud) |
+| 98 | A1_lombaire/centre/flexion/D13_chest / FR2_sq_hanche_coque_haut.L | cuisse.L / thorax | cuisse.L | 2 | paire hors zones de compression | — | 0 | — (0 nœud) |
+| 99 | A1_lombaire/centre/flexion/FR2_sq_poignet_butee_flexion.L / FR2_sq_hanche_coque_bande.L | cuisse.L / radius.L | cuisse.L | 0 | zone bras_hanche.L, pose dans la boîte balayée | — | 0 | — (couverte, 0 nœud) |
+| 100 | A1_lombaire/centre/inclinaison_gauche/D13_chest / FR2_sq_hanche_coque_pole.L | cuisse.L / thorax | cuisse.L | 2 | paire hors zones de compression | — | 0 | — (0 nœud) |
+| 101 | A1_lombaire/centre/inclinaison_gauche/FR2_sq_main_index_ipd_bec_flexion.L / D13_thigh.L | cuisse.L / doigts.L | cuisse.L | 2 | zone bras_hanche.L, pose hors des DDL balayés | 16 : t 0.6 s10,11,12,13 ; t 0.7 s10,11,12,13,14,15 ; t 0.8 s10,11,12,13,14,15 | 805 | retirée sur mesure, pose de la table hors balayage |
+| 102 | A1_lombaire/centre/rotation_droite/D13_chest / FR2_sq_hanche_coque_pole.L | cuisse.L / thorax | cuisse.L | 2 | paire hors zones de compression | — | 0 | — (0 nœud) |
+| 103 | A1_lombaire/centre/rotation_droite/FR2_sq_poignet_butee_flexion.L / FR2_sq_hanche_coque_bande.L | cuisse.L / radius.L | cuisse.L | 0 | zone bras_hanche.L, pose dans la boîte balayée | — | 0 | — (couverte, 0 nœud) |
+| 104 | B2_epaule/L/abduction+rotation_externe/D13_forearm.L / FR2_sq_hanche_coque_pole.L | avant_bras.L / cuisse.L | cuisse.L | 2 | zone bras_hanche.L, pose hors des DDL balayés | — | 0 | — (0 nœud) |
+| 105 | B2_epaule/L/abduction/FR2_sq_poignet_butee_flexion.L / FR2_sq_hanche_coque_bande.L | cuisse.L / radius.L | cuisse.L | 2 | zone bras_hanche.L, pose hors des DDL balayés | — | 0 | — (0 nœud) |
+| 106 | B2_epaule/L/extension/FR2_sq_poignet_butee_flexion.L / FR2_sq_hanche_coque_bande.L | cuisse.L / radius.L | cuisse.L | 2 | zone bras_hanche.L, pose hors des DDL balayés | — | 0 | — (0 nœud) |
+| 107 | B2_epaule/L/flexion+rotation_interne/D13_forearm.L / FR2_sq_hanche_coque_pole.L | avant_bras.L / cuisse.L | cuisse.L | 2 | zone bras_hanche.L, pose hors des DDL balayés | — | 0 | — (0 nœud) |
+| 108 | B2_epaule/L/flexion/FR2_sq_poignet_butee_flexion.L / FR2_sq_hanche_coque_bande.L | cuisse.L / radius.L | cuisse.L | 2 | zone bras_hanche.L, pose hors des DDL balayés | — | 0 | — (0 nœud) |
+| 109 | B2_epaule/L/rotation_externe/D13_forearm.L / FR2_sq_hanche_coque_pole.L | avant_bras.L / cuisse.L | cuisse.L | 2 | zone bras_hanche.L, pose hors des DDL balayés | — | 0 | — (0 nœud) |
+| 110 | B2_epaule/L/rotation_interne/D13_forearm.L / FR2_sq_hanche_coque_pole.L | avant_bras.L / cuisse.L | cuisse.L | 2 | zone bras_hanche.L, pose hors des DDL balayés | — | 0 | — (0 nœud) |
+| 111 | B3_coude/L/flexion+pronation/FR2_sq_poignet_butee_flexion.L / FR2_sq_hanche_coque_bande.L | cuisse.L / radius.L | cuisse.L | 2 | zone bras_hanche.L, pose hors des DDL balayés | — | 0 | — (0 nœud) |
+| 112 | B3_coude/L/flexion/FR2_sq_poignet_butee_flexion.L / FR2_sq_hanche_coque_bande.L | cuisse.L / radius.L | cuisse.L | 2 | zone bras_hanche.L, pose hors des DDL balayés | — | 0 | — (0 nœud) |
+| 113 | B3_coude/L/hyperextension/FR2_sq_poignet_butee_flexion.L / FR2_sq_hanche_coque_bande.L | cuisse.L / radius.L | cuisse.L | 2 | zone bras_hanche.L, pose hors des DDL balayés | — | 0 | — (0 nœud) |
+| 114 | B4_poignet/L/extension+inclinaison_radiale/FR2_sq_main_paume.L / FR2_sq_hanche_coque_haut.L | cuisse.L / main.L | cuisse.L | 2 | zone bras_hanche.L, pose hors des DDL balayés | — | 0 | — (0 nœud) |
+| 115 | B4_poignet/L/extension/FR2_sq_main_paume.L / FR2_sq_hanche_coque_haut.L | cuisse.L / main.L | cuisse.L | 2 | zone bras_hanche.L, pose hors des DDL balayés | — | 0 | — (0 nœud) |
+| 116 | B4_poignet/L/flexion+inclinaison_cubitale/FR2_sq_main_auriculaire_ipd_joue_c.L / FR2_sq_hanche_coque_haut.L | cuisse.L / doigts.L | cuisse.L | 2 | zone bras_hanche.L, pose hors des DDL balayés | — | 0 | — (0 nœud) |
+| 117 | B4_poignet/L/flexion/FR2_sq_main_auriculaire_mcp_joue_c.L / FR2_sq_hanche_coque_haut.L | cuisse.L / main.L | cuisse.L | 2 | zone bras_hanche.L, pose hors des DDL balayés | — | 0 | — (0 nœud) |
+| 118 | B4_poignet/L/inclinaison_cubitale/FR2_sq_main_paume.L / FR2_sq_hanche_coque_haut.L | cuisse.L / main.L | cuisse.L | 2 | zone bras_hanche.L, pose hors des DDL balayés | — | 0 | — (0 nœud) |
+| 119 | B4_poignet/L/inclinaison_radiale/FR2_sq_main_paume.L / FR2_sq_hanche_coque_haut.L | cuisse.L / main.L | cuisse.L | 2 | zone bras_hanche.L, pose hors des DDL balayés | — | 0 | — (0 nœud) |
+| 120 | B4_poignet/L/pronation/FR2_sq_main_paume.L / FR2_sq_hanche_coque_haut.L | cuisse.L / main.L | cuisse.L | 2 | zone bras_hanche.L, pose hors des DDL balayés | — | 0 | — (0 nœud) |
+| 121 | B4_poignet/L/supination/FR2_sq_main_paume.L / FR2_sq_hanche_coque_haut.L | cuisse.L / main.L | cuisse.L | 2 | zone bras_hanche.L, pose hors des DDL balayés | — | 0 | — (0 nœud) |
+| 122 | A1_lombaire/centre/extension+rotation_gauche/FR2_sq_main_auriculaire_mcp_joue_c.L / D13_thigh.L | cuisse.L / main.L | main.L | 0 | zone bras_hanche.L, pose dans la boîte balayée | — | 0 | — (couverte, 0 nœud) |
+| 123 | B4_poignet/L/extension+inclinaison_radiale/FR2_sq_main_paume.L / D13_forearm.L | avant_bras.L / main.L | main.L | 0 | zone poignet.L, pose dans la boîte balayée | — | 0 | — (couverte, 0 nœud) |
+| 124 | B4_poignet/L/extension+inclinaison_radiale/FR2_sq_main_paume.L / FR2_sq_hanche_coque_haut.L | cuisse.L / main.L | main.L | 2 | zone bras_hanche.L, pose hors des DDL balayés | — | 0 | — (0 nœud) |
+| 125 | B4_poignet/L/extension/FR2_sq_main_paume.L / D13_forearm.L | avant_bras.L / main.L | main.L | 0 | zone poignet.L, pose dans la boîte balayée | — | 0 | — (couverte, 0 nœud) |
+| 126 | B4_poignet/L/extension/FR2_sq_main_paume.L / FR2_sq_hanche_butee_flexion.L | bassin / main.L | main.L | 2 | zone bras_hanche.L, pose hors des DDL balayés | — | 0 | — (0 nœud) |
+| 127 | B4_poignet/L/extension/FR2_sq_main_paume.L / FR2_sq_hanche_coque_haut.L | cuisse.L / main.L | main.L | 2 | zone bras_hanche.L, pose hors des DDL balayés | — | 0 | — (0 nœud) |
+| 128 | B4_poignet/L/flexion/FR2_sq_main_auriculaire_mcp_joue_c.L / FR2_sq_hanche_coque_haut.L | cuisse.L / main.L | main.L | 2 | zone bras_hanche.L, pose hors des DDL balayés | — | 0 | — (0 nœud) |
+| 129 | B4_poignet/L/inclinaison_cubitale/FR2_sq_main_paume.L / D13_forearm.L | avant_bras.L / main.L | main.L | 0 | zone poignet.L, pose dans la boîte balayée | — | 0 | — (couverte, 0 nœud) |
+| 130 | B4_poignet/L/inclinaison_cubitale/FR2_sq_main_paume.L / FR2_sq_hanche_butee_flexion.L | bassin / main.L | main.L | 2 | zone bras_hanche.L, pose hors des DDL balayés | — | 0 | — (0 nœud) |
+| 131 | B4_poignet/L/inclinaison_cubitale/FR2_sq_main_paume.L / FR2_sq_hanche_coque_haut.L | cuisse.L / main.L | main.L | 2 | zone bras_hanche.L, pose hors des DDL balayés | — | 0 | — (0 nœud) |
+| 132 | B4_poignet/L/inclinaison_radiale/FR2_sq_main_paume.L / FR2_sq_hanche_coque_haut.L | cuisse.L / main.L | main.L | 2 | zone bras_hanche.L, pose hors des DDL balayés | — | 0 | — (0 nœud) |
+| 133 | B4_poignet/L/inclinaison_radiale/FR2_sq_main_pouce_cmc_axe.L / D13_forearm.L | avant_bras.L / main.L | main.L | 0 | zone poignet.L, pose dans la boîte balayée | — | 0 | — (couverte, 0 nœud) |
+| 134 | B4_poignet/L/pronation/FR2_sq_main_paume.L / FR2_sq_hanche_coque_haut.L | cuisse.L / main.L | main.L | 2 | zone bras_hanche.L, pose hors des DDL balayés | — | 0 | — (0 nœud) |
+| 135 | B4_poignet/L/pronation/FR2_sq_main_pouce_cmc_axe.L / D13_forearm.L | avant_bras.L / main.L | main.L | 0 | zone poignet.L, pose dans la boîte balayée | — | 0 | — (couverte, 0 nœud) |
+| 136 | B4_poignet/L/supination/FR2_sq_main_paume.L / FR2_sq_hanche_butee_flexion.L | bassin / main.L | main.L | 2 | zone bras_hanche.L, pose hors des DDL balayés | — | 0 | — (0 nœud) |
+| 137 | B4_poignet/L/supination/FR2_sq_main_paume.L / FR2_sq_hanche_coque_haut.L | cuisse.L / main.L | main.L | 2 | zone bras_hanche.L, pose hors des DDL balayés | — | 0 | — (0 nœud) |
+| 138 | B4_poignet/L/supination/FR2_sq_main_pouce_cmc_axe.L / D13_forearm.L | avant_bras.L / main.L | main.L | 0 | zone poignet.L, pose dans la boîte balayée | — | 0 | — (couverte, 0 nœud) |
+| 139 | A4_cou/centre/extension+rotation_gauche/D13_head / D13_chest | tete / thorax | tete | 0 | zone cou, pose dans la boîte balayée | — | 0 | — (couverte, 0 nœud) |
+| 140 | A4_cou/centre/extension+rotation_gauche/D13_head / D13_clavicle.R | tete / thorax | tete | 0 | zone cou, pose dans la boîte balayée | — | 0 | — (couverte, 0 nœud) |
+| 141 | A4_cou/centre/extension/D13_head / D13_chest | tete / thorax | tete | 0 | zone cou, pose dans la boîte balayée | — | 0 | — (couverte, 0 nœud) |
+| 142 | A4_cou/centre/extension/D13_head / D13_clavicle.L | tete / thorax | tete | 0 | zone cou, pose dans la boîte balayée | — | 0 | — (couverte, 0 nœud) |
+| 143 | A4_cou/centre/flexion+rotation_gauche/D13_head / D13_chest | tete / thorax | tete | 0 | zone cou, pose dans la boîte balayée | — | 0 | — (couverte, 0 nœud) |
+| 144 | A4_cou/centre/flexion+rotation_gauche/D13_head / D13_clavicle.L | tete / thorax | tete | 0 | zone cou, pose dans la boîte balayée | — | 0 | — (couverte, 0 nœud) |
+| 145 | A4_cou/centre/flexion/D13_head / D13_chest | tete / thorax | tete | 0 | zone cou, pose dans la boîte balayée | — | 0 | — (couverte, 0 nœud) |
+| 146 | A4_cou/centre/flexion/D13_head / D13_clavicle.L | tete / thorax | tete | 0 | zone cou, pose dans la boîte balayée | — | 0 | — (couverte, 0 nœud) |
+| 147 | A4_cou/centre/inclinaison_droite/D13_head / D13_chest | tete / thorax | tete | 0 | zone cou, pose dans la boîte balayée | — | 0 | — (couverte, 0 nœud) |
+| 148 | A4_cou/centre/inclinaison_droite/D13_head / FR2_sq_epaule_butee_flexion.R | tete / thorax | tete | 0 | zone cou, pose dans la boîte balayée | — | 0 | — (couverte, 0 nœud) |
+| 149 | A4_cou/centre/inclinaison_gauche/D13_head / D13_chest | tete / thorax | tete | 0 | zone cou, pose dans la boîte balayée | — | 0 | — (couverte, 0 nœud) |
+| 150 | A4_cou/centre/inclinaison_gauche/D13_head / FR2_sq_epaule_butee_flexion.L | tete / thorax | tete | 0 | zone cou, pose dans la boîte balayée | — | 0 | — (couverte, 0 nœud) |
+| 151 | A4_cou/centre/rotation_droite/D13_head / D13_chest | tete / thorax | tete | 0 | zone cou, pose dans la boîte balayée | — | 0 | — (couverte, 0 nœud) |
+| 152 | A4_cou/centre/rotation_droite/D13_head / FR2_sq_epaule_butee_flexion.L | tete / thorax | tete | 0 | zone cou, pose dans la boîte balayée | — | 0 | — (couverte, 0 nœud) |
+| 153 | A4_cou/centre/rotation_gauche/D13_head / D13_chest | tete / thorax | tete | 0 | zone cou, pose dans la boîte balayée | — | 0 | — (couverte, 0 nœud) |
+| 154 | A4_cou/centre/rotation_gauche/D13_head / FR2_sq_epaule_butee_flexion.R | tete / thorax | tete | 0 | zone cou, pose dans la boîte balayée | — | 0 | — (couverte, 0 nœud) |
+| 155 | B2_epaule/L/abduction+rotation_externe/D13_forearm.L / D13_head | avant_bras.L / tete | tete | 2 | paire hors zones de compression | 109 : t 0.2 s4,5,6,7,8 ; t 0.3 s4,5,6,7,8,9,10 ; t 0.4 s3,4,5,6,7,8,9,10,11 ; t 0.5 s3,4,5,6,7,8,9,10,11 ; t 0.6 s0,1,2,3,4,5,6,7,8,9,10,11,12,13,14 ; t 0.7 s0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15 ; t 0.8 s0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15 ; t 0.9 s0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15 ; t 1.0 s0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15 | 5979 | retirée sur mesure, pose de la table hors balayage |
+| 156 | B2_epaule/L/abduction/D13_upper_arm.L / D13_head | bras.L / tete | tete | 2 | paire hors zones de compression | 20 : t 0.4 s4,5 ; t 0.5 s4,5 ; t 0.6 s3,4,5,6 ; t 0.7 s3,4,5,6 ; t 0.8 s3,4,5,6 ; t 0.9 s3,4,5,6 | 405 | retirée sur mesure, pose de la table hors balayage |
+| 157 | B2_epaule/L/flexion+rotation_interne/D13_forearm.L / D13_head | avant_bras.L / tete | tete | 2 | paire hors zones de compression | 45 : t 0.3 s5,6,7,8 ; t 0.4 s5,6,7,8 ; t 0.5 s5,6,7,8,9 ; t 0.6 s4,5,6,7,8,9 ; t 0.7 s4,5,6,7,8,9 ; t 0.8 s4,5,6,7,8,9 ; t 0.9 s4,5,6,7,8,9,10 ; t 1.0 s3,4,5,6,7,8,9 | 1327 | retirée sur mesure, pose de la table hors balayage |
+| 158 | B2_epaule/L/flexion/D13_upper_arm.L / D13_head | bras.L / tete | tete | 2 | paire hors zones de compression | 13 : t 0.4 s5 ; t 0.5 s4,5 ; t 0.6 s4,5 ; t 0.7 s4,5,6 ; t 0.8 s4,5,6 ; t 0.9 s4,5 | 116 | retirée sur mesure, pose de la table hors balayage |
+| 159 | B2_epaule/R/abduction+rotation_externe/D13_forearm.R / D13_head | avant_bras.R / tete | tete | 2 | paire hors zones de compression | 109 : t 0.2 s8,9,10,11,12 ; t 0.3 s6,7,8,9,10,11,12 ; t 0.4 s5,6,7,8,9,10,11,12,13 ; t 0.5 s5,6,7,8,9,10,11,12,13 ; t 0.6 s0,2,3,4,5,6,7,8,9,10,11,12,13,14,15 ; t 0.7 s0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15 ; t 0.8 s0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15 ; t 0.9 s0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15 ; t 1.0 s0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15 | 5975 | retirée sur mesure, pose de la table hors balayage |
+| 160 | B2_epaule/R/abduction/D13_upper_arm.R / D13_head | bras.R / tete | tete | 2 | paire hors zones de compression | 21 : t 0.4 s11,12 ; t 0.5 s10,11,12 ; t 0.6 s10,11,12,13 ; t 0.7 s10,11,12,13 ; t 0.8 s10,11,12,13 ; t 0.9 s10,11,12,13 | 311 | retirée sur mesure, pose de la table hors balayage |
+| 161 | B2_epaule/R/flexion+rotation_interne/D13_forearm.R / D13_head | avant_bras.R / tete | tete | 2 | paire hors zones de compression | 44 : t 0.3 s8,9,10,11 ; t 0.4 s8,9,10,11 ; t 0.5 s7,8,9,10,11 ; t 0.6 s7,8,9,10,11,12 ; t 0.7 s7,8,9,10,11,12 ; t 0.8 s7,8,9,10,11,12 ; t 0.9 s6,7,8,9,10,11,12 ; t 1.0 s7,8,9,10,11,12 | 1274 | retirée sur mesure, pose de la table hors balayage |
+| 162 | B2_epaule/R/flexion/D13_upper_arm.R / D13_head | bras.R / tete | tete | 2 | paire hors zones de compression | 7 : t 0.5 s11 ; t 0.6 s11,12 ; t 0.7 s11,12 ; t 0.8 s11,12 | 58 | retirée sur mesure, pose de la table hors balayage |
+| 163 | A1_lombaire/centre/extension+rotation_gauche/D13_chest / D13_hips | bassin / thorax | thorax | 0 | zone taille, pose dans la boîte balayée | — | 0 | — (couverte, 0 nœud) |
+| 164 | A1_lombaire/centre/extension+rotation_gauche/D13_chest / FR2_sq_hanche_coque_pole.R | cuisse.R / thorax | thorax | 2 | paire hors zones de compression | — | 0 | — (0 nœud) |
+| 165 | A1_lombaire/centre/extension/D13_chest / D13_hips | bassin / thorax | thorax | 0 | zone taille, pose dans la boîte balayée | — | 0 | — (couverte, 0 nœud) |
+| 166 | A1_lombaire/centre/extension/D13_chest / FR2_sq_hanche_coque_haut.L | cuisse.L / thorax | thorax | 2 | paire hors zones de compression | — | 0 | — (0 nœud) |
+| 167 | A1_lombaire/centre/flexion+rotation_gauche/D13_chest / FR2_sq_hanche_butee_flexion.R | bassin / thorax | thorax | 0 | zone taille, pose dans la boîte balayée | — | 0 | — (couverte, 0 nœud) |
+| 168 | A1_lombaire/centre/flexion+rotation_gauche/D13_chest / FR2_sq_hanche_coque_haut.R | cuisse.R / thorax | thorax | 2 | paire hors zones de compression | — | 0 | — (0 nœud) |
+| 169 | A1_lombaire/centre/flexion/D13_chest / FR2_sq_hanche_butee_flexion.L | bassin / thorax | thorax | 0 | zone taille, pose dans la boîte balayée | — | 0 | — (couverte, 0 nœud) |
+| 170 | A1_lombaire/centre/flexion/D13_chest / FR2_sq_hanche_coque_haut.L | cuisse.L / thorax | thorax | 2 | paire hors zones de compression | — | 0 | — (0 nœud) |
+| 171 | A1_lombaire/centre/inclinaison_droite/D13_chest / FR2_sq_hanche_butee_flexion.R | bassin / thorax | thorax | 0 | zone taille, pose dans la boîte balayée | — | 0 | — (couverte, 0 nœud) |
+| 172 | A1_lombaire/centre/inclinaison_droite/D13_chest / FR2_sq_hanche_coque_pole.R | cuisse.R / thorax | thorax | 2 | paire hors zones de compression | — | 0 | — (0 nœud) |
+| 173 | A1_lombaire/centre/inclinaison_gauche/D13_chest / FR2_sq_hanche_butee_flexion.L | bassin / thorax | thorax | 0 | zone taille, pose dans la boîte balayée | — | 0 | — (couverte, 0 nœud) |
+| 174 | A1_lombaire/centre/inclinaison_gauche/D13_chest / FR2_sq_hanche_coque_pole.L | cuisse.L / thorax | thorax | 2 | paire hors zones de compression | — | 0 | — (0 nœud) |
+| 175 | A1_lombaire/centre/rotation_droite/D13_chest / FR2_sq_hanche_butee_flexion.L | bassin / thorax | thorax | 0 | zone taille, pose dans la boîte balayée | — | 0 | — (couverte, 0 nœud) |
+| 176 | A1_lombaire/centre/rotation_droite/D13_chest / FR2_sq_hanche_coque_pole.L | cuisse.L / thorax | thorax | 2 | paire hors zones de compression | — | 0 | — (0 nœud) |
+| 177 | A1_lombaire/centre/rotation_gauche/D13_chest / FR2_sq_hanche_butee_flexion.R | bassin / thorax | thorax | 0 | zone taille, pose dans la boîte balayée | — | 0 | — (couverte, 0 nœud) |
+| 178 | A1_lombaire/centre/rotation_gauche/D13_chest / FR2_sq_hanche_coque_pole.R | cuisse.R / thorax | thorax | 2 | paire hors zones de compression | — | 0 | — (0 nœud) |
+| 179 | A4_cou/centre/extension+rotation_gauche/D13_head / D13_chest | tete / thorax | thorax | 0 | zone cou, pose dans la boîte balayée | — | 0 | — (couverte, 0 nœud) |
+| 180 | A4_cou/centre/extension+rotation_gauche/D13_head / D13_clavicle.R | tete / thorax | thorax | 0 | zone cou, pose dans la boîte balayée | — | 0 | — (couverte, 0 nœud) |
+| 181 | A4_cou/centre/extension/D13_head / D13_chest | tete / thorax | thorax | 0 | zone cou, pose dans la boîte balayée | — | 0 | — (couverte, 0 nœud) |
+| 182 | A4_cou/centre/extension/D13_head / D13_clavicle.L | tete / thorax | thorax | 0 | zone cou, pose dans la boîte balayée | — | 0 | — (couverte, 0 nœud) |
+| 183 | A4_cou/centre/flexion+rotation_gauche/D13_head / D13_chest | tete / thorax | thorax | 0 | zone cou, pose dans la boîte balayée | — | 0 | — (couverte, 0 nœud) |
+| 184 | A4_cou/centre/flexion+rotation_gauche/D13_head / D13_clavicle.L | tete / thorax | thorax | 0 | zone cou, pose dans la boîte balayée | — | 0 | — (couverte, 0 nœud) |
+| 185 | A4_cou/centre/flexion/D13_head / D13_chest | tete / thorax | thorax | 0 | zone cou, pose dans la boîte balayée | — | 0 | — (couverte, 0 nœud) |
+| 186 | A4_cou/centre/flexion/D13_head / D13_clavicle.L | tete / thorax | thorax | 0 | zone cou, pose dans la boîte balayée | — | 0 | — (couverte, 0 nœud) |
+| 187 | A4_cou/centre/inclinaison_droite/D13_head / D13_chest | tete / thorax | thorax | 0 | zone cou, pose dans la boîte balayée | — | 0 | — (couverte, 0 nœud) |
+| 188 | A4_cou/centre/inclinaison_droite/D13_head / FR2_sq_epaule_butee_flexion.R | tete / thorax | thorax | 0 | zone cou, pose dans la boîte balayée | — | 0 | — (couverte, 0 nœud) |
+| 189 | A4_cou/centre/inclinaison_gauche/D13_head / D13_chest | tete / thorax | thorax | 0 | zone cou, pose dans la boîte balayée | — | 0 | — (couverte, 0 nœud) |
+| 190 | A4_cou/centre/inclinaison_gauche/D13_head / FR2_sq_epaule_butee_flexion.L | tete / thorax | thorax | 0 | zone cou, pose dans la boîte balayée | — | 0 | — (couverte, 0 nœud) |
+| 191 | A4_cou/centre/rotation_droite/D13_head / D13_chest | tete / thorax | thorax | 0 | zone cou, pose dans la boîte balayée | — | 0 | — (couverte, 0 nœud) |
+| 192 | A4_cou/centre/rotation_droite/D13_head / FR2_sq_epaule_butee_flexion.L | tete / thorax | thorax | 0 | zone cou, pose dans la boîte balayée | — | 0 | — (couverte, 0 nœud) |
+| 193 | A4_cou/centre/rotation_gauche/D13_head / D13_chest | tete / thorax | thorax | 0 | zone cou, pose dans la boîte balayée | — | 0 | — (couverte, 0 nœud) |
+| 194 | A4_cou/centre/rotation_gauche/D13_head / FR2_sq_epaule_butee_flexion.R | tete / thorax | thorax | 0 | zone cou, pose dans la boîte balayée | — | 0 | — (couverte, 0 nœud) |
+| 195 | B2_epaule/L/abduction+rotation_externe/D13_upper_arm.L / D13_chest | bras.L / thorax | thorax | 0 | zone aisselle.L, pose dans la boîte balayée | — | 0 | — (couverte, 0 nœud) |
+| 196 | B2_epaule/L/abduction+rotation_externe/D13_upper_arm.L / D13_clavicle.L | bras.L / thorax | thorax | 0 | zone aisselle.L, pose dans la boîte balayée | — | 0 | — (couverte, 0 nœud) |
+| 197 | B2_epaule/L/abduction/D13_upper_arm.L / D13_chest | bras.L / thorax | thorax | 0 | zone aisselle.L, pose dans la boîte balayée | — | 0 | — (couverte, 0 nœud) |
+| 198 | B2_epaule/L/abduction/D13_upper_arm.L / D13_clavicle.L | bras.L / thorax | thorax | 0 | zone aisselle.L, pose dans la boîte balayée | — | 0 | — (couverte, 0 nœud) |
+| 199 | B2_epaule/L/extension/D13_upper_arm.L / D13_chest | bras.L / thorax | thorax | 0 | zone aisselle.L, pose dans la boîte balayée | — | 0 | — (couverte, 0 nœud) |
+| 200 | B2_epaule/L/extension/D13_upper_arm.L / D13_clavicle.L | bras.L / thorax | thorax | 0 | zone aisselle.L, pose dans la boîte balayée | — | 0 | — (couverte, 0 nœud) |
+| 201 | B2_epaule/L/flexion+rotation_interne/D13_upper_arm.L / D13_chest | bras.L / thorax | thorax | 0 | zone aisselle.L, pose dans la boîte balayée | — | 0 | — (couverte, 0 nœud) |
+| 202 | B2_epaule/L/flexion+rotation_interne/D13_upper_arm.L / D13_clavicle.L | bras.L / thorax | thorax | 0 | zone aisselle.L, pose dans la boîte balayée | — | 0 | — (couverte, 0 nœud) |
+| 203 | B2_epaule/L/flexion/D13_upper_arm.L / D13_chest | bras.L / thorax | thorax | 0 | zone aisselle.L, pose dans la boîte balayée | — | 0 | — (couverte, 0 nœud) |
+| 204 | B2_epaule/L/flexion/D13_upper_arm.L / D13_clavicle.L | bras.L / thorax | thorax | 0 | zone aisselle.L, pose dans la boîte balayée | — | 0 | — (couverte, 0 nœud) |
+| 205 | B2_epaule/L/rotation_externe/D13_upper_arm.L / D13_chest | bras.L / thorax | thorax | 0 | zone aisselle.L, pose dans la boîte balayée | — | 0 | — (couverte, 0 nœud) |
+| 206 | B2_epaule/L/rotation_externe/D13_upper_arm.L / D13_clavicle.L | bras.L / thorax | thorax | 0 | zone aisselle.L, pose dans la boîte balayée | — | 0 | — (couverte, 0 nœud) |
+| 207 | B2_epaule/L/rotation_interne/D13_upper_arm.L / D13_chest | bras.L / thorax | thorax | 0 | zone aisselle.L, pose dans la boîte balayée | — | 0 | — (couverte, 0 nœud) |
+| 208 | B2_epaule/L/rotation_interne/D13_upper_arm.L / D13_clavicle.L | bras.L / thorax | thorax | 0 | zone aisselle.L, pose dans la boîte balayée | — | 0 | — (couverte, 0 nœud) |
+| 209 | B2_epaule/R/abduction+rotation_externe/D13_upper_arm.R / D13_chest | bras.R / thorax | thorax | 0 | zone aisselle.R, pose dans la boîte balayée | — | 0 | — (couverte, 0 nœud) |
+| 210 | B2_epaule/R/abduction+rotation_externe/D13_upper_arm.R / D13_clavicle.R | bras.R / thorax | thorax | 0 | zone aisselle.R, pose dans la boîte balayée | — | 0 | — (couverte, 0 nœud) |
+| 211 | B2_epaule/R/abduction/D13_upper_arm.R / D13_chest | bras.R / thorax | thorax | 0 | zone aisselle.R, pose dans la boîte balayée | — | 0 | — (couverte, 0 nœud) |
+| 212 | B2_epaule/R/abduction/D13_upper_arm.R / D13_clavicle.R | bras.R / thorax | thorax | 0 | zone aisselle.R, pose dans la boîte balayée | — | 0 | — (couverte, 0 nœud) |
+| 213 | B2_epaule/R/extension/D13_upper_arm.R / D13_chest | bras.R / thorax | thorax | 0 | zone aisselle.R, pose dans la boîte balayée | — | 0 | — (couverte, 0 nœud) |
+| 214 | B2_epaule/R/extension/D13_upper_arm.R / D13_clavicle.R | bras.R / thorax | thorax | 0 | zone aisselle.R, pose dans la boîte balayée | — | 0 | — (couverte, 0 nœud) |
+| 215 | B2_epaule/R/flexion+rotation_interne/D13_upper_arm.R / D13_chest | bras.R / thorax | thorax | 0 | zone aisselle.R, pose dans la boîte balayée | — | 0 | — (couverte, 0 nœud) |
+| 216 | B2_epaule/R/flexion+rotation_interne/D13_upper_arm.R / D13_clavicle.R | bras.R / thorax | thorax | 0 | zone aisselle.R, pose dans la boîte balayée | — | 0 | — (couverte, 0 nœud) |
+| 217 | B2_epaule/R/flexion/D13_upper_arm.R / D13_chest | bras.R / thorax | thorax | 0 | zone aisselle.R, pose dans la boîte balayée | — | 0 | — (couverte, 0 nœud) |
+| 218 | B2_epaule/R/flexion/D13_upper_arm.R / D13_clavicle.R | bras.R / thorax | thorax | 0 | zone aisselle.R, pose dans la boîte balayée | — | 0 | — (couverte, 0 nœud) |
+| 219 | B2_epaule/R/rotation_externe/D13_upper_arm.R / D13_chest | bras.R / thorax | thorax | 0 | zone aisselle.R, pose dans la boîte balayée | — | 0 | — (couverte, 0 nœud) |
+| 220 | B2_epaule/R/rotation_externe/D13_upper_arm.R / D13_clavicle.R | bras.R / thorax | thorax | 0 | zone aisselle.R, pose dans la boîte balayée | — | 0 | — (couverte, 0 nœud) |
+| 221 | B2_epaule/R/rotation_interne/D13_upper_arm.R / D13_chest | bras.R / thorax | thorax | 0 | zone aisselle.R, pose dans la boîte balayée | — | 0 | — (couverte, 0 nœud) |
+| 222 | B2_epaule/R/rotation_interne/D13_upper_arm.R / D13_clavicle.R | bras.R / thorax | thorax | 0 | zone aisselle.R, pose dans la boîte balayée | — | 0 | — (couverte, 0 nœud) |
+| 223 | B3_coude/L/flexion+pronation/D13_forearm.L / D13_chest | avant_bras.L / thorax | thorax | 2 | paire hors zones de compression | 15 : t 0.0 s3 ; t 0.1 s1,2,3,4,5 ; t 0.2 s1,2,3,4,5 ; t 0.3 s1,2,3,4 | 361 | retirée sur mesure, pose de la table hors balayage |
+| 224 | B3_coude/L/flexion/D13_forearm.L / D13_chest | avant_bras.L / thorax | thorax | 2 | paire hors zones de compression | 15 : t 0.0 s3 ; t 0.1 s1,2,3,4,5 ; t 0.2 s1,2,3,4,5 ; t 0.3 s1,2,3,4 | 361 | retirée sur mesure, pose de la table hors balayage |
+| 225 | B3_coude/R/flexion+pronation/D13_forearm.R / D13_chest | avant_bras.R / thorax | thorax | 2 | paire hors zones de compression | 15 : t 0.0 s13 ; t 0.1 s11,12,13,14,15 ; t 0.2 s11,12,13,14,15 ; t 0.3 s12,13,14,15 | 366 | retirée sur mesure, pose de la table hors balayage |
+| 226 | B3_coude/R/flexion/D13_forearm.R / D13_chest | avant_bras.R / thorax | thorax | 2 | paire hors zones de compression | 15 : t 0.0 s13 ; t 0.1 s11,12,13,14,15 ; t 0.2 s11,12,13,14,15 ; t 0.3 s12,13,14,15 | 366 | retirée sur mesure, pose de la table hors balayage |
+| 227 | B4_poignet/L/extension+inclinaison_radiale/FR2_sq_main_pouce_ip_joue_c.L / D13_chest | doigts.L / thorax | thorax | 2 | paire hors zones de compression | — | 0 | — (0 nœud) |
+| 228 | B4_poignet/L/flexion/FR2_sq_main_pouce_mcp_joue_r.L / FR2_sq_lombaire_r4_couronne | doigts.L / thorax | thorax | 2 | paire hors zones de compression | — | 0 | — (0 nœud) |
+| 229 | B4_poignet/L/inclinaison_radiale/FR2_sq_main_pouce_ip_joue_r.L / D13_chest | doigts.L / thorax | thorax | 2 | paire hors zones de compression | — | 0 | — (0 nœud) |
+| 230 | B4_poignet/R/extension+inclinaison_radiale/FR2_sq_main_pouce_ip_joue_c.R / D13_chest | doigts.R / thorax | thorax | 2 | paire hors zones de compression | — | 0 | — (0 nœud) |
+| 231 | B4_poignet/R/flexion/FR2_sq_main_pouce_mcp_joue_r.R / FR2_sq_lombaire_r4_couronne | doigts.R / thorax | thorax | 2 | paire hors zones de compression | — | 0 | — (0 nœud) |
+| 232 | B4_poignet/R/inclinaison_radiale/FR2_sq_main_pouce_ip_joue_r.R / D13_chest | doigts.R / thorax | thorax | 2 | paire hors zones de compression | — | 0 | — (0 nœud) |
