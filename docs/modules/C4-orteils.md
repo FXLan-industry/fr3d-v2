@@ -92,10 +92,25 @@ l'avant-pied au droit de la tête (0,01 à 3,94 cm).
 | bout des orteils (y, z) | −22,00, 1,00 | suit la longueur du pied |
 | inclinaison du pied au repos | **0°** (pied à plat, talon à 0) | `INCLINAISON_PIED_REPOS_DEG` — décision 8 |
 
-**Inclinaison du pied au repos (décision 8).** Le repos est pied à plat, talon à 0. Un talon plus haut se règle par
-ce paramètre sans reconstruire l'articulation : `pose_talon(alpha)` (cheville en flexion plantaire de alpha, orteils
-en extension de alpha, le pied pivote sur la tête des métatarsiens qui reste au sol) et `hauteur_talon(alpha)`
-(10° -> 2,64 cm). Le choix des talons de `ref-01` (esthétique) revient à Tony ; rien n'est décidé ici.
+**Inclinaison du pied au repos (décision 8).** Le repos de l'ossature nue reste pied à plat, semelle à z = 0
+(`INCLINAISON_PIED_REPOS_DEG = 0`) : une ossature nue posée sur un talon flotterait, aucune chaussure n'existe avant
+FR3DV2-24.
+
+**Pose talonnée (passe du pied, décision de Tony du 2026-12-08).** 1,60 m pieds nus, mesurés depuis la semelle ; talon
+de 4 à 5 cm, chaussure de ville sobre ; 7 cm écarté. `pose_talon(hauteur)` produit une **pose mesurée** :
+le pied tourne de `alpha = asin(h / levier)` autour de l'**appui de l'avant-pied** (le sol sous l'axe de la MTP), seul
+appui ; levier = assise du talon (arrière du talon de la silhouette, y +0,0364, maillage : `mesures_c1_c3.json`) ->
+appui = **16,7464 cm** ; cheville en flexion plantaire de alpha, MTP en extension de alpha (orteils parallèles au
+sol) ; le corps entier est translaté de ce dont monte la cheville. Chiffres (Python, rejoués dans la scène
+`scene_orteils`, poses `talon_4cm` et `talon_5cm` de `mesures_c4.json`) :
+
+| talon | alpha | corps (y, z) | MTP : pris / reste à la butée 61° | cheville : pris / reste à la butée 51° |
+|---|---:|---|---|---|
+| 4 cm | **13,8191°** | −2,2965 ; +2,4072 cm | 23 % de la cible / **47,18°** (≥ 45°, minimum de la marche) | 28 % / 37,18° |
+| 5 cm | **17,3718°** | −2,9751 ; +2,9309 cm | 29 % / **43,63°** (< 45° : **minimum de la marche non tenu**) | 35 % / 33,63° |
+
+La butée (61°), la cible (60°) et l'axe de la MTP ne changent pas : c'est la pose qui change, pas l'articulation.
+Analyse et planches : `docs/FR3DV2-4-passe-pied.md`, `content/rendus/FR3DV2-4-passe-11/`.
 
 ## 6. Contrôles
 
@@ -109,3 +124,8 @@ sol en Python et en scène, poses d'acceptation, dégagement). Tests : `tests/te
 `content/rendus/FR3DV2-4-passe-7/` : `face-max-orteils.png`, `trois-quarts-max-orteils.png`, `profil-max-orteils.png`
 (repos ; extension G / flexion D à la butée) et `profil-60-orteils.png` (pied à plat contre demi-pointe), chacune avec
 deux encarts du pied à échelle fixe (×4) dans la marge grise.
+
+`content/rendus/FR3DV2-4-passe-11/` (passe du pied) : `<vue>-repos-pied.png`, `<vue>-14-pied.png` (talon 4 cm),
+`<vue>-17-pied.png` (talon 5 cm) de face, trois-quarts et profil, même cadre pour les trois poses d'une vue, encart du
+pied gauche (×2) ; `planche-ensemble-pied.png` : les trois profils côte à côte. Contrôles : `passe du pied — 1.` et
+`— 2.` de `python build.py`.

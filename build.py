@@ -112,7 +112,112 @@ def geometrie_et_controles(b: Build) -> dict:
     controles_orteils(b, rapport)
     controles_main(b, rapport)
     controles_etape8(b, rapport)
+    controles_passe_pied(b, rapport)
     return rapport
+
+
+# Non-régression de la passe du pied (docs/FR3DV2-4-passe-pied.md § 7) : (libellé, artefact ou None, chemin, attendu,
+# tolérance). Un chiffre qui bouge échoue ; aucune explication n'est écrite ici, donc aucun ne peut bouger.
+ANCRES_PASSE_PIED = (
+    ("rotation interne d'épaule, membre / tronc (scene_colonne_cou)", "fr3d/articulations/mesures_a1_a4.json",
+     "epaule_rotation_interne/L/membre_tronc_cm", 0.4236, 0.0),
+    ("rotation interne d'épaule, membre / torse (scene_epaule_poignet)", "fr3d/articulations/mesures_b2_b4.json",
+     "epaule/L/rotation_interne/distances_cm/torse", 0.4236, 0.0),
+    ("angle de port de B3 (scène pivot)", "fr3d/articulations/mesures_b5.json", "b3_scene_pivot/L/angle_port_deg",
+     15.0, 0.0),
+    ("main–cuisse, ancre B5 8 (main de Dummy 13)", "fr3d/articulations/mesures_b5.json",
+     "repos/jeu_main_cuisse/L/avant_dummy13/cuisse_cm", 3.4416, 0.0),
+    ("point le plus bas, toutes poses de scene_orteils (rien sous z = 0)", "fr3d/articulations/mesures_c4.json",
+     "sol/point_bas_global/z_cm", 0.0, None),
+)
+
+
+def controles_passe_pied(b: Build, rapport: dict):
+    """FR3DV2-4, passe du pied (docs/FR3DV2-4-passe-pied.md) : pose talonnée 4 et 5 cm (Python, puis mesurée dans la
+    scène), cadres des cinq scènes vivantes calculés sur l'ossature (code, artefacts, comparaison aux vues publiées),
+    caméras publiées gelées, non-régression chiffre par chiffre."""
+    from fr3d.articulations import a1_lombaire as A1
+    from fr3d.articulations import jambe as J
+    from fr3d.checks import cadres as kc
+    from fr3d.checks import colonne as ccol
+    from fr3d.checks import orteils as co
+    from fr3d.checks import ossature as cos
+    from fr3d.render import vues
+    rapport["passe_pied"] = []
+
+    def etape(titre, lignes, erreurs):
+        for ligne in lignes:
+            print(f"        {ligne}")
+        b.etape(titre, erreurs)
+        rapport["passe_pied"].append({"controle": titre, "mesures": lignes, "erreurs": erreurs})
+
+    lire = lambda p: json.loads((RACINE / p).read_text(encoding="utf-8")) if (RACINE / p).is_file() else None  # noqa: E731
+    # --- 1. pose talonnée, Python
+    lignes, err = co.controle_talon_python()
+    etape("passe du pied — 1. pose talonnée 4 et 5 cm (Python) : inclinaison, translation du corps, course consommée ; "
+          "repos à plat, MTP inchangée (60° / 61°, axe transverse)", lignes, err)
+
+    # --- 2. pose talonnée, mesurée dans la scène
+    c4, c13 = lire(co.ARTEFACT), lire("fr3d/articulations/mesures_c1_c3.json")
+    ty = cos.valeur(c13, "reperes/L/pied_silhouette/talon_y") if c13 else None
+    lignes, err = co.controle_talon_scene((c4 or {}).get("poses", {}), ty)
+    etape("passe du pied — 2. pose talonnée mesurée dans la scène (scene_orteils) : assise du talon à h, avant-pied seul "
+          "en bas, rien sous z = 0, aucun contact", lignes, err)
+
+    # --- 3. cadres : code des scènes vivantes
+    lignes, err = kc.analyser_code(RACINE)
+    etape("passe du pied — 3. cadres des cinq scènes vivantes : aucune pièce D13_* dans les points d'une caméra (code)",
+          lignes, err)
+
+    # --- 4. cadres : artefacts, et comparaison aux vues publiées
+    lignes, err = [], []
+    gelees = lire(vues.CAMERAS_GELEES) or {"artefacts": {}}
+    for scene, art_p in sorted(kc.SCENES_VIVANTES.items()):
+        art = lire(art_p)
+        err += kc.controler_artefact(art_p, art)
+        for r in kc.comparer(gelees["artefacts"].get(art_p, {}), art):
+            if not r["publiee"]:
+                lignes.append(f"{art_p} : {r['cle']} : pas de planche publiée avec cette caméra")
+                continue
+            etat = "IDENTIQUE" if r["identique"] else "BOUGE"
+            lignes.append(f"{art_p} : {r['cle']} : échelle {r['echelle_avant']} -> {r['echelle_apres']} cm (× "
+                          f"{r['rapport']}), centre {r['decalage_horizontal_cm']:+} cm horizontal, "
+                          f"{r['decalage_vertical_cm']:+} cm vertical — {etat}")
+    etape("passe du pied — 4. cadres des scènes vivantes sur l'ossature (artefacts) ; chaque cadre comparé à la caméra "
+          "de la vue publiée", lignes, err)
+
+    # --- 5. caméras publiées gelées
+    s = vues.sha256_cameras_gelees(RACINE) if (RACINE / vues.CAMERAS_GELEES).is_file() else None
+    etape("passe du pied — 5. caméras des vues publiées gelées (provenance des passes 3 à 9)",
+          [f"{vues.CAMERAS_GELEES} : sha256 {(s or 'ABSENT')[:16]}… (fixé {vues.SHA256_CAMERAS_GELEES[:16]}…), "
+           f"{sum(len(v) for v in gelees['artefacts'].values())} caméras"],
+          [] if s == vues.SHA256_CAMERAS_GELEES else [f"{vues.CAMERAS_GELEES} modifié ou absent"])
+
+    # --- 6. non-régression
+    lignes, err = [], []
+    torse, sommet = A1.repere_ossature("torse")[2], A1.repere_ossature("sommet")[2]
+    ch = ccol.chaine_hauteur(A1.hauteur_hanche(), A1.centre()[2], torse, sommet)
+    for nom, v, att in (("hauteur (cm)", ch["hauteur_cm"], 160.0),
+                        ("hanche -> base du thorax (cm)", ch["segments_cm"]["colonne"], 22.91),
+                        ("axe du genou à la ligne hanche–cheville (mm)", J.distance_signee_genou_ligne() * 10, 2.5)):
+        lignes.append(f"{nom} : {v:.4f} (attendu {att})")
+        if abs(v - att) > 0.005:
+            err.append(f"{nom} : {v:.4f} ≠ {att}")
+    for nom, art_p, chemin, att, tol in ANCRES_PASSE_PIED:
+        v = cos.valeur(lire(art_p) or {}, chemin)
+        lignes.append(f"{nom} : {v} ({art_p} : {chemin})")
+        if v is None or (tol is None and v < att) or (tol is not None and abs(v - att) > tol):
+            err.append(f"{nom} : {v} (attendu {'>= ' if tol is None else ''}{att})")
+    for cle in ("C1_hanche", "C2_genou", "C3_cheville", "C4_orteils"):
+        bt = _butees(rapport, cle)
+        sc = (lire("fr3d/articulations/mesures_c4.json" if cle == "C4_orteils" else
+                   "fr3d/articulations/mesures_c1_c3.json") or {}).get("butees_modules_deg", {})
+        sc = sc.get(cle, {})
+        lignes.append(f"{cle} : butées (Python) {bt.get('L')} ; scène {sc.get('L')}")
+        if bt.get("L") != sc.get("L") or bt.get("R") != sc.get("R"):
+            err.append(f"{cle} : butées du module ≠ butées de la scène")
+    etape("passe du pied — 6. non-régression : hauteur, hanche–thorax, axe du genou, rotation interne d'épaule, angle de "
+          "port, main–cuisse, butées C1 à C4, sol", lignes, err)
 
 
 def controles_etape8(b: Build, rapport: dict):
@@ -176,14 +281,16 @@ def controles_etape8(b: Build, rapport: dict):
         mesures = {s: (d["avant"], d["apres"]) for s, d in (arts[p].get("avant_apres") or {}).get("deltas", {}).items()
                    if d["avant"] != d["apres"]}
         deltas.update(mesures)
-        cadrage = co.CADRAGE if arts[p].get("avant_apres") else ()   # seulement les scènes remontées en PR B
+        # cadrage : scènes remontées en PR B, et depuis la passe du pied toute scène vivante (cadre sur l'ossature) ;
+        # jamais une scène gelée (son artefact ne bouge pas du tout : étape 8 — 5.)
+        cadrage = co.CADRAGE if p not in co.GELES else ()
         r = co.ecarts_ligne_de_base(co.lire_json(base / nom), arts[p], co.AJOUTS + co.AJOUTS_PAR_ARTEFACT.get(p, ()),
                                     deltas, cadrage)
         lignes.append(f"{p} : {r['ajouts']} champ(s) ajouté(s), {len(r['declares'])} écart(s) déclaré(s) (dont "
                       f"{sum(1 for s, _, _ in r['declares'] if s in mesures)} mesurés avant / après dans la scène), "
                       f"{len(r['cadrage'])} cadrage(s) de planche, {len(r['non_declares'])} non déclaré(s)")
         lignes += [f"    CADRAGE {s} : {a} -> {v} ({co.CAUSE_CADRAGE[:70]}…)" for s, a, v in r["cadrage"]]
-        lignes += [f"    DÉCLARÉ {s} : {a} -> {v} ({co.CAUSE_ANNULAIRE[:60]}…)" for s, a, v in r["declares"]
+        lignes += [f"    DÉCLARÉ {s} : {a} -> {v} ({(co.CAUSE_TALON if s.startswith('sol/point_bas') else co.CAUSE_ANNULAIRE)[:60]}…)" for s, a, v in r["declares"]
                    if s in co.DELTAS_DECLARES.get(p, {})]
         err += [f"{p} : {s} : {a} -> {v} (écart non déclaré à la ligne de base {co.LIGNE_DE_BASE})"
                 for s, a, v in r["non_declares"]]
@@ -308,7 +415,8 @@ def controles_etape8_prb(etape, arts: dict):
     # --- 7. avant / après, dans le même passage
     lignes, err = [], []
     for p in vivantes:
-        l_, e_ = co.controle_avant_apres(p, co.lire_json(RACINE / co.copie_ligne_de_base(p)), arts[p])
+        l_, e_ = co.controle_avant_apres(p, co.lire_json(RACINE / co.copie_ligne_de_base(p)), arts[p],
+                                         co.AJOUTS_PAR_ARTEFACT.get(p, ()))
         lignes += l_
         err += e_
         dd = (arts[p].get("avant_apres") or {}).get("deltas", {})

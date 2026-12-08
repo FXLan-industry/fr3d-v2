@@ -122,7 +122,7 @@ def construire(a):
             corps.append({"cle": k, "titre": titre, "decalage": list(dec),
                           "hanche": list(hanche + D),
                           "hanche_silhouette": list(np.array((hanche[0], d13.PROFONDEUR_HANCHE_Y_CM_160, hanche[2])) + D)})
-        cams[vue] = scc.camera(sc, f"REF_camera_{SUJET}_{vue}", vue, pts)
+        cams[vue] = scc.camera_historique(sc, f"REF_camera_{SUJET}_{vue}", vue, pts)
         annot[vue] = corps
     bpy.data.objects.remove(s_obj, do_unlink=True)
     for o in list(gabarits.values()) + list(coupes.values()):

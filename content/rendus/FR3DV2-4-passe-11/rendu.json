@@ -1,0 +1,92 @@
+{
+  "script": "fr3d/blender/planche_pied.py",
+  "echantillons": 128,
+  "jeton": "2026-12-08T13:36:04",
+  "planches": [
+    {
+      "fichier": "face-repos-pied.png",
+      "largeur_px": 1440,
+      "hauteur_px": 1640,
+      "web": "face-repos-pied-web.jpg",
+      "web_largeur_px": 1600,
+      "vue": "face"
+    },
+    {
+      "fichier": "face-14-pied.png",
+      "largeur_px": 1440,
+      "hauteur_px": 1640,
+      "web": "face-14-pied-web.jpg",
+      "web_largeur_px": 1600,
+      "vue": "face"
+    },
+    {
+      "fichier": "face-17-pied.png",
+      "largeur_px": 1440,
+      "hauteur_px": 1640,
+      "web": "face-17-pied-web.jpg",
+      "web_largeur_px": 1600,
+      "vue": "face"
+    },
+    {
+      "fichier": "trois-quarts-repos-pied.png",
+      "largeur_px": 1440,
+      "hauteur_px": 1640,
+      "web": "trois-quarts-repos-pied-web.jpg",
+      "web_largeur_px": 1600,
+      "vue": "trois-quarts"
+    },
+    {
+      "fichier": "trois-quarts-14-pied.png",
+      "largeur_px": 1440,
+      "hauteur_px": 1640,
+      "web": "trois-quarts-14-pied-web.jpg",
+      "web_largeur_px": 1600,
+      "vue": "trois-quarts"
+    },
+    {
+      "fichier": "trois-quarts-17-pied.png",
+      "largeur_px": 1440,
+      "hauteur_px": 1640,
+      "web": "trois-quarts-17-pied-web.jpg",
+      "web_largeur_px": 1600,
+      "vue": "trois-quarts"
+    },
+    {
+      "fichier": "profil-repos-pied.png",
+      "largeur_px": 1440,
+      "hauteur_px": 1640,
+      "web": "profil-repos-pied-web.jpg",
+      "web_largeur_px": 1600,
+      "vue": "profil"
+    },
+    {
+      "fichier": "profil-14-pied.png",
+      "largeur_px": 1440,
+      "hauteur_px": 1640,
+      "web": "profil-14-pied-web.jpg",
+      "web_largeur_px": 1600,
+      "vue": "profil"
+    },
+    {
+      "fichier": "profil-17-pied.png",
+      "largeur_px": 1440,
+      "hauteur_px": 1640,
+      "web": "profil-17-pied-web.jpg",
+      "web_largeur_px": 1600,
+      "vue": "profil"
+    },
+    {
+      "fichier": "planche-ensemble-pied.png",
+      "largeur_px": 4320,
+      "hauteur_px": 1640,
+      "web": "planche-ensemble-pied-web.jpg",
+      "web_largeur_px": 1600,
+      "vue": "ensemble",
+      "composantes": [
+        "profil-repos-pied.png",
+        "profil-14-pied.png",
+        "profil-17-pied.png"
+      ]
+    }
+  ]
+}

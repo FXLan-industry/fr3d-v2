@@ -1,0 +1,90 @@
+ticket: FR3DV2-4
+projet: fr3dv2
+passe: 11
+titre: Passe du pied — ossature nue pied à plat, puis talonnée à 4 et à 5 cm
+date: 2026-12-08
+branche: fr3dv2-4-passe-pied
+commit: 6b8c177
+script: fr3d/blender/planche_pied.py
+echantillons: 128
+eclairage: doux
+cotes_affichees: true
+note_cotes: >
+  Décision de Tony (2026-12-08) : 1,60 m pour l'ossature pieds nus, mesurés depuis la semelle ; talon de 4 à 5 cm,
+  7 cm écarté. Le repos reste pied à plat ; la pose talonnée est une POSE MESURÉE (fr3d.articulations.c4_orteils.
+  pose_talon) : le pied tourne autour de l'appui de l'avant-pied (sol sous l'axe de la MTP), cheville en flexion
+  plantaire et MTP en extension du même angle, corps entier translaté. Aucune chaussure, aucune coque, aucune silhouette
+  dans la scène (la coque du pied vient avec FR3DV2-24). Chiffres affichés LUS dans fr3d/articulations/mesures_c4.json
+  (scène fr3d/blender/scene_orteils.py, poses talon_4cm et talon_5cm) : assise du talon mesurée à 4,00 et 5,00 cm,
+  inclinaison 13,82° et 17,37°, course de la MTP et de la cheville. Aucun n'est à relever sur l'image. Les trois
+  planches d'une vue ont le même cadre, calculé sur l'ossature des trois poses réunies (fr3d/render/cadrage.py : pièces
+  FR2_* et os FR2_os_*, aucune pièce de Dummy 13) ; marge de la figure au bord mesurée sur le masque de rendu (160 px).
+  Encart du pied gauche ×2 dans la marge grise : phalanges à 15,27 px dans l'image -web (7,6 px sans encart). Mise en
+  page de docs/PUBLIER.md §3bis, garde de 12 px, contrôlée (mise_en_page.json, 0 erreur). La planche d'ensemble
+  assemble les trois profils tels quels : elle les accompagne, elle ne les remplace pas.
+attribution: >
+  Ossature : Dummy 13 v1.0 et Dummy 13 Feminine torso, © 2024 Gabriel Rosiak (soozafone, Lucky 13 Toys),
+  CC BY 4.0, printables.com/model/981111 et printables.com/model/981895 — déshabillée, attaches retirées, pièces
+  remplacées par les modules du projet, membres coupés, réglée, mise à l'échelle et recolorée. Silhouette de mesure
+  (arrière du talon, y = +0,0364 cm) : Human Base Meshes, Blender Foundation, CC0.
+planches:
+  - fichier: face-repos-pied.png
+    vue: face
+    pose: repos
+    sujet: pied
+    legende: "l'ossature nue entière au repos, pied à plat, semelle à z = 0 : 160,00 cm pieds nus"
+    largeur_px: 1440
+  - fichier: trois-quarts-repos-pied.png
+    vue: trois-quarts
+    pose: repos
+    sujet: pied
+    legende: "la même, de trois-quarts avant gauche"
+    largeur_px: 1440
+  - fichier: profil-repos-pied.png
+    vue: profil
+    pose: repos
+    sujet: pied
+    legende: "la même, de profil côté gauche : pied à plat"
+    largeur_px: 1440
+  - fichier: face-14-pied.png
+    vue: face
+    pose: 14
+    sujet: pied
+    legende: "talon 4 cm : pied incliné de 13,8°, la MTP garde 47,2° pour le roulement (minimum de la marche 45° tenu)"
+    largeur_px: 1440
+  - fichier: trois-quarts-14-pied.png
+    vue: trois-quarts
+    pose: 14
+    sujet: pied
+    legende: "talon 4 cm, de trois-quarts avant gauche"
+    largeur_px: 1440
+  - fichier: profil-14-pied.png
+    vue: profil
+    pose: 14
+    sujet: pied
+    legende: "talon 4 cm, de profil côté gauche : l'avant-pied seul en bas, le talon levé de 4 cm"
+    largeur_px: 1440
+  - fichier: face-17-pied.png
+    vue: face
+    pose: 17
+    sujet: pied
+    legende: "talon 5 cm : pied incliné de 17,4°, la MTP ne garde que 43,6° (minimum de la marche 45° non tenu)"
+    largeur_px: 1440
+  - fichier: trois-quarts-17-pied.png
+    vue: trois-quarts
+    pose: 17
+    sujet: pied
+    legende: "talon 5 cm, de trois-quarts avant gauche"
+    largeur_px: 1440
+  - fichier: profil-17-pied.png
+    vue: profil
+    pose: 17
+    sujet: pied
+    legende: "talon 5 cm, de profil côté gauche"
+    largeur_px: 1440
+  - fichier: planche-ensemble-pied.png
+    vue: profil
+    pose: repos
+    sujet: pied
+    legende: "les trois profils côte à côte, tels quels : à plat, talon 4 cm, talon 5 cm, même cadre"
+    largeur_px: 4320

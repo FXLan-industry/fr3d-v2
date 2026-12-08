@@ -84,7 +84,9 @@ class TestAvantApres(unittest.TestCase):
         faux = copy.deepcopy(art(p))
         faux["butees"]["C4_orteils"]["L"]["extension"]["distance_cm"] += 0.01
         mesures = {s: (d["avant"], d["apres"]) for s, d in faux["avant_apres"]["deltas"].items()}
-        r = co.ecarts_ligne_de_base(base(p), faux, co.AJOUTS, mesures)
+        # la déclaration complète du build (ajouts de l'artefact, écarts déclarés, cadrages : passe du pied)
+        r = co.ecarts_ligne_de_base(base(p), faux, co.AJOUTS + co.AJOUTS_PAR_ARTEFACT.get(p, ()),
+                                    {**co.DELTAS_DECLARES.get(p, {}), **mesures}, co.CADRAGE)
         self.assertEqual([x[0] for x in r["non_declares"]], ["butees/C4_orteils/L/extension/distance_cm"])
 
 

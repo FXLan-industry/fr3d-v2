@@ -39,6 +39,7 @@ from fr3d import conventions as cv  # noqa: E402
 from fr3d.articulations import c3_cheville as C3  # noqa: E402
 from fr3d.articulations import c4_orteils as C4  # noqa: E402
 from fr3d.articulations import jambe as J  # noqa: E402
+from fr3d.blender import cadre_scene as cs  # noqa: E402
 from fr3d.blender import exploration_dummy13 as ex  # noqa: E402
 from fr3d.blender import jambes as jb  # noqa: E402
 from fr3d.blender import scene_colonne_cou as scc  # noqa: E402
@@ -74,15 +75,23 @@ def v3(v):
     return [round(float(x), 4) for x in v]
 
 
-def tronc_decale(dz: float) -> dict:
-    """Le corps entier monté (ou descendu) de dz : chaque niveau du tronc porte la translation, les membres suivent."""
-    T = np.array(Matrix.Translation(Vector((0.0, 0.0, dz))))
+def vec_decalage(dz) -> np.ndarray:
+    """Un décalage du corps entier : un nombre (vertical seul, poses de l'étape 6) ou un vecteur (x, y, z) (pose
+    talonnée : le corps avance et monte, passe du pied)."""
+    if isinstance(dz, (int, float)):
+        return np.array((0.0, 0.0, float(dz)))
+    return np.array([float(x) for x in dz])
+
+
+def tronc_decale(dz) -> dict:
+    """Le corps entier translaté de dz : chaque niveau du tronc porte la translation, les membres suivent."""
+    T = np.array(Matrix.Translation(Vector(tuple(vec_decalage(dz)))))
     return {k: T @ v for k, v in scc.matrices_tronc(None, None, {}).items()}
 
 
 def point(Mj, c, niveau, p, dz=0.0):
     q = Mj[c][niveau] @ np.array([*p, 1.0])
-    return np.array([q[0], q[1], q[2] + dz])
+    return q[:3] + vec_decalage(dz)
 
 
 def sol(pose: scc.Pose, jambes: dict, dz: float = 0.0) -> dict:
@@ -103,6 +112,9 @@ def sol(pose: scc.Pose, jambes: dict, dz: float = 0.0) -> dict:
             "bout_orteils": {"centre_z": round(float(B[2]), 4), "dessous_z": round(float(B[2]) - C4.PARAMS.rayon_phalanges, 4)},
             "talon": {"centre_z": round(float(T[2]), 4), "dessous_z": round(float(T[2]) - C3.PARAMS.rayon_barre, 4)},
             "point_bas": {"z": round(bp[0], 4), "piece": bp[1]},
+            # passe du pied : l'assise du talon et l'appui de l'avant-pied (points du sol liés au pied, au repos à z = 0)
+            "assise_talon_z": round(float(point(Mj, c, "pied", C4.talon_semelle(c), dz)[2]), 4),
+            "appui_avant_z": round(float(point(Mj, c, "pied", C4.appui_avant(c), dz)[2]), 4),
         }
     return out
 
@@ -161,9 +173,17 @@ def mesurer_ossature(els, butees, contacts_butee) -> tuple[dict, dict, dict, lis
     poses = {}
     for nom, P in POSES.items():
         jambes = P["jambes"]
-        dz = dz_demi_pointe(jambes) if P["verticale"] == "tete_au_sol" else 0.0
-        r = mesurer_pose_entiere(els, jambes, dz)
-        r.update({"jambes": jambes, "decalage_vertical_cm": round(dz, 4)})
+        if P["verticale"] == "talon":     # passe du pied : translation calculée par c4_orteils.pose_talon
+            dz = tuple(P["translation_cm"])
+            r = mesurer_pose_entiere(els, jambes, dz)
+            pt = C4.pose_talon(P["hauteur_cm"])
+            r.update({"jambes": jambes, "translation_cm": [round(x, 4) for x in dz],
+                      "decalage_vertical_cm": round(dz[2], 4), "hauteur_cm": P["hauteur_cm"],
+                      "inclinaison_deg": pt["inclinaison_deg"], "bassin": pt["bassin"], "course": pt["course"]})
+        else:
+            dz = dz_demi_pointe(jambes) if P["verticale"] == "tete_au_sol" else 0.0
+            r = mesurer_pose_entiere(els, jambes, dz)
+            r.update({"jambes": jambes, "decalage_vertical_cm": round(dz, 4)})
         poses[nom] = r
         erreurs += [f"pose {nom} : contact {x}" for x in r["contacts_inattendus"]]
         print(f"[poses] {nom} : {json.dumps(r, ensure_ascii=False, default=float)}")
@@ -245,7 +265,7 @@ def main():
         for vue in pl["vues"]:
             d = Vector(VUES[vue]).normalized()
             droite = d.cross(Vector((0, 0, 1))).normalized()
-            pts, liste = [], []
+            pts, liste, objets = {}, [], []
             n = len(pl["corps"])
             for i, corps in enumerate(pl["corps"]):
                 dec = tuple(droite * ((i - (n - 1) / 2) * ECART))
@@ -253,7 +273,9 @@ def main():
                 Mt = tronc_decale(corps["dz"])
                 suffixe = f"~{sujet}_{vue}_{i}"
                 objs = scc.instancier(coll, els, Mt, dec, suffixe, None, corps["jambes"])
-                pts += [q for o in objs.values() for q in ex.sommets_monde(o)]
+                pts.update(cs.points_ossature(objs.values()))      # ossature seule (passe du pied)
+                pts[f"crane:corps_{i}"] = [cs.sommet_crane(Mt["tete"], dec)]
+                objets += list(objs.values())
                 if i == 0:
                     so = bpy.data.objects.new(f"REF_silhouette~{sujet}_{vue}", me_sil)
                     so.data.materials.clear()
@@ -275,7 +297,7 @@ def main():
                         "centre": v3((talon + bout) / 2), "talon": v3(talon), "bout": v3(bout),
                         "sol_z": 0.0}
                 liste.append(ann)
-            cams[f"{sujet}_{vue}"] = sj.camera(sc, f"REF_camera_{sujet}_{vue}", vue, pts, RESOLUTION)
+            cams[f"{sujet}_{vue}"] = sj.camera(sc, f"REF_camera_{sujet}_{vue}", vue, pts, objets, RESOLUTION)
             annot["planches"][sujet][vue] = liste
     bpy.data.objects.remove(s_obj, do_unlink=True)
     for o in list(gabarits.values()) + list(coupes.values()):
@@ -283,6 +305,7 @@ def main():
     sc.render.resolution_x, sc.render.resolution_y = RESOLUTION
     annot.update({"cameras": cams, "resultats": resultats, "poses": poses, "butees": butees, "repos": repos,
                   "axe": axe, "rayon_phalanges_cm": C4.PARAMS.rayon_phalanges})
+    erreurs += cs.erreurs_debord(cams)
     t = bpy.data.texts.new("FR3D_orteils")
     t.write(json.dumps(annot, ensure_ascii=False, default=float))
     sortie = Path(a.sortie)

@@ -40,6 +40,7 @@ from mathutils import Matrix, Vector  # noqa: E402
 from fr3d import conventions as cv  # noqa: E402
 from fr3d.articulations import b4_poignet as B4  # noqa: E402
 from fr3d.articulations import b5_main as B5  # noqa: E402
+from fr3d.blender import cadre_scene as cs  # noqa: E402
 from fr3d.blender import exploration_dummy13 as ex  # noqa: E402
 from fr3d.blender import jambes as jb  # noqa: E402
 from fr3d.blender import scene_colonne_cou as scc  # noqa: E402
@@ -55,6 +56,7 @@ from fr3d.render.planches import VUES  # noqa: E402
 COTES = ("L", "R")
 H = d13.TAILLE_REFERENCE_CM
 RESOLUTION = (2880, 1640)
+PART_COMPARAISON = 0.50     # gros plan de comparaison des mains (passe du pied) : voir le cadre « comparaison_face »
 COUDE_POSES_DEG = 90.0
 # Deux positions du bras pour chaque pose de main : coude à 90° (comme le poignet, étape 3) et bras pendants écartés
 # de 20° (abduction d'épaule) — la position des planches : le plan de flexion des doigts est celui de la vue de face.
@@ -344,7 +346,8 @@ def main():
                 if e.source:
                     o["fr3d_source_ossature"] = e.source
                 objs[e.nom] = o
-            pts = [q for o in objs.values() for q in ex.sommets_monde(o)]
+            pts = cs.points_ossature(objs.values())      # ossature seule (passe du pied)
+            pts["crane:corps_0"] = [cs.sommet_crane(M[0]["tete"])]
             ann = {"decalage": [0.0, 0.0, 0.0], "titre": sujet, "art": {}, "mains": {}}
             for c in COTES:
                 Mm = M[0]["thorax"] @ M[1][c]["main"]
@@ -355,12 +358,13 @@ def main():
                 ann["mains"][c] = {"objets": main_objs, "centre": v3(ctr),
                                    "doigts": sorted(n for n in main_objs if "_p3" in n or "_bout" in n)}
             annot["planches"][sujet][vue] = [ann]
-            cams[f"{sujet}_{vue}"] = sj.camera(sc, f"REF_camera_{sujet}_{vue}", vue, pts, RESOLUTION)
+            cams[f"{sujet}_{vue}"] = sj.camera(sc, f"REF_camera_{sujet}_{vue}", vue, pts, list(objs.values()),
+                                               RESOLUTION)
     # ligne de comparaison : main gauche de Dummy 13 et main gauche B5, au repos, paume vers la caméra de face
     coll = ex.collection(sc, "PL_comparaison_face_0")
     W = np.array(r0["W"])
     Rz = np.array(Matrix.Rotation(math.radians(90.0), 4, "Z"))
-    pts, cmp_ = [], {}
+    pts, cmp_, objets_cmp = {}, {}, []
     for nom_cmp, liste, dx in (("dummy13", [e for e in els0 if e.nom == "D13_hand.L"], -14.0),
                                ("b5", [e for e in els if hasattr(e, "os_b5") and e.cote == "L"]
                                 + [e for e in els if e.cote == "L" and ("_poignet_fut_main" in e.nom
@@ -375,14 +379,23 @@ def main():
             o.matrix_world = Matrix((T @ matrice(e, M) @ e.base).tolist())
             o["fr3d_instance"] = e.nom
             noms.append(o.name)
-            pts += ex.sommets_monde(o)
+            objets_cmp.append(o)
         Wc = (T @ np.array([*W, 1.0]))[:3]
         u = (T[:3, :3] @ np.array(r0["u"]))
         cmp_[nom_cmp] = {"objets": sorted(noms), "poignet": v3(Wc), "u": v3(u)}
     cmp_["longueurs_cm"] = {"dummy13": round(d13.REPERES["hand-open-left"]["bout_doigts"][1] * B4.echelle(), 4),
                             "b5": cm.mesures_modele()["longueur_cm"]}
     annot["comparaison"] = cmp_
-    cams["comparaison_face"] = sj.camera(sc, "REF_camera_comparaison_face", "face", pts, RESOLUTION)
+    # cadre sur l'ossature (passe du pied) : la main B5 à sa place, et la même main B5 reportée à l'emplacement de la
+    # main de Dummy 13 (repère nommé : 28 cm à gauche) — la main de Dummy 13 n'entre que dans le contrôle de débord
+    # Composition propre à ce gros plan : PART_COMPARAISON = 0,50 de la hauteur (au lieu de 0,70) — la main de Dummy 13,
+    # plus longue que B5, déborde de 76 px à 0,70 (contrôle de débord, passe du pied) ; la place se réserve par la
+    # composition, jamais par les sommets de la pièce provisoire.
+    pts = cs.points_ossature(objets_cmp)
+    pts["repere:emplacement_main_dummy13"] = [(q[0] - 28.0, q[1], q[2]) for v in list(pts.values()) for q in v]
+    cams["comparaison_face"] = cs.camera(sc, "REF_camera_comparaison_face", "face", pts, objets_cmp, RESOLUTION,
+                                         PART_COMPARAISON, 1.06)
+    erreurs += cs.erreurs_debord(cams)
 
     for o in list(gabarits.values()) + list(coupes.values()):
         bpy.data.objects.remove(o, do_unlink=True)

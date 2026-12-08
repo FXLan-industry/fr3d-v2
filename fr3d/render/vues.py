@@ -23,6 +23,7 @@ import math
 import re
 from pathlib import Path
 
+from fr3d.articulations import c4_orteils as _c4
 from fr3d.render.planches import VUES
 
 TOLERANCE_AZIMUT_DEG = 10.0
@@ -33,6 +34,7 @@ AZIMUTS = {"face": 0.0, "trois-quarts": 45.0, "profil": 90.0, "dos": 180.0}
 # la passe (rendus.yaml `script`). Artefact None : la scène n'écrit pas ses caméras dans un artefact versionné.
 SIL = "fr3d/exploration/mesures_silhouette.json"
 PASSE_10 = "fr3d/articulations/planches_passe10.json"
+PASSE_11 = "fr3d/articulations/planches_passe11.json"
 # Une planche d'ensemble (docs/PUBLIER.md § 3) assemble des vues individuelles publiées dans la même passe, sans les
 # remplacer : sa « caméra » est celle de chacune de ses composantes, contrôlées une par une.
 ENSEMBLE = "ensemble"
@@ -83,7 +85,33 @@ CAMERAS = {
                              "planche-ensemble-ossature.png": (ENSEMBLE, ("face-repos-ossature.png",
                                                                           "trois-quarts-repos-ossature.png",
                                                                           "profil-repos-ossature.png"))}),
+    # passe 11 (FR3DV2-4, passe du pied) : repos à plat, talon 4 et 5 cm, trois vues ; ensemble des trois profils
+    # (fr3d/blender/planche_pied.py). Cadre sur l'ossature (fr3d.render.cadrage), contrôlé par le build.
+    "FR3DV2-4-passe-11": (PASSE_11, {f"{v}-{p}-pied.png": f"pied_{c}_{v}" for v in ("face", "trois-quarts", "profil")
+                                     for c, p in (("repos", "repos"),) + tuple(
+                                         (f"talon{h:g}", str(round(_c4.inclinaison_talon_deg(h))))
+                                         for h in _c4.HAUTEURS_TALON_CM)}
+                          | {"planche-ensemble-pied.png": (ENSEMBLE, ("profil-repos-pied.png",) + tuple(
+                              f"profil-{round(_c4.inclinaison_talon_deg(h))}-pied.png" for h in _c4.HAUTEURS_TALON_CM))}),
 }
+
+
+# Passe du pied : caméras des passes publiées, gelées avant la migration du cadre des scènes vivantes sur l'ossature.
+CAMERAS_GELEES = "fr3d/ligne_de_base/cameras_publiees.json"
+SHA256_CAMERAS_GELEES = "582090dc90dec4b8afc292d72e97f95bd4f773c3cc221608d0a6ef2f7d2783bc"
+PASSES_GELEES = ("FR3DV2-4-passe-3", "FR3DV2-4-passe-4", "FR3DV2-4-passe-6", "FR3DV2-4-passe-7", "FR3DV2-4-passe-8",
+                 "FR3DV2-4-passe-9")
+
+
+def cameras_gelees(racine: Path, cache: dict) -> dict:
+    if CAMERAS_GELEES not in cache:
+        cache[CAMERAS_GELEES] = json.loads((racine / CAMERAS_GELEES).read_text(encoding="utf-8"))
+    return cache[CAMERAS_GELEES]
+
+
+def sha256_cameras_gelees(racine: Path) -> str:
+    import hashlib
+    return hashlib.sha256((racine / CAMERAS_GELEES).read_bytes().replace(b"\r\n", b"\n")).hexdigest()
 
 
 # --------------------------------------------------------------------------------------------- matrices
@@ -218,6 +246,16 @@ def camera_de(racine: Path, passe: str, fichier: str, vue_fichier: str | None, c
     if isinstance(cle, tuple):   # caméra d'une autre scène que celle de la passe (passe 9 : deux scènes)
         art, cle = cle
     if art is not None:
+        gelees = cameras_gelees(racine, cache)
+        if passe in PASSES_GELEES and art in gelees["artefacts"]:
+            # passe du pied : les scènes vivantes cadrent désormais sur l'ossature ; la caméra qui a RENDU une planche
+            # gelée est celle relevée avant la migration (fr3d/ligne_de_base/cameras_publiees.json)
+            cam = gelees["artefacts"][art].get(cle)
+            if cam is None:
+                return {"erreur": f"caméra « {cle} » absente de {CAMERAS_GELEES} ({art})"}
+            return {"objet": cam["objet"], "source": f"relevée ({CAMERAS_GELEES} : {art})",
+                    "matrice": cam["matrice_monde"], "vue_demandee": cam.get("vue") or vue_fichier,
+                    "ecart_reconstruction": ecart_reconstruction(cam["matrice_monde"], cam.get("vue") or vue_fichier)}
         if art not in cache:
             cache[art] = json.loads((racine / art).read_text(encoding="utf-8"))
         cam = cache[art].get("cameras", {}).get(cle)

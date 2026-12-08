@@ -114,9 +114,12 @@ def section_avant_apres(par_config: dict, erreurs_par_config: dict) -> dict:
             "erreurs_par_configuration": erreurs_par_config, "deltas": deltas}
 
 
-def controle_avant_apres(chemin: str, base: dict, art: dict) -> tuple[list[str], list[str]]:
+def controle_avant_apres(chemin: str, base: dict, art: dict, ajouts=()) -> tuple[list[str], list[str]]:
     """L'avant reproduit la ligne de base (chaque feuille de « avant » qui bouge = la copie 5c91e7a) ; chaque delta est
-    cohérent (cause = règle des trois configurations, parts qui se somment) ; l'après est l'artefact publié."""
+    cohérent (cause = règle des trois configurations, parts qui se somment) ; l'après est l'artefact publié.
+    `ajouts` : motifs des mesures nouvelles depuis la ligne de base (AJOUTS_PAR_ARTEFACT, passe du pied : poses
+    talonnées) — absentes de la copie 5c91e7a, leur « avant » ne peut pas s'y comparer ; cause et parts restent
+    contrôlées."""
     aa = art.get("avant_apres")
     if aa is None:
         return [], [f"{chemin} : section avant_apres absente (scène non rejouée en PR B)"]
@@ -125,7 +128,8 @@ def controle_avant_apres(chemin: str, base: dict, art: dict) -> tuple[list[str],
     for s, d in sorted(aa["deltas"].items()):
         c = tuple(int(x) if x.isdigit() else x for x in s.split("/"))
         vb = fb.get(c, ABSENT)
-        if vb != d["avant"]:
+        nouvelle = vb == ABSENT and any(fnmatch.fnmatchcase(s, x) or fnmatch.fnmatchcase(s, x + "/*") for x in ajouts)
+        if vb != d["avant"] and not nouvelle:
             err.append(f"{chemin} : {s} : « avant » {d['avant']!r} ≠ ligne de base {vb!r} (l'avant ne reproduit pas)")
         if fa.get(c, ABSENT) != d["apres"]:
             err.append(f"{chemin} : {s} : « apres » {d['apres']!r} ≠ artefact publié {fa.get(c, ABSENT)!r}")
@@ -284,14 +288,29 @@ AJOUTS = ("ossature/main", "ossature/droite", "ossature/statut_scene", "ossature
           "avant_apres")   # PR B : la table des écarts mesurés dans le même passage (elle ne mesure rien d'autre)
 # PR B : sections nouvelles d'un artefact (le dégagement étendu de A1, A4, B2, B3, B4 n'existait pas).
 AJOUTS_PAR_ARTEFACT = {"fr3d/articulations/mesures_a1_a4.json": ("degagement",),
-                       "fr3d/articulations/mesures_b2_b4.json": ("degagement",)}
+                       "fr3d/articulations/mesures_b2_b4.json": ("degagement",),
+                       # passe du pied : les poses talonnées (4 et 5 cm) et, pour chaque état mesuré, la hauteur de
+                       # l'assise du talon et de l'appui de l'avant-pied (deux points du sol liés au pied) — des
+                       # mesures nouvelles, aucune ancienne ne change
+                       "fr3d/articulations/mesures_c4.json": ("poses/talon_*", "sol/poses/talon_*",
+                                                              "*/assise_talon_z", "*/appui_avant_z")}
+# Passe du pied : le cadre de chaque caméra de scène est calculé sur l'ossature (fr3d.render.cadrage.cadre_scene) et
+# porte son bloc `cadre` (règle, points, débord des pièces provisoires) ; un champ nouveau, qui ne mesure rien.
+AJOUTS = AJOUTS + ("cameras/*/cadre",)
 
 # Le seul chiffre qui bouge dans la PR A (docs/FR3DV2-4-etape8-pr-a.md § 3) : l'annulaire droit en flexion MCP, mesuré
 # contre la cuisse droite de Dummy 13, désormais miroir de la gauche dans la scène des mains.
 CAUSE_ANNULAIRE = ("cuisse droite de Dummy 13 posée en copie de la gauche (même pièce, rotation propre), pas en miroir : "
                    "la pièce n'est pas symétrique dans son épaisseur (Hausdorff au miroir 0,3545 cm) ; scene_mains pose "
                    "désormais le côté droit en miroir (droite = « miroir »)")
+CAUSE_TALON = ("passe du pied : la pose talonnée à 5 cm (mesure nouvelle, poses/talon_5cm) porte le bout des orteils à "
+               "0,4679 cm du sol, plus bas que le bec de flexion à l'extension 61°, pied à plat (0,4714) : le point le "
+               "plus bas de TOUTES les poses de la scène change, aucune mesure ancienne ne bouge ; toujours > 0")
 DELTAS_DECLARES = {
+    "fr3d/articulations/mesures_c4.json": {
+        "sol/point_bas_global/z_cm": (0.4714, 0.4679),
+        "sol/point_bas_global/piece": ("FR2_sq_orteils_bec_flexion_laterale.L", "FR2_sq_orteils_bout.L"),
+    },
     "fr3d/articulations/mesures_b5.json": {
         "butees/B5_main/R/annulaire_mcp_flexion/distance_cm": (0.2858, 0.3594),
         "butees/B5_main/R/annulaire_mcp_flexion/par_cible/corps/cm": (0.2858, 0.3594),
@@ -426,8 +445,10 @@ def _chemin(c) -> str:
 # retirée (B5 n'est pas une pièce de la figurine), le cadre se resserre. Ce n'est pas une mesure : il change, déclaré
 # comme cadrage, compté à part, jamais mêlé aux chiffres.
 CADRAGE = ("cameras/*/ortho_scale_cm",)
-CAUSE_CADRAGE = ("cadrage des planches : la caméra encadre les pièces de Dummy 13 montées ; sans la main de Dummy 13 "
-                 "(remplacée par B5), le cadre change (cause : main)")
+CAUSE_CADRAGE = ("cadrage des planches : en PR B, la caméra encadrait les pièces de Dummy 13 montées (sans la main de "
+                 "Dummy 13, le cadre changeait : cause main) ; depuis la passe du pied, le cadre est calculé sur "
+                 "l'ossature seule (fr3d.render.cadrage.cadre_scene : pièces FR2_*, sommet du crâne), jamais sur une "
+                 "pièce D13_* — l'échelle suit (docs/FR3DV2-4-passe-pied.md § 4, vue par vue)")
 
 
 def ecarts_ligne_de_base(avant: dict, apres: dict, ajouts=(), deltas=None, cadrage=()) -> dict:

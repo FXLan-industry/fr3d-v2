@@ -234,7 +234,9 @@ class TestPoses(unittest.TestCase):
 
     def test_talon_parametre(self):
         self.assertEqual(C4.INCLINAISON_PIED_REPOS_DEG, 0.0)
-        self.assertEqual(C4.pose_talon(0.0), {})
+        # passe du pied : pose_talon(hauteur) rend la pose mesurée ; à 0 cm, aucune articulation ne bouge (le repos)
+        self.assertEqual(C4.pose_talon(0.0)["jambe"], {})
+        self.assertEqual(C4.pose_talon(0.0)["translation_cm"], [0.0, 0.0, 0.0])
         self.assertAlmostEqual(C4.hauteur_talon(0.0), 0.0, places=9)
         self.assertGreater(C4.hauteur_talon(10.0), 2.0)
         self.assertIn("inclinaison_pied_repos_deg", cj.parametres_scene()["jambe"])

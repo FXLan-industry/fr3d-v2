@@ -55,6 +55,35 @@ POSES = {
     },
 }
 
+SOURCE_TALON = ("décision de Tony du 2026-12-08 (passe du pied) : 1,60 m pieds nus depuis la semelle, talon de 4 à 5 "
+                "cm (chaussure de ville sobre), 7 cm écarté ; inclinaison = asin(h / levier), levier = assise du talon -> "
+                "appui de l'avant-pied sur le maillage (fr3d.articulations.c4_orteils.pose_talon)")
+
+
+def poses_talon() -> dict:
+    """Les poses talonnées (4 et 5 cm), calculées par c4_orteils.pose_talon : les deux pieds, corps translaté."""
+    from fr3d.articulations import c4_orteils as C4
+    out = {}
+    for h in C4.HAUTEURS_TALON_CM:
+        p = C4.pose_talon(h)
+        out[f"talon_{h:g}cm"] = {
+            "instant": f"debout, talon de {h:g} cm : pied incliné de {p['inclinaison_deg']}°, appui sur l'avant-pied "
+                       "seul (sans chaussure : géométrie de la pose)",
+            "appui": "deux pieds ; le pied tourne autour de l'appui de l'avant-pied (sol sous l'axe de la MTP), seul "
+                     "appui ; le corps entier est translaté de ce dont monte la cheville",
+            "verticale": "talon",
+            "source": SOURCE_TALON,
+            "hauteur_cm": h,
+            "translation_cm": p["translation_cm"],
+            "jambes": {c: p["jambe"] for c in ("L", "R")},
+        }
+    return out
+
+
+POSES.update(poses_talon())
+TOLERANCE_TALON_CM = 0.005     # hauteur d'assise mesurée dans la scène contre la hauteur demandée
+
+
 # articulation de la pose -> (module, mouvement) dont la butée borne l'angle
 BUTEE_DE = {("hanche", "extension"): ("C1_hanche", "extension"), ("hanche", "flexion"): ("C1_hanche", "flexion"),
             ("genou", "flexion"): ("C2_genou", "flexion"),
@@ -188,6 +217,87 @@ def sol_pieces_au_repos_et_aux_butees(butees: dict, params=None):
             tourne = [(q.nom, q.maillage.tourne(mv.axe(c), b, C4.centre(c)) if q.os.startswith("FR2_os_orteils")
                        else q.maillage) for q in c4]
             yield (f"butée {c} {mv.nom} {b}°", *sol_modules(tourne))
+
+
+# --------------------------------------------------------------------------------- 7 (passe du pied)
+PIECES_AVANT_PIED = ("FR2_sq_orteils_", "FR2_sq_cheville_avant_pied")
+
+
+def controle_talon_python() -> tuple[list[str], list[str]]:
+    """La pose talonnée en Python : hauteur d'assise rejouée, repos inchangé (pied à plat), MTP inchangée (cible 60°,
+    butée 61°, axe transverse), 7 cm sans pose. Renvoie (lignes, erreurs)."""
+    from fr3d.articulations import c4_orteils as C4
+    lignes, out = [], []
+    lignes.append(f"levier assise du talon -> appui de l'avant-pied : {C4.levier_talon_cm():.4f} cm (arrière du talon "
+                  f"y {C4.TALON_ARRIERE_Y} : {C4.ARTEFACT_TALON[0]}, {C4.ARTEFACT_TALON[1]} ; MTP y "
+                  f"{C4.centre('L')[1]})")
+    for h in C4.HAUTEURS_TALON_CM:
+        p = C4.pose_talon(h)
+        a = p["inclinaison_deg"]
+        hz = C4.hauteur_talon(a)
+        m, ch = p["course"]["mtp"], p["course"]["cheville"]
+        lignes.append(f"talon {h:g} cm : inclinaison {a}° (assise rejouée à {hz:.4f} cm) ; corps translaté de "
+                      f"{p['translation_cm']} cm ; bassin {p['bassin']['hanche_repos']} -> {p['bassin']['hanche_pose']}")
+        lignes.append(f"    MTP : {a}° pris sur la cible {m['cible_deg']}° ({m['part_de_la_cible']:.1%}), reste "
+                      f"{m['reste_a_la_butee_deg']}° jusqu'à la butée {m['butee_deg']}° (minimum de la marche "
+                      f"{m['minimum_fonctionnel_marche_deg']}° : {'tenu' if m['minimum_tenu'] else 'NON TENU'} ; appui "
+                      f"terminal 50–60° : manque {m['manque_appui_terminal_deg']}°)")
+        lignes.append(f"    cheville : {a}° pris sur la cible {ch['cible_deg']}° ({ch['part_de_la_cible']:.1%}), reste "
+                      f"{ch['reste_a_la_butee_deg']}° jusqu'à la butée {ch['butee_deg']}°")
+        if abs(hz - h) > TOLERANCE_TALON_CM:
+            out.append(f"talon {h:g} cm : l'inclinaison {a}° porte l'assise à {hz:.4f} cm")
+        if not 0 < a < m["butee_deg"] or not a < ch["butee_deg"]:
+            out.append(f"talon {h:g} cm : inclinaison {a}° hors des butées")
+    if C4.INCLINAISON_PIED_REPOS_DEG != 0.0:
+        out.append("repos : l'ossature nue reste pied à plat (INCLINAISON_PIED_REPOS_DEG = 0)")
+    if C4.CIBLE_EXTENSION_DEG != 60.0 or C4.PARAMS.butee_extension_deg != 61.0:
+        out.append(f"MTP : cible {C4.CIBLE_EXTENSION_DEG}° / butée {C4.PARAMS.butee_extension_deg}° — la pose change, "
+                   "pas l'articulation (60° / 61°)")
+    if tuple(C4.AXE) != (1.0, 0.0, 0.0) or C4.centre("L") != (C4.centre("L")[0], -16.71, 1.8):
+        out.append(f"axe de la MTP déplacé : {C4.AXE} en {C4.centre('L')}")
+    if C4.HAUTEUR_TALON_ECARTEE_CM in C4.HAUTEURS_TALON_CM:
+        out.append("7 cm est écarté (Tony, 2026-12-08)")
+    return lignes, out
+
+
+def controle_talon_scene(poses: dict, talon_artefact_y: float | None) -> tuple[list[str], list[str]]:
+    """Les poses talonnées mesurées dans la scène (section « poses » de mesures_c4.json) : translation et angles = Python,
+    assise du talon à h, appui de l'avant-pied au sol, l'avant-pied seul en bas (le point le plus bas de chaque pied est
+    une pièce de l'avant-pied, l'assise du talon est au-dessus), rien sous z = 0, aucun contact. `talon_artefact_y` :
+    l'arrière du talon relu dans mesures_c1_c3.json (le paramètre TALON_ARRIERE_Y doit en venir)."""
+    from fr3d.articulations import c4_orteils as C4
+    lignes, out = [], []
+    if talon_artefact_y is None or abs(round(talon_artefact_y, 4) - C4.TALON_ARRIERE_Y) > 1e-9:
+        out.append(f"TALON_ARRIERE_Y = {C4.TALON_ARRIERE_Y}, l'artefact dit {talon_artefact_y}")
+    for h in C4.HAUTEURS_TALON_CM:
+        nom = f"talon_{h:g}cm"
+        p, r = C4.pose_talon(h), poses.get(nom)
+        if r is None:
+            out.append(f"pose {nom} absente de la scène")
+            continue
+        if r.get("translation_cm") != p["translation_cm"]:
+            out.append(f"{nom} : translation de la scène {r.get('translation_cm')} ≠ Python {p['translation_cm']}")
+        if r.get("course") != p["course"]:
+            out.append(f"{nom} : course de la scène différente du Python (scène à rejouer)")
+        s = r.get("sol", {})
+        if s.get("point_bas_cm", -1) < 0:
+            out.append(f"{nom} : {s.get('piece_la_plus_basse')} sous le sol ({s.get('point_bas_cm')} cm)")
+        for c, pied in sorted(s.get("pieds", {}).items()):
+            az, bz = pied.get("assise_talon_z"), pied.get("appui_avant_z")
+            pb = pied.get("point_bas", {})
+            lignes.append(f"{nom} {c} : assise du talon {az} cm, appui de l'avant-pied {bz} cm, point le plus bas "
+                          f"{pb.get('z')} cm ({pb.get('piece')}), dessous du talon osseux {pied['talon']['dessous_z']} cm")
+            if az is None or abs(az - h) > TOLERANCE_TALON_CM:
+                out.append(f"{nom} {c} : assise du talon à {az} cm, attendu {h:g}")
+            if bz is None or abs(bz) > TOLERANCE_TALON_CM:
+                out.append(f"{nom} {c} : appui de l'avant-pied à {bz} cm du sol, attendu 0")
+            if not str(pb.get("piece", "")).startswith(PIECES_AVANT_PIED):
+                out.append(f"{nom} {c} : le point le plus bas du pied est {pb.get('piece')}, pas l'avant-pied")
+            if pied["talon"]["dessous_z"] <= pb.get("z", 1e9):
+                out.append(f"{nom} {c} : le talon n'est pas levé au-dessus de l'avant-pied")
+        if r.get("contacts_inattendus"):
+            out.append(f"{nom} : contacts {r['contacts_inattendus']}")
+    return lignes, out
 
 
 TEXTES_TETE = ("docs/modules/C3-cheville.md", "docs/modules/C4-orteils.md", "fr3d/articulations/c3_cheville.py",
