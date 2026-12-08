@@ -6,7 +6,7 @@
    "main.L"
   ],
   "pas_peau_cm": {
-   "main.L": 0.5,
+   "main.L": 0.1,
    "doigts.L": 0.1
   },
   "pas_radial_cm": 0.05,
@@ -14,125 +14,178 @@
   "sur_echantillonnage": 4.0,
   "graine": 26,
   "bloc_cm": 1.0,
+  "lecture_silhouette": "maillage (BVH) : parité au point de peau, croisements exacts le long de la normale",
   "volume_arret_relatif": 0.01,
+  "plancher_volume_fraction_pas": 0.1,
   "artefact_arret": "fr3d/articulations/enveloppes_main_doigts_arret.json"
  },
  "arretes": {
   "doigts.L": {
-   "regle": "§ 2.5 : volume > 1 % entre n et n+1 — le segment s'arrête et se discute",
-   "pas_qui_arretent": [
-    {
-     "pas": "1 -> 2",
-     "l_variation_max_cm": 0.2,
-     "champ_p99_cm": 0.1478,
-     "champ_max_cm": 0.4674,
-     "noeuds_suivis": 70938,
-     "volume_ecart_relatif": -0.22648,
-     "echantillons_qui_bougent": 0
-    }
-   ],
+   "regle": "§ 2.8 : critère de finesse de la lecture non tenu — le segment s'arrête",
+   "surface_cm2": 175.814,
+   "plancher_volume_cm3": 1.75814,
+   "lecture": {
+    "silhouette": "maillage (BVH) : parité au point de peau, croisements exacts le long de la normale",
+    "noeuds_champ_sur": 50796,
+    "desaccords_champ_sur": 0,
+    "vote_unanime_fraction": 0.99994,
+    "rayons_relances_decales": 97,
+    "echantillons_lus_par_vote_au_noeud": 1,
+    "l_fixe_ecart_demi_pas_max_cm": 3.55,
+    "l_fixe_ecart_demi_pas_p99_cm": 0.025,
+    "echantillons_hors_du_corps": 14910,
+    "ossature_hors_peau_cm": {
+     "moyen": 1.1273,
+     "p50": 0.9176,
+     "max": 4.5077
+    },
+    "ossature_sous_peau_cm": {
+     "moyen": 0.2787,
+     "p50": 0.2326
+    },
+    "tenue": false
+   },
+   "peau_info": {
+    "surface_cm2": 175.814,
+    "aire_brute_cm2": 202.785,
+    "tirages": 81174,
+    "tirages_peau": 70374
+   },
+   "pas_qui_arretent": [],
    "niveaux": [
     {
      "niveau": 0,
-     "volume_cm3": 1.114,
-     "l_moyen_cm": 0.0066,
-     "l_nul": 16277
+     "volume_cm3": 1.161,
+     "l_moyen_cm": 0.0068,
+     "l_max_cm": 1.45,
+     "l_nul": 16250
     },
     {
      "niveau": 1,
-     "volume_cm3": 0.574,
-     "l_moyen_cm": 0.0034,
-     "l_nul": 16548
+     "volume_cm3": 0.605,
+     "l_moyen_cm": 0.0036,
+     "l_max_cm": 0.55,
+     "l_nul": 16530
     },
     {
      "niveau": 2,
-     "volume_cm3": 0.444,
-     "l_moyen_cm": 0.0026,
-     "l_nul": 16613
+     "volume_cm3": 0.47,
+     "l_moyen_cm": 0.0028,
+     "l_max_cm": 0.4,
+     "l_nul": 16598
     },
     {
      "niveau": 3,
-     "volume_cm3": 0.346,
-     "l_moyen_cm": 0.002,
-     "l_nul": 16667
+     "volume_cm3": 0.371,
+     "l_moyen_cm": 0.0022,
+     "l_max_cm": 0.35,
+     "l_nul": 16652
     }
    ],
    "convergence": [
     {
      "pas": "1 -> 2",
      "l_variation_max_cm": 0.2,
-     "champ_p99_cm": 0.1478,
+     "champ_p99_cm": 0.1483,
      "champ_max_cm": 0.4674,
-     "noeuds_suivis": 70938,
-     "volume_ecart_relatif": -0.22648,
-     "echantillons_qui_bougent": 0
+     "noeuds_suivis": 71831,
+     "volume_ecart_relatif": -0.22314,
+     "volume_ecart_absolu_cm3": -0.135,
+     "l_moyen_cm": [
+      0.0036,
+      0.0028
+     ],
+     "l_max_cm": [
+      0.55,
+      0.4
+     ],
+     "l_nul": [
+      16530,
+      16598
+     ],
+     "echantillons_qui_bougent": 0,
+     "volume_converge": true
     },
     {
      "pas": "2 -> 3",
      "l_variation_max_cm": 0.15,
-     "champ_p99_cm": 0.358,
+     "champ_p99_cm": 0.3519,
      "champ_max_cm": 0.6052,
-     "noeuds_suivis": 70938,
-     "volume_ecart_relatif": -0.22072,
-     "echantillons_qui_bougent": 0
+     "noeuds_suivis": 71831,
+     "volume_ecart_relatif": -0.21064,
+     "volume_ecart_absolu_cm3": -0.099,
+     "l_moyen_cm": [
+      0.0028,
+      0.0022
+     ],
+     "l_max_cm": [
+      0.4,
+      0.35
+     ],
+     "l_nul": [
+      16598,
+      16652
+     ],
+     "echantillons_qui_bougent": 0,
+     "volume_converge": true
     }
    ],
    "causes": [
     {
      "niveau": 0,
-     "l_positif": 673,
+     "l_positif": 700,
      "cause": {
       "ossature propre": 1012,
-      "silhouette": 14134,
-      "voisin": 1804
+      "silhouette": 14096,
+      "voisin": 1842
      },
      "voisin_qui_arrete": {
-      "main.L": 1059,
-      "cuisse.L": 745
+      "main.L": 1068,
+      "cuisse.L": 774
      }
     },
     {
      "niveau": 1,
-     "l_positif": 402,
+     "l_positif": 420,
      "cause": {
       "ossature propre": 1012,
-      "silhouette": 14110,
-      "voisin": 1828
+      "silhouette": 14073,
+      "voisin": 1865
      },
      "voisin_qui_arrete": {
-      "cuisse.L": 1046,
-      "main.L": 782
+      "cuisse.L": 1078,
+      "main.L": 787
      }
     },
     {
      "niveau": 2,
-     "l_positif": 337,
+     "l_positif": 352,
      "cause": {
       "ossature propre": 1012,
-      "silhouette": 14104,
-      "voisin": 1834
+      "silhouette": 14068,
+      "voisin": 1870
      },
      "voisin_qui_arrete": {
-      "cuisse.L": 1115,
-      "main.L": 719
+      "cuisse.L": 1147,
+      "main.L": 723
      }
     },
     {
      "niveau": 3,
-     "l_positif": 283,
+     "l_positif": 298,
      "cause": {
       "ossature propre": 1012,
-      "silhouette": 14099,
-      "voisin": 1839
+      "silhouette": 14064,
+      "voisin": 1874
      },
      "voisin_qui_arrete": {
-      "cuisse.L": 1168,
-      "main.L": 671
+      "cuisse.L": 1200,
+      "main.L": 674
      }
     }
    ],
    "echantillons": 16950,
-   "noeuds_radiaux": 70938,
+   "noeuds_radiaux": 71831,
    "pas_peau_cm": 0.1,
    "paires": {
     "avant_bras.L": {
@@ -145,7 +198,7 @@
       "2": 9358,
       "3": 0
      },
-     "duree_s": 7.4
+     "duree_s": 6.7
     },
     "bassin": {
      "zone": "bras_hanche.L",
@@ -157,7 +210,7 @@
       "2": 5178,
       "3": 38580
      },
-     "duree_s": 17.4
+     "duree_s": 17.7
     },
     "carpe.L": {
      "zone": "poignet.L",
@@ -181,7 +234,7 @@
       "2": 5178,
       "3": 38580
      },
-     "duree_s": 22.5
+     "duree_s": 23.3
     },
     "lombaire_1": {
      "zone": "bras_hanche.L",
@@ -193,7 +246,7 @@
       "2": 5178,
       "3": 0
      },
-     "duree_s": 1.2
+     "duree_s": 1.6
     },
     "lombaire_2": {
      "zone": "bras_hanche.L",
@@ -205,7 +258,7 @@
       "2": 5178,
       "3": 0
      },
-     "duree_s": 1.1
+     "duree_s": 1.4
     },
     "lombaire_3": {
      "zone": "bras_hanche.L",
@@ -217,7 +270,7 @@
       "2": 5178,
       "3": 0
      },
-     "duree_s": 1.1
+     "duree_s": 1.3
     },
     "main.L": {
      "zone": "poignet.L",
@@ -240,7 +293,7 @@
       "2": 272,
       "3": 1048
      },
-     "duree_s": 3.9
+     "duree_s": 4.6
     }
    },
    "classement_table": [
@@ -420,7 +473,7 @@
    ],
    "marge_observee_table": {
     "A1_lombaire/centre/inclinaison_gauche/FR2_sq_main_index_ipd_bec_flexion.L / D13_thigh.L": {
-     "noeuds_sous_le_seuil": 30999,
+     "noeuds_sous_le_seuil": 31201,
      "dans_l_enveloppe_du_niveau_2": 0,
      "echantillons_touches": 0,
      "marge_min_cm": -4.6135
@@ -506,127 +559,204 @@
    }
   },
   "main.L": {
-   "regle": "§ 2.5 : volume > 1 % entre n et n+1 — le segment s'arrête et se discute",
+   "regle": "§ 2.5 + § 2.9 : volume > 1 % ET > plancher entre n et n+1 — le segment s'arrête",
+   "surface_cm2": 120.001,
+   "plancher_volume_cm3": 1.20001,
+   "lecture": {
+    "silhouette": "maillage (BVH) : parité au point de peau, croisements exacts le long de la normale",
+    "noeuds_champ_sur": 230335,
+    "desaccords_champ_sur": 0,
+    "vote_unanime_fraction": 0.99992,
+    "rayons_relances_decales": 173,
+    "echantillons_lus_par_vote_au_noeud": 7,
+    "l_fixe_ecart_demi_pas_max_cm": 4.5,
+    "l_fixe_ecart_demi_pas_p99_cm": 0.025,
+    "echantillons_hors_du_corps": 4965,
+    "ossature_hors_peau_cm": {
+     "moyen": 0.3894,
+     "p50": 0.3105,
+     "max": 1.3245
+    },
+    "ossature_sous_peau_cm": {
+     "moyen": 0.6329,
+     "p50": 0.5276
+    },
+    "tenue": false
+   },
+   "peau_info": {
+    "surface_cm2": 120.001,
+    "aire_brute_cm2": 143.078,
+    "tirages": 57250,
+    "tirages_peau": 48015
+   },
    "pas_qui_arretent": [
     {
      "pas": "1 -> 2",
-     "l_variation_max_cm": 1.0,
-     "champ_p99_cm": 1.0052,
-     "champ_max_cm": 1.4405,
-     "noeuds_suivis": 11187,
-     "volume_ecart_relatif": -1.0,
-     "echantillons_qui_bougent": 13
+     "l_variation_max_cm": 2.0,
+     "champ_p99_cm": 1.0338,
+     "champ_max_cm": 1.5054,
+     "noeuds_suivis": 329094,
+     "volume_ecart_relatif": -0.99847,
+     "volume_ecart_absolu_cm3": -2.616,
+     "l_moyen_cm": [
+      0.0214,
+      0.0
+     ],
+     "l_max_cm": [
+      2.0,
+      0.05
+     ],
+     "l_nul": [
+      11380,
+      12229
+     ],
+     "echantillons_qui_bougent": 388,
+     "volume_converge": false
     }
    ],
    "niveaux": [
     {
      "niveau": 0,
-     "volume_cm3": 4.425,
-     "l_moyen_cm": 0.0412,
-     "l_nul": 378
+     "volume_cm3": 4.82,
+     "l_moyen_cm": 0.0394,
+     "l_max_cm": 2.15,
+     "l_nul": 10816
     },
     {
      "niveau": 1,
-     "volume_cm3": 2.15,
-     "l_moyen_cm": 0.02,
-     "l_nul": 393
+     "volume_cm3": 2.62,
+     "l_moyen_cm": 0.0214,
+     "l_max_cm": 2.0,
+     "l_nul": 11380
     },
     {
      "niveau": 2,
-     "volume_cm3": 0.0,
+     "volume_cm3": 0.004,
      "l_moyen_cm": 0.0,
-     "l_nul": 430
+     "l_max_cm": 0.05,
+     "l_nul": 12229
     },
     {
      "niveau": 3,
-     "volume_cm3": 0.0,
+     "volume_cm3": 0.002,
      "l_moyen_cm": 0.0,
-     "l_nul": 430
+     "l_max_cm": 0.05,
+     "l_nul": 12232
     }
    ],
    "convergence": [
     {
      "pas": "1 -> 2",
-     "l_variation_max_cm": 1.0,
-     "champ_p99_cm": 1.0052,
-     "champ_max_cm": 1.4405,
-     "noeuds_suivis": 11187,
-     "volume_ecart_relatif": -1.0,
-     "echantillons_qui_bougent": 13
+     "l_variation_max_cm": 2.0,
+     "champ_p99_cm": 1.0338,
+     "champ_max_cm": 1.5054,
+     "noeuds_suivis": 329094,
+     "volume_ecart_relatif": -0.99847,
+     "volume_ecart_absolu_cm3": -2.616,
+     "l_moyen_cm": [
+      0.0214,
+      0.0
+     ],
+     "l_max_cm": [
+      2.0,
+      0.05
+     ],
+     "l_nul": [
+      11380,
+      12229
+     ],
+     "echantillons_qui_bougent": 388,
+     "volume_converge": false
     },
     {
      "pas": "2 -> 3",
-     "l_variation_max_cm": 0.0,
-     "champ_p99_cm": 0.3439,
-     "champ_max_cm": 0.4701,
-     "noeuds_suivis": 11187,
-     "volume_ecart_relatif": 0.0,
-     "echantillons_qui_bougent": 0
+     "l_variation_max_cm": 0.05,
+     "champ_p99_cm": 0.3064,
+     "champ_max_cm": 0.6792,
+     "noeuds_suivis": 329094,
+     "volume_ecart_relatif": -0.5,
+     "volume_ecart_absolu_cm3": -0.002,
+     "l_moyen_cm": [
+      0.0,
+      0.0
+     ],
+     "l_max_cm": [
+      0.05,
+      0.05
+     ],
+     "l_nul": [
+      12229,
+      12232
+     ],
+     "echantillons_qui_bougent": 0,
+     "volume_converge": true
     }
    ],
    "causes": [
     {
      "niveau": 0,
-     "l_positif": 52,
+     "l_positif": 1420,
      "cause": {
-      "ossature propre": 1,
-      "silhouette": 207,
-      "voisin": 222
+      "ossature propre": 71,
+      "silhouette": 5334,
+      "voisin": 6831
      },
      "voisin_qui_arrete": {
-      "cuisse.L": 145,
-      "carpe.L": 34,
-      "radius.L": 29,
-      "doigts.L": 14
+      "cuisse.L": 4083,
+      "carpe.L": 1069,
+      "doigts.L": 895,
+      "radius.L": 784
      }
     },
     {
      "niveau": 1,
-     "l_positif": 37,
+     "l_positif": 856,
      "cause": {
-      "ossature propre": 1,
-      "silhouette": 202,
-      "voisin": 227
+      "ossature propre": 50,
+      "silhouette": 5204,
+      "voisin": 6982
      },
      "voisin_qui_arrete": {
-      "cuisse.L": 168,
-      "carpe.L": 30,
-      "radius.L": 19,
-      "doigts.L": 10
+      "cuisse.L": 4769,
+      "carpe.L": 952,
+      "doigts.L": 724,
+      "radius.L": 537
      }
     },
     {
      "niveau": 2,
-     "l_positif": 0,
+     "l_positif": 7,
      "cause": {
-      "silhouette": 196,
-      "voisin": 234
+      "ossature propre": 1,
+      "silhouette": 5044,
+      "voisin": 7191
      },
      "voisin_qui_arrete": {
-      "cuisse.L": 195,
-      "carpe.L": 19,
-      "radius.L": 12,
-      "doigts.L": 8
+      "cuisse.L": 5670,
+      "doigts.L": 602,
+      "carpe.L": 567,
+      "radius.L": 352
      }
     },
     {
      "niveau": 3,
-     "l_positif": 0,
+     "l_positif": 4,
      "cause": {
-      "silhouette": 196,
-      "voisin": 234
+      "ossature propre": 1,
+      "silhouette": 5044,
+      "voisin": 7191
      },
      "voisin_qui_arrete": {
-      "cuisse.L": 199,
-      "carpe.L": 17,
-      "radius.L": 10,
-      "doigts.L": 8
+      "cuisse.L": 5780,
+      "carpe.L": 543,
+      "doigts.L": 532,
+      "radius.L": 336
      }
     }
    ],
-   "echantillons": 430,
-   "noeuds_radiaux": 11187,
-   "pas_peau_cm": 0.5,
+   "echantillons": 12236,
+   "noeuds_radiaux": 329094,
+   "pas_peau_cm": 0.1,
    "paires": {
     "avant_bras.L": {
      "zone": "poignet.L",
@@ -638,7 +768,7 @@
       "2": 9358,
       "3": 0
      },
-     "duree_s": 5.6
+     "duree_s": 76.9
     },
     "bassin": {
      "zone": "bras_hanche.L",
@@ -650,7 +780,7 @@
       "2": 5178,
       "3": 38580
      },
-     "duree_s": 14.1
+     "duree_s": 111.8
     },
     "carpe.L": {
      "zone": "poignet.L",
@@ -662,7 +792,7 @@
       "2": 6,
       "3": 12
      },
-     "duree_s": 0.0
+     "duree_s": 0.9
     },
     "cuisse.L": {
      "zone": "bras_hanche.L",
@@ -674,7 +804,7 @@
       "2": 5178,
       "3": 38580
      },
-     "duree_s": 13.5
+     "duree_s": 67.4
     },
     "doigts.L": {
      "zone": "poignet.L",
@@ -697,7 +827,7 @@
       "2": 5178,
       "3": 0
      },
-     "duree_s": 1.5
+     "duree_s": 1.0
     },
     "lombaire_2": {
      "zone": "bras_hanche.L",
@@ -709,7 +839,7 @@
       "2": 5178,
       "3": 0
      },
-     "duree_s": 1.3
+     "duree_s": 1.2
     },
     "lombaire_3": {
      "zone": "bras_hanche.L",
@@ -721,7 +851,7 @@
       "2": 5178,
       "3": 0
      },
-     "duree_s": 1.3
+     "duree_s": 1.2
     },
     "radius.L": {
      "zone": "poignet.L",
@@ -733,7 +863,7 @@
       "2": 272,
       "3": 1048
      },
-     "duree_s": 1.4
+     "duree_s": 39.0
     }
    },
    "classement_table": [
@@ -946,16 +1076,16 @@
    ],
    "marge_observee_table": {
     "A1_lombaire/centre/extension+rotation_gauche/FR2_sq_main_auriculaire_mcp_joue_c.L / D13_thigh.L": {
-     "noeuds_sous_le_seuil": 1318,
+     "noeuds_sous_le_seuil": 34828,
      "dans_l_enveloppe_du_niveau_2": 0,
      "echantillons_touches": 0,
-     "marge_min_cm": -2.3013
+     "marge_min_cm": -2.4317
     },
     "B4_poignet/L/extension+inclinaison_radiale/FR2_sq_main_paume.L / D13_forearm.L": {
      "noeuds_sous_le_seuil": 0,
      "dans_l_enveloppe_du_niveau_2": 0,
      "echantillons_touches": 0,
-     "marge_min_cm": 1.221
+     "marge_min_cm": 1.1176
     },
     "B4_poignet/L/extension+inclinaison_radiale/FR2_sq_main_paume.L / FR2_sq_hanche_coque_haut.L": {
      "noeuds_sous_le_seuil": 0,
@@ -967,7 +1097,7 @@
      "noeuds_sous_le_seuil": 0,
      "dans_l_enveloppe_du_niveau_2": 0,
      "echantillons_touches": 0,
-     "marge_min_cm": 1.1311
+     "marge_min_cm": 1.097
     },
     "B4_poignet/L/extension/FR2_sq_main_paume.L / FR2_sq_hanche_butee_flexion.L": {
      "noeuds_sous_le_seuil": 0,
@@ -988,10 +1118,10 @@
      "marge_min_cm": Infinity
     },
     "B4_poignet/L/inclinaison_cubitale/FR2_sq_main_paume.L / D13_forearm.L": {
-     "noeuds_sous_le_seuil": 71,
+     "noeuds_sous_le_seuil": 1378,
      "dans_l_enveloppe_du_niveau_2": 0,
      "echantillons_touches": 0,
-     "marge_min_cm": -2.4871
+     "marge_min_cm": -2.5235
     },
     "B4_poignet/L/inclinaison_cubitale/FR2_sq_main_paume.L / FR2_sq_hanche_butee_flexion.L": {
      "noeuds_sous_le_seuil": 0,
@@ -1012,10 +1142,10 @@
      "marge_min_cm": Infinity
     },
     "B4_poignet/L/inclinaison_radiale/FR2_sq_main_pouce_cmc_axe.L / D13_forearm.L": {
-     "noeuds_sous_le_seuil": 44,
+     "noeuds_sous_le_seuil": 1220,
      "dans_l_enveloppe_du_niveau_2": 0,
      "echantillons_touches": 0,
-     "marge_min_cm": -2.0044
+     "marge_min_cm": -2.5131
     },
     "B4_poignet/L/pronation/FR2_sq_main_paume.L / FR2_sq_hanche_coque_haut.L": {
      "noeuds_sous_le_seuil": 0,
@@ -1024,10 +1154,10 @@
      "marge_min_cm": Infinity
     },
     "B4_poignet/L/pronation/FR2_sq_main_pouce_cmc_axe.L / D13_forearm.L": {
-     "noeuds_sous_le_seuil": 75,
+     "noeuds_sous_le_seuil": 1737,
      "dans_l_enveloppe_du_niveau_2": 0,
      "echantillons_touches": 0,
-     "marge_min_cm": -2.4809
+     "marge_min_cm": -2.5128
     },
     "B4_poignet/L/supination/FR2_sq_main_paume.L / FR2_sq_hanche_butee_flexion.L": {
      "noeuds_sous_le_seuil": 0,
@@ -1042,10 +1172,10 @@
      "marge_min_cm": Infinity
     },
     "B4_poignet/L/supination/FR2_sq_main_pouce_cmc_axe.L / D13_forearm.L": {
-     "noeuds_sous_le_seuil": 75,
+     "noeuds_sous_le_seuil": 1737,
      "dans_l_enveloppe_du_niveau_2": 0,
      "echantillons_touches": 0,
-     "marge_min_cm": -2.4805
+     "marge_min_cm": -2.5158
     }
    }
   }

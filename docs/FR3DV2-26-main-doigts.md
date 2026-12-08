@@ -311,3 +311,102 @@ lu à 0,5 cm suffit à vider l'enveloppe.**
 4. **Phase 2, inchangé** : les poses admissibles hors table (§ 7.6 de FR3DV2-24) ne rouvrent pas le balayage ; la
    flexion des doigts (B5) n'est toujours pas balayée.
 
+## 7. Passe 2, après la révision 1 (chiffres) — la lecture ne tient pas le critère du § 2.8 : les deux segments s'arrêtent
+
+*Écrit après le commit de la révision (`ba1773c`).* Mêmes entrées que la passe 1 (cache et poses de FR3DV2-24, aucun
+balayage neuf), δ_s = 0,1 cm et δ_r = 0,05 cm pour les deux segments, silhouette lue par BVH. Chiffres bruts :
+`fr3d/articulations/enveloppes_main_doigts_arret.json` (remplacé). Diagnostic de la lecture (script hors dépôt, nœud par
+nœud) : décrit ci-dessous.
+
+### 7.1 Une correction de mon code, pas de la règle — attrapée par le critère (a)
+
+Première exécution : le critère (a) a donné **621** (doigts) et **1 286** (paume) désaccords avec le champ là où celui-ci
+est sûr. Diagnostic nœud par nœud : **dans 100 % des cas, le vote de parité à 3 axes fait AU nœud donne raison au champ,
+pas au rayon**. Les nœuds sont loin de la peau (médiane 1,1 cm, max 3,2 cm), et ils se concentrent sur **15** (doigts) et
+**31** (paume) échantillons. Le rayon le long de la normale avait **manqué un croisement** en passant par une arête ou un
+sommet, et toute la suite du rayon était lue à l'envers. Correction, qui reste dans la méthode du § 2.8 : au bout du
+rayon, la parité prédite par les croisements doit être celle du vote à 3 axes. Sinon le rayon est relancé, décalé de
+1e-4 cm perpendiculairement (la convention de `DECALAGE_RAYON`) ; sans accord après 3 décalages, l'échantillon est lu par
+vote nœud par nœud. Les deux nombres sont publiés (`rayons_relances_decales`, `echantillons_lus_par_vote_au_noeud`). Après
+correction : **0 désaccord** sur les deux segments. Le critère n'a pas été touché ; c'est lui qui a trouvé la faute.
+
+### 7.2 Le critère (b) ne tient pas : `ℓ` n'est pas stable au demi-pas radial sur une frange d'échantillons
+
+| segment | (a) désaccords / nœuds sûrs | (b) écart max de `ℓ_fixe` à δ_r/2 (p99) | échantillons au-delà de δ_r | (c) vote unanime | **lecture** |
+|---|---:|---:|---:|---:|---|
+| `doigts.L` | 0 / 50 796 *(passe 1 : 621)* | **3,55 cm** (0,025) | **42 / 16 950** (0,25 %) | 0,99994 | **non tenue** |
+| `main.L` | 0 / 230 335 *(passe 1 : 1 286)* | **4,5 cm** (0,025) | **93 / 12 236** (0,76 %) | 0,99992 | **non tenue** |
+
+*(les colonnes (b) et (c) sont celles de l'exécution corrigée ; les écarts max sont identiques avant et après la correction)*
+
+**Ce qu'ils sont.** Doigts : 24 cas « silhouette » aux deux pas, 13 où la cause change (silhouette ↔ ossature propre),
+5 « ossature propre » ou « portée » → « ossature propre ». Paume : 29 « ossature propre » aux deux pas, 35 où la cause
+change, 16 « silhouette » aux deux pas, 13 « portée » → autre chose. Le cas type (doigts, `pouce_mc`) : `ℓ = 2,30 cm` au
+pas 0,05 et `ℓ = 0` au pas 0,025. Le point de peau est **à moins d'un pas radial hors de la peau de référence** : à
+0,025 cm le premier nœud est encore dehors (`ℓ = 0`), à 0,05 cm il est déjà rentré (`ℓ = 2,3`). Le même mécanisme
+vaut pour l'ossature propre, quand une pièce voisine du segment passe à moins de 0,05 cm le long de la normale.
+**`ℓ` est discontinu en ces points : un seul nœud décide entre 0 et plusieurs centimètres.** Le critère (b) a été
+écrit pour cela, et il dit que **0,05 cm ne résout pas la lecture sur ces échantillons**.
+
+**Verdict (§ 2.8, écrit avant) : la lecture ne tient pas le critère pour les deux segments ; ils s'arrêtent, rien n'est
+publié.** Le point d'arrêt est nommé dans l'artefact : `regle` = « § 2.8 : critère de finesse de la lecture non tenu ».
+Le critère n'est ni assoupli ni retouché après coup ; δ_r n'est pas changé pour le faire passer.
+
+### 7.3 Les chiffres de la passe, quand même (pour lecture : ils ne publient rien)
+
+Durées : `doigts.L` environ 80 s (71 831 nœuds radiaux), `main.L` environ 6 min (329 094 nœuds ; cuisse 79 s, bassin
+114 s, avant-bras 77 s), les deux en parallèle. Le plancher (§ 2.9) vient de la surface publiée dans l'artefact.
+
+| segment | volume niveaux 0 / 1 / 2 / 3 (cm³) | `ℓ` moyen / max / nul au niveau 2 | pas 1 → 2 : ΔV (rel. / abs.) ; ℓ max ; champ p99 / max | pas 2 → 3 : ΔV ; ℓ max ; champ p99 / max | plancher | volume converge ? |
+|---|---|---|---|---|---:|---|
+| `doigts.L` | 1,161 / 0,605 / 0,470 / 0,371 | 0,0028 / 0,40 / **16 598 sur 16 950** | −22,3 % / **−0,135** ; 0,20 ; 0,148 / 0,467 | −21,1 % / −0,099 ; 0,15 ; 0,352 / 0,605 | 1,758 | **oui** au pas 1 → 2 (sous le plancher) |
+| `main.L` | 4,820 / 2,620 / **0,004** / 0,002 | 0,0000 / 0,05 / **12 229 sur 12 236** | −99,8 % / **−2,616** ; **2,00** ; **1,034** / 1,505 | −50 % / −0,002 ; 0,05 ; 0,306 / 0,679 | 1,200 | **non** au pas 1 → 2 (au-dessus des deux seuils) |
+
+**Statut de convergence et prudence, séparés** (ce qu'ils seraient si la lecture tenait ; non attribués, rien n'est publié) :
+- `doigts.L` : `ℓ` (0,20 ≤ 0,25) et champ (p99 0,148 ≤ 0,25) **tiennent au pas 1 → 2** et le volume passe sous le
+  plancher → **`convergé` au niveau 2**, `prudence_appliquee` = **`aucune`** (0 échantillon qui bouge) ; aucune unité
+  de la table ne retire de nœud. **Ce qui l'arrête est le seul critère de lecture (b).**
+- `main.L` : arrêtée **deux fois**. La lecture ne tient pas, et la règle d'arrêt du volume joue au pas 1 → 2
+  (−2,616 cm³ > plancher 1,200 et > 1 %). Indépendamment, `ℓ` (2,0 cm) et le champ (p99 1,03 cm) ne convergent pas au
+  pas 1 → 2, et au pas 2 → 3 le champ reste au-dessus du critère (p99 0,306 > 0,25). Il n'y aurait **aucun statut admis**
+  (non convergé avec un champ instable).
+
+**Ce qui arrête `ℓ` (cause au premier nœud non libre, niveau 2).** Doigts : silhouette 14 068, ossature propre 1 012,
+voisin 1 870 (cuisse.L 1 147, main.L 723). Paume : silhouette 5 044, ossature propre 1, voisin 7 191 (**cuisse.L 5 670**,
+doigts.L 602, carpe.L 567, radius.L 352).
+
+### 7.4 Ce que la BVH a changé, et ce qu'elle n'a pas changé
+
+- **Doigts : presque rien.** La cause « silhouette » passe de 14 104 à **14 068** échantillons au niveau 2. **14 910 des
+  16 950 points de peau des doigts sont hors de la peau de référence**, de **1,13 cm en moyenne** (médiane 0,92 cm,
+  max 4,51 cm, distance exacte au maillage). C'est quatre fois le rayon d'une phalange (0,22 à 0,28 cm). Le champ à
+  0,5 cm n'était donc pas la cause première : **l'ossature B5 des doigts est en dehors de la silhouette**. `ℓ` reste nul
+  sur 98 % de la peau des doigts (16 598 / 16 950).
+- **Paume : la lecture BVH a libéré de la peau** (au niveau 0, 1 420 échantillons à `ℓ > 0`, 4,82 cm³ ; à δ_s 0,5 cm
+  avant, 52 et 4,4 cm³). 4 965 points de peau de la paume sur 12 236 restent hors du corps (0,39 cm en moyenne, max
+  1,32 cm). **C'est la cuisse qui vide la paume** entre les niveaux 1 et 2 : `cuisse.L` arrête 5 670 échantillons au
+  niveau 2. C'est la main pendante de la décision 3, **mesurée, pas déplacée**.
+
+### 7.5 La dette « main en bec, bras écarté », et la table
+
+`A1_lombaire/centre/inclinaison_gauche/FR2_sq_main_index_ipd_bec_flexion.L / D13_thigh.L` (A1 inclinaison 37° + B2.L
+abduction 13°, `cuisse.L / doigts.L`), côté doigts : **cas 2**, 31 201 nœuds radiaux sous le seuil, marge minimale
+**−4,61 cm**, **0 dans l'enveloppe du niveau 2** (les échantillons qu'elle touche sont déjà à `ℓ = 0`). Table :
+`doigts.L` 14 unités (12 cas 2, 2 cas 0), `main.L` 17 (10 cas 2, 7 cas 0) ; aucun cas 1 ; **aucune unité ne retire de
+nœud de l'enveloppe du niveau 2** et aucun cas 0 ne retire. Comme rien n'est publié, **le contrôle 8 n'a pas de paire
+de ces segments à vérifier** ; la dette reste ouverte telle quelle et sera rejouée avec la première enveloppe publiée.
+
+### 7.6 Ce qui s'ouvre (pas tranché ici)
+
+1. **Dimensionnement et placement de B5 face à la peau de référence** (doigts). La décision la conditionne à « `ℓ`
+   reste nul après la BVH ». Formellement, la passe s'arrête avant, au critère (b) de la lecture. Mais l'ordre de
+   grandeur rend la question indépendante de ce critère : la frange qu'il signale fait 0,25 % des échantillons et des
+   écarts de 0,05 cm, alors que 88 % de la peau des doigts sort de la silhouette de 1,13 cm en moyenne. Un écart de
+   cette taille n'est pas un rayon de phalange : il dit que **les doigts B5 et les doigts de la silhouette ne sont pas
+   au même endroit** (posture ou longueur). C'est à mesurer, pas à corriger ici.
+2. **La frange du critère (b)** : `ℓ` défini par le premier nœud est discontinu quand la peau (ou une pièce propre)
+   passe à moins de δ_r du point de peau. Il y a trois issues, à arbitrer par Pepper (aucune n'est prise ici) :
+   réduire δ_r pour ces échantillons seulement ; compter ces échantillons comme `ℓ = 0` par prudence ; ou réécrire (b)
+   avec une tolérance en nombre d'échantillons.
+3. **La paume contre la cuisse** (A1 seule, bras pendant) : mesurée, 5 670 échantillons arrêtés au niveau 2. Même
+   nature que les poches d'avant_bras.L et de cuisse.L : c'est la zone de la sous-couche souple de la phase 2.

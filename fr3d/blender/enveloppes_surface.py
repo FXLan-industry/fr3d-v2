@@ -124,9 +124,12 @@ class SilhouetteBVH:
         from fr3d.blender.enveloppes import DECALAGE_RAYON
         R, o = T_ref[:3, :3], T_ref[:3, 3]
         Pr, Nr = P @ R.T + o, N @ R.T
+        from fr3d.blender.enveloppes import point_dedans
+        self.bvh, self.Pr, self.Nr = bvh, Pr, Nr
         self.dedans0 = np.zeros(len(P), bool)
         self.unanime = np.zeros(len(P), bool)
         self.crois = []
+        self.corriges, self.par_vote = 0, set()
         for i in range(len(P)):
             p = Pr[i].tolist()
             votes = 0
@@ -144,25 +147,51 @@ class SilhouetteBVH:
                 votes += n % 2
             self.dedans0[i] = votes >= 2
             self.unanime[i] = votes in (0, 3)
-            d = Nr[i].tolist()
-            ts, t, q = [], 0.0, list(p)
-            while t < portee and len(ts) < 1000:
-                r = bvh.ray_cast(q, d, portee - t)
-                if r[0] is None:
+            # croisements le long de la normale ; contrôle au bout du rayon : la parité prédite doit être celle du vote
+            # à 3 axes en p + portée·n. Un rayon qui passe par une arête ou un sommet peut manquer un croisement et
+            # inverser tout le reste du rayon (diagnostic de la passe 2, § 7) : on le relance décalé de 1e-4 cm
+            # perpendiculairement (comme DECALAGE_RAYON) ; sans accord, l'échantillon est lu par vote nœud par nœud.
+            nv = Nr[i]
+            fin_dedans = point_dedans(bvh, (Pr[i] + portee * nv).tolist())
+            u = np.cross(nv, [1.0, 0.0, 0.0] if abs(nv[0]) < 0.9 else [0.0, 1.0, 0.0])
+            u /= np.linalg.norm(u)
+            w = np.cross(nv, u)
+            ts, essai = None, 0
+            for essai, dec in enumerate((np.zeros(3), 1e-4 * u, 1e-4 * w, -1e-4 * (u + w))):
+                cand = self._rayon(bvh, (Pr[i] + dec).tolist(), nv.tolist(), portee, Vector)
+                if (self.dedans0[i] ^ (len(cand) % 2 == 1)) == fin_dedans:
+                    ts = cand
                     break
-                dt = (r[0] - Vector(q)).length
-                t += dt
-                ts.append(t)
-                q = [r[0][0] + 1e-5 * d[0], r[0][1] + 1e-5 * d[1], r[0][2] + 1e-5 * d[2]]
-                t += 1e-5
+            if ts is None:
+                self.par_vote.add(i)
+                ts = np.zeros(0)
+            elif essai:
+                self.corriges += 1
             self.crois.append(np.asarray(ts))
         # profondeur de l'ossature hors de la peau, au point de peau (dimensionnement de B5, § 2.8) : distance exacte
         self.dist_peau = np.array([bvh.find_nearest(Vector(x))[3] for x in Pr.tolist()], np.float32)
 
+    @staticmethod
+    def _rayon(bvh, q, d, portee, Vector):
+        ts, t = [], 0.0
+        while t < portee and len(ts) < 1000:
+            r = bvh.ray_cast(q, d, portee - t)
+            if r[0] is None:
+                break
+            t += (r[0] - Vector(q)).length
+            ts.append(t)
+            q = [r[0][0] + 1e-5 * d[0], r[0][1] + 1e-5 * d[1], r[0][2] + 1e-5 * d[2]]
+            t += 1e-5
+        return ts
+
     def dedans(self, i, t):
         """Statut corps des points p_i + t n_i (i : indices d'échantillons, t : abscisses)."""
+        from fr3d.blender.enveloppes import point_dedans
         out = np.empty(len(i), bool)
         for j, (e, tt) in enumerate(zip(i.tolist(), np.broadcast_to(t, len(i)).tolist())):
+            if e in self.par_vote:
+                out[j] = point_dedans(self.bvh, (self.Pr[e] + tt * self.Nr[e]).tolist())
+                continue
             c = self.crois[e]
             out[j] = self.dedans0[e] ^ (int(np.searchsorted(c, tt, side="right")) % 2 == 1)
         return out
@@ -305,6 +334,7 @@ def calcul_segment(a):
     hors = ~silB.dedans0
     lecture = {"silhouette": RS["lecture_silhouette"], **nd.accord,
                "vote_unanime_fraction": round(float(silB.unanime.mean()), 5),
+               "rayons_relances_decales": silB.corriges, "echantillons_lus_par_vote_au_noeud": len(silB.par_vote),
                "l_fixe_ecart_demi_pas_max_cm": round(float(ecart.max()), 4),
                "l_fixe_ecart_demi_pas_p99_cm": round(float(np.percentile(ecart, 99)), 4),
                "echantillons_hors_du_corps": int(hors.sum()),
