@@ -100,22 +100,41 @@ class TestE1Rotule(unittest.TestCase):
         self.assertTrue(any("bloquée" in e for e in ce.controle_rotule({}, {"flexion": 145.0, "abduction": 0.0})))
 
 
+def sans_declaration(module):
+    """Le module tel qu'il était à 7632ca0 : mêmes pièces, mêmes butées, aucun écart écrit."""
+    v = types.SimpleNamespace(**{k: getattr(module, k) for k in ("FICHE", "MOUVEMENTS", "ANGLE_MAX_DEG")})
+    v.ECARTS_DECLARES = ()
+    return v
+
+
+def avec(module, **changements):
+    """Le module avec SA déclaration de rotation interne modifiée (`None` = champ vidé)."""
+    from dataclasses import replace
+    v = sans_declaration(module)
+    v.ECARTS_DECLARES = (replace(module.ECARTS_DECLARES[0], **changements),)
+    return v
+
+
 class TestE2Butees(unittest.TestCase):
     LIMITES = {mv: r["premiere_collision_corps_deg"] for mv, r in ARTEFACT["epaule"]["L"].items()}
 
     def test_butees_mesurees(self):
-        ms = [am.Mesure(m.nom, m.cible_deg, BUTEES_B2["L"][m.nom], B2.ANGLE_MAX_DEG) for m in B2.MOUVEMENTS]
-        self.assertEqual(ce.controle_butees(ms, self.LIMITES), [])
+        for c in COTES:
+            self.assertEqual(ce.controle_butees_epaule(B2, BUTEES_B2[c], ARTEFACT, c), [])
 
     def test_rotation_interne_ecart_justifie_par_le_corps(self):
         m = am.Mesure("rotation_interne", 70.0, BUTEES_B2["L"]["rotation_interne"])
         self.assertLess(m.butee_deg, 70.0)
         self.assertTrue(ce.ecart_justifie(m, self.LIMITES))
-        # sans la mesure du corps, l'écart n'est pas justifié : le contrôle échoue
+        # sans déclaration, l'écart n'est pas admis : le contrôle échoue
         self.assertTrue(any("< amplitude visée" in e for e in ce.controle_butees([m])))
-        # une butée posée trop tôt (bride pour rien) n'est pas justifiée non plus
+        # une butée posée trop tôt (bride pour rien) n'est pas justifiée non plus, même déclarée
         tot = am.Mesure("rotation_interne", 70.0, self.LIMITES["rotation_interne"] - 10.0)
-        self.assertTrue(ce.controle_butees([tot], self.LIMITES))
+        decl = B2.ECARTS_DECLARES[0]
+        from dataclasses import replace
+        d = replace(decl, butee_deg=tot.butee_deg, ecart_deg=70.0 - tot.butee_deg)
+        self.assertTrue(any("n'arrête pas le geste juste après" in e
+                            for e in ce.controle_butees([tot], (d,), {ce.ARTEFACT: ARTEFACT}, "L")))
 
     def test_mesure_rotation_interne(self):
         m = une(B2, "rotation_interne")
@@ -134,6 +153,79 @@ class TestE2Butees(unittest.TestCase):
         m = une(pleine, "abduction")
         self.assertLess(m.butee_deg, 150.0)
         self.assertTrue(any("< amplitude visée" in e for e in ce.controle_butees([m])))
+
+
+class TestE2EcartDeclare(unittest.TestCase):
+    """Arbitrage technique de Friday du 2026-12-08 : 70° de rotation interne est une norme de population, 62° retenu à
+    condition que l'écart soit ÉCRIT. Le contrôle exige la déclaration et la confronte aux mesures. Tony n'a pas jugé
+    B2 : son statut reste `provisoire`."""
+
+    def erreurs(self, module, cote="L", art=ARTEFACT):
+        return ce.controle_butees_epaule(module, BUTEES_B2[cote], art, cote)
+
+    def test_rouge_sans_declaration(self):
+        # l'état de 7632ca0 : la butée est sous la cible, justifiée par le corps, mais rien n'est écrit -> refusé
+        for c in COTES:
+            e = self.erreurs(sans_declaration(B2), c)
+            self.assertTrue(any("rotation_interne" in x and "NON DÉCLARÉ" in x for x in e), e)
+
+    def test_vert_avec_la_declaration(self):
+        for c in COTES:
+            self.assertEqual(self.erreurs(B2, c), [])
+
+    def test_la_declaration(self):
+        (d,) = B2.ECARTS_DECLARES
+        self.assertEqual((d.mouvement, d.cible_deg), ("rotation_interne", 70.0))
+        self.assertAlmostEqual(d.butee_deg, 62.0, delta=0.05)
+        self.assertAlmostEqual(d.ecart_deg, d.cible_deg - d.butee_deg, places=6)
+        self.assertEqual(d.nature_cible, "norme de population")
+        # l'arbitrage est celui de Friday (technique), pas un jugement de Tony : Tony n'a pas jugé B2
+        self.assertEqual((d.decide_par, d.nature_decision, d.date), ("Friday", "arbitrage technique", "2026-12-08"))
+        for c in COTES:
+            self.assertEqual(ce.lire_reference(d.reference, {ce.ARTEFACT: ARTEFACT}, c), d.limite_corps_deg)
+        self.assertAlmostEqual(d.limite_corps_deg, 65.44, places=6)
+        self.assertEqual(B2.FICHE.statut, "provisoire")    # attend le jugement visuel de Tony
+
+    def test_rouge_declaration_incomplete(self):
+        for champ in ("cible_deg", "butee_deg", "ecart_deg", "nature_cible", "raison", "reference", "limite_corps_deg",
+                      "decide_par", "nature_decision", "date"):
+            with self.subTest(champ):
+                e = self.erreurs(avec(B2, **{champ: None if champ.endswith("_deg") else ""}))
+                self.assertTrue(any("incomplète" in x and champ in x for x in e), e)
+
+    def test_rouge_incoherences(self):
+        d = B2.ECARTS_DECLARES[0]
+        cas = {
+            "écart qui ne tombe pas juste (8° pour 70 − 61,969)": (dict(ecart_deg=8.0), "≠ cible − butée"),
+            "butée déclarée qui n'est pas la butée mesurée": (dict(butee_deg=63.0, ecart_deg=7.0), "≠ butée mesurée"),
+            "cible déclarée qui n'est pas celle du mouvement": (dict(cible_deg=72.0, ecart_deg=72.0 - d.butee_deg),
+                                                               "≠ cible du mouvement"),
+            "exigence fonctionnelle": (dict(nature_cible="exigence fonctionnelle"), "se tient"),
+            "raison qui ne dit pas le corps": (dict(raison="norme de population, pas exigence fonctionnelle"), "« corps »"),
+            "raison vague": (dict(raison="c'est comme ça"), "ne dit pas en clair"),
+            "référence orpheline (pas un chemin d'artefact)": (dict(reference="première collision"), "sans « #/ »"),
+            "référence vers une mesure absente": (dict(reference=ce.ARTEFACT + "#/epaule/{cote}/rotation_interne/nulle_part"),
+                                                  "introuvable"),
+            "référence vers une autre mesure": (dict(reference=ce.ARTEFACT + "#/epaule/{cote}/abduction/premiere_collision_corps_deg"),
+                                                "≠ 205.22° lu"),
+            "limite du corps d'une scène périmée (64,69°, étape 3)": (dict(limite_corps_deg=64.69), "≠ 65.44° lu"),
+        }
+        for titre, (changements, attendu) in cas.items():
+            with self.subTest(titre):
+                e = self.erreurs(avec(B2, **changements))
+                self.assertTrue(any(attendu in x for x in e), e)
+
+    def test_rouge_artefact_absent(self):
+        e = self.erreurs(B2, art=None)
+        self.assertTrue(any("artefact" in x and "absent" in x for x in e), e)
+
+    def test_rouge_declaration_perimee_ou_orpheline(self):
+        d = B2.ECARTS_DECLARES[0]
+        atteinte = [am.Mesure("rotation_interne", 70.0, 71.0)]
+        self.assertTrue(any("périmée" in x for x in ce.controle_ecarts_declares(atteinte, (d,), {}, "L")))
+        self.assertTrue(any("n'est pas mesuré" in x for x in ce.controle_ecarts_declares([], (d,), {}, "L")))
+        m = [am.Mesure("rotation_interne", 70.0, BUTEES_B2["L"]["rotation_interne"])]
+        self.assertTrue(any("deux fois" in x for x in ce.controle_ecarts_declares(m, (d, d), {ce.ARTEFACT: ARTEFACT}, "L")))
 
 
 class TestE3E4Jeux(unittest.TestCase):

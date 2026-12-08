@@ -134,5 +134,6 @@ changement de maillage déplaçait silencieusement tout ce qui en dépendait. Ic
 - **Avant chaque fusion** : la CI GitHub (`.github/workflows/controles.yml`) lance
   `python build.py --sans-blender` sur chaque PR. La partie Blender se lance en local avant d'ouvrir
   la PR, et la PR cite la sortie.
-- **Un module `provisoire`** signale ses écarts d'amplitude sans échouer ; passé `livre`, tout écart
-  à la cible fait échouer le build.
+- **Un module `provisoire`** signale ses écarts d'amplitude sans échouer ; passé `livre` (« validé »), tout écart
+  à la cible fait échouer le build, sauf un **écart déclaré** (`ECARTS_DECLARES`, docs/MODULE.md) dont la
+  déclaration passe son contrôle : cible, butée, écart, raison, référence de la mesure du corps.
