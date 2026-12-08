@@ -40,6 +40,13 @@
   un ergot entre deux plots) — pas un module, sans FICHE. `mesures_a1_a4.json` est l'artefact de leur scène
   Blender (`fr3d/blender/scene_colonne_cou.py`) : mesures de la silhouette, distances à chaque fond de course.
 
+- `degagements.json` : la table des dégagements pour FR3DV2-24 (module / côté / mouvement / paire), construite depuis
+  les sections `degagement` des artefacts (`python -m fr3d.checks.degagement --ecrire`) ; c'est la donnée.
+  `degagements_vue.md` en est la **vue** triée du plus serré au plus large, régénérée par la même commande et
+  contrôlée par le build : on ne l'édite pas, on ne la cite pas comme source (docs/FR3DV2-4-etape8-pr-c.md § 1).
+- `planches_passe10.json` : artefact de la passe 10 (`fr3d/blender/planche_ossature.py`) — ossature montée, valeurs
+  lues pour la planche du coude, caméras et leur cadre calculé sur l'ossature.
+
 Ajouter un module = créer `<code>_<slug>.py` selon `base.py`, déclarer ses os dans
 `fr3d/squelette.py`, écrire sa fiche `docs/modules/<code>-<slug>.md`. Le build le prend
 automatiquement (`registre.implementes()`).

@@ -206,6 +206,72 @@ def incertitude_hanche_cm(racine: Path = RACINE) -> float:
     return round(dec["incertitude_cm"], 2)
 
 
+# --------------------------------------------------------------------------------------------- avant / après (PR C)
+# Ce que chaque mesure de la table a fait entre la ligne de base 5c91e7a et l'ossature publiée, lu dans la section
+# `avant_apres` de son artefact (mesurée dans le même passage, docs/FR3DV2-4-etape8-pr-b.md § 2). Une cause
+# « indéterminée » (le chiffre bouge aux deux pas) n'est pas re-mesurée (une 4e configuration coûterait +25 % de temps de
+# scène) : elle est BORNÉE, et c'est la borne qui rend l'information utilisable (docs/FR3DV2-4-etape8-pr-c.md § 2).
+QUANTUM_ARTEFACT_CM = 1e-4   # les artefacts de scène arrondissent les distances à 1e-4 cm
+REGLE_BORNE = ("cause « indéterminée » (le chiffre bouge aux deux pas : main, puis miroir) : borne = |part miroir| lue "
+               "dans la section avant_apres de l'artefact (après − main_b5), au quantum d'arrondi de l'artefact "
+               "(1e-4 cm) ; elle borne ce que le miroir change sur l'ossature publiée (main B5), pas ce "
+               "qu'il changerait avec la main de Dummy 13 (non mesuré : 4e configuration). Libellé : « indéterminée, "
+               "bornée à <borne> cm »")
+HORS_AVANT_APRES = "hors avant / après : section mesurée sur l'ossature publiée seulement (PR B)"
+SANS_AVANT_APRES = "non mesuré avant / après : la scène n'a pas de section avant_apres"
+FEUILLE_MESURE = {"articulation": "cm", "segment": "segment_cm"}   # mesure -> feuille de la section degagement
+
+
+def notation(x: float) -> str:
+    """1e-4, 4e-4 (notation des bornes : un chiffre significatif, arrondi VERS LE HAUT — une borne arrondie vers le bas
+    ne borne plus rien —, exposant sans zéro)."""
+    e = math.floor(math.log10(x))
+    m = math.ceil(round(x / 10 ** e, 9))
+    if m == 10:
+        m, e = 1, e + 1
+    return f"{m}e{e}"
+
+
+def borne_indeterminee(d: dict) -> float:
+    """La borne d'un écart « indéterminée » (règle REGLE_BORNE) : |part miroir|, jamais moins d'un quantum."""
+    return max(round(abs(d["part_miroir"]), 6), QUANTUM_ARTEFACT_CM)
+
+
+def libelle_cause(d: dict) -> str:
+    if d["cause"] == "indéterminée":
+        return f"indéterminée, bornée à {notation(borne_indeterminee(d))} cm"
+    return d["cause"]
+
+
+def avant_apres_mesure(art: dict, module: str, cote: str, mouvement: str, mesure: str):
+    """L'avant / après d'une mesure de la table (format d'avant : butée ou segment), ou une raison écrite."""
+    aa = art.get("avant_apres")
+    if aa is None:
+        return SANS_AVANT_APRES
+    d = aa["deltas"].get(f"degagement/{module}/{cote}/{mouvement}/{FEUILLE_MESURE[mesure]}")
+    if d is None:
+        return None   # inchangé depuis la ligne de base
+    out = {"avant": d["avant"], "apres": d["apres"], "cause": d["cause"], "libelle": libelle_cause(d),
+           "part_main": d.get("part_main"), "part_miroir": d.get("part_miroir")}
+    if d["cause"] == "indéterminée":
+        out["borne_cm"] = borne_indeterminee(d)
+    return out
+
+
+def indeterminees(racine: Path = RACINE) -> list[dict]:
+    """Tous les écarts « indéterminée » des artefacts de scène (table ou non), avec leur borne."""
+    from fr3d.checks import ossature as co
+    out = []
+    for p in sorted(co.SECTIONS_MESUREES):
+        art = json.loads((racine / p).read_text(encoding="utf-8"))
+        for s, d in sorted((art.get("avant_apres") or {}).get("deltas", {}).items()):
+            if d["cause"] == "indéterminée":
+                out.append({"artefact": p, "feuille": s, "avant": d["avant"], "main_b5": d["main_b5"],
+                            "apres": d["apres"], "part_main": d["part_main"], "part_miroir": d["part_miroir"],
+                            "borne_cm": borne_indeterminee(d), "libelle": libelle_cause(d)})
+    return out
+
+
 def construire_table(racine: Path = RACINE) -> dict:
     """La table, depuis les sections `degagement` des artefacts. Ordre des clés : trié (module, côté, mouvement,
     paire)."""
@@ -225,6 +291,7 @@ def construire_table(racine: Path = RACINE) -> dict:
                             continue
                         ent = completer(module, cote, mv, e, e.get("poses_autres", {}), u, src)
                         ent["pose"] = e.get("pose")
+                        ent["avant_apres"] = HORS_AVANT_APRES
                         table.setdefault(module, {}).setdefault(cote, {}).setdefault(mv, {})[e["paire"]] = ent
                 else:                   # format d'avant (une paire par butée, et le segment)
                     for mesure, paire, cm in (("articulation", x["paire"], x["cm"]),
@@ -232,22 +299,30 @@ def construire_table(racine: Path = RACINE) -> dict:
                         if paire is None:
                             continue
                         dico = table.setdefault(module, {}).setdefault(cote, {}).setdefault(mv, {})
+                        aa = avant_apres_mesure(arts[src], module, cote, mv, mesure)
                         if paire in dico:
                             dico[paire]["mesures"].append(mesure)
+                            if isinstance(dico[paire]["avant_apres"], dict):
+                                dico[paire]["avant_apres"][mesure] = aa
                             continue
                         e = {"paire": paire, "cm": cm, "butee_deg": x["butee_deg"], "cible": x.get("cible")}
                         ent = completer(module, cote, mv, e, poses_anciennes(x, module, cote), u, src)
                         ent["pose"] = x.get("pose")
                         ent["mesures"] = [mesure]
+                        ent["avant_apres"] = aa if aa == SANS_AVANT_APRES else {mesure: aa}
                         dico[paire] = ent
-    return {"format": "FR3DV2-4 étape 8, PR B (docs/FR3DV2-4-etape8-pr-b.md § 3)",
+    return {"format": "FR3DV2-4 étape 8, PR B (docs/FR3DV2-4-etape8-pr-b.md § 3) ; avant / après et bornes : PR C "
+                      "(docs/FR3DV2-4-etape8-pr-c.md § 1-2) ; vue triée : " + VUE,
             "index": "module / côté / mouvement / paire", "unites": "cm ; fraction de H = 160 cm ; degrés",
             "repere_local": "repère de l'os au repos : la pose de l'os est défaite (repère squelette, os au repos)",
             "regles": {"nature": REGLE_NATURE, "partage": REGLE_PARTAGE, "classe": REGLE_CLASSE,
                        "provisoire": "une paire qui cite une pièce de Dummy 13 (D13_*) ; FR3DV2-16 remplacera "
                                      + ", ".join(PROVISOIRES_FR3DV2_16),
                        "incertitude_hanche": f"paire dont le chemin d'os traverse C1 : signalée sous {u} cm "
-                                             "(incertitude du centre de hanche, y = −9,70 cm)"},
+                                             "(incertitude du centre de hanche, y = −9,70 cm)",
+                       "avant_apres": "par mesure (butée « articulation », « segment ») : avant (ligne de base 5c91e7a) "
+                                      "-> après (publié), cause mesurée dans le même passage ; null = inchangé",
+                       "borne_indeterminee": REGLE_BORNE},
             "incertitude_hanche_cm": u, "table": table}
 
 
@@ -266,7 +341,32 @@ def vue_triee(table: dict) -> list[dict]:
 
 
 CHAMPS = ("module", "cote", "mouvement", "paire", "cm", "H", "temoins", "nature", "course", "minimum", "classe",
-          "conditions", "provisoire", "pieces_provisoires", "partage", "incertitude_hanche", "source")
+          "conditions", "provisoire", "pieces_provisoires", "partage", "incertitude_hanche", "source", "avant_apres")
+
+
+def controler_avant_apres(e: dict) -> list[str]:
+    """Une entrée dont une mesure a bougé avec une cause « indéterminée » porte, sur la ligne, la formulation
+    « indéterminée, bornée à <borne> cm » et sa borne (règle REGLE_BORNE) ; jamais l'étiquette seule."""
+    cle = f"{e['module']} {e['cote']} {e['mouvement']} {e['paire']}"
+    aa, err = e["avant_apres"], []
+    if not isinstance(aa, dict):
+        return [] if aa in (HORS_AVANT_APRES, SANS_AVANT_APRES) else [f"{cle} : avant_apres {aa!r}"]
+    for mesure, d in sorted(aa.items()):
+        if d is None or not isinstance(d, dict):
+            continue
+        if d["cause"] == "indéterminée":
+            if "borne_cm" not in d:
+                err.append(f"{cle} ({mesure}) : cause « indéterminée » sans borne")
+                continue
+            attendue = max(round(abs(d["part_miroir"]), 6), QUANTUM_ARTEFACT_CM)
+            if abs(d["borne_cm"] - attendue) > 1e-9:
+                err.append(f"{cle} ({mesure}) : borne {d['borne_cm']} ≠ |part miroir| {attendue}")
+            if d.get("libelle") != f"indéterminée, bornée à {notation(d['borne_cm'])} cm":
+                err.append(f"{cle} ({mesure}) : libellé « {d.get('libelle')} », attendu « indéterminée, bornée à "
+                           f"{notation(d['borne_cm'])} cm »")
+        elif d.get("libelle") != d["cause"]:
+            err.append(f"{cle} ({mesure}) : libellé « {d.get('libelle')} » ≠ cause « {d['cause']} »")
+    return err
 
 
 def controler(table: dict, attendus: dict) -> list[str]:
@@ -280,6 +380,7 @@ def controler(table: dict, attendus: dict) -> list[str]:
         if manque:
             err.append(f"{cle} : champs absents {manque}")
             continue
+        err += controler_avant_apres(e)
         if e["cm"] is None or e["cm"] <= 0:
             # une pose combinée peut ne pas être atteignable (contact) : c'est un constat, écrit, pas une erreur ;
             # une butée simple en contact en est une
@@ -340,9 +441,68 @@ def resume(table: dict) -> dict:
             "combinees": n(lambda e: e["combinee"] is not None)}
 
 
+# --------------------------------------------------------------------------------------------- vue triée (PR C)
+VUE = "fr3d/articulations/degagements_vue.md"
+
+
+def _cellule_classe(e: dict) -> str:
+    if e["classe"] != "conditionnelle":
+        return e["classe"]
+    posees = [f"{c['articulation']} ({c['pose']})" for c in e["conditions"] if c["pose"] != "repos"]
+    codes = [c["articulation"] for c in e["conditions"] if c["pose"] == "repos"]
+    return "conditionnelle : " + ", ".join(posees + codes)
+
+
+def _cellule_incertitude(e: dict) -> str:
+    i = e["incertitude_hanche"]
+    if not i["depend_du_centre_de_hanche"]:
+        return "—"
+    return f"**sous ± {i['incertitude_cm']}**" if i["sous_incertitude"] else f"dépend (± {i['incertitude_cm']})"
+
+
+def _cellule_avant_apres(e: dict) -> str:
+    aa = e["avant_apres"]
+    if not isinstance(aa, dict):
+        return "hors avant / après" if aa == HORS_AVANT_APRES else "non mesuré"
+    out = [f"{m} {d['avant']} → {d['apres']} ({d['libelle']})" for m, d in sorted(aa.items()) if isinstance(d, dict)]
+    return " ; ".join(out) or "inchangé"
+
+
+def vue_texte(table: dict) -> str:
+    """La vue triée du plus serré au plus large, lisible par un humain. UNE VUE : chaque cellule est lue dans la table
+    (fr3d/articulations/degagements.json), rien n'y est ajouté ; le build la régénère et exige qu'elle soit identique."""
+    r = resume(table)
+    lignes = [
+        "# Dégagements, du plus serré au plus large — VUE GÉNÉRÉE, NE PAS ÉDITER",
+        "",
+        f"Vue de `{TABLE}` (la donnée), triée par distance croissante (module, côté, mouvement, paire à égalité). "
+        "Régénérée par `python -m fr3d.checks.degagement --ecrire` ; le build (`étape 8 — 11.`) échoue si elle diffère "
+        "de la table. Aucune valeur n'y est saisie : pour citer un chiffre, citer la table.",
+        "",
+        f"{r['entrees']} entrées ; {r['etendues']} au format étendu (A1, A4, B2, B3, B4) ; provisoires {r['provisoires']} ; "
+        f"conditionnelles {r['conditionnelles']} ; sous l'incertitude du centre de hanche {r['sous_incertitude']}.",
+        "",
+        "Colonnes : distance en cm (`cm` de la table) ; nature (`radiale` / `locale`, « à mesurer » pour C1–C4 et B5) ; "
+        "classe (`intrinsèque` / `conditionnelle` et les articulations du chemin, posées ou au repos) ; provisoire (pièces "
+        "`D13_*` de la paire) ; incertitude du centre de hanche (± " + f"{table['incertitude_hanche_cm']} cm ; **sous** = "
+        "la distance est plus petite que l'incertitude) ; avant / après (ligne de base 5c91e7a → publié, cause mesurée ; "
+        "règle de la borne : " + REGLE_BORNE + ").",
+        "",
+        "| rang | cm | module | côté | mouvement | paire | nature | classe | provisoire | incertitude hanche | avant / après |",
+        "|---:|---:|---|---|---|---|---|---|---|---|---|",
+    ]
+    for i, e in enumerate(vue_triee(table), 1):
+        cm = "contact" if e["cm"] is None or e["cm"] <= 0 else f"{e['cm']}"
+        prov = ("oui (" + ", ".join(e["pieces_provisoires"]) + ")") if e["provisoire"] else "non"
+        lignes.append(f"| {i} | {cm} | {e['module']} | {e['cote']} | {e['mouvement']} | `{e['paire']}` | {e['nature']} | "
+                      f"{_cellule_classe(e)} | {prov} | {_cellule_incertitude(e)} | {_cellule_avant_apres(e)} |")
+    return "\n".join(lignes) + "\n"
+
+
 def ecrire(racine: Path = RACINE) -> dict:
     t = construire_table(racine)
     (racine / TABLE).write_text(json.dumps(t, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+    (racine / VUE).write_text(vue_texte(json.loads(json.dumps(t, ensure_ascii=False))), encoding="utf-8", newline="\n")
     return t
 
 

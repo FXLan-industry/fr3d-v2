@@ -1,0 +1,60 @@
+{
+  "script": "fr3d/blender/planche_ossature.py",
+  "echantillons": 128,
+  "jeton": "2026-12-08T09:45:55",
+  "planches": [
+    {
+      "fichier": "face-repos-ossature.png",
+      "largeur_px": 1440,
+      "hauteur_px": 1640,
+      "web": "face-repos-ossature-web.jpg",
+      "web_largeur_px": 1600,
+      "vue": "face"
+    },
+    {
+      "fichier": "trois-quarts-repos-ossature.png",
+      "largeur_px": 1440,
+      "hauteur_px": 1640,
+      "web": "trois-quarts-repos-ossature-web.jpg",
+      "web_largeur_px": 1600,
+      "vue": "trois-quarts"
+    },
+    {
+      "fichier": "profil-repos-ossature.png",
+      "largeur_px": 1440,
+      "hauteur_px": 1640,
+      "web": "profil-repos-ossature-web.jpg",
+      "web_largeur_px": 1600,
+      "vue": "profil"
+    },
+    {
+      "fichier": "face-repos-coude.png",
+      "largeur_px": 1440,
+      "hauteur_px": 1640,
+      "web": "face-repos-coude-web.jpg",
+      "web_largeur_px": 1600,
+      "vue": "face"
+    },
+    {
+      "fichier": "profil-max-coude.png",
+      "largeur_px": 1440,
+      "hauteur_px": 1640,
+      "web": "profil-max-coude-web.jpg",
+      "web_largeur_px": 1600,
+      "vue": "profil"
+    },
+    {
+      "fichier": "planche-ensemble-ossature.png",
+      "largeur_px": 4320,
+      "hauteur_px": 1640,
+      "web": "planche-ensemble-ossature-web.jpg",
+      "web_largeur_px": 1600,
+      "vue": "ensemble",
+      "composantes": [
+        "face-repos-ossature.png",
+        "trois-quarts-repos-ossature.png",
+        "profil-repos-ossature.png"
+      ]
+    }
+  ]
+}
