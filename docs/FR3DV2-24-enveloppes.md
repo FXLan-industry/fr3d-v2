@@ -950,6 +950,18 @@ contradictions à **0**, parce que l'enveloppe a été corrigée. Ajouts :
 exacte : 261 mesures, minimum 0,38 cm). Après la traçabilité par pose et par case (2026-12-09) :
 **`== SUCCÈS en 1019.9 s : 0 erreur(s) ==`**, 545 tests.
 
+**Dette ouverte, tranchée par Pepper le 2026-12-09 : les poses admissibles hors table vont en phase 2.**
+La règle ne change pas — une pose admissible non couverte par le balayage est payée par l'enveloppe. Mais l'arbitrage
+s'arrête là : **on ne retourne pas au balayage pour ces paires maintenant**. Les poses admissibles que la table des
+dégagements ne porte pas **ne sont pas connues**, et c'est une **dette de phase 2** (non-interpénétration, sous-couche
+souple), pas un reste de la phase 1. L'enveloppe de la tête reste donc trop généreuse là où la table n'a pas de témoin,
+et c'est écrit comme un choix assumé, pas comme un oubli.
+
+**Premier cas connu : `avant_bras.L`.** Sa preuve de complétude n'existe pas (§ 7.4) ; ses six poches sont sorties par
+prudence, dont un contact mesuré, et la zone avant-bras / hanche est une zone de compression — donc place de la
+sous-couche souple, jamais de coque rigide. Les paires hors zone de compression suivent (`bras levé contre la tête`,
+`coude fléchi contre la poitrine`) : elles ne reviennent pas au balayage dans cette phase.
+
 ### 7.7 Toutes les entrées de la table passées par la règle (2026-12-09) — sans asymétrie
 
 **Pourquoi.** Le § 7.6 n'avait passé par la règle (§ 7.5 cas 2, règle prudente § 3.9) que les 9 entrées qui
