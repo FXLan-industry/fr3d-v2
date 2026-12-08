@@ -410,3 +410,111 @@ de ces segments à vérifier** ; la dette reste ouverte telle quelle et sera rej
    avec une tolérance en nombre d'échantillons.
 3. **La paume contre la cuisse** (A1 seule, bras pendant) : mesurée, 5 670 échantillons arrêtés au niveau 2. Même
    nature que les poches d'avant_bras.L et de cuisse.L : c'est la zone de la sous-couche souple de la phase 2.
+
+## 8. Recalage diagnostic de B5 sur la main de la silhouette — méthode et seuils (écrits avant tout chiffre)
+
+*Passe de mesure seule.* Rien ne bouge dans le dépôt : ni la pose de référence, ni les longueurs ni les angles de B5, ni la
+silhouette, ni un contrôle. Le critère (b) du § 2.8 n'est pas repris. La question : les 14 910 points de peau des doigts
+hors de la peau de référence (§ 7.4) viennent-ils d'un **placement** (la main B5 n'est pas dans la pose de la main de la
+silhouette) ou d'une **dimension** (phalanges ou paume pas aux longueurs de la main de 1,60 m) ? Côté de référence : le
+**gauche**. Code : `fr3d/blender/recalage_main.py` (hors build, comme les autres calculs Blender). Artefact :
+`fr3d/articulations/recalage_main_b5.json`.
+
+### 8.1 Les points mesurés et la métrique
+
+- **Points** : les points de peau de `doigts.L` de la passe 2 (§ 7), **les mêmes** : δ_s = 0,1 cm, graine 26, « peau, pas
+  soudure » (§ 2.1), soit 16 950 points relus de la sortie de la passe (`P`, `N`, pièce porteuse). Chaque point est
+  rattaché à l'**os** de sa pièce (`b5_main._pieces_gauche`) : doigt (pouce, index, majeur, annulaire, auriculaire) et
+  phalange (p1, p2, p3 ; pouce : mc, p1, p2). Les pièces femelles d'une charnière (axe, joues, pont) suivent l'os proximal,
+  les mâles (tenon, becs) l'os distal, comme dans B5.
+- **Distance** : du point de peau au **maillage de la silhouette** (plus proche point exact, arbre BVH), **signée** :
+  **positive hors du corps**, négative dans le corps ; le signe est la parité de trois rayons parallèles aux axes, vote à
+  2 sur 3 (`enveloppes.point_dedans`, la règle du champ et du § 2.8). Jamais une valeur absolue.
+- **Statistiques publiées**, par doigt et par phalange, à chaque état : **moyenne, médiane, p95, max** de la distance
+  signée, **nombre de points**, et nombre de points hors du corps. États : **avant** (pose de référence telle quelle,
+  B5 au repos : l'état du § 7.4), **après rigide** (§ 8.2), **après angles** (§ 8.3).
+- **Pendant les optimisations** (et seulement là), le signe est celui de la normale du plus proche point, plus rapide ; tous
+  les chiffres publiés sont recalculés avec la parité.
+
+### 8.2 Étape 1 — le repère rigide du poignet
+
+**Ce qui le définit** : le centre du poignet **W** et la direction de chacun des quatre rayons de la main (W → MCP de
+l'index, du majeur, de l'annulaire, de l'auriculaire). Le pouce n'y entre pas (sa CMC est mobile : opposition).
+
+- **Côté B5** (pose de référence, os `doigts.L` au repos) : W = centre du poignet de B4 (`b4_poignet.repere_gauche()["W"]`),
+  MCP = centres des charnières MCP (`b5_main.centres_doigt`), portés par la transformation de la pose de référence.
+- **Côté silhouette** (le maillage n'a pas de squelette, tout est estimé sur sa géométrie) :
+  - **W_s** = `poignet_apose_xyz` de `fr3d/exploration/mesures_silhouette.json` (centre de la section au pli du poignet,
+    le point déjà utilisé par la pose de référence) ;
+  - **la main** = les sommets du maillage, côté gauche (x > 0), au-delà du plan du poignet (plan par W_s, normal à l'axe
+    coude → poignet de la même mesure), et leur graphe d'arêtes ;
+  - **lignes médianes** : distance géodésique (Dijkstra sur les arêtes) depuis l'anneau du poignet (sommets à moins de
+    0,3 cm du plan) ; bandes de 0,2 cm de distance géodésique ; dans chaque bande, composantes connexes ; le
+    **centroïde** de chaque composante est un point de ligne médiane. Les composantes se suivent d'une bande à l'autre par
+    adjacence : la paume est une composante, qui se divise en cinq branches (les doigts). Chaque branche va jusqu'à son
+    **bout** (le sommet de distance géodésique maximale de la branche).
+  - **nommage** : le pouce est la branche qui se sépare la première de la paume (plus petite distance géodésique de
+    séparation) ; les quatre autres sont ordonnées du côté du pouce vers l'autre (index, majeur, annulaire,
+    auriculaire) par leur position le long de l'axe index → auriculaire de B5 après la pose de référence ;
+  - **axe proximal du doigt** `L_f` : droite des moindres carrés (ACP) des points de ligne médiane des **2,0 premiers
+    centimètres** de la branche après la séparation ;
+  - **MCP_s(f)** = le point de `L_f`, prolongée vers la paume, à la distance `|W − MCP_f|` de **W_s** (la distance de B5) :
+    intersection sphère-droite, solution distale. Le point fixe la **direction** W → MCP sur la silhouette ; la longueur de
+    la paume est celle de B5 (une paume de longueur différente ne se lit donc pas à cette étape, mais au § 8.4, sur toutes
+    les phalanges du doigt à la fois).
+- **Transformation** : **rotation et translation (sans échelle)**, estimation aux **moindres carrés sur les 5 points
+  appariés** (W ↔ W_s, MCP_f ↔ MCP_s(f) pour les quatre doigts longs), poids égaux, **méthode de Kabsch** (SVD de la
+  matrice de covariance centrée, correction du déterminant pour exclure une symétrie). Elle s'applique à toute la main B5
+  (paume et doigts) autour de la pose de référence. Publiés : la matrice, la translation, l'angle et l'axe de la rotation,
+  le résidu de chaque point apparié. Cette rotation n'est **pas** bornée par les butées de B4 : elle dit de combien la
+  main est tournée ; l'angle équivalent en flexion / inclinaison / pronation de B4 est publié pour lecture, avec les
+  butées de B4, et s'il en sort c'est noté.
+
+### 8.3 Étape 2 — les angles des doigts, dans les butées admissibles
+
+- **Articulations et domaine** (les butées dessinées de B5, `b5_main.Parametres`, rien d'autre) :
+
+  | articulation | domaine admissible (°) | ce qui le fixe |
+  |---|---|---|
+  | MCP (index … auriculaire) | [−0,5 ; 90,5] | butée d'extension 0,5°, butée de flexion 90,5° |
+  | IPP | [−0,5 ; 100,5] | idem, 100,5° |
+  | IPD | [−0,5 ; 70,5] | idem, 70,5° |
+  | MCP du pouce | [−0,5 ; 60,5] | idem, 60,5° |
+  | IP du pouce | [−0,5 ; 80,5] | idem, 80,5° |
+  | opposition du pouce | [0 ; 120] | pas de butée dédiée (dette de B5) : le domaine sans interpénétration de `docs/modules/B5-main.md` |
+
+  **Les angles sont libres l'un de l'autre** (pas le couplage IPD = 0,70 IPP, MCP = 0,90 IPP) : on mesure la posture de
+  la silhouette, pas le DDL de B5 ; l'écart au couplage est publié. **L'écartement des doigts (abduction MCP) n'est pas
+  un DDL de B5** : il n'est pas ajusté, il n'a pas de butée admissible. S'il manque, il reste dans le résidu.
+- **Ordre** : doigt par doigt (pouce, index, majeur, annulaire, auriculaire), **du proximal au distal** (pouce :
+  opposition, MCP, IP ; doigts : MCP, IPP, IPD), puis **une seconde passe** dans le même ordre (descente par coordonnées,
+  deux cycles). Chaque articulation est ajustée sur les points de peau des os qu'elle porte (son os distal et ceux qui
+  suivent).
+- **Critère ajusté** : la **moyenne de la distance signée** des points de peau portés (plus petite = la phalange plus au
+  fond de la silhouette, donc centrée dans le doigt). Recherche : grille de 2° sur le domaine, puis 0,25° autour du
+  meilleur.
+- **Hors butée** : le même critère est cherché aussi sur un domaine élargi **[−45 ; 135]°** (opposition : [−60 ; 180]°).
+  Si son meilleur angle est hors du domaine admissible, **l'angle retenu est la butée** (le meilleur dans le domaine), et
+  l'articulation est notée `hors butée` avec le meilleur angle élargi. Les angles élargis ne servent à aucun chiffre du
+  tableau.
+- Publiés : par articulation, l'angle avant (0, le repos) / après, le domaine, la note `hors butée` ; la liste des
+  articulations qui ont bougé de plus de 0,5° (le pas de la butée).
+
+### 8.4 La règle de lecture du résidu (Pepper), et ce qui la déclenche
+
+- **Résidu d'une phalange** = **p95 de la distance signée** de ses points de peau après les angles (p95 et pas max : un point
+  isolé sur une arête de joue ne fait pas le verdict ; le max est publié à côté). **Résidu de la main** = le plus grand
+  des résidus de phalange.
+- **Branches** :
+  - **résidu de la main < 0,22 cm** (rayon de la phalange distale) → **placement** : on corrigera la pose de référence
+    de la main dans l'ossature ; les longueurs ne changent pas ;
+  - **sinon → dimension** : les phalanges à résidu ≥ 0,22 cm sont nommées ; pour chacune, l'**écart de longueur** se lit
+    sur le résidu par phalange : où, le long de son axe, sont ses points hors du corps (tiers proximal / milieu / distal),
+    et pour la dernière phalange, de combien son bout dépasse (distance signée du bout B5 au maillage). Publiés aussi, pour
+    lecture : la longueur MCP_s → bout de chaque doigt de la silhouette (le long de sa ligne médiane) contre celle de
+    B5. Le redimensionnement se fera segment par segment avec les rapports anatomiques de la main (Buchholz), pas ici ;
+  - **les deux à la fois** : c'est le cas si le résidu de la main est ≥ 0,22 cm **et** que le recalage (étapes 1 + 2) a
+    fait baisser ce résidu d'au moins 0,22 cm **et** qu'une articulation a bougé de plus de 5° ou la rotation rigide est
+    d'au moins 5° ou sa translation d'au moins 0,22 cm. Alors **on corrige le placement d'abord, et on remesure** avant
+    de conclure sur les longueurs.
+- La branche est donnée par ces chiffres seuls ; elle est écrite dans l'artefact (`verdict`) et dans le § 9.
