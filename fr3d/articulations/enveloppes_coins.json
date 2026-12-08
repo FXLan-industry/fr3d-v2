@@ -1,0 +1,244 @@
+{
+ "ticket": "FR3DV2-24",
+ "passe": "coins d'amplitude d'avant_bras.L (mesure seulement, rien n'entre dans enveloppes.json) — docs/FR3DV2-24-enveloppes.md § 7.3",
+ "commande": "blender -b --factory-startup --python-exit-code 1 --python fr3d/blender/enveloppes.py -- --mode final --cache out/enveloppes --resultats out/enveloppes/resultats --coins <fichier>",
+ "segment": "avant_bras.L",
+ "paires": [
+  "avant_bras.L / bassin",
+  "avant_bras.L / cuisse.L"
+ ],
+ "ddl_des_coins": [
+  "B2.L.flexion",
+  "B2.L.abduction",
+  "B2.L.rotation",
+  "B3.L.flexion"
+ ],
+ "ddl_des_paires": {
+  "avant_bras.L / bassin": [
+   "A1.flexion",
+   "A1.inclinaison",
+   "A1.rotation"
+  ],
+  "avant_bras.L / cuisse.L": [
+   "A1.flexion",
+   "A1.inclinaison",
+   "A1.rotation"
+  ]
+ },
+ "avant": {
+  "variation_carte_cm": 1.1,
+  "champ_p99_cm": 0.0968,
+  "champ_max_cm": 0.4537,
+  "noeuds_suivis": 26498,
+  "volumes_cm3": [
+   143.875,
+   140.125
+  ],
+  "converge": false
+ },
+ "apres_coins": {
+  "variation_carte_cm": 1.1,
+  "champ_p99_cm": 0.0968,
+  "champ_max_cm": 0.4537,
+  "noeuds_suivis": 26498,
+  "volumes_cm3": [
+   143.875,
+   140.125
+  ],
+  "converge": false
+ },
+ "coins": {
+  "avant_bras.L / bassin": {
+   "coins": 16,
+   "admissibles": 15,
+   "non_admissibles": 1,
+   "projetes": 1,
+   "evalues": 16,
+   "noeuds_entailles_plus_profond": 6967
+  },
+  "avant_bras.L / cuisse.L": {
+   "coins": 16,
+   "admissibles": 15,
+   "non_admissibles": 1,
+   "projetes": 1,
+   "evalues": 16,
+   "noeuds_entailles_plus_profond": 2537
+  }
+ },
+ "diagnostic_cases": [
+  {
+   "t": 0.3,
+   "secteur": 3,
+   "direction": "médial-avant",
+   "niveau2_cm": 2.1,
+   "niveau3_cm": 1.0,
+   "noeuds_du_rayon": 7,
+   "poses_qui_entaillent": [
+    {
+     "paire": "avant_bras.L / bassin",
+     "niveau": 2,
+     "marge_min_cm": 0.4595,
+     "pose": {
+      "A1.flexion": 5.7,
+      "A1.inclinaison": 37.0,
+      "A1.rotation": -35.436
+     },
+     "ddl_en_butee": 1,
+     "sur_la_grille": true
+    },
+    {
+     "paire": "avant_bras.L / bassin",
+     "niveau": 3,
+     "marge_min_cm": 0.2718,
+     "pose": {
+      "A1.flexion": 13.875,
+      "A1.inclinaison": 37.0,
+      "A1.rotation": -41.342
+     },
+     "ddl_en_butee": 1,
+     "sur_la_grille": true
+    },
+    {
+     "paire": "avant_bras.L / cuisse.L",
+     "niveau": 2,
+     "marge_min_cm": 2.2393,
+     "pose": {
+      "A1.flexion": 58.319,
+      "A1.inclinaison": 35.844,
+      "A1.rotation": -45.771
+     },
+     "ddl_en_butee": 0,
+     "sur_la_grille": false
+    },
+    {
+     "paire": "avant_bras.L / cuisse.L",
+     "niveau": 3,
+     "marge_min_cm": 2.2393,
+     "pose": {
+      "A1.flexion": 58.319,
+      "A1.inclinaison": 35.844,
+      "A1.rotation": -45.771
+     },
+     "ddl_en_butee": 0,
+     "sur_la_grille": false
+    }
+   ]
+  },
+  {
+   "t": 0.4,
+   "secteur": 0,
+   "direction": "avant",
+   "niveau2_cm": 0.85,
+   "niveau3_cm": 0.0,
+   "noeuds_du_rayon": 5,
+   "poses_qui_entaillent": [
+    {
+     "paire": "avant_bras.L / bassin",
+     "niveau": 2,
+     "marge_min_cm": -0.3344,
+     "pose": {
+      "A1.flexion": 49.3,
+      "A1.inclinaison": 27.75,
+      "A1.rotation": -47.248
+     },
+     "ddl_en_butee": 1,
+     "sur_la_grille": true
+    },
+    {
+     "paire": "avant_bras.L / bassin",
+     "niveau": 3,
+     "marge_min_cm": -0.3344,
+     "pose": {
+      "A1.flexion": 49.3,
+      "A1.inclinaison": 27.75,
+      "A1.rotation": -47.248
+     },
+     "ddl_en_butee": 1,
+     "sur_la_grille": true
+    },
+    {
+     "paire": "avant_bras.L / cuisse.L",
+     "niveau": 2,
+     "marge_min_cm": -0.0919,
+     "pose": {
+      "A1.flexion": 58.319,
+      "A1.inclinaison": 35.844,
+      "A1.rotation": -45.771
+     },
+     "ddl_en_butee": 0,
+     "sur_la_grille": false
+    },
+    {
+     "paire": "avant_bras.L / cuisse.L",
+     "niveau": 3,
+     "marge_min_cm": -0.1132,
+     "pose": {
+      "A1.flexion": 61.942,
+      "A1.inclinaison": 36.422,
+      "A1.rotation": -46.51
+     },
+     "ddl_en_butee": 0,
+     "sur_la_grille": false
+    }
+   ]
+  },
+  {
+   "t": 0.5,
+   "secteur": 9,
+   "direction": "arrière",
+   "niveau2_cm": 1.35,
+   "niveau3_cm": 1.0,
+   "noeuds_du_rayon": 7,
+   "poses_qui_entaillent": [
+    {
+     "paire": "avant_bras.L / bassin",
+     "niveau": 2,
+     "marge_min_cm": 0.8459,
+     "pose": {
+      "A1.flexion": -26.156,
+      "A1.inclinaison": 31.363,
+      "A1.rotation": -5.721
+     },
+     "ddl_en_butee": 0,
+     "sur_la_grille": false
+    },
+    {
+     "paire": "avant_bras.L / bassin",
+     "niveau": 3,
+     "marge_min_cm": 0.6284,
+     "pose": {
+      "A1.flexion": -7.925,
+      "A1.inclinaison": 34.688,
+      "A1.rotation": -20.671
+     },
+     "ddl_en_butee": 0,
+     "sur_la_grille": true
+    },
+    {
+     "paire": "avant_bras.L / cuisse.L",
+     "niveau": 2,
+     "marge_min_cm": 0.2112,
+     "pose": {
+      "A1.flexion": -26.156,
+      "A1.inclinaison": 31.363,
+      "A1.rotation": -5.721
+     },
+     "ddl_en_butee": 0,
+     "sur_la_grille": false
+    },
+    {
+     "paire": "avant_bras.L / cuisse.L",
+     "niveau": 3,
+     "marge_min_cm": -0.0068,
+     "pose": {
+      "A1.flexion": -7.925,
+      "A1.inclinaison": 34.688,
+      "A1.rotation": -20.671
+     },
+     "ddl_en_butee": 0,
+     "sur_la_grille": true
+    }
+   ]
+  }
+ ]
+}

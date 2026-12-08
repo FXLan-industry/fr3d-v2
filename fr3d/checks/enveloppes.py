@@ -34,6 +34,9 @@ REGLE = {
     "champ_suivi_bas_cm": -1.0,     # révision 5 bis : s lu dans [−1 cm ; plafond] (nœud figé en dessous, § 3.3)
     "ecart_decouplage_max": 0.01,   # révision 5, étape 2 : un segment qui bouge de plus de 1 % en volume arrête la passe
     "borne_superieure": {"cuisse.L": 4},   # segment -> dernier niveau autorisé ; au-delà : statut « borne supérieure »
+    # … mais seulement avec une preuve de complétude écrite (correction de Pepper, § 3.7 point 3) : la carte la plus fine
+    # MAJORE l'enveloppe, elle n'est pas sûre ; aucune preuve n'existe à ce jour
+    "preuves_de_completude": {},
     "reportes": {"main.L": "échantillonnage de surface de la main et des doigts : passe à part"},
     "facteur_convergence": 2.0,
     "segment_affinage": "bras.L",   # § 3.6
@@ -549,7 +552,9 @@ def statut(segment: str, niveaux: list[dict]) -> str | None:
     if converge(niveaux)[0]:
         return "convergé"
     kmax = REGLE["borne_superieure"].get(segment)
-    if kmax is not None and niveaux and niveaux[-1]["k"] == kmax:
+    # correction de Pepper (§ 3.7 point 3) : la carte la plus fine majore l'enveloppe ; sans preuve de complétude écrite
+    # dans la règle, elle n'est pas sûre et le segment reste non convergé
+    if kmax is not None and niveaux and niveaux[-1]["k"] == kmax and REGLE["preuves_de_completude"].get(segment):
         return "borne supérieure"
     return None
 
@@ -747,6 +752,8 @@ def controle_convergence(art: dict) -> tuple[list[str], list[str]]:
             err.append(f"{s} : statut « {e.get('statut')} » dans l'artefact ≠ « {st} » redonné par la règle")
         if st == "reporté" and e.get("raison") != REGLE["reportes"][s]:
             err.append(f"{s} : reporté sans la raison de la règle")
+        if st == "borne supérieure" and e.get("preuve_de_completude") != REGLE["preuves_de_completude"][s]:
+            err.append(f"{s} : borne supérieure sans la preuve de complétude de la règle")
     return lignes, err
 
 

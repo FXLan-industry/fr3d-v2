@@ -20,6 +20,7 @@ fr3d/checks/enveloppes.py (Python pur, relus par le build). Ce script, dans l'or
 from __future__ import annotations
 
 import argparse
+import itertools
 import json
 import math
 import sys
@@ -69,6 +70,8 @@ def arguments():
     p.add_argument("--mesures", help="artefact à écrire (final)")
     p.add_argument("--decision", action="store_true", help="(final) n'écrire que le plan des niveaux")
     p.add_argument("--plan", help="(final --decision) fichier du plan")
+    p.add_argument("--coins", help="(final) expérience des coins d'amplitude sur avant_bras.L (révision 6, mesure "
+                                   "seulement : rien n'entre dans l'artefact) ; écrit ce fichier")
     p.add_argument("--comparer", help="(final) n'écrire que la comparaison seuil couplé / seuil fixe (révision 5, "
                                       "étape 2) dans ce fichier")
     return p.parse_args(argv)
@@ -1083,6 +1086,139 @@ def comparer(ctx, plan, axes, sil, sites, sortie):
             f"(biais couplé / fixe > 1 % : {arret})")
 
 
+PAIRES_COINS = ("avant_bras.L / bassin", "avant_bras.L / cuisse.L")
+DDL_COINS = ("B2.L.flexion", "B2.L.abduction", "B2.L.rotation", "B3.L.flexion")
+
+
+def classer_pose(q, ids, ddls, k):
+    """Où est une pose dans la boîte de ses DDL : nombre de DDL en butée, et si elle est sur la grille du niveau k
+    (sinon : projetée sur le bord de l'admissible, § 2.2)."""
+    en_butee, sur_grille = 0, True
+    for i in ids:
+        v, lo, hi = q.get(i, 0.0), ddls[i]["lo"], ddls[i]["hi"]
+        en_butee += abs(v - lo) < 1e-6 or abs(v - hi) < 1e-6
+        n = ce.intervalles(ddls[i], k)
+        if n:
+            u = (v - lo) / ((hi - lo) / n)
+            sur_grille &= abs(u - round(u)) < 1e-6
+    return {"ddl_en_butee": int(en_butee), "sur_la_grille": bool(sur_grille)}
+
+
+def coins_amplitude(ctx, plan, res, axes, sil, sites, sortie):
+    """Mesure (brief du 2026-12-08, coins d'amplitude), sans rien changer à l'artefact :
+    1. diagnostic : pour les cases de la carte d'avant_bras.L qui bougent du niveau 2 au niveau 3, la pose qui donne la
+       marge minimale des nœuds du rayon, aux niveaux 2 et 3, et où elle est dans la boîte de ses DDL ;
+    2. expérience : les 16 coins épaule (3 DDL) × coude, admissibilité testée et projection comptée, ajoutés aux poses
+       des paires avant_bras.L / bassin et / cuisse.L ; carte au seuil fixe et convergence 2 -> 3 avant / après."""
+    h = R["h_cm"]
+    s = "avant_bras.L"
+    cin, specs, ddls = ctx["cin"], ctx["specs"], ctx["ddls"]
+    S = segment(ctx, s)
+    seuil = ce.seuil_fixe()
+
+    def niveau_paire(c, k):
+        sp = specs[c]
+        if c not in plan["retenues"]:
+            return 0
+        return min(k, 3 if c in plan["niveau3"] else 2)
+
+    def charger_s(k, extra=None):
+        S.par_paire = {}
+        for c, sp in specs.items():
+            if s not in (sp["a"], sp["b"]):
+                continue
+            w = sp["b"] if sp["a"] == s else sp["a"]
+            mn, arg = res[c].minima(s, niveau_paire(c, k))
+            if extra and c in extra:
+                mn = np.minimum(mn, extra[c])
+            S.par_paire[w] = (mn, arg)
+        S._ch_s = None
+
+    def instant(k, extra=None):
+        charger_s(k, extra)
+        n, c = volume_et_carte(S, s, axes, seuil, sil, sites)
+        return n, c, champ_suivi(S)
+
+    # --- avant (doit redonner la variation de 1,10 cm du tour précédent)
+    n2, c2, ch2 = instant(2)
+    n3, c3, ch3 = instant(3)
+    var0 = ce.variation_carte({"carte": c2["epaisseur_cm"]}, {"carte": c3["epaisseur_cm"]})
+    p990, mx0, ns0 = stabilite_champ(S, ch2, ch3)
+    cases = sorted(((abs((y or 0.0) - (x or 0.0)), t, j, x, y)
+                    for t, la, lb in zip(R["stations"], c2["epaisseur_cm"], c3["epaisseur_cm"])
+                    for j, (x, y) in enumerate(zip(la, lb)) if x is not None or y is not None), reverse=True)[:3]
+
+    # --- 1. diagnostic : les poses qui entaillent les nœuds des rayons des cases qui bougent
+    index = {tuple(int(v) for v in n): i for i, n in enumerate(S.idx)}
+    P0, P1 = np.asarray(axes[s][0], float), np.asarray(axes[s][1], float)
+    u = P1 - P0
+    L = float(np.linalg.norm(u))
+    u /= L
+    av = np.array((0.0, -1.0, 0.0)) if abs(u[1]) < 0.9 else np.array((0.0, 0.0, 1.0))
+    e1 = av - u * (av @ u)
+    e1 /= np.linalg.norm(e1)
+    e2 = np.cross(u, e1)
+    diag = []
+    for e, t, j, x, y in cases:
+        i_st = R["stations"].index(t)
+        r_in = c3["r_in_cm"][i_st][j] or 0.0
+        th = 2 * math.pi * j / R["secteurs"]
+        d = math.cos(th) * e1 + math.sin(th) * e2
+        rs = np.arange(r_in, r_in + max(x or 0.0, y or 0.0) + 1.0, h / 2)
+        noeuds = sorted({index[k_] for k_ in (tuple(int(v) for v in np.rint((P0 + t * L * u + r * d) / h)) for r in rs)
+                         if k_ in index})
+        par_paire = []
+        for c in PAIRES_COINS:
+            ids = specs[c]["ddl"]
+            for k in (2, 3):
+                mn, arg = res[c].minima(s, niveau_paire(c, k))
+                poses = res[c].poses(niveau_paire(c, k))
+                sel = [i for i in noeuds if arg[i] >= 0]
+                if not sel:
+                    continue
+                i_min = min(sel, key=lambda i: mn[i])
+                q = poses[int(arg[i_min])]
+                par_paire.append({"paire": c, "niveau": k, "marge_min_cm": round(float(mn[i_min]), 4),
+                                  "pose": {kk: round(v, 3) for kk, v in sorted(q.items())},
+                                  **classer_pose(q, ids, ddls, niveau_paire(c, k))})
+        diag.append({"t": t, "secteur": j, "direction": c3["noms_secteurs"][j], "niveau2_cm": x, "niveau3_cm": y,
+                     "noeuds_du_rayon": len(noeuds), "poses_qui_entaillent": par_paire})
+        journal(f"coins — diagnostic case t={t} secteur {j} ({x} -> {y} cm) : {par_paire}")
+
+    # --- 2. expérience : 16 coins épaule × coude
+    coins = [dict(zip(DDL_COINS, v)) for v in itertools.product(*[(ddls[i]["lo"], ddls[i]["hi"]) for i in DDL_COINS])]
+    extra, comptes = {}, {}
+    for c in PAIRES_COINS:
+        sp = specs[c]
+        w = sp["b"] if sp["a"] == s else sp["a"]
+        chemin = cin.chemin(s, w)[0]
+        adm = test_admissibilite(cin, ctx["sites"], chemin, ctx["exclusions"], ctx["pts_adm"], s, w)
+        ev, na, nn, npj = evaluer_poses(coins, adm)
+        mn, _ = balayer(S, ctx["sites"][w].champ[h], cin, s, w, ev)
+        extra[c] = mn
+        mn_avant, _ = res[c].minima(s, niveau_paire(c, 3))
+        comptes[c] = {"coins": len(coins), "admissibles": na, "non_admissibles": nn, "projetes": npj,
+                      "evalues": len(ev),
+                      "noeuds_entailles_plus_profond": int(((mn < mn_avant) & S.candidat & (mn < seuil)).sum())}
+        journal(f"coins — {c} : {comptes[c]}")
+    m2, d2, k2 = instant(2, extra)
+    m3, d3, k3 = instant(3, extra)
+    var1 = ce.variation_carte({"carte": d2["epaisseur_cm"]}, {"carte": d3["epaisseur_cm"]})
+    p991, mx1, ns1 = stabilite_champ(S, k2, k3)
+    out = {"segment": s, "paires": list(PAIRES_COINS), "ddl_des_coins": list(DDL_COINS),
+           "ddl_des_paires": {c: specs[c]["ddl"] for c in PAIRES_COINS},
+           "avant": {"variation_carte_cm": round(var0, 4), "champ_p99_cm": p990, "champ_max_cm": mx0,
+                     "noeuds_suivis": ns0, "volumes_cm3": [round(n2 * h ** 3, 3), round(n3 * h ** 3, 3)],
+                     "converge": var0 <= R["seuil_carte_cm"] and p990 <= R["seuil_champ_p99_cm"]},
+           "apres_coins": {"variation_carte_cm": round(var1, 4), "champ_p99_cm": p991, "champ_max_cm": mx1,
+                           "noeuds_suivis": ns1, "volumes_cm3": [round(m2 * h ** 3, 3), round(m3 * h ** 3, 3)],
+                           "converge": var1 <= R["seuil_carte_cm"] and p991 <= R["seuil_champ_p99_cm"]},
+           "coins": comptes, "diagnostic_cases": diag}
+    Path(sortie).write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding="utf-8")
+    journal(f"coins — avant : carte {var0:.3f} cm, p99 {p990} ; après coins : carte {var1:.3f} cm, p99 {p991} ; "
+            f"écrit {sortie}")
+
+
 def mode_final(a):
     """Assemble les résultats selon la règle ; --decision : n'écrit que le plan (paires de niveau 3), sinon l'artefact."""
     ctx = charger_cache(a.cache)
@@ -1136,6 +1272,9 @@ def mode_final(a):
     if a.comparer:
         comparer(ctx, plan, axes, sil, sites, a.comparer)
         return
+    if a.coins:
+        coins_amplitude(ctx, plan, res, axes, sil, sites, a.coins)
+        return
 
     # --- essai de la règle d'arrêt (révision 5, § 3.7) : le niveau de l'essai pour les paires retenues des segments
     # nommés (« borne_superieure »), de leur côté seulement ; l'autre bout garde son niveau
@@ -1181,6 +1320,7 @@ def mode_final(a):
                                            for d in sites[x["cause"]].d13})
         sortie_segs[s] = {
             "statut": st, **({"raison": R["reportes"][s]} if st == "reporté" else {}),
+            **({"preuve_de_completude": R["preuves_de_completude"][s]} if st == "borne supérieure" else {}),
             "gabarit": {"plages": ce.rle([tuple(int(v) for v in n) for n in S.idx[g]]), "noeuds": int(g.sum()),
                         "seuil_cm": round(seuil, 4), "repere": "os au repos (repère squelette), nœuds h·(i, j, k)"},
             "volume_cm3": round(float(g.sum()) * h ** 3, 2), "marge_cm": m,

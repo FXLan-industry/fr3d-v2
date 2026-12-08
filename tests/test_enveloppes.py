@@ -63,9 +63,14 @@ class Regle(unittest.TestCase):
         self.assertIsNone(ce.statut("tibia.L", bouge))
         self.assertIsNone(ce.statut("cuisse.L", bouge))             # pas à son essai (niveau 4)
         bouge[1]["k"] = 4
-        self.assertEqual(ce.statut("cuisse.L", bouge), "borne supérieure")
-        self.assertIsNone(ce.statut("tibia.L", bouge))              # non nommé dans la règle
+        self.assertIsNone(ce.statut("cuisse.L", bouge))             # à son essai, mais sans preuve de complétude
+        with _preuve("cuisse.L"):
+            self.assertEqual(ce.statut("cuisse.L", bouge), "borne supérieure")
+            self.assertIsNone(ce.statut("tibia.L", bouge))          # non nommé dans la règle
         self.assertEqual(ce.statut("main.L", bouge), "reporté")
+
+    def test_aucune_preuve_de_completude_a_ce_jour(self):
+        self.assertEqual(ce.REGLE["preuves_de_completude"], {})
 
     def test_sites(self):
         s = ce.sites()
@@ -279,6 +284,19 @@ def art_jouet() -> dict:
 TABLE_VIDE = {"table": {}}
 
 
+class _preuve:
+    """Le temps d'un test, une preuve de complétude jouet dans la règle (il n'en existe aucune à ce jour)."""
+
+    def __init__(self, segment):
+        self.segment = segment
+
+    def __enter__(self):
+        ce.REGLE["preuves_de_completude"][self.segment] = "preuve jouet"
+
+    def __exit__(self, *exc):
+        ce.REGLE["preuves_de_completude"].pop(self.segment, None)
+
+
 class Jouet(unittest.TestCase):
     def test_vert(self):
         a = art_jouet()
@@ -431,9 +449,14 @@ class RougeConvergence(unittest.TestCase):
         nv.append({"k": 4, "volume_cm3": 26.0, "entame_noeuds": 20, "noeuds": 200, "carte": _carte(1.6),
                    "champ_p99_cm": 0.6})
         a["segments"]["cuisse.L"]["statut"] = "borne supérieure"
-        self.assertEqual(ce.controle_convergence(a)[1], [])
-        a["segments"]["cuisse.L"]["statut"] = "convergé"            # statut écrit ≠ statut redonné
-        self.assertTrue(ce.controle_convergence(a)[1])
+        # sans preuve de complétude (correction de Pepper) : rouge, la carte la plus fine n'est pas sûre
+        self.assertTrue(any("cuisse.L" in e for e in ce.controle_convergence(a)[1]))
+        with _preuve("cuisse.L"):
+            self.assertTrue(any("preuve" in e for e in ce.controle_convergence(a)[1]))   # preuve absente de l'artefact
+            a["segments"]["cuisse.L"]["preuve_de_completude"] = "preuve jouet"
+            self.assertEqual(ce.controle_convergence(a)[1], [])
+            a["segments"]["cuisse.L"]["statut"] = "convergé"        # statut écrit ≠ statut redonné
+            self.assertTrue(ce.controle_convergence(a)[1])
 
     def test_rouge_reporte_sans_raison(self):
         a = art_jouet()

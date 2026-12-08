@@ -289,11 +289,19 @@ mesurer. C'est une circularité ; aucun réglage de ce couplage ne fait converge
      niveaux, le **99e centile** de `|s_k − s_{k−1}|` ≤ **0,25 cm** (le maximum est publié).
    Les deux ensemble = **convergé**. Le volume est publié à chaque niveau, sa monotonie reste contrôlée ; il ne juge
    pas. Le mode « géométrique » de la révision 4 est retiré.
-3. **Statuts** d'un segment : `convergé` (2 tenu) ; `borne supérieure` (2 non tenu au dernier essai autorisé : on garde
-   la carte la plus fine, et seulement elle — plus de poses ne peuvent que l'entamer davantage, c'est donc une borne
-   supérieure de l'enveloppe vraie, jamais une valeur intermédiaire) ; `reporté` (pas calculé dans cette passe, avec sa
-   raison). Le contrôle de convergence n'accepte `borne supérieure` que pour un segment nommé dans la règle avec son
-   essai maximal, et `reporté` qu'avec une raison.
+3. **Statuts** d'un segment : `convergé` (2 tenu) ; `borne supérieure` (2 non tenu au dernier essai autorisé) ;
+   `reporté` (pas calculé dans cette passe, avec sa raison). Le contrôle de convergence n'accepte `borne supérieure` que
+   pour un segment nommé dans la règle avec son essai maximal, **et avec sa preuve de complétude écrite** (ci-dessous),
+   et `reporté` qu'avec une raison.
+
+   *Correction (Pepper, 2026-12-08) — la carte la plus fine n'est pas une valeur sûre.* Plus de poses ne peuvent que
+   l'entamer davantage : la carte la plus fine **majore** l'enveloppe vraie. C'est exactement pourquoi elle n'est pas
+   sûre : une pose manquée laisse libre un espace qui ne l'est pas, l'enveloppe est trop grande, et une coque dessinée
+   dessus **touche**. La formulation d'origine (« on garde la carte la plus fine […], c'est donc une borne supérieure »,
+   présentée comme une valeur à retenir) est fausse en ce qu'elle laissait croire à une borne utilisable. Une carte non
+   convergée n'est utilisable que si l'échantillonnage est **démontré complet** pour la région qui bouge (par exemple :
+   la pose qui réalise le contact le plus profond est atteinte, pas seulement approchée). Le statut `borne supérieure`
+   doit donc nommer cette preuve ; sans elle, l'assemblage le refuse et le segment reste non convergé.
 4. **Le raffinement spatial (§ 3.6) ne nourrit plus aucune marge.** Après la correction de la révision 4 bis, ses
    tâches n'ont pas été recalculées jusqu'au bout (81 sur 302) ; il n'est pas refait dans cette passe (dette, § 10).
 
@@ -312,7 +320,9 @@ y déplace le bout des doigts de ~1,05 θ cm.
   nombre, pas par le plancher.
 - **Essais : un seul**, le niveau 4 (grilles ≤ 1,5°, 342 000 poses par paire A1) sur les paires retenues de la cuisse
   gauche ; leur autre bout (bassin, tibia, main…) garde son niveau.
-- **Si le critère 2 n'est pas tenu au niveau 4** : la carte du niveau 4 est retenue, statut **`borne supérieure`**.
+- **Si le critère 2 n'est pas tenu au niveau 4** : la carte du niveau 4 est la plus fine, statut **`borne supérieure`**
+  — seulement avec une preuve de complétude écrite (point 3, correction de Pepper) ; sans elle, la cuisse reste non
+  convergée et aucune carte n'est publiée pour elle.
 - `main.L` (et les doigts) **ne sont pas dans cette passe** : statut `reporté`, raison « échantillonnage de surface,
   passe à part » ; les paires main / doigts contre la cuisse et le bassin restent calculées (elles entaillent la cuisse
   et le bassin : les retirer agrandirait ces enveloppes).
@@ -471,8 +481,60 @@ l'avant-bras en « borne supérieure ». `enveloppes.json` reste donc absent.
 qui se présentent sont les suivantes :
 (a) lui donner le même traitement que la cuisse : un essai au niveau 4 sur ses paires retenues contre le bassin et la
 cuisse, de son côté seulement, avec « borne supérieure » s'il ne tient pas ;
-(b) le déclarer « borne supérieure » au niveau 3, sans calcul de plus.
+(b) le déclarer « borne supérieure » au niveau 3, sans calcul de plus — *option retirée* : la carte la plus fine majore
+l'enveloppe, elle n'est pas sûre sans preuve de complétude (correction de Pepper, § 3.7 point 3).
 **Coût estimé de (a)**, mesuré sur les durées du niveau 3 : avant_bras.L / bassin 578 s et avant_bras.L / cuisse.L 441 s
 de calcul pour 38 580 poses chacune. Le niveau 4 a 8 fois plus de poses, soit environ 4 600 + 3 500 ≈ 8 100 s de calcul,
 ≈ 15 à 20 min sur 12 processus Blender. On peut le lancer avec le même lanceur, en même temps que l'essai de la cuisse
 (niveau 3 de ses 8 paires retenues : 3 690 s, donc ≈ 30 000 s de calcul au niveau 4, ≈ 45 min sur 12 processus).
+
+### 7.3 Hypothèse des coins de l'amplitude — réfutée, la passe s'arrête
+
+*Hypothèse (brief du 2026-12-08)* : la grille n'échantillonnerait pas les coins de l'amplitude ; le contact le plus
+profond de l'avant-bras avec la hanche serait en bout d'amplitude (épaule × coude en butée), et chaque niveau plus fin
+s'en approcherait. *Test écrit dans le brief* : ajouter les combinaisons de butées épaule (3 DDL) × coude aux poses des
+paires `avant_bras.L / bassin` et `avant_bras.L / cuisse.L`, refaire la carte au seuil fixe, et mesurer la convergence
+2 → 3 : sous 0,25 cm, l'hypothèse est confirmée ; sinon, arrêt, et la cuisse n'est pas lancée.
+
+**Ce que l'artefact dit avant le test (vérifié).** Ces deux paires sont de la zone « bras contre la hanche » : leurs DDL
+sont **A1 seule** (flexion, inclinaison, rotation de la colonne), bras pendant (révision 3) ; l'épaule et le coude n'en
+sont pas. Les **8 coins** de leur boîte de butées sont dans la grille **à chaque niveau** (8 / 8 aux niveaux 2 et 3 ;
+§ 3.2, « bornes comprises »). Les coins épaule × coude sont donc des poses **hors** de l'espace de ces paires. Le test est
+fait en mesure seulement : `fr3d/blender/enveloppes.py --coins`, rien n'entre dans `enveloppes.json`, la règle des
+paires ne change pas. Une seule passe, 10 s sur le cache. Chiffres : `fr3d/articulations/enveloppes_coins.json`.
+
+| avant_bras.L, niveau 2 → 3 au seuil fixe | carte : variation max | champ : p99 | volumes 2 / 3 (cm³) | verdict |
+|---|---:|---:|---:|---|
+| avant (§ 7.2) | 1,10 cm | 0,097 cm | 143,9 / 140,1 | non convergé |
+| après les 16 coins épaule × coude | **1,10 cm** | **0,097 cm** | 143,9 / 140,1 | **non convergé** |
+
+Coins : 16 par paire, 15 admissibles, 1 non admissible projeté sur le bord (par paire). Ils entaillent plus
+profondément 6 967 nœuds (bassin) et 2 537 nœuds (cuisse), tous déjà hors de l'enveloppe ; aucune case de la carte ne
+change. **L'hypothèse, sous cette forme, est réfutée ; la passe s'arrête, la cuisse n'est pas lancée** (0 essai
+consommé).
+
+**Où est le contact le plus profond (diagnostic, même passe).** Pour les nœuds des rayons des trois cases qui bougent,
+la pose qui donne la marge minimale :
+
+| case | paire | niveau 2 : pose (flex, incl, rot) → marge | niveau 3 : pose → marge | position dans la boîte |
+|---|---|---|---|---|
+| t = 0,3, médial-avant | bassin | (5,7 ; **37,0** ; −35,4)° → 0,46 cm | (13,9 ; **37,0** ; −41,3)° → 0,27 cm | inclinaison en butée, le reste à mi-course (face, sur la grille) |
+| t = 0,4, avant | bassin | (49,3 ; 27,8 ; **−47,2**)° → −0,33 cm | même pose → −0,33 cm | rotation en butée (face) ; inchangée |
+| t = 0,4, avant | cuisse.L | (58,3 ; 35,8 ; −45,8)° → −0,09 cm | (61,9 ; 36,4 ; −46,5)° → −0,11 cm | hors grille : **projetée** sur le bord de l'admissible |
+
+Limite du diagnostic : il donne le nœud le plus entaillé de chaque rayon, pas celui qui fait basculer la case. Pour
+t = 0,4, le minimum du rayon (bassin, −0,33 cm) ne bouge pas, alors que la case passe de 0,85 à 0 cm. La pose qui la fait
+basculer n'est donc pas isolée ici.
+| t = 0,5, arrière | cuisse.L | (−26,2 ; 31,4 ; −5,7)° → 0,21 cm | (−7,9 ; 34,7 ; −20,7)° → −0,01 cm | intérieur, près de l'inclinaison en butée |
+
+L'intuition du « bout d'amplitude » est juste dans l'espace de la paire, mais pas aux coins. Le contact le plus profond
+est sur la **face** « inclinaison latérale en butée » (37°), en un point intérieur de cette face, ou sur le **bord du
+domaine admissible** (pose projetée, bissection en 6 pas). La grille s'approche de ce minimum en se raffinant, sans
+jamais le contenir. Aucun coin ne peut le donner.
+
+**Ce qui se présente (pas tranché ici, ce serait une réparation improvisée).** Chercher ce minimum au lieu de
+l'approcher : partir de la meilleure pose de la grille pour chaque nœud qui borde l'enveloppe, et minimiser localement
+la marge sur la face, ou sur le bord admissible (2 DDL libres). Si le minimum est atteint, c'est la **preuve de
+complétude** que demande la correction de Pepper. Coût estimé : quelques dizaines d'évaluations par nœud, pour les
+nœuds sous 1 cm de marge, soit de l'ordre de la minute par paire. C'est une révision de méthode, à écrire avant tout
+calcul.
