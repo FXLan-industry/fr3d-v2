@@ -1,8 +1,17 @@
 # C3 — Cheville
 
-**Code** C3 · **Titre** Cheville · **Statut** `provisoire` · **Fichier** `fr3d/articulations/c3_cheville.py` ·
+**Code** C3 · **Titre** Cheville · **Statut** `livre` (`validé` — **jugé par Pepper le 2026-12-08**, sur la cohérence et la capacité de mouvement de l'ossature ; aucun écart déclaré) · **Fichier** `fr3d/articulations/c3_cheville.py` ·
 **Commit** : celui de la PR FR3DV2-4 étape 5, PR B. Chiffres : `python build.py` et
 `fr3d/articulations/mesures_c1_c3.json` (scène `fr3d/blender/scene_jambes.py`). H = 160,00 cm.
+
+> **Statut `livre` — jugé par Pepper le 2026-12-08.** Tant qu'on est sur l'ossature, il n'y a pas d'esthétique à
+> juger, seulement la cohérence et la capacité de mouvement : c'est Pepper qui valide l'ossature, Tony sera sollicité
+> au moment des coques. La décision repose sur la course mesurée de la pose talonnée (`docs/FR3DV2-4-passe-pied.md`
+> § 3.1) : **la cheville tient le talon de 4 cm et de 5 cm avec de la réserve — 37,2° et 33,6° restent avant la butée
+> de flexion plantaire (51°)** ; le talon de référence retenu est 4 cm (C4). Toutes les amplitudes atteignent leur
+> cible (§ 4) : aucun écart à déclarer. Aucune butée, cible ni pièce ne change avec ce statut.
+> **Reste ouvert** (un statut `livre` ne le referme pas) : le **besoin de flexion plantaire du pré-envol**, « à
+> mesurer » (aucune source lue dans le dépôt).
 
 ## 1. Principe mécanique — tranché : deux axes en série, pas un cardan
 

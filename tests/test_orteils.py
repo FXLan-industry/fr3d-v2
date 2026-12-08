@@ -45,9 +45,13 @@ class TestRegistre(unittest.TestCase):
         self.assertIn("10. **B5 — mains**", doc)
         self.assertIn("la marche a besoin des orteils avant les mains", doc)
 
-    def test_module_implemente_provisoire(self):
+    def test_module_implemente_livre(self):
         self.assertIn(C4, registre.implementes())
-        self.assertEqual(C4.FICHE.statut, "provisoire")
+        # `livre` : jugé par Pepper le 2026-12-08 — talon de référence 4 cm, 5 cm renvoyé à FR3DV2-24 (bout relevé),
+        # butée de la MTP inchangée (61° pour 60°). Restent ouverts : tête des métatarsiens à 73 %, axe des têtes 2 à 5.
+        self.assertEqual(C4.FICHE.statut, "livre")
+        self.assertEqual(C4.HAUTEUR_TALON_REFERENCE_CM, 4.0)
+        self.assertEqual(C4.PARAMS.butee_extension_deg, 61.0)
         for c in ("L", "R"):
             self.assertEqual(C4.controles_propres(c), [])
             self.assertEqual(am.collisions_repos(C4, c), [])

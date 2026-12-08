@@ -1,6 +1,14 @@
 """C4 — Orteils : une charnière métatarso-phalangienne (MTP) sur l'axe transverse des 1re et 2e têtes (FR3DV2-4, étape 6).
 
-STATUT PROVISOIRE : le mécanisme est complet et mesuré, Tony le valide sur images.
+STATUT LIVRÉ (`livre`) : jugé par **Pepper** le 2026-12-08 (« tant qu'on est sur l'ossature, il n'y a pas
+d'esthétique à juger, seulement la cohérence et la capacité de mouvement » ; Pepper valide l'ossature, Tony sera
+sollicité au moment des coques). Décision : **talon de référence 4 cm** (la MTP garde 47,18° pour le roulement, au-dessus
+du minimum fonctionnel de la marche, 45°) ; 5 cm n'est pas retenu en l'état (43,63° < 45°) et ne reviendra qu'avec une
+chaussure à bout relevé, traitée dans FR3DV2-24 ; **la butée de la MTP ne bouge pas** (cible 60°, butée 61° : on ne
+relève pas une butée pour faire passer une pose). La pose talonnée de 5 cm reste mesurée (HAUTEURS_TALON_CM) comme
+preuve de ce refus. Aucune amplitude sous sa cible : aucun écart déclaré. Reste OUVERT (un statut `livre` ne le
+referme pas) : la tête des métatarsiens à 73 % de la longueur du pied (hypothèse, non mesurable sur la silhouette) et
+l'axe oblique des têtes 2 à 5 (dette).
 
 Axe (décision 4 de la critique, tranchée). L'axe est l'AXE TRANSVERSE qui passe par les têtes des 1er et 2e
 métatarsiens (Bojsen-Møller 1979, J Anat 129:165–176, « high gear ») : dans le repère du squelette, parallèle à X, à
@@ -52,7 +60,7 @@ FICHE = Fiche(
     code="C4",
     slug="orteils",
     titre="Orteils",
-    statut="provisoire",
+    statut="livre",  # jugé par Pepper le 2026-12-08 : talon 4 cm, 5 cm -> FR3DV2-24, butée MTP inchangée
     os_fixe="pied",
     os_mobile="orteils",
 )
@@ -211,7 +219,8 @@ def os_du_module(cote: str) -> dict[str, tuple[Vec, Vec]]:
 # de 4 à 5 cm (chaussure de ville sobre) ; 7 cm écarté. Le REPOS reste pied à plat (INCLINAISON_PIED_REPOS_DEG = 0) :
 # une ossature nue posée sur un talon flotterait, aucune chaussure n'est construite avant FR3DV2-24. La pose talonnée
 # est une POSE MESURÉE, produite par `pose_talon(hauteur)`.
-HAUTEURS_TALON_CM = (4.0, 5.0)        # décision de Tony, 2026-12-08
+HAUTEURS_TALON_CM = (4.0, 5.0)        # décision de Tony, 2026-12-08 ; poses MESURÉES toutes deux (inchangé)
+HAUTEUR_TALON_REFERENCE_CM = 4.0      # Pepper, 2026-12-08 : 4 cm retenu ; 5 cm seulement avec un bout relevé (FR3DV2-24)
 HAUTEUR_TALON_ECARTEE_CM = 7.0        # « trop haut » (Tony, 2026-12-08) : aucune pose n'est produite pour elle
 # Arrière du talon (cm, y), côté gauche : le pied de la silhouette relevé dans la scène des jambes
 # (fr3d/articulations/mesures_c1_c3.json, reperes/L/pied_silhouette/talon_y = 0.036430589…, arrondi à 1e-4 ; contrôlé
