@@ -5,3 +5,6 @@ __pycache__/
 renders/tmp/
 .venv/
 out/
+
+# Scratch local (scripts jetables, jamais versionnés)
+_scratch/
