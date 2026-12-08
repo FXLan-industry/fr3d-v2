@@ -1,0 +1,222 @@
+# FR3DV2-24, phase 1 — enveloppes maximales des coques et carte des épaisseurs
+
+Branche `fr3dv2-24-enveloppes`, partie de `origin/main = 242e514` (C3 et C4 livrés, ossature complète). H = 160,00 cm.
+Commandes : § 9. Code : `fr3d/checks/enveloppes.py` (règle, cinématique, échantillonnage, contrôles — Python pur),
+`fr3d/blender/enveloppes.py` (balayage dans Blender). Artefacts : `fr3d/articulations/enveloppes.json` (gabarits, carte,
+échantillonnage, preuves) et sa vue générée `fr3d/articulations/epaisseurs_vue.md`.
+
+**Ce que la phase 1 ne fait pas.** Aucune coque n'est dessinée, aucun volume n'est sculpté, aucune pièce de l'ossature ne
+bouge (empreintes contrôlées, § 8). Aucune planche pour Tony.
+
+**Ordre d'écriture.** Les §§ 1 à 6 (méthode, échantillonnage, marges, critère d'arrêt, contrôles) sont écrits et
+committés **avant** le premier balayage ; les résultats (§ 7 et suivants) viennent après, dans un commit séparé. La règle
+exécutable est `fr3d/checks/enveloppes.REGLE` (mêmes chiffres, testés égaux à ce document).
+
+## 1. Ce qu'on calcule
+
+### 1.1 Segments et sites
+
+Un **site** est un corps rigide de l'ossature : l'ensemble des pièces (projet `FR2_*` et Dummy 13 `D13_*`) portées par
+un même os, dans l'ossature publiée (main B5, côté droit en miroir : `scene_colonne_cou.elements(main="b5",
+droite="miroir")`). 29 sites :
+
+| sites | rôle |
+|---|---|
+| `bassin`, `thorax`, `cou` (cervicales), `tete` ; et par côté `bras`, `avant_bras`, `main` (paume), `cuisse`, `tibia`, `pied` | **segments de coque** : on calcule leur enveloppe |
+| `lombaire_1..3`, et par côté `radius`, `carpe`, `doigts`, `talus`, `orteils` | **zones d'articulation** : ils prennent leur part du corps (taille, poignet, doigts, cheville, orteils), mais n'ont pas de coque rigide en phase 1 |
+
+Les segments de coque sont calculés pour le **côté gauche** (et le tronc) ; le côté droit est leur miroir par X = 0
+(l'ossature est construite en miroir, CONVENTIONS § 2). Les sites droits sont présents comme **voisins**.
+
+### 1.2 La silhouette attribue l'espace (équidistance aux ossatures)
+
+Le volume disponible pour la coque d'un segment A est, dans le **repère de son os au repos** :
+
+    E_A = { x :  x est dans le corps de référence (silhouette de 1,60 m), posé sur A
+                 x est hors de l'ossature de A                (d_A(x) ≥ 0)
+                 pour tout autre site B et toute pose q échantillonnée :
+                     d_B(T_AB(q) x) − d_A(x) ≥ 2 m_A }
+
+où `d_X` est la distance signée à l'ossature du site X (négative dedans), `T_AB(q)` porte un point du repère de A dans
+celui de B à la pose q, et `m_A` la marge (§ 4). C'est la règle d'un corps réel : **un point de chair appartient à l'os
+le plus proche**, à chaque pose. Là où rien ne se comprime, la frontière de cette attribution passe loin des segments et
+**c'est la silhouette qui tranche**. Là où deux segments se rapprochent — aisselle, pli de l'aine, arrière du genou, bras
+contre la hanche, coude et genou fléchis — la frontière est le **plan médiateur** des deux ossatures : chaque coque reçoit
+la moitié de l'espace, moins sa marge. C'est la même règle que le champ `partage` de la table des dégagements (« moitié
+chacune »). Aucun autre arbitrage n'est fait.
+
+Conséquences, par construction, à chaque pose échantillonnée : l'ossature d'un voisin n'entre jamais dans `E_A`
+(`d_B = 0` sur elle, donc `d_B − d_A < 0`), et deux enveloppes ne se recouvrent jamais (elles sont séparées par le
+médiateur, d'au moins `m_A + m_B`).
+
+**Le corps de référence.** La silhouette est en A-pose ; l'ossature, bras le long du corps. La pose de référence
+`q_ref` est celle qui pose l'ossature dans la silhouette : flexion et abduction d'épaule et flexion de coude **ajustées**
+(moindres carrés) sur le coude et le poignet relevés sur la silhouette (`mesures_silhouette.json`,
+`details_silhouette/coude_apose_xyz`, `poignet_apose_xyz`), flexion et abduction de hanche ajustées sur le genou et la
+cheville ; tronc, cou, chevilles au repos. Les écarts résiduels sont publiés (§ 7). Le corps d'un segment A est la
+silhouette ramenée dans le repère de A par sa pose de référence ; `q_ref` est ajoutée aux poses de chaque paire, si bien
+que l'attribution à la pose de référence est elle-même appliquée.
+
+### 1.3 Grandeurs
+
+- **Gabarit d'enveloppe** : l'ensemble des nœuds d'une grille de pas `h` (repère de l'os au repos) qui vérifient les
+  conditions ci-dessus — stocké en plages (RLE) par segment.
+- **Carte des épaisseurs** : pour chaque segment, un axe (centre d'articulation proximal -> distal ; § 5), 15 stations
+  (t = −0,2 à 1,2 par pas de 0,1 de la longueur de l'axe) × 16 secteurs de 22,5° ; sur chaque rayon : `r_in` = rayon du
+  point d'ossature du segment le plus extérieur, `r_out` = premier rayon au-delà de `r_in` qui sort de l'enveloppe ;
+  **épaisseur disponible = r_out − r_in**, avec sa cause (silhouette, voisin nommé, portée).
+
+## 2. L'espace des poses
+
+### 2.1 Degrés de liberté et butées — lus dans les artefacts
+
+Chaque articulation est un ou plusieurs DDL signés, bornés par les **butées mesurées du dépôt**, lues (jamais
+recopiées) par `fr3d.checks.enveloppes.ddl_depuis_artefacts` ; chaque borne garde son chemin dans l'artefact :
+
+| articulation | DDL (sens +, sens −) | source |
+|---|---|---|
+| A1 colonne | flexion / extension ; inclinaison gauche / droite ; rotation gauche / droite — **total** sur les 4 rotules, réparti au prorata des butées par rotule | `mesures_a1_a4.json`, `butees_rotules_deg/colonne` |
+| A4 cou | idem, 2 rotules | `mesures_a1_a4.json`, `butees_rotules_deg/cou` |
+| B2 épaule | flexion / extension ; abduction (0 -> butée) ; rotation externe / interne | `mesures_b2_b4.json`, `butees_modules_deg/B2` |
+| B3 coude | flexion / hyperextension | `mesures_b2_b4.json`, `degagement/B3_coude/{c}/<mvt>/torse/butee_deg` |
+| B4 poignet | pronation / supination ; flexion / extension ; inclinaison radiale / cubitale | `mesures_b2_b4.json`, `butees_modules_deg/B4` |
+| C1 hanche | flexion / extension ; abduction / adduction ; rotation interne / externe | `mesures_c1_c3.json`, `butees_modules_deg/C1_hanche` |
+| C2 genou | flexion / extension | `mesures_c1_c3.json`, `butees_modules_deg/C2_genou` |
+| C3 cheville | flexion dorsale / plantaire (talo-crurale) ; inversion / éversion (sous-talienne) | `mesures_c1_c3.json`, `butees_modules_deg/C3_cheville` |
+| C4 orteils | extension / flexion | `mesures_c4.json`, `butees_modules_deg/C4_orteils` |
+
+Les doigts (B5) restent **au repos** : leurs poses ne sont pas balayées (dette, § 10) ; le site `doigts` est solidaire de
+la paume.
+
+**Ordre de composition** dans une articulation à plusieurs DDL (celui des poses combinées des scènes) : le premier DDL
+de la liste ci-dessus est appliqué en dernier — flexion (inclinaison) (rotation) pour A1, A4, B2, C1, la rotation sur
+elle-même d'abord ; B4 et C3 enchaînent leurs os (radius -> carpe -> main ; talus -> pied). Les axes sont ceux des
+modules (`Mouvement.axe(côté)`), les centres aussi.
+
+### 2.2 Poses admissibles
+
+Une pose est **admissible** si, dans la boîte des butées, aucune ossature n'en pénètre une autre de plus de
+**τ = 0,3 cm** (champs de distance, § 3.3) parmi les sites concernés par la paire (les deux sites et ceux du chemin
+cinématique entre eux). Le corps arrête le geste : une pose où le bras traverse le thorax n'existe pas, elle n'entame
+aucune enveloppe. τ > 0 garde les poses de contact limite (sens prudent : une pose gardée à tort entame plus, jamais
+moins). Une paire de sites qui paraît déjà en contact au repos (artefact de résolution d'un jeu de 0,5 mm) est retirée du
+test et listée ; le repos doit être admissible pour toute paire.
+
+Une pose échantillonnée **non admissible** est **projetée** sur le bord de l'admissible : bissection (6 pas) sur le
+segment qui la relie au repos dans l'espace des DDL ; la dernière pose admissible est ajoutée aux échantillons. C'est là
+que se trouvent les contacts, donc les compressions les plus fortes.
+
+## 3. La stratégie d'échantillonnage — règle écrite avant les résultats
+
+### 3.1 Décomposition par paires (exacte)
+
+La condition de § 1.2 est une intersection, sur les voisins B, de conditions qui ne dépendent que de la **pose relative**
+de A et B, c'est-à-dire des seules articulations du chemin de A à B dans l'arbre (les articulations communes s'annulent
+dans `T_AB`). L'espace des poses de toutes les articulations se réduit donc **sans perte** à un espace par paire :
+1 à 3 DDL pour deux segments voisins, plus pour deux segments éloignés (main / cuisse : poignet, coude, épaule, colonne,
+hanche = 13 DDL). Il n'y a pas de combinaison « oubliée » entre paires : chaque paire couvre toutes les combinaisons de
+son chemin.
+
+### 3.2 Échantillonnage par paire, niveaux emboîtés
+
+- **Chemin de 1 à 3 DDL : grille régulière.** Par DDL d'étendue L : `n_0 = ⌈L / 24°⌉` intervalles, `n_k = n_0 · 2^k` au
+  niveau k ; tous les nœuds de la grille, bornes comprises (donc toutes les butées et tous les coins de la boîte). Pas au
+  niveau 2 : **≤ 6°**. Les grilles sont **emboîtées** (le niveau k contient le niveau k − 1).
+- **Chemin de 4 DDL et plus : suite quasi aléatoire R_d** (Roberts, nombre d'or généralisé), `N_k = 1024 · 2^k` points
+  (1 024, 2 048, 4 096), **emboîtés** (préfixes de la même suite) ; on y ajoute, à chaque niveau : le repos, la pose de
+  référence, chaque DDL seul à chacune de ses butées, et les coins de la boîte de chaque articulation du chemin (les
+  autres au repos).
+- **Toujours** : repos, pose de référence ; projection des poses non admissibles (§ 2.2).
+- **Criblage** : après le niveau 0, une paire dont la marge `d_B − d_A` reste ≥ **4 cm** sur tous les nœuds du ou des
+  segments de coque concernés est écartée (elle n'entame rien à 4 cm près) ; elle est listée avec sa marge minimale.
+  Les autres paires passent aux niveaux 1 et 2.
+- **Paires calculées** : tout segment de coque (gauche et tronc) contre chacun des 28 autres sites.
+
+### 3.3 Discrétisation de l'espace
+
+- Grille des nœuds : pas **h = 0,5 cm**, alignée sur une grille globale (repère squelette au repos).
+- Champs de distance signée de chaque site : **exacts aux nœuds** (plus proche point du maillage, arbres BVH ; signe par
+  la normale), pas h, dans la boîte du site élargie de `D = 16 cm` (au-delà : 16 cm), lus en **interpolation trilinéaire**.
+- Silhouette : champ de distance signée, même pas, dans le repère de la pose de référence.
+- Nœuds candidats d'un segment : `0 ≤ d_A ≤ 16 cm` et dans le corps.
+
+### 3.4 Critère d'arrêt (convergence)
+
+Pour chaque segment de coque, entre deux niveaux successifs (seuil de marge fixe `2 · 0,25 cm` pour comparer) :
+
+- variation du **volume** de l'enveloppe ≤ **1 %** ;
+- variation **maximale** d'une case de la carte des épaisseurs ≤ **0,25 cm**.
+
+Le niveau 2 est le niveau de production. Un segment qui ne converge pas au niveau 2 reçoit le niveau 3 (grilles ≤ 3°,
+8 192 points R_d) pour ses paires retenues ; s'il ne converge toujours pas, le contrôle de convergence échoue (dette
+nommée, aucune valeur n'est retenue pour lui).
+
+### 3.5 Pourquoi l'enveloppe n'est pas sous-estimée — et la marge
+
+« Sous-estimer », c'est rater une pose où un voisin entre : l'enveloppe calculée serait trop grande et la coque
+traverserait le voisin. Trois arguments, dans cet ordre :
+
+1. **Monotonie** : les ensembles de poses sont emboîtés ; ajouter des poses ne peut qu'entamer davantage. Le volume
+   entamé **croît** avec le niveau, le volume de l'enveloppe **décroît** ; c'est contrôlé (une hausse = erreur).
+2. **Convergence mesurée** (§ 3.4) : la variation entre les deux derniers niveaux borne, par la décroissance observée,
+   ce que le niveau suivant changerait encore.
+3. **Marge déclarée**, appliquée à l'enveloppe retenue (seuil `d_B − d_A ≥ 2 m_A`) :
+
+        m_A = max( 0,25 cm ,  2 × Δt_A ,  Δ_grille )
+
+   - 0,25 cm = h / 2 : la demi-maille d'un nœud du gabarit ;
+   - `Δt_A` = variation maximale de la carte de A entre les deux derniers niveaux (facteur 2 : ce qui reste à venir
+     si la variation au moins se divise par deux à chaque niveau — vérifié sur le segment de raffinement, § 3.6) ;
+   - `Δ_grille` = écart maximal de la carte entre h = 0,5 et h = 0,25 cm sur le segment de raffinement (§ 3.6).
+
+### 3.6 Raffinement sur un segment : le bras gauche
+
+Le bras gauche (aisselle, coude, bras contre la hanche) est poussé au **niveau 3** pour toutes ses paires retenues
+(grilles ≤ 3°, 8 192 points R_d) : on publie volume entamé et carte aux niveaux 0, 1, 2, 3 — la croissance puis la
+convergence se lisent dans la suite. Le raffinement **spatial** (h = 0,25 cm, mêmes poses) est fait sur ses deux paires
+voisines (thorax, avant-bras) ; il donne `Δ_grille`.
+
+## 4. Marges
+
+| marge | valeur | où |
+|---|---|---|
+| τ (pénétration tolérée pour l'admissibilité) | 0,3 cm | § 2.2 ; sens prudent |
+| m_A (épaisseur retirée de chaque côté d'un médiateur) | `max(0,25 ; 2 Δt_A ; Δ_grille)` | § 3.5, par segment |
+| silhouette | 0 | la coque peut aller jusqu'à la peau de référence |
+| ossature du segment | 0 | la coque est fixée à son os |
+
+## 5. Axes de la carte des épaisseurs
+
+| segment | axe (proximal -> distal) |
+|---|---|
+| bassin | milieu des centres de hanche C1 -> centre de la rotule r1 de A1 |
+| thorax | rotule r4 de A1 -> rotule r1 de A4 |
+| cou | rotule r1 de A4 -> rotule r2 de A4 |
+| tête | rotule r2 de A4 -> sommet du crâne (z = 160) |
+| bras | centre B2 -> centre B3 |
+| avant-bras | centre B3 -> centre B4 |
+| main | centre B4 -> milieu des centres MCP des quatre doigts (B5) |
+| cuisse | centre C1 -> centre C2 |
+| tibia | centre C2 -> centre C3 |
+| pied | centre C3 -> centre C4 |
+
+Secteur 0 = la direction perpendiculaire à l'axe la plus proche de l'avant (−Y) — de haut (+Z) pour le pied — puis
+sens direct autour de l'axe. Chaque case porte son nom anatomique (avant, arrière, médial, latéral, haut, bas), lu sur
+sa direction au repos. On publie deux minima par segment : sur toute la carte, et sur le **corps du segment**
+(t de 0,2 à 0,8, là où iront les plaques rigides) ; une case dont le rayon ne rencontre pas l'ossature du segment est
+« hors ossature » et n'entre pas dans les minima.
+
+## 6. Contrôles (`étape FR3DV2-24 — 1.` à `— 8.`, `controles_enveloppes` de `build.py`)
+
+| # | propriété | ce qui est vérifié, sur l'artefact versionné, en Python pur |
+|---|---|---|
+| 1 | butées | les bornes de chaque DDL sont égales à celles relues dans les artefacts cités |
+| 2 | enveloppe non vide | chaque segment de coque a un gabarit non vide et une carte complète |
+| 3 | incluse dans la silhouette | chaque nœud du gabarit, porté par la pose de référence (recalculée en Python), tombe dans la silhouette (gabarit de la silhouette versionné) |
+| 4 | aucune pénétration | aux poses témoins de chaque paire retenue (recalculées en Python depuis les DDL) : aucun point de l'ossature du voisin, aucun nœud de l'enveloppe du voisin, ne tombe sur un nœud intérieur du gabarit |
+| 5 | cardinalité | nombre d'échantillons de chaque paire et de chaque niveau = formule de § 3.2 ; pas ≤ 6° au niveau retenu ; repos admissible |
+| 6 | convergence | monotonie (volume entamé croissant), critère de § 3.4 tenu au niveau retenu pour chaque segment |
+| 7 | marge | `m_A` appliquée = la formule de § 3.5 avec les chiffres de l'artefact |
+| 8 | recoupement | pour chaque entrée de la table des dégagements dont un témoin est sur un segment calculé : épaisseur de l'enveloppe le long de la normale ≤ moitié du dégagement + h / 2 |
+
+Chaque contrôle a sa preuve du rouge (test qui échoue quand le contrôle est neutralisé), § 9.
