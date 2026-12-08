@@ -167,3 +167,10 @@ blender -b out/coude/scene-coude.blend --python-exit-code 1 --python fr3d/blende
 Attribution : ossature Dummy 13 © 2024 Gabriel Rosiak (soozafone, Lucky 13 Toys), CC BY 4.0 —
 déshabillée, clip de coude retiré, œils coupés, réglée et recolorée ; silhouette Human Base Meshes
 v1.4.1, Blender Foundation, CC0.
+
+**Ossature actuelle (FR3DV2-4 étape 8, PR C).** La passe 1 vient de `scene_coude`, scène historique gelée (main et
+avant-bras de Dummy 13 en bloc, sans B4) : elle n'est ni rejouée ni re-rendue. Le coude a sa planche avec l'ossature
+actuelle (main B5, côté droit en miroir) dans la **passe 10** (`content/rendus/FR3DV2-4-passe-10/`, script
+`fr3d/blender/planche_ossature.py`) : `face-repos-coude.png` (angle de port 15,0°, lu dans `mesures_b5.json`,
+`b3_scene_pivot`) et `profil-max-coude.png` (flexion à la butée 145,0° ; marge avant-bras / bras 0,4095 cm entre pièces
+de Dummy 13, provisoire, lue dans `fr3d/articulations/degagements.json`). docs/FR3DV2-4-etape8-pr-c.md § 4.

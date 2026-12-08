@@ -1,0 +1,66 @@
+ticket: FR3DV2-4
+projet: fr3dv2
+passe: 10
+titre: Ossature entière au repos, sa planche d'ensemble, et le coude B3 avec l'ossature actuelle
+date: 2026-12-08
+branche: fr3dv2-4-etape8-prc
+commit: 3b6bc90
+script: fr3d/blender/planche_ossature.py
+echantillons: 128
+eclairage: doux
+cotes_affichees: true
+note_cotes: >
+  Nouvelle passe : aucune planche des passes 1 à 9 n'est re-rendue (empreintes gelées,
+  fr3d/ligne_de_base/planches_publiees.sha256, contrôle « étape 8 — 13. » du build). Ossature publiée des scènes
+  vivantes : main B5 sur l'os main de B4, côté droit de Dummy 13 en miroir du gauche, centre de hanche à y = −9,70 cm ;
+  modules A1, A4, B2 à B5, C1 à C4 ; aucune coque, aucune silhouette. La géométrie est celle de f3c5883 (main) ; le
+  commit cité est celui du script de rendu. Chiffres affichés LUS, pas mesurés ici : angle de port de B3 dans
+  fr3d/articulations/mesures_b5.json (b3_scene_pivot, scène pivot), butée de flexion de B3 et marge avant-bras / bras
+  dans fr3d/articulations/degagements.json (B3_coude, côté gauche ; paire de pièces de Dummy 13, provisoire). Aucun
+  n'est à relever sur l'image. Cadre de chaque vue calculé sur l'ossature seule (fr3d/render/cadrage.py : pièces FR2_*
+  et os FR2_os_*, aucune pièce de Dummy 13), marge de la figure au bord mesurée sur le masque de rendu (artefact
+  fr3d/articulations/planches_passe10.json). Mise en page de docs/PUBLIER.md §3bis, garde de 12 px, contrôlée
+  (mise_en_page.json, 0 erreur). La planche d'ensemble assemble les trois vues individuelles telles quelles : elle les
+  accompagne, elle ne les remplace pas.
+attribution: >
+  Ossature : Dummy 13 v1.0 et Dummy 13 Feminine torso, © 2024 Gabriel Rosiak (soozafone, Lucky 13 Toys),
+  CC BY 4.0, printables.com/model/981111 et printables.com/model/981895 — déshabillée, attaches retirées, taille,
+  abdomen, cou, pièce d'épaule, clip de coude, main, hanche, genou et cheville retirés, membres coupés, réglée, mise à
+  l'échelle et recolorée.
+planches:
+  - fichier: face-repos-ossature.png
+    vue: face
+    pose: repos
+    sujet: ossature
+    legende: "l'ossature actuelle entière au repos, main B5, côté droit en miroir : modules A1, A4, B2 à B5, C1 à C4 sur l'ossature de Dummy 13"
+    largeur_px: 1440
+  - fichier: trois-quarts-repos-ossature.png
+    vue: trois-quarts
+    pose: repos
+    sujet: ossature
+    legende: "la même ossature de trois-quarts avant gauche"
+    largeur_px: 1440
+  - fichier: profil-repos-ossature.png
+    vue: profil
+    pose: repos
+    sujet: ossature
+    legende: "la même ossature de profil, côté gauche"
+    largeur_px: 1440
+  - fichier: planche-ensemble-ossature.png
+    vue: face
+    pose: repos
+    sujet: ossature
+    legende: "les trois vues individuelles de la passe côte à côte, telles quelles : de face, de trois-quarts, de profil"
+    largeur_px: 4320
+  - fichier: face-repos-coude.png
+    vue: face
+    pose: repos
+    sujet: coude
+    legende: "le coude B3 avec l'ossature actuelle, bras au repos : angle de port 15,0° (coude gauche cerclé, scène pivot)"
+    largeur_px: 1440
+  - fichier: profil-max-coude.png
+    vue: profil
+    pose: max
+    sujet: coude
+    legende: "de profil, côté gauche : coude gauche à sa butée de flexion 145,0° ; avant-bras / bras 0,41 cm entre pièces de Dummy 13, provisoire"
+    largeur_px: 1440

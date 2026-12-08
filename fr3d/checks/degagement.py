@@ -223,9 +223,13 @@ FEUILLE_MESURE = {"articulation": "cm", "segment": "segment_cm"}   # mesure -> f
 
 
 def notation(x: float) -> str:
-    """1e-4, 4e-4 (notation des bornes : un chiffre significatif, exposant sans zéro)."""
-    m, e = f"{x:.0e}".split("e")
-    return f"{m}e{int(e)}"
+    """1e-4, 4e-4 (notation des bornes : un chiffre significatif, arrondi VERS LE HAUT — une borne arrondie vers le bas
+    ne borne plus rien —, exposant sans zéro)."""
+    e = math.floor(math.log10(x))
+    m = math.ceil(round(x / 10 ** e, 9))
+    if m == 10:
+        m, e = 1, e + 1
+    return f"{m}e{e}"
 
 
 def borne_indeterminee(d: dict) -> float:

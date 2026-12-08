@@ -1,0 +1,434 @@
+{
+  "ticket": "FR3DV2-4",
+  "etape": "8, PR C — passe 10 : ossature entière, planche d'ensemble, coude",
+  "blender": "4.5.9 LTS",
+  "script": "fr3d/blender/planche_ossature.py",
+  "jeton": "2026-12-08T09:45:55",
+  "ossature": {
+    "main": "b5",
+    "droite": "miroir",
+    "statut_scene": "vivante",
+    "configuration": "apres",
+    "elements": 605
+  },
+  "coude": {
+    "flexion_butee_deg": 145.0,
+    "marge_cm": 0.4095,
+    "paire": "D13_forearm.L / D13_upper_arm.L",
+    "classe": "intrinsèque",
+    "provisoire": true,
+    "angle_port_deg": 15.0,
+    "sources": {
+      "flexion": "fr3d/articulations/degagements.json : B3_coude/L/flexion/D13_forearm.L / D13_upper_arm.L",
+      "angle_port": "fr3d/articulations/mesures_b5.json : b3_scene_pivot/L/angle_port_deg"
+    }
+  },
+  "regle_cadre": "points = sommets posés des pièces FR2_* + extrémités posées des os FR2_os_* (aucune pièce D13_) ; échelle = étendue + 14 cm de chaque côté (horizontal), + 4% de chaque côté ; corps dans la bande libre (titre 110 px, légende 190 px) ; figure rendue (toutes pièces) à >= 40 px du bord, mesurée sur le masque",
+  "cameras": {
+    "ossature_face": {
+      "objet": "REF_camera_ossature_face",
+      "ortho_scale_cm": 210.76,
+      "resolution": [
+        1440,
+        1640
+      ],
+      "cadre": {
+        "source": "ossature",
+        "regle": "points = sommets posés des pièces FR2_* + extrémités posées des os FR2_os_* (aucune pièce D13_) ; échelle = étendue + 14 cm de chaque côté (horizontal), + 4% de chaque côté ; corps dans la bande libre (titre 110 px, légende 190 px) ; figure rendue (toutes pièces) à >= 40 px du bord, mesurée sur le masque",
+        "echelle_cm": 210.76,
+        "centre": [
+          0.0,
+          -8.9557,
+          85.4155
+        ],
+        "etendue_cm": [
+          48.841,
+          159.45
+        ],
+        "points": 105494,
+        "sources": 651,
+        "familles": [
+          "FR2_os",
+          "FR2_os_annulaire",
+          "FR2_os_auriculaire",
+          "FR2_os_avant",
+          "FR2_os_index",
+          "FR2_os_lombaire",
+          "FR2_os_majeur",
+          "FR2_os_pouce",
+          "FR2_sq_cheville",
+          "FR2_sq_cou",
+          "FR2_sq_coude",
+          "FR2_sq_epaule",
+          "FR2_sq_genou",
+          "FR2_sq_hanche",
+          "FR2_sq_lombaire",
+          "FR2_sq_main",
+          "FR2_sq_orteils",
+          "FR2_sq_poignet"
+        ],
+        "pieces_provisoires": [],
+        "marge_figure_px": {
+          "gauche": 532.0,
+          "droite": 532.0,
+          "haut": 316.0,
+          "bas": 160.0,
+          "min": 160.0
+        }
+      },
+      "vue": "face",
+      "matrice_monde": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          -0.0,
+          -1.0,
+          -2008.955688
+        ],
+        [
+          0.0,
+          1.0,
+          -0.0,
+          85.415497
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    "ossature_trois-quarts": {
+      "objet": "REF_camera_ossature_trois-quarts",
+      "ortho_scale_cm": 210.76,
+      "resolution": [
+        1440,
+        1640
+      ],
+      "cadre": {
+        "source": "ossature",
+        "regle": "points = sommets posés des pièces FR2_* + extrémités posées des os FR2_os_* (aucune pièce D13_) ; échelle = étendue + 14 cm de chaque côté (horizontal), + 4% de chaque côté ; corps dans la bande libre (titre 110 px, légende 190 px) ; figure rendue (toutes pièces) à >= 40 px du bord, mesurée sur le masque",
+        "echelle_cm": 210.76,
+        "centre": [
+          -0.5828,
+          -9.5385,
+          85.4155
+        ],
+        "etendue_cm": [
+          42.616,
+          159.45
+        ],
+        "points": 105494,
+        "sources": 651,
+        "familles": [
+          "FR2_os",
+          "FR2_os_annulaire",
+          "FR2_os_auriculaire",
+          "FR2_os_avant",
+          "FR2_os_index",
+          "FR2_os_lombaire",
+          "FR2_os_majeur",
+          "FR2_os_pouce",
+          "FR2_sq_cheville",
+          "FR2_sq_cou",
+          "FR2_sq_coude",
+          "FR2_sq_epaule",
+          "FR2_sq_genou",
+          "FR2_sq_hanche",
+          "FR2_sq_lombaire",
+          "FR2_sq_main",
+          "FR2_sq_orteils",
+          "FR2_sq_poignet"
+        ],
+        "pieces_provisoires": [],
+        "marge_figure_px": {
+          "gauche": 556.0,
+          "droite": 556.0,
+          "haut": 316.0,
+          "bas": 160.0,
+          "min": 160.0
+        }
+      },
+      "vue": "trois-quarts",
+      "matrice_monde": [
+        [
+          0.707107,
+          -0.0,
+          0.707107,
+          1413.630737
+        ],
+        [
+          0.707107,
+          -0.0,
+          -0.707107,
+          -1423.751953
+        ],
+        [
+          0.0,
+          1.0,
+          -0.0,
+          85.415497
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    "ossature_profil": {
+      "objet": "REF_camera_ossature_profil",
+      "ortho_scale_cm": 210.76,
+      "resolution": [
+        1440,
+        1640
+      ],
+      "cadre": {
+        "source": "ossature",
+        "regle": "points = sommets posés des pièces FR2_* + extrémités posées des os FR2_os_* (aucune pièce D13_) ; échelle = étendue + 14 cm de chaque côté (horizontal), + 4% de chaque côté ; corps dans la bande libre (titre 110 px, légende 190 px) ; figure rendue (toutes pièces) à >= 40 px du bord, mesurée sur le masque",
+        "echelle_cm": 210.76,
+        "centre": [
+          0.0,
+          -11.225,
+          85.4155
+        ],
+        "etendue_cm": [
+          22.45,
+          159.45
+        ],
+        "points": 105494,
+        "sources": 651,
+        "familles": [
+          "FR2_os",
+          "FR2_os_annulaire",
+          "FR2_os_auriculaire",
+          "FR2_os_avant",
+          "FR2_os_index",
+          "FR2_os_lombaire",
+          "FR2_os_majeur",
+          "FR2_os_pouce",
+          "FR2_sq_cheville",
+          "FR2_sq_cou",
+          "FR2_sq_coude",
+          "FR2_sq_epaule",
+          "FR2_sq_genou",
+          "FR2_sq_hanche",
+          "FR2_sq_lombaire",
+          "FR2_sq_main",
+          "FR2_sq_orteils",
+          "FR2_sq_poignet"
+        ],
+        "pieces_provisoires": [],
+        "marge_figure_px": {
+          "gauche": 632.0,
+          "droite": 644.0,
+          "haut": 316.0,
+          "bas": 160.0,
+          "min": 160.0
+        }
+      },
+      "vue": "profil",
+      "matrice_monde": [
+        [
+          -0.0,
+          0.0,
+          1.0,
+          2000.0
+        ],
+        [
+          1.0,
+          0.0,
+          0.0,
+          -11.225
+        ],
+        [
+          0.0,
+          1.0,
+          -0.0,
+          85.415497
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    "coude_face": {
+      "objet": "REF_camera_coude_face",
+      "ortho_scale_cm": 210.76,
+      "resolution": [
+        1440,
+        1640
+      ],
+      "cadre": {
+        "source": "ossature",
+        "regle": "points = sommets posés des pièces FR2_* + extrémités posées des os FR2_os_* (aucune pièce D13_) ; échelle = étendue + 14 cm de chaque côté (horizontal), + 4% de chaque côté ; corps dans la bande libre (titre 110 px, légende 190 px) ; figure rendue (toutes pièces) à >= 40 px du bord, mesurée sur le masque",
+        "echelle_cm": 210.76,
+        "centre": [
+          0.0,
+          -8.9557,
+          85.4155
+        ],
+        "etendue_cm": [
+          48.841,
+          159.45
+        ],
+        "points": 105494,
+        "sources": 651,
+        "familles": [
+          "FR2_os",
+          "FR2_os_annulaire",
+          "FR2_os_auriculaire",
+          "FR2_os_avant",
+          "FR2_os_index",
+          "FR2_os_lombaire",
+          "FR2_os_majeur",
+          "FR2_os_pouce",
+          "FR2_sq_cheville",
+          "FR2_sq_cou",
+          "FR2_sq_coude",
+          "FR2_sq_epaule",
+          "FR2_sq_genou",
+          "FR2_sq_hanche",
+          "FR2_sq_lombaire",
+          "FR2_sq_main",
+          "FR2_sq_orteils",
+          "FR2_sq_poignet"
+        ],
+        "pieces_provisoires": [],
+        "marge_figure_px": {
+          "gauche": 532.0,
+          "droite": 532.0,
+          "haut": 316.0,
+          "bas": 160.0,
+          "min": 160.0
+        }
+      },
+      "vue": "face",
+      "matrice_monde": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          -0.0,
+          -1.0,
+          -2008.955688
+        ],
+        [
+          0.0,
+          1.0,
+          -0.0,
+          85.415497
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    "coude_profil": {
+      "objet": "REF_camera_coude_profil",
+      "ortho_scale_cm": 210.76,
+      "resolution": [
+        1440,
+        1640
+      ],
+      "cadre": {
+        "source": "ossature",
+        "regle": "points = sommets posés des pièces FR2_* + extrémités posées des os FR2_os_* (aucune pièce D13_) ; échelle = étendue + 14 cm de chaque côté (horizontal), + 4% de chaque côté ; corps dans la bande libre (titre 110 px, légende 190 px) ; figure rendue (toutes pièces) à >= 40 px du bord, mesurée sur le masque",
+        "echelle_cm": 210.76,
+        "centre": [
+          -0.9605,
+          -14.9922,
+          85.4155
+        ],
+        "etendue_cm": [
+          29.984,
+          159.45
+        ],
+        "points": 105494,
+        "sources": 651,
+        "familles": [
+          "FR2_os",
+          "FR2_os_annulaire",
+          "FR2_os_auriculaire",
+          "FR2_os_avant",
+          "FR2_os_index",
+          "FR2_os_lombaire",
+          "FR2_os_majeur",
+          "FR2_os_pouce",
+          "FR2_sq_cheville",
+          "FR2_sq_cou",
+          "FR2_sq_coude",
+          "FR2_sq_epaule",
+          "FR2_sq_genou",
+          "FR2_sq_hanche",
+          "FR2_sq_lombaire",
+          "FR2_sq_main",
+          "FR2_sq_orteils",
+          "FR2_sq_poignet"
+        ],
+        "pieces_provisoires": [],
+        "marge_figure_px": {
+          "gauche": 604.0,
+          "droite": 616.0,
+          "haut": 316.0,
+          "bas": 160.0,
+          "min": 160.0
+        }
+      },
+      "vue": "profil",
+      "matrice_monde": [
+        [
+          -0.0,
+          0.0,
+          1.0,
+          1999.039551
+        ],
+        [
+          1.0,
+          0.0,
+          0.0,
+          -14.9922
+        ],
+        [
+          0.0,
+          1.0,
+          -0.0,
+          85.415497
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    }
+  },
+  "coques_dans_la_scene": [],
+  "ensemble": {
+    "fichier": "planche-ensemble-ossature.png",
+    "composantes": [
+      "face-repos-ossature.png",
+      "trois-quarts-repos-ossature.png",
+      "profil-repos-ossature.png"
+    ]
+  },
+  "erreurs": []
+}

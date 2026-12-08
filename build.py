@@ -210,6 +210,76 @@ def controles_etape8(b: Build, rapport: dict):
           f"passes ; caméras relevées {n['relevees']}, reconstruites {n['reconstruites']}) : vue déclarée et légende "
           "concordent", lignes, err)
     controles_etape8_prb(etape, arts)
+    controles_etape8_prc(etape)
+
+
+def controles_etape8_prc(etape):
+    """FR3DV2-4 étape 8, PR C (docs/FR3DV2-4-etape8-pr-c.md) : vue triée des dégagements (une vue de la table, pas une
+    donnée), écarts « indéterminée » bornés sur la ligne de la table, cadre de chaque planche nouvelle calculé sur
+    l'ossature (aucune pièce provisoire), planches publiées des passes 1 à 9 intactes."""
+    from fr3d.checks import degagement as cd
+    from fr3d.render import cadrage as cg
+    from fr3d.render import publiees, vues
+
+    # --- 11. vue triée + bornes des « indéterminée »
+    lignes, err = [], []
+    t = co_lire(RACINE / cd.TABLE)
+    f = RACINE / cd.VUE
+    if not f.is_file() or f.read_text(encoding="utf-8").replace("\r\n", "\n") != cd.vue_texte(t):
+        err.append(f"{cd.VUE} absente ou différente de la table : python -m fr3d.checks.degagement --ecrire")
+    lignes.append(f"{cd.VUE} : {len(list(cd.entrees(t)))} lignes, du plus serré au plus large, régénérées depuis "
+                  f"{cd.TABLE} (une vue, pas une donnée)")
+    lignes.append(f"règle de la borne : {cd.REGLE_BORNE}")
+    feuilles_table = {}
+    for e in cd.entrees(t):
+        if isinstance(e["avant_apres"], dict):
+            for m, d in e["avant_apres"].items():
+                if isinstance(d, dict):
+                    feuilles_table[f"degagement/{e['module']}/{e['cote']}/{e['mouvement']}/{cd.FEUILLE_MESURE[m]}"] = d
+    for x in cd.indeterminees(RACINE):
+        dans = feuilles_table.get(x["feuille"])
+        ou = (f"ligne de la table : « {dans['libelle']} »" if dans else "hors de la table (pas une section degagement)")
+        lignes.append(f"{x['artefact']} : {x['feuille']} : {x['avant']} -> {x['main_b5']} -> {x['apres']} (main "
+                      f"{x['part_main']:+.4f}, miroir {x['part_miroir']:+.4f}) — {x['libelle']} ; {ou}")
+        if x["feuille"].startswith("degagement/") and (dans is None or dans.get("libelle") != x["libelle"]):
+            err.append(f"{x['feuille']} : la ligne de la table ne porte pas « {x['libelle']} »")
+    etape("étape 8 — 11. vue triée des dégagements (une vue de la table) ; chaque écart « indéterminée » écrit avec "
+          "sa borne, sur la ligne de la table", lignes, err)
+
+    # --- 12. cadre des planches : calculé sur l'ossature, jamais sur une pièce provisoire
+    lignes, err = [], []
+    n_hist, n_ok = 0, 0
+    for passe, (art, cles) in sorted(vues.CAMERAS.items()):
+        if passe in cg.PASSES_HISTORIQUES:
+            n_hist += len(cles)
+            continue
+        for fichier, cle in sorted(cles.items()):
+            if isinstance(cle, tuple) and cle[0] == vues.ENSEMBLE:
+                lignes.append(f"{passe}/{fichier} : ensemble de {len(cle[1])} vues, cadre de chacune contrôlé")
+                continue
+            a_, k_ = cle if isinstance(cle, tuple) else (art, cle)
+            cam = (co_lire(RACINE / a_).get("cameras", {}) if a_ and (RACINE / a_).is_file() else {}).get(k_)
+            e_ = cg.controler_camera(f"{passe}/{fichier}", cam)
+            err += e_
+            if cam and not e_:
+                n_ok += 1
+                c = cam["cadre"]
+                lignes.append(f"{passe}/{fichier} : cadre sur l'ossature ({c['sources']} sources, {c['points']} points, "
+                              f"aucune pièce provisoire), échelle {c['echelle_cm']} cm, figure à "
+                              f"{c['marge_figure_px']['min']} px du bord (>= {cg.MARGE_MIN_PX})")
+    lignes.insert(0, f"règle : {cg.REGLE}")
+    lignes.insert(1, f"{n_hist} planches des passes 1 à 9 et FR3DV2-15 : cadre historique (pièces de Dummy 13), "
+                     f"publiées et gelées, jamais re-rendues ; {n_ok} planches nouvelles cadrées sur l'ossature")
+    etape("étape 8 — 12. cadre de chaque planche nouvelle calculé sur l'ossature, marge minimale mesurée ; aucun cadre "
+          "ne dépend d'une pièce provisoire", lignes, err)
+
+    # --- 13. planches publiées des passes 1 à 9 : intactes (empreinte de chaque PNG et de chaque -web.jpg)
+    lignes, err = publiees.controler(RACINE)
+    etape("étape 8 — 13. planches publiées des passes 1 à 9 intactes (aucun re-rendu en place)", lignes, err)
+
+
+def co_lire(p):
+    return json.loads(Path(p).read_text(encoding="utf-8"))
 
 
 N_LIGNES_DELTAS = 30
