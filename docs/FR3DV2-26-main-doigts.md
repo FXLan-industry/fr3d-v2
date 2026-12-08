@@ -143,3 +143,88 @@ cas 0 ne retire de nœud ; `ℓ` publié ≥ 0 et ≤ plafond. Chaque vérificat
 Aucune coque dessinée, aucune pièce déplacée. Les doigts restent au repos (B5 non balayé : les poses de flexion des
 doigts sont une dette nommée, elles ne sont pas inventées ici). Pas de preuve de complétude. Pas de nouveau balayage :
 seules les poses déjà évaluées sont relues ; le budget de temps (§ 5) en dépend.
+
+## 5. Résultats — la règle d'arrêt a joué pour les deux segments
+
+*Écrit après le commit de la méthode (`4f88a38`).* Calcul : `fr3d/blender/enveloppes_surface.py`, un processus Blender
+par segment, sur le cache et les résultats de FR3DV2-24 (aucun balayage neuf) : **58 s** (`main.L`) et **75 s**
+(`doigts.L`). Assemblage en Python pur (`--assembler`), quelques secondes. Chiffres bruts :
+`fr3d/articulations/enveloppes_main_doigts_arret.json`.
+
+**Une correction de mon code, pas de la règle.** Le premier assemblage lisait le champ `s` sans le plancher de −1 cm de la
+révision 5 bis (« ce qui n'est pas redit est inchangé », § 0) : des nœuds figés sous −1 cm comptaient pour leur valeur de
+gel, arbitraire. Corrigé avant toute conclusion ; le verdict ne change pas (c'est le volume qui arrête, ci-dessous).
+
+### 5.1 Les chiffres
+
+| segment | échantillons de peau | nœuds radiaux | volume ℓ·δ² aux niveaux 0 / 1 / 2 / 3 (cm³) | pas 1 → 2 : volume / ℓ max / p99 champ | pas 2 → 3 : volume / ℓ max / p99 champ |
+|---|---:|---:|---|---|---|
+| `doigts.L` (δ_s 0,1 cm, 103 pièces) | 16 950 | 70 938 | 1,114 / 0,574 / 0,444 / 0,346 | **−22,6 %** / 0,20 cm / 0,148 cm | −22,1 % / 0,15 cm / 0,358 cm |
+| `main.L` (δ_s 0,5 cm, 30 pièces) | 430 | 11 187 | 4,425 / 2,150 / **0,000** / 0,000 | **−100 %** / 1,00 cm / 1,005 cm | 0 % / 0,00 cm / 0,344 cm |
+
+**Verdict (§ 2.5, écrit avant) : les deux segments bougent de plus de 1 % au pas 1 → 2 ; ils s'arrêtent et se
+discutent. Rien n'est publié dans `enveloppes.json`** ; `main.L` y reste `reporté` (le contrôle 9 le vérifie), et
+`doigts.L` n'y entre pas. Le statut de grille et la prudence ne sont donc pas attribués : il n'y a pas d'enveloppe à
+qualifier. Pour `doigts.L`, `ℓ` tient le critère (0,20 cm ≤ 0,25) et le champ aussi au pas 1 → 2 (0,148 cm) : **c'est
+le volume seul qui l'arrête**, sur un volume minuscule.
+
+### 5.2 Ce qui arrête `ℓ`, échantillon par échantillon
+
+| segment, niveau | `ℓ > 0` | cause « silhouette » | « ossature propre » | « voisin » (qui) |
+|---|---:|---:|---:|---|
+| doigts.L, 0 | 673 | 14 134 | 1 012 | 1 804 (main.L 1 059, cuisse.L 745) |
+| doigts.L, 2 | 337 | 14 104 | 1 012 | 1 834 (cuisse.L 1 115, main.L 719) |
+| doigts.L, 3 | 283 | 14 099 | 1 012 | 1 839 (cuisse.L 1 168, main.L 671) |
+| main.L, 0 | 52 | 207 | 1 | 222 (cuisse.L 145, carpe 34, radius 29, doigts 14) |
+| main.L, 2 | **0** | 196 | 0 | 234 (cuisse.L 195, carpe 19, radius 12, doigts 8) |
+
+**Lecture.**
+1. **La silhouette, pas les voisins, est la première cause** : 83 % des échantillons de doigts (14 104 / 16 950) et 46 %
+   de ceux de la paume ont `ℓ = 0` parce que le **premier nœud** (0,05 cm au-dessus de l'ossature) est **hors du corps**.
+   L'ossature B5 touche ou dépasse la peau de référence de la main. Et la silhouette est lue sur **son champ à 0,5 cm**
+   (cache FR3DV2-24) : la grille fine de la peau des doigts mesure son propre côté au 1/10 mm, mais elle lit le corps à
+   la même maille d'un demi-centimètre qui avait fait sortir `main.L` du volumique. *Ce n'était pas écrit dans la méthode
+   (§ 2.2 dit « la silhouette, lue à la pose de référence ») et c'est le point faible.*
+2. **Le reste est la main pendante contre la cuisse** (A1 seule) : chaque niveau de la grille de A1 rapproche des poses
+   de contact, la cuisse grignote les derniers échantillons libres, et sur un volume de 0,3 à 1 cm³ chaque pas en retire
+   un cinquième. Le **même mécanisme** qu'avant_bras.L et cuisse.L (§ 7.2–7.5 de FR3DV2-24), vu de la main.
+3. **`main.L` à 0** au niveau 2 : aucune peau de paume n'est libre de 0,35 cm (seuil) à la fois du corps et de la cuisse
+   dans toutes les poses balayées. Ce n'est pas un défaut de convergence de `ℓ` (il est nul et stable de 2 à 3), c'est
+   l'absence d'enveloppe.
+
+### 5.3 La dette rejouée : « main en bec, bras écarté »
+
+`A1_lombaire/centre/inclinaison_gauche/FR2_sq_main_index_ipd_bec_flexion.L / D13_thigh.L`, côté `doigts.L`, paire
+`cuisse.L / doigts.L`, pose A1 inclinaison 37° + B2.L abduction 13° : **cas 2** (admissible, B2.L.abduction hors des
+DDL balayés de la zone « bras contre la hanche »). Marge observée sur la grille fine : **30 999 nœuds radiaux sous le
+seuil**, marge minimale **−4,61 cm** (les doigts dans la cuisse). **Aucun n'est dans l'enveloppe du niveau 2** :
+les échantillons qu'elle touche sont déjà à `ℓ = 0`. Elle ne retire donc rien de plus ; elle aurait retiré au statut
+`retirée sur mesure, pose de la table hors balayage` si une enveloppe existait là.
+
+Les **31 unités** de la table qui touchent la main sont classées par `classer_recoupement`, une entrée à la fois
+(artefact d'arrêt, `classement_table` et `marge_observee_table`) : `doigts.L` 14 (12 cas 2, 2 cas 0), `main.L` 17
+(10 cas 2, 7 cas 0) ; **aucun cas 1**, **aucun cas 0 ne retire de nœud**, et **aucune unité ne retire un nœud de
+l'enveloppe du niveau 2** (elle est vide là où elles portent). Décompte des nœuds retirés par plusieurs poses : 0.
+
+### 5.4 `main.L` n'est pas un segment comme les autres
+
+**L'échantillonnage surfacique a rendu possible ce que le volumique ne rendait pas : mesurer l'espace libre au-dessus
+de chaque phalange (pas 0,1 cm, d_A exact) au lieu d'une maille de 0,5 cm plus grosse que le doigt — et c'est ce qui
+montre qu'il n'y a presque rien à mesurer : à cette résolution, la peau de référence colle à l'ossature B5, et le corps
+lu à 0,5 cm suffit à vider l'enveloppe.**
+
+## 6. Ce qui reste, et ce qui est à trancher (pas tranché ici)
+
+1. **La silhouette de la main au pas des doigts.** Lire le corps par son maillage (BVH exact), comme `d_A`, au lieu du
+   champ à 0,5 cm. C'est une révision de méthode (§ 2.2), à écrire avant calcul ; coût : quelques secondes de plus
+   par segment (70 938 nœuds). Si l'ossature B5 dépasse réellement la peau, `ℓ` restera nul : ce sera alors une
+   question de **dimensionnement de B5** (rayon des phalanges contre épaisseur des doigts de la silhouette), pas
+   d'enveloppe.
+2. **La règle d'arrêt « 1 % du volume »** juge mal un volume de 0,3 à 1 cm³ : pour `doigts.L`, `ℓ` et le champ tiennent
+   au pas 1 → 2, et le volume perd 0,13 cm³. À discuter : garder le volume comme juge (il a arrêté), ou revenir à
+   `ℓ` + champ (révision 5) avec le volume publié seulement, comme pour les autres segments.
+3. **Main pendante contre la cuisse** : même nature que les poches d'avant_bras.L et de cuisse.L — zone de compression,
+   place de la sous-couche souple de la phase 2.
+4. **Phase 2, inchangé** : les poses admissibles hors table (§ 7.6 de FR3DV2-24) ne rouvrent pas le balayage ; la
+   flexion des doigts (B5) n'est toujours pas balayée.
+

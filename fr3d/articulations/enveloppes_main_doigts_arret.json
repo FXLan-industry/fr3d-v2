@@ -1,0 +1,1054 @@
+{
+ "ticket": "FR3DV2-26",
+ "regle_surface": {
+  "segments": [
+   "doigts.L",
+   "main.L"
+  ],
+  "pas_peau_cm": {
+   "main.L": 0.5,
+   "doigts.L": 0.1
+  },
+  "pas_radial_cm": 0.05,
+  "plafond_cm": 4.5,
+  "sur_echantillonnage": 4.0,
+  "graine": 26,
+  "bloc_cm": 1.0,
+  "volume_arret_relatif": 0.01,
+  "artefact_arret": "fr3d/articulations/enveloppes_main_doigts_arret.json"
+ },
+ "arretes": {
+  "doigts.L": {
+   "regle": "§ 2.5 : volume > 1 % entre n et n+1 — le segment s'arrête et se discute",
+   "pas_qui_arretent": [
+    {
+     "pas": "1 -> 2",
+     "l_variation_max_cm": 0.2,
+     "champ_p99_cm": 0.1478,
+     "champ_max_cm": 0.4674,
+     "noeuds_suivis": 70938,
+     "volume_ecart_relatif": -0.22648,
+     "echantillons_qui_bougent": 0
+    }
+   ],
+   "niveaux": [
+    {
+     "niveau": 0,
+     "volume_cm3": 1.114,
+     "l_moyen_cm": 0.0066,
+     "l_nul": 16277
+    },
+    {
+     "niveau": 1,
+     "volume_cm3": 0.574,
+     "l_moyen_cm": 0.0034,
+     "l_nul": 16548
+    },
+    {
+     "niveau": 2,
+     "volume_cm3": 0.444,
+     "l_moyen_cm": 0.0026,
+     "l_nul": 16613
+    },
+    {
+     "niveau": 3,
+     "volume_cm3": 0.346,
+     "l_moyen_cm": 0.002,
+     "l_nul": 16667
+    }
+   ],
+   "convergence": [
+    {
+     "pas": "1 -> 2",
+     "l_variation_max_cm": 0.2,
+     "champ_p99_cm": 0.1478,
+     "champ_max_cm": 0.4674,
+     "noeuds_suivis": 70938,
+     "volume_ecart_relatif": -0.22648,
+     "echantillons_qui_bougent": 0
+    },
+    {
+     "pas": "2 -> 3",
+     "l_variation_max_cm": 0.15,
+     "champ_p99_cm": 0.358,
+     "champ_max_cm": 0.6052,
+     "noeuds_suivis": 70938,
+     "volume_ecart_relatif": -0.22072,
+     "echantillons_qui_bougent": 0
+    }
+   ],
+   "causes": [
+    {
+     "niveau": 0,
+     "l_positif": 673,
+     "cause": {
+      "ossature propre": 1012,
+      "silhouette": 14134,
+      "voisin": 1804
+     },
+     "voisin_qui_arrete": {
+      "main.L": 1059,
+      "cuisse.L": 745
+     }
+    },
+    {
+     "niveau": 1,
+     "l_positif": 402,
+     "cause": {
+      "ossature propre": 1012,
+      "silhouette": 14110,
+      "voisin": 1828
+     },
+     "voisin_qui_arrete": {
+      "cuisse.L": 1046,
+      "main.L": 782
+     }
+    },
+    {
+     "niveau": 2,
+     "l_positif": 337,
+     "cause": {
+      "ossature propre": 1012,
+      "silhouette": 14104,
+      "voisin": 1834
+     },
+     "voisin_qui_arrete": {
+      "cuisse.L": 1115,
+      "main.L": 719
+     }
+    },
+    {
+     "niveau": 3,
+     "l_positif": 283,
+     "cause": {
+      "ossature propre": 1012,
+      "silhouette": 14099,
+      "voisin": 1839
+     },
+     "voisin_qui_arrete": {
+      "cuisse.L": 1168,
+      "main.L": 671
+     }
+    }
+   ],
+   "echantillons": 16950,
+   "noeuds_radiaux": 70938,
+   "pas_peau_cm": 0.1,
+   "paires": {
+    "avant_bras.L": {
+     "zone": "poignet.L",
+     "poses_de": "avant_bras.L / doigts.L",
+     "lecture": "champ 0,5 cm (cache FR3DV2-24)",
+     "poses": {
+      "0": 257,
+      "1": 1319,
+      "2": 9358,
+      "3": 0
+     },
+     "duree_s": 7.4
+    },
+    "bassin": {
+     "zone": "bras_hanche.L",
+     "poses_de": "bassin / doigts.L",
+     "lecture": "champ 0,5 cm (cache FR3DV2-24)",
+     "poses": {
+      "0": 151,
+      "1": 741,
+      "2": 5178,
+      "3": 38580
+     },
+     "duree_s": 17.4
+    },
+    "carpe.L": {
+     "zone": "poignet.L",
+     "poses_de": "carpe.L / main.L",
+     "lecture": "champ 0,5 cm (cache FR3DV2-24)",
+     "poses": {
+      "0": 5,
+      "1": 3,
+      "2": 6,
+      "3": 12
+     },
+     "duree_s": 0.1
+    },
+    "cuisse.L": {
+     "zone": "bras_hanche.L",
+     "poses_de": "cuisse.L / doigts.L",
+     "lecture": "champ 0,5 cm (cache FR3DV2-24)",
+     "poses": {
+      "0": 151,
+      "1": 741,
+      "2": 5178,
+      "3": 38580
+     },
+     "duree_s": 22.5
+    },
+    "lombaire_1": {
+     "zone": "bras_hanche.L",
+     "poses_de": "lombaire_1 / main.L",
+     "lecture": "champ 0,5 cm (cache FR3DV2-24)",
+     "poses": {
+      "0": 151,
+      "1": 741,
+      "2": 5178,
+      "3": 0
+     },
+     "duree_s": 1.2
+    },
+    "lombaire_2": {
+     "zone": "bras_hanche.L",
+     "poses_de": "lombaire_2 / main.L",
+     "lecture": "champ 0,5 cm (cache FR3DV2-24)",
+     "poses": {
+      "0": 151,
+      "1": 741,
+      "2": 5178,
+      "3": 0
+     },
+     "duree_s": 1.1
+    },
+    "lombaire_3": {
+     "zone": "bras_hanche.L",
+     "poses_de": "lombaire_3 / main.L",
+     "lecture": "champ 0,5 cm (cache FR3DV2-24)",
+     "poses": {
+      "0": 151,
+      "1": 741,
+      "2": 5178,
+      "3": 0
+     },
+     "duree_s": 1.1
+    },
+    "main.L": {
+     "zone": "poignet.L",
+     "poses_de": "repos (0 DDL)",
+     "lecture": "BVH exact",
+     "poses": {
+      "0": 1,
+      "1": 1,
+      "2": 1,
+      "3": 1
+     }
+    },
+    "radius.L": {
+     "zone": "poignet.L",
+     "poses_de": "main.L / radius.L",
+     "lecture": "champ 0,5 cm (cache FR3DV2-24)",
+     "poses": {
+      "0": 33,
+      "1": 73,
+      "2": 272,
+      "3": 1048
+     },
+     "duree_s": 3.9
+    }
+   },
+   "classement_table": [
+    {
+     "entree": "A1_lombaire/centre/inclinaison_gauche/FR2_sq_main_index_ipd_bec_flexion.L / D13_thigh.L",
+     "voisin": "cuisse.L",
+     "paire": "cuisse.L / doigts.L",
+     "cas": 2,
+     "admissible": true,
+     "dans_le_domaine_balaye": false,
+     "pose_modele": {
+      "A1.inclinaison": 37.0,
+      "B2.L.abduction": 13.0
+     }
+    },
+    {
+     "entree": "B2_epaule/L/abduction+rotation_externe/FR2_sq_main_pouce_bout.L / FR2_sq_epaule_cuvette_haut_avant.R",
+     "voisin": "bras.R",
+     "paire": "bras.R / doigts.L",
+     "cas": 2,
+     "admissible": true,
+     "dans_le_domaine_balaye": false,
+     "pose_modele": {
+      "B2.L.abduction": 181.969,
+      "B2.L.rotation": 91.969,
+      "B3.L.flexion": 90.0
+     }
+    },
+    {
+     "entree": "B2_epaule/L/flexion+rotation_interne/FR2_sq_main_pouce_bout.L / FR2_sq_epaule_cuvette_haut_arriere.R",
+     "voisin": "bras.R",
+     "paire": "bras.R / doigts.L",
+     "cas": 2,
+     "admissible": true,
+     "dans_le_domaine_balaye": false,
+     "pose_modele": {
+      "B2.L.flexion": 181.969,
+      "B2.L.rotation": -61.969,
+      "B3.L.flexion": 90.0
+     }
+    },
+    {
+     "entree": "B2_epaule/L/rotation_interne/FR2_sq_main_pouce_ip_joue_r.L / D13_upper_arm.R",
+     "voisin": "bras.R",
+     "paire": "bras.R / doigts.L",
+     "cas": 2,
+     "admissible": true,
+     "dans_le_domaine_balaye": false,
+     "pose_modele": {
+      "B2.L.rotation": -61.969,
+      "B3.L.flexion": 90.0
+     }
+    },
+    {
+     "entree": "B3_coude/L/flexion+pronation/FR2_sq_main_pouce_ip_joue_c.L / FR2_sq_cou_r1_ergot",
+     "voisin": "cou",
+     "paire": "cou / doigts.L",
+     "cas": 2,
+     "admissible": true,
+     "dans_le_domaine_balaye": false,
+     "pose_modele": {
+      "B3.L.flexion": 145.0,
+      "B4.L.pronation": 81.938
+     }
+    },
+    {
+     "entree": "B3_coude/L/flexion/FR2_sq_main_pouce_bout.L / FR2_sq_cou_r1_couronne",
+     "voisin": "cou",
+     "paire": "cou / doigts.L",
+     "cas": 2,
+     "admissible": true,
+     "dans_le_domaine_balaye": false,
+     "pose_modele": {
+      "B3.L.flexion": 145.0
+     }
+    },
+    {
+     "entree": "B4_poignet/L/extension+inclinaison_radiale/FR2_sq_main_pouce_ip_joue_c.L / D13_chest",
+     "voisin": "thorax",
+     "paire": "doigts.L / thorax",
+     "cas": 2,
+     "admissible": true,
+     "dans_le_domaine_balaye": false,
+     "pose_modele": {
+      "B3.L.flexion": 90.0,
+      "B4.L.flexion": -72.0,
+      "B4.L.inclinaison": 22.125
+     }
+    },
+    {
+     "entree": "B4_poignet/L/flexion+inclinaison_cubitale/FR2_sq_main_auriculaire_ipd_joue_c.L / FR2_sq_hanche_butee_flexion.L",
+     "voisin": "bassin",
+     "paire": "bassin / doigts.L",
+     "cas": 2,
+     "admissible": true,
+     "dans_le_domaine_balaye": false,
+     "pose_modele": {
+      "B3.L.flexion": 90.0,
+      "B4.L.flexion": 81.938,
+      "B4.L.inclinaison": -32.125
+     }
+    },
+    {
+     "entree": "B4_poignet/L/flexion+inclinaison_cubitale/FR2_sq_main_auriculaire_ipd_joue_c.L / FR2_sq_hanche_coque_haut.L",
+     "voisin": "cuisse.L",
+     "paire": "cuisse.L / doigts.L",
+     "cas": 2,
+     "admissible": true,
+     "dans_le_domaine_balaye": false,
+     "pose_modele": {
+      "B3.L.flexion": 90.0,
+      "B4.L.flexion": 81.938,
+      "B4.L.inclinaison": -32.125
+     }
+    },
+    {
+     "entree": "B4_poignet/L/flexion+inclinaison_cubitale/FR2_sq_main_pouce_cmc_manchon.L / D13_forearm.L",
+     "voisin": "avant_bras.L",
+     "paire": "avant_bras.L / doigts.L",
+     "cas": 0,
+     "admissible": true,
+     "dans_le_domaine_balaye": true,
+     "pose_modele": {
+      "B3.L.flexion": 90.0,
+      "B4.L.flexion": 81.938,
+      "B4.L.inclinaison": -32.125
+     }
+    },
+    {
+     "entree": "B4_poignet/L/flexion/FR2_sq_main_pouce_cmc_manchon.L / D13_forearm.L",
+     "voisin": "avant_bras.L",
+     "paire": "avant_bras.L / doigts.L",
+     "cas": 0,
+     "admissible": true,
+     "dans_le_domaine_balaye": true,
+     "pose_modele": {
+      "B3.L.flexion": 90.0,
+      "B4.L.flexion": 81.938
+     }
+    },
+    {
+     "entree": "B4_poignet/L/flexion/FR2_sq_main_pouce_mcp_joue_r.L / FR2_sq_lombaire_r4_couronne",
+     "voisin": "thorax",
+     "paire": "doigts.L / thorax",
+     "cas": 2,
+     "admissible": true,
+     "dans_le_domaine_balaye": false,
+     "pose_modele": {
+      "B3.L.flexion": 90.0,
+      "B4.L.flexion": 81.938
+     }
+    },
+    {
+     "entree": "B4_poignet/L/inclinaison_radiale/FR2_sq_main_pouce_ip_joue_r.L / D13_chest",
+     "voisin": "thorax",
+     "paire": "doigts.L / thorax",
+     "cas": 2,
+     "admissible": true,
+     "dans_le_domaine_balaye": false,
+     "pose_modele": {
+      "B3.L.flexion": 90.0,
+      "B4.L.inclinaison": 22.125
+     }
+    },
+    {
+     "entree": "B4_poignet/L/pronation/FR2_sq_main_pouce_cmc_manchon.L / FR2_sq_lombaire_r4_plateau",
+     "voisin": "lombaire_3",
+     "paire": "doigts.L / lombaire_3",
+     "cas": 2,
+     "admissible": true,
+     "dans_le_domaine_balaye": false,
+     "pose_modele": {
+      "B3.L.flexion": 90.0,
+      "B4.L.pronation": 81.938
+     }
+    }
+   ],
+   "marge_observee_table": {
+    "A1_lombaire/centre/inclinaison_gauche/FR2_sq_main_index_ipd_bec_flexion.L / D13_thigh.L": {
+     "noeuds_sous_le_seuil": 30999,
+     "dans_l_enveloppe_du_niveau_2": 0,
+     "echantillons_touches": 0,
+     "marge_min_cm": -4.6135
+    },
+    "B2_epaule/L/abduction+rotation_externe/FR2_sq_main_pouce_bout.L / FR2_sq_epaule_cuvette_haut_avant.R": {
+     "noeuds_sous_le_seuil": 0,
+     "dans_l_enveloppe_du_niveau_2": 0,
+     "echantillons_touches": 0,
+     "marge_min_cm": Infinity
+    },
+    "B2_epaule/L/flexion+rotation_interne/FR2_sq_main_pouce_bout.L / FR2_sq_epaule_cuvette_haut_arriere.R": {
+     "noeuds_sous_le_seuil": 0,
+     "dans_l_enveloppe_du_niveau_2": 0,
+     "echantillons_touches": 0,
+     "marge_min_cm": Infinity
+    },
+    "B2_epaule/L/rotation_interne/FR2_sq_main_pouce_ip_joue_r.L / D13_upper_arm.R": {
+     "noeuds_sous_le_seuil": 0,
+     "dans_l_enveloppe_du_niveau_2": 0,
+     "echantillons_touches": 0,
+     "marge_min_cm": 4.6297
+    },
+    "B3_coude/L/flexion+pronation/FR2_sq_main_pouce_ip_joue_c.L / FR2_sq_cou_r1_ergot": {
+     "noeuds_sous_le_seuil": 0,
+     "dans_l_enveloppe_du_niveau_2": 0,
+     "echantillons_touches": 0,
+     "marge_min_cm": Infinity
+    },
+    "B3_coude/L/flexion/FR2_sq_main_pouce_bout.L / FR2_sq_cou_r1_couronne": {
+     "noeuds_sous_le_seuil": 0,
+     "dans_l_enveloppe_du_niveau_2": 0,
+     "echantillons_touches": 0,
+     "marge_min_cm": Infinity
+    },
+    "B4_poignet/L/extension+inclinaison_radiale/FR2_sq_main_pouce_ip_joue_c.L / D13_chest": {
+     "noeuds_sous_le_seuil": 0,
+     "dans_l_enveloppe_du_niveau_2": 0,
+     "echantillons_touches": 0,
+     "marge_min_cm": Infinity
+    },
+    "B4_poignet/L/flexion+inclinaison_cubitale/FR2_sq_main_auriculaire_ipd_joue_c.L / FR2_sq_hanche_butee_flexion.L": {
+     "noeuds_sous_le_seuil": 0,
+     "dans_l_enveloppe_du_niveau_2": 0,
+     "echantillons_touches": 0,
+     "marge_min_cm": Infinity
+    },
+    "B4_poignet/L/flexion+inclinaison_cubitale/FR2_sq_main_auriculaire_ipd_joue_c.L / FR2_sq_hanche_coque_haut.L": {
+     "noeuds_sous_le_seuil": 0,
+     "dans_l_enveloppe_du_niveau_2": 0,
+     "echantillons_touches": 0,
+     "marge_min_cm": Infinity
+    },
+    "B4_poignet/L/flexion+inclinaison_cubitale/FR2_sq_main_pouce_cmc_manchon.L / D13_forearm.L": {
+     "noeuds_sous_le_seuil": 42,
+     "dans_l_enveloppe_du_niveau_2": 0,
+     "echantillons_touches": 0,
+     "marge_min_cm": -0.1524
+    },
+    "B4_poignet/L/flexion/FR2_sq_main_pouce_cmc_manchon.L / D13_forearm.L": {
+     "noeuds_sous_le_seuil": 36,
+     "dans_l_enveloppe_du_niveau_2": 0,
+     "echantillons_touches": 0,
+     "marge_min_cm": -0.0415
+    },
+    "B4_poignet/L/flexion/FR2_sq_main_pouce_mcp_joue_r.L / FR2_sq_lombaire_r4_couronne": {
+     "noeuds_sous_le_seuil": 0,
+     "dans_l_enveloppe_du_niveau_2": 0,
+     "echantillons_touches": 0,
+     "marge_min_cm": Infinity
+    },
+    "B4_poignet/L/inclinaison_radiale/FR2_sq_main_pouce_ip_joue_r.L / D13_chest": {
+     "noeuds_sous_le_seuil": 0,
+     "dans_l_enveloppe_du_niveau_2": 0,
+     "echantillons_touches": 0,
+     "marge_min_cm": Infinity
+    },
+    "B4_poignet/L/pronation/FR2_sq_main_pouce_cmc_manchon.L / FR2_sq_lombaire_r4_plateau": {
+     "noeuds_sous_le_seuil": 0,
+     "dans_l_enveloppe_du_niveau_2": 0,
+     "echantillons_touches": 0,
+     "marge_min_cm": Infinity
+    }
+   }
+  },
+  "main.L": {
+   "regle": "§ 2.5 : volume > 1 % entre n et n+1 — le segment s'arrête et se discute",
+   "pas_qui_arretent": [
+    {
+     "pas": "1 -> 2",
+     "l_variation_max_cm": 1.0,
+     "champ_p99_cm": 1.0052,
+     "champ_max_cm": 1.4405,
+     "noeuds_suivis": 11187,
+     "volume_ecart_relatif": -1.0,
+     "echantillons_qui_bougent": 13
+    }
+   ],
+   "niveaux": [
+    {
+     "niveau": 0,
+     "volume_cm3": 4.425,
+     "l_moyen_cm": 0.0412,
+     "l_nul": 378
+    },
+    {
+     "niveau": 1,
+     "volume_cm3": 2.15,
+     "l_moyen_cm": 0.02,
+     "l_nul": 393
+    },
+    {
+     "niveau": 2,
+     "volume_cm3": 0.0,
+     "l_moyen_cm": 0.0,
+     "l_nul": 430
+    },
+    {
+     "niveau": 3,
+     "volume_cm3": 0.0,
+     "l_moyen_cm": 0.0,
+     "l_nul": 430
+    }
+   ],
+   "convergence": [
+    {
+     "pas": "1 -> 2",
+     "l_variation_max_cm": 1.0,
+     "champ_p99_cm": 1.0052,
+     "champ_max_cm": 1.4405,
+     "noeuds_suivis": 11187,
+     "volume_ecart_relatif": -1.0,
+     "echantillons_qui_bougent": 13
+    },
+    {
+     "pas": "2 -> 3",
+     "l_variation_max_cm": 0.0,
+     "champ_p99_cm": 0.3439,
+     "champ_max_cm": 0.4701,
+     "noeuds_suivis": 11187,
+     "volume_ecart_relatif": 0.0,
+     "echantillons_qui_bougent": 0
+    }
+   ],
+   "causes": [
+    {
+     "niveau": 0,
+     "l_positif": 52,
+     "cause": {
+      "ossature propre": 1,
+      "silhouette": 207,
+      "voisin": 222
+     },
+     "voisin_qui_arrete": {
+      "cuisse.L": 145,
+      "carpe.L": 34,
+      "radius.L": 29,
+      "doigts.L": 14
+     }
+    },
+    {
+     "niveau": 1,
+     "l_positif": 37,
+     "cause": {
+      "ossature propre": 1,
+      "silhouette": 202,
+      "voisin": 227
+     },
+     "voisin_qui_arrete": {
+      "cuisse.L": 168,
+      "carpe.L": 30,
+      "radius.L": 19,
+      "doigts.L": 10
+     }
+    },
+    {
+     "niveau": 2,
+     "l_positif": 0,
+     "cause": {
+      "silhouette": 196,
+      "voisin": 234
+     },
+     "voisin_qui_arrete": {
+      "cuisse.L": 195,
+      "carpe.L": 19,
+      "radius.L": 12,
+      "doigts.L": 8
+     }
+    },
+    {
+     "niveau": 3,
+     "l_positif": 0,
+     "cause": {
+      "silhouette": 196,
+      "voisin": 234
+     },
+     "voisin_qui_arrete": {
+      "cuisse.L": 199,
+      "carpe.L": 17,
+      "radius.L": 10,
+      "doigts.L": 8
+     }
+    }
+   ],
+   "echantillons": 430,
+   "noeuds_radiaux": 11187,
+   "pas_peau_cm": 0.5,
+   "paires": {
+    "avant_bras.L": {
+     "zone": "poignet.L",
+     "poses_de": "avant_bras.L / main.L",
+     "lecture": "champ 0,5 cm (cache FR3DV2-24)",
+     "poses": {
+      "0": 257,
+      "1": 1319,
+      "2": 9358,
+      "3": 0
+     },
+     "duree_s": 5.6
+    },
+    "bassin": {
+     "zone": "bras_hanche.L",
+     "poses_de": "bassin / main.L",
+     "lecture": "champ 0,5 cm (cache FR3DV2-24)",
+     "poses": {
+      "0": 151,
+      "1": 741,
+      "2": 5178,
+      "3": 38580
+     },
+     "duree_s": 14.1
+    },
+    "carpe.L": {
+     "zone": "poignet.L",
+     "poses_de": "carpe.L / main.L",
+     "lecture": "champ 0,5 cm (cache FR3DV2-24)",
+     "poses": {
+      "0": 5,
+      "1": 3,
+      "2": 6,
+      "3": 12
+     },
+     "duree_s": 0.0
+    },
+    "cuisse.L": {
+     "zone": "bras_hanche.L",
+     "poses_de": "cuisse.L / main.L",
+     "lecture": "champ 0,5 cm (cache FR3DV2-24)",
+     "poses": {
+      "0": 151,
+      "1": 741,
+      "2": 5178,
+      "3": 38580
+     },
+     "duree_s": 13.5
+    },
+    "doigts.L": {
+     "zone": "poignet.L",
+     "poses_de": "repos (0 DDL)",
+     "lecture": "BVH exact",
+     "poses": {
+      "0": 1,
+      "1": 1,
+      "2": 1,
+      "3": 1
+     }
+    },
+    "lombaire_1": {
+     "zone": "bras_hanche.L",
+     "poses_de": "lombaire_1 / main.L",
+     "lecture": "champ 0,5 cm (cache FR3DV2-24)",
+     "poses": {
+      "0": 151,
+      "1": 741,
+      "2": 5178,
+      "3": 0
+     },
+     "duree_s": 1.5
+    },
+    "lombaire_2": {
+     "zone": "bras_hanche.L",
+     "poses_de": "lombaire_2 / main.L",
+     "lecture": "champ 0,5 cm (cache FR3DV2-24)",
+     "poses": {
+      "0": 151,
+      "1": 741,
+      "2": 5178,
+      "3": 0
+     },
+     "duree_s": 1.3
+    },
+    "lombaire_3": {
+     "zone": "bras_hanche.L",
+     "poses_de": "lombaire_3 / main.L",
+     "lecture": "champ 0,5 cm (cache FR3DV2-24)",
+     "poses": {
+      "0": 151,
+      "1": 741,
+      "2": 5178,
+      "3": 0
+     },
+     "duree_s": 1.3
+    },
+    "radius.L": {
+     "zone": "poignet.L",
+     "poses_de": "main.L / radius.L",
+     "lecture": "champ 0,5 cm (cache FR3DV2-24)",
+     "poses": {
+      "0": 33,
+      "1": 73,
+      "2": 272,
+      "3": 1048
+     },
+     "duree_s": 1.4
+    }
+   },
+   "classement_table": [
+    {
+     "entree": "A1_lombaire/centre/extension+rotation_gauche/FR2_sq_main_auriculaire_mcp_joue_c.L / D13_thigh.L",
+     "voisin": "cuisse.L",
+     "paire": "cuisse.L / main.L",
+     "cas": 0,
+     "admissible": true,
+     "dans_le_domaine_balaye": true,
+     "pose_modele": {
+      "A1.flexion": -27.0,
+      "A1.rotation": 47.248
+     }
+    },
+    {
+     "entree": "B4_poignet/L/extension+inclinaison_radiale/FR2_sq_main_paume.L / D13_forearm.L",
+     "voisin": "avant_bras.L",
+     "paire": "avant_bras.L / main.L",
+     "cas": 0,
+     "admissible": true,
+     "dans_le_domaine_balaye": true,
+     "pose_modele": {
+      "B3.L.flexion": 90.0,
+      "B4.L.flexion": -72.0,
+      "B4.L.inclinaison": 22.125
+     }
+    },
+    {
+     "entree": "B4_poignet/L/extension+inclinaison_radiale/FR2_sq_main_paume.L / FR2_sq_hanche_coque_haut.L",
+     "voisin": "cuisse.L",
+     "paire": "cuisse.L / main.L",
+     "cas": 2,
+     "admissible": true,
+     "dans_le_domaine_balaye": false,
+     "pose_modele": {
+      "B3.L.flexion": 90.0,
+      "B4.L.flexion": -72.0,
+      "B4.L.inclinaison": 22.125
+     }
+    },
+    {
+     "entree": "B4_poignet/L/extension/FR2_sq_main_paume.L / D13_forearm.L",
+     "voisin": "avant_bras.L",
+     "paire": "avant_bras.L / main.L",
+     "cas": 0,
+     "admissible": true,
+     "dans_le_domaine_balaye": true,
+     "pose_modele": {
+      "B3.L.flexion": 90.0,
+      "B4.L.flexion": -72.0
+     }
+    },
+    {
+     "entree": "B4_poignet/L/extension/FR2_sq_main_paume.L / FR2_sq_hanche_butee_flexion.L",
+     "voisin": "bassin",
+     "paire": "bassin / main.L",
+     "cas": 2,
+     "admissible": true,
+     "dans_le_domaine_balaye": false,
+     "pose_modele": {
+      "B3.L.flexion": 90.0,
+      "B4.L.flexion": -72.0
+     }
+    },
+    {
+     "entree": "B4_poignet/L/extension/FR2_sq_main_paume.L / FR2_sq_hanche_coque_haut.L",
+     "voisin": "cuisse.L",
+     "paire": "cuisse.L / main.L",
+     "cas": 2,
+     "admissible": true,
+     "dans_le_domaine_balaye": false,
+     "pose_modele": {
+      "B3.L.flexion": 90.0,
+      "B4.L.flexion": -72.0
+     }
+    },
+    {
+     "entree": "B4_poignet/L/flexion/FR2_sq_main_auriculaire_mcp_joue_c.L / FR2_sq_hanche_coque_haut.L",
+     "voisin": "cuisse.L",
+     "paire": "cuisse.L / main.L",
+     "cas": 2,
+     "admissible": true,
+     "dans_le_domaine_balaye": false,
+     "pose_modele": {
+      "B3.L.flexion": 90.0,
+      "B4.L.flexion": 81.938
+     }
+    },
+    {
+     "entree": "B4_poignet/L/inclinaison_cubitale/FR2_sq_main_paume.L / D13_forearm.L",
+     "voisin": "avant_bras.L",
+     "paire": "avant_bras.L / main.L",
+     "cas": 0,
+     "admissible": true,
+     "dans_le_domaine_balaye": true,
+     "pose_modele": {
+      "B3.L.flexion": 90.0,
+      "B4.L.inclinaison": -32.125
+     }
+    },
+    {
+     "entree": "B4_poignet/L/inclinaison_cubitale/FR2_sq_main_paume.L / FR2_sq_hanche_butee_flexion.L",
+     "voisin": "bassin",
+     "paire": "bassin / main.L",
+     "cas": 2,
+     "admissible": true,
+     "dans_le_domaine_balaye": false,
+     "pose_modele": {
+      "B3.L.flexion": 90.0,
+      "B4.L.inclinaison": -32.125
+     }
+    },
+    {
+     "entree": "B4_poignet/L/inclinaison_cubitale/FR2_sq_main_paume.L / FR2_sq_hanche_coque_haut.L",
+     "voisin": "cuisse.L",
+     "paire": "cuisse.L / main.L",
+     "cas": 2,
+     "admissible": true,
+     "dans_le_domaine_balaye": false,
+     "pose_modele": {
+      "B3.L.flexion": 90.0,
+      "B4.L.inclinaison": -32.125
+     }
+    },
+    {
+     "entree": "B4_poignet/L/inclinaison_radiale/FR2_sq_main_paume.L / FR2_sq_hanche_coque_haut.L",
+     "voisin": "cuisse.L",
+     "paire": "cuisse.L / main.L",
+     "cas": 2,
+     "admissible": true,
+     "dans_le_domaine_balaye": false,
+     "pose_modele": {
+      "B3.L.flexion": 90.0,
+      "B4.L.inclinaison": 22.125
+     }
+    },
+    {
+     "entree": "B4_poignet/L/inclinaison_radiale/FR2_sq_main_pouce_cmc_axe.L / D13_forearm.L",
+     "voisin": "avant_bras.L",
+     "paire": "avant_bras.L / main.L",
+     "cas": 0,
+     "admissible": true,
+     "dans_le_domaine_balaye": true,
+     "pose_modele": {
+      "B3.L.flexion": 90.0,
+      "B4.L.inclinaison": 22.125
+     }
+    },
+    {
+     "entree": "B4_poignet/L/pronation/FR2_sq_main_paume.L / FR2_sq_hanche_coque_haut.L",
+     "voisin": "cuisse.L",
+     "paire": "cuisse.L / main.L",
+     "cas": 2,
+     "admissible": true,
+     "dans_le_domaine_balaye": false,
+     "pose_modele": {
+      "B3.L.flexion": 90.0,
+      "B4.L.pronation": 81.938
+     }
+    },
+    {
+     "entree": "B4_poignet/L/pronation/FR2_sq_main_pouce_cmc_axe.L / D13_forearm.L",
+     "voisin": "avant_bras.L",
+     "paire": "avant_bras.L / main.L",
+     "cas": 0,
+     "admissible": true,
+     "dans_le_domaine_balaye": true,
+     "pose_modele": {
+      "B3.L.flexion": 90.0,
+      "B4.L.pronation": 81.938
+     }
+    },
+    {
+     "entree": "B4_poignet/L/supination/FR2_sq_main_paume.L / FR2_sq_hanche_butee_flexion.L",
+     "voisin": "bassin",
+     "paire": "bassin / main.L",
+     "cas": 2,
+     "admissible": true,
+     "dans_le_domaine_balaye": false,
+     "pose_modele": {
+      "B3.L.flexion": 90.0,
+      "B4.L.pronation": -81.938
+     }
+    },
+    {
+     "entree": "B4_poignet/L/supination/FR2_sq_main_paume.L / FR2_sq_hanche_coque_haut.L",
+     "voisin": "cuisse.L",
+     "paire": "cuisse.L / main.L",
+     "cas": 2,
+     "admissible": true,
+     "dans_le_domaine_balaye": false,
+     "pose_modele": {
+      "B3.L.flexion": 90.0,
+      "B4.L.pronation": -81.938
+     }
+    },
+    {
+     "entree": "B4_poignet/L/supination/FR2_sq_main_pouce_cmc_axe.L / D13_forearm.L",
+     "voisin": "avant_bras.L",
+     "paire": "avant_bras.L / main.L",
+     "cas": 0,
+     "admissible": true,
+     "dans_le_domaine_balaye": true,
+     "pose_modele": {
+      "B3.L.flexion": 90.0,
+      "B4.L.pronation": -81.938
+     }
+    }
+   ],
+   "marge_observee_table": {
+    "A1_lombaire/centre/extension+rotation_gauche/FR2_sq_main_auriculaire_mcp_joue_c.L / D13_thigh.L": {
+     "noeuds_sous_le_seuil": 1318,
+     "dans_l_enveloppe_du_niveau_2": 0,
+     "echantillons_touches": 0,
+     "marge_min_cm": -2.3013
+    },
+    "B4_poignet/L/extension+inclinaison_radiale/FR2_sq_main_paume.L / D13_forearm.L": {
+     "noeuds_sous_le_seuil": 0,
+     "dans_l_enveloppe_du_niveau_2": 0,
+     "echantillons_touches": 0,
+     "marge_min_cm": 1.221
+    },
+    "B4_poignet/L/extension+inclinaison_radiale/FR2_sq_main_paume.L / FR2_sq_hanche_coque_haut.L": {
+     "noeuds_sous_le_seuil": 0,
+     "dans_l_enveloppe_du_niveau_2": 0,
+     "echantillons_touches": 0,
+     "marge_min_cm": Infinity
+    },
+    "B4_poignet/L/extension/FR2_sq_main_paume.L / D13_forearm.L": {
+     "noeuds_sous_le_seuil": 0,
+     "dans_l_enveloppe_du_niveau_2": 0,
+     "echantillons_touches": 0,
+     "marge_min_cm": 1.1311
+    },
+    "B4_poignet/L/extension/FR2_sq_main_paume.L / FR2_sq_hanche_butee_flexion.L": {
+     "noeuds_sous_le_seuil": 0,
+     "dans_l_enveloppe_du_niveau_2": 0,
+     "echantillons_touches": 0,
+     "marge_min_cm": Infinity
+    },
+    "B4_poignet/L/extension/FR2_sq_main_paume.L / FR2_sq_hanche_coque_haut.L": {
+     "noeuds_sous_le_seuil": 0,
+     "dans_l_enveloppe_du_niveau_2": 0,
+     "echantillons_touches": 0,
+     "marge_min_cm": Infinity
+    },
+    "B4_poignet/L/flexion/FR2_sq_main_auriculaire_mcp_joue_c.L / FR2_sq_hanche_coque_haut.L": {
+     "noeuds_sous_le_seuil": 0,
+     "dans_l_enveloppe_du_niveau_2": 0,
+     "echantillons_touches": 0,
+     "marge_min_cm": Infinity
+    },
+    "B4_poignet/L/inclinaison_cubitale/FR2_sq_main_paume.L / D13_forearm.L": {
+     "noeuds_sous_le_seuil": 71,
+     "dans_l_enveloppe_du_niveau_2": 0,
+     "echantillons_touches": 0,
+     "marge_min_cm": -2.4871
+    },
+    "B4_poignet/L/inclinaison_cubitale/FR2_sq_main_paume.L / FR2_sq_hanche_butee_flexion.L": {
+     "noeuds_sous_le_seuil": 0,
+     "dans_l_enveloppe_du_niveau_2": 0,
+     "echantillons_touches": 0,
+     "marge_min_cm": Infinity
+    },
+    "B4_poignet/L/inclinaison_cubitale/FR2_sq_main_paume.L / FR2_sq_hanche_coque_haut.L": {
+     "noeuds_sous_le_seuil": 0,
+     "dans_l_enveloppe_du_niveau_2": 0,
+     "echantillons_touches": 0,
+     "marge_min_cm": Infinity
+    },
+    "B4_poignet/L/inclinaison_radiale/FR2_sq_main_paume.L / FR2_sq_hanche_coque_haut.L": {
+     "noeuds_sous_le_seuil": 0,
+     "dans_l_enveloppe_du_niveau_2": 0,
+     "echantillons_touches": 0,
+     "marge_min_cm": Infinity
+    },
+    "B4_poignet/L/inclinaison_radiale/FR2_sq_main_pouce_cmc_axe.L / D13_forearm.L": {
+     "noeuds_sous_le_seuil": 44,
+     "dans_l_enveloppe_du_niveau_2": 0,
+     "echantillons_touches": 0,
+     "marge_min_cm": -2.0044
+    },
+    "B4_poignet/L/pronation/FR2_sq_main_paume.L / FR2_sq_hanche_coque_haut.L": {
+     "noeuds_sous_le_seuil": 0,
+     "dans_l_enveloppe_du_niveau_2": 0,
+     "echantillons_touches": 0,
+     "marge_min_cm": Infinity
+    },
+    "B4_poignet/L/pronation/FR2_sq_main_pouce_cmc_axe.L / D13_forearm.L": {
+     "noeuds_sous_le_seuil": 75,
+     "dans_l_enveloppe_du_niveau_2": 0,
+     "echantillons_touches": 0,
+     "marge_min_cm": -2.4809
+    },
+    "B4_poignet/L/supination/FR2_sq_main_paume.L / FR2_sq_hanche_butee_flexion.L": {
+     "noeuds_sous_le_seuil": 0,
+     "dans_l_enveloppe_du_niveau_2": 0,
+     "echantillons_touches": 0,
+     "marge_min_cm": Infinity
+    },
+    "B4_poignet/L/supination/FR2_sq_main_paume.L / FR2_sq_hanche_coque_haut.L": {
+     "noeuds_sous_le_seuil": 0,
+     "dans_l_enveloppe_du_niveau_2": 0,
+     "echantillons_touches": 0,
+     "marge_min_cm": Infinity
+    },
+    "B4_poignet/L/supination/FR2_sq_main_pouce_cmc_axe.L / D13_forearm.L": {
+     "noeuds_sous_le_seuil": 75,
+     "dans_l_enveloppe_du_niveau_2": 0,
+     "echantillons_touches": 0,
+     "marge_min_cm": -2.4805
+    }
+   }
+  }
+ },
+ "publies_ailleurs_non": []
+}

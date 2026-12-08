@@ -149,7 +149,10 @@ def controles_enveloppes(b: Build, rapport: dict):
     etape("FR3DV2-24 — 7. marge appliquée = marge fixe 0,175 cm (révision 5), gabarit au seuil 2 m", ce.controle_marge(art))
     etape("FR3DV2-24 — 8. recoupement avec la table des dégagements (enveloppe ≤ moitié du dégagement)",
           ce.controle_recoupement(art, table))
-    vue = (RACINE / ce.VUE).read_text(encoding="utf-8") if (RACINE / ce.VUE).is_file() else None
+    etape("FR3DV2-26 — 9. main.L et doigts.L : enveloppes surfaciques (statut, poches, prudence, poses de la table)",
+          ce.controle_surfacique(art, json.loads((RACINE / ce.REGLE_SURFACE["artefact_arret"]).read_text(encoding="utf-8"))
+                                 if (RACINE / ce.REGLE_SURFACE["artefact_arret"]).is_file() else None))
+    vue =(RACINE / ce.VUE).read_text(encoding="utf-8") if (RACINE / ce.VUE).is_file() else None
     etape("FR3DV2-24 — vue de la carte des épaisseurs régénérée et identique",
           ([f"{ce.VUE} : {'identique' if vue == ce.vue_texte(art) else 'DIFFÉRENTE ou absente'}"],
            [] if vue == ce.vue_texte(art) else [f"{ce.VUE} périmée : python -m fr3d.checks.enveloppes --vue"]))

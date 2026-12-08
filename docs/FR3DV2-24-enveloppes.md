@@ -942,7 +942,8 @@ contradictions à **0**, parce que l'enveloppe a été corrigée. Ajouts :
    ne sont pas plus couvertes que ne l'étaient ces 9 : l'enveloppe de la tête reste trop généreuse là où la table n'a
    pas de témoin. Il faut trancher : ou bien ces paires reviennent au balayage, au prix de la convergence (révision 3),
    ou bien elles passent à la phase 2 (non-interpénétration).
-3. **main.L** reste reporté (échantillonnage de surface). Aucune entrée du contrôle 8 n'est sortie à son titre dans
+3. **main.L** reste reporté (échantillonnage de surface ; passe FR3DV2-26, `docs/FR3DV2-26-main-doigts.md` : arrêtée par
+   sa règle du volume, rien publié). Aucune entrée du contrôle 8 n'est sortie à son titre dans
    cette passe.
 
 **Build** (`python build.py --sans-blender`, sur l'artefact corrigé) : **`== SUCCÈS en 983.7 s : 0 erreur(s) ==`**.

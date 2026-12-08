@@ -47,6 +47,30 @@ REGLE = {
     "temoins_par_paire": 8,
 }
 
+# FR3DV2-26 (docs/FR3DV2-26-main-doigts.md, §§ 2.1-2.6) : main.L et doigts.L par échantillonnage de surface
+REGLE_SURFACE = {
+    "segments": ["doigts.L", "main.L"],
+    "pas_peau_cm": {"main.L": 0.5, "doigts.L": 0.1},   # § 2.4 : doigts 5 fois plus fins (phalange r 0,22, bec r 0,10)
+    "pas_radial_cm": 0.05,
+    "plafond_cm": 4.5,
+    "sur_echantillonnage": 4.0,   # points tirés par case avant d'en garder un
+    "graine": 26,
+    "bloc_cm": 1.0,               # élagage seulement
+    "volume_arret_relatif": 0.01,  # § 2.5 : un segment qui bouge de plus de 1 % s'arrête et se discute
+    "artefact_arret": "fr3d/articulations/enveloppes_main_doigts_arret.json",
+}
+
+
+def converge_surface(pas: dict) -> bool:
+    """§ 2.5 : ℓ (max) ≤ 0,25 cm et p99 du champ ≤ 0,25 cm."""
+    return (pas["l_variation_max_cm"] <= REGLE["seuil_carte_cm"] + 1e-9
+            and pas["champ_p99_cm"] <= REGLE["seuil_champ_p99_cm"] + 1e-9)
+
+
+def prudence_admise_surface(pas: dict) -> bool:
+    return pas["champ_p99_cm"] <= REGLE["seuil_champ_p99_cm"] + 1e-9
+
+
 ARTEFACT = "fr3d/articulations/enveloppes.json"
 # écart toléré entre cette cinématique (double précision) et les matrices des scènes (mathutils, simple précision :
 # ~1e-5 cm par rotation à 100 cm de l'origine, cumulé sur une chaîne)
@@ -1057,6 +1081,94 @@ def controle_recoupement(art: dict, table: dict) -> tuple[list[str], list[str]]:
     manquants = [c for c in attendu if c not in cles]
     if manquants:
         err.append(f"{len(manquants)} témoin(s) de la table non recoupé(s) : {manquants[:3]}…")
+    return lignes, err
+
+
+def controle_surfacique(art: dict, arret: dict | None = None) -> tuple[list[str], list[str]]:
+    """9. FR3DV2-26 (docs/FR3DV2-26-main-doigts.md § 3) : main.L et doigts.L, enveloppes surfaciques. Pas et seuil de la
+    règle ; statut de grille redonné par le critère § 2.5 ; poches = échantillons qui bougent, ℓ publié nul, statut
+    contact / prudence ; prudence redonnée ; nœuds retirés par la table cohérents avec ℓ ; aucun cas 0 qui retire.
+    Un segment absent n'est admis que s'il est dans l'artefact d'arrêt avec un pas dont le volume bouge de plus de 1 %
+    (règle d'arrêt § 2.5) : il n'est alors pas publié, et main.L reste « reporté » dans `segments`."""
+    lignes, err = [], []
+    surf = art.get("segments_surfaciques") or {}
+    arretes = (arret or {}).get("arretes", {})
+    for s in REGLE_SURFACE["segments"]:
+        if s in surf:
+            continue
+        a = arretes.get(s)
+        ok = a and any(abs(p.get("volume_ecart_relatif", 0)) > REGLE_SURFACE["volume_arret_relatif"]
+                       for p in a.get("pas_qui_arretent", []))
+        if not ok:
+            err.append(f"{s} : enveloppe surfacique absente, sans arrêt justifié (§ 2.5)")
+            continue
+        p = a["pas_qui_arretent"][0]
+        lignes.append(f"{s} : ARRÊTÉ par la règle § 2.5 au pas {p['pas']} (volume {100 * p['volume_ecart_relatif']:+.1f} %, "
+                      f"ℓ max {p['l_variation_max_cm']} cm, p99 {p['champ_p99_cm']} cm) — non publié, à discuter")
+        if s in art.get("segments", {}) and art["segments"][s].get("statut") != "reporté":
+            err.append(f"{s} : arrêté en surfacique mais publié en volumique ({art['segments'][s].get('statut')})")
+    seuil_t = REGLE["seuil_carte_cm"] + 1e-9
+    for s, e in sorted(surf.items()):
+        if e.get("pas_peau_cm") != REGLE_SURFACE["pas_peau_cm"].get(s) or e.get("pas_radial_cm") != REGLE_SURFACE["pas_radial_cm"]:
+            err.append(f"{s} : pas {e.get('pas_peau_cm')} / {e.get('pas_radial_cm')} ≠ règle")
+        if abs(e.get("seuil_cm", -1) - seuil_fixe()) > 1e-9 or abs(e.get("marge_cm", -1) - marge()) > 1e-9:
+            err.append(f"{s} : seuil {e.get('seuil_cm')} / marge {e.get('marge_cm')} ≠ seuil fixe {seuil_fixe()} / {marge()}")
+        conv = e.get("convergence") or []
+        n = e.get("niveau_retenu")
+        if len(conv) != 2 or n not in (2, 3):
+            err.append(f"{s} : convergence ou niveau retenu absents")
+            continue
+        n_attendu = 2 if converge_surface(conv[0]) else 3
+        dernier = conv[n - 2]
+        statut = "convergé" if converge_surface(dernier) else STATUT_NON_CONVERGE
+        if n != n_attendu or e.get("statut") != statut:
+            err.append(f"{s} : statut « {e.get('statut')} » au niveau {n}, la règle donne « {statut} » au niveau {n_attendu}")
+        if statut == STATUT_NON_CONVERGE and not prudence_admise_surface(dernier):
+            err.append(f"{s} : non convergé et champ instable (p99 {dernier['champ_p99_cm']}) — aucun statut admis")
+        peau = e.get("peau") or {}
+        l_pub, l_der = peau.get("l_cm") or [], peau.get("l_dernier_cm") or []
+        if len(l_pub) != e.get("echantillons") or len(l_der) != len(l_pub):
+            err.append(f"{s} : peau incomplète ({len(l_pub)} / {e.get('echantillons')})")
+            continue
+        if any(v < 0 or v > REGLE_SURFACE["plafond_cm"] + 1e-9 for v in l_pub):
+            err.append(f"{s} : ℓ publié hors de [0 ; plafond]")
+        poches = e.get("poches") or []
+        if statut == "convergé" and poches:
+            err.append(f"{s} : convergé mais {len(poches)} poche(s)")
+        if statut != "convergé":
+            if dernier.get("echantillons_qui_bougent") != len(poches):
+                err.append(f"{s} : {len(poches)} poche(s) ≠ {dernier.get('echantillons_qui_bougent')} échantillons qui bougent")
+        for p in poches:
+            i = p["echantillon"]
+            if abs(p["l_dernier_cm"] - p["l_precedent_cm"]) <= seuil_t:
+                err.append(f"{s} : poche {i} ne bouge pas ({p['l_precedent_cm']} -> {p['l_dernier_cm']})")
+            if l_pub[i] != 0:
+                err.append(f"{s} : poche {i} gardée (ℓ publié {l_pub[i]})")
+            attendu = POCHE_CONTACT if p["l_dernier_cm"] == 0 else POCHE_PRUDENCE
+            if p.get("statut") != attendu:
+                err.append(f"{s} : poche {i} statut « {p.get('statut')} » ≠ « {attendu} »")
+        ph = e.get("poses_hors_balayage") or {}
+        entrees = ph.get("entrees") or []
+        prud = ([PRUDENCE_POCHES] if poches else []) + ([PRUDENCE_TABLE] if any(x["noeuds"] for x in entrees) else [])
+        if e.get("prudence_appliquee") != (" + ".join(prud) if prud else "aucune"):
+            err.append(f"{s} : prudence « {e.get('prudence_appliquee')} » ≠ « {' + '.join(prud) or 'aucune'} »")
+        dr = e["pas_radial_cm"]
+        l_av = peau.get("l_avant_table_cm") or l_der
+        for x in entrees:
+            if x.get("statut") != POCHE_TABLE:
+                err.append(f"{s} : {x['entree']} statut « {x.get('statut')} » ≠ « {POCHE_TABLE} »")
+            for i, k in x["noeuds"]:
+                if k * dr > l_av[i] + 1e-9 or k * dr <= l_pub[i] + 1e-9:
+                    err.append(f"{s} : {x['entree']} nœud ({i}, {k}) : rang {k * dr:.2f} cm hors de ]ℓ publié "
+                               f"{l_pub[i]} ; ℓ d'avant {l_av[i]}]")
+                    break
+        for r in e.get("classement_table") or []:
+            if r.get("cas") == 0 and r.get("noeuds_retires") != 0:
+                err.append(f"{s} : {r['entree']} cas 0 qui retire ({r.get('noeuds_retires')})")
+        lignes.append(f"{s} : {e['echantillons']} échantillons (pas {e['pas_peau_cm']} cm), niveau {n}, "
+                      f"ℓ max {dernier['l_variation_max_cm']} cm, p99 {dernier['champ_p99_cm']} cm — {e['statut']}, "
+                      f"prudence {e['prudence_appliquee']}, {len(poches)} poche(s), "
+                      f"{sum(len(x['noeuds']) for x in entrees)} nœud(s) retirés par la table")
     return lignes, err
 
 
