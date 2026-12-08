@@ -271,12 +271,58 @@ hors du maillage entier ; les champs à h = 0,5 cm n'étaient pas touchés (leur
 c'est une pièce fine vue à h / 2 seulement qui déplace le point de départ du rayon, pas l'enveloppe ; ces cases sont
 comptées et publiées à part.
 
+### 3.7 Révision 5 — le seuil est découplé de la convergence (écrite avant tout calcul de cette passe)
+
+**Le mur.** L'assemblage s'est arrêté sur `avant_bras.L : seuil 2 m = 10.512 trop près du plafond 4.5 des marges
+suivies`. La marge de § 3.5, `m = max(0,25 ; 2 Δt ; Δ_grille)`, fixe le seuil `d_B − d_A ≥ 2 m` qui DÉFINIT l'enveloppe ;
+or `Δt` mesure la variation de la carte de cette même enveloppe d'un niveau à l'autre. Le critère est dans la mesure :
+une pièce qui converge mal réclame un seuil plus grand, donc une enveloppe plus petite, jusqu'à dépasser ce qu'on sait
+mesurer. C'est une circularité ; aucun réglage de ce couplage ne fait converger quoi que ce soit. La règle devient :
+
+1. **Marge fixée d'avance, la même pour tous les segments : `m = 0,175 cm`**, seuil `d_B − d_A ≥ 0,35 cm`. Elle ne
+   dépend plus ni de `Δt` ni de `Δ_grille`. **Le plafond de 4,5 cm ne bouge pas** (le relever ferait passer « tout
+   libre » sans bruit) ; un segment qui le dépasserait encore serait une information, pas une erreur à contourner.
+2. **La convergence se juge sur le champ, pas sur le volume** (un volume dépend du seuil), entre les deux derniers
+   niveaux retenus pour le segment :
+   - **carte** : variation maximale d'une case de la carte des épaisseurs (calculée au seuil fixe de 0,35 cm) ≤ **0,25 cm** ;
+   - **stabilité du champ** : sur les nœuds candidats dont la marge `d_B − d_A` est sous le plafond à l'un des deux
+     niveaux, le **99e centile** de `|s_k − s_{k−1}|` ≤ **0,25 cm** (le maximum est publié).
+   Les deux ensemble = **convergé**. Le volume est publié à chaque niveau, sa monotonie reste contrôlée ; il ne juge
+   pas. Le mode « géométrique » de la révision 4 est retiré.
+3. **Statuts** d'un segment : `convergé` (2 tenu) ; `borne supérieure` (2 non tenu au dernier essai autorisé : on garde
+   la carte la plus fine, et seulement elle — plus de poses ne peuvent que l'entamer davantage, c'est donc une borne
+   supérieure de l'enveloppe vraie, jamais une valeur intermédiaire) ; `reporté` (pas calculé dans cette passe, avec sa
+   raison). Le contrôle de convergence n'accepte `borne supérieure` que pour un segment nommé dans la règle avec son
+   essai maximal, et `reporté` qu'avec une raison.
+4. **Le raffinement spatial (§ 3.6) ne nourrit plus aucune marge.** Après la correction de la révision 4 bis, ses
+   tâches n'ont pas été recalculées jusqu'au bout (81 sur 302) ; il n'est pas refait dans cette passe (dette, § 10).
+
+**Vérification d'abord (étape 2).** Les segments déjà stables et l'avant-bras — cou, pied, tibia, bras, avant-bras,
+thorax, tête, bassin — sont ré-assemblés sur le cache avec le seuil fixe, et comparés au seuil couplé tel qu'il
+s'appliquait à eux : `2 × max(0,25 ; 2 Δt)` = 0,5 cm pour tout segment dont `2 Δt ≤ 0,25` (le `Δ_grille` de 5,26 cm,
+faux, est écarté de la comparaison : avec lui, tout seuil dépassait le plafond). **Règle d'arrêt absolue : si un
+segment bouge de plus de 1 % en volume entre les deux seuils, la passe s'arrête là** (pas d'étape 3) et le chiffre est
+publié.
+
+**Cuisse gauche (étape 3), règle d'arrêt écrite avant le calcul.** Ce qui la fait encore bouger au niveau 3 est la main
+et les doigts pendants (bras contre la hanche, colonne seule) : à ~60 cm des rotules lombaires, un pas de grille de θ°
+y déplace le bout des doigts de ~1,05 θ cm.
+- **Pas plancher : 0,20 cm** de déplacement du nœud le plus éloigné entre deux poses voisines de la grille. Il
+  demanderait ≈ 0,19° sur A1 (≈ 2 × 10⁸ poses par paire) : il n'est **pas atteignable** ; l'essai est borné par le
+  nombre, pas par le plancher.
+- **Essais : un seul**, le niveau 4 (grilles ≤ 1,5°, 342 000 poses par paire A1) sur les paires retenues de la cuisse
+  gauche ; leur autre bout (bassin, tibia, main…) garde son niveau.
+- **Si le critère 2 n'est pas tenu au niveau 4** : la carte du niveau 4 est retenue, statut **`borne supérieure`**.
+- `main.L` (et les doigts) **ne sont pas dans cette passe** : statut `reporté`, raison « échantillonnage de surface,
+  passe à part » ; les paires main / doigts contre la cuisse et le bassin restent calculées (elles entaillent la cuisse
+  et le bassin : les retirer agrandirait ces enveloppes).
+
 ## 4. Marges
 
 | marge | valeur | où |
 |---|---|---|
 | τ (pénétration tolérée pour l'admissibilité) | 0,3 cm | § 2.2 ; sens prudent |
-| m_A (épaisseur retirée de chaque côté d'un médiateur) | `max(0,25 ; 2 Δt_A ; Δ_grille)` | § 3.5, par segment |
+| m (épaisseur retirée de chaque côté d'un médiateur) | **0,175 cm, fixe** (révision 5) ; avant : `max(0,25 ; 2 Δt_A ; Δ_grille)` | § 3.7 |
 | silhouette | 0 | la coque peut aller jusqu'à la peau de référence |
 | ossature du segment | 0 | la coque est fixée à son os |
 

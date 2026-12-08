@@ -30,7 +30,11 @@ REGLE = {
     "seuil_carte_cm": 0.25,         # convergence « stricte »
     "decroissance_geometrique": 0.5,  # convergence « géométrique » (révision 4) : Δt ≤ ½ Δt précédent
     "variation_max_geometrique_cm": 1.0,
-    "marge_min_cm": 0.25,           # m_A = max(0,25 ; 2 Δt_A ; Δ_grille) (§ 3.5)
+    "marge_min_cm": 0.25,           # m_A = max(0,25 ; 2 Δt_A ; Δ_grille) (§ 3.5) — remplacée par la révision 5
+    "marge_fixe_cm": 0.175,         # révision 5 (§ 3.7) : m fixe, seuil d'appartenance 2 m = 0,35 cm
+    "seuil_champ_p99_cm": 0.25,     # révision 5 : stabilité du champ, 99e centile de |s_k − s_{k−1}|
+    "borne_superieure": {"cuisse.L": 4},   # segment -> dernier niveau autorisé ; au-delà : statut « borne supérieure »
+    "reportes": {"main.L": "échantillonnage de surface de la main et des doigts : passe à part"},
     "facteur_convergence": 2.0,
     "segment_affinage": "bras.L",   # § 3.6
     "stations": [round(-0.2 + 0.1 * k, 1) for k in range(15)],   # § 1.3
@@ -520,6 +524,16 @@ def converge(niveaux: list[dict]) -> tuple[bool, float, float]:
     dv = abs(b["volume_cm3"] - a["volume_cm3"]) / max(b["volume_cm3"], 1e-9)
     dt = variation_carte(a, b)
     return mode_convergence(niveaux) is not None, dv, dt
+
+
+def converge_origine(niveaux: list[dict]) -> bool:
+    """Le critère d'origine (§ 3.4 avant la révision 4 : volume ≤ 1 % ET carte ≤ 0,25 cm) : il choisit toujours les
+    segments qui reçoivent le niveau 3."""
+    if len(niveaux) < 2:
+        return False
+    a, b = niveaux[-2], niveaux[-1]
+    dv = abs(b["volume_cm3"] - a["volume_cm3"]) / max(b["volume_cm3"], 1e-9)
+    return dv <= REGLE["seuil_volume_relatif"] and variation_carte(a, b) <= REGLE["seuil_carte_cm"]
 
 
 def mode_convergence(niveaux: list[dict]) -> str | None:

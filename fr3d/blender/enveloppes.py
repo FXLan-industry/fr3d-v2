@@ -965,7 +965,7 @@ def plan_niveaux(ctx, res, calc):
     for k in range(R["niveau_production"] + 1):
         instantane(k, {c: (lambda z, k=k, c=c: k if c in retenues else 0) for c in specs})
     # niveau 3 pour tout segment qui ne converge pas STRICTEMENT au niveau 2 (règle d'origine, § 3.4)
-    a_raffiner = {s for s in calc if s == R["segment_affinage"] or ce.mode_convergence(historique[s]) != "stricte"}
+    a_raffiner = {s for s in calc if s == R["segment_affinage"] or not ce.converge_origine(historique[s])}
     niveau3 = sorted(c for c in retenues if {specs[c]["a"], specs[c]["b"]} & a_raffiner)
     touches = {z for c in niveau3 for z in (specs[c]["a"], specs[c]["b"]) if z in calc}
     return {"retenues": retenues, "marges": marges, "niveau3": niveau3, "historique": historique,
