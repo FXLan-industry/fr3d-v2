@@ -182,6 +182,8 @@ CIBLES_POIGNET = {
 }
 # Ce qui, dans la paire la plus proche, trahirait une mesure qui n'est pas au poignet.
 HORS_POIGNET = ("clavicle", "_epaule_", "upper_arm", "D13_shoulder")
+# La main : celle de Dummy 13 (avant), ou B5 (FR3DV2-4 étape 8, PR B : remontée dans les scènes vivantes).
+MAIN = ("D13_hand.", "FR2_sq_main_")
 
 
 def cibles_poignet(c: str) -> dict[str, tuple[str, ...]]:
@@ -217,8 +219,8 @@ def controle_poignet_corps(r: dict, c: str) -> list[str]:
         out.append(f"contact poignet / corps à la butée ({paire})")
     a, _, b = paire.partition(" / ")
     cibles = {n for v in cibles_poignet(c).values() for n in v}
-    if any(h in a for h in HORS_POIGNET) or not (a.startswith(("D13_hand.", "D13_forearm.", "FR2_sq_poignet_",
-                                                               "FR2_sq_coude_")) and a.endswith(f".{c}")):
+    if any(h in a for h in HORS_POIGNET) or not (a.startswith(MAIN + ("D13_forearm.", "FR2_sq_poignet_",
+                                                                      "FR2_sq_coude_")) and a.endswith(f".{c}")):
         out.append(f"paire la plus proche {paire!r} : {a!r} n'est ni la main ni l'avant-bras du côté {c}")
     if b not in cibles:
         out.append(f"paire la plus proche {paire!r} : {b!r} n'est ni le torse, ni le bassin, ni la cuisse "
@@ -239,7 +241,7 @@ def controle_poignet_corps(r: dict, c: str) -> list[str]:
         out.append("mesure main / corps absente (la main seule contre torse, bassin, cuisse)")
     else:
         a, _, b = pm.partition(" / ")
-        if not (a.startswith(("D13_hand.", "FR2_sq_poignet_")) and a.endswith(f".{c}")) or b not in cibles:
+        if not (a.startswith(MAIN + ("FR2_sq_poignet_",)) and a.endswith(f".{c}")) or b not in cibles:
             out.append(f"paire main / corps {pm!r} : attendu main du côté {c} / torse, bassin ou cuisse")
         if dm < d - 1e-6:
             out.append(f"main / corps {dm} cm < poignet / corps {d} cm : la main fait partie du poignet")

@@ -61,6 +61,7 @@ def arguments():
     p.add_argument("--seulement", default=None, help="sujet_vue : une seule planche (essais)")
     p.add_argument("--sans-rendu", action="store_true",
                    help="annote et écrit mise_en_page.json sans lancer Cycles (contrôle de la mise en page)")
+    rep.ajouter_options_passe(p)   # FR3DV2-4 étape 8, PR B : passe 9 partagée avec rendu_epaule_poignet.py
     return p.parse_args(argv)
 
 
@@ -166,7 +167,8 @@ def legende(cal, A, sujet, vue):
     if sujet == "colonne":
         b = R["inclinaison_gauche"]["bras"]
         lignes = [
-            f"Vue {VUE[vue]} ; ossature nue de Dummy 13 + colonne A1 (4 rotules) + cou A4 + épaule, coude, poignet ; aucune coque.",
+            f"Vue {VUE[vue]} ; ossature nue de Dummy 13 + colonne A1 (4 rotules) + cou A4 + épaule, coude, poignet, "
+            f"{rep.ossature_montee('fr3d/articulations/mesures_a1_a4.json')} ; aucune coque.",
             "Distance minimale thorax–bassin à fond de course : " + " ; ".join(
                 f"{m.replace('_', ' ')} {cm(r['distances_cm']['thorax_bassin'])}" for m, r in R.items()) + ".",
             f"Inclinaison, bras pendant : le bras touche la hanche à {fr(b['inclinaison_disponible_bras_pendant_deg'], 1)}° ; "
@@ -241,16 +243,13 @@ def main():
             elif not a.sans_rendu:
                 rx.rendre(sc, dossier, nom, faits, vue)
             cal.vider()
-    jeton = datetime.datetime.now().isoformat(timespec="seconds")  # lie mise_en_page.json aux PNG de ce passage
-    (dossier / "mise_en_page.json").write_text(json.dumps({"script": "fr3d/blender/rendu_colonne_cou.py",
-                                                           "jeton": jeton, "planches": pages},
-                                                          indent=1, ensure_ascii=False), encoding="utf-8")
+    jeton = a.jeton or datetime.datetime.now().isoformat(timespec="seconds")  # lie mise_en_page.json aux PNG
     if refus:
+        rep.ecrire_passe(dossier, "fr3d/blender/rendu_colonne_cou.py", jeton, pages, faits, a.echantillons,
+                         a.fusionner, True)
         raise SystemExit(f"mise en page refusée : {refus}")
-    if a.sans_rendu:
-        return
-    (dossier / "rendu.json").write_text(json.dumps({"echantillons": a.echantillons, "jeton": jeton, "planches": faits},
-                                                   indent=2, ensure_ascii=False), encoding="utf-8")
+    rep.ecrire_passe(dossier, "fr3d/blender/rendu_colonne_cou.py", jeton, pages, faits, a.echantillons, a.fusionner,
+                     a.sans_rendu)
 
 
 if __name__ == "__main__":

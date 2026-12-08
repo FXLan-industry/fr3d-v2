@@ -41,6 +41,7 @@ from fr3d.render import mise_en_page as mp  # noqa: E402
 from fr3d.render.planches import nom_planche  # noqa: E402
 
 fr = rx.fr
+ARTEFACT = "fr3d/articulations/mesures_b2_b4.json"
 H_TITRE = 34
 H_ETIQ = 30
 R_CERCLE = 82
@@ -63,7 +64,51 @@ def arguments():
     p.add_argument("--seulement", default=None, help="sujet_vue : une seule planche (essais)")
     p.add_argument("--sans-rendu", action="store_true",
                    help="annote et écrit mise_en_page.json sans lancer Cycles (contrôle de la mise en page)")
+    ajouter_options_passe(p)
+    p.add_argument("--marge-cadrage", type=float, default=1.0,
+                   help="facteur sur l'échelle orthographique de la caméra de la scène (passe 9 : 1,25)")
     return p.parse_args(argv)
+
+
+GARDE_PX = 12.0   # FR3DV2-4 étape 8, PR B (passe 9) : aucune boîte d'annotation à moins de 12 px de la figure
+
+
+def ajouter_options_passe(p):
+    """Passe partagée par plusieurs scripts (FR3DV2-4 étape 8, PR B : passe 9 = épaule / poignet + colonne / cou)."""
+    p.add_argument("--jeton", default=None, help="jeton commun aux scripts d'une même passe (défaut : l'heure)")
+    p.add_argument("--fusionner", action="store_true",
+                   help="ajoute ses planches à mise_en_page.json / rendu.json du dossier (même jeton exigé)")
+
+
+def ecrire_passe(dossier: Path, script: str, jeton: str, pages: dict, faits: list, echantillons: int,
+                 fusionner: bool, sans_rendu: bool):
+    """Écrit mise_en_page.json (et rendu.json si rendu) ; avec --fusionner, ajoute aux fichiers du dossier, qui doivent
+    porter le même jeton (même passe) : la mise en page contrôlée reste celle des PNG de ce passage."""
+    mep_f, rendu_f = dossier / "mise_en_page.json", dossier / "rendu.json"
+    scripts, toutes, faits_tous = [script], dict(pages), list(faits)
+    if fusionner and mep_f.is_file():
+        ancien = json.loads(mep_f.read_text(encoding="utf-8"))
+        if ancien["jeton"] != jeton:
+            raise SystemExit(f"--fusionner : jeton {ancien['jeton']} du dossier ≠ {jeton}")
+        scripts = sorted(set((ancien["script"] if isinstance(ancien["script"], list) else [ancien["script"]]) + [script]))
+        toutes = {**ancien["planches"], **pages}
+        if not sans_rendu and rendu_f.is_file():
+            r0 = json.loads(rendu_f.read_text(encoding="utf-8"))
+            if r0["jeton"] != jeton or r0["echantillons"] != echantillons:
+                raise SystemExit("--fusionner : rendu.json d'un autre passage (jeton ou échantillons)")
+            nouveaux = {f["fichier"] for f in faits}
+            faits_tous = [f for f in r0["planches"] if f["fichier"] not in nouveaux] + list(faits)
+    mep_f.write_text(json.dumps({"script": scripts if len(scripts) > 1 else scripts[0], "jeton": jeton,
+                                 "planches": toutes}, indent=1, ensure_ascii=False), encoding="utf-8")
+    if not sans_rendu:
+        rendu_f.write_text(json.dumps({"echantillons": echantillons, "jeton": jeton, "planches": faits_tous},
+                                      indent=2, ensure_ascii=False), encoding="utf-8")
+
+
+def ossature_montee(artefact: str) -> str:
+    """Ce que la légende dit de la main : lu dans l'artefact de la scène (ossature.main), pas supposé."""
+    art = json.loads((RACINE / artefact).read_text(encoding="utf-8"))
+    return "main B5" if art.get("ossature", {}).get("main") == "b5" else "main de Dummy 13"
 
 
 def visibilite(sujet: str, vue: str):
@@ -194,7 +239,7 @@ def annoter(sc, cam, A, sujet, vue, masque):
     cal.rayon_ref = R_CERCLE
     relever_corps(cal, sujet, vue, len(corps))
     places = et.placer_autour(demandes, cal.w, cal.h, H_ETIQ, cercles=cercles, obstacles=list(cal.plaques),
-                              masque=masque, polygones=[p["points"] for p in cal.polygones])
+                              masque=masque, marge_figure=GARDE_PX + 2, polygones=[p["points"] for p in cal.polygones])
     par_cle = {d["cle"]: d for d in demandes}
     for e in places:
         dm = par_cle[e.cle]
@@ -217,7 +262,8 @@ def legende(cal, A, sujet, vue):
         r = A["epaule"]
         lignes = [
             "Vue " + {"face": "de face", "trois-quarts": "de trois-quarts (avant gauche)", "profil": "de profil (côté gauche)"}[vue]
-            + " ; ossature nue de Dummy 13 + épaule B2, coude B3, poignet B4 ; aucune coque ; G = gauche du personnage.",
+            + f" ; ossature nue de Dummy 13 + épaule B2, coude B3, poignet B4, {ossature_montee(ARTEFACT)} ; aucune coque ; "
+            "G = gauche du personnage.",
             "Distance minimale membre–torse / membre–tête à la butée (G) : " + " ; ".join(
                 f"{COURT[m]} {cm(v['distances_cm']['torse'])} / {cm(v['distances_cm']['tete'])}" for m, v in r["L"].items()) + ".",
             "Butées mesurées sur les maillages (dichotomie 0,1°) ; distances : fr3d/articulations/mesures_b2_b4.json.",
@@ -226,7 +272,8 @@ def legende(cal, A, sujet, vue):
         r = A["poignet"]
         lignes = [
             "Vue " + {"face": "de face", "trois-quarts": "de trois-quarts (avant gauche)", "profil": "de profil (côté gauche)"}[vue]
-            + " ; épaules au repos, coudes fléchis à 90° ; prono-supination dans l'avant-bras (manchon), pas au coude.",
+            + f" ; épaules au repos, coudes fléchis à 90° ; {ossature_montee(ARTEFACT)} ; prono-supination dans "
+            "l'avant-bras (manchon), pas au coude.",
             "Distance minimale main–avant-bras à la butée (G) : " + " ; ".join(
                 f"{COURT[m]} {cm(v['distances_cm']['main_avant_bras'])}" for m, v in r["L"].items()) + ".",
             "Butées mesurées sur les maillages (dichotomie 0,1°) ; distances : fr3d/articulations/mesures_b2_b4.json.",
@@ -264,27 +311,30 @@ def main():
             cam = A["cameras"][f"{sujet}_{vue}"]
             sc.render.resolution_x, sc.render.resolution_y = cam["resolution"]
             sc.camera = bpy.data.objects[cam["objet"]]
+            # passe 9 : le cadre de la scène serre les pièces de Dummy 13 ; sans sa main (B5), il se resserre et les
+            # titres / la légende tombent dans la garde de 12 px : on élargit le cadre (comme rendu_colonne_cou)
+            sc.camera.data.ortho_scale = cam["ortho_scale_cm"] * a.marge_cadrage
             visibilite(sujet, vue)
             masque = masque_figure(sc, dossier)
             cal = annoter(sc, sc.camera, A, sujet, vue, masque)
             nom = nom_planche(vue, "max", sujet)
             pages[nom] = cal.mise_en_page()
+            pages[nom]["enveloppe"] = {"garde_px": GARDE_PX,
+                                       "boites_sur_figure": mp.boites_sur_figure(pages[nom], masque.occupe, GARDE_PX)}
             erreurs = mp.controler(pages[nom])
+            print(f"[mise en page] {nom} : {len(erreurs)} erreur(s)")
+            for e in erreurs:
+                print(f"[mise en page]     - {e}")
             if erreurs and a.sans_rendu:  # contrôle seul : on relève tout, le test dira ce qui ne va pas
-                print(f"[mise en page] {nom} : {len(erreurs)} erreur(s)")
+                pass
             elif erreurs:  # une planche où un libellé cache une articulation n'est pas rendue
                 raise SystemExit(f"{nom} : mise en page refusée :\n  " + "\n  ".join(erreurs))
             if not a.sans_rendu:
                 rx.rendre(sc, dossier, nom, faits, vue)
             cal.vider()
-    jeton = datetime.datetime.now().isoformat(timespec="seconds")  # lie mise_en_page.json aux PNG de ce passage
-    (dossier / "mise_en_page.json").write_text(json.dumps({"script": "fr3d/blender/rendu_epaule_poignet.py",
-                                                           "jeton": jeton, "planches": pages},
-                                                          indent=1, ensure_ascii=False), encoding="utf-8")
-    if a.sans_rendu:
-        return
-    (dossier / "rendu.json").write_text(json.dumps({"echantillons": a.echantillons, "jeton": jeton, "planches": faits},
-                                                   indent=2, ensure_ascii=False), encoding="utf-8")
+    jeton = a.jeton or datetime.datetime.now().isoformat(timespec="seconds")  # lie mise_en_page.json aux PNG
+    ecrire_passe(dossier, "fr3d/blender/rendu_epaule_poignet.py", jeton, pages, faits, a.echantillons, a.fusionner,
+                 a.sans_rendu)
 
 
 if __name__ == "__main__":

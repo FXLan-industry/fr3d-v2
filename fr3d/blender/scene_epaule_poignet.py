@@ -50,6 +50,7 @@ from fr3d.checks import amplitudes as am  # noqa: E402
 from fr3d.checks import coude as cc  # noqa: E402
 from fr3d.checks import epaule as ce  # noqa: E402
 from fr3d.checks import poignet as cp  # noqa: E402
+from fr3d.checks import ossature as co_ossature  # noqa: E402
 from fr3d.checks.ossature import declaration as declaration_ossature  # noqa: E402
 from fr3d.exploration import dummy13 as d13  # noqa: E402
 from fr3d.render.planches import VUES  # noqa: E402
@@ -177,7 +178,15 @@ def matrices(c, pose: dict) -> dict:
     "inclinaison": ° (+ radiale)} -> matrice monde par niveau de la chaîne."""
     ax = axes_cote(c)
     I = np.eye(4)
-    T_ep = rot4(B2.centre(c), ax["epaule"][pose["epaule"][0]], pose["epaule"][1]) if pose.get("epaule") else I
+    ep = pose.get("epaule")
+    if ep and isinstance(ep[0], (list, tuple)):
+        # pose combinée (FR3DV2-4 étape 8, PR B) : [(mouvement, angle), …] ; le dernier s'applique d'abord (rotation
+        # du bras sur lui-même, puis flexion ou abduction)
+        T_ep = I
+        for mv, ang in ep:
+            T_ep = T_ep @ rot4(B2.centre(c), ax["epaule"][mv], ang)
+    else:
+        T_ep = rot4(B2.centre(c), ax["epaule"][ep[0]], ep[1]) if ep else I
     T_co = rot4(B3.centre(c), ax["coude"], pose.get("coude", 0.0))
     W = B4.centre(c)
     T_pr = rot4(W, ax["pronation"], pose.get("prono", 0.0))
@@ -217,8 +226,19 @@ def maillage_blender(nom, m):
     return me
 
 
-def elements(coupes, gabarits, mat) -> list[Element]:
-    """Toute l'ossature et les trois modules, au repos."""
+def est_main(e) -> bool:
+    """Une pièce de la main : B5 (FR3DV2-4 étape 8, PR B) ou celle de Dummy 13 (avant)."""
+    return e.nom.startswith(("D13_hand.", "FR2_sq_main_"))
+
+
+def elements(coupes, gabarits, mat, *, main: str, droite: str) -> list[Element]:
+    """Toute l'ossature et les trois modules, au repos. `main` (FR3DV2-4 étape 8, PR B) : « b5 » = la main B5 sur l'os
+    `main` de B4 (la main de Dummy 13 n'est pas montée), « dummy13 » = l'état d'avant ; `droite` : « copie » ou
+    « miroir », comme fr3d.blender.scene_colonne_cou.elements (la pièce droite de Dummy 13 est le miroir par X = 0 de
+    la gauche quand les deux côtés viennent du même fichier)."""
+    from fr3d.checks.ossature import DROITE
+    if droite not in DROITE or main not in ("b5", "dummy13"):
+        raise ValueError(f"main = {main!r}, droite = {droite!r}")
     s = B3.echelle()
     P = {p.instance: p for p in d13.placements()}
     out = []
@@ -227,16 +247,24 @@ def elements(coupes, gabarits, mat) -> list[Element]:
         if nom.startswith(("D13_elbow.", "D13_shoulder.")) or nom in RETIRES or jb.retire(nom):
             continue   # clip de coude (B3), pièce d'épaule (B2), taille / abdomen / cou (A1, A4), hanche / genou /
             #            cheville (C1, C2, C3) : remplacés
+        if main == "b5" and nom.startswith("D13_hand."):
+            continue   # remplacée par B5
         g = coupes.get(p.cle, gabarits[p.cle])
         me = g.data.copy()
         if p.etir is not None and p.cle != "dummy13/frame-forearm-2x" and p.cle not in jb.DEJA_ETIRES:
             co = ex.etirer_np(ex.coords_locales(g), p.etir)
             me.vertices.foreach_set("co", co.ravel())
             me.update()
-        A, t = p.affine()
+        gauche = P.get(nom[:-2] + ".L") if nom.endswith(".R") else None
+        S = np.eye(4)
+        if droite == "miroir" and gauche is not None and gauche.cle == p.cle:
+            A, t = gauche.affine()
+            S = np.diag((-1.0, 1.0, 1.0, 1.0))   # symétrie par X = 0 : la pièce droite est le miroir de la gauche
+        else:
+            A, t = p.affine()
         M = np.array(((A[0][0], A[0][1], A[0][2], t[0]), (A[1][0], A[1][1], A[1][2], t[1]),
                       (A[2][0], A[2][1], A[2][2], t[2]), (0, 0, 0, 1)))
-        base = np.array(Matrix.Scale(s, 4)) @ M
+        base = S @ np.array(Matrix.Scale(s, 4)) @ M
         c = nom[-1] if nom[-2:] in (".L", ".R") else None
         niveau, groupe = "fixe", "corps"
         if nom in TORSE:
@@ -272,6 +300,12 @@ def elements(coupes, gabarits, mat) -> list[Element]:
     for piece, niveau, c, groupe, _ in jb.pieces_modules():
         out.append(Element(piece.nom, maillage_blender(piece.nom, piece.maillage), np.eye(4), "fixe", c,
                            "torse" if groupe == "bassin" else "corps", mat))
+    if main == "b5":   # B5 (étape 7) sur l'os main de B4 : niveau « main », du membre, comme la main de Dummy 13
+        from fr3d.articulations import b5_main as B5
+        for c in COTES:
+            for piece in B5.pieces(c):
+                out.append(Element(piece.nom, maillage_blender(piece.nom, piece.maillage), np.eye(4), "main", c,
+                                   "membre", mat))
     return out
 
 
@@ -325,6 +359,31 @@ def distance(A: list[Solide], B: list[Solide]) -> tuple[float, str | None]:
         if d <= ex.CONTACT:
             break
     return (round(best[0], 4) if best[0] != math.inf else None), best[1]
+
+
+def distance_temoins(A: list[Solide], B: list[Solide]) -> dict:
+    """`distance`, même parcours et mêmes départages (FR3DV2-4 étape 8, PR B), plus les deux points témoins (monde) et
+    les deux solides : {"cm", "paire", "a": (solide, point), "b": (solide, point)} ; cm = CONTACT s'ils se coupent
+    (points None)."""
+    best = (math.inf, None, None, None, None)
+    paires = sorted(((float(np.linalg.norm(np.maximum(0, np.maximum(a.lo - b.hi, b.lo - a.hi)))), a, b) for a in A for b in B),
+                    key=lambda x: (x[0], x[1].el.nom, x[2].el.nom))
+    COMPTEURS["distance"] += 1
+    COMPTEURS["paires_candidates"] += len(paires)
+    for borne, a, b in paires:
+        if borne >= best[0]:
+            break
+        COMPTEURS["paires_bvh"] += 1
+        COMPTEURS["find_nearest"] += len(a.co) + len(b.co)
+        d, pts = ex.distance_min(a.co, a.bvh, b.co, b.bvh)
+        if d < best[0]:
+            best = (d, f"{a.el.nom} / {b.el.nom}", a, b, pts)
+        if d <= ex.CONTACT:
+            break
+    if best[0] == math.inf:
+        return {"cm": None, "paire": None, "a": None, "b": None}
+    pts = best[4] or (None, None)
+    return {"cm": round(best[0], 4), "paire": best[1], "a": (best[2], pts[0]), "b": (best[3], pts[1])}
 
 
 def membre(sol, c):
@@ -431,36 +490,11 @@ def v3(v):
     return [round(float(x), 4) for x in v]
 
 
-# ------------------------------------------------------------------------------------ scène
-def main():
-    a = arguments()
-    sc = ex.scene_vide()
+# ------------------------------------------------------------------------------------ mesures d'une ossature
+def mesurer_ossature(els, butees, premiers) -> tuple[dict, list]:
+    """Repos, épaule, poignet, B3 dans la scène, sur UNE ossature (FR3DV2-4 étape 8, PR B : appelée pour chaque
+    configuration de fr3d.checks.ossature.CONFIGURATIONS). Renvoie (sections, erreurs)."""
     erreurs = []
-    s_obj, _, s_info = ex.silhouette(sc, Path(a.bundle), 2)
-    bpy.data.objects.remove(s_obj, do_unlink=True)   # la silhouette n'est pas montrée (bras en A-pose : elle gênerait)
-    gabarits, prep = ex.preparer_gabarits(Path(a.refs))
-    coupes, info_coupes = preparer_coupes(gabarits)
-    from fr3d.blender import jambes as jb
-    coupes_j, info_j = jb.preparer_coupes(gabarits)   # jambes C1 / C2 / C3 (étape 5, PR B)
-    coupes.update(coupes_j)
-    info_coupes["jambes"] = info_j
-    mat = ex.materiau(cv.MATERIAUX["sq"]["nom"], cv.MATERIAUX["sq"]["couleur"], cv.MATERIAUX["sq"]["rugosite"])
-    els = elements(coupes, gabarits, mat)
-
-    # --- 1. butées mesurées sur les modules (comme le build)
-    butees = {"B2": {}, "B4": {}}
-    premiers = {"B2": {}, "B4": {}}
-    for cle, mod in (("B2", B2), ("B4", B4)):
-        for c in COTES:
-            ms = am.mesurer(mod, c, precision_deg=mod.PRECISION_AMPLITUDE_DEG)
-            butees[cle][c] = {m.mouvement: m.butee_deg for m in ms}
-            premiers[cle][c] = {}
-            for mv in mod.MOUVEMENTS:
-                fixes, mobiles = am.separer(mod, c, mv)
-                b = butees[cle][c][mv.nom]
-                premiers[cle][c][mv.nom] = am.premier_contact(fixes, mobiles, mv.axe(c), b + 0.2, mod.centre(c)) if b else []
-    print(f"[epaule_poignet] butées {json.dumps(butees)}")
-
     # --- 2. repos : aucun contact entre pièces qui ne se touchent pas par conception
     sol0 = poser(els, "L", {})
     d_repos = {c: {"membre_torse": distance(membre(sol0, c), groupe(sol0, "torse"))[0],
@@ -497,9 +531,9 @@ def main():
         for mv in B4.MOUVEMENTS:
             pose = pose_de("poignet", mv.nom, butees, c)
             sol = poser(els, c, pose)
-            # la main (Dummy 13 + fût de la main) contre l'avant-bras : ce qui ne tourne pas dans ce mouvement,
+            # la main (B5 ou Dummy 13, + fût de la main) contre l'avant-bras : ce qui ne tourne pas dans ce mouvement,
             # pièces internes de l'articulation exclues (leur contact EST la butée, nommé à part)
-            main_ = [s for s in sol.values() if s.el.cote == c and (s.el.nom.startswith("D13_hand.")
+            main_ = [s for s in sol.values() if s.el.cote == c and (est_main(s.el)
                                                                     or "_poignet_fut_main" in s.el.nom
                                                                     or "_poignet_col_main" in s.el.nom)]
             fixes = ("avant_bras",) if mv.nom in ("pronation", "supination") else ("avant_bras", "radius")
@@ -538,6 +572,160 @@ def main():
         for k, v in b3[c].items():
             if abs(v - cc.CIBLE_ANGLE_PORT_DEG) > cc.TOLERANCE_ANGLE_PORT_DEG:
                 erreurs.append(f"B3 {c} : angle de port {k} {v}°")
+    from fr3d.checks import ossature as co_ossature
+    return co_ossature.normaliser({"repos": d_repos, "epaule": epaule, "poignet": poignet, "b3_dans_la_scene": b3}), \
+        erreurs
+
+
+# ------------------------------------------------------------------------------------ dégagement étendu (PR B)
+def poseur(els, c, pose, filtre=None) -> dict:
+    """{nom: (Solide, X)} : le côté c posé, l'autre au repos ; X = matrice de pose de l'os (sans la base)."""
+    Mc, M0 = matrices(c, pose), matrices("L", {})
+    out = {}
+    for e in els:
+        if filtre is None or filtre(e):
+            X = (Mc if e.cote == c else M0)[e.niveau]
+            out[e.nom] = (Solide(e, e.monde(X)), X)
+    return out
+
+
+NIVEAUX_B4 = {"pronation": ("radius", "carpe", "main"), "supination": ("radius", "carpe", "main"),
+              "flexion": ("carpe", "main"), "extension": ("carpe", "main"),
+              "inclinaison_radiale": ("main",), "inclinaison_cubitale": ("main",)}
+
+
+def degagement_membre(els, butees) -> dict:
+    """Section `degagement` de B2, B3, B4, des deux côtés : course entière de chaque mouvement (et deux poses
+    combinées par module), cible par cible, avec témoins (fr3d.blender.degagement). Les pièces du module mesuré sont
+    exclues des deux côtés (leur contact est la butée, mesurée par le build)."""
+    from fr3d.blender import degagement as dg
+    from fr3d.checks import ossature as co_ossature
+    b3 = {c: {m.mouvement: m.butee_deg for m in am.mesurer(B3, c, precision_deg=getattr(B3, "PRECISION_AMPLITUDE_DEG",
+                                                                                          0.5))} for c in COTES}
+    out = {"B2_epaule": {}, "B3_coude": {}, "B4_poignet": {}}
+    for c in COTES:
+        ax = axes_cote(c)
+        W = B4.centre(c)
+        cot = lambda e, c=c: e.cote == c  # noqa: E731
+        corps = {"torse": lambda e: e.groupe == "torse", "tete": lambda e: e.groupe == "tete",
+                 "bas_du_corps": lambda e: e.groupe == "corps" and e.niveau == "fixe"}
+        plans = []   # (module, nom, pose(f), butée affichée, mobile, cibles, (centre, axe), autres articulations, combinée)
+        # B2 : épaule, coude tendu (rotations : coude à 90°, position clinique) ; deux poses combinées
+        mob2 = lambda e, c=c: cot(e) and e.niveau != "fixe" and not e.nom.startswith("FR2_sq_epaule_")  # noqa: E731
+        cib2 = {**corps, "clavicule": lambda e, c=c: e.groupe == "clavicule" and e.cote == c,
+                "autre_bras": lambda e, c=c: e.groupe == "membre" and e.cote not in (None, c)}
+        for mv in B2.MOUVEMENTS:
+            b = butees["B2"][c][mv.nom]
+            plans.append(("B2_epaule", mv.nom, lambda f, mv=mv.nom, b=b: {"epaule": (mv, f * b), "coude": POSE_COUDE[mv]},
+                          b, mob2, cib2, (B2.centre(c), ax["epaule"][mv.nom]),
+                          {f"B3.{c}": f"{POSE_COUDE[mv.nom]:.0f}°"} if POSE_COUDE[mv.nom] else {}, None))
+        for m1, m2 in (("flexion", "rotation_interne"), ("abduction", "rotation_externe")):
+            b1, b2_ = butees["B2"][c][m1], butees["B2"][c][m2]
+            plans.append(("B2_epaule", f"{m1}+{m2}",
+                          lambda f, m1=m1, m2=m2, b1=b1, b2_=b2_: {"epaule": [(m1, f * b1), (m2, f * b2_)], "coude": 90.0},
+                          b1, mob2, cib2, (B2.centre(c), ax["epaule"][m1]), {f"B3.{c}": "90°"},
+                          {"mouvements": [m1, m2], "angles_butee_deg": [b1, b2_]}))
+        # B3 : coude, épaule au repos ; flexion combinée à la pronation de B4
+        mob3 = lambda e, c=c: cot(e) and e.niveau in ("avant_bras", "radius", "carpe", "main") \
+            and not e.nom.startswith("FR2_sq_coude_")  # noqa: E731
+        cib3 = {**corps, "bras": lambda e, c=c: cot(e) and e.niveau == "humerus" and not e.nom.startswith("FR2_sq_coude_")}
+        for mv, sg in (("flexion", 1.0), ("hyperextension", -1.0)):
+            b = b3[c].get(mv)
+            if b is None:
+                continue
+            plans.append(("B3_coude", mv, lambda f, b=b, sg=sg: {"coude": sg * f * b}, b, mob3, cib3,
+                          (B3.centre(c), ax["coude"]), {}, None))
+        bp = butees["B4"][c]["pronation"]
+        plans.append(("B3_coude", "flexion+pronation", lambda f, b=b3[c]["flexion"], bp=bp: {"coude": f * b, "prono": f * bp},
+                      b3[c]["flexion"], mob3, cib3, (B3.centre(c), ax["coude"]), {f"B4.{c}": f"pronation {bp}°"},
+                      {"mouvements": ["flexion", "pronation (B4)"], "angles_butee_deg": [b3[c]["flexion"], bp]}))
+        # B4 : poignet, épaule au repos, coude à 90° (comme l'étape 3) ; deux poses combinées
+        axe4 = {"pronation": ax["pronation"], "supination": ax["pronation"], "flexion": ax["flexion_poignet"],
+                "extension": ax["flexion_poignet"], "inclinaison_radiale": ax["radiale"],
+                "inclinaison_cubitale": ax["radiale"]}
+
+        def mob4(niv, c=c):
+            return lambda e: cot(e) and e.niveau in niv and not e.nom.startswith("FR2_sq_poignet_")
+
+        def cib4(niv, c=c):
+            return {"torse": corps["torse"], "bas_du_corps": corps["bas_du_corps"],
+                    "avant_bras": lambda e: cot(e) and e.niveau in ("humerus", "avant_bras", "radius", "carpe")
+                    and e.niveau not in niv and not e.nom.startswith("FR2_sq_poignet_")}
+        for mv in B4.MOUVEMENTS:
+            b = butees["B4"][c][mv.nom]
+            cle, sg = POIGNET[mv.nom]
+            plans.append(("B4_poignet", mv.nom, lambda f, cle=cle, sg=sg, b=b: {"coude": 90.0, cle: sg * f * b}, b,
+                          mob4(NIVEAUX_B4[mv.nom]), cib4(NIVEAUX_B4[mv.nom]), (W, axe4[mv.nom]), {f"B3.{c}": "90°"}, None))
+        for m1, m2, s1, s2 in (("flexion", "inclinaison_cubitale", 1.0, -1.0), ("extension", "inclinaison_radiale", -1.0, 1.0)):
+            b1, b2_ = butees["B4"][c][m1], butees["B4"][c][m2]
+            plans.append(("B4_poignet", f"{m1}+{m2}",
+                          lambda f, b1=b1, b2_=b2_, s1=s1, s2=s2: {"coude": 90.0, "flexion": s1 * f * b1,
+                                                                   "inclinaison": s2 * f * b2_},
+                          b1, mob4(NIVEAUX_B4[m1]), cib4(NIVEAUX_B4[m1]), (W, axe4[m1]), {f"B3.{c}": "90°"},
+                          {"mouvements": [m1, m2], "angles_butee_deg": [b1, b2_]}))
+
+        for module, nom, pose_f, b, pm, cibles0, (O, a), autres, comb in plans:
+            cibles = {k: (pm, pf) for k, pf in cibles0.items()}
+            filtre = lambda e, pm=pm, cibles0=cibles0: pm(e) or any(pf(e) for pf in cibles0.values())  # noqa: E731
+            r = dg.mesurer_course(lambda f, pose_f=pose_f, filtre=filtre: poseur(els, c, pose_f(f), filtre),
+                                  dg.echantillons(b), cibles, lambda p, O=O, a=a: (O, a))
+            for e in r.values():
+                e.update({"butee_deg": b, "poses_autres": autres, "combinee": comb,
+                          "pose": {"pose_a_la_butee": pose_f(1.0), "autres_articulations": autres or "repos"}})
+            out[module].setdefault(c, {})[nom] = r
+            print(f"[degagement] {module} {c} {nom} : " + ", ".join(f"{k} {e['cm']} ({e['paire']}) à "
+                                                                   f"{e['angle_du_min_deg']}°" for k, e in r.items()))
+    return co_ossature.normaliser(out)
+
+
+# ------------------------------------------------------------------------------------ scène
+def main():
+    a = arguments()
+    sc = ex.scene_vide()
+    erreurs = []
+    s_obj, _, s_info = ex.silhouette(sc, Path(a.bundle), 2)
+    bpy.data.objects.remove(s_obj, do_unlink=True)   # la silhouette n'est pas montrée (bras en A-pose : elle gênerait)
+    gabarits, prep = ex.preparer_gabarits(Path(a.refs))
+    coupes, info_coupes = preparer_coupes(gabarits)
+    from fr3d.blender import jambes as jb
+    coupes_j, info_j = jb.preparer_coupes(gabarits)   # jambes C1 / C2 / C3 (étape 5, PR B)
+    coupes.update(coupes_j)
+    info_coupes["jambes"] = info_j
+    mat = ex.materiau(cv.MATERIAUX["sq"]["nom"], cv.MATERIAUX["sq"]["couleur"], cv.MATERIAUX["sq"]["rugosite"])
+
+    # --- 1. butées mesurées sur les modules (comme le build)
+    butees = {"B2": {}, "B4": {}}
+    premiers = {"B2": {}, "B4": {}}
+    for cle, mod in (("B2", B2), ("B4", B4)):
+        for c in COTES:
+            ms = am.mesurer(mod, c, precision_deg=mod.PRECISION_AMPLITUDE_DEG)
+            butees[cle][c] = {m.mouvement: m.butee_deg for m in ms}
+            premiers[cle][c] = {}
+            for mv in mod.MOUVEMENTS:
+                fixes, mobiles = am.separer(mod, c, mv)
+                b = butees[cle][c][mv.nom]
+                premiers[cle][c][mv.nom] = am.premier_contact(fixes, mobiles, mv.axe(c), b + 0.2, mod.centre(c)) if b else []
+    print(f"[epaule_poignet] butées {json.dumps(butees)}")
+
+    # --- 2 à 5, pour chaque ossature (FR3DV2-4 étape 8, PR B) : avant (main de Dummy 13, copie), main_b5, apres (B5,
+    #     miroir) — dans le même passage ; les sections publiées sont celles de « apres »
+    par_config, erreurs_config = {}, {}
+    for nom_cfg, main_cfg, droite_cfg in co_ossature.CONFIGURATIONS:
+        els_cfg = elements(coupes, gabarits, mat, main=main_cfg, droite=droite_cfg)
+        print(f"[epaule_poignet] === configuration {nom_cfg} : main {main_cfg}, droite {droite_cfg}, {len(els_cfg)} "
+              "éléments")
+        sections, err_cfg = mesurer_ossature(els_cfg, butees, premiers)
+        par_config[nom_cfg], erreurs_config[nom_cfg] = sections, err_cfg
+        if nom_cfg == "apres":
+            els = els_cfg
+            erreurs += err_cfg
+    avant_apres = co_ossature.section_avant_apres(par_config, erreurs_config)
+    S = par_config["apres"]
+    d_repos, epaule, poignet, b3 = S["repos"], S["epaule"], S["poignet"], S["b3_dans_la_scene"]
+    print(f"[epaule_poignet] avant / après : {json.dumps(avant_apres['par_cause'])}")
+
+    # --- 5bis. dégagement étendu de B2, B3, B4 (FR3DV2-24 ; docs/FR3DV2-4-etape8-pr-b.md § 3), ossature publiée
+    degagement = degagement_membre(els, butees)
 
     # --- 6. planches : trois corps par planche et par vue
     ex.eclairage_et_sol(sc)
@@ -595,7 +783,8 @@ def main():
         "script": "fr3d/blender/scene_epaule_poignet.py",
         "silhouette": {"hauteur_mesuree_cm": s_info["hauteur_mesuree_cm"], "bundle_sha256": ex.sha256(Path(a.bundle))},
         "parametres": ce.parametres_scene(),
-        "ossature": {**declaration_ossature([e.nom for e in els]),
+        "ossature": {**declaration_ossature([e.nom for e in els],
+                                            droite=co_ossature.SCENES["fr3d/articulations/mesures_b2_b4.json"]["droite"]),
                      "reglages": d13.reglages_dict(), "coupes": info_coupes, "retires": list(RETIRES),
                      "tronc": "colonne A1 + cou A4 (étape 4), tête avancée sur l'axe du cou",
                      "piece_epaule_dummy13_montee": False, "clip_de_coude_monte": False,
@@ -609,6 +798,8 @@ def main():
         "epaule": epaule,
         "poignet": poignet,
         "b3_dans_la_scene": b3,
+        "degagement": degagement,
+        "avant_apres": avant_apres,
         "cameras": cams,
         "erreurs": erreurs,
     }

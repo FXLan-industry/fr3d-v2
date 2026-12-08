@@ -30,24 +30,215 @@ LIGNE_DE_BASE = "5c91e7a"
 DOSSIER_LIGNE_DE_BASE = f"fr3d/ligne_de_base/{LIGNE_DE_BASE}"
 TOLERANCE_SYMETRIE_CM = 2e-4
 
-# Ce que chaque scène monte AUJOURD'HUI. La PR B (remontée de B5) change `main` des scènes vivantes : leurs artefacts
-# deviennent rouges tant qu'elles ne sont pas rejouées.
+# Ce que chaque scène monte AUJOURD'HUI. PR B de l'étape 8 : les quatre scènes vivantes qui montaient la main de Dummy 13
+# montent B5, côté droit en miroir (docs/FR3DV2-4-etape8-pr-b.md § 1) ; les deux scènes historiques ne bougent pas.
 SCENES = {
     "fr3d/articulations/mesures_b3_coude.json": {
         "script": "fr3d/blender/scene_coude.py", "main": "dummy13", "droite": "copie", "statut": "historique"},
     "fr3d/exploration/mesures_longueurs.json": {
         "script": "fr3d/blender/scene_longueurs.py", "main": "dummy13", "droite": "copie", "statut": "historique"},
     "fr3d/articulations/mesures_b2_b4.json": {
-        "script": "fr3d/blender/scene_epaule_poignet.py", "main": "dummy13", "droite": "copie", "statut": "vivante"},
+        "script": "fr3d/blender/scene_epaule_poignet.py", "main": "b5", "droite": "miroir", "statut": "vivante"},
     "fr3d/articulations/mesures_a1_a4.json": {
-        "script": "fr3d/blender/scene_colonne_cou.py", "main": "dummy13", "droite": "copie", "statut": "vivante"},
+        "script": "fr3d/blender/scene_colonne_cou.py", "main": "b5", "droite": "miroir", "statut": "vivante"},
     "fr3d/articulations/mesures_c1_c3.json": {
-        "script": "fr3d/blender/scene_jambes.py", "main": "dummy13", "droite": "copie", "statut": "vivante"},
+        "script": "fr3d/blender/scene_jambes.py", "main": "b5", "droite": "miroir", "statut": "vivante"},
     "fr3d/articulations/mesures_c4.json": {
-        "script": "fr3d/blender/scene_orteils.py", "main": "dummy13", "droite": "copie", "statut": "vivante"},
+        "script": "fr3d/blender/scene_orteils.py", "main": "b5", "droite": "miroir", "statut": "vivante"},
     "fr3d/articulations/mesures_b5.json": {
         "script": "fr3d/blender/scene_mains.py", "main": "b5", "droite": "miroir", "statut": "vivante"},
 }
+
+# --------------------------------------------------------------------------------------------- avant / après (PR B)
+# Chaque scène remontée mesure, DANS LE MÊME PASSAGE, trois ossatures qui ne diffèrent que d'une chose à la fois :
+#   avant   = main de Dummy 13, côté droit en copie (l'état de la ligne de base 5c91e7a) ;
+#   main_b5 = B5 à la place de la main de Dummy 13, côté droit toujours en copie (seule la main change) ;
+#   apres   = B5, côté droit en miroir (seul le côté droit change) — l'état publié.
+# Un chiffre qui bouge porte donc sa cause, MESURÉE : la main (avant -> main_b5), le miroir (main_b5 -> apres) ; s'il
+# bouge aux deux pas, les deux parts dépendent de l'ordre des pas : la cause est « indéterminée », valeurs écrites.
+CONFIGURATIONS = (("avant", "dummy13", "copie"), ("main_b5", "b5", "copie"), ("apres", "b5", "miroir"))
+CAUSES = {
+    "main": "code — B5 remplace la main de Dummy 13 (seule la main change entre « avant » et « main_b5 »)",
+    "miroir": "code — le côté droit de Dummy 13 posé en miroir du gauche au lieu d'une copie tournée (la figurine "
+              "imprime deux fois la même pièce, non symétrique dans son épaisseur : PR A, § 3)",
+    "indéterminée": "le chiffre bouge aux deux pas (main puis miroir) : les deux parts dépendent de l'ordre, la cause "
+                    "n'est pas départagée",
+}
+# Sections mesurées de chaque artefact (celles qui dépendent de l'ossature montée) ; les autres sont calculées une fois.
+SECTIONS_MESUREES = {
+    "fr3d/articulations/mesures_a1_a4.json": ("repos", "colonne", "cou", "epaule_rotation_interne",
+                                              "epaule_rotation_externe", "epaule_membre_tete"),
+    "fr3d/articulations/mesures_b2_b4.json": ("repos", "epaule", "poignet", "b3_dans_la_scene"),
+    "fr3d/articulations/mesures_c1_c3.json": ("repos", "butees", "poses_fonctionnelles", "degagement"),
+    "fr3d/articulations/mesures_c4.json": ("repos", "butees", "poses", "degagement", "sol"),
+}
+ABSENT = "<absent>"
+
+
+def normaliser(x):
+    """Ce que l'artefact écrira (tuples -> listes, flottants numpy -> float) : les comparaisons portent sur ça."""
+    return json.loads(json.dumps(x, ensure_ascii=False, default=float))
+
+
+def cote_du_chemin(chemin: str) -> str | None:
+    parts = chemin.split("/")
+    return "L" if "L" in parts else ("R" if "R" in parts else None)
+
+
+def deltas_avant_apres(par_config: dict) -> dict:
+    """par_config : {"avant": sections, "main_b5": sections, "apres": sections} (sections = {nom: sous-arbre}).
+    Renvoie {chemin: delta} pour chaque feuille qui diffère entre deux configurations, avec sa cause mesurée."""
+    f = {k: dict(_feuilles(normaliser(v))) for k, v in par_config.items()}
+    out = {}
+    for c in sorted(set().union(*f.values()), key=lambda c: tuple(map(str, c))):
+        a, m, p = (f[k].get(c, ABSENT) for k in ("avant", "main_b5", "apres"))
+        if a == m == p:
+            continue
+        cause = "main" if (a != m and m == p) else ("miroir" if (a == m and m != p) else "indéterminée")
+        d = {"avant": a, "main_b5": m, "apres": p, "cause": cause, "cote": cote_du_chemin(_chemin(c))}
+        num = all(isinstance(x, (int, float)) and not isinstance(x, bool) for x in (a, m, p))
+        if num:
+            d.update({"part_main": round(m - a, 6), "part_miroir": round(p - m, 6), "total": round(p - a, 6)})
+        out[_chemin(c)] = d
+    return out
+
+
+def section_avant_apres(par_config: dict, erreurs_par_config: dict) -> dict:
+    deltas = deltas_avant_apres(par_config)
+    n = sum(1 for _ in _feuilles(normaliser(par_config["apres"])))
+    par_cause = {k: sum(1 for d in deltas.values() if d["cause"] == k) for k in CAUSES}
+    return {"configurations": {nom: {"main": m, "droite": d} for nom, m, d in CONFIGURATIONS},
+            "protocole": "même passage, mêmes poses, mêmes butées ; une seule chose change d'une configuration à la "
+                         "suivante (main, puis côté droit) ; les sections publiées sont celles de « apres »",
+            "causes": CAUSES, "feuilles_apres": n, "par_cause": par_cause,
+            "erreurs_par_configuration": erreurs_par_config, "deltas": deltas}
+
+
+def controle_avant_apres(chemin: str, base: dict, art: dict) -> tuple[list[str], list[str]]:
+    """L'avant reproduit la ligne de base (chaque feuille de « avant » qui bouge = la copie 5c91e7a) ; chaque delta est
+    cohérent (cause = règle des trois configurations, parts qui se somment) ; l'après est l'artefact publié."""
+    aa = art.get("avant_apres")
+    if aa is None:
+        return [], [f"{chemin} : section avant_apres absente (scène non rejouée en PR B)"]
+    fb, fa = dict(_feuilles(base)), dict(_feuilles(art))
+    lignes, err = [], []
+    for s, d in sorted(aa["deltas"].items()):
+        c = tuple(int(x) if x.isdigit() else x for x in s.split("/"))
+        vb = fb.get(c, ABSENT)
+        if vb != d["avant"]:
+            err.append(f"{chemin} : {s} : « avant » {d['avant']!r} ≠ ligne de base {vb!r} (l'avant ne reproduit pas)")
+        if fa.get(c, ABSENT) != d["apres"]:
+            err.append(f"{chemin} : {s} : « apres » {d['apres']!r} ≠ artefact publié {fa.get(c, ABSENT)!r}")
+        a, m, p = d["avant"], d["main_b5"], d["apres"]
+        attendue = "main" if (a != m and m == p) else ("miroir" if (a == m and m != p) else "indéterminée")
+        if d["cause"] != attendue or d["cause"] not in CAUSES:
+            err.append(f"{chemin} : {s} : cause « {d['cause']} », la règle donne « {attendue} »")
+        if "total" in d and abs(d["part_main"] + d["part_miroir"] - d["total"]) > 2e-6:
+            err.append(f"{chemin} : {s} : parts {d['part_main']} + {d['part_miroir']} ≠ {d['total']}")
+    pc = {k: sum(1 for d in aa["deltas"].values() if d["cause"] == k) for k in CAUSES}
+    lignes.append(f"{chemin} : {aa['feuilles_apres']} feuilles mesurées, {len(aa['deltas'])} qui bougent — main "
+                  f"{pc['main']}, miroir {pc['miroir']}, indéterminée {pc['indéterminée']}")
+    return lignes, err
+
+
+def valeur(art: dict, chemin: str):
+    x = art
+    for k in chemin.split("/"):
+        x = x[int(k)] if isinstance(x, list) else x.get(k) if isinstance(x, dict) else None
+    return x
+
+
+def avant_apres_de(art: dict, chemin: str) -> tuple:
+    """(avant, après, cause) d'une mesure publiée : la table avant_apres si elle a bougé, sinon inchangée."""
+    d = (art.get("avant_apres") or {}).get("deltas", {}).get(chemin)
+    if d is None:
+        v = valeur(art, chemin)
+        return v, v, "inchangé"
+    return d["avant"], d["apres"], d["cause"]
+
+
+# --------------------------------------------------------------------------------------------- asymétrie résiduelle
+def _pair_de(arbre: dict, c: tuple):
+    """La paire de pièces associée à une feuille numérique (clé sœur « paire », « segment_paire », « piece »,
+    « premiere_collision_paire », ou la même feuille sous « paires_les_plus_proches »)."""
+    if not c:
+        return None
+    parent = arbre
+    for k in c[:-1]:
+        parent = parent.get(k) if isinstance(parent, dict) else None
+    if not isinstance(parent, dict):
+        return None
+    f = str(c[-1])
+    if f.startswith("segment") and "segment_paire" in parent:
+        return parent["segment_paire"]
+    if f.startswith("premiere_collision") and "premiere_collision_paire" in parent:
+        return parent["premiere_collision_paire"]
+    for k in ("paire", "piece"):
+        if k in parent and isinstance(parent[k], str):
+            return parent[k]
+    if "distances_cm" in c:
+        i = c.index("distances_cm")
+        x = arbre
+        for k in c[:i] + ("paires_les_plus_proches",) + c[i + 1:]:
+            x = x.get(k) if isinstance(x, dict) else None
+        return x if isinstance(x, str) else None
+    return None
+
+
+def paires_cotes(chemin: str, art: dict) -> list[tuple[str, tuple, tuple]]:
+    """(nom, chemin G, chemin D) des sous-arbres comparés gauche / droite dans l'artefact publié ; une pose
+    fonctionnelle asymétrique par construction (fente : G devant, D derrière) n'est pas comparée ; les mouvements du
+    tronc « _gauche » / « _droite » se comparent entre eux."""
+    out = []
+    racines = {"fr3d/articulations/mesures_a1_a4.json": ("epaule_rotation_interne", "epaule_rotation_externe",
+                                                         "epaule_membre_tete"),
+               "fr3d/articulations/mesures_b2_b4.json": ("repos", "epaule", "poignet", "b3_dans_la_scene")}
+    for s in racines.get(chemin, ()):
+        out.append((s, (s, "L"), (s, "R")))
+    if chemin == "fr3d/articulations/mesures_a1_a4.json":
+        for s in ("colonne", "cou"):
+            for mv in sorted(art.get(s, {})):
+                if mv.endswith("_gauche"):
+                    out.append((f"{s}/{mv[:-7]}", (s, mv), (s, mv[:-7] + "_droite")))
+    if chemin in ("fr3d/articulations/mesures_c1_c3.json", "fr3d/articulations/mesures_c4.json"):
+        for s in ("butees", "degagement"):
+            for mod in sorted(art.get(s, {})):
+                out.append((f"{s}/{mod}", (s, mod, "L"), (s, mod, "R")))
+        poses = "poses_fonctionnelles" if chemin.endswith("c1_c3.json") else "poses"
+        for nom, r in sorted(art.get(poses, {}).items()):
+            j = r.get("jambes", {})
+            if normaliser(j.get("L")) == normaliser(j.get("R")):
+                out.append((f"{poses}/{nom}", (poses, nom, "par_jambe", "L"), (poses, nom, "par_jambe", "R")))
+    return out
+
+
+def asymetrie_residuelle(chemin: str, art: dict, tolerance: float = TOLERANCE_SYMETRIE_CM) -> list[dict]:
+    """Chaque mesure gauche / droite qui diffère encore APRÈS le miroir (au-delà de la tolérance de calcul). Toutes les
+    pièces latérales sont alors des miroirs exacts (B5, modules, Dummy 13 en miroir) : un écart ne peut venir que d'une
+    pièce CENTRALE de Dummy 13 (torse, bassin, tête), sans miroir possible — cause « modèle » si la paire de l'un des
+    deux côtés cite une pièce centrale ; sinon « indéterminée » (rien ne l'explique : à investiguer)."""
+    out = []
+    for nom, cg, cd in paires_cotes(chemin, art):
+        g, d = art, art
+        for k in cg:
+            g = g.get(k) if isinstance(g, dict) else None
+        for k in cd:
+            d = d.get(k) if isinstance(d, dict) else None
+        if g is None or d is None:
+            continue
+        for c, a, b in ecarts_symetrie(g, d, tolerance):
+            if not (isinstance(a, (int, float)) and isinstance(b, (int, float))) or isinstance(a, bool):
+                continue   # noms de paires : ils suivent les nombres (ex aequo compris)
+            pg, pd = _pair_de(art, cg + c), _pair_de(art, cd + c)
+            centrale = any(n.split(".")[0] in ("D13_chest", "D13_head", "D13_hips")
+                           for p in (pg, pd) if p for n in p.split(" / "))
+            out.append({"mesure": f"{nom}/{_chemin(c)}", "G": a, "D": b, "ecart": round(abs(a - b), 6),
+                        "paire_G": pg, "paire_D": pd,
+                        "cause": "modèle" if centrale else "indéterminée",
+                        "explication": ("pièce centrale de Dummy 13 dans la paire (torse, bassin ou tête : pas de "
+                                        "miroir possible, PR A § 3)") if centrale else
+                                       "aucune pièce centrale dans les paires : écart non expliqué"})
+    return out
 
 # Raison écrite du gel (docs/FR3DV2-4-etape8-pr-a.md § 5).
 HISTORIQUE = ("monte l'avant-bras et la main de Dummy 13 en un bloc rigide, sans B4, et prend le poignet sur le repère "
@@ -89,7 +280,11 @@ GELES = {
 # Champs ajoutés par l'étape 8 qui ne mesurent rien de nouveau sur l'ossature : déclaration de l'ossature montée,
 # vue et matrice des caméras ; et, dans la scène pivot, ce que les scènes historiques possédaient encore.
 AJOUTS = ("ossature/main", "ossature/droite", "ossature/statut_scene", "ossature/historique",
-          "cameras/*/vue", "cameras/*/matrice_monde", "b3_scene_pivot")
+          "cameras/*/vue", "cameras/*/matrice_monde", "b3_scene_pivot",
+          "avant_apres")   # PR B : la table des écarts mesurés dans le même passage (elle ne mesure rien d'autre)
+# PR B : sections nouvelles d'un artefact (le dégagement étendu de A1, A4, B2, B3, B4 n'existait pas).
+AJOUTS_PAR_ARTEFACT = {"fr3d/articulations/mesures_a1_a4.json": ("degagement",),
+                       "fr3d/articulations/mesures_b2_b4.json": ("degagement",)}
 
 # Le seul chiffre qui bouge dans la PR A (docs/FR3DV2-4-etape8-pr-a.md § 3) : l'annulaire droit en flexion MCP, mesuré
 # contre la cuisse droite de Dummy 13, désormais miroir de la gauche dans la scène des mains.
@@ -218,18 +413,31 @@ def lire_json(chemin: Path):
     return json.loads(Path(chemin).read_text(encoding="utf-8"))
 
 
+def copie_ligne_de_base(chemin: str) -> str:
+    """Chemin (relatif au dépôt) de la copie d'un artefact à la ligne de base : `fr3d/a/b.json` -> `…/fr3d__a__b.json`."""
+    return f"{DOSSIER_LIGNE_DE_BASE}/{chemin.replace('/', '__')}"
+
+
 def _chemin(c) -> str:
     return "/".join(map(str, c))
 
 
-def ecarts_ligne_de_base(avant: dict, apres: dict, ajouts=(), deltas=None) -> dict:
+# PR B : le cadrage des planches (échelle orthographique) suit les pièces de Dummy 13 montées — la main de Dummy 13
+# retirée (B5 n'est pas une pièce de la figurine), le cadre se resserre. Ce n'est pas une mesure : il change, déclaré
+# comme cadrage, compté à part, jamais mêlé aux chiffres.
+CADRAGE = ("cameras/*/ortho_scale_cm",)
+CAUSE_CADRAGE = ("cadrage des planches : la caméra encadre les pièces de Dummy 13 montées ; sans la main de Dummy 13 "
+                 "(remplacée par B5), le cadre change (cause : main)")
+
+
+def ecarts_ligne_de_base(avant: dict, apres: dict, ajouts=(), deltas=None, cadrage=()) -> dict:
     """Différences entre l'artefact de la ligne de base et l'artefact courant, feuille par feuille (nombres comparés
     exactement : c'est la même scène, les mêmes arrondis). `ajouts` : préfixes de chemins qui n'existaient pas (champs
     nouveaux, qui ne mesurent rien) ; `deltas` : {chemin: (avant, après)} déclarés. Renvoie {"non_declares": […],
     "declares": […], "ajouts": n}."""
     deltas = deltas or {}
     fa, fp = dict(_feuilles(avant)), dict(_feuilles(apres))
-    nd, dec, n_aj = [], [], 0
+    nd, dec, n_aj, cad = [], [], 0, []
     for c in sorted(set(fa) | set(fp), key=lambda c: tuple(map(str, c))):
         s = _chemin(c)
         a, p = fa.get(c, "<absent>"), fp.get(c, "<absent>")
@@ -241,5 +449,8 @@ def ecarts_ligne_de_base(avant: dict, apres: dict, ajouts=(), deltas=None) -> di
         if s in deltas and deltas[s] == (a, p):
             dec.append((s, a, p))
             continue
+        if any(fnmatch.fnmatchcase(s, x) for x in cadrage) and isinstance(a, float) and isinstance(p, float):
+            cad.append((s, a, p))
+            continue
         nd.append((s, a, p))
-    return {"non_declares": nd, "declares": dec, "ajouts": n_aj}
+    return {"non_declares": nd, "declares": dec, "ajouts": n_aj, "cadrage": cad}

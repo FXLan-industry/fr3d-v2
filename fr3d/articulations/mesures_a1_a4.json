@@ -362,8 +362,8 @@
     }
   },
   "ossature": {
-    "main": "dummy13",
-    "droite": "copie",
+    "main": "b5",
+    "droite": "miroir",
     "statut_scene": "vivante",
     "reglages": {
       "genou_cm_160": 2.9,
@@ -573,11 +573,11 @@
     "contacts_inattendus": [],
     "distances_cm": {
       "thorax_bassin": 13.58,
-      "haut_du_corps_bas_du_corps": 3.4416
+      "haut_du_corps_bas_du_corps": 5.4514
     },
     "paires_les_plus_proches": {
       "thorax_bassin": "FR2_sq_lombaire_r4_bout_arriere / FR2_sq_lombaire_r1_bille",
-      "haut_du_corps_bas_du_corps": "D13_hand.R / D13_thigh.R"
+      "haut_du_corps_bas_du_corps": "FR2_sq_poignet_butee_flexion.L / FR2_sq_hanche_coque_bande.L"
     },
     "cou": {
       "distances_cm": {
@@ -612,11 +612,11 @@
     "extension": {
       "distances_cm": {
         "thorax_bassin": 13.1365,
-        "haut_du_corps_bas_du_corps": 3.3602
+        "haut_du_corps_bas_du_corps": 5.6014
       },
       "paires_les_plus_proches": {
         "thorax_bassin": "FR2_sq_lombaire_r4_bout_arriere / FR2_sq_lombaire_r1_bille",
-        "haut_du_corps_bas_du_corps": "D13_hand.R / D13_thigh.R"
+        "haut_du_corps_bas_du_corps": "FR2_sq_poignet_fond.L / FR2_sq_hanche_coque_haut.L"
       },
       "butees_deg": [
         6.75,
@@ -630,17 +630,17 @@
     "inclinaison_gauche": {
       "distances_cm": {
         "thorax_bassin": 13.0186,
-        "haut_du_corps_bas_du_corps": 0.6977
+        "haut_du_corps_bas_du_corps": 0.8116
       },
       "paires_les_plus_proches": {
         "thorax_bassin": "FR2_sq_lombaire_r4_bout_gauche / FR2_sq_lombaire_r1_bille",
-        "haut_du_corps_bas_du_corps": "D13_hand.L / D13_thigh.L"
+        "haut_du_corps_bas_du_corps": "FR2_sq_main_index_ipd_bec_flexion.L / D13_thigh.L"
       },
       "bras": {
         "cote": "L",
-        "inclinaison_disponible_bras_pendant_deg": 9.71,
-        "abduction_necessaire_deg": 17.38,
-        "abduction_posee_deg": 18.0
+        "inclinaison_disponible_bras_pendant_deg": 17.57,
+        "abduction_necessaire_deg": 12.25,
+        "abduction_posee_deg": 13.0
       },
       "butees_deg": [
         9.25,
@@ -654,17 +654,17 @@
     "inclinaison_droite": {
       "distances_cm": {
         "thorax_bassin": 13.0186,
-        "haut_du_corps_bas_du_corps": 0.6977
+        "haut_du_corps_bas_du_corps": 0.8116
       },
       "paires_les_plus_proches": {
         "thorax_bassin": "FR2_sq_lombaire_r4_bout_droit / FR2_sq_lombaire_r1_bille",
-        "haut_du_corps_bas_du_corps": "D13_hand.R / D13_thigh.R"
+        "haut_du_corps_bas_du_corps": "FR2_sq_main_index_ipd_bec_flexion.R / D13_thigh.R"
       },
       "bras": {
         "cote": "R",
-        "inclinaison_disponible_bras_pendant_deg": 9.71,
-        "abduction_necessaire_deg": 17.38,
-        "abduction_posee_deg": 18.0
+        "inclinaison_disponible_bras_pendant_deg": 17.57,
+        "abduction_necessaire_deg": 12.25,
+        "abduction_posee_deg": 13.0
       },
       "butees_deg": [
         9.25,
@@ -678,11 +678,11 @@
     "rotation_gauche": {
       "distances_cm": {
         "thorax_bassin": 13.58,
-        "haut_du_corps_bas_du_corps": 3.6384
+        "haut_du_corps_bas_du_corps": 5.8425
       },
       "paires_les_plus_proches": {
         "thorax_bassin": "FR2_sq_lombaire_r4_bout_arriere / FR2_sq_lombaire_r1_bille",
-        "haut_du_corps_bas_du_corps": "D13_hand.L / D13_thigh.L"
+        "haut_du_corps_bas_du_corps": "D13_forearm.R / FR2_sq_hanche_butee_flexion.R"
       },
       "butees_deg": [
         11.812,
@@ -696,11 +696,11 @@
     "rotation_droite": {
       "distances_cm": {
         "thorax_bassin": 13.58,
-        "haut_du_corps_bas_du_corps": 3.6384
+        "haut_du_corps_bas_du_corps": 5.8425
       },
       "paires_les_plus_proches": {
         "thorax_bassin": "FR2_sq_lombaire_r4_bout_arriere / FR2_sq_lombaire_r1_bille",
-        "haut_du_corps_bas_du_corps": "D13_hand.R / D13_thigh.R"
+        "haut_du_corps_bas_du_corps": "D13_forearm.L / FR2_sq_hanche_butee_flexion.L"
       },
       "butees_deg": [
         11.812,
@@ -1009,10 +1009,5789 @@
       "avancee_cm": -4.7526
     }
   },
+  "degagement": {
+    "A1_lombaire": {
+      "centre": {
+        "flexion": {
+          "tronc_bassin": {
+            "cible": "tronc_bassin",
+            "cm": 17.1148,
+            "paire": "D13_chest / FR2_sq_hanche_butee_flexion.L",
+            "angle_du_min_deg": 82.0,
+            "au_milieu_de_course": false,
+            "course": {
+              "angles_deg": [
+                0.0,
+                8.2,
+                16.4,
+                24.6,
+                32.8,
+                41.0,
+                49.2,
+                57.4,
+                65.6,
+                73.8,
+                82.0
+              ],
+              "cm": [
+                21.3986,
+                21.1712,
+                20.8906,
+                20.569,
+                20.2091,
+                19.8125,
+                19.3812,
+                18.8852,
+                18.3217,
+                17.7306,
+                17.1148
+              ]
+            },
+            "a_la_butee": {
+              "cm": 17.1148,
+              "paire": "D13_chest / FR2_sq_hanche_butee_flexion.L"
+            },
+            "temoins": [
+              {
+                "role": "mobile",
+                "piece": "D13_chest",
+                "os": "FR2_os_thorax",
+                "point_local": [
+                  4.2276,
+                  -9.5716,
+                  106.8371
+                ],
+                "normale_local": [
+                  0.09033,
+                  -0.77822,
+                  -0.62146
+                ],
+                "couverture_axe_deg": 68.3
+              },
+              {
+                "role": "fixe",
+                "piece": "FR2_sq_hanche_butee_flexion.L",
+                "os": "FR2_os_bassin",
+                "point_local": [
+                  5.7735,
+                  -13.8252,
+                  85.4571
+                ],
+                "normale_local": [
+                  -0.09033,
+                  -0.5071,
+                  0.85714
+                ],
+                "couverture_axe_deg": 3.6
+              }
+            ],
+            "normale_monde": [
+              0.09033,
+              0.5071,
+              -0.85714
+            ],
+            "axe_repos": {
+              "centre": [
+                0.0,
+                -9.7,
+                104.05
+              ],
+              "direction": [
+                1.0,
+                0.0,
+                0.0
+              ],
+              "normale_sur_axe": 0.09033
+            },
+            "points_monde": [
+              [
+                4.2276,
+                -22.5042,
+                100.1269
+              ],
+              [
+                5.7735,
+                -13.8252,
+                85.4571
+              ]
+            ],
+            "butee_deg": 82.0,
+            "poses_autres": {},
+            "pose": {
+              "mouvements": {
+                "flexion": 82.0
+              },
+              "bras": "pendants (repos)"
+            },
+            "combinee": null
+          },
+          "tronc_jambes": {
+            "cible": "tronc_jambes",
+            "cm": 20.5623,
+            "paire": "D13_chest / FR2_sq_hanche_coque_haut.L",
+            "angle_du_min_deg": 82.0,
+            "au_milieu_de_course": false,
+            "course": {
+              "angles_deg": [
+                0.0,
+                8.2,
+                16.4,
+                24.6,
+                32.8,
+                41.0,
+                49.2,
+                57.4,
+                65.6,
+                73.8,
+                82.0
+              ],
+              "cm": [
+                22.8669,
+                22.8991,
+                22.8757,
+                22.7962,
+                22.6623,
+                22.4693,
+                22.2208,
+                21.9152,
+                21.54,
+                21.0757,
+                20.5623
+              ]
+            },
+            "a_la_butee": {
+              "cm": 20.5623,
+              "paire": "D13_chest / FR2_sq_hanche_coque_haut.L"
+            },
+            "temoins": [
+              {
+                "role": "mobile",
+                "piece": "D13_chest",
+                "os": "FR2_os_thorax",
+                "point_local": [
+                  4.2276,
+                  -9.5716,
+                  106.8371
+                ],
+                "normale_local": [
+                  0.22303,
+                  -0.72354,
+                  -0.65326
+                ],
+                "couverture_axe_deg": 68.3
+              },
+              {
+                "role": "fixe",
+                "piece": "FR2_sq_hanche_coque_haut.L",
+                "os": "FR2_os_femur.L",
+                "point_local": [
+                  8.8135,
+                  -11.2729,
+                  83.5246
+                ],
+                "normale_local": [
+                  -0.22303,
+                  -0.5462,
+                  0.80742
+                ],
+                "couverture_axe_deg": 14.3
+              }
+            ],
+            "normale_monde": [
+              0.22303,
+              0.5462,
+              -0.80742
+            ],
+            "axe_repos": {
+              "centre": [
+                0.0,
+                -9.7,
+                104.05
+              ],
+              "direction": [
+                1.0,
+                0.0,
+                0.0
+              ],
+              "normale_sur_axe": 0.22303
+            },
+            "points_monde": [
+              [
+                4.2276,
+                -22.5042,
+                100.1269
+              ],
+              [
+                8.8135,
+                -11.2729,
+                83.5246
+              ]
+            ],
+            "butee_deg": 82.0,
+            "poses_autres": {},
+            "pose": {
+              "mouvements": {
+                "flexion": 82.0
+              },
+              "bras": "pendants (repos)"
+            },
+            "combinee": null
+          },
+          "bras_bassin": {
+            "cible": "bras_bassin",
+            "cm": 6.0864,
+            "paire": "FR2_sq_poignet_butee_flexion.L / FR2_sq_hanche_rotule.L",
+            "angle_du_min_deg": 0.0,
+            "au_milieu_de_course": true,
+            "course": {
+              "angles_deg": [
+                0.0,
+                8.2,
+                16.4,
+                24.6,
+                32.8,
+                41.0,
+                49.2,
+                57.4,
+                65.6,
+                73.8,
+                82.0
+              ],
+              "cm": [
+                6.0864,
+                6.5967,
+                7.5586,
+                8.5729,
+                9.2282,
+                10.4771,
+                11.5374,
+                12.2026,
+                12.7511,
+                13.2766,
+                13.7777
+              ]
+            },
+            "a_la_butee": {
+              "cm": 13.7777,
+              "paire": "D13_forearm.L / FR2_sq_hanche_butee_flexion.L"
+            },
+            "temoins": [
+              {
+                "role": "mobile",
+                "piece": "FR2_sq_poignet_butee_flexion.L",
+                "os": "FR2_os_radius.L",
+                "point_local": [
+                  17.7621,
+                  -8.7174,
+                  80.644
+                ],
+                "normale_local": [
+                  -0.99205,
+                  -0.11104,
+                  0.05928
+                ],
+                "couverture_axe_deg": 28.9
+              },
+              {
+                "role": "fixe",
+                "piece": "FR2_sq_hanche_rotule.L",
+                "os": "FR2_os_bassin",
+                "point_local": [
+                  11.7241,
+                  -9.3933,
+                  81.0048
+                ],
+                "normale_local": [
+                  0.99205,
+                  0.11104,
+                  -0.05928
+                ],
+                "couverture_axe_deg": 31.4
+              }
+            ],
+            "normale_monde": [
+              -0.99205,
+              -0.11104,
+              0.05928
+            ],
+            "axe_repos": {
+              "centre": [
+                0.0,
+                -9.7,
+                88.0368
+              ],
+              "direction": [
+                1.0,
+                0.0,
+                0.0
+              ],
+              "normale_sur_axe": 0.99205
+            },
+            "points_monde": [
+              [
+                17.7621,
+                -8.7174,
+                80.644
+              ],
+              [
+                11.7241,
+                -9.3933,
+                81.0048
+              ]
+            ],
+            "butee_deg": 82.0,
+            "poses_autres": {},
+            "pose": {
+              "mouvements": {
+                "flexion": 82.0
+              },
+              "bras": "pendants (repos)"
+            },
+            "combinee": null
+          },
+          "bras_jambes": {
+            "cible": "bras_jambes",
+            "cm": 5.4514,
+            "paire": "FR2_sq_poignet_butee_flexion.L / FR2_sq_hanche_coque_bande.L",
+            "angle_du_min_deg": 0.0,
+            "au_milieu_de_course": true,
+            "course": {
+              "angles_deg": [
+                0.0,
+                8.2,
+                16.4,
+                24.6,
+                32.8,
+                41.0,
+                49.2,
+                57.4,
+                65.6,
+                73.8,
+                82.0
+              ],
+              "cm": [
+                5.4514,
+                5.964,
+                6.9254,
+                7.4127,
+                7.5842,
+                8.8672,
+                10.8225,
+                11.9086,
+                12.8858,
+                13.8545,
+                14.6751
+              ]
+            },
+            "a_la_butee": {
+              "cm": 14.6751,
+              "paire": "D13_forearm.L / FR2_sq_hanche_coque_pole.L"
+            },
+            "temoins": [
+              {
+                "role": "mobile",
+                "piece": "FR2_sq_poignet_butee_flexion.L",
+                "os": "FR2_os_radius.L",
+                "point_local": [
+                  17.7621,
+                  -8.7174,
+                  80.644
+                ],
+                "normale_local": [
+                  -0.99203,
+                  -0.11411,
+                  0.05343
+                ],
+                "couverture_axe_deg": 28.9
+              },
+              {
+                "role": "fixe",
+                "piece": "FR2_sq_hanche_coque_bande.L",
+                "os": "FR2_os_femur.L",
+                "point_local": [
+                  12.3542,
+                  -9.3395,
+                  80.9353
+                ],
+                "normale_local": [
+                  0.99203,
+                  0.11411,
+                  -0.05343
+                ],
+                "couverture_axe_deg": 37.5
+              }
+            ],
+            "normale_monde": [
+              -0.99203,
+              -0.11411,
+              0.05343
+            ],
+            "axe_repos": {
+              "centre": [
+                0.0,
+                -9.7,
+                88.0368
+              ],
+              "direction": [
+                1.0,
+                0.0,
+                0.0
+              ],
+              "normale_sur_axe": 0.99203
+            },
+            "points_monde": [
+              [
+                17.7621,
+                -8.7174,
+                80.644
+              ],
+              [
+                12.3542,
+                -9.3395,
+                80.9353
+              ]
+            ],
+            "butee_deg": 82.0,
+            "poses_autres": {},
+            "pose": {
+              "mouvements": {
+                "flexion": 82.0
+              },
+              "bras": "pendants (repos)"
+            },
+            "combinee": null
+          }
+        },
+        "extension": {
+          "tronc_bassin": {
+            "cible": "tronc_bassin",
+            "cm": 20.7395,
+            "paire": "D13_chest / D13_hips",
+            "angle_du_min_deg": 27.0,
+            "au_milieu_de_course": false,
+            "course": {
+              "angles_deg": [
+                0.0,
+                2.7,
+                5.4,
+                8.1,
+                10.8,
+                13.5,
+                16.2,
+                18.9,
+                21.6,
+                24.3,
+                27.0
+              ],
+              "cm": [
+                21.3986,
+                21.4643,
+                21.5255,
+                21.582,
+                21.6339,
+                21.6332,
+                21.4943,
+                21.3311,
+                21.1438,
+                20.9443,
+                20.7395
+              ]
+            },
+            "a_la_butee": {
+              "cm": 20.7395,
+              "paire": "D13_chest / D13_hips"
+            },
+            "temoins": [
+              {
+                "role": "mobile",
+                "piece": "D13_chest",
+                "os": "FR2_os_thorax",
+                "point_local": [
+                  -3.9301,
+                  -4.2541,
+                  106.3252
+                ],
+                "normale_local": [
+                  0.16157,
+                  0.06188,
+                  -0.98492
+                ],
+                "couverture_axe_deg": 68.1
+              },
+              {
+                "role": "fixe",
+                "piece": "D13_hips",
+                "os": "FR2_os_bassin",
+                "point_local": [
+                  -0.5793,
+                  -8.2239,
+                  84.3075
+                ],
+                "normale_local": [
+                  -0.16157,
+                  0.39201,
+                  0.90566
+                ],
+                "couverture_axe_deg": 16.6
+              }
+            ],
+            "normale_monde": [
+              0.16157,
+              -0.39201,
+              -0.90566
+            ],
+            "axe_repos": {
+              "centre": [
+                0.0,
+                -9.7,
+                104.05
+              ],
+              "direction": [
+                -1.0,
+                0.0,
+                0.0
+              ],
+              "normale_sur_axe": 0.16157
+            },
+            "points_monde": [
+              [
+                -3.9301,
+                -0.0938,
+                103.0904
+              ],
+              [
+                -0.5793,
+                -8.2239,
+                84.3075
+              ]
+            ],
+            "butee_deg": 27.0,
+            "poses_autres": {},
+            "pose": {
+              "mouvements": {
+                "extension": 27.0
+              },
+              "bras": "pendants (repos)"
+            },
+            "combinee": null
+          },
+          "tronc_jambes": {
+            "cible": "tronc_jambes",
+            "cm": 21.6615,
+            "paire": "D13_chest / FR2_sq_hanche_coque_haut.L",
+            "angle_du_min_deg": 27.0,
+            "au_milieu_de_course": false,
+            "course": {
+              "angles_deg": [
+                0.0,
+                2.7,
+                5.4,
+                8.1,
+                10.8,
+                13.5,
+                16.2,
+                18.9,
+                21.6,
+                24.3,
+                27.0
+              ],
+              "cm": [
+                22.8669,
+                22.8446,
+                22.8078,
+                22.7443,
+                22.6577,
+                22.5448,
+                22.4076,
+                22.2473,
+                22.0623,
+                21.865,
+                21.6615
+              ]
+            },
+            "a_la_butee": {
+              "cm": 21.6615,
+              "paire": "D13_chest / FR2_sq_hanche_coque_haut.L"
+            },
+            "temoins": [
+              {
+                "role": "mobile",
+                "piece": "D13_chest",
+                "os": "FR2_os_thorax",
+                "point_local": [
+                  3.9916,
+                  -4.2541,
+                  106.3392
+                ],
+                "normale_local": [
+                  0.22191,
+                  0.05705,
+                  -0.9734
+                ],
+                "couverture_axe_deg": 68.1
+              },
+              {
+                "role": "fixe",
+                "piece": "FR2_sq_hanche_coque_haut.L",
+                "os": "FR2_os_femur.L",
+                "point_local": [
+                  8.7985,
+                  -8.5588,
+                  83.7548
+                ],
+                "normale_local": [
+                  -0.22191,
+                  0.39108,
+                  0.8932
+                ],
+                "couverture_axe_deg": 14.1
+              }
+            ],
+            "normale_monde": [
+              0.22191,
+              -0.39108,
+              -0.8932
+            ],
+            "axe_repos": {
+              "centre": [
+                0.0,
+                -9.7,
+                104.05
+              ],
+              "direction": [
+                -1.0,
+                0.0,
+                0.0
+              ],
+              "normale_sur_axe": 0.22191
+            },
+            "points_monde": [
+              [
+                3.9916,
+                -0.0874,
+                103.1029
+              ],
+              [
+                8.7985,
+                -8.5588,
+                83.7548
+              ]
+            ],
+            "butee_deg": 27.0,
+            "poses_autres": {},
+            "pose": {
+              "mouvements": {
+                "extension": 27.0
+              },
+              "bras": "pendants (repos)"
+            },
+            "combinee": null
+          },
+          "bras_bassin": {
+            "cible": "bras_bassin",
+            "cm": 5.9136,
+            "paire": "FR2_sq_poignet_fond.L / FR2_sq_hanche_butee_flexion.L",
+            "angle_du_min_deg": 27.0,
+            "au_milieu_de_course": false,
+            "course": {
+              "angles_deg": [
+                0.0,
+                2.7,
+                5.4,
+                8.1,
+                10.8,
+                13.5,
+                16.2,
+                18.9,
+                21.6,
+                24.3,
+                27.0
+              ],
+              "cm": [
+                6.0864,
+                6.0348,
+                6.0333,
+                6.0365,
+                5.9874,
+                5.9327,
+                5.9191,
+                5.9405,
+                6.0016,
+                6.0226,
+                5.9136
+              ]
+            },
+            "a_la_butee": {
+              "cm": 5.9136,
+              "paire": "FR2_sq_poignet_fond.L / FR2_sq_hanche_butee_flexion.L"
+            },
+            "temoins": [
+              {
+                "role": "mobile",
+                "piece": "FR2_sq_poignet_fond.L",
+                "os": "FR2_os_radius.L",
+                "point_local": [
+                  16.4882,
+                  -6.8132,
+                  85.9844
+                ],
+                "normale_local": [
+                  -0.95286,
+                  -0.16395,
+                  -0.25532
+                ],
+                "couverture_axe_deg": 31.1
+              },
+              {
+                "role": "fixe",
+                "piece": "FR2_sq_hanche_butee_flexion.L",
+                "os": "FR2_os_bassin",
+                "point_local": [
+                  10.8535,
+                  -13.1579,
+                  85.2234
+                ],
+                "normale_local": [
+                  0.95286,
+                  0.26199,
+                  0.15306
+                ],
+                "couverture_axe_deg": 13.4
+              }
+            ],
+            "normale_monde": [
+              -0.95286,
+              -0.26199,
+              -0.15306
+            ],
+            "axe_repos": {
+              "centre": [
+                0.0,
+                -9.7,
+                88.0368
+              ],
+              "direction": [
+                -1.0,
+                0.0,
+                0.0
+              ],
+              "normale_sur_axe": 0.95286
+            },
+            "points_monde": [
+              [
+                16.4882,
+                -11.6085,
+                86.1285
+              ],
+              [
+                10.8535,
+                -13.1579,
+                85.2234
+              ]
+            ],
+            "butee_deg": 27.0,
+            "poses_autres": {},
+            "pose": {
+              "mouvements": {
+                "extension": 27.0
+              },
+              "bras": "pendants (repos)"
+            },
+            "combinee": null
+          },
+          "bras_jambes": {
+            "cible": "bras_jambes",
+            "cm": 5.2863,
+            "paire": "FR2_sq_poignet_fond.L / FR2_sq_hanche_coque_haut.L",
+            "angle_du_min_deg": 16.2,
+            "au_milieu_de_course": true,
+            "course": {
+              "angles_deg": [
+                0.0,
+                2.7,
+                5.4,
+                8.1,
+                10.8,
+                13.5,
+                16.2,
+                18.9,
+                21.6,
+                24.3,
+                27.0
+              ],
+              "cm": [
+                5.4514,
+                5.3993,
+                5.3977,
+                5.4016,
+                5.3555,
+                5.3028,
+                5.2863,
+                5.3112,
+                5.3691,
+                5.4701,
+                5.6014
+              ]
+            },
+            "a_la_butee": {
+              "cm": 5.6014,
+              "paire": "FR2_sq_poignet_fond.L / FR2_sq_hanche_coque_haut.L"
+            },
+            "temoins": [
+              {
+                "role": "mobile",
+                "piece": "FR2_sq_poignet_fond.L",
+                "os": "FR2_os_radius.L",
+                "point_local": [
+                  16.6104,
+                  -6.4216,
+                  85.5285
+                ],
+                "normale_local": [
+                  -0.87073,
+                  0.10428,
+                  -0.48058
+                ],
+                "couverture_axe_deg": 32.8
+              },
+              {
+                "role": "fixe",
+                "piece": "FR2_sq_hanche_coque_haut.L",
+                "os": "FR2_os_femur.L",
+                "point_local": [
+                  12.0075,
+                  -9.646,
+                  82.5698
+                ],
+                "normale_local": [
+                  0.87073,
+                  0.03394,
+                  0.49059
+                ],
+                "couverture_axe_deg": 36.3
+              }
+            ],
+            "normale_monde": [
+              -0.87073,
+              -0.03394,
+              -0.49059
+            ],
+            "axe_repos": {
+              "centre": [
+                0.0,
+                -9.7,
+                88.0368
+              ],
+              "direction": [
+                -1.0,
+                0.0,
+                0.0
+              ],
+              "normale_sur_axe": 0.87073
+            },
+            "points_monde": [
+              [
+                16.6104,
+                -9.4666,
+                85.1632
+              ],
+              [
+                12.0075,
+                -9.646,
+                82.5698
+              ]
+            ],
+            "butee_deg": 27.0,
+            "poses_autres": {},
+            "pose": {
+              "mouvements": {
+                "extension": 27.0
+              },
+              "bras": "pendants (repos)"
+            },
+            "combinee": null
+          }
+        },
+        "inclinaison_gauche": {
+          "tronc_bassin": {
+            "cible": "tronc_bassin",
+            "cm": 17.3168,
+            "paire": "D13_chest / FR2_sq_hanche_butee_flexion.L",
+            "angle_du_min_deg": 37.0,
+            "au_milieu_de_course": false,
+            "course": {
+              "angles_deg": [
+                0.0,
+                3.7,
+                7.4,
+                11.1,
+                14.8,
+                18.5,
+                22.2,
+                25.9,
+                29.6,
+                33.3,
+                37.0
+              ],
+              "cm": [
+                21.3986,
+                21.0904,
+                20.7751,
+                20.4528,
+                20.0861,
+                19.6724,
+                19.2372,
+                18.7822,
+                18.3093,
+                17.8202,
+                17.3168
+              ]
+            },
+            "a_la_butee": {
+              "cm": 17.3168,
+              "paire": "D13_chest / FR2_sq_hanche_butee_flexion.L"
+            },
+            "temoins": [
+              {
+                "role": "mobile",
+                "piece": "D13_chest",
+                "os": "FR2_os_thorax",
+                "point_local": [
+                  4.7219,
+                  -8.9808,
+                  106.5057
+                ],
+                "normale_local": [
+                  0.58149,
+                  -0.25769,
+                  -0.77166
+                ],
+                "couverture_axe_deg": 125.0
+              },
+              {
+                "role": "fixe",
+                "piece": "FR2_sq_hanche_butee_flexion.L",
+                "os": "FR2_os_bassin",
+                "point_local": [
+                  10.2859,
+                  -13.4431,
+                  85.4784
+                ],
+                "normale_local": [
+                  -0.0,
+                  0.25769,
+                  0.96623
+                ],
+                "couverture_axe_deg": 16.0
+              }
+            ],
+            "normale_monde": [
+              0.0,
+              -0.25769,
+              -0.96623
+            ],
+            "axe_repos": {
+              "centre": [
+                0.0,
+                -9.7,
+                104.05
+              ],
+              "direction": [
+                0.0,
+                1.0,
+                0.0
+              ],
+              "normale_sur_axe": 0.25769
+            },
+            "points_monde": [
+              [
+                10.2859,
+                -8.9808,
+                102.2104
+              ],
+              [
+                10.2859,
+                -13.4431,
+                85.4784
+              ]
+            ],
+            "butee_deg": 37.0,
+            "poses_autres": {
+              "B2.L": "abduction 13.0°"
+            },
+            "pose": {
+              "mouvements": {
+                "inclinaison_gauche": 37.0
+              },
+              "bras": {
+                "B2.L": "abduction 13.0°"
+              }
+            },
+            "combinee": null
+          },
+          "tronc_jambes": {
+            "cible": "tronc_jambes",
+            "cm": 18.1728,
+            "paire": "D13_chest / FR2_sq_hanche_coque_pole.L",
+            "angle_du_min_deg": 37.0,
+            "au_milieu_de_course": false,
+            "course": {
+              "angles_deg": [
+                0.0,
+                3.7,
+                7.4,
+                11.1,
+                14.8,
+                18.5,
+                22.2,
+                25.9,
+                29.6,
+                33.3,
+                37.0
+              ],
+              "cm": [
+                22.8669,
+                22.4575,
+                22.0179,
+                21.5687,
+                21.1078,
+                20.6385,
+                20.161,
+                19.6755,
+                19.1819,
+                18.6807,
+                18.1728
+              ]
+            },
+            "a_la_butee": {
+              "cm": 18.1728,
+              "paire": "D13_chest / FR2_sq_hanche_coque_pole.L"
+            },
+            "temoins": [
+              {
+                "role": "mobile",
+                "piece": "D13_chest",
+                "os": "FR2_os_thorax",
+                "point_local": [
+                  4.7219,
+                  -8.9808,
+                  106.5057
+                ],
+                "normale_local": [
+                  0.57017,
+                  -0.03134,
+                  -0.82093
+                ],
+                "couverture_axe_deg": 125.0
+              },
+              {
+                "role": "fixe",
+                "piece": "FR2_sq_hanche_coque_pole.L",
+                "os": "FR2_os_femur.L",
+                "point_local": [
+                  9.5829,
+                  -9.5503,
+                  84.0602
+                ],
+                "normale_local": [
+                  0.03869,
+                  0.03134,
+                  0.99876
+                ],
+                "couverture_axe_deg": 7.4
+              }
+            ],
+            "normale_monde": [
+              -0.03869,
+              -0.03134,
+              -0.99876
+            ],
+            "axe_repos": {
+              "centre": [
+                0.0,
+                -9.7,
+                104.05
+              ],
+              "direction": [
+                0.0,
+                1.0,
+                0.0
+              ],
+              "normale_sur_axe": 0.03134
+            },
+            "points_monde": [
+              [
+                10.2859,
+                -8.9808,
+                102.2104
+              ],
+              [
+                9.5829,
+                -9.5503,
+                84.0602
+              ]
+            ],
+            "butee_deg": 37.0,
+            "poses_autres": {
+              "B2.L": "abduction 13.0°"
+            },
+            "pose": {
+              "mouvements": {
+                "inclinaison_gauche": 37.0
+              },
+              "bras": {
+                "B2.L": "abduction 13.0°"
+              }
+            },
+            "combinee": null
+          },
+          "bras_bassin": {
+            "cible": "bras_bassin",
+            "cm": 3.5852,
+            "paire": "D13_forearm.L / FR2_sq_hanche_rotule.L",
+            "angle_du_min_deg": 37.0,
+            "au_milieu_de_course": false,
+            "course": {
+              "angles_deg": [
+                0.0,
+                3.7,
+                7.4,
+                11.1,
+                14.8,
+                18.5,
+                22.2,
+                25.9,
+                29.6,
+                33.3,
+                37.0
+              ],
+              "cm": [
+                6.0864,
+                7.0484,
+                8.0797,
+                9.1593,
+                9.5233,
+                8.4402,
+                7.3772,
+                6.3484,
+                5.3703,
+                4.456,
+                3.5852
+              ]
+            },
+            "a_la_butee": {
+              "cm": 3.5852,
+              "paire": "D13_forearm.L / FR2_sq_hanche_rotule.L"
+            },
+            "temoins": [
+              {
+                "role": "mobile",
+                "piece": "D13_forearm.L",
+                "os": "FR2_os_avant_bras.L",
+                "point_local": [
+                  13.5992,
+                  -8.9808,
+                  91.0983
+                ],
+                "normale_local": [
+                  -0.95973,
+                  -0.11305,
+                  -0.25716
+                ],
+                "couverture_axe_deg": 16.8
+              },
+              {
+                "role": "fixe",
+                "piece": "FR2_sq_hanche_rotule.L",
+                "os": "FR2_os_bassin",
+                "point_local": [
+                  11.7143,
+                  -9.3861,
+                  80.8537
+                ],
+                "normale_local": [
+                  0.98136,
+                  0.11305,
+                  -0.15543
+                ],
+                "couverture_axe_deg": 30.0
+              }
+            ],
+            "normale_monde": [
+              -0.98136,
+              -0.11305,
+              0.15543
+            ],
+            "axe_repos": {
+              "centre": [
+                0.0,
+                -9.7,
+                93.3746
+              ],
+              "direction": [
+                0.0,
+                1.0,
+                0.0
+              ],
+              "normale_sur_axe": 0.11305
+            },
+            "points_monde": [
+              [
+                15.2327,
+                -8.9808,
+                80.2964
+              ],
+              [
+                11.7143,
+                -9.3861,
+                80.8537
+              ]
+            ],
+            "butee_deg": 37.0,
+            "poses_autres": {
+              "B2.L": "abduction 13.0°"
+            },
+            "pose": {
+              "mouvements": {
+                "inclinaison_gauche": 37.0
+              },
+              "bras": {
+                "B2.L": "abduction 13.0°"
+              }
+            },
+            "combinee": null
+          },
+          "bras_jambes": {
+            "cible": "bras_jambes",
+            "cm": 0.8116,
+            "paire": "FR2_sq_main_index_ipd_bec_flexion.L / D13_thigh.L",
+            "angle_du_min_deg": 37.0,
+            "au_milieu_de_course": false,
+            "course": {
+              "angles_deg": [
+                0.0,
+                3.7,
+                7.4,
+                11.1,
+                14.8,
+                18.5,
+                22.2,
+                25.9,
+                29.6,
+                33.3,
+                37.0
+              ],
+              "cm": [
+                5.4514,
+                6.4132,
+                7.4453,
+                8.5282,
+                8.8919,
+                7.8051,
+                6.7433,
+                5.7167,
+                4.7399,
+                3.4579,
+                0.8116
+              ]
+            },
+            "a_la_butee": {
+              "cm": 0.8116,
+              "paire": "FR2_sq_main_index_ipd_bec_flexion.L / D13_thigh.L"
+            },
+            "temoins": [
+              {
+                "role": "mobile",
+                "piece": "FR2_sq_main_index_ipd_bec_flexion.L",
+                "os": "FR2_os_index_p3.L",
+                "point_local": [
+                  22.9719,
+                  -9.2424,
+                  65.0961
+                ],
+                "normale_local": [
+                  -0.92353,
+                  -0.00219,
+                  -0.38352
+                ],
+                "couverture_axe_deg": 0.7
+              },
+              {
+                "role": "fixe",
+                "piece": "D13_thigh.L",
+                "os": "FR2_os_femur.L",
+                "point_local": [
+                  12.4077,
+                  -9.2442,
+                  52.7506
+                ],
+                "normale_local": [
+                  0.99968,
+                  0.00219,
+                  -0.02527
+                ],
+                "couverture_axe_deg": 29.8
+              }
+            ],
+            "normale_monde": [
+              -0.99968,
+              -0.00219,
+              0.02527
+            ],
+            "axe_repos": {
+              "centre": [
+                0.0,
+                -9.7,
+                88.0368
+              ],
+              "direction": [
+                0.0,
+                1.0,
+                0.0
+              ],
+              "normale_sur_axe": 0.00219
+            },
+            "points_monde": [
+              [
+                13.219,
+                -9.2424,
+                52.7301
+              ],
+              [
+                12.4077,
+                -9.2442,
+                52.7506
+              ]
+            ],
+            "butee_deg": 37.0,
+            "poses_autres": {
+              "B2.L": "abduction 13.0°"
+            },
+            "pose": {
+              "mouvements": {
+                "inclinaison_gauche": 37.0
+              },
+              "bras": {
+                "B2.L": "abduction 13.0°"
+              }
+            },
+            "combinee": null
+          }
+        },
+        "inclinaison_droite": {
+          "tronc_bassin": {
+            "cible": "tronc_bassin",
+            "cm": 17.3168,
+            "paire": "D13_chest / FR2_sq_hanche_butee_flexion.R",
+            "angle_du_min_deg": 37.0,
+            "au_milieu_de_course": false,
+            "course": {
+              "angles_deg": [
+                0.0,
+                3.7,
+                7.4,
+                11.1,
+                14.8,
+                18.5,
+                22.2,
+                25.9,
+                29.6,
+                33.3,
+                37.0
+              ],
+              "cm": [
+                21.3986,
+                21.0904,
+                20.7751,
+                20.4528,
+                20.0861,
+                19.6724,
+                19.2372,
+                18.7822,
+                18.3093,
+                17.8202,
+                17.3168
+              ]
+            },
+            "a_la_butee": {
+              "cm": 17.3168,
+              "paire": "D13_chest / FR2_sq_hanche_butee_flexion.R"
+            },
+            "temoins": [
+              {
+                "role": "mobile",
+                "piece": "D13_chest",
+                "os": "FR2_os_thorax",
+                "point_local": [
+                  -4.7219,
+                  -8.9808,
+                  106.5057
+                ],
+                "normale_local": [
+                  -0.58149,
+                  -0.25769,
+                  -0.77166
+                ],
+                "couverture_axe_deg": 125.0
+              },
+              {
+                "role": "fixe",
+                "piece": "FR2_sq_hanche_butee_flexion.R",
+                "os": "FR2_os_bassin",
+                "point_local": [
+                  -10.2859,
+                  -13.4431,
+                  85.4784
+                ],
+                "normale_local": [
+                  0.0,
+                  0.25769,
+                  0.96623
+                ],
+                "couverture_axe_deg": 16.0
+              }
+            ],
+            "normale_monde": [
+              -0.0,
+              -0.25769,
+              -0.96623
+            ],
+            "axe_repos": {
+              "centre": [
+                0.0,
+                -9.7,
+                104.05
+              ],
+              "direction": [
+                0.0,
+                -1.0,
+                0.0
+              ],
+              "normale_sur_axe": 0.25769
+            },
+            "points_monde": [
+              [
+                -10.2859,
+                -8.9808,
+                102.2104
+              ],
+              [
+                -10.2859,
+                -13.4431,
+                85.4784
+              ]
+            ],
+            "butee_deg": 37.0,
+            "poses_autres": {
+              "B2.R": "abduction 13.0°"
+            },
+            "pose": {
+              "mouvements": {
+                "inclinaison_droite": 37.0
+              },
+              "bras": {
+                "B2.R": "abduction 13.0°"
+              }
+            },
+            "combinee": null
+          },
+          "tronc_jambes": {
+            "cible": "tronc_jambes",
+            "cm": 18.1728,
+            "paire": "D13_chest / FR2_sq_hanche_coque_pole.R",
+            "angle_du_min_deg": 37.0,
+            "au_milieu_de_course": false,
+            "course": {
+              "angles_deg": [
+                0.0,
+                3.7,
+                7.4,
+                11.1,
+                14.8,
+                18.5,
+                22.2,
+                25.9,
+                29.6,
+                33.3,
+                37.0
+              ],
+              "cm": [
+                22.8669,
+                22.4575,
+                22.0179,
+                21.5687,
+                21.1078,
+                20.6385,
+                20.161,
+                19.6755,
+                19.1819,
+                18.6807,
+                18.1728
+              ]
+            },
+            "a_la_butee": {
+              "cm": 18.1728,
+              "paire": "D13_chest / FR2_sq_hanche_coque_pole.R"
+            },
+            "temoins": [
+              {
+                "role": "mobile",
+                "piece": "D13_chest",
+                "os": "FR2_os_thorax",
+                "point_local": [
+                  -4.7219,
+                  -8.9808,
+                  106.5057
+                ],
+                "normale_local": [
+                  -0.57017,
+                  -0.03134,
+                  -0.82093
+                ],
+                "couverture_axe_deg": 125.0
+              },
+              {
+                "role": "fixe",
+                "piece": "FR2_sq_hanche_coque_pole.R",
+                "os": "FR2_os_femur.R",
+                "point_local": [
+                  -9.5829,
+                  -9.5503,
+                  84.0602
+                ],
+                "normale_local": [
+                  -0.03869,
+                  0.03134,
+                  0.99876
+                ],
+                "couverture_axe_deg": 7.4
+              }
+            ],
+            "normale_monde": [
+              0.03869,
+              -0.03134,
+              -0.99876
+            ],
+            "axe_repos": {
+              "centre": [
+                0.0,
+                -9.7,
+                104.05
+              ],
+              "direction": [
+                0.0,
+                -1.0,
+                0.0
+              ],
+              "normale_sur_axe": 0.03134
+            },
+            "points_monde": [
+              [
+                -10.2859,
+                -8.9808,
+                102.2104
+              ],
+              [
+                -9.5829,
+                -9.5503,
+                84.0602
+              ]
+            ],
+            "butee_deg": 37.0,
+            "poses_autres": {
+              "B2.R": "abduction 13.0°"
+            },
+            "pose": {
+              "mouvements": {
+                "inclinaison_droite": 37.0
+              },
+              "bras": {
+                "B2.R": "abduction 13.0°"
+              }
+            },
+            "combinee": null
+          },
+          "bras_bassin": {
+            "cible": "bras_bassin",
+            "cm": 3.5852,
+            "paire": "D13_forearm.R / FR2_sq_hanche_rotule.R",
+            "angle_du_min_deg": 37.0,
+            "au_milieu_de_course": false,
+            "course": {
+              "angles_deg": [
+                0.0,
+                3.7,
+                7.4,
+                11.1,
+                14.8,
+                18.5,
+                22.2,
+                25.9,
+                29.6,
+                33.3,
+                37.0
+              ],
+              "cm": [
+                6.0864,
+                7.0484,
+                8.0797,
+                9.1593,
+                9.5233,
+                8.4402,
+                7.3772,
+                6.3484,
+                5.3703,
+                4.456,
+                3.5852
+              ]
+            },
+            "a_la_butee": {
+              "cm": 3.5852,
+              "paire": "D13_forearm.R / FR2_sq_hanche_rotule.R"
+            },
+            "temoins": [
+              {
+                "role": "mobile",
+                "piece": "D13_forearm.R",
+                "os": "FR2_os_avant_bras.R",
+                "point_local": [
+                  -13.5992,
+                  -8.9808,
+                  91.0983
+                ],
+                "normale_local": [
+                  0.95973,
+                  -0.11305,
+                  -0.25716
+                ],
+                "couverture_axe_deg": 16.8
+              },
+              {
+                "role": "fixe",
+                "piece": "FR2_sq_hanche_rotule.R",
+                "os": "FR2_os_bassin",
+                "point_local": [
+                  -11.7143,
+                  -9.3861,
+                  80.8537
+                ],
+                "normale_local": [
+                  -0.98136,
+                  0.11305,
+                  -0.15543
+                ],
+                "couverture_axe_deg": 30.0
+              }
+            ],
+            "normale_monde": [
+              0.98136,
+              -0.11305,
+              0.15543
+            ],
+            "axe_repos": {
+              "centre": [
+                0.0,
+                -9.7,
+                93.3746
+              ],
+              "direction": [
+                0.0,
+                -1.0,
+                0.0
+              ],
+              "normale_sur_axe": 0.11305
+            },
+            "points_monde": [
+              [
+                -15.2327,
+                -8.9808,
+                80.2964
+              ],
+              [
+                -11.7143,
+                -9.3861,
+                80.8537
+              ]
+            ],
+            "butee_deg": 37.0,
+            "poses_autres": {
+              "B2.R": "abduction 13.0°"
+            },
+            "pose": {
+              "mouvements": {
+                "inclinaison_droite": 37.0
+              },
+              "bras": {
+                "B2.R": "abduction 13.0°"
+              }
+            },
+            "combinee": null
+          },
+          "bras_jambes": {
+            "cible": "bras_jambes",
+            "cm": 0.8116,
+            "paire": "FR2_sq_main_index_ipd_bec_flexion.R / D13_thigh.R",
+            "angle_du_min_deg": 37.0,
+            "au_milieu_de_course": false,
+            "course": {
+              "angles_deg": [
+                0.0,
+                3.7,
+                7.4,
+                11.1,
+                14.8,
+                18.5,
+                22.2,
+                25.9,
+                29.6,
+                33.3,
+                37.0
+              ],
+              "cm": [
+                5.4514,
+                6.4132,
+                7.4453,
+                8.5282,
+                8.8919,
+                7.8051,
+                6.7433,
+                5.7167,
+                4.7399,
+                3.4579,
+                0.8116
+              ]
+            },
+            "a_la_butee": {
+              "cm": 0.8116,
+              "paire": "FR2_sq_main_index_ipd_bec_flexion.R / D13_thigh.R"
+            },
+            "temoins": [
+              {
+                "role": "mobile",
+                "piece": "FR2_sq_main_index_ipd_bec_flexion.R",
+                "os": "FR2_os_index_p3.R",
+                "point_local": [
+                  -22.9719,
+                  -9.2424,
+                  65.0961
+                ],
+                "normale_local": [
+                  0.92353,
+                  -0.00219,
+                  -0.38352
+                ],
+                "couverture_axe_deg": 0.7
+              },
+              {
+                "role": "fixe",
+                "piece": "D13_thigh.R",
+                "os": "FR2_os_femur.R",
+                "point_local": [
+                  -12.4077,
+                  -9.2442,
+                  52.7506
+                ],
+                "normale_local": [
+                  -0.99968,
+                  0.00219,
+                  -0.02527
+                ],
+                "couverture_axe_deg": 29.8
+              }
+            ],
+            "normale_monde": [
+              0.99968,
+              -0.00219,
+              0.02527
+            ],
+            "axe_repos": {
+              "centre": [
+                0.0,
+                -9.7,
+                88.0368
+              ],
+              "direction": [
+                0.0,
+                -1.0,
+                0.0
+              ],
+              "normale_sur_axe": 0.00219
+            },
+            "points_monde": [
+              [
+                -13.219,
+                -9.2424,
+                52.7301
+              ],
+              [
+                -12.4077,
+                -9.2442,
+                52.7506
+              ]
+            ],
+            "butee_deg": 37.0,
+            "poses_autres": {
+              "B2.R": "abduction 13.0°"
+            },
+            "pose": {
+              "mouvements": {
+                "inclinaison_droite": 37.0
+              },
+              "bras": {
+                "B2.R": "abduction 13.0°"
+              }
+            },
+            "combinee": null
+          }
+        },
+        "rotation_gauche": {
+          "tronc_bassin": {
+            "cible": "tronc_bassin",
+            "cm": 21.0176,
+            "paire": "D13_chest / FR2_sq_hanche_butee_flexion.R",
+            "angle_du_min_deg": 47.248,
+            "au_milieu_de_course": false,
+            "course": {
+              "angles_deg": [
+                0.0,
+                4.725,
+                9.45,
+                14.174,
+                18.899,
+                23.624,
+                28.349,
+                33.074,
+                37.798,
+                42.523,
+                47.248
+              ],
+              "cm": [
+                21.3986,
+                21.329,
+                21.2661,
+                21.2103,
+                21.1621,
+                21.1215,
+                21.0867,
+                21.0604,
+                21.0429,
+                21.0324,
+                21.0176
+              ]
+            },
+            "a_la_butee": {
+              "cm": 21.0176,
+              "paire": "D13_chest / FR2_sq_hanche_butee_flexion.R"
+            },
+            "temoins": [
+              {
+                "role": "mobile",
+                "piece": "D13_chest",
+                "os": "FR2_os_thorax",
+                "point_local": [
+                  -3.9301,
+                  -8.1326,
+                  106.3252
+                ],
+                "normale_local": [
+                  -0.137,
+                  -0.0,
+                  -0.99057
+                ],
+                "couverture_axe_deg": 176.7
+              },
+              {
+                "role": "fixe",
+                "piece": "FR2_sq_hanche_butee_flexion.R",
+                "os": "FR2_os_bassin",
+                "point_local": [
+                  -5.7735,
+                  -13.6363,
+                  85.5058
+                ],
+                "normale_local": [
+                  0.093,
+                  0.1006,
+                  0.99057
+                ],
+                "couverture_axe_deg": 19.9
+              }
+            ],
+            "normale_monde": [
+              -0.093,
+              -0.1006,
+              -0.99057
+            ],
+            "axe_repos": {
+              "centre": [
+                0.0,
+                -9.7,
+                104.05
+              ],
+              "direction": [
+                0.0,
+                0.0,
+                1.0
+              ],
+              "normale_sur_axe": 0.99057
+            },
+            "points_monde": [
+              [
+                -3.8188,
+                -11.5219,
+                106.3252
+              ],
+              [
+                -5.7735,
+                -13.6363,
+                85.5058
+              ]
+            ],
+            "butee_deg": 47.248,
+            "poses_autres": {},
+            "pose": {
+              "mouvements": {
+                "rotation_gauche": 47.248
+              },
+              "bras": "pendants (repos)"
+            },
+            "combinee": null
+          },
+          "tronc_jambes": {
+            "cible": "tronc_jambes",
+            "cm": 22.4261,
+            "paire": "D13_chest / FR2_sq_hanche_coque_pole.R",
+            "angle_du_min_deg": 47.248,
+            "au_milieu_de_course": false,
+            "course": {
+              "angles_deg": [
+                0.0,
+                4.725,
+                9.45,
+                14.174,
+                18.899,
+                23.624,
+                28.349,
+                33.074,
+                37.798,
+                42.523,
+                47.248
+              ],
+              "cm": [
+                22.8669,
+                22.8501,
+                22.8297,
+                22.7968,
+                22.7527,
+                22.6994,
+                22.6393,
+                22.5734,
+                22.5084,
+                22.4588,
+                22.4261
+              ]
+            },
+            "a_la_butee": {
+              "cm": 22.4261,
+              "paire": "D13_chest / FR2_sq_hanche_coque_pole.R"
+            },
+            "temoins": [
+              {
+                "role": "mobile",
+                "piece": "D13_chest",
+                "os": "FR2_os_thorax",
+                "point_local": [
+                  -3.9301,
+                  -4.2541,
+                  106.3252
+                ],
+                "normale_local": [
+                  -0.10129,
+                  0.05971,
+                  -0.99306
+                ],
+                "couverture_axe_deg": 176.7
+              },
+              {
+                "role": "fixe",
+                "piece": "FR2_sq_hanche_coque_pole.R",
+                "os": "FR2_os_femur.R",
+                "point_local": [
+                  -9.192,
+                  -9.6481,
+                  84.0547
+                ],
+                "normale_local": [
+                  0.1126,
+                  0.03385,
+                  0.99306
+                ],
+                "couverture_axe_deg": 15.9
+              }
+            ],
+            "normale_monde": [
+              -0.1126,
+              -0.03385,
+              -0.99306
+            ],
+            "axe_repos": {
+              "centre": [
+                0.0,
+                -9.7,
+                104.05
+              ],
+              "direction": [
+                0.0,
+                0.0,
+                1.0
+              ],
+              "normale_sur_axe": 0.99306
+            },
+            "points_monde": [
+              [
+                -6.6668,
+                -8.8891,
+                106.3252
+              ],
+              [
+                -9.192,
+                -9.6481,
+                84.0547
+              ]
+            ],
+            "butee_deg": 47.248,
+            "poses_autres": {},
+            "pose": {
+              "mouvements": {
+                "rotation_gauche": 47.248
+              },
+              "bras": "pendants (repos)"
+            },
+            "combinee": null
+          },
+          "bras_bassin": {
+            "cible": "bras_bassin",
+            "cm": 5.0494,
+            "paire": "FR2_sq_poignet_secteur_butee.R / FR2_sq_hanche_butee_flexion.R",
+            "angle_du_min_deg": 33.074,
+            "au_milieu_de_course": true,
+            "course": {
+              "angles_deg": [
+                0.0,
+                4.725,
+                9.45,
+                14.174,
+                18.899,
+                23.624,
+                28.349,
+                33.074,
+                37.798,
+                42.523,
+                47.248
+              ],
+              "cm": [
+                6.0864,
+                6.0672,
+                5.9435,
+                5.5392,
+                5.2859,
+                5.2136,
+                5.061,
+                5.0494,
+                5.2107,
+                5.551,
+                5.8425
+              ]
+            },
+            "a_la_butee": {
+              "cm": 5.8425,
+              "paire": "D13_forearm.R / FR2_sq_hanche_butee_flexion.R"
+            },
+            "temoins": [
+              {
+                "role": "mobile",
+                "piece": "FR2_sq_poignet_secteur_butee.R",
+                "os": "FR2_os_avant_bras.R",
+                "point_local": [
+                  -15.5901,
+                  -6.7741,
+                  88.1539
+                ],
+                "normale_local": [
+                  0.84051,
+                  -0.09106,
+                  -0.53409
+                ],
+                "couverture_axe_deg": 11.6
+              },
+              {
+                "role": "fixe",
+                "piece": "FR2_sq_hanche_butee_flexion.R",
+                "os": "FR2_os_bassin",
+                "point_local": [
+                  -10.8535,
+                  -13.8252,
+                  85.4571
+                ],
+                "normale_local": [
+                  -0.75401,
+                  -0.38237,
+                  0.53409
+                ],
+                "couverture_axe_deg": 19.9
+              }
+            ],
+            "normale_monde": [
+              0.75401,
+              0.38237,
+              -0.53409
+            ],
+            "axe_repos": {
+              "centre": [
+                0.0,
+                -9.7,
+                88.0368
+              ],
+              "direction": [
+                0.0,
+                0.0,
+                1.0
+              ],
+              "normale_sur_axe": 0.53409
+            },
+            "points_monde": [
+              [
+                -14.6608,
+                -15.7559,
+                88.1539
+              ],
+              [
+                -10.8535,
+                -13.8252,
+                85.4571
+              ]
+            ],
+            "butee_deg": 47.248,
+            "poses_autres": {},
+            "pose": {
+              "mouvements": {
+                "rotation_gauche": 47.248
+              },
+              "bras": "pendants (repos)"
+            },
+            "combinee": null
+          },
+          "bras_jambes": {
+            "cible": "bras_jambes",
+            "cm": 5.4296,
+            "paire": "FR2_sq_poignet_butee_flexion.R / FR2_sq_hanche_coque_bande.R",
+            "angle_du_min_deg": 4.725,
+            "au_milieu_de_course": true,
+            "course": {
+              "angles_deg": [
+                0.0,
+                4.725,
+                9.45,
+                14.174,
+                18.899,
+                23.624,
+                28.349,
+                33.074,
+                37.798,
+                42.523,
+                47.248
+              ],
+              "cm": [
+                5.4514,
+                5.4296,
+                5.5233,
+                5.6814,
+                5.8935,
+                6.166,
+                6.5253,
+                6.9238,
+                7.1391,
+                7.4154,
+                7.767
+              ]
+            },
+            "a_la_butee": {
+              "cm": 7.767,
+              "paire": "FR2_sq_main_pouce_mcp_joue_r.L / D13_thigh.L"
+            },
+            "temoins": [
+              {
+                "role": "mobile",
+                "piece": "FR2_sq_poignet_butee_flexion.R",
+                "os": "FR2_os_radius.R",
+                "point_local": [
+                  -17.7621,
+                  -8.7174,
+                  80.644
+                ],
+                "normale_local": [
+                  0.99827,
+                  -0.02393,
+                  0.05372
+                ],
+                "couverture_axe_deg": 13.2
+              },
+              {
+                "role": "fixe",
+                "piece": "FR2_sq_hanche_coque_bande.R",
+                "os": "FR2_os_femur.R",
+                "point_local": [
+                  -12.3702,
+                  -9.8669,
+                  80.9357
+                ],
+                "normale_local": [
+                  -0.99685,
+                  -0.05838,
+                  -0.05372
+                ],
+                "couverture_axe_deg": 36.1
+              }
+            ],
+            "normale_monde": [
+              0.99685,
+              0.05838,
+              0.05372
+            ],
+            "axe_repos": {
+              "centre": [
+                0.0,
+                -9.7,
+                88.0368
+              ],
+              "direction": [
+                0.0,
+                0.0,
+                1.0
+              ],
+              "normale_sur_axe": 0.05372
+            },
+            "points_monde": [
+              [
+                -17.7827,
+                -10.1838,
+                80.644
+              ],
+              [
+                -12.3702,
+                -9.8669,
+                80.9357
+              ]
+            ],
+            "butee_deg": 47.248,
+            "poses_autres": {},
+            "pose": {
+              "mouvements": {
+                "rotation_gauche": 47.248
+              },
+              "bras": "pendants (repos)"
+            },
+            "combinee": null
+          }
+        },
+        "rotation_droite": {
+          "tronc_bassin": {
+            "cible": "tronc_bassin",
+            "cm": 21.0176,
+            "paire": "D13_chest / FR2_sq_hanche_butee_flexion.L",
+            "angle_du_min_deg": 47.248,
+            "au_milieu_de_course": false,
+            "course": {
+              "angles_deg": [
+                0.0,
+                4.725,
+                9.45,
+                14.174,
+                18.899,
+                23.624,
+                28.349,
+                33.074,
+                37.798,
+                42.523,
+                47.248
+              ],
+              "cm": [
+                21.3986,
+                21.329,
+                21.2661,
+                21.2103,
+                21.1621,
+                21.1215,
+                21.0867,
+                21.0604,
+                21.0429,
+                21.0324,
+                21.0176
+              ]
+            },
+            "a_la_butee": {
+              "cm": 21.0176,
+              "paire": "D13_chest / FR2_sq_hanche_butee_flexion.L"
+            },
+            "temoins": [
+              {
+                "role": "mobile",
+                "piece": "D13_chest",
+                "os": "FR2_os_thorax",
+                "point_local": [
+                  3.9301,
+                  -8.1326,
+                  106.3252
+                ],
+                "normale_local": [
+                  0.137,
+                  -0.0,
+                  -0.99057
+                ],
+                "couverture_axe_deg": 176.7
+              },
+              {
+                "role": "fixe",
+                "piece": "FR2_sq_hanche_butee_flexion.L",
+                "os": "FR2_os_bassin",
+                "point_local": [
+                  5.7735,
+                  -13.6363,
+                  85.5058
+                ],
+                "normale_local": [
+                  -0.093,
+                  0.1006,
+                  0.99057
+                ],
+                "couverture_axe_deg": 19.9
+              }
+            ],
+            "normale_monde": [
+              0.093,
+              -0.1006,
+              -0.99057
+            ],
+            "axe_repos": {
+              "centre": [
+                0.0,
+                -9.7,
+                104.05
+              ],
+              "direction": [
+                0.0,
+                0.0,
+                -1.0
+              ],
+              "normale_sur_axe": 0.99057
+            },
+            "points_monde": [
+              [
+                3.8188,
+                -11.5219,
+                106.3252
+              ],
+              [
+                5.7735,
+                -13.6363,
+                85.5058
+              ]
+            ],
+            "butee_deg": 47.248,
+            "poses_autres": {},
+            "pose": {
+              "mouvements": {
+                "rotation_droite": 47.248
+              },
+              "bras": "pendants (repos)"
+            },
+            "combinee": null
+          },
+          "tronc_jambes": {
+            "cible": "tronc_jambes",
+            "cm": 22.4261,
+            "paire": "D13_chest / FR2_sq_hanche_coque_pole.L",
+            "angle_du_min_deg": 47.248,
+            "au_milieu_de_course": false,
+            "course": {
+              "angles_deg": [
+                0.0,
+                4.725,
+                9.45,
+                14.174,
+                18.899,
+                23.624,
+                28.349,
+                33.074,
+                37.798,
+                42.523,
+                47.248
+              ],
+              "cm": [
+                22.8669,
+                22.8501,
+                22.8297,
+                22.7968,
+                22.7527,
+                22.6994,
+                22.6393,
+                22.5734,
+                22.5084,
+                22.4588,
+                22.4261
+              ]
+            },
+            "a_la_butee": {
+              "cm": 22.4261,
+              "paire": "D13_chest / FR2_sq_hanche_coque_pole.L"
+            },
+            "temoins": [
+              {
+                "role": "mobile",
+                "piece": "D13_chest",
+                "os": "FR2_os_thorax",
+                "point_local": [
+                  3.9301,
+                  -4.2541,
+                  106.3252
+                ],
+                "normale_local": [
+                  0.10129,
+                  0.05971,
+                  -0.99306
+                ],
+                "couverture_axe_deg": 176.7
+              },
+              {
+                "role": "fixe",
+                "piece": "FR2_sq_hanche_coque_pole.L",
+                "os": "FR2_os_femur.L",
+                "point_local": [
+                  9.192,
+                  -9.6481,
+                  84.0547
+                ],
+                "normale_local": [
+                  -0.1126,
+                  0.03385,
+                  0.99306
+                ],
+                "couverture_axe_deg": 15.9
+              }
+            ],
+            "normale_monde": [
+              0.1126,
+              -0.03385,
+              -0.99306
+            ],
+            "axe_repos": {
+              "centre": [
+                0.0,
+                -9.7,
+                104.05
+              ],
+              "direction": [
+                0.0,
+                0.0,
+                -1.0
+              ],
+              "normale_sur_axe": 0.99306
+            },
+            "points_monde": [
+              [
+                6.6668,
+                -8.8891,
+                106.3252
+              ],
+              [
+                9.192,
+                -9.6481,
+                84.0547
+              ]
+            ],
+            "butee_deg": 47.248,
+            "poses_autres": {},
+            "pose": {
+              "mouvements": {
+                "rotation_droite": 47.248
+              },
+              "bras": "pendants (repos)"
+            },
+            "combinee": null
+          },
+          "bras_bassin": {
+            "cible": "bras_bassin",
+            "cm": 5.0494,
+            "paire": "FR2_sq_poignet_secteur_butee.L / FR2_sq_hanche_butee_flexion.L",
+            "angle_du_min_deg": 33.074,
+            "au_milieu_de_course": true,
+            "course": {
+              "angles_deg": [
+                0.0,
+                4.725,
+                9.45,
+                14.174,
+                18.899,
+                23.624,
+                28.349,
+                33.074,
+                37.798,
+                42.523,
+                47.248
+              ],
+              "cm": [
+                6.0864,
+                6.0672,
+                5.9435,
+                5.5392,
+                5.2859,
+                5.2136,
+                5.061,
+                5.0494,
+                5.2107,
+                5.551,
+                5.8425
+              ]
+            },
+            "a_la_butee": {
+              "cm": 5.8425,
+              "paire": "D13_forearm.L / FR2_sq_hanche_butee_flexion.L"
+            },
+            "temoins": [
+              {
+                "role": "mobile",
+                "piece": "FR2_sq_poignet_secteur_butee.L",
+                "os": "FR2_os_avant_bras.L",
+                "point_local": [
+                  15.5901,
+                  -6.7741,
+                  88.1539
+                ],
+                "normale_local": [
+                  -0.84051,
+                  -0.09106,
+                  -0.53409
+                ],
+                "couverture_axe_deg": 11.6
+              },
+              {
+                "role": "fixe",
+                "piece": "FR2_sq_hanche_butee_flexion.L",
+                "os": "FR2_os_bassin",
+                "point_local": [
+                  10.8535,
+                  -13.8252,
+                  85.4571
+                ],
+                "normale_local": [
+                  0.75401,
+                  -0.38237,
+                  0.53409
+                ],
+                "couverture_axe_deg": 19.9
+              }
+            ],
+            "normale_monde": [
+              -0.75401,
+              0.38237,
+              -0.53409
+            ],
+            "axe_repos": {
+              "centre": [
+                0.0,
+                -9.7,
+                88.0368
+              ],
+              "direction": [
+                0.0,
+                0.0,
+                -1.0
+              ],
+              "normale_sur_axe": 0.53409
+            },
+            "points_monde": [
+              [
+                14.6608,
+                -15.7559,
+                88.1539
+              ],
+              [
+                10.8535,
+                -13.8252,
+                85.4571
+              ]
+            ],
+            "butee_deg": 47.248,
+            "poses_autres": {},
+            "pose": {
+              "mouvements": {
+                "rotation_droite": 47.248
+              },
+              "bras": "pendants (repos)"
+            },
+            "combinee": null
+          },
+          "bras_jambes": {
+            "cible": "bras_jambes",
+            "cm": 5.4296,
+            "paire": "FR2_sq_poignet_butee_flexion.L / FR2_sq_hanche_coque_bande.L",
+            "angle_du_min_deg": 4.725,
+            "au_milieu_de_course": true,
+            "course": {
+              "angles_deg": [
+                0.0,
+                4.725,
+                9.45,
+                14.174,
+                18.899,
+                23.624,
+                28.349,
+                33.074,
+                37.798,
+                42.523,
+                47.248
+              ],
+              "cm": [
+                5.4514,
+                5.4296,
+                5.5233,
+                5.6814,
+                5.8935,
+                6.166,
+                6.5253,
+                6.9238,
+                7.1391,
+                7.4154,
+                7.767
+              ]
+            },
+            "a_la_butee": {
+              "cm": 7.767,
+              "paire": "FR2_sq_main_pouce_mcp_joue_r.R / D13_thigh.R"
+            },
+            "temoins": [
+              {
+                "role": "mobile",
+                "piece": "FR2_sq_poignet_butee_flexion.L",
+                "os": "FR2_os_radius.L",
+                "point_local": [
+                  17.7621,
+                  -8.7174,
+                  80.644
+                ],
+                "normale_local": [
+                  -0.99827,
+                  -0.02393,
+                  0.05372
+                ],
+                "couverture_axe_deg": 13.2
+              },
+              {
+                "role": "fixe",
+                "piece": "FR2_sq_hanche_coque_bande.L",
+                "os": "FR2_os_femur.L",
+                "point_local": [
+                  12.3702,
+                  -9.8669,
+                  80.9357
+                ],
+                "normale_local": [
+                  0.99685,
+                  -0.05838,
+                  -0.05372
+                ],
+                "couverture_axe_deg": 36.1
+              }
+            ],
+            "normale_monde": [
+              -0.99685,
+              0.05838,
+              0.05372
+            ],
+            "axe_repos": {
+              "centre": [
+                0.0,
+                -9.7,
+                88.0368
+              ],
+              "direction": [
+                0.0,
+                0.0,
+                -1.0
+              ],
+              "normale_sur_axe": 0.05372
+            },
+            "points_monde": [
+              [
+                17.7827,
+                -10.1838,
+                80.644
+              ],
+              [
+                12.3702,
+                -9.8669,
+                80.9357
+              ]
+            ],
+            "butee_deg": 47.248,
+            "poses_autres": {},
+            "pose": {
+              "mouvements": {
+                "rotation_droite": 47.248
+              },
+              "bras": "pendants (repos)"
+            },
+            "combinee": null
+          }
+        },
+        "flexion+rotation_gauche": {
+          "tronc_bassin": {
+            "cible": "tronc_bassin",
+            "cm": 16.6846,
+            "paire": "D13_chest / FR2_sq_hanche_butee_flexion.R",
+            "angle_du_min_deg": 82.0,
+            "au_milieu_de_course": false,
+            "course": {
+              "angles_deg": [
+                0.0,
+                8.2,
+                16.4,
+                24.6,
+                32.8,
+                41.0,
+                49.2,
+                57.4,
+                65.6,
+                73.8,
+                82.0
+              ],
+              "cm": [
+                21.3986,
+                21.0957,
+                20.7367,
+                20.3399,
+                19.9098,
+                19.4495,
+                18.9333,
+                18.3838,
+                17.8218,
+                17.2539,
+                16.6846
+              ]
+            },
+            "a_la_butee": {
+              "cm": 16.6846,
+              "paire": "D13_chest / FR2_sq_hanche_butee_flexion.R"
+            },
+            "temoins": [
+              {
+                "role": "mobile",
+                "piece": "D13_chest",
+                "os": "FR2_os_thorax",
+                "point_local": [
+                  -4.7219,
+                  -8.9808,
+                  106.5057
+                ],
+                "normale_local": [
+                  -0.36973,
+                  -0.51732,
+                  -0.7718
+                ],
+                "couverture_axe_deg": 68.5
+              },
+              {
+                "role": "fixe",
+                "piece": "FR2_sq_hanche_butee_flexion.R",
+                "os": "FR2_os_bassin",
+                "point_local": [
+                  -5.7735,
+                  -13.9811,
+                  85.3398
+                ],
+                "normale_local": [
+                  0.25794,
+                  -0.58677,
+                  0.76757
+                ],
+                "couverture_axe_deg": 3.1
+              }
+            ],
+            "normale_monde": [
+              -0.25794,
+              0.58677,
+              -0.76757
+            ],
+            "axe_repos": {
+              "centre": [
+                0.0,
+                -9.7,
+                104.05
+              ],
+              "direction": [
+                1.0,
+                0.0,
+                0.0
+              ],
+              "normale_sur_axe": 0.36973
+            },
+            "points_monde": [
+              [
+                -1.4698,
+                -23.7712,
+                98.1464
+              ],
+              [
+                -5.7735,
+                -13.9811,
+                85.3398
+              ]
+            ],
+            "butee_deg": 82.0,
+            "poses_autres": {},
+            "pose": {
+              "mouvements": {
+                "flexion": 82.0,
+                "rotation_gauche": 47.248
+              },
+              "bras": "pendants (repos)"
+            },
+            "combinee": {
+              "mouvements": [
+                "flexion",
+                "rotation_gauche"
+              ],
+              "angles_butee_deg": [
+                82.0,
+                47.248
+              ],
+              "regle": "les deux mouvements ensemble, même fraction de leur butée (0 -> 1)"
+            }
+          },
+          "tronc_jambes": {
+            "cible": "tronc_jambes",
+            "cm": 20.5453,
+            "paire": "D13_chest / FR2_sq_hanche_coque_haut.R",
+            "angle_du_min_deg": 82.0,
+            "au_milieu_de_course": false,
+            "course": {
+              "angles_deg": [
+                0.0,
+                8.2,
+                16.4,
+                24.6,
+                32.8,
+                41.0,
+                49.2,
+                57.4,
+                65.6,
+                73.8,
+                82.0
+              ],
+              "cm": [
+                22.8669,
+                22.8782,
+                22.8345,
+                22.7344,
+                22.572,
+                22.3526,
+                22.0814,
+                21.7602,
+                21.394,
+                20.9881,
+                20.5453
+              ]
+            },
+            "a_la_butee": {
+              "cm": 20.5453,
+              "paire": "D13_chest / FR2_sq_hanche_coque_haut.R"
+            },
+            "temoins": [
+              {
+                "role": "mobile",
+                "piece": "D13_chest",
+                "os": "FR2_os_thorax",
+                "point_local": [
+                  -4.7219,
+                  -8.9808,
+                  106.5057
+                ],
+                "normale_local": [
+                  -0.40253,
+                  -0.43617,
+                  -0.80481
+                ],
+                "couverture_axe_deg": 68.5
+              },
+              {
+                "role": "fixe",
+                "piece": "FR2_sq_hanche_coque_haut.R",
+                "os": "FR2_os_femur.R",
+                "point_local": [
+                  -8.473,
+                  -11.4917,
+                  83.2374
+                ],
+                "normale_local": [
+                  0.34086,
+                  -0.59768,
+                  0.72567
+                ],
+                "couverture_axe_deg": 14.5
+              }
+            ],
+            "normale_monde": [
+              -0.34086,
+              0.59768,
+              -0.72567
+            ],
+            "axe_repos": {
+              "centre": [
+                0.0,
+                -9.7,
+                104.05
+              ],
+              "direction": [
+                1.0,
+                0.0,
+                0.0
+              ],
+              "normale_sur_axe": 0.40253
+            },
+            "points_monde": [
+              [
+                -1.4698,
+                -23.7712,
+                98.1464
+              ],
+              [
+                -8.473,
+                -11.4917,
+                83.2374
+              ]
+            ],
+            "butee_deg": 82.0,
+            "poses_autres": {},
+            "pose": {
+              "mouvements": {
+                "flexion": 82.0,
+                "rotation_gauche": 47.248
+              },
+              "bras": "pendants (repos)"
+            },
+            "combinee": {
+              "mouvements": [
+                "flexion",
+                "rotation_gauche"
+              ],
+              "angles_butee_deg": [
+                82.0,
+                47.248
+              ],
+              "regle": "les deux mouvements ensemble, même fraction de leur butée (0 -> 1)"
+            }
+          },
+          "bras_bassin": {
+            "cible": "bras_bassin",
+            "cm": 5.0012,
+            "paire": "D13_forearm.R / FR2_sq_hanche_butee_flexion.R",
+            "angle_du_min_deg": 82.0,
+            "au_milieu_de_course": false,
+            "course": {
+              "angles_deg": [
+                0.0,
+                8.2,
+                16.4,
+                24.6,
+                32.8,
+                41.0,
+                49.2,
+                57.4,
+                65.6,
+                73.8,
+                82.0
+              ],
+              "cm": [
+                6.0864,
+                6.3008,
+                6.6021,
+                6.5676,
+                6.3595,
+                6.1484,
+                5.9366,
+                5.7263,
+                5.5181,
+                5.2806,
+                5.0012
+              ]
+            },
+            "a_la_butee": {
+              "cm": 5.0012,
+              "paire": "D13_forearm.R / FR2_sq_hanche_butee_flexion.R"
+            },
+            "temoins": [
+              {
+                "role": "mobile",
+                "piece": "D13_forearm.R",
+                "os": "FR2_os_avant_bras.R",
+                "point_local": [
+                  -14.3541,
+                  -9.5716,
+                  91.4556
+                ],
+                "normale_local": [
+                  0.0,
+                  -1.0,
+                  0.0
+                ],
+                "couverture_axe_deg": 98.0
+              },
+              {
+                "role": "fixe",
+                "piece": "FR2_sq_hanche_butee_flexion.R",
+                "os": "FR2_os_bassin",
+                "point_local": [
+                  -10.8535,
+                  -13.6363,
+                  85.5058
+                ],
+                "normale_local": [
+                  -0.57643,
+                  -0.07004,
+                  0.81414
+                ],
+                "couverture_axe_deg": 8.4
+              }
+            ],
+            "normale_monde": [
+              0.57643,
+              0.07004,
+              -0.81414
+            ],
+            "axe_repos": {
+              "centre": [
+                0.0,
+                -9.7,
+                93.3746
+              ],
+              "direction": [
+                1.0,
+                0.0,
+                0.0
+              ],
+              "normale_sur_axe": 0.0
+            },
+            "points_monde": [
+              [
+                -13.7363,
+                -13.9866,
+                89.5775
+              ],
+              [
+                -10.8535,
+                -13.6363,
+                85.5058
+              ]
+            ],
+            "butee_deg": 82.0,
+            "poses_autres": {},
+            "pose": {
+              "mouvements": {
+                "flexion": 82.0,
+                "rotation_gauche": 47.248
+              },
+              "bras": "pendants (repos)"
+            },
+            "combinee": {
+              "mouvements": [
+                "flexion",
+                "rotation_gauche"
+              ],
+              "angles_butee_deg": [
+                82.0,
+                47.248
+              ],
+              "regle": "les deux mouvements ensemble, même fraction de leur butée (0 -> 1)"
+            }
+          },
+          "bras_jambes": {
+            "cible": "bras_jambes",
+            "cm": 5.4514,
+            "paire": "FR2_sq_poignet_butee_flexion.L / FR2_sq_hanche_coque_bande.L",
+            "angle_du_min_deg": 0.0,
+            "au_milieu_de_course": true,
+            "course": {
+              "angles_deg": [
+                0.0,
+                8.2,
+                16.4,
+                24.6,
+                32.8,
+                41.0,
+                49.2,
+                57.4,
+                65.6,
+                73.8,
+                82.0
+              ],
+              "cm": [
+                5.4514,
+                5.6645,
+                5.9722,
+                6.0571,
+                5.9537,
+                5.8972,
+                5.9108,
+                6.1505,
+                7.1001,
+                7.1676,
+                7.0968
+              ]
+            },
+            "a_la_butee": {
+              "cm": 7.0968,
+              "paire": "D13_forearm.R / FR2_sq_hanche_coque_haut.R"
+            },
+            "temoins": [
+              {
+                "role": "mobile",
+                "piece": "FR2_sq_poignet_butee_flexion.L",
+                "os": "FR2_os_radius.L",
+                "point_local": [
+                  17.7621,
+                  -8.7174,
+                  80.644
+                ],
+                "normale_local": [
+                  -0.99203,
+                  -0.11411,
+                  0.05343
+                ],
+                "couverture_axe_deg": 28.9
+              },
+              {
+                "role": "fixe",
+                "piece": "FR2_sq_hanche_coque_bande.L",
+                "os": "FR2_os_femur.L",
+                "point_local": [
+                  12.3542,
+                  -9.3395,
+                  80.9353
+                ],
+                "normale_local": [
+                  0.99203,
+                  0.11411,
+                  -0.05343
+                ],
+                "couverture_axe_deg": 37.5
+              }
+            ],
+            "normale_monde": [
+              -0.99203,
+              -0.11411,
+              0.05343
+            ],
+            "axe_repos": {
+              "centre": [
+                0.0,
+                -9.7,
+                88.0368
+              ],
+              "direction": [
+                1.0,
+                0.0,
+                0.0
+              ],
+              "normale_sur_axe": 0.99203
+            },
+            "points_monde": [
+              [
+                17.7621,
+                -8.7174,
+                80.644
+              ],
+              [
+                12.3542,
+                -9.3395,
+                80.9353
+              ]
+            ],
+            "butee_deg": 82.0,
+            "poses_autres": {},
+            "pose": {
+              "mouvements": {
+                "flexion": 82.0,
+                "rotation_gauche": 47.248
+              },
+              "bras": "pendants (repos)"
+            },
+            "combinee": {
+              "mouvements": [
+                "flexion",
+                "rotation_gauche"
+              ],
+              "angles_butee_deg": [
+                82.0,
+                47.248
+              ],
+              "regle": "les deux mouvements ensemble, même fraction de leur butée (0 -> 1)"
+            }
+          }
+        },
+        "extension+rotation_gauche": {
+          "tronc_bassin": {
+            "cible": "tronc_bassin",
+            "cm": 20.4665,
+            "paire": "D13_chest / D13_hips",
+            "angle_du_min_deg": 27.0,
+            "au_milieu_de_course": false,
+            "course": {
+              "angles_deg": [
+                0.0,
+                2.7,
+                5.4,
+                8.1,
+                10.8,
+                13.5,
+                16.2,
+                18.9,
+                21.6,
+                24.3,
+                27.0
+              ],
+              "cm": [
+                21.3986,
+                21.3962,
+                21.3988,
+                21.4069,
+                21.4207,
+                21.43,
+                21.3584,
+                21.1607,
+                20.9415,
+                20.7057,
+                20.4665
+              ]
+            },
+            "a_la_butee": {
+              "cm": 20.4665,
+              "paire": "D13_chest / D13_hips"
+            },
+            "temoins": [
+              {
+                "role": "mobile",
+                "piece": "D13_chest",
+                "os": "FR2_os_thorax",
+                "point_local": [
+                  3.9301,
+                  -4.2541,
+                  106.3252
+                ],
+                "normale_local": [
+                  -0.04965,
+                  0.02279,
+                  -0.99851
+                ],
+                "couverture_axe_deg": 68.1
+              },
+              {
+                "role": "fixe",
+                "piece": "D13_hips",
+                "os": "FR2_os_bassin",
+                "point_local": [
+                  -0.2447,
+                  -8.2239,
+                  84.3501
+                ],
+                "normale_local": [
+                  -0.08719,
+                  0.44127,
+                  0.89313
+                ],
+                "couverture_axe_deg": 18.1
+              }
+            ],
+            "normale_monde": [
+              0.08719,
+              -0.44127,
+              -0.89313
+            ],
+            "axe_repos": {
+              "centre": [
+                0.0,
+                -9.7,
+                104.05
+              ],
+              "direction": [
+                -1.0,
+                0.0,
+                0.0
+              ],
+              "normale_sur_axe": 0.04965
+            },
+            "points_monde": [
+              [
+                -2.0291,
+                0.8073,
+                102.6294
+              ],
+              [
+                -0.2447,
+                -8.2239,
+                84.3501
+              ]
+            ],
+            "butee_deg": 27.0,
+            "poses_autres": {},
+            "pose": {
+              "mouvements": {
+                "extension": 27.0,
+                "rotation_gauche": 47.248
+              },
+              "bras": "pendants (repos)"
+            },
+            "combinee": {
+              "mouvements": [
+                "extension",
+                "rotation_gauche"
+              ],
+              "angles_butee_deg": [
+                27.0,
+                47.248
+              ],
+              "regle": "les deux mouvements ensemble, même fraction de leur butée (0 -> 1)"
+            }
+          },
+          "tronc_jambes": {
+            "cible": "tronc_jambes",
+            "cm": 20.9284,
+            "paire": "D13_chest / FR2_sq_hanche_coque_pole.R",
+            "angle_du_min_deg": 27.0,
+            "au_milieu_de_course": false,
+            "course": {
+              "angles_deg": [
+                0.0,
+                2.7,
+                5.4,
+                8.1,
+                10.8,
+                13.5,
+                16.2,
+                18.9,
+                21.6,
+                24.3,
+                27.0
+              ],
+              "cm": [
+                22.8669,
+                22.8179,
+                22.7019,
+                22.5107,
+                22.2531,
+                21.987,
+                21.7358,
+                21.5021,
+                21.2886,
+                21.0969,
+                20.9284
+              ]
+            },
+            "a_la_butee": {
+              "cm": 20.9284,
+              "paire": "D13_chest / FR2_sq_hanche_coque_pole.R"
+            },
+            "temoins": [
+              {
+                "role": "mobile",
+                "piece": "D13_chest",
+                "os": "FR2_os_thorax",
+                "point_local": [
+                  -3.9301,
+                  -4.2541,
+                  106.3252
+                ],
+                "normale_local": [
+                  0.00996,
+                  0.31246,
+                  -0.94988
+                ],
+                "couverture_axe_deg": 68.1
+              },
+              {
+                "role": "fixe",
+                "piece": "FR2_sq_hanche_coque_pole.R",
+                "os": "FR2_os_femur.R",
+                "point_local": [
+                  -9.2109,
+                  -9.0581,
+                  83.9854
+                ],
+                "normale_local": [
+                  0.08611,
+                  0.21043,
+                  0.97381
+                ],
+                "couverture_axe_deg": 6.9
+              }
+            ],
+            "normale_monde": [
+              -0.08611,
+              -0.21043,
+              -0.97381
+            ],
+            "axe_repos": {
+              "centre": [
+                0.0,
+                -9.7,
+                104.05
+              ],
+              "direction": [
+                -1.0,
+                0.0,
+                0.0
+              ],
+              "normale_sur_axe": 0.00996
+            },
+            "points_monde": [
+              [
+                -7.4088,
+                -4.6543,
+                104.3657
+              ],
+              [
+                -9.2109,
+                -9.0581,
+                83.9854
+              ]
+            ],
+            "butee_deg": 27.0,
+            "poses_autres": {},
+            "pose": {
+              "mouvements": {
+                "extension": 27.0,
+                "rotation_gauche": 47.248
+              },
+              "bras": "pendants (repos)"
+            },
+            "combinee": {
+              "mouvements": [
+                "extension",
+                "rotation_gauche"
+              ],
+              "angles_butee_deg": [
+                27.0,
+                47.248
+              ],
+              "regle": "les deux mouvements ensemble, même fraction de leur butée (0 -> 1)"
+            }
+          },
+          "bras_bassin": {
+            "cible": "bras_bassin",
+            "cm": 4.1554,
+            "paire": "FR2_sq_poignet_butee_flexion.L / FR2_sq_hanche_butee_extension.L",
+            "angle_du_min_deg": 27.0,
+            "au_milieu_de_course": false,
+            "course": {
+              "angles_deg": [
+                0.0,
+                2.7,
+                5.4,
+                8.1,
+                10.8,
+                13.5,
+                16.2,
+                18.9,
+                21.6,
+                24.3,
+                27.0
+              ],
+              "cm": [
+                6.0864,
+                6.0932,
+                5.8236,
+                5.6215,
+                5.3984,
+                5.4022,
+                5.4088,
+                5.066,
+                4.7431,
+                4.4421,
+                4.1554
+              ]
+            },
+            "a_la_butee": {
+              "cm": 4.1554,
+              "paire": "FR2_sq_poignet_butee_flexion.L / FR2_sq_hanche_butee_extension.L"
+            },
+            "temoins": [
+              {
+                "role": "mobile",
+                "piece": "FR2_sq_poignet_butee_flexion.L",
+                "os": "FR2_os_radius.L",
+                "point_local": [
+                  17.785,
+                  -7.3827,
+                  80.5292
+                ],
+                "normale_local": [
+                  -0.91986,
+                  0.0,
+                  -0.39225
+                ],
+                "couverture_axe_deg": 28.9
+              },
+              {
+                "role": "fixe",
+                "piece": "FR2_sq_hanche_butee_extension.L",
+                "os": "FR2_os_bassin",
+                "point_local": [
+                  10.8535,
+                  -5.5845,
+                  77.0207
+                ],
+                "normale_local": [
+                  0.57555,
+                  0.80416,
+                  0.14854
+                ],
+                "couverture_axe_deg": 4.1
+              }
+            ],
+            "normale_monde": [
+              -0.57555,
+              -0.80416,
+              -0.14854
+            ],
+            "axe_repos": {
+              "centre": [
+                0.0,
+                -9.7,
+                88.0368
+              ],
+              "direction": [
+                -1.0,
+                0.0,
+                0.0
+              ],
+              "normale_sur_axe": 0.91986
+            },
+            "points_monde": [
+              [
+                13.2451,
+                -2.2429,
+                77.638
+              ],
+              [
+                10.8535,
+                -5.5845,
+                77.0207
+              ]
+            ],
+            "butee_deg": 27.0,
+            "poses_autres": {},
+            "pose": {
+              "mouvements": {
+                "extension": 27.0,
+                "rotation_gauche": 47.248
+              },
+              "bras": "pendants (repos)"
+            },
+            "combinee": {
+              "mouvements": [
+                "extension",
+                "rotation_gauche"
+              ],
+              "angles_butee_deg": [
+                27.0,
+                47.248
+              ],
+              "regle": "les deux mouvements ensemble, même fraction de leur butée (0 -> 1)"
+            }
+          },
+          "bras_jambes": {
+            "cible": "bras_jambes",
+            "cm": 3.3835,
+            "paire": "FR2_sq_main_auriculaire_mcp_joue_c.L / D13_thigh.L",
+            "angle_du_min_deg": 27.0,
+            "au_milieu_de_course": false,
+            "course": {
+              "angles_deg": [
+                0.0,
+                2.7,
+                5.4,
+                8.1,
+                10.8,
+                13.5,
+                16.2,
+                18.9,
+                21.6,
+                24.3,
+                27.0
+              ],
+              "cm": [
+                5.4514,
+                5.4576,
+                5.4811,
+                5.5019,
+                5.5301,
+                5.5598,
+                5.5951,
+                5.0784,
+                4.5682,
+                4.0227,
+                3.3835
+              ]
+            },
+            "a_la_butee": {
+              "cm": 3.3835,
+              "paire": "FR2_sq_main_auriculaire_mcp_joue_c.L / D13_thigh.L"
+            },
+            "temoins": [
+              {
+                "role": "mobile",
+                "piece": "FR2_sq_main_auriculaire_mcp_joue_c.L",
+                "os": "FR2_os_main.L",
+                "point_local": [
+                  20.8023,
+                  -3.6424,
+                  73.2168
+                ],
+                "normale_local": [
+                  -0.93581,
+                  -0.07614,
+                  -0.34419
+                ],
+                "couverture_axe_deg": 2.4
+              },
+              {
+                "role": "fixe",
+                "piece": "D13_thigh.L",
+                "os": "FR2_os_femur.L",
+                "point_local": [
+                  11.8168,
+                  -3.8812,
+                  68.7337
+                ],
+                "normale_local": [
+                  0.53857,
+                  0.83944,
+                  0.07271
+                ],
+                "couverture_axe_deg": 12.8
+              }
+            ],
+            "normale_monde": [
+              -0.53857,
+              -0.83944,
+              -0.07271
+            ],
+            "axe_repos": {
+              "centre": [
+                0.0,
+                -9.7,
+                88.0368
+              ],
+              "direction": [
+                -1.0,
+                0.0,
+                0.0
+              ],
+              "normale_sur_axe": 0.93581
+            },
+            "points_monde": [
+              [
+                13.6391,
+                -1.041,
+                68.9798
+              ],
+              [
+                11.8168,
+                -3.8812,
+                68.7337
+              ]
+            ],
+            "butee_deg": 27.0,
+            "poses_autres": {},
+            "pose": {
+              "mouvements": {
+                "extension": 27.0,
+                "rotation_gauche": 47.248
+              },
+              "bras": "pendants (repos)"
+            },
+            "combinee": {
+              "mouvements": [
+                "extension",
+                "rotation_gauche"
+              ],
+              "angles_butee_deg": [
+                27.0,
+                47.248
+              ],
+              "regle": "les deux mouvements ensemble, même fraction de leur butée (0 -> 1)"
+            }
+          }
+        }
+      }
+    },
+    "A4_cou": {
+      "centre": {
+        "flexion": {
+          "tete_thorax": {
+            "cible": "tete_thorax",
+            "cm": 6.7491,
+            "paire": "D13_head / D13_chest",
+            "angle_du_min_deg": 0.0,
+            "au_milieu_de_course": true,
+            "course": {
+              "angles_deg": [
+                0.0,
+                5.1,
+                10.2,
+                15.3,
+                20.4,
+                25.5,
+                30.6,
+                35.7,
+                40.8,
+                45.9,
+                51.0
+              ],
+              "cm": [
+                6.7491,
+                7.0882,
+                7.4227,
+                7.7498,
+                8.0663,
+                8.3752,
+                8.691,
+                8.7041,
+                8.6248,
+                8.548,
+                8.4742
+              ]
+            },
+            "a_la_butee": {
+              "cm": 8.4742,
+              "paire": "D13_head / D13_chest"
+            },
+            "temoins": [
+              {
+                "role": "mobile",
+                "piece": "D13_head",
+                "os": "FR2_os_tete",
+                "point_local": [
+                  -2.3634,
+                  -7.4399,
+                  142.3666
+                ],
+                "normale_local": [
+                  -0.23214,
+                  -0.0,
+                  -0.97268
+                ],
+                "couverture_axe_deg": 247.5
+              },
+              {
+                "role": "fixe",
+                "piece": "D13_chest",
+                "os": "FR2_os_thorax",
+                "point_local": [
+                  -3.9301,
+                  -7.4399,
+                  135.8018
+                ],
+                "normale_local": [
+                  0.23214,
+                  0.0,
+                  0.97268
+                ],
+                "couverture_axe_deg": 35.8
+              }
+            ],
+            "normale_monde": [
+              -0.23214,
+              -0.0,
+              -0.97268
+            ],
+            "axe_repos": {
+              "centre": [
+                0.0,
+                -11.37,
+                144.9926
+              ],
+              "direction": [
+                1.0,
+                0.0,
+                0.0
+              ],
+              "normale_sur_axe": 0.23214
+            },
+            "points_monde": [
+              [
+                -2.3634,
+                -7.4399,
+                142.3666
+              ],
+              [
+                -3.9301,
+                -7.4399,
+                135.8018
+              ]
+            ],
+            "butee_deg": 51.0,
+            "poses_autres": {},
+            "pose": {
+              "mouvements": {
+                "flexion": 51.0
+              },
+              "bras": "pendants (repos)"
+            },
+            "combinee": null
+          },
+          "tete_epaules_bras": {
+            "cible": "tete_epaules_bras",
+            "cm": 11.9425,
+            "paire": "D13_head / D13_clavicle.L",
+            "angle_du_min_deg": 0.0,
+            "au_milieu_de_course": true,
+            "course": {
+              "angles_deg": [
+                0.0,
+                5.1,
+                10.2,
+                15.3,
+                20.4,
+                25.5,
+                30.6,
+                35.7,
+                40.8,
+                45.9,
+                51.0
+              ],
+              "cm": [
+                11.9425,
+                12.2999,
+                12.6601,
+                13.0201,
+                13.2469,
+                13.0548,
+                12.8623,
+                12.6709,
+                12.4841,
+                12.3029,
+                12.1286
+              ]
+            },
+            "a_la_butee": {
+              "cm": 12.1286,
+              "paire": "D13_head / D13_clavicle.L"
+            },
+            "temoins": [
+              {
+                "role": "mobile",
+                "piece": "D13_head",
+                "os": "FR2_os_tete",
+                "point_local": [
+                  2.3634,
+                  -7.4399,
+                  142.3666
+                ],
+                "normale_local": [
+                  0.20588,
+                  0.0435,
+                  -0.97761
+                ],
+                "couverture_axe_deg": 247.5
+              },
+              {
+                "role": "fixe",
+                "piece": "D13_clavicle.L",
+                "os": "FR2_os_clavicule.L",
+                "point_local": [
+                  4.8222,
+                  -6.9204,
+                  130.6915
+                ],
+                "normale_local": [
+                  -0.20588,
+                  -0.0435,
+                  0.97761
+                ],
+                "couverture_axe_deg": 22.8
+              }
+            ],
+            "normale_monde": [
+              0.20588,
+              0.0435,
+              -0.97761
+            ],
+            "axe_repos": {
+              "centre": [
+                0.0,
+                -11.37,
+                144.9926
+              ],
+              "direction": [
+                1.0,
+                0.0,
+                0.0
+              ],
+              "normale_sur_axe": 0.20588
+            },
+            "points_monde": [
+              [
+                2.3634,
+                -7.4399,
+                142.3666
+              ],
+              [
+                4.8222,
+                -6.9204,
+                130.6915
+              ]
+            ],
+            "butee_deg": 51.0,
+            "poses_autres": {},
+            "pose": {
+              "mouvements": {
+                "flexion": 51.0
+              },
+              "bras": "pendants (repos)"
+            },
+            "combinee": null
+          }
+        },
+        "extension": {
+          "tete_thorax": {
+            "cible": "tete_thorax",
+            "cm": 2.7332,
+            "paire": "D13_head / D13_chest",
+            "angle_du_min_deg": 61.0,
+            "au_milieu_de_course": false,
+            "course": {
+              "angles_deg": [
+                0.0,
+                6.1,
+                12.2,
+                18.3,
+                24.4,
+                30.5,
+                36.6,
+                42.7,
+                48.8,
+                54.9,
+                61.0
+              ],
+              "cm": [
+                6.7491,
+                6.3419,
+                5.9371,
+                5.4654,
+                4.9981,
+                4.5493,
+                4.1238,
+                3.7259,
+                3.3595,
+                3.0279,
+                2.7332
+              ]
+            },
+            "a_la_butee": {
+              "cm": 2.7332,
+              "paire": "D13_head / D13_chest"
+            },
+            "temoins": [
+              {
+                "role": "mobile",
+                "piece": "D13_head",
+                "os": "FR2_os_tete",
+                "point_local": [
+                  -2.3634,
+                  -6.6481,
+                  142.5471
+                ],
+                "normale_local": [
+                  -0.55556,
+                  0.72723,
+                  -0.40311
+                ],
+                "couverture_axe_deg": 247.5
+              },
+              {
+                "role": "fixe",
+                "piece": "D13_chest",
+                "os": "FR2_os_thorax",
+                "point_local": [
+                  -3.8818,
+                  -5.2222,
+                  135.7695
+                ],
+                "normale_local": [
+                  0.55556,
+                  -0.0,
+                  0.83148
+                ],
+                "couverture_axe_deg": 39.5
+              }
+            ],
+            "normale_monde": [
+              -0.55556,
+              0.0,
+              -0.83148
+            ],
+            "axe_repos": {
+              "centre": [
+                0.0,
+                -11.37,
+                144.9926
+              ],
+              "direction": [
+                -1.0,
+                0.0,
+                0.0
+              ],
+              "normale_sur_axe": 0.55556
+            },
+            "points_monde": [
+              [
+                -2.3634,
+                -5.2222,
+                138.0421
+              ],
+              [
+                -3.8818,
+                -5.2222,
+                135.7695
+              ]
+            ],
+            "butee_deg": 61.0,
+            "poses_autres": {},
+            "pose": {
+              "mouvements": {
+                "extension": 61.0
+              },
+              "bras": "pendants (repos)"
+            },
+            "combinee": null
+          },
+          "tete_epaules_bras": {
+            "cible": "tete_epaules_bras",
+            "cm": 7.7961,
+            "paire": "D13_head / D13_clavicle.L",
+            "angle_du_min_deg": 61.0,
+            "au_milieu_de_course": false,
+            "course": {
+              "angles_deg": [
+                0.0,
+                6.1,
+                12.2,
+                18.3,
+                24.4,
+                30.5,
+                36.6,
+                42.7,
+                48.8,
+                54.9,
+                61.0
+              ],
+              "cm": [
+                11.9425,
+                11.5201,
+                11.1053,
+                10.6477,
+                10.183,
+                9.7329,
+                9.2994,
+                8.8872,
+                8.4983,
+                8.1339,
+                7.7961
+              ]
+            },
+            "a_la_butee": {
+              "cm": 7.7961,
+              "paire": "D13_head / D13_clavicle.L"
+            },
+            "temoins": [
+              {
+                "role": "mobile",
+                "piece": "D13_head",
+                "os": "FR2_os_tete",
+                "point_local": [
+                  2.3634,
+                  -6.6481,
+                  142.5471
+                ],
+                "normale_local": [
+                  0.26592,
+                  0.78179,
+                  -0.56399
+                ],
+                "couverture_axe_deg": 247.5
+              },
+              {
+                "role": "fixe",
+                "piece": "D13_clavicle.L",
+                "os": "FR2_os_clavicule.L",
+                "point_local": [
+                  4.4365,
+                  -6.113,
+                  130.5797
+                ],
+                "normale_local": [
+                  -0.26592,
+                  0.11426,
+                  0.9572
+                ],
+                "couverture_axe_deg": 24.5
+              }
+            ],
+            "normale_monde": [
+              0.26592,
+              -0.11426,
+              -0.9572
+            ],
+            "axe_repos": {
+              "centre": [
+                0.0,
+                -11.37,
+                144.9926
+              ],
+              "direction": [
+                -1.0,
+                0.0,
+                0.0
+              ],
+              "normale_sur_axe": 0.26592
+            },
+            "points_monde": [
+              [
+                2.3634,
+                -5.2222,
+                138.0421
+              ],
+              [
+                4.4365,
+                -6.113,
+                130.5797
+              ]
+            ],
+            "butee_deg": 61.0,
+            "poses_autres": {},
+            "pose": {
+              "mouvements": {
+                "extension": 61.0
+              },
+              "bras": "pendants (repos)"
+            },
+            "combinee": null
+          }
+        },
+        "inclinaison_gauche": {
+          "tete_thorax": {
+            "cible": "tete_thorax",
+            "cm": 4.7476,
+            "paire": "D13_head / D13_chest",
+            "angle_du_min_deg": 46.0,
+            "au_milieu_de_course": false,
+            "course": {
+              "angles_deg": [
+                0.0,
+                4.6,
+                9.2,
+                13.8,
+                18.4,
+                23.0,
+                27.6,
+                32.2,
+                36.8,
+                41.4,
+                46.0
+              ],
+              "cm": [
+                6.7491,
+                6.5075,
+                6.2744,
+                6.0501,
+                5.8348,
+                5.6289,
+                5.4326,
+                5.2461,
+                5.0696,
+                4.9034,
+                4.7476
+              ]
+            },
+            "a_la_butee": {
+              "cm": 4.7476,
+              "paire": "D13_head / D13_chest"
+            },
+            "temoins": [
+              {
+                "role": "mobile",
+                "piece": "D13_head",
+                "os": "FR2_os_tete",
+                "point_local": [
+                  2.3634,
+                  -7.4399,
+                  142.3666
+                ],
+                "normale_local": [
+                  0.6519,
+                  -0.0,
+                  -0.75831
+                ],
+                "couverture_axe_deg": 356.5
+              },
+              {
+                "role": "fixe",
+                "piece": "D13_chest",
+                "os": "FR2_os_thorax",
+                "point_local": [
+                  3.9301,
+                  -7.4399,
+                  135.8018
+                ],
+                "normale_local": [
+                  0.09263,
+                  0.0,
+                  0.9957
+                ],
+                "couverture_axe_deg": 54.7
+              }
+            ],
+            "normale_monde": [
+              -0.09263,
+              -0.0,
+              -0.9957
+            ],
+            "axe_repos": {
+              "centre": [
+                0.0,
+                -11.37,
+                144.9926
+              ],
+              "direction": [
+                0.0,
+                1.0,
+                0.0
+              ],
+              "normale_sur_axe": 0.0
+            },
+            "points_monde": [
+              [
+                4.3699,
+                -7.4399,
+                140.529
+              ],
+              [
+                3.9301,
+                -7.4399,
+                135.8018
+              ]
+            ],
+            "butee_deg": 46.0,
+            "poses_autres": {},
+            "pose": {
+              "mouvements": {
+                "inclinaison_gauche": 46.0
+              },
+              "bras": "pendants (repos)"
+            },
+            "combinee": null
+          },
+          "tete_epaules_bras": {
+            "cible": "tete_epaules_bras",
+            "cm": 9.3564,
+            "paire": "D13_head / FR2_sq_epaule_butee_flexion.L",
+            "angle_du_min_deg": 46.0,
+            "au_milieu_de_course": false,
+            "course": {
+              "angles_deg": [
+                0.0,
+                4.6,
+                9.2,
+                13.8,
+                18.4,
+                23.0,
+                27.6,
+                32.2,
+                36.8,
+                41.4,
+                46.0
+              ],
+              "cm": [
+                11.9425,
+                11.7054,
+                11.4725,
+                11.2435,
+                11.0209,
+                10.8047,
+                10.5092,
+                10.2043,
+                9.9105,
+                9.6279,
+                9.3564
+              ]
+            },
+            "a_la_butee": {
+              "cm": 9.3564,
+              "paire": "D13_head / FR2_sq_epaule_butee_flexion.L"
+            },
+            "temoins": [
+              {
+                "role": "mobile",
+                "piece": "D13_head",
+                "os": "FR2_os_tete",
+                "point_local": [
+                  2.9542,
+                  -7.1424,
+                  142.8785
+                ],
+                "normale_local": [
+                  0.96851,
+                  0.20311,
+                  -0.14403
+                ],
+                "couverture_axe_deg": 355.9
+              },
+              {
+                "role": "fixe",
+                "piece": "FR2_sq_epaule_butee_flexion.L",
+                "os": "FR2_os_clavicule.L",
+                "point_local": [
+                  10.474,
+                  -5.2421,
+                  133.005
+                ],
+                "normale_local": [
+                  -0.56918,
+                  -0.20311,
+                  0.79673
+                ],
+                "couverture_axe_deg": 17.5
+              }
+            ],
+            "normale_monde": [
+              0.56918,
+              0.20311,
+              -0.79673
+            ],
+            "axe_repos": {
+              "centre": [
+                0.0,
+                -11.37,
+                144.9926
+              ],
+              "direction": [
+                0.0,
+                1.0,
+                0.0
+              ],
+              "normale_sur_axe": 0.20311
+            },
+            "points_monde": [
+              [
+                5.1486,
+                -7.1424,
+                140.4595
+              ],
+              [
+                10.474,
+                -5.2421,
+                133.005
+              ]
+            ],
+            "butee_deg": 46.0,
+            "poses_autres": {},
+            "pose": {
+              "mouvements": {
+                "inclinaison_gauche": 46.0
+              },
+              "bras": "pendants (repos)"
+            },
+            "combinee": null
+          }
+        },
+        "inclinaison_droite": {
+          "tete_thorax": {
+            "cible": "tete_thorax",
+            "cm": 4.7476,
+            "paire": "D13_head / D13_chest",
+            "angle_du_min_deg": 46.0,
+            "au_milieu_de_course": false,
+            "course": {
+              "angles_deg": [
+                0.0,
+                4.6,
+                9.2,
+                13.8,
+                18.4,
+                23.0,
+                27.6,
+                32.2,
+                36.8,
+                41.4,
+                46.0
+              ],
+              "cm": [
+                6.7491,
+                6.5075,
+                6.2744,
+                6.0501,
+                5.8348,
+                5.6289,
+                5.4326,
+                5.2461,
+                5.0696,
+                4.9034,
+                4.7476
+              ]
+            },
+            "a_la_butee": {
+              "cm": 4.7476,
+              "paire": "D13_head / D13_chest"
+            },
+            "temoins": [
+              {
+                "role": "mobile",
+                "piece": "D13_head",
+                "os": "FR2_os_tete",
+                "point_local": [
+                  -2.3634,
+                  -7.4399,
+                  142.3666
+                ],
+                "normale_local": [
+                  -0.6519,
+                  -0.0,
+                  -0.75831
+                ],
+                "couverture_axe_deg": 356.5
+              },
+              {
+                "role": "fixe",
+                "piece": "D13_chest",
+                "os": "FR2_os_thorax",
+                "point_local": [
+                  -3.9301,
+                  -7.4399,
+                  135.8018
+                ],
+                "normale_local": [
+                  -0.09263,
+                  0.0,
+                  0.9957
+                ],
+                "couverture_axe_deg": 54.7
+              }
+            ],
+            "normale_monde": [
+              0.09263,
+              -0.0,
+              -0.9957
+            ],
+            "axe_repos": {
+              "centre": [
+                0.0,
+                -11.37,
+                144.9926
+              ],
+              "direction": [
+                0.0,
+                -1.0,
+                0.0
+              ],
+              "normale_sur_axe": 0.0
+            },
+            "points_monde": [
+              [
+                -4.3699,
+                -7.4399,
+                140.529
+              ],
+              [
+                -3.9301,
+                -7.4399,
+                135.8018
+              ]
+            ],
+            "butee_deg": 46.0,
+            "poses_autres": {},
+            "pose": {
+              "mouvements": {
+                "inclinaison_droite": 46.0
+              },
+              "bras": "pendants (repos)"
+            },
+            "combinee": null
+          },
+          "tete_epaules_bras": {
+            "cible": "tete_epaules_bras",
+            "cm": 9.3564,
+            "paire": "D13_head / FR2_sq_epaule_butee_flexion.R",
+            "angle_du_min_deg": 46.0,
+            "au_milieu_de_course": false,
+            "course": {
+              "angles_deg": [
+                0.0,
+                4.6,
+                9.2,
+                13.8,
+                18.4,
+                23.0,
+                27.6,
+                32.2,
+                36.8,
+                41.4,
+                46.0
+              ],
+              "cm": [
+                11.9425,
+                11.7054,
+                11.4725,
+                11.2435,
+                11.0209,
+                10.8047,
+                10.5092,
+                10.2043,
+                9.9105,
+                9.6279,
+                9.3564
+              ]
+            },
+            "a_la_butee": {
+              "cm": 9.3564,
+              "paire": "D13_head / FR2_sq_epaule_butee_flexion.R"
+            },
+            "temoins": [
+              {
+                "role": "mobile",
+                "piece": "D13_head",
+                "os": "FR2_os_tete",
+                "point_local": [
+                  -2.9542,
+                  -7.1424,
+                  142.8785
+                ],
+                "normale_local": [
+                  -0.96851,
+                  0.20311,
+                  -0.14403
+                ],
+                "couverture_axe_deg": 355.9
+              },
+              {
+                "role": "fixe",
+                "piece": "FR2_sq_epaule_butee_flexion.R",
+                "os": "FR2_os_clavicule.R",
+                "point_local": [
+                  -10.474,
+                  -5.2421,
+                  133.005
+                ],
+                "normale_local": [
+                  0.56918,
+                  -0.20311,
+                  0.79673
+                ],
+                "couverture_axe_deg": 17.5
+              }
+            ],
+            "normale_monde": [
+              -0.56918,
+              0.20311,
+              -0.79673
+            ],
+            "axe_repos": {
+              "centre": [
+                0.0,
+                -11.37,
+                144.9926
+              ],
+              "direction": [
+                0.0,
+                -1.0,
+                0.0
+              ],
+              "normale_sur_axe": 0.20311
+            },
+            "points_monde": [
+              [
+                -5.1486,
+                -7.1424,
+                140.4595
+              ],
+              [
+                -10.474,
+                -5.2421,
+                133.005
+              ]
+            ],
+            "butee_deg": 46.0,
+            "poses_autres": {},
+            "pose": {
+              "mouvements": {
+                "inclinaison_droite": 46.0
+              },
+              "bras": "pendants (repos)"
+            },
+            "combinee": null
+          }
+        },
+        "rotation_gauche": {
+          "tete_thorax": {
+            "cible": "tete_thorax",
+            "cm": 6.5667,
+            "paire": "D13_head / D13_chest",
+            "angle_du_min_deg": 24.337,
+            "au_milieu_de_course": true,
+            "course": {
+              "angles_deg": [
+                0.0,
+                8.112,
+                16.225,
+                24.337,
+                32.45,
+                40.562,
+                48.674,
+                56.787,
+                64.899,
+                73.012,
+                81.124
+              ],
+              "cm": [
+                6.7491,
+                6.646,
+                6.5889,
+                6.5667,
+                6.5677,
+                6.5795,
+                6.592,
+                6.5985,
+                6.5961,
+                6.5859,
+                6.5726
+              ]
+            },
+            "a_la_butee": {
+              "cm": 6.5726,
+              "paire": "D13_head / D13_chest"
+            },
+            "temoins": [
+              {
+                "role": "mobile",
+                "piece": "D13_head",
+                "os": "FR2_os_tete",
+                "point_local": [
+                  -2.3634,
+                  -7.4399,
+                  142.3666
+                ],
+                "normale_local": [
+                  -0.02181,
+                  0.00986,
+                  -0.99971
+                ],
+                "couverture_axe_deg": 249.9
+              },
+              {
+                "role": "fixe",
+                "piece": "D13_chest",
+                "os": "FR2_os_thorax",
+                "point_local": [
+                  -3.9301,
+                  -8.7631,
+                  135.8018
+                ],
+                "normale_local": [
+                  0.02393,
+                  -0.0,
+                  0.99971
+                ],
+                "couverture_axe_deg": 135.8
+              }
+            ],
+            "normale_monde": [
+              -0.02393,
+              0.0,
+              -0.99971
+            ],
+            "axe_repos": {
+              "centre": [
+                0.0,
+                -11.37,
+                144.9926
+              ],
+              "direction": [
+                0.0,
+                0.0,
+                1.0
+              ],
+              "normale_sur_axe": 0.99971
+            },
+            "points_monde": [
+              [
+                -3.773,
+                -8.7631,
+                142.3666
+              ],
+              [
+                -3.9301,
+                -8.7631,
+                135.8018
+              ]
+            ],
+            "butee_deg": 81.124,
+            "poses_autres": {},
+            "pose": {
+              "mouvements": {
+                "rotation_gauche": 81.124
+              },
+              "bras": "pendants (repos)"
+            },
+            "combinee": null
+          },
+          "tete_epaules_bras": {
+            "cible": "tete_epaules_bras",
+            "cm": 11.7493,
+            "paire": "D13_head / FR2_sq_epaule_butee_flexion.R",
+            "angle_du_min_deg": 32.45,
+            "au_milieu_de_course": true,
+            "course": {
+              "angles_deg": [
+                0.0,
+                8.112,
+                16.225,
+                24.337,
+                32.45,
+                40.562,
+                48.674,
+                56.787,
+                64.899,
+                73.012,
+                81.124
+              ],
+              "cm": [
+                11.9425,
+                11.8638,
+                11.824,
+                11.8121,
+                11.7493,
+                11.7952,
+                11.9437,
+                11.9385,
+                11.9015,
+                11.8452,
+                11.7708
+              ]
+            },
+            "a_la_butee": {
+              "cm": 11.7708,
+              "paire": "D13_head / FR2_sq_epaule_butee_flexion.R"
+            },
+            "temoins": [
+              {
+                "role": "mobile",
+                "piece": "D13_head",
+                "os": "FR2_os_tete",
+                "point_local": [
+                  -2.3634,
+                  -6.6481,
+                  142.5471
+                ],
+                "normale_local": [
+                  -0.27128,
+                  0.51656,
+                  -0.81214
+                ],
+                "couverture_axe_deg": 273.1
+              },
+              {
+                "role": "fixe",
+                "piece": "FR2_sq_epaule_butee_flexion.R",
+                "os": "FR2_os_clavicule.R",
+                "point_local": [
+                  -10.474,
+                  -5.2421,
+                  133.005
+                ],
+                "normale_local": [
+                  0.50608,
+                  -0.29035,
+                  0.81214
+                ],
+                "couverture_axe_deg": 11.9
+              }
+            ],
+            "normale_monde": [
+              -0.50608,
+              0.29035,
+              -0.81214
+            ],
+            "axe_repos": {
+              "centre": [
+                0.0,
+                -11.37,
+                144.9926
+              ],
+              "direction": [
+                0.0,
+                0.0,
+                1.0
+              ],
+              "normale_sur_axe": 0.81214
+            },
+            "points_monde": [
+              [
+                -4.5279,
+                -8.6535,
+                142.5471
+              ],
+              [
+                -10.474,
+                -5.2421,
+                133.005
+              ]
+            ],
+            "butee_deg": 81.124,
+            "poses_autres": {},
+            "pose": {
+              "mouvements": {
+                "rotation_gauche": 81.124
+              },
+              "bras": "pendants (repos)"
+            },
+            "combinee": null
+          }
+        },
+        "rotation_droite": {
+          "tete_thorax": {
+            "cible": "tete_thorax",
+            "cm": 6.5667,
+            "paire": "D13_head / D13_chest",
+            "angle_du_min_deg": 24.337,
+            "au_milieu_de_course": true,
+            "course": {
+              "angles_deg": [
+                0.0,
+                8.112,
+                16.225,
+                24.337,
+                32.45,
+                40.562,
+                48.674,
+                56.787,
+                64.899,
+                73.012,
+                81.124
+              ],
+              "cm": [
+                6.7491,
+                6.646,
+                6.5889,
+                6.5667,
+                6.5677,
+                6.5795,
+                6.592,
+                6.5985,
+                6.5961,
+                6.5859,
+                6.5726
+              ]
+            },
+            "a_la_butee": {
+              "cm": 6.5726,
+              "paire": "D13_head / D13_chest"
+            },
+            "temoins": [
+              {
+                "role": "mobile",
+                "piece": "D13_head",
+                "os": "FR2_os_tete",
+                "point_local": [
+                  2.3634,
+                  -7.4399,
+                  142.3666
+                ],
+                "normale_local": [
+                  0.02181,
+                  0.00986,
+                  -0.99971
+                ],
+                "couverture_axe_deg": 249.9
+              },
+              {
+                "role": "fixe",
+                "piece": "D13_chest",
+                "os": "FR2_os_thorax",
+                "point_local": [
+                  3.9301,
+                  -8.7631,
+                  135.8018
+                ],
+                "normale_local": [
+                  -0.02393,
+                  -0.0,
+                  0.99971
+                ],
+                "couverture_axe_deg": 135.8
+              }
+            ],
+            "normale_monde": [
+              0.02393,
+              0.0,
+              -0.99971
+            ],
+            "axe_repos": {
+              "centre": [
+                0.0,
+                -11.37,
+                144.9926
+              ],
+              "direction": [
+                0.0,
+                0.0,
+                -1.0
+              ],
+              "normale_sur_axe": 0.99971
+            },
+            "points_monde": [
+              [
+                3.773,
+                -8.7631,
+                142.3666
+              ],
+              [
+                3.9301,
+                -8.7631,
+                135.8018
+              ]
+            ],
+            "butee_deg": 81.124,
+            "poses_autres": {},
+            "pose": {
+              "mouvements": {
+                "rotation_droite": 81.124
+              },
+              "bras": "pendants (repos)"
+            },
+            "combinee": null
+          },
+          "tete_epaules_bras": {
+            "cible": "tete_epaules_bras",
+            "cm": 11.7493,
+            "paire": "D13_head / FR2_sq_epaule_butee_flexion.L",
+            "angle_du_min_deg": 32.45,
+            "au_milieu_de_course": true,
+            "course": {
+              "angles_deg": [
+                0.0,
+                8.112,
+                16.225,
+                24.337,
+                32.45,
+                40.562,
+                48.674,
+                56.787,
+                64.899,
+                73.012,
+                81.124
+              ],
+              "cm": [
+                11.9425,
+                11.8638,
+                11.824,
+                11.8121,
+                11.7493,
+                11.7952,
+                11.9437,
+                11.9385,
+                11.9015,
+                11.8452,
+                11.7708
+              ]
+            },
+            "a_la_butee": {
+              "cm": 11.7708,
+              "paire": "D13_head / FR2_sq_epaule_butee_flexion.L"
+            },
+            "temoins": [
+              {
+                "role": "mobile",
+                "piece": "D13_head",
+                "os": "FR2_os_tete",
+                "point_local": [
+                  2.3634,
+                  -6.6481,
+                  142.5471
+                ],
+                "normale_local": [
+                  0.27128,
+                  0.51656,
+                  -0.81214
+                ],
+                "couverture_axe_deg": 273.1
+              },
+              {
+                "role": "fixe",
+                "piece": "FR2_sq_epaule_butee_flexion.L",
+                "os": "FR2_os_clavicule.L",
+                "point_local": [
+                  10.474,
+                  -5.2421,
+                  133.005
+                ],
+                "normale_local": [
+                  -0.50608,
+                  -0.29035,
+                  0.81214
+                ],
+                "couverture_axe_deg": 11.9
+              }
+            ],
+            "normale_monde": [
+              0.50608,
+              0.29035,
+              -0.81214
+            ],
+            "axe_repos": {
+              "centre": [
+                0.0,
+                -11.37,
+                144.9926
+              ],
+              "direction": [
+                0.0,
+                0.0,
+                -1.0
+              ],
+              "normale_sur_axe": 0.81214
+            },
+            "points_monde": [
+              [
+                4.5279,
+                -8.6535,
+                142.5471
+              ],
+              [
+                10.474,
+                -5.2421,
+                133.005
+              ]
+            ],
+            "butee_deg": 81.124,
+            "poses_autres": {},
+            "pose": {
+              "mouvements": {
+                "rotation_droite": 81.124
+              },
+              "bras": "pendants (repos)"
+            },
+            "combinee": null
+          }
+        },
+        "flexion+rotation_gauche": {
+          "tete_thorax": {
+            "cible": "tete_thorax",
+            "cm": 6.7491,
+            "paire": "D13_head / D13_chest",
+            "angle_du_min_deg": 0.0,
+            "au_milieu_de_course": true,
+            "course": {
+              "angles_deg": [
+                0.0,
+                5.1,
+                10.2,
+                15.3,
+                20.4,
+                25.5,
+                30.6,
+                35.7,
+                40.8,
+                45.9,
+                51.0
+              ],
+              "cm": [
+                6.7491,
+                6.9646,
+                7.1695,
+                7.378,
+                7.6363,
+                7.5789,
+                7.382,
+                7.263,
+                7.2409,
+                7.2864,
+                7.2832
+              ]
+            },
+            "a_la_butee": {
+              "cm": 7.2832,
+              "paire": "D13_head / D13_chest"
+            },
+            "temoins": [
+              {
+                "role": "mobile",
+                "piece": "D13_head",
+                "os": "FR2_os_tete",
+                "point_local": [
+                  -2.3634,
+                  -7.4399,
+                  142.3666
+                ],
+                "normale_local": [
+                  -0.23214,
+                  -0.0,
+                  -0.97268
+                ],
+                "couverture_axe_deg": 247.5
+              },
+              {
+                "role": "fixe",
+                "piece": "D13_chest",
+                "os": "FR2_os_thorax",
+                "point_local": [
+                  -3.9301,
+                  -7.4399,
+                  135.8018
+                ],
+                "normale_local": [
+                  0.23214,
+                  0.0,
+                  0.97268
+                ],
+                "couverture_axe_deg": 35.8
+              }
+            ],
+            "normale_monde": [
+              -0.23214,
+              -0.0,
+              -0.97268
+            ],
+            "axe_repos": {
+              "centre": [
+                0.0,
+                -11.37,
+                144.9926
+              ],
+              "direction": [
+                1.0,
+                0.0,
+                0.0
+              ],
+              "normale_sur_axe": 0.23214
+            },
+            "points_monde": [
+              [
+                -2.3634,
+                -7.4399,
+                142.3666
+              ],
+              [
+                -3.9301,
+                -7.4399,
+                135.8018
+              ]
+            ],
+            "butee_deg": 51.0,
+            "poses_autres": {},
+            "pose": {
+              "mouvements": {
+                "flexion": 51.0,
+                "rotation_gauche": 81.124
+              },
+              "bras": "pendants (repos)"
+            },
+            "combinee": {
+              "mouvements": [
+                "flexion",
+                "rotation_gauche"
+              ],
+              "angles_butee_deg": [
+                51.0,
+                81.124
+              ],
+              "regle": "les deux mouvements ensemble, même fraction de leur butée (0 -> 1)"
+            }
+          },
+          "tete_epaules_bras": {
+            "cible": "tete_epaules_bras",
+            "cm": 11.5203,
+            "paire": "D13_head / D13_clavicle.L",
+            "angle_du_min_deg": 51.0,
+            "au_milieu_de_course": false,
+            "course": {
+              "angles_deg": [
+                0.0,
+                5.1,
+                10.2,
+                15.3,
+                20.4,
+                25.5,
+                30.6,
+                35.7,
+                40.8,
+                45.9,
+                51.0
+              ],
+              "cm": [
+                11.9425,
+                12.2035,
+                12.4663,
+                12.7231,
+                12.5535,
+                12.3477,
+                12.2314,
+                12.1567,
+                12.0522,
+                11.8378,
+                11.5203
+              ]
+            },
+            "a_la_butee": {
+              "cm": 11.5203,
+              "paire": "D13_head / D13_clavicle.L"
+            },
+            "temoins": [
+              {
+                "role": "mobile",
+                "piece": "D13_head",
+                "os": "FR2_os_tete",
+                "point_local": [
+                  -2.3634,
+                  -16.0919,
+                  142.5471
+                ],
+                "normale_local": [
+                  -0.07396,
+                  -0.44242,
+                  -0.89375
+                ],
+                "couverture_axe_deg": 247.5
+              },
+              {
+                "role": "fixe",
+                "piece": "D13_clavicle.L",
+                "os": "FR2_os_clavicule.L",
+                "point_local": [
+                  5.0329,
+                  -9.5716,
+                  129.8288
+                ],
+                "normale_local": [
+                  -0.15117,
+                  -0.58043,
+                  0.80016
+                ],
+                "couverture_axe_deg": 24.2
+              }
+            ],
+            "normale_monde": [
+              0.15117,
+              0.58043,
+              -0.80016
+            ],
+            "axe_repos": {
+              "centre": [
+                0.0,
+                -11.37,
+                144.9926
+              ],
+              "direction": [
+                1.0,
+                0.0,
+                0.0
+              ],
+              "normale_sur_axe": 0.07396
+            },
+            "points_monde": [
+              [
+                3.2914,
+                -16.2583,
+                139.0468
+              ],
+              [
+                5.0329,
+                -9.5716,
+                129.8288
+              ]
+            ],
+            "butee_deg": 51.0,
+            "poses_autres": {},
+            "pose": {
+              "mouvements": {
+                "flexion": 51.0,
+                "rotation_gauche": 81.124
+              },
+              "bras": "pendants (repos)"
+            },
+            "combinee": {
+              "mouvements": [
+                "flexion",
+                "rotation_gauche"
+              ],
+              "angles_butee_deg": [
+                51.0,
+                81.124
+              ],
+              "regle": "les deux mouvements ensemble, même fraction de leur butée (0 -> 1)"
+            }
+          }
+        },
+        "extension+rotation_gauche": {
+          "tete_thorax": {
+            "cible": "tete_thorax",
+            "cm": 2.8419,
+            "paire": "D13_head / D13_chest",
+            "angle_du_min_deg": 61.0,
+            "au_milieu_de_course": false,
+            "course": {
+              "angles_deg": [
+                0.0,
+                6.1,
+                12.2,
+                18.3,
+                24.4,
+                30.5,
+                36.6,
+                42.7,
+                48.8,
+                54.9,
+                61.0
+              ],
+              "cm": [
+                6.7491,
+                6.2625,
+                5.878,
+                5.5502,
+                5.2827,
+                4.8598,
+                4.2904,
+                3.7136,
+                3.2741,
+                2.9834,
+                2.8419
+              ]
+            },
+            "a_la_butee": {
+              "cm": 2.8419,
+              "paire": "D13_head / D13_chest"
+            },
+            "temoins": [
+              {
+                "role": "mobile",
+                "piece": "D13_head",
+                "os": "FR2_os_tete",
+                "point_local": [
+                  2.3634,
+                  -6.6481,
+                  142.5471
+                ],
+                "normale_local": [
+                  0.64546,
+                  0.64155,
+                  -0.41447
+                ],
+                "couverture_axe_deg": 247.5
+              },
+              {
+                "role": "fixe",
+                "piece": "D13_chest",
+                "os": "FR2_os_thorax",
+                "point_local": [
+                  -3.9301,
+                  -6.3987,
+                  135.8018
+                ],
+                "normale_local": [
+                  0.31587,
+                  0.0,
+                  0.9488
+                ],
+                "couverture_axe_deg": 61.8
+              }
+            ],
+            "normale_monde": [
+              -0.31587,
+              -0.0,
+              -0.9488
+            ],
+            "axe_repos": {
+              "centre": [
+                0.0,
+                -11.37,
+                144.9926
+              ],
+              "direction": [
+                -1.0,
+                0.0,
+                0.0
+              ],
+              "normale_sur_axe": 0.64546
+            },
+            "points_monde": [
+              [
+                -3.0325,
+                -6.3987,
+                138.4982
+              ],
+              [
+                -3.9301,
+                -6.3987,
+                135.8018
+              ]
+            ],
+            "butee_deg": 61.0,
+            "poses_autres": {},
+            "pose": {
+              "mouvements": {
+                "extension": 61.0,
+                "rotation_gauche": 81.124
+              },
+              "bras": "pendants (repos)"
+            },
+            "combinee": {
+              "mouvements": [
+                "extension",
+                "rotation_gauche"
+              ],
+              "angles_butee_deg": [
+                61.0,
+                81.124
+              ],
+              "regle": "les deux mouvements ensemble, même fraction de leur butée (0 -> 1)"
+            }
+          },
+          "tete_epaules_bras": {
+            "cible": "tete_epaules_bras",
+            "cm": 8.0024,
+            "paire": "D13_head / D13_clavicle.R",
+            "angle_du_min_deg": 61.0,
+            "au_milieu_de_course": false,
+            "course": {
+              "angles_deg": [
+                0.0,
+                6.1,
+                12.2,
+                18.3,
+                24.4,
+                30.5,
+                36.6,
+                42.7,
+                48.8,
+                54.9,
+                61.0
+              ],
+              "cm": [
+                11.9425,
+                11.4622,
+                11.0288,
+                10.6612,
+                10.3255,
+                9.8806,
+                9.3043,
+                8.7904,
+                8.3952,
+                8.1305,
+                8.0024
+              ]
+            },
+            "a_la_butee": {
+              "cm": 8.0024,
+              "paire": "D13_head / D13_clavicle.R"
+            },
+            "temoins": [
+              {
+                "role": "mobile",
+                "piece": "D13_head",
+                "os": "FR2_os_tete",
+                "point_local": [
+                  2.3634,
+                  -6.6481,
+                  142.5471
+                ],
+                "normale_local": [
+                  0.67532,
+                  0.56804,
+                  -0.47039
+                ],
+                "couverture_axe_deg": 247.5
+              },
+              {
+                "role": "fixe",
+                "piece": "D13_clavicle.R",
+                "os": "FR2_os_clavicule.R",
+                "point_local": [
+                  -4.8206,
+                  -6.5164,
+                  130.699
+                ],
+                "normale_local": [
+                  0.22344,
+                  0.0147,
+                  0.97461
+                ],
+                "couverture_axe_deg": 32.0
+              }
+            ],
+            "normale_monde": [
+              -0.22344,
+              -0.0147,
+              -0.97461
+            ],
+            "axe_repos": {
+              "centre": [
+                0.0,
+                -11.37,
+                144.9926
+              ],
+              "direction": [
+                -1.0,
+                0.0,
+                0.0
+              ],
+              "normale_sur_axe": 0.67532
+            },
+            "points_monde": [
+              [
+                -3.0325,
+                -6.3987,
+                138.4982
+              ],
+              [
+                -4.8206,
+                -6.5164,
+                130.699
+              ]
+            ],
+            "butee_deg": 61.0,
+            "poses_autres": {},
+            "pose": {
+              "mouvements": {
+                "extension": 61.0,
+                "rotation_gauche": 81.124
+              },
+              "bras": "pendants (repos)"
+            },
+            "combinee": {
+              "mouvements": [
+                "extension",
+                "rotation_gauche"
+              ],
+              "angles_butee_deg": [
+                61.0,
+                81.124
+              ],
+              "regle": "les deux mouvements ensemble, même fraction de leur butée (0 -> 1)"
+            }
+          }
+        }
+      }
+    }
+  },
+  "avant_apres": {
+    "configurations": {
+      "avant": {
+        "main": "dummy13",
+        "droite": "copie"
+      },
+      "main_b5": {
+        "main": "b5",
+        "droite": "copie"
+      },
+      "apres": {
+        "main": "b5",
+        "droite": "miroir"
+      }
+    },
+    "protocole": "même passage, mêmes poses, mêmes butées ; une seule chose change d'une configuration à la suivante (main, puis côté droit) ; les sections publiées sont celles de « apres »",
+    "causes": {
+      "main": "code — B5 remplace la main de Dummy 13 (seule la main change entre « avant » et « main_b5 »)",
+      "miroir": "code — le côté droit de Dummy 13 posé en miroir du gauche au lieu d'une copie tournée (la figurine imprime deux fois la même pièce, non symétrique dans son épaisseur : PR A, § 3)",
+      "indéterminée": "le chiffre bouge aux deux pas (main puis miroir) : les deux parts dépendent de l'ordre, la cause n'est pas départagée"
+    },
+    "feuilles_apres": 172,
+    "par_cause": {
+      "main": 18,
+      "miroir": 0,
+      "indéterminée": 0
+    },
+    "erreurs_par_configuration": {
+      "avant": [],
+      "main_b5": [],
+      "apres": []
+    },
+    "deltas": {
+      "colonne/extension/distances_cm/haut_du_corps_bas_du_corps": {
+        "avant": 3.3602,
+        "main_b5": 5.6014,
+        "apres": 5.6014,
+        "cause": "main",
+        "cote": null,
+        "part_main": 2.2412,
+        "part_miroir": 0.0,
+        "total": 2.2412
+      },
+      "colonne/extension/paires_les_plus_proches/haut_du_corps_bas_du_corps": {
+        "avant": "D13_hand.R / D13_thigh.R",
+        "main_b5": "FR2_sq_poignet_fond.L / FR2_sq_hanche_coque_haut.L",
+        "apres": "FR2_sq_poignet_fond.L / FR2_sq_hanche_coque_haut.L",
+        "cause": "main",
+        "cote": null
+      },
+      "colonne/inclinaison_droite/bras/abduction_necessaire_deg": {
+        "avant": 17.38,
+        "main_b5": 12.25,
+        "apres": 12.25,
+        "cause": "main",
+        "cote": null,
+        "part_main": -5.13,
+        "part_miroir": 0.0,
+        "total": -5.13
+      },
+      "colonne/inclinaison_droite/bras/abduction_posee_deg": {
+        "avant": 18.0,
+        "main_b5": 13.0,
+        "apres": 13.0,
+        "cause": "main",
+        "cote": null,
+        "part_main": -5.0,
+        "part_miroir": 0.0,
+        "total": -5.0
+      },
+      "colonne/inclinaison_droite/bras/inclinaison_disponible_bras_pendant_deg": {
+        "avant": 9.71,
+        "main_b5": 17.57,
+        "apres": 17.57,
+        "cause": "main",
+        "cote": null,
+        "part_main": 7.86,
+        "part_miroir": 0.0,
+        "total": 7.86
+      },
+      "colonne/inclinaison_droite/distances_cm/haut_du_corps_bas_du_corps": {
+        "avant": 0.6977,
+        "main_b5": 0.8116,
+        "apres": 0.8116,
+        "cause": "main",
+        "cote": null,
+        "part_main": 0.1139,
+        "part_miroir": 0.0,
+        "total": 0.1139
+      },
+      "colonne/inclinaison_droite/paires_les_plus_proches/haut_du_corps_bas_du_corps": {
+        "avant": "D13_hand.R / D13_thigh.R",
+        "main_b5": "FR2_sq_main_index_ipd_bec_flexion.R / D13_thigh.R",
+        "apres": "FR2_sq_main_index_ipd_bec_flexion.R / D13_thigh.R",
+        "cause": "main",
+        "cote": null
+      },
+      "colonne/inclinaison_gauche/bras/abduction_necessaire_deg": {
+        "avant": 17.38,
+        "main_b5": 12.25,
+        "apres": 12.25,
+        "cause": "main",
+        "cote": null,
+        "part_main": -5.13,
+        "part_miroir": 0.0,
+        "total": -5.13
+      },
+      "colonne/inclinaison_gauche/bras/abduction_posee_deg": {
+        "avant": 18.0,
+        "main_b5": 13.0,
+        "apres": 13.0,
+        "cause": "main",
+        "cote": null,
+        "part_main": -5.0,
+        "part_miroir": 0.0,
+        "total": -5.0
+      },
+      "colonne/inclinaison_gauche/bras/inclinaison_disponible_bras_pendant_deg": {
+        "avant": 9.71,
+        "main_b5": 17.57,
+        "apres": 17.57,
+        "cause": "main",
+        "cote": null,
+        "part_main": 7.86,
+        "part_miroir": 0.0,
+        "total": 7.86
+      },
+      "colonne/inclinaison_gauche/distances_cm/haut_du_corps_bas_du_corps": {
+        "avant": 0.6977,
+        "main_b5": 0.8116,
+        "apres": 0.8116,
+        "cause": "main",
+        "cote": null,
+        "part_main": 0.1139,
+        "part_miroir": 0.0,
+        "total": 0.1139
+      },
+      "colonne/inclinaison_gauche/paires_les_plus_proches/haut_du_corps_bas_du_corps": {
+        "avant": "D13_hand.L / D13_thigh.L",
+        "main_b5": "FR2_sq_main_index_ipd_bec_flexion.L / D13_thigh.L",
+        "apres": "FR2_sq_main_index_ipd_bec_flexion.L / D13_thigh.L",
+        "cause": "main",
+        "cote": null
+      },
+      "colonne/rotation_droite/distances_cm/haut_du_corps_bas_du_corps": {
+        "avant": 3.6384,
+        "main_b5": 5.8425,
+        "apres": 5.8425,
+        "cause": "main",
+        "cote": null,
+        "part_main": 2.2041,
+        "part_miroir": 0.0,
+        "total": 2.2041
+      },
+      "colonne/rotation_droite/paires_les_plus_proches/haut_du_corps_bas_du_corps": {
+        "avant": "D13_hand.R / D13_thigh.R",
+        "main_b5": "D13_forearm.L / FR2_sq_hanche_butee_flexion.L",
+        "apres": "D13_forearm.L / FR2_sq_hanche_butee_flexion.L",
+        "cause": "main",
+        "cote": null
+      },
+      "colonne/rotation_gauche/distances_cm/haut_du_corps_bas_du_corps": {
+        "avant": 3.6384,
+        "main_b5": 5.8425,
+        "apres": 5.8425,
+        "cause": "main",
+        "cote": null,
+        "part_main": 2.2041,
+        "part_miroir": 0.0,
+        "total": 2.2041
+      },
+      "colonne/rotation_gauche/paires_les_plus_proches/haut_du_corps_bas_du_corps": {
+        "avant": "D13_hand.L / D13_thigh.L",
+        "main_b5": "D13_forearm.R / FR2_sq_hanche_butee_flexion.R",
+        "apres": "D13_forearm.R / FR2_sq_hanche_butee_flexion.R",
+        "cause": "main",
+        "cote": null
+      },
+      "repos/distances_cm/haut_du_corps_bas_du_corps": {
+        "avant": 3.4416,
+        "main_b5": 5.4514,
+        "apres": 5.4514,
+        "cause": "main",
+        "cote": null,
+        "part_main": 2.0098,
+        "part_miroir": 0.0,
+        "total": 2.0098
+      },
+      "repos/paires_les_plus_proches/haut_du_corps_bas_du_corps": {
+        "avant": "D13_hand.R / D13_thigh.R",
+        "main_b5": "FR2_sq_poignet_butee_flexion.L / FR2_sq_hanche_coque_bande.L",
+        "apres": "FR2_sq_poignet_butee_flexion.L / FR2_sq_hanche_coque_bande.L",
+        "cause": "main",
+        "cote": null
+      }
+    }
+  },
   "cameras": {
     "colonne_face": {
       "objet": "REF_camera_colonne_face",
-      "ortho_scale_cm": 494.704,
+      "ortho_scale_cm": 479.488,
       "resolution": [
         2880,
         1640
@@ -1023,7 +6802,7 @@
           1.0,
           0.0,
           0.0,
-          -3.917931
+          -3.381042
         ],
         [
           0.0,
@@ -1047,7 +6826,7 @@
     },
     "colonne_trois-quarts": {
       "objet": "REF_camera_colonne_trois-quarts",
-      "ortho_scale_cm": 495.486,
+      "ortho_scale_cm": 480.015,
       "resolution": [
         2880,
         1640
@@ -1058,13 +6837,13 @@
           0.707107,
           -0.0,
           0.707107,
-          1411.874756
+          1411.547974
         ],
         [
           0.707107,
           -0.0,
           -0.707107,
-          -1416.552246
+          -1416.879028
         ],
         [
           0.0,
@@ -1082,7 +6861,7 @@
     },
     "colonne_profil": {
       "objet": "REF_camera_colonne_profil",
-      "ortho_scale_cm": 478.583,
+      "ortho_scale_cm": 471.746,
       "resolution": [
         2880,
         1640
@@ -1099,7 +6878,7 @@
           1.0,
           0.0,
           0.0,
-          -2.071274
+          -4.165901
         ],
         [
           0.0,
@@ -1117,7 +6896,7 @@
     },
     "cou_face": {
       "objet": "REF_camera_cou_face",
-      "ortho_scale_cm": 503.01,
+      "ortho_scale_cm": 486.656,
       "resolution": [
         2880,
         1640
@@ -1152,7 +6931,7 @@
     },
     "cou_trois-quarts": {
       "objet": "REF_camera_cou_trois-quarts",
-      "ortho_scale_cm": 490.889,
+      "ortho_scale_cm": 478.087,
       "resolution": [
         2880,
         1640
@@ -1163,13 +6942,13 @@
           0.707107,
           -0.0,
           0.707107,
-          1410.341309
+          1410.904785
         ],
         [
           0.707107,
           -0.0,
           -0.707107,
-          -1418.085693
+          -1417.522217
         ],
         [
           0.0,
@@ -1187,7 +6966,7 @@
     },
     "cou_profil": {
       "objet": "REF_camera_cou_profil",
-      "ortho_scale_cm": 463.197,
+      "ortho_scale_cm": 460.885,
       "resolution": [
         2880,
         1640
@@ -1204,7 +6983,7 @@
           1.0,
           0.0,
           0.0,
-          -9.329208
+          -9.289131
         ],
         [
           0.0,

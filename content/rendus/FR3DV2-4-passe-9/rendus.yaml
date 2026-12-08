@@ -1,0 +1,99 @@
+ticket: FR3DV2-4
+projet: fr3dv2
+passe: 9
+titre: Épaule, poignet, colonne, cou — repris avec l'ossature actuelle (main B5, hanche à −9,70 cm)
+date: 2026-12-08
+branche: fr3dv2-4-etape8-prb
+commit: COMMIT_A_REMPLIR
+script: fr3d/blender/rendu_epaule_poignet.py + fr3d/blender/rendu_colonne_cou.py
+echantillons: 128
+eclairage: doux
+cotes_affichees: true
+note_cotes: >
+  Nouvelle passe : les planches des passes 3 (épaule, poignet) et 4 (colonne, cou) rendues de nouveau avec l'ossature
+  actuelle — main B5 sur l'os main de B4 (la main de Dummy 13 n'est plus montée), centre de hanche à y = −9,70 cm,
+  côté droit de Dummy 13 en miroir du gauche. Les passes 3 et 4 restent telles que publiées (commits 59b5571, b97434a).
+  Angles mesurés sur les maillages des modules ; distances os contre os mesurées sur l'ossature posée ; artefacts
+  fr3d/articulations/mesures_b2_b4.json (scène fr3d/blender/scene_epaule_poignet.py) et
+  fr3d/articulations/mesures_a1_a4.json (scène fr3d/blender/scene_colonne_cou.py), section avant_apres pour ce qui a
+  bougé et pourquoi. Aucune n'est à relever sur l'image. Mise en page de docs/PUBLIER.md §3bis, garde de 12 px,
+  contrôlée (mise_en_page.json, 0 erreur) ; cadre des planches d'épaule et de poignet élargi de 25 %, de colonne et de
+  cou de 10 %.
+attribution: >
+  Ossature : Dummy 13 v1.0 et Dummy 13 Feminine torso, © 2024 Gabriel Rosiak (soozafone, Lucky 13 Toys),
+  CC BY 4.0, printables.com/model/981111 et printables.com/model/981895 — déshabillée, attaches retirées, taille,
+  abdomen, cou, pièce d'épaule, clip de coude, main, hanche, genou et cheville retirés, membres coupés, réglée, mise à
+  l'échelle et recolorée. Silhouette : Human Base Meshes v1.4.1, Blender Foundation, CC0.
+planches:
+  - fichier: face-max-epaule.png
+    vue: face
+    pose: max
+    sujet: epaule
+    legende: "trois corps, un bras par position extrême, main B5 : lever devant 182,0°, en arrière 52,0°, sur le côté 182,0°, rotation externe 92,0° et interne 62,0° (coude à 90°) ; distance au torse 0,42 à 2,56 cm, à la tête 7,40 à 11,34 cm"
+    largeur_px: 2880
+  - fichier: trois-quarts-max-epaule.png
+    vue: trois-quarts
+    pose: max
+    sujet: epaule
+    legende: "mêmes poses de trois-quarts ; la rotation interne est bornée à 62,0° : au-delà, l'avant-bras touche le corps (65,4°)"
+    largeur_px: 2880
+  - fichier: profil-max-epaule.png
+    vue: profil
+    pose: max
+    sujet: epaule
+    legende: "de profil : bras levé devant à 182,0°, l'autre en arrière à 52,0°"
+    largeur_px: 2880
+  - fichier: face-max-poignet.png
+    vue: face
+    pose: max
+    sujet: poignet
+    legende: "coudes à 90°, main B5 : flexion 81,9° / extension 72,0°, inclinaisons 22,1° (pouce) / 32,1° (auriculaire), pronation / supination 81,9° dans l'avant-bras ; main / corps 19,05 à 21,46 cm"
+    largeur_px: 2880
+  - fichier: trois-quarts-max-poignet.png
+    vue: trois-quarts
+    pose: max
+    sujet: poignet
+    legende: "mêmes poses de trois-quarts ; le manchon de prono-supination et le croisillon désignés ; main / avant-bras 0,66 à 8,57 cm à la butée"
+    largeur_px: 2880
+  - fichier: profil-max-poignet.png
+    vue: profil
+    pose: max
+    sujet: poignet
+    legende: "de profil, côté gauche : les poignets du côté gauche à fond de course"
+    largeur_px: 2880
+  - fichier: face-max-colonne.png
+    vue: face
+    pose: max
+    sujet: colonne
+    legende: "repos (silhouette 40 %, segment hanche-thorax 22,91 cm), puis flexion 82,0°, extension 27,0°, inclinaison 37,0° (bras écarté de 13°, 18° avec la main de Dummy 13), rotation 47,2° — thorax-bassin 12,36 à 13,58 cm"
+    largeur_px: 2880
+  - fichier: trois-quarts-max-colonne.png
+    vue: trois-quarts
+    pose: max
+    sujet: colonne
+    legende: "mêmes poses de trois-quarts ; la flexion se répartit sur les quatre rotules (4 × 20,5°)"
+    largeur_px: 2880
+  - fichier: profil-max-colonne.png
+    vue: profil
+    pose: max
+    sujet: colonne
+    legende: "de profil : la colonne est à l'aplomb du centre de hanche mesuré (y = −9,70 cm), la base du thorax à 104,05 cm"
+    largeur_px: 2880
+  - fichier: face-max-cou.png
+    vue: face
+    pose: max
+    sujet: cou
+    legende: "cou à deux rotules : flexion 51,0°, extension 61,0°, inclinaison 46,0°, rotation 81,1° ; tête-thorax 2,73 à 7,26 cm, tête-épaules 7,80 à 12,13 cm"
+    largeur_px: 2880
+  - fichier: trois-quarts-max-cou.png
+    vue: trois-quarts
+    pose: max
+    sujet: cou
+    legende: "mêmes poses de trois-quarts ; pivots du cou avancés de 4,75 cm sur l'axe du cou mesuré (y −11,37 cm), hauteurs inchangées"
+    largeur_px: 2880
+  - fichier: profil-max-cou.png
+    vue: profil
+    pose: max
+    sujet: cou
+    legende: "de profil : la tête est portée par la membrure du cou, de la rotule basse à la tête"
+    largeur_px: 2880

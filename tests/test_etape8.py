@@ -41,10 +41,14 @@ class TestOssatureMontee(unittest.TestCase):
         self.assertEqual(co.controle_ossature(B5, art, co.SCENES[B5]), [])
 
     def test_rouge_table_changee_scene_non_rejouee(self):
-        """La PR B passera une scène vivante à « b5 » : son artefact actuel devient rouge tant qu'elle n'est pas rejouée."""
+        """La PR B a passé les scènes vivantes à « b5 » / « miroir » : un artefact de la PR A (main de Dummy 13, copie),
+        non rejoué, est rouge."""
         p = "fr3d/articulations/mesures_a1_a4.json"
-        att = dict(co.SCENES[p], main="b5")
-        self.assertTrue(co.controle_ossature(p, co.lire_json(RACINE / p), att))
+        self.assertEqual((co.SCENES[p]["main"], co.SCENES[p]["droite"]), ("b5", "miroir"))
+        pra = copy.deepcopy(co.lire_json(RACINE / p))
+        pra["ossature"].update({"main": "dummy13", "droite": "copie"})
+        e = co.controle_ossature(p, pra, co.SCENES[p])
+        self.assertEqual(len(e), 2, e)
 
     def test_artefacts_actuels_conformes(self):
         for p, att in co.SCENES.items():
@@ -96,11 +100,17 @@ class TestLigneDeBase(unittest.TestCase):
         r = co.ecarts_ligne_de_base(base(B5), faux, co.AJOUTS, co.DELTAS_DECLARES[B5])
         self.assertEqual([x[0] for x in r["non_declares"]], ["butees/B5_main/L/majeur_mcp_flexion/distance_cm"])
 
-    def test_seul_l_annulaire_bouge(self):
+    def test_rien_ne_bouge_sans_declaration(self):
+        """PR A : seul l'annulaire ; PR B : en plus, les écarts mesurés avant / après dans la même scène (avant_apres)."""
         for p in co.SCENES:
-            r = co.ecarts_ligne_de_base(base(p), co.lire_json(RACINE / p), co.AJOUTS, co.DELTAS_DECLARES.get(p))
+            art = co.lire_json(RACINE / p)
+            mesures = {s: (d["avant"], d["apres"]) for s, d in art.get("avant_apres", {}).get("deltas", {}).items()
+                       if d["avant"] != d["apres"]}
+            r = co.ecarts_ligne_de_base(base(p), art, co.AJOUTS + co.AJOUTS_PAR_ARTEFACT.get(p, ()),
+                                        {**co.DELTAS_DECLARES.get(p, {}), **mesures},
+                                        co.CADRAGE if "avant_apres" in art else ())
             self.assertEqual(r["non_declares"], [], p)
-            self.assertEqual(len(r["declares"]), len(co.DELTAS_DECLARES.get(p, {})), p)
+            self.assertEqual(len(r["declares"]), len(co.DELTAS_DECLARES.get(p, {})) + len(mesures), p)
 
 
 class TestVues(unittest.TestCase):

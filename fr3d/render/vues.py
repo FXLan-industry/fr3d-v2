@@ -64,6 +64,11 @@ CAMERAS = {
                           "face-max-poing.png": "poing_face", "trois-quarts-max-poing.png": "poing_trois-quarts",
                           "face-62-pince.png": "pince_face", "trois-quarts-62-pince.png": "pince_trois-quarts",
                           "face-repos-comparaison.png": "comparaison_face"}),
+    # passe 9 (FR3DV2-4 étape 8, PR B) : deux scènes, une caméra par planche = (artefact, clé)
+    "FR3DV2-4-passe-9": (None, {f"{v}-max-{s}.png": (art, f"{s}_{v}") for v in ("face", "trois-quarts", "profil")
+                                for art, sujets in (("fr3d/articulations/mesures_b2_b4.json", ("epaule", "poignet")),
+                                                    ("fr3d/articulations/mesures_a1_a4.json", ("colonne", "cou")))
+                                for s in sujets}),
 }
 
 
@@ -194,6 +199,8 @@ def camera_de(racine: Path, passe: str, fichier: str, vue_fichier: str | None, c
     if passe not in CAMERAS or fichier not in CAMERAS[passe][1]:
         return {"erreur": f"aucune caméra connue pour {passe}/{fichier} (table fr3d.render.vues.CAMERAS)"}
     art, cle = CAMERAS[passe][0], CAMERAS[passe][1][fichier]
+    if isinstance(cle, tuple):   # caméra d'une autre scène que celle de la passe (passe 9 : deux scènes)
+        art, cle = cle
     if art is not None:
         if art not in cache:
             cache[art] = json.loads((racine / art).read_text(encoding="utf-8"))
