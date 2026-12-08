@@ -81,9 +81,21 @@ def geometrie_et_controles(b: Build) -> dict:
             print(f"        amplitudes mesurées ({f.statut}) :")
             for m in mesures:
                 print(f"          {m.ligne()}")
-            ecarts = [f"{m.mouvement} : {m.butee_deg}° < cible {m.cible_deg}°" for m in mesures if not m.atteint]
+            # un écart DÉCLARÉ (ECARTS_DECLARES) n'échoue pas ici s'il passe le contrôle de sa déclaration (cible,
+            # butée, écart, raison, référence relue dans l'artefact) ; une déclaration fausse échoue ici même
+            decl = getattr(mod, "ECARTS_DECLARES", ())
+            declares = {e.mouvement for e in decl}
+            ecarts = [f"{m.mouvement} : {m.butee_deg}° < cible {m.cible_deg}°" for m in mesures
+                      if not m.atteint and m.mouvement not in declares]
+            if decl:
+                from fr3d.checks import epaule as _ep
+                ecarts += [f"écart déclaré : {e}" for e in _ep.controle_ecarts_declares(
+                    mesures, decl, _ep.artefacts_des_references(decl, RACINE), c or "L")]
+                for m in mesures:
+                    if not m.atteint and m.mouvement in declares:
+                        print(f"        {m.mouvement} : {m.butee_deg}° < cible {m.cible_deg}°, écart déclaré")
             if f.statut == "livre":
-                b.etape(f"{cle} : amplitudes cibles atteintes", ecarts)
+                b.etape(f"{cle} : amplitudes cibles atteintes (hors écarts déclarés)", ecarts)
             elif ecarts:
                 print(f"        (module provisoire : {len(ecarts)} écart(s) signalé(s), non bloquant(s))")
             rapport["modules"][cle] = {
@@ -989,15 +1001,20 @@ def controles_epaule_poignet(b: Build, rapport: dict):
     chemin = RACINE / epaule.ARTEFACT
     art = json.loads(chemin.read_text(encoding="utf-8")) if chemin.is_file() else None
     lignes, err = [], []
+    declares = {e.mouvement: e for e in getattr(b2_epaule, "ECARTS_DECLARES", ())}
     for c in COTES:
-        limites = {mv: r["premiere_collision_corps_deg"] for mv, r in art["epaule"][c].items()} if art else {}
-        ms = [am.Mesure(m.nom, m.cible_deg, bt2[c][m.nom], b2_epaule.ANGLE_MAX_DEG) for m in b2_epaule.MOUVEMENTS]
+        ms = epaule.mesures_du_module(b2_epaule, bt2[c])
         lignes += [f"{c} : " + ", ".join(
             f"{m.mouvement} {m.butee_deg}° (visée {m.cible_deg:.0f}°"
-            + (f" ; ÉCART JUSTIFIÉ : le membre touche le corps à {limites[m.mouvement]}°)" if epaule.ecart_justifie(m, limites)
-               else ")") for m in ms)]
-        err += [f"{c} : {e}" for e in epaule.controle_butees(ms, limites)]
-    etape("B2_epaule 2. butées propres, mesurées, à l'amplitude visée ou avant le corps", lignes, err)
+            + (f" ; ÉCART DÉCLARÉ {declares[m.mouvement].ecart_deg}° ({declares[m.mouvement].nature_cible}, "
+               f"{declares[m.mouvement].decide_par} {declares[m.mouvement].date}) : le corps arrête le geste à "
+               f"{declares[m.mouvement].limite_corps_deg}°)" if m.mouvement in declares else ")") for m in ms)]
+        err += [f"{c} : {e}" for e in epaule.controle_butees_epaule(b2_epaule, bt2[c], art, c)]
+    for e in declares.values():
+        lignes.append(f"écart déclaré {e.mouvement} : cible {e.cible_deg}°, butée {e.butee_deg}°, écart {e.ecart_deg}°, "
+                      f"référence {e.reference} = {e.limite_corps_deg}° ; raison : {e.raison}")
+    etape("B2_epaule 2. butées propres, mesurées, à l'amplitude visée ou écart déclaré (cible, butée, écart, raison, "
+          "mesure du corps)", lignes, err)
     j = epaule.jeux(b2_epaule, "L", bt2["L"])
     tol = epaule.tolerance_constance(b2_epaule)
     etape("B2_epaule 3-4. jeux de fonctionnement : bille / coque constant, tige / lumière jamais nul",

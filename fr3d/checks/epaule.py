@@ -72,26 +72,135 @@ def controle_rotule(translations: dict, butees: dict) -> list[str]:
 MARGE_CORPS_DEG = 5.0   # une butée posée avant le corps n'en est pas plus loin que ça (sinon elle bride pour rien)
 
 
+TOLERANCE_DECLARATION_DEG = 0.05   # butée déclarée / mesurée, limite déclarée / relue (comme controle_scene)
+TOLERANCE_ECART_DEG = 1e-3         # écart déclaré / cible − butée déclarées : l'arithmétique tombe juste
+NORME_DE_POPULATION = "norme de population"
+MOTS_DE_LA_RAISON = (NORME_DE_POPULATION, "exigence fonctionnelle", "corps")
+
+
 def ecart_justifie(m, limites_corps: dict | None) -> bool:
-    """Une butée sous l'amplitude visée n'est acceptée que si la scène montre que le CORPS arrête le membre
-    avant l'amplitude visée (information de conception, pas défaut), et que la butée est juste avant ce contact."""
+    """Le CORPS arrête le membre avant l'amplitude visée (information de conception, pas défaut), et la butée est
+    juste avant ce contact. Nécessaire, plus suffisant : l'écart doit en outre être DÉCLARÉ (controle_ecarts_declares)."""
     lim = (limites_corps or {}).get(m.mouvement)
     return (lim is not None and lim < m.cible_deg and m.butee_deg is not None
             and lim - MARGE_CORPS_DEG <= m.butee_deg < lim)
 
 
-def controle_butees(mesures, limites_corps: dict | None = None) -> list[str]:
-    """`mesures` : liste de fr3d.checks.amplitudes.Mesure ; `limites_corps` : {mouvement: première collision du
-    membre avec le corps, mesurée dans la scène} (seule justification admise d'une butée sous la visée)."""
+def lire_reference(reference: str, artefacts: dict, cote: str):
+    """« chemin/artefact.json#/a/{cote}/b » -> la valeur dans l'artefact chargé (`artefacts` : {chemin: dict}).
+    Lève KeyError avec un message lisible si l'artefact ou le chemin n'existe pas."""
+    if "#/" not in reference:
+        raise KeyError(f"référence « {reference} » sans « #/ » : pas un chemin dans un artefact")
+    fichier, chemin = reference.split("#/", 1)
+    if fichier not in artefacts or artefacts[fichier] is None:
+        raise KeyError(f"référence « {reference} » : artefact {fichier} absent")
+    v = artefacts[fichier]
+    for cle in chemin.format(cote=cote).split("/"):
+        if not isinstance(v, dict) or cle not in v:
+            raise KeyError(f"référence « {reference} » : « {cle} » introuvable dans {fichier} ({cote})")
+        v = v[cle]
+    return v
+
+
+def artefacts_des_references(ecarts, racine) -> dict:
+    """{chemin: artefact chargé, ou None s'il n'existe pas} pour chaque artefact cité par une référence."""
+    import json
+    from pathlib import Path
+    out = {}
+    for e in ecarts:
+        fichier = (e.reference or "").split("#/", 1)[0]
+        if fichier and fichier not in out:
+            p = Path(racine) / fichier
+            out[fichier] = json.loads(p.read_text(encoding="utf-8")) if p.is_file() else None
+    return out
+
+
+def controle_ecarts_declares(mesures, ecarts, artefacts: dict, cote: str) -> list[str]:
+    """FR3DV2-4, décision de Tony du 2026-12-08 sur B2 : une butée sous la cible n'est admise que si l'écart est
+    ÉCRIT (fr3d.articulations.base.EcartDeclare) et que la déclaration tient contre les mesures.
+
+    Refusé : un écart mesuré sans déclaration ; une déclaration incomplète (champ vide) ; une déclaration dont la
+    cible n'est pas celle du mouvement, dont la butée n'est pas la butée mesurée, dont l'écart ne vaut pas cible −
+    butée ; une cible déclarée « exigence fonctionnelle » (elle ne se négocie pas : reprendre la butée) ; une raison
+    qui ne dit pas en clair norme de population / exigence fonctionnelle / corps ; une référence qui ne se lit pas
+    dans l'artefact, ou qui n'y lit pas la limite déclarée ; un corps qui n'arrête pas le geste avant la cible, ou
+    une butée qui n'est pas juste avant le corps (ecart_justifie) ; une déclaration pour une cible atteinte
+    (périmée) ou pour un mouvement qui n'est pas mesuré."""
+    out = []
+    par_mvt = {m.mouvement: m for m in mesures}
+    declares = {}
+    for e in ecarts:
+        if e.mouvement in declares:
+            out.append(f"{e.mouvement} : écart déclaré deux fois")
+        declares[e.mouvement] = e
+    for m in mesures:
+        if m.butee_deg is not None and m.butee_deg < m.cible_deg and m.mouvement not in declares:
+            out.append(f"{m.mouvement} : butée mesurée {m.butee_deg}° < amplitude visée {m.cible_deg}°, écart NON DÉCLARÉ "
+                       f"(cible, butée, écart, raison, référence de la mesure du corps : ECARTS_DECLARES)")
+    for nom, e in sorted(declares.items()):
+        m = par_mvt.get(nom)
+        if m is None:
+            out.append(f"{nom} : écart déclaré pour un mouvement qui n'est pas mesuré")
+            continue
+        vides = [k for k in ("cible_deg", "butee_deg", "ecart_deg", "nature_cible", "raison", "reference",
+                             "limite_corps_deg", "decide_par", "date") if getattr(e, k) in (None, "")]
+        if vides:
+            out.append(f"{nom} : déclaration d'écart incomplète ({', '.join(vides)} vide)")
+            continue
+        if m.butee_deg is None or m.butee_deg >= m.cible_deg:
+            out.append(f"{nom} : écart déclaré mais la cible est atteinte (butée {m.butee_deg}°) : déclaration périmée")
+            continue
+        if abs(e.cible_deg - m.cible_deg) > 1e-9:
+            out.append(f"{nom} : cible déclarée {e.cible_deg}° ≠ cible du mouvement {m.cible_deg}°")
+        if abs(e.butee_deg - m.butee_deg) > TOLERANCE_DECLARATION_DEG:
+            out.append(f"{nom} : butée déclarée {e.butee_deg}° ≠ butée mesurée {m.butee_deg}°")
+        if abs(e.ecart_deg - (e.cible_deg - e.butee_deg)) > TOLERANCE_ECART_DEG:
+            out.append(f"{nom} : écart déclaré {e.ecart_deg}° ≠ cible − butée = {round(e.cible_deg - e.butee_deg, 3)}°")
+        if e.nature_cible != NORME_DE_POPULATION:
+            out.append(f"{nom} : cible déclarée « {e.nature_cible} » : seul un écart à une {NORME_DE_POPULATION} se "
+                       f"déclare, une exigence fonctionnelle se tient (reprendre la butée)")
+        manque = [w for w in MOTS_DE_LA_RAISON if w not in e.raison.lower()]
+        if manque:
+            out.append(f"{nom} : raison qui ne dit pas en clair {', '.join(f'« {w} »' for w in manque)}")
+        try:
+            lu = lire_reference(e.reference, artefacts, cote)
+        except KeyError as x:
+            out.append(f"{nom} : {x.args[0]}")
+            continue
+        if not isinstance(lu, (int, float)) or isinstance(lu, bool):
+            out.append(f"{nom} : référence « {e.reference} » ({cote}) : {lu!r} n'est pas une mesure")
+            continue
+        if abs(lu - e.limite_corps_deg) > TOLERANCE_DECLARATION_DEG:
+            out.append(f"{nom} : limite du corps déclarée {e.limite_corps_deg}° ≠ {lu}° lu à « {e.reference} » ({cote})")
+        if not ecart_justifie(m, {nom: lu}):
+            out.append(f"{nom} : le corps ({lu}° lu à la référence) n'arrête pas le geste juste après la butée "
+                       f"{m.butee_deg}° et avant la cible {m.cible_deg}° (marge {MARGE_CORPS_DEG}°)")
+    return out
+
+
+def controle_butees(mesures, ecarts=None, artefacts: dict | None = None, cote: str = "L") -> list[str]:
+    """`mesures` : liste de fr3d.checks.amplitudes.Mesure ; `ecarts` : les `EcartDeclare` du module (None : aucun) ;
+    `artefacts` : {chemin: artefact chargé} où se lisent leurs références. Une butée sous la visée n'est admise que
+    déclarée, et sa déclaration contrôlée (controle_ecarts_declares)."""
     out = []
     for m in mesures:
         if m.butee_deg is None:
             out.append(f"{m.mouvement} : aucune butée jusqu'à {m.angle_max_deg:.0f}° (pas de butée propre)")
-        elif m.butee_deg < m.cible_deg and not ecart_justifie(m, limites_corps):
-            out.append(f"{m.mouvement} : butée mesurée {m.butee_deg}° < amplitude visée {m.cible_deg}°")
         elif m.butee_deg > m.cible_deg + TOLERANCE_BUTEE_DEG:
             out.append(f"{m.mouvement} : butée mesurée {m.butee_deg}° > visée + {TOLERANCE_BUTEE_DEG}°")
-    return out
+    return out + controle_ecarts_declares(mesures, ecarts or (), artefacts or {}, cote)
+
+
+def mesures_du_module(module, butees_cote: dict):
+    from fr3d.checks.amplitudes import Mesure
+    return [Mesure(m.nom, m.cible_deg, butees_cote[m.nom], module.ANGLE_MAX_DEG) for m in module.MOUVEMENTS]
+
+
+def controle_butees_epaule(module, butees_cote: dict, art: dict | None, cote: str) -> list[str]:
+    """Le contrôle `B2_epaule 2.` tel que le build le lance : butées mesurées du module, ses écarts déclarés, lus
+    contre l'artefact de scène."""
+    return controle_butees(mesures_du_module(module, butees_cote), getattr(module, "ECARTS_DECLARES", ()),
+                           {ARTEFACT: art}, cote)
 
 
 # --------------------------------------------------------------------------------- 3 et 4

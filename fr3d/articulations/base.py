@@ -8,6 +8,7 @@ Un module d'articulation est un fichier `<code>_<slug>.py` de ce paquet qui expo
 - `centre(cote) -> Vec` : le centre de rotation dans le repère squelette ;
 - `controles_propres(cote) -> list[str]` : les contrôles propres au module
   (jeux, tolérances) ; liste vide = conforme.
+- `ECARTS_DECLARES` (facultatif) : les écarts d'amplitude acceptés et écrits (`EcartDeclare`).
 
 La fiche lisible correspondante suit docs/MODULE.md.
 """
@@ -26,7 +27,8 @@ class Fiche:
     code: str          # A1..D2, cf. docs/FR3DV2-4-articulations.md
     slug: str          # nom court ascii : hanche, genou...
     titre: str
-    statut: str        # provisoire : les écarts d'amplitude sont signalés ; livre : ils échouent
+    statut: str        # provisoire : les écarts d'amplitude sont signalés ; livre (« validé ») : ils échouent, sauf
+                       # un écart déclaré (`ECARTS_DECLARES`) dont la déclaration passe son contrôle
     os_fixe: str       # nom d'os sans préfixe ni côté : bassin
     os_mobile: str     # femur
     bilateral: bool = True
@@ -34,6 +36,27 @@ class Fiche:
     def __post_init__(self):
         if self.statut not in STATUTS:
             raise ValueError(f"statut {self.statut!r} hors de {STATUTS}")
+
+
+@dataclass(frozen=True)
+class EcartDeclare:
+    """Un écart d'amplitude ACCEPTÉ, écrit (FR3DV2-4, décision de Tony du 2026-12-08 sur B2).
+
+    Un module peut exposer `ECARTS_DECLARES` (tuple d'`EcartDeclare`). Une butée sous la cible n'est admise que si
+    elle est déclarée ici, et le contrôle (fr3d.checks.epaule.controle_ecarts_declares) refuse une déclaration
+    absente, incomplète, ou incohérente avec les mesures : la butée déclarée est la butée mesurée, l'écart vaut
+    cible − butée, la limite du corps est relue dans l'artefact de scène que cite `reference`.
+    """
+    mouvement: str
+    cible_deg: float              # amplitude cible (FR3DV2-4)
+    butee_deg: float              # butée retenue = butée mesurée par le build
+    ecart_deg: float              # cible − butée
+    nature_cible: str             # « norme de population » ; une « exigence fonctionnelle » ne se déclare pas
+    raison: str                   # en clair : pourquoi la cible n'est pas tenue
+    reference: str                # « artefact#/chemin/{cote}/… » : la mesure qui établit la limite du corps
+    limite_corps_deg: float       # la valeur lue à cette référence (première collision du membre avec le corps)
+    decide_par: str
+    date: str                     # AAAA-MM-JJ
 
 
 @dataclass(frozen=True)

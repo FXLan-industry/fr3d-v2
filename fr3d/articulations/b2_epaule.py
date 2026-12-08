@@ -1,6 +1,7 @@
 """B2 — Épaule : une rotule (trois degrés de liberté) à cuvette ajourée (FR3DV2-4, étape 3).
 
-STATUT PROVISOIRE : le mécanisme est complet et mesuré, Tony le valide sur images.
+STATUT VALIDÉ (`livre`) : jugé par Tony le 2026-12-08. La rotation interne s'arrête à 62,0° pour une cible de 70° :
+écart accepté et DÉCLARÉ (`ECARTS_DECLARES`), le corps arrêtant le geste avant 70°.
 
 Principe. Une rotule à cuvette pleine ne peut pas porter les amplitudes d'une épaule : une cuvette qui
 retient sa bille couvre plus d'une demi-sphère, donc le col qui en sort ne balaie qu'un cône de moins de
@@ -37,7 +38,7 @@ from __future__ import annotations
 import math
 from dataclasses import dataclass
 
-from fr3d.articulations.base import Fiche, Mouvement, Piece
+from fr3d.articulations.base import EcartDeclare, Fiche, Mouvement, Piece
 from fr3d.conventions import nom_os, nom_piece
 from fr3d.exploration import dummy13 as d13
 from fr3d.mesh.maillage import Vec, add, scale
@@ -47,7 +48,7 @@ FICHE = Fiche(
     code="B2",
     slug="epaule",
     titre="Épaule",
-    statut="provisoire",
+    statut="livre",     # « validé » par Tony le 2026-12-08, rotation interne en écart déclaré (ECARTS_DECLARES)
     os_fixe="clavicule",
     os_mobile="humerus",
 )
@@ -73,8 +74,9 @@ class Parametres:
     butee_flexion_deg: float = 182.0
     butee_extension_deg: float = 52.0
     butee_abduction_deg: float = 182.0
-    # rotation interne : 72° possibles mécaniquement, mais bras au corps et coude à 90°, l'avant-bras touche
-    # l'abdomen de l'ossature à 64,7° (scène, fr3d/articulations/mesures_b2_b4.json) : la butée est posée avant.
+    # rotation interne : 72° possibles mécaniquement, mais bras au corps et coude à 90°, le membre touche le corps
+    # avant 70° (scène de l'étape 3 : 64,7° contre l'abdomen de Dummy 13 ; rejouée contre la chaîne actuelle à
+    # l'étape 5 : 65,44°, fr3d/articulations/mesures_b2_b4.json) : la butée est posée avant. Écart déclaré plus bas.
     butee_rotation_interne_deg: float = 62.0
     butee_rotation_externe_deg: float = 92.0
     rayon_fut: float = 0.9             # fût du bras Ø 18 mm
@@ -148,6 +150,27 @@ MOUVEMENTS = mouvements()
 ANGLE_MAX_DEG = 200.0          # on cherche la butée au-delà de 180° : « libre jusqu'à 180° » n'est pas une butée
 PAS_AMPLITUDE_DEG = 6.0
 PRECISION_AMPLITUDE_DEG = 0.1
+
+# Écart déclaré (FR3DV2-4, décision de Tony du 2026-12-08). Contrôlé par `B2_epaule 2.`
+# (fr3d.checks.epaule.controle_ecarts_declares) : butée = butée mesurée, écart = cible − butée, limite du corps relue
+# dans l'artefact de scène à `reference`, des deux côtés. Aucune mesure ne change avec cette déclaration.
+ECARTS_DECLARES = (
+    EcartDeclare(
+        mouvement="rotation_interne",
+        cible_deg=CIBLES["rotation_interne"],
+        butee_deg=61.969,
+        ecart_deg=8.031,
+        nature_cible="norme de population",
+        raison=("70° de rotation interne est une norme de population, pas une exigence fonctionnelle de ce "
+                "personnage. Bras au corps et coude à 90°, le corps arrête le geste : le membre rencontre le corps "
+                "avant 70°. La butée est posée juste avant ce contact et garde la marge FR3DV2-6 au tronc "
+                "(0,42 cm)."),
+        reference="fr3d/articulations/mesures_b2_b4.json#/epaule/{cote}/rotation_interne/premiere_collision_corps_deg",
+        limite_corps_deg=65.44,
+        decide_par="Tony",
+        date="2026-12-08",
+    ),
+)
 
 
 def echelle() -> float:
