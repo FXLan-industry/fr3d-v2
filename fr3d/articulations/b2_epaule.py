@@ -1,7 +1,7 @@
 """B2 — Épaule : une rotule (trois degrés de liberté) à cuvette ajourée (FR3DV2-4, étape 3).
 
-STATUT PROVISOIRE : le mécanisme est complet et mesuré, Tony le valide sur images. Tony n'a PAS encore jugé B2 (aucune
-planche de l'épaule ne lui a été soumise) ; le statut attend son jugement visuel.
+STATUT LIVRÉ (`livre`) : Tony a jugé B2 sur les planches le 2026-12-08 — « 62° avec l'écart déclaré est acceptable
+pour notre personnage ». Le mécanisme est complet et mesuré.
 
 La rotation interne s'arrête à 62,0° pour une cible de 70° : l'écart est DÉCLARÉ (`ECARTS_DECLARES`), le corps
 arrêtant le geste avant 70°. Exiger cette déclaration est un arbitrage technique de Friday (2026-12-08 : un build
@@ -53,7 +53,7 @@ FICHE = Fiche(
     code="B2",
     slug="epaule",
     titre="Épaule",
-    statut="provisoire",  # attend le jugement visuel de Tony (pas encore eu lieu) ; rotation interne : ECARTS_DECLARES
+    statut="livre",  # jugé par Tony le 2026-12-08 (62° retenu, écart déclaré) ; rotation interne : ECARTS_DECLARES
     os_fixe="clavicule",
     os_mobile="humerus",
 )

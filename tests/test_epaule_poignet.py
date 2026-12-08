@@ -158,7 +158,7 @@ class TestE2Butees(unittest.TestCase):
 class TestE2EcartDeclare(unittest.TestCase):
     """Arbitrage technique de Friday du 2026-12-08 : 70° de rotation interne est une norme de population, 62° retenu à
     condition que l'écart soit ÉCRIT. Le contrôle exige la déclaration et la confronte aux mesures. Tony n'a pas jugé
-    B2 : son statut reste `provisoire`."""
+    B2 : le contrôle exige la déclaration. Tony a jugé B2 le 2026-12-08 : statut `livre`."""
 
     def erreurs(self, module, cote="L", art=ARTEFACT):
         return ce.controle_butees_epaule(module, BUTEES_B2[cote], art, cote)
@@ -184,7 +184,7 @@ class TestE2EcartDeclare(unittest.TestCase):
         for c in COTES:
             self.assertEqual(ce.lire_reference(d.reference, {ce.ARTEFACT: ARTEFACT}, c), d.limite_corps_deg)
         self.assertAlmostEqual(d.limite_corps_deg, 65.44, places=6)
-        self.assertEqual(B2.FICHE.statut, "provisoire")    # attend le jugement visuel de Tony
+        self.assertEqual(B2.FICHE.statut, "livre")    # jugé par Tony le 2026-12-08, écart déclaré
 
     def test_rouge_declaration_incomplete(self):
         for champ in ("cible_deg", "butee_deg", "ecart_deg", "nature_cible", "raison", "reference", "limite_corps_deg",
