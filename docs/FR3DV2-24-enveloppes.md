@@ -350,6 +350,84 @@ ci-dessus ne tranchait pas quatre points ; ils le sont ici, avant de lire le moi
 4. **`main.L`** reste dans l'artefact avec son gabarit et sa carte calculés comme pour les autres segments, mais statut
    `reporté` : rien n'en est publié dans la vue, et ses chiffres ne sont pas une enveloppe.
 
+### 3.8 Révision 6 — preuve de complétude par borne de Lipschitz (écrite et committée avant tout calcul)
+
+**Pourquoi.** Une case de la carte qui bouge entre les deux derniers niveaux ne dit pas si le dernier niveau est juste :
+la grille approche le contact le plus profond sans le contenir (§ 7.3). Pepper l'a rappelé : la carte la plus fine
+majore l'enveloppe, et une pose manquée laisse libre un espace qui ne l'est pas. La révision 6 **prouve**, case par case,
+que la carte du dernier niveau est la vraie, ou elle échoue.
+
+**Ce qu'il faut prouver.** Un nœud `x` est dans l'enveloppe si `s(x) ≥ 0,35 cm` (seuil fixe), où `s(x)` est le minimum sur
+les paires et sur les poses **admissibles** de `f_p(q, x) = d_B(T_AB(q) x) − d_A(x)`. La grille donne `s_n(x)`, valeur
+atteinte en des poses admissibles, donc `s(x) ≤ s_n(x)` **toujours**. Conséquence : un nœud que la grille met hors de
+l'enveloppe en est vraiment hors (sa pose témoin est réelle), et **la carte du dernier niveau ne peut pas être trop
+pessimiste**. Elle peut seulement être trop généreuse. La seule chose à prouver est donc : pour chaque nœud que la
+grille met **dans** l'enveloppe, aucune pose admissible ne donne `f_p < 0,35 cm`.
+
+**La borne (mesurée, pas supposée).** Pour une paire de DDL `θ` (degrés convertis en radians) :
+
+    |f_p(q, x) − f_p(q', x)| ≤ L_p(x) · ‖q − q'‖₂ ,   L_p(x) = K_B · ‖G_p(x)‖₂   (cm/rad)
+
+- `K_B` : constante de Lipschitz **du champ** de `B` tel qu'il est lu (interpolation trilinéaire de valeurs aux
+  nœuds) : `√(Kx² + Ky² + Kz²)`, avec `Ki` = plus grand écart entre deux nœuds voisins selon l'axe `i`, divisé par `h`,
+  bord de la boîte compris (au-delà, le champ vaut sa valeur par défaut). Mesurée sur le cache, champ par champ.
+- `G_p(x)_j` : borne du **bras de levier** de `x` pour le DDL `j`, en cm/rad. Chaque lien de l'arbre est une suite de
+  rotations autour d'un même centre `c_ℓ` (§ 2.1), et un DDL tourne d'un angle `facteur × θ_j` (facteur = part de la
+  rotule, § 2.1, le plus grand des côtés + et −). La vitesse du point est donc au plus `facteur × |z − c_ℓ|`, où `z` est
+  le point après les rotations des liens en aval. Les rotations conservent la distance à leur centre, et l'inégalité
+  triangulaire donne, en remontant les seuls liens balayés depuis le bout de la chaîne :
+  `D_premier = |x − c_premier|`, puis `D_ℓ = D_aval + |c_aval − c_ℓ|`. Du côté de `B`, on part du dernier `D` du côté
+  de `A` (ou de `|x − c|` s'il n'y en a pas) et on continue de même. `G_j = facteur_j × D_lien(j)`. Un test unitaire
+  vérifie la borne par différences finies en des poses tirées au hasard.
+
+**L'admissibilité.** Une cellule de l'espace des poses est **certifiée non admissible** si le test de la paire elle-même
+(§ 2.2, points de celui des deux sites qui en a le moins) y échoue partout : `g(c) + L_g · r < −τ`, où `g` est la plus
+basse valeur du champ du voisin aux points posés au centre `c`, `r` le rayon de la cellule et `L_g = K × max des
+‖G(point)‖`. C'est une condition suffisante : un seul test violé suffit à rendre une pose non admissible.
+
+**Le branch-and-bound** (par segment, par paire, pour tous les nœuds à prouver à la fois) :
+1. La boîte des butées de la paire est découpée selon la grille du niveau 0 ; chaque cellule porte les nœuds encore à
+   prouver.
+2. Au centre `c` de la cellule, de rayon `r` (norme euclidienne de la demi-diagonale, en radians) : un nœud est
+   **élagué** si `f(c, x) − L(x) · r ≥ 0,35 cm`. Les nœuds restants sont **élagués ensemble** si la cellule est certifiée
+   non admissible.
+3. Un nœud qui reste et dont `L(x) · r ≤ 0,05 cm` atteint une **feuille** (le pas du brief : `L · h ≤ 0,05 cm`). Si le
+   centre est admissible (test complet de § 2.2) et que `f(c, x) < 0,35 cm`, c'est un **contre-exemple** : une pose
+   admissible que la grille a manquée met le nœud hors de l'enveloppe. Sinon, la feuille est **indécise** et le nœud
+   n'est prouvé qu'à `f(c, x) − L(x) · r` près.
+4. Sinon, la cellule est coupée en 8 (chaque DDL en deux) et l'on recommence.
+5. **Budget** : 3 × 10⁶ cellules évaluées par paire et par segment, et 40 minutes de calcul par segment. Au-delà, la
+   certification **échoue**.
+
+Pour chaque nœud, `s_bas(x) = min(0,35 ; plus basse borne de ses feuilles indécises)` : **aucune pose admissible ne
+donne moins**. C'est la preuve, à la tolérance 0,05 cm près.
+
+**Quels nœuds, quelles cases.** Les cases jugées sont **toutes** celles dont la variation entre les deux derniers niveaux
+dépasse 0,25 cm, pas seulement les trois listées dans le brief. Pour chacune, les nœuds à prouver sont les 8 voisins
+(interpolation trilinéaire) de chaque échantillon du rayon, de `r_in` jusqu'au bord de la case au dernier niveau, qui
+sont dans l'enveloppe à ce niveau. Toutes les paires du segment sont prouvées, y compris celles écartées au criblage.
+
+**Verdict d'une case.** `e_n` : l'épaisseur de la case au dernier niveau. `e_bas` : l'épaisseur relue sur le champ
+`min(s_n, s_bas)`. C'est la plus petite épaisseur compatible avec la preuve.
+- **contre-exemple** sur un nœud de la case → **certification échouée** (la carte du dernier niveau est trop généreuse) ;
+- sinon, `e_n − e_bas ≤ 0,25 cm` (la tolérance de la carte, § 3.7) → **carte certifiée** : la valeur du dernier niveau
+  est une mesure, pas un défaut. Si elle vaut 0, c'est un **contact réel** : la pose témoin de la grille est admissible
+  et entame la case jusqu'à l'ossature ;
+- sinon → **certification échouée** (intervalle trop large), avec `e_bas` et `e_n` publiés.
+
+Il n'y a pas d'issue « case libre, niveau trop pessimiste » : c'est impossible (ci-dessus).
+
+**Statut.** `convergé sur preuve` : le critère 2 de § 3.7 est tenu sur toutes les cases **sauf** celles qui dépassent
+0,25 cm, et chacune de celles-ci est **certifiée** par la preuve ci-dessus, inscrite dans l'artefact (méthode, `K`, `L`
+maximal, cellules évaluées, élaguées, non admissibles, feuilles, contre-exemples, `e_n`, `e_bas`). Le contrôle 6 vérifie
+que les cases certifiées sont exactement celles qui dépassent, que chacune a `e_n − e_bas ≤ 0,25` et zéro
+contre-exemple, et que le champ tient (p99 ≤ 0,25 cm). Une preuve qui ne s'écrit pas ne s'invoque pas.
+
+**Ordre et arrêts.** D'abord `avant_bras.L` (niveau 3). Si une de ses cases échoue : arrêt, la cuisse n'est pas lancée.
+Sinon, `cuisse.L` : ses paires retenues ont-elles 3 DDL au plus (vérifié dans l'artefact avant de lancer) ; essai unique
+au niveau 4 (§ 3.7), puis la même preuve sur ses cases au niveau 4 ; le statut ne s'obtient que sur preuve. Ensuite
+l'assemblage.
+
 ## 4. Marges
 
 | marge | valeur | où |
