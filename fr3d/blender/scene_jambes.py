@@ -44,6 +44,7 @@ from fr3d.blender import scene_colonne_cou as scc  # noqa: E402
 from fr3d.blender import scene_epaule_poignet as sep  # noqa: E402
 from fr3d.checks import amplitudes as am  # noqa: E402
 from fr3d.checks import jambe as cj  # noqa: E402
+from fr3d.checks import ossature as co_ossature  # noqa: E402
 from fr3d.checks.ossature import declaration as declaration_ossature  # noqa: E402
 from fr3d.exploration import dummy13 as d13  # noqa: E402
 from fr3d.render.planches import VUES  # noqa: E402
@@ -140,7 +141,9 @@ def mesurer_pose(els, c, mod, mouvement, pose_j, bras=None) -> dict:
             "contacts_inattendus": pose.contacts_inattendus()}
 
 
-BRAS = ("D13_hand.", "D13_forearm.", "D13_upper_arm.", "FR2_sq_poignet_", "FR2_sq_coude_", "FR2_sq_epaule_")
+# FR3DV2-4 étape 8, PR B : la main B5 (FR2_sq_main_*) est du bras, comme la main de Dummy 13 qu'elle remplace
+BRAS = ("D13_hand.", "D13_forearm.", "D13_upper_arm.", "FR2_sq_poignet_", "FR2_sq_coude_", "FR2_sq_epaule_",
+        "FR2_sq_main_")
 
 
 def touche_le_bras(paire: str | None) -> bool:
@@ -283,40 +286,11 @@ def point_niveau(Mj, c, niveau, p):
     return q[:3]
 
 
-def main():
-    a = arguments()
-    sc = ex.scene_vide()
+def mesurer_ossature(els, butees, contacts_butee) -> tuple[dict, dict, dict, list]:
+    """Repos, butées de C1 à C3, poses fonctionnelles sur UNE ossature (FR3DV2-4 étape 8, PR B : appelée pour
+    chaque configuration de fr3d.checks.ossature.CONFIGURATIONS). Renvoie (sections, résultats, poses de bras,
+    erreurs) ; la section `degagement` est déduite des résultats."""
     erreurs = []
-    s_obj, pts_sil, s_info = ex.silhouette(sc, Path(a.bundle), 2)
-    me_sil = s_obj.data
-
-    # --- 1. le pied de la silhouette, sous chaque cheville
-    pied_sil = {c: jb.sommets_silhouette_pied(pts_sil, J.cheville(c)[0]) for c in COTES}
-    print(f"[jambes] pied de la silhouette : {json.dumps(pied_sil)}")
-
-    # --- 2. ossature
-    gabarits, prep = ex.preparer_gabarits(Path(a.refs))
-    coupes, info_coupes = sep.preparer_coupes(gabarits)
-    coupes_j, info_j = jb.preparer_coupes(gabarits)
-    coupes.update(coupes_j)
-    mat = ex.materiau(cv.MATERIAUX["sq"]["nom"], cv.MATERIAUX["sq"]["couleur"], cv.MATERIAUX["sq"]["rugosite"])
-    els = scc.elements(coupes, gabarits, mat)
-
-    # --- 3. butées mesurées sur les modules, des deux côtés ; surfaces qui portent chaque butée
-    butees, contacts_butee = {}, {}
-    for cle, mod in MODULES:
-        butees[cle], contacts_butee[cle] = {}, {}
-        for c in COTES:
-            ms = am.mesurer(mod, c, precision_deg=mod.PRECISION_AMPLITUDE_DEG)
-            butees[cle][c] = {m.mouvement: m.butee_deg for m in ms}
-            contacts_butee[cle][c] = {}
-            for mv in mod.MOUVEMENTS:
-                fixes, mobiles = am.separer(mod, c, mv)
-                b = butees[cle][c][mv.nom]
-                contacts_butee[cle][c][mv.nom] = am.premier_contact(fixes, mobiles, mv.axe(c), b + 0.3,
-                                                                    am.centre_de(mod, mv, c)) if b is not None else []
-    print(f"[jambes] butées {json.dumps(butees)}")
-
     # --- 4. repos et butées
     p0 = scc.Pose(els, scc.matrices_tronc(None, None, {}))
     repos = {"contacts_inattendus": p0.contacts_inattendus()}
@@ -356,6 +330,59 @@ def main():
         fonctionnelles[nom] = r
         erreurs += [f"pose {nom} : contact {x}" for x in r["contacts_inattendus"]]
         print(f"[poses] {nom} : {json.dumps(r, ensure_ascii=False)}")
+    sections = {'repos': repos, 'butees': resultats, 'poses_fonctionnelles': fonctionnelles,
+                'degagement': cj.degagement(resultats, H)}
+    return co_ossature.normaliser(sections), resultats, bras_poses, erreurs
+
+
+def main():
+    a = arguments()
+    sc = ex.scene_vide()
+    erreurs = []
+    s_obj, pts_sil, s_info = ex.silhouette(sc, Path(a.bundle), 2)
+    me_sil = s_obj.data
+
+    # --- 1. le pied de la silhouette, sous chaque cheville
+    pied_sil = {c: jb.sommets_silhouette_pied(pts_sil, J.cheville(c)[0]) for c in COTES}
+    print(f"[jambes] pied de la silhouette : {json.dumps(pied_sil)}")
+
+    # --- 2. ossature
+    gabarits, prep = ex.preparer_gabarits(Path(a.refs))
+    coupes, info_coupes = sep.preparer_coupes(gabarits)
+    coupes_j, info_j = jb.preparer_coupes(gabarits)
+    coupes.update(coupes_j)
+    mat = ex.materiau(cv.MATERIAUX["sq"]["nom"], cv.MATERIAUX["sq"]["couleur"], cv.MATERIAUX["sq"]["rugosite"])
+
+    # --- 3. butées mesurées sur les modules, des deux côtés ; surfaces qui portent chaque butée
+    butees, contacts_butee = {}, {}
+    for cle, mod in MODULES:
+        butees[cle], contacts_butee[cle] = {}, {}
+        for c in COTES:
+            ms = am.mesurer(mod, c, precision_deg=mod.PRECISION_AMPLITUDE_DEG)
+            butees[cle][c] = {m.mouvement: m.butee_deg for m in ms}
+            contacts_butee[cle][c] = {}
+            for mv in mod.MOUVEMENTS:
+                fixes, mobiles = am.separer(mod, c, mv)
+                b = butees[cle][c][mv.nom]
+                contacts_butee[cle][c][mv.nom] = am.premier_contact(fixes, mobiles, mv.axe(c), b + 0.3,
+                                                                    am.centre_de(mod, mv, c)) if b is not None else []
+    print(f"[jambes] butées {json.dumps(butees)}")
+
+    # --- 4 et 5, pour chaque ossature (FR3DV2-4 étape 8, PR B) : avant (main de Dummy 13, copie), main_b5, apres
+    #     (B5, miroir) — dans le même passage ; les sections publiées sont celles de « apres »
+    par_config, erreurs_config = {}, {}
+    for nom_cfg, main_cfg, droite_cfg in co_ossature.CONFIGURATIONS:
+        els_cfg = scc.elements(coupes, gabarits, mat, main=main_cfg, droite=droite_cfg)
+        print(f'[jambes] === configuration {nom_cfg} : main {main_cfg}, droite {droite_cfg}, {len(els_cfg)} éléments')
+        sections, res_cfg, bras_cfg, err_cfg = mesurer_ossature(els_cfg, butees, contacts_butee)
+        par_config[nom_cfg], erreurs_config[nom_cfg] = sections, err_cfg
+        if nom_cfg == 'apres':
+            els, resultats, bras_poses = els_cfg, res_cfg, bras_cfg
+            erreurs += err_cfg
+    avant_apres = co_ossature.section_avant_apres(par_config, erreurs_config)
+    S = par_config['apres']
+    repos, fonctionnelles = S['repos'], S['poses_fonctionnelles']
+    print(f'[jambes] avant / après : {json.dumps(avant_apres["par_cause"])}')
 
     # --- 6. repères relus dans la scène : centres, ligne de charge, valgus (sur l'axe de la charnière)
     reperes = {}
@@ -444,7 +471,8 @@ def main():
         "script": "fr3d/blender/scene_jambes.py",
         "silhouette": {"hauteur_mesuree_cm": s_info["hauteur_mesuree_cm"], "bundle_sha256": ex.sha256(Path(a.bundle))},
         "parametres": cj.parametres_scene(),
-        "ossature": {**declaration_ossature([e.nom for e in els]),
+        "ossature": {**declaration_ossature([e.nom for e in els],
+                                            droite=co_ossature.SCENES["fr3d/articulations/mesures_c1_c3.json"]["droite"]),
                      "reglages": d13.reglages_dict(), "retires_jambes": list(jb.RETIRES), "coupes": info_j,
                      "coques_dans_la_scene": sorted(o.name for o in bpy.data.objects if "fr3d_source" in o.keys()
                                                     and d13.classer(o["fr3d_source"]) == d13.COQUE),
@@ -459,9 +487,10 @@ def main():
         "butees_modules_deg": butees,
         "repos": repos,
         "reperes": reperes,
-        "butees": resultats,
+        "butees": S["butees"],
         "poses_fonctionnelles": fonctionnelles,
-        "degagement": cj.degagement(resultats, H),
+        "degagement": S["degagement"],
+        "avant_apres": avant_apres,
         "cameras": cams,
         "erreurs": erreurs,
     }

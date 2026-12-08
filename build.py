@@ -158,10 +158,21 @@ def controles_etape8(b: Build, rapport: dict):
             continue
         if arts[p] is None:
             continue
-        r = co.ecarts_ligne_de_base(co.lire_json(base / nom), arts[p], co.AJOUTS, co.DELTAS_DECLARES.get(p))
-        lignes.append(f"{p} : {r['ajouts']} champ(s) ajouté(s) (déclaration, caméras), {len(r['declares'])} écart(s) "
-                      f"déclaré(s), {len(r['non_declares'])} non déclaré(s)")
-        lignes += [f"    DÉCLARÉ {s} : {a} -> {v} ({co.CAUSE_ANNULAIRE[:60]}…)" for s, a, v in r["declares"]]
+        # écarts déclarés : ceux de la PR A (l'annulaire), et ceux que la scène a mesurés dans le même passage (PR B :
+        # section avant_apres, chacun avec sa cause) — l'« avant » doit valoir la ligne de base, l'« après » l'artefact
+        deltas = dict(co.DELTAS_DECLARES.get(p, {}))
+        mesures = {s: (d["avant"], d["apres"]) for s, d in (arts[p].get("avant_apres") or {}).get("deltas", {}).items()
+                   if d["avant"] != d["apres"]}
+        deltas.update(mesures)
+        cadrage = co.CADRAGE if arts[p].get("avant_apres") else ()   # seulement les scènes remontées en PR B
+        r = co.ecarts_ligne_de_base(co.lire_json(base / nom), arts[p], co.AJOUTS + co.AJOUTS_PAR_ARTEFACT.get(p, ()),
+                                    deltas, cadrage)
+        lignes.append(f"{p} : {r['ajouts']} champ(s) ajouté(s), {len(r['declares'])} écart(s) déclaré(s) (dont "
+                      f"{sum(1 for s, _, _ in r['declares'] if s in mesures)} mesurés avant / après dans la scène), "
+                      f"{len(r['cadrage'])} cadrage(s) de planche, {len(r['non_declares'])} non déclaré(s)")
+        lignes += [f"    CADRAGE {s} : {a} -> {v} ({co.CAUSE_CADRAGE[:70]}…)" for s, a, v in r["cadrage"]]
+        lignes += [f"    DÉCLARÉ {s} : {a} -> {v} ({co.CAUSE_ANNULAIRE[:60]}…)" for s, a, v in r["declares"]
+                   if s in co.DELTAS_DECLARES.get(p, {})]
         err += [f"{p} : {s} : {a} -> {v} (écart non déclaré à la ligne de base {co.LIGNE_DE_BASE})"
                 for s, a, v in r["non_declares"]]
         for s in co.DELTAS_DECLARES.get(p, {}):
@@ -198,6 +209,120 @@ def controles_etape8(b: Build, rapport: dict):
     etape(f"étape 8 — 2. vue de chaque planche publiée mesurée sur sa caméra ({n['planches']} planches, {n['passes']} "
           f"passes ; caméras relevées {n['relevees']}, reconstruites {n['reconstruites']}) : vue déclarée et légende "
           "concordent", lignes, err)
+    controles_etape8_prb(etape, arts)
+
+
+N_LIGNES_DELTAS = 30
+
+
+def controles_etape8_prb(etape, arts: dict):
+    """FR3DV2-4 étape 8, PR B (docs/FR3DV2-4-etape8-pr-b.md) : avant / après dans la même scène, chaque écart avec sa
+    cause ; asymétrie résiduelle après le miroir ; table des dégagements ; non-régression chiffre par chiffre. Le côté
+    GAUCHE est la référence de chaque chiffre rapporté ; le droit est publié dans les artefacts."""
+    from fr3d.checks import degagement as cd
+    from fr3d.checks import ossature as co
+    vivantes = [p for p, a in co.SCENES.items() if p in co.SECTIONS_MESUREES and arts.get(p) is not None]
+
+    # --- 7. avant / après, dans le même passage
+    lignes, err = [], []
+    for p in vivantes:
+        l_, e_ = co.controle_avant_apres(p, co.lire_json(RACINE / co.copie_ligne_de_base(p)), arts[p])
+        lignes += l_
+        err += e_
+        dd = (arts[p].get("avant_apres") or {}).get("deltas", {})
+        gauche = [(s, d) for s, d in sorted(dd.items()) if d["cote"] in ("L", None) and "total" in d and d["total"]]
+        for s, d in gauche[:N_LIGNES_DELTAS]:
+            lignes.append(f"    G {s} : {d['avant']} -> {d['apres']} ({d['cause']} ; main {d['part_main']:+.4f}, "
+                          f"miroir {d['part_miroir']:+.4f})")
+        if len(gauche) > N_LIGNES_DELTAS:
+            lignes.append(f"    … {len(gauche) - N_LIGNES_DELTAS} autres chiffres du côté gauche / du tronc (artefact, "
+                          "section avant_apres)")
+        nd = sum(1 for d in dd.values() if d["cote"] == "R")
+        lignes.append(f"    côté droit : {nd} feuille(s) qui bougent, publiées dans l'artefact (pas la référence)")
+    etape("étape 8 — 7. avant / après mesurés dans le même passage : l'avant reproduit la ligne de base, chaque écart "
+          "porte sa cause (main, miroir ou indéterminée)", lignes, err)
+
+    # --- 8. asymétrie résiduelle (après le miroir) : seule cause admissible, le modèle (pièce centrale de Dummy 13)
+    lignes, err = [], []
+    for p in vivantes:
+        if arts[p].get("ossature", {}).get("droite") != "miroir":
+            err.append(f"{p} : côté droit en « {arts[p].get('ossature', {}).get('droite')} » : une asymétrie n'y est pas "
+                       "attribuable (la figurine n'est pas symétrique)")
+            continue
+        asy = co.asymetrie_residuelle(p, arts[p])
+        par = {k: sum(1 for x in asy if x["cause"] == k) for k in ("modèle", "indéterminée")}
+        lignes.append(f"{p} : {len(asy)} mesure(s) G ≠ D au-delà de {co.TOLERANCE_SYMETRIE_CM} cm — modèle "
+                      f"{par['modèle']}, indéterminée {par['indéterminée']}")
+        lignes += [f"    {x['mesure']} : G {x['G']} / D {x['D']} (écart {x['ecart']}) — {x['cause']} "
+                   f"({x['paire_G']} | {x['paire_D']})" for x in asy[:N_LIGNES_DELTAS]]
+    etape("étape 8 — 8. asymétrie résiduelle après le miroir : chaque écart G / D porte sa cause (modèle = pièce "
+          "centrale de Dummy 13 ; sinon indéterminée, valeur écrite)", lignes, err)
+
+    # --- 9. table des dégagements (FR3DV2-24)
+    lignes, err = [], []
+    try:
+        t = cd.construire_table(RACINE)
+    except KeyError as e:
+        etape("étape 8 — 9. table des dégagements", [], [f"section degagement absente : {e}"])
+        return
+    f = RACINE / cd.TABLE
+    if not f.is_file() or co.lire_json(f) != co.normaliser(t):
+        err.append(f"{cd.TABLE} périmée ou absente : python -m fr3d.checks.degagement --ecrire")
+    from fr3d.articulations import a1_lombaire, a4_cou, b2_epaule, b4_poignet
+    attendus = {"A1_lombaire": {"centre": [m.nom for m in a1_lombaire.MOUVEMENTS]},
+                "A4_cou": {"centre": [m.nom for m in a4_cou.MOUVEMENTS]},
+                "B2_epaule": {c: [m.nom for m in b2_epaule.MOUVEMENTS] for c in COTES},
+                "B3_coude": {c: ["flexion"] for c in COTES},
+                "B4_poignet": {c: [m.nom for m in b4_poignet.MOUVEMENTS] for c in COTES}}
+    err += cd.controler(t, attendus)
+    r = cd.resume(t)
+    lignes.append(f"{cd.TABLE} : {r['entrees']} entrées (module / côté / mouvement / paire), dont {r['etendues']} au "
+                  f"format étendu (A1, A4, B2, B3, B4 : témoins, normale, course entière) ; poses combinées "
+                  f"{r['combinees']} ; minimum avant la butée {r['minimum_au_milieu']}")
+    lignes.append(f"nature : radiale {r['radiales']}, locale {r['locales']} ; conditionnelles {r['conditionnelles']} ; "
+                  f"provisoires (pièce D13_*) {r['provisoires']} ; sous l'incertitude du centre de hanche "
+                  f"(± {t['incertitude_hanche_cm']} cm) {r['sous_incertitude']}")
+    lignes.append("vue triée, les 15 plus serrées du côté gauche et du tronc (une vue, pas la donnée) :")
+    vue = [e for e in cd.vue_triee(t) if e["cote"] in ("L", "centre")]
+    for e in vue[:15]:
+        lignes.append(f"    {e['cm']} cm — {e['module']} {e['cote']} {e['mouvement']} : {e['paire']} ; {e['nature']}, "
+                      f"{e['classe']}{', PROVISOIRE' if e['provisoire'] else ''}"
+                      f"{', SOUS INCERTITUDE HANCHE' if e['incertitude_hanche']['sous_incertitude'] else ''} ; "
+                      f"par coque {e['partage']['par_coque_cm']} cm")
+    etape("étape 8 — 9. table des dégagements pour FR3DV2-24 : témoins et normale en repère d'os, nature, course "
+          "entière et poses combinées, condition, provisoire, partage moitié-moitié, incertitude de hanche", lignes, err)
+
+    # --- 10. non-régression chiffre par chiffre (côté gauche ; scène ; cause)
+    from fr3d.articulations import a1_lombaire as A1
+    from fr3d.articulations import jambe as J
+    from fr3d.checks import colonne as ccol
+    lignes, err = [], []
+    torse, sommet = A1.repere_ossature("torse")[2], A1.repere_ossature("sommet")[2]
+    ch = ccol.chaine_hauteur(A1.hauteur_hanche(), A1.centre()[2], torse, sommet)
+    lignes.append(f"hauteur {ch['hauteur_cm']:.2f} cm ; hanche -> base du thorax {ch['segments_cm']['colonne']:.2f} cm "
+                  "(Python, chaîne verticale : la main n'y entre pas) — cause : aucune")
+    if abs(ch["hauteur_cm"] - 160.0) > 0.005:
+        err.append(f"hauteur {ch['hauteur_cm']} cm ≠ 160,00")
+    if abs(ch["segments_cm"]["colonne"] - 22.91) > 0.005:
+        err.append(f"hanche -> thorax {ch['segments_cm']['colonne']} cm ≠ 22,91")
+    ds = J.distance_signee_genou_ligne()
+    lignes.append(f"axe du genou {ds * 10:+.2f} mm de la ligne hanche–cheville (Python) — cause : aucune")
+    suivis = (("fr3d/articulations/mesures_a1_a4.json", "epaule_rotation_interne/L/membre_tronc_cm",
+               "rotation interne d'épaule, membre / tronc (scene_colonne_cou)"),
+              ("fr3d/articulations/mesures_b2_b4.json", "epaule/L/rotation_interne/distances_cm/torse",
+               "rotation interne d'épaule, membre / torse (scene_epaule_poignet)"),
+              ("fr3d/articulations/mesures_b2_b4.json", "b3_dans_la_scene/L/extension_deg",
+               "angle de port de B3, extension (scene_epaule_poignet)"),
+              ("fr3d/articulations/mesures_c4.json", "sol/point_bas_global/z_cm", "point le plus bas (scene_orteils)"))
+    for p, s, nom in suivis:
+        if arts.get(p) is None:
+            continue
+        a, v, cause = co.avant_apres_de(arts[p], s)
+        lignes.append(f"{nom} : {a} -> {v} ({cause})")
+    for mv, r in sorted((arts.get("fr3d/articulations/mesures_c1_c3.json") or {}).get("butees", {}).get("C1_hanche", {})
+                        .get("L", {}).items()):
+        lignes.append(f"C1 {mv} : butée {r['butee_deg']}° (module, Python : la main n'y entre pas)")
+    etape("étape 8 — 10. non-régression chiffre par chiffre, côté gauche, avec sa scène et sa cause", lignes, err)
 
 
 def controles_main(b: Build, rapport: dict):
@@ -346,12 +471,22 @@ def controles_main(b: Build, rapport: dict):
     etape("B5 8. jeu main–cuisse au repos mesuré avec la nouvelle main, avant / après (la paire de l'étape 4 reproduite)",
           lignes, err + [f"repos : contact {x}" for x in art["repos"]["contacts_main_corps"]])
 
-    b24 = json.loads((RACINE / epaule.ARTEFACT).read_text(encoding="utf-8"))
+    # « avant » (main de Dummy 13) contre l'étape 3 telle qu'à la ligne de base (copie gelée : depuis la PR B de l'étape
+    # 8, mesures_b2_b4.json publie la scène avec B5) ; « après » contre mesures_b2_b4.json rejouée avec B5 et le miroir
+    from fr3d.checks import ossature as co
+    b24 = co.lire_json(RACINE / co.copie_ligne_de_base(epaule.ARTEFACT))
+    b24_b5 = json.loads((RACINE / epaule.ARTEFACT).read_text(encoding="utf-8"))
     lignes, err = [], []
     for c in COTES:
         for mv, r in art["poignet_b4"]["apres_b5"][c].items():
             av = art["poignet_b4"]["avant_dummy13"][c][mv]
             ref3 = b24["poignet"][c][mv]
+            if b24_b5.get("ossature", {}).get("main") == "b5":
+                for k in ("main_avant_bras", "poignet_corps", "main_corps"):
+                    v3 = b24_b5["poignet"][c][mv]["distances_cm"][k]
+                    if abs(r["distances_cm"][k] - v3) > 1e-3:
+                        err.append(f"{c} {mv} {k} : scène des mains {r['distances_cm'][k]} != scène de l'étape 3 rejouée "
+                                   f"avec B5 {v3}")
             lignes.append(f"{c} {mv} {r['butee_deg']}° : main / avant-bras {av['distances_cm']['main_avant_bras']} -> "
                           f"{r['distances_cm']['main_avant_bras']} cm ; poignet / corps {av['distances_cm']['poignet_corps']}"
                           f" -> {r['distances_cm']['poignet_corps']} ; main / corps {av['distances_cm']['main_corps']} -> "

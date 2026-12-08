@@ -64,6 +64,14 @@ CAMERAS = {
                           "face-max-poing.png": "poing_face", "trois-quarts-max-poing.png": "poing_trois-quarts",
                           "face-62-pince.png": "pince_face", "trois-quarts-62-pince.png": "pince_trois-quarts",
                           "face-repos-comparaison.png": "comparaison_face"}),
+    # passe 9 (FR3DV2-4 étape 8, PR B) : deux scènes, une caméra par planche = (artefact, clé)
+    "FR3DV2-4-passe-9": (None, {f"{v}-max-{s}.png": (art, f"{s}_{v}") for v in ("face", "trois-quarts", "profil")
+                                for art, sujets in (("fr3d/articulations/mesures_b2_b4.json", ("epaule", "poignet")),
+                                                    ("fr3d/articulations/mesures_a1_a4.json", ("colonne", "cou")))
+                                for s in sujets}
+                         # planche de repos du bras, avant / après (fr3d/blender/planche_repos_bras.py)
+                         | {f"{v}-repos-bras.png": ("fr3d/articulations/mesures_repos_bras.json", f"bras_{v}")
+                            for v in ("face", "trois-quarts")}),
 }
 
 
@@ -194,6 +202,8 @@ def camera_de(racine: Path, passe: str, fichier: str, vue_fichier: str | None, c
     if passe not in CAMERAS or fichier not in CAMERAS[passe][1]:
         return {"erreur": f"aucune caméra connue pour {passe}/{fichier} (table fr3d.render.vues.CAMERAS)"}
     art, cle = CAMERAS[passe][0], CAMERAS[passe][1][fichier]
+    if isinstance(cle, tuple):   # caméra d'une autre scène que celle de la passe (passe 9 : deux scènes)
+        art, cle = cle
     if art is not None:
         if art not in cache:
             cache[art] = json.loads((racine / art).read_text(encoding="utf-8"))
@@ -277,8 +287,11 @@ def controler(racine: Path) -> tuple[list[str], list[str], dict]:
             continue
         n["passes"] += 1
         meta = lire_rendus_yaml(y.read_text(encoding="utf-8"))
-        mp = d / "mise_en_page.json"
-        pages = json.loads(mp.read_text(encoding="utf-8"))["planches"] if mp.is_file() else {}
+        pages = {}
+        # mise_en_page.json, et celles d'un script qui ajoute une planche à une passe déjà rendue sans réécrire le
+        # passage publié (mise_en_page-<planche>.json, passe 9 : planche de repos du bras)
+        for mp in sorted(d.glob("mise_en_page*.json")):
+            pages.update(json.loads(mp.read_text(encoding="utf-8"))["planches"])
         for p in meta["planches"]:
             f = p.get("fichier", "?")
             vue_f = "trois-quarts" if f.startswith("trois-quarts") else f.split("-")[0]

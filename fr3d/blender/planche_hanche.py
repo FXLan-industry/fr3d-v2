@@ -93,7 +93,8 @@ def construire(a):
     coupes, _ = sep.preparer_coupes(gabarits)
     mat = ex.materiau(cv.MATERIAUX["sq"]["nom"], cv.MATERIAUX["sq"]["couleur"], cv.MATERIAUX["sq"]["rugosite"])
     # planche de la PR A (avant / après la hanche avancée) : les jambes de Dummy 13 de l'époque, pas C1 / C2 / C3
-    els = {k: scc.elements(coupes, gabarits, mat, reglages=r, jambes=False) for k, r, _ in CORPS}
+    # (passe 5, avant / après : planche historique, la main de Dummy 13 de l'époque — FR3DV2-4 étape 8, PR B)
+    els = {k: scc.elements(coupes, gabarits, mat, main="dummy13", reglages=r, jambes=False) for k, r, _ in CORPS}
     ex.eclairage_et_sol(sc)
     mat_sil = ex.materiau_calque("REF_mat_silhouette", (0.55, 0.62, 0.70), 0.40)
     Mt = scc.matrices_tronc(None, None, {})

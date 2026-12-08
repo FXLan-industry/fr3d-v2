@@ -125,8 +125,8 @@
     }
   },
   "ossature": {
-    "main": "dummy13",
-    "droite": "copie",
+    "main": "b5",
+    "droite": "miroir",
     "statut_scene": "vivante",
     "reglages": {
       "genou_cm_160": 2.9,
@@ -315,8 +315,8 @@
           "cible": "meme_jambe",
           "par_cible": {
             "tronc_bras": {
-              "cm": 58.165,
-              "paire": "FR2_sq_orteils_bout.L / D13_hand.L"
+              "cm": 59.5956,
+              "paire": "FR2_sq_orteils_bout.L / FR2_sq_main_majeur_bout.L"
             },
             "autre_jambe": {
               "cm": 16.107,
@@ -395,8 +395,8 @@
           "cible": "meme_jambe",
           "par_cible": {
             "tronc_bras": {
-              "cm": 60.5134,
-              "paire": "FR2_sq_orteils_bec_extension_laterale.L / D13_hand.L"
+              "cm": 61.8814,
+              "paire": "FR2_sq_orteils_bec_extension_laterale.L / FR2_sq_main_majeur_bout.L"
             },
             "autre_jambe": {
               "cm": 16.107,
@@ -477,8 +477,8 @@
           "cible": "meme_jambe",
           "par_cible": {
             "tronc_bras": {
-              "cm": 58.165,
-              "paire": "FR2_sq_orteils_bout.R / D13_hand.R"
+              "cm": 59.5956,
+              "paire": "FR2_sq_orteils_bout.R / FR2_sq_main_majeur_bout.R"
             },
             "autre_jambe": {
               "cm": 16.107,
@@ -557,8 +557,8 @@
           "cible": "meme_jambe",
           "par_cible": {
             "tronc_bras": {
-              "cm": 60.5134,
-              "paire": "FR2_sq_orteils_bec_extension_laterale.R / D13_hand.R"
+              "cm": 61.8814,
+              "paire": "FR2_sq_orteils_bec_extension_laterale.R / FR2_sq_main_majeur_bout.R"
             },
             "autre_jambe": {
               "cm": 16.107,
@@ -1246,6 +1246,109 @@
       "piece": "FR2_sq_orteils_bec_flexion_laterale.L"
     }
   },
+  "avant_apres": {
+    "configurations": {
+      "avant": {
+        "main": "dummy13",
+        "droite": "copie"
+      },
+      "main_b5": {
+        "main": "b5",
+        "droite": "copie"
+      },
+      "apres": {
+        "main": "b5",
+        "droite": "miroir"
+      }
+    },
+    "protocole": "même passage, mêmes poses, mêmes butées ; une seule chose change d'une configuration à la suivante (main, puis côté droit) ; les sections publiées sont celles de « apres »",
+    "causes": {
+      "main": "code — B5 remplace la main de Dummy 13 (seule la main change entre « avant » et « main_b5 »)",
+      "miroir": "code — le côté droit de Dummy 13 posé en miroir du gauche au lieu d'une copie tournée (la figurine imprime deux fois la même pièce, non symétrique dans son épaisseur : PR A, § 3)",
+      "indéterminée": "le chiffre bouge aux deux pas (main puis miroir) : les deux parts dépendent de l'ordre, la cause n'est pas départagée"
+    },
+    "feuilles_apres": 428,
+    "par_cause": {
+      "main": 8,
+      "miroir": 0,
+      "indéterminée": 0
+    },
+    "erreurs_par_configuration": {
+      "avant": [],
+      "main_b5": [],
+      "apres": []
+    },
+    "deltas": {
+      "butees/C4_orteils/L/extension/par_cible/tronc_bras/cm": {
+        "avant": 58.165,
+        "main_b5": 59.5956,
+        "apres": 59.5956,
+        "cause": "main",
+        "cote": "L",
+        "part_main": 1.4306,
+        "part_miroir": 0.0,
+        "total": 1.4306
+      },
+      "butees/C4_orteils/L/extension/par_cible/tronc_bras/paire": {
+        "avant": "FR2_sq_orteils_bout.L / D13_hand.L",
+        "main_b5": "FR2_sq_orteils_bout.L / FR2_sq_main_majeur_bout.L",
+        "apres": "FR2_sq_orteils_bout.L / FR2_sq_main_majeur_bout.L",
+        "cause": "main",
+        "cote": "L"
+      },
+      "butees/C4_orteils/L/flexion/par_cible/tronc_bras/cm": {
+        "avant": 60.5134,
+        "main_b5": 61.8814,
+        "apres": 61.8814,
+        "cause": "main",
+        "cote": "L",
+        "part_main": 1.368,
+        "part_miroir": 0.0,
+        "total": 1.368
+      },
+      "butees/C4_orteils/L/flexion/par_cible/tronc_bras/paire": {
+        "avant": "FR2_sq_orteils_bec_extension_laterale.L / D13_hand.L",
+        "main_b5": "FR2_sq_orteils_bec_extension_laterale.L / FR2_sq_main_majeur_bout.L",
+        "apres": "FR2_sq_orteils_bec_extension_laterale.L / FR2_sq_main_majeur_bout.L",
+        "cause": "main",
+        "cote": "L"
+      },
+      "butees/C4_orteils/R/extension/par_cible/tronc_bras/cm": {
+        "avant": 58.165,
+        "main_b5": 59.5956,
+        "apres": 59.5956,
+        "cause": "main",
+        "cote": "R",
+        "part_main": 1.4306,
+        "part_miroir": 0.0,
+        "total": 1.4306
+      },
+      "butees/C4_orteils/R/extension/par_cible/tronc_bras/paire": {
+        "avant": "FR2_sq_orteils_bout.R / D13_hand.R",
+        "main_b5": "FR2_sq_orteils_bout.R / FR2_sq_main_majeur_bout.R",
+        "apres": "FR2_sq_orteils_bout.R / FR2_sq_main_majeur_bout.R",
+        "cause": "main",
+        "cote": "R"
+      },
+      "butees/C4_orteils/R/flexion/par_cible/tronc_bras/cm": {
+        "avant": 60.5134,
+        "main_b5": 61.8814,
+        "apres": 61.8814,
+        "cause": "main",
+        "cote": "R",
+        "part_main": 1.368,
+        "part_miroir": 0.0,
+        "total": 1.368
+      },
+      "butees/C4_orteils/R/flexion/par_cible/tronc_bras/paire": {
+        "avant": "FR2_sq_orteils_bec_extension_laterale.R / D13_hand.R",
+        "main_b5": "FR2_sq_orteils_bec_extension_laterale.R / FR2_sq_main_majeur_bout.R",
+        "apres": "FR2_sq_orteils_bec_extension_laterale.R / FR2_sq_main_majeur_bout.R",
+        "cause": "main",
+        "cote": "R"
+      }
+    }
+  },
   "cameras": {
     "orteils_face": {
       "objet": "REF_camera_orteils_face",
@@ -1295,13 +1398,13 @@
           0.707107,
           -0.0,
           0.707107,
-          1410.341309
+          1409.152832
         ],
         [
           0.707107,
           -0.0,
           -0.707107,
-          -1418.085693
+          -1419.27417
         ],
         [
           0.0,
@@ -1336,7 +1439,7 @@
           1.0,
           0.0,
           0.0,
-          -11.645113
+          -11.910591
         ],
         [
           0.0,

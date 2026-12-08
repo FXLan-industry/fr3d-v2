@@ -311,5 +311,43 @@ class PlanchesEtape6Orteils(unittest.TestCase):
         self.assertTrue(any("sort du cadre" in x for x in e))
 
 
+DOSSIER_9 = RACINE / "content/rendus/FR3DV2-4-passe-9"
+PLANCHES_9 = [f"{v}-max-{s}.png" for s in ("epaule", "poignet", "colonne", "cou") for v in ("face", "trois-quarts", "profil")]
+
+
+class PlanchesPasse9(unittest.TestCase):
+    """FR3DV2-4 étape 8, PR B : la passe 9 (épaule / poignet et colonne / cou rendus avec l'ossature actuelle — main
+    B5, hanche à −9,70 cm), nouvelle passe : les passes 3 et 4 ne sont pas re-rendues. Cercles vides bornés, étiquettes
+    dans la marge, garde de 12 px, traits hors du corps, même passage que les PNG (un jeton pour les deux scripts),
+    128 échantillons, PNG maître + -web.jpg."""
+
+    def test_planches_conformes(self):
+        mep = json.loads((DOSSIER_9 / "mise_en_page.json").read_text(encoding="utf-8"))
+        self.assertEqual(sorted(mep["planches"]), sorted(PLANCHES_9))
+        self.assertEqual(sorted(mep["script"]), ["fr3d/blender/rendu_colonne_cou.py",
+                                                 "fr3d/blender/rendu_epaule_poignet.py"])
+        rendu = json.loads((DOSSIER_9 / "rendu.json").read_text(encoding="utf-8"))
+        self.assertEqual(rendu["jeton"], mep["jeton"], "mise_en_page.json et les PNG ne sont pas du même passage")
+        self.assertEqual(rendu["echantillons"], 128)
+        self.assertEqual(sorted(p["fichier"] for p in rendu["planches"]), sorted(PLANCHES_9))
+        for nom in PLANCHES_9:
+            with self.subTest(planche=nom):
+                page = mep["planches"][nom]
+                self.assertEqual(page["enveloppe"]["garde_px"], 12.0)
+                self.assertEqual(page["enveloppe"]["boites_sur_figure"], [])
+                self.assertTrue(page["cercles"])
+                self.assertEqual(mp.controler(page), [])
+                self.assertTrue((DOSSIER_9 / nom).is_file())
+                self.assertTrue((DOSSIER_9 / nom.replace(".png", "-web.jpg")).is_file())
+
+    def test_passes_3_et_4_intactes(self):
+        """Les planches publiées des passes 3 et 4 citent leur commit : elles ne sont pas re-rendues en place."""
+        for d, n, jeton in ((DOSSIER, "59b5571", "2026-12-07T19:59:31"), (DOSSIER_4, "b97434a", "2026-12-07T21:29:49")):
+            y = (d / "rendus.yaml").read_text(encoding="utf-8")
+            self.assertIn(f"commit: {n}", y)
+            # le jeton du passage de rendu publié : un re-rendu en place le changerait
+            self.assertEqual(json.loads((d / "rendu.json").read_text(encoding="utf-8"))["jeton"], jeton)
+
+
 if __name__ == "__main__":
     unittest.main()

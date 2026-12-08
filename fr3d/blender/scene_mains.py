@@ -87,14 +87,8 @@ def m4(T: B5.Rigide) -> np.ndarray:
 
 # ------------------------------------------------------------------------------------ éléments
 def elements_b5(mat) -> list:
-    out = []
-    for c in COTES:
-        for piece in B5.pieces(c):
-            e = scc.El(piece.nom, sep.maillage_blender(piece.nom, piece.maillage), np.eye(4), "thorax", "main", c,
-                       "main_b5", mat)
-            e.os_b5 = piece.os.split("_os_")[1][:-2]
-            out.append(e)
-    return out
+    """Le constructeur commun (FR3DV2-4 étape 8, PR B : B5 remontée dans scc.elements) ; groupe « main_b5 » ici."""
+    return scc.elements_b5(mat, groupe="main_b5")
 
 
 def matrices(bras=None, mains=None) -> tuple:
@@ -253,7 +247,7 @@ def main():
     # FR3DV2-4 étape 8, PR A : le côté droit de Dummy 13 est le MIROIR du gauche dans cette scène (B5 est un miroir
     # exact ; ses mesures « corps » ne sont comparables à gauche et à droite que contre un corps miroir — la cuisse et
     # le bras de Dummy 13 ne le sont pas en « copie », docs/FR3DV2-4-etape8-pr-a.md § 3)
-    els0 = scc.elements(coupes, gabarits, mat, droite=DROITE_SCENE)  # avec la main de Dummy 13 (avant)
+    els0 = scc.elements(coupes, gabarits, mat, main="dummy13", droite=DROITE_SCENE)  # main de Dummy 13 (avant)
     corps = [e for e in els0 if not e.nom.startswith("D13_hand.")]
     els = corps + elements_b5(mat)                                 # avec B5 (après)
 

@@ -50,19 +50,24 @@ Dummy 13 n'est plus montée.
 | mouvement | cible | butée mesurée | surface de butée | distance jambe–corps à la butée | paire |
 |---|---:|---:|---|---:|---|
 | flexion | 120° | **121,4°** | fût / `butee_flexion` | 7,68 cm | `D13_thigh.L / D13_forearm.L` |
-| extension | 20° | **20,6°** | fût / `butee_extension` | 2,93 cm | `D13_thigh.L / D13_hand.L` |
-| abduction | 45° | **45,9°** | tige / `coque_pole` | 0,34 cm (bras écarté de 10,5°) | `D13_thigh.L / D13_hand.L` |
+| extension | 20° | **20,6°** | fût / `butee_extension` | 8,20 cm (2,93 avec la main de Dummy 13) | `D13_thigh.L / FR2_sq_main_paume.L` |
+| abduction | 45° | **45,9°** | tige / `coque_pole` | **0,7158 cm** (bras écarté de 7,0°) ; 0,3441 cm et 10,5° avec la main de Dummy 13 | `D13_thigh.L / FR2_sq_main_majeur_bout.L` |
 | adduction | **à mesurer** | **9,0°** (premier contact : 11,38°) | tige / `coque_fond` | 2,68 cm | `D13_shin.L / D13_shin.R` |
-| rotation interne (genou 90°) | 35° | **35,9°** | tige / `coque_bande` | 3,39 cm | `D13_thigh.L / D13_hand.L` |
-| rotation externe (genou 90°) | 45° | **45,9°** | tige / `coque_bande` | 5,00 cm | `D13_thigh.L / D13_hand.L` |
+| rotation interne (genou 90°) | 35° | **35,9°** | tige / `coque_bande` | 6,72 cm (3,39) | `D13_thigh.L / FR2_sq_main_majeur_mcp_joue_c.L` |
+| rotation externe (genou 90°) | 45° | **45,9°** | tige / `coque_bande` | 6,77 cm (5,00) | `D13_thigh.L / FR2_sq_main_pouce_cmc_axe.L` |
+
+Depuis la PR B de l'étape 8, la scène monte la main B5 (`mesures_c1_c3.json`, section `avant_apres` : avant = main de
+Dummy 13, chaque écart avec sa cause, ici toujours « main ») ; entre parenthèses, la valeur avec la main de Dummy 13.
 
 Distance « jambe » : ce que le mouvement fait tourner, coque de hanche retirée (le segment), contre tout le reste de
 l'ossature. La coque, sphère autour du centre, reste à **1,28 cm** de la barre de bassin dans toutes les poses
 (`FR2_sq_hanche_coque_fond.L / D13_hips` ; 1,10 cm en adduction et en rotation) : c'est la distance minimale os contre
 os à chaque butée, positive partout.
 
-**Abduction et bras.** Bras pendant, la cuisse touche la main à **19,0°** d'abduction. À la butée (45,9°), l'épaule
-écarte le bras de **10,5°** (9,94° nécessaires, mesuré) : comme pour l'inclinaison du tronc (étape 4), chez l'humain la
+**Abduction et bras.** Bras pendant, la cuisse touche la main B5 à **31,25°** d'abduction (19,0° avec la main de
+Dummy 13). À la butée (45,9°), l'épaule écarte le bras de **7,0°** (6,31° nécessaires, mesuré ; 10,5° avec la main de
+Dummy 13). Cette marge est **conditionnelle** à la pose du bras et **sous l'incertitude** du centre de hanche
+(table des dégagements, `fr3d/articulations/degagements.json`) : comme pour l'inclinaison du tronc (étape 4), chez l'humain la
 main glisse sur la cuisse ; ici, sans coque, c'est l'épaule qui la décolle. Information de conception.
 
 ## 5. Dimensions (cm)

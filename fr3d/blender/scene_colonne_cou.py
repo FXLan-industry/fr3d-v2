@@ -44,6 +44,7 @@ from fr3d.articulations import a4_cou as A4  # noqa: E402
 from fr3d.articulations import b2_epaule as B2  # noqa: E402
 from fr3d.articulations import b3_coude as B3  # noqa: E402
 from fr3d.articulations import b4_poignet as B4  # noqa: E402
+from fr3d.articulations import b5_main as B5  # noqa: E402
 from fr3d.blender import exploration_dummy13 as ex  # noqa: E402
 from fr3d.blender import jambes as jb  # noqa: E402
 from fr3d.blender import scene_epaule_poignet as sep  # noqa: E402
@@ -63,6 +64,8 @@ ECART = 105.0
 RESOLUTION = (2880, 1640)
 PART_CORPS = 0.70
 POSES_PLANCHE = ("repos", "flexion", "extension", "inclinaison_gauche", "rotation_gauche")
+ARTEFACT = "fr3d/articulations/mesures_a1_a4.json"
+DROITE_SCENE = co_ossature.SCENES[ARTEFACT]["droite"]   # « miroir » depuis la PR B de l'étape 8
 
 
 def arguments():
@@ -136,9 +139,25 @@ class El:
         return self.local @ T[:3, :3].T + T[:3, 3]
 
 
-def elements(coupes, gabarits, mat, reglages: d13.Reglages = d13.REGLAGES, jambes: bool = True,
+def elements_b5(mat, groupe: str = "membre") -> list[El]:
+    """Les pièces de B5 (Python), des deux côtés, posées sur l'os `main` de B4 (niveau de bras « main », comme la main de
+    Dummy 13 qu'elles remplacent) ; chacune garde son os de doigt (`os_b5`) pour les poses de main (scene_mains). Au
+    repos, toutes les transformations de doigt sont l'identité (B5.transformations(None))."""
+    out = []
+    for c in COTES:
+        for piece in B5.pieces(c):
+            e = El(piece.nom, sep.maillage_blender(piece.nom, piece.maillage), np.eye(4), "thorax", "main", c, groupe, mat)
+            e.os_b5 = piece.os.split("_os_")[1][:-2]
+            out.append(e)
+    return out
+
+
+def elements(coupes, gabarits, mat, *, main: str, reglages: d13.Reglages = d13.REGLAGES, jambes: bool = True,
              droite: str = "copie") -> list[El]:
-    """`reglages` : l'ossature de Dummy 13 (étape 5, planche avant / après de la hanche ; défaut : courante).
+    """`main` (FR3DV2-4 étape 8, PR B ; sans défaut, chaque appelant dit ce qu'il monte) : « b5 » = la main B5 sur l'os
+    `main` de B4, la main de Dummy 13 n'est PAS montée ; « dummy13 » = la main de Dummy 13 (coupée comme à l'étape 3),
+    l'état d'avant la PR B — gardé pour les mesures « avant » et les scènes et planches historiques.
+    `reglages` : l'ossature de Dummy 13 (étape 5, planche avant / après de la hanche ; défaut : courante).
     `jambes` : monte les jambes C1 / C2 / C3 (étape 5, PR B ; `coupes` doit alors contenir les coupes de
     fr3d.blender.jambes) ; False : les jambes de Dummy 13 telles quelles (état d'avant la PR B).
     `droite` (FR3DV2-4 étape 8, PR A) : « copie » = la pièce droite de Dummy 13 est la MÊME pièce que la gauche, posée
@@ -149,12 +168,16 @@ def elements(coupes, gabarits, mat, reglages: d13.Reglages = d13.REGLAGES, jambe
     cette zone diffère à gauche et à droite (docs/FR3DV2-4-etape8-pr-a.md § 3)."""
     if droite not in DROITE:
         raise ValueError(f"droite = {droite!r}, attendu {DROITE}")
+    if main not in ("b5", "dummy13"):
+        raise ValueError(f"main = {main!r}, attendu « b5 » ou « dummy13 »")
     s = B3.echelle()
     P = {p.instance: p for p in d13.placements(reglages=reglages)}
     out = []
     for nom, p in sorted(P.items()):
         if nom.startswith(("D13_elbow.", "D13_shoulder.")) or nom in RETIRES or (jambes and jb.retire(nom)):
             continue
+        if main == "b5" and nom.startswith("D13_hand."):
+            continue   # remplacée par B5 (ajoutée en fin de liste)
         g = coupes.get(p.cle, gabarits[p.cle]) if (jambes or p.cle not in jb.COUPEES) else gabarits[p.cle]
         me = g.data.copy()
         deja = p.cle == "dummy13/frame-forearm-2x" or (jambes and p.cle in jb.DEJA_ETIRES)
@@ -209,6 +232,8 @@ def elements(coupes, gabarits, mat, reglages: d13.Reglages = d13.REGLAGES, jambe
             os_ = piece.os.split("_os_")[1]
             out.append(El(piece.nom, sep.maillage_blender(piece.nom, piece.maillage), np.eye(4), os_, "fixe", None,
                           g, mat))
+    if main == "b5":
+        out += elements_b5(mat)
     return out
 
 
@@ -415,29 +440,12 @@ def point(M, p):
     return q[:3]
 
 
-# ------------------------------------------------------------------------------------ scène
-def main():
-    a = arguments()
-    sc = ex.scene_vide()
+# ------------------------------------------------------------------------------------ mesures d'une ossature
+def mesurer_ossature(els, butees) -> tuple[dict, dict, dict, list]:
+    """Repos, fonds de course du tronc et du cou, non-régression de l'épaule (étape 3) sur UNE ossature (FR3DV2-4
+    étape 8, PR B : appelée pour chaque configuration de co_ossature.CONFIGURATIONS). Renvoie (sections, résultats,
+    poses de bras, erreurs)."""
     erreurs = []
-    s_obj, pts_sil, s_info = ex.silhouette(sc, Path(a.bundle), 2)
-    me_sil = s_obj.data
-    me_sil.calc_loop_triangles()
-    bvh_sil = BVHTree.FromPolygons([tuple(v.co) for v in me_sil.vertices], [tuple(t.vertices) for t in me_sil.loop_triangles])
-    mesures = mesures_silhouette(pts_sil)
-    print(f"[colonne_cou] silhouette : {json.dumps(mesures['retenu'])}")
-    gabarits, prep = ex.preparer_gabarits(Path(a.refs))
-    coupes, info_coupes = sep.preparer_coupes(gabarits)
-    coupes_j, info_coupes_j = jb.preparer_coupes(gabarits)   # jambes C1 / C2 / C3 (étape 5, PR B)
-    coupes.update(coupes_j)
-    info_coupes = {**info_coupes, "jambes": info_coupes_j}
-    mat = ex.materiau(cv.MATERIAUX["sq"]["nom"], cv.MATERIAUX["sq"]["couleur"], cv.MATERIAUX["sq"]["rugosite"])
-    els = elements(coupes, gabarits, mat)
-
-    # --- 1. butées des rotules, mesurées sur les modules (comme le build)
-    butees = {"colonne": cc.butees_par_rotule(A1), "cou": cc.butees_par_rotule(A4)}
-    print(f"[colonne_cou] butées {json.dumps(butees)}")
-
     # --- 2. repos
     p0 = Pose(els, matrices_tronc(None, None, butees))
     repos = {"contacts_inattendus": p0.contacts_inattendus(), **distances_tronc(p0), "cou": distances_cou(p0)}
@@ -509,6 +517,147 @@ def main():
         if re_[c]["membre_tronc_cm"] is None or re_[c]["membre_tronc_cm"] <= 0:
             erreurs.append(f"épaule {c} rotation externe : contact membre / tronc")
     print(f"[colonne_cou] épaule : RI {json.dumps(ri)} RE {json.dumps(re_)} tête {json.dumps(tete_bras)}")
+    sections = {"repos": repos, "colonne": resultats["colonne"], "cou": resultats["cou"],
+                "epaule_rotation_interne": ri, "epaule_rotation_externe": re_, "epaule_membre_tete": tete_bras}
+    return co_ossature.normaliser(sections), resultats, bras_poses, erreurs
+
+
+# ------------------------------------------------------------------------------------ dégagement étendu (PR B)
+def matrices_tronc_combinees(sujet: str, mouvements: list, butees: dict) -> dict:
+    """Comme matrices_tronc, plusieurs mouvements à la fois : [(mouvement, facteur)] ; à chaque rotule, le DERNIER
+    mouvement de la liste s'applique d'abord (dans le repère de l'os au repos), puis les précédents."""
+    I = np.eye(4)
+    M = {n: I for n in NIVEAUX_TRONC}
+    mod = A1 if sujet == "colonne" else A4
+    axes = {m.nom: m.axe_gauche for m in mod.MOUVEMENTS}
+    prec = I
+    for k, li in enumerate(mod.liaisons()):
+        R = I
+        for mv, f in mouvements:
+            R = R @ sep.rot4(li["centre"], axes[mv], f * butees[sujet][mv][k])
+        prec = prec @ R
+        M[li["os_haut"]] = prec
+        if sujet == "colonne" and li["os_haut"] == "thorax":
+            M["cervicales"] = M["tete"] = prec
+    return M
+
+
+def poseur(els, Mt, bras=None, filtre=None) -> dict:
+    """{nom: (Solide, X)} : X = matrice de pose de l'os de l'élément (sans sa base) — le repère de l'os au repos."""
+    Mb = {c: sep.matrices(c, (bras or {}).get(c, {})) for c in COTES}
+    Mj = matrices_jambes(None)
+    out = {}
+    for e in els:
+        if filtre is None or filtre(e):
+            X = matrice_element(e, Mt, Mb, Mj)
+            out[e.nom] = (sep.Solide(e, e.monde(X)), X)
+    return out
+
+
+TRONC_MOBILE = lambda e: NIVEAUX_TRONC.index(e.tronc) >= 1 and e.bras == "fixe"            # noqa: E731
+BASSIN_FIXE = lambda e: e.tronc == "bassin" and e.jambe == "fixe" and e.bras == "fixe"      # noqa: E731
+JAMBES = lambda e: e.jambe != "fixe"                                                         # noqa: E731
+BRAS = lambda e: e.bras != "fixe"                                                            # noqa: E731
+COU_MOBILE = lambda e: e.tronc in ("cervicales", "tete")                                     # noqa: E731
+THORAX_FIXE = lambda e: e.tronc == "thorax" and e.bras == "fixe" and e.groupe in ("thorax", "colonne")  # noqa: E731
+EPAULES_BRAS = lambda e: e.groupe in ("epaule", "clavicule", "bras") or e.bras != "fixe"     # noqa: E731
+
+
+def degagement_tronc(els, butees, bras_poses) -> dict:
+    """Section `degagement` de A1 et A4 : pour chaque mouvement (et deux poses combinées), la course entière, cible par
+    cible, avec témoins (fr3d.blender.degagement). Les pièces du module mesuré sont exclues des deux côtés : leur
+    contact est la butée, mesurée par le build ; ce qui reste est ce que les coques des deux segments se partagent."""
+    from fr3d.blender import degagement as dg
+    out = {}
+    plans = {
+        "A1_lombaire": ("colonne", A1, "colonne", {
+            "tronc_bassin": (TRONC_MOBILE, BASSIN_FIXE), "tronc_jambes": (TRONC_MOBILE, JAMBES),
+            "bras_bassin": (BRAS, BASSIN_FIXE), "bras_jambes": (BRAS, JAMBES)},
+            (("flexion", "rotation_gauche"), ("extension", "rotation_gauche"))),
+        "A4_cou": ("cou", A4, "cou", {"tete_thorax": (COU_MOBILE, THORAX_FIXE),
+                                      "tete_epaules_bras": (COU_MOBILE, EPAULES_BRAS)},
+                   (("flexion", "rotation_gauche"), ("extension", "rotation_gauche"))),
+    }
+    for module, (sujet, mod, groupe_mod, cibles0, combinees) in plans.items():
+        cibles = {k: (lambda e, pm=pm: pm(e) and e.groupe != groupe_mod, lambda e, pf=pf: pf(e) and e.groupe != groupe_mod)
+                  for k, (pm, pf) in cibles0.items()}
+        filtre = lambda e, cibles=cibles: any(pm(e) or pf(e) for pm, pf in cibles.values())  # noqa: E731
+        centres = [np.array(li["centre"]) for li in mod.liaisons()]
+        axes = {m.nom: m.axe_gauche for m in mod.MOUVEMENTS}
+        out[module] = {"centre": {}}
+        for mvts in [(m.nom,) for m in mod.MOUVEMENTS] + list(combinees):
+            nom = "+".join(mvts)
+            total = {m: round(math.fsum(butees[sujet][m]), 3) for m in mvts}
+            bras = bras_poses.get((sujet, mvts[0])) if len(mvts) == 1 else None
+            ech = dg.echantillons(total[mvts[0]])
+
+            def pose_k(f, mvts=mvts, bras=bras):
+                return poseur(els, matrices_tronc_combinees(sujet, [(m, f) for m in mvts], butees), bras, filtre)
+
+            def axe_repos(p, mv=mvts[0]):
+                O = min(centres, key=lambda c: float(np.linalg.norm(np.asarray(p) - c)))
+                return O, axes[mv]
+            r = dg.mesurer_course(pose_k, ech, cibles, axe_repos)
+            autres = {}
+            if bras:
+                for c, pb in bras.items():
+                    autres[f"B2.{c}"] = f"{pb['epaule'][0]} {pb['epaule'][1]}°"
+            for e in r.values():
+                e.update({"butee_deg": total[mvts[0]], "poses_autres": autres,
+                          "pose": {"mouvements": {m: total[m] for m in mvts}, "bras": autres or "pendants (repos)"},
+                          "combinee": None if len(mvts) == 1 else {"mouvements": list(mvts),
+                                                                    "angles_butee_deg": [total[m] for m in mvts],
+                                                                    "regle": "les deux mouvements ensemble, même fraction "
+                                                                             "de leur butée (0 -> 1)"}})
+            out[module]["centre"][nom] = r
+            print(f"[degagement] {module} {nom} : " + ", ".join(f"{k} {e['cm']} ({e['paire']}) à {e['angle_du_min_deg']}°"
+                                                              for k, e in r.items()))
+    return co_ossature.normaliser(out)
+
+
+# ------------------------------------------------------------------------------------ scène
+def main():
+    a = arguments()
+    sc = ex.scene_vide()
+    erreurs = []
+    s_obj, pts_sil, s_info = ex.silhouette(sc, Path(a.bundle), 2)
+    me_sil = s_obj.data
+    me_sil.calc_loop_triangles()
+    bvh_sil = BVHTree.FromPolygons([tuple(v.co) for v in me_sil.vertices], [tuple(t.vertices) for t in me_sil.loop_triangles])
+    mesures = mesures_silhouette(pts_sil)
+    print(f"[colonne_cou] silhouette : {json.dumps(mesures['retenu'])}")
+    gabarits, prep = ex.preparer_gabarits(Path(a.refs))
+    coupes, info_coupes = sep.preparer_coupes(gabarits)
+    coupes_j, info_coupes_j = jb.preparer_coupes(gabarits)   # jambes C1 / C2 / C3 (étape 5, PR B)
+    coupes.update(coupes_j)
+    info_coupes = {**info_coupes, "jambes": info_coupes_j}
+    mat = ex.materiau(cv.MATERIAUX["sq"]["nom"], cv.MATERIAUX["sq"]["couleur"], cv.MATERIAUX["sq"]["rugosite"])
+
+    # --- 1. butées des rotules, mesurées sur les modules (comme le build)
+    butees = {"colonne": cc.butees_par_rotule(A1), "cou": cc.butees_par_rotule(A4)}
+    print(f"[colonne_cou] butées {json.dumps(butees)}")
+
+    # --- 2 à 4, pour chaque ossature (FR3DV2-4 étape 8, PR B) : avant (main de Dummy 13, copie), main_b5, apres (B5,
+    #     miroir) — dans le même passage ; les sections publiées sont celles de « apres »
+    par_config, erreurs_config = {}, {}
+    for nom_cfg, main_cfg, droite_cfg in co_ossature.CONFIGURATIONS:
+        els_cfg = elements(coupes, gabarits, mat, main=main_cfg, droite=droite_cfg)
+        print(f"[colonne_cou] === configuration {nom_cfg} : main {main_cfg}, droite {droite_cfg}, {len(els_cfg)} éléments")
+        sections, res_cfg, bras_cfg, err_cfg = mesurer_ossature(els_cfg, butees)
+        par_config[nom_cfg], erreurs_config[nom_cfg] = sections, err_cfg
+        if nom_cfg == "apres":
+            els, resultats, bras_poses = els_cfg, res_cfg, bras_cfg
+            erreurs += err_cfg
+    avant_apres = co_ossature.section_avant_apres(par_config, erreurs_config)
+    S = par_config["apres"]
+    repos, ri, re_, tete_bras = S["repos"], S["epaule_rotation_interne"], S["epaule_rotation_externe"], \
+        S["epaule_membre_tete"]
+    print(f"[colonne_cou] avant / après : {json.dumps(avant_apres['par_cause'])}")
+
+    # --- 4bis. dégagement étendu de A1 et A4 (FR3DV2-24 ; docs/FR3DV2-4-etape8-pr-b.md § 3), ossature publiée
+    degagement = degagement_tronc(els, butees, bras_poses)
+    print(f"[colonne_cou] dégagement : {sum(len(x) for m in degagement.values() for c in m.values() for x in c.values())} "
+          "entrées")
 
     # --- 5. sous la peau (information)
     peau = {"colonne_A1": sous_la_peau(els, bvh_sil, "colonne"), "cou_A4": sous_la_peau(els, bvh_sil, "cou"),
@@ -538,7 +687,9 @@ def main():
     erreurs += [f"regard : {e}" for e in cc.controle_regard(regard)]
     pivots = {"pivot_bas_cou": v3(A4.centres()[0]), "pivot_tete": v3(A4.centres()[1]),
               "pivots_dummy13": [v3(p) for p in A4.pivots_dummy13()], "deplacement": v3(A4.deplacement_tete()),
-              "tete_au_repos_matrice_identite": bool(np.allclose(p0.sol["D13_head"].co, tete.monde(np.eye(4)))),
+              "tete_au_repos_matrice_identite": bool(np.allclose(
+                  Pose(els, matrices_tronc(None, None, butees), filtre=lambda e: e.nom == "D13_head").sol["D13_head"].co,
+                  tete.monde(np.eye(4)))),
               "regard": regard}
     print(f"[colonne_cou] pivots : {json.dumps(pivots)}")
 
@@ -601,7 +752,7 @@ def main():
         "silhouette": {"hauteur_mesuree_cm": s_info["hauteur_mesuree_cm"], "bundle_sha256": ex.sha256(Path(a.bundle)),
                        **mesures},
         "parametres": cc.parametres_scene(),
-        "ossature": {**co_ossature.declaration([e.nom for e in els]),
+        "ossature": {**co_ossature.declaration([e.nom for e in els], droite=DROITE_SCENE),
                      "reglages": d13.reglages_dict(), "retires": list(RETIRES), "coupes_bras": info_coupes,
                      "coques_dans_la_scene": sorted(o.name for o in bpy.data.objects if "fr3d_source" in o.keys()
                                                     and d13.classer(o["fr3d_source"]) == d13.COQUE),
@@ -610,13 +761,15 @@ def main():
         "hauteur_reference_cm": d13.TAILLE_REFERENCE_CM,
         "butees_rotules_deg": butees,
         "repos": repos,
-        "colonne": resultats["colonne"],
-        "cou": resultats["cou"],
+        "colonne": S["colonne"],
+        "cou": S["cou"],
         "epaule_rotation_interne": ri,
         "epaule_rotation_externe": re_,
         "epaule_membre_tete": tete_bras,
         "sous_la_peau": peau,
         "pivots": pivots,
+        "degagement": degagement,
+        "avant_apres": avant_apres,
         "cameras": cams,
         "erreurs": erreurs,
     }

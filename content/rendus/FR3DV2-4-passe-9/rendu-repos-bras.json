@@ -1,0 +1,23 @@
+{
+  "script": "fr3d/blender/planche_repos_bras.py",
+  "echantillons": 128,
+  "jeton": "2026-12-08T08:37:15",
+  "planches": [
+    {
+      "fichier": "face-repos-bras.png",
+      "largeur_px": 2880,
+      "hauteur_px": 1640,
+      "web": "face-repos-bras-web.jpg",
+      "web_largeur_px": 1600,
+      "vue": "face"
+    },
+    {
+      "fichier": "trois-quarts-repos-bras.png",
+      "largeur_px": 2880,
+      "hauteur_px": 1640,
+      "web": "trois-quarts-repos-bras-web.jpg",
+      "web_largeur_px": 1600,
+      "vue": "trois-quarts"
+    }
+  ]
+}
