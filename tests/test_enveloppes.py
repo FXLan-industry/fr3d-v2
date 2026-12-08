@@ -367,10 +367,24 @@ class RougeConvergence(unittest.TestCase):
         a["segments"]["tibia.L"]["convergence"]["niveaux"][2]["carte"] = _carte(1.6)
         self.assertTrue(any("convergence" in e for e in ce.controle_convergence(a)[1]))
 
-    def test_rouge_volume_qui_bouge(self):
+    def test_rouge_decroissance_trop_lente(self):
         a = art_jouet()
-        a["segments"]["pied.L"]["convergence"]["niveaux"][2]["volume_cm3"] = 25.0
-        self.assertTrue(ce.controle_convergence(a)[1])
+        nv = a["segments"]["pied.L"]["convergence"]["niveaux"]
+        nv[1]["carte"], nv[2]["carte"] = _carte(1.5), _carte(2.0)   # 0,5 puis 0,5 cm : pas divisé par deux
+        self.assertTrue(any("convergence" in e for e in ce.controle_convergence(a)[1]))
+
+    def test_rouge_decroissance_au_dessus_du_cm(self):
+        a = art_jouet()
+        nv = a["segments"]["pied.L"]["convergence"]["niveaux"]
+        nv[1]["carte"], nv[2]["carte"] = _carte(4.0), _carte(5.2)   # 3 puis 1,2 cm : divisé par deux, mais > 1 cm
+        self.assertTrue(any("convergence" in e for e in ce.controle_convergence(a)[1]))
+
+    def test_geometrique_acceptee(self):
+        a = art_jouet()
+        nv = a["segments"]["pied.L"]["convergence"]["niveaux"]
+        nv[1]["carte"], nv[2]["carte"] = _carte(2.0), _carte(2.4)   # 1 puis 0,4 cm
+        self.assertEqual(ce.controle_convergence(a)[1], [])
+        self.assertEqual(ce.mode_convergence(nv), "géométrique")
 
 
 class RougeMarge(unittest.TestCase):

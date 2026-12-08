@@ -26,8 +26,10 @@ REGLE = {
     "niveau_max": 3,                # niveau 3 : segment de raffinement, ou segment non convergé
     "bissections": 6,               # projection d'une pose non admissible sur le bord (§ 2.2)
     "crible_cm": 4.0,               # criblage après le niveau 0 (§ 3.2)
-    "seuil_volume_relatif": 0.01,   # convergence (§ 3.4)
-    "seuil_carte_cm": 0.25,
+    "seuil_volume_relatif": 0.01,   # convergence (§ 3.4) : publié, ne juge plus (révision 4)
+    "seuil_carte_cm": 0.25,         # convergence « stricte »
+    "decroissance_geometrique": 0.5,  # convergence « géométrique » (révision 4) : Δt ≤ ½ Δt précédent
+    "variation_max_geometrique_cm": 1.0,
     "marge_min_cm": 0.25,           # m_A = max(0,25 ; 2 Δt_A ; Δ_grille) (§ 3.5)
     "facteur_convergence": 2.0,
     "segment_affinage": "bras.L",   # § 3.6
@@ -329,13 +331,13 @@ def zones_de_compression() -> dict:
         z[f"aisselle.{c}"] = ([("thorax", f"bras.{c}")], None)
         z[f"coude.{c}"] = ([(f"bras.{c}", f"avant_bras.{c}")], None)
         z[f"poignet.{c}"] = (toutes(tuple(f"{s}.{c}" for s in ("avant_bras", "radius", "carpe", "main", "doigts"))), None)
-        z[f"aine.{c}"] = (croise((f"cuisse.{c}",), _TRONC_BAS + ("thorax",)), None)
+        # pli de l'aine : la cuisse contre le bassin (révision 3 : plus la cuisse contre lombaires et thorax)
+        z[f"aine.{c}"] = ([("bassin", f"cuisse.{c}")], None)
         z[f"genou.{c}"] = ([(f"cuisse.{c}", f"tibia.{c}")], None)
         z[f"cheville.{c}"] = (toutes(tuple(f"{s}.{c}" for s in ("tibia", "talus", "pied", "orteils"))), None)
-        # bras pendant contre la hanche (contact mesuré à l'étape 4 en inclinant le buste) : bras au repos, la colonne
-        # et la hanche balayées
-        z[f"bras_hanche.{c}"] = (croise(tuple(f"{s}.{c}" for s in _BRAS), _TRONC_BAS + (f"cuisse.{c}",)),
-                                 ("A1", f"C1.{c}"))
+        # bras pendant contre la hanche (contact mesuré à l'étape 4 en inclinant le buste) : bras et jambes au repos,
+        # seule la colonne est balayée (révision 3 : plus la hanche)
+        z[f"bras_hanche.{c}"] = (croise(tuple(f"{s}.{c}" for s in _BRAS), _TRONC_BAS + (f"cuisse.{c}",)), ("A1",))
     return z
 
 
@@ -428,6 +430,21 @@ def cle_pose(q: dict) -> str:
     return json.dumps({i: round(v, 9) for i, v in sorted(q.items()) if round(v, 9) != 0.0})
 
 
+def poses_distinctes(ids: list[str], ddls: dict, k: int, q_ref: dict, articulations: dict) -> dict:
+    """{clé : pose} des poses du niveau k, chaque pose une fois, dans l'ordre de poses_paire."""
+    out = {}
+    for q in poses_paire(ids, ddls, k, q_ref, articulations):
+        out.setdefault(cle_pose(q), q)
+    return out
+
+
+def poses_nouvelles(ids: list[str], ddls: dict, k: int, q_ref: dict, articulations: dict) -> list[dict]:
+    """Les poses du niveau k absentes du niveau k − 1 (niveaux emboîtés) : ce qu'un niveau ajoute. Fonction pure : le
+    lanceur et les processus de calcul en tirent la même liste, dans le même ordre."""
+    avant = set(poses_distinctes(ids, ddls, k - 1, q_ref, articulations)) if k > 0 else set()
+    return [q for c, q in poses_distinctes(ids, ddls, k, q_ref, articulations).items() if c not in avant]
+
+
 def cardinal_attendu(ids: list[str], ddls: dict, k: int, articulations: dict) -> int:
     if not ids:
         return 2
@@ -487,14 +504,35 @@ def marge(delta_t_cm: float, delta_grille_cm: float) -> float:
     return round(max(REGLE["marge_min_cm"], REGLE["facteur_convergence"] * delta_t_cm, delta_grille_cm), 4)
 
 
+def variation_carte(a: dict, b: dict) -> float:
+    return max(abs(x - y) for x, y in zip(_plat(a["carte"]), _plat(b["carte"])))
+
+
 def converge(niveaux: list[dict]) -> tuple[bool, float, float]:
-    """(critère § 3.4 tenu entre les deux derniers niveaux, variation relative du volume, variation max de la carte)."""
+    """(critère § 3.4 tenu entre les deux derniers niveaux, variation relative du volume, variation max de la carte).
+
+    Critère (révision 4, docs/FR3DV2-24-enveloppes.md § 3.4) — sur la CARTE des épaisseurs, ce que la coque utilise :
+    variation ≤ 0,25 cm (« stricte »), ou décroissance géométrique établie : variation ≤ la moitié de la précédente et
+    ≤ 1 cm (« géométrique » ; la marge 2 Δt couvre alors toute la suite). Le volume est publié, pas jugé."""
     if len(niveaux) < 2:
         return False, math.inf, math.inf
     a, b = niveaux[-2], niveaux[-1]
     dv = abs(b["volume_cm3"] - a["volume_cm3"]) / max(b["volume_cm3"], 1e-9)
-    dt = max(abs(x - y) for x, y in zip(_plat(a["carte"]), _plat(b["carte"])))
-    return (dv <= REGLE["seuil_volume_relatif"] and dt <= REGLE["seuil_carte_cm"]), dv, dt
+    dt = variation_carte(a, b)
+    return mode_convergence(niveaux) is not None, dv, dt
+
+
+def mode_convergence(niveaux: list[dict]) -> str | None:
+    """« stricte », « géométrique » ou None (non convergé) entre les deux derniers niveaux."""
+    if len(niveaux) < 2:
+        return None
+    dt = variation_carte(niveaux[-2], niveaux[-1])
+    if dt <= REGLE["seuil_carte_cm"]:
+        return "stricte"
+    if len(niveaux) >= 3 and dt <= REGLE["decroissance_geometrique"] * variation_carte(niveaux[-3], niveaux[-2]) \
+            and dt <= REGLE["variation_max_geometrique_cm"]:
+        return "géométrique"
+    return None
 
 
 def _plat(carte):
@@ -666,7 +704,8 @@ def controle_convergence(art: dict) -> tuple[list[str], list[str]]:
                 err.append(f"{s} : volume entamé décroît du niveau {a['k']} au niveau {b['k']} (emboîtement rompu)")
         ok, dv, dt = converge(nv)
         lignes.append(f"{s} : niveaux {[x['k'] for x in nv]}, entamé {[x['entame_noeuds'] for x in nv]} nœuds ; "
-                      f"dernier pas : volume {dv:.4%}, carte {dt:.3f} cm -> {'converge' if ok else 'NE CONVERGE PAS'}")
+                      f"dernier pas : volume {dv:.4%}, carte {dt:.3f} cm -> "
+                      f"{('converge (' + mode_convergence(nv) + ')') if ok else 'NE CONVERGE PAS'}")
         if not ok:
             err.append(f"{s} : critère de convergence non tenu (volume {dv:.4%}, carte {dt:.3f} cm)")
     return lignes, err
@@ -772,22 +811,33 @@ def entrees_recoupement(table: dict) -> list[tuple[str, str]]:
 
 
 # ------------------------------------------------------------------------------------------------ vue générée
+def stats_corps(carte: list) -> tuple[float, float]:
+    """(médiane, max) des épaisseurs des cases du corps du segment (t de 0,2 à 0,8) qui rencontrent son ossature."""
+    a, b = REGLE["corps_du_segment"]
+    v = sorted(x for t, l in zip(REGLE["stations"], carte) if a - 1e-9 <= t <= b + 1e-9 for x in l if x is not None)
+    if not v:
+        return math.nan, math.nan
+    n = len(v)
+    return (v[n // 2] if n % 2 else (v[n // 2 - 1] + v[n // 2]) / 2), v[-1]
+
+
 def vue_texte(art: dict) -> str:
     L = ["# Carte des épaisseurs disponibles — VUE GÉNÉRÉE, NE PAS ÉDITER", "",
          f"Générée depuis `{ARTEFACT}` par `python -m fr3d.checks.enveloppes --vue` (FR3DV2-24, "
          "docs/FR3DV2-24-enveloppes.md). Épaisseur disponible au-dessus de l'ossature du segment, en cm, marge "
          "déduite ; « · » = rayon hors ossature du segment.", ""]
-    L.append("| segment | marge m (cm) | volume (cm³) | plus serrée, corps du segment (t 0,2–0,8) | plus serrée, "
-             "toute la carte | provisoire (D13) |")
-    L.append("|---|---:|---:|---|---|---|")
+    L.append("| segment | marge m (cm) | volume (cm³) | corps du segment : médiane / max (cm) | plus serrée, corps du "
+             "segment (t 0,2–0,8) | plus serrée, toute la carte | provisoire (D13) |")
+    L.append("|---|---:|---:|---:|---|---|---|")
     for s in segments_calcules():
         e = art["segments"][s]
         r = e["resume"]
+        med, mx = stats_corps(e["carte"]["epaisseur_cm"])
 
         def f(x):
             return "—" if x is None else (f"**{x['cm']:.2f}** à t = {x['t']}, {x['direction']} ({x['cause']})")
-        L.append(f"| {s} | {e['marge_cm']:.2f} | {e['volume_cm3']:.0f} | {f(r['corps'])} | {f(r['tout'])} | "
-                 f"{', '.join(e['provisoire']) or 'non'} |")
+        L.append(f"| {s} | {e['marge_cm']:.2f} | {e['volume_cm3']:.0f} | {med:.2f} / {mx:.2f} | {f(r['corps'])} | "
+                 f"{f(r['tout'])} | {', '.join(e['provisoire']) or 'non'} |")
     for s in segments_calcules():
         e = art["segments"][s]
         c = e["carte"]

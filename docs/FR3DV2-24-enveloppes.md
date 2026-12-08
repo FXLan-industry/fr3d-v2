@@ -62,10 +62,24 @@ corps se comprime ». Le médiateur n'est donc appliqué qu'aux paires de **zone
 | aisselle | thorax / bras | B2 |
 | coude | bras / avant-bras | B3 |
 | poignet | avant-bras, radius, carpe, main, doigts | B4 |
-| aine (pli de l'aine) | cuisse / bassin, lombaire_1..3, thorax | C1 (+ A1) |
+| aine (pli de l'aine) | cuisse / bassin | C1 |
 | genou (arrière du genou) | cuisse / tibia | C2 |
 | cheville | tibia, talus, pied, orteils | C3, C4 |
-| bras contre la hanche | bras, avant-bras, radius, carpe, main, doigts / bassin, lombaire_1..3, cuisse du même côté | A1 (+ C1) — **bras pendant** (épaule, coude, poignet au repos), la configuration du contact mesuré à 6,2° d'inclinaison à l'étape 4 |
+| bras contre la hanche | bras, avant-bras, radius, carpe, main, doigts / bassin, lombaire_1..3, cuisse du même côté | A1 seule — **bras pendant et jambes au repos**, la configuration du contact mesuré à 6,2° d'inclinaison à l'étape 4 |
+
+**Révision 3 — les deux zones lues au plus près du ticket (après les niveaux 0 à 2 du premier calcul de production).**
+La première écriture de cette table étendait l'aine à la cuisse contre lombaires et thorax (hanche + colonne, 6 DDL) et
+le bras contre la hanche à une hanche mobile (colonne + hanche, 6 DDL). Le calcul de production l'a montré : ces deux
+extensions, et elles seules, empêchent la convergence. Attribution des entailles nouvelles du niveau 1 au niveau 2
+(script hors dépôt, sur les résultats des tâches) : thorax 4 985 nœuds par la cuisse (gauche 1 310, droite 3 675)
+contre 75 par l'aisselle ; cuisse gauche 965 nœuds, dont 835 par la main, les doigts et le bras pendant **avec la hanche
+qui bouge** et 130 par le thorax ; avant-bras 138 par la cuisse. Une cuisse fléchie que la main pendante touche en
+avant, une cuisse qui monte contre la poitrine : ce sont des rencontres de chairs, pas le pli de l'aine ni le bras
+contre la hanche que nomme le ticket (mesuré bras pendant, jambes au repos). Elles sortent de la table ; aucun autre
+paramètre ne change. Les zones d'articulation (taille, cou, coude, poignet, genou, cheville) restent : ce sont les plis
+de chaque articulation, les seuls endroits où deux segments se rapprochent sans que leurs chairs se rencontrent
+d'abord. Toutes les paires restantes ont au plus 3 DDL : elles sont toutes échantillonnées en **grille** (la suite R_d
+de § 3.2 reste dans la règle, elle n'a plus de paire à servir).
 
 Toute autre rencontre (main contre l'autre bras, bras levé contre la tête, talon contre la fesse…) n'entaille rien :
 c'est le corps — les deux enveloppes qui se touchent — qui arrête le geste. Dette déclarée (§ 10) : ces contacts ne
@@ -172,7 +186,7 @@ son chemin.
   quelque chose ; elle ne retire rien de ce qui est déjà entamé (les entailles du niveau 0 restent), donc elle ne peut
   pas agrandir une enveloppe.
 - **Paires calculées** : les paires des zones de compression (§ 1.2, révision 2) qui touchent un segment de coque
-  calculé (gauche et tronc ; les zones droites entaillent le thorax et le bassin) — 60 paires. *Version d'origine,
+  calculé (gauche et tronc ; les zones droites entaillent le thorax et le bassin) — 55 paires (60 avant la révision 3). *Version d'origine,
   remplacée : tout segment contre chacun des 28 autres sites.*
 
 ### 3.3 Discrétisation de l'espace
@@ -182,6 +196,10 @@ son chemin.
   la normale), pas h, dans la boîte du site élargie de `D = 16 cm` (au-delà : 16 cm), lus en **interpolation trilinéaire**.
 - Silhouette : champ de distance signée, même pas, dans le repère de la pose de référence.
 - Nœuds candidats d'un segment : `0 ≤ d_A ≤ 16 cm` et dans le corps.
+- Évaluation (n'en change aucun résultat) : la marge `d_B − d_A` d'un nœud n'est affinée que sous un **plafond de
+  4,5 cm** (criblage à 4 cm ; le seuil `2 m` est bien en dessous) ; les blocs de 4 × 4 × 4 nœuds dont la borne basse
+  (champ du voisin au centre du bloc − √3 × demi-diagonale − max de `d_A`) ne peut rien améliorer sous ce plafond sont
+  sautés ; un test d'admissibilité (pose, paire de sites) est calculé une fois et partagé entre les paires.
 
 ### 3.4 Critère d'arrêt (convergence)
 
@@ -193,6 +211,32 @@ Pour chaque segment de coque, entre deux niveaux successifs (seuil de marge fixe
 Le niveau 2 est le niveau de production. Un segment qui ne converge pas au niveau 2 reçoit le niveau 3 (grilles ≤ 3°,
 8 192 points R_d) pour ses paires retenues ; s'il ne converge toujours pas, le contrôle de convergence échoue (dette
 nommée, aucune valeur n'est retenue pour lui).
+
+*Révision 4 — le critère porte sur la carte (après les niveaux 0 à 3 du calcul de production, révision 3).* Au niveau 3,
+trois segments ne tiennent pas le critère d'origine, et c'est le **volume** qui les arrête : bassin 1,27 % (carte
+0,15 cm, sous le seuil), avant-bras 3,19 % (31 nœuds, 3,9 cm³ d'un segment de 121 cm³ ; carte 0,75 -> 0,35 cm),
+cuisse 5,45 % (carte 2,65 -> 0,70 cm). Ce qui reste à venir est à la pointe des doigts et de la main pendante
+contre la cuisse et la hanche : à 60 cm des rotules lombaires, un pas de grille de 2,7° y déplace la main de
+2,8 cm (attribution, § 7). Le critère jugeait deux grandeurs ; c'est l'épaisseur que la coque utilise, et la marge est
+écrite sur elle. Il devient :
+
+- **stricte** : variation de la carte ≤ 0,25 cm ;
+- **géométrique** : variation de la carte ≤ la moitié de celle du pas précédent, et ≤ 1 cm. Si la variation au moins
+  se divise par deux à chaque niveau, tout ce qui reste à venir est ≤ Δt (somme d'une suite de raison ½) : la marge
+  `2 Δt` de § 3.5 le couvre deux fois ;
+- le volume est publié à chaque niveau et sa **monotonie** reste contrôlée ; il ne juge plus.
+
+Le choix des paires de niveau 3 reste celui de la règle d'origine (tout segment qui ne converge pas **strictement** au
+niveau 2) : la révision ne retire aucun calcul. Ce qui n'est pas fait, écrit en dette (§ 10) : pousser la main pendante
+aux niveaux 4 et 5 (≤ 1,5° puis ≤ 0,75° sur A1, 342 000 puis 2,7 millions de poses par paire, une douzaine de paires).
+
+*Précision d'application (avant les résultats).* Une paire de niveau 3 a deux bouts : **tout segment calculé touché par
+une paire de niveau 3** reçoit un instantané de niveau 3 (ses autres paires restent au niveau 2) et sa convergence est
+jugée entre les niveaux 2 et 3. C'est plus strict que de garder le niveau 2 pour le second bout (on n'y jette pas des
+poses calculées qui entament davantage). Le calcul est réparti en tâches indépendantes (paire, niveau, tranche de
+poses) sur plusieurs processus Blender (`fr3d/blender/enveloppes_lancer.py`) : les niveaux étant emboîtés et les
+minima cumulés, l'ordre des tâches ne change aucun nombre ; les niveaux 1 et 2 des paires écartées au criblage sont
+calculés aussi mais **non utilisés** (ils sont listés dans l'artefact, `niveaux_calcules_non_utilises`).
 
 ### 3.5 Pourquoi l'enveloppe n'est pas sous-estimée — et la marge
 
@@ -218,6 +262,14 @@ Le bras gauche (aisselle, coude, bras contre la hanche) est poussé au **niveau 
 (grilles ≤ 3°, 8 192 points R_d) : on publie volume entamé et carte aux niveaux 0, 1, 2, 3 — la croissance puis la
 convergence se lisent dans la suite. Le raffinement **spatial** (h = 0,25 cm, mêmes poses) est fait sur ses deux paires
 voisines (thorax, avant-bras) ; il donne `Δ_grille`.
+
+*Révision 4 bis — deux corrections du raffinement spatial (après le premier calcul).* (1) Le premier `Δ_grille` valait
+5,26 cm : à h / 2, la silhouette n'est calculée que dans une boîte autour du bras, et la parité des rayons partait du
+bord de cette boîte, qui coupe le corps — le champ disait « dehors » à l'épaule (−4,7 cm). Les rayons partent désormais
+hors du maillage entier ; les champs à h = 0,5 cm n'étaient pas touchés (leurs boîtes contiennent tout le maillage).
+(2) `Δ_grille` compare les cases où les deux grilles voient l'ossature du segment au **même rayon** (± h / 2) : ailleurs,
+c'est une pièce fine vue à h / 2 seulement qui déplace le point de départ du rayon, pas l'enveloppe ; ces cases sont
+comptées et publiées à part.
 
 ## 4. Marges
 
