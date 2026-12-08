@@ -4,7 +4,7 @@ passe: 11
 titre: Passe du pied — ossature nue pied à plat, puis talonnée à 4 et à 5 cm
 date: 2026-12-08
 branche: fr3dv2-4-passe-pied
-commit: COMMIT_PASSE_PIED
+commit: 6b8c177
 script: fr3d/blender/planche_pied.py
 echantillons: 128
 eclairage: doux
