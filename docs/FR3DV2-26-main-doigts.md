@@ -518,3 +518,144 @@ l'index, du majeur, de l'annulaire, de l'auriculaire). Le pouce n'y entre pas (s
     d'au moins 5° ou sa translation d'au moins 0,22 cm. Alors **on corrige le placement d'abord, et on remesure** avant
     de conclure sur les longueurs.
 - La branche est donnée par ces chiffres seuls ; elle est écrite dans l'artefact (`verdict`) et dans le § 9.
+
+## 9. Recalage diagnostic — les chiffres (verdict : **les deux**)
+
+*Écrit après le commit de la méthode (`12ac17f`).* Calcul : `fr3d/blender/recalage_main.py` (un processus Blender, 46 s),
+sur les points de peau de la passe 2 (`out/surface/r1_doigts_L`, `r1_main_L`) et la pose de référence du cache FR3DV2-24.
+Chiffres bruts : `fr3d/articulations/recalage_main_b5.json`. **Rien n'a bougé dans le dépôt** : ni pose, ni B5, ni
+silhouette, ni contrôle.
+
+**Contrôle de reproduction** : l'état « avant » redonne exactement le § 7.4 : **14 910 points hors du corps sur 16 950**,
+max 4,51 cm.
+
+### 9.1 La main de la silhouette, lue sur son maillage
+
+11 422 sommets au-delà du plan du poignet, distance géodésique max 19,2 cm. Six branches brutes, une de longueur nulle
+écartée (seuil 2,5 cm), **cinq doigts** : pouce (séparé à 7,0 cm géodésiques du poignet, les quatre autres entre 10,5 et
+11,75 cm).
+
+| doigt | `|W − MCP|` (B5) | MCP → bout, silhouette (ligne médiane) | MCP → bout, B5 | résidu Kabsch du point |
+|---|---:|---:|---:|---:|
+| index | 8,12 | 9,88 | 8,70 | 0,38 |
+| majeur | 7,72 | 11,10 | 9,56 | 0,32 |
+| annulaire | 7,09 | 10,90 | 9,15 | 0,18 |
+| auriculaire | 6,85 | 9,27 | 7,17 | 0,10 |
+| (W) | | | | 0,05 |
+
+*Pour lecture seulement* (§ 8.4) : la longueur de la silhouette est une longueur d'**arc** sur des centroïdes, doigts un
+peu fléchis ; elle surestime la corde. Elle n'entre pas dans le verdict.
+
+### 9.2 Étape 1 — repère rigide du poignet
+
+Kabsch sur W + 4 MCP : **rotation 6,52°**, presque toute autour de **u** (axe de la main, ≈ pronation) : −6,24° ; autour de
+v (≈ flexion) −1,59°, de w (≈ inclinaison) +1,01°. Tout est dans les butées de B4 (pronation ±81,9°, flexion
+[−72 ; 81,9]°, inclinaison [−32,1 ; 22,1]°). **Translation de W : 1,12 cm** (c'est l'écart du poignet de la pose de
+référence au centre du poignet de la silhouette, résidu de l'ajustement du § 1.2 de FR3DV2-24).
+
+**La paume dit que le repère est bon** : points de peau de `main.L` hors du corps **4 965 → 871** sur 12 236, p95
+**0,80 → 0,08 cm**, max 1,32 → 0,61 cm. **Les doigts, eux, bougent peu** : 14 910 → 12 503 hors du corps, moyenne 0,96 →
+0,70 cm, mais le p95 monte (3,03 → 3,30 cm) parce que le pouce, qui n'est pas dans les points appariés, s'éloigne.
+
+### 9.3 Étape 2 — les angles, dans les butées
+
+Deux cycles, 43 s. Angles retenus (avant : 0 partout, le repos) :
+
+| articulation | domaine | retenu | meilleur sur le domaine élargi | note |
+|---|---|---:|---:|---|
+| pouce opposition | [0 ; 120] | 8,5 | 8,5 | |
+| pouce MCP | [−0,5 ; 60,5] | **60,5** | 135 (bord du domaine élargi) | **hors butée → ramené à la butée** |
+| pouce IP | [−0,5 ; 80,5] | **80,5** | 135 (bord) | **hors butée → ramené à la butée** |
+| index MCP / IPP / IPD | | 12,0 / **−0,5** / 13,0 | IPP : −1,75 | IPP hors butée (extension, 1,25° au-delà) |
+| majeur MCP / IPP / IPD | | 9,75 / 5,75 / 19,25 | | |
+| annulaire MCP / IPP / IPD | | 12,0 / 3,25 / 16,0 | | |
+| auriculaire MCP / IPP / IPD | | 17,25 / **−0,5** / **−0,5** | IPP : 135 (bord) ; IPD : −45 (bord) | **IPP et IPD hors butée** |
+
+Articulations qui ont bougé de plus de 0,5° : toutes sauf index IPP, auriculaire IPP et IPD (restées à la butée
+d'extension). Couplage de B5 (IPD = 0,70 IPP, MCP = 0,90 IPP) : **non observé** (majeur IPD / IPP 3,3 ; annulaire 4,9) :
+la silhouette a les IPD plus fléchies que les IPP.
+
+**Ce que les butées atteintes disent — à lire avec prudence.** Le critère (moyenne de la distance signée) récompense
+toute profondeur dans le corps, pas seulement dans le doigt correspondant de la silhouette. Pour le pouce et l'IPP de
+l'auriculaire, le meilleur angle élargi est au **bord** du domaine élargi (135°) : la phalange s'enroule dans la paume, ce
+n'est pas une posture du doigt. Ces trois articulations ne sont donc pas lisibles comme une pose de la silhouette ; elles
+disent seulement que **le pouce et l'auriculaire B5 ne sont pas dans les doigts de la silhouette dans les butées
+admissibles**. (Critère restreint au doigt correspondant : une révision de méthode, pas faite ici, § 9.6.)
+
+### 9.4 Les distances, par doigt, aux trois états (cm, + hors du corps)
+
+| doigt | état | n | hors du corps | moyenne | médiane | p95 | max |
+|---|---|---:|---:|---:|---:|---:|---:|
+| pouce | avant | 3997 | 3842 | 1,84 | 1,71 | 3,83 | 4,51 |
+| pouce | après rigide | 3997 | 3376 | 1,84 | 1,74 | 4,12 | 4,89 |
+| pouce | après angles | 3997 | 2654 | 0,38 | 0,26 | 1,57 | 1,94 |
+| index | avant | 3228 | 2534 | 0,48 | 0,58 | 1,21 | 1,53 |
+| index | après rigide | 3228 | 2542 | 0,44 | 0,55 | 1,36 | 1,67 |
+| index | après angles | 3228 | 2149 | 0,08 | 0,19 | 0,77 | 0,95 |
+| majeur | avant | 3391 | 2498 | 0,50 | 0,49 | 1,60 | 2,08 |
+| majeur | après rigide | 3391 | 2067 | 0,24 | 0,21 | 1,56 | 2,09 |
+| majeur | après angles | 3391 | 1211 | −0,24 | −0,22 | 0,59 | 0,81 |
+| annulaire | avant | 3333 | 3035 | 0,70 | 0,69 | 1,59 | 2,11 |
+| annulaire | après rigide | 3333 | 2143 | 0,27 | 0,24 | 1,46 | 2,02 |
+| annulaire | après angles | 3333 | 576 | −0,35 | −0,35 | 0,25 | 0,44 |
+| auriculaire | avant | 3001 | 3001 | 1,11 | 1,12 | 1,81 | 2,23 |
+| auriculaire | après rigide | 3001 | 2375 | 0,47 | 0,54 | 1,22 | 1,59 |
+| auriculaire | après angles | 3001 | 1637 | 0,11 | 0,08 | 0,90 | 1,18 |
+| **tous** | avant | 16950 | 14910 | 0,96 | 0,82 | 3,03 | 4,51 |
+| **tous** | après rigide | 16950 | 12503 | 0,70 | 0,54 | 3,30 | 4,89 |
+| **tous** | après angles | 16950 | 8227 | 0,01 | −0,02 | 1,05 | 1,94 |
+
+### 9.5 Tableau final, par doigt et par phalange, après les angles (cm)
+
+| doigt | phalange | n | hors du corps | moyenne | médiane | **p95 = résidu** | max | p95 avant → après rigide |
+|---|---|---:|---:|---:|---:|---:|---:|---|
+| pouce | mc | 1907 | 1229 | 0,47 | 0,37 | **1,73** | 1,94 | 1,87 → 1,89 |
+| pouce | p1 | 1459 | 1066 | 0,35 | 0,28 | **1,38** | 1,87 | 3,50 → 3,75 |
+| pouce | p2 | 631 | 359 | 0,20 | 0,07 | **1,23** | 1,42 | 4,33 → 4,71 |
+| index | p1 | 1658 | 834 | −0,18 | 0,00 | **0,52** | 0,64 | 0,97 → 0,86 |
+| index | p2 | 1161 | 929 | 0,38 | 0,45 | **0,87** | 0,95 | 1,30 → 1,44 |
+| index | p3 | 409 | 386 | 0,28 | 0,29 | **0,60** | 0,65 | 1,36 → 1,54 |
+| majeur | p1 | 1680 | 310 | −0,55 | −0,63 | **0,24** | 0,39 | 0,83 → 0,46 |
+| majeur | p2 | 1263 | 516 | 0,02 | −0,09 | **0,71** | 0,81 | 1,55 → 1,50 |
+| majeur | p3 | 448 | 385 | 0,20 | 0,21 | **0,46** | 0,51 | 1,95 → 1,95 |
+| annulaire | p1 | 1645 | 232 | −0,52 | −0,58 | **0,17** | 0,31 | 1,14 → 0,58 |
+| annulaire | p2 | 1245 | 303 | −0,17 | −0,20 | **0,31** | 0,44 | 1,58 → 1,43 |
+| annulaire | p3 | 443 | 41 | −0,23 | −0,22 | **0,02** | 0,10 | 1,98 → 1,89 |
+| auriculaire | p1 | 1470 | 225 | −0,33 | −0,33 | **0,14** | 0,33 | 1,56 → 0,93 |
+| auriculaire | p2 | 1130 | 1011 | 0,43 | 0,47 | **0,83** | 0,98 | 2,02 → 1,40 |
+| auriculaire | p3 | 401 | 401 | 0,84 | 0,83 | **1,10** | 1,18 | 1,68 → 1,08 |
+
+Bout des doigts B5 après les angles (distance signée au maillage) : pouce +1,42, index +0,11, majeur +0,32, annulaire
+−0,34, auriculaire +0,90 cm.
+
+**Où sont les points hors du corps, par tiers de l'os** (artefact, `tiers_par_os_apres_angles`) : pour index p1, majeur
+p1, annulaire p1 et p2, auriculaire p1, les points dehors sont **dans le tiers distal** (tous pour majeur p1 et annulaire
+p1 / p2 ; index p1 : 813 sur 834, auriculaire p1 : 210 sur 225), là où l'os porte la chape de
+la charnière suivante (joues de rayon 0,63 cm, largeur 1,1 cm) ; le corps de la phalange est dedans. Index p2 / p3,
+majeur p3 et auriculaire p2 / p3 sont dehors dans les trois tiers (auriculaire p3 : 401 points sur 401) (le doigt entier est à côté de celui de la
+silhouette).
+
+### 9.6 Verdict (§ 8.4) : **les deux** — corriger le placement d'abord, et remesurer
+
+- **Résidu de la main : 4,33 cm avant → 4,71 après rigide → 1,73 cm après les angles** (phalange du résidu : pouce mc).
+  **1,73 ≥ 0,22 cm** : ce n'est **pas un placement seul**.
+- **Le placement est présent** : le recalage a fait baisser le résidu de **2,60 cm** (≥ 0,22), la rotation rigide est de
+  6,5° (≥ 5°), sa translation 1,12 cm (≥ 0,22), et 12 articulations ont bougé, dont 11 de plus de 5°.
+- Branche de la règle : **« les deux »**. On corrige le placement d'abord (pose de référence de la main : la pronation
+  de ~6° et le poignet à 1,1 cm ; la flexion des doigts de la silhouette, 10 à 20° aux MCP et aux IPD), **et on remesure
+  avant de conclure sur les longueurs.**
+- **Robustesse au pouce** : sans le pouce, le résidu des quatre doigts longs vaut 2,02 → 1,95 → **1,10 cm**
+  (auriculaire p3) ; baisse 0,92 cm. Même branche.
+- **12 phalanges sur 15 restent au-dessus de 0,22 cm** (toutes sauf annulaire p1, annulaire p3, auriculaire p1). Ce
+  n'est pas encore un écart de longueur : la règle interdit de le lire comme tel avant la remesure.
+
+**Ce que la remesure devra regarder (observations, rien n'est tranché ici)** :
+1. **L'écartement des doigts** n'est pas un DDL de B5 (§ 8.3) : l'index et l'auriculaire, les doigts extérieurs, sont
+   ceux qui restent dehors sur toute leur longueur et dont les angles butent ; c'est la signature d'un écart latéral, que
+   des angles de flexion ne peuvent pas rattraper.
+2. **Le pouce** : la CMC, l'angle au repos (60°) et le plan de flexion (45°) de B5 ont été choisis pour la pince (§ B5) ;
+   le pouce de la silhouette est ailleurs, et dans les butées admissibles le critère ne le retrouve pas.
+3. **Le diamètre de la chape**, pas la longueur : sur les phalanges proximales recalées, ce qui sort est la chape de la
+   charnière suivante, pas le corps de la phalange.
+4. **Une révision possible de la méthode** (à Pepper) : critère d'angle restreint au doigt correspondant de la silhouette
+   (distance à la ligne médiane de sa branche), pour que le pouce et l'auriculaire ne s'enroulent pas dans la paume.
