@@ -111,7 +111,7 @@ planches:
     legende: "au repos, avant / après : à gauche la main de Dummy 13, bras à 10,5° de la verticale, espace bras–corps 4,64 cm (bras / thorax) ; à droite la main B5, bras à 7,0°, 3,99 cm — côté gauche, cercle sur l'espace mesuré"
     largeur_px: 2880
     script: fr3d/blender/planche_repos_bras.py
-    commit: COMMIT_RENDU
+    commit: 7d4ce74
   - fichier: trois-quarts-repos-bras.png
     vue: trois-quarts
     pose: repos
@@ -119,4 +119,4 @@ planches:
     legende: "mêmes squelettes de trois-quarts avant gauche : l'espace entre le bras et le thorax, 4,64 cm à 10,5° avec la main de Dummy 13, 3,99 cm à 7,0° avec B5 ; avant-bras / hanche 11,92 -> 10,03 cm, main / hanche 13,41 -> 11,98 cm"
     largeur_px: 2880
     script: fr3d/blender/planche_repos_bras.py
-    commit: COMMIT_RENDU
+    commit: 7d4ce74
