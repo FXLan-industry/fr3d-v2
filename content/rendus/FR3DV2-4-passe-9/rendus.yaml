@@ -5,7 +5,7 @@ titre: Épaule, poignet, colonne, cou — repris avec l'ossature actuelle (main 
 date: 2026-12-08
 branche: fr3dv2-4-etape8-prb
 commit: 590aeff
-script: fr3d/blender/rendu_epaule_poignet.py + fr3d/blender/rendu_colonne_cou.py
+script: fr3d/blender/rendu_epaule_poignet.py + fr3d/blender/rendu_colonne_cou.py + fr3d/blender/planche_repos_bras.py
 echantillons: 128
 eclairage: doux
 cotes_affichees: true
@@ -19,6 +19,13 @@ note_cotes: >
   bougé et pourquoi. Aucune n'est à relever sur l'image. Mise en page de docs/PUBLIER.md §3bis, garde de 12 px,
   contrôlée (mise_en_page.json, 0 erreur) ; cadre des planches d'épaule et de poignet élargi de 25 %, de colonne et de
   cou de 10 %.
+  Planche de repos du bras (face-repos-bras, trois-quarts-repos-bras) : ajoutée à la passe sans re-rendre les douze
+  autres, par son propre script (fr3d/blender/planche_repos_bras.py, champ script de chaque planche), son propre
+  passage (mise_en_page-repos-bras.json, rendu-repos-bras.json, même jeton que fr3d/articulations/mesures_repos_bras.json)
+  et le commit de son rendu (champ commit de chaque planche ; la géométrie reste celle de 590aeff). Les deux abductions
+  ne sont pas choisies : elles sont lues dans fr3d/articulations/mesures_c1_c3.json, section avant_apres. L'espace
+  bras–corps est mesuré sur l'ossature posée par le script de la planche (artefact mesures_repos_bras.json) ; il n'est
+  pas à relever sur l'image.
 attribution: >
   Ossature : Dummy 13 v1.0 et Dummy 13 Feminine torso, © 2024 Gabriel Rosiak (soozafone, Lucky 13 Toys),
   CC BY 4.0, printables.com/model/981111 et printables.com/model/981895 — déshabillée, attaches retirées, taille,
@@ -97,3 +104,19 @@ planches:
     sujet: cou
     legende: "de profil : la tête est portée par la membrure du cou, de la rotule basse à la tête"
     largeur_px: 2880
+  - fichier: face-repos-bras.png
+    vue: face
+    pose: repos
+    sujet: bras
+    legende: "au repos, avant / après : à gauche la main de Dummy 13, bras à 10,5° de la verticale, espace bras–corps 4,64 cm (bras / thorax) ; à droite la main B5, bras à 7,0°, 3,99 cm — côté gauche, cercle sur l'espace mesuré"
+    largeur_px: 2880
+    script: fr3d/blender/planche_repos_bras.py
+    commit: COMMIT_RENDU
+  - fichier: trois-quarts-repos-bras.png
+    vue: trois-quarts
+    pose: repos
+    sujet: bras
+    legende: "mêmes squelettes de trois-quarts avant gauche : l'espace entre le bras et le thorax, 4,64 cm à 10,5° avec la main de Dummy 13, 3,99 cm à 7,0° avec B5 ; avant-bras / hanche 11,92 -> 10,03 cm, main / hanche 13,41 -> 11,98 cm"
+    largeur_px: 2880
+    script: fr3d/blender/planche_repos_bras.py
+    commit: COMMIT_RENDU

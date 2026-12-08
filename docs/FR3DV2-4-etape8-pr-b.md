@@ -177,6 +177,38 @@ B5 serait refaire `scene_epaule_poignet` (PR A § 5). Le coude B3 est visible su
 (coudes à 90°) ; l'angle de port et le jeu main–hanche sont mesurés dans la scène pivot (`scene_mains`). Une planche
 coude dédiée à la passe 9 serait une scène à écrire : proposée à la PR C.
 
+### 4bis. Planche de repos du bras, avant / après
+
+Les douze planches de la passe 9 montrent les bras en fin de course ; aucune ne montre le **repos**, que Tony doit juger
+(« ça va » ou « trop collé au corps »). Planche ajoutée à la passe 9 **sans re-rendre les douze autres** :
+`face-repos-bras.png` et `trois-quarts-repos-bras.png` (+ `-web.jpg`), script `fr3d/blender/planche_repos_bras.py`,
+son propre passage (`mise_en_page-repos-bras.json`, `rendu-repos-bras.json`, même jeton que l'artefact
+`fr3d/articulations/mesures_repos_bras.json`). Nom : `<vue>-repos-bras.png` — `nom_planche` exige un sujet d'un mot
+(`[a-z]+`, PUBLIER § 3), `bras-avant-apres` est refusé ; l'avant / après est dans les titres et la légende.
+
+Deux squelettes entiers, jambes droites, aucune coque, aucune silhouette : **avant** = configuration `avant` (main de
+Dummy 13, côté droit en copie), abduction d'épaule **10,5°** ; **après** = configuration `apres` (B5, miroir), **7,0°**.
+Les deux angles sont **lus** dans `mesures_c1_c3.json` (`avant_apres`, `butees/C1_hanche/<côté>/abduction/bras/
+abduction_epaule_posee_deg`), pas choisis. Le bras de repos de l'ossature est vertical (0,0°, épaule -> coude) :
+l'abduction est l'angle du bras à la verticale ; l'avant-bras s'écarte en plus de l'angle de port de B3.
+
+Espace bras–corps (mesuré par le script de la planche, côté gauche ; le droit dans l'artefact) : distance minimale entre
+le membre sous l'épaule (bras de Dummy 13, coude, avant-bras, poignet, main) et le corps fixe (tronc, bassin, cuisses).
+Les pièces de B2 sont exclues du côté du bras : avec elles, le minimum tombe sur la cuvette contre le thorax (2,20 /
+2,16 cm), le jeu de l'articulation déjà mesuré par B2, pas l'espace que l'œil juge.
+
+| côté gauche | avant (D13, 10,5°) | après (B5, 7,0°) | paire après |
+|---|---:|---:|---|
+| **bras / corps (minimum, cerclé)** | **4,64 cm** | **3,99 cm** | `D13_upper_arm.L / D13_chest` |
+| avant-bras / corps | 11,92 | 10,03 | `D13_forearm.L / FR2_sq_hanche_coque_haut.L` |
+| main / corps | 13,41 | 11,98 | `FR2_sq_poignet_joue_palmaire.L / FR2_sq_hanche_coque_bande.L` |
+
+Contrôles avant rendu : `mise_en_page.controler` (cercle vide, rayon <= 1,6 × R_CERCLE, trait court hors tronc et
+cuisses, garde de 12 px) et un contrôle nouveau, `mise_en_page.controler_temoins` : les deux points témoins de la distance,
+projetés, sont dans le cercle (le cercle entoure l'espace dont l'étiquette donne la valeur) ; rouge prouvé
+(`tests/test_planche_repos_bras.py::ControleTemoins`). `fr3d.render.vues` lit aussi `mise_en_page-*.json` et relève les
+deux caméras dans l'artefact. Rendu : 128 échantillons, ~73 s pour les deux vues (Cycles CPU).
+
 ## 5. Ce qui ne se décide pas ici
 
 Le passage `provisoire -> validé` n'est pas tranché. Tous les modules restent `provisoire`. Proposition pour la PR C,

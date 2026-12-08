@@ -89,6 +89,33 @@ def controler_encarts(page: dict) -> list[str]:
     return err
 
 
+def controler_temoins(page: dict) -> list[str]:
+    """Planche de repos du bras (FR3DV2-4 étape 8, passe 9) : le cercle entoure l'espace dont l'étiquette donne la
+    valeur. Chaque relevé de `temoins` ({cercle: indice, points: les deux points témoins de la distance mesurée,
+    projetés}) doit avoir ses deux points dans le disque de son cercle. Une page qui déclare des témoins sans cercle,
+    ou un cercle de rôle « espace bras-corps » sans témoins, est une erreur."""
+    err = []
+    cercles = page["cercles"]
+    vus = set()
+    for t in page.get("temoins", []):
+        i = t["cercle"]
+        if not 0 <= i < len(cercles):
+            err.append(f"témoins {t.get('corps')} {t.get('cote')} : cercle #{i} absent")
+            continue
+        vus.add(i)
+        c = cercles[i]
+        for p in t["points"]:
+            d = math.dist(p, c["centre"])
+            if d > c["rayon"]:
+                err.append(f"témoins {t.get('corps')} {t.get('cote')} : point ({p[0]:.0f}, {p[1]:.0f}) à {d:.0f} px du "
+                           f"centre du cercle #{i}, hors du rayon {c['rayon']:.0f} px : le cercle n'entoure pas l'espace "
+                           "mesuré")
+    for i, c in enumerate(cercles):
+        if c.get("role") == "espace bras-corps" and i not in vus:
+            err.append(f"cercle #{i} (espace bras-corps) sans témoins relevés")
+    return err
+
+
 def boites_sur_figure(page: dict, occupe, garde: float) -> list[str]:
     """Boîtes (textes, plaques) qui touchent la figure projetée, garde comprise. `occupe(boite, marge)` : le
     masque de la figure (fr3d.render.etiquettes.Masque.occupe), rendu au même passage que la planche."""

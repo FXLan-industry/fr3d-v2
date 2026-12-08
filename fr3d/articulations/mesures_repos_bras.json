@@ -1,0 +1,249 @@
+{
+  "ticket": "FR3DV2-4",
+  "etape": "8, passe 9 — planche de repos du bras, avant / après",
+  "blender": "4.5.9 LTS",
+  "script": "fr3d/blender/planche_repos_bras.py",
+  "jeton": "2026-12-08T08:37:15",
+  "source_angles": {
+    "artefact": "fr3d/articulations/mesures_c1_c3.json",
+    "cle": "butees/C1_hanche/{c}/abduction/bras/abduction_epaule_posee_deg",
+    "section": "avant_apres/deltas"
+  },
+  "ossatures": {
+    "avant": {
+      "configuration": "avant",
+      "main": "dummy13",
+      "droite": "copie",
+      "elements": 355
+    },
+    "apres": {
+      "configuration": "apres",
+      "main": "b5",
+      "droite": "miroir",
+      "elements": 605
+    }
+  },
+  "coques_dans_la_scene": [],
+  "definition": "distance minimale entre les pièces portées par l'épaule (bras de Dummy 13, coude, avant-bras, poignet, main ; pièces de B2 exclues : leur jeu au thorax est celui de l'articulation, mesuré par B2) et le corps fixe (tronc, bassin, cuisses ; pièces fixes de l'épaule, clavicule, cou et tête exclus), squelette au repos, jambes droites, deux bras écartés de l'angle lu",
+  "mesures": {
+    "avant": {
+      "L": {
+        "abduction_epaule_deg": 10.5,
+        "bras_verticale_frontal_deg": {
+          "repos_ossature_deg": 0.0,
+          "pose_deg": 10.5
+        },
+        "cm": 4.6372,
+        "paire": "D13_upper_arm.L / D13_chest",
+        "temoins": [
+          [
+            12.8228,
+            -3.6632,
+            117.148
+          ],
+          [
+            8.2718,
+            -4.2541,
+            117.8139
+          ]
+        ],
+        "par_segment": {
+          "bras": {
+            "cm": 4.6372,
+            "paire": "D13_upper_arm.L / D13_chest"
+          },
+          "avant-bras": {
+            "cm": 11.9187,
+            "paire": "D13_forearm.L / FR2_sq_hanche_coque_haut.L"
+          },
+          "main": {
+            "cm": 13.4094,
+            "paire": "D13_hand.L / D13_thigh.L"
+          }
+        }
+      },
+      "R": {
+        "abduction_epaule_deg": 10.5,
+        "bras_verticale_frontal_deg": {
+          "repos_ossature_deg": 0.0,
+          "pose_deg": 10.5
+        },
+        "cm": 4.6956,
+        "paire": "D13_upper_arm.R / D13_chest",
+        "temoins": [
+          [
+            -12.8228,
+            -9.9261,
+            117.148
+          ],
+          [
+            -8.2718,
+            -8.9808,
+            117.8139
+          ]
+        ],
+        "par_segment": {
+          "bras": {
+            "cm": 4.6956,
+            "paire": "D13_upper_arm.R / D13_chest"
+          },
+          "avant-bras": {
+            "cm": 11.9187,
+            "paire": "D13_forearm.R / FR2_sq_hanche_coque_haut.R"
+          },
+          "main": {
+            "cm": 13.4094,
+            "paire": "D13_hand.R / D13_thigh.R"
+          }
+        }
+      },
+      "contacts_inattendus": []
+    },
+    "apres": {
+      "L": {
+        "abduction_epaule_deg": 7.0,
+        "bras_verticale_frontal_deg": {
+          "repos_ossature_deg": 0.0,
+          "pose_deg": 7.0
+        },
+        "cm": 3.9902,
+        "paire": "D13_upper_arm.L / D13_chest",
+        "temoins": [
+          [
+            12.1747,
+            -3.6632,
+            117.2308
+          ],
+          [
+            8.2718,
+            -4.2541,
+            117.8139
+          ]
+        ],
+        "par_segment": {
+          "bras": {
+            "cm": 3.9902,
+            "paire": "D13_upper_arm.L / D13_chest"
+          },
+          "avant-bras": {
+            "cm": 10.0281,
+            "paire": "D13_forearm.L / FR2_sq_hanche_coque_haut.L"
+          },
+          "main": {
+            "cm": 11.9779,
+            "paire": "FR2_sq_poignet_joue_palmaire.L / FR2_sq_hanche_coque_bande.L"
+          }
+        }
+      },
+      "R": {
+        "abduction_epaule_deg": 7.0,
+        "bras_verticale_frontal_deg": {
+          "repos_ossature_deg": 0.0,
+          "pose_deg": 7.0
+        },
+        "cm": 3.9902,
+        "paire": "D13_upper_arm.R / D13_chest",
+        "temoins": [
+          [
+            -12.1747,
+            -3.6632,
+            117.2308
+          ],
+          [
+            -8.2718,
+            -4.2541,
+            117.8139
+          ]
+        ],
+        "par_segment": {
+          "bras": {
+            "cm": 3.9902,
+            "paire": "D13_upper_arm.R / D13_chest"
+          },
+          "avant-bras": {
+            "cm": 10.0281,
+            "paire": "D13_forearm.R / FR2_sq_hanche_coque_haut.R"
+          },
+          "main": {
+            "cm": 11.9779,
+            "paire": "FR2_sq_poignet_joue_palmaire.R / FR2_sq_hanche_coque_bande.R"
+          }
+        }
+      },
+      "contacts_inattendus": []
+    }
+  },
+  "cameras": {
+    "bras_face": {
+      "objet": "REF_camera_bras_face",
+      "ortho_scale_cm": 413.357,
+      "resolution": [
+        2880,
+        1640
+      ],
+      "vue": "face",
+      "matrice_monde": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          -3.347816
+        ],
+        [
+          0.0,
+          -0.0,
+          -1.0,
+          -2000.0
+        ],
+        [
+          0.0,
+          1.0,
+          -0.0,
+          76.942764
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    "bras_trois-quarts": {
+      "objet": "REF_camera_bras_trois-quarts",
+      "ortho_scale_cm": 413.357,
+      "resolution": [
+        2880,
+        1640
+      ],
+      "vue": "trois-quarts",
+      "matrice_monde": [
+        [
+          0.707107,
+          -0.0,
+          0.707107,
+          1408.567749
+        ],
+        [
+          0.707107,
+          -0.0,
+          -0.707107,
+          -1419.859253
+        ],
+        [
+          0.0,
+          1.0,
+          -0.0,
+          76.942764
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    }
+  },
+  "erreurs": []
+}
