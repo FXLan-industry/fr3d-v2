@@ -1,0 +1,321 @@
+{
+ "ticket": "FR3DV2-24",
+ "passe": "révision 6, preuve de complétude d'avant_bras.L au niveau 3 — ÉCHOUÉE (budget) ; docs/FR3DV2-24-enveloppes.md § 7.4. Copie versionnée de out/enveloppes/preuves/avant_bras.L.json : l'assemblage ne lit que la copie du cache, et cette preuve n'y est pas valide.",
+ "commande": "blender -b --factory-startup --python-exit-code 1 --python fr3d/blender/enveloppes.py -- --mode final --cache out/enveloppes --resultats out/enveloppes/resultats --certifier avant_bras.L",
+ "code": "d4a6e5d",
+ "segment": "avant_bras.L",
+ "niveau": 3,
+ "niveau_precedent": 2,
+ "methode": "révision 6 (§ 3.8) : branch-and-bound, borne de Lipschitz K_champ · ‖G‖, feuille L·r ≤ 0,05 cm, élagage des cellules non admissibles",
+ "seuil_cm": 0.35,
+ "tolerance_feuille_cm": 0.05,
+ "budget": {
+  "cellules": 3000000,
+  "secondes": 2400
+ },
+ "budget_depasse": true,
+ "duree_s": 1431.9,
+ "paires": {
+  "avant_bras.L / bassin": {
+   "K_champ": 1.7321,
+   "L_max_cm_par_rad": 91.6,
+   "cellules_evaluees": 3000001,
+   "noeuds_elagues_f": 5661941,
+   "cellules_non_admissibles": 1067700,
+   "feuilles": 637421,
+   "feuilles_indecises": 490277,
+   "contre_exemples": 171685,
+   "L_g_cm_par_rad": 100.4,
+   "duree_s": 1431.6
+  }
+ },
+ "cases": [
+  {
+   "t": 0.3,
+   "secteur": 3,
+   "direction": "médial-avant",
+   "e_prec_cm": 2.1,
+   "e_n_cm": 1.0,
+   "e_bas_cm": 0.0,
+   "cause_n": "bassin",
+   "noeuds": 14,
+   "contre_exemples": 0,
+   "s_bas_min_cm": 0.2888,
+   "certifiee": false,
+   "verdict": "certification échouée : budget dépassé"
+  },
+  {
+   "t": 0.4,
+   "secteur": 0,
+   "direction": "avant",
+   "e_prec_cm": 0.85,
+   "e_n_cm": 0.0,
+   "e_bas_cm": 0.0,
+   "cause_n": "bassin",
+   "noeuds": 3,
+   "contre_exemples": 171685,
+   "s_bas_min_cm": 0.1902,
+   "certifiee": false,
+   "verdict": "certification échouée : budget dépassé"
+  },
+  {
+   "t": 0.5,
+   "secteur": 3,
+   "direction": "médial-avant",
+   "e_prec_cm": 0.45,
+   "e_n_cm": 0.15,
+   "e_bas_cm": 0.0,
+   "cause_n": "bassin",
+   "noeuds": 6,
+   "contre_exemples": 0,
+   "s_bas_min_cm": 0.35,
+   "certifiee": false,
+   "verdict": "certification échouée : budget dépassé"
+  },
+  {
+   "t": 0.5,
+   "secteur": 4,
+   "direction": "médial",
+   "e_prec_cm": 0.45,
+   "e_n_cm": 0.15,
+   "e_bas_cm": 0.0,
+   "cause_n": "bassin",
+   "noeuds": 6,
+   "contre_exemples": 0,
+   "s_bas_min_cm": 0.35,
+   "certifiee": false,
+   "verdict": "certification échouée : budget dépassé"
+  },
+  {
+   "t": 0.5,
+   "secteur": 8,
+   "direction": "arrière",
+   "e_prec_cm": 0.75,
+   "e_n_cm": 0.4,
+   "e_bas_cm": 0.15,
+   "cause_n": "cuisse.L",
+   "noeuds": 10,
+   "contre_exemples": 0,
+   "s_bas_min_cm": 0.35,
+   "certifiee": false,
+   "verdict": "certification échouée : budget dépassé"
+  },
+  {
+   "t": 0.5,
+   "secteur": 9,
+   "direction": "arrière",
+   "e_prec_cm": 1.35,
+   "e_n_cm": 1.0,
+   "e_bas_cm": 0.0,
+   "cause_n": "cuisse.L",
+   "noeuds": 16,
+   "contre_exemples": 0,
+   "s_bas_min_cm": 0.35,
+   "certifiee": false,
+   "verdict": "certification échouée : budget dépassé"
+  }
+ ],
+ "exemples_de_contre_exemples": [
+  {
+   "paire": "avant_bras.L / bassin",
+   "noeud": 31846,
+   "pose": {
+    "A1.flexion": -4.2101,
+    "A1.inclinaison": 35.3469,
+    "A1.rotation": -23.6125
+   },
+   "marge_cm": 0.334
+  },
+  {
+   "paire": "avant_bras.L / bassin",
+   "noeud": 31846,
+   "pose": {
+    "A1.flexion": -4.2313,
+    "A1.inclinaison": 35.365,
+    "A1.rotation": -23.6125
+   },
+   "marge_cm": 0.332
+  },
+  {
+   "paire": "avant_bras.L / bassin",
+   "noeud": 31846,
+   "pose": {
+    "A1.flexion": -4.2313,
+    "A1.inclinaison": 35.3469,
+    "A1.rotation": -23.6125
+   },
+   "marge_cm": 0.3331
+  },
+  {
+   "paire": "avant_bras.L / bassin",
+   "noeud": 31846,
+   "pose": {
+    "A1.flexion": -4.2526,
+    "A1.inclinaison": 35.365,
+    "A1.rotation": -23.5894
+   },
+   "marge_cm": 0.3325
+  },
+  {
+   "paire": "avant_bras.L / bassin",
+   "noeud": 31846,
+   "pose": {
+    "A1.flexion": -4.2526,
+    "A1.inclinaison": 35.365,
+    "A1.rotation": -23.6125
+   },
+   "marge_cm": 0.3311
+  },
+  {
+   "paire": "avant_bras.L / bassin",
+   "noeud": 31846,
+   "pose": {
+    "A1.flexion": -4.2526,
+    "A1.inclinaison": 35.3469,
+    "A1.rotation": -23.5894
+   },
+   "marge_cm": 0.3335
+  },
+  {
+   "paire": "avant_bras.L / bassin",
+   "noeud": 31846,
+   "pose": {
+    "A1.flexion": -4.2526,
+    "A1.inclinaison": 35.3469,
+    "A1.rotation": -23.6125
+   },
+   "marge_cm": 0.3322
+  },
+  {
+   "paire": "avant_bras.L / bassin",
+   "noeud": 31846,
+   "pose": {
+    "A1.flexion": -4.2101,
+    "A1.inclinaison": 35.3289,
+    "A1.rotation": -23.6125
+   },
+   "marge_cm": 0.335
+  },
+  {
+   "paire": "avant_bras.L / bassin",
+   "noeud": 31846,
+   "pose": {
+    "A1.flexion": -4.2101,
+    "A1.inclinaison": 35.3108,
+    "A1.rotation": -23.6125
+   },
+   "marge_cm": 0.3361
+  },
+  {
+   "paire": "avant_bras.L / bassin",
+   "noeud": 31846,
+   "pose": {
+    "A1.flexion": -4.2101,
+    "A1.inclinaison": 35.2927,
+    "A1.rotation": -23.6125
+   },
+   "marge_cm": 0.3371
+  },
+  {
+   "paire": "avant_bras.L / bassin",
+   "noeud": 31846,
+   "pose": {
+    "A1.flexion": -4.2101,
+    "A1.inclinaison": 35.2747,
+    "A1.rotation": -23.6125
+   },
+   "marge_cm": 0.3382
+  },
+  {
+   "paire": "avant_bras.L / bassin",
+   "noeud": 31846,
+   "pose": {
+    "A1.flexion": -4.2526,
+    "A1.inclinaison": 35.3108,
+    "A1.rotation": -23.5663
+   },
+   "marge_cm": 0.3369
+  },
+  {
+   "paire": "avant_bras.L / bassin",
+   "noeud": 31846,
+   "pose": {
+    "A1.flexion": -4.2313,
+    "A1.inclinaison": 35.3289,
+    "A1.rotation": -23.5894
+   },
+   "marge_cm": 0.3354
+  },
+  {
+   "paire": "avant_bras.L / bassin",
+   "noeud": 31846,
+   "pose": {
+    "A1.flexion": -4.2313,
+    "A1.inclinaison": 35.3289,
+    "A1.rotation": -23.6125
+   },
+   "marge_cm": 0.3341
+  },
+  {
+   "paire": "avant_bras.L / bassin",
+   "noeud": 31846,
+   "pose": {
+    "A1.flexion": -4.2313,
+    "A1.inclinaison": 35.3108,
+    "A1.rotation": -23.5894
+   },
+   "marge_cm": 0.3365
+  },
+  {
+   "paire": "avant_bras.L / bassin",
+   "noeud": 31846,
+   "pose": {
+    "A1.flexion": -4.2313,
+    "A1.inclinaison": 35.3108,
+    "A1.rotation": -23.6125
+   },
+   "marge_cm": 0.3351
+  },
+  {
+   "paire": "avant_bras.L / bassin",
+   "noeud": 31846,
+   "pose": {
+    "A1.flexion": -4.2526,
+    "A1.inclinaison": 35.3289,
+    "A1.rotation": -23.5894
+   },
+   "marge_cm": 0.3345
+  },
+  {
+   "paire": "avant_bras.L / bassin",
+   "noeud": 31846,
+   "pose": {
+    "A1.flexion": -4.2526,
+    "A1.inclinaison": 35.3289,
+    "A1.rotation": -23.6125
+   },
+   "marge_cm": 0.3332
+  },
+  {
+   "paire": "avant_bras.L / bassin",
+   "noeud": 31846,
+   "pose": {
+    "A1.flexion": -4.2526,
+    "A1.inclinaison": 35.3108,
+    "A1.rotation": -23.5894
+   },
+   "marge_cm": 0.3356
+  },
+  {
+   "paire": "avant_bras.L / bassin",
+   "noeud": 31846,
+   "pose": {
+    "A1.flexion": -4.2526,
+    "A1.inclinaison": 35.3108,
+    "A1.rotation": -23.6125
+   },
+   "marge_cm": 0.3342
+  }
+ ],
+ "noeuds_prouves": 39
+}

@@ -622,3 +622,65 @@ la marge sur la face, ou sur le bord admissible (2 DDL libres). Si le minimum es
 complétude** que demande la correction de Pepper. Coût estimé : quelques dizaines d'évaluations par nœud, pour les
 nœuds sous 1 cm de marge, soit de l'ordre de la minute par paire. C'est une révision de méthode, à écrire avant tout
 calcul.
+
+### 7.4 Preuve de complétude d'avant_bras.L (révision 6) — certification échouée, la passe s'arrête
+
+Méthode de § 3.8, écrite et committée avant le calcul (`6a5fabd`), code `d4a6e5d`. Commande :
+`enveloppes.py -- --mode final ... --certifier avant_bras.L`, 1 432 s. Résultat brut :
+`fr3d/articulations/enveloppes_preuve_avant_bras.json`.
+
+**Six cases, pas trois.** Entre les niveaux 2 et 3, six cases dépassent 0,25 cm. Le § 7.2 ne listait que les trois plus
+grandes ; les trois autres sont à t = 0,5 (secteurs 3, 4 et 8 : 0,30 à 0,35 cm). 39 nœuds sont à prouver.
+
+**Constantes mesurées.** `K` du champ du bassin = 1,732 (le maximum trilinéaire √3 est atteint : les valeurs voisines
+diffèrent de `h` sur chaque axe). Bras de levier maximal `L` = 91,6 cm/rad. Le test d'admissibilité de la paire donne
+`L_g` = 100,4 cm/rad. Une feuille demande donc `r ≤ 0,05 / 91,6 ≈ 5,5 × 10⁻⁴ rad` (0,03°).
+
+| case | e niveau 2 → 3 (cm) | cause | nœuds | e_bas (cm) | contre-exemples | verdict |
+|---|---|---|---:|---:|---:|---|
+| t = 0,3, médial-avant | 2,10 → 1,00 | bassin | 14 | 0,00 | 0 | **échouée : budget dépassé** |
+| t = 0,4, avant | 0,85 → 0,00 | bassin | 3 | 0,00 | 171 685 | **échouée : budget dépassé** (contre-exemples réels, voir ci-dessous) |
+| t = 0,5, médial-avant | 0,45 → 0,15 | bassin | 6 | 0,00 | 0 | **échouée : budget dépassé** |
+| t = 0,5, médial | 0,45 → 0,15 | bassin | 6 | 0,00 | 0 | **échouée : budget dépassé** |
+| t = 0,5, arrière | 0,75 → 0,40 | cuisse.L | 10 | 0,15 | 0 | **échouée : budget dépassé** |
+| t = 0,5, arrière | 1,35 → 1,00 | cuisse.L | 16 | 0,00 | 0 | **échouée : budget dépassé** |
+
+**Budget.** La première paire, `avant_bras.L / bassin`, a épuisé les 3 × 10⁶ cellules en 1 432 s. Les 9 autres paires
+du segment n'ont **pas été évaluées**. Ses comptes :
+- 5,66 × 10⁶ nœuds élagués par `f` ;
+- 1 067 700 cellules certifiées non admissibles ;
+- 637 421 feuilles, dont 490 277 indécises.
+
+Les `e_bas` du tableau ne sont donc pas des bornes prouvées. Ce sont les épaisseurs relues avec les feuilles indécises
+de cette seule paire, à budget épuisé.
+
+**Pourquoi le budget saute.** Le contact le plus profond est sur le **bord du domaine admissible** (§ 7.3) : la surface de
+l'espace des poses où l'avant-bras arrive à τ = 0,3 cm dans le bassin. Juste au-delà de ce bord, `f < 0,35 cm`. Une
+cellule qui le chevauche ne peut être élaguée ni par `f`, ni par l'admissibilité, et elle doit être coupée jusqu'à la
+feuille. La recherche **pave donc une surface** de l'espace des poses à 0,03° près, avec un nombre de cellules en `1/r²`.
+C'est ce que disent les 1,07 million de cellules non admissibles et les 490 000 feuilles indécises. L'estimation
+« de l'ordre de la minute par paire » du § 7.3 valait pour une minimisation locale, **pas** pour une preuve : elle était
+fausse pour la preuve.
+
+**Les contre-exemples sont réels, et petits.** Ce sont des poses admissibles (test complet de § 2.2 au centre de la
+feuille) que la grille du niveau 3 n'a pas. Exemple : flexion −4,21°, inclinaison 35,35°, rotation −23,61°. En ces poses,
+un nœud que la grille plaçait à `s ≥ 0,35 cm` est à **0,331 à 0,338 cm** (20 exemples enregistrés). C'est le
+« bout d'amplitude » : une pose admissible plus près du contact que la projection en 6 pas de la grille. Ce nœud est
+dans la case t = 0,4, **déjà nulle au niveau 3** : sa valeur ne change pas. Mais la preuve montre que **la grille du
+niveau 3 est trop généreuse**, de quelques centièmes de cm sur ce nœud. La correction de Pepper est vérifiée sur un cas
+réel.
+
+**Arrêt.** Les deux conditions d'échec du brief sont réunies : budget dépassé, et une pose admissible plus profonde que
+la grille. `cuisse.L` n'est pas lancée, aucun essai n'est consommé, et l'assemblage n'est pas tenté.
+
+**Ce qui se présente (pas tranché, pas lancé).** Ces deux options ne s'excluent pas :
+(a) **une preuve qui tient compte du bord.** Sur une cellule qui chevauche le bord, les poses admissibles vérifient `g ≥ −τ`. Il faudrait
+borner `f` sur cette seule partie, par exemple en propageant le contact du point le plus enfoncé au nœud par
+l'inégalité triangulaire sur les champs, au lieu de couper jusqu'à 0,03°. C'est une révision 7, à écrire avant tout
+calcul.
+(b) **Accepter une tolérance plus large** sur la marge, `L · r ≤ 0,15 cm` au lieu de 0,05 (environ 9 fois moins de
+cellules sur une surface), et répartir les paires et les cellules de départ sur 12 processus. Budget à fixer avant ;
+de l'ordre de 10⁷ cellules par paire si la surface domine.
+Les contre-exemples, eux, ne disparaîtront avec aucune des deux. Ils disent que le niveau 3 surestime l'enveloppe de
+quelques centièmes de cm près des contacts. Il faudra ou bien les absorber dans la marge (0,175 cm est très au-dessus),
+ou bien les intégrer aux poses : c'est une décision de méthode.
