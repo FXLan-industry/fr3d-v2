@@ -648,6 +648,10 @@ def preuve_valide(niveaux: list[dict], preuve: dict | None) -> tuple[bool, list[
     return not pb, pb
 
 
+POCHE_CONTACT = "contact mesuré"
+POCHE_PRUDENCE = "non prouvée, retirée par prudence"
+
+
 def prudence_admise(niveaux: list[dict]) -> bool:
     """La règle prudente (§ 3.9) ne s'applique qu'à un segment dont le CHAMP tient (p99 ≤ 0,25 cm au dernier pas) :
     elle retire les poches de la carte, elle ne répare pas un champ instable."""
@@ -675,6 +679,15 @@ def prudence_valide(niveaux: list[dict], prudence: dict | None, gabarit: set | N
         pb.append(f"poches ≠ cases qui bougent {sorted(attendues)}")
     seuil = seuil_fixe()
     for p in poches:
+        # deux statuts distincts (§ 7.4) : « contact mesuré » si et seulement si la grille du dernier niveau met la case
+        # à 0,00 cm ; sinon « non prouvée, retirée par prudence », avec sa raison
+        e_n = niveaux[-1]["carte"][REGLE["stations"].index(round(p["t"], 1))][p["secteur"]]
+        attendu = POCHE_CONTACT if e_n is not None and e_n <= 1e-9 else POCHE_PRUDENCE
+        if p.get("statut_poche") != attendu:
+            pb.append(f"poche t={p['t']} s{p['secteur']} : statut « {p.get('statut_poche')} » ≠ « {attendu} » "
+                      f"(épaisseur de la grille {e_n} cm)")
+        if not p.get("raison"):
+            pb.append(f"poche t={p['t']} s{p['secteur']} : statut sans raison")
         for n in p.get("noeuds", []):
             v = n.get("valeur_prudente_cm")
             doit_sortir = v is None or v < seuil - 1e-9

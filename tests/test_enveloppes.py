@@ -564,9 +564,42 @@ class RougeConvergence(unittest.TestCase):
         sortis, gardes = g[:2], g[2:]
         e["gabarit"] = {"plages": ce.rle(gardes), "noeuds": len(gardes), "seuil_cm": 0.35}
         e["statut"] = "poches retirées (règle prudente)"
-        e["prudence"] = {"niveau": 2, "poches": [{"t": 0.3, "secteur": 3, "e_prudente_cm": 0.0, "noeuds": [
+        e["prudence"] = {"niveau": 2, "poches": [{"t": 0.3, "secteur": 3, "e_prudente_cm": 0.0,
+                                                  "statut_poche": ce.POCHE_CONTACT, "raison": "épaisseur 0,00 cm",
+                                                  "noeuds": [
             {"noeud": list(n), "valeur_prudente_cm": None, "statut": "non prouvé", "sort": True} for n in sortis]}]}
         return a
+
+    def _deux_poches(self):
+        """Une poche à 0,00 cm dans la grille (contact mesuré) et une poche qui garde 0,4 cm (non prouvée)."""
+        a = self._prudent()
+        e = a["segments"]["avant_bras.L"]
+        nv = e["convergence"]["niveaux"]
+        nv[1]["carte"][7][9] = 1.35
+        nv[2]["carte"][7][9] = 0.4
+        e["carte"]["epaisseur_cm"][7][9] = 0.0
+        e["prudence"]["poches"].append({"t": 0.5, "secteur": 9, "e_prudente_cm": 0.0, "statut_poche": ce.POCHE_PRUDENCE,
+                                        "raison": "paire cuisse.L / avant_bras.L jamais évaluée", "noeuds": []})
+        return a
+
+    def test_deux_statuts_distincts(self):
+        self.assertEqual(ce.controle_convergence(self._deux_poches())[1], [])
+
+    def test_rouge_contact_mesure_sur_une_case_non_nulle(self):
+        # « contact mesuré » sur une case que la grille garde à 0,4 cm : faux, le contact n'est pas observé
+        a = self._deux_poches()
+        a["segments"]["avant_bras.L"]["prudence"]["poches"][1]["statut_poche"] = ce.POCHE_CONTACT
+        self.assertTrue(any("statut" in e for e in ce.controle_convergence(a)[1]))
+
+    def test_rouge_contact_observe_appele_non_prouve(self):
+        a = self._deux_poches()
+        a["segments"]["avant_bras.L"]["prudence"]["poches"][0]["statut_poche"] = ce.POCHE_PRUDENCE
+        self.assertTrue(any("statut" in e for e in ce.controle_convergence(a)[1]))
+
+    def test_rouge_poche_sans_raison(self):
+        a = self._deux_poches()
+        a["segments"]["avant_bras.L"]["prudence"]["poches"][1]["raison"] = ""
+        self.assertTrue(any("raison" in e for e in ce.controle_convergence(a)[1]))
 
     def test_prudence_valide(self):
         self.assertEqual(ce.controle_convergence(self._prudent())[1], [])

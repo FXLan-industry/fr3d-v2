@@ -1281,6 +1281,35 @@ def noeuds_des_cases(S, s, s_n, c_n, axes, cases):
     return noeuds_case, tous
 
 
+def statut_de_poche(s, e_n, cause_n, t, j, preuve):
+    """Les deux statuts distincts d'une poche (§ 7.4, demande de Pepper, lecture stricte) :
+    - « contact mesuré » : la case est à 0,00 cm dans la grille du dernier niveau ; sa pose témoin est admissible et
+      entame jusqu'à l'ossature : le contact est OBSERVÉ, pas déduit ;
+    - « non prouvée, retirée par prudence » : tout le reste, avec la raison tirée de la preuve (quelle qu'en soit la
+      version) : paire jamais évaluée, recherche interrompue (feuilles abaissées par une recherche non finie, qui ne
+      borne rien), valeur d'initialisation (rien d'abaissé, recherche interrompue), ou aucune preuve calculée."""
+    if e_n is not None and e_n <= 1e-9:
+        return {"statut_poche": ce.POCHE_CONTACT, "raison": "épaisseur 0,00 cm dans la grille du dernier niveau : "
+                                                             "pose témoin admissible, contact observé"}
+    if not isinstance(preuve, dict):
+        return {"statut_poche": ce.POCHE_PRUDENCE, "raison": "aucune preuve calculée"}
+    case = next((c for c in preuve.get("cases", []) if round(c["t"], 1) == round(t, 1) and c["secteur"] == j), None)
+    paire = " / ".join(sorted((s, cause_n))) if cause_n else None
+    d = (preuve.get("paires") or {}).get(paire)
+    if case is None:
+        raison = "case absente de la preuve"
+    elif d is None or d.get("non_evaluee") or d.get("cellules_evaluees", 0) == 0:
+        raison = f"paire {paire} jamais évaluée (budget épuisé sur une paire précédente)"
+    elif not d.get("finie", False):
+        b = case.get("s_bas_min_cm", case.get("borne_basse_min_cm"))
+        raison = (f"recherche interrompue sur {paire} : {b} cm est le minimum des feuilles examinées, il ne borne rien"
+                  if b is not None and b < ce.seuil_fixe() - 1e-9 else
+                  f"valeur d'initialisation : la recherche sur {paire}, interrompue, n'a rien abaissé ; rien n'est prouvé")
+    else:
+        raison = "nœud(s) sans borne réelle"
+    return {"statut_poche": ce.POCHE_PRUDENCE, "raison": raison}
+
+
 def prudence(ctx, S, s, axes, sil, niveaux, preuve):
     """Règle prudente (§ 3.9, Pepper, sans marge ajoutée) sur l'état COURANT de S (dernier niveau) : chaque case qui
     perd plus de 0,25 cm entre les deux derniers niveaux est une poche ; ses nœuds prennent la valeur prudente
@@ -1312,9 +1341,11 @@ def prudence(ctx, S, s, axes, sil, niveaux, preuve):
                            "statut": "non prouvé" if val is None else ("sous le seuil" if val < seuil else "prouvé"),
                            "sort": bool(sort)})
         i_st = R["stations"].index(t)
+        e_n = c_n["epaisseur_cm"][i_st][j]
+        cause_n = c_n["cause"][i_st][j]
         poches.append({"t": t, "secteur": j, "direction": c_n["noms_secteurs"][j],
-                       "e_prec_cm": niveaux[-2]["carte"][i_st][j], "e_n_cm": c_n["epaisseur_cm"][i_st][j],
-                       "cause_n": c_n["cause"][i_st][j], "noeuds": noeuds})
+                       "e_prec_cm": niveaux[-2]["carte"][i_st][j], "e_n_cm": e_n, "cause_n": cause_n,
+                       **statut_de_poche(s, e_n, cause_n, t, j, preuve), "noeuds": noeuds})
     par = S.par_paire
     S.par_paire = {"prudence": (s_mod.astype(np.float32), np.zeros(len(s_mod), np.int32))}
     S._ch_s = None

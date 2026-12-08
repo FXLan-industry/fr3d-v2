@@ -701,14 +701,28 @@ sur 171 685.
 
 Règle prudente (§ 3.9) : valeur prudente = min(observé, borne basse réelle). Sans borne réelle, « non prouvé ».
 
-| case | e niveau 2 → 3 (cm) | cause | nœuds | observé (cm) | borne basse réelle | ce que l'artefact affichait | valeur prudente | effet |
+**Deux statuts distincts (demande de Pepper, lecture stricte).** Ce sont des valeurs du code et de l'artefact
+(`statut_poche` de chaque poche, `ce.POCHE_CONTACT` et `ce.POCHE_PRUDENCE`), vérifiées par le contrôle 6, chacune avec
+son test rouge. Ce ne sont pas des mots du seul document.
+- **« contact mesuré »** si et seulement si la grille du dernier niveau met la case à **0,00 cm** : sa pose témoin est
+  admissible et entame jusqu'à l'ossature. Le contact est **observé, pas déduit**.
+- **« non prouvée, retirée par prudence »** pour toutes les autres, avec la raison propre à chacune, tirée de la preuve.
+- Écrire « contact mesuré » sur 0,2888 ou 0,1902 serait **faux** : ce sont les minima des feuilles examinées par une
+  recherche interrompue, et une recherche interrompue ne borne rien.
+
+| case | e niveau 2 → 3 (cm) | cause | nœuds | observé (cm) | ce que l'artefact affichait | valeur prudente | **statut de la poche** | raison |
 |---|---|---|---:|---:|---|---|---|---|
-| t = 0,3, médial-avant | 2,10 → 1,00 | bassin | 14 | — | **non prouvée** (recherche interrompue) | 0,2888 (feuilles d'une recherche interrompue) | non prouvée | sort |
-| t = 0,4, avant | 0,85 → 0,00 | bassin | 3 | ≤ 0,3311 | **non prouvée** (recherche interrompue) | 0,1902 (idem) | non prouvée (observé ≤ 0,3311 < 0,35) | sort |
-| t = 0,5, médial-avant | 0,45 → 0,15 | bassin | 6 | — | **non prouvée** | 0,35 = valeur d'initialisation | non prouvée | sort |
-| t = 0,5, médial | 0,45 → 0,15 | bassin | 6 | — | **non prouvée** | 0,35 = valeur d'initialisation | non prouvée | sort |
-| t = 0,5, arrière | 0,75 → 0,40 | cuisse.L | 10 | — | **non prouvée** (paire non évaluée) | 0,35 = valeur d'initialisation | non prouvée | sort |
-| t = 0,5, arrière | 1,35 → 1,00 | cuisse.L | 16 | — | **non prouvée** (paire non évaluée) | 0,35 = valeur d'initialisation | non prouvée | sort |
+| t = 0,3, médial-avant | 2,10 → 1,00 | bassin | 14 | — | 0,2888 | non prouvée → sort | **non prouvée, retirée par prudence** | recherche interrompue : 0,2888 est le minimum des feuilles examinées, il ne borne rien |
+| t = 0,4, avant | 0,85 → **0,00** | bassin | 3 | ≤ 0,3311 | 0,1902 | non prouvée → sort | **contact mesuré** | épaisseur 0,00 cm dans la grille du niveau 3 : contact observé. C'est le **seul** contact mesuré du tableau |
+| t = 0,5, médial-avant | 0,45 → 0,15 | bassin | 6 | — | 0,35 | non prouvée → sort | **non prouvée, retirée par prudence** | valeur d'initialisation : la recherche sur le bassin, interrompue, n'a rien abaissé |
+| t = 0,5, médial | 0,45 → 0,15 | bassin | 6 | — | 0,35 | non prouvée → sort | **non prouvée, retirée par prudence** | valeur d'initialisation (idem) |
+| t = 0,5, arrière | 0,75 → 0,40 | cuisse.L | 10 | — | 0,35 | non prouvée → sort | **non prouvée, retirée par prudence** | paire `avant_bras.L / cuisse.L` jamais évaluée |
+| t = 0,5, arrière | 1,35 → 1,00 | cuisse.L | 16 | — | 0,35 | non prouvée → sort | **non prouvée, retirée par prudence** | paire `avant_bras.L / cuisse.L` jamais évaluée |
+
+Décompte : 1 contact mesuré. 5 cases non prouvées : 1 par recherche interrompue, 2 par valeur d'initialisation, 2 par
+paire jamais évaluée. Le brief comptait « deux du bassin par recherche interrompue », mais l'une des deux est t = 0,4,
+qui est le contact mesuré. Les deux cases « valeur d'initialisation » relèvent elles aussi d'une recherche interrompue :
+rien n'y avait encore été abaissé.
 
 **Ce que la correction change dans le statut.** Plus aucun nœud ne peut passer pour prouvé. `convergé sur preuve` est
 refusé à `avant_bras.L` : la preuve est d'avant la correction, sa recherche n'est pas finie, et ses nœuds sont non
