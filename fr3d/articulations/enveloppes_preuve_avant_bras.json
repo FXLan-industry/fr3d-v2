@@ -1,6 +1,7 @@
 {
  "ticket": "FR3DV2-24",
  "passe": "révision 6, preuve de complétude d'avant_bras.L au niveau 3 — ÉCHOUÉE (budget) ; docs/FR3DV2-24-enveloppes.md § 7.4. Copie versionnée de out/enveloppes/preuves/avant_bras.L.json : l'assemblage ne lit que la copie du cache, et cette preuve n'y est pas valide.",
+ "avertissement": "Calculé AVANT la correction de s_bas (§ 3.9) : s_bas démarrait au seuil. s_bas_min_cm = 0.35 veut dire « rien n'a abaissé la borne », jamais « prouvé » ; et les valeurs abaissées (0.2888, 0.1902) viennent d'une recherche interrompue au budget, elles ne bornent rien. Aucun nœud de ce fichier n'est prouvé. Lecture corrigée : docs § 7.4.",
  "commande": "blender -b --factory-startup --python-exit-code 1 --python fr3d/blender/enveloppes.py -- --mode final --cache out/enveloppes --resultats out/enveloppes/resultats --certifier avant_bras.L",
  "code": "d4a6e5d",
  "segment": "avant_bras.L",

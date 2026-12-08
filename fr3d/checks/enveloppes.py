@@ -579,7 +579,7 @@ def converge(niveaux: list[dict]) -> tuple[bool, float, float]:
     return ok, dv, dt
 
 
-def statut(segment: str, niveaux: list[dict], preuve: dict | None = None) -> str | None:
+def statut(segment: str, niveaux: list[dict], preuve: dict | None = None, prudence: dict | None = None) -> str | None:
     """Statut d'un segment (révision 5, § 3.7, point 3) : « reporté » (nommé dans la règle avec sa raison), « convergé »,
     « borne supérieure » (critère non tenu au dernier essai autorisé, nommé dans la règle), sinon None (échec)."""
     if segment in REGLE["reportes"]:
@@ -588,6 +588,8 @@ def statut(segment: str, niveaux: list[dict], preuve: dict | None = None) -> str
         return "convergé"
     if preuve is not None and preuve_valide(niveaux, preuve)[0]:
         return "convergé sur preuve"     # révision 6 (§ 3.8)
+    if prudence is not None and prudence_valide(niveaux, prudence)[0]:
+        return "poches retirées (règle prudente)"     # § 3.9
     kmax = REGLE["borne_superieure"].get(segment)
     # correction de Pepper (§ 3.7 point 3) : la carte la plus fine majore l'enveloppe ; sans preuve de complétude écrite
     # dans la règle, elle n'est pas sûre et le segment reste non convergé
@@ -634,6 +636,56 @@ def preuve_valide(niveaux: list[dict], preuve: dict | None) -> tuple[bool, list[
         pb.append("calcul de la preuve vide")
     if preuve.get("budget_depasse"):
         pb.append("budget dépassé")
+    # correction de s_bas (2026-12-08) : une borne non calculée n'est pas une borne ; « non prouvé » refuse le statut
+    if preuve.get("version") != 2 or not preuve.get("toutes_paires_finies"):
+        pb.append("preuve d'avant la correction de s_bas, ou une paire n'a pas fini sa recherche")
+    for p, d in (preuve.get("paires") or {}).items():
+        if not d.get("finie"):
+            pb.append(f"paire {p} : recherche non finie (budget, ou non évaluée)")
+    for c in cases:
+        if c.get("noeuds_non_prouves", 1) != 0:
+            pb.append(f"case t={c['t']} secteur {c['secteur']} : {c.get('noeuds_non_prouves')} nœud(s) non prouvé(s)")
+    return not pb, pb
+
+
+def prudence_admise(niveaux: list[dict]) -> bool:
+    """La règle prudente (§ 3.9) ne s'applique qu'à un segment dont le CHAMP tient (p99 ≤ 0,25 cm au dernier pas) :
+    elle retire les poches de la carte, elle ne répare pas un champ instable."""
+    if len(niveaux) < 2 or converge(niveaux)[0]:
+        return False
+    p99 = niveaux[-1].get("champ_p99_cm")
+    return p99 is not None and p99 <= REGLE["seuil_champ_p99_cm"]
+
+
+def prudence_valide(niveaux: list[dict], prudence: dict | None, gabarit: set | None = None,
+                    carte: list | None = None) -> tuple[bool, list[str]]:
+    """§ 3.9 : les poches sont exactement les cases qui bougent ; un nœud ne reste dans l'enveloppe que s'il est PROUVÉ
+    (valeur prudente calculée et ≥ seuil) ; un nœud non prouvé ou sous le seuil sort, et n'est pas dans le gabarit ;
+    l'épaisseur prudente de chaque poche est celle de la carte publiée."""
+    pb = []
+    if not isinstance(prudence, dict):
+        return False, ["pas de dossier de prudence"]
+    if not prudence_admise(niveaux):
+        pb.append("règle prudente non admise : le champ ne tient pas (p99) ou le segment converge déjà")
+    if prudence.get("niveau") != niveaux[-1]["k"]:
+        pb.append(f"prudence au niveau {prudence.get('niveau')} ≠ dernier niveau {niveaux[-1]['k']}")
+    attendues = {(round(t, 1), j) for t, j in cases_qui_bougent(niveaux)}
+    poches = prudence.get("poches", [])
+    if {(round(p["t"], 1), p["secteur"]) for p in poches} != attendues:
+        pb.append(f"poches ≠ cases qui bougent {sorted(attendues)}")
+    seuil = seuil_fixe()
+    for p in poches:
+        for n in p.get("noeuds", []):
+            v = n.get("valeur_prudente_cm")
+            doit_sortir = v is None or v < seuil - 1e-9
+            if doit_sortir and not n.get("sort"):
+                pb.append(f"poche t={p['t']} s{p['secteur']} : nœud {n['noeud']} non prouvé ou sous le seuil gardé")
+            if gabarit is not None and n.get("sort") and tuple(n["noeud"]) in gabarit:
+                pb.append(f"poche t={p['t']} s{p['secteur']} : nœud {n['noeud']} sorti mais encore dans le gabarit")
+        if carte is not None:
+            e = carte[REGLE["stations"].index(round(p["t"], 1))][p["secteur"]]
+            if e != p.get("e_prudente_cm"):
+                pb.append(f"poche t={p['t']} s{p['secteur']} : carte {e} ≠ épaisseur prudente {p.get('e_prudente_cm')}")
     return not pb, pb
 
 
@@ -820,7 +872,13 @@ def controle_convergence(art: dict) -> tuple[list[str], list[str]]:
             if b["entame_noeuds"] < a["entame_noeuds"]:
                 err.append(f"{s} : volume entamé décroît du niveau {a['k']} au niveau {b['k']} (emboîtement rompu)")
         ok, dv, dt = converge(nv)
-        st = statut(s, nv, e.get("preuve_de_completude"))
+        st = statut(s, nv, e.get("preuve_de_completude"), e.get("prudence"))
+        if e.get("prudence") is not None:
+            okp, pbp = prudence_valide(nv, e["prudence"], de_rle(e["gabarit"]["plages"]),
+                                       e.get("carte", {}).get("epaisseur_cm"))
+            lignes.append(f"{s} : règle prudente (§ 3.9) : {'valide' if okp else pbp}")
+            if not okp:
+                err.append(f"{s} : règle prudente non tenue : {pbp[:3]}")
         p99 = nv[-1].get("champ_p99_cm") if nv else None
         if not ok and isinstance(e.get("preuve_de_completude"), dict):
             _, pb = preuve_valide(nv, e["preuve_de_completude"])

@@ -434,6 +434,46 @@ Sinon, `cuisse.L` : ses paires retenues ont-elles 3 DDL au plus (vérifié dans 
 au niveau 4 (§ 3.7), puis la même preuve sur ses cases au niveau 4 ; le statut ne s'obtient que sur preuve. Ensuite
 l'assemblage.
 
+### 3.9 Correction de `s_bas` et règle prudente (écrites et committées avant tout calcul de cette passe)
+
+**La faute (relevée par Tony, 2026-12-08).** Dans la première écriture du code de la révision 6, la borne basse d'un
+nœud `s_bas` **démarrait à la valeur du seuil** (0,35 cm) et n'était abaissée que par une feuille indécise. Une case où
+« rien n'a abaissé la borne » s'affichait donc à 0,35, comme si elle était prouvée. Or c'est souvent **qu'aucune feuille
+n'a été examinée** : au calcul du § 7.4, le budget a sauté sur la première paire, et les 9 autres n'ont jamais été
+évaluées. C'est la même faute que la circularité du départ : **une valeur par défaut qui ressemble à une garantie**.
+
+**La correction, dans le code et dans le contrôle.**
+- Un nœud est **« non prouvé »** (NaN) par défaut.
+- Il ne reçoit une borne que si **toutes** les paires du segment ont **fini** leur recherche (pile vidée, sans
+  dépassement de budget). Alors seulement, la plus basse borne de ses feuilles indécises borne quelque chose, ou, s'il
+  n'en a aucune, il est prouvé ≥ seuil.
+- **Une recherche interrompue ne borne rien**, pas même par ses feuilles déjà examinées : des cellules restent dans la
+  pile.
+- La preuve porte une version (2) et l'état de chaque paire (`finie`). Le contrôle 6 refuse toute preuve d'avant la
+  correction, toute paire non finie et tout nœud non prouvé. Chaque refus a son test rouge.
+
+**La règle prudente (Pepper, sans marge ajoutée).** Pour un segment qui ne converge pas :
+- **Poches.** Ce sont les cases qui perdent plus de 0,25 cm entre les deux derniers niveaux. Leurs nœuds sont ceux de
+  § 3.8 : les voisins trilinéaires du rayon, dans l'enveloppe au dernier niveau.
+- **Valeur prudente** d'un nœud = **min(plus petite marge admissible observée, plus petite borne basse réelle)**.
+  « Réelle » veut dire calculée par une recherche finie. Sans borne réelle, le nœud est **« non prouvé »**.
+- Un nœud **non prouvé, ou sous le seuil, sort de l'enveloppe** : il n'est plus dans le gabarit. Les poches sont relues
+  sur ce champ, et la cause d'une case qu'elle change est « zone de compression (règle prudente) ».
+- Statut : **`poches retirées (règle prudente)`**. Il n'est admis **que si le champ tient** (p99 ≤ 0,25 cm au dernier
+  pas, § 3.7) : la règle retire les poches de la carte, elle ne répare pas un champ instable.
+- Le contrôle 6 vérifie trois choses : les poches sont exactement les cases qui bougent ; aucun nœud non prouvé n'est
+  gardé, et aucun nœud sorti n'est dans le gabarit ; l'épaisseur prudente de chaque poche est celle de la carte
+  publiée. Chacune a son test rouge.
+- Ce statut n'est pas une preuve. Les nœuds qui sortent **sortent par prudence, pas par mesure**.
+
+**cuisse.L, passe légère : grille seule, pas de branch-and-bound.** Sa carte est lue au seuil fixe (`m = 0,175 cm`,
+seuil `2 m = 0,35 cm`) entre les niveaux 2 et 3, et la règle prudente lui est appliquée telle qu'écrite ci-dessus.
+**Le chiffre est déjà publié (§ 7.2)** : champ p99 = 0,30 cm au pas 2 → 3, au-dessus de 0,25. La règle prudente n'y est
+donc **pas admise** au niveau 3 : la grille ne suffit pas, et elle justifie l'essai déjà écrit (§ 3.7). C'est **un
+essai**, au niveau 4, côté cuisse, avec le même critère au pas 3 → 4 puis la même règle prudente. Pas plancher 0,20 cm
+(non atteignable, l'essai est borné par le nombre). Aucun pavage fin. Si le champ ne tient toujours pas au niveau 4, la
+cuisse n'a **pas** de statut admis, l'assemblage ne s'écrit pas, et la ligne rouge reste nommée.
+
 ## 4. Marges
 
 | marge | valeur | où |
@@ -623,7 +663,13 @@ complétude** que demande la correction de Pepper. Coût estimé : quelques diza
 nœuds sous 1 cm de marge, soit de l'ordre de la minute par paire. C'est une révision de méthode, à écrire avant tout
 calcul.
 
-### 7.4 Preuve de complétude d'avant_bras.L (révision 6) — certification échouée, la passe s'arrête
+### 7.4 Preuve de complétude d'avant_bras.L (révision 6) — elle n'existe pas ; règle prudente (§ 3.9)
+
+**Ce qui manque, dit d'abord : la preuve de complétude d'`avant_bras.L` n'existe pas. Les nœuds de ses six cases « non
+prouvées » sortent de l'enveloppe par prudence, pas par mesure.**
+
+**La zone avant-bras / hanche se lit comme une zone de compression : pas de coque rigide là, c'est la place de la
+sous-couche souple de la phase 2.**
 
 Méthode de § 3.8, écrite et committée avant le calcul (`6a5fabd`), code `d4a6e5d`. Commande :
 `enveloppes.py -- --mode final ... --certifier avant_bras.L`, 1 432 s. Résultat brut :
@@ -636,23 +682,39 @@ grandes ; les trois autres sont à t = 0,5 (secteurs 3, 4 et 8 : 0,30 à 0,35 cm
 diffèrent de `h` sur chaque axe). Bras de levier maximal `L` = 91,6 cm/rad. Le test d'admissibilité de la paire donne
 `L_g` = 100,4 cm/rad. Une feuille demande donc `r ≤ 0,05 / 91,6 ≈ 5,5 × 10⁻⁴ rad` (0,03°).
 
-| case | e niveau 2 → 3 (cm) | cause | nœuds | e_bas (cm) | contre-exemples | verdict |
-|---|---|---|---:|---:|---:|---|
-| t = 0,3, médial-avant | 2,10 → 1,00 | bassin | 14 | 0,00 | 0 | **échouée : budget dépassé** |
-| t = 0,4, avant | 0,85 → 0,00 | bassin | 3 | 0,00 | 171 685 | **échouée : budget dépassé** (contre-exemples réels, voir ci-dessous) |
-| t = 0,5, médial-avant | 0,45 → 0,15 | bassin | 6 | 0,00 | 0 | **échouée : budget dépassé** |
-| t = 0,5, médial | 0,45 → 0,15 | bassin | 6 | 0,00 | 0 | **échouée : budget dépassé** |
-| t = 0,5, arrière | 0,75 → 0,40 | cuisse.L | 10 | 0,15 | 0 | **échouée : budget dépassé** |
-| t = 0,5, arrière | 1,35 → 1,00 | cuisse.L | 16 | 0,00 | 0 | **échouée : budget dépassé** |
-
 **Budget.** La première paire, `avant_bras.L / bassin`, a épuisé les 3 × 10⁶ cellules en 1 432 s. Les 9 autres paires
-du segment n'ont **pas été évaluées**. Ses comptes :
+du segment n'ont **pas été évaluées** : l'artefact ne contient que cette paire. Ses comptes :
 - 5,66 × 10⁶ nœuds élagués par `f` ;
 - 1 067 700 cellules certifiées non admissibles ;
 - 637 421 feuilles, dont 490 277 indécises.
 
-Les `e_bas` du tableau ne sont donc pas des bornes prouvées. Ce sont les épaisseurs relues avec les feuilles indécises
-de cette seule paire, à budget épuisé.
+**Lecture corrigée de `s_bas` (§ 3.9).** Le calcul a été fait avec le code d'avant la correction, où `s_bas` démarrait
+au seuil. La valeur 0,35 publiée pour quatre cases voulait donc dire « aucune feuille n'a abaissé la borne », jamais
+« prouvé ≥ 0,35 cm ». Les deux cases causées par `cuisse.L` n'ont **rien** de prouvé : la paire n'a pas été évaluée.
+
+Il faut aller **plus loin que la première relecture**. Les deux valeurs effectivement abaissées, 0,2888 cm (t = 0,3) et
+0,1902 cm (t = 0,4), ne sont **pas non plus des bornes basses réelles** : ce sont les minima des feuilles examinées
+**par une recherche arrêtée au budget**, avec des cellules encore dans la pile. Une recherche interrompue ne borne
+rien. L'effet sur la carte est le même, puisque ces nœuds sortent de toute façon. Mais aucune des six cases n'a de borne
+basse réelle. De même, l'« observé » de t = 0,4 est ≤ 0,3311 cm : c'est le minimum des 20 contre-exemples enregistrés
+sur 171 685.
+
+Règle prudente (§ 3.9) : valeur prudente = min(observé, borne basse réelle). Sans borne réelle, « non prouvé ».
+
+| case | e niveau 2 → 3 (cm) | cause | nœuds | observé (cm) | borne basse réelle | ce que l'artefact affichait | valeur prudente | effet |
+|---|---|---|---:|---:|---|---|---|---|
+| t = 0,3, médial-avant | 2,10 → 1,00 | bassin | 14 | — | **non prouvée** (recherche interrompue) | 0,2888 (feuilles d'une recherche interrompue) | non prouvée | sort |
+| t = 0,4, avant | 0,85 → 0,00 | bassin | 3 | ≤ 0,3311 | **non prouvée** (recherche interrompue) | 0,1902 (idem) | non prouvée (observé ≤ 0,3311 < 0,35) | sort |
+| t = 0,5, médial-avant | 0,45 → 0,15 | bassin | 6 | — | **non prouvée** | 0,35 = valeur d'initialisation | non prouvée | sort |
+| t = 0,5, médial | 0,45 → 0,15 | bassin | 6 | — | **non prouvée** | 0,35 = valeur d'initialisation | non prouvée | sort |
+| t = 0,5, arrière | 0,75 → 0,40 | cuisse.L | 10 | — | **non prouvée** (paire non évaluée) | 0,35 = valeur d'initialisation | non prouvée | sort |
+| t = 0,5, arrière | 1,35 → 1,00 | cuisse.L | 16 | — | **non prouvée** (paire non évaluée) | 0,35 = valeur d'initialisation | non prouvée | sort |
+
+**Ce que la correction change dans le statut.** Plus aucun nœud ne peut passer pour prouvé. `convergé sur preuve` est
+refusé à `avant_bras.L` : la preuve est d'avant la correction, sa recherche n'est pas finie, et ses nœuds sont non
+prouvés ; chacun de ces trois refus a son test rouge. Le seul statut qui reste est `poches retirées (règle prudente)`.
+Il est admis parce que le **champ** d'`avant_bras.L` tient (p99 = 0,097 cm ≤ 0,25, § 7.2). Les 39 nœuds des six poches
+sortent du gabarit. Les épaisseurs qui en résultent sont au § 7.5, calculées par l'assemblage.
 
 **Pourquoi le budget saute.** Le contact le plus profond est sur le **bord du domaine admissible** (§ 7.3) : la surface de
 l'espace des poses où l'avant-bras arrive à τ = 0,3 cm dans le bassin. Juste au-delà de ce bord, `f < 0,35 cm`. Une
@@ -670,10 +732,11 @@ dans la case t = 0,4, **déjà nulle au niveau 3** : sa valeur ne change pas. Ma
 niveau 3 est trop généreuse**, de quelques centièmes de cm sur ce nœud. La correction de Pepper est vérifiée sur un cas
 réel.
 
-**Arrêt.** Les deux conditions d'échec du brief sont réunies : budget dépassé, et une pose admissible plus profonde que
-la grille. `cuisse.L` n'est pas lancée, aucun essai n'est consommé, et l'assemblage n'est pas tenté.
+**Au tour de la preuve**, les deux conditions d'échec étaient réunies (budget dépassé, pose admissible plus profonde que
+la grille), et la passe s'était arrêtée. Depuis, la règle prudente (§ 3.9) donne un statut sans preuve, en retirant les
+poches.
 
-**Ce qui se présente (pas tranché, pas lancé).** Ces deux options ne s'excluent pas :
+**Pour une preuve un jour (pas tranché, pas lancé).** Ces deux options ne s'excluent pas :
 (a) **une preuve qui tient compte du bord.** Sur une cellule qui chevauche le bord, les poses admissibles vérifient `g ≥ −τ`. Il faudrait
 borner `f` sur cette seule partie, par exemple en propageant le contact du point le plus enfoncé au nœud par
 l'inégalité triangulaire sur les champs, au lieu de couper jusqu'à 0,03°. C'est une révision 7, à écrire avant tout

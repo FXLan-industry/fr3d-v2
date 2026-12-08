@@ -501,9 +501,31 @@ class RougeConvergence(unittest.TestCase):
         nv[1]["carte"] = c
         a["segments"]["avant_bras.L"]["statut"] = "convergé sur preuve"
         a["segments"]["avant_bras.L"]["preuve_de_completude"] = {
-            "niveau": 2, "paires": {"avant_bras.L / bassin": {"cellules_evaluees": 1000}},
-            "cases": [{"t": 0.3, "secteur": 3, "contre_exemples": 0, "e_n_cm": 1.0, "e_bas_cm": 0.95}]}
+            "version": 2, "toutes_paires_finies": True,
+            "niveau": 2, "paires": {"avant_bras.L / bassin": {"cellules_evaluees": 1000, "finie": True}},
+            "cases": [{"t": 0.3, "secteur": 3, "contre_exemples": 0, "noeuds_non_prouves": 0, "e_n_cm": 1.0,
+                       "e_bas_cm": 0.95}]}
         return a
+
+    def test_rouge_preuve_avec_noeuds_non_prouves(self):
+        # correction de s_bas : un nœud dont la borne n'a pas été calculée ne soutient aucun statut
+        a = self._bouge()
+        a["segments"]["avant_bras.L"]["preuve_de_completude"]["cases"][0]["noeuds_non_prouves"] = 2
+        self.assertTrue(any("avant_bras.L" in e for e in ce.controle_convergence(a)[1]))
+
+    def test_rouge_preuve_paire_non_finie(self):
+        # le cas réel du 2026-12-08 : budget sauté sur la première paire, les autres jamais évaluées
+        a = self._bouge()
+        p = a["segments"]["avant_bras.L"]["preuve_de_completude"]
+        p["paires"]["avant_bras.L / bassin"]["finie"] = False
+        p["paires"]["avant_bras.L / cuisse.L"] = {"cellules_evaluees": 0, "finie": False, "non_evaluee": True}
+        self.assertTrue(any("avant_bras.L" in e for e in ce.controle_convergence(a)[1]))
+
+    def test_rouge_preuve_ancienne_s_bas_au_seuil(self):
+        # preuve d'avant la correction (pas de version 2) : s_bas démarrait au seuil, elle ne vaut rien
+        a = self._bouge()
+        del a["segments"]["avant_bras.L"]["preuve_de_completude"]["version"]
+        self.assertTrue(any("avant_bras.L" in e for e in ce.controle_convergence(a)[1]))
 
     def test_converge_sur_preuve(self):
         self.assertEqual(ce.controle_convergence(self._bouge())[1], [])
@@ -526,6 +548,55 @@ class RougeConvergence(unittest.TestCase):
     def test_rouge_preuve_vide(self):
         a = self._bouge()
         a["segments"]["avant_bras.L"]["preuve_de_completude"]["paires"] = {}
+        self.assertTrue(any("avant_bras.L" in e for e in ce.controle_convergence(a)[1]))
+
+    def _prudent(self):
+        """avant_bras.L : la case t = 0,3 secteur 3 bouge ; ses deux nœuds sont non prouvés, ils sortent du gabarit."""
+        a = art_jouet()
+        e = a["segments"]["avant_bras.L"]
+        nv = e["convergence"]["niveaux"]
+        c = _carte(1.0)
+        c[5][3] = 2.1
+        nv[1]["carte"] = c
+        nv[2]["carte"][5][3] = 0.0
+        e["carte"]["epaisseur_cm"][5][3] = 0.0
+        g = sorted(ce.de_rle(e["gabarit"]["plages"]))
+        sortis, gardes = g[:2], g[2:]
+        e["gabarit"] = {"plages": ce.rle(gardes), "noeuds": len(gardes), "seuil_cm": 0.35}
+        e["statut"] = "poches retirées (règle prudente)"
+        e["prudence"] = {"niveau": 2, "poches": [{"t": 0.3, "secteur": 3, "e_prudente_cm": 0.0, "noeuds": [
+            {"noeud": list(n), "valeur_prudente_cm": None, "statut": "non prouvé", "sort": True} for n in sortis]}]}
+        return a
+
+    def test_prudence_valide(self):
+        self.assertEqual(ce.controle_convergence(self._prudent())[1], [])
+
+    def test_rouge_prudence_garde_un_noeud_non_prouve(self):
+        a = self._prudent()
+        a["segments"]["avant_bras.L"]["prudence"]["poches"][0]["noeuds"][0]["sort"] = False
+        self.assertTrue(any("avant_bras.L" in e for e in ce.controle_convergence(a)[1]))
+
+    def test_rouge_prudence_noeud_sorti_encore_dans_le_gabarit(self):
+        a = self._prudent()
+        e = a["segments"]["avant_bras.L"]
+        n = tuple(e["prudence"]["poches"][0]["noeuds"][0]["noeud"])
+        g = ce.de_rle(e["gabarit"]["plages"]) | {n}
+        e["gabarit"] = {"plages": ce.rle(g), "noeuds": len(g), "seuil_cm": 0.35}
+        self.assertTrue(any("gabarit" in x for x in ce.controle_convergence(a)[1]))
+
+    def test_rouge_prudence_sur_champ_instable(self):
+        a = self._prudent()
+        a["segments"]["avant_bras.L"]["convergence"]["niveaux"][2]["champ_p99_cm"] = 0.3
+        self.assertTrue(any("avant_bras.L" in e for e in ce.controle_convergence(a)[1]))
+
+    def test_rouge_prudence_oublie_une_poche(self):
+        a = self._prudent()
+        a["segments"]["avant_bras.L"]["convergence"]["niveaux"][1]["carte"][6][0] = 1.85
+        self.assertTrue(any("avant_bras.L" in e for e in ce.controle_convergence(a)[1]))
+
+    def test_rouge_prudence_carte_publiee_differente(self):
+        a = self._prudent()
+        a["segments"]["avant_bras.L"]["carte"]["epaisseur_cm"][5][3] = 1.0
         self.assertTrue(any("avant_bras.L" in e for e in ce.controle_convergence(a)[1]))
 
     def test_rouge_reporte_sans_raison(self):
