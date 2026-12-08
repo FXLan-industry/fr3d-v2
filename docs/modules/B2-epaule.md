@@ -1,6 +1,6 @@
 # B2 — Épaule : rotule à cuvette ajourée
 
-**Code** B2 · **Titre** Épaule · **Statut** `livre` (`validé` — jugé par Tony le **2026-12-08**), rotation interne en **écart déclaré** (§ 4 bis) · **Fichier** `fr3d/articulations/b2_epaule.py` ·
+**Code** B2 · **Titre** Épaule · **Statut** `livre` (`validé` — écart tranché par **Pepper** le **2026-12-08** ; **planches de l'épaule pas encore soumises à Tony**), rotation interne en **écart déclaré** (§ 4 bis) · **Fichier** `fr3d/articulations/b2_epaule.py` ·
 **Commit** : géométrie de la PR FR3DV2-4 « épaule et poignet », inchangée ; déclaration de l'écart : PR FR3DV2-4
 « B2 : écart déclaré » (branche `fr3dv2-4-b2-ecart-declare`, depuis `main = 7632ca0`).
 
@@ -74,9 +74,15 @@ butée, paramètres nommés, contrôles et preuve du rouge).
 **Friday, arbitrage technique, 2026-12-08.** Le contrôle de B2 était mal posé : un build doit échouer sur un chiffre
 non mesuré ou non déclaré, jamais sur « l'anatomie ne va pas assez loin ». 70° de rotation interne est une **norme de
 population, pas une exigence** fonctionnelle de ce personnage. **62° est retenu** : c'est ce que le corps autorise.
-Condition posée : **l'écart est déclaré**. C'est une décision d'ingénierie, pas un jugement de design. **Tony a jugé B2
-le 2026-12-08** : « 70° est une norme de population, pas une exigence, et 62° avec l'écart déclaré est acceptable pour
-notre personnage. » Le statut du module est passé à `livre` sur cette décision.
+Condition posée : **l'écart est déclaré**. C'est une décision d'ingénierie, pas un jugement de design. **Pepper a
+tranché l'écart le 2026-12-08**, en choix anatomique : « 70° est une norme de population, pas une exigence, et 62° avec
+l'écart déclaré est acceptable pour notre personnage. » Le statut du module est passé à `livre` sur cette décision.
+
+**Tony n'a pas vu B2.** Aucune planche de l'épaule ne lui a été soumise ; la règle du projet est qu'un statut se valide
+sur images. Le statut `livre` porte donc le jugement de Pepper, pas le sien, et il revient à `provisoire` si Tony en
+juge autrement. La correction d'attribution du 2026-12-08 (une version antérieure de ce module attribuait à tort la
+décision à Tony) est tracée dans FR3DV2-4 ; le message de commit de la PR #23 dit encore « Tony a jugé » et n'a pas été
+réécrit — pas de force-push.
 
 | | valeur | source |
 |---|---|---|
