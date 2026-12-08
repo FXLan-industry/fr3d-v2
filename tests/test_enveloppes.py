@@ -669,6 +669,29 @@ class RougeRecoupement(unittest.TestCase):
         a["recoupement"]["entrees"][0]["epaisseur_cm"] = 0.5
         self.assertTrue(ce.controle_recoupement(a, TABLE_VIDE)[1])
 
+    def test_garde_fou_le_controle_8_refuse_encore_une_paire_de_compression(self):
+        """§ 7.5 : le contrôle 8 n'a pas été restreint ; il doit toujours refuser une contradiction à une paire de
+        compression (cuisse.L / doigts.L, bras contre la hanche), dans le domaine balayé (A1 seule)."""
+        a = art_jouet()
+        n = ce.segments_calcules().index("cuisse.L")
+        a["recoupement"]["entrees"] = [{"cle": "A1_lombaire/centre/inclinaison_gauche/doigts / cuisse", "role": "fixe",
+                                         "segment": "cuisse.L", "point_local": [40 * n * H - 0.3, 1.5, 101.25],
+                                         "normale_local": [1.0, 0.0, 0.0], "cm": 0.8, "moitie_cm": 0.4,
+                                         "epaisseur_cm": 2.05}]
+        self.assertTrue(any("cuisse.L" in e for e in ce.controle_recoupement(a, TABLE_VIDE)[1]))
+
+    def test_rouge_noeud_retire_par_une_pose_de_la_table_encore_la(self):
+        a = art_jouet()
+        e = a["segments"]["tete"]
+        n = sorted(ce.de_rle(e["gabarit"]["plages"]))[0]
+        e["poses_hors_balayage"] = {"entrees": ["B2_epaule/L/x/D13_forearm.L / D13_head"], "noeuds_retires": [list(n)]}
+        self.assertTrue(any("tete" in x for x in ce.controle_recoupement(a, TABLE_VIDE)[1]))
+
+    def test_rouge_pose_couverte_qui_contredit(self):
+        a = art_jouet()
+        a["recoupement"]["classement_controle_8"] = [{"entree": "X", "cas": 0}]
+        self.assertTrue(ce.controle_recoupement(a, TABLE_VIDE)[1])
+
     def test_rouge_temoin_de_la_table_oublie(self):
         table = json.loads((RACINE / "fr3d/articulations/degagements.json").read_text(encoding="utf-8"))
         a = art_jouet()

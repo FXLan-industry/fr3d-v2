@@ -1281,6 +1281,125 @@ def noeuds_des_cases(S, s, s_n, c_n, axes, cases):
     return noeuds_case, tous
 
 
+def pose_de_table(cle, e, ddls):
+    """La pose d'une entrée de la table des dégagements, dans les DDL du modèle (§ 2.1), ou None si elle sort du modèle
+    (doigts hors repos, B5 : le site « doigts » est solidaire de la paume, § 2.1)."""
+    mod, c, mv, _ = cle.split("/", 3)
+    p = e.get("pose") or {}
+    q = {}
+
+    def mettre(art, nom, val, cote=c):
+        pre = f"{art}.{cote}." if cote in ("L", "R") else f"{art}."
+        for i in (pre + "flexion", pre + "abduction", pre + "rotation", pre + "pronation", pre + "inclinaison"):
+            if i in ddls and ddls[i]["plus"] == nom:
+                q[i] = float(val)
+                return
+            if i in ddls and ddls[i]["moins"] == nom:
+                q[i] = -float(val)
+                return
+        raise SystemExit(f"{cle} : mouvement {nom} introuvable dans les DDL de {art}")
+    if mod == "A1_lombaire" and isinstance(p.get("mouvements"), dict):
+        # A1 : {"mouvements": {nom: valeur totale}, "bras": {"B2.L": "abduction 13.0°"}}
+        for nom, val in p["mouvements"].items():
+            mettre("A1", nom, val, cote=None)
+        for art_c, txt in (p.get("bras") or {}).items():
+            art, cote = art_c.split(".")
+            nom, val = txt.split()
+            mettre(art, nom, val.rstrip("°"), cote=cote)
+        return q
+    pb = p.get("pose_a_la_butee")
+    if not isinstance(pb, dict) or mod not in ("B2_epaule", "B3_coude"):
+        return None
+    for nom, val in pb.get("epaule", []):
+        mettre("B2", nom, val)
+    if "coude" in pb:
+        q[f"B3.{c}.flexion"] = float(pb["coude"])
+    if "prono" in pb:
+        mettre("B4", "pronation", pb["prono"])
+    return q
+
+
+def classer_recoupement(ctx, entrees):
+    """Contrôle 8, les 9 contradictions classées une par une (§ 7.5, règle de Pepper) : pose dans le modèle, butées,
+    pénétration au test d'admissibilité (§ 2.2), paire de compression ou non (révision 3), pose dans le domaine balayé
+    ou non ; et pour une pose admissible non couverte, la marge OBSERVÉE de chaque nœud du segment à cette pose."""
+    h = R["h_cm"]
+    cin, specs, ddls = ctx["cin"], ctx["specs"], ctx["ddls"]
+    table = json.loads((RACINE / "fr3d/articulations/degagements.json").read_text(encoding="utf-8"))
+    sortie, observe = [], {}
+    for cle, seg in entrees:
+        mod, c, mv, paire = cle.split("/", 3)
+        e = table["table"][mod][c][mv][paire]
+        autres = sorted({ce.os_vers_site(t["os"]) for t in e["temoins"]} - {None, seg})
+        w = autres[0]
+        cle_paire = " / ".join(sorted((seg, w)))
+        q = pose_de_table(cle, e, ddls)
+        r = {"entree": cle, "segment": seg, "voisin": w, "paire": cle_paire, "degagement_cm": e["cm"],
+             "pose_table": e.get("pose"), "pose_modele": q}
+        if q is None:
+            r.update({"cas": 3, "decision": "hors du modèle de poses de cette passe : doigts hors repos (B5, « bec ») — "
+                      "le site doigts est solidaire de la paume au repos (§ 2.1) ; relève de main.L, reporté ; sorti du "
+                      "contrôle 8, dette à rejouer avec main.L"})
+            sortie.append(r)
+            continue
+        butees = [{"ddl": i, "valeur": v, "lo": ddls[i]["lo"], "hi": ddls[i]["hi"],
+                   "en_butee": abs(v - ddls[i]["hi"]) < 1e-6 or abs(v - ddls[i]["lo"]) < 1e-6,
+                   "depassee": v > ddls[i]["hi"] + 1e-6 or v < ddls[i]["lo"] - 1e-6} for i, v in sorted(q.items())]
+        chemin, ids_chemin = cin.chemin(seg, w)
+        hors_chemin = sorted(set(q) - set(ids_chemin))
+        # pénétration (§ 2.2) : chaque paire de sites du chemin, sauf les exclusions du repos
+        W = poses_monde(cin, q, chemin)
+        pire, pire_paire = math.inf, None
+        for i, x in enumerate(chemin):
+            for y in chemin[i + 1:]:
+                if (x, y) in ctx["exclusions"] or (y, x) in ctx["exclusions"]:
+                    continue
+                for u, v in ((x, y), (y, x)):
+                    T = inv(W[v]) @ W[u]
+                    m = float(ctx["sites"][v].champ[h].lire(appliquer(T, ctx["pts_adm"][u])).min())
+                    if m < pire:
+                        pire, pire_paire = m, f"{u} dans {v}"
+        admissible = not any(b["depassee"] for b in butees) and pire >= -R["tau_cm"]
+        compression = cle_paire in specs
+        couverte = compression and set(q) - set(hors_chemin) <= set(specs[cle_paire]["ddl"])
+        r.update({"butees": butees, "ddl_hors_du_chemin": hors_chemin, "chemin": chemin,
+                  "penetration_min_cm": round(pire, 4), "penetration_paire": pire_paire,
+                  "admissible": bool(admissible), "paire_de_compression": bool(compression),
+                  "zone": specs[cle_paire]["zone"] if compression else None, "dans_le_domaine_balaye": bool(couverte)})
+        if not admissible:
+            r.update({"cas": 1, "decision": "pose inadmissible : " + ("butée dépassée" if any(b["depassee"] for b in butees)
+                      else f"pénétration {pire:.3f} cm > τ ({pire_paire}, § 2.2)") + " — le contrôle 8 ne la tire pas"})
+        elif couverte:
+            r.update({"cas": 0, "decision": "admissible et couverte par le balayage : la contradiction est un défaut "
+                      "de l'enveloppe ou du recoupement à examiner"})
+        else:
+            S = segment(ctx, seg)
+            mn, _ = balayer(S, ctx["sites"][w].champ[h], cin, seg, w, [q])
+            observe[seg] = np.minimum(observe.get(seg, np.full(len(S.X), np.inf, np.float32)), mn)
+            r.update({"cas": 2, "decision": "admissible, non couverte par le balayage (paire hors zones de compression, "
+                      "révision 3) : l'enveloppe paie — règle prudente, la marge observée à cette pose entre dans la "
+                      "valeur prudente des nœuds (§ 3.9)",
+                      "noeuds_sous_le_seuil": int((S.candidat & (mn < ce.seuil_fixe())).sum())})
+        sortie.append(r)
+        journal(f"recoupement — {cle} : cas {r['cas']}, admissible {r.get('admissible')}, pénétration "
+                f"{r.get('penetration_min_cm')} ({r.get('penetration_paire')}), compression {r.get('paire_de_compression')}, "
+                f"balayée {r.get('dans_le_domaine_balaye')}, nœuds sous le seuil {r.get('noeuds_sous_le_seuil')}")
+    return sortie, observe
+
+
+ENTREES_CONTROLE_8 = (   # les 9 contradictions du contrôle 8 sur l'artefact 7617a21 (§ 7.5)
+    ("A1_lombaire/centre/inclinaison_gauche/FR2_sq_main_index_ipd_bec_flexion.L / D13_thigh.L", "cuisse.L"),
+    ("B2_epaule/L/abduction+rotation_externe/D13_forearm.L / D13_head", "tete"),
+    ("B2_epaule/L/flexion+rotation_interne/D13_forearm.L / D13_head", "tete"),
+    ("B2_epaule/R/abduction+rotation_externe/D13_forearm.R / D13_head", "tete"),
+    ("B2_epaule/R/flexion+rotation_interne/D13_forearm.R / D13_head", "tete"),
+    ("B3_coude/L/flexion/D13_forearm.L / D13_chest", "thorax"),
+    ("B3_coude/L/flexion+pronation/D13_forearm.L / D13_chest", "thorax"),
+    ("B3_coude/R/flexion/D13_forearm.R / D13_chest", "thorax"),
+    ("B3_coude/R/flexion+pronation/D13_forearm.R / D13_chest", "thorax"),
+)
+
+
 def statut_de_poche(s, e_n, cause_n, t, j, preuve):
     """Les deux statuts distincts d'une poche (§ 7.4, demande de Pepper, lecture stricte) :
     - « contact mesuré » : la case est à 0,00 cm dans la grille du dernier niveau ; sa pose témoin est admissible et
@@ -1636,9 +1755,14 @@ def mode_final(a):
     affinage = {"segment": R["segment_affinage"], "statut": "non refait (révision 5, § 3.7 point 4)",
                 "taches_presentes": len(list(Path(a.resultats).glob("*__affinage__t*.json")))}
 
+    # --- contrôle 8 : les poses de la table qui le contredisaient, classées (§ 7.5) ; une pose admissible non couverte
+    # par le balayage fait payer l'enveloppe (règle prudente : marge observée à cette pose)
+    classement, observe_table = classer_recoupement(ctx, ENTREES_CONTROLE_8)
+
     # --- marges, gabarits, cartes
     sortie_segs = {}
     masques = {}     # gabarit publié de chaque segment (après la règle prudente s'il y a lieu)
+    champs_publies = {}   # champ s publié, quand il diffère de celui des paires (prudence, poses de la table)
     for s in calc:
         S = segment(ctx, s)
         ok, dv, dt = ce.converge(hist[s])
@@ -1670,6 +1794,34 @@ def mode_final(a):
         if st is None:
             raise SystemExit(f"{s} : ne converge pas (carte {dt:.3f} cm, champ p99 {hist[s][-1].get('champ_p99_cm')} cm) "
                              f"et n'a de statut admis ni sur preuve, ni par la règle prudente, ni « reporté »")
+        poses_table = None
+        if s in observe_table:
+            # cas 2 du § 7.5 : valeur prudente = min(champ publié, marge observée aux poses de la table) ; un nœud
+            # sous le seuil sort ; la carte est relue sur ce champ
+            s_cur = s_mod if dossier_prudence is not None else S.marge()[0]
+            s_new = np.minimum(s_cur, observe_table[s])
+            g_new = S.candidat & (s_new >= seuil) & g
+            retires = g & ~g_new
+            par = S.par_paire
+            S.par_paire = {"table": (s_new.astype(np.float32), np.zeros(len(s_new), np.int32))}
+            S._ch_s = None
+            c_t = carte(S, s, *axes[s], seuil, sil, ["table"])
+            S.par_paire = par
+            S._ch_s = None
+            c = dict(c)
+            c["cause"] = [[ca if ep == ept else "pose de la table hors balayage (règle prudente)"
+                           for ca, ep, ept in zip(lc, le, lt)] for lc, le, lt in zip(c["cause"], c["epaisseur_cm"],
+                                                                                    c_t["epaisseur_cm"])]
+            c["epaisseur_cm"] = c_t["epaisseur_cm"]
+            g = g_new
+            poses_table = {"regle": "§ 7.5, cas 2 : pose admissible non couverte par le balayage, la marge observée "
+                                    "à cette pose entre dans la valeur prudente (§ 3.9)",
+                           "entrees": [r["entree"] for r in classement if r.get("cas") == 2 and r["segment"] == s],
+                           "noeuds_retires": [[int(v) for v in n] for n in S.idx[retires]]}
+            journal(f"{s} : poses de la table hors balayage — {int(retires.sum())} nœuds retirés")
+            champs_publies[s] = s_new
+        elif dossier_prudence is not None:
+            champs_publies[s] = s_mod
         masques[s] = g
         r = resume(c, sites)
         prov = sorted(set(sites[s].d13) | {d for x in (r["corps"], r["tout"]) if x and x["cause"] in sites
@@ -1679,6 +1831,7 @@ def mode_final(a):
             **({"preuve_de_completude": R["preuves_de_completude"][s]} if st == "borne supérieure" else {}),
             **({"preuve_de_completude": preuve} if st == "convergé sur preuve" else {}),
             **({"prudence": dossier_prudence} if dossier_prudence is not None else {}),
+            **({"poses_hors_balayage": poses_table} if poses_table is not None else {}),
             "gabarit": {"plages": ce.rle([tuple(int(v) for v in n) for n in S.idx[g]]), "noeuds": int(g.sum()),
                         "seuil_cm": round(seuil, 4), "repere": "os au repos (repère squelette), nœuds h·(i, j, k)"},
             "volume_cm3": round(float(g.sum()) * h ** 3, 2), "marge_cm": m,
@@ -1755,7 +1908,10 @@ def mode_final(a):
     duree_verif = round(time.time() - t0, 1)
     journal(f"vérification exacte : {len(verif)} mesures, min {min((v['distance_min_cm'] for v in verif), default=None)} cm")
 
-    # --- recoupement avec la table des dégagements
+    # --- recoupement avec la table des dégagements, sur le champ PUBLIÉ de chaque segment
+    for s, sv in champs_publies.items():
+        S = segment(ctx, s)
+        S._ch_s = S.dense(np.where(np.isfinite(sv), sv, D).astype(np.float32), D)
     table = json.loads((RACINE / "fr3d/articulations/degagements.json").read_text(encoding="utf-8"))
     rec = []
     for mod, par_cote in sorted(table["table"].items()):
@@ -1798,7 +1954,7 @@ def mode_final(a):
         "verification_exacte": {"mesures": len(verif),
                                 "distance_min_cm": min((v["distance_min_cm"] for v in verif), default=None),
                                 "par_paire": verif},
-        "recoupement": {"entrees": rec, "contradictions": len(contra)},
+        "recoupement": {"entrees": rec, "contradictions": len(contra), "classement_controle_8": classement},
         "durees": {**meta["durees"], **durees_taches, "verification_s": duree_verif,
                    "assemblage_s": round(time.time() - DEBUT, 1)},
         "erreurs": erreurs,

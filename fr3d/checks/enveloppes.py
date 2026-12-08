@@ -965,6 +965,19 @@ def controle_recoupement(art: dict, table: dict) -> tuple[list[str], list[str]]:
         if t_noeuds is not None and t_noeuds > lim + h:
             err.append(f"{r['cle']} ({r['segment']}) : enveloppe (nœuds) {t_noeuds} cm > moitié {lim} + {h}")
     lignes.append(f"{vus} témoins de la table des dégagements sur un segment calculé, {len(err)} contradiction(s)")
+    # § 7.5, cas 2 : les nœuds retirés par une pose de la table hors balayage ne sont plus dans le gabarit
+    for s, e in art.get("segments", {}).items():
+        ph = e.get("poses_hors_balayage")
+        if not ph:
+            continue
+        restes = [n for n in ph.get("noeuds_retires", []) if tuple(n) in gab.get(s, set())]
+        lignes.append(f"{s} : {len(ph.get('noeuds_retires', []))} nœud(s) retirés par {len(ph.get('entrees', []))} "
+                      f"pose(s) de la table hors balayage (§ 7.5)")
+        if restes:
+            err.append(f"{s} : {len(restes)} nœud(s) retirés par une pose de la table encore dans le gabarit")
+    for r in art.get("recoupement", {}).get("classement_controle_8", []):
+        if r.get("cas") == 0:
+            err.append(f"{r['entree']} : pose admissible ET couverte par le balayage qui contredit l'enveloppe")
     attendu = entrees_recoupement(table)
     cles = {(r["cle"], r["role"]) for r in rec}
     manquants = [c for c in attendu if c not in cles]

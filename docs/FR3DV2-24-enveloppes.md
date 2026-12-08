@@ -758,7 +758,9 @@ calcul.
 (b) **Accepter une tolérance plus large** sur la marge, `L · r ≤ 0,15 cm` au lieu de 0,05 (environ 9 fois moins de
 cellules sur une surface), et répartir les paires et les cellules de départ sur 12 processus. Budget à fixer avant ;
 de l'ordre de 10⁷ cellules par paire si la surface domine.
-Les contre-exemples, eux, ne disparaîtront avec aucune des deux.
+Les contre-exemples, eux, ne disparaîtront avec aucune des deux. Ils disent que le niveau 3 surestime l'enveloppe de
+quelques centièmes de cm près des contacts. Il faudra ou bien les absorber dans la marge (0,175 cm est très au-dessus),
+ou bien les intégrer aux poses : c'est une décision de méthode.
 
 ### 7.5 Essai de cuisse.L au niveau 4, assemblage, artefact publié
 
@@ -788,7 +790,8 @@ preuve n'a été calculée pour la cuisse, conformément au brief : pas de pavag
 
 C'est le même mécanisme que pour l'avant-bras : la main et les doigts pendants contre la face médiale de la cuisse. **Ce
 qui reste non prouvé pour la cuisse** : ces quatre cases, retirées par prudence et non par mesure. Plus largement,
-comme pour tous les segments, la complétude de l'échantillonnage n'est démontrée nulle part (§ 3.8).
+comme pour tous les segments, la complétude de l'échantillonnage n'est démontrée nulle part (§ 3.8). La cuisse paie
+aussi, en plus, une pose de la table hors balayage (§ 7.6, entrée 1) : volume publié **760,8 cm³**.
 
 **avant_bras.L** : `poches retirées (règle prudente)`. Ses 6 poches portent les statuts du § 7.4 : 1 contact mesuré
 (t = 0,4) et 5 non prouvées. Leurs 55 nœuds sortent. Le **§ 7.4 annonçait 39 nœuds** : c'est le nombre de nœuds
@@ -802,32 +805,84 @@ comme pour tous les segments, la complétude de l'échantillonnage n'est démont
 
 Vérification exacte (arbres BVH, 261 mesures aux poses témoins) : distance minimale **0,38 cm**, aucune pénétration.
 
-**Contrôles 1 à 8 sur l'artefact.** Les sept premiers sont verts. **Le contrôle 8 (recoupement avec la table des
-dégagements) est rouge, et il est laissé rouge** : 9 contradictions. Toutes viennent de poses de la table **hors de
-l'espace de poses que la règle balaie** pour la paire :
-- **8 sur 9** sont des paires **qui ne sont pas des zones de compression** : l'avant-bras contre la tête, bras levé
-  (B2 en butée, coude à 90°), et l'avant-bras contre le thorax, coude fléchi à 145°. Les révisions 2 et 3 le disent :
-  ces rencontres « n'entaillent rien, c'est le corps qui arrête le geste ». La table mesure 1,4 à 2,1 cm entre les os,
-  alors que l'enveloppe de la tête ou du thorax fait 3 à 7 cm le long de cette normale.
-- **1 sur 9** est `cuisse.L / doigts.L`, qui est bien une paire de compression. Mais la table la mesure **bras écarté de
-  13° et index en flexion (bec)**, avec la colonne inclinée de 37°. La règle balaie A1 seule, **bras pendant et doigts
-  au repos**. La table donne 0,81 cm entre l'os de l'index et le fémur ; l'enveloppe de la cuisse fait 2,05 cm le long
-  de la normale.
+### 7.6 Contrôle 8 : les 9 contradictions classées une par une (règle de Pepper)
 
-Le contrôle 8 a été écrit **avant** les révisions 2 et 3 (§ 6). Il juge donc l'enveloppe contre des contacts que la
-règle a sortis de l'arbitrage. Ce n'est pas une erreur de calcul, c'est une **incohérence entre le contrôle 8 et la
-règle des zones**. Elle n'est pas corrigée ici : modifier le contrôle pour le passer au vert serait maquiller. **À
-trancher** :
-(a) restreindre le contrôle 8 aux entrées de la table dont la paire est une zone de compression **et** dont la pose est
-dans la boîte des DDL de la paire, les autres à leur pose de balayage ; les 9 entrées passent alors à la dette déclarée
-(non-interpénétration des enveloppes, phase 2) ;
-(b) ou étendre les zones : bras levé contre la tête, coude fléchi contre la poitrine, main en bec contre la cuisse.
-C'est ce que la révision 3 avait retiré parce que la convergence devenait impossible.
+**Historique.** Sur l'artefact `7617a21`, le contrôle 8 (recoupement avec la table des dégagements) relevait 9
+contradictions. J'avais proposé de le restreindre. **La règle tranchée par Pepper** pose une seule question, pour
+chaque pose : est-elle admissible ?
+- **cas 1**, inadmissible (butée dépassée, ou combinaison que le modèle interdit) : la pose sort du contrôle, qui ne
+  tire que dans le domaine admissible du balayage ;
+- **cas 2**, admissible mais non couverte par le balayage : **l'enveloppe est fausse à cet endroit et paie**, par la
+  règle prudente ; on ne touche pas au contrôle ;
+- **cas 3**, la main en bec bras écarté : elle relève de `main.L`.
 
-**Build** (`python build.py --sans-blender`, artefact présent) : **ÉCHEC en 959,7 s**. Une seule étape est rouge,
-`FR3DV2-24 — 8. recoupement`, avec 18 lignes d'erreur : les 9 contradictions ci-dessus, chacune sous ses deux formes
-(épaisseur le long du rayon, et épaisseur en nœuds). Tout le reste est vert : 535 tests unitaires ; les contrôles
-FR3DV2-24 1 à 7 ; la vue régénérée identique ; la scène du balayage sans erreur. L'ancienne cause du rouge,
-`enveloppes.json` absent, a disparu. Ils disent que le niveau 3 surestime l'enveloppe de
-quelques centièmes de cm près des contacts. Il faudra ou bien les absorber dans la marge (0,175 cm est très au-dessus),
-ou bien les intégrer aux poses : c'est une décision de méthode.
+**Une correction de ma lecture, d'abord.** J'avais écrit au § 7.5 que l'entrée 1 était mesurée « index en flexion
+(bec) ». C'était **faux**. `FR2_sq_main_index_ipd_bec_flexion` est le **nom d'une pièce** : le bec de flexion,
+c'est-à-dire la butée mécanique de l'articulation IPD de l'index. Ce n'est pas une pose de la main. La pose de cette
+entrée, lue dans la table, est **A1 inclinaison gauche 37° + B2.L abduction 13°**, doigts au repos. Le cas 3, posé sur
+ma mauvaise lecture, est donc **vide**.
+
+**Méthode du classement** (`fr3d/blender/enveloppes.py`, `classer_recoupement`, une passe de 17 s sur le cache) :
+1. La pose de la table est traduite en DDL du modèle (§ 2.1), par les noms de mouvement (sens + et −).
+2. Chaque valeur est comparée à sa butée : en butée ou dépassée.
+3. La **pénétration** est mesurée comme au test d'admissibilité (§ 2.2) : la plus basse valeur du champ d'un site du
+   chemin aux points d'un autre, toutes paires du chemin sauf les exclusions du repos. Admissible si ≥ −τ = −0,3 cm.
+4. On vérifie si la paire est une **zone de compression** (table de la révision 3, `paires_calculees`), et si la pose
+   est **dans le domaine balayé** de la paire : ses DDL sur le chemin font partie des DDL balayés.
+5. Pour un cas 2, la marge `d_B − d_A` de chaque nœud du segment est calculée à cette pose. Elle entre comme
+   **observé** dans la valeur prudente (§ 3.9), et un nœud sous le seuil sort.
+
+| # | entrée de la table | paire (segment / voisin) | pose (modèle) | butées | pénétration la plus forte | règle de la révision 3 | balayée ? | cas |
+|---:|---|---|---|---|---|---|---|---|
+| 1 | A1 inclinaison gauche, index / D13_thigh.L | cuisse.L / doigts.L | A1.inclinaison 37,0 ; B2.L.abduction 13,0 | inclinaison **en butée**, non dépassée ; abduction à 13 sur [0 ; 181,97] | −0,066 cm (avant-bras dans radius), ≥ −τ | zone « bras contre la hanche », **A1 seule, bras pendant** | **non** : B2.L.abduction n'est pas un DDL balayé de la paire | **2** |
+| 2 | B2.L abduction + rotation externe / D13_head | tête / avant_bras.L | B2.L.abduction 181,97 ; B2.L.rotation +91,97 ; B3.L.flexion 90 | abduction et rotation **en butée**, non dépassées | −0,092 cm (bras dans thorax) | **pas** une paire de compression (révision 3 : « bras levé contre la tête » n'est pas arbitré) | non | **2** |
+| 3 | B2.L flexion + rotation interne / D13_head | tête / avant_bras.L | B2.L.flexion 181,97 ; B2.L.rotation −61,97 ; B3.L.flexion 90 | flexion et rotation **en butée**, non dépassées | −0,048 cm (avant-bras dans bras) | pas une paire de compression | non | **2** |
+| 4 | B2.R abduction + rotation externe / D13_head | tête / avant_bras.R | B2.R.abduction 181,97 ; B2.R.rotation +91,97 ; B3.R.flexion 90 | en butée, non dépassées | −0,167 cm (bras dans thorax) | pas une paire de compression | non | **2** |
+| 5 | B2.R flexion + rotation interne / D13_head | tête / avant_bras.R | B2.R.flexion 181,97 ; B2.R.rotation −61,97 ; B3.R.flexion 90 | en butée, non dépassées | −0,042 cm (avant-bras dans bras) | pas une paire de compression | non | **2** |
+| 6 | B3.L flexion / D13_chest | thorax / avant_bras.L | B3.L.flexion 145 | **en butée**, non dépassée | −0,067 cm (avant-bras dans bras) | pas une paire de compression (le coude n'arbitre que bras / avant-bras) | non | **2** |
+| 7 | B3.L flexion + pronation / D13_chest | thorax / avant_bras.L | B3.L.flexion 145 ; B4.L.pronation 81,94 | en butée, non dépassées (la pronation est hors du chemin avant-bras → thorax) | −0,067 cm | pas une paire de compression | non | **2** |
+| 8 | B3.R flexion / D13_chest | thorax / avant_bras.R | B3.R.flexion 145 | en butée, non dépassée | −0,038 cm (avant-bras dans bras) | pas une paire de compression | non | **2** |
+| 9 | B3.R flexion + pronation / D13_chest | thorax / avant_bras.R | B3.R.flexion 145 ; B4.R.pronation 81,94 | en butée, non dépassées | −0,038 cm | pas une paire de compression | non | **2** |
+
+**Verdict : 0 cas 1, 9 cas 2, 0 cas 3.**
+- **Aucune pose n'est inadmissible.** Toutes sont **en butée sans la dépasser**, et aucune pénétration n'atteint τ (la
+  plus forte vaut 0,167 cm).
+- **Le modèle de poses n'a aucune règle qui les interdise.** Le « c'est le corps qui arrête le geste » des révisions 2
+  et 3 n'était pas une règle du modèle : c'était un **choix de ne pas arbitrer**. Il ne rend aucune de ces poses
+  impossible. **L'enveloppe paie donc**, comme la règle l'exige.
+
+**Ce que paie l'enveloppe** (marge observée aux poses de la table, nœuds sous le seuil retirés, carte relue ; cause
+« pose de la table hors balayage (règle prudente) ») :
+
+| segment | entrées | nœuds retirés | volume avant → après (cm³) |
+|---|---|---:|---|
+| tête | 2 à 5 (bras levé, deux côtés) | 7 392 | 2 401,9 → **1 477,9** (−38 %) |
+| thorax | 6 à 9 (coude fléchi, deux côtés) | 727 | 4 635,4 → 4 544,5 |
+| cuisse.L | 1 (colonne inclinée, bras écarté de 13°) | 805 | 861,4 → 760,8 |
+
+La tête perd 38 % de son enveloppe : l'avant-bras en butée de bras levé longe le crâne de chaque côté. C'est le prix,
+écrit, de poses admissibles que le balayage ne couvrait pas.
+
+**Le contrôle 8 n'a pas été modifié** : aucune pose n'est de cas 1, il n'y a donc rien à restreindre. Il passe de 9
+contradictions à **0**, parce que l'enveloppe a été corrigée. Ajouts :
+- le contrôle 8 vérifie aussi que les nœuds retirés par une pose de la table ne sont plus dans le gabarit, et refuse
+  toute pose « admissible et couverte » qui contredirait l'enveloppe (cas 0) ;
+- **garde-fou** : un test prouve que le contrôle 8 refuse toujours une contradiction à une paire de compression
+  (`cuisse.L / doigts.L`, dans le domaine balayé A1) ; s'il ne la détecte plus, le test est rouge ;
+- deux autres tests rouges couvrent les deux vérifications ajoutées.
+
+**Ce qui reste, et qui n'est pas réglé.**
+1. **Dette, l'asymétrie.** Seules les 9 entrées qui contredisaient l'enveloppe ont été passées par la règle. Les 223
+   autres entrées de la table qui touchent un segment calculé sont, elles aussi, des poses admissibles hors balayage
+   pour beaucoup. Elles ne contredisent pas le recoupement **à leur témoin**, mais leur pose pourrait entailler
+   l'enveloppe ailleurs. Il faudrait les passer toutes par `classer_recoupement` (quelques secondes) : c'est la
+   version sans asymétrie de la règle. Ce n'est pas fait.
+2. **La raison de fond** : les révisions 2 et 3 avaient retiré ces paires de l'arbitrage, et la règle de Pepper les y
+   fait revenir par la table. Les autres poses admissibles non balayées de ces paires (bras levé à 170°, coude à 140°…)
+   ne sont pas plus couvertes que ne l'étaient ces 9 : l'enveloppe de la tête reste trop généreuse là où la table n'a
+   pas de témoin. Il faut trancher : ou bien ces paires reviennent au balayage, au prix de la convergence (révision 3),
+   ou bien elles passent à la phase 2 (non-interpénétration).
+3. **main.L** reste reporté (échantillonnage de surface). Aucune entrée du contrôle 8 n'est sortie à son titre dans
+   cette passe.
+
+**Build** : voir le commentaire de la PR et du ticket pour la sortie et la durée de cette passe.
