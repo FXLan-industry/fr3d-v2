@@ -1,0 +1,816 @@
+"""FR3DV2-24, phase 1 — enveloppes maximales des coques : règle, cinématique, échantillonnage et contrôles (Python pur).
+
+La méthode est écrite dans docs/FR3DV2-24-enveloppes.md (§§ 1 à 6, écrits avant le balayage) ; `REGLE` en est la copie
+exécutable (un test vérifie que les chiffres du document sont ceux-ci). Le balayage lui-même (champs de distance, poses,
+enveloppes) est dans fr3d/blender/enveloppes.py ; il appelle la cinématique et l'échantillonnage d'ici, pour que les
+contrôles du build (sans Blender) recalculent les poses témoins avec le MÊME code, indépendamment des champs.
+
+Repère : celui de l'os au repos (repère squelette, cm). Une matrice est une liste de 4 listes de 4 flottants.
+"""
+from __future__ import annotations
+
+import json
+import math
+from pathlib import Path
+
+# ------------------------------------------------------------------------------------------------ règle (doc §§ 2-4)
+REGLE = {
+    "h_cm": 0.5,                    # pas de la grille des nœuds (§ 3.3)
+    "h_affinage_cm": 0.25,          # raffinement spatial (§ 3.6)
+    "portee_cm": 16.0,              # D : boîte des champs de distance autour de chaque site (§ 3.3)
+    "tau_cm": 0.3,                  # pénétration tolérée pour l'admissibilité (§ 2.2)
+    "pas_initial_deg": 24.0,        # grille : n_0 = ceil(L / 24°) (§ 3.2)
+    "dim_max_grille": 3,            # 1 à 3 DDL : grille ; 4 et plus : suite R_d
+    "n0_rd": 1024,                  # N_k = 1024 · 2^k
+    "niveau_production": 2,         # pas ≤ 6° (grille), 4 096 points (R_d)
+    "niveau_max": 3,                # niveau 3 : segment de raffinement, ou segment non convergé
+    "bissections": 6,               # projection d'une pose non admissible sur le bord (§ 2.2)
+    "crible_cm": 4.0,               # criblage après le niveau 0 (§ 3.2)
+    "seuil_volume_relatif": 0.01,   # convergence (§ 3.4)
+    "seuil_carte_cm": 0.25,
+    "marge_min_cm": 0.25,           # m_A = max(0,25 ; 2 Δt_A ; Δ_grille) (§ 3.5)
+    "facteur_convergence": 2.0,
+    "segment_affinage": "bras.L",   # § 3.6
+    "stations": [round(-0.2 + 0.1 * k, 1) for k in range(15)],   # § 1.3
+    "secteurs": 16,
+    "corps_du_segment": (0.2, 0.8),  # § 5
+    "pas_rayon_cm": 0.05,
+    "temoins_par_paire": 8,
+}
+
+ARTEFACT = "fr3d/articulations/enveloppes.json"
+# écart toléré entre cette cinématique (double précision) et les matrices des scènes (mathutils, simple précision :
+# ~1e-5 cm par rotation à 100 cm de l'origine, cumulé sur une chaîne)
+TOLERANCE_CINEMATIQUE_CM = 1e-3
+VUE = "fr3d/articulations/epaisseurs_vue.md"
+COTES = ("L", "R")
+
+# ------------------------------------------------------------------------------------------------ sites (doc § 1.1)
+SEGMENTS_AXIAUX = ("bassin", "thorax", "cou", "tete")
+SEGMENTS_MEMBRE = ("bras", "avant_bras", "main", "cuisse", "tibia", "pied")
+ZONES_AXIALES = ("lombaire_1", "lombaire_2", "lombaire_3")
+ZONES_MEMBRE = ("radius", "carpe", "doigts", "talus", "orteils")
+
+
+def sites() -> list[str]:
+    out = list(SEGMENTS_AXIAUX) + list(ZONES_AXIALES)
+    for c in COTES:
+        out += [f"{s}.{c}" for s in SEGMENTS_MEMBRE + ZONES_MEMBRE]
+    return sorted(out)
+
+
+def segments_calcules() -> list[str]:
+    """Les segments de coque dont on calcule l'enveloppe : le tronc et le côté gauche (le droit est leur miroir)."""
+    return sorted(list(SEGMENTS_AXIAUX) + [f"{s}.L" for s in SEGMENTS_MEMBRE])
+
+
+def est_segment(site: str) -> bool:
+    return site.split(".")[0] in SEGMENTS_AXIAUX + SEGMENTS_MEMBRE
+
+
+def cote_de(site: str):
+    return site.split(".")[1] if "." in site else None
+
+
+def site_d_element(tronc: str, bras: str, jambe: str, cote, os_b5=None) -> str:
+    """Le site d'un élément de scène (scene_colonne_cou.El : niveaux du tronc, du bras, de la jambe)."""
+    if bras != "fixe":
+        nom = {"humerus": "bras", "avant_bras": "avant_bras", "radius": "radius", "carpe": "carpe",
+               "main": "main"}[bras]
+        if nom == "main" and os_b5 is not None and os_b5 != "main":
+            nom = "doigts"
+        return f"{nom}.{cote}"
+    if jambe != "fixe":
+        nom = {"femur": "cuisse", "tibia": "tibia", "talus": "talus", "pied": "pied", "orteils": "orteils"}[jambe]
+        return f"{nom}.{cote}"
+    return {"cervicales": "cou"}.get(tronc, tronc)
+
+
+# ------------------------------------------------------------------------------------------------ matrices 4×4
+def identite():
+    return [[1.0 if i == j else 0.0 for j in range(4)] for i in range(4)]
+
+
+def mul(A, B):
+    return [[A[i][0] * B[0][j] + A[i][1] * B[1][j] + A[i][2] * B[2][j] + A[i][3] * B[3][j] for j in range(4)]
+            for i in range(4)]
+
+
+def inv_rigide(M):
+    R = [[M[j][i] for j in range(3)] for i in range(3)]
+    t = [M[0][3], M[1][3], M[2][3]]
+    out = [[R[i][0], R[i][1], R[i][2], -(R[i][0] * t[0] + R[i][1] * t[1] + R[i][2] * t[2])] for i in range(3)]
+    return out + [[0.0, 0.0, 0.0, 1.0]]
+
+
+def appliquer(M, p):
+    return (M[0][0] * p[0] + M[0][1] * p[1] + M[0][2] * p[2] + M[0][3],
+            M[1][0] * p[0] + M[1][1] * p[1] + M[1][2] * p[2] + M[1][3],
+            M[2][0] * p[0] + M[2][1] * p[1] + M[2][2] * p[2] + M[2][3])
+
+
+def rot4(centre, axe, angle_deg):
+    """Rotation d'angle_deg (sens direct) autour de l'axe passant par centre — même convention que
+    mathutils.Matrix.Rotation (fr3d.blender.scene_epaule_poignet.rot4)."""
+    x, y, z = axe
+    n = math.sqrt(x * x + y * y + z * z)
+    x, y, z = x / n, y / n, z / n
+    a = math.radians(angle_deg)
+    c, s, C = math.cos(a), math.sin(a), 1.0 - math.cos(a)
+    R = [[c + x * x * C, x * y * C - z * s, x * z * C + y * s],
+         [y * x * C + z * s, c + y * y * C, y * z * C - x * s],
+         [z * x * C - y * s, z * y * C + x * s, c + z * z * C]]
+    o = centre
+    t = [o[i] - (R[i][0] * o[0] + R[i][1] * o[1] + R[i][2] * o[2]) for i in range(3)]
+    return [R[0] + [t[0]], R[1] + [t[1]], R[2] + [t[2]], [0.0, 0.0, 0.0, 1.0]]
+
+
+# ------------------------------------------------------------------------------------------------ DDL (doc § 2.1)
+def _lire(racine: Path, rel: str) -> dict:
+    return json.loads((Path(racine) / rel).read_text(encoding="utf-8"))
+
+
+def _chemin(d: dict, chemin: str):
+    for k in chemin.split("/"):
+        d = d[k]
+    return d
+
+
+# (articulation, ddl, mouvement +, mouvement −, artefact, chemin de la borne + , chemin de la borne −) ; « {c} » = côté.
+# Une borne None vaut 0 (l'abduction d'épaule part du repos : pas d'adduction dans les butées de B2).
+_SOURCES = (
+    ("A1", "flexion", "flexion", "extension", "fr3d/articulations/mesures_a1_a4.json",
+     "butees_rotules_deg/colonne/flexion", "butees_rotules_deg/colonne/extension"),
+    ("A1", "inclinaison", "inclinaison_gauche", "inclinaison_droite", "fr3d/articulations/mesures_a1_a4.json",
+     "butees_rotules_deg/colonne/inclinaison_gauche", "butees_rotules_deg/colonne/inclinaison_droite"),
+    ("A1", "rotation", "rotation_gauche", "rotation_droite", "fr3d/articulations/mesures_a1_a4.json",
+     "butees_rotules_deg/colonne/rotation_gauche", "butees_rotules_deg/colonne/rotation_droite"),
+    ("A4", "flexion", "flexion", "extension", "fr3d/articulations/mesures_a1_a4.json",
+     "butees_rotules_deg/cou/flexion", "butees_rotules_deg/cou/extension"),
+    ("A4", "inclinaison", "inclinaison_gauche", "inclinaison_droite", "fr3d/articulations/mesures_a1_a4.json",
+     "butees_rotules_deg/cou/inclinaison_gauche", "butees_rotules_deg/cou/inclinaison_droite"),
+    ("A4", "rotation", "rotation_gauche", "rotation_droite", "fr3d/articulations/mesures_a1_a4.json",
+     "butees_rotules_deg/cou/rotation_gauche", "butees_rotules_deg/cou/rotation_droite"),
+    ("B2", "flexion", "flexion", "extension", "fr3d/articulations/mesures_b2_b4.json",
+     "butees_modules_deg/B2/{c}/flexion", "butees_modules_deg/B2/{c}/extension"),
+    ("B2", "abduction", "abduction", None, "fr3d/articulations/mesures_b2_b4.json",
+     "butees_modules_deg/B2/{c}/abduction", None),
+    ("B2", "rotation", "rotation_externe", "rotation_interne", "fr3d/articulations/mesures_b2_b4.json",
+     "butees_modules_deg/B2/{c}/rotation_externe", "butees_modules_deg/B2/{c}/rotation_interne"),
+    ("B3", "flexion", "flexion", "hyperextension", "fr3d/articulations/mesures_b2_b4.json",
+     "degagement/B3_coude/{c}/flexion/torse/butee_deg", "degagement/B3_coude/{c}/hyperextension/torse/butee_deg"),
+    ("B4", "pronation", "pronation", "supination", "fr3d/articulations/mesures_b2_b4.json",
+     "butees_modules_deg/B4/{c}/pronation", "butees_modules_deg/B4/{c}/supination"),
+    ("B4", "flexion", "flexion", "extension", "fr3d/articulations/mesures_b2_b4.json",
+     "butees_modules_deg/B4/{c}/flexion", "butees_modules_deg/B4/{c}/extension"),
+    ("B4", "inclinaison", "inclinaison_radiale", "inclinaison_cubitale", "fr3d/articulations/mesures_b2_b4.json",
+     "butees_modules_deg/B4/{c}/inclinaison_radiale", "butees_modules_deg/B4/{c}/inclinaison_cubitale"),
+    ("C1", "flexion", "flexion", "extension", "fr3d/articulations/mesures_c1_c3.json",
+     "butees_modules_deg/C1_hanche/{c}/flexion", "butees_modules_deg/C1_hanche/{c}/extension"),
+    ("C1", "abduction", "abduction", "adduction", "fr3d/articulations/mesures_c1_c3.json",
+     "butees_modules_deg/C1_hanche/{c}/abduction", "butees_modules_deg/C1_hanche/{c}/adduction"),
+    ("C1", "rotation", "rotation_interne", "rotation_externe", "fr3d/articulations/mesures_c1_c3.json",
+     "butees_modules_deg/C1_hanche/{c}/rotation_interne", "butees_modules_deg/C1_hanche/{c}/rotation_externe"),
+    ("C2", "flexion", "flexion", "extension", "fr3d/articulations/mesures_c1_c3.json",
+     "butees_modules_deg/C2_genou/{c}/flexion", "butees_modules_deg/C2_genou/{c}/extension"),
+    ("C3", "talocrurale", "flexion_dorsale", "flexion_plantaire", "fr3d/articulations/mesures_c1_c3.json",
+     "butees_modules_deg/C3_cheville/{c}/flexion_dorsale", "butees_modules_deg/C3_cheville/{c}/flexion_plantaire"),
+    ("C3", "sous_talienne", "inversion", "eversion", "fr3d/articulations/mesures_c1_c3.json",
+     "butees_modules_deg/C3_cheville/{c}/inversion", "butees_modules_deg/C3_cheville/{c}/eversion"),
+    ("C4", "extension", "extension", "flexion", "fr3d/articulations/mesures_c4.json",
+     "butees_modules_deg/C4_orteils/{c}/extension", "butees_modules_deg/C4_orteils/{c}/flexion"),
+)
+AXIALES = ("A1", "A4")
+
+
+def ddl_depuis_artefacts(racine) -> dict:
+    """{id: ddl} : chaque DDL signé, borné par les butées LUES dans les artefacts (doc § 2.1). Pour A1 / A4, la borne est
+    le total des rotules et `rotules_plus` / `rotules_moins` donnent la répartition."""
+    cache, out = {}, {}
+    for art, nom, mp, mm, fichier, ch_p, ch_m in _SOURCES:
+        if fichier not in cache:
+            cache[fichier] = _lire(racine, fichier)
+        d = cache[fichier]
+        for c in ((None,) if art in AXIALES else COTES):
+            cid = art if c is None else f"{art}.{c}"
+            vp = _chemin(d, ch_p.format(c=c))
+            vm = _chemin(d, ch_m.format(c=c)) if ch_m else 0.0
+            e = {"id": f"{cid}.{nom}", "articulation": cid, "nom": nom, "plus": mp, "moins": mm,
+                 "source": {"artefact": fichier, "plus": ch_p.format(c=c), "moins": ch_m.format(c=c) if ch_m else None}}
+            if isinstance(vp, list):
+                e["rotules_plus"], e["rotules_moins"] = list(vp), list(vm)
+                e["hi"], e["lo"] = round(math.fsum(vp), 6), -round(math.fsum(vm), 6)
+            else:
+                e["hi"], e["lo"] = float(vp), -float(vm)
+            out[e["id"]] = e
+    return out
+
+
+# ------------------------------------------------------------------------------------------------ cinématique
+class Cinematique:
+    """L'arbre des sites (racine : bassin) ; chaque lien porte ses DDL et sa matrice locale (doc § 2.1, ordre de
+    composition). Les centres et les axes sont ceux des modules d'articulation."""
+
+    def __init__(self, ddls: dict):
+        from fr3d.articulations import a1_lombaire as A1
+        from fr3d.articulations import a4_cou as A4
+        from fr3d.articulations import b2_epaule as B2
+        from fr3d.articulations import b3_coude as B3
+        from fr3d.articulations import b4_poignet as B4
+        from fr3d.articulations import c1_hanche as C1
+        from fr3d.articulations import c2_genou as C2
+        from fr3d.articulations import c3_cheville as C3
+        from fr3d.articulations import c4_orteils as C4
+        self.ddls = ddls
+        self.liens = {}   # site enfant -> (parent, articulation, [(ddl id, centre, axe +, axe −, part + , part −)])
+
+        def ax(mod, nom, c=None):
+            m = [m for m in mod.MOUVEMENTS if m.nom == nom][0]
+            return m.axe_gauche if c is None else m.axe(c)
+
+        def axial(mod, art, k, centre):
+            out = []
+            for nom in ("flexion", "inclinaison", "rotation"):
+                d = ddls[f"{art}.{nom}"]
+                sp, sm = math.fsum(d["rotules_plus"]), math.fsum(d["rotules_moins"])
+                out.append((d["id"], centre, ax(mod, d["plus"]), ax(mod, d["moins"]),
+                            d["rotules_plus"][k] / sp if sp else 0.0, d["rotules_moins"][k] / sm if sm else 0.0))
+            return out
+
+        for k, li in enumerate(A1.liaisons()):
+            enfant = li["os_haut"]
+            self.liens[enfant] = (li["os_bas"], "A1", axial(A1, "A1", k, li["centre"]))
+        for k, li in enumerate(A4.liaisons()):
+            enfant = {"cervicales": "cou"}.get(li["os_haut"], li["os_haut"])
+            parent = {"cervicales": "cou"}.get(li["os_bas"], li["os_bas"])
+            self.liens[enfant] = (parent, "A4", axial(A4, "A4", k, li["centre"]))
+        for c in COTES:
+            def un(art, nom, mod, centre):
+                d = ddls[f"{art}.{c}.{nom}"]
+                return (d["id"], centre, ax(mod, d["plus"], c), ax(mod, d["moins"], c) if d["moins"] else None, 1.0, 1.0)
+            b2, w = B2.centre(c), B4.centre(c)
+            self.liens[f"bras.{c}"] = ("thorax", f"B2.{c}", [un("B2", n, B2, b2) for n in ("flexion", "abduction",
+                                                                                              "rotation")])
+            self.liens[f"avant_bras.{c}"] = (f"bras.{c}", f"B3.{c}", [un("B3", "flexion", B3, B3.centre(c))])
+            self.liens[f"radius.{c}"] = (f"avant_bras.{c}", f"B4.{c}", [un("B4", "pronation", B4, w)])
+            self.liens[f"carpe.{c}"] = (f"radius.{c}", f"B4.{c}", [un("B4", "flexion", B4, w)])
+            self.liens[f"main.{c}"] = (f"carpe.{c}", f"B4.{c}", [un("B4", "inclinaison", B4, w)])
+            self.liens[f"doigts.{c}"] = (f"main.{c}", None, [])
+            self.liens[f"cuisse.{c}"] = ("bassin", f"C1.{c}", [un("C1", n, C1, C1.centre(c)) for n in
+                                                               ("flexion", "abduction", "rotation")])
+            self.liens[f"tibia.{c}"] = (f"cuisse.{c}", f"C2.{c}", [un("C2", "flexion", C2, C2.centre(c))])
+            self.liens[f"talus.{c}"] = (f"tibia.{c}", f"C3.{c}", [un("C3", "talocrurale", C3, C3.centre(c))])
+            self.liens[f"pied.{c}"] = (f"talus.{c}", f"C3.{c}", [un("C3", "sous_talienne", C3,
+                                                                    C3.centre_sous_talien(c))])
+            self.liens[f"orteils.{c}"] = (f"pied.{c}", f"C4.{c}", [un("C4", "extension", C4, C4.centre(c))])
+        manquants = set(sites()) - set(self.liens) - {"bassin"}
+        if manquants:
+            raise ValueError(f"sites sans lien : {sorted(manquants)}")
+
+    def ascendants(self, s: str) -> list[str]:
+        out = [s]
+        while s != "bassin":
+            s = self.liens[s][0]
+            out.append(s)
+        return out
+
+    def chemin(self, a: str, b: str) -> tuple[list[str], list[str]]:
+        """(sites du chemin de a à b, a et b compris ; DDL des liens du chemin, triés)."""
+        A, B = self.ascendants(a), self.ascendants(b)
+        commun = next(s for s in A if s in B)
+        sa, sb = A[:A.index(commun)], B[:B.index(commun)]
+        ddl = sorted({d for s in sa + sb for d, *_ in self.liens[s][2]})
+        return sa + [commun] + list(reversed(sb)), ddl
+
+    def locale(self, s: str, q: dict):
+        M = identite()
+        for d, centre, ap, am, fp, fm in self.liens[s][2]:
+            v = q.get(d, 0.0)
+            if v > 0:
+                M = mul(M, rot4(centre, ap, v * fp))
+            elif v < 0:
+                M = mul(M, rot4(centre, am, -v * fm))
+        return M
+
+    def monde(self, s: str, q: dict, cache: dict | None = None):
+        cache = {} if cache is None else cache
+        if s in cache:
+            return cache[s]
+        if s == "bassin":
+            M = identite()
+        else:
+            M = mul(self.monde(self.liens[s][0], q, cache), self.locale(s, q))
+        cache[s] = M
+        return M
+
+    def relative(self, a: str, b: str, q: dict):
+        """T_AB(q) : un point du repère de a (os au repos) -> repère de b."""
+        cache = {}
+        return mul(inv_rigide(self.monde(b, q, cache)), self.monde(a, q, cache))
+
+
+# ------------------------------------------------------------------------------------------------ zones de compression
+_BRAS = ("bras", "avant_bras", "radius", "carpe", "main", "doigts")
+_TRONC_BAS = ("bassin", "lombaire_1", "lombaire_2", "lombaire_3")
+
+
+def zones_de_compression() -> dict:
+    """Les seules zones où l'on arbitre (doc § 1.2, révision 2) : {zone: (paires de sites, articulations dont les DDL
+    sont balayés ou None = toutes celles du chemin)}. Ailleurs, deux segments qui se rencontrent se touchent par leurs
+    corps : c'est le corps qui arrête le geste, aucune enveloppe n'est entaillée."""
+    def toutes(groupe):
+        return [(a, b) for i, a in enumerate(groupe) for b in groupe[i + 1:]]
+
+    def croise(g1, g2):
+        return [(a, b) for a in g1 for b in g2]
+    z = {"taille": (toutes(("bassin", "lombaire_1", "lombaire_2", "lombaire_3", "thorax")), None),
+         "cou": (toutes(("thorax", "cou", "tete")), None)}
+    for c in COTES:
+        z[f"aisselle.{c}"] = ([("thorax", f"bras.{c}")], None)
+        z[f"coude.{c}"] = ([(f"bras.{c}", f"avant_bras.{c}")], None)
+        z[f"poignet.{c}"] = (toutes(tuple(f"{s}.{c}" for s in ("avant_bras", "radius", "carpe", "main", "doigts"))), None)
+        z[f"aine.{c}"] = (croise((f"cuisse.{c}",), _TRONC_BAS + ("thorax",)), None)
+        z[f"genou.{c}"] = ([(f"cuisse.{c}", f"tibia.{c}")], None)
+        z[f"cheville.{c}"] = (toutes(tuple(f"{s}.{c}" for s in ("tibia", "talus", "pied", "orteils"))), None)
+        # bras pendant contre la hanche (contact mesuré à l'étape 4 en inclinant le buste) : bras au repos, la colonne
+        # et la hanche balayées
+        z[f"bras_hanche.{c}"] = (croise(tuple(f"{s}.{c}" for s in _BRAS), _TRONC_BAS + (f"cuisse.{c}",)),
+                                 ("A1", f"C1.{c}"))
+    return z
+
+
+def paires_de_compression() -> dict:
+    """{« a / b » (triés) : {"a", "b", "zone", "articulations"}} ; une paire appartient à une seule zone."""
+    out = {}
+    for zone, (paires, arts) in sorted(zones_de_compression().items()):
+        for a, b in paires:
+            x, y = sorted((a, b))
+            cle = f"{x} / {y}"
+            if cle in out:
+                raise ValueError(f"{cle} dans deux zones ({out[cle]['zone']}, {zone})")
+            out[cle] = {"a": x, "b": y, "zone": zone, "articulations": arts}
+    return out
+
+
+def ddl_de_paire(cin: Cinematique, a: str, b: str, articulations) -> list[str]:
+    """Les DDL balayés pour une paire : ceux du chemin, restreints aux `articulations` de sa zone si elle en nomme."""
+    ids = cin.chemin(a, b)[1]
+    if articulations is None:
+        return ids
+    return [i for i in ids if cin.ddls[i]["articulation"] in articulations]
+
+
+def paires_calculees(cin: Cinematique) -> dict:
+    """Les paires de compression qui touchent un segment calculé, avec leurs DDL."""
+    calc = set(segments_calcules())
+    out = {}
+    for cle, p in paires_de_compression().items():
+        if p["a"] in calc or p["b"] in calc:
+            out[cle] = {**p, "ddl": ddl_de_paire(cin, p["a"], p["b"], p["articulations"])}
+    return out
+
+
+# ------------------------------------------------------------------------------------------------ échantillonnage (§ 3.2)
+def methode(dim: int) -> str:
+    return "grille" if dim <= REGLE["dim_max_grille"] else "rd"
+
+
+def intervalles(d: dict, k: int) -> int:
+    L = d["hi"] - d["lo"]
+    return 0 if L <= 0 else math.ceil(L / REGLE["pas_initial_deg"] - 1e-9) * 2 ** k
+
+
+def _phi(dim: int) -> float:
+    x = 2.0
+    for _ in range(60):
+        x = x - (x ** (dim + 1) - x - 1) / ((dim + 1) * x ** dim - 1)
+    return x
+
+
+def suite_rd(dim: int, n: int) -> list[list[float]]:
+    """Les n premiers points de la suite R_d (Roberts) dans [0, 1)^dim : x_i = frac(0,5 + i α), i = 1..n ; préfixes
+    emboîtés."""
+    g = _phi(dim)
+    alpha = [(1.0 / g) ** (j + 1) for j in range(dim)]
+    return [[(0.5 + i * a) % 1.0 for a in alpha] for i in range(1, n + 1)]
+
+
+def poses_paire(ids: list[str], ddls: dict, k: int, q_ref: dict, articulations: dict) -> list[dict]:
+    """Les poses du niveau k d'une paire dont le chemin porte les DDL `ids` (doc § 3.2) : repos et pose de référence en
+    tête, puis la grille ou la suite R_d (+ extrêmes). `articulations` : {articulation: [ids de ses DDL du chemin]}."""
+    poses = [{}, {i: q_ref.get(i, 0.0) for i in ids if q_ref.get(i, 0.0)}]
+    if not ids:
+        return poses
+    if methode(len(ids)) == "grille":
+        axes = []
+        for i in ids:
+            d, n = ddls[i], intervalles(ddls[i], k)
+            axes.append([d["lo"] + (d["hi"] - d["lo"]) * j / n for j in range(n + 1)] if n else [d["lo"]])
+        grille = [[]]
+        for a in axes:
+            grille = [g + [v] for g in grille for v in a]
+        poses += [dict(zip(ids, g)) for g in grille]
+        return poses
+    N = REGLE["n0_rd"] * 2 ** k
+    for u in suite_rd(len(ids), N):
+        poses.append({i: ddls[i]["lo"] + (ddls[i]["hi"] - ddls[i]["lo"]) * x for i, x in zip(ids, u)})
+    for i in ids:
+        poses += [{i: ddls[i]["lo"]}, {i: ddls[i]["hi"]}]
+    for art in sorted(articulations):
+        sous = articulations[art]
+        for m in range(2 ** len(sous)):
+            poses.append({i: (ddls[i]["hi"] if (m >> b) & 1 else ddls[i]["lo"]) for b, i in enumerate(sous)})
+    return poses
+
+
+def cle_pose(q: dict) -> str:
+    """Clé d'une pose (DDL nuls omis, valeurs arrondies à 1e-9°) : deux poses égales ont la même clé."""
+    return json.dumps({i: round(v, 9) for i, v in sorted(q.items()) if round(v, 9) != 0.0})
+
+
+def cardinal_attendu(ids: list[str], ddls: dict, k: int, articulations: dict) -> int:
+    if not ids:
+        return 2
+    if methode(len(ids)) == "grille":
+        p = 1
+        for i in ids:
+            p *= intervalles(ddls[i], k) + 1
+        return 2 + p
+    return 2 + REGLE["n0_rd"] * 2 ** k + 2 * len(ids) + sum(2 ** len(v) for v in articulations.values())
+
+
+def pas_max_deg(ids: list[str], ddls: dict, k: int) -> float | None:
+    if not ids or methode(len(ids)) != "grille":
+        return None
+    return max((ddls[i]["hi"] - ddls[i]["lo"]) / intervalles(ddls[i], k) for i in ids if intervalles(ddls[i], k))
+
+
+def articulations_du_chemin(cin: Cinematique, ids: list[str]) -> dict:
+    out = {}
+    for i in ids:
+        out.setdefault(cin.ddls[i]["articulation"], []).append(i)
+    return {a: sorted(v) for a, v in out.items()}
+
+
+# ------------------------------------------------------------------------------------------------ grille de nœuds, RLE
+def rle(noeuds) -> list[int]:
+    """Ensemble de nœuds (i, j, k) -> plages [i0, i1, j, k, ...] (i0..i1 inclus), triées par (k, j, i)."""
+    out = []
+    for i, j, k in sorted(noeuds, key=lambda n: (n[2], n[1], n[0])):
+        if out and out[-2] == j and out[-1] == k and out[-3] == i - 1:
+            out[-3] = i
+        else:
+            out += [i, i, j, k]
+    return out
+
+
+def de_rle(plages: list[int]) -> set:
+    s = set()
+    for n in range(0, len(plages), 4):
+        i0, i1, j, k = plages[n:n + 4]
+        s.update((i, j, k) for i in range(i0, i1 + 1))
+    return s
+
+
+def noeud(p, h):
+    return (round(p[0] / h), round(p[1] / h), round(p[2] / h))
+
+
+def interieurs(ens: set) -> set:
+    """Nœuds dont les six voisins sont dans l'ensemble."""
+    v = ((1, 0, 0), (-1, 0, 0), (0, 1, 0), (0, -1, 0), (0, 0, 1), (0, 0, -1))
+    return {n for n in ens if all((n[0] + a, n[1] + b, n[2] + c) in ens for a, b, c in v)}
+
+
+# ------------------------------------------------------------------------------------------------ marge (§ 3.5)
+def marge(delta_t_cm: float, delta_grille_cm: float) -> float:
+    return round(max(REGLE["marge_min_cm"], REGLE["facteur_convergence"] * delta_t_cm, delta_grille_cm), 4)
+
+
+def converge(niveaux: list[dict]) -> tuple[bool, float, float]:
+    """(critère § 3.4 tenu entre les deux derniers niveaux, variation relative du volume, variation max de la carte)."""
+    if len(niveaux) < 2:
+        return False, math.inf, math.inf
+    a, b = niveaux[-2], niveaux[-1]
+    dv = abs(b["volume_cm3"] - a["volume_cm3"]) / max(b["volume_cm3"], 1e-9)
+    dt = max(abs(x - y) for x, y in zip(_plat(a["carte"]), _plat(b["carte"])))
+    return (dv <= REGLE["seuil_volume_relatif"] and dt <= REGLE["seuil_carte_cm"]), dv, dt
+
+
+def _plat(carte):
+    return [v if v is not None else 0.0 for ligne in carte for v in ligne]
+
+
+# ------------------------------------------------------------------------------------------------ contrôles (§ 6)
+def controle_butees(art: dict, racine) -> tuple[list[str], list[str]]:
+    """1. Les bornes de chaque DDL de l'artefact sont celles relues dans les artefacts cités."""
+    lignes, err = [], []
+    relu = ddl_depuis_artefacts(racine)
+    pris = art.get("ddl", {})
+    for i in sorted(relu):
+        if i not in pris:
+            err.append(f"{i} : absent de l'artefact")
+            continue
+        for b in ("lo", "hi"):
+            if abs(pris[i][b] - relu[i][b]) > 1e-9:
+                err.append(f"{i} : borne {b} {pris[i][b]} ≠ {relu[i][b]} relue dans {relu[i]['source']['artefact']}")
+    lignes.append(f"{len(relu)} DDL relus dans 4 artefacts ; {len(pris)} dans l'artefact d'enveloppes")
+    return lignes, err
+
+
+def controle_non_vide(art: dict) -> tuple[list[str], list[str]]:
+    """2. Chaque segment calculé a un gabarit non vide et une carte complète (15 stations × 16 secteurs)."""
+    lignes, err = [], []
+    segs = art.get("segments", {})
+    for s in segments_calcules():
+        e = segs.get(s)
+        if e is None:
+            err.append(f"{s} : absent")
+            continue
+        n = len(de_rle(e["gabarit"]["plages"]))
+        carte = e.get("carte", {}).get("epaisseur_cm", [])
+        complet = len(carte) == len(REGLE["stations"]) and all(len(l) == REGLE["secteurs"] for l in carte)
+        lignes.append(f"{s} : {n} nœuds ({round(n * art['h_cm'] ** 3, 1)} cm³), carte {'complète' if complet else 'INCOMPLÈTE'}")
+        if n == 0:
+            err.append(f"{s} : gabarit vide")
+        if n != e["gabarit"]["noeuds"]:
+            err.append(f"{s} : {n} nœuds relus ≠ {e['gabarit']['noeuds']} déclarés")
+        if not complet:
+            err.append(f"{s} : carte incomplète")
+    return lignes, err
+
+
+def _pose_ref(art, cin, s):
+    return cin.monde(s, art["pose_reference"]["q"])
+
+
+def controle_silhouette(art: dict, cin: Cinematique) -> tuple[list[str], list[str]]:
+    """3. Chaque nœud du gabarit, porté par la pose de référence, tombe dans la silhouette : sur un nœud de la silhouette
+    (segment non déplacé par la pose de référence), ou à côté d'un de ses 8 nœuds voisins sinon (tolérance d'une
+    maille, déclarée)."""
+    lignes, err = [], []
+    h = art["h_cm"]
+    sil = de_rle(art["silhouette"]["plages"])
+    for s in segments_calcules():
+        e = art["segments"].get(s)
+        if e is None:
+            continue
+        M = _pose_ref(art, cin, s)
+        fixe = all(abs(M[i][j] - (1.0 if i == j else 0.0)) < 1e-12 for i in range(3) for j in range(4))
+        dehors = 0
+        for n in de_rle(e["gabarit"]["plages"]):
+            p = appliquer(M, (n[0] * h, n[1] * h, n[2] * h))
+            if fixe:
+                ok = n in sil
+            else:
+                f = [math.floor(p[a] / h) for a in range(3)]
+                ok = any((f[0] + a, f[1] + b, f[2] + c) in sil for a in (0, 1) for b in (0, 1) for c in (0, 1))
+            dehors += not ok
+        lignes.append(f"{s} : {dehors} nœud(s) hors de la silhouette ({'nœud exact' if fixe else 'à une maille près'})")
+        if dehors:
+            err.append(f"{s} : {dehors} nœud(s) du gabarit hors de la silhouette")
+    return lignes, err
+
+
+def controle_penetration(art: dict, cin: Cinematique) -> tuple[list[str], list[str]]:
+    """4. Aux poses témoins de chaque paire retenue (recalculées ici depuis les DDL) : aucun point d'ossature du voisin,
+    aucun nœud de son enveloppe (s'il est calculé), ne tombe sur un nœud intérieur du gabarit."""
+    lignes, err = [], []
+    h = art["h_cm"]
+    gab = {s: de_rle(e["gabarit"]["plages"]) for s, e in art["segments"].items()}
+    inter = {s: interieurs(g) for s, g in gab.items()}
+    pts = {s: [tuple(p) for p in v] for s, v in art["ossature_points"].items()}
+    n_poses = n_pts = 0
+    for cle, p in sorted(art["paires"].items()):
+        if not p.get("retenue"):
+            continue
+        a, b = p["a"], p["b"]
+        for x, y in ((a, b), (b, a)):
+            if x not in inter:
+                continue
+            voisins = list(pts.get(y, []))
+            if y in gab:
+                voisins += [(n[0] * h, n[1] * h, n[2] * h) for n in sorted(gab[y])[::max(1, len(gab[y]) // 3000)]]
+            for q in p["temoins"]:
+                T = cin.relative(y, x, q)
+                n_poses += 1
+                n_pts += len(voisins)
+                dedans = sum(noeud(appliquer(T, v), h) in inter[x] for v in voisins)
+                if dedans:
+                    err.append(f"{cle} : pose {q} : {dedans} point(s) de {y} dans l'enveloppe de {x}")
+    lignes.append(f"{n_poses} poses témoins, {n_pts} points posés : "
+                  f"{'aucune pénétration' if not err else f'{len(err)} pénétration(s)'}")
+    return lignes, err
+
+
+def controle_cardinalite(art: dict, cin: Cinematique) -> tuple[list[str], list[str]]:
+    """5. Nombre d'échantillons de chaque paire et de chaque niveau = formule (§ 3.2) ; évalués = admissibles + projetés ;
+    pas ≤ 6° au niveau retenu (grilles) ; repos admissible."""
+    lignes, err = [], []
+    ddls = art["ddl"]
+    tot = {"grille": 0, "rd": 0}
+    regle = paires_calculees(cin)
+    if set(art["paires"]) != set(regle):
+        err.append(f"paires ≠ zones de compression : en trop {sorted(set(art['paires']) - set(regle))[:3]}, "
+                   f"manquantes {sorted(set(regle) - set(art['paires']))[:3]}")
+    for cle, p in sorted(art["paires"].items()):
+        ids = p["ddl"]
+        arts = articulations_du_chemin(cin, ids)
+        attendu = regle.get(cle, {}).get("ddl")
+        if attendu != ids:
+            err.append(f"{cle} : DDL {ids} ≠ DDL de sa zone {attendu}")
+        if p.get("methode") != (methode(len(ids)) if ids else "repos"):
+            err.append(f"{cle} : méthode {p.get('methode')} ≠ {methode(len(ids))}")
+        prec = 0
+        for nv in p["niveaux"]:
+            k = nv["k"]
+            att = cardinal_attendu(ids, ddls, k, arts)
+            if nv["echantillons"] != att:
+                err.append(f"{cle} niveau {k} : {nv['echantillons']} échantillons ≠ {att}")
+            if not prec <= nv["distinctes"] <= nv["echantillons"]:
+                err.append(f"{cle} niveau {k} : {nv['distinctes']} poses distinctes hors de [{prec}, "
+                           f"{nv['echantillons']}] (emboîtement rompu)")
+            if nv["evaluees"] != nv["admissibles"] + nv["projetees"]:
+                err.append(f"{cle} niveau {k} : évaluées {nv['evaluees']} ≠ admissibles + projetées")
+            if nv["admissibles"] + nv["non_admissibles"] != nv["distinctes"]:
+                err.append(f"{cle} niveau {k} : admissibles + non admissibles ≠ poses distinctes")
+            prec = nv["distinctes"]
+        if not p.get("repos_admissible"):
+            err.append(f"{cle} : le repos n'est pas admissible")
+        if p.get("retenue"):
+            kmax = max(nv["k"] for nv in p["niveaux"])
+            if kmax < REGLE["niveau_production"]:
+                err.append(f"{cle} : retenue, mais niveau {kmax} < {REGLE['niveau_production']}")
+            pm = pas_max_deg(ids, ddls, kmax)
+            if pm is not None and pm > REGLE["pas_initial_deg"] / 2 ** REGLE["niveau_production"] + 1e-9:
+                err.append(f"{cle} : pas {pm:.3f}° > 6°")
+            tot[p["methode"] if p["methode"] in tot else "grille"] += sum(nv["evaluees"] for nv in p["niveaux"])
+        elif len(p["niveaux"]) != 1 or p.get("marge_min_criblage_cm", -1) < REGLE["crible_cm"]:
+            err.append(f"{cle} : écartée sans criblage valide (marge {p.get('marge_min_criblage_cm')})")
+    n_ret = sum(1 for p in art["paires"].values() if p.get("retenue"))
+    lignes.append(f"{len(art['paires'])} paires, {n_ret} retenues après criblage ; poses évaluées : grilles "
+                  f"{tot['grille']}, R_d {tot['rd']}")
+    return lignes, err
+
+
+def controle_convergence(art: dict) -> tuple[list[str], list[str]]:
+    """6. Monotonie (volume entamé croissant d'un niveau au suivant) et critère § 3.4 tenu au niveau retenu."""
+    lignes, err = [], []
+    for s in segments_calcules():
+        e = art["segments"].get(s)
+        if e is None:
+            continue
+        nv = e["convergence"]["niveaux"]
+        for a, b in zip(nv, nv[1:]):
+            if b["entame_noeuds"] < a["entame_noeuds"]:
+                err.append(f"{s} : volume entamé décroît du niveau {a['k']} au niveau {b['k']} (emboîtement rompu)")
+        ok, dv, dt = converge(nv)
+        lignes.append(f"{s} : niveaux {[x['k'] for x in nv]}, entamé {[x['entame_noeuds'] for x in nv]} nœuds ; "
+                      f"dernier pas : volume {dv:.4%}, carte {dt:.3f} cm -> {'converge' if ok else 'NE CONVERGE PAS'}")
+        if not ok:
+            err.append(f"{s} : critère de convergence non tenu (volume {dv:.4%}, carte {dt:.3f} cm)")
+    return lignes, err
+
+
+def controle_marge(art: dict) -> tuple[list[str], list[str]]:
+    """7. La marge appliquée est la formule § 3.5 avec les chiffres de l'artefact, et le gabarit est extrait au seuil
+    2 m_A."""
+    lignes, err = [], []
+    dg = art["affinage_spatial"]["delta_grille_cm"]
+    for s in segments_calcules():
+        e = art["segments"].get(s)
+        if e is None:
+            continue
+        _, _, dt = converge(e["convergence"]["niveaux"])
+        m = marge(dt, dg)
+        lignes.append(f"{s} : m = max(0,25 ; 2 × {dt:.4f} ; {dg:.4f}) = {m} cm (appliquée : {e['marge_cm']})")
+        if abs(e["marge_cm"] - m) > 1e-4:
+            err.append(f"{s} : marge {e['marge_cm']} ≠ {m}")
+        if abs(e["gabarit"]["seuil_cm"] - 2 * e["marge_cm"]) > 1e-4:
+            err.append(f"{s} : gabarit extrait au seuil {e['gabarit']['seuil_cm']} ≠ 2 m")
+    return lignes, err
+
+
+def epaisseur_noeuds(gab: set, h: float, p, n, depart_max: float = 1.0, longueur: float = 20.0) -> float | None:
+    """Épaisseur du gabarit (nœuds) le long de la normale n depuis p : on avance (pas h / 4) jusqu'au premier nœud du
+    gabarit (au plus depart_max), puis on compte jusqu'à en sortir. None : le gabarit n'est pas rencontré."""
+    pas = h / 4
+    t, debut = 0.0, None
+    while t <= longueur:
+        x = (p[0] + t * n[0], p[1] + t * n[1], p[2] + t * n[2])
+        dedans = noeud(x, h) in gab
+        if debut is None:
+            if dedans:
+                debut = t
+            elif t > depart_max:
+                return None
+        elif not dedans:
+            return round(t - debut, 4)
+        t += pas
+    return None if debut is None else round(t - debut, 4)
+
+
+def controle_recoupement(art: dict, table: dict) -> tuple[list[str], list[str]]:
+    """8. Pour chaque entrée de la table des dégagements dont un témoin est sur un segment calculé : l'épaisseur de son
+    enveloppe le long de la normale ≤ moitié du dégagement + tolérance (h / 2 dans Blender, interpolée ; une maille h
+    ici, sur les nœuds)."""
+    lignes, err = [], []
+    h = art["h_cm"]
+    gab = {s: de_rle(e["gabarit"]["plages"]) for s, e in art["segments"].items()}
+    rec = art.get("recoupement", {}).get("entrees", [])
+    vus = 0
+    for r in rec:
+        if r["segment"] not in gab:
+            continue
+        vus += 1
+        t_noeuds = epaisseur_noeuds(gab[r["segment"]], h, r["point_local"], r["normale_local"])
+        lim = r["moitie_cm"]
+        if r["epaisseur_cm"] is not None and r["epaisseur_cm"] > lim + h / 2:
+            err.append(f"{r['cle']} ({r['segment']}) : enveloppe {r['epaisseur_cm']} cm > moitié du dégagement {lim} "
+                       f"+ {h / 2} — l'un des deux est faux")
+        if t_noeuds is not None and t_noeuds > lim + h:
+            err.append(f"{r['cle']} ({r['segment']}) : enveloppe (nœuds) {t_noeuds} cm > moitié {lim} + {h}")
+    lignes.append(f"{vus} témoins de la table des dégagements sur un segment calculé, {len(err)} contradiction(s)")
+    attendu = entrees_recoupement(table)
+    cles = {(r["cle"], r["role"]) for r in rec}
+    manquants = [c for c in attendu if c not in cles]
+    if manquants:
+        err.append(f"{len(manquants)} témoin(s) de la table non recoupé(s) : {manquants[:3]}…")
+    return lignes, err
+
+
+def os_vers_site(os_: str) -> str | None:
+    """FR2_os_humerus.L -> bras.L ; None si l'os n'est pas un site (doigts : site « doigts »)."""
+    base, _, c = os_[len("FR2_os_"):].partition(".")
+    m = {"humerus": "bras", "avant_bras": "avant_bras", "radius": "radius", "carpe": "carpe", "main": "main",
+         "femur": "cuisse", "tibia": "tibia", "talus": "talus", "pied": "pied", "orteils": "orteils",
+         "bassin": "bassin", "thorax": "thorax", "cervicales": "cou", "tete": "tete", "lombaire_1": "lombaire_1",
+         "lombaire_2": "lombaire_2", "lombaire_3": "lombaire_3", "clavicule": "thorax"}
+    nom = m.get(base)
+    if nom is None and base.split("_")[0] in ("index", "majeur", "annulaire", "auriculaire", "pouce"):
+        nom = "doigts"
+    if nom is None:
+        return None
+    return f"{nom}.{c}" if c and nom not in SEGMENTS_AXIAUX + ZONES_AXIALES else nom
+
+
+def entrees_recoupement(table: dict) -> list[tuple[str, str]]:
+    """Les témoins de la table des dégagements (degagements.json) posés sur un segment calculé : [(clé, rôle)]."""
+    out = []
+    calc = set(segments_calcules())
+    for mod, par_cote in sorted(table["table"].items()):
+        for c, par_mv in sorted(par_cote.items()):
+            for mv, par_paire in sorted(par_mv.items()):
+                for paire, e in sorted(par_paire.items()):
+                    temoins = e.get("temoins")
+                    if not isinstance(temoins, list):
+                        continue   # « à mesurer » (C1–C4, B5 : témoins non mesurés, dette de la PR B)
+                    for t in temoins:
+                        if os_vers_site(t["os"]) in calc and e.get("cm") is not None:
+                            out.append((f"{mod}/{c}/{mv}/{paire}", t["role"]))
+    return out
+
+
+# ------------------------------------------------------------------------------------------------ vue générée
+def vue_texte(art: dict) -> str:
+    L = ["# Carte des épaisseurs disponibles — VUE GÉNÉRÉE, NE PAS ÉDITER", "",
+         f"Générée depuis `{ARTEFACT}` par `python -m fr3d.checks.enveloppes --vue` (FR3DV2-24, "
+         "docs/FR3DV2-24-enveloppes.md). Épaisseur disponible au-dessus de l'ossature du segment, en cm, marge "
+         "déduite ; « · » = rayon hors ossature du segment.", ""]
+    L.append("| segment | marge m (cm) | volume (cm³) | plus serrée, corps du segment (t 0,2–0,8) | plus serrée, "
+             "toute la carte | provisoire (D13) |")
+    L.append("|---|---:|---:|---|---|---|")
+    for s in segments_calcules():
+        e = art["segments"][s]
+        r = e["resume"]
+
+        def f(x):
+            return "—" if x is None else (f"**{x['cm']:.2f}** à t = {x['t']}, {x['direction']} ({x['cause']})")
+        L.append(f"| {s} | {e['marge_cm']:.2f} | {e['volume_cm3']:.0f} | {f(r['corps'])} | {f(r['tout'])} | "
+                 f"{', '.join(e['provisoire']) or 'non'} |")
+    for s in segments_calcules():
+        e = art["segments"][s]
+        c = e["carte"]
+        L += ["", f"## {s}", "", "axe : " + " -> ".join(str(v) for v in c["axe"]) + f" ; longueur {c['longueur_cm']} cm",
+              "", "| t \\ secteur | " + " | ".join(c["noms_secteurs"]) + " |",
+              "|---|" + "---:|" * len(c["noms_secteurs"])]
+        for t, ligne in zip(REGLE["stations"], c["epaisseur_cm"]):
+            L.append(f"| {t} | " + " | ".join("·" if v is None else f"{v:.2f}" for v in ligne) + " |")
+    return "\n".join(L) + "\n"
+
+
+def main(argv=None) -> int:
+    import argparse
+    p = argparse.ArgumentParser()
+    p.add_argument("--vue", action="store_true", help="régénère la vue depuis l'artefact")
+    a = p.parse_args(argv)
+    racine = Path(__file__).resolve().parents[2]
+    if a.vue:
+        art = _lire(racine, ARTEFACT)
+        (racine / VUE).write_text(vue_texte(art), encoding="utf-8")
+        print(f"{VUE} écrite")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

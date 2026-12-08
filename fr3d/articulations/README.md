@@ -46,6 +46,11 @@
   contrôlée par le build : on ne l'édite pas, on ne la cite pas comme source (docs/FR3DV2-4-etape8-pr-c.md § 1).
 - `planches_passe10.json` : artefact de la passe 10 (`fr3d/blender/planche_ossature.py`) — ossature montée, valeurs
   lues pour la planche du coude, caméras et leur cadre calculé sur l'ossature.
+- `enveloppes.json` : artefact de FR3DV2-24, phase 1 (`fr3d/blender/enveloppes.py`) — gabarit d'enveloppe maximale
+  de chaque segment de coque (nœuds en plages, repère de l'os au repos), carte des épaisseurs disponibles, DDL et
+  butées relues, échantillonnage par paire, convergence, marges, poses témoins, recoupement avec `degagements.json`.
+  `epaisseurs_vue.md` en est la **vue** (`python -m fr3d.checks.enveloppes --vue`), contrôlée par le build
+  (docs/FR3DV2-24-enveloppes.md).
 
 Ajouter un module = créer `<code>_<slug>.py` selon `base.py`, déclarer ses os dans
 `fr3d/squelette.py`, écrire sa fiche `docs/modules/<code>-<slug>.md`. Le build le prend

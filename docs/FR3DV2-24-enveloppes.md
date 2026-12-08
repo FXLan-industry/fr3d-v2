@@ -45,7 +45,34 @@ contre la hanche, coude et genou fléchis — la frontière est le **plan média
 la moitié de l'espace, moins sa marge. C'est la même règle que le champ `partage` de la table des dégagements (« moitié
 chacune »). Aucun autre arbitrage n'est fait.
 
-Conséquences, par construction, à chaque pose échantillonnée : l'ossature d'un voisin n'entre jamais dans `E_A`
+**Révision 2 — seules les zones de compression sont arbitrées (avant toute enveloppe publiée).** La formulation
+ci-dessus, appliquée à **tous** les voisins, entaille l'enveloppe partout où l'ossature d'un autre segment peut venir
+toucher celle du segment : la main droite peut toucher l'humérus gauche presque partout, le médiateur au contact passe
+alors sur l'humérus, et l'enveloppe tend vers zéro à mesure qu'on échantillonne. Mesuré sur le bras gauche (essai de
+mise au point, toutes paires) : 2 865 nœuds au niveau 0, 2 388 au niveau 1, **1 332 au niveau 2** (−44 %, carte −3,15 cm),
+sans convergence. Ce n'est pas un corps : quand la main rencontre l'autre bras, ce sont les **chairs** qui se touchent,
+le geste s'arrête là, et c'est le corps qui tranche. La règle du ticket le dit : « on n'arbitre que les zones où un
+corps se comprime ». Le médiateur n'est donc appliqué qu'aux paires de **zones de compression**
+(`fr3d.checks.enveloppes.zones_de_compression`, testé) :
+
+| zone | paires | DDL balayés |
+|---|---|---|
+| taille | bassin, lombaire_1..3, thorax (toutes les paires) | A1 |
+| cou | thorax, cou, tête | A4 |
+| aisselle | thorax / bras | B2 |
+| coude | bras / avant-bras | B3 |
+| poignet | avant-bras, radius, carpe, main, doigts | B4 |
+| aine (pli de l'aine) | cuisse / bassin, lombaire_1..3, thorax | C1 (+ A1) |
+| genou (arrière du genou) | cuisse / tibia | C2 |
+| cheville | tibia, talus, pied, orteils | C3, C4 |
+| bras contre la hanche | bras, avant-bras, radius, carpe, main, doigts / bassin, lombaire_1..3, cuisse du même côté | A1 (+ C1) — **bras pendant** (épaule, coude, poignet au repos), la configuration du contact mesuré à 6,2° d'inclinaison à l'étape 4 |
+
+Toute autre rencontre (main contre l'autre bras, bras levé contre la tête, talon contre la fesse…) n'entaille rien :
+c'est le corps — les deux enveloppes qui se touchent — qui arrête le geste. Dette déclarée (§ 10) : ces contacts ne
+sont pas vérifiés pose par pose (il faudrait la non-interpénétration des enveloppes comme critère d'admissibilité,
+c'est la phase 2 avec la sous-couche).
+
+Conséquences, par construction, à chaque pose échantillonnée d'une zone de compression : l'ossature d'un voisin n'entre jamais dans `E_A`
 (`d_B = 0` sur elle, donc `d_B − d_A < 0`), et deux enveloppes ne se recouvrent jamais (elles sont séparées par le
 médiateur, d'au moins `m_A + m_B`).
 
@@ -65,6 +92,12 @@ que l'attribution à la pose de référence est elle-même appliquée.
   (t = −0,2 à 1,2 par pas de 0,1 de la longueur de l'axe) × 16 secteurs de 22,5° ; sur chaque rayon : `r_in` = rayon du
   point d'ossature du segment le plus extérieur, `r_out` = premier rayon au-delà de `r_in` qui sort de l'enveloppe ;
   **épaisseur disponible = r_out − r_in**, avec sa cause (silhouette, voisin nommé, portée).
+
+  *Révision, avant toute enveloppe publiée.* Quand l'ossature du segment **sort elle-même** de la silhouette (le point
+  `r_in` est hors du corps), l'épaisseur est écrite **négative** : c'est la distance signée de ce point à la peau, cause
+  « ossature hors silhouette ». Le premier essai l'a montré sur le bras : l'humérus de Dummy 13 fait 9,5 cm
+  d'épaisseur pour 7,2 cm à la silhouette (docs/EXPLORATION-DUMMY13.md, table des proportions) ; un « 0 » aurait caché
+  de combien il dépasse.
 
 ## 2. L'espace des poses
 
@@ -127,10 +160,20 @@ son chemin.
   référence, chaque DDL seul à chacune de ses butées, et les coins de la boîte de chaque articulation du chemin (les
   autres au repos).
 - **Toujours** : repos, pose de référence ; projection des poses non admissibles (§ 2.2).
-- **Criblage** : après le niveau 0, une paire dont la marge `d_B − d_A` reste ≥ **4 cm** sur tous les nœuds du ou des
-  segments de coque concernés est écartée (elle n'entame rien à 4 cm près) ; elle est listée avec sa marge minimale.
-  Les autres paires passent aux niveaux 1 et 2.
-- **Paires calculées** : tout segment de coque (gauche et tronc) contre chacun des 28 autres sites.
+- **Criblage** : après le niveau 0, une paire dont la marge `d_B − d_A` reste ≥ **4 cm** sur les nœuds du ou des
+  segments de coque concernés **que les autres paires n'entament pas déjà** (marge ≥ 2 × 0,25 cm au niveau 0) est
+  écartée (elle n'entame rien à 4 cm près) ; ses entailles du niveau 0 sont gardées ; elle est listée avec sa marge
+  minimale. Les autres paires passent aux niveaux 1 et 2.
+
+  *Révision, avant toute enveloppe publiée (premier essai de mise au point sur le bras gauche, niveau 0).* La première
+  formulation lisait la marge sur **tous** les nœuds candidats : comme ils comprennent la chair des voisins (le bras
+  « voit » le thorax à moins de 16 cm), la marge y est toujours très négative et **aucune** paire n'était écartée
+  (28 / 28). La lecture sur les nœuds que les autres paires laissent libres est celle qui dit si la paire change
+  quelque chose ; elle ne retire rien de ce qui est déjà entamé (les entailles du niveau 0 restent), donc elle ne peut
+  pas agrandir une enveloppe.
+- **Paires calculées** : les paires des zones de compression (§ 1.2, révision 2) qui touchent un segment de coque
+  calculé (gauche et tronc ; les zones droites entaillent le thorax et le bassin) — 60 paires. *Version d'origine,
+  remplacée : tout segment contre chacun des 28 autres sites.*
 
 ### 3.3 Discrétisation de l'espace
 

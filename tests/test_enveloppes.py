@@ -1,0 +1,429 @@
+"""FR3DV2-24, phase 1 : enveloppes maximales des coques. Règle, cinématique, échantillonnage, et les huit contrôles de
+l'artefact. Chaque contrôle a ses tests rouges (`test_rouge_*`) : le contrôle neutralisé, ils échouent
+(docs/FR3DV2-24-enveloppes.md § 9)."""
+from __future__ import annotations
+
+import copy
+import json
+import math
+import random
+import re
+import unittest
+from pathlib import Path
+
+from fr3d.checks import enveloppes as ce
+
+RACINE = Path(__file__).resolve().parents[1]
+DDL = ce.ddl_depuis_artefacts(RACINE)
+CIN = ce.Cinematique(DDL)
+
+
+# ------------------------------------------------------------------------------------------------ règle
+class Regle(unittest.TestCase):
+    def test_document_et_code_disent_la_meme_chose(self):
+        doc = (RACINE / "docs/FR3DV2-24-enveloppes.md").read_text(encoding="utf-8")
+        R = ce.REGLE
+        for motif, v in ((r"pas \*\*h = ([\d,]+) cm\*\*", R["h_cm"]), (r"\*\*τ = ([\d,]+) cm\*\*", R["tau_cm"]),
+                         (r"n_0 = ⌈L / (\d+)°⌉", R["pas_initial_deg"]), (r"`N_k = (\d+) · 2\^k`", R["n0_rd"]),
+                         (r"reste ≥ \*\*(\d+) cm\*\*", R["crible_cm"]), (r"de `D = (\d+) cm`", R["portee_cm"]),
+                         (r"volume\*\* de l'enveloppe ≤ \*\*(\d+) %\*\*", 100 * R["seuil_volume_relatif"]),
+                         (r"carte des épaisseurs ≤ \*\*([\d,]+) cm\*\*", R["seuil_carte_cm"]),
+                         (r"m_A = max\( ([\d,]+) cm", R["marge_min_cm"]), (r"bissection \((\d+) pas\)", R["bissections"])):
+            m = re.search(motif, doc)
+            self.assertIsNotNone(m, motif)
+            self.assertAlmostEqual(float(m.group(1).replace(",", ".")), v, msg=motif)
+        self.assertEqual(len(R["stations"]), 15)
+        self.assertEqual(R["stations"][0], -0.2)
+        self.assertEqual(R["stations"][-1], 1.2)
+        self.assertEqual(ce.marge(0.0, 0.0), 0.25)
+        self.assertEqual(ce.marge(0.2, 0.1), 0.4)
+        self.assertEqual(ce.marge(0.05, 0.6), 0.6)
+
+    def test_sites(self):
+        s = ce.sites()
+        self.assertEqual(len(s), 29)
+        self.assertEqual(len(ce.segments_calcules()), 10)
+        self.assertTrue(all(ce.est_segment(x) for x in ce.segments_calcules()))
+        self.assertFalse(ce.est_segment("radius.L"))
+        self.assertEqual(ce.site_d_element("thorax", "main", "fixe", "L", "index_p1"), "doigts.L")
+        self.assertEqual(ce.site_d_element("thorax", "main", "fixe", "L", "main"), "main.L")
+        self.assertEqual(ce.site_d_element("bassin", "fixe", "femur", "R"), "cuisse.R")
+        self.assertEqual(ce.site_d_element("cervicales", "fixe", "fixe", None), "cou")
+        self.assertEqual(ce.os_vers_site("FR2_os_humerus.L"), "bras.L")
+        self.assertEqual(ce.os_vers_site("FR2_os_clavicule.R"), "thorax")
+        self.assertEqual(ce.os_vers_site("FR2_os_index_p2.L"), "doigts.L")
+
+
+# ------------------------------------------------------------------------------------------------ butées lues
+class Butees(unittest.TestCase):
+    def test_lues_dans_les_artefacts(self):
+        b24 = json.loads((RACINE / "fr3d/articulations/mesures_b2_b4.json").read_text(encoding="utf-8"))
+        self.assertEqual(DDL["B2.L.flexion"]["hi"], b24["butees_modules_deg"]["B2"]["L"]["flexion"])
+        self.assertEqual(DDL["B2.L.flexion"]["lo"], -b24["butees_modules_deg"]["B2"]["L"]["extension"])
+        self.assertEqual(DDL["B3.R.flexion"]["hi"], 145.0)
+        self.assertEqual(DDL["B3.R.flexion"]["lo"], -1.0)
+        self.assertAlmostEqual(DDL["A1.flexion"]["hi"], 82.0)
+        self.assertAlmostEqual(DDL["A4.rotation"]["lo"], -81.124)
+        self.assertEqual(DDL["B2.L.abduction"]["lo"], 0.0)
+        self.assertEqual(len(DDL), 6 + 2 * 14)
+        for d in DDL.values():
+            self.assertLessEqual(d["lo"], 0.0)
+            self.assertGreaterEqual(d["hi"], 0.0)
+            self.assertIn(d["source"]["artefact"], ("fr3d/articulations/mesures_a1_a4.json",
+                                                    "fr3d/articulations/mesures_b2_b4.json",
+                                                    "fr3d/articulations/mesures_c1_c3.json",
+                                                    "fr3d/articulations/mesures_c4.json"))
+
+
+# ------------------------------------------------------------------------------------------------ cinématique
+def _proche(A, B, tol=1e-9):
+    return all(abs(A[i][j] - B[i][j]) <= tol for i in range(4) for j in range(4))
+
+
+class Cinematique(unittest.TestCase):
+    def test_rot4_convention(self):
+        M = ce.rot4((1.0, 0.0, 0.0), (0.0, 0.0, 1.0), 90.0)
+        p = ce.appliquer(M, (2.0, 0.0, 0.0))     # (1,0,0) + 90° autour de z de (1,0,0) -> (1,1,0)
+        self.assertAlmostEqual(p[0], 1.0)
+        self.assertAlmostEqual(p[1], 1.0)
+        self.assertTrue(_proche(ce.mul(M, ce.inv_rigide(M)), ce.identite()))
+
+    def test_repos_identite(self):
+        for s in ce.sites():
+            self.assertTrue(_proche(CIN.monde(s, {}), ce.identite()), s)
+
+    def test_chemins(self):
+        sites, ids = CIN.chemin("main.L", "cuisse.L")
+        self.assertEqual(sites[0], "main.L")
+        self.assertEqual(sites[-1], "cuisse.L")
+        self.assertIn("bassin", sites)
+        self.assertEqual(len(ids), 13)
+        self.assertEqual(CIN.chemin("bras.L", "thorax")[1], ["B2.L.abduction", "B2.L.flexion", "B2.L.rotation"])
+        self.assertEqual(CIN.chemin("main.L", "doigts.L")[1], [])
+        self.assertEqual(CIN.chemin("radius.L", "avant_bras.L")[1], ["B4.L.pronation"])
+
+    def test_relative_ne_depend_que_du_chemin(self):
+        rnd = random.Random(1)
+        q = {i: rnd.uniform(d["lo"], d["hi"]) for i, d in DDL.items()}
+        _, ids = CIN.chemin("bras.L", "thorax")
+        q_chemin = {i: q[i] for i in ids}
+        self.assertTrue(_proche(CIN.relative("bras.L", "thorax", q), CIN.relative("bras.L", "thorax", q_chemin), 1e-9))
+
+    def test_miroir(self):
+        q = {"B2.L.flexion": 40.0, "B2.L.abduction": 30.0, "B2.R.flexion": 40.0, "B2.R.abduction": 30.0}
+        p = ce.appliquer(CIN.monde("bras.L", q), (14.0, -6.0, 110.0))
+        r = ce.appliquer(CIN.monde("bras.R", q), (-14.0, -6.0, 110.0))
+        self.assertAlmostEqual(p[0], -r[0], places=9)
+        self.assertAlmostEqual(p[1], r[1], places=9)
+        self.assertAlmostEqual(p[2], r[2], places=9)
+
+
+# ------------------------------------------------------------------------------------------------ zones
+class Zones(unittest.TestCase):
+    def test_les_zones_du_ticket(self):
+        z = ce.zones_de_compression()
+        for nom in ("aisselle.L", "aine.L", "genou.L", "bras_hanche.L", "coude.L", "taille", "cou"):
+            self.assertIn(nom, z)
+        P = ce.paires_de_compression()
+        self.assertEqual(P["bras.L / thorax"]["zone"], "aisselle.L")
+        self.assertEqual(P["cuisse.L / tibia.L"]["zone"], "genou.L")
+        self.assertEqual(P["bassin / cuisse.L"]["zone"], "aine.L")
+        self.assertNotIn("main.R / tete", P)        # le corps tranche : pas d'arbitrage
+        self.assertNotIn("bras.L / bras.R", P)
+
+    def test_bras_pendant_contre_la_hanche(self):
+        ids = ce.paires_calculees(CIN)["bassin / bras.L"]["ddl"]
+        self.assertEqual(ids, ["A1.flexion", "A1.inclinaison", "A1.rotation"])
+        ids = ce.paires_calculees(CIN)["avant_bras.L / cuisse.L"]["ddl"]
+        self.assertTrue(all(i.startswith(("A1.", "C1.L.")) for i in ids))
+
+    def test_chaque_paire_touche_un_segment_calcule(self):
+        calc = set(ce.segments_calcules())
+        for p in ce.paires_calculees(CIN).values():
+            self.assertTrue(p["a"] in calc or p["b"] in calc)
+
+
+# ------------------------------------------------------------------------------------------------ échantillonnage
+class Echantillonnage(unittest.TestCase):
+    def _arts(self, ids):
+        return ce.articulations_du_chemin(CIN, ids)
+
+    def test_cardinal_et_emboitement(self):
+        for a, b in (("bras.L", "thorax"), ("avant_bras.L", "bras.L"), ("main.L", "cuisse.L"), ("cuisse.L", "cuisse.R"),
+                     ("main.L", "doigts.L"), ("pied.L", "tibia.L")):
+            _, ids = CIN.chemin(a, b)
+            prec = set()
+            for k in range(3):
+                P = ce.poses_paire(ids, DDL, k, {}, self._arts(ids))
+                self.assertEqual(len(P), ce.cardinal_attendu(ids, DDL, k, self._arts(ids)), (a, b, k))
+                cles = {ce.cle_pose(q) for q in P}
+                self.assertTrue(prec <= cles, (a, b, k))     # niveaux emboîtés
+                prec = cles
+                for q in P:
+                    for i, v in q.items():
+                        self.assertGreaterEqual(v, DDL[i]["lo"] - 1e-9)
+                        self.assertLessEqual(v, DDL[i]["hi"] + 1e-9)
+
+    def test_grille_contient_les_butees(self):
+        _, ids = CIN.chemin("bras.L", "thorax")
+        P = {ce.cle_pose(q) for q in ce.poses_paire(ids, DDL, 0, {}, self._arts(ids))}
+        for i in ids:
+            for b in ("lo", "hi"):
+                coin = {j: DDL[j][b] for j in ids}
+                self.assertIn(ce.cle_pose(coin), P)
+        self.assertLessEqual(ce.pas_max_deg(ids, DDL, 2), 6.0)
+
+    def test_suite_rd(self):
+        u = ce.suite_rd(5, 256)
+        self.assertEqual(u[:100], ce.suite_rd(5, 100))
+        for j in range(5):
+            xs = sorted(p[j] for p in u)
+            self.assertLess(max(b - a for a, b in zip(xs, xs[1:])), 0.05)   # bien répartie sur chaque axe
+
+
+# ------------------------------------------------------------------------------------------------ RLE
+class Plages(unittest.TestCase):
+    def test_aller_retour_invariant_a_l_ordre(self):
+        rnd = random.Random(3)
+        s = {(rnd.randint(-5, 5), rnd.randint(-5, 5), rnd.randint(-5, 5)) for _ in range(300)}
+        l1 = list(s)
+        l2 = list(s)
+        rnd.shuffle(l2)
+        self.assertEqual(ce.rle(l1), ce.rle(l2))
+        self.assertEqual(ce.de_rle(ce.rle(l1)), s)
+
+    def test_interieurs(self):
+        cube = {(i, j, k) for i in range(3) for j in range(3) for k in range(3)}
+        self.assertEqual(ce.interieurs(cube), {(1, 1, 1)})
+
+
+# ------------------------------------------------------------------------------------------------ artefact jouet
+H = 0.5
+
+
+def _cube(o, n=6):
+    return {(o[0] + i, o[1] + j, o[2] + k) for i in range(n) for j in range(n) for k in range(n)}
+
+
+def _carte(v=1.0):
+    return [[v] * ce.REGLE["secteurs"] for _ in ce.REGLE["stations"]]
+
+
+def art_jouet() -> dict:
+    """Un artefact minimal mais complet : chaque segment = un cube de nœuds, la silhouette les contient, un voisin à
+    côté ; tout est cohérent, chaque test rouge y casse une seule chose."""
+    segs, sil = {}, set()
+    for n, s in enumerate(ce.segments_calcules()):
+        c = _cube((40 * n, 0, 200))
+        sil |= {(i + a, j + b, k + d) for i, j, k in c for a in (-1, 0, 1) for b in (-1, 0, 1) for d in (-1, 0, 1)}
+        niveaux = [{"k": k, "volume_cm3": 27.0, "entame_noeuds": 10 + k, "noeuds": 216, "carte": _carte()}
+                   for k in range(3)]
+        segs[s] = {"gabarit": {"plages": ce.rle(c), "noeuds": len(c), "seuil_cm": 0.5}, "volume_cm3": 27.0,
+                   "marge_cm": 0.25, "convergence": {"niveaux": niveaux}, "carte": {"epaisseur_cm": _carte()},
+                   "resume": {}, "provisoire": []}
+    pts = {s: [[1000.0, 1000.0, 1000.0]] for s in ce.sites()}
+    paires = {}
+    for cle, spec in ce.paires_calculees(CIN).items():
+        ids = spec["ddl"]
+        arts = ce.articulations_du_chemin(CIN, ids)
+        ecartee = cle == "orteils.L / pied.L"      # une paire écartée au criblage, pour le contrôle
+        niveaux = []
+        for k in range(1 if ecartee else 3):
+            n = ce.cardinal_attendu(ids, DDL, k, arts)
+            niveaux.append({"k": k, "echantillons": n, "distinctes": n, "admissibles": n, "non_admissibles": 0,
+                            "projetees": 0, "evaluees": n})
+        paires[cle] = {"a": spec["a"], "b": spec["b"], "zone": spec["zone"], "ddl": ids,
+                       "methode": (ce.methode(len(ids)) if ids else "repos"), "niveaux": niveaux, "retenue": not ecartee,
+                       "repos_admissible": True, "temoins": [] if ecartee else [{}],
+                       "marge_min_criblage_cm": 30.0 if ecartee else -1.0}
+    return {"h_cm": H, "ddl": copy.deepcopy(DDL), "segments": segs, "silhouette": {"plages": ce.rle(sil)},
+            "pose_reference": {"q": {}}, "ossature_points": pts, "paires": paires,
+            "affinage_spatial": {"delta_grille_cm": 0.1},
+            "recoupement": {"entrees": [{"cle": "X/L/flexion/a / b", "role": "mobile", "segment": "bras.L",
+                                         "point_local": [40 * ce.segments_calcules().index("bras.L") * H - 0.3, 1.5,
+                                                         101.25],
+                                         "normale_local": [1.0, 0.0, 0.0], "cm": 10.0, "moitie_cm": 5.0,
+                                         "epaisseur_cm": 2.5}]}}
+
+
+TABLE_VIDE = {"table": {}}
+
+
+class Jouet(unittest.TestCase):
+    def test_vert(self):
+        a = art_jouet()
+        self.assertEqual(ce.controle_butees(a, RACINE)[1], [])
+        self.assertEqual(ce.controle_non_vide(a)[1], [])
+        self.assertEqual(ce.controle_silhouette(a, CIN)[1], [])
+        self.assertEqual(ce.controle_penetration(a, CIN)[1], [])
+        self.assertEqual(ce.controle_cardinalite(a, CIN)[1], [])
+        self.assertEqual(ce.controle_convergence(a)[1], [])
+        self.assertEqual(ce.controle_marge(a)[1], [])
+        self.assertEqual(ce.controle_recoupement(a, TABLE_VIDE)[1], [])
+
+
+class RougeButees(unittest.TestCase):
+    def test_rouge_borne_recopiee_fausse(self):
+        a = art_jouet()
+        a["ddl"]["B2.L.rotation"]["lo"] = -70.0     # la cible, pas la butée mesurée (61,969)
+        self.assertTrue(any("B2.L.rotation" in e for e in ce.controle_butees(a, RACINE)[1]))
+
+    def test_rouge_ddl_absent(self):
+        a = art_jouet()
+        del a["ddl"]["C4.L.extension"]
+        self.assertTrue(ce.controle_butees(a, RACINE)[1])
+
+
+class RougeNonVide(unittest.TestCase):
+    def test_rouge_gabarit_vide(self):
+        a = art_jouet()
+        a["segments"]["main.L"]["gabarit"] = {"plages": [], "noeuds": 0, "seuil_cm": 0.5}
+        self.assertTrue(any("vide" in e for e in ce.controle_non_vide(a)[1]))
+
+    def test_rouge_segment_absent(self):
+        a = art_jouet()
+        del a["segments"]["cou"]
+        self.assertTrue(ce.controle_non_vide(a)[1])
+
+    def test_rouge_carte_incomplete(self):
+        a = art_jouet()
+        a["segments"]["tete"]["carte"]["epaisseur_cm"].pop()
+        self.assertTrue(ce.controle_non_vide(a)[1])
+
+
+class RougeSilhouette(unittest.TestCase):
+    def test_rouge_noeud_hors_silhouette(self):
+        a = art_jouet()
+        g = ce.de_rle(a["segments"]["thorax"]["gabarit"]["plages"]) | {(5000, 0, 0)}
+        a["segments"]["thorax"]["gabarit"]["plages"] = ce.rle(g)
+        self.assertTrue(any("thorax" in e for e in ce.controle_silhouette(a, CIN)[1]))
+
+
+class RougePenetration(unittest.TestCase):
+    def test_rouge_ossature_du_voisin_dans_l_enveloppe(self):
+        a = art_jouet()
+        n = sorted(ce.segments_calcules()).index("bras.L")
+        a["ossature_points"]["thorax"].append([(40 * n + 3) * H, 3 * H, 203 * H])   # au cœur du cube du bras
+        self.assertTrue(any("thorax" in e and "bras.L" in e for e in ce.controle_penetration(a, CIN)[1]))
+
+    def test_rouge_enveloppe_du_voisin_dans_l_enveloppe(self):
+        a = art_jouet()
+        n = sorted(ce.segments_calcules()).index("bras.L")
+        g = ce.de_rle(a["segments"]["thorax"]["gabarit"]["plages"]) | {(40 * n + 2, 2, 202)}
+        a["segments"]["thorax"]["gabarit"]["plages"] = ce.rle(g)
+        self.assertTrue(ce.controle_penetration(a, CIN)[1])
+
+
+class RougeCardinalite(unittest.TestCase):
+    def test_rouge_echantillons_manquants(self):
+        a = art_jouet()
+        a["paires"]["bras.L / thorax"]["niveaux"][2]["echantillons"] -= 1
+        self.assertTrue(ce.controle_cardinalite(a, CIN)[1])
+
+    def test_rouge_comptes_incoherents(self):
+        a = art_jouet()
+        a["paires"]["bras.L / thorax"]["niveaux"][1]["projetees"] = 5
+        self.assertTrue(ce.controle_cardinalite(a, CIN)[1])
+
+    def test_rouge_niveau_retenu_trop_grossier(self):
+        a = art_jouet()
+        a["paires"]["bras.L / thorax"]["niveaux"] = a["paires"]["bras.L / thorax"]["niveaux"][:2]
+        self.assertTrue(any("niveau 1" in e for e in ce.controle_cardinalite(a, CIN)[1]))
+
+    def test_rouge_repos_non_admissible(self):
+        a = art_jouet()
+        a["paires"]["bras.L / thorax"]["repos_admissible"] = False
+        self.assertTrue(ce.controle_cardinalite(a, CIN)[1])
+
+    def test_rouge_paire_ecartee_sans_criblage(self):
+        a = art_jouet()
+        a["paires"]["orteils.L / pied.L"]["marge_min_criblage_cm"] = 1.0
+        self.assertTrue(ce.controle_cardinalite(a, CIN)[1])
+
+    def test_rouge_paire_hors_zone(self):
+        a = art_jouet()
+        a["paires"]["main.L / tete"] = copy.deepcopy(a["paires"]["bras.L / thorax"])
+        self.assertTrue(any("zones" in e for e in ce.controle_cardinalite(a, CIN)[1]))
+
+    def test_rouge_paire_de_zone_oubliee(self):
+        a = art_jouet()
+        del a["paires"]["cuisse.L / tibia.L"]
+        self.assertTrue(any("manquantes" in e for e in ce.controle_cardinalite(a, CIN)[1]))
+
+    def test_rouge_bras_balaye_contre_la_hanche(self):
+        a = art_jouet()
+        a["paires"]["bassin / bras.L"]["ddl"] = CIN.chemin("bassin", "bras.L")[1]   # l'épaule balayée en plus
+        self.assertTrue(any("zone" in e for e in ce.controle_cardinalite(a, CIN)[1]))
+
+
+class RougeConvergence(unittest.TestCase):
+    def test_rouge_emboitement_rompu(self):
+        a = art_jouet()
+        a["segments"]["cuisse.L"]["convergence"]["niveaux"][2]["entame_noeuds"] = 3
+        self.assertTrue(any("décroît" in e for e in ce.controle_convergence(a)[1]))
+
+    def test_rouge_ne_converge_pas(self):
+        a = art_jouet()
+        a["segments"]["tibia.L"]["convergence"]["niveaux"][2]["carte"] = _carte(1.6)
+        self.assertTrue(any("convergence" in e for e in ce.controle_convergence(a)[1]))
+
+    def test_rouge_volume_qui_bouge(self):
+        a = art_jouet()
+        a["segments"]["pied.L"]["convergence"]["niveaux"][2]["volume_cm3"] = 25.0
+        self.assertTrue(ce.controle_convergence(a)[1])
+
+
+class RougeMarge(unittest.TestCase):
+    def test_rouge_marge_sous_la_formule(self):
+        a = art_jouet()
+        a["segments"]["bras.L"]["marge_cm"] = 0.1
+        a["segments"]["bras.L"]["gabarit"]["seuil_cm"] = 0.2
+        self.assertTrue(ce.controle_marge(a)[1])
+
+    def test_rouge_seuil_non_applique(self):
+        a = art_jouet()
+        a["segments"]["bras.L"]["gabarit"]["seuil_cm"] = 0.0
+        self.assertTrue(ce.controle_marge(a)[1])
+
+
+class RougeRecoupement(unittest.TestCase):
+    def test_rouge_enveloppe_plus_large_que_le_degagement(self):
+        a = art_jouet()
+        a["recoupement"]["entrees"][0]["epaisseur_cm"] = 5.6
+        self.assertTrue(ce.controle_recoupement(a, TABLE_VIDE)[1])
+
+    def test_rouge_gabarit_plus_large_que_le_degagement(self):
+        a = art_jouet()
+        a["recoupement"]["entrees"][0]["moitie_cm"] = 0.5   # le gabarit (cube de 3 cm) traverse
+        a["recoupement"]["entrees"][0]["epaisseur_cm"] = 0.5
+        self.assertTrue(ce.controle_recoupement(a, TABLE_VIDE)[1])
+
+    def test_rouge_temoin_de_la_table_oublie(self):
+        table = json.loads((RACINE / "fr3d/articulations/degagements.json").read_text(encoding="utf-8"))
+        a = art_jouet()
+        self.assertTrue(any("non recoupé" in e for e in ce.controle_recoupement(a, table)[1]))
+
+
+# ------------------------------------------------------------------------------------------------ l'artefact versionné
+@unittest.skipUnless((RACINE / ce.ARTEFACT).is_file(), "artefact d'enveloppes absent")
+class Artefact(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.art = json.loads((RACINE / ce.ARTEFACT).read_text(encoding="utf-8"))
+
+    def test_vue_regeneree(self):
+        self.assertEqual((RACINE / ce.VUE).read_text(encoding="utf-8"), ce.vue_texte(self.art))
+
+    def test_rouge_vue_perimee(self):
+        a = copy.deepcopy(self.art)
+        a["segments"]["bras.L"]["marge_cm"] += 1
+        self.assertNotEqual((RACINE / ce.VUE).read_text(encoding="utf-8"), ce.vue_texte(a))
+
+    def test_sans_erreur_de_scene(self):
+        self.assertEqual(self.art["erreurs"], [])
+        self.assertLess(self.art["concordance_cinematique"]["ecart_max"], ce.TOLERANCE_CINEMATIQUE_CM)
+        self.assertGreater(self.art["verification_exacte"]["distance_min_cm"], 0.0)
+
+
+if __name__ == "__main__":
+    unittest.main()
