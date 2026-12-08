@@ -4,7 +4,7 @@ passe: 9
 titre: Épaule, poignet, colonne, cou — repris avec l'ossature actuelle (main B5, hanche à −9,70 cm)
 date: 2026-12-08
 branche: fr3dv2-4-etape8-prb
-commit: COMMIT_A_REMPLIR
+commit: 590aeff
 script: fr3d/blender/rendu_epaule_poignet.py + fr3d/blender/rendu_colonne_cou.py
 echantillons: 128
 eclairage: doux
