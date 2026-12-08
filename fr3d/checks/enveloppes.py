@@ -318,6 +318,41 @@ class Cinematique:
         return mul(inv_rigide(self.monde(b, q, cache)), self.monde(a, q, cache))
 
 
+def leviers(cin: Cinematique, a: str, b: str, ids: list[str], points) -> list[list[float]]:
+    """Révision 6 (§ 3.8) : pour chaque point (repère de a au repos), la borne G_j (cm/rad) de |∂p/∂θ_j|, où
+    p = T_ab(q) · point et θ_j parcourt les DDL `ids` (les autres au repos).
+
+    Chaque lien est une suite de rotations autour de son centre ; un DDL y tourne de facteur × θ (le plus grand des
+    facteurs + et −). La vitesse est au plus facteur × |z − c|, z le point après les rotations en aval ; les rotations
+    conservent la distance à leur centre, d'où, en remontant les liens balayés depuis le bout de la chaîne :
+    D = |x − c_premier|, puis D += |c_précédent − c|. Côté b, on continue depuis le dernier centre du côté a."""
+    A, B = cin.ascendants(a), cin.ascendants(b)
+    commun = next(s for s in A if s in B)
+    sa, sb = A[:A.index(commun)], B[:B.index(commun)]
+    voulus = set(ids)
+
+    def balayes(sites_):
+        out = []
+        for s in sites_:
+            ddl = [(d, centre, max(fp, fm)) for d, centre, _, _, fp, fm in cin.liens[s][2] if d in voulus]
+            if ddl:
+                out.append((ddl[0][1], [(d, f) for d, _, f in ddl]))
+        return out
+    chaine = balayes(sa) + balayes(list(reversed(sb)))   # côté a du bout vers la racine, puis côté b vers son bout
+    col = {d: n for n, d in enumerate(ids)}
+    res = []
+    for x in points:
+        G = [0.0] * len(ids)
+        D, prec = None, None
+        for c, ddl in chaine:
+            D = math.dist(x, c) if D is None else D + math.dist(prec, c)
+            for d, f in ddl:
+                G[col[d]] += f * D     # un DDL réparti sur plusieurs rotules (A1, A4) les tourne toutes : on somme
+            prec = c
+        res.append(G)
+    return res
+
+
 # ------------------------------------------------------------------------------------------------ zones de compression
 _BRAS = ("bras", "avant_bras", "radius", "carpe", "main", "doigts")
 _TRONC_BAS = ("bassin", "lombaire_1", "lombaire_2", "lombaire_3")
@@ -544,19 +579,62 @@ def converge(niveaux: list[dict]) -> tuple[bool, float, float]:
     return ok, dv, dt
 
 
-def statut(segment: str, niveaux: list[dict]) -> str | None:
+def statut(segment: str, niveaux: list[dict], preuve: dict | None = None) -> str | None:
     """Statut d'un segment (révision 5, § 3.7, point 3) : « reporté » (nommé dans la règle avec sa raison), « convergé »,
     « borne supérieure » (critère non tenu au dernier essai autorisé, nommé dans la règle), sinon None (échec)."""
     if segment in REGLE["reportes"]:
         return "reporté"
     if converge(niveaux)[0]:
         return "convergé"
+    if preuve is not None and preuve_valide(niveaux, preuve)[0]:
+        return "convergé sur preuve"     # révision 6 (§ 3.8)
     kmax = REGLE["borne_superieure"].get(segment)
     # correction de Pepper (§ 3.7 point 3) : la carte la plus fine majore l'enveloppe ; sans preuve de complétude écrite
     # dans la règle, elle n'est pas sûre et le segment reste non convergé
     if kmax is not None and niveaux and niveaux[-1]["k"] == kmax and REGLE["preuves_de_completude"].get(segment):
         return "borne supérieure"
     return None
+
+
+def cases_qui_bougent(niveaux: list[dict]) -> list[tuple[float, int]]:
+    """Les cases (t, secteur) dont la variation entre les deux derniers niveaux dépasse le seuil de la carte (§ 3.7)."""
+    if len(niveaux) < 2:
+        return []
+    a, b = niveaux[-2]["carte"], niveaux[-1]["carte"]
+    return [(t, j) for t, la, lb in zip(REGLE["stations"], a, b) for j, (x, y) in enumerate(zip(la, lb))
+            if abs((x or 0.0) - (y or 0.0)) > REGLE["seuil_carte_cm"] + 1e-9]
+
+
+def preuve_valide(niveaux: list[dict], preuve: dict | None) -> tuple[bool, list[str]]:
+    """Révision 6 (§ 3.8) : la preuve couvre exactement les cases qui bougent au dernier niveau, chacune certifiée
+    (aucun contre-exemple, e_n − e_bas ≤ 0,25 cm, calcul non vide), et le champ tient (p99)."""
+    pb = []
+    if not isinstance(preuve, dict) or not preuve:
+        return False, ["pas de preuve (révision 6)"]
+    if len(niveaux) < 2:
+        return False, ["moins de deux niveaux"]
+    if preuve.get("niveau") != niveaux[-1]["k"]:
+        pb.append(f"preuve au niveau {preuve.get('niveau')} ≠ dernier niveau {niveaux[-1]['k']}")
+    p99 = niveaux[-1].get("champ_p99_cm")
+    if p99 is None or p99 > REGLE["seuil_champ_p99_cm"]:
+        pb.append(f"champ p99 {p99} cm > {REGLE['seuil_champ_p99_cm']}")
+    attendues = {(round(t, 1), j) for t, j in cases_qui_bougent(niveaux)}
+    cases = preuve.get("cases", [])
+    couvertes = {(round(c["t"], 1), c["secteur"]) for c in cases}
+    if couvertes != attendues:
+        pb.append(f"cases prouvées {sorted(couvertes)} ≠ cases qui bougent {sorted(attendues)}")
+    for c in cases:
+        if c.get("contre_exemples", 1) != 0:
+            pb.append(f"case t={c['t']} secteur {c['secteur']} : {c.get('contre_exemples')} contre-exemple(s)")
+        if c.get("e_n_cm") is None or c.get("e_bas_cm") is None or \
+                c["e_n_cm"] - c["e_bas_cm"] > REGLE["seuil_carte_cm"] + 1e-9:
+            pb.append(f"case t={c['t']} secteur {c['secteur']} : e_n {c.get('e_n_cm')} − e_bas {c.get('e_bas_cm')} "
+                      f"> {REGLE['seuil_carte_cm']}")
+    if not preuve.get("paires") or any(p.get("cellules_evaluees", 0) <= 0 for p in preuve["paires"].values()):
+        pb.append("calcul de la preuve vide")
+    if preuve.get("budget_depasse"):
+        pb.append("budget dépassé")
+    return not pb, pb
 
 
 def converge_origine(niveaux: list[dict]) -> bool:
@@ -742,8 +820,11 @@ def controle_convergence(art: dict) -> tuple[list[str], list[str]]:
             if b["entame_noeuds"] < a["entame_noeuds"]:
                 err.append(f"{s} : volume entamé décroît du niveau {a['k']} au niveau {b['k']} (emboîtement rompu)")
         ok, dv, dt = converge(nv)
-        st = statut(s, nv)
+        st = statut(s, nv, e.get("preuve_de_completude"))
         p99 = nv[-1].get("champ_p99_cm") if nv else None
+        if not ok and isinstance(e.get("preuve_de_completude"), dict):
+            _, pb = preuve_valide(nv, e["preuve_de_completude"])
+            lignes.append(f"{s} : preuve de complétude (révision 6) : {'valide' if not pb else pb}")
         lignes.append(f"{s} : niveaux {[x['k'] for x in nv]}, entamé {[x['entame_noeuds'] for x in nv]} nœuds ; "
                       f"dernier pas : volume {dv:.4%}, carte {dt:.3f} cm, champ p99 {p99} cm -> {st or 'NE CONVERGE PAS'}")
         if st is None:

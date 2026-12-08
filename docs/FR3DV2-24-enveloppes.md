@@ -423,6 +423,12 @@ maximal, cellules évaluées, élaguées, non admissibles, feuilles, contre-exem
 que les cases certifiées sont exactement celles qui dépassent, que chacune a `e_n − e_bas ≤ 0,25` et zéro
 contre-exemple, et que le champ tient (p99 ≤ 0,25 cm). Une preuve qui ne s'écrit pas ne s'invoque pas.
 
+*Précision ajoutée après le commit de la révision 6, pendant le codage, avant tout chiffre.* Un DDL réparti sur
+plusieurs rotules (A1 : 4 rotules ; A4 : 2) les tourne **toutes** à la fois. Sa borne est donc la **somme** sur les liens
+qui le portent : `G_j = Σ_ℓ facteur_ℓ,j × D_ℓ`, et non `facteur × D_lien(j)` comme écrit plus haut. Le test par
+différences finies l'a montré sur la première écriture du code (vitesse mesurée 26,5 cm/rad contre une borne de
+10,9 cm/rad). Le test garde ce cas.
+
 **Ordre et arrêts.** D'abord `avant_bras.L` (niveau 3). Si une de ses cases échoue : arrêt, la cuisse n'est pas lancée.
 Sinon, `cuisse.L` : ses paires retenues ont-elles 3 DDL au plus (vérifié dans l'artefact avant de lancer) ; essai unique
 au niveau 4 (§ 3.7), puis la même preuve sur ses cases au niveau 4 ; le statut ne s'obtient que sur preuve. Ensuite

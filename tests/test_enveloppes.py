@@ -142,6 +142,41 @@ class Cinematique(unittest.TestCase):
         q_chemin = {i: q[i] for i in ids}
         self.assertTrue(_proche(CIN.relative("bras.L", "thorax", q), CIN.relative("bras.L", "thorax", q_chemin), 1e-9))
 
+    def test_leviers_bornent_la_vitesse(self):
+        """Révision 6 : |∂p/∂θ_j| ≤ G_j, vérifié par différences finies en des poses et des points tirés au hasard."""
+        rnd = random.Random(6)
+        for a, b in (("avant_bras.L", "bassin"), ("avant_bras.L", "cuisse.L"), ("bassin", "cuisse.L"),
+                     ("cuisse.L", "tibia.L"), ("bras.L", "thorax"), ("avant_bras.L", "bras.L"), ("cuisse.L", "main.L")):
+            _, ids = CIN.chemin(a, b)
+            ids = [i for i in ids if i in ce.paires_calculees(CIN).get(" / ".join(sorted((a, b))), {"ddl": ids})["ddl"]]
+            pts = [(rnd.uniform(-30, 30), rnd.uniform(-20, 15), rnd.uniform(40, 150)) for _ in range(6)]
+            G = ce.leviers(CIN, a, b, ids, pts)
+            for _ in range(15):
+                q = {i: rnd.uniform(DDL[i]["lo"], DDL[i]["hi"]) for i in ids}
+                for n, x in enumerate(pts):
+                    p0 = ce.appliquer(CIN.relative(a, b, q), x)
+                    for j, i in enumerate(ids):
+                        dq = dict(q)
+                        dq[i] = q[i] + (1e-4 if q[i] + 1e-4 <= DDL[i]["hi"] else -1e-4)
+                        p1 = ce.appliquer(CIN.relative(a, b, dq), x)
+                        v = math.dist(p0, p1) / math.radians(1e-4)
+                        self.assertLessEqual(v, G[n][j] * (1 + 1e-6) + 1e-6, (a, b, i, q, x))
+
+    def test_rouge_leviers_sous_estimes(self):
+        # neutralisé (bras de levier mesuré au seul premier centre, sans la chaîne), la borne est violée
+        _, ids = CIN.chemin("avant_bras.L", "bassin")
+        ids = ce.paires_calculees(CIN)["avant_bras.L / bassin"]["ddl"]
+        x = (18.0, -5.0, 85.0)
+        q = {"A1.flexion": 60.0, "A1.inclinaison": 30.0, "A1.rotation": -40.0}
+        A1 = [c for s in CIN.ascendants("avant_bras.L") for _, c, *_ in CIN.liens.get(s, (None, None, []))[2][:1]
+              if s in ("lombaire_1", "lombaire_2", "lombaire_3", "thorax")]
+        faux = min(math.dist(x, c) for c in A1) * 0.25        # une seule rotule, à sa part
+        p0 = ce.appliquer(CIN.relative("avant_bras.L", "bassin", q), x)
+        dq = dict(q, **{"A1.flexion": 60.0 + 1e-4})
+        v = math.dist(p0, ce.appliquer(CIN.relative("avant_bras.L", "bassin", dq), x)) / math.radians(1e-4)
+        self.assertGreater(v, faux)
+        self.assertLessEqual(v, ce.leviers(CIN, "avant_bras.L", "bassin", ids, [x])[0][ids.index("A1.flexion")])
+
     def test_miroir(self):
         q = {"B2.L.flexion": 40.0, "B2.L.abduction": 30.0, "B2.R.flexion": 40.0, "B2.R.abduction": 30.0}
         p = ce.appliquer(CIN.monde("bras.L", q), (14.0, -6.0, 110.0))
@@ -457,6 +492,41 @@ class RougeConvergence(unittest.TestCase):
             self.assertEqual(ce.controle_convergence(a)[1], [])
             a["segments"]["cuisse.L"]["statut"] = "convergé"        # statut écrit ≠ statut redonné
             self.assertTrue(ce.controle_convergence(a)[1])
+
+    def _bouge(self):
+        a = art_jouet()
+        nv = a["segments"]["avant_bras.L"]["convergence"]["niveaux"]
+        c = _carte(1.0)
+        c[5][3] = 2.1        # t = 0,3 secteur 3 : 2,1 -> 1,0 cm
+        nv[1]["carte"] = c
+        a["segments"]["avant_bras.L"]["statut"] = "convergé sur preuve"
+        a["segments"]["avant_bras.L"]["preuve_de_completude"] = {
+            "niveau": 2, "paires": {"avant_bras.L / bassin": {"cellules_evaluees": 1000}},
+            "cases": [{"t": 0.3, "secteur": 3, "contre_exemples": 0, "e_n_cm": 1.0, "e_bas_cm": 0.95}]}
+        return a
+
+    def test_converge_sur_preuve(self):
+        self.assertEqual(ce.controle_convergence(self._bouge())[1], [])
+
+    def test_rouge_preuve_qui_oublie_une_case(self):
+        a = self._bouge()
+        a["segments"]["avant_bras.L"]["convergence"]["niveaux"][1]["carte"][6][0] = 1.85   # une autre case bouge
+        self.assertTrue(any("avant_bras.L" in e for e in ce.controle_convergence(a)[1]))
+
+    def test_rouge_preuve_avec_contre_exemple(self):
+        a = self._bouge()
+        a["segments"]["avant_bras.L"]["preuve_de_completude"]["cases"][0]["contre_exemples"] = 1
+        self.assertTrue(any("avant_bras.L" in e for e in ce.controle_convergence(a)[1]))
+
+    def test_rouge_preuve_intervalle_trop_large(self):
+        a = self._bouge()
+        a["segments"]["avant_bras.L"]["preuve_de_completude"]["cases"][0]["e_bas_cm"] = 0.6
+        self.assertTrue(any("avant_bras.L" in e for e in ce.controle_convergence(a)[1]))
+
+    def test_rouge_preuve_vide(self):
+        a = self._bouge()
+        a["segments"]["avant_bras.L"]["preuve_de_completude"]["paires"] = {}
+        self.assertTrue(any("avant_bras.L" in e for e in ce.controle_convergence(a)[1]))
 
     def test_rouge_reporte_sans_raison(self):
         a = art_jouet()

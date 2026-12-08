@@ -70,6 +70,8 @@ def arguments():
     p.add_argument("--mesures", help="artefact à écrire (final)")
     p.add_argument("--decision", action="store_true", help="(final) n'écrire que le plan des niveaux")
     p.add_argument("--plan", help="(final --decision) fichier du plan")
+    p.add_argument("--certifier", help="(final) révision 6 : preuve de complétude du segment nommé, écrite dans "
+                                       "<cache>/preuves/<segment>.json ; l'assemblage la relit")
     p.add_argument("--coins", help="(final) expérience des coins d'amplitude sur avant_bras.L (révision 6, mesure "
                                    "seulement : rien n'entre dans l'artefact) ; écrit ce fichier")
     p.add_argument("--comparer", help="(final) n'écrire que la comparaison seuil couplé / seuil fixe (révision 5, "
@@ -1219,6 +1221,214 @@ def coins_amplitude(ctx, plan, res, axes, sil, sites, sortie):
             f"écrit {sortie}")
 
 
+# ------------------------------------------------------------------------------------------------ révision 6 : preuve
+TOL_FEUILLE = 0.05        # L · r ≤ 0,05 cm : feuille (§ 3.8)
+BUDGET_CELLULES = 3_000_000
+BUDGET_S = 40 * 60
+
+
+def lipschitz_champ(ch: Champ) -> float:
+    """K du champ tel qu'il est lu (trilinéaire) : √(Kx² + Ky² + Kz²), Ki = plus grand écart entre nœuds voisins selon
+    l'axe i, / h, bord de la boîte compris (au-delà, la valeur par défaut)."""
+    v = np.pad(ch.v.astype(np.float64), 1, constant_values=float(ch.defaut))
+    k = [float(np.abs(np.diff(v, axis=i)).max()) / ch.h for i in range(3)]
+    return math.sqrt(sum(x * x for x in k))
+
+
+def niveau_de(plan, essais, c, k, z):
+    """Le niveau lu pour la paire c, côté z, dans l'instantané k (mêmes règles que l'historique)."""
+    if c not in plan["retenues"]:
+        return 0
+    if k > R["niveau_max"]:
+        return k if (c in essais.get(z, ())) else (3 if c in plan["niveau3"] else 2)
+    return min(k, 3 if c in plan["niveau3"] else 2)
+
+
+def certifier(ctx, plan, res, s, k_n, essais, axes, sil, sites, sortie):
+    """Révision 6 (§ 3.8) : preuve, par branch-and-bound sur la borne de Lipschitz, que la carte de s au niveau k_n est
+    la vraie sur les cases qui bougent entre k_n − 1 (ou le niveau précédent retenu) et k_n."""
+    t_debut = time.time()
+    h = R["h_cm"]
+    seuil = ce.seuil_fixe()
+    cin, specs, ddls = ctx["cin"], ctx["specs"], ctx["ddls"]
+    S = segment(ctx, s)
+    paires = sorted(c for c, sp in specs.items() if s in (sp["a"], sp["b"]))
+    voisin = {c: (specs[c]["b"] if specs[c]["a"] == s else specs[c]["a"]) for c in paires}
+    k_prec = plan["historique"][s][-2]["k"] if k_n <= R["niveau_max"] else plan["historique"][s][-1]["k"]
+
+    def etat(k):
+        S.par_paire = {voisin[c]: res[c].minima(s, niveau_de(plan, essais, c, k, s)) for c in paires}
+        S._ch_s = None
+        sv, _ = S.marge()
+        return sv, carte(S, s, *axes[s], seuil, sil, sorted(S.par_paire))
+    s_prec, c_prec = etat(k_prec)
+    s_n, c_n = etat(k_n)
+    par_paire_n = dict(S.par_paire)
+    cases = [(t, j) for t, j in ce.cases_qui_bougent([{"carte": c_prec["epaisseur_cm"]}, {"carte": c_n["epaisseur_cm"]}])]
+    journal(f"preuve {s} : niveaux {k_prec} -> {k_n}, {len(cases)} case(s) qui bougent : {cases}")
+
+    # --- les nœuds à prouver : voisins trilinéaires des échantillons du rayon, dans l'enveloppe au niveau k_n
+    index = {tuple(int(v) for v in n): i for i, n in enumerate(S.idx)}
+    P0, P1 = np.asarray(axes[s][0], float), np.asarray(axes[s][1], float)
+    u = P1 - P0
+    L = float(np.linalg.norm(u))
+    u /= L
+    av = np.array((0.0, -1.0, 0.0)) if abs(u[1]) < 0.9 else np.array((0.0, 0.0, 1.0))
+    e1 = av - u * (av @ u)
+    e1 /= np.linalg.norm(e1)
+    e2 = np.cross(u, e1)
+    noeuds_case = {}
+    for t, j in cases:
+        i_st = R["stations"].index(t)
+        r_in, e_n = c_n["r_in_cm"][i_st][j], c_n["epaisseur_cm"][i_st][j]
+        if r_in is None or e_n is None:
+            noeuds_case[(t, j)] = []
+            continue
+        th = 2 * math.pi * j / R["secteurs"]
+        d = math.cos(th) * e1 + math.sin(th) * e2
+        rs = np.arange(r_in, r_in + max(e_n, 0.0) + 1e-9, R["pas_rayon_cm"])
+        ns = set()
+        for r in rs:
+            f = np.floor((P0 + t * L * u + r * d) / h).astype(int)
+            for a_ in (0, 1):
+                for b_ in (0, 1):
+                    for c_ in (0, 1):
+                        i = index.get((f[0] + a_, f[1] + b_, f[2] + c_))
+                        if i is not None and s_n[i] >= seuil:
+                            ns.add(i)
+        noeuds_case[(t, j)] = sorted(ns)
+    tous = np.array(sorted({i for v in noeuds_case.values() for i in v}), dtype=np.int64)
+    journal(f"preuve {s} : {len(tous)} nœuds à prouver ({ {k: len(v) for k, v in noeuds_case.items()} })")
+    X, dA = S.X[tous], S.dA[tous].astype(np.float64)
+    s_bas = np.full(len(tous), seuil, np.float64)
+    contre = np.zeros(len(tous), np.int64)
+    exemples = []
+    stats = {}
+    budget_depasse = False
+
+    for c in paires:
+        ids = specs[c]["ddl"]
+        w = voisin[c]
+        if not ids or not len(tous):
+            continue
+        t0 = time.time()
+        chW = ctx["sites"][w].champ[h]
+        K = lipschitz_champ(chW)
+        G = np.array(ce.leviers(cin, s, w, ids, X.tolist()))
+        Lx = K * np.linalg.norm(G, axis=1)
+        # test d'admissibilité de la paire elle-même (§ 2.2) : élagage des cellules certifiées non admissibles
+        chemin = cin.chemin(s, w)[0]
+        adm = test_admissibilite(cin, ctx["sites"], chemin, ctx["exclusions"], ctx["pts_adm"], s, w)
+        if (s, w) in ctx["exclusions"] or (w, s) in ctx["exclusions"]:
+            uv = None
+        else:
+            uu, vv = (s, w) if len(ctx["pts_adm"][s]) <= len(ctx["pts_adm"][w]) else (w, s)
+            pts_u = ctx["pts_adm"][uu]
+            Kv = lipschitz_champ(ctx["sites"][vv].champ[h])
+            Lg = Kv * float(np.linalg.norm(np.array(ce.leviers(cin, uu, vv, ids, pts_u.tolist())), axis=1).max())
+            uv = (uu, vv, pts_u, ctx["sites"][vv].champ[h], Lg)
+        lo = np.array([ddls[i]["lo"] for i in ids], float)
+        hi = np.array([ddls[i]["hi"] for i in ids], float)
+        n0 = [max(1, ce.intervalles(ddls[i], 0)) for i in ids]
+        pile = []
+        for m in itertools.product(*[range(n) for n in n0]):
+            a0 = lo + (hi - lo) * np.array(m) / np.array(n0)
+            b0 = lo + (hi - lo) * (np.array(m) + 1) / np.array(n0)
+            pile.append((a0, b0, np.arange(len(tous))))
+        st = {"K_champ": round(K, 4), "L_max_cm_par_rad": round(float(Lx.max()), 2), "cellules_evaluees": 0,
+              "noeuds_elagues_f": 0, "cellules_non_admissibles": 0, "feuilles": 0, "feuilles_indecises": 0,
+              "contre_exemples": 0, "L_g_cm_par_rad": round(uv[4], 2) if uv else None}
+        while pile:
+            a0, b0, act = pile.pop()
+            st["cellules_evaluees"] += 1
+            if st["cellules_evaluees"] > BUDGET_CELLULES or time.time() - t_debut > BUDGET_S:
+                budget_depasse = True
+                break
+            cq = (a0 + b0) / 2
+            q = {i: float(v) for i, v in zip(ids, cq)}
+            r = float(np.linalg.norm(np.radians((b0 - a0) / 2)))
+            cache = {}
+            T = inv(npm(cin.monde(w, q, cache))) @ npm(cin.monde(s, q, cache))
+            f = chW.lire(appliquer(T, X[act])).astype(np.float64) - dA[act]
+            lb = f - Lx[act] * r
+            reste = lb < seuil
+            st["noeuds_elagues_f"] += int((~reste).sum())
+            if not reste.any():
+                continue
+            act, f, lb = act[reste], f[reste], lb[reste]
+            if uv is not None:
+                uu, vv, pts_u, chV, Lg = uv
+                Tuv = inv(npm(cin.monde(vv, q, cache))) @ npm(cin.monde(uu, q, cache))
+                g = float(chV.lire(appliquer(Tuv, pts_u)).min())
+                if g + Lg * r < -R["tau_cm"]:
+                    st["cellules_non_admissibles"] += 1
+                    continue
+            feuille = Lx[act] * r <= TOL_FEUILLE
+            if feuille.any():
+                st["feuilles"] += 1
+                ok_adm = adm(q)
+                for i_loc in np.nonzero(feuille)[0]:
+                    n = act[i_loc]
+                    if ok_adm and f[i_loc] < seuil:
+                        contre[n] += 1
+                        st["contre_exemples"] += 1
+                        if len(exemples) < 20:
+                            exemples.append({"paire": c, "noeud": int(tous[n]), "pose": {k: round(v, 4) for k, v in q.items()},
+                                             "marge_cm": round(float(f[i_loc]), 4)})
+                    else:
+                        st["feuilles_indecises"] += 1
+                        s_bas[n] = min(s_bas[n], lb[i_loc])
+                act = act[~feuille]
+                if not len(act):
+                    continue
+            mi = (a0 + b0) / 2
+            for m in itertools.product((0, 1), repeat=len(ids)):
+                m = np.array(m)
+                pile.append((np.where(m, mi, a0), np.where(m, b0, mi), act))
+        st["duree_s"] = round(time.time() - t0, 1)
+        stats[c] = st
+        journal(f"preuve {s} — {c} : {st}")
+        if budget_depasse:
+            break
+
+    # --- verdict par case : e_n contre e_bas (champ min(s_n, s_bas))
+    s_mod = s_n.copy()
+    s_mod[tous] = np.minimum(s_mod[tous], s_bas)
+    S.par_paire = {"preuve": (s_mod.astype(np.float32), np.zeros(len(s_mod), np.int32))}
+    S._ch_s = None
+    c_bas = carte(S, s, *axes[s], seuil, sil, ["preuve"])
+    S.par_paire = par_paire_n
+    S._ch_s = None
+    sortie_cases = []
+    for t, j in cases:
+        i_st = R["stations"].index(t)
+        pos = [n for n, i in enumerate(tous) if i in set(noeuds_case[(t, j)])]
+        e_n, e_b = c_n["epaisseur_cm"][i_st][j], c_bas["epaisseur_cm"][i_st][j]
+        nce = int(contre[pos].sum()) if pos else 0
+        ok = nce == 0 and e_n is not None and e_b is not None and e_n - e_b <= R["seuil_carte_cm"] + 1e-9
+        verdict = ("certification échouée : contre-exemple (pose admissible plus profonde)" if nce else
+                   ("carte certifiée — contact réel (épaisseur nulle)" if ok and (e_n or 0) == 0 else
+                    "carte certifiée" if ok else "certification échouée : intervalle trop large"))
+        if budget_depasse:
+            ok, verdict = False, "certification échouée : budget dépassé"
+        sortie_cases.append({"t": t, "secteur": j, "direction": c_n["noms_secteurs"][j],
+                             "e_prec_cm": c_prec["epaisseur_cm"][i_st][j], "e_n_cm": e_n, "e_bas_cm": e_b,
+                             "cause_n": c_n["cause"][i_st][j], "noeuds": len(pos), "contre_exemples": nce,
+                             "s_bas_min_cm": round(float(s_bas[pos].min()), 4) if pos else None,
+                             "certifiee": bool(ok), "verdict": verdict})
+        journal(f"preuve {s} — case t={t} secteur {j} : {sortie_cases[-1]}")
+    out = {"segment": s, "niveau": k_n, "niveau_precedent": k_prec, "methode": "révision 6 (§ 3.8) : branch-and-bound, "
+           "borne de Lipschitz K_champ · ‖G‖, feuille L·r ≤ 0,05 cm, élagage des cellules non admissibles",
+           "seuil_cm": seuil, "tolerance_feuille_cm": TOL_FEUILLE, "budget": {"cellules": BUDGET_CELLULES,
+                                                                            "secondes": BUDGET_S},
+           "budget_depasse": budget_depasse, "duree_s": round(time.time() - t_debut, 1), "paires": stats,
+           "cases": sortie_cases, "exemples_de_contre_exemples": exemples, "noeuds_prouves": int(len(tous))}
+    Path(sortie).parent.mkdir(parents=True, exist_ok=True)
+    Path(sortie).write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding="utf-8")
+    journal(f"preuve {s} écrite : {sortie} ; {sum(c['certifiee'] for c in sortie_cases)}/{len(sortie_cases)} cases "
+            f"certifiées ; {out['duree_s']} s")
+
+
 def mode_final(a):
     """Assemble les résultats selon la règle ; --decision : n'écrit que le plan (paires de niveau 3), sinon l'artefact."""
     ctx = charger_cache(a.cache)
@@ -1272,6 +1482,11 @@ def mode_final(a):
     if a.comparer:
         comparer(ctx, plan, axes, sil, sites, a.comparer)
         return
+    dossier_preuves = Path(a.cache) / "preuves"
+    if a.certifier and a.certifier not in R["borne_superieure"]:
+        certifier(ctx, plan, res, a.certifier, hist[a.certifier][-1]["k"], {}, axes, sil, sites,
+                  str(dossier_preuves / f"{a.certifier}.json"))
+        return
     if a.coins:
         coins_amplitude(ctx, plan, res, axes, sil, sites, a.coins)
         return
@@ -1294,6 +1509,9 @@ def mode_final(a):
         ok, dv, dt = ce.converge(hist[s])
         journal(f"  {s} niveau {k_essai} (essai) : {e['noeuds']} nœuds ; variation {dv:.4%} / carte {dt:.3f} cm / "
                 f"champ p99 {e.get('champ_p99_cm')} cm")
+        if a.certifier == s:
+            certifier(ctx, plan, res, s, k_essai, {s: set(paires)}, axes, sil, sites, str(dossier_preuves / f"{s}.json"))
+            return
 
     # --- raffinement spatial (§ 3.6) : ne nourrit plus aucune marge et n'est pas refait dans cette passe (révision 5,
     # § 3.7 point 4) ; il est seulement déclaré
@@ -1305,7 +1523,11 @@ def mode_final(a):
     for s in calc:
         S = segment(ctx, s)
         ok, dv, dt = ce.converge(hist[s])
-        st = ce.statut(s, hist[s])
+        f_preuve = dossier_preuves / f"{s}.json"
+        preuve = json.loads(f_preuve.read_text(encoding="utf-8")) if f_preuve.is_file() else None
+        st = ce.statut(s, hist[s], preuve)
+        if preuve is not None and st != "convergé sur preuve":
+            journal(f"{s} : preuve présente mais non valide : {ce.preuve_valide(hist[s], preuve)[1]}")
         if st is None:
             raise SystemExit(f"{s} : ne converge pas (carte {dt:.3f} cm, champ p99 {hist[s][-1].get('champ_p99_cm')} cm) "
                              f"et n'est nommé ni « borne supérieure » ni « reporté » dans la règle")
@@ -1321,6 +1543,7 @@ def mode_final(a):
         sortie_segs[s] = {
             "statut": st, **({"raison": R["reportes"][s]} if st == "reporté" else {}),
             **({"preuve_de_completude": R["preuves_de_completude"][s]} if st == "borne supérieure" else {}),
+            **({"preuve_de_completude": preuve} if st == "convergé sur preuve" else {}),
             "gabarit": {"plages": ce.rle([tuple(int(v) for v in n) for n in S.idx[g]]), "noeuds": int(g.sum()),
                         "seuil_cm": round(seuil, 4), "repere": "os au repos (repère squelette), nœuds h·(i, j, k)"},
             "volume_cm3": round(float(g.sum()) * h ** 3, 2), "marge_cm": m,
