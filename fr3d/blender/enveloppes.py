@@ -1298,24 +1298,34 @@ def pose_de_table(cle, e, ddls):
                 q[i] = -float(val)
                 return
         raise SystemExit(f"{cle} : mouvement {nom} introuvable dans les DDL de {art}")
-    if mod == "A1_lombaire" and isinstance(p.get("mouvements"), dict):
-        # A1 : {"mouvements": {nom: valeur totale}, "bras": {"B2.L": "abduction 13.0°"}}
+    if mod in ("A1_lombaire", "A4_cou") and isinstance(p.get("mouvements"), dict):
+        # A1, A4 : {"mouvements": {nom: valeur totale}, "bras": "pendants (repos)" ou {"B2.L": "abduction 13.0°"}}
         for nom, val in p["mouvements"].items():
-            mettre("A1", nom, val, cote=None)
-        for art_c, txt in (p.get("bras") or {}).items():
-            art, cote = art_c.split(".")
-            nom, val = txt.split()
-            mettre(art, nom, val.rstrip("°"), cote=cote)
+            mettre(mod[:2], nom, val, cote=None)
+        bras = p.get("bras")
+        if isinstance(bras, dict):
+            for art_c, txt in bras.items():
+                art, cote = art_c.split(".")
+                nom, val = txt.split()
+                mettre(art, nom, val.rstrip("°"), cote=cote)
+        elif bras not in (None, "pendants (repos)"):
+            raise SystemExit(f"{cle} : pose des bras non lue : {bras!r}")
         return q
     pb = p.get("pose_a_la_butee")
-    if not isinstance(pb, dict) or mod not in ("B2_epaule", "B3_coude"):
+    if not isinstance(pb, dict) or mod not in ("B2_epaule", "B3_coude", "B4_poignet"):
         return None
-    for nom, val in pb.get("epaule", []):
+    ep = pb.get("epaule", [])
+    for nom, val in ([ep] if ep and isinstance(ep[0], str) else ep):
         mettre("B2", nom, val)
     if "coude" in pb:
         q[f"B3.{c}.flexion"] = float(pb["coude"])
-    if "prono" in pb:
-        mettre("B4", "pronation", pb["prono"])
+    # B3 / B4 : valeurs déjà signées dans la convention des DDL (extension = flexion négative, etc.)
+    for k, i in (("prono", f"B4.{c}.pronation"), ("flexion", f"B4.{c}.flexion"), ("inclinaison", f"B4.{c}.inclinaison")):
+        if k in pb:
+            q[i] = float(pb[k])
+    inconnues = set(pb) - {"epaule", "coude", "prono", "flexion", "inclinaison"}
+    if inconnues:
+        raise SystemExit(f"{cle} : clés de pose non lues : {sorted(inconnues)}")
     return q
 
 
@@ -1331,6 +1341,10 @@ def classer_recoupement(ctx, entrees):
         mod, c, mv, paire = cle.split("/", 3)
         e = table["table"][mod][c][mv][paire]
         autres = sorted({ce.os_vers_site(t["os"]) for t in e["temoins"]} - {None, seg})
+        if not autres:
+            sortie.append({"entree": cle, "segment": seg, "cas": 3, "decision": "l'autre témoin n'est sur aucun site du "
+                           "modèle : pas de paire à poser"})
+            continue
         w = autres[0]
         cle_paire = " / ".join(sorted((seg, w)))
         q = pose_de_table(cle, e, ddls)
@@ -1370,8 +1384,12 @@ def classer_recoupement(ctx, entrees):
             r.update({"cas": 1, "decision": "pose inadmissible : " + ("butée dépassée" if any(b["depassee"] for b in butees)
                       else f"pénétration {pire:.3f} cm > τ ({pire_paire}, § 2.2)") + " — le contrôle 8 ne la tire pas"})
         elif couverte:
-            r.update({"cas": 0, "decision": "admissible et couverte par le balayage : la contradiction est un défaut "
-                      "de l'enveloppe ou du recoupement à examiner"})
+            # cas 0 : la pose est dans le domaine balayé ; elle ne doit rien retirer (vérifié dans l'assemblage)
+            S = segment(ctx, seg)
+            mn, _ = balayer(S, ctx["sites"][w].champ[h], cin, seg, w, [q])
+            OBSERVE_CAS0[(seg, cle)] = mn
+            r.update({"cas": 0, "decision": "admissible et couverte par le balayage (paire de compression, pose dans "
+                      "la boîte de ses DDL) : ne doit rien retirer"})
         else:
             S = segment(ctx, seg)
             mn, _ = balayer(S, ctx["sites"][w].champ[h], cin, seg, w, [q])
@@ -1389,6 +1407,24 @@ def classer_recoupement(ctx, entrees):
 
 
 OBSERVE_PAR_ENTREE = {}   # (segment, entrée de la table) -> (paire, marge observée par nœud) : traçabilité § 7.6
+OBSERVE_CAS0 = {}         # (segment, entrée) -> marge observée, pour vérifier qu'un cas 0 ne retire rien (§ 7.7)
+
+
+def unites_de_la_table(table, calc):
+    """Les unités du § 7.7 : (entrée de la table, segment calculé qui porte un de ses témoins), comme le recoupement."""
+    out = set()
+    for mod, par_cote in sorted(table["table"].items()):
+        for c, par_mv in sorted(par_cote.items()):
+            for mv, par_paire in sorted(par_mv.items()):
+                for paire, e in sorted(par_paire.items()):
+                    tem = e.get("temoins")
+                    if not isinstance(tem, list) or e.get("cm") is None:
+                        continue
+                    for t in tem:
+                        seg = ce.os_vers_site(t["os"])
+                        if seg in calc:
+                            out.add((f"{mod}/{c}/{mv}/{paire}", seg))
+    return sorted(out)
 
 ENTREES_CONTROLE_8 = (   # les 9 contradictions du contrôle 8 sur l'artefact 7617a21 (§ 7.5)
     ("A1_lombaire/centre/inclinaison_gauche/FR2_sq_main_index_ipd_bec_flexion.L / D13_thigh.L", "cuisse.L"),
@@ -1760,7 +1796,14 @@ def mode_final(a):
 
     # --- contrôle 8 : les poses de la table qui le contredisaient, classées (§ 7.5) ; une pose admissible non couverte
     # par le balayage fait payer l'enveloppe (règle prudente : marge observée à cette pose)
-    classement, observe_table = classer_recoupement(ctx, ENTREES_CONTROLE_8)
+    # § 7.7 : TOUTES les unités (entrée, segment) de la table, pas seulement les 9 du contrôle 8 (sans asymétrie)
+    table_deg = json.loads((RACINE / "fr3d/articulations/degagements.json").read_text(encoding="utf-8"))
+    unites = unites_de_la_table(table_deg, set(calc))
+    classement, observe_table = classer_recoupement(ctx, unites)
+    neuf = set(ENTREES_CONTROLE_8)
+    for r in classement:
+        r["controle_8_initial"] = (r["entree"], r["segment"]) in neuf
+    contradictions_cas0 = []
 
     # --- marges, gabarits, cartes
     sortie_segs = {}
@@ -1846,6 +1889,15 @@ def mode_final(a):
         elif dossier_prudence is not None:
             champs_publies[s] = s_mod
         masques[s] = g
+        # § 7.7 : un cas 0 (pose couverte par le balayage) ne doit retirer aucun nœud du gabarit publié
+        for (seg0, cle0), mn0 in OBSERVE_CAS0.items():
+            if seg0 == s:
+                n0 = int((g & S.candidat & (mn0 < seuil)).sum())
+                for r in classement:
+                    if r["entree"] == cle0 and r["segment"] == s:
+                        r["noeuds_retires"] = n0
+                if n0:
+                    contradictions_cas0.append({"entree": cle0, "segment": s, "noeuds": n0})
         r = resume(c, sites)
         prov = sorted(set(sites[s].d13) | {d for x in (r["corps"], r["tout"]) if x and x["cause"] in sites
                                            for d in sites[x["cause"]].d13})
@@ -1866,6 +1918,13 @@ def mode_final(a):
             "carte": c, "resume": r, "provisoire": prov,
             "pose_reference": [[round(float(x), 6) for x in l] for l in S.T_ref.tolist()]}
         journal(f"{s} : {st}, m = {m} cm, {int(g.sum())} nœuds, corps {r['corps']}, tout {r['tout']}")
+
+    Path(a.cache, "classement_table.json").write_text(json.dumps(
+        {"classement": classement, "contradictions_cas0": contradictions_cas0}, ensure_ascii=False, indent=1,
+        default=float), encoding="utf-8")
+    if contradictions_cas0:
+        raise SystemExit(f"cas 0 qui retirent des nœuds (pose couverte par le balayage qui entaille l'enveloppe "
+                         f"publiée) : {contradictions_cas0}")
 
     # --- paires : comptes, poses témoins
     rec_paires = {}

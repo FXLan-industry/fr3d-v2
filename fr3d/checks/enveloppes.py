@@ -1049,8 +1049,9 @@ def controle_recoupement(art: dict, table: dict) -> tuple[list[str], list[str]]:
         if set().union(*par_entree.values()) != tous if par_entree else tous:
             err.append(f"{s} : l'union des nœuds par entrée ≠ la liste des nœuds retirés")
     for r in art.get("recoupement", {}).get("classement_controle_8", []):
-        if r.get("cas") == 0:
-            err.append(f"{r['entree']} : pose admissible ET couverte par le balayage qui contredit l'enveloppe")
+        if r.get("cas") == 0 and r.get("noeuds_retires") != 0:
+            err.append(f"{r['entree']} ({r.get('segment')}) : pose admissible ET couverte par le balayage qui entaille "
+                       f"l'enveloppe publiée ({r.get('noeuds_retires')} nœud(s), ou décompte absent)")
     attendu = entrees_recoupement(table)
     cles = {(r["cle"], r["role"]) for r in rec}
     manquants = [c for c in attendu if c not in cles]
