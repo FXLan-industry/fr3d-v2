@@ -1,5 +1,5 @@
 {
- "format": "FR3DV2-4 étape 8, PR B (docs/FR3DV2-4-etape8-pr-b.md § 3)",
+ "format": "FR3DV2-4 étape 8, PR B (docs/FR3DV2-4-etape8-pr-b.md § 3) ; avant / après et bornes : PR C (docs/FR3DV2-4-etape8-pr-c.md § 1-2) ; vue triée : fr3d/articulations/degagements_vue.md",
  "index": "module / côté / mouvement / paire",
  "unites": "cm ; fraction de H = 160 cm ; degrés",
  "repere_local": "repère de l'os au repos : la pose de l'os est défaite (repère squelette, os au repos)",
@@ -8,7 +8,9 @@
   "partage": "moitié chacune : deux coques face à face se partagent la marge à parts égales",
   "classe": "intrinsèque si le chemin d'os entre les deux pièces ne traverse que l'articulation mesurée ; conditionnelle sinon (la marge dépend de la pose des autres articulations du chemin)",
   "provisoire": "une paire qui cite une pièce de Dummy 13 (D13_*) ; FR3DV2-16 remplacera D13_hips, D13_thigh, D13_shin",
-  "incertitude_hanche": "paire dont le chemin d'os traverse C1 : signalée sous 1.59 cm (incertitude du centre de hanche, y = −9,70 cm)"
+  "incertitude_hanche": "paire dont le chemin d'os traverse C1 : signalée sous 1.59 cm (incertitude du centre de hanche, y = −9,70 cm)",
+  "avant_apres": "par mesure (butée « articulation », « segment ») : avant (ligne de base 5c91e7a) -> après (publié), cause mesurée dans le même passage ; null = inchangé",
+  "borne_indeterminee": "cause « indéterminée » (le chiffre bouge aux deux pas : main, puis miroir) : borne = |part miroir| lue dans la section avant_apres de l'artefact (après − main_b5), au quantum d'arrondi de l'artefact (1e-4 cm) ; elle borne ce que le miroir change sur l'ossature publiée (main B5), pas ce qu'il changerait avec la main de Dummy 13 (non mesuré : 4e configuration). Libellé : « indéterminée, bornée à <borne> cm »"
  },
  "incertitude_hanche_cm": 1.59,
  "table": {
@@ -147,7 +149,8 @@
         "extension": 27.0
        },
        "bras": "pendants (repos)"
-      }
+      },
+      "avant_apres": "hors avant / après : section mesurée sur l'ossature publiée seulement (PR B)"
      },
      "FR2_sq_poignet_fond.L / FR2_sq_hanche_coque_haut.L": {
       "module": "A1_lombaire",
@@ -285,7 +288,8 @@
         "extension": 27.0
        },
        "bras": "pendants (repos)"
-      }
+      },
+      "avant_apres": "hors avant / après : section mesurée sur l'ossature publiée seulement (PR B)"
      },
      "D13_chest / D13_hips": {
       "module": "A1_lombaire",
@@ -411,7 +415,8 @@
         "extension": 27.0
        },
        "bras": "pendants (repos)"
-      }
+      },
+      "avant_apres": "hors avant / après : section mesurée sur l'ossature publiée seulement (PR B)"
      },
      "D13_chest / FR2_sq_hanche_coque_haut.L": {
       "module": "A1_lombaire",
@@ -539,7 +544,8 @@
         "extension": 27.0
        },
        "bras": "pendants (repos)"
-      }
+      },
+      "avant_apres": "hors avant / après : section mesurée sur l'ossature publiée seulement (PR B)"
      }
     },
     "extension+rotation_gauche": {
@@ -686,7 +692,8 @@
         "rotation_gauche": 47.248
        },
        "bras": "pendants (repos)"
-      }
+      },
+      "avant_apres": "hors avant / après : section mesurée sur l'ossature publiée seulement (PR B)"
      },
      "FR2_sq_main_auriculaire_mcp_joue_c.L / D13_thigh.L": {
       "module": "A1_lombaire",
@@ -839,7 +846,8 @@
         "rotation_gauche": 47.248
        },
        "bras": "pendants (repos)"
-      }
+      },
+      "avant_apres": "hors avant / après : section mesurée sur l'ossature publiée seulement (PR B)"
      },
      "D13_chest / D13_hips": {
       "module": "A1_lombaire",
@@ -976,7 +984,8 @@
         "rotation_gauche": 47.248
        },
        "bras": "pendants (repos)"
-      }
+      },
+      "avant_apres": "hors avant / après : section mesurée sur l'ossature publiée seulement (PR B)"
      },
      "D13_chest / FR2_sq_hanche_coque_pole.R": {
       "module": "A1_lombaire",
@@ -1115,7 +1124,8 @@
         "rotation_gauche": 47.248
        },
        "bras": "pendants (repos)"
-      }
+      },
+      "avant_apres": "hors avant / après : section mesurée sur l'ossature publiée seulement (PR B)"
      }
     },
     "flexion": {
@@ -1251,7 +1261,8 @@
         "flexion": 82.0
        },
        "bras": "pendants (repos)"
-      }
+      },
+      "avant_apres": "hors avant / après : section mesurée sur l'ossature publiée seulement (PR B)"
      },
      "FR2_sq_poignet_butee_flexion.L / FR2_sq_hanche_coque_bande.L": {
       "module": "A1_lombaire",
@@ -1389,7 +1400,8 @@
         "flexion": 82.0
        },
        "bras": "pendants (repos)"
-      }
+      },
+      "avant_apres": "hors avant / après : section mesurée sur l'ossature publiée seulement (PR B)"
      },
      "D13_chest / FR2_sq_hanche_butee_flexion.L": {
       "module": "A1_lombaire",
@@ -1512,7 +1524,8 @@
         "flexion": 82.0
        },
        "bras": "pendants (repos)"
-      }
+      },
+      "avant_apres": "hors avant / après : section mesurée sur l'ossature publiée seulement (PR B)"
      },
      "D13_chest / FR2_sq_hanche_coque_haut.L": {
       "module": "A1_lombaire",
@@ -1640,7 +1653,8 @@
         "flexion": 82.0
        },
        "bras": "pendants (repos)"
-      }
+      },
+      "avant_apres": "hors avant / après : section mesurée sur l'ossature publiée seulement (PR B)"
      }
     },
     "flexion+rotation_gauche": {
@@ -1785,7 +1799,8 @@
         "rotation_gauche": 47.248
        },
        "bras": "pendants (repos)"
-      }
+      },
+      "avant_apres": "hors avant / après : section mesurée sur l'ossature publiée seulement (PR B)"
      },
      "FR2_sq_poignet_butee_flexion.L / FR2_sq_hanche_coque_bande.L": {
       "module": "A1_lombaire",
@@ -1934,7 +1949,8 @@
         "rotation_gauche": 47.248
        },
        "bras": "pendants (repos)"
-      }
+      },
+      "avant_apres": "hors avant / après : section mesurée sur l'ossature publiée seulement (PR B)"
      },
      "D13_chest / FR2_sq_hanche_butee_flexion.R": {
       "module": "A1_lombaire",
@@ -2068,7 +2084,8 @@
         "rotation_gauche": 47.248
        },
        "bras": "pendants (repos)"
-      }
+      },
+      "avant_apres": "hors avant / après : section mesurée sur l'ossature publiée seulement (PR B)"
      },
      "D13_chest / FR2_sq_hanche_coque_haut.R": {
       "module": "A1_lombaire",
@@ -2207,7 +2224,8 @@
         "rotation_gauche": 47.248
        },
        "bras": "pendants (repos)"
-      }
+      },
+      "avant_apres": "hors avant / après : section mesurée sur l'ossature publiée seulement (PR B)"
      }
     },
     "inclinaison_droite": {
@@ -2343,7 +2361,8 @@
        "bras": {
         "B2.R": "abduction 13.0°"
        }
-      }
+      },
+      "avant_apres": "hors avant / après : section mesurée sur l'ossature publiée seulement (PR B)"
      },
      "FR2_sq_main_index_ipd_bec_flexion.R / D13_thigh.R": {
       "module": "A1_lombaire",
@@ -2491,7 +2510,8 @@
        "bras": {
         "B2.R": "abduction 13.0°"
        }
-      }
+      },
+      "avant_apres": "hors avant / après : section mesurée sur l'ossature publiée seulement (PR B)"
      },
      "D13_chest / FR2_sq_hanche_butee_flexion.R": {
       "module": "A1_lombaire",
@@ -2616,7 +2636,8 @@
        "bras": {
         "B2.R": "abduction 13.0°"
        }
-      }
+      },
+      "avant_apres": "hors avant / après : section mesurée sur l'ossature publiée seulement (PR B)"
      },
      "D13_chest / FR2_sq_hanche_coque_pole.R": {
       "module": "A1_lombaire",
@@ -2746,7 +2767,8 @@
        "bras": {
         "B2.R": "abduction 13.0°"
        }
-      }
+      },
+      "avant_apres": "hors avant / après : section mesurée sur l'ossature publiée seulement (PR B)"
      }
     },
     "inclinaison_gauche": {
@@ -2882,7 +2904,8 @@
        "bras": {
         "B2.L": "abduction 13.0°"
        }
-      }
+      },
+      "avant_apres": "hors avant / après : section mesurée sur l'ossature publiée seulement (PR B)"
      },
      "FR2_sq_main_index_ipd_bec_flexion.L / D13_thigh.L": {
       "module": "A1_lombaire",
@@ -3030,7 +3053,8 @@
        "bras": {
         "B2.L": "abduction 13.0°"
        }
-      }
+      },
+      "avant_apres": "hors avant / après : section mesurée sur l'ossature publiée seulement (PR B)"
      },
      "D13_chest / FR2_sq_hanche_butee_flexion.L": {
       "module": "A1_lombaire",
@@ -3155,7 +3179,8 @@
        "bras": {
         "B2.L": "abduction 13.0°"
        }
-      }
+      },
+      "avant_apres": "hors avant / après : section mesurée sur l'ossature publiée seulement (PR B)"
      },
      "D13_chest / FR2_sq_hanche_coque_pole.L": {
       "module": "A1_lombaire",
@@ -3285,7 +3310,8 @@
        "bras": {
         "B2.L": "abduction 13.0°"
        }
-      }
+      },
+      "avant_apres": "hors avant / après : section mesurée sur l'ossature publiée seulement (PR B)"
      }
     },
     "rotation_droite": {
@@ -3417,7 +3443,8 @@
         "rotation_droite": 47.248
        },
        "bras": "pendants (repos)"
-      }
+      },
+      "avant_apres": "hors avant / après : section mesurée sur l'ossature publiée seulement (PR B)"
      },
      "FR2_sq_poignet_butee_flexion.L / FR2_sq_hanche_coque_bande.L": {
       "module": "A1_lombaire",
@@ -3555,7 +3582,8 @@
         "rotation_droite": 47.248
        },
        "bras": "pendants (repos)"
-      }
+      },
+      "avant_apres": "hors avant / après : section mesurée sur l'ossature publiée seulement (PR B)"
      },
      "D13_chest / FR2_sq_hanche_butee_flexion.L": {
       "module": "A1_lombaire",
@@ -3678,7 +3706,8 @@
         "rotation_droite": 47.248
        },
        "bras": "pendants (repos)"
-      }
+      },
+      "avant_apres": "hors avant / après : section mesurée sur l'ossature publiée seulement (PR B)"
      },
      "D13_chest / FR2_sq_hanche_coque_pole.L": {
       "module": "A1_lombaire",
@@ -3806,7 +3835,8 @@
         "rotation_droite": 47.248
        },
        "bras": "pendants (repos)"
-      }
+      },
+      "avant_apres": "hors avant / après : section mesurée sur l'ossature publiée seulement (PR B)"
      }
     },
     "rotation_gauche": {
@@ -3938,7 +3968,8 @@
         "rotation_gauche": 47.248
        },
        "bras": "pendants (repos)"
-      }
+      },
+      "avant_apres": "hors avant / après : section mesurée sur l'ossature publiée seulement (PR B)"
      },
      "FR2_sq_poignet_butee_flexion.R / FR2_sq_hanche_coque_bande.R": {
       "module": "A1_lombaire",
@@ -4076,7 +4107,8 @@
         "rotation_gauche": 47.248
        },
        "bras": "pendants (repos)"
-      }
+      },
+      "avant_apres": "hors avant / après : section mesurée sur l'ossature publiée seulement (PR B)"
      },
      "D13_chest / FR2_sq_hanche_butee_flexion.R": {
       "module": "A1_lombaire",
@@ -4199,7 +4231,8 @@
         "rotation_gauche": 47.248
        },
        "bras": "pendants (repos)"
-      }
+      },
+      "avant_apres": "hors avant / après : section mesurée sur l'ossature publiée seulement (PR B)"
      },
      "D13_chest / FR2_sq_hanche_coque_pole.R": {
       "module": "A1_lombaire",
@@ -4327,7 +4360,8 @@
         "rotation_gauche": 47.248
        },
        "bras": "pendants (repos)"
-      }
+      },
+      "avant_apres": "hors avant / après : section mesurée sur l'ossature publiée seulement (PR B)"
      }
     }
    }
@@ -4457,7 +4491,8 @@
         "extension": 61.0
        },
        "bras": "pendants (repos)"
-      }
+      },
+      "avant_apres": "hors avant / après : section mesurée sur l'ossature publiée seulement (PR B)"
      },
      "D13_head / D13_chest": {
       "module": "A4_cou",
@@ -4581,7 +4616,8 @@
         "extension": 61.0
        },
        "bras": "pendants (repos)"
-      }
+      },
+      "avant_apres": "hors avant / après : section mesurée sur l'ossature publiée seulement (PR B)"
      }
     },
     "extension+rotation_gauche": {
@@ -4718,7 +4754,8 @@
         "rotation_gauche": 81.124
        },
        "bras": "pendants (repos)"
-      }
+      },
+      "avant_apres": "hors avant / après : section mesurée sur l'ossature publiée seulement (PR B)"
      },
      "D13_head / D13_chest": {
       "module": "A4_cou",
@@ -4853,7 +4890,8 @@
         "rotation_gauche": 81.124
        },
        "bras": "pendants (repos)"
-      }
+      },
+      "avant_apres": "hors avant / après : section mesurée sur l'ossature publiée seulement (PR B)"
      }
     },
     "flexion": {
@@ -4979,7 +5017,8 @@
         "flexion": 51.0
        },
        "bras": "pendants (repos)"
-      }
+      },
+      "avant_apres": "hors avant / après : section mesurée sur l'ossature publiée seulement (PR B)"
      },
      "D13_head / D13_chest": {
       "module": "A4_cou",
@@ -5103,7 +5142,8 @@
         "flexion": 51.0
        },
        "bras": "pendants (repos)"
-      }
+      },
+      "avant_apres": "hors avant / après : section mesurée sur l'ossature publiée seulement (PR B)"
      }
     },
     "flexion+rotation_gauche": {
@@ -5240,7 +5280,8 @@
         "rotation_gauche": 81.124
        },
        "bras": "pendants (repos)"
-      }
+      },
+      "avant_apres": "hors avant / après : section mesurée sur l'ossature publiée seulement (PR B)"
      },
      "D13_head / D13_chest": {
       "module": "A4_cou",
@@ -5375,7 +5416,8 @@
         "rotation_gauche": 81.124
        },
        "bras": "pendants (repos)"
-      }
+      },
+      "avant_apres": "hors avant / après : section mesurée sur l'ossature publiée seulement (PR B)"
      }
     },
     "inclinaison_droite": {
@@ -5500,7 +5542,8 @@
         "inclinaison_droite": 46.0
        },
        "bras": "pendants (repos)"
-      }
+      },
+      "avant_apres": "hors avant / après : section mesurée sur l'ossature publiée seulement (PR B)"
      },
      "D13_head / D13_chest": {
       "module": "A4_cou",
@@ -5624,7 +5667,8 @@
         "inclinaison_droite": 46.0
        },
        "bras": "pendants (repos)"
-      }
+      },
+      "avant_apres": "hors avant / après : section mesurée sur l'ossature publiée seulement (PR B)"
      }
     },
     "inclinaison_gauche": {
@@ -5749,7 +5793,8 @@
         "inclinaison_gauche": 46.0
        },
        "bras": "pendants (repos)"
-      }
+      },
+      "avant_apres": "hors avant / après : section mesurée sur l'ossature publiée seulement (PR B)"
      },
      "D13_head / D13_chest": {
       "module": "A4_cou",
@@ -5873,7 +5918,8 @@
         "inclinaison_gauche": 46.0
        },
        "bras": "pendants (repos)"
-      }
+      },
+      "avant_apres": "hors avant / après : section mesurée sur l'ossature publiée seulement (PR B)"
      }
     },
     "rotation_droite": {
@@ -5998,7 +6044,8 @@
         "rotation_droite": 81.124
        },
        "bras": "pendants (repos)"
-      }
+      },
+      "avant_apres": "hors avant / après : section mesurée sur l'ossature publiée seulement (PR B)"
      },
      "D13_head / D13_chest": {
       "module": "A4_cou",
@@ -6122,7 +6169,8 @@
         "rotation_droite": 81.124
        },
        "bras": "pendants (repos)"
-      }
+      },
+      "avant_apres": "hors avant / après : section mesurée sur l'ossature publiée seulement (PR B)"
      }
     },
     "rotation_gauche": {
@@ -6247,7 +6295,8 @@
         "rotation_gauche": 81.124
        },
        "bras": "pendants (repos)"
-      }
+      },
+      "avant_apres": "hors avant / après : section mesurée sur l'ossature publiée seulement (PR B)"
      },
      "D13_head / D13_chest": {
       "module": "A4_cou",
@@ -6371,7 +6420,8 @@
         "rotation_gauche": 81.124
        },
        "bras": "pendants (repos)"
-      }
+      },
+      "avant_apres": "hors avant / après : section mesurée sur l'ossature publiée seulement (PR B)"
      }
     }
    }
@@ -6510,7 +6560,8 @@
         "coude": 0.0
        },
        "autres_articulations": "repos"
-      }
+      },
+      "avant_apres": "hors avant / après : section mesurée sur l'ossature publiée seulement (PR B)"
      },
      "FR2_sq_poignet_butee_flexion.L / FR2_sq_hanche_coque_bande.L": {
       "module": "B2_epaule",
@@ -6652,7 +6703,8 @@
         "coude": 0.0
        },
        "autres_articulations": "repos"
-      }
+      },
+      "avant_apres": "hors avant / après : section mesurée sur l'ossature publiée seulement (PR B)"
      },
      "D13_upper_arm.L / D13_clavicle.L": {
       "module": "B2_epaule",
@@ -6780,7 +6832,8 @@
         "coude": 0.0
        },
        "autres_articulations": "repos"
-      }
+      },
+      "avant_apres": "hors avant / après : section mesurée sur l'ossature publiée seulement (PR B)"
      },
      "D13_upper_arm.L / D13_head": {
       "module": "B2_epaule",
@@ -6913,7 +6966,8 @@
         "coude": 0.0
        },
        "autres_articulations": "repos"
-      }
+      },
+      "avant_apres": "hors avant / après : section mesurée sur l'ossature publiée seulement (PR B)"
      },
      "D13_upper_arm.L / D13_chest": {
       "module": "B2_epaule",
@@ -7041,7 +7095,8 @@
         "coude": 0.0
        },
        "autres_articulations": "repos"
-      }
+      },
+      "avant_apres": "hors avant / après : section mesurée sur l'ossature publiée seulement (PR B)"
      }
     },
     "abduction+rotation_externe": {
@@ -7202,7 +7257,8 @@
        "autres_articulations": {
         "B3.L": "90°"
        }
-      }
+      },
+      "avant_apres": "hors avant / après : section mesurée sur l'ossature publiée seulement (PR B)"
      },
      "D13_forearm.L / FR2_sq_hanche_coque_pole.L": {
       "module": "B2_epaule",
@@ -7359,7 +7415,8 @@
        "autres_articulations": {
         "B3.L": "90°"
        }
-      }
+      },
+      "avant_apres": "hors avant / après : section mesurée sur l'ossature publiée seulement (PR B)"
      },
      "D13_upper_arm.L / D13_clavicle.L": {
       "module": "B2_epaule",
@@ -7504,7 +7561,8 @@
        "autres_articulations": {
         "B3.L": "90°"
        }
-      }
+      },
+      "avant_apres": "hors avant / après : section mesurée sur l'ossature publiée seulement (PR B)"
      },
      "D13_forearm.L / D13_head": {
       "module": "B2_epaule",
@@ -7658,7 +7716,8 @@
        "autres_articulations": {
         "B3.L": "90°"
        }
-      }
+      },
+      "avant_apres": "hors avant / après : section mesurée sur l'ossature publiée seulement (PR B)"
      },
      "D13_upper_arm.L / D13_chest": {
       "module": "B2_epaule",
@@ -7803,7 +7862,8 @@
        "autres_articulations": {
         "B3.L": "90°"
        }
-      }
+      },
+      "avant_apres": "hors avant / après : section mesurée sur l'ossature publiée seulement (PR B)"
      }
     },
     "extension": {
@@ -7938,7 +7998,8 @@
         "coude": 0.0
        },
        "autres_articulations": "repos"
-      }
+      },
+      "avant_apres": "hors avant / après : section mesurée sur l'ossature publiée seulement (PR B)"
      },
      "FR2_sq_poignet_butee_flexion.L / FR2_sq_hanche_coque_bande.L": {
       "module": "B2_epaule",
@@ -8080,7 +8141,8 @@
         "coude": 0.0
        },
        "autres_articulations": "repos"
-      }
+      },
+      "avant_apres": "hors avant / après : section mesurée sur l'ossature publiée seulement (PR B)"
      },
      "D13_upper_arm.L / D13_clavicle.L": {
       "module": "B2_epaule",
@@ -8208,7 +8270,8 @@
         "coude": 0.0
        },
        "autres_articulations": "repos"
-      }
+      },
+      "avant_apres": "hors avant / après : section mesurée sur l'ossature publiée seulement (PR B)"
      },
      "D13_upper_arm.L / FR2_sq_cou_r1_bout_gauche": {
       "module": "B2_epaule",
@@ -8340,7 +8403,8 @@
         "coude": 0.0
        },
        "autres_articulations": "repos"
-      }
+      },
+      "avant_apres": "hors avant / après : section mesurée sur l'ossature publiée seulement (PR B)"
      },
      "D13_upper_arm.L / D13_chest": {
       "module": "B2_epaule",
@@ -8468,7 +8532,8 @@
         "coude": 0.0
        },
        "autres_articulations": "repos"
-      }
+      },
+      "avant_apres": "hors avant / après : section mesurée sur l'ossature publiée seulement (PR B)"
      }
     },
     "flexion": {
@@ -8603,7 +8668,8 @@
         "coude": 0.0
        },
        "autres_articulations": "repos"
-      }
+      },
+      "avant_apres": "hors avant / après : section mesurée sur l'ossature publiée seulement (PR B)"
      },
      "FR2_sq_poignet_butee_flexion.L / FR2_sq_hanche_coque_bande.L": {
       "module": "B2_epaule",
@@ -8745,7 +8811,8 @@
         "coude": 0.0
        },
        "autres_articulations": "repos"
-      }
+      },
+      "avant_apres": "hors avant / après : section mesurée sur l'ossature publiée seulement (PR B)"
      },
      "D13_upper_arm.L / D13_clavicle.L": {
       "module": "B2_epaule",
@@ -8873,7 +8940,8 @@
         "coude": 0.0
        },
        "autres_articulations": "repos"
-      }
+      },
+      "avant_apres": "hors avant / après : section mesurée sur l'ossature publiée seulement (PR B)"
      },
      "D13_upper_arm.L / D13_head": {
       "module": "B2_epaule",
@@ -9006,7 +9074,8 @@
         "coude": 0.0
        },
        "autres_articulations": "repos"
-      }
+      },
+      "avant_apres": "hors avant / après : section mesurée sur l'ossature publiée seulement (PR B)"
      },
      "D13_upper_arm.L / D13_chest": {
       "module": "B2_epaule",
@@ -9134,7 +9203,8 @@
         "coude": 0.0
        },
        "autres_articulations": "repos"
-      }
+      },
+      "avant_apres": "hors avant / après : section mesurée sur l'ossature publiée seulement (PR B)"
      }
     },
     "flexion+rotation_interne": {
@@ -9295,7 +9365,8 @@
        "autres_articulations": {
         "B3.L": "90°"
        }
-      }
+      },
+      "avant_apres": "hors avant / après : section mesurée sur l'ossature publiée seulement (PR B)"
      },
      "D13_forearm.L / FR2_sq_hanche_coque_pole.L": {
       "module": "B2_epaule",
@@ -9452,7 +9523,8 @@
        "autres_articulations": {
         "B3.L": "90°"
        }
-      }
+      },
+      "avant_apres": "hors avant / après : section mesurée sur l'ossature publiée seulement (PR B)"
      },
      "D13_upper_arm.L / D13_clavicle.L": {
       "module": "B2_epaule",
@@ -9597,7 +9669,8 @@
        "autres_articulations": {
         "B3.L": "90°"
        }
-      }
+      },
+      "avant_apres": "hors avant / après : section mesurée sur l'ossature publiée seulement (PR B)"
      },
      "D13_forearm.L / D13_head": {
       "module": "B2_epaule",
@@ -9751,7 +9824,8 @@
        "autres_articulations": {
         "B3.L": "90°"
        }
-      }
+      },
+      "avant_apres": "hors avant / après : section mesurée sur l'ossature publiée seulement (PR B)"
      },
      "D13_upper_arm.L / D13_chest": {
       "module": "B2_epaule",
@@ -9896,7 +9970,8 @@
        "autres_articulations": {
         "B3.L": "90°"
        }
-      }
+      },
+      "avant_apres": "hors avant / après : section mesurée sur l'ossature publiée seulement (PR B)"
      }
     },
     "rotation_externe": {
@@ -10033,7 +10108,8 @@
        "autres_articulations": {
         "B3.L": "90°"
        }
-      }
+      },
+      "avant_apres": "hors avant / après : section mesurée sur l'ossature publiée seulement (PR B)"
      },
      "D13_forearm.L / FR2_sq_hanche_coque_pole.L": {
       "module": "B2_epaule",
@@ -10175,7 +10251,8 @@
        "autres_articulations": {
         "B3.L": "90°"
        }
-      }
+      },
+      "avant_apres": "hors avant / après : section mesurée sur l'ossature publiée seulement (PR B)"
      },
      "D13_upper_arm.L / D13_clavicle.L": {
       "module": "B2_epaule",
@@ -10305,7 +10382,8 @@
        "autres_articulations": {
         "B3.L": "90°"
        }
-      }
+      },
+      "avant_apres": "hors avant / après : section mesurée sur l'ossature publiée seulement (PR B)"
      },
      "D13_upper_arm.L / FR2_sq_cou_r1_bout_gauche": {
       "module": "B2_epaule",
@@ -10439,7 +10517,8 @@
        "autres_articulations": {
         "B3.L": "90°"
        }
-      }
+      },
+      "avant_apres": "hors avant / après : section mesurée sur l'ossature publiée seulement (PR B)"
      },
      "D13_upper_arm.L / D13_chest": {
       "module": "B2_epaule",
@@ -10569,7 +10648,8 @@
        "autres_articulations": {
         "B3.L": "90°"
        }
-      }
+      },
+      "avant_apres": "hors avant / après : section mesurée sur l'ossature publiée seulement (PR B)"
      }
     },
     "rotation_interne": {
@@ -10717,7 +10797,8 @@
        "autres_articulations": {
         "B3.L": "90°"
        }
-      }
+      },
+      "avant_apres": "hors avant / après : section mesurée sur l'ossature publiée seulement (PR B)"
      },
      "D13_forearm.L / FR2_sq_hanche_coque_pole.L": {
       "module": "B2_epaule",
@@ -10859,7 +10940,8 @@
        "autres_articulations": {
         "B3.L": "90°"
        }
-      }
+      },
+      "avant_apres": "hors avant / après : section mesurée sur l'ossature publiée seulement (PR B)"
      },
      "D13_upper_arm.L / D13_clavicle.L": {
       "module": "B2_epaule",
@@ -10989,7 +11071,8 @@
        "autres_articulations": {
         "B3.L": "90°"
        }
-      }
+      },
+      "avant_apres": "hors avant / après : section mesurée sur l'ossature publiée seulement (PR B)"
      },
      "D13_upper_arm.L / FR2_sq_cou_r1_bout_gauche": {
       "module": "B2_epaule",
@@ -11123,7 +11206,8 @@
        "autres_articulations": {
         "B3.L": "90°"
        }
-      }
+      },
+      "avant_apres": "hors avant / après : section mesurée sur l'ossature publiée seulement (PR B)"
      },
      "D13_upper_arm.L / D13_chest": {
       "module": "B2_epaule",
@@ -11253,7 +11337,8 @@
        "autres_articulations": {
         "B3.L": "90°"
        }
-      }
+      },
+      "avant_apres": "hors avant / après : section mesurée sur l'ossature publiée seulement (PR B)"
      }
     }
    },
@@ -11390,7 +11475,8 @@
         "coude": 0.0
        },
        "autres_articulations": "repos"
-      }
+      },
+      "avant_apres": "hors avant / après : section mesurée sur l'ossature publiée seulement (PR B)"
      },
      "FR2_sq_poignet_butee_flexion.R / FR2_sq_hanche_coque_bande.R": {
       "module": "B2_epaule",
@@ -11532,7 +11618,8 @@
         "coude": 0.0
        },
        "autres_articulations": "repos"
-      }
+      },
+      "avant_apres": "hors avant / après : section mesurée sur l'ossature publiée seulement (PR B)"
      },
      "D13_upper_arm.R / D13_clavicle.R": {
       "module": "B2_epaule",
@@ -11660,7 +11747,8 @@
         "coude": 0.0
        },
        "autres_articulations": "repos"
-      }
+      },
+      "avant_apres": "hors avant / après : section mesurée sur l'ossature publiée seulement (PR B)"
      },
      "D13_upper_arm.R / D13_head": {
       "module": "B2_epaule",
@@ -11793,7 +11881,8 @@
         "coude": 0.0
        },
        "autres_articulations": "repos"
-      }
+      },
+      "avant_apres": "hors avant / après : section mesurée sur l'ossature publiée seulement (PR B)"
      },
      "D13_upper_arm.R / D13_chest": {
       "module": "B2_epaule",
@@ -11921,7 +12010,8 @@
         "coude": 0.0
        },
        "autres_articulations": "repos"
-      }
+      },
+      "avant_apres": "hors avant / après : section mesurée sur l'ossature publiée seulement (PR B)"
      }
     },
     "abduction+rotation_externe": {
@@ -12082,7 +12172,8 @@
        "autres_articulations": {
         "B3.R": "90°"
        }
-      }
+      },
+      "avant_apres": "hors avant / après : section mesurée sur l'ossature publiée seulement (PR B)"
      },
      "D13_forearm.R / FR2_sq_hanche_coque_pole.R": {
       "module": "B2_epaule",
@@ -12239,7 +12330,8 @@
        "autres_articulations": {
         "B3.R": "90°"
        }
-      }
+      },
+      "avant_apres": "hors avant / après : section mesurée sur l'ossature publiée seulement (PR B)"
      },
      "D13_upper_arm.R / D13_clavicle.R": {
       "module": "B2_epaule",
@@ -12384,7 +12476,8 @@
        "autres_articulations": {
         "B3.R": "90°"
        }
-      }
+      },
+      "avant_apres": "hors avant / après : section mesurée sur l'ossature publiée seulement (PR B)"
      },
      "D13_forearm.R / D13_head": {
       "module": "B2_epaule",
@@ -12538,7 +12631,8 @@
        "autres_articulations": {
         "B3.R": "90°"
        }
-      }
+      },
+      "avant_apres": "hors avant / après : section mesurée sur l'ossature publiée seulement (PR B)"
      },
      "D13_upper_arm.R / D13_chest": {
       "module": "B2_epaule",
@@ -12683,7 +12777,8 @@
        "autres_articulations": {
         "B3.R": "90°"
        }
-      }
+      },
+      "avant_apres": "hors avant / après : section mesurée sur l'ossature publiée seulement (PR B)"
      }
     },
     "extension": {
@@ -12818,7 +12913,8 @@
         "coude": 0.0
        },
        "autres_articulations": "repos"
-      }
+      },
+      "avant_apres": "hors avant / après : section mesurée sur l'ossature publiée seulement (PR B)"
      },
      "FR2_sq_poignet_butee_flexion.R / FR2_sq_hanche_coque_bande.R": {
       "module": "B2_epaule",
@@ -12960,7 +13056,8 @@
         "coude": 0.0
        },
        "autres_articulations": "repos"
-      }
+      },
+      "avant_apres": "hors avant / après : section mesurée sur l'ossature publiée seulement (PR B)"
      },
      "D13_upper_arm.R / D13_clavicle.R": {
       "module": "B2_epaule",
@@ -13088,7 +13185,8 @@
         "coude": 0.0
        },
        "autres_articulations": "repos"
-      }
+      },
+      "avant_apres": "hors avant / après : section mesurée sur l'ossature publiée seulement (PR B)"
      },
      "D13_upper_arm.R / FR2_sq_cou_r1_bout_droit": {
       "module": "B2_epaule",
@@ -13220,7 +13318,8 @@
         "coude": 0.0
        },
        "autres_articulations": "repos"
-      }
+      },
+      "avant_apres": "hors avant / après : section mesurée sur l'ossature publiée seulement (PR B)"
      },
      "D13_upper_arm.R / D13_chest": {
       "module": "B2_epaule",
@@ -13348,7 +13447,8 @@
         "coude": 0.0
        },
        "autres_articulations": "repos"
-      }
+      },
+      "avant_apres": "hors avant / après : section mesurée sur l'ossature publiée seulement (PR B)"
      }
     },
     "flexion": {
@@ -13483,7 +13583,8 @@
         "coude": 0.0
        },
        "autres_articulations": "repos"
-      }
+      },
+      "avant_apres": "hors avant / après : section mesurée sur l'ossature publiée seulement (PR B)"
      },
      "FR2_sq_poignet_butee_flexion.R / FR2_sq_hanche_coque_bande.R": {
       "module": "B2_epaule",
@@ -13625,7 +13726,8 @@
         "coude": 0.0
        },
        "autres_articulations": "repos"
-      }
+      },
+      "avant_apres": "hors avant / après : section mesurée sur l'ossature publiée seulement (PR B)"
      },
      "D13_upper_arm.R / D13_clavicle.R": {
       "module": "B2_epaule",
@@ -13753,7 +13855,8 @@
         "coude": 0.0
        },
        "autres_articulations": "repos"
-      }
+      },
+      "avant_apres": "hors avant / après : section mesurée sur l'ossature publiée seulement (PR B)"
      },
      "D13_upper_arm.R / D13_head": {
       "module": "B2_epaule",
@@ -13886,7 +13989,8 @@
         "coude": 0.0
        },
        "autres_articulations": "repos"
-      }
+      },
+      "avant_apres": "hors avant / après : section mesurée sur l'ossature publiée seulement (PR B)"
      },
      "D13_upper_arm.R / D13_chest": {
       "module": "B2_epaule",
@@ -14014,7 +14118,8 @@
         "coude": 0.0
        },
        "autres_articulations": "repos"
-      }
+      },
+      "avant_apres": "hors avant / après : section mesurée sur l'ossature publiée seulement (PR B)"
      }
     },
     "flexion+rotation_interne": {
@@ -14175,7 +14280,8 @@
        "autres_articulations": {
         "B3.R": "90°"
        }
-      }
+      },
+      "avant_apres": "hors avant / après : section mesurée sur l'ossature publiée seulement (PR B)"
      },
      "D13_forearm.R / FR2_sq_hanche_coque_pole.R": {
       "module": "B2_epaule",
@@ -14332,7 +14438,8 @@
        "autres_articulations": {
         "B3.R": "90°"
        }
-      }
+      },
+      "avant_apres": "hors avant / après : section mesurée sur l'ossature publiée seulement (PR B)"
      },
      "D13_upper_arm.R / D13_clavicle.R": {
       "module": "B2_epaule",
@@ -14477,7 +14584,8 @@
        "autres_articulations": {
         "B3.R": "90°"
        }
-      }
+      },
+      "avant_apres": "hors avant / après : section mesurée sur l'ossature publiée seulement (PR B)"
      },
      "D13_forearm.R / D13_head": {
       "module": "B2_epaule",
@@ -14631,7 +14739,8 @@
        "autres_articulations": {
         "B3.R": "90°"
        }
-      }
+      },
+      "avant_apres": "hors avant / après : section mesurée sur l'ossature publiée seulement (PR B)"
      },
      "D13_upper_arm.R / D13_chest": {
       "module": "B2_epaule",
@@ -14776,7 +14885,8 @@
        "autres_articulations": {
         "B3.R": "90°"
        }
-      }
+      },
+      "avant_apres": "hors avant / après : section mesurée sur l'ossature publiée seulement (PR B)"
      }
     },
     "rotation_externe": {
@@ -14913,7 +15023,8 @@
        "autres_articulations": {
         "B3.R": "90°"
        }
-      }
+      },
+      "avant_apres": "hors avant / après : section mesurée sur l'ossature publiée seulement (PR B)"
      },
      "D13_forearm.R / FR2_sq_hanche_coque_pole.R": {
       "module": "B2_epaule",
@@ -15055,7 +15166,8 @@
        "autres_articulations": {
         "B3.R": "90°"
        }
-      }
+      },
+      "avant_apres": "hors avant / après : section mesurée sur l'ossature publiée seulement (PR B)"
      },
      "D13_upper_arm.R / D13_clavicle.R": {
       "module": "B2_epaule",
@@ -15185,7 +15297,8 @@
        "autres_articulations": {
         "B3.R": "90°"
        }
-      }
+      },
+      "avant_apres": "hors avant / après : section mesurée sur l'ossature publiée seulement (PR B)"
      },
      "D13_upper_arm.R / FR2_sq_cou_r1_bout_droit": {
       "module": "B2_epaule",
@@ -15319,7 +15432,8 @@
        "autres_articulations": {
         "B3.R": "90°"
        }
-      }
+      },
+      "avant_apres": "hors avant / après : section mesurée sur l'ossature publiée seulement (PR B)"
      },
      "D13_upper_arm.R / D13_chest": {
       "module": "B2_epaule",
@@ -15449,7 +15563,8 @@
        "autres_articulations": {
         "B3.R": "90°"
        }
-      }
+      },
+      "avant_apres": "hors avant / après : section mesurée sur l'ossature publiée seulement (PR B)"
      }
     },
     "rotation_interne": {
@@ -15597,7 +15712,8 @@
        "autres_articulations": {
         "B3.R": "90°"
        }
-      }
+      },
+      "avant_apres": "hors avant / après : section mesurée sur l'ossature publiée seulement (PR B)"
      },
      "D13_forearm.R / FR2_sq_hanche_coque_pole.R": {
       "module": "B2_epaule",
@@ -15739,7 +15855,8 @@
        "autres_articulations": {
         "B3.R": "90°"
        }
-      }
+      },
+      "avant_apres": "hors avant / après : section mesurée sur l'ossature publiée seulement (PR B)"
      },
      "D13_upper_arm.R / D13_clavicle.R": {
       "module": "B2_epaule",
@@ -15869,7 +15986,8 @@
        "autres_articulations": {
         "B3.R": "90°"
        }
-      }
+      },
+      "avant_apres": "hors avant / après : section mesurée sur l'ossature publiée seulement (PR B)"
      },
      "D13_upper_arm.R / FR2_sq_cou_r1_bout_droit": {
       "module": "B2_epaule",
@@ -16003,7 +16121,8 @@
        "autres_articulations": {
         "B3.R": "90°"
        }
-      }
+      },
+      "avant_apres": "hors avant / après : section mesurée sur l'ossature publiée seulement (PR B)"
      },
      "D13_upper_arm.R / D13_chest": {
       "module": "B2_epaule",
@@ -16133,7 +16252,8 @@
        "autres_articulations": {
         "B3.R": "90°"
        }
-      }
+      },
+      "avant_apres": "hors avant / après : section mesurée sur l'ossature publiée seulement (PR B)"
      }
     }
    }
@@ -16277,7 +16397,8 @@
         "coude": 145.0
        },
        "autres_articulations": "repos"
-      }
+      },
+      "avant_apres": "hors avant / après : section mesurée sur l'ossature publiée seulement (PR B)"
      },
      "D13_forearm.L / D13_upper_arm.L": {
       "module": "B3_coude",
@@ -16401,7 +16522,8 @@
         "coude": 145.0
        },
        "autres_articulations": "repos"
-      }
+      },
+      "avant_apres": "hors avant / après : section mesurée sur l'ossature publiée seulement (PR B)"
      },
      "FR2_sq_main_pouce_bout.L / FR2_sq_cou_r1_couronne": {
       "module": "B3_coude",
@@ -16539,7 +16661,8 @@
         "coude": 145.0
        },
        "autres_articulations": "repos"
-      }
+      },
+      "avant_apres": "hors avant / après : section mesurée sur l'ossature publiée seulement (PR B)"
      },
      "D13_forearm.L / D13_chest": {
       "module": "B3_coude",
@@ -16668,7 +16791,8 @@
         "coude": 145.0
        },
        "autres_articulations": "repos"
-      }
+      },
+      "avant_apres": "hors avant / après : section mesurée sur l'ossature publiée seulement (PR B)"
      }
     },
     "flexion+pronation": {
@@ -16820,7 +16944,8 @@
        "autres_articulations": {
         "B4.L": "pronation 81.938°"
        }
-      }
+      },
+      "avant_apres": "hors avant / après : section mesurée sur l'ossature publiée seulement (PR B)"
      },
      "D13_forearm.L / D13_upper_arm.L": {
       "module": "B3_coude",
@@ -16956,7 +17081,8 @@
        "autres_articulations": {
         "B4.L": "pronation 81.938°"
        }
-      }
+      },
+      "avant_apres": "hors avant / après : section mesurée sur l'ossature publiée seulement (PR B)"
      },
      "FR2_sq_main_pouce_ip_joue_c.L / FR2_sq_cou_r1_ergot": {
       "module": "B3_coude",
@@ -17106,7 +17232,8 @@
        "autres_articulations": {
         "B4.L": "pronation 81.938°"
        }
-      }
+      },
+      "avant_apres": "hors avant / après : section mesurée sur l'ossature publiée seulement (PR B)"
      },
      "D13_forearm.L / D13_chest": {
       "module": "B3_coude",
@@ -17247,7 +17374,8 @@
        "autres_articulations": {
         "B4.L": "pronation 81.938°"
        }
-      }
+      },
+      "avant_apres": "hors avant / après : section mesurée sur l'ossature publiée seulement (PR B)"
      }
     },
     "hyperextension": {
@@ -17387,7 +17515,8 @@
         "coude": -1.0
        },
        "autres_articulations": "repos"
-      }
+      },
+      "avant_apres": "hors avant / après : section mesurée sur l'ossature publiée seulement (PR B)"
      },
      "D13_forearm.L / D13_upper_arm.L": {
       "module": "B3_coude",
@@ -17511,7 +17640,8 @@
         "coude": -1.0
        },
        "autres_articulations": "repos"
-      }
+      },
+      "avant_apres": "hors avant / après : section mesurée sur l'ossature publiée seulement (PR B)"
      },
      "D13_forearm.L / FR2_sq_cou_r1_bout_gauche": {
       "module": "B3_coude",
@@ -17643,7 +17773,8 @@
         "coude": -1.0
        },
        "autres_articulations": "repos"
-      }
+      },
+      "avant_apres": "hors avant / après : section mesurée sur l'ossature publiée seulement (PR B)"
      },
      "FR2_sq_poignet_butee_flexion.L / FR2_sq_hanche_rotule.L": {
       "module": "B3_coude",
@@ -17777,7 +17908,8 @@
         "coude": -1.0
        },
        "autres_articulations": "repos"
-      }
+      },
+      "avant_apres": "hors avant / après : section mesurée sur l'ossature publiée seulement (PR B)"
      }
     }
    },
@@ -17919,7 +18051,8 @@
         "coude": 145.0
        },
        "autres_articulations": "repos"
-      }
+      },
+      "avant_apres": "hors avant / après : section mesurée sur l'ossature publiée seulement (PR B)"
      },
      "D13_forearm.R / D13_upper_arm.R": {
       "module": "B3_coude",
@@ -18043,7 +18176,8 @@
         "coude": 145.0
        },
        "autres_articulations": "repos"
-      }
+      },
+      "avant_apres": "hors avant / après : section mesurée sur l'ossature publiée seulement (PR B)"
      },
      "FR2_sq_main_pouce_bout.R / FR2_sq_cou_r1_couronne": {
       "module": "B3_coude",
@@ -18181,7 +18315,8 @@
         "coude": 145.0
        },
        "autres_articulations": "repos"
-      }
+      },
+      "avant_apres": "hors avant / après : section mesurée sur l'ossature publiée seulement (PR B)"
      },
      "D13_forearm.R / D13_chest": {
       "module": "B3_coude",
@@ -18310,7 +18445,8 @@
         "coude": 145.0
        },
        "autres_articulations": "repos"
-      }
+      },
+      "avant_apres": "hors avant / après : section mesurée sur l'ossature publiée seulement (PR B)"
      }
     },
     "flexion+pronation": {
@@ -18462,7 +18598,8 @@
        "autres_articulations": {
         "B4.R": "pronation 81.938°"
        }
-      }
+      },
+      "avant_apres": "hors avant / après : section mesurée sur l'ossature publiée seulement (PR B)"
      },
      "D13_forearm.R / D13_upper_arm.R": {
       "module": "B3_coude",
@@ -18598,7 +18735,8 @@
        "autres_articulations": {
         "B4.R": "pronation 81.938°"
        }
-      }
+      },
+      "avant_apres": "hors avant / après : section mesurée sur l'ossature publiée seulement (PR B)"
      },
      "FR2_sq_main_pouce_ip_joue_c.R / FR2_sq_cou_r1_ergot": {
       "module": "B3_coude",
@@ -18748,7 +18886,8 @@
        "autres_articulations": {
         "B4.R": "pronation 81.938°"
        }
-      }
+      },
+      "avant_apres": "hors avant / après : section mesurée sur l'ossature publiée seulement (PR B)"
      },
      "D13_forearm.R / D13_chest": {
       "module": "B3_coude",
@@ -18889,7 +19028,8 @@
        "autres_articulations": {
         "B4.R": "pronation 81.938°"
        }
-      }
+      },
+      "avant_apres": "hors avant / après : section mesurée sur l'ossature publiée seulement (PR B)"
      }
     },
     "hyperextension": {
@@ -19029,7 +19169,8 @@
         "coude": -1.0
        },
        "autres_articulations": "repos"
-      }
+      },
+      "avant_apres": "hors avant / après : section mesurée sur l'ossature publiée seulement (PR B)"
      },
      "D13_forearm.R / D13_upper_arm.R": {
       "module": "B3_coude",
@@ -19153,7 +19294,8 @@
         "coude": -1.0
        },
        "autres_articulations": "repos"
-      }
+      },
+      "avant_apres": "hors avant / après : section mesurée sur l'ossature publiée seulement (PR B)"
      },
      "D13_forearm.R / FR2_sq_cou_r1_bout_droit": {
       "module": "B3_coude",
@@ -19285,7 +19427,8 @@
         "coude": -1.0
        },
        "autres_articulations": "repos"
-      }
+      },
+      "avant_apres": "hors avant / après : section mesurée sur l'ossature publiée seulement (PR B)"
      },
      "FR2_sq_poignet_butee_flexion.R / FR2_sq_hanche_rotule.R": {
       "module": "B3_coude",
@@ -19419,7 +19562,8 @@
         "coude": -1.0
        },
        "autres_articulations": "repos"
-      }
+      },
+      "avant_apres": "hors avant / après : section mesurée sur l'ossature publiée seulement (PR B)"
      }
     }
    }
@@ -19551,7 +19695,8 @@
        "autres_articulations": {
         "B3.L": "90°"
        }
-      }
+      },
+      "avant_apres": "hors avant / après : section mesurée sur l'ossature publiée seulement (PR B)"
      },
      "FR2_sq_main_paume.L / FR2_sq_hanche_coque_haut.L": {
       "module": "B4_poignet",
@@ -19692,7 +19837,8 @@
        "autres_articulations": {
         "B3.L": "90°"
        }
-      }
+      },
+      "avant_apres": "hors avant / après : section mesurée sur l'ossature publiée seulement (PR B)"
      },
      "FR2_sq_main_paume.L / FR2_sq_hanche_butee_flexion.L": {
       "module": "B4_poignet",
@@ -19829,7 +19975,8 @@
        "autres_articulations": {
         "B3.L": "90°"
        }
-      }
+      },
+      "avant_apres": "hors avant / après : section mesurée sur l'ossature publiée seulement (PR B)"
      }
     },
     "extension+inclinaison_radiale": {
@@ -19967,7 +20114,8 @@
        "autres_articulations": {
         "B3.L": "90°"
        }
-      }
+      },
+      "avant_apres": "hors avant / après : section mesurée sur l'ossature publiée seulement (PR B)"
      },
      "FR2_sq_main_paume.L / FR2_sq_hanche_coque_haut.L": {
       "module": "B4_poignet",
@@ -20118,7 +20266,8 @@
        "autres_articulations": {
         "B3.L": "90°"
        }
-      }
+      },
+      "avant_apres": "hors avant / après : section mesurée sur l'ossature publiée seulement (PR B)"
      },
      "FR2_sq_main_pouce_ip_joue_c.L / D13_chest": {
       "module": "B4_poignet",
@@ -20267,7 +20416,8 @@
        "autres_articulations": {
         "B3.L": "90°"
        }
-      }
+      },
+      "avant_apres": "hors avant / après : section mesurée sur l'ossature publiée seulement (PR B)"
      }
     },
     "flexion": {
@@ -20400,7 +20550,8 @@
        "autres_articulations": {
         "B3.L": "90°"
        }
-      }
+      },
+      "avant_apres": "hors avant / après : section mesurée sur l'ossature publiée seulement (PR B)"
      },
      "FR2_sq_main_auriculaire_mcp_joue_c.L / FR2_sq_hanche_coque_haut.L": {
       "module": "B4_poignet",
@@ -20541,7 +20692,8 @@
        "autres_articulations": {
         "B3.L": "90°"
        }
-      }
+      },
+      "avant_apres": "hors avant / après : section mesurée sur l'ossature publiée seulement (PR B)"
      },
      "FR2_sq_main_pouce_mcp_joue_r.L / FR2_sq_lombaire_r4_couronne": {
       "module": "B4_poignet",
@@ -20678,7 +20830,8 @@
        "autres_articulations": {
         "B3.L": "90°"
        }
-      }
+      },
+      "avant_apres": "hors avant / après : section mesurée sur l'ossature publiée seulement (PR B)"
      }
     },
     "flexion+inclinaison_cubitale": {
@@ -20821,7 +20974,8 @@
        "autres_articulations": {
         "B3.L": "90°"
        }
-      }
+      },
+      "avant_apres": "hors avant / après : section mesurée sur l'ossature publiée seulement (PR B)"
      },
      "FR2_sq_main_auriculaire_ipd_joue_c.L / FR2_sq_hanche_coque_haut.L": {
       "module": "B4_poignet",
@@ -20976,7 +21130,8 @@
        "autres_articulations": {
         "B3.L": "90°"
        }
-      }
+      },
+      "avant_apres": "hors avant / après : section mesurée sur l'ossature publiée seulement (PR B)"
      },
      "FR2_sq_main_auriculaire_ipd_joue_c.L / FR2_sq_hanche_butee_flexion.L": {
       "module": "B4_poignet",
@@ -21127,7 +21282,8 @@
        "autres_articulations": {
         "B3.L": "90°"
        }
-      }
+      },
+      "avant_apres": "hors avant / après : section mesurée sur l'ossature publiée seulement (PR B)"
      }
     },
     "inclinaison_cubitale": {
@@ -21255,7 +21411,8 @@
        "autres_articulations": {
         "B3.L": "90°"
        }
-      }
+      },
+      "avant_apres": "hors avant / après : section mesurée sur l'ossature publiée seulement (PR B)"
      },
      "FR2_sq_main_paume.L / FR2_sq_hanche_coque_haut.L": {
       "module": "B4_poignet",
@@ -21396,7 +21553,8 @@
        "autres_articulations": {
         "B3.L": "90°"
        }
-      }
+      },
+      "avant_apres": "hors avant / après : section mesurée sur l'ossature publiée seulement (PR B)"
      },
      "FR2_sq_main_paume.L / FR2_sq_hanche_butee_flexion.L": {
       "module": "B4_poignet",
@@ -21533,7 +21691,8 @@
        "autres_articulations": {
         "B3.L": "90°"
        }
-      }
+      },
+      "avant_apres": "hors avant / après : section mesurée sur l'ossature publiée seulement (PR B)"
      }
     },
     "inclinaison_radiale": {
@@ -21661,7 +21820,8 @@
        "autres_articulations": {
         "B3.L": "90°"
        }
-      }
+      },
+      "avant_apres": "hors avant / après : section mesurée sur l'ossature publiée seulement (PR B)"
      },
      "FR2_sq_main_paume.L / FR2_sq_hanche_coque_haut.L": {
       "module": "B4_poignet",
@@ -21802,7 +21962,8 @@
        "autres_articulations": {
         "B3.L": "90°"
        }
-      }
+      },
+      "avant_apres": "hors avant / après : section mesurée sur l'ossature publiée seulement (PR B)"
      },
      "FR2_sq_main_pouce_ip_joue_r.L / D13_chest": {
       "module": "B4_poignet",
@@ -21941,7 +22102,8 @@
        "autres_articulations": {
         "B3.L": "90°"
        }
-      }
+      },
+      "avant_apres": "hors avant / après : section mesurée sur l'ossature publiée seulement (PR B)"
      }
     },
     "pronation": {
@@ -22069,7 +22231,8 @@
        "autres_articulations": {
         "B3.L": "90°"
        }
-      }
+      },
+      "avant_apres": "hors avant / après : section mesurée sur l'ossature publiée seulement (PR B)"
      },
      "FR2_sq_main_paume.L / FR2_sq_hanche_coque_haut.L": {
       "module": "B4_poignet",
@@ -22210,7 +22373,8 @@
        "autres_articulations": {
         "B3.L": "90°"
        }
-      }
+      },
+      "avant_apres": "hors avant / après : section mesurée sur l'ossature publiée seulement (PR B)"
      },
      "FR2_sq_main_pouce_cmc_manchon.L / FR2_sq_lombaire_r4_plateau": {
       "module": "B4_poignet",
@@ -22347,7 +22511,8 @@
        "autres_articulations": {
         "B3.L": "90°"
        }
-      }
+      },
+      "avant_apres": "hors avant / après : section mesurée sur l'ossature publiée seulement (PR B)"
      }
     },
     "supination": {
@@ -22475,7 +22640,8 @@
        "autres_articulations": {
         "B3.L": "90°"
        }
-      }
+      },
+      "avant_apres": "hors avant / après : section mesurée sur l'ossature publiée seulement (PR B)"
      },
      "FR2_sq_main_paume.L / FR2_sq_hanche_coque_haut.L": {
       "module": "B4_poignet",
@@ -22616,7 +22782,8 @@
        "autres_articulations": {
         "B3.L": "90°"
        }
-      }
+      },
+      "avant_apres": "hors avant / après : section mesurée sur l'ossature publiée seulement (PR B)"
      },
      "FR2_sq_main_paume.L / FR2_sq_hanche_butee_flexion.L": {
       "module": "B4_poignet",
@@ -22753,7 +22920,8 @@
        "autres_articulations": {
         "B3.L": "90°"
        }
-      }
+      },
+      "avant_apres": "hors avant / après : section mesurée sur l'ossature publiée seulement (PR B)"
      }
     }
    },
@@ -22883,7 +23051,8 @@
        "autres_articulations": {
         "B3.R": "90°"
        }
-      }
+      },
+      "avant_apres": "hors avant / après : section mesurée sur l'ossature publiée seulement (PR B)"
      },
      "FR2_sq_main_paume.R / FR2_sq_hanche_coque_haut.R": {
       "module": "B4_poignet",
@@ -23024,7 +23193,8 @@
        "autres_articulations": {
         "B3.R": "90°"
        }
-      }
+      },
+      "avant_apres": "hors avant / après : section mesurée sur l'ossature publiée seulement (PR B)"
      },
      "FR2_sq_main_paume.R / FR2_sq_hanche_butee_flexion.R": {
       "module": "B4_poignet",
@@ -23161,7 +23331,8 @@
        "autres_articulations": {
         "B3.R": "90°"
        }
-      }
+      },
+      "avant_apres": "hors avant / après : section mesurée sur l'ossature publiée seulement (PR B)"
      }
     },
     "extension+inclinaison_radiale": {
@@ -23299,7 +23470,8 @@
        "autres_articulations": {
         "B3.R": "90°"
        }
-      }
+      },
+      "avant_apres": "hors avant / après : section mesurée sur l'ossature publiée seulement (PR B)"
      },
      "FR2_sq_main_paume.R / FR2_sq_hanche_coque_haut.R": {
       "module": "B4_poignet",
@@ -23450,7 +23622,8 @@
        "autres_articulations": {
         "B3.R": "90°"
        }
-      }
+      },
+      "avant_apres": "hors avant / après : section mesurée sur l'ossature publiée seulement (PR B)"
      },
      "FR2_sq_main_pouce_ip_joue_c.R / D13_chest": {
       "module": "B4_poignet",
@@ -23599,7 +23772,8 @@
        "autres_articulations": {
         "B3.R": "90°"
        }
-      }
+      },
+      "avant_apres": "hors avant / après : section mesurée sur l'ossature publiée seulement (PR B)"
      }
     },
     "flexion": {
@@ -23732,7 +23906,8 @@
        "autres_articulations": {
         "B3.R": "90°"
        }
-      }
+      },
+      "avant_apres": "hors avant / après : section mesurée sur l'ossature publiée seulement (PR B)"
      },
      "FR2_sq_main_auriculaire_mcp_joue_c.R / FR2_sq_hanche_coque_haut.R": {
       "module": "B4_poignet",
@@ -23873,7 +24048,8 @@
        "autres_articulations": {
         "B3.R": "90°"
        }
-      }
+      },
+      "avant_apres": "hors avant / après : section mesurée sur l'ossature publiée seulement (PR B)"
      },
      "FR2_sq_main_pouce_mcp_joue_r.R / FR2_sq_lombaire_r4_couronne": {
       "module": "B4_poignet",
@@ -24010,7 +24186,8 @@
        "autres_articulations": {
         "B3.R": "90°"
        }
-      }
+      },
+      "avant_apres": "hors avant / après : section mesurée sur l'ossature publiée seulement (PR B)"
      }
     },
     "flexion+inclinaison_cubitale": {
@@ -24153,7 +24330,8 @@
        "autres_articulations": {
         "B3.R": "90°"
        }
-      }
+      },
+      "avant_apres": "hors avant / après : section mesurée sur l'ossature publiée seulement (PR B)"
      },
      "FR2_sq_main_auriculaire_ipd_joue_c.R / FR2_sq_hanche_coque_haut.R": {
       "module": "B4_poignet",
@@ -24308,7 +24486,8 @@
        "autres_articulations": {
         "B3.R": "90°"
        }
-      }
+      },
+      "avant_apres": "hors avant / après : section mesurée sur l'ossature publiée seulement (PR B)"
      },
      "FR2_sq_main_auriculaire_ipd_joue_c.R / FR2_sq_hanche_butee_flexion.R": {
       "module": "B4_poignet",
@@ -24459,7 +24638,8 @@
        "autres_articulations": {
         "B3.R": "90°"
        }
-      }
+      },
+      "avant_apres": "hors avant / après : section mesurée sur l'ossature publiée seulement (PR B)"
      }
     },
     "inclinaison_cubitale": {
@@ -24587,7 +24767,8 @@
        "autres_articulations": {
         "B3.R": "90°"
        }
-      }
+      },
+      "avant_apres": "hors avant / après : section mesurée sur l'ossature publiée seulement (PR B)"
      },
      "FR2_sq_main_paume.R / FR2_sq_hanche_coque_haut.R": {
       "module": "B4_poignet",
@@ -24728,7 +24909,8 @@
        "autres_articulations": {
         "B3.R": "90°"
        }
-      }
+      },
+      "avant_apres": "hors avant / après : section mesurée sur l'ossature publiée seulement (PR B)"
      },
      "FR2_sq_main_paume.R / FR2_sq_hanche_butee_flexion.R": {
       "module": "B4_poignet",
@@ -24865,7 +25047,8 @@
        "autres_articulations": {
         "B3.R": "90°"
        }
-      }
+      },
+      "avant_apres": "hors avant / après : section mesurée sur l'ossature publiée seulement (PR B)"
      }
     },
     "inclinaison_radiale": {
@@ -24993,7 +25176,8 @@
        "autres_articulations": {
         "B3.R": "90°"
        }
-      }
+      },
+      "avant_apres": "hors avant / après : section mesurée sur l'ossature publiée seulement (PR B)"
      },
      "FR2_sq_main_paume.R / FR2_sq_hanche_coque_haut.R": {
       "module": "B4_poignet",
@@ -25134,7 +25318,8 @@
        "autres_articulations": {
         "B3.R": "90°"
        }
-      }
+      },
+      "avant_apres": "hors avant / après : section mesurée sur l'ossature publiée seulement (PR B)"
      },
      "FR2_sq_main_pouce_ip_joue_r.R / D13_chest": {
       "module": "B4_poignet",
@@ -25273,7 +25458,8 @@
        "autres_articulations": {
         "B3.R": "90°"
        }
-      }
+      },
+      "avant_apres": "hors avant / après : section mesurée sur l'ossature publiée seulement (PR B)"
      }
     },
     "pronation": {
@@ -25401,7 +25587,8 @@
        "autres_articulations": {
         "B3.R": "90°"
        }
-      }
+      },
+      "avant_apres": "hors avant / après : section mesurée sur l'ossature publiée seulement (PR B)"
      },
      "FR2_sq_main_paume.R / FR2_sq_hanche_coque_haut.R": {
       "module": "B4_poignet",
@@ -25542,7 +25729,8 @@
        "autres_articulations": {
         "B3.R": "90°"
        }
-      }
+      },
+      "avant_apres": "hors avant / après : section mesurée sur l'ossature publiée seulement (PR B)"
      },
      "FR2_sq_main_pouce_cmc_manchon.R / FR2_sq_lombaire_r4_plateau": {
       "module": "B4_poignet",
@@ -25679,7 +25867,8 @@
        "autres_articulations": {
         "B3.R": "90°"
        }
-      }
+      },
+      "avant_apres": "hors avant / après : section mesurée sur l'ossature publiée seulement (PR B)"
      }
     },
     "supination": {
@@ -25807,7 +25996,8 @@
        "autres_articulations": {
         "B3.R": "90°"
        }
-      }
+      },
+      "avant_apres": "hors avant / après : section mesurée sur l'ossature publiée seulement (PR B)"
      },
      "FR2_sq_main_paume.R / FR2_sq_hanche_coque_haut.R": {
       "module": "B4_poignet",
@@ -25948,7 +26138,8 @@
        "autres_articulations": {
         "B3.R": "90°"
        }
-      }
+      },
+      "avant_apres": "hors avant / après : section mesurée sur l'ossature publiée seulement (PR B)"
      },
      "FR2_sq_main_paume.R / FR2_sq_hanche_butee_flexion.R": {
       "module": "B4_poignet",
@@ -26085,7 +26276,8 @@
        "autres_articulations": {
         "B3.R": "90°"
        }
-      }
+      },
+      "avant_apres": "hors avant / après : section mesurée sur l'ossature publiée seulement (PR B)"
      }
     }
    }
@@ -26136,7 +26328,8 @@
       },
       "mesures": [
        "articulation"
-      ]
+      ],
+      "avant_apres": "non mesuré avant / après : la scène n'a pas de section avant_apres"
      },
      "FR2_sq_main_annulaire_p3.L / FR2_sq_main_annulaire_p2.L": {
       "module": "B5_main",
@@ -26181,7 +26374,8 @@
       },
       "mesures": [
        "segment"
-      ]
+      ],
+      "avant_apres": "non mesuré avant / après : la scène n'a pas de section avant_apres"
      }
     },
     "annulaire_ipd_flexion": {
@@ -26228,7 +26422,8 @@
       },
       "mesures": [
        "articulation"
-      ]
+      ],
+      "avant_apres": "non mesuré avant / après : la scène n'a pas de section avant_apres"
      },
      "FR2_sq_main_annulaire_p3.L / FR2_sq_main_annulaire_p2.L": {
       "module": "B5_main",
@@ -26273,7 +26468,8 @@
       },
       "mesures": [
        "segment"
-      ]
+      ],
+      "avant_apres": "non mesuré avant / après : la scène n'a pas de section avant_apres"
      }
     },
     "annulaire_ipp_extension": {
@@ -26321,7 +26517,8 @@
       "mesures": [
        "articulation",
        "segment"
-      ]
+      ],
+      "avant_apres": "non mesuré avant / après : la scène n'a pas de section avant_apres"
      }
     },
     "annulaire_ipp_flexion": {
@@ -26368,7 +26565,8 @@
       },
       "mesures": [
        "articulation"
-      ]
+      ],
+      "avant_apres": "non mesuré avant / après : la scène n'a pas de section avant_apres"
      },
      "FR2_sq_main_annulaire_p2.L / FR2_sq_main_annulaire_p1.L": {
       "module": "B5_main",
@@ -26413,7 +26611,8 @@
       },
       "mesures": [
        "segment"
-      ]
+      ],
+      "avant_apres": "non mesuré avant / après : la scène n'a pas de section avant_apres"
      }
     },
     "annulaire_mcp_extension": {
@@ -26461,7 +26660,8 @@
       "mesures": [
        "articulation",
        "segment"
-      ]
+      ],
+      "avant_apres": "non mesuré avant / après : la scène n'a pas de section avant_apres"
      }
     },
     "annulaire_mcp_flexion": {
@@ -26533,7 +26733,8 @@
       },
       "mesures": [
        "articulation"
-      ]
+      ],
+      "avant_apres": "non mesuré avant / après : la scène n'a pas de section avant_apres"
      },
      "FR2_sq_main_annulaire_p1.L / FR2_sq_main_annulaire_mc.L": {
       "module": "B5_main",
@@ -26578,7 +26779,8 @@
       },
       "mesures": [
        "segment"
-      ]
+      ],
+      "avant_apres": "non mesuré avant / après : la scène n'a pas de section avant_apres"
      }
     },
     "auriculaire_ipd_extension": {
@@ -26625,7 +26827,8 @@
       },
       "mesures": [
        "articulation"
-      ]
+      ],
+      "avant_apres": "non mesuré avant / après : la scène n'a pas de section avant_apres"
      },
      "FR2_sq_main_auriculaire_p3.L / FR2_sq_main_auriculaire_p2.L": {
       "module": "B5_main",
@@ -26670,7 +26873,8 @@
       },
       "mesures": [
        "segment"
-      ]
+      ],
+      "avant_apres": "non mesuré avant / après : la scène n'a pas de section avant_apres"
      }
     },
     "auriculaire_ipd_flexion": {
@@ -26717,7 +26921,8 @@
       },
       "mesures": [
        "articulation"
-      ]
+      ],
+      "avant_apres": "non mesuré avant / après : la scène n'a pas de section avant_apres"
      },
      "FR2_sq_main_auriculaire_p3.L / FR2_sq_main_auriculaire_p2.L": {
       "module": "B5_main",
@@ -26762,7 +26967,8 @@
       },
       "mesures": [
        "segment"
-      ]
+      ],
+      "avant_apres": "non mesuré avant / après : la scène n'a pas de section avant_apres"
      }
     },
     "auriculaire_ipp_extension": {
@@ -26810,7 +27016,8 @@
       "mesures": [
        "articulation",
        "segment"
-      ]
+      ],
+      "avant_apres": "non mesuré avant / après : la scène n'a pas de section avant_apres"
      }
     },
     "auriculaire_ipp_flexion": {
@@ -26857,7 +27064,8 @@
       },
       "mesures": [
        "articulation"
-      ]
+      ],
+      "avant_apres": "non mesuré avant / après : la scène n'a pas de section avant_apres"
      },
      "FR2_sq_main_auriculaire_p2.L / FR2_sq_main_auriculaire_p1.L": {
       "module": "B5_main",
@@ -26902,7 +27110,8 @@
       },
       "mesures": [
        "segment"
-      ]
+      ],
+      "avant_apres": "non mesuré avant / après : la scène n'a pas de section avant_apres"
      }
     },
     "auriculaire_mcp_extension": {
@@ -26950,7 +27159,8 @@
       "mesures": [
        "articulation",
        "segment"
-      ]
+      ],
+      "avant_apres": "non mesuré avant / après : la scène n'a pas de section avant_apres"
      }
     },
     "auriculaire_mcp_flexion": {
@@ -26997,7 +27207,8 @@
       },
       "mesures": [
        "articulation"
-      ]
+      ],
+      "avant_apres": "non mesuré avant / après : la scène n'a pas de section avant_apres"
      },
      "FR2_sq_main_auriculaire_p1.L / FR2_sq_main_auriculaire_mc.L": {
       "module": "B5_main",
@@ -27042,7 +27253,8 @@
       },
       "mesures": [
        "segment"
-      ]
+      ],
+      "avant_apres": "non mesuré avant / après : la scène n'a pas de section avant_apres"
      }
     },
     "index_ipd_extension": {
@@ -27089,7 +27301,8 @@
       },
       "mesures": [
        "articulation"
-      ]
+      ],
+      "avant_apres": "non mesuré avant / après : la scène n'a pas de section avant_apres"
      },
      "FR2_sq_main_index_p3.L / FR2_sq_main_index_p2.L": {
       "module": "B5_main",
@@ -27134,7 +27347,8 @@
       },
       "mesures": [
        "segment"
-      ]
+      ],
+      "avant_apres": "non mesuré avant / après : la scène n'a pas de section avant_apres"
      }
     },
     "index_ipd_flexion": {
@@ -27181,7 +27395,8 @@
       },
       "mesures": [
        "articulation"
-      ]
+      ],
+      "avant_apres": "non mesuré avant / après : la scène n'a pas de section avant_apres"
      },
      "FR2_sq_main_index_p3.L / FR2_sq_main_index_p2.L": {
       "module": "B5_main",
@@ -27226,7 +27441,8 @@
       },
       "mesures": [
        "segment"
-      ]
+      ],
+      "avant_apres": "non mesuré avant / après : la scène n'a pas de section avant_apres"
      }
     },
     "index_ipp_extension": {
@@ -27274,7 +27490,8 @@
       "mesures": [
        "articulation",
        "segment"
-      ]
+      ],
+      "avant_apres": "non mesuré avant / après : la scène n'a pas de section avant_apres"
      }
     },
     "index_ipp_flexion": {
@@ -27321,7 +27538,8 @@
       },
       "mesures": [
        "articulation"
-      ]
+      ],
+      "avant_apres": "non mesuré avant / après : la scène n'a pas de section avant_apres"
      },
      "FR2_sq_main_index_p2.L / FR2_sq_main_index_p1.L": {
       "module": "B5_main",
@@ -27366,7 +27584,8 @@
       },
       "mesures": [
        "segment"
-      ]
+      ],
+      "avant_apres": "non mesuré avant / après : la scène n'a pas de section avant_apres"
      }
     },
     "index_mcp_extension": {
@@ -27414,7 +27633,8 @@
       "mesures": [
        "articulation",
        "segment"
-      ]
+      ],
+      "avant_apres": "non mesuré avant / après : la scène n'a pas de section avant_apres"
      }
     },
     "index_mcp_flexion": {
@@ -27486,7 +27706,8 @@
       },
       "mesures": [
        "articulation"
-      ]
+      ],
+      "avant_apres": "non mesuré avant / après : la scène n'a pas de section avant_apres"
      },
      "FR2_sq_main_index_p1.L / FR2_sq_main_index_mc.L": {
       "module": "B5_main",
@@ -27531,7 +27752,8 @@
       },
       "mesures": [
        "segment"
-      ]
+      ],
+      "avant_apres": "non mesuré avant / après : la scène n'a pas de section avant_apres"
      }
     },
     "majeur_ipd_extension": {
@@ -27578,7 +27800,8 @@
       },
       "mesures": [
        "articulation"
-      ]
+      ],
+      "avant_apres": "non mesuré avant / après : la scène n'a pas de section avant_apres"
      },
      "FR2_sq_main_majeur_p3.L / FR2_sq_main_majeur_p2.L": {
       "module": "B5_main",
@@ -27623,7 +27846,8 @@
       },
       "mesures": [
        "segment"
-      ]
+      ],
+      "avant_apres": "non mesuré avant / après : la scène n'a pas de section avant_apres"
      }
     },
     "majeur_ipd_flexion": {
@@ -27670,7 +27894,8 @@
       },
       "mesures": [
        "articulation"
-      ]
+      ],
+      "avant_apres": "non mesuré avant / après : la scène n'a pas de section avant_apres"
      },
      "FR2_sq_main_majeur_p3.L / FR2_sq_main_majeur_p2.L": {
       "module": "B5_main",
@@ -27715,7 +27940,8 @@
       },
       "mesures": [
        "segment"
-      ]
+      ],
+      "avant_apres": "non mesuré avant / après : la scène n'a pas de section avant_apres"
      }
     },
     "majeur_ipp_extension": {
@@ -27763,7 +27989,8 @@
       "mesures": [
        "articulation",
        "segment"
-      ]
+      ],
+      "avant_apres": "non mesuré avant / après : la scène n'a pas de section avant_apres"
      }
     },
     "majeur_ipp_flexion": {
@@ -27810,7 +28037,8 @@
       },
       "mesures": [
        "articulation"
-      ]
+      ],
+      "avant_apres": "non mesuré avant / après : la scène n'a pas de section avant_apres"
      },
      "FR2_sq_main_majeur_p2.L / FR2_sq_main_majeur_p1.L": {
       "module": "B5_main",
@@ -27855,7 +28083,8 @@
       },
       "mesures": [
        "segment"
-      ]
+      ],
+      "avant_apres": "non mesuré avant / après : la scène n'a pas de section avant_apres"
      }
     },
     "majeur_mcp_extension": {
@@ -27903,7 +28132,8 @@
       "mesures": [
        "articulation",
        "segment"
-      ]
+      ],
+      "avant_apres": "non mesuré avant / après : la scène n'a pas de section avant_apres"
      }
     },
     "majeur_mcp_flexion": {
@@ -27975,7 +28205,8 @@
       },
       "mesures": [
        "articulation"
-      ]
+      ],
+      "avant_apres": "non mesuré avant / après : la scène n'a pas de section avant_apres"
      },
      "FR2_sq_main_majeur_p1.L / FR2_sq_main_majeur_mc.L": {
       "module": "B5_main",
@@ -28020,7 +28251,8 @@
       },
       "mesures": [
        "segment"
-      ]
+      ],
+      "avant_apres": "non mesuré avant / après : la scène n'a pas de section avant_apres"
      }
     },
     "pouce_ip_extension": {
@@ -28065,7 +28297,8 @@
       },
       "mesures": [
        "articulation"
-      ]
+      ],
+      "avant_apres": "non mesuré avant / après : la scène n'a pas de section avant_apres"
      },
      "FR2_sq_main_pouce_p2.L / FR2_sq_main_pouce_p1.L": {
       "module": "B5_main",
@@ -28108,7 +28341,8 @@
       },
       "mesures": [
        "segment"
-      ]
+      ],
+      "avant_apres": "non mesuré avant / après : la scène n'a pas de section avant_apres"
      }
     },
     "pouce_ip_flexion": {
@@ -28153,7 +28387,8 @@
       },
       "mesures": [
        "articulation"
-      ]
+      ],
+      "avant_apres": "non mesuré avant / après : la scène n'a pas de section avant_apres"
      },
      "FR2_sq_main_pouce_p2.L / FR2_sq_main_pouce_p1.L": {
       "module": "B5_main",
@@ -28196,7 +28431,8 @@
       },
       "mesures": [
        "segment"
-      ]
+      ],
+      "avant_apres": "non mesuré avant / après : la scène n'a pas de section avant_apres"
      }
     },
     "pouce_mcp_extension": {
@@ -28241,7 +28477,8 @@
       },
       "mesures": [
        "articulation"
-      ]
+      ],
+      "avant_apres": "non mesuré avant / après : la scène n'a pas de section avant_apres"
      },
      "FR2_sq_main_pouce_p1.L / FR2_sq_main_pouce_mc.L": {
       "module": "B5_main",
@@ -28284,7 +28521,8 @@
       },
       "mesures": [
        "segment"
-      ]
+      ],
+      "avant_apres": "non mesuré avant / après : la scène n'a pas de section avant_apres"
      }
     },
     "pouce_mcp_flexion": {
@@ -28329,7 +28567,8 @@
       },
       "mesures": [
        "articulation"
-      ]
+      ],
+      "avant_apres": "non mesuré avant / après : la scène n'a pas de section avant_apres"
      },
      "FR2_sq_main_pouce_p1.L / FR2_sq_main_pouce_mc.L": {
       "module": "B5_main",
@@ -28372,7 +28611,8 @@
       },
       "mesures": [
        "segment"
-      ]
+      ],
+      "avant_apres": "non mesuré avant / après : la scène n'a pas de section avant_apres"
      }
     }
    },
@@ -28421,7 +28661,8 @@
       },
       "mesures": [
        "articulation"
-      ]
+      ],
+      "avant_apres": "non mesuré avant / après : la scène n'a pas de section avant_apres"
      },
      "FR2_sq_main_annulaire_p3.R / FR2_sq_main_annulaire_p2.R": {
       "module": "B5_main",
@@ -28466,7 +28707,8 @@
       },
       "mesures": [
        "segment"
-      ]
+      ],
+      "avant_apres": "non mesuré avant / après : la scène n'a pas de section avant_apres"
      }
     },
     "annulaire_ipd_flexion": {
@@ -28513,7 +28755,8 @@
       },
       "mesures": [
        "articulation"
-      ]
+      ],
+      "avant_apres": "non mesuré avant / après : la scène n'a pas de section avant_apres"
      },
      "FR2_sq_main_annulaire_p3.R / FR2_sq_main_annulaire_p2.R": {
       "module": "B5_main",
@@ -28558,7 +28801,8 @@
       },
       "mesures": [
        "segment"
-      ]
+      ],
+      "avant_apres": "non mesuré avant / après : la scène n'a pas de section avant_apres"
      }
     },
     "annulaire_ipp_extension": {
@@ -28606,7 +28850,8 @@
       "mesures": [
        "articulation",
        "segment"
-      ]
+      ],
+      "avant_apres": "non mesuré avant / après : la scène n'a pas de section avant_apres"
      }
     },
     "annulaire_ipp_flexion": {
@@ -28653,7 +28898,8 @@
       },
       "mesures": [
        "articulation"
-      ]
+      ],
+      "avant_apres": "non mesuré avant / après : la scène n'a pas de section avant_apres"
      },
      "FR2_sq_main_annulaire_p2.R / FR2_sq_main_annulaire_p1.R": {
       "module": "B5_main",
@@ -28698,7 +28944,8 @@
       },
       "mesures": [
        "segment"
-      ]
+      ],
+      "avant_apres": "non mesuré avant / après : la scène n'a pas de section avant_apres"
      }
     },
     "annulaire_mcp_extension": {
@@ -28746,7 +28993,8 @@
       "mesures": [
        "articulation",
        "segment"
-      ]
+      ],
+      "avant_apres": "non mesuré avant / après : la scène n'a pas de section avant_apres"
      }
     },
     "annulaire_mcp_flexion": {
@@ -28818,7 +29066,8 @@
       },
       "mesures": [
        "articulation"
-      ]
+      ],
+      "avant_apres": "non mesuré avant / après : la scène n'a pas de section avant_apres"
      },
      "FR2_sq_main_annulaire_p1.R / FR2_sq_main_annulaire_mc.R": {
       "module": "B5_main",
@@ -28863,7 +29112,8 @@
       },
       "mesures": [
        "segment"
-      ]
+      ],
+      "avant_apres": "non mesuré avant / après : la scène n'a pas de section avant_apres"
      }
     },
     "auriculaire_ipd_extension": {
@@ -28910,7 +29160,8 @@
       },
       "mesures": [
        "articulation"
-      ]
+      ],
+      "avant_apres": "non mesuré avant / après : la scène n'a pas de section avant_apres"
      },
      "FR2_sq_main_auriculaire_p3.R / FR2_sq_main_auriculaire_p2.R": {
       "module": "B5_main",
@@ -28955,7 +29206,8 @@
       },
       "mesures": [
        "segment"
-      ]
+      ],
+      "avant_apres": "non mesuré avant / après : la scène n'a pas de section avant_apres"
      }
     },
     "auriculaire_ipd_flexion": {
@@ -29002,7 +29254,8 @@
       },
       "mesures": [
        "articulation"
-      ]
+      ],
+      "avant_apres": "non mesuré avant / après : la scène n'a pas de section avant_apres"
      },
      "FR2_sq_main_auriculaire_p3.R / FR2_sq_main_auriculaire_p2.R": {
       "module": "B5_main",
@@ -29047,7 +29300,8 @@
       },
       "mesures": [
        "segment"
-      ]
+      ],
+      "avant_apres": "non mesuré avant / après : la scène n'a pas de section avant_apres"
      }
     },
     "auriculaire_ipp_extension": {
@@ -29095,7 +29349,8 @@
       "mesures": [
        "articulation",
        "segment"
-      ]
+      ],
+      "avant_apres": "non mesuré avant / après : la scène n'a pas de section avant_apres"
      }
     },
     "auriculaire_ipp_flexion": {
@@ -29142,7 +29397,8 @@
       },
       "mesures": [
        "articulation"
-      ]
+      ],
+      "avant_apres": "non mesuré avant / après : la scène n'a pas de section avant_apres"
      },
      "FR2_sq_main_auriculaire_p2.R / FR2_sq_main_auriculaire_p1.R": {
       "module": "B5_main",
@@ -29187,7 +29443,8 @@
       },
       "mesures": [
        "segment"
-      ]
+      ],
+      "avant_apres": "non mesuré avant / après : la scène n'a pas de section avant_apres"
      }
     },
     "auriculaire_mcp_extension": {
@@ -29235,7 +29492,8 @@
       "mesures": [
        "articulation",
        "segment"
-      ]
+      ],
+      "avant_apres": "non mesuré avant / après : la scène n'a pas de section avant_apres"
      }
     },
     "auriculaire_mcp_flexion": {
@@ -29282,7 +29540,8 @@
       },
       "mesures": [
        "articulation"
-      ]
+      ],
+      "avant_apres": "non mesuré avant / après : la scène n'a pas de section avant_apres"
      },
      "FR2_sq_main_auriculaire_p1.R / FR2_sq_main_auriculaire_mc.R": {
       "module": "B5_main",
@@ -29327,7 +29586,8 @@
       },
       "mesures": [
        "segment"
-      ]
+      ],
+      "avant_apres": "non mesuré avant / après : la scène n'a pas de section avant_apres"
      }
     },
     "index_ipd_extension": {
@@ -29374,7 +29634,8 @@
       },
       "mesures": [
        "articulation"
-      ]
+      ],
+      "avant_apres": "non mesuré avant / après : la scène n'a pas de section avant_apres"
      },
      "FR2_sq_main_index_p3.R / FR2_sq_main_index_p2.R": {
       "module": "B5_main",
@@ -29419,7 +29680,8 @@
       },
       "mesures": [
        "segment"
-      ]
+      ],
+      "avant_apres": "non mesuré avant / après : la scène n'a pas de section avant_apres"
      }
     },
     "index_ipd_flexion": {
@@ -29466,7 +29728,8 @@
       },
       "mesures": [
        "articulation"
-      ]
+      ],
+      "avant_apres": "non mesuré avant / après : la scène n'a pas de section avant_apres"
      },
      "FR2_sq_main_index_p3.R / FR2_sq_main_index_p2.R": {
       "module": "B5_main",
@@ -29511,7 +29774,8 @@
       },
       "mesures": [
        "segment"
-      ]
+      ],
+      "avant_apres": "non mesuré avant / après : la scène n'a pas de section avant_apres"
      }
     },
     "index_ipp_extension": {
@@ -29559,7 +29823,8 @@
       "mesures": [
        "articulation",
        "segment"
-      ]
+      ],
+      "avant_apres": "non mesuré avant / après : la scène n'a pas de section avant_apres"
      }
     },
     "index_ipp_flexion": {
@@ -29606,7 +29871,8 @@
       },
       "mesures": [
        "articulation"
-      ]
+      ],
+      "avant_apres": "non mesuré avant / après : la scène n'a pas de section avant_apres"
      },
      "FR2_sq_main_index_p2.R / FR2_sq_main_index_p1.R": {
       "module": "B5_main",
@@ -29651,7 +29917,8 @@
       },
       "mesures": [
        "segment"
-      ]
+      ],
+      "avant_apres": "non mesuré avant / après : la scène n'a pas de section avant_apres"
      }
     },
     "index_mcp_extension": {
@@ -29699,7 +29966,8 @@
       "mesures": [
        "articulation",
        "segment"
-      ]
+      ],
+      "avant_apres": "non mesuré avant / après : la scène n'a pas de section avant_apres"
      }
     },
     "index_mcp_flexion": {
@@ -29771,7 +30039,8 @@
       },
       "mesures": [
        "articulation"
-      ]
+      ],
+      "avant_apres": "non mesuré avant / après : la scène n'a pas de section avant_apres"
      },
      "FR2_sq_main_index_p1.R / FR2_sq_main_index_mc.R": {
       "module": "B5_main",
@@ -29816,7 +30085,8 @@
       },
       "mesures": [
        "segment"
-      ]
+      ],
+      "avant_apres": "non mesuré avant / après : la scène n'a pas de section avant_apres"
      }
     },
     "majeur_ipd_extension": {
@@ -29863,7 +30133,8 @@
       },
       "mesures": [
        "articulation"
-      ]
+      ],
+      "avant_apres": "non mesuré avant / après : la scène n'a pas de section avant_apres"
      },
      "FR2_sq_main_majeur_p3.R / FR2_sq_main_majeur_p2.R": {
       "module": "B5_main",
@@ -29908,7 +30179,8 @@
       },
       "mesures": [
        "segment"
-      ]
+      ],
+      "avant_apres": "non mesuré avant / après : la scène n'a pas de section avant_apres"
      }
     },
     "majeur_ipd_flexion": {
@@ -29955,7 +30227,8 @@
       },
       "mesures": [
        "articulation"
-      ]
+      ],
+      "avant_apres": "non mesuré avant / après : la scène n'a pas de section avant_apres"
      },
      "FR2_sq_main_majeur_p3.R / FR2_sq_main_majeur_p2.R": {
       "module": "B5_main",
@@ -30000,7 +30273,8 @@
       },
       "mesures": [
        "segment"
-      ]
+      ],
+      "avant_apres": "non mesuré avant / après : la scène n'a pas de section avant_apres"
      }
     },
     "majeur_ipp_extension": {
@@ -30048,7 +30322,8 @@
       "mesures": [
        "articulation",
        "segment"
-      ]
+      ],
+      "avant_apres": "non mesuré avant / après : la scène n'a pas de section avant_apres"
      }
     },
     "majeur_ipp_flexion": {
@@ -30095,7 +30370,8 @@
       },
       "mesures": [
        "articulation"
-      ]
+      ],
+      "avant_apres": "non mesuré avant / après : la scène n'a pas de section avant_apres"
      },
      "FR2_sq_main_majeur_p2.R / FR2_sq_main_majeur_p1.R": {
       "module": "B5_main",
@@ -30140,7 +30416,8 @@
       },
       "mesures": [
        "segment"
-      ]
+      ],
+      "avant_apres": "non mesuré avant / après : la scène n'a pas de section avant_apres"
      }
     },
     "majeur_mcp_extension": {
@@ -30188,7 +30465,8 @@
       "mesures": [
        "articulation",
        "segment"
-      ]
+      ],
+      "avant_apres": "non mesuré avant / après : la scène n'a pas de section avant_apres"
      }
     },
     "majeur_mcp_flexion": {
@@ -30260,7 +30538,8 @@
       },
       "mesures": [
        "articulation"
-      ]
+      ],
+      "avant_apres": "non mesuré avant / après : la scène n'a pas de section avant_apres"
      },
      "FR2_sq_main_majeur_p1.R / FR2_sq_main_majeur_mc.R": {
       "module": "B5_main",
@@ -30305,7 +30584,8 @@
       },
       "mesures": [
        "segment"
-      ]
+      ],
+      "avant_apres": "non mesuré avant / après : la scène n'a pas de section avant_apres"
      }
     },
     "pouce_ip_extension": {
@@ -30350,7 +30630,8 @@
       },
       "mesures": [
        "articulation"
-      ]
+      ],
+      "avant_apres": "non mesuré avant / après : la scène n'a pas de section avant_apres"
      },
      "FR2_sq_main_pouce_p2.R / FR2_sq_main_pouce_p1.R": {
       "module": "B5_main",
@@ -30393,7 +30674,8 @@
       },
       "mesures": [
        "segment"
-      ]
+      ],
+      "avant_apres": "non mesuré avant / après : la scène n'a pas de section avant_apres"
      }
     },
     "pouce_ip_flexion": {
@@ -30438,7 +30720,8 @@
       },
       "mesures": [
        "articulation"
-      ]
+      ],
+      "avant_apres": "non mesuré avant / après : la scène n'a pas de section avant_apres"
      },
      "FR2_sq_main_pouce_p2.R / FR2_sq_main_pouce_p1.R": {
       "module": "B5_main",
@@ -30481,7 +30764,8 @@
       },
       "mesures": [
        "segment"
-      ]
+      ],
+      "avant_apres": "non mesuré avant / après : la scène n'a pas de section avant_apres"
      }
     },
     "pouce_mcp_extension": {
@@ -30526,7 +30810,8 @@
       },
       "mesures": [
        "articulation"
-      ]
+      ],
+      "avant_apres": "non mesuré avant / après : la scène n'a pas de section avant_apres"
      },
      "FR2_sq_main_pouce_p1.R / FR2_sq_main_pouce_mc.R": {
       "module": "B5_main",
@@ -30569,7 +30854,8 @@
       },
       "mesures": [
        "segment"
-      ]
+      ],
+      "avant_apres": "non mesuré avant / après : la scène n'a pas de section avant_apres"
      }
     },
     "pouce_mcp_flexion": {
@@ -30614,7 +30900,8 @@
       },
       "mesures": [
        "articulation"
-      ]
+      ],
+      "avant_apres": "non mesuré avant / après : la scène n'a pas de section avant_apres"
      },
      "FR2_sq_main_pouce_p1.R / FR2_sq_main_pouce_mc.R": {
       "module": "B5_main",
@@ -30657,7 +30944,8 @@
       },
       "mesures": [
        "segment"
-      ]
+      ],
+      "avant_apres": "non mesuré avant / après : la scène n'a pas de section avant_apres"
      }
     }
    }
@@ -30735,7 +31023,25 @@
       "mesures": [
        "articulation",
        "segment"
-      ]
+      ],
+      "avant_apres": {
+       "articulation": {
+        "avant": 0.3441,
+        "apres": 0.7158,
+        "cause": "main",
+        "libelle": "main",
+        "part_main": 0.3717,
+        "part_miroir": 0.0
+       },
+       "segment": {
+        "avant": 0.3441,
+        "apres": 0.7158,
+        "cause": "main",
+        "libelle": "main",
+        "part_main": 0.3717,
+        "part_miroir": 0.0
+       }
+      }
      }
     },
     "adduction": {
@@ -30787,7 +31093,10 @@
       },
       "mesures": [
        "articulation"
-      ]
+      ],
+      "avant_apres": {
+       "articulation": null
+      }
      },
      "D13_shin.L / D13_shin.R": {
       "module": "C1_hanche",
@@ -30852,7 +31161,10 @@
       },
       "mesures": [
        "segment"
-      ]
+      ],
+      "avant_apres": {
+       "segment": null
+      }
      }
     },
     "extension": {
@@ -30904,7 +31216,10 @@
       },
       "mesures": [
        "articulation"
-      ]
+      ],
+      "avant_apres": {
+       "articulation": null
+      }
      },
      "D13_thigh.L / FR2_sq_main_paume.L": {
       "module": "C1_hanche",
@@ -30971,7 +31286,17 @@
       },
       "mesures": [
        "segment"
-      ]
+      ],
+      "avant_apres": {
+       "segment": {
+        "avant": 2.9279,
+        "apres": 8.197,
+        "cause": "main",
+        "libelle": "main",
+        "part_main": 5.2691,
+        "part_miroir": 0.0
+       }
+      }
      }
     },
     "flexion": {
@@ -31023,7 +31348,10 @@
       },
       "mesures": [
        "articulation"
-      ]
+      ],
+      "avant_apres": {
+       "articulation": null
+      }
      },
      "D13_thigh.L / D13_forearm.L": {
       "module": "C1_hanche",
@@ -31087,7 +31415,10 @@
       },
       "mesures": [
        "segment"
-      ]
+      ],
+      "avant_apres": {
+       "segment": null
+      }
      }
     },
     "rotation_externe": {
@@ -31140,7 +31471,10 @@
       },
       "mesures": [
        "articulation"
-      ]
+      ],
+      "avant_apres": {
+       "articulation": null
+      }
      },
      "D13_thigh.L / FR2_sq_main_pouce_cmc_axe.L": {
       "module": "C1_hanche",
@@ -31208,7 +31542,17 @@
       },
       "mesures": [
        "segment"
-      ]
+      ],
+      "avant_apres": {
+       "segment": {
+        "avant": 4.9989,
+        "apres": 6.7715,
+        "cause": "main",
+        "libelle": "main",
+        "part_main": 1.7726,
+        "part_miroir": 0.0
+       }
+      }
      }
     },
     "rotation_interne": {
@@ -31261,7 +31605,10 @@
       },
       "mesures": [
        "articulation"
-      ]
+      ],
+      "avant_apres": {
+       "articulation": null
+      }
      },
      "D13_thigh.L / FR2_sq_main_majeur_mcp_joue_c.L": {
       "module": "C1_hanche",
@@ -31329,7 +31676,17 @@
       },
       "mesures": [
        "segment"
-      ]
+      ],
+      "avant_apres": {
+       "segment": {
+        "avant": 3.3893,
+        "apres": 6.7248,
+        "cause": "main",
+        "libelle": "main",
+        "part_main": 3.3355,
+        "part_miroir": 0.0
+       }
+      }
      }
     }
    },
@@ -31405,7 +31762,25 @@
       "mesures": [
        "articulation",
        "segment"
-      ]
+      ],
+      "avant_apres": {
+       "articulation": {
+        "avant": 0.3441,
+        "apres": 0.7158,
+        "cause": "main",
+        "libelle": "main",
+        "part_main": 0.3717,
+        "part_miroir": 0.0
+       },
+       "segment": {
+        "avant": 0.3441,
+        "apres": 0.7158,
+        "cause": "main",
+        "libelle": "main",
+        "part_main": 0.3717,
+        "part_miroir": 0.0
+       }
+      }
      }
     },
     "adduction": {
@@ -31457,7 +31832,10 @@
       },
       "mesures": [
        "articulation"
-      ]
+      ],
+      "avant_apres": {
+       "articulation": null
+      }
      },
      "D13_shin.R / D13_shin.L": {
       "module": "C1_hanche",
@@ -31522,7 +31900,10 @@
       },
       "mesures": [
        "segment"
-      ]
+      ],
+      "avant_apres": {
+       "segment": null
+      }
      }
     },
     "extension": {
@@ -31574,7 +31955,10 @@
       },
       "mesures": [
        "articulation"
-      ]
+      ],
+      "avant_apres": {
+       "articulation": null
+      }
      },
      "D13_thigh.R / FR2_sq_main_paume.R": {
       "module": "C1_hanche",
@@ -31641,7 +32025,18 @@
       },
       "mesures": [
        "segment"
-      ]
+      ],
+      "avant_apres": {
+       "segment": {
+        "avant": 2.9279,
+        "apres": 8.197,
+        "cause": "indéterminée",
+        "libelle": "indéterminée, bornée à 1e-4 cm",
+        "part_main": 5.2692,
+        "part_miroir": -0.0001,
+        "borne_cm": 0.0001
+       }
+      }
      }
     },
     "flexion": {
@@ -31693,7 +32088,10 @@
       },
       "mesures": [
        "articulation"
-      ]
+      ],
+      "avant_apres": {
+       "articulation": null
+      }
      },
      "D13_thigh.R / D13_forearm.R": {
       "module": "C1_hanche",
@@ -31757,7 +32155,10 @@
       },
       "mesures": [
        "segment"
-      ]
+      ],
+      "avant_apres": {
+       "segment": null
+      }
      }
     },
     "rotation_externe": {
@@ -31810,7 +32211,10 @@
       },
       "mesures": [
        "articulation"
-      ]
+      ],
+      "avant_apres": {
+       "articulation": null
+      }
      },
      "D13_thigh.R / FR2_sq_main_pouce_cmc_axe.R": {
       "module": "C1_hanche",
@@ -31878,7 +32282,17 @@
       },
       "mesures": [
        "segment"
-      ]
+      ],
+      "avant_apres": {
+       "segment": {
+        "avant": 4.9989,
+        "apres": 6.7715,
+        "cause": "main",
+        "libelle": "main",
+        "part_main": 1.7726,
+        "part_miroir": 0.0
+       }
+      }
      }
     },
     "rotation_interne": {
@@ -31931,7 +32345,10 @@
       },
       "mesures": [
        "articulation"
-      ]
+      ],
+      "avant_apres": {
+       "articulation": null
+      }
      },
      "D13_thigh.R / FR2_sq_main_majeur_mcp_joue_c.R": {
       "module": "C1_hanche",
@@ -31999,7 +32416,17 @@
       },
       "mesures": [
        "segment"
-      ]
+      ],
+      "avant_apres": {
+       "segment": {
+        "avant": 3.3893,
+        "apres": 6.7248,
+        "cause": "main",
+        "libelle": "main",
+        "part_main": 3.3355,
+        "part_miroir": 0.0
+       }
+      }
      }
     }
    }
@@ -32050,7 +32477,10 @@
       },
       "mesures": [
        "articulation"
-      ]
+      ],
+      "avant_apres": {
+       "articulation": null
+      }
      },
      "D13_shin.L / D13_shin.R": {
       "module": "C2_genou",
@@ -32110,7 +32540,10 @@
       },
       "mesures": [
        "segment"
-      ]
+      ],
+      "avant_apres": {
+       "segment": null
+      }
      }
     },
     "flexion": {
@@ -32160,7 +32593,11 @@
       "mesures": [
        "articulation",
        "segment"
-      ]
+      ],
+      "avant_apres": {
+       "articulation": null,
+       "segment": null
+      }
      }
     }
    },
@@ -32209,7 +32646,10 @@
       },
       "mesures": [
        "articulation"
-      ]
+      ],
+      "avant_apres": {
+       "articulation": null
+      }
      },
      "D13_shin.R / D13_shin.L": {
       "module": "C2_genou",
@@ -32269,7 +32709,10 @@
       },
       "mesures": [
        "segment"
-      ]
+      ],
+      "avant_apres": {
+       "segment": null
+      }
      }
     },
     "flexion": {
@@ -32319,7 +32762,11 @@
       "mesures": [
        "articulation",
        "segment"
-      ]
+      ],
+      "avant_apres": {
+       "articulation": null,
+       "segment": null
+      }
      }
     }
    }
@@ -32372,7 +32819,11 @@
       "mesures": [
        "articulation",
        "segment"
-      ]
+      ],
+      "avant_apres": {
+       "articulation": null,
+       "segment": null
+      }
      }
     },
     "flexion_dorsale": {
@@ -32425,7 +32876,11 @@
       "mesures": [
        "articulation",
        "segment"
-      ]
+      ],
+      "avant_apres": {
+       "articulation": null,
+       "segment": null
+      }
      }
     },
     "flexion_plantaire": {
@@ -32478,7 +32933,11 @@
       "mesures": [
        "articulation",
        "segment"
-      ]
+      ],
+      "avant_apres": {
+       "articulation": null,
+       "segment": null
+      }
      }
     },
     "inversion": {
@@ -32527,7 +32986,11 @@
       "mesures": [
        "articulation",
        "segment"
-      ]
+      ],
+      "avant_apres": {
+       "articulation": null,
+       "segment": null
+      }
      }
     }
    },
@@ -32578,7 +33041,11 @@
       "mesures": [
        "articulation",
        "segment"
-      ]
+      ],
+      "avant_apres": {
+       "articulation": null,
+       "segment": null
+      }
      }
     },
     "flexion_dorsale": {
@@ -32631,7 +33098,11 @@
       "mesures": [
        "articulation",
        "segment"
-      ]
+      ],
+      "avant_apres": {
+       "articulation": null,
+       "segment": null
+      }
      }
     },
     "flexion_plantaire": {
@@ -32684,7 +33155,11 @@
       "mesures": [
        "articulation",
        "segment"
-      ]
+      ],
+      "avant_apres": {
+       "articulation": null,
+       "segment": null
+      }
      }
     },
     "inversion": {
@@ -32733,7 +33208,11 @@
       "mesures": [
        "articulation",
        "segment"
-      ]
+      ],
+      "avant_apres": {
+       "articulation": null,
+       "segment": null
+      }
      }
     }
    }
@@ -32786,7 +33265,11 @@
       "mesures": [
        "articulation",
        "segment"
-      ]
+      ],
+      "avant_apres": {
+       "articulation": null,
+       "segment": null
+      }
      }
     },
     "flexion": {
@@ -32835,7 +33318,11 @@
       "mesures": [
        "articulation",
        "segment"
-      ]
+      ],
+      "avant_apres": {
+       "articulation": null,
+       "segment": null
+      }
      }
     }
    },
@@ -32886,7 +33373,11 @@
       "mesures": [
        "articulation",
        "segment"
-      ]
+      ],
+      "avant_apres": {
+       "articulation": null,
+       "segment": null
+      }
      }
     },
     "flexion": {
@@ -32935,7 +33426,11 @@
       "mesures": [
        "articulation",
        "segment"
-      ]
+      ],
+      "avant_apres": {
+       "articulation": null,
+       "segment": null
+      }
      }
     }
    }

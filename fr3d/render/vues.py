@@ -32,6 +32,10 @@ AZIMUTS = {"face": 0.0, "trois-quarts": 45.0, "profil": 90.0, "dos": 180.0}
 # passe -> (artefact des caméras, {fichier: clé de la caméra dans artefact["cameras"]}) ; tiré du script de rendu de
 # la passe (rendus.yaml `script`). Artefact None : la scène n'écrit pas ses caméras dans un artefact versionné.
 SIL = "fr3d/exploration/mesures_silhouette.json"
+PASSE_10 = "fr3d/articulations/planches_passe10.json"
+# Une planche d'ensemble (docs/PUBLIER.md § 3) assemble des vues individuelles publiées dans la même passe, sans les
+# remplacer : sa « caméra » est celle de chacune de ses composantes, contrôlées une par une.
+ENSEMBLE = "ensemble"
 CAMERAS = {
     "FR3DV2-15-passe-1": (SIL, {"face-repos-ossature.png": "face", "trois-quarts-repos-ossature.png": "trois-quarts",
                                 "profil-repos-ossature.png": "profil"}),
@@ -72,6 +76,13 @@ CAMERAS = {
                          # planche de repos du bras, avant / après (fr3d/blender/planche_repos_bras.py)
                          | {f"{v}-repos-bras.png": ("fr3d/articulations/mesures_repos_bras.json", f"bras_{v}")
                             for v in ("face", "trois-quarts")}),
+    # passe 10 (FR3DV2-4 étape 8, PR C) : ossature entière au repos, ses trois vues et leur planche d'ensemble ; coude
+    # (fr3d/blender/planche_ossature.py). Cadre sur l'ossature (fr3d.render.cadrage), contrôlé par le build.
+    "FR3DV2-4-passe-10": (PASSE_10, {f"{v}-repos-ossature.png": f"ossature_{v}" for v in ("face", "trois-quarts", "profil")}
+                          | {"face-repos-coude.png": "coude_face", "profil-max-coude.png": "coude_profil",
+                             "planche-ensemble-ossature.png": (ENSEMBLE, ("face-repos-ossature.png",
+                                                                          "trois-quarts-repos-ossature.png",
+                                                                          "profil-repos-ossature.png"))}),
 }
 
 
@@ -202,6 +213,8 @@ def camera_de(racine: Path, passe: str, fichier: str, vue_fichier: str | None, c
     if passe not in CAMERAS or fichier not in CAMERAS[passe][1]:
         return {"erreur": f"aucune caméra connue pour {passe}/{fichier} (table fr3d.render.vues.CAMERAS)"}
     art, cle = CAMERAS[passe][0], CAMERAS[passe][1][fichier]
+    if isinstance(cle, tuple) and cle[0] == ENSEMBLE:
+        return {"ensemble": list(cle[1])}
     if isinstance(cle, tuple):   # caméra d'une autre scène que celle de la passe (passe 9 : deux scènes)
         art, cle = cle
     if art is not None:
@@ -277,6 +290,36 @@ def controler_planche(passe: str, p: dict, cam: dict, page: dict | None) -> tupl
     return ligne, [f"{passe}/{f} : {e}" for e in err]
 
 
+def controler_ensemble(passe: str, p: dict, composantes: list, meta: dict, cams: dict) -> tuple[str, list[str]]:
+    """Une planche d'ensemble : chaque composante est une planche publiée de la même passe (elle ne la remplace pas),
+    sa vue mesurée est sa vue déclarée ; la vue déclarée de l'ensemble est celle de sa première composante ; la légende
+    ne cite que des vues de ses composantes."""
+    f, err = p.get("fichier", "?"), []
+    publiees = {q.get("fichier"): q for q in meta["planches"]}
+    vues_m = []
+    for c in composantes:
+        if c not in publiees:
+            err.append(f"composante {c} absente de la passe (une planche d'ensemble ne remplace pas les vues "
+                       "individuelles)")
+            continue
+        cam = cams.get(c) or {}
+        if "matrice" not in cam:
+            err.append(f"composante {c} : caméra inconnue")
+            continue
+        m = mesurer(cam["matrice"])
+        vues_m.append(m["vue"])
+        if m["vue"] != publiees[c].get("vue"):
+            err.append(f"composante {c} : vue mesurée « {m['vue']} » ≠ déclarée « {publiees[c].get('vue')} »")
+    if vues_m and p.get("vue") != vues_m[0]:
+        err.append(f"vue déclarée « {p.get('vue')} » ≠ vue de la première composante « {vues_m[0]} »")
+    for v in vues_citees(p.get("legende", "")):
+        if v not in vues_m:
+            err.append(f"la légende cite « {v} », absente des composantes {vues_m}")
+    ligne = (f"{passe}/{f} : planche d'ensemble de {len(composantes)} vues publiées ({', '.join(vues_m)}) ; déclarée "
+             f"{p.get('vue')}" + (" -> OK" if not err else " -> ÉCHEC"))
+    return ligne, [f"{passe}/{f} : {e}" for e in err]
+
+
 def controler(racine: Path) -> tuple[list[str], list[str], dict]:
     """Toutes les planches de toutes les passes. Renvoie (lignes, erreurs, résumé)."""
     lignes, erreurs, cache = [], [], {}
@@ -292,16 +335,26 @@ def controler(racine: Path) -> tuple[list[str], list[str], dict]:
         # passage publié (mise_en_page-<planche>.json, passe 9 : planche de repos du bras)
         for mp in sorted(d.glob("mise_en_page*.json")):
             pages.update(json.loads(mp.read_text(encoding="utf-8"))["planches"])
+        cams, ensembles = {}, []
         for p in meta["planches"]:
             f = p.get("fichier", "?")
             vue_f = "trois-quarts" if f.startswith("trois-quarts") else f.split("-")[0]
             if f.startswith("planche-ensemble"):
                 vue_f = p.get("vue")
             cam = camera_de(racine, d.name, f, vue_f, cache)
+            cams[f] = cam
+            if "ensemble" in cam:
+                ensembles.append((p, cam["ensemble"]))
+                continue
             ligne, err = controler_planche(d.name, p, cam, pages.get(f))
             lignes.append(ligne)
             erreurs += err
             n["planches"] += 1
             if "source" in cam:
                 n["relevees" if cam["source"].startswith("relevée") else "reconstruites"] += 1
+        for p, comp in ensembles:
+            ligne, err = controler_ensemble(d.name, p, comp, meta, cams)
+            lignes.append(ligne)
+            erreurs += err
+            n["planches"] += 1
     return lignes, erreurs, n
