@@ -947,4 +947,5 @@ contradictions à **0**, parce que l'enveloppe a été corrigée. Ajouts :
 
 **Build** (`python build.py --sans-blender`, sur l'artefact corrigé) : **`== SUCCÈS en 983.7 s : 0 erreur(s) ==`**.
 538 tests unitaires OK, contrôles FR3DV2-24 1 à 8 verts, vue régénérée identique, scène sans erreur (vérification
-exacte : 261 mesures, minimum 0,38 cm).
+exacte : 261 mesures, minimum 0,38 cm). Après la traçabilité par pose et par case (2026-12-09) :
+**`== SUCCÈS en 1019.9 s : 0 erreur(s) ==`**, 545 tests.
