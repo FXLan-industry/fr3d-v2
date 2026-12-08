@@ -144,8 +144,9 @@ def controles_enveloppes(b: Build, rapport: dict):
     etape("FR3DV2-24 — 4. aucune pénétration d'un voisin (ossature, enveloppe) aux poses témoins recalculées",
           ce.controle_penetration(art, cin))
     etape("FR3DV2-24 — 5. cardinalité de l'échantillonnage, pas ≤ 6°, repos admissible", ce.controle_cardinalite(art, cin))
-    etape("FR3DV2-24 — 6. convergence : monotonie et critère au niveau retenu", ce.controle_convergence(art))
-    etape("FR3DV2-24 — 7. marge appliquée = max(0,25 ; 2 Δt ; Δ_grille)", ce.controle_marge(art))
+    etape("FR3DV2-24 — 6. convergence : monotonie et statut (convergé, sur preuve, poches retirées par prudence, "
+          "reporté)", ce.controle_convergence(art))
+    etape("FR3DV2-24 — 7. marge appliquée = marge fixe 0,175 cm (révision 5), gabarit au seuil 2 m", ce.controle_marge(art))
     etape("FR3DV2-24 — 8. recoupement avec la table des dégagements (enveloppe ≤ moitié du dégagement)",
           ce.controle_recoupement(art, table))
     vue = (RACINE / ce.VUE).read_text(encoding="utf-8") if (RACINE / ce.VUE).is_file() else None

@@ -758,6 +758,76 @@ calcul.
 (b) **Accepter une tolérance plus large** sur la marge, `L · r ≤ 0,15 cm` au lieu de 0,05 (environ 9 fois moins de
 cellules sur une surface), et répartir les paires et les cellules de départ sur 12 processus. Budget à fixer avant ;
 de l'ordre de 10⁷ cellules par paire si la surface domine.
-Les contre-exemples, eux, ne disparaîtront avec aucune des deux. Ils disent que le niveau 3 surestime l'enveloppe de
+Les contre-exemples, eux, ne disparaîtront avec aucune des deux.
+
+### 7.5 Essai de cuisse.L au niveau 4, assemblage, artefact publié
+
+**L'essai.** Il a tourné sur 8 paires retenues, côté cuisse seulement (§ 3.7). Il compte 1 030 tâches : 149 par paire A1
+(297 576 poses), 135 pour `bassin / cuisse.L` (268 520 poses), et **une** pour le genou (48 poses). Une première passe,
+coupée par le plafond horloge, en avait fait 937. Le lanceur a repris les **93** manquantes sans réécrire les autres :
+il saute toute tâche dont le `.json` existe, et aucune tâche n'était coupée en cours d'écriture. **Un seul essai** a été
+consommé. Le pas plancher de 0,20 cm n'est pas atteint (non atteignable, § 3.7).
+
+**Verdict de cuisse.L, pas 3 → 4, au seuil fixe** (m = 0,175 cm, seuil 0,35 cm) :
+
+| | carte : variation max | champ : p99 | champ : max | volumes 3 → 4 (cm³) | verdict |
+|---|---:|---:|---:|---:|---|
+| pas 2 → 3 (§ 7.2) | 0,75 cm | 0,300 cm | — | 940,6 → 893,0 | champ instable : la règle prudente n'est pas admise |
+| **pas 3 → 4** | **0,45 cm** | **0,2487 cm** | 0,72 cm | 893,0 → 865,6 | carte non convergée, **champ tenu** (de justesse : 0,2487 ≤ 0,25) |
+
+Statut : **`poches retirées (règle prudente)`**. Quatre poches, toutes **« non prouvée, retirée par prudence »** (aucune
+preuve n'a été calculée pour la cuisse, conformément au brief : pas de pavage fin). 65 nœuds sortent. Volume publié
+861,4 cm³, contre 865,6 cm³ à la grille du niveau 4.
+
+| poche | e niveau 3 → 4 (cm) | cause | nœuds sortis | e publiée (cm) | statut |
+|---|---|---|---:|---:|---|
+| t = 0,3, médial-avant | 0,70 → 0,25 | main.L | 5 | 0,00 | non prouvée, retirée par prudence (aucune preuve calculée) |
+| t = 0,6, médial-avant | 1,15 → 0,80 | doigts.L | 16 | 0,00 | idem |
+| t = 0,6, médial-arrière | 1,20 → 0,85 | doigts.L | 16 | 0,00 | idem |
+| t = 0,7, médial-avant | 2,45 → 2,15 | doigts.L | 28 | 0,00 | idem |
+
+C'est le même mécanisme que pour l'avant-bras : la main et les doigts pendants contre la face médiale de la cuisse. **Ce
+qui reste non prouvé pour la cuisse** : ces quatre cases, retirées par prudence et non par mesure. Plus largement,
+comme pour tous les segments, la complétude de l'échantillonnage n'est démontrée nulle part (§ 3.8).
+
+**avant_bras.L** : `poches retirées (règle prudente)`. Ses 6 poches portent les statuts du § 7.4 : 1 contact mesuré
+(t = 0,4) et 5 non prouvées. Leurs 55 nœuds sortent. Le **§ 7.4 annonçait 39 nœuds** : c'est le nombre de nœuds
+**distincts** de la preuve, alors que 55 compte chaque nœud dans chacune des poches qui le partagent. Volume publié
+137,5 cm³, contre 140,1 cm³ à la grille du niveau 3. Les six cases sont à 0,00 cm dans la carte publiée.
+
+**Statuts publiés** (`fr3d/articulations/enveloppes.json`, vue `epaisseurs_vue.md`) :
+- `convergé` : bassin, bras.L, cou, pied.L, tête, thorax, tibia.L ;
+- `poches retirées (règle prudente)` : avant_bras.L, cuisse.L ;
+- `reporté` : main.L (échantillonnage de surface, passe à part).
+
+Vérification exacte (arbres BVH, 261 mesures aux poses témoins) : distance minimale **0,38 cm**, aucune pénétration.
+
+**Contrôles 1 à 8 sur l'artefact.** Les sept premiers sont verts. **Le contrôle 8 (recoupement avec la table des
+dégagements) est rouge, et il est laissé rouge** : 9 contradictions. Toutes viennent de poses de la table **hors de
+l'espace de poses que la règle balaie** pour la paire :
+- **8 sur 9** sont des paires **qui ne sont pas des zones de compression** : l'avant-bras contre la tête, bras levé
+  (B2 en butée, coude à 90°), et l'avant-bras contre le thorax, coude fléchi à 145°. Les révisions 2 et 3 le disent :
+  ces rencontres « n'entaillent rien, c'est le corps qui arrête le geste ». La table mesure 1,4 à 2,1 cm entre les os,
+  alors que l'enveloppe de la tête ou du thorax fait 3 à 7 cm le long de cette normale.
+- **1 sur 9** est `cuisse.L / doigts.L`, qui est bien une paire de compression. Mais la table la mesure **bras écarté de
+  13° et index en flexion (bec)**, avec la colonne inclinée de 37°. La règle balaie A1 seule, **bras pendant et doigts
+  au repos**. La table donne 0,81 cm entre l'os de l'index et le fémur ; l'enveloppe de la cuisse fait 2,05 cm le long
+  de la normale.
+
+Le contrôle 8 a été écrit **avant** les révisions 2 et 3 (§ 6). Il juge donc l'enveloppe contre des contacts que la
+règle a sortis de l'arbitrage. Ce n'est pas une erreur de calcul, c'est une **incohérence entre le contrôle 8 et la
+règle des zones**. Elle n'est pas corrigée ici : modifier le contrôle pour le passer au vert serait maquiller. **À
+trancher** :
+(a) restreindre le contrôle 8 aux entrées de la table dont la paire est une zone de compression **et** dont la pose est
+dans la boîte des DDL de la paire, les autres à leur pose de balayage ; les 9 entrées passent alors à la dette déclarée
+(non-interpénétration des enveloppes, phase 2) ;
+(b) ou étendre les zones : bras levé contre la tête, coude fléchi contre la poitrine, main en bec contre la cuisse.
+C'est ce que la révision 3 avait retiré parce que la convergence devenait impossible.
+
+**Build** (`python build.py --sans-blender`, artefact présent) : **ÉCHEC en 959,7 s**. Une seule étape est rouge,
+`FR3DV2-24 — 8. recoupement`, avec 18 lignes d'erreur : les 9 contradictions ci-dessus, chacune sous ses deux formes
+(épaisseur le long du rayon, et épaisseur en nœuds). Tout le reste est vert : 535 tests unitaires ; les contrôles
+FR3DV2-24 1 à 7 ; la vue régénérée identique ; la scène du balayage sans erreur. L'ancienne cause du rouge,
+`enveloppes.json` absent, a disparu. Ils disent que le niveau 3 surestime l'enveloppe de
 quelques centièmes de cm près des contacts. Il faudra ou bien les absorber dans la marge (0,175 cm est très au-dessus),
 ou bien les intégrer aux poses : c'est une décision de méthode.
