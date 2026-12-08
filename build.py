@@ -1007,7 +1007,8 @@ def controles_epaule_poignet(b: Build, rapport: dict):
         lignes += [f"{c} : " + ", ".join(
             f"{m.mouvement} {m.butee_deg}° (visée {m.cible_deg:.0f}°"
             + (f" ; ÉCART DÉCLARÉ {declares[m.mouvement].ecart_deg}° ({declares[m.mouvement].nature_cible}, "
-               f"{declares[m.mouvement].decide_par} {declares[m.mouvement].date}) : le corps arrête le geste à "
+               f"{declares[m.mouvement].nature_decision} de {declares[m.mouvement].decide_par} "
+               f"{declares[m.mouvement].date}) : le corps arrête le geste à "
                f"{declares[m.mouvement].limite_corps_deg}°)" if m.mouvement in declares else ")") for m in ms)]
         err += [f"{c} : {e}" for e in epaule.controle_butees_epaule(b2_epaule, bt2[c], art, c)]
     for e in declares.values():

@@ -116,7 +116,7 @@ def artefacts_des_references(ecarts, racine) -> dict:
 
 
 def controle_ecarts_declares(mesures, ecarts, artefacts: dict, cote: str) -> list[str]:
-    """FR3DV2-4, décision de Tony du 2026-12-08 sur B2 : une butée sous la cible n'est admise que si l'écart est
+    """FR3DV2-4, arbitrage technique de Friday du 2026-12-08 sur B2 : une butée sous la cible n'est admise que si l'écart est
     ÉCRIT (fr3d.articulations.base.EcartDeclare) et que la déclaration tient contre les mesures.
 
     Refusé : un écart mesuré sans déclaration ; une déclaration incomplète (champ vide) ; une déclaration dont la
@@ -143,7 +143,7 @@ def controle_ecarts_declares(mesures, ecarts, artefacts: dict, cote: str) -> lis
             out.append(f"{nom} : écart déclaré pour un mouvement qui n'est pas mesuré")
             continue
         vides = [k for k in ("cible_deg", "butee_deg", "ecart_deg", "nature_cible", "raison", "reference",
-                             "limite_corps_deg", "decide_par", "date") if getattr(e, k) in (None, "")]
+                             "limite_corps_deg", "decide_par", "nature_decision", "date") if getattr(e, k) in (None, "")]
         if vides:
             out.append(f"{nom} : déclaration d'écart incomplète ({', '.join(vides)} vide)")
             continue

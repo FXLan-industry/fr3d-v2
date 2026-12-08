@@ -1,8 +1,8 @@
 # B2 — Épaule : rotule à cuvette ajourée
 
-**Code** B2 · **Titre** Épaule · **Statut** `validé` (code : `FICHE.statut = "livre"`) — **validé par Tony le
-2026-12-08**, rotation interne en **écart déclaré** (§ 4 bis) · **Fichier** `fr3d/articulations/b2_epaule.py` ·
-**Commit** : géométrie de la PR FR3DV2-4 « épaule et poignet », inchangée ; statut et déclaration : PR FR3DV2-4
+**Code** B2 · **Titre** Épaule · **Statut** `provisoire` (mécanisme complet et mesuré ; Tony valide sur images —
+**pas encore jugé**), rotation interne en **écart déclaré** (§ 4 bis) · **Fichier** `fr3d/articulations/b2_epaule.py` ·
+**Commit** : géométrie de la PR FR3DV2-4 « épaule et poignet », inchangée ; déclaration de l'écart : PR FR3DV2-4
 « B2 : écart déclaré » (branche `fr3dv2-4-b2-ecart-declare`, depuis `main = 7632ca0`).
 
 Tous les chiffres sortent de `python build.py` (contrôles `B2_epaule`) ou de l'artefact de scène
@@ -70,10 +70,14 @@ la clavicule est coupée au col de sa bille (y local 0,432 cm de figurine, plage
 Voir **docs/FR3DV2-4-epaule-poignet.md** §1 (tableau de correspondance, butées mesurées, distances à chaque
 butée, paramètres nommés, contrôles et preuve du rouge).
 
-## 4 bis. Décision de validation — rotation interne : écart déclaré
+## 4 bis. Rotation interne : écart déclaré
 
-**Tony, 2026-12-08.** 70° de rotation interne est une **norme de population, pas une exigence** fonctionnelle de ce
-personnage. **62° est retenu** : c'est ce que le corps autorise. Condition posée : **l'écart est déclaré**.
+**Friday, arbitrage technique, 2026-12-08.** Le contrôle de B2 était mal posé : un build doit échouer sur un chiffre
+non mesuré ou non déclaré, jamais sur « l'anatomie ne va pas assez loin ». 70° de rotation interne est une **norme de
+population, pas une exigence** fonctionnelle de ce personnage. **62° est retenu** : c'est ce que le corps autorise.
+Condition posée : **l'écart est déclaré**. C'est une décision d'ingénierie, pas un jugement de design : **Tony n'a pas
+encore jugé B2** (aucune planche de l'épaule ne lui a été soumise) et son statut, `provisoire`, attend ce jugement
+sur images.
 
 | | valeur | source |
 |---|---|---|
@@ -94,12 +98,13 @@ geste avant 70°, la butée est posée juste avant lui.
 **La marge de 0,42 cm est préservée pour FR3DV2-6** : la butée ne bouge pas, rien ne change dans la géométrie ni
 dans les artefacts ; membre / tronc reste 0,4236 cm.
 
-**Ce que le contrôle exige** (`B2_epaule 2.`, `fr3d.checks.epaule.controle_ecarts_declares`, et le contrôle
-commun « amplitudes cibles atteintes (hors écarts déclarés) » d'un module `livre`) : une déclaration
+**Ce que le contrôle exige** (`B2_epaule 2.`, `fr3d.checks.epaule.controle_ecarts_declares`, quel que soit le
+statut ; et, une fois le module `livre`, le contrôle commun « amplitudes cibles atteintes (hors écarts déclarés) ») : une déclaration
 (`fr3d.articulations.base.EcartDeclare`) attachée au mouvement, qui porte la cible, la butée retenue, l'écart, la
 nature de la cible (« norme de population » ; une « exigence fonctionnelle » ne se déclare pas, elle se tient), la
 raison en clair (norme de population, pas exigence fonctionnelle, le corps arrête le geste), la référence de la
-mesure du corps et sa valeur, l'auteur et la date. Il échoue si la déclaration est absente, incomplète, ou
+mesure du corps et sa valeur, l'auteur de la décision, sa nature (arbitrage technique, jugement de design…) et la
+date. Il échoue si la déclaration est absente, incomplète, ou
 incohérente avec les mesures : butée ≠ butée mesurée (0,05°), écart ≠ cible − butée (0,001°), valeur ≠ celle lue à la
 référence (0,05°), corps qui n'arrête pas le geste entre la butée et la butée + 5°, ou avant la cible. **Il ne suffit
 plus que la butée soit sous la limite du corps : il faut que l'écart soit écrit.**

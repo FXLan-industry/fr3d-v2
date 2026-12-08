@@ -40,7 +40,10 @@ class Fiche:
 
 @dataclass(frozen=True)
 class EcartDeclare:
-    """Un écart d'amplitude ACCEPTÉ, écrit (FR3DV2-4, décision de Tony du 2026-12-08 sur B2).
+    """Un écart d'amplitude ACCEPTÉ, écrit (FR3DV2-4, arbitrage technique de Friday du 2026-12-08 sur B2).
+
+    `decide_par` porte le nom de celui qui a pris la décision, `nature_decision` dit de quoi il s'agit (« arbitrage
+    technique », « jugement de design »…) : une décision d'ingénierie n'est pas attribuée à qui ne l'a pas prise.
 
     Un module peut exposer `ECARTS_DECLARES` (tuple d'`EcartDeclare`). Une butée sous la cible n'est admise que si
     elle est déclarée ici, et le contrôle (fr3d.checks.epaule.controle_ecarts_declares) refuse une déclaration
@@ -55,7 +58,8 @@ class EcartDeclare:
     raison: str                   # en clair : pourquoi la cible n'est pas tenue
     reference: str                # « artefact#/chemin/{cote}/… » : la mesure qui établit la limite du corps
     limite_corps_deg: float       # la valeur lue à cette référence (première collision du membre avec le corps)
-    decide_par: str
+    decide_par: str               # qui a pris la décision (pas qui l'a demandée ni qui en a vu le résultat)
+    nature_decision: str          # « arbitrage technique », « jugement de design »…
     date: str                     # AAAA-MM-JJ
 
 

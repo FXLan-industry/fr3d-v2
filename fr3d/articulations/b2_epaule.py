@@ -1,7 +1,12 @@
 """B2 — Épaule : une rotule (trois degrés de liberté) à cuvette ajourée (FR3DV2-4, étape 3).
 
-STATUT VALIDÉ (`livre`) : jugé par Tony le 2026-12-08. La rotation interne s'arrête à 62,0° pour une cible de 70° :
-écart accepté et DÉCLARÉ (`ECARTS_DECLARES`), le corps arrêtant le geste avant 70°.
+STATUT PROVISOIRE : le mécanisme est complet et mesuré, Tony le valide sur images. Tony n'a PAS encore jugé B2 (aucune
+planche de l'épaule ne lui a été soumise) ; le statut attend son jugement visuel.
+
+La rotation interne s'arrête à 62,0° pour une cible de 70° : l'écart est DÉCLARÉ (`ECARTS_DECLARES`), le corps
+arrêtant le geste avant 70°. Exiger cette déclaration est un arbitrage technique de Friday (2026-12-08 : un build
+échoue sur un chiffre non mesuré ou non déclaré, pas sur « l'anatomie ne va pas assez loin ») ; ce n'est ni un
+jugement de design ni une validation de l'épaule.
 
 Principe. Une rotule à cuvette pleine ne peut pas porter les amplitudes d'une épaule : une cuvette qui
 retient sa bille couvre plus d'une demi-sphère, donc le col qui en sort ne balaie qu'un cône de moins de
@@ -48,7 +53,7 @@ FICHE = Fiche(
     code="B2",
     slug="epaule",
     titre="Épaule",
-    statut="livre",     # « validé » par Tony le 2026-12-08, rotation interne en écart déclaré (ECARTS_DECLARES)
+    statut="provisoire",  # attend le jugement visuel de Tony (pas encore eu lieu) ; rotation interne : ECARTS_DECLARES
     os_fixe="clavicule",
     os_mobile="humerus",
 )
@@ -151,7 +156,7 @@ ANGLE_MAX_DEG = 200.0          # on cherche la butée au-delà de 180° : « lib
 PAS_AMPLITUDE_DEG = 6.0
 PRECISION_AMPLITUDE_DEG = 0.1
 
-# Écart déclaré (FR3DV2-4, décision de Tony du 2026-12-08). Contrôlé par `B2_epaule 2.`
+# Écart déclaré (FR3DV2-4, arbitrage technique de Friday du 2026-12-08 ; Tony n'a pas jugé B2). Contrôlé par `B2_epaule 2.`
 # (fr3d.checks.epaule.controle_ecarts_declares) : butée = butée mesurée, écart = cible − butée, limite du corps relue
 # dans l'artefact de scène à `reference`, des deux côtés. Aucune mesure ne change avec cette déclaration.
 ECARTS_DECLARES = (
@@ -167,7 +172,8 @@ ECARTS_DECLARES = (
                 "(0,42 cm)."),
         reference="fr3d/articulations/mesures_b2_b4.json#/epaule/{cote}/rotation_interne/premiere_collision_corps_deg",
         limite_corps_deg=65.44,
-        decide_par="Tony",
+        decide_par="Friday",
+        nature_decision="arbitrage technique",
         date="2026-12-08",
     ),
 )

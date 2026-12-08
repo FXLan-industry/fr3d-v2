@@ -21,11 +21,13 @@ En tête de fiche : code, titre, **statut** (`provisoire` ou `livre`, écrit « 
 Tony), commit de référence. Un module `provisoire` peut avoir des écarts d'amplitude ; un module `livre` n'en a aucun
 **qui ne soit déclaré** (le build échoue sinon).
 
-**Écart déclaré** (FR3DV2-4, décision de Tony du 2026-12-08 sur B2). Une cible qui est une **norme de population**,
+**Écart déclaré** (FR3DV2-4, arbitrage technique de Friday du 2026-12-08 sur B2 ; Tony n'a pas jugé B2, qui reste
+`provisoire`). Une cible qui est une **norme de population**,
 pas une exigence fonctionnelle, peut ne pas être tenue si le **corps** arrête le geste avant elle. L'écart s'écrit
 alors dans le code (`ECARTS_DECLARES`, `fr3d.articulations.base.EcartDeclare`) : cible, butée retenue, écart, nature
 de la cible, raison en clair, **référence** de la mesure qui établit la limite du corps (chemin dans un artefact de
-scène) et sa valeur, auteur et date de la décision. Le contrôle (`fr3d.checks.epaule.controle_ecarts_declares`)
+scène) et sa valeur, auteur, nature et date de la décision (`decide_par` = celui qui l'a prise : un arbitrage
+technique ne s'attribue pas à Tony ; seul son jugement sur images fait passer un module `livre`). Le contrôle (`fr3d.checks.epaule.controle_ecarts_declares`)
 refuse un écart non déclaré, une déclaration incomplète, et une déclaration incohérente avec les mesures (butée ≠
 butée mesurée, écart ≠ cible − butée, valeur ≠ celle lue à la référence, corps qui n'arrête pas le geste juste après
 la butée). La fiche reprend la déclaration en rubrique 4.

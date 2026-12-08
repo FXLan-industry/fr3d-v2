@@ -156,8 +156,9 @@ class TestE2Butees(unittest.TestCase):
 
 
 class TestE2EcartDeclare(unittest.TestCase):
-    """Décision de Tony du 2026-12-08 : 70° de rotation interne est une norme de population, 62° retenu à condition
-    que l'écart soit ÉCRIT. Le contrôle exige la déclaration et la confronte aux mesures."""
+    """Arbitrage technique de Friday du 2026-12-08 : 70° de rotation interne est une norme de population, 62° retenu à
+    condition que l'écart soit ÉCRIT. Le contrôle exige la déclaration et la confronte aux mesures. Tony n'a pas jugé
+    B2 : son statut reste `provisoire`."""
 
     def erreurs(self, module, cote="L", art=ARTEFACT):
         return ce.controle_butees_epaule(module, BUTEES_B2[cote], art, cote)
@@ -178,14 +179,16 @@ class TestE2EcartDeclare(unittest.TestCase):
         self.assertAlmostEqual(d.butee_deg, 62.0, delta=0.05)
         self.assertAlmostEqual(d.ecart_deg, d.cible_deg - d.butee_deg, places=6)
         self.assertEqual(d.nature_cible, "norme de population")
-        self.assertEqual((d.decide_par, d.date), ("Tony", "2026-12-08"))
+        # l'arbitrage est celui de Friday (technique), pas un jugement de Tony : Tony n'a pas jugé B2
+        self.assertEqual((d.decide_par, d.nature_decision, d.date), ("Friday", "arbitrage technique", "2026-12-08"))
         for c in COTES:
             self.assertEqual(ce.lire_reference(d.reference, {ce.ARTEFACT: ARTEFACT}, c), d.limite_corps_deg)
-        self.assertEqual(B2.FICHE.statut, "livre")    # « validé »
+        self.assertAlmostEqual(d.limite_corps_deg, 65.44, places=6)
+        self.assertEqual(B2.FICHE.statut, "provisoire")    # attend le jugement visuel de Tony
 
     def test_rouge_declaration_incomplete(self):
         for champ in ("cible_deg", "butee_deg", "ecart_deg", "nature_cible", "raison", "reference", "limite_corps_deg",
-                      "decide_par", "date"):
+                      "decide_par", "nature_decision", "date"):
             with self.subTest(champ):
                 e = self.erreurs(avec(B2, **{champ: None if champ.endswith("_deg") else ""}))
                 self.assertTrue(any("incomplète" in x and champ in x for x in e), e)
