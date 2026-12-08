@@ -27,12 +27,12 @@ REGLE = {
     "bissections": 6,               # projection d'une pose non admissible sur le bord (§ 2.2)
     "crible_cm": 4.0,               # criblage après le niveau 0 (§ 3.2)
     "seuil_volume_relatif": 0.01,   # convergence (§ 3.4) : publié, ne juge plus (révision 4)
-    "seuil_carte_cm": 0.25,         # convergence « stricte »
-    "decroissance_geometrique": 0.5,  # convergence « géométrique » (révision 4) : Δt ≤ ½ Δt précédent
-    "variation_max_geometrique_cm": 1.0,
+    "seuil_carte_cm": 0.25,         # convergence (révision 5) : variation max d'une case de la carte au seuil fixe
     "marge_min_cm": 0.25,           # m_A = max(0,25 ; 2 Δt_A ; Δ_grille) (§ 3.5) — remplacée par la révision 5
     "marge_fixe_cm": 0.175,         # révision 5 (§ 3.7) : m fixe, seuil d'appartenance 2 m = 0,35 cm
     "seuil_champ_p99_cm": 0.25,     # révision 5 : stabilité du champ, 99e centile de |s_k − s_{k−1}|
+    "champ_suivi_bas_cm": -1.0,     # révision 5 bis : s lu dans [−1 cm ; plafond] (nœud figé en dessous, § 3.3)
+    "ecart_decouplage_max": 0.01,   # révision 5, étape 2 : un segment qui bouge de plus de 1 % en volume arrête la passe
     "borne_superieure": {"cuisse.L": 4},   # segment -> dernier niveau autorisé ; au-delà : statut « borne supérieure »
     "reportes": {"main.L": "échantillonnage de surface de la main et des doigts : passe à part"},
     "facteur_convergence": 2.0,
@@ -503,8 +503,20 @@ def interieurs(ens: set) -> set:
     return {n for n in ens if all((n[0] + a, n[1] + b, n[2] + c) in ens for a, b, c in v)}
 
 
-# ------------------------------------------------------------------------------------------------ marge (§ 3.5)
-def marge(delta_t_cm: float, delta_grille_cm: float) -> float:
+# ------------------------------------------------------------------------------------------------ marge (§§ 3.5, 3.7)
+def marge() -> float:
+    """Révision 5 (§ 3.7) : la marge est FIXE, la même pour tous les segments ; elle ne dépend plus de la convergence."""
+    return REGLE["marge_fixe_cm"]
+
+
+def seuil_fixe() -> float:
+    """Seuil d'appartenance d'un nœud à l'enveloppe : d_B − d_A ≥ 2 m (révision 5)."""
+    return round(2 * marge(), 4)
+
+
+def marge_couplee(delta_t_cm: float, delta_grille_cm: float = 0.0) -> float:
+    """La marge d'avant la révision 5 (§ 3.5) : m = max(0,25 ; 2 Δt ; Δ_grille). Gardée pour la comparaison de la passe
+    de découplage (§ 3.7, étape 2) seulement ; elle ne fixe plus aucun gabarit."""
     return round(max(REGLE["marge_min_cm"], REGLE["facteur_convergence"] * delta_t_cm, delta_grille_cm), 4)
 
 
@@ -513,17 +525,33 @@ def variation_carte(a: dict, b: dict) -> float:
 
 
 def converge(niveaux: list[dict]) -> tuple[bool, float, float]:
-    """(critère § 3.4 tenu entre les deux derniers niveaux, variation relative du volume, variation max de la carte).
+    """(critère de la révision 5 tenu entre les deux derniers niveaux, variation relative du volume, variation max de la
+    carte).
 
-    Critère (révision 4, docs/FR3DV2-24-enveloppes.md § 3.4) — sur la CARTE des épaisseurs, ce que la coque utilise :
-    variation ≤ 0,25 cm (« stricte »), ou décroissance géométrique établie : variation ≤ la moitié de la précédente et
-    ≤ 1 cm (« géométrique » ; la marge 2 Δt couvre alors toute la suite). Le volume est publié, pas jugé."""
+    Critère (révision 5, docs/FR3DV2-24-enveloppes.md § 3.7) — sur le CHAMP, pas sur un volume qui dépend du seuil :
+    variation maximale d'une case de la carte (calculée au seuil fixe) ≤ 0,25 cm ET 99e centile de |s_k − s_{k−1}| sur
+    les nœuds suivis ≤ 0,25 cm (`champ_p99_cm`, porté par le dernier niveau). Le volume est publié, il ne juge pas."""
     if len(niveaux) < 2:
         return False, math.inf, math.inf
     a, b = niveaux[-2], niveaux[-1]
     dv = abs(b["volume_cm3"] - a["volume_cm3"]) / max(b["volume_cm3"], 1e-9)
     dt = variation_carte(a, b)
-    return mode_convergence(niveaux) is not None, dv, dt
+    p99 = b.get("champ_p99_cm")
+    ok = dt <= REGLE["seuil_carte_cm"] and p99 is not None and p99 <= REGLE["seuil_champ_p99_cm"]
+    return ok, dv, dt
+
+
+def statut(segment: str, niveaux: list[dict]) -> str | None:
+    """Statut d'un segment (révision 5, § 3.7, point 3) : « reporté » (nommé dans la règle avec sa raison), « convergé »,
+    « borne supérieure » (critère non tenu au dernier essai autorisé, nommé dans la règle), sinon None (échec)."""
+    if segment in REGLE["reportes"]:
+        return "reporté"
+    if converge(niveaux)[0]:
+        return "convergé"
+    kmax = REGLE["borne_superieure"].get(segment)
+    if kmax is not None and niveaux and niveaux[-1]["k"] == kmax:
+        return "borne supérieure"
+    return None
 
 
 def converge_origine(niveaux: list[dict]) -> bool:
@@ -534,19 +562,6 @@ def converge_origine(niveaux: list[dict]) -> bool:
     a, b = niveaux[-2], niveaux[-1]
     dv = abs(b["volume_cm3"] - a["volume_cm3"]) / max(b["volume_cm3"], 1e-9)
     return dv <= REGLE["seuil_volume_relatif"] and variation_carte(a, b) <= REGLE["seuil_carte_cm"]
-
-
-def mode_convergence(niveaux: list[dict]) -> str | None:
-    """« stricte », « géométrique » ou None (non convergé) entre les deux derniers niveaux."""
-    if len(niveaux) < 2:
-        return None
-    dt = variation_carte(niveaux[-2], niveaux[-1])
-    if dt <= REGLE["seuil_carte_cm"]:
-        return "stricte"
-    if len(niveaux) >= 3 and dt <= REGLE["decroissance_geometrique"] * variation_carte(niveaux[-3], niveaux[-2]) \
-            and dt <= REGLE["variation_max_geometrique_cm"]:
-        return "géométrique"
-    return None
 
 
 def _plat(carte):
@@ -582,8 +597,10 @@ def controle_non_vide(art: dict) -> tuple[list[str], list[str]]:
         n = len(de_rle(e["gabarit"]["plages"]))
         carte = e.get("carte", {}).get("epaisseur_cm", [])
         complet = len(carte) == len(REGLE["stations"]) and all(len(l) == REGLE["secteurs"] for l in carte)
-        lignes.append(f"{s} : {n} nœuds ({round(n * art['h_cm'] ** 3, 1)} cm³), carte {'complète' if complet else 'INCOMPLÈTE'}")
-        if n == 0:
+        reporte = s in REGLE["reportes"]
+        lignes.append(f"{s} : {n} nœuds ({round(n * art['h_cm'] ** 3, 1)} cm³), carte {'complète' if complet else 'INCOMPLÈTE'}"
+                      + (f" — reporté ({REGLE['reportes'][s]})" if reporte else ""))
+        if n == 0 and not reporte:   # un segment reporté (révision 5) n'a pas d'enveloppe publiée dans cette passe
             err.append(f"{s} : gabarit vide")
         if n != e["gabarit"]["noeuds"]:
             err.append(f"{s} : {n} nœuds relus ≠ {e['gabarit']['noeuds']} déclarés")
@@ -706,7 +723,10 @@ def controle_cardinalite(art: dict, cin: Cinematique) -> tuple[list[str], list[s
 
 
 def controle_convergence(art: dict) -> tuple[list[str], list[str]]:
-    """6. Monotonie (volume entamé croissant d'un niveau au suivant) et critère § 3.4 tenu au niveau retenu."""
+    """6. Monotonie (volume entamé croissant d'un niveau au suivant) et statut de la révision 5 (§ 3.7) : « convergé »
+    (carte et champ stables entre les deux derniers niveaux), « borne supérieure » (seulement pour un segment nommé dans
+    la règle, à son dernier essai autorisé), « reporté » (seulement avec sa raison dans la règle). Le statut écrit dans
+    l'artefact est celui que la règle redonne."""
     lignes, err = [], []
     for s in segments_calcules():
         e = art["segments"].get(s)
@@ -717,26 +737,28 @@ def controle_convergence(art: dict) -> tuple[list[str], list[str]]:
             if b["entame_noeuds"] < a["entame_noeuds"]:
                 err.append(f"{s} : volume entamé décroît du niveau {a['k']} au niveau {b['k']} (emboîtement rompu)")
         ok, dv, dt = converge(nv)
+        st = statut(s, nv)
+        p99 = nv[-1].get("champ_p99_cm") if nv else None
         lignes.append(f"{s} : niveaux {[x['k'] for x in nv]}, entamé {[x['entame_noeuds'] for x in nv]} nœuds ; "
-                      f"dernier pas : volume {dv:.4%}, carte {dt:.3f} cm -> "
-                      f"{('converge (' + mode_convergence(nv) + ')') if ok else 'NE CONVERGE PAS'}")
-        if not ok:
-            err.append(f"{s} : critère de convergence non tenu (volume {dv:.4%}, carte {dt:.3f} cm)")
+                      f"dernier pas : volume {dv:.4%}, carte {dt:.3f} cm, champ p99 {p99} cm -> {st or 'NE CONVERGE PAS'}")
+        if st is None:
+            err.append(f"{s} : critère de convergence non tenu (carte {dt:.3f} cm, champ p99 {p99} cm)")
+        elif e.get("statut") != st:
+            err.append(f"{s} : statut « {e.get('statut')} » dans l'artefact ≠ « {st} » redonné par la règle")
+        if st == "reporté" and e.get("raison") != REGLE["reportes"][s]:
+            err.append(f"{s} : reporté sans la raison de la règle")
     return lignes, err
 
 
 def controle_marge(art: dict) -> tuple[list[str], list[str]]:
-    """7. La marge appliquée est la formule § 3.5 avec les chiffres de l'artefact, et le gabarit est extrait au seuil
-    2 m_A."""
+    """7. La marge appliquée est la marge fixe de la révision 5 (§ 3.7), et le gabarit est extrait au seuil 2 m."""
     lignes, err = [], []
-    dg = art["affinage_spatial"]["delta_grille_cm"]
     for s in segments_calcules():
         e = art["segments"].get(s)
         if e is None:
             continue
-        _, _, dt = converge(e["convergence"]["niveaux"])
-        m = marge(dt, dg)
-        lignes.append(f"{s} : m = max(0,25 ; 2 × {dt:.4f} ; {dg:.4f}) = {m} cm (appliquée : {e['marge_cm']})")
+        m = marge()
+        lignes.append(f"{s} : m = {m} cm, fixe (appliquée : {e['marge_cm']}, seuil {e['gabarit']['seuil_cm']} cm)")
         if abs(e["marge_cm"] - m) > 1e-4:
             err.append(f"{s} : marge {e['marge_cm']} ≠ {m}")
         if abs(e["gabarit"]["seuil_cm"] - 2 * e["marge_cm"]) > 1e-4:
@@ -840,20 +862,26 @@ def vue_texte(art: dict) -> str:
          f"Générée depuis `{ARTEFACT}` par `python -m fr3d.checks.enveloppes --vue` (FR3DV2-24, "
          "docs/FR3DV2-24-enveloppes.md). Épaisseur disponible au-dessus de l'ossature du segment, en cm, marge "
          "déduite ; « · » = rayon hors ossature du segment.", ""]
-    L.append("| segment | marge m (cm) | volume (cm³) | corps du segment : médiane / max (cm) | plus serrée, corps du "
-             "segment (t 0,2–0,8) | plus serrée, toute la carte | provisoire (D13) |")
-    L.append("|---|---:|---:|---:|---|---|---|")
+    L.append("| segment | statut | marge m (cm) | volume (cm³) | corps du segment : médiane / max (cm) | plus serrée, "
+             "corps du segment (t 0,2–0,8) | plus serrée, toute la carte | provisoire (D13) |")
+    L.append("|---|---|---:|---:|---:|---|---|---|")
     for s in segments_calcules():
         e = art["segments"][s]
         r = e["resume"]
+        if e.get("statut") == "reporté":
+            L.append(f"| {s} | reporté : {e.get('raison')} | — | — | — | — | — | — |")
+            continue
         med, mx = stats_corps(e["carte"]["epaisseur_cm"])
 
         def f(x):
             return "—" if x is None else (f"**{x['cm']:.2f}** à t = {x['t']}, {x['direction']} ({x['cause']})")
-        L.append(f"| {s} | {e['marge_cm']:.2f} | {e['volume_cm3']:.0f} | {med:.2f} / {mx:.2f} | {f(r['corps'])} | "
+        L.append(f"| {s} | {e.get('statut')} (niveau {e['convergence']['niveaux'][-1]['k']}) | {e['marge_cm']:.3f} | "
+                 f"{e['volume_cm3']:.0f} | {med:.2f} / {mx:.2f} | {f(r['corps'])} | "
                  f"{f(r['tout'])} | {', '.join(e['provisoire']) or 'non'} |")
     for s in segments_calcules():
         e = art["segments"][s]
+        if e.get("statut") == "reporté":
+            continue
         c = e["carte"]
         L += ["", f"## {s}", "", "axe : " + " -> ".join(str(v) for v in c["axe"]) + f" ; longueur {c['longueur_cm']} cm",
               "", "| t \\ secteur | " + " | ".join(c["noms_secteurs"]) + " |",

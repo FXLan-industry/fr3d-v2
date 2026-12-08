@@ -35,9 +35,37 @@ class Regle(unittest.TestCase):
         self.assertEqual(len(R["stations"]), 15)
         self.assertEqual(R["stations"][0], -0.2)
         self.assertEqual(R["stations"][-1], 1.2)
-        self.assertEqual(ce.marge(0.0, 0.0), 0.25)
-        self.assertEqual(ce.marge(0.2, 0.1), 0.4)
-        self.assertEqual(ce.marge(0.05, 0.6), 0.6)
+        self.assertEqual(ce.marge_couplee(0.0, 0.0), 0.25)
+        self.assertEqual(ce.marge_couplee(0.2, 0.1), 0.4)
+        self.assertEqual(ce.marge_couplee(0.05, 0.6), 0.6)
+
+    def test_revision_5_document_et_code(self):
+        doc = (RACINE / "docs/FR3DV2-24-enveloppes.md").read_text(encoding="utf-8")
+        R = ce.REGLE
+        for motif, v in ((r"`m = ([\d,]+) cm`\*\*, seuil", R["marge_fixe_cm"]),
+                         (r"seuil `d_B − d_A ≥ ([\d,]+) cm`", ce.seuil_fixe()),
+                         (r"\*\*99e centile\*\* de `\|s_k − s_\{k−1\}\|` ≤ \*\*([\d,]+) cm\*\*", R["seuil_champ_p99_cm"]),
+                         (r"lu dans \*\*\[([−\d,]+) cm ; plafond\]\*\*", R["champ_suivi_bas_cm"])):
+            m = re.search(motif, doc)
+            self.assertIsNotNone(m, motif)
+            self.assertAlmostEqual(float(m.group(1).replace(",", ".").replace("−", "-")), v, msg=motif)
+        self.assertEqual(ce.marge(), 0.175)
+        self.assertEqual(ce.seuil_fixe(), 0.35)
+        self.assertEqual(R["borne_superieure"], {"cuisse.L": 4})   # un seul essai, le niveau 4 (§ 3.7)
+        self.assertIn("main.L", R["reportes"])
+
+    def test_statuts(self):
+        conv = [{"k": 2, "volume_cm3": 10.0, "carte": _carte(1.0)},
+                {"k": 3, "volume_cm3": 9.0, "carte": _carte(1.2), "champ_p99_cm": 0.1}]
+        self.assertEqual(ce.statut("tibia.L", conv), "convergé")    # le volume (10 %) ne juge pas
+        bouge = copy.deepcopy(conv)
+        bouge[1]["champ_p99_cm"] = 0.3
+        self.assertIsNone(ce.statut("tibia.L", bouge))
+        self.assertIsNone(ce.statut("cuisse.L", bouge))             # pas à son essai (niveau 4)
+        bouge[1]["k"] = 4
+        self.assertEqual(ce.statut("cuisse.L", bouge), "borne supérieure")
+        self.assertIsNone(ce.statut("tibia.L", bouge))              # non nommé dans la règle
+        self.assertEqual(ce.statut("main.L", bouge), "reporté")
 
     def test_sites(self):
         s = ce.sites()
@@ -216,11 +244,13 @@ def art_jouet() -> dict:
     for n, s in enumerate(ce.segments_calcules()):
         c = _cube((40 * n, 0, 200))
         sil |= {(i + a, j + b, k + d) for i, j, k in c for a in (-1, 0, 1) for b in (-1, 0, 1) for d in (-1, 0, 1)}
-        niveaux = [{"k": k, "volume_cm3": 27.0, "entame_noeuds": 10 + k, "noeuds": 216, "carte": _carte()}
-                   for k in range(3)]
-        segs[s] = {"gabarit": {"plages": ce.rle(c), "noeuds": len(c), "seuil_cm": 0.5}, "volume_cm3": 27.0,
-                   "marge_cm": 0.25, "convergence": {"niveaux": niveaux}, "carte": {"epaisseur_cm": _carte()},
-                   "resume": {}, "provisoire": []}
+        niveaux = [{"k": k, "volume_cm3": 27.0, "entame_noeuds": 10 + k, "noeuds": 216, "carte": _carte(),
+                    **({"champ_p99_cm": 0.05} if k else {})} for k in range(3)]
+        segs[s] = {"gabarit": {"plages": ce.rle(c), "noeuds": len(c), "seuil_cm": 0.35}, "volume_cm3": 27.0,
+                   "marge_cm": 0.175, "convergence": {"niveaux": niveaux}, "carte": {"epaisseur_cm": _carte()},
+                   "resume": {}, "provisoire": [], "statut": "convergé"}
+        if s in ce.REGLE["reportes"]:
+            segs[s].update({"statut": "reporté", "raison": ce.REGLE["reportes"][s]})
     pts = {s: [[1000.0, 1000.0, 1000.0]] for s in ce.sites()}
     paires = {}
     for cle, spec in ce.paires_calculees(CIN).items():
@@ -277,8 +307,13 @@ class RougeButees(unittest.TestCase):
 class RougeNonVide(unittest.TestCase):
     def test_rouge_gabarit_vide(self):
         a = art_jouet()
-        a["segments"]["main.L"]["gabarit"] = {"plages": [], "noeuds": 0, "seuil_cm": 0.5}
+        a["segments"]["cou"]["gabarit"] = {"plages": [], "noeuds": 0, "seuil_cm": 0.35}
         self.assertTrue(any("vide" in e for e in ce.controle_non_vide(a)[1]))
+
+    def test_reporte_peut_etre_vide(self):
+        a = art_jouet()
+        a["segments"]["main.L"]["gabarit"] = {"plages": [], "noeuds": 0, "seuil_cm": 0.35}
+        self.assertEqual(ce.controle_non_vide(a)[1], [])
 
     def test_rouge_segment_absent(self):
         a = art_jouet()
@@ -367,24 +402,43 @@ class RougeConvergence(unittest.TestCase):
         a["segments"]["tibia.L"]["convergence"]["niveaux"][2]["carte"] = _carte(1.6)
         self.assertTrue(any("convergence" in e for e in ce.controle_convergence(a)[1]))
 
-    def test_rouge_decroissance_trop_lente(self):
+    def test_rouge_champ_instable(self):
         a = art_jouet()
-        nv = a["segments"]["pied.L"]["convergence"]["niveaux"]
-        nv[1]["carte"], nv[2]["carte"] = _carte(1.5), _carte(2.0)   # 0,5 puis 0,5 cm : pas divisé par deux
+        a["segments"]["pied.L"]["convergence"]["niveaux"][2]["champ_p99_cm"] = 0.4   # carte stable, champ qui bouge
         self.assertTrue(any("convergence" in e for e in ce.controle_convergence(a)[1]))
 
-    def test_rouge_decroissance_au_dessus_du_cm(self):
+    def test_rouge_champ_non_mesure(self):
         a = art_jouet()
-        nv = a["segments"]["pied.L"]["convergence"]["niveaux"]
-        nv[1]["carte"], nv[2]["carte"] = _carte(4.0), _carte(5.2)   # 3 puis 1,2 cm : divisé par deux, mais > 1 cm
+        del a["segments"]["pied.L"]["convergence"]["niveaux"][2]["champ_p99_cm"]
         self.assertTrue(any("convergence" in e for e in ce.controle_convergence(a)[1]))
 
-    def test_geometrique_acceptee(self):
+    def test_rouge_geometrique_retiree(self):
         a = art_jouet()
         nv = a["segments"]["pied.L"]["convergence"]["niveaux"]
-        nv[1]["carte"], nv[2]["carte"] = _carte(2.0), _carte(2.4)   # 1 puis 0,4 cm
+        nv[1]["carte"], nv[2]["carte"] = _carte(2.0), _carte(2.4)   # 1 puis 0,4 cm : « géométrique » de la révision 4
+        self.assertTrue(any("convergence" in e for e in ce.controle_convergence(a)[1]))
+
+    def test_rouge_borne_superieure_non_nommee(self):
+        a = art_jouet()
+        nv = a["segments"]["tibia.L"]["convergence"]["niveaux"]
+        nv[2]["carte"], nv[2]["k"] = _carte(1.6), 4
+        a["segments"]["tibia.L"]["statut"] = "borne supérieure"
+        self.assertTrue(any("tibia.L" in e for e in ce.controle_convergence(a)[1]))
+
+    def test_borne_superieure_de_la_cuisse_a_son_essai(self):
+        a = art_jouet()
+        nv = a["segments"]["cuisse.L"]["convergence"]["niveaux"]
+        nv.append({"k": 4, "volume_cm3": 26.0, "entame_noeuds": 20, "noeuds": 200, "carte": _carte(1.6),
+                   "champ_p99_cm": 0.6})
+        a["segments"]["cuisse.L"]["statut"] = "borne supérieure"
         self.assertEqual(ce.controle_convergence(a)[1], [])
-        self.assertEqual(ce.mode_convergence(nv), "géométrique")
+        a["segments"]["cuisse.L"]["statut"] = "convergé"            # statut écrit ≠ statut redonné
+        self.assertTrue(ce.controle_convergence(a)[1])
+
+    def test_rouge_reporte_sans_raison(self):
+        a = art_jouet()
+        del a["segments"]["main.L"]["raison"]
+        self.assertTrue(any("raison" in e for e in ce.controle_convergence(a)[1]))
 
 
 class RougeMarge(unittest.TestCase):
@@ -392,6 +446,12 @@ class RougeMarge(unittest.TestCase):
         a = art_jouet()
         a["segments"]["bras.L"]["marge_cm"] = 0.1
         a["segments"]["bras.L"]["gabarit"]["seuil_cm"] = 0.2
+        self.assertTrue(ce.controle_marge(a)[1])
+
+    def test_rouge_marge_couplee(self):
+        a = art_jouet()
+        a["segments"]["avant_bras.L"]["marge_cm"] = 0.7       # l'ancienne marge 2 Δt : plus la règle
+        a["segments"]["avant_bras.L"]["gabarit"]["seuil_cm"] = 1.4
         self.assertTrue(ce.controle_marge(a)[1])
 
     def test_rouge_seuil_non_applique(self):

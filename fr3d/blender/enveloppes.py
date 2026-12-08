@@ -48,6 +48,8 @@ BLOC = 4   # nœuds par côté d'un bloc d'élagage (évaluation seulement : le 
 # plafond de la marge utile : au-delà, un nœud est « libre » pour cette paire (criblage à 4 cm, seuil 2 m bien
 # en dessous) ; les marges sous le plafond sont exactes, celles au-dessus ne sont pas affinées
 PLAFOND = R["crible_cm"] + 0.5
+# niveaux lus dans les résultats : jusqu'au niveau 3, et jusqu'à l'essai de la règle d'arrêt (révision 5, § 3.7)
+NIVEAU_MAX_LU = max([R["niveau_max"], *R["borne_superieure"].values()])
 DEBUT = time.time()
 
 
@@ -67,6 +69,8 @@ def arguments():
     p.add_argument("--mesures", help="artefact à écrire (final)")
     p.add_argument("--decision", action="store_true", help="(final) n'écrire que le plan des niveaux")
     p.add_argument("--plan", help="(final --decision) fichier du plan")
+    p.add_argument("--comparer", help="(final) n'écrire que la comparaison seuil couplé / seuil fixe (révision 5, "
+                                      "étape 2) dans ce fichier")
     return p.parse_args(argv)
 
 
@@ -822,6 +826,9 @@ def faire_tache(ctx, t, sortie):
         ev, na, nn, npj = evaluer_poses(poses, adm)
         meta.update({"admissibles": na, "non_admissibles": nn, "projetees": npj, "poses": poses_json(ev)})
         h = R["h_cm"]
+        if t["k"] > R["niveau_max"]:
+            # essai de la règle d'arrêt (révision 5) : seul le segment nommé reçoit ce niveau, l'autre bout garde le sien
+            calc = calc & set(R["borne_superieure"])
     else:
         ev = poses_evaluees(Path(sortie).parent, cle, t["kmax"])[t["debut"]:t["fin"]]
         h = R["h_affinage_cm"]
@@ -873,7 +880,7 @@ class Resultats:
 
     def __init__(self, dossier, cle, z_tailles, ddl=None):
         self.cle, self.niveaux = cle, {}
-        for k in range(R["niveau_max"] + 1):
+        for k in range(NIVEAU_MAX_LU + 1):
             fs = fichiers_niveau(dossier, cle, k)
             if not fs:
                 continue
@@ -952,24 +959,102 @@ def plan_niveaux(ctx, res, calc):
         marges[cle] = min(mins)
         if marges[cle] < R["crible_cm"]:
             retenues.add(cle)
-    historique = {s: [] for s in calc}
+    hist_plan = {s: [] for s in calc}     # seuil 0,5 cm : la règle d'origine qui a choisi les paires de niveau 3
+    historique = {s: [] for s in calc}    # seuil fixe (révision 5) et stabilité du champ : ce qui juge
+    champs = {}
 
     def instantane(k, k_de):
         charger(k_de)
         for s in calc:
-            S = segment(ctx, s)
-            n, c = volume_et_carte(S, s, axes, 2 * R["marge_min_cm"], sil, sites)
-            historique[s].append({"k": k, "noeuds": n, "volume_cm3": round(n * h ** 3, 3),
-                                  "entame_noeuds": int(S.candidat.sum()) - n, "candidats": int(S.candidat.sum()),
-                                  "carte": c["epaisseur_cm"]})
+            entree_plan, entree, champs[s] = instantanes_segment(ctx, s, k, axes, sil, sites, champs.get(s))
+            hist_plan[s].append(entree_plan)
+            historique[s].append(entree)
     for k in range(R["niveau_production"] + 1):
         instantane(k, {c: (lambda z, k=k, c=c: k if c in retenues else 0) for c in specs})
-    # niveau 3 pour tout segment qui ne converge pas STRICTEMENT au niveau 2 (règle d'origine, § 3.4)
-    a_raffiner = {s for s in calc if s == R["segment_affinage"] or not ce.converge_origine(historique[s])}
+    # niveau 3 pour tout segment qui ne converge pas STRICTEMENT au niveau 2 (règle d'origine, § 3.4 ; la révision 5 ne
+    # retire aucun calcul : le choix reste lu au seuil 0,5 cm, comme il a été fait)
+    a_raffiner = {s for s in calc if s == R["segment_affinage"] or not ce.converge_origine(hist_plan[s])}
     niveau3 = sorted(c for c in retenues if {specs[c]["a"], specs[c]["b"]} & a_raffiner)
     touches = {z for c in niveau3 for z in (specs[c]["a"], specs[c]["b"]) if z in calc}
     return {"retenues": retenues, "marges": marges, "niveau3": niveau3, "historique": historique,
-            "a_raffiner": a_raffiner, "segments_niveau3": touches}
+            "hist_plan": hist_plan, "champs": champs, "a_raffiner": a_raffiner, "segments_niveau3": touches}
+
+
+def champ_suivi(S):
+    """s = min sur les paires de d_B − d_A, lu dans [−1 cm ; plafond] (révision 5 bis, § 3.7) : sous −1 cm un nœud est
+    figé et n'est plus suivi (§ 3.3), au-dessus du plafond sa marge n'est pas affinée (inf = au moins le plafond)."""
+    s, _ = S.marge()
+    return np.clip(np.where(np.isfinite(s), s, PLAFOND), R["champ_suivi_bas_cm"], PLAFOND).astype(np.float64)
+
+
+def stabilite_champ(S, avant, apres):
+    """(p99, max, nœuds) de |s_k − s_{k−1}| sur les nœuds candidats dont s est sous le plafond à l'un des deux niveaux."""
+    suivis = S.candidat & (np.minimum(avant, apres) < PLAFOND)
+    if not suivis.any():
+        return 0.0, 0.0, 0
+    d = np.abs(apres[suivis] - avant[suivis])
+    return round(float(np.percentile(d, 99)), 4), round(float(d.max()), 4), int(suivis.sum())
+
+
+def instantanes_segment(ctx, s, k, axes, sil, sites, champ_avant):
+    """Les deux lectures d'un segment à un niveau : au seuil 0,5 cm (plan d'origine) et au seuil fixe (révision 5), avec
+    la stabilité du champ par rapport au niveau précédent. Renvoie (entrée plan, entrée jugée, champ suivi)."""
+    h = R["h_cm"]
+    S = segment(ctx, s)
+    cand = int(S.candidat.sum())
+    n0, c0 = volume_et_carte(S, s, axes, 2 * R["marge_min_cm"], sil, sites)
+    n, c = volume_et_carte(S, s, axes, ce.seuil_fixe(), sil, sites)
+    ch = champ_suivi(S)
+    entree = {"k": k, "noeuds": n, "volume_cm3": round(n * h ** 3, 3), "entame_noeuds": cand - n, "candidats": cand,
+              "carte": c["epaisseur_cm"]}
+    if champ_avant is not None:
+        p99, mx, ns = stabilite_champ(S, champ_avant, ch)
+        entree.update({"champ_p99_cm": p99, "champ_max_cm": mx, "champ_noeuds_suivis": ns})
+    return ({"k": k, "noeuds": n0, "volume_cm3": round(n0 * h ** 3, 3), "entame_noeuds": cand - n0, "candidats": cand,
+             "carte": c0["epaisseur_cm"]}, entree, ch)
+
+
+SEGMENTS_ETAPE2 = ("cou", "pied.L", "tibia.L", "bras.L", "avant_bras.L", "thorax", "tete", "bassin")
+
+
+def comparer(ctx, plan, axes, sil, sites, sortie):
+    """Révision 5, étape 2 (§ 3.7) : pour chaque segment déjà stable et l'avant-bras, aux niveaux retenus par la règle
+    d'origine, volume et carte au seuil couplé (2 × max(0,25 ; 2 Δt), Δt lu sur les cartes au seuil 0,5 cm comme il
+    l'était ; Δ_grille écarté) contre le seuil fixe. Règle d'arrêt : un écart de volume > 1 % arrête la passe."""
+    h = R["h_cm"]
+    lignes, arret = {}, []
+    for s in SEGMENTS_ETAPE2:
+        S = segment(ctx, s)
+        hp = plan["hist_plan"][s]
+        dt = ce.variation_carte(hp[-2], hp[-1])
+        seuil_c = 2 * ce.marge_couplee(dt)
+        seuil_f = ce.seuil_fixe()
+        vals = {}
+        for nom, seuil in (("couple", seuil_c), ("fixe", seuil_f)):
+            n, c = volume_et_carte(S, s, axes, seuil, sil, sites)
+            vals[nom] = {"seuil_cm": round(seuil, 4), "noeuds": n, "volume_cm3": round(n * h ** 3, 3),
+                         "carte": c["epaisseur_cm"]}
+        a_, b_ = vals["couple"], vals["fixe"]
+        paires = [(x, y) for la, lb in zip(a_["carte"], b_["carte"]) for x, y in zip(la, lb)
+                  if x is not None and y is not None]
+        pos = [(x, y) for x, y in paires if x > 0 or y > 0]
+        moy_a = sum(max(x, 0.0) for x, _ in pos) / max(len(pos), 1)
+        moy_b = sum(max(y, 0.0) for _, y in pos) / max(len(pos), 1)
+        dv = (b_["volume_cm3"] - a_["volume_cm3"]) / max(a_["volume_cm3"], 1e-9)
+        r = {"niveau": hp[-1]["k"], "delta_t_seuil_0_5_cm": round(dt, 4), **{f"{k}_{x}": v[x] for k, v in vals.items()
+                                                                            for x in ("seuil_cm", "volume_cm3")},
+             "ecart_volume": round(dv, 6), "carte_ecart_max_cm": round(max((abs(y - x) for x, y in paires), default=0.0), 4),
+             "carte_moyenne_couple_cm": round(moy_a, 4), "carte_moyenne_fixe_cm": round(moy_b, 4),
+             "ecart_carte_moyenne": round((moy_b - moy_a) / max(moy_a, 1e-9), 6)}
+        lignes[s] = r
+        journal(f"étape 2 — {s} (niveau {r['niveau']}) : seuil couplé {r['couple_seuil_cm']} cm -> {r['couple_volume_cm3']} "
+                f"cm³ ; seuil fixe {r['fixe_seuil_cm']} cm -> {r['fixe_volume_cm3']} cm³ ; volume {dv:+.3%} ; carte "
+                f"max {r['carte_ecart_max_cm']} cm, moyenne {r['ecart_carte_moyenne']:+.3%}")
+        if abs(dv) > R["ecart_decouplage_max"]:
+            arret.append(s)
+    out = {"segments": lignes, "regle_arret": R["ecart_decouplage_max"], "arret": arret}
+    Path(sortie).write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding="utf-8")
+    journal(f"comparaison écrite : {sortie} ; segments au-delà de 1 % : {arret or 'aucun'}")
 
 
 def mode_final(a):
@@ -998,97 +1083,86 @@ def mode_final(a):
     manquent = [c for c in plan["niveau3"] if res[c].kmax() < 3]
     if manquent:
         raise SystemExit(f"résultats de niveau 3 manquants : {manquent[:5]}")
-    # niveau 3 : instantané des segments touchés par une paire de niveau 3 (les deux bouts)
-    k_de = {c: (lambda z, c=c: (3 if c in plan["niveau3"] else 2) if c in plan["retenues"] else 0) for c in specs}
-    hist = plan["historique"]
+    hist, hist_plan, champs = plan["historique"], plan["hist_plan"], plan["champs"]
     sites, sil = ctx["sites"], ctx["sil"]
     axes = axes_segments()
-    for s in calc:
-        S = segment(ctx, s)
-        S.par_paire = {}
-    for cle, f in k_de.items():
-        sp = specs[cle]
-        for z, w in ((sp["a"], sp["b"]), (sp["b"], sp["a"])):
-            if z in calc:
-                segment(ctx, z).par_paire[w] = res[cle].minima(z, f(z))
-    for s in sorted(plan["segments_niveau3"]):
-        S = segment(ctx, s)
-        n, c = volume_et_carte(S, s, axes, 2 * R["marge_min_cm"], sil, sites)
-        hist[s].append({"k": 3, "noeuds": n, "volume_cm3": round(n * h ** 3, 3), "entame_noeuds": int(S.candidat.sum()) - n,
-                        "candidats": int(S.candidat.sum()), "carte": c["epaisseur_cm"]})
-        ok, dv, dt = ce.converge(hist[s])
-        journal(f"  {s} niveau 3 : {n} nœuds ; variation {dv:.4%} / {dt:.3f} cm")
 
-    # --- raffinement spatial (doc § 3.6) : mêmes poses, champs à h / 2
-    seg_af = R["segment_affinage"]
-    h2 = R["h_affinage_cm"]
-    voisins = sorted(["thorax", seg_af.replace("bras", "avant_bras")])
-    S1 = Segment(ctx["sites"][seg_af], h, segment(ctx, seg_af).T_ref, sil)
-    S2 = segment(ctx, seg_af, h2)
-    affinage = {"segment": seg_af, "paires": []}
-    for v in voisins:
-        cle = " / ".join(sorted((seg_af, v)))
-        S1.par_paire[v] = segment(ctx, seg_af).par_paire[v]
-        mn = np.full(len(S2.X), np.inf, np.float32)
-        fs = sorted(Path(a.resultats).glob(f"{nom_fichier(cle)}__affinage__t*.json"))
-        if not fs:
-            raise SystemExit(f"résultats d'affinage manquants : {cle}")
-        for f in fs:
-            z_ = np.load(str(f)[:-5] + ".npz")
-            i, val = z_[f"{seg_af}|idx"], z_[f"{seg_af}|val"]
-            mn[i] = np.minimum(mn[i], val)
-        S2.par_paire[v] = (mn, np.zeros(len(S2.X), np.int32))
-        affinage["paires"].append({"voisin": v, "poses": len(res[cle].poses(k_de[cle](seg_af))),
-                                   "tranches": len(fs)})
-    c1 = carte(S1, seg_af, *axes[seg_af], 2 * R["marge_min_cm"], sil, voisins)
-    c2 = carte(S2, seg_af, *axes[seg_af], 2 * R["marge_min_cm"], ctx["sil2"], voisins)
-    # écart de la carte entre h et h / 2, case par case, là où les deux grilles voient l'ossature du segment au même
-    # rayon (± h / 2) : ailleurs, c'est la résolution de l'OSSATURE (une pièce fine vue à h / 2 seulement) qui change le
-    # point de départ du rayon, pas l'enveloppe (doc § 3.6, révision 4)
-    cases, ecartees = [], []
-    for t, l1, l2, r1, r2 in zip(R["stations"], c1["epaisseur_cm"], c2["epaisseur_cm"], c1["r_in_cm"], c2["r_in_cm"]):
-        for j, (x, y, a_, b_) in enumerate(zip(l1, l2, r1, r2)):
-            if x is None and y is None:
-                continue
-            ent = {"t": t, "secteur": j, "h": x, "h_affinage": y, "r_in_h": a_, "r_in_h_affinage": b_,
-                   "ecart": abs((x or 0.0) - (y or 0.0))}
-            (cases if a_ is not None and b_ is not None and abs(a_ - b_) <= h / 2 else ecartees).append(ent)
-    cases.sort(key=lambda e: -e["ecart"])
-    ecartees.sort(key=lambda e: -e["ecart"])
-    journal(f"raffinement spatial : 5 plus grands écarts {cases[:5]} ; hors comparaison (départ différent) "
-            f"{len(ecartees)} cases, les 3 plus grandes {ecartees[:3]}")
-    affinage.update({"delta_grille_cm": round(cases[0]["ecart"], 4) if cases else 0.0,
-                     "cases_comparees": len(cases), "cases_ecartees": len(ecartees),
-                     "plus_grands_ecarts": cases[:5], "ecartees_plus_grands_ecarts": ecartees[:5],
-                     "carte_h": c1["epaisseur_cm"],
-                     "carte_h_affinage": c2["epaisseur_cm"],
-                     "volume_h_cm3": round(float(S1.gabarit(2 * R["marge_min_cm"]).sum()) * h ** 3, 2),
-                     "volume_h_affinage_cm3": round(float(S2.gabarit(2 * R["marge_min_cm"]).sum()) * h2 ** 3, 2)})
-    journal(f"raffinement spatial : Δ_grille = {affinage['delta_grille_cm']} cm ; volumes {affinage['volume_h_cm3']} / "
-            f"{affinage['volume_h_affinage_cm3']} cm³")
+    def charger(k_de):
+        for s in calc:
+            segment(ctx, s).par_paire = {}
+        for cle, f in k_de.items():
+            sp = specs[cle]
+            for z, w in ((sp["a"], sp["b"]), (sp["b"], sp["a"])):
+                if z in calc:
+                    segment(ctx, z).par_paire[w] = res[cle].minima(z, f(z))
+
+    # niveau 3 : instantané des segments touchés par une paire de niveau 3 (les deux bouts)
+    k_de = {c: (lambda z, c=c: (3 if c in plan["niveau3"] else 2) if c in plan["retenues"] else 0) for c in specs}
+    charger(k_de)
+    for s in sorted(plan["segments_niveau3"]):
+        e0, e, champs[s] = instantanes_segment(ctx, s, 3, axes, sil, sites, champs[s])
+        hist_plan[s].append(e0)
+        hist[s].append(e)
+        ok, dv, dt = ce.converge(hist[s])
+        journal(f"  {s} niveau 3 : {e['noeuds']} nœuds au seuil fixe ; variation {dv:.4%} / carte {dt:.3f} cm / "
+                f"champ p99 {e.get('champ_p99_cm')} cm")
+
+    if a.comparer:
+        comparer(ctx, plan, axes, sil, sites, a.comparer)
+        return
+
+    # --- essai de la règle d'arrêt (révision 5, § 3.7) : le niveau de l'essai pour les paires retenues des segments
+    # nommés (« borne_superieure »), de leur côté seulement ; l'autre bout garde son niveau
+    essais = {}
+    for s, k_essai in sorted(R["borne_superieure"].items()):
+        paires = sorted(c for c in plan["retenues"] if s in (specs[c]["a"], specs[c]["b"]))
+        manquent = [c for c in paires if res[c].kmax() < k_essai]
+        if manquent:
+            raise SystemExit(f"{s} : résultats du niveau {k_essai} (essai de la règle d'arrêt) manquants : {manquent[:5]}")
+        essais[s] = {"k": k_essai, "paires": paires}
+        k_de = {c: (lambda z, c=c, s=s, k_essai=k_essai, f=k_de[c]: k_essai if (z == s and c in paires) else f(z))
+                for c in specs}
+        charger(k_de)
+        e0, e, champs[s] = instantanes_segment(ctx, s, k_essai, axes, sil, sites, champs[s])
+        hist_plan[s].append(e0)
+        hist[s].append(e)
+        ok, dv, dt = ce.converge(hist[s])
+        journal(f"  {s} niveau {k_essai} (essai) : {e['noeuds']} nœuds ; variation {dv:.4%} / carte {dt:.3f} cm / "
+                f"champ p99 {e.get('champ_p99_cm')} cm")
+
+    # --- raffinement spatial (§ 3.6) : ne nourrit plus aucune marge et n'est pas refait dans cette passe (révision 5,
+    # § 3.7 point 4) ; il est seulement déclaré
+    affinage = {"segment": R["segment_affinage"], "statut": "non refait (révision 5, § 3.7 point 4)",
+                "taches_presentes": len(list(Path(a.resultats).glob("*__affinage__t*.json")))}
 
     # --- marges, gabarits, cartes
     sortie_segs = {}
     for s in calc:
         S = segment(ctx, s)
         ok, dv, dt = ce.converge(hist[s])
-        m = ce.marge(dt, affinage["delta_grille_cm"])
-        if 2 * m + 0.5 > PLAFOND:
-            raise SystemExit(f"{s} : seuil 2 m = {2 * m} trop près du plafond {PLAFOND} des marges suivies")
-        seuil = 2 * m
+        st = ce.statut(s, hist[s])
+        if st is None:
+            raise SystemExit(f"{s} : ne converge pas (carte {dt:.3f} cm, champ p99 {hist[s][-1].get('champ_p99_cm')} cm) "
+                             f"et n'est nommé ni « borne supérieure » ni « reporté » dans la règle")
+        m = ce.marge()
+        seuil = ce.seuil_fixe()
+        if seuil + 0.5 > PLAFOND:
+            raise SystemExit(f"{s} : seuil 2 m = {seuil} trop près du plafond {PLAFOND} des marges suivies")
         g = S.gabarit(seuil)
         c = carte(S, s, *axes[s], seuil, sil, sorted(S.par_paire))
         r = resume(c, sites)
         prov = sorted(set(sites[s].d13) | {d for x in (r["corps"], r["tout"]) if x and x["cause"] in sites
                                            for d in sites[x["cause"]].d13})
         sortie_segs[s] = {
+            "statut": st, **({"raison": R["reportes"][s]} if st == "reporté" else {}),
             "gabarit": {"plages": ce.rle([tuple(int(v) for v in n) for n in S.idx[g]]), "noeuds": int(g.sum()),
                         "seuil_cm": round(seuil, 4), "repere": "os au repos (repère squelette), nœuds h·(i, j, k)"},
             "volume_cm3": round(float(g.sum()) * h ** 3, 2), "marge_cm": m,
-            "convergence": {"niveaux": hist[s], "converge": ok, "variation_volume": dv, "variation_carte_cm": dt},
+            "convergence": {"niveaux": hist[s], "niveaux_plan_seuil_0_5": hist_plan[s], "converge": ok,
+                            "variation_volume": dv, "variation_carte_cm": dt},
             "carte": c, "resume": r, "provisoire": prov,
             "pose_reference": [[round(float(x), 6) for x in l] for l in S.T_ref.tolist()]}
-        journal(f"{s} : m = {m} cm, {int(g.sum())} nœuds, corps {r['corps']}, tout {r['tout']}")
+        journal(f"{s} : {st}, m = {m} cm, {int(g.sum())} nœuds, corps {r['corps']}, tout {r['tout']}")
 
     # --- paires : comptes, poses témoins
     rec_paires = {}
@@ -1096,6 +1170,7 @@ def mode_final(a):
         ids = sp["ddl"]
         arts = ce.articulations_du_chemin(cin, ids)
         kp = (3 if cle in plan["niveau3"] else 2) if cle in plan["retenues"] else 0
+        kp = max([kp] + [e["k"] for e in essais.values() if cle in e["paires"]])
         niveaux = []
         for k in range(kp + 1):
             cpt = res[cle].compte(k)
@@ -1194,7 +1269,7 @@ def mode_final(a):
         "ossature_points": {s: [[round(float(x), 3) for x in p] for p in ctx["pts_ci"][s]] for s in sorted(ctx["pts_ci"])},
         "exclusions_admissibilite": [list(e) for e in sorted(ctx["exclusions"])],
         "plan": {"a_raffiner": sorted(plan["a_raffiner"]), "niveau3": plan["niveau3"],
-                 "segments_niveau3": sorted(plan["segments_niveau3"])},
+                 "segments_niveau3": sorted(plan["segments_niveau3"]), "essais_regle_d_arret": essais},
         "paires": rec_paires, "segments": sortie_segs, "affinage_spatial": affinage,
         "verification_exacte": {"mesures": len(verif),
                                 "distance_min_cm": min((v["distance_min_cm"] for v in verif), default=None),

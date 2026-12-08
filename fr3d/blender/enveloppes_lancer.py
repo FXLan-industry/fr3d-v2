@@ -76,9 +76,13 @@ def taches_affinage(resultats, cle, kmax):
 
 def executer(taches, a, etiquette):
     """Répartit les tâches en lots (les plus coûteuses d'abord) et les fait faire par `processus` Blender en parallèle."""
-    if not taches:
-        return
     dossier = Path(a.cache)
+    faites = {p.name for p in (dossier / "resultats").glob("*.json")}
+    taches = [t for t in taches if (f"{t['cle'].replace(' / ', '__').replace('.', '_')}__k{t['k']}__t{t['tranche']}.json"
+                                    if t["type"] == "niveau" else "") not in faites]
+    if not taches:
+        journal(f"{etiquette} : rien à faire (tâches déjà faites)")
+        return
     taches = sorted(taches, key=lambda t: -t["cout"])
     total = sum(t["cout"] for t in taches)
     cible = total / (a.processus * 4)
@@ -115,6 +119,8 @@ def main():
     p.add_argument("--mesures", required=True)
     p.add_argument("--cache", default=str(RACINE / "out" / "enveloppes"))
     p.add_argument("--processus", type=int, default=12)
+    p.add_argument("--jusqu-a", dest="jusqu_a", choices=("essai", "final"), default="final",
+                   help="« essai » : s'arrêter après les tâches de l'essai de la règle d'arrêt (sans assemblage)")
     a = p.parse_args()
     dossier = Path(a.cache)
     (dossier / "resultats").mkdir(parents=True, exist_ok=True)
@@ -139,12 +145,17 @@ def main():
     plan = json.loads(plan_f.read_text(encoding="utf-8"))
     journal(f"plan : {len(plan['retenues'])} paires retenues, niveau 3 pour {len(plan['niveau3'])}")
     executer(taches_niveau(cin, meta["ref"], specs, {c: [3] for c in plan["niveau3"] if 3 not in plan0[c]}), a, "niveau3")
-    kmax = {c: (3 if c in plan["niveau3"] else 2) if c in plan["retenues"] else 0 for c in specs}
-    aff = []
-    for v in ("thorax", seg_af.replace("bras", "avant_bras")):
-        cle = " / ".join(sorted((seg_af, v)))
-        aff += taches_affinage(dossier / "resultats", cle, kmax[cle])
-    executer(aff, a, "affinage")
+    # essai de la règle d'arrêt (révision 5, § 3.7) : le niveau nommé pour les paires retenues du segment nommé, de son
+    # côté seulement (enveloppes.faire_tache) ; le raffinement spatial (§ 3.6) n'est plus refait (révision 5, point 4)
+    essai = {}
+    for s, k in ce.REGLE["borne_superieure"].items():
+        for c in plan["retenues"]:
+            if s in (specs[c]["a"], specs[c]["b"]):
+                essai.setdefault(c, []).append(k)
+    executer(taches_niveau(cin, meta["ref"], specs, essai), a, "essai")
+    if a.jusqu_a == "essai":
+        journal(f"essai fait — durée totale {time.time() - t_debut:.0f} s")
+        return
     if blender(["--mode", "final", "--resultats", str(dossier / "resultats"), "--mesures", a.mesures, *commun],
                dossier / "final.log") != 0:
         raise SystemExit(f"assemblage en échec : {dossier / 'final.log'}")

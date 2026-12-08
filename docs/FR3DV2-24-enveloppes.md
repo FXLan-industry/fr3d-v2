@@ -317,6 +317,29 @@ y déplace le bout des doigts de ~1,05 θ cm.
   passe à part » ; les paires main / doigts contre la cuisse et le bassin restent calculées (elles entaillent la cuisse
   et le bassin : les retirer agrandirait ces enveloppes).
 
+*Révision 5 bis — précisions d'application, écrites et committées avant tout calcul de la passe de découplage.* Le texte
+ci-dessus ne tranchait pas quatre points ; ils le sont ici, avant de lire le moindre chiffre.
+
+1. **Le champ comparé.** `s` est, pour chaque nœud candidat, le minimum sur les paires de `d_B − d_A`, tel que les
+   tâches l'ont gardé : lu dans **[−1 cm ; plafond]**. Sous −1 cm un nœud est figé et n'est plus suivi (§ 3.3, sa valeur
+   n'est pas exacte), au-dessus du plafond (4,5 cm) sa marge n'est pas affinée (un nœud jamais passé sous le plafond
+   vaut le plafond). Les nœuds jugés sont les candidats dont `s` est sous le plafond à l'un des deux niveaux ; un nœud
+   qui passe sous le plafond compte pour (plafond − s), ce qui sous-estime son écart réel : c'est le seul biais, publié.
+2. **Le seuil couplé de la comparaison (étape 2).** `2 × max(0,25 ; 2 Δt)`, où Δt est la variation maximale d'une case
+   entre les deux derniers niveaux **des cartes au seuil 0,5 cm** (celles qui ont produit Δt dans le calcul d'origine),
+   aux niveaux retenus par la règle d'origine (3 pour un segment touché par une paire de niveau 3, 2 sinon). Les deux
+   gabarits sont lus sur le **même** champ `s`, seul le seuil change. Écarts publiés : volume en %
+   (`(V_fixe − V_couplé) / V_couplé`, c'est lui qui juge à 1 %), et pour la carte : l'écart maximal d'une case (cm) et
+   l'écart de l'épaisseur moyenne des cases (%). Le choix des paires de niveau 3 reste lu au seuil 0,5 cm, comme il a
+   été fait (la révision 5 ne retire aucun calcul).
+3. **L'essai de la cuisse (étape 3).** Les tâches du niveau 4 ne calculent que le côté `cuisse.L` des paires retenues
+   de la cuisse ; dans l'assemblage, ces paires sont lues au niveau 4 pour la cuisse et à leur niveau (3) pour l'autre
+   bout. Sa convergence est jugée entre les niveaux 3 et 4. **Nombre d'essais : un, et un seul calcul** ; s'il échoue
+   pour une cause technique (tâche en erreur), il est relancé une fois sur la même hypothèse, jamais avec d'autres
+   paramètres. Le niveau 5 (≤ 0,75°, 2,7 millions de poses par paire) n'est pas tenté.
+4. **`main.L`** reste dans l'artefact avec son gabarit et sa carte calculés comme pour les autres segments, mais statut
+   `reporté` : rien n'en est publié dans la vue, et ses chiffres ne sont pas une enveloppe.
+
 ## 4. Marges
 
 | marge | valeur | où |
@@ -356,8 +379,8 @@ sa direction au repos. On publie deux minima par segment : sur toute la carte, e
 | 3 | incluse dans la silhouette | chaque nœud du gabarit, porté par la pose de référence (recalculée en Python), tombe dans la silhouette (gabarit de la silhouette versionné) |
 | 4 | aucune pénétration | aux poses témoins de chaque paire retenue (recalculées en Python depuis les DDL) : aucun point de l'ossature du voisin, aucun nœud de l'enveloppe du voisin, ne tombe sur un nœud intérieur du gabarit |
 | 5 | cardinalité | nombre d'échantillons de chaque paire et de chaque niveau = formule de § 3.2 ; pas ≤ 6° au niveau retenu ; repos admissible |
-| 6 | convergence | monotonie (volume entamé croissant), critère de § 3.4 tenu au niveau retenu pour chaque segment |
-| 7 | marge | `m_A` appliquée = la formule de § 3.5 avec les chiffres de l'artefact |
+| 6 | convergence | monotonie (volume entamé croissant) ; statut de la révision 5 (§ 3.7) redonné par la règle : `convergé`, `borne supérieure` (segment nommé, à son essai), `reporté` (avec sa raison) ; tout autre cas échoue |
+| 7 | marge | `m` appliquée = la marge fixe de la révision 5 (0,175 cm), gabarit extrait au seuil 2 m |
 | 8 | recoupement | pour chaque entrée de la table des dégagements dont un témoin est sur un segment calculé : épaisseur de l'enveloppe le long de la normale ≤ moitié du dégagement + h / 2 |
 
 Chaque contrôle a sa preuve du rouge (test qui échoue quand le contrôle est neutralisé), § 9.
