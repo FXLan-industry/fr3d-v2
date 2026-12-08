@@ -113,7 +113,52 @@ def geometrie_et_controles(b: Build) -> dict:
     controles_main(b, rapport)
     controles_etape8(b, rapport)
     controles_passe_pied(b, rapport)
+    controles_enveloppes(b, rapport)
     return rapport
+
+
+def controles_enveloppes(b: Build, rapport: dict):
+    """FR3DV2-24, phase 1 (docs/FR3DV2-24-enveloppes.md § 6) : les huit propriétés de l'artefact d'enveloppes, vérifiées
+    en Python pur (poses témoins recalculées depuis les DDL), et la vue générée de la carte des épaisseurs."""
+    from fr3d.checks import enveloppes as ce
+    rapport["enveloppes"] = []
+    chemin = RACINE / ce.ARTEFACT
+    if not chemin.is_file():
+        b.etape("FR3DV2-24 — artefact d'enveloppes", [f"{ce.ARTEFACT} absent"])
+        return
+    art = json.loads(chemin.read_text(encoding="utf-8"))
+    table = json.loads((RACINE / "fr3d/articulations/degagements.json").read_text(encoding="utf-8"))
+    cin = ce.Cinematique(ce.ddl_depuis_artefacts(RACINE))
+
+    def etape(titre, lignes_err):
+        lignes, err = lignes_err
+        for ligne in lignes:
+            print(f"        {ligne}")
+        b.etape(titre, err)
+        rapport["enveloppes"].append({"controle": titre, "mesures": lignes, "erreurs": err})
+
+    etape("FR3DV2-24 — 1. butées : chaque DDL borné par les butées relues dans les artefacts", ce.controle_butees(art, RACINE))
+    etape("FR3DV2-24 — 2. enveloppe non vide, carte complète, pour chaque segment de coque", ce.controle_non_vide(art))
+    etape("FR3DV2-24 — 3. enveloppe incluse dans la silhouette (pose de référence recalculée)",
+          ce.controle_silhouette(art, cin))
+    etape("FR3DV2-24 — 4. aucune pénétration d'un voisin (ossature, enveloppe) aux poses témoins recalculées",
+          ce.controle_penetration(art, cin))
+    etape("FR3DV2-24 — 5. cardinalité de l'échantillonnage, pas ≤ 6°, repos admissible", ce.controle_cardinalite(art, cin))
+    etape("FR3DV2-24 — 6. convergence : monotonie et statut (convergé, sur preuve, poches retirées par prudence, "
+          "reporté)", ce.controle_convergence(art))
+    etape("FR3DV2-24 — 7. marge appliquée = marge fixe 0,175 cm (révision 5), gabarit au seuil 2 m", ce.controle_marge(art))
+    etape("FR3DV2-24 — 8. recoupement avec la table des dégagements (enveloppe ≤ moitié du dégagement)",
+          ce.controle_recoupement(art, table))
+    vue = (RACINE / ce.VUE).read_text(encoding="utf-8") if (RACINE / ce.VUE).is_file() else None
+    etape("FR3DV2-24 — vue de la carte des épaisseurs régénérée et identique",
+          ([f"{ce.VUE} : {'identique' if vue == ce.vue_texte(art) else 'DIFFÉRENTE ou absente'}"],
+           [] if vue == ce.vue_texte(art) else [f"{ce.VUE} périmée : python -m fr3d.checks.enveloppes --vue"]))
+    etape("FR3DV2-24 — scène du balayage sans erreur (concordance cinématique, vérification exacte)",
+          ([f"concordance : écart {art['concordance_cinematique']['ecart_max']:.2e} ; vérification exacte : "
+            f"{art['verification_exacte']['mesures']} mesures, min {art['verification_exacte']['distance_min_cm']} cm ; "
+            f"durées {art['durees']}"],
+           list(art["erreurs"]) + ([] if (art["verification_exacte"]["distance_min_cm"] or 0) > 0 else
+                                   ["vérification exacte : pénétration"])))
 
 
 # Non-régression de la passe du pied (docs/FR3DV2-4-passe-pied.md § 7) : (libellé, artefact ou None, chemin, attendu,
