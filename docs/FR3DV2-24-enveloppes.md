@@ -385,7 +385,14 @@ sa direction au repos. On publie deux minima par segment : sur toute la carte, e
 
 Chaque contrôle a sa preuve du rouge (test qui échoue quand le contrôle est neutralisé), § 9.
 
-## 7. Passe de découplage (révision 5) — étape 2 : la règle d'arrêt a joué
+## 7. Passe de découplage (révision 5)
+
+### 7.1 Seuil couplé contre seuil fixe — documentation du biais, ne juge plus
+
+*Décision de Tony (2026-12-08, après le premier tour) : cette comparaison ne sert plus de test.* Les valeurs au seuil
+couplé étaient elles-mêmes biaisées par le seuil (l'avant-bras à +186,7 % est le seuil couplé qui mangeait
+l'enveloppe) ; on ne juge pas un calcul neuf contre un calcul faux. Elle reste ici comme mesure du biais. L'option A est
+retenue : `m = 0,175 cm` fixe, pas de retour à 0,25 cm. Le test est celui de § 7.2.
 
 Calculée sur le cache et les résultats des tâches existants (rien de recalculé), code `e6b44da` (révision 5 et 5 bis
 committées avant le calcul), en 14 s :
@@ -408,10 +415,10 @@ tibia.L 6 358, thorax 35 628 : les nombres du premier assemblage).
 | tête | 2 | 0,00 | 0,5 | 2 365,8 | 2 401,9 | **+1,5 %** | 3,15 cm | +5,1 % |
 | bassin | 3 | 0,15 | 0,6 | 555,3 | 668,3 | **+20,4 %** | 4,60 cm | +29,3 % |
 
-**Les huit segments dépassent 1 % : la passe s'arrête ici** (règle de § 3.7). L'étape 3 (cuisse.L au niveau 4) n'est
-pas lancée ; aucun gabarit n'est publié (`enveloppes.json` n'est pas écrit).
+Au premier tour, les huit segments dépassant 1 %, la passe s'est arrêtée là (règle de § 3.7, écrite avant). Cette
+règle est retirée par la décision ci-dessus ; elle ne compte plus.
 
-**Lecture (constat, pas une décision).** Ce n'est pas la convergence qui bouge : au seuil fixe, le champ est aussi
+**Lecture.** Ce n'est pas la convergence qui bouge : au seuil fixe, le champ est aussi
 stable qu'au seuil couplé (99e centile de `|s_3 − s_2|` : thorax 0,016 cm, bras 0,011, bassin 0,053, tibia 0,0003 ;
 seuls la cuisse, 0,30 cm, et la carte de l'avant-bras, 1,10 cm, ne tiennent pas). C'est le **seuil lui-même** qui
 déplace la frontière : abaisser `2 m` de 0,5 à 0,35 cm ajoute tous les nœuds dont `s` est dans [0,35 ; 0,5[, une
@@ -421,7 +428,51 @@ règle « ≤ 1 % entre les deux seuils » mesure donc la sensibilité de l'enve
 découplage ; avec ce critère, un seuil fixe sensiblement différent de 0,5 cm ne pouvait pas passer pour le cou, le
 pied ou le bassin.
 
-**Ce qui reste à trancher (Tony).** Soit garder `m = 0,175 cm` et remplacer le critère de l'étape 2 par la stabilité du
-champ au seuil fixe (déjà mesurée, ci-dessus) ; soit garder la marge à 0,25 cm (`2 m = 0,5`, la valeur qui ne dépend
-déjà pas de Δt pour sept segments sur huit) comme marge fixe — l'écart de l'étape 2 serait alors nul partout sauf pour
-l'avant-bras et le bassin, les deux seuls que Δt avait tirés au-dessus. Aucune des deux n'est appliquée ici.
+### 7.2 Le test : convergence n → n+1 au seuil fixe — avant_bras.L ne converge pas, la passe s'arrête
+
+**Point de méthode, vérifié avant de conclure.** Les tâches ne dépendent d'aucun seuil : chacune garde, pour chaque
+nœud, la marge minimale `d_B − d_A` sur ses poses, exacte sous le plafond de 4,5 cm. La carte au seuil fixe (0,35 cm)
+se lit donc sur le cache tel qu'il est, sans aucune pose manquante. La seule trace du seuil couplé est le **choix des
+paires de niveau 3** (fait au seuil 0,5 cm, § 3.4) : cou, pied et tête sont jugés entre les niveaux 1 et 2, les autres
+entre 2 et 3 (« les deux derniers niveaux retenus », § 3.7). Aucun balayage n'a été relancé.
+
+Critère de la révision 5 (§ 3.7, point 2), appliqué tel qu'écrit : carte ≤ 0,25 cm **et** p99 du champ ≤ 0,25 cm. Calcul
+sur le cache en 14 s (même commande, `--comparer`) ; chiffres bruts, cases qui bougent et leur cause :
+`fr3d/articulations/enveloppes_decouplage.json`, clé `convergence_seuil_fixe`.
+
+| segment | pas | carte : variation max (≤ 0,25) | champ : p99 (≤ 0,25) | champ : max | nœuds suivis | volume au seuil fixe (cm³) | verdict | biais couplé / fixe (§ 7.1, documentation) |
+|---|---|---:|---:|---:|---:|---:|---|---:|
+| cou | 1 → 2 | 0,05 | 0,001 | 0,055 | 79 123 | 58,0 → 57,8 | **convergé** | +65,6 % |
+| pied.L | 1 → 2 | 0,00 | 0,010 | 0,064 | 8 262 | 204,8 → 204,8 | **convergé** | +17,9 % |
+| tibia.L | 2 → 3 | 0,00 | 0,0003 | 0,022 | 29 233 | 839,0 → 839,0 | **convergé** | +5,6 % |
+| bras.L | 2 → 3 | 0,05 | 0,011 | 0,055 | 75 739 | 506,9 → 506,5 | **convergé** | +5,8 % |
+| avant_bras.L | 2 → 3 | **1,10** | 0,097 | 0,454 | 26 498 | 143,9 → 140,1 | **non convergé** | +186,7 % |
+| thorax | 2 → 3 | 0,05 | 0,016 | 0,117 | 157 258 | 4 637,9 → 4 635,4 | **convergé** | +4,1 % |
+| tête | 1 → 2 | 0,05 | 0,038 | 0,077 | 42 077 | 2 402,1 → 2 401,9 | **convergé** | +1,5 % |
+| bassin | 2 → 3 | 0,10 | 0,053 | 0,369 | 142 499 | 674,3 → 668,3 | **convergé** | +20,4 % |
+
+**avant_bras.L : carte 1,10 cm > 0,25 cm, non convergé.** Le champ, lui, tient (p99 0,097 cm). Ce sont quelques cases
+de la carte qui bougent, et elles ont toutes la même origine, l'avant-bras pendant contre la hanche (zone « bras contre
+la hanche », colonne A1 seule) :
+
+| case | niveau 2 → niveau 3 | cause au niveau 3 |
+|---|---|---|
+| t = 0,3, médial-avant | 2,10 → 1,00 cm | bassin |
+| t = 0,4, avant | 0,85 → 0,00 cm | bassin |
+| t = 0,5, arrière | 1,35 → 1,00 cm | cuisse.L |
+
+C'est le mécanisme de la cuisse (§ 3.4, révision 4) : à 40–60 cm des rotules lombaires, un pas de grille de A1 déplace
+beaucoup le bassin et la cuisse par rapport à l'avant-bras pendant. **La passe s'arrête ici, comme demandé** : l'étape
+3 (cuisse.L au niveau 4) n'est pas lancée, aucun essai n'est consommé, et l'assemblage n'est pas tenté.
+L'assemblage le refuserait de toute façon : il exige un statut pour chaque segment, et la règle ne nomme pas
+l'avant-bras en « borne supérieure ». `enveloppes.json` reste donc absent.
+
+**À discuter, pas tranché ici.** La règle écrite (§ 3.7) ne donne d'essai qu'à `cuisse.L`. Pour l'avant-bras, les options
+qui se présentent sont les suivantes :
+(a) lui donner le même traitement que la cuisse : un essai au niveau 4 sur ses paires retenues contre le bassin et la
+cuisse, de son côté seulement, avec « borne supérieure » s'il ne tient pas ;
+(b) le déclarer « borne supérieure » au niveau 3, sans calcul de plus.
+**Coût estimé de (a)**, mesuré sur les durées du niveau 3 : avant_bras.L / bassin 578 s et avant_bras.L / cuisse.L 441 s
+de calcul pour 38 580 poses chacune. Le niveau 4 a 8 fois plus de poses, soit environ 4 600 + 3 500 ≈ 8 100 s de calcul,
+≈ 15 à 20 min sur 12 processus Blender. On peut le lancer avec le même lanceur, en même temps que l'essai de la cuisse
+(niveau 3 de ses 8 paires retenues : 3 690 s, donc ≈ 30 000 s de calcul au niveau 4, ≈ 45 min sur 12 processus).

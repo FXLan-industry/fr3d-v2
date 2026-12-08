@@ -1,123 +1,492 @@
 {
  "ticket": "FR3DV2-24",
- "passe": "révision 5, étape 2 : seuil couplé contre seuil fixe (docs/FR3DV2-24-enveloppes.md § 3.7 et § 7)",
+ "passe": "révision 5 : convergence n -> n+1 au seuil fixe (le test), et seuil couplé / seuil fixe (documentation du biais seulement) — docs/FR3DV2-24-enveloppes.md § 7",
  "commande": "blender -b --factory-startup --python-exit-code 1 --python fr3d/blender/enveloppes.py -- --mode final --cache out/enveloppes --resultats out/enveloppes/resultats --comparer <fichier>",
- "code": "e6b44da",
- "segments": {
+ "convergence_seuil_fixe": {
   "cou": {
-   "niveau": 2,
-   "delta_t_seuil_0_5_cm": 0.05,
-   "couple_seuil_cm": 0.5,
-   "couple_volume_cm3": 34.875,
-   "fixe_seuil_cm": 0.35,
-   "fixe_volume_cm3": 57.75,
-   "ecart_volume": 0.655914,
-   "carte_ecart_max_cm": 3.25,
-   "carte_moyenne_couple_cm": 0.5517,
-   "carte_moyenne_fixe_cm": 0.7504,
-   "ecart_carte_moyenne": 0.3603
+   "pas": [
+    1,
+    2
+   ],
+   "volumes_cm3": [
+    58.75,
+    58.0,
+    57.75
+   ],
+   "variation_carte_cm": 0.05,
+   "champ_p99_cm": 0.0012,
+   "champ_max_cm": 0.0552,
+   "champ_noeuds_suivis": 79123,
+   "variation_volume": 0.004329,
+   "converge": true,
+   "cases_qui_bougent": [
+    {
+     "ecart_cm": 0.05,
+     "t": 0.6,
+     "secteur": 8,
+     "direction": "arrière",
+     "avant_cm": 0.5,
+     "apres_cm": 0.45,
+     "cause_au_dernier_niveau": "tete"
+    },
+    {
+     "ecart_cm": 0.0,
+     "t": 1.0,
+     "secteur": 15,
+     "direction": "avant-droite",
+     "avant_cm": 0.0,
+     "apres_cm": 0.0,
+     "cause_au_dernier_niveau": "tete"
+    },
+    {
+     "ecart_cm": 0.0,
+     "t": 1.0,
+     "secteur": 14,
+     "direction": "droite-avant",
+     "avant_cm": 0.0,
+     "apres_cm": 0.0,
+     "cause_au_dernier_niveau": "tete"
+    }
+   ]
   },
   "pied.L": {
-   "niveau": 2,
-   "delta_t_seuil_0_5_cm": 0.05,
-   "couple_seuil_cm": 0.5,
-   "couple_volume_cm3": 173.625,
-   "fixe_seuil_cm": 0.35,
-   "fixe_volume_cm3": 204.75,
-   "ecart_volume": 0.179266,
-   "carte_ecart_max_cm": 0.25,
-   "carte_moyenne_couple_cm": 0.3635,
-   "carte_moyenne_fixe_cm": 0.4615,
-   "ecart_carte_moyenne": 0.269841
+   "pas": [
+    1,
+    2
+   ],
+   "volumes_cm3": [
+    204.875,
+    204.75,
+    204.75
+   ],
+   "variation_carte_cm": 0.0,
+   "champ_p99_cm": 0.0101,
+   "champ_max_cm": 0.0638,
+   "champ_noeuds_suivis": 8262,
+   "variation_volume": 0.0,
+   "converge": true,
+   "cases_qui_bougent": [
+    {
+     "ecart_cm": 0.0,
+     "t": 1.0,
+     "secteur": 15,
+     "direction": "haut-avant",
+     "avant_cm": 0.0,
+     "apres_cm": 0.0,
+     "cause_au_dernier_niveau": "orteils.L"
+    },
+    {
+     "ecart_cm": 0.0,
+     "t": 1.0,
+     "secteur": 14,
+     "direction": "latéral-haut",
+     "avant_cm": 0.0,
+     "apres_cm": 0.0,
+     "cause_au_dernier_niveau": "orteils.L"
+    },
+    {
+     "ecart_cm": 0.0,
+     "t": 1.0,
+     "secteur": 13,
+     "direction": "latéral",
+     "avant_cm": 0.0,
+     "apres_cm": 0.0,
+     "cause_au_dernier_niveau": "orteils.L"
+    }
+   ]
   },
   "tibia.L": {
-   "niveau": 3,
-   "delta_t_seuil_0_5_cm": 0.0,
-   "couple_seuil_cm": 0.5,
-   "couple_volume_cm3": 794.75,
-   "fixe_seuil_cm": 0.35,
-   "fixe_volume_cm3": 839.0,
-   "ecart_volume": 0.055678,
-   "carte_ecart_max_cm": 1.15,
-   "carte_moyenne_couple_cm": 1.7223,
-   "carte_moyenne_fixe_cm": 1.8117,
-   "ecart_carte_moyenne": 0.051939
+   "pas": [
+    2,
+    3
+   ],
+   "volumes_cm3": [
+    839.5,
+    839.0,
+    839.0,
+    839.0
+   ],
+   "variation_carte_cm": 0.0,
+   "champ_p99_cm": 0.0003,
+   "champ_max_cm": 0.0224,
+   "champ_noeuds_suivis": 29233,
+   "variation_volume": 0.0,
+   "converge": true,
+   "cases_qui_bougent": [
+    {
+     "ecart_cm": 0.0,
+     "t": 1.0,
+     "secteur": 15,
+     "direction": "avant-latéral",
+     "avant_cm": 0.0,
+     "apres_cm": 0.0,
+     "cause_au_dernier_niveau": "talus.L"
+    },
+    {
+     "ecart_cm": 0.0,
+     "t": 1.0,
+     "secteur": 14,
+     "direction": "latéral-avant",
+     "avant_cm": 1.15,
+     "apres_cm": 1.15,
+     "cause_au_dernier_niveau": "silhouette"
+    },
+    {
+     "ecart_cm": 0.0,
+     "t": 1.0,
+     "secteur": 13,
+     "direction": "latéral-avant",
+     "avant_cm": 1.0,
+     "apres_cm": 1.0,
+     "cause_au_dernier_niveau": "silhouette"
+    }
+   ]
   },
   "bras.L": {
-   "niveau": 3,
-   "delta_t_seuil_0_5_cm": 0.05,
-   "couple_seuil_cm": 0.5,
-   "couple_volume_cm3": 478.875,
-   "fixe_seuil_cm": 0.35,
-   "fixe_volume_cm3": 506.5,
-   "ecart_volume": 0.057687,
-   "carte_ecart_max_cm": 2.35,
-   "carte_moyenne_couple_cm": 1.519,
-   "carte_moyenne_fixe_cm": 1.6181,
-   "ecart_carte_moyenne": 0.065204
+   "pas": [
+    2,
+    3
+   ],
+   "volumes_cm3": [
+    510.125,
+    507.875,
+    506.875,
+    506.5
+   ],
+   "variation_carte_cm": 0.05,
+   "champ_p99_cm": 0.011,
+   "champ_max_cm": 0.0553,
+   "champ_noeuds_suivis": 75739,
+   "variation_volume": 0.00074,
+   "converge": true,
+   "cases_qui_bougent": [
+    {
+     "ecart_cm": 0.05,
+     "t": 0.8,
+     "secteur": 12,
+     "direction": "latéral",
+     "avant_cm": 4.15,
+     "apres_cm": 4.1,
+     "cause_au_dernier_niveau": "thorax"
+    },
+    {
+     "ecart_cm": 0.05,
+     "t": 0.4,
+     "secteur": 12,
+     "direction": "latéral",
+     "avant_cm": 2.85,
+     "apres_cm": 2.8,
+     "cause_au_dernier_niveau": "thorax"
+    },
+    {
+     "ecart_cm": 0.05,
+     "t": 0.1,
+     "secteur": 4,
+     "direction": "médial",
+     "avant_cm": 0.75,
+     "apres_cm": 0.7,
+     "cause_au_dernier_niveau": "thorax"
+    }
+   ]
   },
   "avant_bras.L": {
-   "niveau": 3,
-   "delta_t_seuil_0_5_cm": 0.35,
-   "couple_seuil_cm": 1.4,
-   "couple_volume_cm3": 48.875,
-   "fixe_seuil_cm": 0.35,
-   "fixe_volume_cm3": 140.125,
-   "ecart_volume": 1.867008,
-   "carte_ecart_max_cm": 3.35,
-   "carte_moyenne_couple_cm": 0.23,
-   "carte_moyenne_fixe_cm": 1.2393,
-   "ecart_carte_moyenne": 4.388199
+   "pas": [
+    2,
+    3
+   ],
+   "volumes_cm3": [
+    160.5,
+    146.875,
+    143.875,
+    140.125
+   ],
+   "variation_carte_cm": 1.1,
+   "champ_p99_cm": 0.0968,
+   "champ_max_cm": 0.4537,
+   "champ_noeuds_suivis": 26498,
+   "variation_volume": 0.026762,
+   "converge": false,
+   "cases_qui_bougent": [
+    {
+     "ecart_cm": 1.1,
+     "t": 0.3,
+     "secteur": 3,
+     "direction": "médial-avant",
+     "avant_cm": 2.1,
+     "apres_cm": 1.0,
+     "cause_au_dernier_niveau": "bassin"
+    },
+    {
+     "ecart_cm": 0.85,
+     "t": 0.4,
+     "secteur": 0,
+     "direction": "avant",
+     "avant_cm": 0.85,
+     "apres_cm": 0.0,
+     "cause_au_dernier_niveau": "bassin"
+    },
+    {
+     "ecart_cm": 0.35,
+     "t": 0.5,
+     "secteur": 9,
+     "direction": "arrière",
+     "avant_cm": 1.35,
+     "apres_cm": 1.0,
+     "cause_au_dernier_niveau": "cuisse.L"
+    }
+   ]
   },
   "thorax": {
-   "niveau": 3,
-   "delta_t_seuil_0_5_cm": 0.05,
-   "couple_seuil_cm": 0.5,
-   "couple_volume_cm3": 4453.5,
-   "fixe_seuil_cm": 0.35,
-   "fixe_volume_cm3": 4635.375,
-   "ecart_volume": 0.040839,
-   "carte_ecart_max_cm": 1.15,
-   "carte_moyenne_couple_cm": 2.2317,
-   "carte_moyenne_fixe_cm": 2.3725,
-   "ecart_carte_moyenne": 0.063107
+   "pas": [
+    2,
+    3
+   ],
+   "volumes_cm3": [
+    4715.75,
+    4654.5,
+    4637.875,
+    4635.375
+   ],
+   "variation_carte_cm": 0.05,
+   "champ_p99_cm": 0.0162,
+   "champ_max_cm": 0.117,
+   "champ_noeuds_suivis": 157258,
+   "variation_volume": 0.000539,
+   "converge": true,
+   "cases_qui_bougent": [
+    {
+     "ecart_cm": 0.05,
+     "t": 0.5,
+     "secteur": 6,
+     "direction": "gauche-arrière",
+     "avant_cm": 0.95,
+     "apres_cm": 0.9,
+     "cause_au_dernier_niveau": "bras.L"
+    },
+    {
+     "ecart_cm": 0.0,
+     "t": 1.0,
+     "secteur": 15,
+     "direction": "avant-droite",
+     "avant_cm": 0.0,
+     "apres_cm": 0.0,
+     "cause_au_dernier_niveau": "cou"
+    },
+    {
+     "ecart_cm": 0.0,
+     "t": 1.0,
+     "secteur": 14,
+     "direction": "droite-avant",
+     "avant_cm": 0.0,
+     "apres_cm": 0.0,
+     "cause_au_dernier_niveau": "cou"
+    }
+   ]
   },
   "tete": {
-   "niveau": 2,
-   "delta_t_seuil_0_5_cm": 0.0,
-   "couple_seuil_cm": 0.5,
-   "couple_volume_cm3": 2365.75,
-   "fixe_seuil_cm": 0.35,
-   "fixe_volume_cm3": 2401.875,
-   "ecart_volume": 0.01527,
-   "carte_ecart_max_cm": 3.15,
-   "carte_moyenne_couple_cm": 3.309,
-   "carte_moyenne_fixe_cm": 3.479,
-   "ecart_carte_moyenne": 0.051375
+   "pas": [
+    1,
+    2
+   ],
+   "volumes_cm3": [
+    2402.875,
+    2402.125,
+    2401.875
+   ],
+   "variation_carte_cm": 0.05,
+   "champ_p99_cm": 0.0383,
+   "champ_max_cm": 0.0766,
+   "champ_noeuds_suivis": 42077,
+   "variation_volume": 0.000104,
+   "converge": true,
+   "cases_qui_bougent": [
+    {
+     "ecart_cm": 0.05,
+     "t": 0.1,
+     "secteur": 13,
+     "direction": "droite-avant",
+     "avant_cm": 0.25,
+     "apres_cm": 0.2,
+     "cause_au_dernier_niveau": "cou"
+    },
+    {
+     "ecart_cm": 0.05,
+     "t": 0.1,
+     "secteur": 3,
+     "direction": "gauche-avant",
+     "avant_cm": 0.25,
+     "apres_cm": 0.2,
+     "cause_au_dernier_niveau": "cou"
+    },
+    {
+     "ecart_cm": 0.0,
+     "t": 0.3,
+     "secteur": 15,
+     "direction": "avant-droite",
+     "avant_cm": 5.2,
+     "apres_cm": 5.2,
+     "cause_au_dernier_niveau": "silhouette"
+    }
+   ]
   },
   "bassin": {
-   "niveau": 3,
-   "delta_t_seuil_0_5_cm": 0.15,
-   "couple_seuil_cm": 0.6,
-   "couple_volume_cm3": 555.25,
-   "fixe_seuil_cm": 0.35,
-   "fixe_volume_cm3": 668.25,
-   "ecart_volume": 0.203512,
-   "carte_ecart_max_cm": 4.6,
-   "carte_moyenne_couple_cm": 1.881,
-   "carte_moyenne_fixe_cm": 2.432,
-   "ecart_carte_moyenne": 0.2929
+   "pas": [
+    2,
+    3
+   ],
+   "volumes_cm3": [
+    792.875,
+    691.0,
+    674.25,
+    668.25
+   ],
+   "variation_carte_cm": 0.1,
+   "champ_p99_cm": 0.0526,
+   "champ_max_cm": 0.3691,
+   "champ_noeuds_suivis": 142499,
+   "variation_volume": 0.008979,
+   "converge": true,
+   "cases_qui_bougent": [
+    {
+     "ecart_cm": 0.1,
+     "t": 0.2,
+     "secteur": 13,
+     "direction": "droite-avant",
+     "avant_cm": 3.85,
+     "apres_cm": 3.75,
+     "cause_au_dernier_niveau": "avant_bras.R"
+    },
+    {
+     "ecart_cm": 0.1,
+     "t": 0.2,
+     "secteur": 3,
+     "direction": "gauche-avant",
+     "avant_cm": 3.85,
+     "apres_cm": 3.75,
+     "cause_au_dernier_niveau": "avant_bras.L"
+    },
+    {
+     "ecart_cm": 0.1,
+     "t": 0.3,
+     "secteur": 13,
+     "direction": "droite-avant",
+     "avant_cm": 0.65,
+     "apres_cm": 0.55,
+     "cause_au_dernier_niveau": "avant_bras.R"
+    }
+   ]
   }
  },
- "regle_arret": 0.01,
- "arret": [
-  "cou",
-  "pied.L",
-  "tibia.L",
-  "bras.L",
-  "avant_bras.L",
-  "thorax",
-  "tete",
-  "bassin"
- ]
+ "non_convergents": [
+  "avant_bras.L"
+ ],
+ "documentation_du_biais": {
+  "segments": {
+   "cou": {
+    "niveau": 2,
+    "delta_t_seuil_0_5_cm": 0.05,
+    "couple_seuil_cm": 0.5,
+    "couple_volume_cm3": 34.875,
+    "fixe_seuil_cm": 0.35,
+    "fixe_volume_cm3": 57.75,
+    "ecart_volume": 0.655914,
+    "carte_ecart_max_cm": 3.25,
+    "carte_moyenne_couple_cm": 0.5517,
+    "carte_moyenne_fixe_cm": 0.7504,
+    "ecart_carte_moyenne": 0.3603
+   },
+   "pied.L": {
+    "niveau": 2,
+    "delta_t_seuil_0_5_cm": 0.05,
+    "couple_seuil_cm": 0.5,
+    "couple_volume_cm3": 173.625,
+    "fixe_seuil_cm": 0.35,
+    "fixe_volume_cm3": 204.75,
+    "ecart_volume": 0.179266,
+    "carte_ecart_max_cm": 0.25,
+    "carte_moyenne_couple_cm": 0.3635,
+    "carte_moyenne_fixe_cm": 0.4615,
+    "ecart_carte_moyenne": 0.269841
+   },
+   "tibia.L": {
+    "niveau": 3,
+    "delta_t_seuil_0_5_cm": 0.0,
+    "couple_seuil_cm": 0.5,
+    "couple_volume_cm3": 794.75,
+    "fixe_seuil_cm": 0.35,
+    "fixe_volume_cm3": 839.0,
+    "ecart_volume": 0.055678,
+    "carte_ecart_max_cm": 1.15,
+    "carte_moyenne_couple_cm": 1.7223,
+    "carte_moyenne_fixe_cm": 1.8117,
+    "ecart_carte_moyenne": 0.051939
+   },
+   "bras.L": {
+    "niveau": 3,
+    "delta_t_seuil_0_5_cm": 0.05,
+    "couple_seuil_cm": 0.5,
+    "couple_volume_cm3": 478.875,
+    "fixe_seuil_cm": 0.35,
+    "fixe_volume_cm3": 506.5,
+    "ecart_volume": 0.057687,
+    "carte_ecart_max_cm": 2.35,
+    "carte_moyenne_couple_cm": 1.519,
+    "carte_moyenne_fixe_cm": 1.6181,
+    "ecart_carte_moyenne": 0.065204
+   },
+   "avant_bras.L": {
+    "niveau": 3,
+    "delta_t_seuil_0_5_cm": 0.35,
+    "couple_seuil_cm": 1.4,
+    "couple_volume_cm3": 48.875,
+    "fixe_seuil_cm": 0.35,
+    "fixe_volume_cm3": 140.125,
+    "ecart_volume": 1.867008,
+    "carte_ecart_max_cm": 3.35,
+    "carte_moyenne_couple_cm": 0.23,
+    "carte_moyenne_fixe_cm": 1.2393,
+    "ecart_carte_moyenne": 4.388199
+   },
+   "thorax": {
+    "niveau": 3,
+    "delta_t_seuil_0_5_cm": 0.05,
+    "couple_seuil_cm": 0.5,
+    "couple_volume_cm3": 4453.5,
+    "fixe_seuil_cm": 0.35,
+    "fixe_volume_cm3": 4635.375,
+    "ecart_volume": 0.040839,
+    "carte_ecart_max_cm": 1.15,
+    "carte_moyenne_couple_cm": 2.2317,
+    "carte_moyenne_fixe_cm": 2.3725,
+    "ecart_carte_moyenne": 0.063107
+   },
+   "tete": {
+    "niveau": 2,
+    "delta_t_seuil_0_5_cm": 0.0,
+    "couple_seuil_cm": 0.5,
+    "couple_volume_cm3": 2365.75,
+    "fixe_seuil_cm": 0.35,
+    "fixe_volume_cm3": 2401.875,
+    "ecart_volume": 0.01527,
+    "carte_ecart_max_cm": 3.15,
+    "carte_moyenne_couple_cm": 3.309,
+    "carte_moyenne_fixe_cm": 3.479,
+    "ecart_carte_moyenne": 0.051375
+   },
+   "bassin": {
+    "niveau": 3,
+    "delta_t_seuil_0_5_cm": 0.15,
+    "couple_seuil_cm": 0.6,
+    "couple_volume_cm3": 555.25,
+    "fixe_seuil_cm": 0.35,
+    "fixe_volume_cm3": 668.25,
+    "ecart_volume": 0.203512,
+    "carte_ecart_max_cm": 4.6,
+    "carte_moyenne_couple_cm": 1.881,
+    "carte_moyenne_fixe_cm": 2.432,
+    "ecart_carte_moyenne": 0.2929
+   }
+  },
+  "note": "seuil couplé contre seuil fixe : ne juge plus (le seuil couplé était lui-même biaisé, § 7)"
+ }
 }

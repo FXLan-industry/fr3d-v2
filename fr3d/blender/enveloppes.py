@@ -1052,9 +1052,35 @@ def comparer(ctx, plan, axes, sil, sites, sortie):
                 f"max {r['carte_ecart_max_cm']} cm, moyenne {r['ecart_carte_moyenne']:+.3%}")
         if abs(dv) > R["ecart_decouplage_max"]:
             arret.append(s)
-    out = {"segments": lignes, "regle_arret": R["ecart_decouplage_max"], "arret": arret}
+    # le bon test (révision 5, point 2) : convergence entre les deux derniers niveaux retenus, AU SEUIL FIXE ; la
+    # comparaison couplé / fixe ci-dessus ne documente plus que le biais du seuil couplé
+    conv = {}
+    for s in SEGMENTS_ETAPE2:
+        nv = plan["historique"][s]
+        ok, dv, dt = ce.converge(nv)
+        a_, b_ = nv[-2], nv[-1]
+        cf = carte(segment(ctx, s), s, *axes[s], ce.seuil_fixe(), sil, sorted(segment(ctx, s).par_paire))
+        noms = cf["noms_secteurs"]
+        cause = {(t, j): cf["cause"][i][j] for i, t in enumerate(R["stations"]) for j in range(R["secteurs"])}
+        cases = sorted(((abs((y or 0.0) - (x or 0.0)), t, j, x, y)
+                        for t, la, lb in zip(R["stations"], a_["carte"], b_["carte"])
+                        for j, (x, y) in enumerate(zip(la, lb)) if x is not None or y is not None), reverse=True)[:3]
+        conv[s] = {"pas": [a_["k"], b_["k"]], "volumes_cm3": [x["volume_cm3"] for x in nv],
+                   "variation_carte_cm": round(dt, 4), "champ_p99_cm": b_.get("champ_p99_cm"),
+                   "champ_max_cm": b_.get("champ_max_cm"), "champ_noeuds_suivis": b_.get("champ_noeuds_suivis"),
+                   "variation_volume": round(dv, 6), "converge": ok,
+                   "cases_qui_bougent": [{"ecart_cm": round(e, 4), "t": t, "secteur": j, "direction": noms[j],
+                                          "avant_cm": x, "apres_cm": y, "cause_au_dernier_niveau": cause[(t, j)]}
+                                         for e, t, j, x, y in cases]}
+        journal(f"convergence au seuil fixe — {s} (niveau {a_['k']} -> {b_['k']}) : carte {dt:.3f} cm, champ p99 "
+                f"{b_.get('champ_p99_cm')} cm (max {b_.get('champ_max_cm')}, {b_.get('champ_noeuds_suivis')} nœuds) -> "
+                f"{'CONVERGÉ' if ok else 'NON CONVERGÉ'} ; cases {conv[s]['cases_qui_bougent']}")
+    out = {"convergence_seuil_fixe": conv, "non_convergents": [s for s in SEGMENTS_ETAPE2 if not conv[s]["converge"]],
+           "documentation_du_biais": {"segments": lignes, "note": "seuil couplé contre seuil fixe : ne juge plus "
+                                      "(le seuil couplé était lui-même biaisé, § 7)"}}
     Path(sortie).write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding="utf-8")
-    journal(f"comparaison écrite : {sortie} ; segments au-delà de 1 % : {arret or 'aucun'}")
+    journal(f"comparaison écrite : {sortie} ; non convergés au seuil fixe : {out['non_convergents'] or 'aucun'} "
+            f"(biais couplé / fixe > 1 % : {arret})")
 
 
 def mode_final(a):
