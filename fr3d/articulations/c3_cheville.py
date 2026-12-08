@@ -1,6 +1,11 @@
 """C3 — Cheville : deux charnières EN SÉRIE, talo-crurale puis sous-talienne (FR3DV2-4, étape 5, PR B).
 
-STATUT PROVISOIRE : le mécanisme est complet et mesuré, Tony le valide sur images.
+STATUT LIVRÉ (`livre`) : jugé par **Pepper** le 2026-12-08 (« tant qu'on est sur l'ossature, il n'y a pas
+d'esthétique à juger, seulement la cohérence et la capacité de mouvement » ; Pepper valide l'ossature, Tony sera
+sollicité au moment des coques). La décision repose sur la course mesurée (docs/FR3DV2-4-passe-pied.md § 3.1) : la
+cheville tient le talon de référence de 4 cm, et 5 cm, avec de la réserve (37,2° / 33,6° restants avant la butée de
+flexion plantaire à 51°). Aucune amplitude sous sa cible : aucun écart déclaré. Reste OUVERT (un statut `livre` ne le
+referme pas) : le besoin de flexion plantaire du pré-envol, « à mesurer » (aucune source lue dans le dépôt).
 
 Choix (tranché) : deux axes en série, PAS un cardan. Un cardan (croisillon, deux axes concourants comme le poignet B4)
 ferait tourner le pied en inversion autour du centre de la cheville, sous les malléoles : le pied pivoterait autour
@@ -49,7 +54,7 @@ FICHE = Fiche(
     code="C3",
     slug="cheville",
     titre="Cheville",
-    statut="provisoire",
+    statut="livre",  # jugé par Pepper le 2026-12-08 (ossature : cohérence et mouvement) ; pré-envol encore à mesurer
     os_fixe="tibia",
     os_mobile="talus",
 )

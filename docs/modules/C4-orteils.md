@@ -1,8 +1,18 @@
 # C4 — Orteils
 
-**Code** C4 · **Titre** Orteils · **Statut** `provisoire` · **Fichier** `fr3d/articulations/c4_orteils.py` ·
+**Code** C4 · **Titre** Orteils · **Statut** `livre` (`validé` — **jugé par Pepper le 2026-12-08**, sur la cohérence et la capacité de mouvement de l'ossature ; aucun écart déclaré) · **Fichier** `fr3d/articulations/c4_orteils.py` ·
 **Commit** : celui de la PR FR3DV2-4 étape 6. Chiffres : `python build.py` (contrôles `C4 0.` à `C4 6.`) et
 `fr3d/articulations/mesures_c4.json` (scène `fr3d/blender/scene_orteils.py`). H = 160,00 cm.
+
+> **Statut `livre` — jugé par Pepper le 2026-12-08.** Tant qu'on est sur l'ossature, il n'y a pas d'esthétique à
+> juger, seulement la cohérence et la capacité de mouvement : c'est Pepper qui valide l'ossature, Tony sera sollicité
+> au moment des coques. Décision : **talon de référence 4 cm** — la MTP y garde 47,18° pour le roulement, au-dessus du
+> minimum fonctionnel de la marche (45°). **5 cm n'est pas retenu en l'état** (43,63° < 45°) : il reviendra seulement
+> avec une chaussure à bout relevé, traitée dans **FR3DV2-24** ; la pose de 5 cm reste mesurée, comme preuve.
+> **La butée de la MTP ne bouge pas** (cible 60°, butée 61°) : on ne relève pas une butée pour faire passer une pose.
+> Toutes les amplitudes atteignent leur cible (§ 4) : aucun écart à déclarer. Aucune butée, cible ni pièce ne change.
+> **Restent ouverts** (un statut `livre` ne les referme pas) : la **tête des métatarsiens à 73 %** de la longueur du
+> pied (hypothèse, non mesurable sur la silhouette, § 3) et l'**axe oblique des têtes 2 à 5** (« low gear », dette, § 1).
 
 ## 1. Principe mécanique — une charnière sur l'axe transverse des 1re et 2e têtes
 
@@ -110,6 +120,8 @@ sol) ; le corps entier est translaté de ce dont monte la cheville. Chiffres (Py
 | 5 cm | **17,3718°** | −2,9751 ; +2,9309 cm | 29 % / **43,63°** (< 45° : **minimum de la marche non tenu**) | 35 % / 33,63° |
 
 La butée (61°), la cible (60°) et l'axe de la MTP ne changent pas : c'est la pose qui change, pas l'articulation.
+**Décision de Pepper (2026-12-08)** : 4 cm est le talon de référence (`HAUTEUR_TALON_REFERENCE_CM`) ; 5 cm renvoyé à
+FR3DV2-24 (chaussure à bout relevé) ; butée de la MTP inchangée.
 Analyse et planches : `docs/FR3DV2-4-passe-pied.md`, `content/rendus/FR3DV2-4-passe-11/`.
 
 ## 6. Contrôles

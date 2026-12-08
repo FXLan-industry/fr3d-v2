@@ -28,8 +28,12 @@ class TestRegistre(unittest.TestCase):
     def test_trois_modules_implementes_dans_l_ordre(self):
         codes = [m.FICHE.code for m in registre.implementes()]
         self.assertEqual(codes[:3], ["C1", "C2", "C3"])
-        for m in (C1, C2, C3):
+        for m in (C1, C2):
             self.assertEqual(m.FICHE.statut, "provisoire")
+        # C3 passe `livre` : jugé par Pepper le 2026-12-08 (ossature : cohérence et capacité de mouvement ; la cheville
+        # tient 4 et 5 cm de talon avec 37,2° / 33,6° de réserve). Le pré-envol reste à mesurer.
+        self.assertEqual(C3.FICHE.statut, "livre")
+        for m in (C1, C2, C3):
             for c in COTES:
                 self.assertEqual(m.controles_propres(c), [], f"{m.FICHE.code} {c}")
 

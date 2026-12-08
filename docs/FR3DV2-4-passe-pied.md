@@ -180,7 +180,9 @@ de scène ; si la pièce nouvelle sortait de l'image, la scène échoue (débord
 
 ## 6. Statuts
 
-C3 et C4 restent **`provisoire`** (`FICHE.statut`, inchangé). Rien n'est appliqué.
+À la livraison de cette passe, C3 et C4 restaient **`provisoire`**. **Mise à jour (2026-12-08, PR « statuts C3 et
+C4 »)** : la proposition du § 8 a été tranchée par **Pepper** et appliquée — C3 et C4 passent **`livre`** (`FICHE.statut`),
+voir § 8. Aucune mesure, butée, cible ni pièce ne change.
 
 ## 7. Non-régression
 
@@ -205,12 +207,21 @@ poses talonnées, hauteur de l'assise et de l'appui à chaque état du sol : `os
 mesuré ne bouge. **Aucune pièce ne bouge** : aucun module n'est modifié (les empreintes des pièces sont celles de
 `3fd1784`, `maillages fermés et orientés`), haut du corps compris.
 
-## 8. Proposition de statuts — à trancher par Tony, rien n'est appliqué
+## 8. Proposition de statuts — tranchée par Pepper le 2026-12-08, appliquée
 
 | module | proposition | ce qui reste |
 |---|---|---|
 | C3 cheville | **à juger sur la passe 11** | la cheville tient le talon de 4 et de 5 cm avec de la réserve (37,2° / 33,6°) ; le besoin du pré-envol est à mesurer |
 | C4 orteils | **à juger sur la passe 11, avec une décision** | à 5 cm, la MTP n'a plus que 43,6° pour le roulement (< 45°) ; trancher 4 cm, ou 5 cm avec une chaussure à bout relevé (FR3DV2-24) ; l'axe oblique des têtes 2 à 5 reste une dette |
+
+**Décision de Pepper (2026-12-08), appliquée.** Tant qu'on est sur l'ossature, il n'y a pas d'esthétique à juger,
+seulement la cohérence et la capacité de mouvement ; Pepper valide l'ossature, Tony sera sollicité au moment des coques
+(aucune planche à produire).
+
+| module | statut | sur quoi | reste ouvert |
+|---|---|---|---|
+| C3 cheville | **`livre`** | la cheville tient 4 et 5 cm avec de la réserve (37,2° / 33,6° avant la butée de 51°) ; toutes les amplitudes atteignent leur cible | besoin du pré-envol, à mesurer |
+| C4 orteils | **`livre`** | **talon de référence 4 cm** (47,18° restent à la MTP, ≥ 45°) ; 5 cm non retenu en l'état, renvoyé à FR3DV2-24 (chaussure à bout relevé) ; **butée de la MTP inchangée** (60° / 61°) ; toutes les amplitudes atteignent leur cible | tête des métatarsiens à 73 % (hypothèse) ; axe oblique des têtes 2 à 5 (dette) |
 
 ## 9. Preuves
 
