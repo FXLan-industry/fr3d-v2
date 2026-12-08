@@ -4,16 +4,16 @@ Générée depuis `fr3d/articulations/enveloppes.json` par `python -m fr3d.check
 
 | segment | statut | marge m (cm) | volume (cm³) | corps du segment : médiane / max (cm) | plus serrée, corps du segment (t 0,2–0,8) | plus serrée, toute la carte | provisoire (D13) |
 |---|---|---:|---:|---:|---|---|---|
-| avant_bras.L | poches retirées (règle prudente) (niveau 3) | 0.175 | 138 | 0.00 / 3.55 | **-1.33** à t = 0.4, avant-médial (ossature hors silhouette) | **-1.33** à t = 0.4, avant-médial (ossature hors silhouette) | D13_forearm.L |
-| bassin | convergé (niveau 3) | 0.175 | 668 | 2.33 / 5.80 | **0.00** à t = 0.2, gauche (avant_bras.L) | **0.00** à t = -0.2, gauche (radius.L) | D13_forearm.L, D13_hips |
-| bras.L | convergé (niveau 3) | 0.175 | 506 | 1.20 / 4.15 | **-1.76** à t = 0.5, avant-médial (ossature hors silhouette) | **-1.76** à t = 0.5, avant-médial (ossature hors silhouette) | D13_upper_arm.L |
-| cou | convergé (niveau 2) | 0.175 | 58 | 0.57 / 4.75 | **0.20** à t = 0.7, gauche-arrière (tete) | **0.00** à t = 0.0, avant (thorax) | D13_chest, D13_clavicle.L, D13_clavicle.R, D13_head |
-| cuisse.L | poches retirées (règle prudente) (niveau 4) | 0.175 | 761 | 0.00 / 5.55 | **0.00** à t = 0.2, avant (carpe.L) | **0.00** à t = 0.0, avant (avant_bras.L) | D13_forearm.L, D13_thigh.L |
+| avant_bras.L | non convergé (niveau 3) ; prudence : poches retirées | 0.175 | 138 | 0.00 / 3.55 | **-1.33** à t = 0.4, avant-médial (ossature hors silhouette) | **-1.33** à t = 0.4, avant-médial (ossature hors silhouette) | D13_forearm.L |
+| bassin | convergé (niveau 3) ; prudence : aucune | 0.175 | 668 | 2.33 / 5.80 | **0.00** à t = 0.2, gauche (avant_bras.L) | **0.00** à t = -0.2, gauche (radius.L) | D13_forearm.L, D13_hips |
+| bras.L | convergé (niveau 3) ; prudence : aucune | 0.175 | 506 | 1.20 / 4.15 | **-1.76** à t = 0.5, avant-médial (ossature hors silhouette) | **-1.76** à t = 0.5, avant-médial (ossature hors silhouette) | D13_upper_arm.L |
+| cou | convergé (niveau 2) ; prudence : aucune | 0.175 | 58 | 0.57 / 4.75 | **0.20** à t = 0.7, gauche-arrière (tete) | **0.00** à t = 0.0, avant (thorax) | D13_chest, D13_clavicle.L, D13_clavicle.R, D13_head |
+| cuisse.L | non convergé (niveau 4) ; prudence : poches retirées + retraits hors balayage | 0.175 | 761 | 0.00 / 5.55 | **0.00** à t = 0.2, avant (carpe.L) | **0.00** à t = 0.0, avant (avant_bras.L) | D13_forearm.L, D13_thigh.L |
 | main.L | reporté : échantillonnage de surface de la main et des doigts : passe à part | — | — | — | — | — | — |
-| pied.L | convergé (niveau 2) | 0.175 | 205 | 0.50 / 1.70 | **0.20** à t = 0.7, bas-arrière (silhouette) | **0.00** à t = 0.9, médial (orteils.L) | non |
-| tete | convergé (niveau 2) | 0.175 | 1478 | 3.33 / 8.55 | **1.40** à t = 0.3, gauche-arrière (pose de la table hors balayage (règle prudente)) | **-1.79** à t = -0.1, avant (ossature hors silhouette) | D13_head |
-| thorax | convergé (niveau 3) | 0.175 | 4544 | 1.50 / 4.40 | **-0.15** à t = 0.3, arrière (ossature hors silhouette) | **-0.15** à t = 0.3, arrière (ossature hors silhouette) | D13_chest, D13_clavicle.L, D13_clavicle.R |
-| tibia.L | convergé (niveau 3) | 0.175 | 839 | 1.55 / 5.10 | **-2.48** à t = 0.7, médial-avant (ossature hors silhouette) | **-2.48** à t = 0.7, médial-avant (ossature hors silhouette) | D13_shin.L |
+| pied.L | convergé (niveau 2) ; prudence : aucune | 0.175 | 205 | 0.50 / 1.70 | **0.20** à t = 0.7, bas-arrière (silhouette) | **0.00** à t = 0.9, médial (orteils.L) | non |
+| tete | convergé (niveau 2) ; prudence : retraits hors balayage | 0.175 | 1478 | 3.33 / 8.55 | **1.40** à t = 0.3, gauche-arrière (pose de la table hors balayage (règle prudente)) | **-1.79** à t = -0.1, avant (ossature hors silhouette) | D13_head |
+| thorax | convergé (niveau 3) ; prudence : retraits hors balayage | 0.175 | 4544 | 1.50 / 4.40 | **-0.15** à t = 0.3, arrière (ossature hors silhouette) | **-0.15** à t = 0.3, arrière (ossature hors silhouette) | D13_chest, D13_clavicle.L, D13_clavicle.R |
+| tibia.L | convergé (niveau 3) ; prudence : aucune | 0.175 | 839 | 1.55 / 5.10 | **-2.48** à t = 0.7, médial-avant (ossature hors silhouette) | **-2.48** à t = 0.7, médial-avant (ossature hors silhouette) | D13_shin.L |
 
 ## avant_bras.L
 

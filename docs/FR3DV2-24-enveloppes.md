@@ -800,7 +800,8 @@ aussi, en plus, une pose de la table hors balayage (§ 7.6, entrée 1) : volume 
 
 **Statuts publiés** (`fr3d/articulations/enveloppes.json`, vue `epaisseurs_vue.md`) :
 - `convergé` : bassin, bras.L, cou, pied.L, tête, thorax, tibia.L ;
-- `poches retirées (règle prudente)` : avant_bras.L, cuisse.L ;
+- `poches retirées (règle prudente)` : avant_bras.L, cuisse.L. *Depuis le § 7.6, c'est `statut = non convergé` plus
+  `prudence_appliquee = poches retirées` : le statut ne dit plus que la convergence de grille* ;
 - `reporté` : main.L (échantillonnage de surface, passe à part).
 
 Vérification exacte (arbres BVH, 261 mesures aux poses témoins) : distance minimale **0,38 cm**, aucune pénétration.
@@ -863,7 +864,66 @@ ma mauvaise lecture, est donc **vide**.
 La tête perd 38 % de son enveloppe : l'avant-bras en butée de bras levé longe le crâne de chaque côté. C'est le prix,
 écrit, de poses admissibles que le balayage ne couvrait pas.
 
-**Le contrôle 8 n'a pas été modifié** : aucune pose n'est de cas 1, il n'y a donc rien à restreindre. Il passe de 9
+**Traçabilité par pose et par case (demande de Pepper, 2026-12-09).** L'artefact disait d'abord, par segment, quatre
+noms d'entrées et **une seule liste** de nœuds retirés. On ne pouvait pas savoir quel nœud venait de quelle pose, ni
+dans quelle case (t, secteur) il tombait. Et `tête` et `thorax` affichaient `statut = convergé` alors que 38 % de
+l'enveloppe de la tête avait été retirée. Désormais :
+- `poses_hors_balayage.entrees` donne, **par entrée de la table**, sa paire, ses nœuds et ses cases.
+- `poses_hors_balayage.noeuds_retires` donne, **par nœud**, la liste des entrées qui le retirent (un nœud retiré par
+  deux poses n'est pas compté deux fois), sa **case (t, secteur)** et le statut de la case.
+- La case est calculée sur l'axe publié de la carte, avec le même repère qu'elle (`ce.case_du_noeud`). Le contrôle 8 la
+  recalcule et la compare.
+
+**Pourquoi trois statuts de case et pas deux.** La marge d'un nœud retiré par une pose de la table **n'est pas
+inconnue** : elle est **mesurée** à une pose admissible que le balayage ne couvrait pas. L'appeler « non prouvée » serait
+faux, l'appeler « contact » aussi, puisqu'elle n'est pas nulle. Les trois valeurs sont distinctes dans le code
+(`ce.POCHE_CONTACT`, `ce.POCHE_TABLE`, `ce.POCHE_PRUDENCE`), dans l'artefact et dans les tests :
+- **contact mesuré** : épaisseur mesurée nulle (t = 0,4 d'avant_bras.L) ;
+- **retirée sur mesure, pose de la table hors balayage** : marge lue à une pose admissible non balayée (cas 2) ;
+- **non prouvée, retirée par prudence** : aucune borne réelle (recherche interrompue, paire non évaluée, valeur
+  d'initialisation).
+
+**Le statut ne confond plus deux choses.** `statut` dit **la convergence de grille** et seulement elle : `convergé`,
+`convergé sur preuve`, `non convergé`, `reporté`. Un champ distinct, `prudence_appliquee`, dit ce qui a été retiré :
+`aucune`, `poches retirées`, `retraits hors balayage`, ou les deux. Un segment `non convergé` n'est admis que si sa
+prudence contient `poches retirées`. Le contrôle 6 redonne ce champ depuis l'artefact et refuse un écart ; un
+segment qui porte des retraits hors balayage sans le dire est rouge.
+
+| segment | statut (grille) | prudence |
+|---|---|---|
+| avant_bras.L | non convergé | poches retirées |
+| cuisse.L | non convergé | poches retirées + retraits hors balayage |
+| tête | convergé | **retraits hors balayage** |
+| thorax | convergé | **retraits hors balayage** |
+| bassin, bras.L, cou, pied.L, tibia.L | convergé | aucune |
+| main.L | reporté | aucune |
+
+**Les 9 poses, ligne par ligne.** La liste complète des cases et des nœuds de chaque entrée est dans l'artefact,
+`segments.<segment>.poses_hors_balayage.entrees`.
+
+| # | entrée | paire | segment qui paie | cases (t, secteur) touchées | nœuds retirés | statut de la case |
+|---:|---|---|---|---|---:|---|
+| 1 | A1 inclinaison gauche, index / D13_thigh.L | cuisse.L / doigts.L | cuisse.L | 16 cases : t 0,6 → 0,8, secteurs 10 à 15 (face médiale-arrière) | 805 | retirée sur mesure, pose de la table hors balayage |
+| 2 | B2.L abduction + rotation externe / D13_head | avant_bras.L / tête | tête | 109 cases : t 0,2 → 1,0 ; secteurs 3 à 11 en bas, puis tous les secteurs de t 0,6 à 1,0 | 5 979 | idem |
+| 3 | B2.L flexion + rotation interne / D13_head | avant_bras.L / tête | tête | 45 cases : t 0,3 → 1,0, secteurs 3 à 10 | 1 327 | idem |
+| 4 | B2.R abduction + rotation externe / D13_head | avant_bras.R / tête | tête | 109 cases : t 0,2 → 1,0 ; secteurs 5 à 13 en bas, puis tous de t 0,6 à 1,0 | 5 975 | idem |
+| 5 | B2.R flexion + rotation interne / D13_head | avant_bras.R / tête | tête | 44 cases : t 0,3 → 1,0, secteurs 6 à 12 | 1 274 | idem |
+| 6 | B3.L flexion / D13_chest | avant_bras.L / thorax | thorax | 15 cases : t 0,0 → 0,3, secteurs 1 à 5 | 361 | idem |
+| 7 | B3.L flexion + pronation / D13_chest | avant_bras.L / thorax | thorax | **les mêmes 15 cases que 6** | 361 (**les mêmes que 6**) | idem |
+| 8 | B3.R flexion / D13_chest | avant_bras.R / thorax | thorax | 15 cases : t 0,0 → 0,3, secteurs 11 à 15 | 366 | idem |
+| 9 | B3.R flexion + pronation / D13_chest | avant_bras.R / thorax | thorax | **les mêmes 15 cases que 8** | 366 (**les mêmes que 8**) | idem |
+
+**Recouvrements, dits plutôt que comptés deux fois.**
+- Tête : 7 392 nœuds retirés, dont **4 600** par plusieurs poses (les deux côtés et les deux mouvements se recouvrent
+  au sommet du crâne). La somme des lignes 2 à 5 (14 555) n'est donc pas le total.
+- Thorax : 727 nœuds, **tous** retirés par deux entrées. Les lignes 7 et 9 ajoutent la pronation, qui est **hors du
+  chemin** avant-bras → thorax ; leur pose dans ce chemin est celle des lignes 6 et 8. C'est la même pose, comptée deux
+  fois dans la table.
+- Cuisse : 805 nœuds, une seule entrée.
+
+**Aucune pose ne retire zéro nœud**, et aucun nœud retiré ne tombe hors des stations de la carte.
+
+**Le contrôle 8 n'a pas été modifié pour passer** : aucune pose n'est de cas 1, il n'y a donc rien à restreindre. Il passe de 9
 contradictions à **0**, parce que l'enveloppe a été corrigée. Ajouts :
 - le contrôle 8 vérifie aussi que les nœuds retirés par une pose de la table ne sont plus dans le gabarit, et refuse
   toute pose « admissible et couverte » qui contredirait l'enveloppe (cas 0) ;

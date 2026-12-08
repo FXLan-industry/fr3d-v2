@@ -589,7 +589,8 @@ def statut(segment: str, niveaux: list[dict], preuve: dict | None = None, pruden
     if preuve is not None and preuve_valide(niveaux, preuve)[0]:
         return "convergé sur preuve"     # révision 6 (§ 3.8)
     if prudence is not None and prudence_valide(niveaux, prudence)[0]:
-        return "poches retirées (règle prudente)"     # § 3.9
+        # § 3.9 : la grille ne converge pas ; le segment est admis par la prudence, que porte le champ « prudence »
+        return STATUT_NON_CONVERGE
     kmax = REGLE["borne_superieure"].get(segment)
     # correction de Pepper (§ 3.7 point 3) : la carte la plus fine majore l'enveloppe ; sans preuve de complétude écrite
     # dans la règle, elle n'est pas sûre et le segment reste non convergé
@@ -650,6 +651,47 @@ def preuve_valide(niveaux: list[dict], preuve: dict | None) -> tuple[bool, list[
 
 POCHE_CONTACT = "contact mesuré"
 POCHE_PRUDENCE = "non prouvée, retirée par prudence"
+POCHE_TABLE = "retirée sur mesure, pose de la table hors balayage"   # § 7.6 : la marge y est MESURÉE, pas inconnue
+STATUT_NON_CONVERGE = "non convergé"      # convergence de grille ; l'admission vient alors du champ « prudence »
+PRUDENCE_POCHES = "poches retirées"
+PRUDENCE_TABLE = "retraits hors balayage"
+
+
+def prudence_attendue(e: dict) -> str:
+    """Le champ « prudence » d'un segment, redonné par ce que l'artefact contient : distinct du statut de convergence."""
+    parts = []
+    if e.get("prudence"):
+        parts.append(PRUDENCE_POCHES)
+    if (e.get("poses_hors_balayage") or {}).get("noeuds_retires"):
+        parts.append(PRUDENCE_TABLE)
+    return " + ".join(parts) or "aucune"
+
+
+def case_du_noeud(noeud, h: float, axe) -> tuple[float, int] | None:
+    """La case (t, secteur) de la carte (§ 1.3, § 5) où tombe un nœud h·(i, j, k), sur l'axe publié de la carte : même
+    repère (secteur 0 vers l'avant, sens direct autour de l'axe) que fr3d/blender/enveloppes.carte. None : hors des
+    stations (t < −0,25 ou > 1,25) ou sur l'axe."""
+    P0, P1 = axe
+    u = [b - a for a, b in zip(P0, P1)]
+    L = math.sqrt(sum(x * x for x in u))
+    u = [x / L for x in u]
+    av = (0.0, -1.0, 0.0) if abs(u[1]) < 0.9 else (0.0, 0.0, 1.0)
+    d = sum(a * b for a, b in zip(av, u))
+    e1 = [a - d * b for a, b in zip(av, u)]
+    n1 = math.sqrt(sum(x * x for x in e1))
+    e1 = [x / n1 for x in e1]
+    e2 = [u[1] * e1[2] - u[2] * e1[1], u[2] * e1[0] - u[0] * e1[2], u[0] * e1[1] - u[1] * e1[0]]
+    x = [c * h - p for c, p in zip(noeud, P0)]
+    s = sum(a * b for a, b in zip(x, u))
+    t = s / L
+    if t < REGLE["stations"][0] - 0.05 or t > REGLE["stations"][-1] + 0.05:
+        return None
+    r = [a - s * b for a, b in zip(x, u)]
+    c1, c2 = sum(a * b for a, b in zip(r, e1)), sum(a * b for a, b in zip(r, e2))
+    if abs(c1) + abs(c2) < 1e-9:
+        return None
+    j = round(math.atan2(c2, c1) / (2 * math.pi / REGLE["secteurs"])) % REGLE["secteurs"]
+    return round(min(REGLE["stations"], key=lambda st: abs(st - t)), 1), int(j)
 
 
 def prudence_admise(niveaux: list[dict]) -> bool:
@@ -886,6 +928,12 @@ def controle_convergence(art: dict) -> tuple[list[str], list[str]]:
                 err.append(f"{s} : volume entamé décroît du niveau {a['k']} au niveau {b['k']} (emboîtement rompu)")
         ok, dv, dt = converge(nv)
         st = statut(s, nv, e.get("preuve_de_completude"), e.get("prudence"))
+        # § 7.6 : le statut dit la convergence de grille, le champ « prudence » dit ce qui a été retiré, et pourquoi
+        if e.get("prudence_appliquee", "aucune") != prudence_attendue(e):
+            err.append(f"{s} : champ prudence « {e.get('prudence_appliquee')} » ≠ « {prudence_attendue(e)} » "
+                       f"redonné par l'artefact")
+        if st == STATUT_NON_CONVERGE and PRUDENCE_POCHES not in e.get("prudence_appliquee", ""):
+            err.append(f"{s} : non convergé sans poches retirées : aucun statut admis")
         if e.get("prudence") is not None:
             okp, pbp = prudence_valide(nv, e["prudence"], de_rle(e["gabarit"]["plages"]),
                                        e.get("carte", {}).get("epaisseur_cm"))
@@ -970,11 +1018,36 @@ def controle_recoupement(art: dict, table: dict) -> tuple[list[str], list[str]]:
         ph = e.get("poses_hors_balayage")
         if not ph:
             continue
-        restes = [n for n in ph.get("noeuds_retires", []) if tuple(n) in gab.get(s, set())]
-        lignes.append(f"{s} : {len(ph.get('noeuds_retires', []))} nœud(s) retirés par {len(ph.get('entrees', []))} "
-                      f"pose(s) de la table hors balayage (§ 7.5)")
+        # § 7.6 : un enregistrement par nœud retiré (les entrées qui le retirent, sa case, le statut de la case) et, par
+        # entrée, ses nœuds ; les deux vues doivent dire la même chose
+        noeuds = ph.get("noeuds_retires", [])
+        par_entree = {x["entree"]: {tuple(n) for n in x.get("noeuds", [])} for x in ph.get("entrees", [])}
+        axe = e.get("carte", {}).get("axe")
+        restes = [n["noeud"] for n in noeuds if tuple(n["noeud"]) in gab.get(s, set())]
+        lignes.append(f"{s} : {len(noeuds)} nœud(s) retirés par {len(par_entree)} pose(s) de la table hors balayage "
+                      f"(§ 7.6) : " + ", ".join(f"{k.split('/')[0]}/{k.split('/')[1]}/{k.split('/')[2]} -> {len(v)}"
+                                               for k, v in par_entree.items()))
         if restes:
             err.append(f"{s} : {len(restes)} nœud(s) retirés par une pose de la table encore dans le gabarit")
+        for n in noeuds:
+            if not n.get("entrees") or any(tuple(n["noeud"]) not in par_entree.get(x, set()) for x in n["entrees"]):
+                err.append(f"{s} : nœud {n['noeud']} : entrées {n.get('entrees')} absentes ou incohérentes avec la "
+                           f"liste par entrée")
+                break
+            if n.get("statut_case") != POCHE_TABLE:
+                err.append(f"{s} : nœud {n['noeud']} : statut de case « {n.get('statut_case')} » ≠ « {POCHE_TABLE} »")
+                break
+            if "case" not in n:
+                err.append(f"{s} : nœud {n['noeud']} retiré sans sa case (t, secteur)")
+                break
+            attendu = case_du_noeud(n["noeud"], h, axe) if axe else None
+            ecrit = tuple(n["case"]) if n["case"] is not None else None
+            if ecrit != attendu:
+                err.append(f"{s} : nœud {n['noeud']} : case écrite {ecrit} ≠ case recalculée {attendu}")
+                break
+        tous = {tuple(n["noeud"]) for n in noeuds}
+        if set().union(*par_entree.values()) != tous if par_entree else tous:
+            err.append(f"{s} : l'union des nœuds par entrée ≠ la liste des nœuds retirés")
     for r in art.get("recoupement", {}).get("classement_controle_8", []):
         if r.get("cas") == 0:
             err.append(f"{r['entree']} : pose admissible ET couverte par le balayage qui contredit l'enveloppe")
@@ -1047,7 +1120,8 @@ def vue_texte(art: dict) -> str:
 
         def f(x):
             return "—" if x is None else (f"**{x['cm']:.2f}** à t = {x['t']}, {x['direction']} ({x['cause']})")
-        L.append(f"| {s} | {e.get('statut')} (niveau {e['convergence']['niveaux'][-1]['k']}) | {e['marge_cm']:.3f} | "
+        L.append(f"| {s} | {e.get('statut')} (niveau {e['convergence']['niveaux'][-1]['k']}) ; prudence : "
+                 f"{e.get('prudence_appliquee', 'aucune')} | {e['marge_cm']:.3f} | "
                  f"{e['volume_cm3']:.0f} | {med:.2f} / {mx:.2f} | {f(r['corps'])} | "
                  f"{f(r['tout'])} | {', '.join(e['provisoire']) or 'non'} |")
     for s in segments_calcules():

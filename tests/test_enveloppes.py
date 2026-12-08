@@ -563,7 +563,8 @@ class RougeConvergence(unittest.TestCase):
         g = sorted(ce.de_rle(e["gabarit"]["plages"]))
         sortis, gardes = g[:2], g[2:]
         e["gabarit"] = {"plages": ce.rle(gardes), "noeuds": len(gardes), "seuil_cm": 0.35}
-        e["statut"] = "poches retirées (règle prudente)"
+        e["statut"] = ce.STATUT_NON_CONVERGE
+        e["prudence_appliquee"] = ce.PRUDENCE_POCHES
         e["prudence"] = {"niveau": 2, "poches": [{"t": 0.3, "secteur": 3, "e_prudente_cm": 0.0,
                                                   "statut_poche": ce.POCHE_CONTACT, "raison": "épaisseur 0,00 cm",
                                                   "noeuds": [
@@ -680,12 +681,67 @@ class RougeRecoupement(unittest.TestCase):
                                          "epaisseur_cm": 2.05}]
         self.assertTrue(any("cuisse.L" in e for e in ce.controle_recoupement(a, TABLE_VIDE)[1]))
 
-    def test_rouge_noeud_retire_par_une_pose_de_la_table_encore_la(self):
+    def _retraits_table(self):
+        """La tête paie deux poses de la table : un nœud retiré par les deux, un par la seule entrée 2 (§ 7.6)."""
         a = art_jouet()
         e = a["segments"]["tete"]
-        n = sorted(ce.de_rle(e["gabarit"]["plages"]))[0]
-        e["poses_hors_balayage"] = {"entrees": ["B2_epaule/L/x/D13_forearm.L / D13_head"], "noeuds_retires": [list(n)]}
+        e["carte"]["axe"] = [[0.0, 0.0, 95.0], [0.0, 0.0, 110.0]]
+        g = sorted(ce.de_rle(e["gabarit"]["plages"]))
+        n1, n2 = g[0], g[1]
+        e["gabarit"] = {"plages": ce.rle(g[2:]), "noeuds": len(g) - 2, "seuil_cm": 0.35}
+        k2, k3 = "B2_epaule/L/abduction/D13_forearm.L / D13_head", "B2_epaule/L/flexion/D13_forearm.L / D13_head"
+        e["poses_hors_balayage"] = {
+            "entrees": [{"entree": k2, "paire": "avant_bras.L / tete", "noeuds": [list(n1), list(n2)]},
+                        {"entree": k3, "paire": "avant_bras.L / tete", "noeuds": [list(n1)]},
+                        {"entree": "B2_epaule/R/rien/x", "paire": "avant_bras.R / tete", "noeuds": []}],
+            "noeuds_retires": [{"noeud": list(n), "entrees": ent, "statut_case": ce.POCHE_TABLE,
+                                "case": ce.case_du_noeud(n, H, e["carte"]["axe"])}
+                               for n, ent in ((n1, [k2, k3]), (n2, [k2]))]}
+        e["prudence_appliquee"] = ce.PRUDENCE_TABLE
+        return a
+
+    def test_retraits_traces_par_pose_et_par_case(self):
+        a = self._retraits_table()
+        self.assertEqual(ce.controle_recoupement(a, TABLE_VIDE)[1], [])
+        self.assertEqual(ce.controle_convergence(a)[1], [])
+
+    def test_rouge_noeud_retire_par_une_pose_de_la_table_encore_la(self):
+        a = self._retraits_table()
+        e = a["segments"]["tete"]
+        g = ce.de_rle(e["gabarit"]["plages"]) | {tuple(e["poses_hors_balayage"]["noeuds_retires"][0]["noeud"])}
+        e["gabarit"] = {"plages": ce.rle(g), "noeuds": len(g), "seuil_cm": 0.35}
         self.assertTrue(any("tete" in x for x in ce.controle_recoupement(a, TABLE_VIDE)[1]))
+
+    def test_rouge_retraits_hors_balayage_sans_le_champ_prudence(self):
+        a = self._retraits_table()
+        a["segments"]["tete"]["prudence_appliquee"] = "aucune"     # « convergé » seul cacherait le retrait
+        self.assertTrue(any("prudence" in x for x in ce.controle_convergence(a)[1]))
+
+    def test_rouge_noeud_retire_sans_sa_case(self):
+        a = self._retraits_table()
+        del a["segments"]["tete"]["poses_hors_balayage"]["noeuds_retires"][1]["case"]
+        self.assertTrue(any("case" in x for x in ce.controle_recoupement(a, TABLE_VIDE)[1]))
+
+    def test_rouge_case_fausse(self):
+        a = self._retraits_table()
+        n = a["segments"]["tete"]["poses_hors_balayage"]["noeuds_retires"][1]
+        n["case"] = [1.2, (n["case"][1] + 8) % 16] if n["case"] else [1.2, 0]
+        self.assertTrue(any("case" in x for x in ce.controle_recoupement(a, TABLE_VIDE)[1]))
+
+    def test_rouge_statut_de_case_confondu(self):
+        # la marge à une pose de la table est MESURÉE : « non prouvée » serait faux
+        a = self._retraits_table()
+        a["segments"]["tete"]["poses_hors_balayage"]["noeuds_retires"][0]["statut_case"] = ce.POCHE_PRUDENCE
+        self.assertTrue(any("statut" in x for x in ce.controle_recoupement(a, TABLE_VIDE)[1]))
+
+    def test_rouge_noeud_attribue_a_une_entree_qui_ne_le_retire_pas(self):
+        a = self._retraits_table()
+        a["segments"]["tete"]["poses_hors_balayage"]["noeuds_retires"][1]["entrees"].append(
+            "B2_epaule/L/flexion/D13_forearm.L / D13_head")
+        self.assertTrue(any("entrées" in x for x in ce.controle_recoupement(a, TABLE_VIDE)[1]))
+
+    def test_trois_statuts_distincts(self):
+        self.assertEqual(len({ce.POCHE_CONTACT, ce.POCHE_PRUDENCE, ce.POCHE_TABLE}), 3)
 
     def test_rouge_pose_couverte_qui_contredit(self):
         a = art_jouet()

@@ -1376,6 +1376,7 @@ def classer_recoupement(ctx, entrees):
             S = segment(ctx, seg)
             mn, _ = balayer(S, ctx["sites"][w].champ[h], cin, seg, w, [q])
             observe[seg] = np.minimum(observe.get(seg, np.full(len(S.X), np.inf, np.float32)), mn)
+            OBSERVE_PAR_ENTREE[(seg, cle)] = (cle_paire, mn)
             r.update({"cas": 2, "decision": "admissible, non couverte par le balayage (paire hors zones de compression, "
                       "révision 3) : l'enveloppe paie — règle prudente, la marge observée à cette pose entre dans la "
                       "valeur prudente des nœuds (§ 3.9)",
@@ -1386,6 +1387,8 @@ def classer_recoupement(ctx, entrees):
                 f"balayée {r.get('dans_le_domaine_balaye')}, nœuds sous le seuil {r.get('noeuds_sous_le_seuil')}")
     return sortie, observe
 
+
+OBSERVE_PAR_ENTREE = {}   # (segment, entrée de la table) -> (paire, marge observée par nœud) : traçabilité § 7.6
 
 ENTREES_CONTROLE_8 = (   # les 9 contradictions du contrôle 8 sur l'artefact 7617a21 (§ 7.5)
     ("A1_lombaire/centre/inclinaison_gauche/FR2_sq_main_index_ipd_bec_flexion.L / D13_thigh.L", "cuisse.L"),
@@ -1813,11 +1816,31 @@ def mode_final(a):
                            for ca, ep, ept in zip(lc, le, lt)] for lc, le, lt in zip(c["cause"], c["epaisseur_cm"],
                                                                                     c_t["epaisseur_cm"])]
             c["epaisseur_cm"] = c_t["epaisseur_cm"]
+            # § 7.6 : par entrée, les nœuds qu'elle retire (dans le gabarit d'avant, marge observée sous le seuil) ; par
+            # nœud, les entrées qui le retirent, sa case (t, secteur) sur l'axe de la carte, le statut de la case
+            entrees, par_noeud = [], {}
+            for r in classement:
+                if r.get("cas") != 2 or r["segment"] != s:
+                    continue
+                paire_r, mn = OBSERVE_PAR_ENTREE[(s, r["entree"])]
+                sel = np.nonzero(g & S.candidat & (mn < seuil))[0]
+                coords = [[int(v) for v in S.idx[i]] for i in sel]
+                cases = sorted({ce.case_du_noeud(n, h, c["axe"]) for n in coords} - {None})
+                entrees.append({"entree": r["entree"], "paire": paire_r, "noeuds": coords,
+                                "cases": [list(x) for x in cases], "nombre_de_noeuds": len(coords)})
+                for n in coords:
+                    par_noeud.setdefault(tuple(n), []).append(r["entree"])
+            noeuds = []
+            for i in np.nonzero(retires)[0]:
+                n = tuple(int(v) for v in S.idx[i])
+                cs = ce.case_du_noeud(n, h, c["axe"])
+                noeuds.append({"noeud": list(n), "entrees": par_noeud.get(n, []), "case": list(cs) if cs else None,
+                               "statut_case": ce.POCHE_TABLE})
             g = g_new
-            poses_table = {"regle": "§ 7.5, cas 2 : pose admissible non couverte par le balayage, la marge observée "
-                                    "à cette pose entre dans la valeur prudente (§ 3.9)",
-                           "entrees": [r["entree"] for r in classement if r.get("cas") == 2 and r["segment"] == s],
-                           "noeuds_retires": [[int(v) for v in n] for n in S.idx[retires]]}
+            poses_table = {"regle": "§ 7.5 cas 2, § 7.6 : pose admissible non couverte par le balayage ; la marge "
+                                    "observée à cette pose entre dans la valeur prudente (§ 3.9) ; case « "
+                                    + ce.POCHE_TABLE + " »",
+                           "entrees": entrees, "noeuds_retires": noeuds}
             journal(f"{s} : poses de la table hors balayage — {int(retires.sum())} nœuds retirés")
             champs_publies[s] = s_new
         elif dossier_prudence is not None:
@@ -1832,6 +1855,9 @@ def mode_final(a):
             **({"preuve_de_completude": preuve} if st == "convergé sur preuve" else {}),
             **({"prudence": dossier_prudence} if dossier_prudence is not None else {}),
             **({"poses_hors_balayage": poses_table} if poses_table is not None else {}),
+            "prudence_appliquee": " + ".join(
+                ([ce.PRUDENCE_POCHES] if dossier_prudence is not None else []) +
+                ([ce.PRUDENCE_TABLE] if poses_table is not None and poses_table["noeuds_retires"] else [])) or "aucune",
             "gabarit": {"plages": ce.rle([tuple(int(v) for v in n) for n in S.idx[g]]), "noeuds": int(g.sum()),
                         "seuil_cm": round(seuil, 4), "repere": "os au repos (repère squelette), nœuds h·(i, j, k)"},
             "volume_cm3": round(float(g.sum()) * h ** 3, 2), "marge_cm": m,
