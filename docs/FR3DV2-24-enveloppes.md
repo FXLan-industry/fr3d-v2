@@ -384,3 +384,44 @@ sa direction au repos. On publie deux minima par segment : sur toute la carte, e
 | 8 | recoupement | pour chaque entrée de la table des dégagements dont un témoin est sur un segment calculé : épaisseur de l'enveloppe le long de la normale ≤ moitié du dégagement + h / 2 |
 
 Chaque contrôle a sa preuve du rouge (test qui échoue quand le contrôle est neutralisé), § 9.
+
+## 7. Passe de découplage (révision 5) — étape 2 : la règle d'arrêt a joué
+
+Calculée sur le cache et les résultats des tâches existants (rien de recalculé), code `e6b44da` (révision 5 et 5 bis
+committées avant le calcul), en 14 s :
+
+    blender -b --factory-startup --python-exit-code 1 --python fr3d/blender/enveloppes.py -- --mode final \
+        --cache out/enveloppes --resultats out/enveloppes/resultats --comparer <fichier>
+
+Chiffres bruts : `fr3d/articulations/enveloppes_decouplage.json`. Même champ `s`, aux niveaux retenus par la règle
+d'origine ; seul le seuil change. Le seuil couplé redonne exactement l'état antérieur (bras.L 3 831 nœuds au niveau 3,
+tibia.L 6 358, thorax 35 628 : les nombres du premier assemblage).
+
+| segment | niveau | Δt (cartes à 0,5 cm) | seuil couplé | volume couplé (cm³) | volume au seuil fixe 0,35 cm (cm³) | écart volume | carte : écart max d'une case | carte : écart de l'épaisseur moyenne |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| cou | 2 | 0,05 | 0,5 | 34,9 | 57,8 | **+65,6 %** | 3,25 cm | +36,0 % |
+| pied.L | 2 | 0,05 | 0,5 | 173,6 | 204,8 | **+17,9 %** | 0,25 cm | +27,0 % |
+| tibia.L | 3 | 0,00 | 0,5 | 794,8 | 839,0 | **+5,6 %** | 1,15 cm | +5,2 % |
+| bras.L | 3 | 0,05 | 0,5 | 478,9 | 506,5 | **+5,8 %** | 2,35 cm | +6,5 % |
+| avant_bras.L | 3 | 0,35 | 1,4 | 48,9 | 140,1 | **+186,7 %** | 3,35 cm | +438,8 % |
+| thorax | 3 | 0,05 | 0,5 | 4 453,5 | 4 635,4 | **+4,1 %** | 1,15 cm | +6,3 % |
+| tête | 2 | 0,00 | 0,5 | 2 365,8 | 2 401,9 | **+1,5 %** | 3,15 cm | +5,1 % |
+| bassin | 3 | 0,15 | 0,6 | 555,3 | 668,3 | **+20,4 %** | 4,60 cm | +29,3 % |
+
+**Les huit segments dépassent 1 % : la passe s'arrête ici** (règle de § 3.7). L'étape 3 (cuisse.L au niveau 4) n'est
+pas lancée ; aucun gabarit n'est publié (`enveloppes.json` n'est pas écrit).
+
+**Lecture (constat, pas une décision).** Ce n'est pas la convergence qui bouge : au seuil fixe, le champ est aussi
+stable qu'au seuil couplé (99e centile de `|s_3 − s_2|` : thorax 0,016 cm, bras 0,011, bassin 0,053, tibia 0,0003 ;
+seuls la cuisse, 0,30 cm, et la carte de l'avant-bras, 1,10 cm, ne tiennent pas). C'est le **seuil lui-même** qui
+déplace la frontière : abaisser `2 m` de 0,5 à 0,35 cm ajoute tous les nœuds dont `s` est dans [0,35 ; 0,5[, une
+coquille le long de chaque plan médiateur. Là où le médiateur est presque parallèle au rayon de la carte (cou contre
+thorax et tête, bassin contre les lombaires et la cuisse), 0,15 cm de seuil font plusieurs centimètres d'épaisseur. La
+règle « ≤ 1 % entre les deux seuils » mesure donc la sensibilité de l'enveloppe au seuil, et non la santé du
+découplage ; avec ce critère, un seuil fixe sensiblement différent de 0,5 cm ne pouvait pas passer pour le cou, le
+pied ou le bassin.
+
+**Ce qui reste à trancher (Tony).** Soit garder `m = 0,175 cm` et remplacer le critère de l'étape 2 par la stabilité du
+champ au seuil fixe (déjà mesurée, ci-dessus) ; soit garder la marge à 0,25 cm (`2 m = 0,5`, la valeur qui ne dépend
+déjà pas de Δt pour sept segments sur huit) comme marge fixe — l'écart de l'étape 2 serait alors nul partout sauf pour
+l'avant-bras et le bassin, les deux seuls que Δt avait tirés au-dessus. Aucune des deux n'est appliquée ici.

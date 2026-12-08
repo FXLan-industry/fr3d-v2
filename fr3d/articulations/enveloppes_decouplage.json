@@ -1,0 +1,123 @@
+{
+ "ticket": "FR3DV2-24",
+ "passe": "révision 5, étape 2 : seuil couplé contre seuil fixe (docs/FR3DV2-24-enveloppes.md § 3.7 et § 7)",
+ "commande": "blender -b --factory-startup --python-exit-code 1 --python fr3d/blender/enveloppes.py -- --mode final --cache out/enveloppes --resultats out/enveloppes/resultats --comparer <fichier>",
+ "code": "e6b44da",
+ "segments": {
+  "cou": {
+   "niveau": 2,
+   "delta_t_seuil_0_5_cm": 0.05,
+   "couple_seuil_cm": 0.5,
+   "couple_volume_cm3": 34.875,
+   "fixe_seuil_cm": 0.35,
+   "fixe_volume_cm3": 57.75,
+   "ecart_volume": 0.655914,
+   "carte_ecart_max_cm": 3.25,
+   "carte_moyenne_couple_cm": 0.5517,
+   "carte_moyenne_fixe_cm": 0.7504,
+   "ecart_carte_moyenne": 0.3603
+  },
+  "pied.L": {
+   "niveau": 2,
+   "delta_t_seuil_0_5_cm": 0.05,
+   "couple_seuil_cm": 0.5,
+   "couple_volume_cm3": 173.625,
+   "fixe_seuil_cm": 0.35,
+   "fixe_volume_cm3": 204.75,
+   "ecart_volume": 0.179266,
+   "carte_ecart_max_cm": 0.25,
+   "carte_moyenne_couple_cm": 0.3635,
+   "carte_moyenne_fixe_cm": 0.4615,
+   "ecart_carte_moyenne": 0.269841
+  },
+  "tibia.L": {
+   "niveau": 3,
+   "delta_t_seuil_0_5_cm": 0.0,
+   "couple_seuil_cm": 0.5,
+   "couple_volume_cm3": 794.75,
+   "fixe_seuil_cm": 0.35,
+   "fixe_volume_cm3": 839.0,
+   "ecart_volume": 0.055678,
+   "carte_ecart_max_cm": 1.15,
+   "carte_moyenne_couple_cm": 1.7223,
+   "carte_moyenne_fixe_cm": 1.8117,
+   "ecart_carte_moyenne": 0.051939
+  },
+  "bras.L": {
+   "niveau": 3,
+   "delta_t_seuil_0_5_cm": 0.05,
+   "couple_seuil_cm": 0.5,
+   "couple_volume_cm3": 478.875,
+   "fixe_seuil_cm": 0.35,
+   "fixe_volume_cm3": 506.5,
+   "ecart_volume": 0.057687,
+   "carte_ecart_max_cm": 2.35,
+   "carte_moyenne_couple_cm": 1.519,
+   "carte_moyenne_fixe_cm": 1.6181,
+   "ecart_carte_moyenne": 0.065204
+  },
+  "avant_bras.L": {
+   "niveau": 3,
+   "delta_t_seuil_0_5_cm": 0.35,
+   "couple_seuil_cm": 1.4,
+   "couple_volume_cm3": 48.875,
+   "fixe_seuil_cm": 0.35,
+   "fixe_volume_cm3": 140.125,
+   "ecart_volume": 1.867008,
+   "carte_ecart_max_cm": 3.35,
+   "carte_moyenne_couple_cm": 0.23,
+   "carte_moyenne_fixe_cm": 1.2393,
+   "ecart_carte_moyenne": 4.388199
+  },
+  "thorax": {
+   "niveau": 3,
+   "delta_t_seuil_0_5_cm": 0.05,
+   "couple_seuil_cm": 0.5,
+   "couple_volume_cm3": 4453.5,
+   "fixe_seuil_cm": 0.35,
+   "fixe_volume_cm3": 4635.375,
+   "ecart_volume": 0.040839,
+   "carte_ecart_max_cm": 1.15,
+   "carte_moyenne_couple_cm": 2.2317,
+   "carte_moyenne_fixe_cm": 2.3725,
+   "ecart_carte_moyenne": 0.063107
+  },
+  "tete": {
+   "niveau": 2,
+   "delta_t_seuil_0_5_cm": 0.0,
+   "couple_seuil_cm": 0.5,
+   "couple_volume_cm3": 2365.75,
+   "fixe_seuil_cm": 0.35,
+   "fixe_volume_cm3": 2401.875,
+   "ecart_volume": 0.01527,
+   "carte_ecart_max_cm": 3.15,
+   "carte_moyenne_couple_cm": 3.309,
+   "carte_moyenne_fixe_cm": 3.479,
+   "ecart_carte_moyenne": 0.051375
+  },
+  "bassin": {
+   "niveau": 3,
+   "delta_t_seuil_0_5_cm": 0.15,
+   "couple_seuil_cm": 0.6,
+   "couple_volume_cm3": 555.25,
+   "fixe_seuil_cm": 0.35,
+   "fixe_volume_cm3": 668.25,
+   "ecart_volume": 0.203512,
+   "carte_ecart_max_cm": 4.6,
+   "carte_moyenne_couple_cm": 1.881,
+   "carte_moyenne_fixe_cm": 2.432,
+   "ecart_carte_moyenne": 0.2929
+  }
+ },
+ "regle_arret": 0.01,
+ "arret": [
+  "cou",
+  "pied.L",
+  "tibia.L",
+  "bras.L",
+  "avant_bras.L",
+  "thorax",
+  "tete",
+  "bassin"
+ ]
+}
