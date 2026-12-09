@@ -239,6 +239,14 @@ class TestNeutreCMC(unittest.TestCase):
         self.assertTrue(50.0 <= 2 * p.butee_cmc("flexion") <= 60.0)
         self.assertTrue(40.0 <= 2 * p.butee_cmc("abduction") <= 45.0)
 
+    def test_signe_de_crisco_par_le_cote(self):
+        """§ 11.5 : avec le neutre mesuré, le signe de Crisco (pronation avec la flexion) donne une pince exacte mais
+        par le côté (face à face ≥ 90°) : c'est le chiffre qui fait garder le signe inversé comme choix de modèle."""
+        p = replace(B5.PARAMS, pronation_par_flexion=0.5)
+        s = cm.resoudre_pince("L", p)
+        self.assertTrue(s["exacte"], s)
+        self.assertGreaterEqual(s["face_a_face_deg"], 90.0, s)
+
 
 class TestReferenceOpposition(unittest.TestCase):
     """L'ancien modèle à l'opposition reste disponible (commit 21c6769) et reproduit son face à face (17,38°)."""

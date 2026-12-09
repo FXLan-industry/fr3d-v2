@@ -1066,3 +1066,121 @@ index −11,25°, majeur +6°, annulaire +3°, auriculaire −17,25° ; aucun an
   meilleur élargi au bord : comme au § 9.3, ce n'est pas lisible comme une longueur. Sans le pouce, le résidu (0,27 cm,
   index p1, dont 335 des 360 points dehors sont dans le tiers distal, là où est la chape de l'IPP) est à 0,05 cm du
   seuil. Pouce p2 : tous ses points des tiers milieu et distal sont dehors (157 / 157, 149 / 149).
+
+### 11.5 Neutre recentré — les chiffres (écrits après le commit de la méthode, `419af30`)
+
+Calculs : `python -m fr3d.checks.neutre_cmc` (le neutre), `python -m fr3d.checks.mesure_pince_neutre` (les deux signes,
+artefact `fr3d/articulations/mesures_pince_neutre.json`), recalage `fr3d/blender/recalage_main.py` (Blender 4.5.9,
+artefacts `recalage_main_b5_neutre.json` — signe inversé, celui du code — et `recalage_main_b5_neutre_crisco.json` —
+`--pronation-par-flexion 0.5`). Les artefacts du § 9 et du § 11.4 sont gardés tels quels.
+
+**Le neutre mesuré.** Direction CMC → MCP du pouce de la silhouette dans (u, v, w) : (0,725 ; −0,559 ; 0,403), soit
+**37,65° d'abduction radiale et 23,79° d'abduction palmaire** ; retenu **37,6° / 23,8°** (ancien : 15° / 30°). Contrôles
+de vraisemblance : la MCP tombe à −0,84 cm sur l'axe proximal (au début de la branche, comme attendu), l'axe passe à
+0,56 cm du centre de la CMC. Lecture de l'axe proximal seul : 39,0° / 16,5° (la 1ʳᵉ phalange du maillage est un peu plus
+radiale et 7,3° plus près de la paume que le métacarpien). Pose de construction des pièces depuis le nouveau neutre :
+(−22,4° ; −23,8°), toujours hors du domaine en adduction.
+
+**Confirmation indépendante par le recalage.** Le recalage B5, qui ajuste la CMC librement dans ses butées sur la peau
+de la silhouette, la place à **(−0,5° ; −2,25°) du neutre mesuré** (les deux signes). Au § 11.4, avec l'ancien neutre,
+il l'avait placée à (−23,5° ; −8,5°), soit — converti (§ 10.8) — à (−0,9° ; −2,3°) du neutre mesuré. Deux lectures
+différentes du même maillage (ligne médiane d'une part, distance de la peau d'autre part) donnent le même métacarpien à
+2,3° près.
+
+**L'essai des deux signes — pince (Gauss-Newton + descente le long des pinces exactes, `resoudre_pince`).** Marges en
+degrés jusqu'à chaque butée (butées ±26,5° en FE, ±21° en AA) ; ψ = pronation couplée.
+
+| | Crisco × 0,9 | Crisco × 1,0 | Crisco × 1,1 | inversé × 0,9 | inversé × 1,0 | inversé × 1,1 |
+|---|---:|---:|---:|---:|---:|---:|
+| **face à face** (< 90°) | **101,67°** | **100,78°** | **99,45°** | 82,50° | 79,94° | 77,79° |
+| résidu (cm) | 0 | 0 | 0 | 1·10⁻⁶ | 0 | 1·10⁻⁶ |
+| écart des bouts (cm) | 0,05 | 0,05 | 0,05 | 0,05 | 0,05 | 0,05 |
+| CMC flexion / abduction | +1,3 / +9,7 | +4,4 / +8,1 | +6,3 / +7,5 | −9,0 / **+21,0** | −10,5 / **+21,0** | −11,7 / **+21,0** |
+| marge flexion / extension | 25,2 / 27,8 | 22,1 / 30,9 | 20,2 / 32,8 | 35,5 / 17,5 | 37,0 / 16,0 | 38,2 / 14,8 |
+| marge abduction / adduction | 11,3 / 30,7 | 12,9 / 29,1 | 13,5 / 28,5 | **0,0** / 42,0 | **0,0** / 42,0 | **0,0** / 42,0 |
+| ψ atteinte (borne 24°) | +5,5° | +6,2° | +6,9° | +15,0° | +15,8° | +16,4° |
+| flexion du pouce / index t | 48,4 / 60,3 | 44,0 / 59,0 | 40,8 / 58,4 | 48,8 / 60,5 | 48,5 / 61,8 | 48,3 / 63,0 |
+| hors butées / interpénétrations | aucun / aucune | aucun / aucune | aucun / aucune | aucun / aucune | aucun / aucune | aucun / aucune |
+| `ok` | faux | faux | faux | vrai | vrai | vrai |
+
+- **Crisco échoue au critère 1 avec le bon neutre**, et ce n'est pas le solveur : 225 départs répartis sur tout le domaine
+  (t, FE, AA, flexion du pouce) donnent 225 pinces exactes qui finissent **toutes** à 100,78° (× 1,0), au milieu du
+  domaine (aucune butée active). Le minimum est intérieur : avec ce signe, aucune direction de la CMC ne tourne la pulpe
+  vers l'index.
+- **Le signe inversé tient le critère 1, mais l'abduction de CMC est sur sa butée (+21°) aux trois longueurs** : la marge
+  est 0°. Le symptôme a changé d'axe : la flexion-extension n'est plus en butée (15–17° de marge en extension, contre 0
+  avant le recentrage), c'est l'abduction palmaire qui l'est.
+- **Lecture, domaine réduit de 5° sur chaque butée** (existe-t-il une pince en face qui garde la marge ?) : signe inversé
+  **91,01°** (× 0,9, échec), 88,17° (× 1,0), 85,76° (× 1,1), abduction à +16° (marge 5,0°) ; Crisco inchangé (101,67 /
+  100,78 / 99,45°). **Il n'existe donc pas, à × 0,9, de pince en face qui garde 5° de marge**, quel que soit le signe.
+
+**Le test rouge du pouce sans flexion (MCP et IP bloquées à 2°), non modifié** : `ok` faux pour les deux signes. Il est
+maintenant rouge **par la position aussi** : la pince n'est plus atteinte (résidu **2,39 cm** Crisco, **2,52 cm**
+inversé, contre 1·10⁻⁶ avec l'ancien neutre) — avec le métacarpien recentré, un pouce droit ne rejoint plus le bout de
+l'index dans les butées. La moitié « résidu ≥ 0,001 cm » du contrat d'origine, que la pronation ne pouvait pas tenir
+(§ 11.2), est tenue par le neutre.
+
+**Le recalage B5** (référence § 9.6 : 1,73 cm ; § 11.4 : 1,90 cm). État avant reproduit (14 910 / 16 950, max 4,51 cm),
+rigide inchangé (6,52°).
+
+| | § 11.4 (ancien neutre) | **neutre mesuré, inversé** | neutre mesuré, Crisco |
+|---|---:|---:|---:|
+| **résidu du pouce** (p95 max, mc / p1 / p2) | 1,903 (0,04 / 0,31 / 1,90) | **1,942** (0,04 / 0,29 / 1,94) | 1,942 (0,04 / 0,28 / 1,94) |
+| **résidu des quatre doigts longs** | 0,269 (index p1) | **0,269 (index p1)** | 0,269 (index p1) |
+| points hors du corps (sur 16 950) | 2 309 | **2 305** | 2 307 |
+| dont doigts longs / pouce | 1 351 / 958 | 1 351 / 954 | 1 351 / 956 |
+| phalanges ≥ 0,22 cm | 4 | 4 (pouce p1 0,29, pouce p2 1,94, index p1 0,27, index p2 0,23) | 4 |
+| CMC retenue (depuis le neutre) / ψ | (−23,5 ; −8,5) ancien / +7,5° | (−0,5 ; −2,25) / −0,9° | (−0,5 ; −2,25) / −1,4° |
+| bout du pouce (cm hors du corps) | +2,11 | +2,14 | +2,14 |
+
+- Les doigts longs gardent tout ce qu'ils avaient gagné (les écartements et flexions retenus sont identiques).
+- **Le pouce ne revient pas à 1,73 cm** : 1,94 cm. Ce n'est plus la CMC (pouce mc 0,04 cm, CMC au neutre mesuré) : c'est
+  le pouce p2, avec la MCP du pouce à sa butée d'extension (−0,5°) et l'IP à sa butée de flexion (80,5°), le meilleur
+  élargi au **bord** du domaine élargi (135°) pour les deux — la signature du § 9.3 (le critère de profondeur moyenne
+  enroule la phalange dans la paume). Tous les points des tiers milieu et distal du pouce p2 sont dehors (157 / 157,
+  149 / 149).
+
+**Les critères de Pepper.**
+
+| critère | signe inversé (retenu) | signe de Crisco |
+|---|---|---|
+| 1. face à face < 90° | **tenu** (82,50 / 79,94 / 77,79°) | **échec** (101,67 / 100,78 / 99,45°) |
+| 2. résidu et écart des bouts inchangés | **tenu** (0 à 1·10⁻⁶ cm ; 0,05 cm) | **tenu** (0 ; 0,05 cm) |
+| 3. CMC avec ≥ 5° de marge sur chaque butée | **échec** : abduction à 0,0° de sa butée (+21°) aux trois longueurs ; à marge 5°, × 0,9 = 91,01° | tenu (marge min 11,3°) — mais pince par le côté |
+| 4. test rouge du pouce sans flexion rouge | **tenu** (`ok` faux, résidu 2,52 cm) | tenu (`ok` faux, résidu 2,39 cm) |
+| 5. B5 pouce ≤ 1,73 cm, doigts longs gardés | **échec pour le pouce** (1,942 cm) ; doigts longs **tenus** (0,269 cm, 2 305 points, mêmes phalanges) | échec pour le pouce (1,942 cm) ; doigts longs tenus |
+
+**Le signe gardé dans le code.** Par la règle du § 10.8 : Crisco échoue au critère 1 avec le neutre mesuré (chiffres
+ci-dessus, `test_signe_de_crisco_par_le_cote`), le signe inversé le tient → **k_f = −0,5 reste, documenté comme choix de
+modèle** (dette : signe opposé à Crisco et al. 2015, que le recentrage du neutre n'a pas levé).
+
+**La borne de pronation.** ψ à la pince : 15,0 à 16,4° (signe gardé), au-dessus de l'arc de Cooney partagé (±8,5°) :
+le recentrage **ne permet pas** une borne sourcée plus petite. La borne reste **24°, provisoire, non sourcée** ; écart à
+Cooney 1981 (17° d'arc, contre 47,5° pour la loi) : **dette**.
+
+**Ce qui change ailleurs — et ce qui n'est volontairement pas commité.** `mesures_b5.json` est périmé depuis `0c86d4c`
+(il porte encore l'axe d'opposition ; contrôle de build B5 7). Il a été régénéré pour lecture (`fr3d/blender/scene_mains.py`,
+aucune erreur de scène) : pouce au neutre mesuré, jeu main–cuisse au repos 7,93 → **4,91 cm** (paire pouce IP / cuisse),
+jeu main–corps 19,05 → 15,14 cm. **Mais il n'est pas commité** : régénéré, il fait apparaître la dérive vis-à-vis de la
+ligne de base FR3DV2-24 (`5c91e7a`) — **116 chiffres non déclarés** (`test_rien_ne_bouge_sans_declaration`,
+`test_rouge_chiffre_non_declare`) et `degagements.json` plus à jour (`test_table_a_jour`) ; avec le fichier suivi, ces
+trois tests passent (vérifié à `13bca90` et ici). Pepper avait compté 126 écarts avec l'ancien neutre ; ils sont 116 avec
+le neutre mesuré : ils bougent avec le neutre, comme prévu. Selon le § 10.8, rien n'est déclaré et `degagements.json`
+n'est **pas** touché : `mesures_b5.json`, la table et la déclaration des écarts iront ensemble dans le commit à part, une
+fois la CMC stabilisée et validée par Pepper.
+
+**Build** (`python build.py --sans-blender`, 1 174 s) : 582 tests OK (1 ignoré) ; B5 1 à B5 6 OK (B5 5 : la pince du
+tableau ci-dessus ; B5 6 : aucune interpénétration au repos ni aux quatre coins des butées de la CMC autour du neutre
+mesuré) ; **une erreur, B5 7** (`mesures_b5.json` périmé), **déjà présente à `13bca90`** et laissée telle quelle pour la
+raison ci-dessus. Avec `mesures_b5.json` régénéré, B5 7 passerait mais les trois tests de la ligne de base FR3DV2-24
+échoueraient (premier build de cette passe : 581 tests, 3 échecs).
+
+**Ce que je lis, pour Pepper (pas tranché ici).** Le recentrage règle ce qu'il devait régler — le neutre est mesuré et
+confirmé deux fois, la flexion-extension n'est plus en butée, la pose de construction est plus proche du domaine — mais
+pas le signe : la pince en face, dans ce modèle, demande toujours la pronation avec l'extension et l'abduction
+palmaire au maximum. Ce qui reste comme variables, et que la mesure du maillage ne donne pas : **l'orientation axiale du
+métacarpien au neutre** (la direction de la pulpe ; elle vient aujourd'hui implicitement du plan de flexion de
+construction à 45° et du chemin construction → neutre à deux axes), l'**orthogonalité des deux axes** (Hollister les
+donne non orthogonaux et non concourants), et le **partage de l'arc d'abduction** (le critère 3 tient à × 1,0 et × 1,1
+avec 5° de marge, pas à × 0,9 : il y manque 1,0° de face à face). Le résidu du pouce dans B5
+(1,94 cm) est lui une affaire de MCP / IP et du critère de profondeur (§ 9.3), pas de la CMC.

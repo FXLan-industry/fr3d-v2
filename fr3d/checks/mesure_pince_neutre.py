@@ -31,14 +31,17 @@ def marges(s: dict, p: B5.Parametres) -> dict:
             "pronation_borne": round(p.butee_pronation_deg - abs(psi), 3)}
 
 
-def pince(p: B5.Parametres) -> dict:
+def pince(p: B5.Parametres, p_butees: B5.Parametres | None = None) -> dict:
+    """`p_butees` : les paramètres dont les butées jugent la pince (les vraies, même quand le solveur tourne dans un
+    domaine réduit pour lecture)."""
+    pb = p_butees or p
     t0 = time.time()
     s = cm.resoudre_pince("L", p)
     s["duree_s"] = round(time.time() - t0, 1)
     s["pronation_deg"] = round(B5.pronation_cmc(s["cmc_flexion_deg"], s["cmc_abduction_deg"], p), 3)
-    s["hors_butees"] = cm.controle_pince_dans_butees(s, p)
+    s["hors_butees"] = cm.controle_pince_dans_butees(s, pb)
     s["interpenetrations"] = cm.interpenetrations(cm.poser(cm.pose_pince(s), "L", p))
-    m = marges(s, p)
+    m = marges(s, pb)
     s["marges_cmc_deg"] = m
     s["marge_min_cmc_deg"] = min(m[k] for k in ("flexion", "extension", "abduction", "adduction"))
     return s
@@ -69,8 +72,10 @@ def main():
         e = {"loi": {"kf": kf, "ka": p.pronation_par_abduction, "psi_max_sur_les_butees_deg": B5.pronation_max(p)},
              "pince": {f"x{k}": pince(B5.avec_longueur(p.longueur_main * k, p)) for k in (0.9, 1.0, 1.1)},
              "test_rouge_pouce_sans_flexion": pince(rouge),
+             # marges rapportées aux VRAIES butées (le solveur cherche dans le domaine réduit, pour lecture)
              "lecture_domaine_reduit_de_5_deg": {f"x{k}": pince(B5.avec_longueur(p.longueur_main * k,
-                                                                                 domaine_reduit(p, MARGE_EXIGEE_DEG)))
+                                                                                 domaine_reduit(p, MARGE_EXIGEE_DEG)),
+                                                                B5.avec_longueur(p.longueur_main * k, p))
                                                  for k in (0.9, 1.0, 1.1)}}
         out["signes"][nom] = e
         print(nom, json.dumps({k: {x: (v["face_a_face_deg"], v["marge_min_cmc_deg"], v["ok"]) for x, v in e[k].items()}
