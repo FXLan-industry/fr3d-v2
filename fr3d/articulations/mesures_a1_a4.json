@@ -630,7 +630,7 @@
     "inclinaison_gauche": {
       "distances_cm": {
         "thorax_bassin": 13.0186,
-        "haut_du_corps_bas_du_corps": 0.8446
+        "haut_du_corps_bas_du_corps": 0.9153
       },
       "paires_les_plus_proches": {
         "thorax_bassin": "FR2_sq_lombaire_r4_bout_gauche / FR2_sq_lombaire_r1_bille",
@@ -639,7 +639,7 @@
       "bras": {
         "cote": "L",
         "inclinaison_disponible_bras_pendant_deg": 12.31,
-        "abduction_necessaire_deg": 12.25,
+        "abduction_necessaire_deg": 12.19,
         "abduction_posee_deg": 13.0
       },
       "butees_deg": [
@@ -654,7 +654,7 @@
     "inclinaison_droite": {
       "distances_cm": {
         "thorax_bassin": 13.0186,
-        "haut_du_corps_bas_du_corps": 0.8446
+        "haut_du_corps_bas_du_corps": 0.9153
       },
       "paires_les_plus_proches": {
         "thorax_bassin": "FR2_sq_lombaire_r4_bout_droit / FR2_sq_lombaire_r1_bille",
@@ -663,7 +663,7 @@
       "bras": {
         "cote": "R",
         "inclinaison_disponible_bras_pendant_deg": 12.31,
-        "abduction_necessaire_deg": 12.25,
+        "abduction_necessaire_deg": 12.19,
         "abduction_posee_deg": 13.0
       },
       "butees_deg": [
@@ -2263,7 +2263,7 @@
           },
           "bras_jambes": {
             "cible": "bras_jambes",
-            "cm": 0.8446,
+            "cm": 0.9153,
             "paire": "FR2_sq_main_index_ipd_joue_r.L / D13_thigh.L",
             "angle_du_min_deg": 37.0,
             "au_milieu_de_course": false,
@@ -2292,11 +2292,11 @@
                 5.7167,
                 4.0455,
                 2.4163,
-                0.8446
+                0.9153
               ]
             },
             "a_la_butee": {
-              "cm": 0.8446,
+              "cm": 0.9153,
               "paire": "FR2_sq_main_index_ipd_joue_r.L / D13_thigh.L"
             },
             "temoins": [
@@ -2305,14 +2305,14 @@
                 "piece": "FR2_sq_main_index_ipd_joue_r.L",
                 "os": "FR2_os_index_p2.L",
                 "point_local": [
-                  23.0796,
+                  23.1461,
                   -9.6107,
-                  64.78
+                  64.6661
                 ],
                 "normale_local": [
-                  -0.99959,
+                  -0.99518,
                   0.0,
-                  -0.02863
+                  0.09801
                 ],
                 "couverture_axe_deg": 2.2
               },
@@ -2326,17 +2326,17 @@
                   52.7188
                 ],
                 "normale_local": [
-                  0.92481,
+                  0.86928,
                   -0.0,
-                  -0.38042
+                  -0.49432
                 ],
                 "couverture_axe_deg": 29.8
               }
             ],
             "normale_monde": [
-              -0.92481,
+              -0.86928,
               0.0,
-              0.38042
+              0.49432
             ],
             "axe_repos": {
               "centre": [
@@ -2353,9 +2353,9 @@
             },
             "points_monde": [
               [
-                13.1888,
+                13.2033,
                 -9.6107,
-                52.3975
+                52.2664
               ],
               [
                 12.4077,
@@ -2729,7 +2729,7 @@
           },
           "bras_jambes": {
             "cible": "bras_jambes",
-            "cm": 0.8446,
+            "cm": 0.9153,
             "paire": "FR2_sq_main_index_ipd_joue_r.R / D13_thigh.R",
             "angle_du_min_deg": 37.0,
             "au_milieu_de_course": false,
@@ -2758,11 +2758,11 @@
                 5.7167,
                 4.0455,
                 2.4163,
-                0.8446
+                0.9153
               ]
             },
             "a_la_butee": {
-              "cm": 0.8446,
+              "cm": 0.9153,
               "paire": "FR2_sq_main_index_ipd_joue_r.R / D13_thigh.R"
             },
             "temoins": [
@@ -2771,14 +2771,14 @@
                 "piece": "FR2_sq_main_index_ipd_joue_r.R",
                 "os": "FR2_os_index_p2.R",
                 "point_local": [
-                  -23.0796,
+                  -23.1461,
                   -9.6107,
-                  64.78
+                  64.6661
                 ],
                 "normale_local": [
-                  0.99959,
+                  0.99518,
                   0.0,
-                  -0.02863
+                  0.09802
                 ],
                 "couverture_axe_deg": 2.2
               },
@@ -2792,17 +2792,17 @@
                   52.7188
                 ],
                 "normale_local": [
-                  -0.92481,
+                  -0.86928,
                   -0.0,
-                  -0.38042
+                  -0.49432
                 ],
                 "couverture_axe_deg": 29.8
               }
             ],
             "normale_monde": [
-              0.92481,
+              0.86928,
               0.0,
-              0.38042
+              0.49432
             ],
             "axe_repos": {
               "centre": [
@@ -2819,9 +2819,9 @@
             },
             "points_monde": [
               [
-                -13.1888,
+                -13.2033,
                 -9.6107,
-                52.3975
+                52.2664
               ],
               [
                 -12.4077,
@@ -6643,13 +6643,13 @@
       },
       "colonne/inclinaison_droite/bras/abduction_necessaire_deg": {
         "avant": 17.38,
-        "main_b5": 12.25,
-        "apres": 12.25,
+        "main_b5": 12.19,
+        "apres": 12.19,
         "cause": "main",
         "cote": null,
-        "part_main": -5.13,
+        "part_main": -5.19,
         "part_miroir": 0.0,
-        "total": -5.13
+        "total": -5.19
       },
       "colonne/inclinaison_droite/bras/abduction_posee_deg": {
         "avant": 18.0,
@@ -6673,13 +6673,13 @@
       },
       "colonne/inclinaison_droite/distances_cm/haut_du_corps_bas_du_corps": {
         "avant": 0.6977,
-        "main_b5": 0.8446,
-        "apres": 0.8446,
+        "main_b5": 0.9153,
+        "apres": 0.9153,
         "cause": "main",
         "cote": null,
-        "part_main": 0.1469,
+        "part_main": 0.2176,
         "part_miroir": 0.0,
-        "total": 0.1469
+        "total": 0.2176
       },
       "colonne/inclinaison_droite/paires_les_plus_proches/haut_du_corps_bas_du_corps": {
         "avant": "D13_hand.R / D13_thigh.R",
@@ -6690,13 +6690,13 @@
       },
       "colonne/inclinaison_gauche/bras/abduction_necessaire_deg": {
         "avant": 17.38,
-        "main_b5": 12.25,
-        "apres": 12.25,
+        "main_b5": 12.19,
+        "apres": 12.19,
         "cause": "main",
         "cote": null,
-        "part_main": -5.13,
+        "part_main": -5.19,
         "part_miroir": 0.0,
-        "total": -5.13
+        "total": -5.19
       },
       "colonne/inclinaison_gauche/bras/abduction_posee_deg": {
         "avant": 18.0,
@@ -6720,13 +6720,13 @@
       },
       "colonne/inclinaison_gauche/distances_cm/haut_du_corps_bas_du_corps": {
         "avant": 0.6977,
-        "main_b5": 0.8446,
-        "apres": 0.8446,
+        "main_b5": 0.9153,
+        "apres": 0.9153,
         "cause": "main",
         "cote": null,
-        "part_main": 0.1469,
+        "part_main": 0.2176,
         "part_miroir": 0.0,
-        "total": 0.1469
+        "total": 0.2176
       },
       "colonne/inclinaison_gauche/paires_les_plus_proches/haut_du_corps_bas_du_corps": {
         "avant": "D13_hand.L / D13_thigh.L",
@@ -6872,7 +6872,7 @@
     },
     "colonne_trois-quarts": {
       "objet": "REF_camera_colonne_trois-quarts",
-      "ortho_scale_cm": 489.494,
+      "ortho_scale_cm": 489.537,
       "resolution": [
         2880,
         1640
@@ -6884,14 +6884,14 @@
           "part_corps": 0.7,
           "marge_largeur": 1.06
         },
-        "echelle_cm": 489.494,
+        "echelle_cm": 489.537,
         "centre": [
-          -2.292,
-          -2.292,
+          -2.3063,
+          -2.3063,
           81.8695
         ],
         "etendue_cm": [
-          461.787,
+          461.827,
           159.45
         ],
         "points": 526885,
@@ -6917,9 +6917,9 @@
         ],
         "pieces_provisoires": [],
         "debord": {
-          "marge_min_cm": 13.853,
+          "marge_min_cm": 13.855,
           "marge_min_px": 81.5,
-          "objet": "FR2_sq_main_index_ipd_joue_r.R~colonne_trois-quarts_0",
+          "objet": "FR2_sq_main_majeur_bout.L~colonne_trois-quarts_4",
           "provisoire": false
         }
       },
@@ -6929,13 +6929,13 @@
           0.707107,
           -0.0,
           0.707107,
-          1411.921509
+          1411.907227
         ],
         [
           0.707107,
           -0.0,
           -0.707107,
-          -1416.505493
+          -1416.519775
         ],
         [
           0.0,
@@ -7115,7 +7115,7 @@
     },
     "cou_trois-quarts": {
       "objet": "REF_camera_cou_trois-quarts",
-      "ortho_scale_cm": 485.999,
+      "ortho_scale_cm": 486.042,
       "resolution": [
         2880,
         1640
@@ -7127,14 +7127,14 @@
           "part_corps": 0.7,
           "marge_largeur": 1.06
         },
-        "echelle_cm": 485.999,
+        "echelle_cm": 486.042,
         "centre": [
-          -3.4577,
-          -3.4577,
+          -3.472,
+          -3.472,
           81.8695
         ],
         "etendue_cm": [
-          458.49,
+          458.53,
           159.45
         ],
         "points": 526885,
@@ -7160,9 +7160,9 @@
         ],
         "pieces_provisoires": [],
         "debord": {
-          "marge_min_cm": 13.754,
+          "marge_min_cm": 13.756,
           "marge_min_px": 81.5,
-          "objet": "FR2_sq_main_index_ipd_joue_r.R~cou_trois-quarts_0",
+          "objet": "FR2_sq_main_auriculaire_ipd_joue_c.L~cou_trois-quarts_4",
           "provisoire": false
         }
       },
@@ -7172,13 +7172,13 @@
           0.707107,
           -0.0,
           0.707107,
-          1410.755859
+          1410.741455
         ],
         [
           0.707107,
           -0.0,
           -0.707107,
-          -1417.671143
+          -1417.685547
         ],
         [
           0.0,

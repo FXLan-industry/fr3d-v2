@@ -45,16 +45,14 @@ class TestProtocole(unittest.TestCase):
 
     def test_facteur_doigt_entier_mesure(self):
         """FR3DV2-29 § 9.5 : un facteur par doigt au-delà de 0,10 cm après P1 (longueur_main_p1.json,
-        `residuels.apres_P1`), arrondi à 1e-6 ; pas le pouce ; après correction, plus aucun doigt au-delà du seuil (même
-        borne sans pose, sur les pièces montées). Passe 3, § 12.2 (décision de Pepper, point 4) : l'index, à −0,2720 cm
-        (|Δ| au-delà du seuil), est corrigé de la même façon, la pince relue avant (marge 5,00°)."""
+        `residuels.apres_P1`), arrondi à 1e-6 ; ni l'index ni le pouce (la pince) ; après correction, plus aucun doigt au-delà
+        du seuil (même borne sans pose, sur les pièces montées)."""
         from fr3d.checks import longueur_main_p1 as P1
         art = P1.lire()
         r = art["residuels"]["apres_P1"]["doigts"]
         attendu = {f: round(e["facteur_doigt_entier"], 6) for f, e in r.items() if e["au_dela_du_seuil"]}
-        self.assertLess(r["index"]["delta_G_cm"], -P1.SEUIL_CM)
-        attendu["index"] = round(r["index"]["facteur_doigt_entier"], 6)
         self.assertEqual(dict(B5.PARAMS.facteurs_doigts), attendu)
+        self.assertNotIn("index", attendu)
         self.assertNotIn("pouce", attendu)
         m = art["mesure"]
         peau = {c: {f: m[c]["doigts"][f]["corde_cm"] for f in r} for c in ("G", "D")}
@@ -62,7 +60,6 @@ class TestProtocole(unittest.TestCase):
         for f, e in apres.items():
             self.assertLessEqual(e["delta_G_cm"], P1.SEUIL_CM, f)
         self.assertLess(abs(apres["auriculaire"]["delta_G_cm"]), 1e-3)
-        self.assertLess(abs(apres["index"]["delta_G_cm"]), 1e-3)
 
     def test_doigt_entier_ne_deplace_ni_mcp_ni_proportions(self):
         """§ 9.5 : le facteur du doigt multiplie ses trois phalanges (proportions de Buchholz gardées) ; métacarpien et

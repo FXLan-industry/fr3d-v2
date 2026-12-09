@@ -823,6 +823,9 @@ tests, les butées et la doc des limites ne sont pas touchés dans cette passe (
 
 ### 12.2 L'index corrigé au doigt entier, et la pince relue
 
+> **Annulé en passe 4 (§ 13.1)** : un écart négatif n'est pas un excès prouvable ; l'index revient aux longueurs de B5
+> après P1. Le texte ci-dessous est gardé pour l'historique.
+
 **L'index a bougé : −0,2720 cm** (raccourci), décision de Pepper (point 4 : |Δ| = 0,27 au-delà de 0,10 cm).
 
 - **Longueur totale du doigt sur la peau** (même règle que l'auriculaire, § 10.3) : `S = D_s − |W → MCP| = 17,4344 −
@@ -909,3 +912,41 @@ de référence sur le chiffre, et une lecture du signe.**
   2. **référence** : la portée de B5 a grandi avec P1 (× 1,055114) : 15,0576 → 15,6322, Δ −2,3779 → **−2,9525**.
 - Depuis la CMC, à P1 : **−2,7706**. Dans les trois lectures, aucun déficit du pouce n'est prouvable. **Aucune correction
   du pouce n'est proposée.**
+
+## 13. Passe 4 — décisions de Pepper sur la passe 3
+
+Décisions (écrites, pas rediscutées) : **le contact du majeur est validé** comme limite locale de la pose « bras
+pendant » (butée MCP gardée à 90°, tests reclassés en contact attendu et documenté, § 13.3) ; **la correction de
+l'index est annulée** (§ 13.1) ; **rien ne bouge sur le pouce** ; **la ligne de base revient à `72ccf42`** si plus rien
+ne la sépare de la scène (§ 13.2) ; les limites vont dans **une seule section**, § 14. Un commit par point.
+
+### 13.1 L'index annulé : retour aux longueurs de B5 après P1
+
+**Pourquoi** : la règle corrige un doigt **trop court**, parce qu'un déficit (Δ positif) est prouvable. Un écart
+**négatif** ne l'est pas : un doigt légèrement fléchi sur la silhouette mesure forcément plus court que l'os réel, et
+peut fabriquer un excès qui n'existe pas. On ne raccourcit pas un doigt sur cette base (§ 2.3). Le −0,27 cm de l'index
+va dans la doc des limites comme **écart non prouvé** (§ 14.5).
+
+**Ce qui revient** (code et artefacts de `d6b9e3f` rendus à leur état de `b44b1b4`, le commit d'avant la correction) :
+`b5_main.Parametres.facteurs_doigts = (("auriculaire", 1.078172),)` ; `test_facteur_doigt_entier_mesure` tient à nouveau
+« ni l'index ni le pouce » ; les artefacts des scènes qui montent B5 (`mesures_b5.json`, `mesures_a1_a4.json`,
+`mesures_c1_c3.json`, `mesures_c4.json`, `contact_doigts_cuisse.json`, `abduction_degagement_majeur.json`,
+`degagements.json` et sa vue) et `longueur_main_p1.json` (l'état `apres_index` et les résiduels `apres_index` retirés).
+Le § 12.2 reste dans le texte, marqué annulé.
+
+**Relu par la mesure, pas recopié** :
+- **longueurs de l'index**, lues sur les pièces montées (`longueurs_phalanges.longueurs("L", None, PARAMS)`) : **p1 4,8185,
+  p2 2,6002, p3 1,7638 cm** — les longueurs de B5 après P1 ;
+- **la pince aux trois longueurs**, le solveur du build (`mesure_crisco_marge.mesurer`, par `longueur_main_p1.pince`) ;
+  état écrit `etats.apres_annulation_index` de `longueur_main_p1.json`
+  (`python -m fr3d.checks.longueur_main_p1 --etat apres_annulation_index --scene fr3d/articulations/mesures_b5.json`,
+  72 s ; scène à jour, pas de `scene_perimee`) :
+
+| état | face à face × 0,9 / 1,0 / 1,1 | marge min aux butées de CMC | CMC flexion | exacte, bouts |
+|---|---|---|---|---|
+| index × 0,970380 (passe 3, annulé) | 83,47 / 81,19 / 79,03° | 5,00 / 5,00 / 5,00° | 12,51 / 11,63 / 10,72° | oui, 0,05 cm |
+| **après annulation** | **86,83 / 84,64 / 82,56°** | **5,00 / 5,00 / 5,00°** (abduction) | 16,66 / 16,12 / 15,52° | oui, 0,05 cm (résidu ≤ 2·10⁻⁶) |
+
+**Tenue** : face à face < 90°, marge ≥ 4,99° aux trois longueurs. Ce sont les chiffres « après P1 + auriculaire » du
+§ 10.4, retrouvés au centième. Relevé de la scène dans le même état : index à sa butée MCP 0,5344 cm de la cuisse,
+annulaire 0,1230, auriculaire 1,3215, pouce 3,7607 ; majeur en contact (les deux lignes de scène, rien d'autre).
