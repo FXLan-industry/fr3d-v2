@@ -1933,3 +1933,72 @@ Crisco, la marge de 5° et le partage 24 / 21° ne laissent **aucune pince**. Op
 2. garder 24 / 21° et lire la marge autrement (ex. 0° sur l'abduction) : la pince Crisco à 83,76 / 81,41 / 79,18° repose
    sur sa butée d'abduction (§ 11.7, critère 4) ;
 3. revenir au signe inversé : contraire à la décision 1 de Pepper, et le verrou de trajectoire le refuse.
+
+*Pepper a retenu l'option 1 : § 10.12, chiffres au § 11.9.*
+
+### 11.9 Partage 27 / 18° avec le signe de Crisco — les chiffres (écrits après le commit de la méthode, `cccbcaf`)
+
+Calculs : `python -m fr3d.checks.mesure_arc_27_18 --processus 12` (68,1 s) → `fr3d/articulations/mesures_arc_27_18.json` ;
+recalage `fr3d/blender/recalage_main.py` (Blender 4.5.9, 71,1 s) → `recalage_main_b5_arc_27_18.json`. Les artefacts des
+§ 9 à § 11.8 sont gardés. Modèle du code : k_f = k_a = +0,5, orientation axiale 19,1°, axes de Hollister, butées de CMC
+±26,5° / **+27 −18°**, borne de pronation **27°**, solveur à 5° de marge (domaine réduit : flexion [−21,5 ; +21,5]°,
+abduction [−13 ; +22]°).
+
+**1. La pince retenue : exacte, en face, 5° de marge partout — tenu.**
+
+| pince retenue (Crisco, 27 / 18°, marge 5°) | × 0,9 | × 1,0 | × 1,1 |
+|---|---|---|---|
+| résidu (exacte < 10⁻³ cm) | 1·10⁻⁶ cm | 1·10⁻⁶ cm | 1·10⁻⁶ cm |
+| face à face (< 90°) | **87,89°** | **85,77°** | **83,74°** |
+| écart entre les bouts (0,05 visé) | 0,0500 cm | 0,0500 cm | 0,0500 cm |
+| CMC flexion / abduction (depuis le neutre) | +16,89 / +22,00° | +16,41 / +22,00° | +15,87 / +22,00° |
+| marge : flexion / extension / abduction / adduction | 9,61 / 43,39 / **5,00** / 40,00° | 10,09 / 42,91 / **5,00** / 40,00° | 10,63 / 42,37 / **5,00** / 40,00° |
+| ψ (loi) ; t de l'index ; flexion du pouce | 19,45° ; 48,76° ; 27,90° | 19,21° ; 50,10° ; 27,25° | 18,94° ; 51,26° ; 26,87° |
+| `controle_opposition` (butées, interpénétration) | aucun manquement | aucun manquement | aucun manquement |
+
+Ce sont exactement les chiffres lus au § 11.8 (grille, butée 27°) : la lecture est confirmée sur le modèle du code. La
+marge d'abduction est **5,00°, pas plus** : la pince la plus face à face reste au bord du domaine réduit (§ 10.10 :
+le face à face baisse quand l'abduction monte) — elle **garde** les 5° de marge, comme la règle le veut ; la marge de
+flexion est de 9,6 à 10,6°. Pour lecture, sans marge : 78,01 / 75,42 / 73,01°, abduction sur sa butée (27°).
+
+**2. Position et écart des bouts : tenu.** Résidu 1·10⁻⁶ cm (≤ 3·10⁻⁵), bouts 0,0500 cm (0,05 ± 0,0005) aux trois
+longueurs — la reprojection finale (validée par Pepper) fait son travail.
+
+**3. Le verrou du signe : tenu.** Trajectoire neutre → pince retenue, 10 pas : `controle_trajectoire_opposition`
+**aucun manquement** aux trois longueurs. Gain de la pronation à la pince (face sans pronation − face avec la loi) :
+**17,40 / 17,07 / 16,76°** (105,29 → 87,89°, 102,84 → 85,77°, 100,50 → 83,74°) ; signe contraire (−k_f) à la pince :
+102,98 / 100,35 / 97,78°, plus mauvais que la loi. **Rouge** : avec k_f = −0,5 sur sa propre trajectoire (pince à
+84,14 / 81,76 / 79,59°), **10 manquements sur 10 pas** à chaque longueur, tous « le signe contraire tourne mieux la
+pulpe » (dès s = 0,1, à × 0,9 : 75,007° avec la loi inversée ≥ 74,899° avec son contraire, le signe de Crisco).
+
+**4. Tests rouges, tels quels : tenus.** `test_rouge_pouce_sans_flexion` : `ok` faux (résidu 3,298 cm, 106,49°).
+`test_rouge_pince_par_le_cote_sans_pronation` : exacte (0 cm), **107,75°** par le côté, `ok` faux (CMC +2,5 / +5,5°).
+
+**5. Recalage B5 (Crisco, 27 / 18°) : tenu, sans régression.** Métacarpien du pouce p95 **0,019 cm** (≤ 0,10) ; doigts
+longs **0,269 cm** (index p1, ≤ 0,27) ; **2 288 points** hors du corps (≤ 2 305) ; **4 phalanges** au-dessus de 0,22 cm
+(pouce p1 0,297, pouce p2 1,912, index p1 0,269, index p2 0,229). Pouce entier, pour information : p95 0,940 cm ;
+phalange distale (p2) **1,912 cm**, le résidu de la main. Chiffres identiques au § 11.8 : la CMC recalée (−1,0 / −2,5°)
+est dans les deux domaines, le partage ne la touche pas.
+
+**6. Oppositions : échec attendu (FR3DV2-27), aucun succès inattendu — tenu.** Non atteintes, CMC au coin du domaine
+réduit (+21,5 / +22,0°) : annulaire **2,45 / 2,34 / 2,27 cm** (83,47 / 83,33 / 83,17°), auriculaire **3,43 / 3,10 /
+2,81 cm** (80,04 / 80,50 / 80,89°).
+
+**Les critères de Pepper** (modèle du code : Crisco, 27 / 18°, solveur à marge 5°).
+
+| critère | résultat |
+|---|---|
+| 1. pince exacte < 90°, 5° de marge sur les butées de CMC | **tenu** : 87,89 / 85,77 / 83,74°, 10⁻⁶ cm ; marges min 5,00° (abduction), flexion 9,6–10,6° |
+| 2. résidu ≤ 3·10⁻⁵ cm ; bouts 0,05 ± 0,0005 cm | **tenu** : 1·10⁻⁶ cm ; 0,0500 cm |
+| 3. test de trajectoire de Crisco vert | **tenu** : aucun manquement ; gain 17,40 / 17,07 / 16,76° ; rouge avec −k_f (10 / 10 pas) |
+| 4. deux tests rouges tenus, non modifiés | **tenu** : `ok` faux (3,298 cm) ; 107,75° exacte par le côté |
+| 5. métacarpien ≤ 0,10, doigts longs ≤ 0,27, sans régression | **tenu** : 0,019 ; 0,269 cm ; 2 288 points ; 4 phalanges (pouce p2 1,912 cm, info) |
+| 6. oppositions en échec attendu, sans succès inattendu | **tenu** : 2,27–2,45 / 2,81–3,43 cm, `expectedFailure` |
+
+**Build** (`python build.py --sans-blender`, 2 302,9 s) : **597 tests OK** (tests en 1 360,1 s), 2 échecs attendus (les
+deux oppositions, FR3DV2-27), **0 succès inattendu**, 1 ignoré ; `test_pince_survit_aux_longueurs` et
+`test_pince_dans_les_butees` repassent au vert (tests non modifiés). B5 5 : **OK** ; B5 5 bis : **OK** (échec attendu en
+ligne) ; B5 6 : **OK** (aucune interpénétration aux coins des butées anatomiques, abduction 27° comprise). **1 erreur** :
+**B5 7**, `mesures_b5.json` périmé (« paramètres changés, relancer la scène ») — déjà périmé depuis `13bca90`, laissé tel
+quel par consigne (fichier suivi, non régénéré) ; 11 erreurs au § 11.8. `degagements.json` et `mesures_b5.json` non
+touchés, ligne de base `5c91e7a` conservée.
