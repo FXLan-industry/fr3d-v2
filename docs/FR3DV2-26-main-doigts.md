@@ -883,3 +883,84 @@ inchangée (résidu ~0, bouts à 0,05 cm ± 0,0005) ; aucun angle hors bornes (`
 `test_rouge_pouce_sans_flexion` rouge, tel quel — et l'ancien modèle `opposition` (commit `21c6769`, relu par
 `git archive`, test `test_opposition_21c6769`) qui doit reproduire 17,38° ± 0,1 à × 1,0. Puis le recalage B5 (§ 10.5)
 refait avec la pronation couplée, comparé à **1,73 cm** (§ 9.6).
+
+## 11. Pronation couplée — les chiffres (écrits après le commit de la méthode, `0c86d4c`)
+
+Calculs : `python -m fr3d.checks.mesure_pince_pronation` (chiffres bruts :
+`fr3d/articulations/mesures_pince_pronation.json`) ; recalage : `fr3d/blender/recalage_main.py` (Blender 4.5.9, 68 s,
+artefact `fr3d/articulations/recalage_main_b5_pronation.json` ; l'artefact du § 9, `recalage_main_b5.json`, est
+gardé tel quel). Référence « avant » : le diagnostic du 09/12 (`diagnostic_pince_cmc.json`, non commité, § 10.4) —
+le même solveur, relancé à pronation nulle, le reproduit au centième de degré.
+
+### 11.1 Le contrat de la pince, avant / après
+
+| contrôle (seuil inchangé) | × 0,9 avant → après | × 1,0 avant → après | × 1,1 avant → après |
+|---|---|---|---|
+| **face à face < 90°** | 110,18 → **80,64°** | 108,36 → **80,39°** | 106,50 → **79,97°** |
+| résidu (< 1·10⁻³ cm) | 0 → 2,9·10⁻⁵ cm | 0 → 1,8·10⁻⁵ cm | 0 → 1·10⁻⁶ cm |
+| écart des bouts (0,05 ± 0,0005 cm) | 0,05 → 0,05 | 0,05 → 0,05 | 0,05 → 0,05 |
+| angles hors bornes (`controle_pince_dans_butees`, ψ compris) | aucun → aucun | aucun → aucun | aucun → aucun |
+| interpénétrations à la pince | aucune → aucune | aucune → aucune | aucune → aucune |
+| `ok` (exacte ET face à face < 90°) | faux → **vrai** | faux → **vrai** | faux → **vrai** |
+
+La pince après (× 1,0) : CMC **flexion −26,5°** (extension, **sur la butée** de Cooney), abduction +13,9°, **pronation
+couplée +20,2°** (sous la borne de 24°), flexion du pouce 42,7° (MCP 42,7°, IP 56,9°), index t 58,3°. × 0,9 : (−26,5°,
++15,3°, ψ 20,9°) ; × 1,1 : (−26,5°, +12,8°, ψ 19,7°). **À lire** : le diagnostic disait « aucun angle en butée » ;
+maintenant la CMC est à sa butée d'extension aux trois longueurs. C'est dans le domaine (le contrôle passe), mais c'est
+le signe que la pince utilise tout l'arc d'extension de Cooney : le neutre de B5 (§ 10.3, non sourcé) est la variable à
+regarder si la pince doit avoir de la marge.
+
+### 11.2 Le test rouge du pouce sans flexion (MCP et IP bloquées à 2°), tel quel
+
+| | avant (deux axes) | après (pronation couplée) |
+|---|---|---|
+| résidu | 1·10⁻⁶ cm | **1·10⁻⁶ cm** |
+| face à face de la pince exacte la plus en face | 102,57° | 102,57° |
+| `ok` | vrai (test **vert = échec du rouge**) | **faux (test rouge, il passe)** |
+
+**Un point du contrat n'est pas tenu, et ne peut pas l'être par une pronation : « résidu ≥ 0,001 cm ».** Le résidu reste
+1·10⁻⁶ cm parce que le bout d'un pouce droit est sur l'axe de la pronation (§ 10.7, test
+`test_le_bout_du_pouce_droit_ne_depend_pas_de_la_pronation`) : la solution (CMC +22,6°, +7,3°) est la même avec ou sans
+loi, seule ψ change (−7,7° contre 0). Le test est rouge — `ok` faux — parce que la pince est maintenant définie bout à
+bout : le pouce droit touche par le côté (102,6° ≥ 90°). Le test n'a pas été modifié ; aucun seuil n'a bougé. Pour que le
+résidu lui-même dépasse 0,001 cm, il faudrait réduire le domaine de la CMC (ce que la pronation ne fait pas) — non fait,
+ce n'est pas ce qui a été décidé.
+
+### 11.3 La référence `opposition` (commit `21c6769`)
+
+Relue par `git archive 21c6769` dans un dossier temporaire et lancée dans un processus séparé (test
+`test_opposition_21c6769`) : face à face **14,42 / 17,38 / 21,31°** (× 0,9 / 1,0 / 1,1), opposition 103,7 / 101,2 /
+99,0°, résidu ≤ 1·10⁻⁶ cm — **17,38° à × 1,0**, la référence est reproduite à 0,00° près.
+
+### 11.4 Le recalage B5 refait (CMC à trois axes : deux libres + pronation couplée, écartement à la MCP)
+
+| | § 9 (opposition, sans écartement) | deux axes seuls (comparaison, `--sans-pronation`) | **CMC + pronation couplée** |
+|---|---:|---:|---:|
+| **résidu de la main** (p95 max par phalange) | **1,73 cm** (pouce mc) | 1,906 cm (pouce p2) | **1,903 cm (pouce p2)** |
+| points de peau hors du corps (sur 16 950) | 8 227 | 2 310 | **2 309** |
+| résidu des quatre doigts longs | 1,10 cm (auriculaire p3) | 0,27 cm (index p1) | **0,27 cm (index p1)** |
+| phalanges ≥ 0,22 cm | 12 sur 15 | 4 | **4** (pouce p1 0,31, pouce p2 1,90, index p1 0,27, index p2 0,23) |
+| pouce mc / p1 / p2 (p95) | 1,73 / 1,38 / 1,23 | 0,04 / 0,31 / 1,91 | 0,04 / 0,31 / 1,90 |
+
+États « avant » et « après rigide » identiques au § 9 (contrôle de reproduction : 14 910 points hors du corps, max
+4,51 cm ; rotation 6,52°). Angles retenus : CMC (−23,5° ; −8,5°) depuis le neutre, **ψ = +7,5°** ; pouce MCP −0,5°
+(butée d'extension) et IP 80,5° (butée de flexion), tous deux « hors butée » avec le meilleur élargi au **bord** du
+domaine élargi (135°) — la même signature qu'au § 9.3 : le critère enroule la phalange dans la paume ; écartements
+index −11,25°, majeur +6°, annulaire +3°, auriculaire −17,25° ; aucun angle rendu hors des butées.
+
+**Le résidu monte : 1,73 → 1,90 cm (+0,17 cm). Pourquoi.**
+- **Pas à cause de la pronation** : à loi annulée, le résidu vaut 1,906 cm ; la pronation le baisse de **0,002 cm**
+  (ψ = 7,5° à la CMC retenue). Elle ne fait presque rien au recalage, ce qui est attendu : elle tourne le pouce autour de
+  son axe, et le pouce recalé est presque droit en MCP.
+- **À cause des butées de la CMC** : au § 9, l'opposition n'avait pas de butée dédiée ([0 ; 120]°) et le pouce partait
+  de la pose de construction ; maintenant la CMC est bornée par Cooney autour du neutre, et la pose de construction en
+  est **hors** (§ 10.3). Le pouce recalé ne peut pas retourner où il était : le métacarpien se place mieux (pouce mc
+  1,73 → 0,04 cm) mais le bout du pouce, au bout de la chaîne, sort davantage (pouce p2 1,23 → 1,90 cm ; bout du pouce
+  +1,42 → +2,11 cm hors du corps).
+- **Le reste de la main s'améliore fortement**, par l'écartement : 8 227 → 2 309 points hors du corps, résidu des quatre
+  doigts 1,10 → 0,27 cm, 12 → 4 phalanges au-dessus du seuil.
+- Lecture de la remesure (§ 10.5) : 1,90 > 0,22 cm → **« longueurs, phalange par phalange »** ; branche du § 8.4 :
+  « les deux ». Mais la phalange qui fait le résidu est le pouce p2, dont les deux charnières sont à leurs butées avec le
+  meilleur élargi au bord : comme au § 9.3, ce n'est pas lisible comme une longueur. Sans le pouce, le résidu (0,27 cm,
+  index p1, dont 335 des 360 points dehors sont dans le tiers distal, là où est la chape de l'IPP) est à 0,05 cm du
+  seuil. Pouce p2 : tous ses points des tiers milieu et distal sont dehors (157 / 157, 149 / 149).

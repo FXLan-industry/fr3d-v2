@@ -1,0 +1,279 @@
+{
+ "ticket": "FR3DV2-26",
+ "section": "docs/FR3DV2-26-main-doigts.md § 10.7 (méthode), § 11 (chiffres)",
+ "loi": {
+  "forme": "psi = kf * cmc_flexion + ka * cmc_abduction",
+  "kf": -0.5,
+  "ka": 0.5,
+  "psi_max_sur_les_butees_deg": 23.75,
+  "borne_deg": 24.0
+ },
+ "apres": {
+  "x0.9": {
+   "ok": true,
+   "exacte": true,
+   "residu_cm": 2.9e-05,
+   "t_index_deg": 57.137,
+   "cmc_flexion_deg": -26.5,
+   "cmc_abduction_deg": 15.347,
+   "flexion_pouce_deg": 43.344,
+   "angles_index_deg": {
+    "mcp": 51.42,
+    "ipp": 57.14,
+    "ipd": 40.0
+   },
+   "angles_pouce_deg": {
+    "pouce_mcp": 43.34,
+    "pouce_ip": 57.79
+   },
+   "distance_bouts_cm": 0.05,
+   "face_a_face_deg": 80.64,
+   "duree_s": 16.6,
+   "pronation_deg": 20.924,
+   "hors_butees": [],
+   "interpenetrations": [],
+   "en_butee_0_5_deg": [
+    "pouce_cmc_flexion"
+   ]
+  },
+  "x1.0": {
+   "ok": true,
+   "exacte": true,
+   "residu_cm": 1.8e-05,
+   "t_index_deg": 58.279,
+   "cmc_flexion_deg": -26.5,
+   "cmc_abduction_deg": 13.947,
+   "flexion_pouce_deg": 42.685,
+   "angles_index_deg": {
+    "mcp": 52.45,
+    "ipp": 58.28,
+    "ipd": 40.8
+   },
+   "angles_pouce_deg": {
+    "pouce_mcp": 42.69,
+    "pouce_ip": 56.91
+   },
+   "distance_bouts_cm": 0.05,
+   "face_a_face_deg": 80.39,
+   "duree_s": 15.6,
+   "pronation_deg": 20.224,
+   "hors_butees": [],
+   "interpenetrations": [],
+   "en_butee_0_5_deg": [
+    "pouce_cmc_flexion"
+   ]
+  },
+  "x1.1": {
+   "ok": true,
+   "exacte": true,
+   "residu_cm": 1e-06,
+   "t_index_deg": 59.25,
+   "cmc_flexion_deg": -26.5,
+   "cmc_abduction_deg": 12.813,
+   "flexion_pouce_deg": 42.177,
+   "angles_index_deg": {
+    "mcp": 53.32,
+    "ipp": 59.25,
+    "ipd": 41.47
+   },
+   "angles_pouce_deg": {
+    "pouce_mcp": 42.18,
+    "pouce_ip": 56.24
+   },
+   "distance_bouts_cm": 0.05,
+   "face_a_face_deg": 79.97,
+   "duree_s": 14.5,
+   "pronation_deg": 19.657,
+   "hors_butees": [],
+   "interpenetrations": [],
+   "en_butee_0_5_deg": [
+    "pouce_cmc_flexion"
+   ]
+  }
+ },
+ "deux_axes_meme_solveur": {
+  "x0.9": {
+   "ok": false,
+   "exacte": true,
+   "residu_cm": 0.0,
+   "t_index_deg": 64.754,
+   "cmc_flexion_deg": -22.272,
+   "cmc_abduction_deg": 0.584,
+   "flexion_pouce_deg": 55.279,
+   "angles_index_deg": {
+    "mcp": 58.28,
+    "ipp": 64.75,
+    "ipd": 45.33
+   },
+   "angles_pouce_deg": {
+    "pouce_mcp": 55.28,
+    "pouce_ip": 73.71
+   },
+   "distance_bouts_cm": 0.05,
+   "face_a_face_deg": 110.18,
+   "duree_s": 5.7,
+   "pronation_deg": 0.0,
+   "hors_butees": [],
+   "interpenetrations": [],
+   "en_butee_0_5_deg": []
+  },
+  "x1.0": {
+   "ok": false,
+   "exacte": true,
+   "residu_cm": 0.0,
+   "t_index_deg": 64.408,
+   "cmc_flexion_deg": -20.877,
+   "cmc_abduction_deg": -1.378,
+   "flexion_pouce_deg": 52.468,
+   "angles_index_deg": {
+    "mcp": 57.97,
+    "ipp": 64.41,
+    "ipd": 45.09
+   },
+   "angles_pouce_deg": {
+    "pouce_mcp": 52.47,
+    "pouce_ip": 69.96
+   },
+   "distance_bouts_cm": 0.05,
+   "face_a_face_deg": 108.36,
+   "duree_s": 5.5,
+   "pronation_deg": -0.0,
+   "hors_butees": [],
+   "interpenetrations": [],
+   "en_butee_0_5_deg": []
+  },
+  "x1.1": {
+   "ok": false,
+   "exacte": true,
+   "residu_cm": 0.0,
+   "t_index_deg": 64.412,
+   "cmc_flexion_deg": -20.118,
+   "cmc_abduction_deg": -2.559,
+   "flexion_pouce_deg": 50.523,
+   "angles_index_deg": {
+    "mcp": 57.97,
+    "ipp": 64.41,
+    "ipd": 45.09
+   },
+   "angles_pouce_deg": {
+    "pouce_mcp": 50.52,
+    "pouce_ip": 67.36
+   },
+   "distance_bouts_cm": 0.05,
+   "face_a_face_deg": 106.5,
+   "duree_s": 5.4,
+   "pronation_deg": -0.0,
+   "hors_butees": [],
+   "interpenetrations": [],
+   "en_butee_0_5_deg": []
+  }
+ },
+ "test_rouge_pouce_sans_flexion": {
+  "apres": {
+   "ok": false,
+   "exacte": true,
+   "residu_cm": 1e-06,
+   "t_index_deg": 44.178,
+   "cmc_flexion_deg": 22.627,
+   "cmc_abduction_deg": 7.255,
+   "flexion_pouce_deg": 0.0,
+   "angles_index_deg": {
+    "mcp": 39.76,
+    "ipp": 44.18,
+    "ipd": 30.92
+   },
+   "angles_pouce_deg": {
+    "pouce_mcp": 0.0,
+    "pouce_ip": 0.0
+   },
+   "distance_bouts_cm": 0.05,
+   "face_a_face_deg": 102.57,
+   "duree_s": 22.8,
+   "pronation_deg": -7.686,
+   "hors_butees": [],
+   "interpenetrations": [],
+   "en_butee_0_5_deg": []
+  },
+  "deux_axes": {
+   "ok": false,
+   "exacte": true,
+   "residu_cm": 1e-06,
+   "t_index_deg": 44.178,
+   "cmc_flexion_deg": 22.627,
+   "cmc_abduction_deg": 7.255,
+   "flexion_pouce_deg": 0.0,
+   "angles_index_deg": {
+    "mcp": 39.76,
+    "ipp": 44.18,
+    "ipd": 30.92
+   },
+   "angles_pouce_deg": {
+    "pouce_mcp": 0.0,
+    "pouce_ip": 0.0
+   },
+   "distance_bouts_cm": 0.05,
+   "face_a_face_deg": 102.57,
+   "duree_s": 24.5,
+   "pronation_deg": 0.0,
+   "hors_butees": [],
+   "interpenetrations": [],
+   "en_butee_0_5_deg": []
+  }
+ },
+ "opposition_21c6769": {
+  "0.9": {
+   "ok": true,
+   "residu_cm": 1e-06,
+   "t_index_deg": 60.238,
+   "opposition_deg": 103.665,
+   "flexion_pouce_deg": 48.387,
+   "angles_index_deg": {
+    "mcp": 54.21,
+    "ipp": 60.24,
+    "ipd": 42.17
+   },
+   "angles_pouce_deg": {
+    "pouce_mcp": 48.39,
+    "pouce_ip": 64.52
+   },
+   "distance_bouts_cm": 0.05,
+   "face_a_face_deg": 14.42
+  },
+  "1.0": {
+   "ok": true,
+   "residu_cm": 0.0,
+   "t_index_deg": 62.179,
+   "opposition_deg": 101.154,
+   "flexion_pouce_deg": 49.038,
+   "angles_index_deg": {
+    "mcp": 55.96,
+    "ipp": 62.18,
+    "ipd": 43.53
+   },
+   "angles_pouce_deg": {
+    "pouce_mcp": 49.04,
+    "pouce_ip": 65.38
+   },
+   "distance_bouts_cm": 0.05,
+   "face_a_face_deg": 17.38
+  },
+  "1.1": {
+   "ok": true,
+   "residu_cm": 1e-06,
+   "t_index_deg": 63.87,
+   "opposition_deg": 98.989,
+   "flexion_pouce_deg": 49.688,
+   "angles_index_deg": {
+    "mcp": 57.48,
+    "ipp": 63.87,
+    "ipd": 44.71
+   },
+   "angles_pouce_deg": {
+    "pouce_mcp": 49.69,
+    "pouce_ip": 66.25
+   },
+   "distance_bouts_cm": 0.05,
+   "face_a_face_deg": 21.31
+  }
+ }
+}
