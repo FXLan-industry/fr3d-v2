@@ -540,3 +540,48 @@ Les **points de peau hors du corps** après P1 : il faudrait un nouveau tirage d
 FR3DV2-26, `enveloppes_surface`) et un recalage rejoué ; les points de la passe 1 (`r1_doigts_L`) ne sont plus sur disque.
 Leur question — la section — est celle de FR3DV2-30. Les valeurs « avant » (14 910 / 2 288 / p95) sont relevées au
 § 9.1 pour que FR3DV2-30 parte d'elles.
+
+## 10. Chiffres de la passe 2 (écrits après le commit de méthode `ec028ed`)
+
+### 10.1 La longueur de la main, mesurée (§ 9.2)
+
+`blender -b --factory-startup --python-exit-code 1 --python fr3d/blender/longueur_main_exacte.py -- --bundle <…>`
+(Blender 4.5.9, 8 s, déterministe : deux exécutions, mêmes chiffres) → clé `mesure` de
+`fr3d/articulations/longueur_main_p1.json`.
+
+**Contrôle de reproduction** (poignet et axe de la source, bout géodésique, comme la passe 1) : **18,4700** cm au majeur
+gauche, et les dix cordes de la passe 1 (§ 6.3, G et D) redonnées **à 10⁻⁴ cm près**. Contrôles : le sommet le plus loin
+de `W_c` sur les cinq branches est celui du majeur, des deux côtés ; le nommage des doigts (par le bout de la passe 1)
+concorde avec l'ordre indépendant (pouce = séparation la plus précoce, doigts longs rangés depuis le pouce).
+
+| | gauche (retenu) | droit (information) |
+|---|---:|---:|
+| **L = \|T − W_c\|** (centre du poignet → sommet le plus distal du majeur) | **18,1831 cm** | 18,2702 cm |
+| source actuelle (projection, tranches de 0,25 cm) | 17,2333 | 16,9696 |
+| passe 1 (poignet de la source, bout géodésique) | 18,4700 | 18,1625 |
+| `W_c` (repère squelette, cm) | (33,7376 ; −11,5321 ; 82,9105) | (33,7069 ; −11,4710 ; 82,9386) en miroir |
+| distance de `W_c` au poignet de la source | 0,5762 | 0,5218 |
+| axe de l'avant-bras de la peau / direction coude → poignet de la source | 1,08° | 0,92° |
+| minimum du périmètre (s, périmètre) | −2,2145 cm ; 15,0076 cm | −2,1612 ; 14,9730 |
+| poignet : s_W (depuis le poignet de la source), périmètre (1,10 × min) | +0,4204 cm ; 16,5083 cm | +0,0594 ; 16,4704 |
+| section du poignet : points, aire | 191 ; 20,01 cm² | 189 ; 19,84 cm² |
+
+**Écart G − D = −0,0871 cm**, pour information (le droit est plus long d'un peu moins d'une demi-tranche ; il n'entre
+pas dans la source). Le signe est l'inverse de celui de la projection (+0,264) : l'écart G / D de la projection était
+celui des niveaux de tranche du poignet (83,3867 / 83,1367), pas celui de la main.
+
+**Sensibilité au repère du poignet (§ 9.2, publiée, pas retenue)** :
+
+| variante | s_W (G) | déplacement de W_c | L (G) | écart à 18,1831 | L (D) | écart |
+|---|---:|---:|---:|---:|---:|---:|
+| seuil 5 % | −0,3512 | 0,7955 | 18,9694 | **+0,7863** | 18,9891 | +0,7189 |
+| seuil 15 % | +0,9024 | 0,5186 | 17,6843 | **−0,4988** | 17,7338 | −0,5364 |
+| fenêtre du minimum [−10 ; +1] cm | +0,4204 | 0 | 18,1831 | 0 | 18,2702 | 0 |
+
+**Anomalie** : la lecture est exacte, mais **le repère du poignet ne l'est pas au seuil de 0,10 cm** : la règle des 10 %
+de la source (« là où la main commence à s'élargir ») déplace la longueur de **≈ 0,13 cm par point de seuil**
+(+0,79 cm à 5 %, −0,50 cm à 15 %). La section du poignet s'élargit lentement (16,5 cm de périmètre à `s_W` pour 15,0 au
+minimum, sur 2,6 cm) : le pli du poignet n'a pas de signature nette sur cette peau. **18,1831 cm est la valeur de la
+méthode commitée** (seuil 10 %, celui de la source) ; sa précision sur le repère est de l'ordre de ± 0,5 cm, pas de
+0,10 cm. La source de B5 prend 18,1831 (§ 9.3) ; le choix d'un autre repère du poignet (un seuil sourcé, ou le centre
+articulaire d'une main squelettée) est une décision à part (§ 11).
