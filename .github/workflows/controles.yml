@@ -23,4 +23,7 @@ jobs:
         with:
           python-version: "3.11"  # la version du Python de Blender 4.5.9
       - name: python build.py --sans-blender
-        run: python build.py --sans-blender
+        # numpy (fourni par le Python de Blender en local) : sans lui, test_pose_repos_pouce est ignoré en CI.
+        run: |
+          pip install numpy
+          python build.py --sans-blender
