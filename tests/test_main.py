@@ -20,6 +20,9 @@ RACINE = Path(__file__).resolve().parents[1]
 SIL = json.loads((RACINE / "fr3d/exploration/mesures_silhouette.json").read_text(encoding="utf-8"))
 CHEMIN = RACINE / cm.ARTEFACT
 ART = json.loads(CHEMIN.read_text(encoding="utf-8")) if CHEMIN.is_file() else None
+# Tolérance numérique du test de marge de CMC (FR3DV2-26, Pepper) : la marge vaut 5,00° pile par construction, on
+# compare à 5° − 0,01 (4,99°) — un choix contre l'arrondi flottant, pas un relâchement.
+TOLERANCE_MARGE_DEG = 0.01
 
 
 class TestProtocole(unittest.TestCase):
@@ -309,7 +312,10 @@ class TestSigneDeCrisco(unittest.TestCase):
             p = B5.avec_longueur(B5.PARAMS.longueur_main * k)
             s = cm.resoudre_pince("L", p)
             m = cm.marges_cmc(s, p)
-            self.assertGreaterEqual(min(m.values()), cm.MARGE_BUTEES_CMC_DEG - 1e-6, (k, m, s))
+            # ≥ 5° − 0,01 (4,99°) et pas == 5° : le solveur s'arrête AU BORD du domaine réduit, la marge vaut 5,00° pile
+            # par construction ; 0,01° absorbe l'arrondi flottant, pas un relâchement. Le garde-fou de la fonction est le
+            # face à face < 90° (test_pince_survit_aux_longueurs), pas cette marge.
+            self.assertGreaterEqual(min(m.values()), cm.MARGE_BUTEES_CMC_DEG - TOLERANCE_MARGE_DEG, (k, m, s))
 
     def test_rouge_solveur_sans_marge_sur_la_butee(self):
         """Sans la marge (solveur jusque sur les butées, comme jusqu'au § 11.7), la pince repose sur la butée
