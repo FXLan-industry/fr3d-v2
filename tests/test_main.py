@@ -301,9 +301,10 @@ class TestSigneDeCrisco(unittest.TestCase):
 
     def test_marge_lue_sur_la_pince_retenue(self):
         """§ 10.11, critère 1 : la pince retenue garde au moins `MARGE_BUTEES_CMC_DEG` sur chacune des quatre butées
-        anatomiques de la CMC, aux trois longueurs, et les butées anatomiques ne bougent pas (24 / 21°, ±26,5°)."""
+        anatomiques de la CMC, aux trois longueurs, et les butées anatomiques sont celles du partage du § 10.12
+        (27 / 18°, ±26,5° ; le partage 24 / 21° du signe inversé n'est plus à reprendre)."""
         self.assertEqual(dict(B5.PARAMS.butees_cmc),
-                         {"flexion": 26.5, "extension": 26.5, "abduction": 24.0, "adduction": 21.0})
+                         {"flexion": 26.5, "extension": 26.5, "abduction": 27.0, "adduction": 18.0})
         for k in (0.9, 1.0, 1.1):
             p = B5.avec_longueur(B5.PARAMS.longueur_main * k)
             s = cm.resoudre_pince("L", p)

@@ -1302,6 +1302,61 @@ quels** (ils appellent `resoudre_pince` par défaut, donc maintenant à marge 5�
 
 Un critère non tenu se dit avec son chiffre. **Aucun seuil déplacé, aucune butée élargie.**
 
+### 10.12 Partage de l'arc d'abduction 27° palmaire / 18° en adduction, avec le signe de Crisco (méthode, écrite avant les chiffres du § 11.9)
+
+*Décisions de Pepper (2026-12-09), après le § 11.8, appliquées telles quelles.* Code : `fr3d/articulations/b5_main.py`
+(`butees_cmc`, `butee_pronation_deg`), `tests/test_main.py` (`test_marge_lue_sur_la_pince_retenue` : épinglage des
+butées), `fr3d/checks/mesure_arc_27_18.py` (artefact `fr3d/articulations/mesures_arc_27_18.json`). *Transparence : les
+chiffres de ce partage ont déjà été lus au § 11.8 (grille d'abduction, 87,89 / 85,77 / 83,74°) ; le § 11.9 les mesure sur
+le modèle du code, avec tous les critères.*
+
+**1. Le partage : 27° d'abduction palmaire, 18° en adduction, arc de 45° inchangé.** C'est **la règle du § 10.10,
+recalculée avec le bon signe** : A₀ = 22° (la plus petite butée d'abduction entière où la pince sans marge est en face
+aux trois longueurs avec la loi de Crisco ; 21° donne 90,03° à × 0,9, § 11.6), A = A₀ + 5° = **27°**, adduction
+45 − 27 = **18°** (≥ 7,5° : tenu). La flexion-extension reste ±26,5°. Le sens est anatomique : depuis le neutre, le
+pouce a plus de course vers la paume qu'en adduction.
+
+> **Le partage 24 / 21° ne doit pas être réutilisé.** Il a été calculé au § 11.7 (A₀ = 19°) avec la loi du code d'alors,
+> **le signe inversé** (k_f = −0,5, `c9bd35b` à `49ad259`). Le § 10.11 l'a gardé en changeant de signe : l'erreur de
+> propagation venait des chiffres de ce signe-là (89,04 / 86,72 / 84,59°), et avec le signe de Crisco ce partage ne
+> laisse **aucune pince** dans le domaine réduit de 5° (§ 11.8 : 0,037 / 0,057 / 0,071 cm). Toute règle qui dépend de
+> la loi (A₀, le partage, la borne de pronation) **se recalcule quand la loi change**.
+
+**2. La borne de pronation suit la règle du § 10.7**, sans autre changement : maximum de la loi sur les butées, arrondi
+au degré supérieur — 0,5 × 26,5 + 0,5 × 27 = 26,75° au coin (flexion 26,5°, abduction 27°) → **27°** (26° avant).
+`test_partage_des_arcs_autour_du_neutre` l'affirme déjà (`ceil(pronation_max)`), il n'est pas modifié.
+
+**3. Options écartées.** Garder 24 / 21° en lisant la marge à 0° sur l'abduction (la pince reviendrait sur sa butée) :
+**exclue**. Revenir au signe inversé : **refusée** par le test de trajectoire, qui reste le verrou.
+
+**4. Deux validations de Pepper.**
+- **La reprojection finale du solveur** (`resoudre_pince`, § 10.11 point 4) est **validée** : elle est utilisée dans la
+  recherche de la pince.
+- **Le test de trajectoire porte sur l'apport de la pronation**, pas sur le face à face brut, qui n'est pas monotone
+  (§ 10.11). C'est le verrou du signe : il doit échouer si la loi reprend un signe contraire à la littérature
+  (`test_rouge_signe_contraire_a_la_litterature`, inchangé). Formulation gardée telle quelle.
+
+**5. Ce qui ne change pas.** Le solveur à 5° de marge (`MARGE_BUTEES_CMC_DEG`, domaine réduit maintenant flexion
+[−21,5 ; +21,5]°, abduction [−13 ; +22]°), la loi (k_f = k_a = +0,5), l'orientation axiale, les axes de Hollister,
+`FACE_A_FACE_MAX_DEG` = 90°, le jeu des bouts 0,05 cm, les seuils du recalage. `test_rouge_pouce_sans_flexion` et
+`test_rouge_pince_par_le_cote_sans_pronation` **tels quels** ; les deux oppositions restent `expectedFailure`
+(FR3DV2-27), un succès inattendu fait échouer la suite. `degagements.json` intouché, ligne de base `5c91e7a` conservée,
+`mesures_b5.json` reste le fichier suivi (non régénéré), `diagnostic_pince_cmc.json` non suivi. PR #29 en brouillon.
+
+**Les critères de la passe (Pepper), aux trois longueurs (× 0,9 / × 1,0 / × 1,1).**
+1. pince pouce-index **exacte, face à face < 90°**, avec **5° de marge sur toutes les butées de la CMC** (flexion et
+   abduction), marge lue sur la posture retenue ;
+2. position et écart entre les bouts inchangés (**≤ 3·10⁻⁵ cm ; 0,05 cm ± 0,0005**) ;
+3. **test de trajectoire de Crisco vert** ;
+4. les deux tests rouges **tenus et non modifiés** : le pouce sans flexion (`ok` faux) et « sans aucune rotation axiale,
+   contact par le côté » ;
+5. recalage B5 : **métacarpien ≤ 0,10 cm, doigts longs ≤ 0,27 cm**, sans régression (2 305 points hors du corps, 4
+   phalanges au-dessus du seuil) ; le pouce entier et sa phalange distale à part, pour information ;
+6. oppositions pouce-annulaire et pouce-auriculaire **en échec attendu** sous FR3DV2-27, **sans succès inattendu**.
+
+Un critère non tenu se dit avec son chiffre ; rien n'est poussé de plus, **aucun seuil ni aucune butée n'est ajusté**
+pour le faire tenir.
+
 ## 11. Pronation couplée — les chiffres (écrits après le commit de la méthode, `0c86d4c`)
 
 Calculs : `python -m fr3d.checks.mesure_pince_pronation` (chiffres bruts :

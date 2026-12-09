@@ -155,9 +155,11 @@ class Parametres:
     pouce_neutre_palmaire_deg: float = 23.8
     # butées de la CMC depuis la position neutre (degrés). Flexion-extension : arc de Cooney et al. 1981 (53°), partagé
     # également (§ 10.8). Abduction-adduction (§ 10.10, § 11.7) : arc de 45° (borne haute de la plage de Pepper,
-    # 40–45° ; Cooney 42°), partagé par la règle du § 10.10 — abduction palmaire A0 + 5° = 24° (A0 = 19°, la plus petite
-    # butée où la pince est en face aux trois longueurs), adduction 45 − 24 = 21°.
-    butees_cmc: tuple = (("flexion", 26.5), ("extension", 26.5), ("abduction", 24.0), ("adduction", 21.0))
+    # 40–45° ; Cooney 42°), partagé par la règle du § 10.10 appliquée avec la loi du code, SIGNE DE CRISCO (§ 10.12) —
+    # abduction palmaire A0 + 5° = 27° (A0 = 22°, la plus petite butée où la pince est en face aux trois longueurs),
+    # adduction 45 − 27 = 18°. NE PAS REPRENDRE 24 / 21° : ce partage (A0 = 19°) avait été calculé avec le signe inversé
+    # (kf = −0,5) et ne vaut pas pour la loi de Crisco (§ 11.8 : aucune pince à 5° de marge).
+    butees_cmc: tuple = (("flexion", 26.5), ("extension", 26.5), ("abduction", 27.0), ("adduction", 18.0))
     # pronation du métacarpien (rotation axiale propre), COUPLÉE, pas un degré de liberté (§ 10.7) :
     # ψ = kf · flexion + ka · abduction, nulle au neutre ; ψ > 0 tourne la pulpe vers les doigts. § 10.11 (Pepper) :
     # SIGNE DE CRISCO, kf > 0 — le pouce prone pendant l'opposition, en même temps qu'il fléchit et se met en abduction
@@ -167,9 +169,10 @@ class Parametres:
     pronation_par_abduction: float = 0.5
     # borne de la pronation : max de la loi sur les butées de la CMC, arrondi au degré supérieur (règle du § 10.7) ;
     # § 10.10 : 0,5 × 26,5 + 0,5 × 24 = 25,25° au coin (extension 26,5°, abduction 24°) -> 26° (24° avant le partage) ;
-    # § 10.11, signe de Crisco : même maximum, au coin (flexion 26,5°, abduction 24°) -> 26°, inchangé
+    # § 10.11, signe de Crisco : même maximum, au coin (flexion 26,5°, abduction 24°) -> 26°, inchangé ;
+    # § 10.12, partage 27 / 18° : 0,5 × 26,5 + 0,5 × 27 = 26,75° au coin (flexion 26,5°, abduction 27°) -> 27°
     # — PAS une valeur de la littérature (dette, § 10.7)
-    butee_pronation_deg: float = 26.0
+    butee_pronation_deg: float = 27.0
     # --- FR3DV2-26 § 10.9 : les deux axes de la CMC OBLIQUES et DÉCALÉS (non concourants), d'après Hollister et al.
     # 1992 relu dans Santos & Valero-Cuevas 2006 (le texte de Hollister n'a pas pu être lu : source secondaire).
     # torsion de Denavit-Hartenberg de l'axe FE (dans le trapèze) à l'axe AA (dans la base du métacarpien), autour de
