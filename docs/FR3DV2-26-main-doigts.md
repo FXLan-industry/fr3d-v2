@@ -986,6 +986,143 @@ de base `5c91e7a` viennent du repos du pouce, qui bouge encore ; la référence 
 stabilisé, dans un commit à part, écarts déclarés, après validation de Pepper) ; les phalanges encore au-dessus de 0,22 cm
 ne sont pas traitées.
 
+### 10.9 Les axes de la CMC obliques et décalés, d'après Hollister (méthode, écrite avant les chiffres du § 11.6)
+
+*Lecture de Pepper (2026-12-09), après le § 11.5 : le signe de Crisco qui échoue (100,78°) et l'abduction de CMC collée à
+sa butée (0° de marge) sont un même défaut — deux axes **orthogonaux et concourants** en C, alors que les axes réels du
+trapézo-métacarpien sont **obliques et décalés** (Hollister et al. 1992). On ne règle pas cela en déplaçant une butée.*
+Code : `b5_main.Parametres` (`cmc_torsion_deg`, `cmc_decalage_rel`, `cmc_aa_depuis_base_rel`,
+`pouce_orientation_axiale_deg`), `axes_cmc`, `rigide_cmc`, `passage_construction_neutre`, `cmc_de_construction_lue` ;
+`fr3d/blender/pulpe_pouce.py` (la pulpe lue sur le maillage, artefact `pulpe_pouce_silhouette.json`),
+`fr3d/checks/orientation_axiale_cmc.py` (l'estimation), `fr3d/checks/mesure_pince_hollister.py` (les deux signes, les
+sensibilités) ; tests `TestAxesHollister`. *Transparence : comme aux § 10.7 et § 10.8, un contrôle de reproduction (les
+axes du § 10.8 redonnent 79,94° / 100,78°, au centième) a tourné pendant l'écriture ; les valeurs des axes, l'estimation de
+l'orientation axiale, la règle de choix du signe et les critères ci-dessous ne sont pas ajustés aux chiffres de la pince.*
+
+**Intégrité de la source — ce qui est lu, où, et ce qui ne l'est pas.**
+
+- **Le texte de Hollister et al. 1992 n'a pas pu être lu.** Référence : Hollister A, Buford WL, Myers LM, Giurintano DJ,
+  Novick A, « The axes of rotation of the thumb carpometacarpal joint », *J Orthop Res* 1992, 10(3):454-460,
+  doi 10.1002/jor.1100100319. Wiley répond 403, PubMed (1569508) une page de cookies : ni le résumé ni le texte. Ce qui
+  suit n'est **pas** lu dans Hollister.
+- **Source secondaire lue, texte ouvert** : Santos VJ, Valero-Cuevas FJ, « Reported anatomical variability naturally
+  leads to multimodal distributions of Denavit-Hartenberg parameters for the human thumb », *IEEE Trans Biomed Eng* 2006,
+  53(2):155-163 (PDF de l'auteur, valerolab.org). Leur référence [2] est Hollister 1992, [3] Hollister et al. 1995
+  (MCP et IP). Leurs tableaux sont des images dans le PDF ; je les ai décodées et lues.
+- **Lu, tableau I de Santos** (« Published axis of rotation parameters [2], [3] (angles in degrees) », moyenne ± écart
+  type) : CMC FE β = 13,6 ± 16,5°, b/B = 0,36 ± 0,136 ; CMC AA α = 83,6 ± 14,2°, β = 78,3 ± 12,9°, t/T = 0,595 ± 0,143,
+  l/L = 0,125 ± 0,062. Même tableau, longueurs (leurs mesures, n = 11) : trapèze 1,36 ± 0,28 cm, 1ᵉʳ métacarpien
+  5,29 ± 0,90 cm. Ce sont les projections 2-D de Hollister (angles par rapport à des lignes anatomiques, positions en
+  fraction des dimensions de l'os) ; **leurs définitions exactes (quelle ligne, quelle vue) sont dans Hollister et ne
+  sont pas lisibles chez Santos** (les symboles des équations sont des images que je n'ai pas décodées). Texte de Santos,
+  lu : « The CMC FE axis is located in the trapezium … The CMC AA axis is located in the proximal head of the first
+  metacarpal » ; axes « nonintersecting, nonorthogonal ».
+- **Lu, tableau II de Santos** (leurs distributions de paramètres de Denavit-Hartenberg, standard, de z1 = axe FE de la
+  CMC à z2 = axe AA de la CMC ; angles en degrés, a et d en cm ; quatre « types » de modèles, 36,0 / 2,2 / 32,6 / 29,2 %) :
+  torsion α — type 1 B(1,95 ; 1,59) × 32,79 − 98,37, type 2 N(−80,38 ; 6,78), type 3 B(2,48 ; 1,92) × 35,05 − 99,60,
+  type 4 B(2,22 ; 1,70) × 34,29 − 99,46 ; normale commune a — type 1 N(1,26 ; 0,22), type 2 N(1,30 ; 0,20), type 3
+  NM(0,55 ; 1,12 ; 0,16 ; 0,45 ; 1,42 ; 0,17), type 4 B(2,94 ; 3,32) × 1,20 + 0,70. Tableau III (un modèle représentatif
+  par type) : α = −76,60 / −69,59 / −75,03 / −86,86°, a = 1,13 / 1,51 / 1,47 / 1,31 cm. **Ces chiffres ne sont pas de
+  Hollister** : Santos les reconstruit (Monte-Carlo) à partir des projections de Hollister et de leurs propres dimensions
+  d'os.
+- **Reconstruit par moi (calcul, à refaire par quiconque)** : moyenne d'une loi bêta B(A ; B) mise à l'échelle × s + c
+  = A / (A + B) × s + c. Torsion : type 1 0,5508 × 32,79 − 98,37 = **−80,31°** ; type 3 0,5636 × 35,05 − 99,60 =
+  **−79,84°** ; type 4 0,5663 × 34,29 − 99,46 = **−80,04°** ; type 2 −80,38° → **α ≈ −80°**, les quatre types d'accord
+  à 0,5° près (dispersion d'un type : ≈ 7°). Normale commune : type 1 1,26 ; type 2 1,30 ; type 3 0,55 × 1,12 + 0,45 ×
+  1,42 = 1,255 ; type 4 0,4696 × 1,20 + 0,70 = 1,264 → **a ≈ 1,26 cm** pour un métacarpien de 5,29 cm, soit
+  **a / L_mc = 0,238** ; à l'échelle de B5 (L_mc = 0,251 × 17,23 = 4,33 cm) : **1,03 cm**.
+
+**Conversion de la torsion dans la convention de B5.** Santos : pouce **droit**, rotations positives = flexion et
+**adduction** (fig. 1), x₁ (normale commune) du trapèze vers le métacarpien ; z₂ = R(x₁, −80°) z₁. B5 : main **gauche**,
+abduction > 0. Le miroir S (droite → gauche) change le sens des rotations : les axes orientés par « rotation positive »
+sont des pseudo-vecteurs, z₁' = −S z₁ (flexion > 0 dans les deux modèles), z₂' = −S z₂, x₁' = S x₁ (direction
+distale, vrai vecteur). Comme S R(x, θ) S = R(S x, −θ) : z₂' = −S z₂ = −(S R(x₁, −80°) S)(S z₁) =
+−R(x₁', +80°)(−z₁'), soit **z₂' = R(x₁', +80°) z₁'**. Dans B5, z₁' = fe (flexion > 0 des deux côtés), x₁' = n, et
+l'axe AA est orienté abduction > 0 : aa = −z₂' = −R(n, 80°) fe = **R(n, −100°) fe** (pour v ⊥ k : −R(k, 80°) v =
+R(k, −100°) v). D'où `cmc_torsion_deg` = **−100°** (les deux droites
+à 80° l'une de l'autre) ; le § 10 avait −90°. Cette conversion suppose que le sens « flexion > 0 » de Santos est celui de
+B5 et que leur x₁ va vers le distal ; **le signe opposé (−80°) est essayé en variante**.
+
+**Les deux axes retenus (au neutre, × 1,0).**
+
+| | valeur | origine |
+|---|---|---|
+| axe FE : direction | −w (normale à la paume, fixe dans la paume, inchangée) | **dette** : β = 13,6 ± 16,5° de Hollister (lu chez Santos) non utilisé, sa ligne de référence n'est pas lisible |
+| axe AA : direction | fe tourné de **−100°** autour de la normale commune n | Santos tableau II (≈ −80°, ma moyenne), converti ci-dessus |
+| normale commune n | composante de t_neutre perpendiculaire à fe, vers le distal | **choix de modèle** : la normale commune suit le métacarpien (fig. 1 de Santos), sa direction exacte n'est pas donnée |
+| position de l'axe AA | sur l'axe du métacarpien, à **l/L = 0,125** × L_mc = **0,54 cm** de la base C | Hollister l/L (lu chez Santos, tableau I) ; mesurée depuis la base : **hypothèse** (le sens de l n'est pas lisible) ; t/T = 0,595 (≈ milieu de l'épaisseur) arrondi à l'axe : **dette** ≤ 0,1 × épaisseur |
+| distance entre les axes (normale commune) | **0,238** × L_mc = **1,03 cm** ; axe FE à 1,03 cm de l'axe AA, côté proximal (dans le trapèze, à 0,49 cm de C) | Santos tableau II (1,26 cm / 5,29 cm, ma moyenne), mis à l'échelle de la longueur du métacarpien : **choix de modèle** |
+
+**Composition et position du métacarpien.** `CMC(φ, α) = FE(φ ; par P_fe) ∘ AA(α ; par P_aa) ∘ AX(ψ(φ, α) ; par C)` : la
+pronation couplée (§ 10.7, loi inchangée, ψ = k_f φ + 0,5 α) autour de l'axe propre du métacarpien, puis l'abduction
+autour de l'axe AA porté par le métacarpien, puis la flexion-extension autour de l'axe FE fixe. Les axes ne se coupant
+plus, **la base du métacarpien se déplace** quand la CMC tourne (test `test_la_base_bouge_avec_des_axes_decales`).
+Torsion −90°, décalages nuls et orientation axiale nulle redonnent le § 10.8 exactement (`test_reduit_aux_axes_du_10_8`).
+
+**Pose de construction, repos, invariant.** La pose vide de `transformations` reste **le repos** (le pouce au neutre
+mesuré, § 10.8, inchangé : 37,6° / 23,8°). Le passage **construction → neutre** est une transformation explicite,
+`passage_construction_neutre` : les deux rotations du § 10.8 par C (`cmc_de_construction`, inchangées, (−22,4° ;
+−23,8°)), puis l'orientation axiale estimée autour de t_neutre ; il garde la base en C et amène le métacarpien de
+construction sur t_neutre (`test_repos_pouce_au_neutre`). Ce passage **place les pièces au repos ; il n'est pas la
+cinématique de la CMC**. En angles des axes obliques, la pose de construction se lit par `cmc_de_construction_lue`
+(direction du métacarpien seulement : avec des axes décalés, la base ne revient pas en C) — c'est elle que le recalage
+prend comme état « avant » pour compter les déplacements ; l'état « avant » des points de peau reste la pose de référence
+telle quelle (14 910 / 16 950, max 4,51 cm).
+
+**L'orientation axiale du métacarpien, estimée par la pulpe.** Le neutre du § 10.8 fixe la direction du métacarpien,
+pas sa rotation propre : elle venait implicitement du plan de flexion de construction (45°) et du chemin à deux axes.
+Elle est maintenant **estimée sur le maillage** :
+1. `fr3d/blender/pulpe_pouce.py` (Blender 4.5.9, même lecture des branches que le recalage, § 8.2) : axe distal du pouce
+   (SVD des centroïdes des 2 derniers cm de la ligne médiane) ; sommets à moins de 1,3 cm de cet axe, entre 0,5 et 2,0
+   cm derrière le bout (la calotte exclue), projetés perpendiculairement à l'axe ; le **petit axe** de leur covariance
+   est la direction ongle ↔ pulpe (la phalange distale est aplatie : demi-axes 0,47 / 0,56 cm). Trois autres fenêtres
+   (0,5–1,5 ; 1,0–2,5 ; 0,3–1,2 cm) pour l'incertitude ;
+2. `fr3d/checks/orientation_axiale_cmc.py` (Python pur) : le signe — la pulpe est le bout du petit axe tourné vers les
+   doigts (+v) **et** vers la paume (+w), sinon l'estimation est refusée ; transport sur le métacarpien (rotation
+   minimale de l'axe distal vers t, la direction CMC → MCP du § 10.8) ; **azimut autour de t** depuis la normale à la
+   paume, dans le sens de la pronation ; la même lecture pour la pulpe du modèle au neutre (la direction de flexion
+   MCP / IP) ; **orientation axiale = azimut maillage − azimut modèle**.
+3. **Résultat (entrée du modèle, pas un chiffre de la pince)** : azimut de la pulpe du maillage **64,0°** (63,9 / 62,9 /
+   62,8 / 66,5° selon la fenêtre), du modèle **45,0°** → **orientation axiale estimée +19,06°** (pronation), retenue
+   **19,1°** (`test_orientation_axiale_estimee`, écart < 0,05°). **Incertitude de lecture ±2,5°** (dispersion des
+   fenêtres et des deux lectures, transport / projection). Ce n'est pas toute l'incertitude : l'hypothèse « petit axe de
+   la section = normale de la pulpe », et l'identification de la pulpe du maillage à la direction de flexion MCP / IP de
+   B5, ne sont pas chiffrées — d'où la sensibilité à ±10° exigée par Pepper, donnée au § 11.6.
+- C'est **un terme de la loi de couplage**, pas un degré de liberté : la rotation axiale totale du métacarpien est
+  orientation axiale + ψ(φ, α) ; aucune pose ne la donne, le solveur garde ses quatre inconnues
+  (`test_orientation_axiale_pas_un_degre_de_liberte`). La borne de 24° porte sur ψ, comme avant.
+
+**Les deux signes, la règle (celle du § 10.8, inchangée).** Signe de Crisco k_f = +0,5, signe inversé k_f = −0,5, k_a =
++0,5 dans les deux cas. **Si le signe de Crisco tient le critère 1 aux trois longueurs, il est retenu et le signe inversé
+disparaît du modèle.** Sinon le signe inversé est gardé, documenté comme choix de modèle, avec les deux colonnes. Pour
+chaque signe : face à face aux trois longueurs, résidu, écart des bouts, CMC (flexion, abduction) et marge à chaque
+butée, pronation atteinte ; test rouge ; lecture à domaine réduit de 5°.
+
+**Les critères de la passe (Pepper), aux trois longueurs (× 0,9 / × 1,0 / × 1,1).**
+1. face à face < 90° ;
+2. résidu de position et écart des bouts inchangés (≤ 3·10⁻⁵ cm ; 0,05 cm ± 0,0005) ;
+3. au moins **5° de marge sur chaque butée de CMC**, flexion **et** abduction (sur la pince de `resoudre_pince`) ;
+4. `test_rouge_pouce_sans_flexion` rouge (`ok` faux), ni modifié ni relâché ;
+5. recalage B5 refait : **métacarpien du pouce ≤ 0,10 cm** (0,04 au § 11.5) et **doigts longs ≤ 0,27 cm**, sans
+   régression (2 309 points hors du corps au plus, 4 phalanges au plus au-dessus de 0,22 cm). Le résidu du pouce
+   **entier** (sa p2, MCP et IP en butée) est donné à part, pour information : ce n'est pas un critère de cette passe.
+
+Aucun seuil n'est déplacé, aucune butée élargie. **Sensibilités** (chacune change une seule valeur, les deux signes, les
+trois longueurs) : torsion ±10° (−90°, −110°) et signe opposé (−80°) ; normale commune ±0,2 cm ; position de l'axe AA
+±0,2 cm ; orientation axiale ±10° (et 0, l'orientation implicite du § 10.8) ; et, pour référence, les axes du § 10.8
+avec l'orientation estimée — pour que Pepper sépare ce qui tient à la source de ce qui tient au modèle.
+
+**Dette, écrite.** (a) Hollister non lu : valeurs de seconde main (Santos), dont la torsion et la normale commune sont
+des reconstructions de Santos avec ses propres dimensions d'os ; (b) l'orientation de l'axe FE (β = 13,6°) et la
+position t/T de l'axe AA ne sont pas reproduites ; (c) la mise à l'échelle par la longueur du métacarpien est un choix ;
+(d) la borne de pronation reste **24°, provisoire et non sourcée** — écart à Cooney 1981 (arc de rotation axiale 17°,
+contre 47,5° pour la loi) ; (e) les pièces de la CMC restent dans leur axe de construction (cardan : dette du § 10.6),
+la pronation et l'orientation axiale n'ont pas de pièce.
+
+**Hors de cette passe** : `degagements.json` intouché, ligne de base `5c91e7a` conservée, `mesures_b5.json` reste le
+fichier suivi (pas la version régénérée) ; rien n'est déclaré ni régénéré pour FR3DV2-24 (le commit de ligne de base se
+fera à part, après validation de Pepper, une fois la CMC stabilisée). Pas de merge.
+
 ## 11. Pronation couplée — les chiffres (écrits après le commit de la méthode, `0c86d4c`)
 
 Calculs : `python -m fr3d.checks.mesure_pince_pronation` (chiffres bruts :

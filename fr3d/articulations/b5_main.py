@@ -35,7 +35,9 @@ Rijpkema & Girard 1991 — le rapport 0,70 est aussi celui des cibles 70° / 100
 MCP = 0,90 t, un CHOIX DE CONCEPTION (aucun couplage anatomique fixe entre MCP et IPP) : 90° / 100°, la MCP arrive à sa
 cible avec l'IPP. Écartement des doigts à la MCP (abduction / adduction, axe ±w, butées ±, FR3DV2-26 § 10). Pouce : CMC
 en selle (flexion-extension + abduction-adduction depuis la position neutre, butées de Cooney et al. 1981 ; plus d'axe
-d'opposition) et flexion couplée MCP / IP (IP = 80/60 de la MCP, choix de conception).
+d'opposition ; § 10.9 : les deux axes obliques et décalés d'après Hollister et al. 1992, relu dans Santos & Valero-Cuevas
+2006, et l'orientation axiale du métacarpien estimée par la pulpe) et flexion couplée MCP / IP (IP = 80/60 de la MCP,
+choix de conception).
 """
 from __future__ import annotations
 
@@ -164,6 +166,23 @@ class Parametres:
     # borne de la pronation : max de la loi sur les butées de la CMC = 0,5 × 26,5 + 0,5 × 21 = 23,75° au coin
     # (extension 26,5°, abduction 21°) ; borne retenue 24° — PAS une valeur de la littérature (dette, § 10.7)
     butee_pronation_deg: float = 24.0
+    # --- FR3DV2-26 § 10.9 : les deux axes de la CMC OBLIQUES et DÉCALÉS (non concourants), d'après Hollister et al.
+    # 1992 relu dans Santos & Valero-Cuevas 2006 (le texte de Hollister n'a pas pu être lu : source secondaire).
+    # torsion de Denavit-Hartenberg de l'axe FE (dans le trapèze) à l'axe AA (dans la base du métacarpien), autour de
+    # leur normale commune orientée vers le distal, dans la convention de B5 (main gauche, abduction > 0) : −100°, soit
+    # 80° entre les deux droites (Santos 2006, tableau II, z1 -> z2 : α ≈ −80° dans leur convention, main droite,
+    # adduction > 0 ; conversion au § 10.9). −90° = les deux axes orthogonaux du § 10.
+    cmc_torsion_deg: float = -100.0
+    # longueur de la normale commune entre les deux axes, en fraction de la longueur du métacarpien : 1,26 cm pour un
+    # métacarpien de 5,29 cm (Santos 2006, tableaux I et II) -> 0,238 ; 0 = axes concourants
+    cmc_decalage_rel: float = 0.238
+    # position de l'axe AA le long du métacarpien depuis sa base (C) : l/L = 0,125 (Hollister 1992, Santos tableau I)
+    cmc_aa_depuis_base_rel: float = 0.125
+    # orientation axiale du métacarpien au neutre (rotation autour de son axe propre, même sens que la pronation),
+    # ESTIMÉE par la pulpe du pouce de la silhouette (§ 10.9, `fr3d.checks.orientation_axiale_cmc`) : un terme constant
+    # de la loi de couplage, pas un degré de liberté. 0 = l'orientation implicite du § 10.8. Estimation 19,06° (incertitude
+    # de lecture ±2,5°), arrondie au dixième (test `test_orientation_axiale_estimee`).
+    pouce_orientation_axiale_deg: float = 19.1
     # écartement des doigts à la MCP (abduction / adduction de part et d'autre de l'axe du majeur), butées ± (Pepper)
     butees_ecartement: tuple = (("index", 20.0), ("majeur", 10.0), ("annulaire", 15.0), ("auriculaire", 20.0))
     segments: int = 16
@@ -236,21 +255,37 @@ def repere_pouce(p: Parametres = PARAMS) -> dict:
     return {"C": local(p.cmc), "t": t, "n": n, "k": unit(cross(t, n)), "a": direction(AXE_PIECES_CMC)}
 
 
-def axes_cmc(p: Parametres = PARAMS) -> dict:
-    """CMC du pouce en selle (FR3DV2-26 § 10) : axes et métacarpien en position NEUTRE.
-
-    - `t_neutre` : direction du métacarpien au repos (neutre anatomique) : abduction radiale ρ (vers −v) et palmaire π
-      (vers +w) depuis u ;
-    - `fe` : axe de flexion-extension, fixe dans la paume (−w, normale à la paume) : flexion > 0 amène le métacarpien
-      vers +v (à travers la paume, côté cubital) ; extension < 0 ;
-    - `aa` : axe d'abduction-adduction AU NEUTRE (t_neutre × w) : abduction > 0 éloigne le métacarpien de la paume
-      (vers +w, abduction palmaire) ; adduction < 0. Il est porté par le métacarpien (appliqué d'abord, puis la
-      flexion-extension autour de l'axe fixe) — axe FE dans le trapèze, AA dans la base du métacarpien (Hollister et
-      al. 1992), simplifiés ici en deux axes orthogonaux concourants en C."""
-    r = repere()
+def t_neutre(p: Parametres = PARAMS) -> Vec:
+    """Direction du métacarpien du pouce au repos (neutre mesuré, § 10.8) : abduction radiale ρ (vers −v) et palmaire π
+    (vers +w) depuis u."""
     rr, pp = math.radians(p.pouce_neutre_radial_deg), math.radians(p.pouce_neutre_palmaire_deg)
-    t_n = direction((math.cos(pp) * math.cos(rr), -math.cos(pp) * math.sin(rr), math.sin(pp)))
-    return {"C": local(p.cmc), "t_neutre": t_n, "fe": scale(r["w"], -1.0), "aa": unit(cross(t_n, r["w"]))}
+    return direction((math.cos(pp) * math.cos(rr), -math.cos(pp) * math.sin(rr), math.sin(pp)))
+
+
+def axes_cmc(p: Parametres = PARAMS) -> dict:
+    """CMC du pouce en selle (FR3DV2-26 § 10, § 10.9) : axes et métacarpien en position NEUTRE.
+
+    - `C` : centre de la base du métacarpien (`Parametres.cmc`) ; `t_neutre` : direction du métacarpien au neutre ;
+    - `fe`, `P_fe` : axe de flexion-extension, fixe dans la paume (dans le trapèze), direction −w (normale à la paume) :
+      flexion > 0 amène le métacarpien vers +v (à travers la paume, côté cubital) ; extension < 0 ;
+    - `aa`, `P_aa` : axe d'abduction-adduction AU NEUTRE, porté par le métacarpien (dans sa base) : abduction > 0 éloigne
+      le métacarpien de la paume (abduction palmaire) ; adduction < 0 ;
+    - `n` : leur normale commune, orientée du trapèze vers le métacarpien (la composante de t_neutre perpendiculaire à
+      fe). § 10.9 (Hollister et al. 1992, par Santos & Valero-Cuevas 2006) : `aa` = fe tourné de `cmc_torsion_deg`
+      autour de n (−90° = orthogonaux, le § 10) ; `P_aa` sur l'axe du métacarpien à `cmc_aa_depuis_base_rel` × L_mc de C ;
+      `P_fe` = P_aa − `cmc_decalage_rel` × L_mc × n (les deux axes sont à cette distance l'un de l'autre, non
+      concourants ; 0 = concourants)."""
+    r = repere()
+    t_n = t_neutre(p)
+    fe = scale(r["w"], -1.0)
+    n = unit(sub(t_n, scale(fe, dot(t_n, fe))))
+    aa = rotation(n, p.cmc_torsion_deg)
+    aa = unit(appliquer(aa, fe))
+    L_mc = p.longueurs("pouce")[0]
+    C = local(p.cmc)
+    P_aa = add(C, scale(t_n, p.cmc_aa_depuis_base_rel * L_mc))
+    P_fe = sub(P_aa, scale(n, p.cmc_decalage_rel * L_mc))
+    return {"C": C, "t_neutre": t_n, "fe": fe, "aa": aa, "n": n, "P_fe": P_fe, "P_aa": P_aa}
 
 
 def pronation_cmc(flexion: float, abduction: float, p: Parametres = PARAMS) -> float:
@@ -260,25 +295,65 @@ def pronation_cmc(flexion: float, abduction: float, p: Parametres = PARAMS) -> f
 
 
 def rigide_cmc(flexion: float, abduction: float, p: Parametres = PARAMS, pronation: bool = True) -> Rigide:
-    """Pouce NEUTRE -> pouce à (flexion, abduction) de CMC : pronation couplée autour de l'axe propre du métacarpien
-    (`pronation_cmc`), puis abduction autour de l'axe porté par le métacarpien, puis flexion-extension autour de l'axe
-    fixe. `pronation=False` : les deux axes seuls (ne sert qu'à définir la pose de construction des pièces)."""
+    """Pouce NEUTRE -> pouce à (flexion, abduction) de CMC (§ 10.9) : pronation couplée autour de l'axe propre du
+    métacarpien (`pronation_cmc`, par C), puis abduction autour de l'axe AA porté par le métacarpien (par P_aa), puis
+    flexion-extension autour de l'axe FE fixe (par P_fe). Axes obliques et décalés : la base du métacarpien se déplace."""
     a = axes_cmc(p)
-    T = rot(a["C"], a["fe"], flexion).apres(rot(a["C"], a["aa"], abduction))
+    T = rot(a["P_fe"], a["fe"], flexion).apres(rot(a["P_aa"], a["aa"], abduction))
     return T.apres(rot(a["C"], a["t_neutre"], pronation_cmc(flexion, abduction, p))) if pronation else T
 
 
 def cmc_de_construction(p: Parametres = PARAMS) -> tuple:
-    """Angles de CMC (flexion, abduction) de la pose de construction des pièces, depuis le neutre : le métacarpien de
-    construction est dans le plan de la paume (abduction palmaire 0) à `angle_pouce_repos_deg` de u vers −v."""
+    """Angles du PASSAGE de liaison construction -> neutre (§ 10.3, § 10.8), inchangés : le métacarpien de construction
+    est dans le plan de la paume à `angle_pouce_repos_deg` de u vers −v ; depuis le neutre, deux rotations par C (autour
+    de −w puis de t_neutre × w, l'ancienne paire orthogonale concourante). Ce passage place les pièces au repos ; ce
+    n'est PAS la cinématique de la CMC (§ 10.9 : `rigide_cmc`)."""
     return (p.pouce_neutre_radial_deg - p.angle_pouce_repos_deg, -p.pouce_neutre_palmaire_deg)
 
 
+def passage_construction_neutre(p: Parametres = PARAMS) -> Rigide:
+    """Pièces du pouce (pose de construction) -> pouce au NEUTRE (le repos), explicite (§ 10.9) : la direction du
+    métacarpien de construction amenée sur t_neutre, base en C, par les deux rotations de `cmc_de_construction` (celles
+    du § 10.8, gardées : avec `pouce_orientation_axiale_deg` = 0, le pouce au repos est exactement celui du § 10.8), puis
+    l'orientation axiale estimée par la pulpe, autour de t_neutre par C."""
+    r = repere()
+    C, t_n = local(p.cmc), t_neutre(p)
+    fe0, aa0 = cmc_de_construction(p)
+    vers_construction = rot(C, scale(r["w"], -1.0), fe0).apres(rot(C, unit(cross(t_n, r["w"])), aa0))
+    return rot(C, t_n, p.pouce_orientation_axiale_deg).apres(vers_construction.inverse())
+
+
 def rigide_pouce(flexion: float, abduction: float, p: Parametres = PARAMS) -> Rigide:
-    """Pièces du pouce (pose de construction) -> pouce à (flexion, abduction) de CMC depuis le neutre. La pose de
-    construction est définie par les deux axes SEULS (sans pronation) : au neutre, le pouce est exactement celui de la
-    CMC à deux axes (pronation nulle au neutre, § 10.7)."""
-    return rigide_cmc(flexion, abduction, p).apres(rigide_cmc(*cmc_de_construction(p), p, pronation=False).inverse())
+    """Pièces du pouce (pose de construction) -> pouce à (flexion, abduction) de CMC depuis le neutre :
+    CMC(φ, α) ∘ passage construction -> neutre. À (0, 0), le pouce est au neutre (la pose vide = le repos)."""
+    return rigide_cmc(flexion, abduction, p).apres(passage_construction_neutre(p))
+
+
+def cmc_de_construction_lue(p: Parametres = PARAMS, iterations: int = 50) -> tuple:
+    """POUR LECTURE (recalage, § 10.9) : les angles (flexion, abduction) des axes obliques qui ramènent la DIRECTION du
+    métacarpien du neutre à celle de la pose de construction (la position de la base n'est pas exigée : axes décalés).
+    Newton à deux inconnues sur les deux composantes transverses."""
+    a = axes_cmc(p)
+    b = math.radians(p.angle_pouce_repos_deg)
+    cible = direction((math.cos(b), -math.sin(b), 0.0))
+    e1 = unit(cross(cible, a["fe"]))
+    e2 = unit(cross(cible, e1))
+    x = list(cmc_de_construction(p))
+
+    def f(y):
+        d = rigide_cmc(y[0], y[1], p, pronation=False).vecteur(a["t_neutre"])
+        return (dot(d, e1), dot(d, e2))
+    for _ in range(iterations):
+        f0 = f(x)
+        if math.hypot(*f0) < 1e-12:
+            break
+        J = [[(f((x[0] + h0, x[1] + h1))[i] - f0[i]) / 1e-4 for (h0, h1) in ((1e-4, 0.0), (0.0, 1e-4))] for i in range(2)]
+        det = J[0][0] * J[1][1] - J[0][1] * J[1][0]
+        if abs(det) < 1e-14:
+            break
+        x[0] -= (J[1][1] * f0[0] - J[0][1] * f0[1]) / det
+        x[1] -= (-J[1][0] * f0[0] + J[0][0] * f0[1]) / det
+    return tuple(x)
 
 
 def sens_ecartement(doigt: str) -> float:

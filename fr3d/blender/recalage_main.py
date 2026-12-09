@@ -58,8 +58,9 @@ def elargi(nom, lo, hi):
 
 def angles_avant():
     """Angles de l'état « avant » (pièces dans leur pose de construction) : 0 partout, sauf la CMC du pouce, dont la pose
-    de construction est à `cmc_de_construction` du neutre (§ 10.3)."""
-    fe, aa = B5.cmc_de_construction()
+    de construction est, en angles des axes obliques du § 10.9, à `cmc_de_construction_lue` du neutre (direction du
+    métacarpien seulement : avec des axes décalés, la base ne revient pas exactement ; pour la lecture du déplacement)."""
+    fe, aa = B5.cmc_de_construction_lue()
     return {"pouce_cmc_flexion": fe, "pouce_cmc_abduction": aa}
 
 

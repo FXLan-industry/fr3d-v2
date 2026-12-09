@@ -1,5 +1,6 @@
 """B5 main (FR3DV2-4, étape 7) : chaque contrôle a un test qui échoue sans le correctif (« rouge »)."""
 import json
+import math
 import shutil
 import subprocess
 import sys
@@ -12,6 +13,7 @@ from fr3d.articulations import b5_main as B5
 from fr3d.checks import main as cm
 from fr3d.checks.amplitudes import Mesure
 from fr3d.checks.collisions import collision
+from fr3d.mesh.maillage import cross, scale, unit
 from fr3d.render import mise_en_page as mp
 
 RACINE = Path(__file__).resolve().parents[1]
@@ -87,17 +89,25 @@ class TestCouplage(unittest.TestCase):
             B5.transformations({"pouce": {"opposition": 60.0}})
 
     def test_repos_pouce_au_neutre(self):
-        """La pose vide met le pouce au neutre (Rigide non identité) ; la pose de construction en est l'inverse (deux
-        axes seuls : la pose de construction est définie sans pronation, § 10.7)."""
+        """§ 10.9 : la pose vide met le pouce au neutre (Rigide non identité) = le passage explicite construction ->
+        neutre ; il garde la base en C et amène le métacarpien de construction sur t_neutre ; son inverse redonne la pose
+        de construction (identité composée)."""
         T = B5.transformations(None)["pouce_mc"]
         self.assertNotEqual(T.R, B5.Rigide().R)
-        p0 = replace(B5.PARAMS, pronation_par_flexion=0.0, pronation_par_abduction=0.0)
-        fe, aa = B5.cmc_de_construction()
-        T0 = B5.transformations({"pouce": {"cmc_flexion": fe, "cmc_abduction": aa}}, p0)["pouce_mc"]
+        Tp = B5.passage_construction_neutre()
         for i in range(3):
             for j in range(3):
-                self.assertAlmostEqual(T0.R[i][j], 1.0 if i == j else 0.0, places=9)
-            self.assertAlmostEqual(T0.t[i], 0.0, places=9)
+                self.assertAlmostEqual(T.R[i][j], Tp.R[i][j], places=12)
+            self.assertAlmostEqual(T.t[i], Tp.t[i], places=12)
+        C, t_n, t_c = B5.local(B5.PARAMS.cmc), B5.t_neutre(), B5.repere_pouce()["t"]
+        for i in range(3):
+            self.assertAlmostEqual(Tp.point(C)[i], C[i], places=9)
+            self.assertAlmostEqual(Tp.vecteur(t_c)[i], t_n[i], places=9)
+        Id = Tp.inverse().apres(T)
+        for i in range(3):
+            for j in range(3):
+                self.assertAlmostEqual(Id.R[i][j], 1.0 if i == j else 0.0, places=9)
+            self.assertAlmostEqual(Id.t[i], 0.0, places=9)
 
     def test_ecartement_dans_le_plan_de_la_paume(self):
         """L'écartement tourne autour de ±w : le bout reste à la même hauteur w, il se déplace selon v."""
@@ -246,6 +256,58 @@ class TestNeutreCMC(unittest.TestCase):
         s = cm.resoudre_pince("L", p)
         self.assertTrue(s["exacte"], s)
         self.assertGreaterEqual(s["face_a_face_deg"], 90.0, s)
+
+
+class TestAxesHollister(unittest.TestCase):
+    """FR3DV2-26 § 10.9 : deux axes de CMC obliques et décalés (Hollister et al. 1992, par Santos & Valero-Cuevas 2006)
+    et orientation axiale du métacarpien estimée par la pulpe."""
+
+    def test_axes_obliques_et_non_concourants(self):
+        p = B5.PARAMS
+        a = B5.axes_cmc(p)
+        ang = math.degrees(math.acos(sum(a["fe"][k] * a["aa"][k] for k in range(3))))
+        self.assertAlmostEqual(ang, -p.cmc_torsion_deg, places=9)
+        self.assertNotAlmostEqual(ang, 90.0, delta=5.0)
+        c = cross(a["fe"], a["aa"])
+        d = abs(sum((a["P_aa"][k] - a["P_fe"][k]) * c[k] for k in range(3))) / math.sqrt(sum(x * x for x in c))
+        self.assertAlmostEqual(d, p.cmc_decalage_rel * p.longueurs("pouce")[0], places=9)
+        self.assertGreater(d, 0.5)
+
+    def test_reduit_aux_axes_du_10_8(self):
+        """Torsion −90°, décalages nuls, orientation axiale nulle : la cinématique du § 10.8, exactement."""
+        p = replace(B5.PARAMS, cmc_torsion_deg=-90.0, cmc_decalage_rel=0.0, cmc_aa_depuis_base_rel=0.0,
+                    pouce_orientation_axiale_deg=0.0)
+        r = B5.repere()
+        C, t_n = B5.local(p.cmc), B5.t_neutre(p)
+        fe, aa = scale(r["w"], -1.0), unit(cross(t_n, r["w"]))
+
+        def ancien(f, a_):
+            return B5.rot(C, fe, f).apres(B5.rot(C, aa, a_)).apres(B5.rot(C, t_n, B5.pronation_cmc(f, a_, p)))
+        anc = ancien(12.0, -7.0).apres(B5.rot(C, fe, B5.cmc_de_construction(p)[0]).apres(
+            B5.rot(C, aa, B5.cmc_de_construction(p)[1])).inverse())
+        T = B5.transformations({"pouce": {"cmc_flexion": 12.0, "cmc_abduction": -7.0}}, p)["pouce_mc"]
+        for i in range(3):
+            for j in range(3):
+                self.assertAlmostEqual(T.R[i][j], anc.R[i][j], places=12)
+            self.assertAlmostEqual(T.t[i], anc.t[i], places=12)
+
+    def test_la_base_bouge_avec_des_axes_decales(self):
+        """Axes non concourants : la base du métacarpien se déplace quand la CMC tourne (elle restait en C au § 10.8)."""
+        T = B5.rigide_cmc(20.0, 0.0)
+        C = B5.local(B5.PARAMS.cmc)
+        self.assertGreater(math.dist(T.point(C), C), 0.05)
+
+    def test_orientation_axiale_estimee(self):
+        """L'orientation axiale de B5 est l'estimation par la pulpe (`orientation_axiale_cmc`), arrondie au dixième."""
+        from fr3d.checks import orientation_axiale_cmc
+        e = orientation_axiale_cmc.estimer()
+        self.assertAlmostEqual(B5.PARAMS.pouce_orientation_axiale_deg, e["orientation_axiale_deg"], delta=0.05)
+        self.assertLess(e["incertitude_lecture_deg"], 5.0)
+
+    def test_orientation_axiale_pas_un_degre_de_liberte(self):
+        """Un terme constant de la loi de couplage : aucune pose ne la donne, le solveur garde 4 inconnues."""
+        self.assertEqual(len(cm.bornes_pince()), 4)
+        self.assertNotIn("pouce_orientation_axiale", {m.nom for m in B5.MOUVEMENTS})
 
 
 class TestReferenceOpposition(unittest.TestCase):
