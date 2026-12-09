@@ -94,7 +94,7 @@ class TestSymetrie(unittest.TestCase):
 
 class TestLigneDeBase(unittest.TestCase):
     def test_copies_integres(self):
-        for sha in {co.LIGNE_DE_BASE, *co.LIGNES_DE_BASE.values()}:
+        for sha in {co.LIGNE_DE_BASE, *co.LIGNES_DE_BASE.values(), *co.BASES_HISTORIQUES}:
             sums = co.sommes_ligne_de_base(RACINE, sha)
             self.assertTrue(sums, sha)
             for chemin, (h, nom) in sums.items():
@@ -106,17 +106,21 @@ class TestLigneDeBase(unittest.TestCase):
             self.assertIn(p, co.sommes_ligne_de_base(RACINE, co.ligne_de_base(p)), p)
             self.assertTrue((RACINE / co.copie_ligne_de_base(p)).is_file(), p)
 
-    def test_base_b5_b1ea430(self):
-        """FR3DV2-26 : mesures_b5.json se compare à b1ea430 ; les autres artefacts à 5c91e7a."""
-        self.assertEqual(co.ligne_de_base(B5), "b1ea430")
-        self.assertEqual(co.copie_ligne_de_base(B5), "fr3d/ligne_de_base/b1ea430/fr3d__articulations__mesures_b5.json")
+    def test_base_b5_72ccf42(self):
+        """FR3DV2-26 : mesures_b5.json se comparait à b1ea430 ; FR3DV2-29 passe 2 (P1, auriculaire) : à 72ccf42, b1ea430
+        restant une base historique contrôlée ; les autres artefacts à 5c91e7a."""
+        self.assertEqual(co.ligne_de_base(B5), "72ccf42")
+        self.assertEqual(co.copie_ligne_de_base(B5), "fr3d/ligne_de_base/72ccf42/fr3d__articulations__mesures_b5.json")
+        self.assertIn("b1ea430", co.BASES_HISTORIQUES)
         for p in co.SCENES:
             if p != B5:
                 self.assertEqual(co.ligne_de_base(p), co.LIGNE_DE_BASE, p)
 
     def test_annulaire_entre_les_deux_bases(self):
-        """L'annulaire droit, déclaré contre 5c91e7a (PR A), est l'écart constaté entre les deux copies de B5."""
-        fa, fb = dict(co._feuilles(base(B5))), dict(co._feuilles(base_courante(B5)))
+        """L'annulaire droit, déclaré contre 5c91e7a (PR A), est l'écart constaté entre les copies 5c91e7a et b1ea430 de
+        B5 (la base où il est entré ; FR3DV2-29 a changé la base courante depuis)."""
+        b1 = co.lire_json(RACINE / "fr3d/ligne_de_base" / co.BASE_ANNULAIRE_5C91E7A / B5.replace("/", "__"))
+        fa, fb = dict(co._feuilles(base(B5))), dict(co._feuilles(b1))
         for s, (a, b) in co.DELTAS_DECLARES_5C91E7A[B5].items():
             c = tuple(s.split("/"))
             self.assertEqual((fa[c], fb[c]), (a, b), s)
@@ -131,6 +135,16 @@ class TestLigneDeBase(unittest.TestCase):
         self.assertIn("butees/B5_main/L/pouce_mcp_extension/distance_cm", nd)
         self.assertIn("repos/jeu_main_cuisse/L/apres_b5/cuisse_cm", nd)
         self.assertIn("poignet_b4/apres_b5/L/flexion/distances_cm/main_corps", nd)
+
+    def test_rouge_b5_contre_b1ea430(self):
+        """FR3DV2-29 passe 2 : comparée à b1ea430, la scène rejouée avec P1 et l'auriculaire a des chiffres non déclarés
+        (la raison de la bascule à 72ccf42) : les dégagements à la cuisse des doigts longs en font partie."""
+        b1 = co.lire_json(RACINE / "fr3d/ligne_de_base/b1ea430" / B5.replace("/", "__"))
+        r = co.ecarts_ligne_de_base(b1, co.lire_json(RACINE / B5), co.AJOUTS + co.AJOUTS_PAR_ARTEFACT.get(B5, ()),
+                                    {}, co.CADRAGE)
+        nd = [x[0] for x in r["non_declares"]]
+        self.assertIn("butees/B5_main/L/majeur_mcp_flexion/par_cible/corps/cm", nd)
+        self.assertIn("butees/B5_main/L/auriculaire_mcp_flexion/par_cible/corps/cm", nd)
 
     def test_rouge_chiffre_non_declare(self):
         art = co.lire_json(RACINE / B5)

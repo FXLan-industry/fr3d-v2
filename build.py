@@ -307,20 +307,22 @@ def controles_etape8(b: Build, rapport: dict):
 
     # --- 6. ligne de base (5c91e7a ; b1ea430 pour mesures_b5.json, FR3DV2-26) : copies intègres, seuls les écarts déclarés
     lignes, err = [], []
-    for sha in sorted({co.LIGNE_DE_BASE, *co.LIGNES_DE_BASE.values()}):   # toutes les copies, historiques comprises
+    for sha in sorted({co.LIGNE_DE_BASE, *co.LIGNES_DE_BASE.values(), *co.BASES_HISTORIQUES}):   # toutes les copies
         for p, (h, nom) in sorted(co.sommes_ligne_de_base(RACINE, sha).items()):
             if co.sha256(RACINE / "fr3d/ligne_de_base" / sha / nom) != h:
                 err.append(f"copie de ligne de base {sha}/{nom} altérée")
-    # l'annulaire droit de la PR A, déclaré contre 5c91e7a, est bien l'écart entre les deux copies de mesures_b5.json
+    # l'annulaire droit de la PR A, déclaré contre 5c91e7a, est bien l'écart entre les copies 5c91e7a et b1ea430 de
+    # mesures_b5.json (la base où il est entré ; FR3DV2-29 : la base courante a changé depuis)
     for p, dd in co.DELTAS_DECLARES_5C91E7A.items():
         if co.ligne_de_base(p) == co.LIGNE_DE_BASE:
             continue
         fa = dict(co._feuilles(co.lire_json(RACINE / co.DOSSIER_LIGNE_DE_BASE / p.replace("/", "__"))))
-        fb = dict(co._feuilles(co.lire_json(RACINE / co.copie_ligne_de_base(p))))
+        fb = dict(co._feuilles(co.lire_json(RACINE / "fr3d/ligne_de_base" / co.BASE_ANNULAIRE_5C91E7A
+                                            / p.replace("/", "__"))))
         for s, (v0, v1) in dd.items():   # pas `b` : c'est l'objet du build dans cette fonction
             c = tuple(s.split("/"))
             if (fa.get(c), fb.get(c)) != (v0, v1):
-                err.append(f"{p} : {s} : {fa.get(c)} -> {fb.get(c)} entre {co.LIGNE_DE_BASE} et {co.ligne_de_base(p)}, "
+                err.append(f"{p} : {s} : {fa.get(c)} -> {fb.get(c)} entre {co.LIGNE_DE_BASE} et {co.BASE_ANNULAIRE_5C91E7A}, "
                            f"déclaré {v0} -> {v1}")
     for p in co.SCENES:
         sha = co.ligne_de_base(p)
