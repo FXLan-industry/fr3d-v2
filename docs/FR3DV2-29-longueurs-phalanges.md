@@ -394,3 +394,39 @@ auriculaire +0,88 / +0,50 / +0,40 cm.
 5. **La répartition par phalange** n'est pas observable sur cette peau : si Pepper veut une correction phalange par
    phalange, il faut une autre référence (une main squelettée, ou des repères posés à la main sur la silhouette).
 6. **Opposition annulaire / auriculaire** : inchangée, FR3DV2-27.
+
+## 9. Passe 2 — décisions de Pepper : mesure exacte de la main, P1, déficit résiduel par doigt
+
+Décisions de Pepper sur le § 8 : **P1 retenue** (toute la main à l'échelle de la longueur mesurée), **P2 rejetée** (elle
+perd la pince). La longueur se **mesure** avant de se corriger ; le déficit résiduel de chaque doigt après P1 se corrige
+**au niveau du doigt entier**. Les sections des charnières (§ 8, 3) sont **hors de cette passe** : FR3DV2-30, bloqué par
+ce ticket (la nouvelle longueur déplace les charnières par rapport à la peau). Un commit par étape, dans l'ordre
+ci-dessous ; la ligne de base de comparaison est la scène des mains **rejouée** sur `1db6678`.
+
+### 9.1 Ligne de base : la scène des mains rejouée sur `1db6678`
+
+`fr3d/blender/scene_mains.py`, inchangé, sur le modèle de `1db6678` (la branche n'a touché à aucun fichier de B5, de la
+pose ni des contrôles depuis `1db6678`). Valeurs relevées (artefact `fr3d/articulations/longueur_main_p1.json`, clé
+`ligne_de_base`) : dégagement de chaque bout de doigt à la cuisse à sa butée de flexion MCP (`par_cible.corps` de
+`degagement.B5_main`) ; pince pouce–index aux trois longueurs (face à face, résidu, marge) ; contacts main / corps des
+poses ; et, **relus** dans les artefacts de la passe 1 (pas rejoués : les points de peau de B5 de FR3DV2-26 passe 2 ne
+sont plus sur disque, § 9.7), les points hors du corps et les p95. Ce sont les « avant » de chaque étape.
+
+**Rejeu** : Blender 4.5.9, `scene_mains.py` → `out/base/mesures_b5.json` (hors dépôt) ; comparé clé par clé à
+`fr3d/articulations/mesures_b5.json` de `1db6678` (durées et compteurs exclus) : **0 différence**. La scène des mains de
+`1db6678` est reproduite exactement ; ses chiffres sont la ligne de base. Relevé :
+`python -m fr3d.checks.longueur_main_p1 --etat ligne_de_base_1db6678 --scene out/base/mesures_b5.json` (57 s) et
+`--points-relus`.
+
+| ligne de base `1db6678` (G = D) | valeur |
+|---|---|
+| longueur_main (source, projection) | 17,2333 cm |
+| pince × 0,9 / 1,0 / 1,1 : face à face | **87,89 / 85,77 / 83,74°**, exacte (résidu 1·10⁻⁶ cm), bouts à 0,05 cm |
+| pince : marge min aux butées de CMC | **5,00 / 5,00 / 5,00°** (abduction ; CMC flexion 16,89 / 16,41 / 15,87°) |
+| bout du doigt → cuisse, à la butée de flexion MCP (90,688°), bras pendant | pouce 3,9165 (butée MCP 60,562°) ; **index 0,9882 ; majeur 0,2467 ; annulaire 0,3594 ; auriculaire 2,1806 cm** (paire `<doigt>_bout / D13_thigh`) |
+| plus petit dégagement main / corps sur toutes les butées | majeur MCP flexion, 0,2467 cm |
+| jeu main–cuisse au repos (B5) | 4,9545 cm |
+| contacts main / corps (repos ; ouverte, poing, pince × coude 90° et abduction 20°) | aucun ; erreurs de scène : aucune |
+| points de peau de B5 hors du corps (16 950, relus) | S0 construction **14 910** (p95 3,03 cm) ; S0 repos courant 12 409 (p95 1,57) ; **S1 placement 2 288 (p95 0,187 cm, max 2,11)** |
+| S1 par doigt, pouce / index / majeur / annulaire / auriculaire | 937 / 645 / 136 / 263 / 307 points ; p95 0,94 / 0,25 / −0,02 / 0,05 / 0,09 cm |
+

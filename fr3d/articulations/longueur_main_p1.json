@@ -1,0 +1,343 @@
+{
+ "etats": {
+  "ligne_de_base_1db6678": {
+   "longueur_main_cm": 17.2333,
+   "facteurs_doigts": {},
+   "pince": {
+    "x0.9": {
+     "ok": true,
+     "exacte": true,
+     "residu_cm": 1e-06,
+     "face_a_face_deg": 87.89,
+     "distance_bouts_cm": 0.05,
+     "cmc_flexion_deg": 16.894,
+     "cmc_abduction_deg": 22.0,
+     "marges_cmc_deg": {
+      "flexion": 9.606,
+      "extension": 43.394,
+      "abduction": 5.0,
+      "adduction": 40.0
+     },
+     "marge_min_cmc_deg": 5.0
+    },
+    "x1.0": {
+     "ok": true,
+     "exacte": true,
+     "residu_cm": 1e-06,
+     "face_a_face_deg": 85.77,
+     "distance_bouts_cm": 0.05,
+     "cmc_flexion_deg": 16.414,
+     "cmc_abduction_deg": 22.0,
+     "marges_cmc_deg": {
+      "flexion": 10.086,
+      "extension": 42.914,
+      "abduction": 5.0,
+      "adduction": 40.0
+     },
+     "marge_min_cmc_deg": 5.0
+    },
+    "x1.1": {
+     "ok": true,
+     "exacte": true,
+     "residu_cm": 1e-06,
+     "face_a_face_deg": 83.74,
+     "distance_bouts_cm": 0.05,
+     "cmc_flexion_deg": 15.874,
+     "cmc_abduction_deg": 22.0,
+     "marges_cmc_deg": {
+      "flexion": 10.626,
+      "extension": 42.374,
+      "abduction": 5.0,
+      "adduction": 40.0
+     },
+     "marge_min_cmc_deg": 5.0
+    },
+    "tenue": true
+   },
+   "scene": {
+    "doigts_butee_mcp_flexion": {
+     "L": {
+      "pouce": {
+       "butee_deg": 60.562,
+       "pose": {
+        "pouce": {
+         "pouce_mcp": 60.562
+        }
+       },
+       "cuisse_cm": 3.9165,
+       "paire": "FR2_sq_main_pouce_bout.L / D13_thigh.L",
+       "main_cm": 2.5636
+      },
+      "index": {
+       "butee_deg": 90.688,
+       "pose": {
+        "doigts": {
+         "index": {
+          "mcp": 90.688
+         }
+        }
+       },
+       "cuisse_cm": 0.9882,
+       "paire": "FR2_sq_main_index_bout.L / D13_thigh.L",
+       "main_cm": 1.15
+      },
+      "majeur": {
+       "butee_deg": 90.688,
+       "pose": {
+        "doigts": {
+         "majeur": {
+          "mcp": 90.688
+         }
+        }
+       },
+       "cuisse_cm": 0.2467,
+       "paire": "FR2_sq_main_majeur_bout.L / D13_thigh.L",
+       "main_cm": 1.15
+      },
+      "annulaire": {
+       "butee_deg": 90.688,
+       "pose": {
+        "doigts": {
+         "annulaire": {
+          "mcp": 90.688
+         }
+        }
+       },
+       "cuisse_cm": 0.3594,
+       "paire": "FR2_sq_main_annulaire_bout.L / D13_thigh.L",
+       "main_cm": 1.1507
+      },
+      "auriculaire": {
+       "butee_deg": 90.688,
+       "pose": {
+        "doigts": {
+         "auriculaire": {
+          "mcp": 90.688
+         }
+        }
+       },
+       "cuisse_cm": 2.1806,
+       "paire": "FR2_sq_main_auriculaire_bout.L / D13_thigh.L",
+       "main_cm": 1.1552
+      }
+     },
+     "R": {
+      "pouce": {
+       "butee_deg": 60.562,
+       "pose": {
+        "pouce": {
+         "pouce_mcp": 60.562
+        }
+       },
+       "cuisse_cm": 3.9165,
+       "paire": "FR2_sq_main_pouce_bout.R / D13_thigh.R",
+       "main_cm": 2.5636
+      },
+      "index": {
+       "butee_deg": 90.688,
+       "pose": {
+        "doigts": {
+         "index": {
+          "mcp": 90.688
+         }
+        }
+       },
+       "cuisse_cm": 0.9882,
+       "paire": "FR2_sq_main_index_bout.R / D13_thigh.R",
+       "main_cm": 1.15
+      },
+      "majeur": {
+       "butee_deg": 90.688,
+       "pose": {
+        "doigts": {
+         "majeur": {
+          "mcp": 90.688
+         }
+        }
+       },
+       "cuisse_cm": 0.2467,
+       "paire": "FR2_sq_main_majeur_bout.R / D13_thigh.R",
+       "main_cm": 1.15
+      },
+      "annulaire": {
+       "butee_deg": 90.688,
+       "pose": {
+        "doigts": {
+         "annulaire": {
+          "mcp": 90.688
+         }
+        }
+       },
+       "cuisse_cm": 0.3594,
+       "paire": "FR2_sq_main_annulaire_bout.R / D13_thigh.R",
+       "main_cm": 1.1507
+      },
+      "auriculaire": {
+       "butee_deg": 90.688,
+       "pose": {
+        "doigts": {
+         "auriculaire": {
+          "mcp": 90.688
+         }
+        }
+       },
+       "cuisse_cm": 2.1806,
+       "paire": "FR2_sq_main_auriculaire_bout.R / D13_thigh.R",
+       "main_cm": 1.1552
+      }
+     }
+    },
+    "corps_min_toutes_butees": {
+     "L": {
+      "butee": "majeur_mcp_flexion",
+      "cm": 0.2467,
+      "paire": "FR2_sq_main_majeur_bout.L / D13_thigh.L"
+     },
+     "R": {
+      "butee": "majeur_mcp_flexion",
+      "cm": 0.2467,
+      "paire": "FR2_sq_main_majeur_bout.R / D13_thigh.R"
+     }
+    },
+    "contacts_poses": {
+     "ouverte": {
+      "coude_90": [],
+      "abduction_20": []
+     },
+     "poing": {
+      "coude_90": [],
+      "abduction_20": []
+     },
+     "pince": {
+      "coude_90": [],
+      "abduction_20": []
+     }
+    },
+    "contacts_repos": [],
+    "erreurs_scene": [],
+    "jeu_main_cuisse_repos_cm": {
+     "L": 4.9545,
+     "R": 4.9545
+    },
+    "degagement_min": {
+     "L": [
+      "majeur_mcp_flexion",
+      0.2467
+     ],
+     "R": [
+      "majeur_mcp_flexion",
+      0.2467
+     ]
+    }
+   }
+  }
+ },
+ "points_hors_du_corps_relus": {
+  "source": "fr3d/articulations/longueurs_phalanges.json (passe 1) et recalage_main_b5_arc_27_18.json",
+  "n_points": 16950,
+  "S0_pose_de_reference_construction": {
+   "pouce": {
+    "hors": 3842,
+    "somme_profondeur_cm": 7368.0002,
+    "p95_cm": 3.8323
+   },
+   "index": {
+    "hors": 2534,
+    "somme_profondeur_cm": 1772.6153,
+    "p95_cm": 1.2099
+   },
+   "majeur": {
+    "hors": 2498,
+    "somme_profondeur_cm": 1955.2623,
+    "p95_cm": 1.6007
+   },
+   "annulaire": {
+    "hors": 3035,
+    "somme_profondeur_cm": 2378.529,
+    "p95_cm": 1.5871
+   },
+   "auriculaire": {
+    "hors": 3001,
+    "somme_profondeur_cm": 3333.1925,
+    "p95_cm": 1.8095
+   },
+   "tous": {
+    "hors": 14910,
+    "somme_profondeur_cm": 16807.5992,
+    "p95_cm": 3.0316
+   }
+  },
+  "S0_pose_de_reference_repos_courant": {
+   "pouce": {
+    "hors": 1341,
+    "somme_profondeur_cm": 631.5929,
+    "p95_cm": 0.847
+   },
+   "index": {
+    "hors": 2534,
+    "somme_profondeur_cm": 1772.6153,
+    "p95_cm": 1.2099
+   },
+   "majeur": {
+    "hors": 2498,
+    "somme_profondeur_cm": 1955.2623,
+    "p95_cm": 1.6007
+   },
+   "annulaire": {
+    "hors": 3035,
+    "somme_profondeur_cm": 2378.529,
+    "p95_cm": 1.5871
+   },
+   "auriculaire": {
+    "hors": 3001,
+    "somme_profondeur_cm": 3333.1925,
+    "p95_cm": 1.8095
+   },
+   "tous": {
+    "hors": 12409,
+    "somme_profondeur_cm": 10071.1919,
+    "p95_cm": 1.5722
+   }
+  },
+  "S1_placement_recalage": {
+   "pouce": {
+    "hors": 937,
+    "somme_profondeur_cm": 466.4025,
+    "p95_cm": 0.9401
+   },
+   "index": {
+    "hors": 645,
+    "somme_profondeur_cm": 108.9392,
+    "p95_cm": 0.2475
+   },
+   "majeur": {
+    "hors": 136,
+    "somme_profondeur_cm": 6.9382,
+    "p95_cm": -0.02
+   },
+   "annulaire": {
+    "hors": 263,
+    "somme_profondeur_cm": 21.1129,
+    "p95_cm": 0.047
+   },
+   "auriculaire": {
+    "hors": 307,
+    "somme_profondeur_cm": 30.5739,
+    "p95_cm": 0.0893
+   },
+   "tous": {
+    "hors": 2288,
+    "somme_profondeur_cm": 633.9667,
+    "p95_cm": 0.187
+   }
+  },
+  "recalage_apres_angles_tous": {
+   "n": 16950,
+   "hors_du_corps": 2288,
+   "moyenne": -0.3467,
+   "mediane": -0.3641,
+   "p95": 0.187,
+   "max": 2.1093
+  }
+ }
+}
