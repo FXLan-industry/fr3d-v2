@@ -790,6 +790,8 @@ référence « avant » ; la décision qui en sort est au § 10.7, les chiffres 
   liaison (rotule à deux butées et un doigt de guidage, ou une came qui impose ψ(φ, α)). **Dette mécanique des pièces.**
 - **La loi de couplage (§ 10.7) est géométrique, pas mesurée** : son signe en flexion est l'opposé de celui des mesures
   in vivo, et sa borne (24°) n'est pas une valeur de la littérature.
+- **Le contact bras / cuisse en inclinaison du tronc, bras pendant : 12,49° pour 17,57° attendus.** Limite notée, non
+  bloquante ; chiffres, cause présumée et reprise au § 11.11.
 
 ### 10.7 La pronation du pouce, loi de couplage de la CMC (décision du 2026-12-09, écrite avant les chiffres du § 11)
 
@@ -2030,3 +2032,24 @@ refuse tout module de `fr3d/blender` qui monterait B5 sans être dans la liste. 
 (bases identité remises le temps du test) : 42 écarts, les 7 scènes du constructeur commun, deux côtés — CMC flexion
 **−26,4804°**, abduction **−24,1875°**, rotation axiale **+7,0942°** ; MCP et IP à 0 (la pose de construction n'a pas
 de flexion) ; épaule-poignet et mains au vert.
+
+### 11.11 Limite connue : contact bras / cuisse en inclinaison du tronc à 12,49° pour 17,57° attendus (décision de Pepper, 2026-12-09)
+
+**Le chiffre.** Après le rejeu de la scène colonne-cou avec le pouce au repos (`5d5ea98`), l'inclinaison du tronc
+disponible bras pendant (A1, `mesures_a1_a4.json`, `inclinaison_gauche` / `inclinaison_droite` → `bras`) vaut
+**12,49°** des deux côtés, pour **17,57°** attendus : la valeur mesurée avec le pouce en pose de construction (étape 8
+PR B, `FR3DV2-4-etape8-pr-b.md`, et encore dans `mesures_a1_a4.json` à `3dbff94`, avant le rejeu).
+
+**Cause présumée.** Le pouce de la nouvelle CMC, au repos, ne descend pas assez. L'abduction du bras n'est pas le
+facteur : l'abduction nécessaire est **12,25°** pour **13,0°** posée (`abduction_necessaire_deg` /
+`abduction_posee_deg`), donc la pose a la marge. Cause **présumée**, pas isolée par une mesure dédiée.
+
+**Pourquoi elle est acceptable en l'état.**
+- Le contact **n'est pas nouveau** : il existait avant B5 (9,71° dans `avant_apres`, `mesures_a1_a4.json`).
+- La correction **rapproche** de la cible : **9,71° → 12,49°**, contre **17,57°** attendus (`part_main` +2,78°).
+- La marge index / cuisse à la butée d'inclinaison est **intacte** : **0,8116 cm**
+  (`FR2_sq_main_index_ipd_bec_flexion.L / D13_thigh.L`, et `.R`, `haut_du_corps_bas_du_corps`), identique avant
+  (`3dbff94`) et après le rejeu.
+
+**Reprise.** À l'étape de la **sous-couche souple**, ou dans **FR3DV2-27** (« Arche palmaire et mobilité des
+métacarpiens 4 et 5 »). Pas de correction dans cette PR.
