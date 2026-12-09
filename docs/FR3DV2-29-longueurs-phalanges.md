@@ -149,7 +149,22 @@ profondeurs hors du corps) :
 | **S0** | pose de référence telle quelle (l'état du § 7.4 de FR3DV2-26 : 14 910 attendus, contrôle de reproduction) | — |
 | **S1** | placement : repère rigide + angles de l'artefact `recalage_main_b5_arc_27_18.json` (relus) | **placement** = S0 − S1 |
 | **S2** | S1 + longueur : chaque doigt allongé / raccourci de `Δ(f)` (§ 2.3, estimation à pose appariée), réparti au prorata de Buchholz sur ses phalanges ; dans une phalange, le fût est étiré, la charnière distale et tout ce qui suit sont translatés le long de l'axe ; angles de S1 inchangés | **longueur** = S1 − S2 |
-| **S3** | lecture des points encore dehors en S2, sans rien bouger : un point est **« section »** si sa distance à la ligne médiane du doigt de la silhouette (distance au segment le plus proche de la polyligne des centroïdes) **dépasse le rayon local de la peau** (rayon moyen de la section de la silhouette à la même abscisse, ± 0,1 cm) ; sinon **« placement résiduel »** (il tient dans le rayon mais il est à côté de l'axe : écartement, roulis, pouce) | **section** et **placement résiduel** = partage de S2 |
+| **S3** | lecture des points encore dehors en S2, sans rien bouger — **règle de la révision 1 ci-dessous** | **section** et **placement résiduel** = partage de S2 |
+
+**Révision 1 du § 4 (S3), écrite et commitée avant tout chiffre de S3.** La règle d'abord écrite (« distance du point à
+la ligne médiane > rayon *moyen* de section ») ne sépare pas : un point d'une pièce décentrée dépasse le rayon moyen
+par placement, et un point d'une pièce centrée peut sortir d'une section aplatie sans dépasser le rayon moyen. La
+règle retenue compare **l'épaisseur de B5** à **la place que la peau offre si la pièce était centrée** :
+- **ρ_B5(x)** : distance du point de peau de B5 à l'**axe de son doigt dans B5** (doigts longs : droite MCP → bout ;
+  pouce : droite CMC → bout ; repère de construction, avant toute pose) — le rayon de la pièce à cet endroit
+  (fût 0,22 à 0,28 cm, joues 0,63 cm, etc.) ;
+- **station** : projection du point (posé en S2) sur la polyligne des centroïdes du doigt de la silhouette ;
+- **r_in(station)** : **rayon inscrit de la peau** à cette station = plus petite distance du centroïde au maillage de
+  la silhouette sur 16 rayons dans le plan normal à la ligne médiane (lancer de rayons BVH, premier impact) ;
+- **« section »** si ρ_B5(x) > r_in(station) : la pièce sortirait **même centrée** sur l'axe du doigt de la peau ;
+  **« placement résiduel »** sinon : la pièce tiendrait centrée, elle sort parce qu'elle est à côté de l'axe ;
+- **« avant la commissure »** : point dont la projection tombe avant le premier centroïde de la branche (paume de la
+  silhouette, pas de section de doigt) — compté à part, non attribué.
 
 Les parts sont publiées en **nombre de points** et en **somme des profondeurs hors du corps (cm)**, par doigt, avec
 l'ordre inverse pour contrôle (longueur d'abord sur S0, puis placement) : si les deux ordres diffèrent de plus de 10 %
