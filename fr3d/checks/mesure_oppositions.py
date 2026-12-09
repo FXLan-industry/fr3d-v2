@@ -4,7 +4,9 @@ puis avec les deux signes ; le partage de l'arc d'abduction de la CMC (règle du
 critères ; la sensibilité du face à face à l'orientation axiale (±10°) ; le test rouge du pouce sans flexion. Écrit
 `fr3d/articulations/mesures_oppositions.json`.
 
-    python -m fr3d.checks.mesure_oppositions [--processus N]
+    python -m fr3d.checks.mesure_oppositions [--processus N] [--seulement <clé>]
+
+`--seulement <clé>` (ex. `orientation_axiale_sans_loi`) ne recalcule que ce groupe et le fusionne dans l'artefact.
 
 Les lectures (flexion de CMC élargie, domaine réduit, grille du partage) ne changent rien dans B5 : elles tournent sur
 des copies des paramètres (`dataclasses.replace`).
@@ -103,6 +105,9 @@ def taches(P: B5.Parametres = B5.PARAMS) -> list:
         for dlt in ORIENTATION_DELTAS_DEG:
             po = replace(P, pouce_orientation_axiale_deg=P.pouce_orientation_axiale_deg + dlt)
             T.append((("orientation_axiale", f"{dlt:+g}", x), mesurer, (_longueur(po, k), "index")))
+            # la même, sans loi de couplage (le modèle que la suppression de la loi aurait donné ; lecture)
+            T.append((("orientation_axiale_sans_loi", f"{dlt:+g}", x), mesurer,
+                      (_longueur(avec_loi(po, "sans"), k), "index")))
     rouge = replace(P, butee_pouce=(("pouce_mcp", 2.0), ("pouce_ip", 2.0)))
     T.append((("test_rouge_pouce_sans_flexion",), mesurer, (rouge, "index")))
     return T
@@ -134,11 +139,21 @@ def main():
                           "marge_exigee_deg": mpn.MARGE_EXIGEE_DEG,
                           "flexion_cmc_elargie_lecture_deg": FLEXION_CMC_ELARGIE_DEG}}
     T = taches(P)
+    if "--seulement" in sys.argv:
+        # ne recalcule que les entrées dont la clé commence par ce nom, et les fusionne dans l'artefact existant
+        nom = sys.argv[sys.argv.index("--seulement") + 1]
+        T = [t for t in T if t[0][0] == nom]
+        anc = json.loads(SORTIE.read_text(encoding="utf-8"))
+        anc.pop(nom, None)
+        out = {**anc, "duree_s": anc.get("duree_s")}
     with Pool(n) as pool:
         for cle, s in pool.imap_unordered(_tache, T):
             ranger(out, cle, s)
             print(" / ".join(cle), json.dumps(resume(s), ensure_ascii=False), flush=True)
-    out["duree_s"] = round(time.time() - t0, 1)
+    if "--seulement" in sys.argv:
+        out.setdefault("durees_complements_s", {})[nom] = round(time.time() - t0, 1)
+    else:
+        out["duree_s"] = round(time.time() - t0, 1)
     SORTIE.write_text(json.dumps(out, ensure_ascii=False, indent=1, sort_keys=True) + "\n", encoding="utf-8")
     print(f"écrit {SORTIE} ({out['duree_s']} s)")
 

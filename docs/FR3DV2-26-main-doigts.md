@@ -1562,3 +1562,121 @@ forme (voir la lecture des sensibilités ci-dessus).
 5. **La loi de couplage est-elle encore nécessaire ?** Avec l'orientation axiale estimée, la pince sans loi (84,60 /
    81,98 / 79,68°) est plus en face que celle des deux signes ; la loi n'apporte plus le critère 1, elle le dégrade
    (inversé +1,2°, Crisco +5,4° à × 0,9). Garder la loi (et quel signe), la réduire, ou la retirer : décision de modèle.
+
+### 11.7 La loi sous condition, les oppositions, le partage de l'arc — les chiffres (écrits après le commit de la méthode, `81cb838`)
+
+Calculs : `python -m fr3d.checks.mesure_oppositions --processus 15` (103 calculs en parallèle, 182 s) → artefact
+`fr3d/articulations/mesures_oppositions.json` ; recalage `fr3d/blender/recalage_main.py` (Blender 4.5.9, 117 s) →
+`recalage_main_b5_partage.json`. Les artefacts des § 9 à § 11.6 sont gardés. Partout : orientation axiale 19,1°, axes
+de Hollister (§ 10.9), arc d'abduction **24 / 21°** (ci-dessous) sauf mention.
+
+**1. Les oppositions, sans loi — et la loi : elle n'est PAS supprimée.** Le pouce **n'atteint ni l'annulaire ni
+l'auriculaire** dans les butées de la CMC : la flexion de CMC est sur sa butée (+26,5°), le résidu reste en
+centimètres. Ce n'est pas une question d'orientation de la pulpe, c'est la **portée**.
+
+| opposition (rapportée à part) | × 0,9 | × 1,0 | × 1,1 |
+|---|---|---|---|
+| pouce → annulaire, **sans loi** : résidu ; face à face | **1,35 cm** ; 108,6° | **0,95 cm** ; 115,8° | **0,60 cm** ; 111,5° |
+| pouce → auriculaire, **sans loi** : résidu ; face à face | **2,95 cm** ; 110,8° | **2,55 cm** ; 111,7° | **2,17 cm** ; 113,4° |
+| pouce → annulaire, signe inversé (le code) | 1,30 cm ; 113,9° | 0,91 cm ; 114,7° | 0,57 cm ; 115,8° |
+| pouce → auriculaire, signe inversé | 3,02 cm ; 116,6° | 2,65 cm ; 119,7° | 2,25 cm ; 119,8° |
+| pouce → annulaire, signe de Crisco | 2,09 cm ; 83,8° | 1,95 cm ; 83,5° | 1,84 cm ; 84,8° |
+| pouce → auriculaire, signe de Crisco | 3,05 cm ; 79,0° | 2,74 cm ; 80,1° | 2,44 cm ; 81,8° |
+
+(Face à face d'une opposition non atteinte : celui de la pose la plus proche, pour lecture ; CMC flexion +26,5° partout
+sauf inversé × 1,0 auriculaire, 26,2°.) Les deux oppositions **échouent sans loi** → par la décision de Pepper, **la loi
+revient**. Elles **échouent aussi avec chacun des deux signes** → par la règle du § 10.10, **le signe n'est pas fixé par
+cette passe** : le code garde la loi de `c9bd35b` (ψ = 0,5 (α − φ), signe inversé), inchangée.
+
+**Lecture pour Pepper (rien n'est changé dans B5) — la flexion de CMC portée à 90°.** Les oppositions deviennent
+exactes, mais demandent **54 à 84° de flexion de CMC** (deux à trois fois la butée) :
+
+| flexion de CMC élargie à 90° (lecture) | × 0,9 | × 1,0 | × 1,1 |
+|---|---|---|---|
+| annulaire, sans loi ou inversé : face à face (CMC flexion) | 103,2° (76,0°) | 102,6° (72,0°) | 101,8° (68,8°) |
+| auriculaire, sans loi ou inversé | 107,6° (83,5°) | 111,0° (77,5°) | 113,3° (73,0°) |
+| annulaire, Crisco | 98,7° (64,6°, ψ 44°) | 98,1° (60,3°, ψ 42°) | 97,4° (56,9°, ψ 40°) |
+| auriculaire, Crisco | 91,1° (69,9°, ψ 47°) | **89,4°** (61,1°, ψ 43°) | **88,4°** (54,3°, ψ 39°) |
+
+Sans loi et avec le signe inversé, les oppositions élargies sont identiques : elles se font **pouce droit** (MCP = IP =
+0), dont le bout est sur l'axe propre du métacarpien (la pronation ne le bouge pas, § 10.7). Lecture : **le signe de
+Crisco est le seul qui tourne la pulpe vers les doigts éloignés** (79–85° à l'atteinte la plus proche, contre 114–120°
+pour l'inversé) ; mais même avec 90° de flexion de CMC et ψ jusqu'à 47° (borne 26°), seul l'auriculaire à × 1,0 / × 1,1
+passe, l'annulaire reste par le côté (97–99°). Ce qui manque aux oppositions n'est donc pas d'abord la loi : c'est la
+**portée** (arc de flexion de Cooney, 26,5°, et une paume plate — B5 n'a ni arche palmaire ni mobilité des 4ᵉ et 5ᵉ
+métacarpiens), puis l'orientation.
+
+**2. Le partage de l'arc d'abduction : 24° d'abduction palmaire, 21° d'adduction (45°).** La grille (pince de
+`resoudre_pince`, loi du code, adduction et flexion-extension inchangées) :
+
+| butée d'abduction | 16° | 17° | 18° | **19°** | 20° | 21° | 22° | 23° | **24°** | 25° | 26° |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| face à face × 0,9 | 94,16 | 92,42 | 90,72 | **89,04** | 87,38 | 85,75 | 84,14 | 82,54 | **80,96** | 79,40 | 77,86 |
+| × 1,0 | 91,95 | 90,17 | 88,43 | 86,72 | 85,04 | 83,39 | 81,76 | 80,15 | 78,56 | 76,99 | 75,43 |
+| × 1,1 | 89,89 | 88,08 | 86,32 | 84,59 | 82,89 | 81,23 | 79,59 | 77,97 | 76,38 | 74,80 | 73,25 |
+
+A₀ = **19°** (la plus petite butée où la pince est en face aux trois longueurs) → butée d'abduction **A = 24°**,
+adduction **45 − 24 = 21°** (≥ 7,5° : tenu). Le partage tient dans 45°. Justification (§ 10.10) : l'arc total prend la
+borne haute de la plage de Pepper ; la part d'abduction palmaire est celle qu'exige la pince **avec 5° de marge**, la
+seule donnée chiffrée sur ce partage ; l'adduction garde la moitié de l'arc de Cooney (21°), largement au-delà de ce
+qu'utilise le recalage (−2,25°). Code : `butees_cmc` = (26,5 ; 26,5 ; **24** ; 21) ; borne de pronation, maximum de la loi
+sur les nouvelles butées 25,25° → **26°** (règle du § 10.7, dette inchangée). La lecture à domaine réduit de 5° sur
+chaque butée (abduction 19°, adduction 16°, flexion-extension ±21,5°) donne une pince **en face qui garde 5° de marge
+partout** : **89,04 / 86,72 / 84,59°**, exacte (10⁻⁶ cm), CMC (+9,3 ; +19,0°) à × 0,9.
+
+**Mais le critère 4, lu sur la pince rendue, n'est pas tenu — et aucun partage ne le tient.** `resoudre_pince` rend la
+pince **la plus face à face**, et le face à face baisse tant que l'abduction monte : la pince rendue est **sur la butée
+d'abduction (+24°), marge 0,0°**. Lecture (sans loi) : butée d'abduction 30° → pince à 30° (72,97°) ; 40° → à 40°
+(63,3°) ; 60° → l'abduction quitte enfin sa butée (48,0 / 45,5 / 43,4°), **mais la CMC passe sur sa butée d'extension**
+(−26,5°). Pour 5° de marge sur la pince rendue, il faudrait **au moins 53° d'abduction palmaire** (48 + 5) — soit, avec
+7,5° d'adduction, un arc d'au moins **60,5°** — **et** plus de 26,5° d'extension : impossible dans 45°, et pas par le
+seul partage. Ce chiffre est donné, rien n'est élargi.
+
+**3. Sensibilité du face à face à l'orientation axiale** (pince, × 0,9 / × 1,0 / × 1,1 ; retenue 19,1°).
+
+| orientation axiale | loi du code (inversé) | sans loi (lecture) |
+|---|---|---|
+| 9,1° (−10) | 80,10 / 77,56 / 75,33 | 87,74 / 88,93 / 89,46 (à × 1,0 / × 1,1 l'abduction quitte sa butée : 22,3 / 17,7°) |
+| 14,1° (−5) | 80,32 / 77,83 / 75,60 | 82,10 / 80,44 / 79,56 |
+| 16,6° (−2,5) | 80,60 / 78,15 / 75,94 | 80,87 / 78,70 / 77,07 |
+| **19,1°** | **80,96 / 78,56 / 76,38** | 80,26 / 77,83 / 75,81 |
+| 21,6° (+2,5) | 81,39 / 79,04 / 76,89 | 80,10 / 77,55 / 75,35 |
+| 24,1° (+5) | 81,87 / 79,56 / 77,45 | 80,26 / 77,68 / 75,40 |
+| 29,1° (+10) | 82,91 / 80,71 / 78,67 | 81,19 / 78,71 / 76,45 |
+
+Lecture : **le critère 1 tient sur toute la plage ±10°, aux trois longueurs, avec et sans loi** ; il tient donc largement sur l'incertitude de lecture (±2,5° : 80,6–81,4° à × 0,9 avec la loi, 80,1–80,9° sans). Avec la loi du code, ±10° ne déplacent le face à face que de −0,9 à +2,0° (la CMC compense en flexion : +6,0° → −0,1° / +11,8°). Sans loi, le côté −10° est le seul qui s'approche du seuil (87,7–89,5°, à 0,5° de 90° à × 1,1) : la pince sans loi tient sur ±5°, et tient encore à −10° mais sans marge. Le résultat **tient avec la marge d'incertitude** dans les deux cas. Chiffres bruts : `mesures_oppositions.json`, clés `orientation_axiale` et `orientation_axiale_sans_loi` (cette dernière ajoutée par `--seulement orientation_axiale_sans_loi`, 3 min).
+
+**4. Les critères de Pepper** (modèle du code : loi inversée, arc 24 / 21°).
+
+| critère | résultat |
+|---|---|
+| 1. pince pouce-index face à face < 90° | **tenu** : 80,96 / 78,56 / 76,38° (sans loi, lecture : 80,26 / 77,83 / 75,81°) |
+| 2. oppositions annulaire et auriculaire < 90°, à part | **échec** : non atteintes (annulaire 0,57–1,30 cm, auriculaire 2,25–3,02 cm ; sans loi 0,60–1,35 / 2,17–2,95 cm), par le côté (108–120°) |
+| 3. résidu ≤ 3·10⁻⁵ cm ; bouts 0,05 ± 0,0005 cm | **tenu** : 1·10⁻⁶ cm ; 0,0500 cm (sans loi, lecture : **échec** tel que rendu, 2,3·10⁻⁴ à 7,9·10⁻⁴ cm, bouts 0,0494–0,0498 — précision de `_affiner_face`, non reprojeté, décision du § 10.10) |
+| 4. ≥ 5° de marge, flexion et abduction de CMC | **échec** : abduction **0,0°** (sur la butée de 24°) ; flexion 20,5 / 21,3 / 21,9°, extension 31–33° ; 5° partout seulement à domaine réduit (lecture, 89,04 / 86,72 / 84,59°) |
+| 5. test rouge du pouce sans flexion rouge | **tenu** : `ok` faux, résidu 2,545 cm, face à face 105,8° (test inchangé) |
+| 6. métacarpien ≤ 0,10 cm, doigts longs ≤ 0,27 cm, sans régression | **tenu** : 0,024 cm ; 0,269 cm (index p1) ; 2 286 points hors du corps (≤ 2 305) ; 4 phalanges ≥ 0,22 cm (pouce p1 0,27, pouce p2 2,00, index p1 0,27, index p2 0,23). Pouce entier, pour information : 1,999 cm (mc 0,02 / p1 0,27 / p2 2,00). Recalage identique au § 11.6 (CMC −0,25 / −2,25°, dans le nouveau domaine) : seuls le domaine d'abduction et ψ max changent dans l'artefact |
+
+**Pour lecture, la pince selon la loi** (arc 24 / 21°) : inversé 80,96 / 78,56 / 76,38° (10⁻⁶ cm) ; **Crisco 83,74 /
+81,40 / 79,16°** (tient maintenant le critère 1 aux trois longueurs, mais résidu rendu 5–10·10⁻⁴ cm) ; sans loi 80,26 /
+77,83 / 75,81°. `test_signe_de_crisco_par_le_cote` est épinglé sur l'arc du § 11.6 (±21°), où il garde son chiffre
+(90,03°).
+
+**Build** (`python build.py --sans-blender`, 1 165 s) : **591 tests OK** (1 ignoré ; 1 échec attendu,
+`test_oppositions_pulpe_a_pulpe_aux_trois_longueurs`, le contrat écrit tel quel et marqué `expectedFailure`) ; B5 1 à
+B5 6 et B5 8 à B5 11 OK (B5 5 : la pince du tableau ; B5 6 : aucune interpénétration aux quatre coins des nouvelles
+butées) ; **13 erreurs** : les 12 lignes de **B5 5 bis** (les deux oppositions, non atteintes et par le côté, aux trois
+longueurs — le critère 2, attendu) et **B5 7** (`mesures_b5.json` périmé, présent depuis `13bca90`, laissé tel quel).
+`degagements.json` et `mesures_b5.json` non touchés, ligne de base `5c91e7a` conservée.
+
+**Ce qui attend une décision de Pepper.**
+1. **Le signe de la loi n'est pas fixé** : les oppositions échouent pour tous les signes, par la portée. L'orientation
+   (lecture) désigne Crisco ; le code garde l'inversé de `c9bd35b`. Trancher le signe, ou d'abord rendre les oppositions
+   atteignables.
+2. **La portée des oppositions** : 54–84° de flexion de CMC demandés contre 26,5° ; ou une arche palmaire / mobilité des
+   4ᵉ et 5ᵉ métacarpiens (absente de B5). Hors de cette passe.
+3. **Le critère 4 tel qu'écrit n'est tenable par aucun partage** (la pince rendue est la plus face à face, donc sur une
+   butée) ; seule la lecture à domaine réduit garde 5° de marge. Lire le critère sur cette pince-là, ou demander au
+   solveur la pince de marge maximale parmi les pinces en face : décision de critère, pas prise ici.
+4. **`_affiner_face`** : sans reprojection, le critère 3 échoue sans loi et avec Crisco (≈ 10⁻⁴ cm) ; il ne tient que
+   pour l'inversé. Si la loi change de signe ou disparaît, la reprojection devient nécessaire.
