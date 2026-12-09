@@ -585,3 +585,29 @@ minimum, sur 2,6 cm) : le pli du poignet n'a pas de signature nette sur cette pe
 méthode commitée** (seuil 10 %, celui de la source) ; sa précision sur le repère est de l'ordre de ± 0,5 cm, pas de
 0,10 cm. La source de B5 prend 18,1831 (§ 9.3) ; le choix d'un autre repère du poignet (un seuil sourcé, ou le centre
 articulaire d'une main squelettée) est une décision à part (§ 11).
+
+### 10.2 P1 appliquée : la source de B5 = 18,1831 cm, toute la main à l'échelle
+
+**Ce qui est remplacé** : `fr3d/articulations/b5_main.py`, `Parametres.longueur_main` : **17,2333 → 18,1831 cm**
+(× 1,055114, +0,9498 cm). Toutes les longueurs de B5 restent `Buchholz × longueur_main` : `SEGMENTS_BUCHHOLZ` ne change
+pas, chaque pièce et chaque rayon de paume sont multipliés par 1,055114. La valeur n'est écrite **que là** ; elle est
+la mesure (`longueur_main_p1.json`, `mesure.retenu`) arrondie à 10⁻⁴, et `tests/test_main.py::test_longueur_main_mesuree`
+les compare. Le protocole de proportions (`fr3d.checks.main.reference`, contrôle « B5 1 ») lit la mesure
+(`longueur_main_mesuree`) avec la tolérance de 0,10 cm ; la projection 17,2333 reste dans `mesures_silhouette.json`
+(artefact d'exploration) et n'est plus lue pour B5. `rendu_mains.py` lit la référence au lieu de « 17,23 ± 0,54 » écrit
+en dur. Ce qui ne change pas : les rayons des phalanges, les charnières, la paume (largeur, épaisseur, début), les
+butées, la CMC du pouce (`Parametres.cmc` est en cm absolus : la base du pouce ne bouge pas, ses longueurs oui).
+
+**Déficit résiduel par doigt après P1** (§ 9.4 ; `python -m fr3d.checks.longueur_main_p1 --residuels apres_P1`) :
+
+| doigt | corde de peau G (D) | portée B5 après P1 | **Δ G** | Δ D (information) | au-delà de 0,10 cm |
+|---|---:|---:|---:|---:|---|
+| pouce | 12,6797 (12,7535) | 15,6322 | −2,9525 | −2,8787 | non (aucun déficit prouvable) |
+| index | 17,4344 (17,5477) | 17,7064 | **−0,2720** | −0,1587 | non |
+| majeur | 18,1831 (18,2702) | 18,2303 | **−0,0472** | +0,0399 | non |
+| annulaire | 17,1112 (17,1380) | 17,1254 | **−0,0142** | +0,0126 | non |
+| auriculaire | 15,3264 (15,3267) | 14,7351 | **+0,5913** | +0,5916 | **oui** |
+
+Un Δ négatif n'est pas un excès prouvé (la silhouette peut être fléchie, § 2.3) : seul un Δ positif est un déficit. Après
+P1, **seul l'auriculaire** reste court au-delà du seuil (la projection disait 0,78 cm ; la mesure dit **0,59 cm**).
+**L'index ne bouge pas** (Δ = −0,27) : la pince pouce–index n'est pas touchée par la correction des doigts (§ 9.5).

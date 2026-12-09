@@ -27,12 +27,26 @@ TOLERANCE_MARGE_DEG = 0.01
 
 class TestProtocole(unittest.TestCase):
     def test_tolerance_de_la_methode(self):
-        """± 2 tranches de 0,25 cm rapportées à l'axe du bras (§ 1.2) : 0,54 cm, écrite avant la mesure."""
+        """Historique : ± 2 tranches de 0,25 cm rapportées à l'axe du bras (§ 1.2), 0,54 cm — la tolérance de la
+        projection. FR3DV2-29 § 9.3 : la référence est la distance mesurée, au seuil de calibrage de 0,10 cm."""
         self.assertAlmostEqual(cm.tolerance_longueur(SIL["details_silhouette"]["inclinaison_bras_deg"]), 0.5385, places=3)
         ref = cm.reference(SIL)
-        self.assertAlmostEqual(ref["longueur_cm"], 17.2333, places=3)
+        self.assertAlmostEqual(ref["longueur_cm"], 18.1831, places=4)
+        self.assertEqual(ref["tolerance_cm"], 0.10)
         self.assertAlmostEqual(ref["largeur_max_cm"], 7.683, places=2)     # ANSUR II, femmes : 78,2 / 1628,5 × 160
         self.assertEqual(ref["epaisseur_max_cm"], 3.0)                      # hypothèse (dette)
+
+    def test_longueur_main_mesuree(self):
+        """FR3DV2-29 § 9.3 (P1) : `Parametres.longueur_main` est la mesure exacte du côté gauche (longueur_main_p1.json,
+        `mesure.retenu`) arrondie à 1e-4 cm — et non plus la projection de mesures_silhouette.json."""
+        self.assertEqual(B5.PARAMS.longueur_main, round(cm.longueur_main_mesuree(), 4))
+        self.assertNotAlmostEqual(B5.PARAMS.longueur_main,
+                                  SIL["details_silhouette"]["longueur_main_le_long_de_l_axe"], places=2)
+
+    def test_rouge_longueur_main_projection(self):
+        """Rouge : une main B5 bâtie sur la projection (17,2333) sort du protocole."""
+        m = cm.mesures_modele(B5.avec_longueur(SIL["details_silhouette"]["longueur_main_le_long_de_l_axe"]))
+        self.assertTrue(cm.controle_proportions(m, cm.reference(SIL)))
 
     def test_rouge_main_dummy13(self):
         """Le rouge prévu : la main de Dummy 13 échoue en longueur et en épaisseur."""
@@ -43,11 +57,14 @@ class TestProtocole(unittest.TestCase):
     def test_main_b5_conforme(self):
         m = cm.mesures_modele()
         self.assertEqual(cm.controle_proportions(m, cm.reference(SIL)), [])
-        self.assertAlmostEqual(m["longueur_cm"], 17.23, delta=0.01)
+        self.assertAlmostEqual(m["longueur_cm"], 18.18, delta=0.01)
 
     def test_rouge_main_trop_longue(self):
-        m = cm.mesures_modele(B5.avec_longueur(18.05))
-        self.assertTrue(cm.controle_proportions(m, cm.reference(SIL)))
+        # FR3DV2-29 § 9.3 : la référence est 18,1831 ± 0,10 ; 18,05 (la main de Dummy 13) est désormais trop COURTE,
+        # le rouge « trop longue » se vérifie au-dessus de la référence
+        for L in (18.05, 18.40):
+            m = cm.mesures_modele(B5.avec_longueur(L))
+            self.assertTrue(cm.controle_proportions(m, cm.reference(SIL)), L)
 
 
 class TestButees(unittest.TestCase):

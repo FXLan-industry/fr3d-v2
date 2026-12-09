@@ -83,9 +83,11 @@ class TestProposition(unittest.TestCase):
 
 class TestArtefact(unittest.TestCase):
     def test_artefact_a_jour(self):
-        """L'artefact recopie les longueurs de B5 telles qu'elles sont aujourd'hui."""
+        """L'artefact de la passe 1 recopie les longueurs de B5 de `1db6678` (longueur_main = 17,2333, la projection) :
+        il reste la mesure de ce SHA après P1 (passe 2, § 9.3), qui change la source."""
+        from dataclasses import replace
         art = json.loads(ARTEFACT.read_text(encoding="utf-8"))
-        m = LP.mesurer()
+        m = LP.mesurer(replace(B5.PARAMS, longueur_main=17.2333))
         for a, b in zip(art["b5"]["lignes"], m["lignes"]):
             self.assertEqual((a["doigt"], a["piece"]), (b["doigt"], b["piece"]))
             self.assertAlmostEqual(a["mesure_G_cm"], b["mesure_G_cm"], places=9)

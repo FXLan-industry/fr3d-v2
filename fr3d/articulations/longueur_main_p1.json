@@ -693,5 +693,95 @@
    "ecart_G_moins_D_cm_pour_information": -0.0871
   },
   "duree_s": 8.3
+ },
+ "residuels": {
+  "apres_P1": {
+   "longueur_main_cm": 18.1831,
+   "facteurs_doigts": {},
+   "doigts": {
+    "pouce": {
+     "portee_B5_cm": 15.6322,
+     "rayon_paume_cm": 4.6314,
+     "phalanges_cm": {
+      "mc": 4.564,
+      "p1": 3.5639,
+      "p2": 2.8729
+     },
+     "corde_peau_G_cm": 12.6797,
+     "delta_G_cm": -2.9525,
+     "corde_peau_D_cm": 12.7535,
+     "delta_D_cm": -2.8787,
+     "au_dela_du_seuil": false
+    },
+    "index": {
+     "portee_B5_cm": 17.7064,
+     "rayon_paume_cm": 8.5239,
+     "phalanges_cm": {
+      "p1": 4.8185,
+      "p2": 2.6002,
+      "p3": 1.7638
+     },
+     "corde_peau_G_cm": 17.4344,
+     "delta_G_cm": -0.272,
+     "corde_peau_D_cm": 17.5477,
+     "delta_D_cm": -0.1587,
+     "somme_phalanges_cm": 9.1825,
+     "longueur_doigt_peau_cm": 8.9105,
+     "facteur_doigt_entier": 0.97038,
+     "au_dela_du_seuil": false
+    },
+    "majeur": {
+     "portee_B5_cm": 18.2303,
+     "rayon_paume_cm": 8.1387,
+     "phalanges_cm": {
+      "p1": 5.0367,
+      "p2": 3.0911,
+      "p3": 1.9638
+     },
+     "corde_peau_G_cm": 18.1831,
+     "delta_G_cm": -0.0472,
+     "corde_peau_D_cm": 18.2702,
+     "delta_D_cm": 0.0399,
+     "somme_phalanges_cm": 10.0916,
+     "longueur_doigt_peau_cm": 10.0444,
+     "facteur_doigt_entier": 0.995326,
+     "au_dela_du_seuil": false
+    },
+    "annulaire": {
+     "portee_B5_cm": 17.1254,
+     "rayon_paume_cm": 7.4701,
+     "phalanges_cm": {
+      "p1": 4.7094,
+      "p2": 3.0002,
+      "p3": 1.9456
+     },
+     "corde_peau_G_cm": 17.1112,
+     "delta_G_cm": -0.0142,
+     "corde_peau_D_cm": 17.138,
+     "delta_D_cm": 0.0126,
+     "somme_phalanges_cm": 9.6552,
+     "longueur_doigt_peau_cm": 9.6411,
+     "facteur_doigt_entier": 0.998534,
+     "au_dela_du_seuil": false
+    },
+    "auriculaire": {
+     "portee_B5_cm": 14.7351,
+     "rayon_paume_cm": 7.1709,
+     "phalanges_cm": {
+      "p1": 3.7457,
+      "p2": 2.1274,
+      "p3": 1.691
+     },
+     "corde_peau_G_cm": 15.3264,
+     "delta_G_cm": 0.5913,
+     "corde_peau_D_cm": 15.3267,
+     "delta_D_cm": 0.5916,
+     "somme_phalanges_cm": 7.5642,
+     "longueur_doigt_peau_cm": 8.1555,
+     "facteur_doigt_entier": 1.078172,
+     "au_dela_du_seuil": true
+    }
+   }
+  }
  }
 }

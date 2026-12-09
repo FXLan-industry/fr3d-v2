@@ -124,8 +124,12 @@ class Charniere:
 
 @dataclass(frozen=True)
 class Parametres:
-    # --- protocole (§ 1) : longueur pli du poignet -> bout du majeur, silhouette (mesures_silhouette.json)
-    longueur_main: float = 17.2333
+    # --- protocole (§ 1) : longueur centre du poignet -> bout du majeur de la silhouette, côté gauche (côté source).
+    # FR3DV2-29 passe 2 (P1, docs/FR3DV2-29-longueurs-phalanges.md § 9.2, § 9.3) : la DISTANCE MESURÉE sur les sommets
+    # du maillage (`fr3d/blender/longueur_main_exacte.py` -> longueur_main_p1.json, `mesure.retenu`), arrondie à 1e-4 cm,
+    # remplace la projection 17,2333 (`longueur_main_le_long_de_l_axe` de mesures_silhouette.json : (z poignet − z bout)
+    # / cos 21,8°, sur des tranches de 0,25 cm). SEUL endroit où la valeur est écrite ; test `test_longueur_main_mesuree`.
+    longueur_main: float = 18.1831
     # --- paume (os main) : plaque ; ses cotes sont celles de l'OSSATURE, sous les plafonds de peau du § 1
     # le long de u depuis W. À 2,2 cm (juste après le col de la main de B4), la paume s'approchait des joues du radius
     # aux inclinaisons du poignet (0,71 / 0,45 cm, contre 0,91 / 0,66 pour le col de B4) : reculée à 2,7 cm, la paire la

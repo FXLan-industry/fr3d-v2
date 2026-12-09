@@ -608,8 +608,10 @@ def controles_main(b: Build, rapport: dict):
     m, d = cm.mesures_modele(), cm.mesures_dummy13(sil)
     rouge = cm.controle_proportions(d, ref)
     hh = cm.en_h(m)
-    lignes = [f"référence : longueur {ref['longueur_cm']} ± {ref['tolerance_cm']} cm (silhouette ; 2 tranches de 0,25 cm "
-              f"/ cos {sil['details_silhouette']['inclinaison_bras_deg']:.2f}°) ; largeur <= {ref['largeur_max_cm']} cm "
+    lignes = [f"référence : longueur {ref['longueur_cm']} ± {ref['tolerance_cm']} cm (silhouette, distance mesurée centre "
+              f"du poignet -> bout du majeur, FR3DV2-29 § 9.2 ; la projection "
+              f"{sil['details_silhouette']['longueur_main_le_long_de_l_axe']:.4f} cm n'est plus lue) ; "
+              f"largeur <= {ref['largeur_max_cm']} cm "
               f"(ANSUR II, femmes) ; épaisseur <= {ref['epaisseur_max_cm']} cm (HYPOTHÈSE, source manquante)",
               f"contrôles croisés : 0,108 H = {ref['controles_croises_cm']['drillis_contini_0_108_H']} cm ; ANSUR II "
               f"{ref['controles_croises_cm']['ansur_ii_femmes']} cm",

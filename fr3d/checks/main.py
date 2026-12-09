@@ -58,12 +58,25 @@ ANSUR_II_FEMMES_MM = {"stature": 1628.5, "longueur_main": 181.1, "largeur_main":
 DRILLIS_CONTINI_MAIN = 0.108                 # § 1.2 (Winter, fig. 4.1 ; non relu dans cette session)
 
 
+ARTEFACT_LONGUEUR_MAIN = "fr3d/articulations/longueur_main_p1.json"   # FR3DV2-29 § 9.2 : la mesure exacte
+SEUIL_CALIBRAGE_CM = 0.10                                              # FR3DV2-29 § 2.4 / § 9.3
+
+
+def longueur_main_mesuree() -> float:
+    """FR3DV2-29 § 9.2 : la longueur de la main de la silhouette MESURÉE (côté gauche retenu), relue dans l'artefact."""
+    import json
+    from pathlib import Path
+    art = json.loads((Path(__file__).resolve().parents[2] / ARTEFACT_LONGUEUR_MAIN).read_text(encoding="utf-8"))
+    return art["mesure"]["retenu"]["longueur_main_cm"]
+
+
 def reference(sil: dict) -> dict:
-    """Les références du protocole, depuis l'artefact de la silhouette (mesures_silhouette.json)."""
-    d = sil["details_silhouette"]
+    """Les références du protocole. Longueur : FR3DV2-29 § 9.3 — la distance MESURÉE (`longueur_main_mesuree`), au seuil
+    de calibrage de 0,10 cm ; elle remplace la projection de mesures_silhouette.json (deux tranches de 0,25 cm / cos,
+    tolérance `tolerance_longueur`, 0,54 cm), gardée dans cet artefact pour l'historique. Largeur, épaisseur : inchangées."""
     a = ANSUR_II_FEMMES_MM
-    return {"longueur_cm": round(d["longueur_main_le_long_de_l_axe"], 4),
-            "tolerance_cm": round(tolerance_longueur(d["inclinaison_bras_deg"]), 4),
+    return {"longueur_cm": round(longueur_main_mesuree(), 4),
+            "tolerance_cm": SEUIL_CALIBRAGE_CM,
             "largeur_max_cm": round(a["largeur_main"] / a["stature"] * H, 4),
             "epaisseur_max_cm": EPAISSEUR_MAX_HYPOTHESE_CM,
             "controles_croises_cm": {"drillis_contini_0_108_H": round(DRILLIS_CONTINI_MAIN * H, 2),

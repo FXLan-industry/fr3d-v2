@@ -127,6 +127,15 @@ def poser_encart(sc, cal, A, sujet, vue, k, masque0, occupes):
             "piece_fine_px_web_sans_encart": round(2 * A["rayon_bout_cm"] * ppcm, 2)}
 
 
+def reference_longueur() -> str:
+    """La longueur de référence du protocole (`fr3d.checks.main.reference`) : la mesure de FR3DV2-29 § 9.2 (17,23 ± 0,54,
+    la projection, avant la passe 2 de FR3DV2-29)."""
+    from fr3d.checks import main as cm
+    sil = json.loads((RACINE / "fr3d/exploration/mesures_silhouette.json").read_text(encoding="utf-8"))
+    r = cm.reference(sil)
+    return f"{fr(r['longueur_cm'], 2)} ± {fr(r['tolerance_cm'], 2)}"
+
+
 def legende(cal, A, sujet, vue, k, encart):
     p = A["pince"]["L"]
     lignes = [f"Vue {VUE[vue]} ; ossature nue (Dummy 13 réglée + A1, A4, B2 à B5, C1 à C4) ; main de Dummy 13 retirée ; "
@@ -139,7 +148,7 @@ def legende(cal, A, sujet, vue, k, encart):
                       f"{fr(p['face_a_face_deg'], 0)}° ; pulpe contre pulpe impossible sous ce couplage (dette FR3DV2-16).")
     else:
         m = A["modele"]
-        lignes.append(f"Main B5 : {fr(m['longueur_cm'], 2)} cm du poignet au bout du majeur (silhouette 17,23 ± 0,54), "
+        lignes.append(f"Main B5 : {fr(m['longueur_cm'], 2)} cm du poignet au bout du majeur (silhouette {reference_longueur()}), "
                       f"paume {fr(m['largeur_paume_cm'], 2)} × {fr(m['epaisseur_paume_cm'], 2)} cm (ossature).")
     lignes += [f"Encart ×{k}, échelle fixe pour la passe : bout des doigts Ø {fr(2 * A['rayon_bout_cm'], 2)} cm = "
                f"{fr(encart['piece_fine_px_web'], 1)} px à 1 600 px de large "
@@ -211,7 +220,7 @@ def annoter_comparaison(sc, cam, A, dossier):
         cal.texte(textes[cle], b[0] + 12, (b[1] + b[3]) / 2, H_ETIQ, rx.NOIR, 2)
     y = cal.h - 30
     for ligne in reversed(["Main gauche, au repos, paume vers nous ; longueur du centre du poignet au bout du majeur "
-                           "(silhouette : 17,23 ± 0,54 cm).", PROVISOIRE, ATTRIBUTION]):
+                           f"(silhouette : {reference_longueur()} cm).", PROVISOIRE, ATTRIBUTION]):
         cal.cartouche(ligne, 24, y, 22)
         y -= 38
     return cal, masque
