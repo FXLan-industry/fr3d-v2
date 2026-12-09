@@ -673,18 +673,24 @@ def controles_main(b: Build, rapport: dict):
     etape("B5 5. pince pouce–index bout à bout, résolue dans les butées (CMC à deux axes + pronation couplée), qui "
           "survit à ± 10 % de longueur", lignes, err)
 
-    # --- 5 bis. oppositions pouce -> annulaire / auriculaire (FR3DV2-26 § 10.10), rapportées à part de la pince
+    # --- 5 bis. oppositions pouce -> annulaire / auriculaire (FR3DV2-26 § 10.10), rapportées à part de la pince.
+    # § 10.11 (Pepper) : ÉCHEC ATTENDU, rattaché à FR3DV2-27 (arche palmaire, mobilité des métacarpiens 4 et 5). Chaque
+    # manquement est écrit en ligne ; une opposition qui PASSE est une erreur (succès inattendu : à signaler).
     lignes, err = [], []
     for d in cm.DOIGTS_OPPOSITION:
         for k in (1.0, 0.9, 1.1):
             p = B5.avec_longueur(B5.PARAMS.longueur_main * k)
             s = cm.resoudre_opposition(d, "L", p)
+            manque = cm.controle_opposition(s, p)
             lignes.append(f"pouce -> {d}, × {k} : résidu {s['residu_cm']} cm ; t {s['t_index_deg']}° ; CMC flexion "
                           f"{s['cmc_flexion_deg']}° / abduction {s['cmc_abduction_deg']}° ; flexion du pouce "
-                          f"{s['flexion_pouce_deg']}° ; face à face {s['face_a_face_deg']}°")
-            err += [f"× {k} : {x}" for x in cm.controle_opposition(s, p)]
-    etape("B5 5 bis. oppositions pouce -> annulaire et pouce -> auriculaire, pulpe à pulpe (face à face < 90°), dans "
-          "les butées, à ± 10 % de longueur (même contrôle que la pince)", lignes, err)
+                          f"{s['flexion_pouce_deg']}° ; face à face {s['face_a_face_deg']}° ; échec attendu "
+                          f"(FR3DV2-27) : {'; '.join(manque) or 'AUCUN MANQUEMENT'}")
+            if not manque:
+                err.append(f"× {k} : pouce -> {d} PASSE — succès inattendu d'un échec attendu (FR3DV2-27) : à signaler")
+    etape("B5 5 bis. oppositions pouce -> annulaire et pouce -> auriculaire, pulpe à pulpe (face à face < 90°) : échec "
+          "attendu, rattaché à FR3DV2-27 « Arche palmaire et mobilité des métacarpiens 4 et 5 » (un succès est une "
+          "erreur)", lignes, err)
 
     # --- 6. interpénétration (binaire) : repos (pouce au neutre) et CMC du pouce aux quatre coins de ses butées
     lignes, err = [f"exclusions ({len(cm.exclusions('L'))} paires d'os qui partagent un axe), écrites dans "

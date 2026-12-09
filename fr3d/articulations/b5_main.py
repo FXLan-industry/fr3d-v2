@@ -159,14 +159,15 @@ class Parametres:
     # butée où la pince est en face aux trois longueurs), adduction 45 − 24 = 21°.
     butees_cmc: tuple = (("flexion", 26.5), ("extension", 26.5), ("abduction", 24.0), ("adduction", 21.0))
     # pronation du métacarpien (rotation axiale propre), COUPLÉE, pas un degré de liberté (§ 10.7) :
-    # ψ = kf · flexion + ka · abduction, nulle au neutre ; ψ > 0 tourne la pulpe vers les doigts. kf < 0 : la pronation
-    # accompagne l'EXTENSION de ce modèle (la direction qui mène le pouce à l'index), ka > 0 : l'abduction palmaire.
-    # § 10.8 : avec le neutre mesuré, les deux signes de kf sont essayés (Crisco +0,5, inversé −0,5) ; le signe gardé
-    # suit la règle du § 10.8 et les chiffres du § 11.5.
-    pronation_par_flexion: float = -0.5
+    # ψ = kf · flexion + ka · abduction, nulle au neutre ; ψ > 0 tourne la pulpe vers les doigts. § 10.11 (Pepper) :
+    # SIGNE DE CRISCO, kf > 0 — le pouce prone pendant l'opposition, en même temps qu'il fléchit et se met en abduction
+    # palmaire (ka > 0). Le signe inversé (kf = −0,5, `c9bd35b` à `49ad259`) est quitté ; verrou :
+    # `test_trajectoire_d_opposition_signe_de_crisco`.
+    pronation_par_flexion: float = 0.5
     pronation_par_abduction: float = 0.5
     # borne de la pronation : max de la loi sur les butées de la CMC, arrondi au degré supérieur (règle du § 10.7) ;
-    # § 10.10 : 0,5 × 26,5 + 0,5 × 24 = 25,25° au coin (extension 26,5°, abduction 24°) -> 26° (24° avant le partage)
+    # § 10.10 : 0,5 × 26,5 + 0,5 × 24 = 25,25° au coin (extension 26,5°, abduction 24°) -> 26° (24° avant le partage) ;
+    # § 10.11, signe de Crisco : même maximum, au coin (flexion 26,5°, abduction 24°) -> 26°, inchangé
     # — PAS une valeur de la littérature (dette, § 10.7)
     butee_pronation_deg: float = 26.0
     # --- FR3DV2-26 § 10.9 : les deux axes de la CMC OBLIQUES et DÉCALÉS (non concourants), d'après Hollister et al.

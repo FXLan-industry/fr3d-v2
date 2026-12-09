@@ -317,10 +317,19 @@ def _pose_pince(x, doigt: str = "index") -> dict:
     return {"doigts": {doigt: t}, "pouce": {"cmc_flexion": fe, "cmc_abduction": aa, "flexion": b}}
 
 
-def bornes_pince(p: B5.Parametres = B5.PARAMS) -> tuple:
-    """Domaines admissibles de (t de l'index, flexion de CMC, abduction de CMC, flexion du pouce) : les butées."""
+# FR3DV2-26 § 10.11 (Pepper) : la pince ne repose jamais sur une butée de la CMC. Le solveur la cherche dans le domaine
+# des butées de CMC RÉDUIT de cette marge de chaque côté (flexion, extension, abduction, adduction) ; les butées
+# anatomiques (`B5.bornes_pouce`, `domaines`, `controle_pince_dans_butees`) ne bougent pas.
+MARGE_BUTEES_CMC_DEG = 5.0
+
+
+def bornes_pince(p: B5.Parametres = B5.PARAMS, marge_cmc_deg: float = 0.0) -> tuple:
+    """Domaines admissibles de (t de l'index, flexion de CMC, abduction de CMC, flexion du pouce) : les butées ; les
+    deux de la CMC réduites de `marge_cmc_deg` de chaque côté (0 : les butées elles-mêmes)."""
     bp = B5.bornes_pouce(p)
-    return ((0.0, t_max_couplage(p)), bp["cmc_flexion"], bp["cmc_abduction"],
+    m = marge_cmc_deg
+    return ((0.0, t_max_couplage(p)), (bp["cmc_flexion"][0] + m, bp["cmc_flexion"][1] - m),
+            (bp["cmc_abduction"][0] + m, bp["cmc_abduction"][1] - m),
             (0.0, min(p.butee("pouce_mcp"), p.butee("pouce_ip") / B5.RAPPORT_IP_MCP_POUCE)))
 
 
@@ -418,7 +427,8 @@ def _affiner_face(x, bornes, cote, p, iterations: int = 80, doigt: str = "index"
     return x
 
 
-def resoudre_pince(cote: str = "L", p: B5.Parametres = B5.PARAMS, departs=None, doigt: str = "index") -> dict:
+def resoudre_pince(cote: str = "L", p: B5.Parametres = B5.PARAMS, departs=None, doigt: str = "index",
+                   marge_cmc_deg: float = MARGE_BUTEES_CMC_DEG) -> dict:
     """Gauss-Newton amorti, pas de norme minimale, sur (t de l'index, flexion et abduction de CMC, flexion du pouce) :
     4 inconnues, 3 équations ; plusieurs départs ; chaque itéré est ramené dans les bornes (butées) ; la meilleure
     pince exacte est ensuite descendue le long de la famille des pinces exactes vers le face à face le plus petit
@@ -427,8 +437,10 @@ def resoudre_pince(cote: str = "L", p: B5.Parametres = B5.PARAMS, departs=None, 
     la position seule. La pince n'est PAS la pose de repos du pouce (§ 10) : c'est une pose atteinte depuis le neutre ;
     `controle_pince_dans_butees` le vérifie sur la pose rendue. `doigt` : le doigt opposé au pouce ; l'index par défaut
     (la pince), l'annulaire et l'auriculaire pour les oppositions (§ 10.10, `resoudre_opposition`) — même solveur, même
-    métrique, même lecture des bouts, mêmes bornes (t du doigt sous ses butées dessinées)."""
-    bornes = bornes_pince(p)
+    métrique, même lecture des bouts, mêmes bornes (t du doigt sous ses butées dessinées). `marge_cmc_deg` (§ 10.11) :
+    la recherche se fait dans le domaine de la CMC réduit de cette marge de chaque côté (5° par défaut) ; 0 = les
+    butées elles-mêmes (lectures des passes précédentes)."""
+    bornes = bornes_pince(p, marge_cmc_deg)
     n = len(bornes)
     if departs is None:
         def milieu(b, f):
@@ -447,6 +459,12 @@ def resoudre_pince(cote: str = "L", p: B5.Parametres = B5.PARAMS, departs=None, 
     x = meilleur[1]
     if norm(_residu(x, cote, p, doigt)) < 1e-3:
         x = _affiner_face(x, bornes, cote, p, doigt=doigt)
+        # § 10.11 : reprojection finale (dans les mêmes bornes) — `_affiner_face` garde un pas dès que le résidu est
+        # < 1e-3 cm, ce qui laisse jusqu'à ~1e-3 cm (§ 11.7, point 4) ; la position des bouts est ramenée à la précision
+        # de `_projeter` (1e-6 cm). Gardée seulement si elle baisse le résidu.
+        y = _projeter(x, bornes, cote, p, doigt=doigt)
+        if norm(_residu(y, cote, p, doigt)) < norm(_residu(x, cote, p, doigt)):
+            x = y
     nf = norm(_residu(x, cote, p, doigt))
     q = bouts(_pose_pince(x, doigt), cote, p, doigt)
     face = _face(x, cote, p, doigt)
@@ -540,11 +558,67 @@ def controle_pince_dans_butees(sol: dict, p: B5.Parametres = B5.PARAMS, tol_deg:
     return e
 
 
+def marges_cmc(sol: dict, p: B5.Parametres = B5.PARAMS) -> dict:
+    """Marge (degrés) de la pose rendue à chacune des quatre butées ANATOMIQUES de la CMC (§ 10.11 : lue sur la pince
+    retenue) ; négative = hors du domaine."""
+    fe, aa = sol["cmc_flexion_deg"], sol["cmc_abduction_deg"]
+    return {"flexion": round(p.butee_cmc("flexion") - fe, 3), "extension": round(fe + p.butee_cmc("extension"), 3),
+            "abduction": round(p.butee_cmc("abduction") - aa, 3), "adduction": round(aa + p.butee_cmc("adduction"), 3)}
+
+
+PAS_TRAJECTOIRE = 10    # § 10.11 : points de la trajectoire d'opposition (neutre -> pince), bornes comprises
+
+
+def trajectoire_opposition(sol: dict, p: B5.Parametres = B5.PARAMS, cote: str = "L", n: int = PAS_TRAJECTOIRE) -> list:
+    """FR3DV2-26 § 10.11 : la trajectoire d'opposition, du pouce au neutre (CMC 0 / 0, pouce droit) à la pince `sol`,
+    les trois angles du pouce (flexion et abduction de CMC, flexion du pouce) menés ensemble, linéairement ; le doigt
+    opposé tenu à sa flexion de pince (la cible ne bouge pas). Pour chaque point : la pronation de la loi (ψ), le face à
+    face de la pulpe du pouce vers le doigt (même métrique que la pince, `_face`) avec la loi, puis — même pose, même
+    orientation axiale — sans pronation (k_f = k_a = 0) et avec le signe contraire de k_f (k_f -> −k_f)."""
+    d = sol.get("doigt", "index")
+    from dataclasses import replace
+    p0 = replace(p, pronation_par_flexion=0.0, pronation_par_abduction=0.0)
+    pc = replace(p, pronation_par_flexion=-p.pronation_par_flexion)
+    out = []
+    for i in range(n + 1):
+        s = i / n
+        x = (sol["t_index_deg"], s * sol["cmc_flexion_deg"], s * sol["cmc_abduction_deg"], s * sol["flexion_pouce_deg"])
+        out.append({"s": round(s, 4), "pronation_deg": B5.pronation_cmc(x[1], x[2], p),
+                    "face_a_face_deg": _face(x, cote, p, d), "face_sans_pronation_deg": _face(x, cote, p0, d),
+                    "face_signe_contraire_deg": _face(x, cote, pc, d)})
+    return out
+
+
+def controle_trajectoire_opposition(traj: list) -> list[str]:
+    """Verrou du signe de la loi (§ 10.11, Pepper), trois affirmations MESURÉES sur la trajectoire d'opposition, d'un
+    point au suivant (s > 0) :
+    1. la pronation CROÎT (strictement) ;
+    2. le face à face S'AMÉLIORE par la pronation : le gain (face sans pronation − face avec la loi) est positif et croît
+       strictement — la pulpe se tourne de plus en plus vers le doigt ;
+    3. la loi tourne la pulpe vers le doigt MIEUX que le signe contraire de k_f (face avec la loi < face avec −k_f).
+    Liste vide = conforme ; sinon chaque manquement avec ses chiffres."""
+    e = []
+    for a, b in zip(traj, traj[1:]):
+        if not b["pronation_deg"] > a["pronation_deg"]:
+            e.append(f"pronation non croissante de s = {a['s']} à {b['s']} : {a['pronation_deg']:.3f} -> "
+                     f"{b['pronation_deg']:.3f}°")
+        ga = a["face_sans_pronation_deg"] - a["face_a_face_deg"]
+        gb = b["face_sans_pronation_deg"] - b["face_a_face_deg"]
+        if not (gb > 0.0 and gb > ga):
+            e.append(f"le face à face ne s'améliore pas par la pronation de s = {a['s']} à {b['s']} : gain {ga:.3f} -> "
+                     f"{gb:.3f}°")
+        if not b["face_a_face_deg"] < b["face_signe_contraire_deg"]:
+            e.append(f"à s = {b['s']}, le signe contraire tourne mieux la pulpe : {b['face_a_face_deg']:.3f}° (loi) ≥ "
+                     f"{b['face_signe_contraire_deg']:.3f}° (−k_f)")
+    return e
+
+
 # --------------------------------------------------------------------------------------------- 5 ter. oppositions
 DOIGTS_OPPOSITION = ("annulaire", "auriculaire")   # FR3DV2-26 § 10.10 : les doigts éloignés, rapportés à part
 
 
-def resoudre_opposition(doigt: str, cote: str = "L", p: B5.Parametres = B5.PARAMS, departs=None) -> dict:
+def resoudre_opposition(doigt: str, cote: str = "L", p: B5.Parametres = B5.PARAMS, departs=None,
+                        marge_cmc_deg: float = MARGE_BUTEES_CMC_DEG) -> dict:
     """Opposition pouce -> `doigt`, pulpe à pulpe (FR3DV2-26 § 10.10) : le contrôle de la pince (`resoudre_pince`)
     appliqué à un autre doigt — mêmes 4 inconnues (t du doigt, flexion et abduction de CMC, flexion du pouce), même
     résidu bout à bout (jeu `ECART_PINCE_CM`), même métrique face à face, même seuil (`FACE_A_FACE_MAX_DEG`), mêmes
@@ -552,7 +626,7 @@ def resoudre_opposition(doigt: str, cote: str = "L", p: B5.Parametres = B5.PARAM
     face < 90°."""
     if doigt not in B5.DOIGTS:
         raise ValueError(f"doigt inconnu : {doigt}")
-    return resoudre_pince(cote, p, departs, doigt=doigt)
+    return resoudre_pince(cote, p, departs, doigt=doigt, marge_cmc_deg=marge_cmc_deg)
 
 
 def controle_opposition(sol: dict, p: B5.Parametres = B5.PARAMS, cote: str = "L") -> list[str]:

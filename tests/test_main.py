@@ -257,16 +257,64 @@ class TestNeutreCMC(unittest.TestCase):
         self.assertEqual(p.butee_pronation_deg, math.ceil(B5.pronation_max() - 1e-9))
 
     def test_signe_de_crisco_par_le_cote(self):
-        """§ 11.5, § 11.6 : avec le neutre mesuré, les axes obliques de Hollister et l'orientation axiale estimée, le
-        signe de Crisco (pronation avec la flexion) donne à × 0,9 une pince exacte mais pas en face (face à face ≥ 90°,
-        90,03°) : c'est le chiffre qui fait garder le signe inversé comme choix de modèle (règle du § 10.8). Épinglé sur
-        l'arc d'abduction du § 11.6 (±21°) : avec le partage du § 10.10 (24 / 21°), la pince ne décide plus du signe."""
+        """HISTORIQUE (§ 11.5, § 11.6) : avec le neutre mesuré, les axes obliques de Hollister et l'orientation axiale
+        estimée, le signe de Crisco donnait à × 0,9 une pince exacte mais pas en face (90,03°), le chiffre qui avait fait
+        garder le signe inversé. Épinglé sur ce modèle-là : arc d'abduction ±21°, solveur sans marge (pince cherchée
+        jusque sur les butées). Depuis le § 10.11, le signe de Crisco est celui du code (décision de Pepper)."""
         p = replace(B5.PARAMS, pronation_par_flexion=0.5, butee_pronation_deg=24.0,
                     butees_cmc=(("flexion", 26.5), ("extension", 26.5), ("abduction", 21.0), ("adduction", 21.0)))
         p = B5.avec_longueur(p.longueur_main * 0.9, p)
-        s = cm.resoudre_pince("L", p)
+        s = cm.resoudre_pince("L", p, marge_cmc_deg=0.0)
         self.assertTrue(s["exacte"], s)
         self.assertGreaterEqual(s["face_a_face_deg"], 90.0, s)
+
+
+class TestSigneDeCrisco(unittest.TestCase):
+    """FR3DV2-26 § 10.11 (Pepper) : le signe de la loi est celui de Crisco — le pouce prone pendant l'opposition, en même
+    temps qu'il fléchit et se met en abduction palmaire. Verrou de modèle, mesuré sur la trajectoire d'opposition."""
+
+    def test_trajectoire_d_opposition_signe_de_crisco(self):
+        """Du neutre à la pince retenue (× 1,0) : la pronation croît, la pronation améliore le face à face de plus en plus,
+        et mieux que le signe contraire (`controle_trajectoire_opposition`)."""
+        self.assertGreater(B5.PARAMS.pronation_par_flexion, 0.0)
+        self.assertGreater(B5.PARAMS.pronation_par_abduction, 0.0)
+        s = cm.resoudre_pince("L")
+        traj = cm.trajectoire_opposition(s)
+        self.assertEqual(len(traj), cm.PAS_TRAJECTOIRE + 1)
+        self.assertEqual(cm.controle_trajectoire_opposition(traj), [], traj)
+
+    def test_rouge_signe_contraire_a_la_litterature(self):
+        """Le verrou échoue si la loi reprend le signe inversé (k_f = −0,5) : sur sa propre trajectoire d'opposition, le
+        signe de Crisco tourne mieux la pulpe vers l'index."""
+        p = replace(B5.PARAMS, pronation_par_flexion=-0.5)
+        s = cm.resoudre_pince("L", p)
+        e = cm.controle_trajectoire_opposition(cm.trajectoire_opposition(s, p))
+        self.assertTrue(any("signe contraire tourne mieux" in x for x in e), e)
+
+    def test_rouge_trajectoire_sans_pronation(self):
+        """Sans loi (k_f = k_a = 0), la pronation ne croît pas et n'améliore rien : le verrou échoue."""
+        p = replace(B5.PARAMS, pronation_par_flexion=0.0, pronation_par_abduction=0.0)
+        traj = cm.trajectoire_opposition({"t_index_deg": 50.0, "cmc_flexion_deg": 10.0, "cmc_abduction_deg": 15.0,
+                                          "flexion_pouce_deg": 30.0}, p)
+        e = cm.controle_trajectoire_opposition(traj)
+        self.assertTrue(any("pronation non croissante" in x for x in e), e)
+
+    def test_marge_lue_sur_la_pince_retenue(self):
+        """§ 10.11, critère 1 : la pince retenue garde au moins `MARGE_BUTEES_CMC_DEG` sur chacune des quatre butées
+        anatomiques de la CMC, aux trois longueurs, et les butées anatomiques ne bougent pas (24 / 21°, ±26,5°)."""
+        self.assertEqual(dict(B5.PARAMS.butees_cmc),
+                         {"flexion": 26.5, "extension": 26.5, "abduction": 24.0, "adduction": 21.0})
+        for k in (0.9, 1.0, 1.1):
+            p = B5.avec_longueur(B5.PARAMS.longueur_main * k)
+            s = cm.resoudre_pince("L", p)
+            m = cm.marges_cmc(s, p)
+            self.assertGreaterEqual(min(m.values()), cm.MARGE_BUTEES_CMC_DEG - 1e-6, (k, m, s))
+
+    def test_rouge_solveur_sans_marge_sur_la_butee(self):
+        """Sans la marge (solveur jusque sur les butées, comme jusqu'au § 11.7), la pince repose sur la butée
+        d'abduction : c'est ce que la marge corrige."""
+        s = cm.resoudre_pince("L", marge_cmc_deg=0.0)
+        self.assertLess(min(cm.marges_cmc(s).values()), 1e-3, s)
 
 
 class TestAxesHollister(unittest.TestCase):
@@ -367,17 +415,27 @@ class TestOppositions(unittest.TestCase):
             cm.resoudre_opposition("pouce")
 
     @unittest.expectedFailure
-    def test_oppositions_pulpe_a_pulpe_aux_trois_longueurs(self):
-        """Le contrat (§ 10.10, critère 2) : exacte, face à face < 90°, dans les butées, sans interpénétration.
-        ÉCHOUE (§ 11.7) : le pouce n'atteint ni l'annulaire (résidu 0,57 à 2,09 cm) ni l'auriculaire (1,97 à 3,05 cm)
-        dans les butées de la CMC — flexion sur sa butée de 26,5°, quel que soit le signe de la loi ; il faudrait 54 à
-        84° de flexion de CMC. Écrit tel quel, pas affaibli : `expectedFailure` le dit, et le test rougira (succès
-        inattendu) le jour où le modèle tiendra le contrat."""
-        for d in cm.DOIGTS_OPPOSITION:
-            for k in (0.9, 1.0, 1.1):
-                p = B5.avec_longueur(B5.PARAMS.longueur_main * k)
-                s = cm.resoudre_opposition(d, "L", p)
-                self.assertEqual(cm.controle_opposition(s, p), [], (d, k, s))
+    def test_opposition_pouce_annulaire_aux_trois_longueurs(self):
+        """ÉCHEC ATTENDU — FR3DV2-27 « Arche palmaire et mobilité des métacarpiens 4 et 5 » (§ 10.11, décision de
+        Pepper : les oppositions sortent de FR3DV2-26). Le contrat (§ 10.10) : exacte, face à face < 90°, dans les
+        butées, sans interpénétration. Le pouce n'atteint pas l'annulaire (§ 11.7 : 0,57 à 2,09 cm, CMC sur sa butée de
+        flexion) : dans une vraie main, c'est la paume qui se creuse (4ᵉ et 5ᵉ métacarpiens). Écrit tel quel, pas
+        affaibli ; un succès est un échec de la suite (succès inattendu) : à signaler."""
+        self._contrat("annulaire")
+
+    @unittest.expectedFailure
+    def test_opposition_pouce_auriculaire_aux_trois_longueurs(self):
+        """ÉCHEC ATTENDU — FR3DV2-27 « Arche palmaire et mobilité des métacarpiens 4 et 5 » (§ 10.11). Le pouce
+        n'atteint pas l'auriculaire (§ 11.7 : 1,97 à 3,05 cm, CMC sur sa butée de flexion). Même contrat, écrit tel
+        quel ; un succès est un échec de la suite : à signaler."""
+        self._contrat("auriculaire")
+
+    def _contrat(self, d):
+        for k in (0.9, 1.0, 1.1):
+            p = B5.avec_longueur(B5.PARAMS.longueur_main * k)
+            s = cm.resoudre_opposition(d, "L", p)
+            self.assertEqual(cm.controle_opposition(s, p), [],
+                             f"FR3DV2-27 (arche palmaire, métacarpiens 4 et 5) : pouce -> {d}, × {k}, {s}")
 
 
 class TestReferenceOpposition(unittest.TestCase):

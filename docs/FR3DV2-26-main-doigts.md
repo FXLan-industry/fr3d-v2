@@ -1214,6 +1214,94 @@ Un critère non tenu se dit avec son chiffre. **Aucun seuil déplacé**, aucune 
 `degagements.json` intouché, ligne de base `5c91e7a` conservée, `mesures_b5.json` reste le fichier suivi,
 `diagnostic_pince_cmc.json` reste non suivi. PR #29 en brouillon.
 
+### 10.11 Signe de Crisco, pince cherchée dans le domaine réduit de 5°, oppositions rattachées à FR3DV2-27 (méthode, écrite avant les chiffres du § 11.8)
+
+*Décisions de Pepper (2026-12-09), après le § 11.7, appliquées telles quelles.* Code : `fr3d/articulations/b5_main.py`
+(`pronation_par_flexion`), `fr3d/checks/main.py` (`MARGE_BUTEES_CMC_DEG`, `bornes_pince(p, marge_cmc_deg)`,
+`resoudre_pince(..., marge_cmc_deg=)`, `marges_cmc`, `trajectoire_opposition`, `controle_trajectoire_opposition`),
+`build.py` (B5 5, B5 5 bis), tests `TestSigneDeCrisco`, `TestOppositions`. *Transparence : comme aux § 10.7 à § 10.10,
+des lectures ont tourné pendant l'écriture ; elles sont données ici quand elles ont façonné la règle, et leurs chiffres
+complets viennent au § 11.8.*
+
+**1. Signe de la loi : celui de Crisco.** k_f = **+0,5**, k_a = +0,5 : ψ = 0,5 (φ + α). Le signe inversé de `c9bd35b`
+(k_f = −0,5) est quitté. Raison (Pepper) : anatomiquement le pouce **prone pendant l'opposition**, en même temps qu'il
+fléchit et se met en abduction palmaire — c'est la logique du mouvement, pas une question de 0,03° de face à face. La
+borne de pronation ne change pas : max de la loi sur les butées 25,25° (coin flexion 26,5° / abduction 24°) → 26°.
+
+**Le verrou du signe : la trajectoire d'opposition** (`trajectoire_opposition`, `controle_trajectoire_opposition`,
+`test_trajectoire_d_opposition_signe_de_crisco`). La trajectoire : du pouce au **neutre** (CMC 0 / 0, pouce droit) à la
+**pince retenue** (× 1,0), les trois angles du pouce (flexion et abduction de CMC, flexion MCP / IP) menés ensemble,
+linéairement, en **10 pas** ; l'index tenu à sa flexion de pince (la cible ne bouge pas). Sur chaque pas (s > 0), trois
+affirmations **mesurées** :
+1. **la pronation croît** strictement (ψ de la loi) ;
+2. **le face à face s'améliore par la pronation** : le gain *face sans pronation − face avec la loi* (même pose, même
+   orientation axiale, k_f = k_a = 0) est positif et croît strictement — la pulpe se tourne de plus en plus vers
+   l'index ;
+3. **la loi tourne la pulpe mieux que le signe contraire** : face avec la loi < face avec −k_f, même pose.
+
+Pourquoi le gain et pas le face à face brut : le long de cette trajectoire, le face à face brut (angle entre les
+directions des deux bouts) **n'est pas monotone** — au neutre, l'index fléchi à sa pose de pince et le pouce droit
+donnent déjà 77,6° (lecture, × 1,0), sans que les pulpes soient en regard (les bouts sont à plusieurs centimètres) ; il
+monte à 84,5° à mi-course puis redescend à la pince. Il mesure l'alignement des deux directions, pas la rotation de la
+pulpe ; c'est la part qu'y apporte la pronation qui dit si la pulpe se tourne vers l'index. Une lecture de l'angle entre
+la normale de la pulpe et la direction bout à bout n'est pas monotone non plus (elle diverge quand les bouts se
+rapprochent) : écartée. Le point 1 seul ne verrouille pas le signe — avec k_f = −0,5, ψ croît aussi sur les
+trajectoires de pince (l'abduction y domine) ; c'est le point 3 qui le verrouille : **rouge** écrit
+(`test_rouge_signe_contraire_a_la_litterature`, k_f = −0,5 sur sa propre trajectoire), et `test_rouge_trajectoire_sans_pronation`
+(sans loi, le point 1 échoue).
+
+**2. Portée : les oppositions sortent de FR3DV2-26.** 54 à 84° de flexion de CMC n'est pas un pouce humain. Dans une
+vraie main, le pouce atteint l'auriculaire parce que **la paume se creuse** (4ᵉ et 5ᵉ métacarpiens fléchis à leur base,
+le 5ᵉ plus que le 4ᵉ) et que le doigt visé fléchit vers le pouce. Ticket **FR3DV2-27 « Arche palmaire et mobilité des
+métacarpiens 4 et 5 »** (déjà créé, sans session ; non touché ici). Les deux contrôles **restent écrits**, un par doigt
+(`test_opposition_pouce_annulaire_aux_trois_longueurs`, `..._auriculaire_...`), marqués `expectedFailure` avec la
+référence FR3DV2-27 dans leur docstring et leur message ; un succès inattendu fait échouer la suite (unittest). Au
+build, B5 5 bis écrit chaque manquement en ligne (« échec attendu (FR3DV2-27) ») et lève une **erreur si une opposition
+passe**. Aucun n'est désactivé ni supprimé.
+
+**3. La marge se lit sur la pince retenue.** La marge sert à ce que la pince ne repose jamais sur une butée ; elle
+n'impose pas 60° d'abduction. Donc :
+- le solveur (`resoudre_pince`, et `resoudre_opposition` qui l'appelle) cherche **la pince la plus face à face dans le
+  domaine des butées de CMC réduit de 5° de chaque côté** (`MARGE_BUTEES_CMC_DEG = 5`) : flexion [−21,5 ; +21,5]°,
+  abduction [−16 ; +19]° ; t de l'index et flexion du pouce gardent leurs butées ;
+- les **butées anatomiques ne bougent pas** : arc de 45°, **24° palmaire / 21° en adduction**, ±26,5° ; c'est sur elles
+  que `controle_pince_dans_butees`, `domaines` et B5 6 jugent, et sur elles que la marge est lue (`marges_cmc`) ;
+- `marge_cmc_deg = 0` rend le solveur des passes précédentes (lectures, `test_signe_de_crisco_par_le_cote` historique,
+  `test_rouge_solveur_sans_marge_sur_la_butee`).
+
+La solution annoncée dans ce domaine (89,04 / 86,72 / 84,59°) **est retrouvée par le solveur, mais avec le signe
+inversé** (lecture : CMC +9,3 / +8,7 / +8,2° ; +19,0°, résidu 10⁻⁶ cm) — c'est le chiffre du § 11.7, calculé avec la
+loi du code d'alors. Avec le signe de Crisco, la lecture préalable donne autre chose (§ 11.8) ; **la règle écrite ici** :
+la pince retenue est ce que rend le solveur dans le domaine réduit, avec le signe de Crisco ; si elle n'est pas exacte
+ou pas en face, **le critère 1 échoue avec son chiffre** — aucune butée n'est élargie, aucun seuil déplacé, le signe
+n'est pas changé pour faire passer la pince. Pour lecture seulement : la butée d'abduction qu'il faudrait (grille 25 à
+30°, solveur à marge 5°) est donnée.
+
+**4. Précision : reprojection finale.** Au § 11.7 (point 4), `_affiner_face` laissait 5 à 10·10⁻⁴ cm de résidu avec le
+signe de Crisco (il garde un pas dès que le résidu est < 10⁻³ cm) : le critère 3 (≤ 3·10⁻⁵ cm) aurait échoué par la
+précision du solveur, pas par le modèle. `resoudre_pince` reprojette maintenant la pince affinée (`_projeter`, mêmes
+bornes, 10⁻⁶ cm), gardée seulement si le résidu baisse. Ni le critère, ni les bornes, ni le seuil d'exactitude (10⁻³ cm,
+celui de `ok`) ne changent ; le test rouge du pouce sans flexion n'est pas exact (résidu en cm), la reprojection ne le
+touche pas.
+
+**5. Ce qui ne change pas.** `test_rouge_pouce_sans_flexion` et `test_rouge_pince_par_le_cote_sans_pronation` **tels
+quels** (ils appellent `resoudre_pince` par défaut, donc maintenant à marge 5° : leur affirmation n'est pas relâchée) ;
+`FACE_A_FACE_MAX_DEG` = 90° ; jeu des bouts 0,05 cm ; seuils du recalage. `degagements.json` intouché, ligne de base
+`5c91e7a` conservée, `mesures_b5.json` reste le fichier suivi (périmé depuis `13bca90`, B5 7, non régénéré),
+`diagnostic_pince_cmc.json` non suivi.
+
+**Les critères de la passe (Pepper), aux trois longueurs (× 0,9 / × 1,0 / × 1,1).**
+1. pince pouce-index **face à face < 90°**, avec **5° de marge sur toutes les butées de la CMC** (flexion et abduction),
+   lue sur la posture retenue ;
+2. **signe de Crisco** en place, avec son test de trajectoire ;
+3. position et écart entre les bouts inchangés (**≤ 3·10⁻⁵ cm ; 0,05 cm ± 0,0005**) ;
+4. `test_rouge_pouce_sans_flexion` rouge (`ok` faux) et `test_rouge_pince_par_le_cote_sans_pronation` intact ;
+5. recalage B5 : **métacarpien ≤ 0,10 cm, doigts longs ≤ 0,27 cm**, sans régression (2 305 points hors du corps, 4
+   phalanges au-dessus du seuil) ; pouce entier et phalange distale à part, pour information ;
+6. oppositions pouce-annulaire et pouce-auriculaire **en échec attendu**, rattachées à FR3DV2-27.
+
+Un critère non tenu se dit avec son chiffre. **Aucun seuil déplacé, aucune butée élargie.**
+
 ## 11. Pronation couplée — les chiffres (écrits après le commit de la méthode, `0c86d4c`)
 
 Calculs : `python -m fr3d.checks.mesure_pince_pronation` (chiffres bruts :
