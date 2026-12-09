@@ -140,15 +140,19 @@ class El:
         return self.local @ T[:3, :3].T + T[:3, 3]
 
 
-def elements_b5(mat, groupe: str = "membre") -> list[El]:
+def elements_b5(mat, groupe: str = "membre", au_repos: bool = True) -> list[El]:
     """Les pièces de B5 (Python), des deux côtés, posées sur l'os `main` de B4 (niveau de bras « main », comme la main de
-    Dummy 13 qu'elles remplacent) ; chacune garde son os de doigt (`os_b5`) pour les poses de main (scene_mains). Au
-    repos, toutes les transformations de doigt sont l'identité (B5.transformations(None))."""
+    Dummy 13 qu'elles remplacent) ; chacune garde son os de doigt (`os_b5`) pour les poses de main (scene_mains).
+    FR3DV2-26 : la main est montée AU REPOS — la base de chaque pièce est la transformation de repos de son os
+    (`sep.pieces_b5` -> `B5.transformations_repos`, source unique) : identité pour les doigts longs, passage
+    construction -> neutre mesuré pour le pouce (avant ce correctif, le pouce était monté en pose de construction :
+    colonne-cou, jambes, orteils, enveloppes et planches l'ont mesuré ainsi). `au_repos=False` : bases identité, pour
+    scene_mains qui applique toute la pose de main (y compris le repos) par-dessus."""
     out = []
     for c in COTES:
-        for piece in B5.pieces(c):
-            e = El(piece.nom, sep.maillage_blender(piece.nom, piece.maillage), np.eye(4), "thorax", "main", c, groupe, mat)
-            e.os_b5 = piece.os.split("_os_")[1][:-2]
+        for piece, os_b5, base in sep.pieces_b5(c, au_repos):
+            e = El(piece.nom, sep.maillage_blender(piece.nom, piece.maillage), base, "thorax", "main", c, groupe, mat)
+            e.os_b5 = os_b5
             out.append(e)
     return out
 

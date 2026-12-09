@@ -89,16 +89,24 @@ def m4(T: B5.Rigide) -> np.ndarray:
 
 # ------------------------------------------------------------------------------------ éléments
 def elements_b5(mat) -> list:
-    """Le constructeur commun (FR3DV2-4 étape 8, PR B : B5 remontée dans scc.elements) ; groupe « main_b5 » ici."""
-    return scc.elements_b5(mat, groupe="main_b5")
+    """Le constructeur commun (FR3DV2-4 étape 8, PR B : B5 remontée dans scc.elements) ; groupe « main_b5 » ici. Bases
+    identité (`au_repos=False`) : ici, toute la pose de main — repos compris — est dans `matrices_mains`."""
+    return scc.elements_b5(mat, groupe="main_b5", au_repos=False)
+
+
+def matrices_mains(mains=None) -> dict:
+    """{côté: {os de B5: matrice 4 × 4}} de la pose de main de chaque côté ; côté sans pose : la main AU REPOS,
+    `B5.transformations_repos` (FR3DV2-26 : la même source que le constructeur commun)."""
+    mains = mains or {}
+    return {c: {o: m4(T) for o, T in (B5.transformations(mains[c], cote=c) if mains.get(c)
+                                      else B5.transformations_repos(cote=c)).items()} for c in COTES}
 
 
 def matrices(bras=None, mains=None) -> tuple:
     Mt = scc.matrices_tronc(None, None, {})
     Mb = {c: sep.matrices(c, (bras or {}).get(c, {})) for c in COTES}
     Mj = scc.matrices_jambes(None)
-    Th = {c: {o: m4(T) for o, T in B5.transformations((mains or {}).get(c), cote=c).items()} for c in COTES}
-    return Mt, Mb, Mj, Th
+    return Mt, Mb, Mj, matrices_mains(mains)
 
 
 def matrice(e, M) -> np.ndarray:

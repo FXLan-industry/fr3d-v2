@@ -2002,3 +2002,31 @@ ligne) ; B5 6 : **OK** (aucune interpénétration aux coins des butées anatomiq
 **B5 7**, `mesures_b5.json` périmé (« paramètres changés, relancer la scène ») — déjà périmé depuis `13bca90`, laissé tel
 quel par consigne (fichier suivi, non régénéré) ; 11 erreurs au § 11.8. `degagements.json` et `mesures_b5.json` non
 touchés, ligne de base `5c91e7a` conservée.
+
+### 11.10 Angle mort du banc de mesure : le pouce monté en pose de construction (décision de Pepper, 2026-12-09)
+
+**Le défaut.** Depuis la CMC en selle (§ 10.3), le pouce au repos n'est plus la pose de construction de ses pièces : la
+main au repos est `B5.transformations(None)` (passage construction → neutre mesuré pour `pouce_mc`, `pouce_p1`,
+`pouce_p2` ; identité pour le reste). Le constructeur commun `scene_colonne_cou.elements_b5` montait `B5.pieces` avec des
+bases identité : **colonne-cou (A1–A4), jambes (C1–C3), orteils (C4), enveloppes et planches** ont été mesurés avec le
+pouce en pose de construction. La scène épaule-poignet avait le même défaut, corrigé par une copie locale (`3dbff94`).
+
+**Une source, pas une copie.**
+- `B5.ANGLES_REPOS_POUCE` : les angles du pouce au repos (CMC flexion / abduction 0°, donc pronation couplée 0° ; MCP 0°,
+  IP 0°), une constante lue par `B5.transformations` (angle non donné = celui du repos) et par le test.
+- `B5.transformations_repos(cote)` : la main au repos, seule fonction qui la donne.
+- `scene_epaule_poignet.pieces_b5(cote, au_repos=True)` : seul endroit des scènes où `B5.pieces` est pris ; la base de
+  chaque pièce est la transformation de repos de son os. Le constructeur commun (`scc.elements_b5`) et la scène
+  épaule-poignet (`sep.elements_b5`, la copie de `3dbff94` retirée, bases identiques) y passent. La scène des mains garde
+  des bases identité (`au_repos=False`) et applique toute la pose de main par-dessus ; sa pose vide est
+  `transformations_repos` (`scene_mains.matrices_mains`).
+
+**Le test qui ferme l'angle mort** (`tests/test_pose_repos_pouce.py`). Sans Blender (bpy, bmesh, mathutils remplacés par
+des simulacres le temps de l'import), il lit pour chaque scène qui monte B5 — colonne-cou, jambes, orteils, enveloppes,
+les trois planches, épaule-poignet, mains — les transformations appliquées aux pièces du pouce, en tire les angles
+(`B5.angles_pouce_lus` : CMC flexion et abduction par la direction du métacarpien, rotation axiale résiduelle, MCP, IP)
+et les compare à `ANGLES_REPOS_POUCE` à 0,01° près ; le message dit la scène, le côté, l'angle et l'écart. Un second test
+refuse tout module de `fr3d/blender` qui monterait B5 sans être dans la liste. **Rouge sur l'ancien constructeur**
+(bases identité remises le temps du test) : 42 écarts, les 7 scènes du constructeur commun, deux côtés — CMC flexion
+**−26,4804°**, abduction **−24,1875°**, rotation axiale **+7,0942°** ; MCP et IP à 0 (la pose de construction n'a pas
+de flexion) ; épaule-poignet et mains au vert.

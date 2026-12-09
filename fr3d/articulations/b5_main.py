@@ -72,6 +72,11 @@ TOLERANCE_DEPASSEMENT_DEG = 1.0      # comme C4 : 61° pour 60°
 RAPPORT_IPD_IPP = 0.70               # Rijpkema & Girard 1991 (couplage tendineux), = 70/100
 RAPPORT_MCP_IPP = 0.90               # CHOIX DE CONCEPTION, pas un couplage anatomique : 90/100
 RAPPORT_IP_MCP_POUCE = 80.0 / 60.0   # CHOIX DE CONCEPTION : les deux butées du pouce arrivent ensemble
+# FR3DV2-26 : angles du pouce dans la POSE DE REPOS (degrés), SOURCE UNIQUE, lue par `transformations` (valeurs par
+# défaut de la pose vide), par `transformations_repos` et par le test qui vérifie chaque scène qui monte la main
+# (tests/test_pose_repos_pouce.py). CMC au neutre mesuré (§ 10.8) : flexion et abduction nulles, donc pronation couplée
+# nulle (§ 10.7) ; MCP et IP en extension (0°). Ce n'est PAS la pose de construction des pièces (§ 10).
+ANGLES_REPOS_POUCE = {"cmc_flexion": 0.0, "cmc_abduction": 0.0, "pouce_mcp": 0.0, "pouce_ip": 0.0}
 
 # Longueurs des segments en fraction de la longueur de la main (centre à centre ; p3 jusqu'au bout du doigt) :
 # Buchholz, Armstrong & Goldstein 1992, Ergonomics 35(3):261-273, tableau des coefficients de longueur.
@@ -340,12 +345,18 @@ def cmc_de_construction_lue(p: Parametres = PARAMS, iterations: int = 50) -> tup
     """POUR LECTURE (recalage, § 10.9) : les angles (flexion, abduction) des axes obliques qui ramènent la DIRECTION du
     métacarpien du neutre à celle de la pose de construction (la position de la base n'est pas exigée : axes décalés).
     Newton à deux inconnues sur les deux composantes transverses."""
-    a = axes_cmc(p)
     b = math.radians(p.angle_pouce_repos_deg)
-    cible = direction((math.cos(b), -math.sin(b), 0.0))
+    return cmc_lue(direction((math.cos(b), -math.sin(b), 0.0)), p, iterations, cmc_de_construction(p))
+
+
+def cmc_lue(cible: Vec, p: Parametres = PARAMS, iterations: int = 50, depart: tuple = (0.0, 0.0)) -> tuple:
+    """POUR LECTURE : les angles (flexion, abduction) de CMC, depuis le neutre, qui amènent la DIRECTION du métacarpien
+    de t_neutre sur `cible` (repère squelette, côté gauche). Newton à deux inconnues sur les deux composantes
+    transverses, depuis `depart`. `cible` doit être unitaire."""
+    a = axes_cmc(p)
     e1 = unit(cross(cible, a["fe"]))
     e2 = unit(cross(cible, e1))
-    x = list(cmc_de_construction(p))
+    x = list(depart)
 
     def f(y):
         d = rigide_cmc(y[0], y[1], p, pronation=False).vecteur(a["t_neutre"])
@@ -406,6 +417,10 @@ class Rigide:
         Rt = tuple(tuple(self.R[j][i] for j in range(3)) for i in range(3))
         return Rigide(Rt, scale(appliquer(Rt, self.t), -1.0))
 
+    def matrice4(self) -> tuple:
+        """Matrice homogène 4 × 4 (lignes), pour les scènes (numpy / Blender)."""
+        return tuple(tuple(self.R[i]) + (self.t[i],) for i in range(3)) + ((0.0, 0.0, 0.0, 1.0),)
+
     def miroir(self) -> "Rigide":
         """S T S, S = symétrie par X = 0 : la transformation du côté droit."""
         S = (-1.0, 1.0, 1.0)
@@ -454,10 +469,10 @@ def transformations(pose: dict | None, p: Parametres = PARAMS, cote: str = "L") 
         for j, ph in zip(JOINTS, PHALANGES):
             T = T.apres(rot(c[j], k, ang.get(j, 0.0)))
             out[f"{d}_{ph}"] = T
-    pp = pose.get("pouce") or {}
+    pp = {**ANGLES_REPOS_POUCE, **(pose.get("pouce") or {})}   # angle non donné : celui de la pose de repos
     rp, cp = repere_pouce(p), centres_pouce(p)
-    ang = angles_pouce(pp["flexion"]) if "flexion" in pp else {j: pp.get(j, 0.0) for j in ("pouce_mcp", "pouce_ip")}
-    T = rigide_pouce(pp.get("cmc_flexion", 0.0), pp.get("cmc_abduction", 0.0), p)
+    ang = angles_pouce(pp["flexion"]) if "flexion" in pp else {j: pp[j] for j in ("pouce_mcp", "pouce_ip")}
+    T = rigide_pouce(pp["cmc_flexion"], pp["cmc_abduction"], p)
     out["pouce_mc"] = T
     T = T.apres(rot(cp["pouce_mcp"], rp["k"], ang["pouce_mcp"]))
     out["pouce_p1"] = T
@@ -465,6 +480,48 @@ def transformations(pose: dict | None, p: Parametres = PARAMS, cote: str = "L") 
     if cote == "R":
         out = {n: T.miroir() for n, T in out.items()}
     return out
+
+
+def transformations_repos(p: Parametres = PARAMS, cote: str = "L") -> dict:
+    """LA MAIN AU REPOS, source unique (FR3DV2-26) : la transformation de chaque os de B5 qui amène ses pièces de leur
+    pose de construction à la pose de repos (`ANGLES_REPOS_POUCE` ; doigts longs : identité ; pouce : passage
+    construction -> neutre mesuré). Toute scène qui monte B5 au repos l'appelle — le constructeur commun
+    (`scene_colonne_cou.elements_b5`, donc colonne-cou, jambes, orteils, enveloppes, planches), la scène
+    épaule-poignet, et la scène des mains pour sa pose vide. Ne pas la recopier."""
+    return transformations(None, p, cote)
+
+
+def os_de_piece(piece: Piece) -> str:
+    """L'os de B5 d'une pièce (`main`, `index_p1`, `pouce_mc`…), sans le suffixe de côté."""
+    return piece.os.split("_os_")[1][:-2]
+
+
+def _angle_signe(R: tuple, axe: Vec) -> float:
+    """Angle (degrés) d'une rotation R, signé autour de `axe` (unitaire) — exact si R tourne autour de `axe`."""
+    s = dot(((R[2][1] - R[1][2]) / 2, (R[0][2] - R[2][0]) / 2, (R[1][0] - R[0][1]) / 2), axe)
+    c = (R[0][0] + R[1][1] + R[2][2] - 1.0) / 2
+    return math.degrees(math.atan2(s, c))
+
+
+def angles_pouce_lus(T: dict, p: Parametres = PARAMS, cote: str = "L") -> dict:
+    """POUR CONTRÔLE (FR3DV2-26) : les angles du pouce LUS sur les transformations montées `T` ({os: Rigide}, celles
+    qu'une scène applique aux pièces de construction), à comparer à `ANGLES_REPOS_POUCE` :
+    - `cmc_flexion`, `cmc_abduction` : les angles de CMC qui amènent t_neutre sur la direction montée du métacarpien
+      (`cmc_lue`) ;
+    - `cmc_rotation_axiale` : ce qui reste de la transformation du métacarpien une fois ces deux angles retirés
+      (angle de rigide_pouce(φ, α)⁻¹ ∘ T_mc autour du métacarpien) — l'orientation axiale / pronation hors loi ;
+    - `pouce_mcp`, `pouce_ip` : la flexion de p1 sur le métacarpien et de p2 sur p1, autour de l'axe k du pouce.
+    Côté droit : les transformations sont ramenées au côté gauche par le miroir (involution)."""
+    if cote == "R":
+        T = {o: X.miroir() for o, X in T.items()}
+    rp = repere_pouce(p)
+    mc, p1, p2 = T["pouce_mc"], T["pouce_p1"], T["pouce_p2"]
+    phi, alpha = cmc_lue(unit(mc.vecteur(rp["t"])), p)
+    reste = rigide_pouce(phi, alpha, p).inverse().apres(mc)
+    return {"cmc_flexion": phi, "cmc_abduction": alpha,
+            "cmc_rotation_axiale": _angle_signe(reste.R, rp["t"]),   # reste : construction -> construction, autour de t
+            "pouce_mcp": _angle_signe(mc.inverse().apres(p1).R, rp["k"]),
+            "pouce_ip": _angle_signe(p1.inverse().apres(p2).R, rp["k"])}
 
 
 # ----------------------------------------------------------------------------------------------- géométrie
