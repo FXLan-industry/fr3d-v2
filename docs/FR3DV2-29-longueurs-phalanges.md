@@ -997,3 +997,110 @@ fichiers : un contact de l'annulaire reste une erreur) et `test_rouge_contact_at
 contact disparu). Build : « B5 7 », « B5 11 » et « étape 8 — 9 » affichent le contact comme ligne d'information
 « contact attendu et documenté » au lieu d'une erreur. **L'annulaire (0,123 cm) n'est pas déclaré** : positif, il n'est
 pas un contact ; il va dans la même section des limites (§ 14.4), sans test rouge. Aucune butée déplacée.
+
+## 14. Limites connues de B5 après FR3DV2-29
+
+Une section, un seul endroit. Chaque limite : **ce qu'elle est**, **son chiffre**, **pourquoi elle n'est pas corrigée**,
+**quand on la reprendra** (si c'est connu). Aucune n'est un test rouge ; celles qu'un contrôle verrait sont tenues par
+la mesure (si le chiffre bouge, le contrôle redevient rouge).
+
+### 14.1 Le repère du poignet : sensibilité au seuil de la source
+
+- **Ce que c'est** : la longueur de la main (18,1831 cm, § 9.2 / § 10.1) se compte depuis `W_c`, le centre de la section
+  du poignet de la peau, placé par la règle de la source (« là où la main commence à s'élargir », périmètre à 10 % du
+  minimum). Sur cette peau, le pli du poignet n'a pas de signature nette (16,5 cm de périmètre à `s_W` pour 15,0 au
+  minimum, sur 2,6 cm).
+- **Chiffre** : **+0,79 cm** au seuil de 5 % (+0,7863 G), **−0,50 cm** au seuil de 15 % (−0,4988 G) ; ≈ 0,13 cm par
+  point de seuil. La précision du repère est de l'ordre de ± 0,5 cm, pas de 0,10 cm.
+- **Pourquoi ce n'est pas corrigé** : **la définition commitée est conservée** (seuil 10 %, celui de la source). On ne
+  règle pas un seuil pour arranger un chiffre : changer de repère demande un repère sourcé (un seuil justifié, ou le
+  centre articulaire lu sur une main squelettée), pas un réglage.
+- **Quand** : pas de ticket ; à reprendre si une main squelettée ou un repère du poignet sourcé entre dans le dépôt.
+
+### 14.2 Le neutre de la CMC du pouce, relu à P1
+
+- **Ce que c'est** : le neutre de la CMC (`pouce_neutre_radial_deg` / `_palmaire_deg` = 37,6 / 23,8°, FR3DV2-26
+  § 10.8) est une mesure qui lit la longueur du métacarpien de B5 (`fr3d.checks.neutre_cmc`) ; il a été pris aux
+  longueurs d'avant P1.
+- **Chiffre** : relu à P1 (18,1831 cm) : **37,72 / 23,41°** (37,7228 / 23,4086°), au lieu de 37,6 / 23,8°. **La pince
+  tient avec le neutre relu**, relue en passe 4 par le solveur du build (`mesure_crisco_marge.mesurer` sur une copie des
+  paramètres, index annulé) : au neutre relu 37,7228 / 23,4086°, **87,94 / 85,82 / 83,82°** face à face, marge
+  **5,00°** aux trois longueurs, exacte ; arrondi à 37,7 / 23,4° : 87,96 / 85,84 / 83,84° (le chiffre du § 10.6).
+  Face à face < 90° : elle tient, de 2,06° au plus juste (× 0,9).
+- **Pourquoi ce n'est pas corrigé** : le relire proprement demande de rejouer le recalage de FR3DV2-26 (les points de peau
+  de sa passe 2 ne sont plus sur disque) ; la valeur relue l'est avec le repère rigide d'un recalage calculé aux
+  anciennes longueurs. Changer le neutre déplacerait le pouce, dont la pince est décidée sous FR3DV2-26.
+  `test_neutre_mesure` compare à la mesure faite avec la géométrie de son recalage (longueur 17,2333).
+- **Quand** : pas de ticket ; au prochain rejeu du recalage de la main sur la peau.
+
+### 14.3 L'asymétrie miroir de Dummy 13
+
+- **Ce que c'est** : le côté droit est le miroir du gauche, mais l'ossature de Dummy 13 n'est pas exactement symétrique ;
+  un chiffre peut donc bouger « au miroir ». Après P1 et l'auriculaire, le segment main / cuisse de C1 D en rotation
+  interne (butée et dégagement) bouge aux deux pas : 3,3893 → 6,1743 (main) → 6,2322 (miroir).
+- **Chiffre** : part miroir **0,0579 cm**, classée « indéterminée, bornée à 6e-2 cm » (§ 10.7 ; `fr3d.checks.degagement`,
+  `test_etape8_prc.BorneIndeterminee`).
+- **Pourquoi ce n'est pas corrigé** : c'est une propriété du modèle de référence (Dummy 13), pas de B5 ; le build la
+  borne par la mesure au lieu de l'attribuer au hasard.
+- **Quand** : pas de ticket ; tenue par le contrôle de la borne.
+
+### 14.4 Contacts aux butées des doigts, bras pendant : le majeur (contact attendu), l'annulaire (proche)
+
+**Le majeur — contact attendu et documenté** (décision de Pepper, passe 4) :
+- **Ce que c'est** : la pose de la table des butées (FR3DV2-24), **MCP du majeur seule à sa butée de flexion
+  (90,688°)**, IPP / IPD à 0°, les autres doigts au repos, **bras pendant au repos (abduction d'épaule 0°)**, ossature
+  entière, côté droit en miroir ; le bout du majeur (`FR2_sq_main_majeur_bout`) entre dans la cuisse de Dummy 13
+  (`D13_thigh`). Les charnières du majeur sont libres (§ 12) : la pose existe.
+- **Chiffres** (G = D) : **profondeur 0,269 cm** ; **dernier angle MCP libre 86,119°** (0,0011 cm) ; **abduction d'épaule
+  de dégagement 0,346°** (contact nul) / **0,442°** (+0,10 cm), le dégagement croissant d'environ 1,02 cm par degré (§ 12.1).
+- **Pourquoi ce n'est pas corrigé** : c'est une **limite locale de la pose « bras pendant »**, pas de la main : 0,346°
+  d'abduction le supprime, très loin du seuil de 5° (les scènes posent déjà 7,5°, 13° et 20° d'abduction). Descendre la
+  butée MCP à ≤ 86,1° la mettrait sous la cible AMA de 90° : **la butée MCP reste à 90°** (90,688° mesurée).
+- **Où c'est tenu** : `fr3d.checks.main.CONTACTS_ATTENDUS` — les lignes exactes du contact (scène « B5 7 », dégagement
+  « B5 11 », table « étape 8 — 9 ») ne sont plus des erreurs, et `controle_contacts_attendus` recontrôle chaque chiffre
+  ci-dessus dans `mesures_b5.json`, `contact_doigts_cuisse.json` et `abduction_degagement_majeur.json` : si le contact
+  s'approfondit, change de paire, de butée, ou disparaît, le build redevient rouge. Tests :
+  `test_main.TestArtefact.test_sans_erreur_ni_coque`, `test_etape8_prb.TestDegagement.test_table_conforme` (et leurs
+  rouges `test_rouge_contact_*`).
+- **Quand** : FR3DV2-30 (sections des charnières : la main bouge encore) ; à relire avec la cuisse définitive (la membrure
+  `D13_thigh` est provisoire).
+
+**L'annulaire — proche, sans contact, sans test rouge** :
+- **Ce que c'est** : même pose (MCP de l'annulaire seule à 90,688°, bras pendant) ; le bout de l'annulaire reste hors de
+  la cuisse.
+- **Chiffre** : **0,123 cm** (0,1230, `annulaire_bout / D13_thigh`, G = D), 1,2 mm.
+- **Pourquoi ce n'est pas corrigé** : positif, donc pas un contact ; même famille et même cause que le majeur (cuisse
+  devant le doigt, bras pendant), dégagé par la même abduction. Pas de test rouge : la table des dégagements le porte
+  comme une entrée ordinaire ; s'il devenait un contact, il serait une erreur (non déclaré,
+  `test_rouge_contact_non_declare`).
+- **Quand** : FR3DV2-30, avec le majeur.
+
+### 14.5 Écarts négatifs non prouvés : l'index et le pouce
+
+Règle (§ 2.3, rappelée par Pepper en passe 4) : on corrige un doigt **trop court**, parce qu'un **déficit** (Δ positif :
+la peau plus longue que la portée de B5) est prouvable. **Un écart négatif ne l'est pas** : un doigt fléchi sur la
+silhouette mesure forcément plus court que l'os réel, et peut donc fabriquer un excès qui n'existe pas. **On ne
+raccourcit pas un doigt sur cette base.**
+
+- **L'index** : **Δ = −0,27 cm** (−0,2720, G, après P1 ; `longueur_main_p1.json`, `residuels.apres_P1`).
+  - **Ce que c'est** : la corde de peau de l'index, du centre du poignet `W_c` au sommet le plus loin de sa branche, est
+    plus courte de 0,27 cm que la portée de B5.
+  - **Hypothèse** : **l'index de la silhouette est légèrement fléchi** ; sa corde est celle d'une chaîne pliée, plus courte
+    que l'os tendu.
+  - **Pourquoi ce n'est pas corrigé** : écart non prouvé. Une correction (× 0,970380) a été faite puis **annulée** en
+    passe 4 (§ 12.2, § 13.1) : l'index garde les longueurs de B5 après P1, **4,8185 / 2,6002 / 1,7638 cm**.
+  - **Quand** : pas de ticket ; seulement si une peau à index tendu (ou un squelette de main) entre dans le dépôt.
+- **Le pouce** : **Δ = −2,95 cm depuis le centre du poignet, −2,77 cm depuis la base de la CMC** (§ 12.3).
+  - **Les deux origines de mesure** : (1) **centre du poignet** — corde de peau depuis `W_c` (12,6797) contre la portée
+    de B5 depuis W, `|W → CMC| + mc + p1 + p2` (15,6322) : **−2,9525 cm** ; (2) **base de la CMC** — corde depuis `C_s`,
+    la CMC de B5 posée par le rigide du recalage (le point du neutre de la CMC) (8,2302), contre `mc + p1 + p2`
+    (11,0008) : **−2,7706 cm** (−2,8325 avec `C_s` recalée sur `W_c`). L'origine n'explique que 0,18 cm.
+  - **Hypothèse** : la pose de la peau — le pouce de la silhouette est fléchi et en abduction.
+  - **Pourquoi ce n'est pas corrigé** : **même règle que l'index**, les deux chiffres sont négatifs : écart non prouvé.
+    Rien ne bouge sur le pouce.
+  - **Quand** : pas de ticket ; comme l'index.
+
+### 14.6 Ce qui n'est pas dans cette section
+
+Les **sections des charnières** (§ 8, 3) : **FR3DV2-30**. L'**arche palmaire** et les oppositions annulaire /
+auriculaire (en échec attendu) : **FR3DV2-27**. Les points de peau hors du corps (§ 9.7) : non rejoués.
