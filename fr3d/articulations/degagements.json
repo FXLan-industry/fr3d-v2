@@ -28436,14 +28436,14 @@
      }
     },
     "pouce_mcp_extension": {
-     "FR2_sq_main_pouce_mcp_bec_extension.L / FR2_sq_main_pouce_cmc_bras.L": {
+     "FR2_sq_main_pouce_mcp_bec_extension.L / FR2_sq_main_pouce_cmc_axe.L": {
       "module": "B5_main",
       "cote": "L",
       "mouvement": "pouce_mcp_extension",
-      "paire": "FR2_sq_main_pouce_mcp_bec_extension.L / FR2_sq_main_pouce_cmc_bras.L",
+      "paire": "FR2_sq_main_pouce_mcp_bec_extension.L / FR2_sq_main_pouce_cmc_axe.L",
       "cible": "main",
-      "cm": 3.3133,
-      "H": 0.02071,
+      "cm": 2.6979,
+      "H": 0.01686,
       "butee_deg": 0.5,
       "combinee": null,
       "temoins": "à mesurer",
@@ -28462,7 +28462,7 @@
       "remplacees_par_fr3dv2_16": [],
       "partage": {
        "regle": "moitié chacune : deux coques face à face se partagent la marge à parts égales",
-       "par_coque_cm": 1.6566
+       "par_coque_cm": 1.349
       },
       "incertitude_hanche": {
        "depend_du_centre_de_hanche": false,
@@ -28532,8 +28532,8 @@
       "mouvement": "pouce_mcp_flexion",
       "paire": "FR2_sq_main_pouce_mcp_bec_flexion.L / FR2_sq_main_pouce_cmc_axe.L",
       "cible": "main",
-      "cm": 3.1152,
-      "H": 0.01947,
+      "cm": 2.5636,
+      "H": 0.01602,
       "butee_deg": 60.562,
       "combinee": null,
       "temoins": "à mesurer",
@@ -28552,7 +28552,7 @@
       "remplacees_par_fr3dv2_16": [],
       "partage": {
        "regle": "moitié chacune : deux coques face à face se partagent la marge à parts égales",
-       "par_coque_cm": 1.5576
+       "par_coque_cm": 1.2818
       },
       "incertitude_hanche": {
        "depend_du_centre_de_hanche": false,
@@ -30769,14 +30769,14 @@
      }
     },
     "pouce_mcp_extension": {
-     "FR2_sq_main_pouce_mcp_bec_extension.R / FR2_sq_main_pouce_cmc_bras.R": {
+     "FR2_sq_main_pouce_mcp_bec_extension.R / FR2_sq_main_pouce_cmc_axe.R": {
       "module": "B5_main",
       "cote": "R",
       "mouvement": "pouce_mcp_extension",
-      "paire": "FR2_sq_main_pouce_mcp_bec_extension.R / FR2_sq_main_pouce_cmc_bras.R",
+      "paire": "FR2_sq_main_pouce_mcp_bec_extension.R / FR2_sq_main_pouce_cmc_axe.R",
       "cible": "main",
-      "cm": 3.3133,
-      "H": 0.02071,
+      "cm": 2.6979,
+      "H": 0.01686,
       "butee_deg": 0.5,
       "combinee": null,
       "temoins": "à mesurer",
@@ -30795,7 +30795,7 @@
       "remplacees_par_fr3dv2_16": [],
       "partage": {
        "regle": "moitié chacune : deux coques face à face se partagent la marge à parts égales",
-       "par_coque_cm": 1.6566
+       "par_coque_cm": 1.349
       },
       "incertitude_hanche": {
        "depend_du_centre_de_hanche": false,
@@ -30865,8 +30865,8 @@
       "mouvement": "pouce_mcp_flexion",
       "paire": "FR2_sq_main_pouce_mcp_bec_flexion.R / FR2_sq_main_pouce_cmc_axe.R",
       "cible": "main",
-      "cm": 3.1152,
-      "H": 0.01947,
+      "cm": 2.5636,
+      "H": 0.01602,
       "butee_deg": 60.562,
       "combinee": null,
       "temoins": "à mesurer",
@@ -30885,7 +30885,7 @@
       "remplacees_par_fr3dv2_16": [],
       "partage": {
        "regle": "moitié chacune : deux coques face à face se partagent la marge à parts égales",
-       "par_coque_cm": 1.5576
+       "par_coque_cm": 1.2818
       },
       "incertitude_hanche": {
        "depend_du_centre_de_hanche": false,
