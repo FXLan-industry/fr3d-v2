@@ -744,3 +744,22 @@ touche ; **si les charnières sont libres** (charnières à friction, comme Dumm
 5. **Enveloppes FR3DV2-24** : points d'ossature de la main aux anciennes longueurs ; à régénérer après FR3DV2-30.
 6. FR3DV2-30 (sections des charnières) et FR3DV2-27 (arche palmaire) : non traités ici, comme demandé ; les
    oppositions annulaire / auriculaire restent en échec attendu après P1 et la correction de l'auriculaire.
+
+### 10.7 Les scènes rejouées, la ligne de base, le build
+
+**Scènes qui montent B5, rejouées avec P1 + auriculaire** (Blender 4.5.9, en parallèle, ~17 min) ; ce qui bouge (côté
+gauche ; le droit en miroir), chaque écart porte sa cause « main » dans `avant_apres` :
+- `mesures_b5.json` (scene_mains) : § 10.4, § 10.5 ; jeu main–cuisse au repos 4,9545 → 4,9453 ; poignet B4 en flexion,
+  main–corps 15,1377 → 14,9758 ; **erreurs : les deux contacts du majeur** (G, D) ;
+- `mesures_b2_b4.json` (épaule-poignet) : erreurs [] ; plus grand écart : coude en flexion, main / tête 5,5938 → 5,2939 ;
+  B4 flexion / torse 15,1377 → 14,9758 (= scene_mains, contrôle « B5 9 ») ;
+- `mesures_a1_a4.json` (colonne-cou) : erreurs [] ; inclinaison latérale du tronc, bras / jambes à la butée 0,8116 →
+  0,9153 ; inclinaison disponible bras pendant 12,49 → 12,31° (abduction nécessaire 12,25 → 12,19°, posée 13° inchangée) ;
+- `mesures_c1_c3.json` (jambes) : erreurs [] ; abduction de hanche : abduction d'épaule nécessaire 6,31 → 6,69°, posée
+  7,0 → 7,5°, dégagement 0,7158 → 0,9104 (paire majeur_bout → majeur_p3 / cuisse) ; cheville / main −0,82 cm ;
+- `mesures_c4.json` (orteils) : erreurs [] ; orteils / main −0,81 à −0,83 cm ; cadrage de deux caméras.
+`degagements.json` et sa vue régénérés (`python -m fr3d.checks.degagement --ecrire`, 326 entrées).
+
+**Ligne de base de `mesures_b5.json`** : b1ea430 → **72ccf42** (la scène rejouée ; copie `fr3d/ligne_de_base/72ccf42/`,
+contrôlée) ; b1ea430 reste une base historique contrôlée, et l'annulaire droit de la PR A est vérifié entre 5c91e7a et
+b1ea430, la base où il est entré (`ossature.BASE_ANNULAIRE_5C91E7A`). Les autres scènes restent sur 5c91e7a.
