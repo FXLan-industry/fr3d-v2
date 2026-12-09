@@ -2,7 +2,7 @@
 
 Vue de `fr3d/articulations/degagements.json` (la donnée), triée par distance croissante (module, côté, mouvement, paire à égalité). Régénérée par `python -m fr3d.checks.degagement --ecrire` ; le build (`étape 8 — 11.`) échoue si elle diffère de la table. Aucune valeur n'y est saisie : pour citer un chiffre, citer la table.
 
-326 entrées ; 190 au format étendu (A1, A4, B2, B3, B4) ; provisoires 180 ; conditionnelles 140 ; sous l'incertitude du centre de hanche 20.
+326 entrées ; 190 au format étendu (A1, A4, B2, B3, B4) ; provisoires 185 ; conditionnelles 140 ; sous l'incertitude du centre de hanche 20.
 
 Colonnes : distance en cm (`cm` de la table) ; nature (`radiale` / `locale`, « à mesurer » pour C1–C4 et B5) ; classe (`intrinsèque` / `conditionnelle` et les articulations du chemin, posées ou au repos) ; provisoire (pièces `D13_*` de la paire) ; incertitude du centre de hanche (± 1.59 cm ; **sous** = la distance est plus petite que l'incertitude) ; avant / après (ligne de base 5c91e7a → publié, cause mesurée ; règle de la borne : cause « indéterminée » (le chiffre bouge aux deux pas : main, puis miroir) : borne = |part miroir| lue dans la section avant_apres de l'artefact (après − main_b5), au quantum d'arrondi de l'artefact (1e-4 cm) ; elle borne ce que le miroir change sur l'ossature publiée (main B5), pas ce qu'il changerait avec la main de Dummy 13 (non mesuré : 4e configuration). Libellé : « indéterminée, bornée à <borne> cm »).
 
@@ -161,75 +161,75 @@ Colonnes : distance en cm (`cm` de la table) ; nature (`radiale` / `locale`, « 
 | 151 | 3.3835 | A1_lombaire | centre | extension+rotation_gauche | `FR2_sq_main_auriculaire_mcp_joue_c.L / D13_thigh.L` | locale | conditionnelle : B2.L, B3.L, B4.L, C1.L | oui (D13_thigh.L) | dépend (± 1.59) | hors avant / après |
 | 152 | 3.5852 | A1_lombaire | centre | inclinaison_droite | `D13_forearm.R / FR2_sq_hanche_rotule.R` | locale | conditionnelle : B2.R (abduction 13.0°), B3.R | oui (D13_forearm.R) | — | hors avant / après |
 | 153 | 3.5852 | A1_lombaire | centre | inclinaison_gauche | `D13_forearm.L / FR2_sq_hanche_rotule.L` | locale | conditionnelle : B2.L (abduction 13.0°), B3.L | oui (D13_forearm.L) | — | hors avant / après |
-| 154 | 4.1554 | A1_lombaire | centre | extension+rotation_gauche | `FR2_sq_poignet_butee_flexion.L / FR2_sq_hanche_butee_extension.L` | locale | conditionnelle : B2.L, B3.L, B4.L | non | — | hors avant / après |
-| 155 | 4.2869 | C3_cheville | L | flexion_plantaire | `FR2_sq_cheville_bec_plantaire.L / D13_shin.L` | à mesurer | intrinsèque | oui (D13_shin.L) | — | inchangé |
-| 156 | 4.2869 | C3_cheville | R | flexion_plantaire | `FR2_sq_cheville_bec_plantaire.R / D13_shin.R` | à mesurer | intrinsèque | oui (D13_shin.R) | — | inchangé |
-| 157 | 4.3479 | C3_cheville | L | flexion_dorsale | `FR2_sq_cheville_bec_dorsal.L / D13_shin.L` | à mesurer | intrinsèque | oui (D13_shin.L) | — | inchangé |
-| 158 | 4.3479 | C3_cheville | R | flexion_dorsale | `FR2_sq_cheville_bec_dorsal.R / D13_shin.R` | à mesurer | intrinsèque | oui (D13_shin.R) | — | inchangé |
-| 159 | 4.452 | B2_epaule | L | extension | `D13_upper_arm.L / D13_clavicle.L` | locale | intrinsèque | oui (D13_clavicle.L, D13_upper_arm.L) | — | hors avant / après |
-| 160 | 4.452 | B2_epaule | R | extension | `D13_upper_arm.R / D13_clavicle.R` | locale | intrinsèque | oui (D13_clavicle.R, D13_upper_arm.R) | — | hors avant / après |
-| 161 | 4.4539 | B2_epaule | L | flexion | `D13_upper_arm.L / D13_clavicle.L` | locale | intrinsèque | oui (D13_clavicle.L, D13_upper_arm.L) | — | hors avant / après |
-| 162 | 4.4539 | B2_epaule | R | flexion | `D13_upper_arm.R / D13_clavicle.R` | locale | intrinsèque | oui (D13_clavicle.R, D13_upper_arm.R) | — | hors avant / après |
-| 163 | 4.5497 | B2_epaule | L | abduction | `D13_upper_arm.L / D13_clavicle.L` | locale | intrinsèque | oui (D13_clavicle.L, D13_upper_arm.L) | — | hors avant / après |
-| 164 | 4.5497 | B2_epaule | L | abduction+rotation_externe | `D13_upper_arm.L / D13_clavicle.L` | locale | intrinsèque | oui (D13_clavicle.L, D13_upper_arm.L) | — | hors avant / après |
-| 165 | 4.5497 | B2_epaule | L | flexion+rotation_interne | `D13_upper_arm.L / D13_clavicle.L` | locale | intrinsèque | oui (D13_clavicle.L, D13_upper_arm.L) | — | hors avant / après |
-| 166 | 4.5497 | B2_epaule | R | abduction | `D13_upper_arm.R / D13_clavicle.R` | locale | intrinsèque | oui (D13_clavicle.R, D13_upper_arm.R) | — | hors avant / après |
-| 167 | 4.5497 | B2_epaule | R | abduction+rotation_externe | `D13_upper_arm.R / D13_clavicle.R` | locale | intrinsèque | oui (D13_clavicle.R, D13_upper_arm.R) | — | hors avant / après |
-| 168 | 4.5497 | B2_epaule | R | flexion+rotation_interne | `D13_upper_arm.R / D13_clavicle.R` | locale | intrinsèque | oui (D13_clavicle.R, D13_upper_arm.R) | — | hors avant / après |
-| 169 | 4.6003 | B3_coude | L | flexion | `D13_forearm.L / D13_chest` | locale | conditionnelle : B2.L | oui (D13_chest, D13_forearm.L) | — | hors avant / après |
-| 170 | 4.6003 | B3_coude | L | flexion+pronation | `D13_forearm.L / D13_chest` | locale | conditionnelle : B2.L | oui (D13_chest, D13_forearm.L) | — | hors avant / après |
-| 171 | 4.6003 | B3_coude | R | flexion | `D13_forearm.R / D13_chest` | locale | conditionnelle : B2.R | oui (D13_chest, D13_forearm.R) | — | hors avant / après |
-| 172 | 4.6003 | B3_coude | R | flexion+pronation | `D13_forearm.R / D13_chest` | locale | conditionnelle : B2.R | oui (D13_chest, D13_forearm.R) | — | hors avant / après |
-| 173 | 4.7401 | B2_epaule | L | extension | `FR2_sq_main_pouce_bout.L / D13_thigh.L` | locale | conditionnelle : A1, B3.L, B4.L, B5.L, C1.L | oui (D13_thigh.L) | dépend (± 1.59) | hors avant / après |
-| 174 | 4.7401 | B2_epaule | R | extension | `FR2_sq_main_pouce_bout.R / D13_thigh.R` | locale | conditionnelle : A1, B3.R, B4.R, B5.R, C1.R | oui (D13_thigh.R) | dépend (± 1.59) | hors avant / après |
-| 175 | 4.7476 | A4_cou | centre | inclinaison_droite | `D13_head / D13_chest` | locale | intrinsèque | oui (D13_chest, D13_head) | — | hors avant / après |
-| 176 | 4.7476 | A4_cou | centre | inclinaison_gauche | `D13_head / D13_chest` | locale | intrinsèque | oui (D13_chest, D13_head) | — | hors avant / après |
-| 177 | 4.8654 | B3_coude | L | hyperextension | `FR2_sq_main_pouce_ip_joue_r.L / D13_thigh.L` | locale | conditionnelle : A1, B2.L, B4.L, B5.L, C1.L | oui (D13_thigh.L) | dépend (± 1.59) | hors avant / après |
-| 178 | 4.8654 | B3_coude | R | hyperextension | `FR2_sq_main_pouce_ip_joue_r.R / D13_thigh.R` | locale | conditionnelle : A1, B2.R, B4.R, B5.R, C1.R | oui (D13_thigh.R) | dépend (± 1.59) | hors avant / après |
-| 179 | 4.9545 | B2_epaule | L | abduction | `FR2_sq_main_pouce_ip_joue_r.L / D13_thigh.L` | locale | conditionnelle : A1, B3.L, B4.L, B5.L, C1.L | oui (D13_thigh.L) | dépend (± 1.59) | hors avant / après |
-| 180 | 4.9545 | B2_epaule | L | flexion | `FR2_sq_main_pouce_ip_joue_r.L / D13_thigh.L` | locale | conditionnelle : A1, B3.L, B4.L, B5.L, C1.L | oui (D13_thigh.L) | dépend (± 1.59) | hors avant / après |
-| 181 | 4.9545 | B2_epaule | R | abduction | `FR2_sq_main_pouce_ip_joue_r.R / D13_thigh.R` | locale | conditionnelle : A1, B3.R, B4.R, B5.R, C1.R | oui (D13_thigh.R) | dépend (± 1.59) | hors avant / après |
-| 182 | 4.9545 | B2_epaule | R | flexion | `FR2_sq_main_pouce_ip_joue_r.R / D13_thigh.R` | locale | conditionnelle : A1, B3.R, B4.R, B5.R, C1.R | oui (D13_thigh.R) | dépend (± 1.59) | hors avant / après |
-| 183 | 4.9545 | B3_coude | L | flexion | `FR2_sq_main_pouce_ip_joue_r.L / D13_thigh.L` | locale | conditionnelle : A1, B2.L, B4.L, B5.L, C1.L | oui (D13_thigh.L) | dépend (± 1.59) | hors avant / après |
-| 184 | 4.9545 | B3_coude | L | flexion+pronation | `FR2_sq_main_pouce_ip_joue_r.L / D13_thigh.L` | locale | conditionnelle : B4.L (pronation 81.938°), A1, B2.L, B5.L, C1.L | oui (D13_thigh.L) | dépend (± 1.59) | hors avant / après |
-| 185 | 4.9545 | B3_coude | R | flexion | `FR2_sq_main_pouce_ip_joue_r.R / D13_thigh.R` | locale | conditionnelle : A1, B2.R, B4.R, B5.R, C1.R | oui (D13_thigh.R) | dépend (± 1.59) | hors avant / après |
-| 186 | 4.9545 | B3_coude | R | flexion+pronation | `FR2_sq_main_pouce_ip_joue_r.R / D13_thigh.R` | locale | conditionnelle : B4.R (pronation 81.938°), A1, B2.R, B5.R, C1.R | oui (D13_thigh.R) | dépend (± 1.59) | hors avant / après |
-| 187 | 5.0012 | A1_lombaire | centre | flexion+rotation_gauche | `D13_forearm.R / FR2_sq_hanche_butee_flexion.R` | locale | conditionnelle : B2.R, B3.R | oui (D13_forearm.R) | — | hors avant / après |
-| 188 | 5.0494 | A1_lombaire | centre | rotation_droite | `FR2_sq_poignet_secteur_butee.L / FR2_sq_hanche_butee_flexion.L` | locale | conditionnelle : B2.L, B3.L | non | — | hors avant / après |
-| 189 | 5.0494 | A1_lombaire | centre | rotation_gauche | `FR2_sq_poignet_secteur_butee.R / FR2_sq_hanche_butee_flexion.R` | locale | conditionnelle : B2.R, B3.R | non | — | hors avant / après |
-| 190 | 5.2863 | A1_lombaire | centre | extension | `FR2_sq_poignet_fond.L / FR2_sq_hanche_coque_haut.L` | locale | conditionnelle : B2.L, B3.L, B4.L, C1.L | non | dépend (± 1.59) | hors avant / après |
-| 191 | 5.4296 | A1_lombaire | centre | rotation_droite | `FR2_sq_poignet_butee_flexion.L / FR2_sq_hanche_coque_bande.L` | locale | conditionnelle : B2.L, B3.L, B4.L, C1.L | non | dépend (± 1.59) | hors avant / après |
-| 192 | 5.4296 | A1_lombaire | centre | rotation_gauche | `FR2_sq_poignet_butee_flexion.R / FR2_sq_hanche_coque_bande.R` | locale | conditionnelle : B2.R, B3.R, B4.R, C1.R | non | dépend (± 1.59) | hors avant / après |
-| 193 | 5.4514 | A1_lombaire | centre | flexion | `FR2_sq_poignet_butee_flexion.L / FR2_sq_hanche_coque_bande.L` | locale | conditionnelle : B2.L, B3.L, B4.L, C1.L | non | dépend (± 1.59) | hors avant / après |
-| 194 | 5.4514 | A1_lombaire | centre | flexion+rotation_gauche | `FR2_sq_poignet_butee_flexion.L / FR2_sq_hanche_coque_bande.L` | locale | conditionnelle : B2.L, B3.L, B4.L, C1.L | non | dépend (± 1.59) | hors avant / après |
-| 195 | 5.5938 | B3_coude | L | flexion | `FR2_sq_main_pouce_bout.L / FR2_sq_cou_r1_couronne` | locale | conditionnelle : A4, B2.L, B4.L, B5.L | non | — | hors avant / après |
-| 196 | 5.5938 | B3_coude | R | flexion | `FR2_sq_main_pouce_bout.R / FR2_sq_cou_r1_couronne` | locale | conditionnelle : A4, B2.R, B4.R, B5.R | non | — | hors avant / après |
-| 197 | 5.9136 | A1_lombaire | centre | extension | `FR2_sq_poignet_fond.L / FR2_sq_hanche_butee_flexion.L` | locale | conditionnelle : B2.L, B3.L, B4.L | non | — | hors avant / après |
-| 198 | 6.0864 | A1_lombaire | centre | flexion | `FR2_sq_poignet_butee_flexion.L / FR2_sq_hanche_rotule.L` | locale | conditionnelle : B2.L, B3.L, B4.L | non | — | hors avant / après |
-| 199 | 6.0864 | B3_coude | L | hyperextension | `FR2_sq_poignet_butee_flexion.L / FR2_sq_hanche_rotule.L` | locale | conditionnelle : A1, B2.L, B4.L | non | — | hors avant / après |
-| 200 | 6.0864 | B3_coude | R | hyperextension | `FR2_sq_poignet_butee_flexion.R / FR2_sq_hanche_rotule.R` | locale | conditionnelle : A1, B2.R, B4.R | non | — | hors avant / après |
-| 201 | 6.5667 | A4_cou | centre | rotation_droite | `D13_head / D13_chest` | locale | intrinsèque | oui (D13_chest, D13_head) | — | hors avant / après |
-| 202 | 6.5667 | A4_cou | centre | rotation_gauche | `D13_head / D13_chest` | locale | intrinsèque | oui (D13_chest, D13_head) | — | hors avant / après |
-| 203 | 6.7248 | C1_hanche | L | rotation_interne | `D13_thigh.L / FR2_sq_main_majeur_mcp_joue_c.L` | à mesurer | conditionnelle : A1, B2.L, B3.L, B4.L | oui (D13_thigh.L) | dépend (± 1.59) | segment 3.3893 → 6.7248 (main) |
-| 204 | 6.7248 | C1_hanche | R | rotation_interne | `D13_thigh.R / FR2_sq_main_majeur_mcp_joue_c.R` | à mesurer | conditionnelle : A1, B2.R, B3.R, B4.R | oui (D13_thigh.R) | dépend (± 1.59) | segment 3.3893 → 6.7248 (main) |
-| 205 | 6.7491 | A4_cou | centre | flexion | `D13_head / D13_chest` | locale | intrinsèque | oui (D13_chest, D13_head) | — | hors avant / après |
-| 206 | 6.7491 | A4_cou | centre | flexion+rotation_gauche | `D13_head / D13_chest` | locale | intrinsèque | oui (D13_chest, D13_head) | — | hors avant / après |
-| 207 | 6.7715 | C1_hanche | L | rotation_externe | `D13_thigh.L / FR2_sq_main_pouce_cmc_axe.L` | à mesurer | conditionnelle : A1, B2.L, B3.L, B4.L | oui (D13_thigh.L) | dépend (± 1.59) | segment 4.9989 → 6.7715 (main) |
-| 208 | 6.7715 | C1_hanche | R | rotation_externe | `D13_thigh.R / FR2_sq_main_pouce_cmc_axe.R` | à mesurer | conditionnelle : A1, B2.R, B3.R, B4.R | oui (D13_thigh.R) | dépend (± 1.59) | segment 4.9989 → 6.7715 (main) |
-| 209 | 7.4013 | B2_epaule | L | abduction | `D13_upper_arm.L / D13_head` | locale | conditionnelle : A4 | oui (D13_head, D13_upper_arm.L) | — | hors avant / après |
-| 210 | 7.4013 | B2_epaule | R | abduction | `D13_upper_arm.R / D13_head` | locale | conditionnelle : A4 | oui (D13_head, D13_upper_arm.R) | — | hors avant / après |
-| 211 | 7.5415 | C2_genou | L | extension | `FR2_sq_genou_bec.L / D13_thigh.L` | à mesurer | intrinsèque | oui (D13_thigh.L) | — | inchangé |
-| 212 | 7.5415 | C2_genou | R | extension | `FR2_sq_genou_bec.R / D13_thigh.R` | à mesurer | intrinsèque | oui (D13_thigh.R) | — | inchangé |
-| 213 | 7.6836 | C1_hanche | L | flexion | `D13_thigh.L / D13_forearm.L` | à mesurer | conditionnelle : A1, B2.L, B3.L | oui (D13_forearm.L, D13_thigh.L) | dépend (± 1.59) | inchangé |
-| 214 | 7.6836 | C1_hanche | R | flexion | `D13_thigh.R / D13_forearm.R` | à mesurer | conditionnelle : A1, B2.R, B3.R | oui (D13_forearm.R, D13_thigh.R) | dépend (± 1.59) | inchangé |
-| 215 | 7.7847 | B2_epaule | L | rotation_interne | `FR2_sq_main_pouce_bout.L / D13_upper_arm.R` | locale | conditionnelle : B3.L (90°), B2.R, B4.L, B5.L | oui (D13_upper_arm.R) | — | hors avant / après |
-| 216 | 7.7847 | B2_epaule | R | rotation_interne | `FR2_sq_main_pouce_bout.R / D13_upper_arm.L` | locale | conditionnelle : B3.R (90°), B2.L, B4.R, B5.R | oui (D13_upper_arm.L) | — | hors avant / après |
-| 217 | 7.7961 | A4_cou | centre | extension | `D13_head / D13_clavicle.L` | locale | intrinsèque | oui (D13_clavicle.L, D13_head) | — | hors avant / après |
-| 218 | 7.9456 | B2_epaule | L | flexion | `D13_upper_arm.L / D13_head` | locale | conditionnelle : A4 | oui (D13_head, D13_upper_arm.L) | — | hors avant / après |
-| 219 | 7.9456 | B2_epaule | R | flexion | `D13_upper_arm.R / D13_head` | locale | conditionnelle : A4 | oui (D13_head, D13_upper_arm.R) | — | hors avant / après |
-| 220 | 8.0024 | A4_cou | centre | extension+rotation_gauche | `D13_head / D13_clavicle.R` | locale | intrinsèque | oui (D13_clavicle.R, D13_head) | — | hors avant / après |
-| 221 | 8.197 | C1_hanche | L | extension | `D13_thigh.L / FR2_sq_main_paume.L` | à mesurer | conditionnelle : A1, B2.L, B3.L, B4.L | oui (D13_thigh.L) | dépend (± 1.59) | segment 2.9279 → 8.197 (main) |
-| 222 | 8.197 | C1_hanche | R | extension | `D13_thigh.R / FR2_sq_main_paume.R` | à mesurer | conditionnelle : A1, B2.R, B3.R, B4.R | oui (D13_thigh.R) | dépend (± 1.59) | segment 2.9279 → 8.197 (indéterminée, bornée à 1e-4 cm) |
+| 154 | 3.9635 | A1_lombaire | centre | flexion+rotation_gauche | `FR2_sq_main_pouce_bout.R / D13_thigh.R` | locale | conditionnelle : B2.R, B3.R, B4.R, B5.R, C1.R | oui (D13_thigh.R) | dépend (± 1.59) | hors avant / après |
+| 155 | 4.1554 | A1_lombaire | centre | extension+rotation_gauche | `FR2_sq_poignet_butee_flexion.L / FR2_sq_hanche_butee_extension.L` | locale | conditionnelle : B2.L, B3.L, B4.L | non | — | hors avant / après |
+| 156 | 4.2869 | C3_cheville | L | flexion_plantaire | `FR2_sq_cheville_bec_plantaire.L / D13_shin.L` | à mesurer | intrinsèque | oui (D13_shin.L) | — | inchangé |
+| 157 | 4.2869 | C3_cheville | R | flexion_plantaire | `FR2_sq_cheville_bec_plantaire.R / D13_shin.R` | à mesurer | intrinsèque | oui (D13_shin.R) | — | inchangé |
+| 158 | 4.3479 | C3_cheville | L | flexion_dorsale | `FR2_sq_cheville_bec_dorsal.L / D13_shin.L` | à mesurer | intrinsèque | oui (D13_shin.L) | — | inchangé |
+| 159 | 4.3479 | C3_cheville | R | flexion_dorsale | `FR2_sq_cheville_bec_dorsal.R / D13_shin.R` | à mesurer | intrinsèque | oui (D13_shin.R) | — | inchangé |
+| 160 | 4.3671 | A1_lombaire | centre | rotation_droite | `FR2_sq_main_pouce_ip_joue_r.R / D13_thigh.R` | locale | conditionnelle : B2.R, B3.R, B4.R, B5.R, C1.R | oui (D13_thigh.R) | dépend (± 1.59) | hors avant / après |
+| 161 | 4.3671 | A1_lombaire | centre | rotation_gauche | `FR2_sq_main_pouce_ip_joue_r.L / D13_thigh.L` | locale | conditionnelle : B2.L, B3.L, B4.L, B5.L, C1.L | oui (D13_thigh.L) | dépend (± 1.59) | hors avant / après |
+| 162 | 4.452 | B2_epaule | L | extension | `D13_upper_arm.L / D13_clavicle.L` | locale | intrinsèque | oui (D13_clavicle.L, D13_upper_arm.L) | — | hors avant / après |
+| 163 | 4.452 | B2_epaule | R | extension | `D13_upper_arm.R / D13_clavicle.R` | locale | intrinsèque | oui (D13_clavicle.R, D13_upper_arm.R) | — | hors avant / après |
+| 164 | 4.4539 | B2_epaule | L | flexion | `D13_upper_arm.L / D13_clavicle.L` | locale | intrinsèque | oui (D13_clavicle.L, D13_upper_arm.L) | — | hors avant / après |
+| 165 | 4.4539 | B2_epaule | R | flexion | `D13_upper_arm.R / D13_clavicle.R` | locale | intrinsèque | oui (D13_clavicle.R, D13_upper_arm.R) | — | hors avant / après |
+| 166 | 4.5497 | B2_epaule | L | abduction | `D13_upper_arm.L / D13_clavicle.L` | locale | intrinsèque | oui (D13_clavicle.L, D13_upper_arm.L) | — | hors avant / après |
+| 167 | 4.5497 | B2_epaule | L | abduction+rotation_externe | `D13_upper_arm.L / D13_clavicle.L` | locale | intrinsèque | oui (D13_clavicle.L, D13_upper_arm.L) | — | hors avant / après |
+| 168 | 4.5497 | B2_epaule | L | flexion+rotation_interne | `D13_upper_arm.L / D13_clavicle.L` | locale | intrinsèque | oui (D13_clavicle.L, D13_upper_arm.L) | — | hors avant / après |
+| 169 | 4.5497 | B2_epaule | R | abduction | `D13_upper_arm.R / D13_clavicle.R` | locale | intrinsèque | oui (D13_clavicle.R, D13_upper_arm.R) | — | hors avant / après |
+| 170 | 4.5497 | B2_epaule | R | abduction+rotation_externe | `D13_upper_arm.R / D13_clavicle.R` | locale | intrinsèque | oui (D13_clavicle.R, D13_upper_arm.R) | — | hors avant / après |
+| 171 | 4.5497 | B2_epaule | R | flexion+rotation_interne | `D13_upper_arm.R / D13_clavicle.R` | locale | intrinsèque | oui (D13_clavicle.R, D13_upper_arm.R) | — | hors avant / après |
+| 172 | 4.6003 | B3_coude | L | flexion | `D13_forearm.L / D13_chest` | locale | conditionnelle : B2.L | oui (D13_chest, D13_forearm.L) | — | hors avant / après |
+| 173 | 4.6003 | B3_coude | L | flexion+pronation | `D13_forearm.L / D13_chest` | locale | conditionnelle : B2.L | oui (D13_chest, D13_forearm.L) | — | hors avant / après |
+| 174 | 4.6003 | B3_coude | R | flexion | `D13_forearm.R / D13_chest` | locale | conditionnelle : B2.R | oui (D13_chest, D13_forearm.R) | — | hors avant / après |
+| 175 | 4.6003 | B3_coude | R | flexion+pronation | `D13_forearm.R / D13_chest` | locale | conditionnelle : B2.R | oui (D13_chest, D13_forearm.R) | — | hors avant / après |
+| 176 | 4.6526 | C1_hanche | L | rotation_externe | `D13_thigh.L / FR2_sq_main_pouce_ip_joue_r.L` | à mesurer | conditionnelle : A1, B2.L, B3.L, B4.L, B5.L | oui (D13_thigh.L) | dépend (± 1.59) | segment 4.9989 → 4.6526 (main) |
+| 177 | 4.6526 | C1_hanche | R | rotation_externe | `D13_thigh.R / FR2_sq_main_pouce_ip_joue_r.R` | à mesurer | conditionnelle : A1, B2.R, B3.R, B4.R, B5.R | oui (D13_thigh.R) | dépend (± 1.59) | segment 4.9989 → 4.6526 (main) |
+| 178 | 4.7401 | A1_lombaire | centre | flexion | `FR2_sq_main_pouce_bout.L / D13_thigh.L` | locale | conditionnelle : B2.L, B3.L, B4.L, B5.L, C1.L | oui (D13_thigh.L) | dépend (± 1.59) | hors avant / après |
+| 179 | 4.7401 | B2_epaule | L | extension | `FR2_sq_main_pouce_bout.L / D13_thigh.L` | locale | conditionnelle : A1, B3.L, B4.L, B5.L, C1.L | oui (D13_thigh.L) | dépend (± 1.59) | hors avant / après |
+| 180 | 4.7401 | B2_epaule | R | extension | `FR2_sq_main_pouce_bout.R / D13_thigh.R` | locale | conditionnelle : A1, B3.R, B4.R, B5.R, C1.R | oui (D13_thigh.R) | dépend (± 1.59) | hors avant / après |
+| 181 | 4.7476 | A4_cou | centre | inclinaison_droite | `D13_head / D13_chest` | locale | intrinsèque | oui (D13_chest, D13_head) | — | hors avant / après |
+| 182 | 4.7476 | A4_cou | centre | inclinaison_gauche | `D13_head / D13_chest` | locale | intrinsèque | oui (D13_chest, D13_head) | — | hors avant / après |
+| 183 | 4.8654 | B3_coude | L | hyperextension | `FR2_sq_main_pouce_ip_joue_r.L / D13_thigh.L` | locale | conditionnelle : A1, B2.L, B4.L, B5.L, C1.L | oui (D13_thigh.L) | dépend (± 1.59) | hors avant / après |
+| 184 | 4.8654 | B3_coude | R | hyperextension | `FR2_sq_main_pouce_ip_joue_r.R / D13_thigh.R` | locale | conditionnelle : A1, B2.R, B4.R, B5.R, C1.R | oui (D13_thigh.R) | dépend (± 1.59) | hors avant / après |
+| 185 | 4.9545 | A1_lombaire | centre | extension | `FR2_sq_main_pouce_ip_joue_r.L / D13_thigh.L` | locale | conditionnelle : B2.L, B3.L, B4.L, B5.L, C1.L | oui (D13_thigh.L) | dépend (± 1.59) | hors avant / après |
+| 186 | 4.9545 | B2_epaule | L | abduction | `FR2_sq_main_pouce_ip_joue_r.L / D13_thigh.L` | locale | conditionnelle : A1, B3.L, B4.L, B5.L, C1.L | oui (D13_thigh.L) | dépend (± 1.59) | hors avant / après |
+| 187 | 4.9545 | B2_epaule | L | flexion | `FR2_sq_main_pouce_ip_joue_r.L / D13_thigh.L` | locale | conditionnelle : A1, B3.L, B4.L, B5.L, C1.L | oui (D13_thigh.L) | dépend (± 1.59) | hors avant / après |
+| 188 | 4.9545 | B2_epaule | R | abduction | `FR2_sq_main_pouce_ip_joue_r.R / D13_thigh.R` | locale | conditionnelle : A1, B3.R, B4.R, B5.R, C1.R | oui (D13_thigh.R) | dépend (± 1.59) | hors avant / après |
+| 189 | 4.9545 | B2_epaule | R | flexion | `FR2_sq_main_pouce_ip_joue_r.R / D13_thigh.R` | locale | conditionnelle : A1, B3.R, B4.R, B5.R, C1.R | oui (D13_thigh.R) | dépend (± 1.59) | hors avant / après |
+| 190 | 4.9545 | B3_coude | L | flexion | `FR2_sq_main_pouce_ip_joue_r.L / D13_thigh.L` | locale | conditionnelle : A1, B2.L, B4.L, B5.L, C1.L | oui (D13_thigh.L) | dépend (± 1.59) | hors avant / après |
+| 191 | 4.9545 | B3_coude | L | flexion+pronation | `FR2_sq_main_pouce_ip_joue_r.L / D13_thigh.L` | locale | conditionnelle : B4.L (pronation 81.938°), A1, B2.L, B5.L, C1.L | oui (D13_thigh.L) | dépend (± 1.59) | hors avant / après |
+| 192 | 4.9545 | B3_coude | R | flexion | `FR2_sq_main_pouce_ip_joue_r.R / D13_thigh.R` | locale | conditionnelle : A1, B2.R, B4.R, B5.R, C1.R | oui (D13_thigh.R) | dépend (± 1.59) | hors avant / après |
+| 193 | 4.9545 | B3_coude | R | flexion+pronation | `FR2_sq_main_pouce_ip_joue_r.R / D13_thigh.R` | locale | conditionnelle : B4.R (pronation 81.938°), A1, B2.R, B5.R, C1.R | oui (D13_thigh.R) | dépend (± 1.59) | hors avant / après |
+| 194 | 5.0012 | A1_lombaire | centre | flexion+rotation_gauche | `D13_forearm.R / FR2_sq_hanche_butee_flexion.R` | locale | conditionnelle : B2.R, B3.R | oui (D13_forearm.R) | — | hors avant / après |
+| 195 | 5.0494 | A1_lombaire | centre | rotation_droite | `FR2_sq_poignet_secteur_butee.L / FR2_sq_hanche_butee_flexion.L` | locale | conditionnelle : B2.L, B3.L | non | — | hors avant / après |
+| 196 | 5.0494 | A1_lombaire | centre | rotation_gauche | `FR2_sq_poignet_secteur_butee.R / FR2_sq_hanche_butee_flexion.R` | locale | conditionnelle : B2.R, B3.R | non | — | hors avant / après |
+| 197 | 5.5938 | B3_coude | L | flexion | `FR2_sq_main_pouce_bout.L / FR2_sq_cou_r1_couronne` | locale | conditionnelle : A4, B2.L, B4.L, B5.L | non | — | hors avant / après |
+| 198 | 5.5938 | B3_coude | R | flexion | `FR2_sq_main_pouce_bout.R / FR2_sq_cou_r1_couronne` | locale | conditionnelle : A4, B2.R, B4.R, B5.R | non | — | hors avant / après |
+| 199 | 5.9136 | A1_lombaire | centre | extension | `FR2_sq_poignet_fond.L / FR2_sq_hanche_butee_flexion.L` | locale | conditionnelle : B2.L, B3.L, B4.L | non | — | hors avant / après |
+| 200 | 6.0864 | A1_lombaire | centre | flexion | `FR2_sq_poignet_butee_flexion.L / FR2_sq_hanche_rotule.L` | locale | conditionnelle : B2.L, B3.L, B4.L | non | — | hors avant / après |
+| 201 | 6.0864 | B3_coude | L | hyperextension | `FR2_sq_poignet_butee_flexion.L / FR2_sq_hanche_rotule.L` | locale | conditionnelle : A1, B2.L, B4.L | non | — | hors avant / après |
+| 202 | 6.0864 | B3_coude | R | hyperextension | `FR2_sq_poignet_butee_flexion.R / FR2_sq_hanche_rotule.R` | locale | conditionnelle : A1, B2.R, B4.R | non | — | hors avant / après |
+| 203 | 6.2314 | C1_hanche | L | rotation_interne | `D13_thigh.L / FR2_sq_main_pouce_mcp_joue_r.L` | à mesurer | conditionnelle : A1, B2.L, B3.L, B4.L, B5.L | oui (D13_thigh.L) | dépend (± 1.59) | segment 3.3893 → 6.2314 (main) |
+| 204 | 6.2314 | C1_hanche | R | rotation_interne | `D13_thigh.R / FR2_sq_main_pouce_mcp_joue_r.R` | à mesurer | conditionnelle : A1, B2.R, B3.R, B4.R, B5.R | oui (D13_thigh.R) | dépend (± 1.59) | segment 3.3893 → 6.2314 (indéterminée, bornée à 5e-2 cm) |
+| 205 | 6.5667 | A4_cou | centre | rotation_droite | `D13_head / D13_chest` | locale | intrinsèque | oui (D13_chest, D13_head) | — | hors avant / après |
+| 206 | 6.5667 | A4_cou | centre | rotation_gauche | `D13_head / D13_chest` | locale | intrinsèque | oui (D13_chest, D13_head) | — | hors avant / après |
+| 207 | 6.7491 | A4_cou | centre | flexion | `D13_head / D13_chest` | locale | intrinsèque | oui (D13_chest, D13_head) | — | hors avant / après |
+| 208 | 6.7491 | A4_cou | centre | flexion+rotation_gauche | `D13_head / D13_chest` | locale | intrinsèque | oui (D13_chest, D13_head) | — | hors avant / après |
+| 209 | 7.0504 | C1_hanche | L | extension | `D13_thigh.L / FR2_sq_main_pouce_ip_joue_r.L` | à mesurer | conditionnelle : A1, B2.L, B3.L, B4.L, B5.L | oui (D13_thigh.L) | dépend (± 1.59) | segment 2.9279 → 7.0504 (main) |
+| 210 | 7.0504 | C1_hanche | R | extension | `D13_thigh.R / FR2_sq_main_pouce_ip_joue_r.R` | à mesurer | conditionnelle : A1, B2.R, B3.R, B4.R, B5.R | oui (D13_thigh.R) | dépend (± 1.59) | segment 2.9279 → 7.0504 (main) |
+| 211 | 7.4013 | B2_epaule | L | abduction | `D13_upper_arm.L / D13_head` | locale | conditionnelle : A4 | oui (D13_head, D13_upper_arm.L) | — | hors avant / après |
+| 212 | 7.4013 | B2_epaule | R | abduction | `D13_upper_arm.R / D13_head` | locale | conditionnelle : A4 | oui (D13_head, D13_upper_arm.R) | — | hors avant / après |
+| 213 | 7.5415 | C2_genou | L | extension | `FR2_sq_genou_bec.L / D13_thigh.L` | à mesurer | intrinsèque | oui (D13_thigh.L) | — | inchangé |
+| 214 | 7.5415 | C2_genou | R | extension | `FR2_sq_genou_bec.R / D13_thigh.R` | à mesurer | intrinsèque | oui (D13_thigh.R) | — | inchangé |
+| 215 | 7.6836 | C1_hanche | L | flexion | `D13_thigh.L / D13_forearm.L` | à mesurer | conditionnelle : A1, B2.L, B3.L | oui (D13_forearm.L, D13_thigh.L) | dépend (± 1.59) | inchangé |
+| 216 | 7.6836 | C1_hanche | R | flexion | `D13_thigh.R / D13_forearm.R` | à mesurer | conditionnelle : A1, B2.R, B3.R | oui (D13_forearm.R, D13_thigh.R) | dépend (± 1.59) | inchangé |
+| 217 | 7.7847 | B2_epaule | L | rotation_interne | `FR2_sq_main_pouce_bout.L / D13_upper_arm.R` | locale | conditionnelle : B3.L (90°), B2.R, B4.L, B5.L | oui (D13_upper_arm.R) | — | hors avant / après |
+| 218 | 7.7847 | B2_epaule | R | rotation_interne | `FR2_sq_main_pouce_bout.R / D13_upper_arm.L` | locale | conditionnelle : B3.R (90°), B2.L, B4.R, B5.R | oui (D13_upper_arm.L) | — | hors avant / après |
+| 219 | 7.7961 | A4_cou | centre | extension | `D13_head / D13_clavicle.L` | locale | intrinsèque | oui (D13_clavicle.L, D13_head) | — | hors avant / après |
+| 220 | 7.9456 | B2_epaule | L | flexion | `D13_upper_arm.L / D13_head` | locale | conditionnelle : A4 | oui (D13_head, D13_upper_arm.L) | — | hors avant / après |
+| 221 | 7.9456 | B2_epaule | R | flexion | `D13_upper_arm.R / D13_head` | locale | conditionnelle : A4 | oui (D13_head, D13_upper_arm.R) | — | hors avant / après |
+| 222 | 8.0024 | A4_cou | centre | extension+rotation_gauche | `D13_head / D13_clavicle.R` | locale | intrinsèque | oui (D13_clavicle.R, D13_head) | — | hors avant / après |
 | 223 | 9.3564 | A4_cou | centre | inclinaison_droite | `D13_head / FR2_sq_epaule_butee_flexion.R` | locale | intrinsèque | oui (D13_head) | — | hors avant / après |
 | 224 | 9.3564 | A4_cou | centre | inclinaison_gauche | `D13_head / FR2_sq_epaule_butee_flexion.L` | locale | intrinsèque | oui (D13_head) | — | hors avant / après |
 | 225 | 10.2163 | B4_poignet | L | flexion | `FR2_sq_main_pouce_mcp_joue_r.L / D13_forearm.L` | locale | conditionnelle : B5.L | oui (D13_forearm.L) | — | hors avant / après |
