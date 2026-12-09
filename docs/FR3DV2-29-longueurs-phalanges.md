@@ -863,3 +863,49 @@ entrées). Ce qui bouge (G = D) :
 - `mesures_c1_c3.json`, `mesures_c4.json` : cadrage de caméras seulement ; `mesures_b2_b4.json` : inchangé ;
 - `contact_doigts_cuisse.json`, `abduction_degagement_majeur.json` : l'index seul ; **le majeur y est identique au
   millième** (contact nul 0,346°, +0,10 cm 0,442°).
+
+### 12.3 Le pouce : l'origine de la mesure à −2,95 cm (rien ne bouge sur le pouce)
+
+`fr3d/blender/pouce_origine_cmc.py` (Blender 4.5.9, 3 s) → `fr3d/articulations/pouce_origine_cmc.json`. Côté gauche (le
+côté retenu ; la CMC n'est portée dans la silhouette que du côté gauche, les recalages étant faits sur `doigts.L`).
+
+**L'origine du −2,95 cm : le centre du poignet, pas la CMC.** Le chiffre est le Δ du § 9.4 / § 10.2 :
+`Δ(pouce) = D_s − P_B5` avec
+- `D_s = max |v − W_c|` sur les sommets de la branche du pouce : la corde de peau **depuis `W_c`, le centre du poignet de
+  la peau** (§ 9.2), **12,6797 cm** ;
+- `P_B5 = |W → CMC| + mc + p1 + p2` : la portée de B5 **depuis W, le centre du poignet de B4**, = 4,6314 + 4,5640 + 3,5639
+  + 2,8729 = **15,6322 cm** (après P1) ;
+- Δ = 12,6797 − 15,6322 = **−2,9525 cm**. Les deux termes partent du poignet ; la jambe poignet → CMC est **dans** la
+  portée de B5 (4,6314 cm, une borne qui la suppose alignée avec le pouce).
+
+**La même mesure depuis la base de la CMC.** La silhouette n'a pas de squelette : sa CMC ne se lit pas sur la peau. Le
+seul centre de CMC que le dépôt porte dans le repère de la silhouette est celui du neutre de la CMC
+(`fr3d.checks.neutre_cmc`) : la CMC de B5 (`Parametres.cmc`, en cm absolus, inchangée par P1) posée par le repère rigide
+du poignet du recalage (Kabsch sur W + 4 MCP ; `recalage_main_b5.json` et `recalage_main_b5_arc_27_18.json` ont le même
+rigide, donc le même point) : `C_s` = (33,8928 ; −16,1114 ; 81,8839), à 4,6955 cm de `W_c` et à 0,56 cm de l'axe proximal
+du pouce de la peau. Corde `max |v − C_s|` sur la même branche, contre la portée de B5 **depuis la CMC**, `mc + p1 + p2`.
+
+| origine | corde de peau | portée de B5 | **Δ** |
+|---|---:|---:|---:|
+| **centre du poignet** `W_c` / W (le calcul du −2,95) | 12,6797 | 15,6322 | **−2,9525** |
+| **base de la CMC** `C_s` / C | 8,2302 | 11,0008 | **−2,7706** |
+| base de la CMC, `C_s` translatée de `W_c − W_s` (le recalage pose W sur le poignet de la source, à 0,58 cm de `W_c`) | 8,1683 | 11,0008 | −2,8325 |
+
+Depuis la CMC, l'écart reste de **−2,77 cm** (−2,83 selon le poignet qui ancre le recalage) : l'origine n'en explique que
+**0,18 cm** (la jambe W → CMC supposée alignée dans la borne). Le reste est la **pose de la peau** : le pouce de la
+silhouette est fléchi et en abduction, sa corde est celle d'une chaîne pliée.
+
+**La contradiction avec la passe précédente : il n'y en a pas sur le verdict ; il y a un changement de point de départ et
+de référence sur le chiffre, et une lecture du signe.**
+- **Le signe.** Δ = corde de peau − portée de B5. **Négatif** = la peau est plus courte que la portée maximale de B5 :
+  **aucun déficit** (§ 2.3) — et pas non plus un excès prouvé (la peau peut être pliée). Un déficit serait un Δ
+  **positif**. La passe 1 disait −2,55 « aucun déficit prouvé » (§ 6.3) ; la passe 2 disait −2,95 « non (aucun déficit
+  prouvable) » (§ 10.2, dernière colonne) : **même verdict**. Le −2,95 du rapport précédent était listé à côté de
+  dégagements (majeur 0,269 dans la cuisse, annulaire 0,12) dont le signe veut dire autre chose : ce ne sont pas des
+  grandeurs de même nature.
+- **Le chiffre**, de −2,55 à −2,95, a bougé par deux changements, **ni de seuil ni de définition de Δ** :
+  1. **point de départ** (et bout) : poignet de la source `W_s` (niveau de tranche) → centre du poignet mesuré `W_c`
+     (§ 9.2, à 0,58 cm), bout géodésique → sommet le plus loin : corde 12,5125 → 12,6797, Δ −2,5451 → **−2,3779** ;
+  2. **référence** : la portée de B5 a grandi avec P1 (× 1,055114) : 15,0576 → 15,6322, Δ −2,3779 → **−2,9525**.
+- Depuis la CMC, à P1 : **−2,7706**. Dans les trois lectures, aucun déficit du pouce n'est prouvable. **Aucune correction
+  du pouce n'est proposée.**
