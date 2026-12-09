@@ -527,7 +527,10 @@ def controles_etape8_prb(etape, arts: dict):
                 "B2_epaule": {c: [m.nom for m in b2_epaule.MOUVEMENTS] for c in COTES},
                 "B3_coude": {c: ["flexion"] for c in COTES},
                 "B4_poignet": {c: [m.nom for m in b4_poignet.MOUVEMENTS] for c in COTES}}
-    err += cd.controler(t, attendus)
+    from fr3d.checks import main as cm_b5
+    contacts, autres = cm_b5.separer_contacts_attendus(cd.controler(t, attendus))
+    err += autres
+    lignes += [f"contact attendu et documenté ({cm_b5.DOC_LIMITES}) : {e}" for e in contacts]
     r = cd.resume(t)
     lignes.append(f"{cd.TABLE} : {r['entrees']} entrées (module / côté / mouvement / paire), dont {r['etendues']} au "
                   f"format étendu (A1, A4, B2, B3, B4 : témoins, normale, course entière) ; poses combinées "
@@ -739,9 +742,13 @@ def controles_main(b: Build, rapport: dict):
         err.append("liste d'exclusions de l'artefact différente du code")
     if art.get("butees_modules_deg", {}).get("B5_main") != bt:
         err.append("butées de la scène différentes de celles du build")
-    err += [f"scène : {e}" for e in art.get("erreurs", [])]
+    # FR3DV2-29 passe 4 : un contact attendu et documenté (cm.CONTACTS_ATTENDUS, tenu par la mesure) n'est pas une erreur
+    attendues, autres = cm.separer_contacts_attendus(art.get("erreurs", []))
+    err += [f"scène : {e}" for e in autres]
+    err += cm.controle_contacts_attendus(RACINE, art)
     etape("B5 7. artefact de scène à jour, sans erreur, sans coque ; exclusions et butées identiques au build",
-          [f"{cm.ARTEFACT}, Blender {art.get('blender')}"], err)
+          [f"{cm.ARTEFACT}, Blender {art.get('blender')}"]
+          + [f"contact attendu et documenté ({cm.DOC_LIMITES}) : {e}" for e in attendues], err)
 
     coude = json.loads((RACINE / "fr3d/articulations/mesures_b3_coude.json").read_text(encoding="utf-8"))
     lignes, err = [], []
@@ -807,12 +814,14 @@ def controles_main(b: Build, rapport: dict):
           "rien sous z = 0", lignes, err)
 
     attendus = {"B5_main": sorted(bt["L"])}
-    err = cj.controle_degagement(art.get("degagement", {}), attendus)
+    contacts, err = cm.separer_contacts_attendus(cj.controle_degagement(art.get("degagement", {}), attendus))
     if art.get("degagement") != cj.degagement(art["butees"], cj.H, ("B5_main",)):
         err.append("section degagement différente des mesures de butée")
-    dmin = min(((e["cm"], k, e["paire"]) for k, e in art["degagement"]["B5_main"]["L"].items()), key=lambda x: x[0])
+    dmin = min(((e["cm"], k, e["paire"]) for k, e in art["degagement"]["B5_main"]["L"].items()
+                if e["cm"] is not None and e["cm"] > 0), key=lambda x: x[0])
     etape("B5 11. dégagement par butée pour FR3DV2-24 (cm et fraction de H, paire nommée, exclusions écrites)",
-          [f"{len(bt['L'])} butées par côté ; la plus serrée : {dmin[1]} {dmin[0]} cm ({dmin[2]})"], err)
+          [f"{len(bt['L'])} butées par côté ; la plus serrée hors contact attendu : {dmin[1]} {dmin[0]} cm ({dmin[2]})"]
+          + [f"contact attendu et documenté ({cm.DOC_LIMITES}) : {e}" for e in contacts], err)
 
 
 def controles_orteils(b: Build, rapport: dict):

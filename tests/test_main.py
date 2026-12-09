@@ -535,7 +535,31 @@ class TestArtefact(unittest.TestCase):
         self.assertEqual(ART["exclusions"]["L"], cm.exclusions("L"))
 
     def test_sans_erreur_ni_coque(self):
-        self.assertEqual(ART["erreurs"], [])
+        """FR3DV2-29 passe 4 (décision de Pepper) : sans erreur hors les contacts attendus et documentés — le majeur à sa
+        butée MCP, bras pendant (profondeur 0,269 cm, dernier angle libre 86,119°, abduction de dégagement 0,346° /
+        0,442° ; cm.CONTACTS_ATTENDUS, doc des limites § 14) — présents exactement, G et D, et tenus par la mesure."""
+        attendues, autres = cm.separer_contacts_attendus(ART["erreurs"])
+        self.assertEqual(autres, [])
+        self.assertEqual(sorted(attendues), sorted(x for x in cm.lignes_contacts_attendus() if x.startswith("B5 ")))
+        self.assertEqual(cm.controle_contacts_attendus(RACINE, ART), [])
+
+    def test_rouge_contact_non_declare(self):
+        """Seules les lignes déclarées passent : un contact de l'annulaire à sa butée MCP reste une erreur."""
+        e = "B5 L annulaire_mcp flexion : contact à la butée (FR2_sq_main_annulaire_bout.L / D13_thigh.L)"
+        self.assertEqual(cm.separer_contacts_attendus([e]), ([], [e]))
+
+    def test_rouge_contact_attendu_qui_bouge(self):
+        """Le contact déclaré est tenu par la mesure : plus profond, ou disparu de la scène, il redevient rouge."""
+        import copy
+        a = copy.deepcopy(ART)
+        a["butees"]["B5_main"]["L"]["majeur_mcp_flexion"]["par_cible"]["corps"]["cm"] = 0.2
+        self.assertTrue(any("ne porte plus ce contact" in x for x in cm.controle_contacts_attendus(RACINE, a)))
+        x = cm.CONTACTS_ATTENDUS["majeur"]
+        try:
+            x["profondeur_cm"] = 0.2
+            self.assertTrue(any("profondeur" in y for y in cm.controle_contacts_attendus(RACINE, ART)))
+        finally:
+            x["profondeur_cm"] = 0.269
         self.assertEqual(ART["ossature"]["coques_dans_la_scene"], [])
         self.assertFalse(ART["ossature"]["main_dummy13_montee"])
 

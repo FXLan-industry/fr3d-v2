@@ -124,6 +124,90 @@ def parametres_scene() -> dict:
     return {"B5": b5, **json.loads(json.dumps(bras()))}
 
 
+# ------------------------------------------------------------------------------------- contacts attendus et documentés
+# FR3DV2-29 passe 4 (décision de Pepper) : le contact du majeur à sa butée de flexion MCP, bras pendant, est une LIMITE
+# LOCALE de la pose « bras pendant » (0,346° d'abduction d'épaule le supprime, très loin du seuil de 5°) ; la butée MCP
+# reste à 90°. Il n'est plus une erreur, mais une exception ÉCRITE, chiffrée et TENUE par la mesure : chaque chiffre
+# ci-dessous est recontrôlé contre les artefacts de scène (`controle_contacts_attendus`) ; si le contact s'approfondit,
+# change de pièce, de pose, ou disparaît, le contrôle redevient rouge. Rien d'autre que ces lignes exactes n'est filtré.
+# Doc des limites : docs/FR3DV2-29-longueurs-phalanges.md § 14.
+ARTEFACT_CONTACT = "fr3d/articulations/contact_doigts_cuisse.json"          # contact_doigts_cuisse.py
+ARTEFACT_ABDUCTION = "fr3d/articulations/abduction_degagement_majeur.json"  # abduction_degagement_majeur.py
+DOC_LIMITES = "docs/FR3DV2-29-longueurs-phalanges.md § 14"
+CONTACTS_ATTENDUS = {
+    # doigt : la butée (charnière, sens), la pose, la paire, les chiffres mesurés
+    "majeur": {"charniere": "majeur_mcp", "sens": "flexion",
+               "pose": "MCP du majeur seule à sa butée de flexion (90,688°), IPP / IPD à 0°, autres doigts au repos, "
+                       "bras pendant au repos (abduction d'épaule 0°), ossature entière, côté droit en miroir",
+               "butee_deg": 90.688, "piece": "FR2_sq_main_majeur_bout", "corps": "D13_thigh",
+               "profondeur_cm": 0.269, "dernier_angle_libre_deg": 86.119,
+               "abduction_contact_nul_deg": 0.346, "abduction_plus_0_10_cm_deg": 0.442},
+}
+DEGAGEMENT_CONTACT_CM = -1.0      # la valeur que la scène écrit pour un contact (distance non définie)
+
+
+def lignes_contacts_attendus() -> set[str]:
+    """Les lignes d'erreur EXACTES que les contrôles écrivent pour les contacts attendus (scène « B5 7 », dégagement
+    « B5 11 », table des dégagements « étape 8 — 9 »), des deux côtés. Toute autre ligne reste une erreur."""
+    out = set()
+    for d, x in CONTACTS_ATTENDUS.items():
+        k = f"{x['charniere']}_{x['sens']}"
+        for c in ("L", "R"):
+            paire = f"{x['piece']}.{c} / {x['corps']}.{c}"
+            out.add(f"B5 {c} {x['charniere']} {x['sens']} : contact à la butée ({paire})")
+            out.add(f"dégagement B5_main {c} {k} : {DEGAGEMENT_CONTACT_CM} cm")
+            out.add(f"B5_main {c} {k} {paire} : {DEGAGEMENT_CONTACT_CM} cm (contact à une butée simple)")
+    return out
+
+
+def separer_contacts_attendus(erreurs: list[str]) -> tuple[list[str], list[str]]:
+    """(attendues, autres) : les lignes qui sont exactement un contact attendu et documenté, et tout le reste."""
+    ok = lignes_contacts_attendus()
+    return [e for e in erreurs if e in ok], [e for e in erreurs if e not in ok]
+
+
+def controle_contacts_attendus(racine, art: dict) -> list[str]:
+    """Chaque contact attendu est TENU par la mesure : présent dans la scène des mains (`art`, mesures_b5.json) à la
+    butée déclarée, avec la paire déclarée, des deux côtés ; profondeur et dernier angle libre relus dans
+    contact_doigts_cuisse.json, abductions de dégagement dans abduction_degagement_majeur.json, à l'arrondi publié."""
+    import json
+    from pathlib import Path
+    racine = Path(racine)
+    lire = lambda p: json.loads((racine / p).read_text(encoding="utf-8"))  # noqa: E731
+    contact, abd = lire(ARTEFACT_CONTACT), lire(ARTEFACT_ABDUCTION)
+    err = []
+    proche = lambda a, b, tol=5e-4: a is not None and abs(a - b) <= tol  # noqa: E731
+    for d, x in CONTACTS_ATTENDUS.items():
+        k = f"{x['charniere']}_{x['sens']}"
+        for c in ("L", "R"):
+            nom = f"contact attendu {d} {c}"
+            paire = f"{x['piece']}.{c} / {x['corps']}.{c}"
+            b = art["butees"]["B5_main"][c][k]
+            if b["butee_deg"] != x["butee_deg"]:
+                err.append(f"{nom} : butée {b['butee_deg']}° ≠ {x['butee_deg']}° déclarée ({DOC_LIMITES})")
+            if b["par_cible"]["corps"]["cm"] != DEGAGEMENT_CONTACT_CM or b["par_cible"]["corps"]["paire"] != paire:
+                err.append(f"{nom} : la scène ne porte plus ce contact ({b['par_cible']['corps']}) — retirer la "
+                           f"déclaration ({DOC_LIMITES})")
+            m = contact["doigts"][c][d]
+            p = m["a_la_butee"]
+            if not proche(p["profondeur_dans_la_cuisse_cm"], x["profondeur_cm"]) or p["paire_cuisse"] != paire:
+                err.append(f"{nom} : profondeur {p['profondeur_dans_la_cuisse_cm']} cm ({p['paire_cuisse']}) ≠ "
+                           f"{x['profondeur_cm']} cm déclarée")
+            if not proche(m.get("angle_dernier_sans_contact_deg"), x["dernier_angle_libre_deg"]):
+                err.append(f"{nom} : dernier angle libre {m.get('angle_dernier_sans_contact_deg')}° ≠ "
+                           f"{x['dernier_angle_libre_deg']}° déclaré")
+            a = abd["doigts"][c][d]
+            for cle, decl in (("contact_nul", "abduction_contact_nul_deg"), ("plus_0_10_cm", "abduction_plus_0_10_cm_deg")):
+                if not proche(a[cle]["abduction_deg"], x[decl]) or not a[cle].get("stable_jusqu_a_20_deg"):
+                    err.append(f"{nom} : abduction {cle} {a[cle]['abduction_deg']}° ≠ {x[decl]}° déclarée")
+    for nom, a in ((ARTEFACT_CONTACT, contact), (ARTEFACT_ABDUCTION, abd)):
+        if a.get("facteurs_doigts") != dict(B5.PARAMS.facteurs_doigts) or \
+                a.get("longueur_main_cm") != B5.PARAMS.longueur_main:
+            err.append(f"{nom} joué avec d'autres longueurs que le code (facteurs {a.get('facteurs_doigts')}, "
+                       f"longueur_main {a.get('longueur_main_cm')}) : relancer le script")
+    return err
+
+
 def en_h(m: dict) -> dict:
     return {k.replace("_cm", "_H"): round(v / H, 5) for k, v in m.items() if v is not None and k.endswith("_cm")}
 

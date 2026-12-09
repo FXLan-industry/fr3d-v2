@@ -976,3 +976,24 @@ Et la scène des mains rejouée contre la copie `fr3d/ligne_de_base/72ccf42/` (`
 cadrage du code) : **0 écart non déclaré, 0 déclaré, 0 de cadrage** ; le fichier versionné est identique octet pour octet
 à la copie. **Aucun écart restant** : ni attendu (P1, auriculaire — ils sont déjà dans `72ccf42`), ni à expliquer. La
 ligne de base revient sans rien déplacer.
+
+### 13.3 Le contact du majeur reclassé : contact attendu et documenté
+
+Décision de Pepper : le contact du majeur à sa butée MCP est une **limite locale de la pose « bras pendant »**
+(0,346° d'abduction d'épaule le supprime, 0,442° donne +0,10 cm, très loin du seuil de 5°) ; **la butée MCP reste à
+90°**. Les **2 tests** qui le portaient en rouge sont **reclassés** — ils ne l'ignorent pas, ils le **déclarent** :
+- `fr3d.checks.main.CONTACTS_ATTENDUS` écrit le contact : pose (MCP du majeur seule à 90,688°, IPP / IPD à 0°, bras
+  pendant), paire `FR2_sq_main_majeur_bout / D13_thigh`, **profondeur 0,269 cm**, **dernier angle libre 86,119°**,
+  **abduction de dégagement 0,346° / 0,442°** ;
+- `separer_contacts_attendus` ne retire que les **lignes exactes** de ce contact, G et D (scène « B5 7 », dégagement
+  « B5 11 », table « étape 8 — 9 ») ; toute autre ligne reste une erreur ;
+- `controle_contacts_attendus` **tient chaque chiffre par la mesure** (`mesures_b5.json`, `contact_doigts_cuisse.json`,
+  `abduction_degagement_majeur.json`, joués aux longueurs du code) : si le contact s'approfondit, change de paire ou de
+  butée, ou disparaît, le build et les tests redeviennent rouges.
+
+Tests : `test_main.TestArtefact.test_sans_erreur_ni_coque` et `test_etape8_prb.TestDegagement.test_table_conforme`
+(contact attendu présent exactement, rien d'autre) ; rouges ajoutés : `test_rouge_contact_non_declare` (les deux
+fichiers : un contact de l'annulaire reste une erreur) et `test_rouge_contact_attendu_qui_bouge` (profondeur changée,
+contact disparu). Build : « B5 7 », « B5 11 » et « étape 8 — 9 » affichent le contact comme ligne d'information
+« contact attendu et documenté » au lieu d'une erreur. **L'annulaire (0,123 cm) n'est pas déclaré** : positif, il n'est
+pas un contact ; il va dans la même section des limites (§ 14.4), sans test rouge. Aucune butée déplacée.
