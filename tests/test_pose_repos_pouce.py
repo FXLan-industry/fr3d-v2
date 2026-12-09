@@ -13,17 +13,24 @@ la scène, le côté, l'angle et l'écart.
 
 Un second test empêche une scène nouvelle d'échapper au premier : tout module de fr3d/blender qui monte B5 doit être
 dans SCENES, et seul le constructeur `scene_epaule_poignet.pieces_b5` prend `B5.pieces` directement.
+
+numpy : les modules de scène l'importent (le Python de Blender le fournit) et le premier test en a besoin ; le CI
+« sans Blender » ne l'installe pas. Comme `test_hanche_profondeur`, les tests qui en ont besoin sont ignorés sans lui
+(ils tournent au build local) ; le test de couverture, en Python pur, tourne partout.
 """
 import importlib
+import importlib.util
 import re
 import sys
 import unittest
 from pathlib import Path
 from unittest import mock
 
-import numpy as np
-
 from fr3d.articulations import b5_main as B5
+
+NUMPY = importlib.util.find_spec("numpy") is not None
+if NUMPY:
+    import numpy as np
 
 RACINE = Path(__file__).resolve().parents[1]
 TOLERANCE_DEG = 0.01
@@ -109,6 +116,7 @@ def ecarts(montees: dict) -> list[str]:
     return out
 
 
+@unittest.skipUnless(NUMPY, "numpy absent (CI sans Blender) : les modules de scène l'importent")
 class TestPoseReposPouce(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
@@ -131,6 +139,10 @@ class TestPoseReposPouce(unittest.TestCase):
         self.assertEqual(set(self.montees), set(SCENES))
         e = ecarts(self.montees)
         self.assertEqual(e, [], "pouce hors de la pose de repos :\n" + "\n".join(e))
+
+
+class TestCouvertureDesScenes(unittest.TestCase):
+    """Python pur (lecture des sources) : tourne aussi sans numpy."""
 
     def test_toute_scene_qui_monte_b5_est_couverte(self):
         """Aucune scène ne monte B5 hors de ce test : un module de fr3d/blender qui appelle elements_b5, B5.pieces ou
