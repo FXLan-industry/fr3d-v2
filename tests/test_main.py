@@ -216,6 +216,30 @@ class TestPronation(unittest.TestCase):
             self.assertAlmostEqual(a[i], b[i], places=9)
 
 
+class TestNeutreCMC(unittest.TestCase):
+    """FR3DV2-26 § 10.8 : le neutre de la CMC du pouce est la pose de construction du maillage, mesurée."""
+
+    def test_neutre_mesure(self):
+        """Le neutre de B5 est la mesure (`fr3d.checks.neutre_cmc`) arrondie au dixième de degré."""
+        from fr3d.checks import neutre_cmc
+        m = neutre_cmc.mesurer()
+        self.assertAlmostEqual(B5.PARAMS.pouce_neutre_radial_deg, m["radial_deg"], delta=0.05)
+        self.assertAlmostEqual(B5.PARAMS.pouce_neutre_palmaire_deg, m["palmaire_deg"], delta=0.05)
+
+    def test_rouge_ancien_neutre_n_est_pas_la_mesure(self):
+        from fr3d.checks import neutre_cmc
+        m = neutre_cmc.mesurer()
+        self.assertGreater(abs(15.0 - m["radial_deg"]), 20.0)
+
+    def test_neutre_au_centre_des_butees(self):
+        """Partage des arcs de Cooney autour du neutre : égal (§ 10.8), et dans les plages de Pepper."""
+        p = B5.PARAMS
+        self.assertEqual(p.butee_cmc("flexion"), p.butee_cmc("extension"))
+        self.assertEqual(p.butee_cmc("abduction"), p.butee_cmc("adduction"))
+        self.assertTrue(50.0 <= 2 * p.butee_cmc("flexion") <= 60.0)
+        self.assertTrue(40.0 <= 2 * p.butee_cmc("abduction") <= 45.0)
+
+
 class TestReferenceOpposition(unittest.TestCase):
     """L'ancien modèle à l'opposition reste disponible (commit 21c6769) et reproduit son face à face (17,38°)."""
 

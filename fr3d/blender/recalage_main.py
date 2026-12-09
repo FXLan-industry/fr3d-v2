@@ -77,6 +77,8 @@ def arguments():
     p.add_argument("--sortie", required=True)
     p.add_argument("--sans-pronation", action="store_true",
                    help="comparaison seulement (§ 11) : CMC à deux axes, pronation couplée mise à 0")
+    p.add_argument("--pronation-par-flexion", type=float,
+                   help="comparaison seulement (§ 10.8) : pente kf de la loi de couplage (le signe essayé), ka inchangé")
     return p.parse_args(argv)
 
 
@@ -318,7 +320,12 @@ def main():
     a = arguments()
     if a.sans_pronation:   # comparaison (§ 11) : la loi de couplage annulée, la CMC redevient à deux axes seuls
         B5.pronation_cmc = lambda flexion, abduction, p=None: 0.0
-    journal(f"pronation couplée : {'ANNULÉE (comparaison)' if a.sans_pronation else 'loi du § 10.7'}")
+    kf = B5.PARAMS.pronation_par_flexion
+    if a.pronation_par_flexion is not None and not a.sans_pronation:   # § 10.8 : l'essai des deux signes
+        kf = a.pronation_par_flexion
+        B5.pronation_cmc = lambda flexion, abduction, p=None: kf * flexion + B5.PARAMS.pronation_par_abduction * abduction
+    journal(f"pronation couplée : {'ANNULÉE (comparaison)' if a.sans_pronation else f'kf = {kf}, ka = {B5.PARAMS.pronation_par_abduction}'}"
+            f" ; neutre de la CMC {B5.PARAMS.pouce_neutre_radial_deg}° radial / {B5.PARAMS.pouce_neutre_palmaire_deg}° palmaire")
     sc = ex.scene_vide()
     s_obj, _, s_info = ex.silhouette(sc, Path(a.bundle), 2)
     me = s_obj.data
@@ -571,7 +578,9 @@ def main():
                              "pronation_couplee": {
                                  "annulee_pour_comparaison": bool(a.sans_pronation),
                                  "loi": "psi = kf * cmc_flexion + ka * cmc_abduction",
-                                 "kf": p.pronation_par_flexion, "ka": p.pronation_par_abduction,
+                                 "kf": kf, "ka": p.pronation_par_abduction,
+                                 "neutre_cmc_deg": {"radial": p.pouce_neutre_radial_deg,
+                                                    "palmaire": p.pouce_neutre_palmaire_deg},
                                  "psi_retenue_deg": round(B5.pronation_cmc(angles.get("pouce_cmc_flexion", 0.0),
                                                                            angles.get("pouce_cmc_abduction", 0.0), p), 3),
                                  "psi_max_sur_les_butees_deg": round(B5.pronation_max(p), 3)},

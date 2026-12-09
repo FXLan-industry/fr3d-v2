@@ -144,16 +144,21 @@ class Parametres:
     longueur_manchon_cmc: float = 1.0
     butee_pouce: tuple = (("pouce_mcp", 60.5), ("pouce_ip", 80.5))
     # --- FR3DV2-26 § 10 : CMC du pouce en selle, deux axes (flexion-extension, abduction-adduction), plus d'axe
-    # d'opposition : l'opposition est leur combinaison. Position neutre anatomique (le repos) : angles du métacarpien
-    # du pouce depuis u (axe du 2e métacarpien) : abduction radiale (dans le plan de la paume, vers −v) et abduction
-    # palmaire (vers +w).
-    pouce_neutre_radial_deg: float = 15.0
-    pouce_neutre_palmaire_deg: float = 30.0
-    # butées de la CMC depuis la position neutre (degrés) : arcs de Cooney et al. 1981 (FE 53°, AA 42°), partagés
+    # d'opposition : l'opposition est leur combinaison. Position neutre (le repos) : angles du métacarpien du pouce
+    # depuis u (axe du 2e métacarpien) : abduction radiale (dans le plan de la paume, vers −v) et abduction palmaire
+    # (vers +w). FR3DV2-26 § 10.8 : MESURÉE dans le maillage de la silhouette (sa pose de construction),
+    # `fr3d.checks.neutre_cmc.mesurer` → 37,65° / 23,79°, arrondie au dixième (test `test_neutre_mesure`). Remplace
+    # (15°, 30°), un choix de conception non sourcé.
+    pouce_neutre_radial_deg: float = 37.6
+    pouce_neutre_palmaire_deg: float = 23.8
+    # butées de la CMC depuis la position neutre (degrés) : arcs de Cooney et al. 1981 (FE 53°, AA 42°, dans les plages
+    # de Pepper 50–60° et 40–45°), partagés également de part et d'autre du neutre mesuré (§ 10.8)
     butees_cmc: tuple = (("flexion", 26.5), ("extension", 26.5), ("abduction", 21.0), ("adduction", 21.0))
     # pronation du métacarpien (rotation axiale propre), COUPLÉE, pas un degré de liberté (§ 10.7) :
     # ψ = kf · flexion + ka · abduction, nulle au neutre ; ψ > 0 tourne la pulpe vers les doigts. kf < 0 : la pronation
     # accompagne l'EXTENSION de ce modèle (la direction qui mène le pouce à l'index), ka > 0 : l'abduction palmaire.
+    # § 10.8 : avec le neutre mesuré, les deux signes de kf sont essayés (Crisco +0,5, inversé −0,5) ; le signe gardé
+    # suit la règle du § 10.8 et les chiffres du § 11.5.
     pronation_par_flexion: float = -0.5
     pronation_par_abduction: float = 0.5
     # borne de la pronation : max de la loi sur les butées de la CMC = 0,5 × 26,5 + 0,5 × 21 = 23,75° au coin

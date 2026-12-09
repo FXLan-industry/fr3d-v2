@@ -707,7 +707,8 @@ pièce ne les matérialise encore (§ 10.6).
 - **Neutre** (le repos du pouce) : le métacarpien à **15° d'abduction radiale** (dans le plan de la paume, vers −v) et
   **30° d'abduction palmaire** (vers +w) depuis u, l'axe du 2ᵉ métacarpien (`pouce_neutre_radial_deg`,
   `pouce_neutre_palmaire_deg`). Ces deux valeurs sont un choix de conception (pouce de repos hors du plan de la paume),
-  pas une mesure sourcée.
+  pas une mesure sourcée. **Remplacé au § 10.8** (2026-12-09) par le neutre mesuré dans le maillage, 37,6° / 23,8° ;
+  les chiffres des § 10.4 à § 11.4 restent ceux de l'ancien neutre.
 - **Pose de construction** des pièces du pouce (inchangée, « bind pose ») : le métacarpien à 60° de u vers −v **dans** le
   plan de la paume (`angle_pouce_repos_deg`), soit, en angles de CMC depuis le neutre, **(flexion −45°, abduction −30°)**
   (`b5_main.cmc_de_construction`). C'est **hors des butées** de Cooney (−45 < −26,5 ; −30 < −21) : la pose de construction
@@ -883,6 +884,107 @@ inchangée (résidu ~0, bouts à 0,05 cm ± 0,0005) ; aucun angle hors bornes (`
 `test_rouge_pouce_sans_flexion` rouge, tel quel — et l'ancien modèle `opposition` (commit `21c6769`, relu par
 `git archive`, test `test_opposition_21c6769`) qui doit reproduire 17,38° ± 0,1 à × 1,0. Puis le recalage B5 (§ 10.5)
 refait avec la pronation couplée, comparé à **1,73 cm** (§ 9.6).
+
+### 10.8 Le neutre de la CMC recentré sur la pose de construction du maillage (méthode, écrite avant les chiffres du § 11.5)
+
+*Diagnostic de Pepper (2026-12-09), après le § 11 : trois symptômes vont ensemble — CMC collée à sa butée d'extension
+(−26,5°) aux trois tirages, signe de la loi de pronation opposé à la littérature sur la flexion, pose de construction des
+pièces hors du domaine. Ce n'est pas la loi de pronation qui est en cause, c'est le neutre de B5 (15° radial / 30°
+palmaire, non sourcé), qui ne correspond pas à l'orientation du métacarpien du pouce dans le maillage. Le solveur compense
+par l'extension et par un signe inversé.* Code : `fr3d/checks/neutre_cmc.py` (la mesure), `b5_main.Parametres`
+(`pouce_neutre_radial_deg`, `pouce_neutre_palmaire_deg`), `fr3d/checks/mesure_pince_neutre.py` (les deux signes),
+`fr3d/blender/recalage_main.py` (`--pronation-par-flexion`, comparaison), tests `TestNeutreCMC`. *Transparence : comme
+au § 10.7, des explorations de lecture (pince aux deux signes) ont tourné pendant l'écriture ; la mesure du neutre, le
+partage des plages, la pente et la règle de choix du signe ci-dessous sont ceux que Pepper a fixés, ils n'ont pas été
+ajustés à ces résultats.*
+
+**La mesure : le premier métacarpien du pouce dans le maillage, exprimé dans les axes de la CMC.** Python pur, sur des
+artefacts déjà commités (`python -m fr3d.checks.neutre_cmc`) :
+
+1. **l'axe proximal du pouce de la silhouette** : `recalage_main_b5.json`, `silhouette.doigts.pouce.axe_proximal` — la
+   droite d'ajustement (SVD) des 2 premiers cm de la ligne médiane géodésique de la branche du pouce (§ 8.2) ;
+2. **le centre de la CMC** : celui de B5 (`Parametres.cmc`), porté dans le monde par la pose de référence (cinématique de
+   FR3DV2-24, `pose_de_reference.q`) puis par le repère rigide du poignet de l'étape 1 (`etape1_rigide`, Kabsch sur W + 4
+   MCP). La peau ne montre pas le trapèze : le centre de la CMC ne se lit pas sur le maillage, il se place par la main
+   recalée ;
+3. **la MCP du pouce de la silhouette** : le point de l'axe proximal à la distance « longueur du métacarpien »
+   (Buchholz, 0,251 × 17,23 = 4,33 cm) du centre de la CMC, solution distale — **la même construction que les MCP des
+   doigts longs** du § 8.2 (`sphere_droite`, depuis W) ;
+4. **la direction du métacarpien** = CMC → MCP, ramenée dans le repère (u, v, w) de la main de B5 posée et recalée ;
+5. **les deux angles du neutre**, définis comme `b5_main.axes_cmc` les relit : abduction radiale ρ = atan2(−v, u) (dans
+   le plan de la paume, vers −v), abduction palmaire π = asin(w) (vers +w). Le neutre retenu est la mesure arrondie au
+   dixième de degré ; `test_neutre_mesure` refait la mesure et exige l'écart < 0,05°.
+
+**Pourquoi CMC → MCP et pas la direction de l'axe proximal seule.** La branche du pouce commence là où elle se sépare
+de la paume (la commissure, 7,0 cm de géodésique depuis le poignet) : ses 2 premiers cm sont la tête du métacarpien et la
+1ʳᵉ phalange, pas le métacarpien. Prendre leur direction comme celle du métacarpien supposerait la MCP du pouce droite
+dans le maillage, ce qu'on ne sait pas. La droite CMC → MCP est le métacarpien lui-même, construit comme les doigts longs
+l'ont été. La direction de l'axe proximal seule est donnée pour lecture (elle dit de combien la MCP du maillage est
+fléchie). Contrôle de vraisemblance écrit avant le chiffre : la MCP ainsi placée doit tomber près du début de la branche
+(abscisse négative et petite sur l'axe, l'axe étant centré sur ses 2 premiers cm), et la droite doit passer près du
+centre de la CMC (sinon le métacarpien ne serait pas sur la branche).
+
+**Partage des plages autour du nouveau neutre.** Les arcs restent ceux de Cooney et al. 1981 — **53° en
+flexion-extension, 42° en abduction-adduction** — qui sont dans les plages données par Pepper (50–60° et 40–45°) ; ils
+sont partagés **également** : ±26,5° et ±21,0° autour du neutre mesuré. Justification : Cooney donne des arcs, pas leur
+répartition ; le neutre est maintenant la posture d'une main **au repos** (le maillage est sculpté main ouverte,
+détendue), et sans source sur l'asymétrie, la posture de repos mesurée est prise comme le milieu de la course (hypothèse
+minimale, `test_neutre_au_centre_des_butees`). On ne choisit pas une autre valeur dans les plages de Pepper (±25–30°,
+±20–22,5°) : ce serait déplacer une butée sans source, et ce serait la tentation de la régler pour faire passer un
+critère.
+
+**Ce qui change de référence, et ce qui ne change pas.**
+- **La pose vide de `transformations` reste le repos** (pouce au neutre, désormais le neutre mesuré) ; **le passage
+  construction → neutre reste une transformation explicite** (`rigide_pouce` = CMC(φ, α) ∘ CMC(construction)⁻¹, deux axes
+  seuls, `test_repos_pouce_au_neutre`). Les pièces ne bougent pas.
+- **La pose de construction des pièces n'est toujours pas le repos** : depuis le nouveau neutre, elle est à
+  `cmc_de_construction` = (37,6 − 60 ; −23,8) = **(flexion −22,4°, abduction −23,8°)** — flexion dans le domaine
+  (marge 4,1°), abduction **hors** du domaine (−23,8 < −21) : elle reste une pose non admissible (le métacarpien y est
+  dans le plan de la paume, le maillage l'a à 23,8° au-dessus).
+- **Les angles « depuis le neutre » changent d'origine.** Pour la direction du métacarpien, la conversion est exacte
+  (abduction autour de t_neutre × w dans le plan (t_neutre, w), puis flexion autour de w) : φ_nouveau = φ_ancien − 22,6°,
+  α_nouveau = α_ancien − 6,2°. L'orientation axiale (la pulpe) ne se convertit pas ainsi : la pronation est nulle au
+  neutre, et le neutre a bougé. Les chiffres des § 10.4 à § 11.4 restent dans l'ancienne origine.
+- **Le recalage** : l'état « avant » (pièces dans leur pose de construction) est inchangé et doit redonner 14 910 points
+  hors du corps sur 16 950, max 4,51 cm. Le « déplacement » de la CMC se compte depuis (−22,4°, −23,8°).
+
+**L'essai des deux signes de la loi de pronation.** Même forme qu'au § 10.7 (ψ = k_f · φ + k_a · α, nulle au neutre,
+jamais choisie par le solveur), **même pente 0,5 sur les deux axes**, seul le signe de k_f change :
+- **signe de Crisco** (pronation associée à la flexion et à l'abduction, Crisco et al. 2015) : k_f = +0,5, k_a = +0,5 —
+  le candidat ;
+- **signe inversé** (celui du § 10.7) : k_f = −0,5, k_a = +0,5.
+
+**Règle, fixée avant les chiffres** : le signe de Crisco est retenu s'il tient le critère 1 ci-dessous (face à face
+< 90°) aux trois longueurs. Le signe inversé n'est gardé, **documenté comme choix de modèle**, que si le signe de Crisco
+échoue encore au critère 1 avec le neutre mesuré et que le signe inversé le tient. Pour chaque signe, le même tableau :
+face à face aux trois longueurs, résidu, écart entre les bouts, angles de CMC et **marge à chaque butée**, pronation
+atteinte, verdict ; et le recalage B5 refait (`recalage_main.py --pronation-par-flexion 0.5` pour Crisco).
+
+**La borne de la pronation.** Le domaine de la CMC reste symétrique (±26,5°, ±21°) : le maximum de |ψ| sur ses coins est
+0,5 × 26,5 + 0,5 × 21 = **23,75° pour les deux signes** (au coin extension-abduction pour le signe inversé,
+flexion-abduction pour Crisco). La borne `butee_pronation_deg` reste **24°, provisoire et non sourcée** ; l'écart à
+Cooney 1981 (arc de rotation axiale de 17°, contre 47,5° pour notre loi) reste une **dette**. Le recentrage ne change pas
+cette borne (elle ne dépend que des butées et des pentes) ; si la pince obtenue garde |ψ| sous 8,5° (la moitié de l'arc
+de Cooney), on le dira : une borne sourcée deviendrait possible.
+
+**Les critères de la passe (Pepper), à tenir tous, aux trois longueurs (× 0,9 / × 1,0 / × 1,1).**
+1. face à face < 90° ;
+2. résidu de position et écart entre les bouts inchangés (1·10⁻⁶ à 3·10⁻⁵ cm ; 0,05 cm ± 0,0005) ;
+3. CMC dans ses plages avec **au moins 5° de marge sur chaque butée** — lue sur la pince que rend `resoudre_pince` (la plus
+   face à face du modèle). **Pour lecture seulement**, la même pince est cherchée dans le domaine réduit de 5° sur chaque
+   butée (`mesure_pince_neutre.domaine_reduit`) : elle dit s'il existe une pince face à face qui garde la marge, sans
+   rien changer aux butées ni au solveur ;
+4. `test_rouge_pouce_sans_flexion` reste rouge (`ok` faux), non modifié ;
+5. recalage B5 : résidu du **pouce** ≤ 1,73 cm, et les doigts longs ne perdent pas leurs gains (2 309 points hors du corps
+   au plus, 0,27 cm, phalanges au-dessus de 0,22 cm) ; le résidu du pouce et celui des quatre doigts longs se donnent
+   séparément.
+
+Un critère non tenu se dit avec son chiffre ; aucun seuil n'est déplacé.
+
+**Hors de cette passe** : `degagements.json` et la référence de FR3DV2-24 ne sont pas touchés (les 126 écarts à la ligne
+de base `5c91e7a` viennent du repos du pouce, qui bouge encore ; la référence ne changera qu'une fois le modèle de CMC
+stabilisé, dans un commit à part, écarts déclarés, après validation de Pepper) ; les phalanges encore au-dessus de 0,22 cm
+ne sont pas traitées.
 
 ## 11. Pronation couplée — les chiffres (écrits après le commit de la méthode, `0c86d4c`)
 
