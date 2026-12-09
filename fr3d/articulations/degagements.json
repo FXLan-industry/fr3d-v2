@@ -6563,54 +6563,54 @@
       },
       "avant_apres": "hors avant / après : section mesurée sur l'ossature publiée seulement (PR B)"
      },
-     "FR2_sq_poignet_butee_flexion.L / FR2_sq_hanche_coque_bande.L": {
+     "FR2_sq_main_pouce_ip_joue_r.L / D13_thigh.L": {
       "module": "B2_epaule",
       "cote": "L",
       "mouvement": "abduction",
-      "paire": "FR2_sq_poignet_butee_flexion.L / FR2_sq_hanche_coque_bande.L",
+      "paire": "FR2_sq_main_pouce_ip_joue_r.L / D13_thigh.L",
       "cible": "bas_du_corps",
-      "cm": 5.4514,
-      "H": 0.03407,
+      "cm": 4.9545,
+      "H": 0.03097,
       "butee_deg": 181.969,
       "combinee": null,
       "temoins": [
        {
         "role": "mobile",
-        "piece": "FR2_sq_poignet_butee_flexion.L",
-        "os": "FR2_os_radius.L",
+        "piece": "FR2_sq_main_pouce_ip_joue_r.L",
+        "os": "FR2_os_pouce_p1.L",
         "point_local": [
-         17.7621,
-         -8.7174,
-         80.644
+         17.1955,
+         -14.2023,
+         70.4227
         ],
         "normale_local": [
-         -0.99203,
-         -0.11411,
-         0.05343
+         -0.96636,
+         0.25614,
+         0.02319
         ],
         "couverture_axe_deg": 0.7
        },
        {
         "role": "fixe",
-        "piece": "FR2_sq_hanche_coque_bande.L",
+        "piece": "D13_thigh.L",
         "os": "FR2_os_femur.L",
         "point_local": [
-         12.3542,
-         -9.3395,
-         80.9353
+         12.4077,
+         -12.9333,
+         70.5376
         ],
         "normale_local": [
-         0.99203,
-         0.11411,
-         -0.05343
+         0.96636,
+         -0.25614,
+         -0.02319
         ],
-        "couverture_axe_deg": 1.6
+        "couverture_axe_deg": 5.9
        }
       ],
       "normale_monde": [
-       -0.99203,
-       -0.11411,
-       0.05343
+       -0.96636,
+       0.25614,
+       0.02319
       ],
       "axe_repos": {
        "centre": [
@@ -6623,7 +6623,7 @@
         -1.0,
         0.0
        ],
-       "normale_sur_axe": 0.11411
+       "normale_sur_axe": 0.25614
       },
       "nature": "locale",
       "course": {
@@ -6641,7 +6641,7 @@
         181.969
        ],
        "cm": [
-        5.4514,
+        4.9545,
         16.5706,
         27.3919,
         35.0512,
@@ -6677,16 +6677,24 @@
         "pose": "repos"
        },
        {
+        "articulation": "B5.L",
+        "pose": "repos"
+       },
+       {
         "articulation": "C1.L",
         "pose": "repos"
        }
       ],
-      "provisoire": false,
-      "pieces_provisoires": [],
-      "remplacees_par_fr3dv2_16": [],
+      "provisoire": true,
+      "pieces_provisoires": [
+       "D13_thigh.L"
+      ],
+      "remplacees_par_fr3dv2_16": [
+       "D13_thigh.L"
+      ],
       "partage": {
        "regle": "moitié chacune : deux coques face à face se partagent la marge à parts égales",
-       "par_coque_cm": 2.7257
+       "par_coque_cm": 2.4773
       },
       "incertitude_hanche": {
        "depend_du_centre_de_hanche": true,
@@ -7106,8 +7114,8 @@
       "mouvement": "abduction+rotation_externe",
       "paire": "FR2_sq_main_pouce_bout.L / FR2_sq_epaule_cuvette_haut_avant.R",
       "cible": "autre_bras",
-      "cm": 10.6574,
-      "H": 0.06661,
+      "cm": 15.181,
+      "H": 0.09488,
       "butee_deg": 181.969,
       "combinee": {
        "mouvements": [
@@ -7125,14 +7133,14 @@
         "piece": "FR2_sq_main_pouce_bout.L",
         "os": "FR2_os_pouce_p2.L",
         "point_local": [
-         20.7713,
-         -19.3802,
-         71.8821
+         17.4477,
+         -16.2239,
+         68.7037
         ],
         "normale_local": [
-         0.13176,
-         -0.9789,
-         0.15616
+         0.31143,
+         -0.89513,
+         0.319
         ],
         "couverture_axe_deg": 0.5
        },
@@ -7146,17 +7154,17 @@
          129.7493
         ],
         "normale_local": [
-         -0.16018,
-         0.03871,
-         0.98633
+         -0.29083,
+         -0.17721,
+         0.94022
         ],
         "couverture_axe_deg": 1.6
        }
       ],
       "normale_monde": [
-       0.16018,
-       -0.03871,
-       -0.98633
+       0.29083,
+       0.17721,
+       -0.94022
       ],
       "axe_repos": {
        "centre": [
@@ -7169,7 +7177,7 @@
         -1.0,
         0.0
        ],
-       "normale_sur_axe": 0.9789
+       "normale_sur_axe": 0.89513
       },
       "nature": "locale",
       "course": {
@@ -7195,16 +7203,16 @@
         35.5612,
         34.3682,
         32.0067,
-        28.8448,
-        19.85,
-        10.6574
+        29.056,
+        24.7677,
+        15.181
        ]
       },
       "minimum": {
        "angle_deg": 181.969,
        "au_milieu_de_course": false,
        "a_la_butee": {
-        "cm": 10.6574,
+        "cm": 15.181,
         "paire": "FR2_sq_main_pouce_bout.L / FR2_sq_epaule_cuvette_haut_avant.R"
        }
       },
@@ -7232,7 +7240,7 @@
       "remplacees_par_fr3dv2_16": [],
       "partage": {
        "regle": "moitié chacune : deux coques face à face se partagent la marge à parts égales",
-       "par_coque_cm": 5.3287
+       "par_coque_cm": 7.5905
       },
       "incertitude_hanche": {
        "depend_du_centre_de_hanche": false,
@@ -7657,10 +7665,10 @@
         22.7872,
         23.1268,
         22.2217,
-        19.9889,
-        11.9326,
-        6.1264,
-        4.2979,
+        20.0679,
+        16.5386,
+        9.8155,
+        5.5276,
         1.4229
        ]
       },
@@ -8001,54 +8009,54 @@
       },
       "avant_apres": "hors avant / après : section mesurée sur l'ossature publiée seulement (PR B)"
      },
-     "FR2_sq_poignet_butee_flexion.L / FR2_sq_hanche_coque_bande.L": {
+     "FR2_sq_main_pouce_bout.L / D13_thigh.L": {
       "module": "B2_epaule",
       "cote": "L",
       "mouvement": "extension",
-      "paire": "FR2_sq_poignet_butee_flexion.L / FR2_sq_hanche_coque_bande.L",
+      "paire": "FR2_sq_main_pouce_bout.L / D13_thigh.L",
       "cible": "bas_du_corps",
-      "cm": 5.4514,
-      "H": 0.03407,
+      "cm": 4.7401,
+      "H": 0.02963,
       "butee_deg": 52.031,
       "combinee": null,
       "temoins": [
        {
         "role": "mobile",
-        "piece": "FR2_sq_poignet_butee_flexion.L",
-        "os": "FR2_os_radius.L",
+        "piece": "FR2_sq_main_pouce_bout.L",
+        "os": "FR2_os_pouce_p2.L",
         "point_local": [
-         17.7621,
-         -8.7174,
-         80.644
+         17.1478,
+         -15.9847,
+         68.5958
         ],
         "normale_local": [
-         -0.99203,
-         -0.11411,
-         0.05343
+         -1.0,
+         0.0,
+         0.0
         ],
-        "couverture_axe_deg": 5.1
+        "couverture_axe_deg": 0.5
        },
        {
         "role": "fixe",
-        "piece": "FR2_sq_hanche_coque_bande.L",
+        "piece": "D13_thigh.L",
         "os": "FR2_os_femur.L",
         "point_local": [
-         12.3542,
-         -9.3395,
-         80.9353
+         12.4077,
+         -5.1378,
+         67.8776
         ],
         "normale_local": [
-         0.99203,
-         0.11411,
-         -0.05343
+         1.0,
+         0.0,
+         -0.0
         ],
-        "couverture_axe_deg": 5.4
+        "couverture_axe_deg": 9.5
        }
       ],
       "normale_monde": [
-       -0.99203,
-       -0.11411,
-       0.05343
+       -1.0,
+       -0.0,
+       0.0
       ],
       "axe_repos": {
        "centre": [
@@ -8061,7 +8069,7 @@
         0.0,
         0.0
        ],
-       "normale_sur_axe": 0.99203
+       "normale_sur_axe": 1.0
       },
       "nature": "locale",
       "course": {
@@ -8079,21 +8087,21 @@
         52.031
        ],
        "cm": [
-        5.4514,
-        6.9207,
-        7.3423,
-        7.8228,
-        10.1721,
-        13.7741,
-        18.0155,
-        22.5914,
-        27.3127,
+        4.9545,
+        4.7425,
+        4.7401,
+        6.6373,
+        10.7937,
+        15.6512,
+        20.6415,
+        24.6435,
+        27.7485,
         30.8694,
         33.4979
        ]
       },
       "minimum": {
-       "angle_deg": 0.0,
+       "angle_deg": 10.406,
        "au_milieu_de_course": true,
        "a_la_butee": {
         "cm": 33.4979,
@@ -8115,16 +8123,24 @@
         "pose": "repos"
        },
        {
+        "articulation": "B5.L",
+        "pose": "repos"
+       },
+       {
         "articulation": "C1.L",
         "pose": "repos"
        }
       ],
-      "provisoire": false,
-      "pieces_provisoires": [],
-      "remplacees_par_fr3dv2_16": [],
+      "provisoire": true,
+      "pieces_provisoires": [
+       "D13_thigh.L"
+      ],
+      "remplacees_par_fr3dv2_16": [
+       "D13_thigh.L"
+      ],
       "partage": {
        "regle": "moitié chacune : deux coques face à face se partagent la marge à parts égales",
-       "par_coque_cm": 2.7257
+       "par_coque_cm": 2.37
       },
       "incertitude_hanche": {
        "depend_du_centre_de_hanche": true,
@@ -8671,54 +8687,54 @@
       },
       "avant_apres": "hors avant / après : section mesurée sur l'ossature publiée seulement (PR B)"
      },
-     "FR2_sq_poignet_butee_flexion.L / FR2_sq_hanche_coque_bande.L": {
+     "FR2_sq_main_pouce_ip_joue_r.L / D13_thigh.L": {
       "module": "B2_epaule",
       "cote": "L",
       "mouvement": "flexion",
-      "paire": "FR2_sq_poignet_butee_flexion.L / FR2_sq_hanche_coque_bande.L",
+      "paire": "FR2_sq_main_pouce_ip_joue_r.L / D13_thigh.L",
       "cible": "bas_du_corps",
-      "cm": 5.4514,
-      "H": 0.03407,
+      "cm": 4.9545,
+      "H": 0.03097,
       "butee_deg": 181.969,
       "combinee": null,
       "temoins": [
        {
         "role": "mobile",
-        "piece": "FR2_sq_poignet_butee_flexion.L",
-        "os": "FR2_os_radius.L",
+        "piece": "FR2_sq_main_pouce_ip_joue_r.L",
+        "os": "FR2_os_pouce_p1.L",
         "point_local": [
-         17.7621,
-         -8.7174,
-         80.644
+         17.1955,
+         -14.2023,
+         70.4227
         ],
         "normale_local": [
-         -0.99203,
-         -0.11411,
-         0.05343
+         -0.96636,
+         0.25614,
+         0.02319
         ],
-        "couverture_axe_deg": 5.1
+        "couverture_axe_deg": 1.3
        },
        {
         "role": "fixe",
-        "piece": "FR2_sq_hanche_coque_bande.L",
+        "piece": "D13_thigh.L",
         "os": "FR2_os_femur.L",
         "point_local": [
-         12.3542,
-         -9.3395,
-         80.9353
+         12.4077,
+         -12.9333,
+         70.5376
         ],
         "normale_local": [
-         0.99203,
-         0.11411,
-         -0.05343
+         0.96636,
+         -0.25614,
+         -0.02319
         ],
-        "couverture_axe_deg": 5.4
+        "couverture_axe_deg": 9.5
        }
       ],
       "normale_monde": [
-       -0.99203,
-       -0.11411,
-       0.05343
+       -0.96636,
+       0.25614,
+       0.02319
       ],
       "axe_repos": {
        "centre": [
@@ -8731,7 +8747,7 @@
         0.0,
         0.0
        ],
-       "normale_sur_axe": 0.99203
+       "normale_sur_axe": 0.96636
       },
       "nature": "locale",
       "course": {
@@ -8749,7 +8765,7 @@
         181.969
        ],
        "cm": [
-        5.4514,
+        4.9545,
         9.7685,
         19.946,
         30.9905,
@@ -8785,16 +8801,24 @@
         "pose": "repos"
        },
        {
+        "articulation": "B5.L",
+        "pose": "repos"
+       },
+       {
         "articulation": "C1.L",
         "pose": "repos"
        }
       ],
-      "provisoire": false,
-      "pieces_provisoires": [],
-      "remplacees_par_fr3dv2_16": [],
+      "provisoire": true,
+      "pieces_provisoires": [
+       "D13_thigh.L"
+      ],
+      "remplacees_par_fr3dv2_16": [
+       "D13_thigh.L"
+      ],
       "partage": {
        "regle": "moitié chacune : deux coques face à face se partagent la marge à parts égales",
-       "par_coque_cm": 2.7257
+       "par_coque_cm": 2.4773
       },
       "incertitude_hanche": {
        "depend_du_centre_de_hanche": true,
@@ -9214,8 +9238,8 @@
       "mouvement": "flexion+rotation_interne",
       "paire": "FR2_sq_main_pouce_bout.L / FR2_sq_epaule_cuvette_haut_arriere.R",
       "cible": "autre_bras",
-      "cm": 16.0758,
-      "H": 0.10047,
+      "cm": 18.3982,
+      "H": 0.11499,
       "butee_deg": 181.969,
       "combinee": {
        "mouvements": [
@@ -9233,14 +9257,14 @@
         "piece": "FR2_sq_main_pouce_bout.L",
         "os": "FR2_os_pouce_p2.L",
         "point_local": [
-         20.6829,
-         -19.3436,
-         71.9778
+         17.3128,
+         -16.2165,
+         68.6969
         ],
         "normale_local": [
-         -0.51292,
-         -0.83027,
-         0.2181
+         -0.28373,
+         -0.89529,
+         0.34344
         ],
         "couverture_axe_deg": 0.5
        },
@@ -9249,22 +9273,22 @@
         "piece": "FR2_sq_epaule_cuvette_haut_arriere.R",
         "os": "FR2_os_humerus.R",
         "point_local": [
-         -13.854,
-         -4.7599,
-         129.6567
+         -14.3978,
+         -4.9437,
+         129.7493
         ],
         "normale_local": [
-         0.01124,
-         0.7137,
-         0.70036
+         -0.16672,
+         0.54984,
+         0.81846
         ],
         "couverture_axe_deg": 2.2
        }
       ],
       "normale_monde": [
-       -0.01124,
-       -0.7137,
-       -0.70036
+       0.16672,
+       -0.54984,
+       -0.81846
       ],
       "axe_repos": {
        "centre": [
@@ -9277,7 +9301,7 @@
         0.0,
         0.0
        ],
-       "normale_sur_axe": 0.51292
+       "normale_sur_axe": 0.28373
       },
       "nature": "locale",
       "course": {
@@ -9303,16 +9327,16 @@
         22.7848,
         22.529,
         22.3837,
-        20.7614,
-        18.2766,
-        16.0758
+        22.3349,
+        20.2847,
+        18.3982
        ]
       },
       "minimum": {
        "angle_deg": 181.969,
        "au_milieu_de_course": false,
        "a_la_butee": {
-        "cm": 16.0758,
+        "cm": 18.3982,
         "paire": "FR2_sq_main_pouce_bout.L / FR2_sq_epaule_cuvette_haut_arriere.R"
        }
       },
@@ -9340,7 +9364,7 @@
       "remplacees_par_fr3dv2_16": [],
       "partage": {
        "regle": "moitié chacune : deux coques face à face se partagent la marge à parts égales",
-       "par_coque_cm": 8.0379
+       "par_coque_cm": 9.1991
       },
       "incertitude_hanche": {
        "depend_du_centre_de_hanche": false,
@@ -9764,9 +9788,9 @@
         14.0553,
         12.3916,
         10.8065,
-        6.4747,
-        3.7717,
-        4.2747,
+        9.3245,
+        6.7896,
+        5.1435,
         2.172,
         2.1437,
         5.3212
@@ -10653,54 +10677,54 @@
      }
     },
     "rotation_interne": {
-     "FR2_sq_main_pouce_ip_joue_r.L / D13_upper_arm.R": {
+     "FR2_sq_main_pouce_bout.L / D13_upper_arm.R": {
       "module": "B2_epaule",
       "cote": "L",
       "mouvement": "rotation_interne",
-      "paire": "FR2_sq_main_pouce_ip_joue_r.L / D13_upper_arm.R",
+      "paire": "FR2_sq_main_pouce_bout.L / D13_upper_arm.R",
       "cible": "autre_bras",
-      "cm": 7.7974,
-      "H": 0.04873,
+      "cm": 7.7847,
+      "H": 0.04865,
       "butee_deg": 61.969,
       "combinee": null,
       "temoins": [
        {
         "role": "mobile",
-        "piece": "FR2_sq_main_pouce_ip_joue_r.L",
-        "os": "FR2_os_pouce_p1.L",
+        "piece": "FR2_sq_main_pouce_bout.L",
+        "os": "FR2_os_pouce_p2.L",
         "point_local": [
-         19.9285,
-         -17.5909,
-         72.8246
+         17.2567,
+         -16.1786,
+         68.71
         ],
         "normale_local": [
-         -0.85052,
-         -0.43804,
-         0.29109
+         -0.62744,
+         -0.65907,
+         0.41466
         ],
-        "couverture_axe_deg": 3.4
+        "couverture_axe_deg": 2.8
        },
        {
         "role": "fixe",
         "piece": "D13_upper_arm.R",
         "os": "FR2_os_humerus.R",
         "point_local": [
-         -12.9146,
+         -16.2174,
          -11.3442,
          114.56
         ],
         "normale_local": [
-         0.0,
-         -0.96059,
-         -0.27796
+         -0.16025,
+         -0.82487,
+         -0.54213
         ],
-        "couverture_axe_deg": 33.9
+        "couverture_axe_deg": 26.3
        }
       ],
       "normale_monde": [
-       -0.0,
-       0.96059,
-       0.27796
+       0.16025,
+       0.82487,
+       0.54213
       ],
       "axe_repos": {
        "centre": [
@@ -10713,7 +10737,7 @@
         0.0,
         -1.0
        ],
-       "normale_sur_axe": 0.29109
+       "normale_sur_axe": 0.41466
       },
       "nature": "locale",
       "course": {
@@ -10738,18 +10762,18 @@
         19.8005,
         18.6537,
         17.5262,
-        15.9651,
-        13.2234,
-        10.5079,
-        7.7974
+        15.7105,
+        13.1209,
+        10.489,
+        7.7847
        ]
       },
       "minimum": {
        "angle_deg": 61.969,
        "au_milieu_de_course": false,
        "a_la_butee": {
-        "cm": 7.7974,
-        "paire": "FR2_sq_main_pouce_ip_joue_r.L / D13_upper_arm.R"
+        "cm": 7.7847,
+        "paire": "FR2_sq_main_pouce_bout.L / D13_upper_arm.R"
        }
       },
       "classe": "conditionnelle",
@@ -10778,7 +10802,7 @@
       "remplacees_par_fr3dv2_16": [],
       "partage": {
        "regle": "moitié chacune : deux coques face à face se partagent la marge à parts égales",
-       "par_coque_cm": 3.8987
+       "par_coque_cm": 3.8923
       },
       "incertitude_hanche": {
        "depend_du_centre_de_hanche": false,
@@ -11478,54 +11502,54 @@
       },
       "avant_apres": "hors avant / après : section mesurée sur l'ossature publiée seulement (PR B)"
      },
-     "FR2_sq_poignet_butee_flexion.R / FR2_sq_hanche_coque_bande.R": {
+     "FR2_sq_main_pouce_ip_joue_r.R / D13_thigh.R": {
       "module": "B2_epaule",
       "cote": "R",
       "mouvement": "abduction",
-      "paire": "FR2_sq_poignet_butee_flexion.R / FR2_sq_hanche_coque_bande.R",
+      "paire": "FR2_sq_main_pouce_ip_joue_r.R / D13_thigh.R",
       "cible": "bas_du_corps",
-      "cm": 5.4514,
-      "H": 0.03407,
+      "cm": 4.9545,
+      "H": 0.03097,
       "butee_deg": 181.969,
       "combinee": null,
       "temoins": [
        {
         "role": "mobile",
-        "piece": "FR2_sq_poignet_butee_flexion.R",
-        "os": "FR2_os_radius.R",
+        "piece": "FR2_sq_main_pouce_ip_joue_r.R",
+        "os": "FR2_os_pouce_p1.R",
         "point_local": [
-         -17.7621,
-         -8.7174,
-         80.644
+         -17.1955,
+         -14.2023,
+         70.4227
         ],
         "normale_local": [
-         0.99203,
-         -0.11411,
-         0.05343
+         0.96636,
+         0.25614,
+         0.02319
         ],
         "couverture_axe_deg": 0.7
        },
        {
         "role": "fixe",
-        "piece": "FR2_sq_hanche_coque_bande.R",
+        "piece": "D13_thigh.R",
         "os": "FR2_os_femur.R",
         "point_local": [
-         -12.3542,
-         -9.3395,
-         80.9353
+         -12.4077,
+         -12.9333,
+         70.5376
         ],
         "normale_local": [
-         -0.99203,
-         0.11411,
-         -0.05343
+         -0.96636,
+         -0.25614,
+         -0.02319
         ],
-        "couverture_axe_deg": 1.6
+        "couverture_axe_deg": 5.9
        }
       ],
       "normale_monde": [
-       0.99203,
-       -0.11411,
-       0.05343
+       0.96636,
+       0.25614,
+       0.02319
       ],
       "axe_repos": {
        "centre": [
@@ -11538,7 +11562,7 @@
         1.0,
         -0.0
        ],
-       "normale_sur_axe": 0.11411
+       "normale_sur_axe": 0.25614
       },
       "nature": "locale",
       "course": {
@@ -11556,7 +11580,7 @@
         181.969
        ],
        "cm": [
-        5.4514,
+        4.9545,
         16.5706,
         27.3919,
         35.0512,
@@ -11592,16 +11616,24 @@
         "pose": "repos"
        },
        {
+        "articulation": "B5.R",
+        "pose": "repos"
+       },
+       {
         "articulation": "C1.R",
         "pose": "repos"
        }
       ],
-      "provisoire": false,
-      "pieces_provisoires": [],
-      "remplacees_par_fr3dv2_16": [],
+      "provisoire": true,
+      "pieces_provisoires": [
+       "D13_thigh.R"
+      ],
+      "remplacees_par_fr3dv2_16": [
+       "D13_thigh.R"
+      ],
       "partage": {
        "regle": "moitié chacune : deux coques face à face se partagent la marge à parts égales",
-       "par_coque_cm": 2.7257
+       "par_coque_cm": 2.4773
       },
       "incertitude_hanche": {
        "depend_du_centre_de_hanche": true,
@@ -12021,8 +12053,8 @@
       "mouvement": "abduction+rotation_externe",
       "paire": "FR2_sq_main_pouce_bout.R / FR2_sq_epaule_cuvette_haut_avant.L",
       "cible": "autre_bras",
-      "cm": 10.6574,
-      "H": 0.06661,
+      "cm": 15.181,
+      "H": 0.09488,
       "butee_deg": 181.969,
       "combinee": {
        "mouvements": [
@@ -12040,14 +12072,14 @@
         "piece": "FR2_sq_main_pouce_bout.R",
         "os": "FR2_os_pouce_p2.R",
         "point_local": [
-         -20.7713,
-         -19.3802,
-         71.8821
+         -17.4477,
+         -16.2239,
+         68.7037
         ],
         "normale_local": [
-         -0.13176,
-         -0.9789,
-         0.15616
+         -0.31143,
+         -0.89513,
+         0.319
         ],
         "couverture_axe_deg": 0.5
        },
@@ -12061,17 +12093,17 @@
          129.7493
         ],
         "normale_local": [
-         0.16018,
-         0.03871,
-         0.98633
+         0.29083,
+         -0.17721,
+         0.94022
         ],
         "couverture_axe_deg": 1.6
        }
       ],
       "normale_monde": [
-       -0.16018,
-       -0.03871,
-       -0.98633
+       -0.29083,
+       0.17721,
+       -0.94022
       ],
       "axe_repos": {
        "centre": [
@@ -12084,7 +12116,7 @@
         1.0,
         -0.0
        ],
-       "normale_sur_axe": 0.9789
+       "normale_sur_axe": 0.89513
       },
       "nature": "locale",
       "course": {
@@ -12110,16 +12142,16 @@
         35.5612,
         34.3682,
         32.0067,
-        28.8448,
-        19.85,
-        10.6574
+        29.056,
+        24.7677,
+        15.181
        ]
       },
       "minimum": {
        "angle_deg": 181.969,
        "au_milieu_de_course": false,
        "a_la_butee": {
-        "cm": 10.6574,
+        "cm": 15.181,
         "paire": "FR2_sq_main_pouce_bout.R / FR2_sq_epaule_cuvette_haut_avant.L"
        }
       },
@@ -12147,7 +12179,7 @@
       "remplacees_par_fr3dv2_16": [],
       "partage": {
        "regle": "moitié chacune : deux coques face à face se partagent la marge à parts égales",
-       "par_coque_cm": 5.3287
+       "par_coque_cm": 7.5905
       },
       "incertitude_hanche": {
        "depend_du_centre_de_hanche": false,
@@ -12572,10 +12604,10 @@
         22.7872,
         23.1268,
         22.2217,
-        19.9892,
-        11.9325,
-        6.126,
-        4.7142,
+        20.0679,
+        16.5386,
+        9.601,
+        5.7789,
         1.4229
        ]
       },
@@ -12916,54 +12948,54 @@
       },
       "avant_apres": "hors avant / après : section mesurée sur l'ossature publiée seulement (PR B)"
      },
-     "FR2_sq_poignet_butee_flexion.R / FR2_sq_hanche_coque_bande.R": {
+     "FR2_sq_main_pouce_bout.R / D13_thigh.R": {
       "module": "B2_epaule",
       "cote": "R",
       "mouvement": "extension",
-      "paire": "FR2_sq_poignet_butee_flexion.R / FR2_sq_hanche_coque_bande.R",
+      "paire": "FR2_sq_main_pouce_bout.R / D13_thigh.R",
       "cible": "bas_du_corps",
-      "cm": 5.4514,
-      "H": 0.03407,
+      "cm": 4.7401,
+      "H": 0.02963,
       "butee_deg": 52.031,
       "combinee": null,
       "temoins": [
        {
         "role": "mobile",
-        "piece": "FR2_sq_poignet_butee_flexion.R",
-        "os": "FR2_os_radius.R",
+        "piece": "FR2_sq_main_pouce_bout.R",
+        "os": "FR2_os_pouce_p2.R",
         "point_local": [
-         -17.7621,
-         -8.7174,
-         80.644
+         -17.1478,
+         -15.9847,
+         68.5958
         ],
         "normale_local": [
-         0.99203,
-         -0.11411,
-         0.05343
+         1.0,
+         0.0,
+         0.0
         ],
-        "couverture_axe_deg": 5.1
+        "couverture_axe_deg": 0.5
        },
        {
         "role": "fixe",
-        "piece": "FR2_sq_hanche_coque_bande.R",
+        "piece": "D13_thigh.R",
         "os": "FR2_os_femur.R",
         "point_local": [
-         -12.3542,
-         -9.3395,
-         80.9353
+         -12.4077,
+         -5.1378,
+         67.8776
         ],
         "normale_local": [
-         -0.99203,
-         0.11411,
-         -0.05343
+         -1.0,
+         0.0,
+         -0.0
         ],
-        "couverture_axe_deg": 5.4
+        "couverture_axe_deg": 9.5
        }
       ],
       "normale_monde": [
-       0.99203,
-       -0.11411,
-       0.05343
+       1.0,
+       -0.0,
+       0.0
       ],
       "axe_repos": {
        "centre": [
@@ -12976,7 +13008,7 @@
         -0.0,
         -0.0
        ],
-       "normale_sur_axe": 0.99203
+       "normale_sur_axe": 1.0
       },
       "nature": "locale",
       "course": {
@@ -12994,21 +13026,21 @@
         52.031
        ],
        "cm": [
-        5.4514,
-        6.9207,
-        7.3423,
-        7.8228,
-        10.1721,
-        13.7741,
-        18.0155,
-        22.5914,
-        27.3127,
+        4.9545,
+        4.7425,
+        4.7401,
+        6.6373,
+        10.7937,
+        15.6512,
+        20.6415,
+        24.6435,
+        27.7485,
         30.8694,
         33.4979
        ]
       },
       "minimum": {
-       "angle_deg": 0.0,
+       "angle_deg": 10.406,
        "au_milieu_de_course": true,
        "a_la_butee": {
         "cm": 33.4979,
@@ -13030,16 +13062,24 @@
         "pose": "repos"
        },
        {
+        "articulation": "B5.R",
+        "pose": "repos"
+       },
+       {
         "articulation": "C1.R",
         "pose": "repos"
        }
       ],
-      "provisoire": false,
-      "pieces_provisoires": [],
-      "remplacees_par_fr3dv2_16": [],
+      "provisoire": true,
+      "pieces_provisoires": [
+       "D13_thigh.R"
+      ],
+      "remplacees_par_fr3dv2_16": [
+       "D13_thigh.R"
+      ],
       "partage": {
        "regle": "moitié chacune : deux coques face à face se partagent la marge à parts égales",
-       "par_coque_cm": 2.7257
+       "par_coque_cm": 2.37
       },
       "incertitude_hanche": {
        "depend_du_centre_de_hanche": true,
@@ -13586,54 +13626,54 @@
       },
       "avant_apres": "hors avant / après : section mesurée sur l'ossature publiée seulement (PR B)"
      },
-     "FR2_sq_poignet_butee_flexion.R / FR2_sq_hanche_coque_bande.R": {
+     "FR2_sq_main_pouce_ip_joue_r.R / D13_thigh.R": {
       "module": "B2_epaule",
       "cote": "R",
       "mouvement": "flexion",
-      "paire": "FR2_sq_poignet_butee_flexion.R / FR2_sq_hanche_coque_bande.R",
+      "paire": "FR2_sq_main_pouce_ip_joue_r.R / D13_thigh.R",
       "cible": "bas_du_corps",
-      "cm": 5.4514,
-      "H": 0.03407,
+      "cm": 4.9545,
+      "H": 0.03097,
       "butee_deg": 181.969,
       "combinee": null,
       "temoins": [
        {
         "role": "mobile",
-        "piece": "FR2_sq_poignet_butee_flexion.R",
-        "os": "FR2_os_radius.R",
+        "piece": "FR2_sq_main_pouce_ip_joue_r.R",
+        "os": "FR2_os_pouce_p1.R",
         "point_local": [
-         -17.7621,
-         -8.7174,
-         80.644
+         -17.1955,
+         -14.2023,
+         70.4227
         ],
         "normale_local": [
-         0.99203,
-         -0.11411,
-         0.05343
+         0.96636,
+         0.25614,
+         0.02319
         ],
-        "couverture_axe_deg": 5.1
+        "couverture_axe_deg": 1.3
        },
        {
         "role": "fixe",
-        "piece": "FR2_sq_hanche_coque_bande.R",
+        "piece": "D13_thigh.R",
         "os": "FR2_os_femur.R",
         "point_local": [
-         -12.3542,
-         -9.3395,
-         80.9353
+         -12.4077,
+         -12.9333,
+         70.5376
         ],
         "normale_local": [
-         -0.99203,
-         0.11411,
-         -0.05343
+         -0.96636,
+         -0.25614,
+         -0.02319
         ],
-        "couverture_axe_deg": 5.4
+        "couverture_axe_deg": 9.5
        }
       ],
       "normale_monde": [
-       0.99203,
-       -0.11411,
-       0.05343
+       0.96636,
+       0.25614,
+       0.02319
       ],
       "axe_repos": {
        "centre": [
@@ -13646,7 +13686,7 @@
         -0.0,
         -0.0
        ],
-       "normale_sur_axe": 0.99203
+       "normale_sur_axe": 0.96636
       },
       "nature": "locale",
       "course": {
@@ -13664,7 +13704,7 @@
         181.969
        ],
        "cm": [
-        5.4514,
+        4.9545,
         9.7685,
         19.946,
         30.9905,
@@ -13700,16 +13740,24 @@
         "pose": "repos"
        },
        {
+        "articulation": "B5.R",
+        "pose": "repos"
+       },
+       {
         "articulation": "C1.R",
         "pose": "repos"
        }
       ],
-      "provisoire": false,
-      "pieces_provisoires": [],
-      "remplacees_par_fr3dv2_16": [],
+      "provisoire": true,
+      "pieces_provisoires": [
+       "D13_thigh.R"
+      ],
+      "remplacees_par_fr3dv2_16": [
+       "D13_thigh.R"
+      ],
       "partage": {
        "regle": "moitié chacune : deux coques face à face se partagent la marge à parts égales",
-       "par_coque_cm": 2.7257
+       "par_coque_cm": 2.4773
       },
       "incertitude_hanche": {
        "depend_du_centre_de_hanche": true,
@@ -14129,8 +14177,8 @@
       "mouvement": "flexion+rotation_interne",
       "paire": "FR2_sq_main_pouce_bout.R / FR2_sq_epaule_cuvette_haut_arriere.L",
       "cible": "autre_bras",
-      "cm": 16.0758,
-      "H": 0.10047,
+      "cm": 18.3982,
+      "H": 0.11499,
       "butee_deg": 181.969,
       "combinee": {
        "mouvements": [
@@ -14148,14 +14196,14 @@
         "piece": "FR2_sq_main_pouce_bout.R",
         "os": "FR2_os_pouce_p2.R",
         "point_local": [
-         -20.6829,
-         -19.3436,
-         71.9778
+         -17.3128,
+         -16.2165,
+         68.6969
         ],
         "normale_local": [
-         0.51292,
-         -0.83027,
-         0.2181
+         0.28373,
+         -0.89529,
+         0.34344
         ],
         "couverture_axe_deg": 0.5
        },
@@ -14164,22 +14212,22 @@
         "piece": "FR2_sq_epaule_cuvette_haut_arriere.L",
         "os": "FR2_os_humerus.L",
         "point_local": [
-         13.854,
-         -4.7599,
-         129.6567
+         14.3978,
+         -4.9437,
+         129.7493
         ],
         "normale_local": [
-         -0.01124,
-         0.7137,
-         0.70036
+         0.16672,
+         0.54984,
+         0.81846
         ],
         "couverture_axe_deg": 2.2
        }
       ],
       "normale_monde": [
-       0.01124,
-       -0.7137,
-       -0.70036
+       -0.16672,
+       -0.54984,
+       -0.81846
       ],
       "axe_repos": {
        "centre": [
@@ -14192,7 +14240,7 @@
         -0.0,
         -0.0
        ],
-       "normale_sur_axe": 0.51292
+       "normale_sur_axe": 0.28373
       },
       "nature": "locale",
       "course": {
@@ -14218,16 +14266,16 @@
         22.7848,
         22.529,
         22.3837,
-        20.7614,
-        18.2766,
-        16.0758
+        22.3349,
+        20.2847,
+        18.3982
        ]
       },
       "minimum": {
        "angle_deg": 181.969,
        "au_milieu_de_course": false,
        "a_la_butee": {
-        "cm": 16.0758,
+        "cm": 18.3982,
         "paire": "FR2_sq_main_pouce_bout.R / FR2_sq_epaule_cuvette_haut_arriere.L"
        }
       },
@@ -14255,7 +14303,7 @@
       "remplacees_par_fr3dv2_16": [],
       "partage": {
        "regle": "moitié chacune : deux coques face à face se partagent la marge à parts égales",
-       "par_coque_cm": 8.0379
+       "par_coque_cm": 9.1991
       },
       "incertitude_hanche": {
        "depend_du_centre_de_hanche": false,
@@ -14679,9 +14727,9 @@
         14.0553,
         12.3916,
         10.8065,
-        6.474,
-        4.2082,
-        4.7349,
+        9.3245,
+        6.7902,
+        5.2104,
         2.1716,
         1.7372,
         5.3205
@@ -15568,54 +15616,54 @@
      }
     },
     "rotation_interne": {
-     "FR2_sq_main_pouce_ip_joue_r.R / D13_upper_arm.L": {
+     "FR2_sq_main_pouce_bout.R / D13_upper_arm.L": {
       "module": "B2_epaule",
       "cote": "R",
       "mouvement": "rotation_interne",
-      "paire": "FR2_sq_main_pouce_ip_joue_r.R / D13_upper_arm.L",
+      "paire": "FR2_sq_main_pouce_bout.R / D13_upper_arm.L",
       "cible": "autre_bras",
-      "cm": 7.7974,
-      "H": 0.04873,
+      "cm": 7.7847,
+      "H": 0.04865,
       "butee_deg": 61.969,
       "combinee": null,
       "temoins": [
        {
         "role": "mobile",
-        "piece": "FR2_sq_main_pouce_ip_joue_r.R",
-        "os": "FR2_os_pouce_p1.R",
+        "piece": "FR2_sq_main_pouce_bout.R",
+        "os": "FR2_os_pouce_p2.R",
         "point_local": [
-         -19.9285,
-         -17.5909,
-         72.8246
+         -17.2567,
+         -16.1786,
+         68.71
         ],
         "normale_local": [
-         0.85052,
-         -0.43804,
-         0.29109
+         0.62744,
+         -0.65907,
+         0.41466
         ],
-        "couverture_axe_deg": 3.4
+        "couverture_axe_deg": 2.8
        },
        {
         "role": "fixe",
         "piece": "D13_upper_arm.L",
         "os": "FR2_os_humerus.L",
         "point_local": [
-         12.9146,
+         16.2174,
          -11.3442,
          114.56
         ],
         "normale_local": [
-         -0.0,
-         -0.96059,
-         -0.27796
+         0.16025,
+         -0.82487,
+         -0.54213
         ],
-        "couverture_axe_deg": 33.9
+        "couverture_axe_deg": 26.3
        }
       ],
       "normale_monde": [
-       0.0,
-       0.96059,
-       0.27796
+       -0.16025,
+       0.82487,
+       0.54213
       ],
       "axe_repos": {
        "centre": [
@@ -15628,7 +15676,7 @@
         -0.0,
         1.0
        ],
-       "normale_sur_axe": 0.29109
+       "normale_sur_axe": 0.41466
       },
       "nature": "locale",
       "course": {
@@ -15653,18 +15701,18 @@
         19.8005,
         18.6537,
         17.5262,
-        15.9651,
-        13.2234,
-        10.5079,
-        7.7974
+        15.7105,
+        13.1209,
+        10.489,
+        7.7847
        ]
       },
       "minimum": {
        "angle_deg": 61.969,
        "au_milieu_de_course": false,
        "a_la_butee": {
-        "cm": 7.7974,
-        "paire": "FR2_sq_main_pouce_ip_joue_r.R / D13_upper_arm.L"
+        "cm": 7.7847,
+        "paire": "FR2_sq_main_pouce_bout.R / D13_upper_arm.L"
        }
       },
       "classe": "conditionnelle",
@@ -15693,7 +15741,7 @@
       "remplacees_par_fr3dv2_16": [],
       "partage": {
        "regle": "moitié chacune : deux coques face à face se partagent la marge à parts égales",
-       "par_coque_cm": 3.8987
+       "par_coque_cm": 3.8923
       },
       "incertitude_hanche": {
        "depend_du_centre_de_hanche": false,
@@ -16261,54 +16309,54 @@
   "B3_coude": {
    "L": {
     "flexion": {
-     "FR2_sq_poignet_butee_flexion.L / FR2_sq_hanche_coque_bande.L": {
+     "FR2_sq_main_pouce_ip_joue_r.L / D13_thigh.L": {
       "module": "B3_coude",
       "cote": "L",
       "mouvement": "flexion",
-      "paire": "FR2_sq_poignet_butee_flexion.L / FR2_sq_hanche_coque_bande.L",
+      "paire": "FR2_sq_main_pouce_ip_joue_r.L / D13_thigh.L",
       "cible": "bas_du_corps",
-      "cm": 5.3551,
-      "H": 0.03347,
+      "cm": 4.9545,
+      "H": 0.03097,
       "butee_deg": 145.0,
       "combinee": null,
       "temoins": [
        {
         "role": "mobile",
-        "piece": "FR2_sq_poignet_butee_flexion.L",
-        "os": "FR2_os_radius.L",
+        "piece": "FR2_sq_main_pouce_ip_joue_r.L",
+        "os": "FR2_os_pouce_p1.L",
         "point_local": [
-         17.7621,
-         -4.7352,
-         80.644
+         17.1955,
+         -14.2023,
+         70.4227
         ],
         "normale_local": [
-         -0.9989,
-         0.0,
-         0.04689
+         -0.96636,
+         0.25614,
+         0.02319
         ],
-        "couverture_axe_deg": 11.4
+        "couverture_axe_deg": 2.3
        },
        {
         "role": "fixe",
-        "piece": "FR2_sq_hanche_coque_bande.L",
+        "piece": "D13_thigh.L",
         "os": "FR2_os_femur.L",
         "point_local": [
-         12.3807,
-         -9.7998,
-         81.0573
+         12.4077,
+         -12.9333,
+         70.5376
         ],
         "normale_local": [
-         0.9974,
-         -0.06031,
-         -0.03936
+         0.96636,
+         -0.25614,
+         -0.02319
         ],
-        "couverture_axe_deg": 13.2
+        "couverture_axe_deg": 17.8
        }
       ],
       "normale_monde": [
-       -0.9974,
-       0.06031,
-       0.03936
+       -0.96636,
+       0.25614,
+       0.02319
       ],
       "axe_repos": {
        "centre": [
@@ -16321,7 +16369,7 @@
         -0.0,
         -0.19509
        ],
-       "normale_sur_axe": 0.97056
+       "normale_sur_axe": 0.94327
       },
       "nature": "locale",
       "course": {
@@ -16339,7 +16387,7 @@
         145.0
        ],
        "cm": [
-        5.4514,
+        4.9545,
         5.3551,
         6.7759,
         8.5812,
@@ -16353,7 +16401,7 @@
        ]
       },
       "minimum": {
-       "angle_deg": 14.5,
+       "angle_deg": 0.0,
        "au_milieu_de_course": true,
        "a_la_butee": {
         "cm": 22.3636,
@@ -16375,16 +16423,24 @@
         "pose": "repos"
        },
        {
+        "articulation": "B5.L",
+        "pose": "repos"
+       },
+       {
         "articulation": "C1.L",
         "pose": "repos"
        }
       ],
-      "provisoire": false,
-      "pieces_provisoires": [],
-      "remplacees_par_fr3dv2_16": [],
+      "provisoire": true,
+      "pieces_provisoires": [
+       "D13_thigh.L"
+      ],
+      "remplacees_par_fr3dv2_16": [
+       "D13_thigh.L"
+      ],
       "partage": {
        "regle": "moitié chacune : deux coques face à face se partagent la marge à parts égales",
-       "par_coque_cm": 2.6776
+       "par_coque_cm": 2.4773
       },
       "incertitude_hanche": {
        "depend_du_centre_de_hanche": true,
@@ -16531,8 +16587,8 @@
       "mouvement": "flexion",
       "paire": "FR2_sq_main_pouce_bout.L / FR2_sq_cou_r1_couronne",
       "cible": "tete",
-      "cm": 6.5752,
-      "H": 0.04109,
+      "cm": 5.5938,
+      "H": 0.03496,
       "butee_deg": 145.0,
       "combinee": null,
       "temoins": [
@@ -16541,38 +16597,38 @@
         "piece": "FR2_sq_main_pouce_bout.L",
         "os": "FR2_os_pouce_p2.L",
         "point_local": [
-         20.5579,
-         -19.2186,
-         71.7864
+         17.2963,
+         -16.227,
+         68.6013
         ],
         "normale_local": [
-         -0.86305,
-         -0.39294,
-         -0.3174
+         -0.52994,
+         -0.84716,
+         0.03841
         ],
-        "couverture_axe_deg": 0.9
+        "couverture_axe_deg": 0.8
        },
        {
         "role": "fixe",
         "piece": "FR2_sq_cou_r1_couronne",
         "os": "FR2_os_cervicales",
         "point_local": [
-         2.0222,
-         -12.218,
+         1.2952,
+         -13.3383,
          134.3558
         ],
         "normale_local": [
-         0.95774,
-         -0.2399,
-         -0.15866
+         0.57468,
+         -0.77486,
+         -0.26331
         ],
-        "couverture_axe_deg": 5.9
+        "couverture_axe_deg": 6.7
        }
       ],
       "normale_monde": [
-       -0.95774,
-       0.2399,
-       0.15866
+       -0.57468,
+       0.77486,
+       0.26331
       ],
       "axe_repos": {
        "centre": [
@@ -16585,7 +16641,7 @@
         -0.0,
         -0.19509
        ],
-       "normale_sur_axe": 0.90839
+       "normale_sur_axe": 0.51227
       },
       "nature": "locale",
       "course": {
@@ -16610,17 +16666,17 @@
         34.507,
         32.3866,
         30.2302,
-        26.2283,
-        18.8055,
-        11.7991,
-        6.5752
+        28.0501,
+        21.1419,
+        13.2733,
+        5.5938
        ]
       },
       "minimum": {
        "angle_deg": 145.0,
        "au_milieu_de_course": false,
        "a_la_butee": {
-        "cm": 6.5752,
+        "cm": 5.5938,
         "paire": "FR2_sq_main_pouce_bout.L / FR2_sq_cou_r1_couronne"
        }
       },
@@ -16648,7 +16704,7 @@
       "remplacees_par_fr3dv2_16": [],
       "partage": {
        "regle": "moitié chacune : deux coques face à face se partagent la marge à parts égales",
-       "par_coque_cm": 3.2876
+       "par_coque_cm": 2.7969
       },
       "incertitude_hanche": {
        "depend_du_centre_de_hanche": false,
@@ -16796,14 +16852,14 @@
      }
     },
     "flexion+pronation": {
-     "FR2_sq_poignet_butee_flexion.L / FR2_sq_hanche_coque_bande.L": {
+     "FR2_sq_main_pouce_ip_joue_r.L / D13_thigh.L": {
       "module": "B3_coude",
       "cote": "L",
       "mouvement": "flexion+pronation",
-      "paire": "FR2_sq_poignet_butee_flexion.L / FR2_sq_hanche_coque_bande.L",
+      "paire": "FR2_sq_main_pouce_ip_joue_r.L / D13_thigh.L",
       "cible": "bas_du_corps",
-      "cm": 5.4514,
-      "H": 0.03407,
+      "cm": 4.9545,
+      "H": 0.03097,
       "butee_deg": 145.0,
       "combinee": {
        "mouvements": [
@@ -16818,41 +16874,41 @@
       "temoins": [
        {
         "role": "mobile",
-        "piece": "FR2_sq_poignet_butee_flexion.L",
-        "os": "FR2_os_radius.L",
+        "piece": "FR2_sq_main_pouce_ip_joue_r.L",
+        "os": "FR2_os_pouce_p1.L",
         "point_local": [
-         17.7621,
-         -8.7174,
-         80.644
+         17.1955,
+         -14.2023,
+         70.4227
         ],
         "normale_local": [
-         -0.99203,
-         -0.11411,
-         0.05343
+         -0.96636,
+         0.25614,
+         0.02319
         ],
-        "couverture_axe_deg": 11.4
+        "couverture_axe_deg": 2.3
        },
        {
         "role": "fixe",
-        "piece": "FR2_sq_hanche_coque_bande.L",
+        "piece": "D13_thigh.L",
         "os": "FR2_os_femur.L",
         "point_local": [
-         12.3542,
-         -9.3395,
-         80.9353
+         12.4077,
+         -12.9333,
+         70.5376
         ],
         "normale_local": [
-         0.99203,
-         0.11411,
-         -0.05343
+         0.96636,
+         -0.25614,
+         -0.02319
         ],
-        "couverture_axe_deg": 13.6
+        "couverture_axe_deg": 17.8
        }
       ],
       "normale_monde": [
-       -0.99203,
-       -0.11411,
-       0.05343
+       -0.96636,
+       0.25614,
+       0.02319
       ],
       "axe_repos": {
        "centre": [
@@ -16865,7 +16921,7 @@
         -0.0,
         -0.19509
        ],
-       "normale_sur_axe": 0.96254
+       "normale_sur_axe": 0.94327
       },
       "nature": "locale",
       "course": {
@@ -16883,7 +16939,7 @@
         145.0
        ],
        "cm": [
-        5.4514,
+        4.9545,
         5.5085,
         7.1554,
         8.5812,
@@ -16919,16 +16975,24 @@
         "pose": "pronation 81.938°"
        },
        {
+        "articulation": "B5.L",
+        "pose": "repos"
+       },
+       {
         "articulation": "C1.L",
         "pose": "repos"
        }
       ],
-      "provisoire": false,
-      "pieces_provisoires": [],
-      "remplacees_par_fr3dv2_16": [],
+      "provisoire": true,
+      "pieces_provisoires": [
+       "D13_thigh.L"
+      ],
+      "remplacees_par_fr3dv2_16": [
+       "D13_thigh.L"
+      ],
       "partage": {
        "regle": "moitié chacune : deux coques face à face se partagent la marge à parts égales",
-       "par_coque_cm": 2.7257
+       "par_coque_cm": 2.4773
       },
       "incertitude_hanche": {
        "depend_du_centre_de_hanche": true,
@@ -17084,14 +17148,14 @@
       },
       "avant_apres": "hors avant / après : section mesurée sur l'ossature publiée seulement (PR B)"
      },
-     "FR2_sq_main_pouce_ip_joue_c.L / FR2_sq_cou_r1_ergot": {
+     "FR2_sq_main_index_mcp_joue_r.L / FR2_sq_cou_r1_ergot": {
       "module": "B3_coude",
       "cote": "L",
       "mouvement": "flexion+pronation",
-      "paire": "FR2_sq_main_pouce_ip_joue_c.L / FR2_sq_cou_r1_ergot",
+      "paire": "FR2_sq_main_index_mcp_joue_r.L / FR2_sq_cou_r1_ergot",
       "cible": "tete",
-      "cm": 12.011,
-      "H": 0.07507,
+      "cm": 13.715,
+      "H": 0.08572,
       "butee_deg": 145.0,
       "combinee": {
        "mouvements": [
@@ -17106,41 +17170,41 @@
       "temoins": [
        {
         "role": "mobile",
-        "piece": "FR2_sq_main_pouce_ip_joue_c.L",
-        "os": "FR2_os_pouce_p1.L",
+        "piece": "FR2_sq_main_index_mcp_joue_r.L",
+        "os": "FR2_os_main.L",
         "point_local": [
-         21.2544,
-         -17.132,
-         73.2604
+         22.3546,
+         -9.7924,
+         72.2658
         ],
         "normale_local": [
-         0.98791,
-         -0.06633,
-         0.14014
+         0.78799,
+         -0.58231,
+         0.19997
         ],
-        "couverture_axe_deg": 2.2
+        "couverture_axe_deg": 0.6
        },
        {
         "role": "fixe",
         "piece": "FR2_sq_cou_r1_ergot",
         "os": "FR2_os_cervicales",
         "point_local": [
-         -0.0,
-         -13.74,
+         0.1556,
+         -13.6756,
          132.6254
         ],
         "normale_local": [
-         0.0498,
-         -0.74487,
-         -0.66535
+         0.55776,
+         -0.70267,
+         -0.44177
         ],
         "couverture_axe_deg": 0.7
        }
       ],
       "normale_monde": [
-       -0.0498,
-       0.74487,
-       0.66535
+       -0.55776,
+       0.70267,
+       0.44177
       ],
       "axe_repos": {
        "centre": [
@@ -17153,7 +17217,7 @@
         -0.0,
         -0.19509
        ],
-       "normale_sur_axe": 0.99627
+       "normale_sur_axe": 0.81186
       },
       "nature": "locale",
       "course": {
@@ -17179,17 +17243,17 @@
         32.3866,
         30.2302,
         28.0501,
-        24.1883,
-        18.0695,
-        12.011
+        25.2284,
+        20.1403,
+        13.715
        ]
       },
       "minimum": {
        "angle_deg": 145.0,
        "au_milieu_de_course": false,
        "a_la_butee": {
-        "cm": 12.011,
-        "paire": "FR2_sq_main_pouce_ip_joue_c.L / FR2_sq_cou_r1_ergot"
+        "cm": 13.715,
+        "paire": "FR2_sq_main_index_mcp_joue_r.L / FR2_sq_cou_r1_ergot"
        }
       },
       "classe": "conditionnelle",
@@ -17205,10 +17269,6 @@
        {
         "articulation": "B4.L",
         "pose": "pronation 81.938°"
-       },
-       {
-        "articulation": "B5.L",
-        "pose": "repos"
        }
       ],
       "provisoire": false,
@@ -17216,7 +17276,7 @@
       "remplacees_par_fr3dv2_16": [],
       "partage": {
        "regle": "moitié chacune : deux coques face à face se partagent la marge à parts égales",
-       "par_coque_cm": 6.0055
+       "par_coque_cm": 6.8575
       },
       "incertitude_hanche": {
        "depend_du_centre_de_hanche": false,
@@ -17379,54 +17439,54 @@
      }
     },
     "hyperextension": {
-     "FR2_sq_poignet_butee_flexion.L / FR2_sq_hanche_coque_bande.L": {
+     "FR2_sq_main_pouce_ip_joue_r.L / D13_thigh.L": {
       "module": "B3_coude",
       "cote": "L",
       "mouvement": "hyperextension",
-      "paire": "FR2_sq_poignet_butee_flexion.L / FR2_sq_hanche_coque_bande.L",
+      "paire": "FR2_sq_main_pouce_ip_joue_r.L / D13_thigh.L",
       "cible": "bas_du_corps",
-      "cm": 5.4514,
-      "H": 0.03407,
+      "cm": 4.8654,
+      "H": 0.03041,
       "butee_deg": 1.0,
       "combinee": null,
       "temoins": [
        {
         "role": "mobile",
-        "piece": "FR2_sq_poignet_butee_flexion.L",
-        "os": "FR2_os_radius.L",
+        "piece": "FR2_sq_main_pouce_ip_joue_r.L",
+        "os": "FR2_os_pouce_p1.L",
         "point_local": [
-         17.7621,
-         -8.7174,
-         80.644
+         17.1854,
+         -14.2365,
+         70.3801
         ],
         "normale_local": [
-         -0.99203,
-         -0.11411,
-         0.05343
+         -0.98656,
+         0.163,
+         0.01105
         ],
-        "couverture_axe_deg": 11.4
+        "couverture_axe_deg": 2.3
        },
        {
         "role": "fixe",
-        "piece": "FR2_sq_hanche_coque_bande.L",
+        "piece": "D13_thigh.L",
         "os": "FR2_os_femur.L",
         "point_local": [
-         12.3542,
-         -9.3395,
-         80.9353
+         12.4077,
+         -12.9146,
+         70.3216
         ],
         "normale_local": [
-         0.99203,
-         0.11411,
-         -0.05343
+         0.98711,
+         -0.15943,
+         -0.01381
         ],
-        "couverture_axe_deg": 13.6
+        "couverture_axe_deg": 17.8
        }
       ],
       "normale_monde": [
-       -0.99203,
-       -0.11411,
-       0.05343
+       -0.98711,
+       0.15943,
+       0.01381
       ],
       "axe_repos": {
        "centre": [
@@ -17439,7 +17499,7 @@
         -0.0,
         -0.19509
        ],
-       "normale_sur_axe": 0.96254
+       "normale_sur_axe": 0.96545
       },
       "nature": "locale",
       "course": {
@@ -17457,25 +17517,25 @@
         1.0
        ],
        "cm": [
-        5.4514,
-        5.4566,
-        5.4621,
-        5.4678,
-        5.4738,
-        5.48,
-        5.4863,
-        5.4926,
-        5.4989,
-        5.5052,
-        5.5116
+        4.9545,
+        4.9432,
+        4.9324,
+        4.9222,
+        4.9124,
+        4.9032,
+        4.8946,
+        4.8865,
+        4.8789,
+        4.8719,
+        4.8654
        ]
       },
       "minimum": {
-       "angle_deg": 0.0,
-       "au_milieu_de_course": true,
+       "angle_deg": 1.0,
+       "au_milieu_de_course": false,
        "a_la_butee": {
-        "cm": 5.5116,
-        "paire": "FR2_sq_poignet_butee_flexion.L / FR2_sq_hanche_coque_bande.L"
+        "cm": 4.8654,
+        "paire": "FR2_sq_main_pouce_ip_joue_r.L / D13_thigh.L"
        }
       },
       "classe": "conditionnelle",
@@ -17493,16 +17553,24 @@
         "pose": "repos"
        },
        {
+        "articulation": "B5.L",
+        "pose": "repos"
+       },
+       {
         "articulation": "C1.L",
         "pose": "repos"
        }
       ],
-      "provisoire": false,
-      "pieces_provisoires": [],
-      "remplacees_par_fr3dv2_16": [],
+      "provisoire": true,
+      "pieces_provisoires": [
+       "D13_thigh.L"
+      ],
+      "remplacees_par_fr3dv2_16": [
+       "D13_thigh.L"
+      ],
       "partage": {
        "regle": "moitié chacune : deux coques face à face se partagent la marge à parts égales",
-       "par_coque_cm": 2.7257
+       "par_coque_cm": 2.4327
       },
       "incertitude_hanche": {
        "depend_du_centre_de_hanche": true,
@@ -17915,54 +17983,54 @@
    },
    "R": {
     "flexion": {
-     "FR2_sq_poignet_butee_flexion.R / FR2_sq_hanche_coque_bande.R": {
+     "FR2_sq_main_pouce_ip_joue_r.R / D13_thigh.R": {
       "module": "B3_coude",
       "cote": "R",
       "mouvement": "flexion",
-      "paire": "FR2_sq_poignet_butee_flexion.R / FR2_sq_hanche_coque_bande.R",
+      "paire": "FR2_sq_main_pouce_ip_joue_r.R / D13_thigh.R",
       "cible": "bas_du_corps",
-      "cm": 5.3551,
-      "H": 0.03347,
+      "cm": 4.9545,
+      "H": 0.03097,
       "butee_deg": 145.0,
       "combinee": null,
       "temoins": [
        {
         "role": "mobile",
-        "piece": "FR2_sq_poignet_butee_flexion.R",
-        "os": "FR2_os_radius.R",
+        "piece": "FR2_sq_main_pouce_ip_joue_r.R",
+        "os": "FR2_os_pouce_p1.R",
         "point_local": [
-         -17.7621,
-         -4.7352,
-         80.644
+         -17.1955,
+         -14.2023,
+         70.4227
         ],
         "normale_local": [
-         0.9989,
-         0.0,
-         0.04689
+         0.96636,
+         0.25614,
+         0.02319
         ],
-        "couverture_axe_deg": 11.4
+        "couverture_axe_deg": 2.3
        },
        {
         "role": "fixe",
-        "piece": "FR2_sq_hanche_coque_bande.R",
+        "piece": "D13_thigh.R",
         "os": "FR2_os_femur.R",
         "point_local": [
-         -12.3807,
-         -9.7998,
-         81.0573
+         -12.4077,
+         -12.9333,
+         70.5376
         ],
         "normale_local": [
-         -0.9974,
-         -0.06031,
-         -0.03936
+         -0.96636,
+         -0.25614,
+         -0.02319
         ],
-        "couverture_axe_deg": 13.2
+        "couverture_axe_deg": 17.8
        }
       ],
       "normale_monde": [
-       0.9974,
-       0.06031,
-       0.03936
+       0.96636,
+       0.25614,
+       0.02319
       ],
       "axe_repos": {
        "centre": [
@@ -17975,7 +18043,7 @@
         0.0,
         0.19509
        ],
-       "normale_sur_axe": 0.97056
+       "normale_sur_axe": 0.94327
       },
       "nature": "locale",
       "course": {
@@ -17993,7 +18061,7 @@
         145.0
        ],
        "cm": [
-        5.4514,
+        4.9545,
         5.3551,
         6.7759,
         8.5812,
@@ -18007,7 +18075,7 @@
        ]
       },
       "minimum": {
-       "angle_deg": 14.5,
+       "angle_deg": 0.0,
        "au_milieu_de_course": true,
        "a_la_butee": {
         "cm": 22.3636,
@@ -18029,16 +18097,24 @@
         "pose": "repos"
        },
        {
+        "articulation": "B5.R",
+        "pose": "repos"
+       },
+       {
         "articulation": "C1.R",
         "pose": "repos"
        }
       ],
-      "provisoire": false,
-      "pieces_provisoires": [],
-      "remplacees_par_fr3dv2_16": [],
+      "provisoire": true,
+      "pieces_provisoires": [
+       "D13_thigh.R"
+      ],
+      "remplacees_par_fr3dv2_16": [
+       "D13_thigh.R"
+      ],
       "partage": {
        "regle": "moitié chacune : deux coques face à face se partagent la marge à parts égales",
-       "par_coque_cm": 2.6776
+       "par_coque_cm": 2.4773
       },
       "incertitude_hanche": {
        "depend_du_centre_de_hanche": true,
@@ -18185,8 +18261,8 @@
       "mouvement": "flexion",
       "paire": "FR2_sq_main_pouce_bout.R / FR2_sq_cou_r1_couronne",
       "cible": "tete",
-      "cm": 6.5752,
-      "H": 0.04109,
+      "cm": 5.5938,
+      "H": 0.03496,
       "butee_deg": 145.0,
       "combinee": null,
       "temoins": [
@@ -18195,38 +18271,38 @@
         "piece": "FR2_sq_main_pouce_bout.R",
         "os": "FR2_os_pouce_p2.R",
         "point_local": [
-         -20.5579,
-         -19.2186,
-         71.7864
+         -17.2963,
+         -16.227,
+         68.6013
         ],
         "normale_local": [
-         0.86305,
-         -0.39294,
-         -0.3174
+         0.52994,
+         -0.84716,
+         0.03841
         ],
-        "couverture_axe_deg": 0.9
+        "couverture_axe_deg": 0.8
        },
        {
         "role": "fixe",
         "piece": "FR2_sq_cou_r1_couronne",
         "os": "FR2_os_cervicales",
         "point_local": [
-         -2.0222,
-         -12.218,
+         -1.2952,
+         -13.3383,
          134.3558
         ],
         "normale_local": [
-         -0.95774,
-         -0.2399,
-         -0.15866
+         -0.57468,
+         -0.77486,
+         -0.26331
         ],
-        "couverture_axe_deg": 5.9
+        "couverture_axe_deg": 6.7
        }
       ],
       "normale_monde": [
-       0.95774,
-       0.2399,
-       0.15866
+       0.57468,
+       0.77486,
+       0.26331
       ],
       "axe_repos": {
        "centre": [
@@ -18239,7 +18315,7 @@
         0.0,
         0.19509
        ],
-       "normale_sur_axe": 0.90839
+       "normale_sur_axe": 0.51227
       },
       "nature": "locale",
       "course": {
@@ -18264,17 +18340,17 @@
         34.507,
         32.3866,
         30.2302,
-        26.2283,
-        18.8055,
-        11.7991,
-        6.5752
+        28.0501,
+        21.1419,
+        13.2733,
+        5.5938
        ]
       },
       "minimum": {
        "angle_deg": 145.0,
        "au_milieu_de_course": false,
        "a_la_butee": {
-        "cm": 6.5752,
+        "cm": 5.5938,
         "paire": "FR2_sq_main_pouce_bout.R / FR2_sq_cou_r1_couronne"
        }
       },
@@ -18302,7 +18378,7 @@
       "remplacees_par_fr3dv2_16": [],
       "partage": {
        "regle": "moitié chacune : deux coques face à face se partagent la marge à parts égales",
-       "par_coque_cm": 3.2876
+       "par_coque_cm": 2.7969
       },
       "incertitude_hanche": {
        "depend_du_centre_de_hanche": false,
@@ -18450,14 +18526,14 @@
      }
     },
     "flexion+pronation": {
-     "FR2_sq_poignet_butee_flexion.R / FR2_sq_hanche_coque_bande.R": {
+     "FR2_sq_main_pouce_ip_joue_r.R / D13_thigh.R": {
       "module": "B3_coude",
       "cote": "R",
       "mouvement": "flexion+pronation",
-      "paire": "FR2_sq_poignet_butee_flexion.R / FR2_sq_hanche_coque_bande.R",
+      "paire": "FR2_sq_main_pouce_ip_joue_r.R / D13_thigh.R",
       "cible": "bas_du_corps",
-      "cm": 5.4514,
-      "H": 0.03407,
+      "cm": 4.9545,
+      "H": 0.03097,
       "butee_deg": 145.0,
       "combinee": {
        "mouvements": [
@@ -18472,41 +18548,41 @@
       "temoins": [
        {
         "role": "mobile",
-        "piece": "FR2_sq_poignet_butee_flexion.R",
-        "os": "FR2_os_radius.R",
+        "piece": "FR2_sq_main_pouce_ip_joue_r.R",
+        "os": "FR2_os_pouce_p1.R",
         "point_local": [
-         -17.7621,
-         -8.7174,
-         80.644
+         -17.1955,
+         -14.2023,
+         70.4227
         ],
         "normale_local": [
-         0.99203,
-         -0.11411,
-         0.05343
+         0.96636,
+         0.25614,
+         0.02319
         ],
-        "couverture_axe_deg": 11.4
+        "couverture_axe_deg": 2.3
        },
        {
         "role": "fixe",
-        "piece": "FR2_sq_hanche_coque_bande.R",
+        "piece": "D13_thigh.R",
         "os": "FR2_os_femur.R",
         "point_local": [
-         -12.3542,
-         -9.3395,
-         80.9353
+         -12.4077,
+         -12.9333,
+         70.5376
         ],
         "normale_local": [
-         -0.99203,
-         0.11411,
-         -0.05343
+         -0.96636,
+         -0.25614,
+         -0.02319
         ],
-        "couverture_axe_deg": 13.6
+        "couverture_axe_deg": 17.8
        }
       ],
       "normale_monde": [
-       0.99203,
-       -0.11411,
-       0.05343
+       0.96636,
+       0.25614,
+       0.02319
       ],
       "axe_repos": {
        "centre": [
@@ -18519,7 +18595,7 @@
         0.0,
         0.19509
        ],
-       "normale_sur_axe": 0.96254
+       "normale_sur_axe": 0.94327
       },
       "nature": "locale",
       "course": {
@@ -18537,7 +18613,7 @@
         145.0
        ],
        "cm": [
-        5.4514,
+        4.9545,
         5.5085,
         7.1554,
         8.5812,
@@ -18573,16 +18649,24 @@
         "pose": "pronation 81.938°"
        },
        {
+        "articulation": "B5.R",
+        "pose": "repos"
+       },
+       {
         "articulation": "C1.R",
         "pose": "repos"
        }
       ],
-      "provisoire": false,
-      "pieces_provisoires": [],
-      "remplacees_par_fr3dv2_16": [],
+      "provisoire": true,
+      "pieces_provisoires": [
+       "D13_thigh.R"
+      ],
+      "remplacees_par_fr3dv2_16": [
+       "D13_thigh.R"
+      ],
       "partage": {
        "regle": "moitié chacune : deux coques face à face se partagent la marge à parts égales",
-       "par_coque_cm": 2.7257
+       "par_coque_cm": 2.4773
       },
       "incertitude_hanche": {
        "depend_du_centre_de_hanche": true,
@@ -18738,14 +18822,14 @@
       },
       "avant_apres": "hors avant / après : section mesurée sur l'ossature publiée seulement (PR B)"
      },
-     "FR2_sq_main_pouce_ip_joue_c.R / FR2_sq_cou_r1_ergot": {
+     "FR2_sq_main_index_mcp_joue_r.R / FR2_sq_cou_r1_ergot": {
       "module": "B3_coude",
       "cote": "R",
       "mouvement": "flexion+pronation",
-      "paire": "FR2_sq_main_pouce_ip_joue_c.R / FR2_sq_cou_r1_ergot",
+      "paire": "FR2_sq_main_index_mcp_joue_r.R / FR2_sq_cou_r1_ergot",
       "cible": "tete",
-      "cm": 12.011,
-      "H": 0.07507,
+      "cm": 13.715,
+      "H": 0.08572,
       "butee_deg": 145.0,
       "combinee": {
        "mouvements": [
@@ -18760,41 +18844,41 @@
       "temoins": [
        {
         "role": "mobile",
-        "piece": "FR2_sq_main_pouce_ip_joue_c.R",
-        "os": "FR2_os_pouce_p1.R",
+        "piece": "FR2_sq_main_index_mcp_joue_r.R",
+        "os": "FR2_os_main.R",
         "point_local": [
-         -21.2544,
-         -17.132,
-         73.2604
+         -22.3546,
+         -9.7924,
+         72.2658
         ],
         "normale_local": [
-         -0.98791,
-         -0.06633,
-         0.14014
+         -0.78799,
+         -0.58231,
+         0.19997
         ],
-        "couverture_axe_deg": 2.2
+        "couverture_axe_deg": 0.6
        },
        {
         "role": "fixe",
         "piece": "FR2_sq_cou_r1_ergot",
         "os": "FR2_os_cervicales",
         "point_local": [
-         -0.0,
-         -13.74,
+         -0.1556,
+         -13.6756,
          132.6254
         ],
         "normale_local": [
-         -0.0498,
-         -0.74487,
-         -0.66535
+         -0.55776,
+         -0.70267,
+         -0.44177
         ],
         "couverture_axe_deg": 0.7
        }
       ],
       "normale_monde": [
-       0.0498,
-       0.74487,
-       0.66535
+       0.55776,
+       0.70267,
+       0.44177
       ],
       "axe_repos": {
        "centre": [
@@ -18807,7 +18891,7 @@
         0.0,
         0.19509
        ],
-       "normale_sur_axe": 0.99627
+       "normale_sur_axe": 0.81186
       },
       "nature": "locale",
       "course": {
@@ -18833,17 +18917,17 @@
         32.3866,
         30.2302,
         28.0501,
-        24.1883,
-        18.0695,
-        12.011
+        25.2284,
+        20.1403,
+        13.715
        ]
       },
       "minimum": {
        "angle_deg": 145.0,
        "au_milieu_de_course": false,
        "a_la_butee": {
-        "cm": 12.011,
-        "paire": "FR2_sq_main_pouce_ip_joue_c.R / FR2_sq_cou_r1_ergot"
+        "cm": 13.715,
+        "paire": "FR2_sq_main_index_mcp_joue_r.R / FR2_sq_cou_r1_ergot"
        }
       },
       "classe": "conditionnelle",
@@ -18859,10 +18943,6 @@
        {
         "articulation": "B4.R",
         "pose": "pronation 81.938°"
-       },
-       {
-        "articulation": "B5.R",
-        "pose": "repos"
        }
       ],
       "provisoire": false,
@@ -18870,7 +18950,7 @@
       "remplacees_par_fr3dv2_16": [],
       "partage": {
        "regle": "moitié chacune : deux coques face à face se partagent la marge à parts égales",
-       "par_coque_cm": 6.0055
+       "par_coque_cm": 6.8575
       },
       "incertitude_hanche": {
        "depend_du_centre_de_hanche": false,
@@ -19033,54 +19113,54 @@
      }
     },
     "hyperextension": {
-     "FR2_sq_poignet_butee_flexion.R / FR2_sq_hanche_coque_bande.R": {
+     "FR2_sq_main_pouce_ip_joue_r.R / D13_thigh.R": {
       "module": "B3_coude",
       "cote": "R",
       "mouvement": "hyperextension",
-      "paire": "FR2_sq_poignet_butee_flexion.R / FR2_sq_hanche_coque_bande.R",
+      "paire": "FR2_sq_main_pouce_ip_joue_r.R / D13_thigh.R",
       "cible": "bas_du_corps",
-      "cm": 5.4514,
-      "H": 0.03407,
+      "cm": 4.8654,
+      "H": 0.03041,
       "butee_deg": 1.0,
       "combinee": null,
       "temoins": [
        {
         "role": "mobile",
-        "piece": "FR2_sq_poignet_butee_flexion.R",
-        "os": "FR2_os_radius.R",
+        "piece": "FR2_sq_main_pouce_ip_joue_r.R",
+        "os": "FR2_os_pouce_p1.R",
         "point_local": [
-         -17.7621,
-         -8.7174,
-         80.644
+         -17.1854,
+         -14.2365,
+         70.3801
         ],
         "normale_local": [
-         0.99203,
-         -0.11411,
-         0.05343
+         0.98656,
+         0.163,
+         0.01105
         ],
-        "couverture_axe_deg": 11.4
+        "couverture_axe_deg": 2.3
        },
        {
         "role": "fixe",
-        "piece": "FR2_sq_hanche_coque_bande.R",
+        "piece": "D13_thigh.R",
         "os": "FR2_os_femur.R",
         "point_local": [
-         -12.3542,
-         -9.3395,
-         80.9353
+         -12.4077,
+         -12.9146,
+         70.3216
         ],
         "normale_local": [
-         -0.99203,
-         0.11411,
-         -0.05343
+         -0.98711,
+         -0.15943,
+         -0.01381
         ],
-        "couverture_axe_deg": 13.6
+        "couverture_axe_deg": 17.8
        }
       ],
       "normale_monde": [
-       0.99203,
-       -0.11411,
-       0.05343
+       0.98711,
+       0.15943,
+       0.01381
       ],
       "axe_repos": {
        "centre": [
@@ -19093,7 +19173,7 @@
         0.0,
         0.19509
        ],
-       "normale_sur_axe": 0.96254
+       "normale_sur_axe": 0.96545
       },
       "nature": "locale",
       "course": {
@@ -19111,25 +19191,25 @@
         1.0
        ],
        "cm": [
-        5.4514,
-        5.4566,
-        5.4621,
-        5.4678,
-        5.4738,
-        5.48,
-        5.4863,
-        5.4926,
-        5.4989,
-        5.5052,
-        5.5116
+        4.9545,
+        4.9432,
+        4.9324,
+        4.9222,
+        4.9124,
+        4.9032,
+        4.8946,
+        4.8865,
+        4.8789,
+        4.8719,
+        4.8654
        ]
       },
       "minimum": {
-       "angle_deg": 0.0,
-       "au_milieu_de_course": true,
+       "angle_deg": 1.0,
+       "au_milieu_de_course": false,
        "a_la_butee": {
-        "cm": 5.5116,
-        "paire": "FR2_sq_poignet_butee_flexion.R / FR2_sq_hanche_coque_bande.R"
+        "cm": 4.8654,
+        "paire": "FR2_sq_main_pouce_ip_joue_r.R / D13_thigh.R"
        }
       },
       "classe": "conditionnelle",
@@ -19147,16 +19227,24 @@
         "pose": "repos"
        },
        {
+        "articulation": "B5.R",
+        "pose": "repos"
+       },
+       {
         "articulation": "C1.R",
         "pose": "repos"
        }
       ],
-      "provisoire": false,
-      "pieces_provisoires": [],
-      "remplacees_par_fr3dv2_16": [],
+      "provisoire": true,
+      "pieces_provisoires": [
+       "D13_thigh.R"
+      ],
+      "remplacees_par_fr3dv2_16": [
+       "D13_thigh.R"
+      ],
       "partage": {
        "regle": "moitié chacune : deux coques face à face se partagent la marge à parts égales",
-       "par_coque_cm": 2.7257
+       "par_coque_cm": 2.4327
       },
       "incertitude_hanche": {
        "depend_du_centre_de_hanche": true,
@@ -20269,14 +20357,14 @@
       },
       "avant_apres": "hors avant / après : section mesurée sur l'ossature publiée seulement (PR B)"
      },
-     "FR2_sq_main_pouce_ip_joue_c.L / D13_chest": {
+     "FR2_sq_main_paume.L / D13_chest": {
       "module": "B4_poignet",
       "cote": "L",
       "mouvement": "extension+inclinaison_radiale",
-      "paire": "FR2_sq_main_pouce_ip_joue_c.L / D13_chest",
+      "paire": "FR2_sq_main_paume.L / D13_chest",
       "cible": "torse",
-      "cm": 21.9619,
-      "H": 0.13726,
+      "cm": 22.6306,
+      "H": 0.14144,
       "butee_deg": 72.0,
       "combinee": {
        "mouvements": [
@@ -20291,41 +20379,41 @@
       "temoins": [
        {
         "role": "mobile",
-        "piece": "FR2_sq_main_pouce_ip_joue_c.L",
-        "os": "FR2_os_pouce_p1.L",
+        "piece": "FR2_sq_main_paume.L",
+        "os": "FR2_os_main.L",
         "point_local": [
-         21.2544,
-         -17.132,
-         73.2604
+         21.0258,
+         -9.7924,
+         77.1143
         ],
         "normale_local": [
-         0.7034,
-         -0.40053,
-         0.58721
+         0.55267,
+         -0.42474,
+         0.71705
         ],
-        "couverture_axe_deg": 8.2
+        "couverture_axe_deg": 25.1
        },
        {
         "role": "fixe",
         "piece": "D13_chest",
         "os": "FR2_os_thorax",
         "point_local": [
-         7.6809,
+         4.6419,
          -9.5716,
-         117.8139
+         108.0674
         ],
         "normale_local": [
-         0.32593,
-         -0.93078,
-         -0.16557
+         0.49872,
+         -0.86198,
+         -0.09093
         ],
-        "couverture_axe_deg": 44.6
+        "couverture_axe_deg": 11.9
        }
       ],
       "normale_monde": [
-       -0.32593,
-       0.93078,
-       0.16557
+       -0.49872,
+       0.86198,
+       0.09093
       ],
       "axe_repos": {
        "centre": [
@@ -20338,7 +20426,7 @@
         1.0,
         0.0
        ],
-       "normale_sur_axe": 0.40053
+       "normale_sur_axe": 0.42474
       },
       "nature": "locale",
       "course": {
@@ -20364,17 +20452,17 @@
         23.5376,
         23.4219,
         23.295,
-        22.989,
-        22.4592,
-        21.9619
+        23.1622,
+        22.9196,
+        22.6306
        ]
       },
       "minimum": {
        "angle_deg": 72.0,
        "au_milieu_de_course": false,
        "a_la_butee": {
-        "cm": 21.9619,
-        "paire": "FR2_sq_main_pouce_ip_joue_c.L / D13_chest"
+        "cm": 22.6306,
+        "paire": "FR2_sq_main_paume.L / D13_chest"
        }
       },
       "classe": "conditionnelle",
@@ -20386,10 +20474,6 @@
        {
         "articulation": "B3.L",
         "pose": "90°"
-       },
-       {
-        "articulation": "B5.L",
-        "pose": "repos"
        }
       ],
       "provisoire": true,
@@ -20399,7 +20483,7 @@
       "remplacees_par_fr3dv2_16": [],
       "partage": {
        "regle": "moitié chacune : deux coques face à face se partagent la marge à parts égales",
-       "par_coque_cm": 10.9809
+       "par_coque_cm": 11.3153
       },
       "incertitude_hanche": {
        "depend_du_centre_de_hanche": false,
@@ -20421,54 +20505,54 @@
      }
     },
     "flexion": {
-     "FR2_sq_main_pouce_cmc_manchon.L / D13_forearm.L": {
+     "FR2_sq_main_pouce_mcp_joue_r.L / D13_forearm.L": {
       "module": "B4_poignet",
       "cote": "L",
       "mouvement": "flexion",
-      "paire": "FR2_sq_main_pouce_cmc_manchon.L / D13_forearm.L",
+      "paire": "FR2_sq_main_pouce_mcp_joue_r.L / D13_forearm.L",
       "cible": "avant_bras",
-      "cm": 10.6559,
-      "H": 0.0666,
+      "cm": 10.2163,
+      "H": 0.06385,
       "butee_deg": 81.938,
       "combinee": null,
       "temoins": [
        {
         "role": "mobile",
-        "piece": "FR2_sq_main_pouce_cmc_manchon.L",
+        "piece": "FR2_sq_main_pouce_mcp_joue_r.L",
         "os": "FR2_os_pouce_mc.L",
         "point_local": [
-         18.9623,
-         -10.3174,
-         76.3872
+         17.9198,
+         -12.219,
+         73.299
         ],
         "normale_local": [
-         -0.99602,
-         0.06999,
-         -0.05518
+         -0.93098,
+         0.30762,
+         0.19659
         ],
-        "couverture_axe_deg": 19.7
+        "couverture_axe_deg": 3.5
        },
        {
         "role": "fixe",
         "piece": "D13_forearm.L",
         "os": "FR2_os_avant_bras.L",
         "point_local": [
-         14.4182,
-         -9.5716,
-         90.3246
+         13.9398,
+         -9.0763,
+         90.1964
         ],
         "normale_local": [
-         0.19432,
-         -0.06999,
-         -0.97844
+         -0.06409,
+         -0.30762,
+         -0.94935
         ],
         "couverture_axe_deg": 28.2
        }
       ],
       "normale_monde": [
-       0.01395,
-       0.99755,
-       -0.06859
+       0.30331,
+       0.91861,
+       -0.25331
       ],
       "axe_repos": {
        "centre": [
@@ -20481,7 +20565,7 @@
         1.0,
         0.0
        ],
-       "normale_sur_axe": 0.06999
+       "normale_sur_axe": 0.30762
       },
       "nature": "locale",
       "course": {
@@ -20500,24 +20584,24 @@
        ],
        "cm": [
         13.7287,
-        13.5829,
-        13.3649,
-        13.1147,
-        12.8377,
-        12.5393,
-        12.2258,
-        11.9034,
-        11.5674,
-        11.1113,
-        10.6559
+        13.583,
+        13.3738,
+        13.1275,
+        12.8492,
+        12.5476,
+        12.2281,
+        11.897,
+        11.563,
+        11.0878,
+        10.2163
        ]
       },
       "minimum": {
        "angle_deg": 81.938,
        "au_milieu_de_course": false,
        "a_la_butee": {
-        "cm": 10.6559,
-        "paire": "FR2_sq_main_pouce_cmc_manchon.L / D13_forearm.L"
+        "cm": 10.2163,
+        "paire": "FR2_sq_main_pouce_mcp_joue_r.L / D13_forearm.L"
        }
       },
       "classe": "conditionnelle",
@@ -20534,7 +20618,7 @@
       "remplacees_par_fr3dv2_16": [],
       "partage": {
        "regle": "moitié chacune : deux coques face à face se partagent la marge à parts égales",
-       "par_coque_cm": 5.328
+       "par_coque_cm": 5.1082
       },
       "incertitude_hanche": {
        "depend_du_centre_de_hanche": false,
@@ -20695,54 +20779,54 @@
       },
       "avant_apres": "hors avant / après : section mesurée sur l'ossature publiée seulement (PR B)"
      },
-     "FR2_sq_main_pouce_mcp_joue_r.L / FR2_sq_lombaire_r4_couronne": {
+     "FR2_sq_main_pouce_bout.L / FR2_sq_lombaire_r4_couronne": {
       "module": "B4_poignet",
       "cote": "L",
       "mouvement": "flexion",
-      "paire": "FR2_sq_main_pouce_mcp_joue_r.L / FR2_sq_lombaire_r4_couronne",
+      "paire": "FR2_sq_main_pouce_bout.L / FR2_sq_lombaire_r4_couronne",
       "cible": "torse",
-      "cm": 19.0522,
-      "H": 0.11908,
+      "cm": 15.1377,
+      "H": 0.09461,
       "butee_deg": 81.938,
       "combinee": null,
       "temoins": [
        {
         "role": "mobile",
-        "piece": "FR2_sq_main_pouce_mcp_joue_r.L",
-        "os": "FR2_os_pouce_mc.L",
+        "piece": "FR2_sq_main_pouce_bout.L",
+        "os": "FR2_os_pouce_p2.L",
         "point_local": [
-         19.2394,
-         -14.1307,
-         74.4
+         17.1733,
+         -15.9459,
+         68.5101
         ],
         "normale_local": [
-         -0.87403,
-         0.04687,
-         -0.48361
+         -0.95341,
+         0.17337,
+         -0.24689
         ],
-        "couverture_axe_deg": 10.3
+        "couverture_axe_deg": 2.5
        },
        {
         "role": "fixe",
         "piece": "FR2_sq_lombaire_r4_couronne",
         "os": "FR2_os_thorax",
         "point_local": [
-         0.8763,
-         -11.4057,
+         0.4468,
+         -11.536,
          105.73
         ],
         "normale_local": [
-         0.41677,
-         -0.89957,
-         0.13069
+         0.15595,
+         -0.96566,
+         0.20778
         ],
         "couverture_axe_deg": 10.7
        }
       ],
       "normale_monde": [
-       -0.41677,
-       0.89957,
-       -0.13069
+       -0.15595,
+       0.96566,
+       -0.20778
       ],
       "axe_repos": {
        "centre": [
@@ -20755,7 +20839,7 @@
         1.0,
         0.0
        ],
-       "normale_sur_axe": 0.04687
+       "normale_sur_axe": 0.17337
       },
       "nature": "locale",
       "course": {
@@ -20778,20 +20862,20 @@
         22.5357,
         22.2864,
         22.0122,
-        21.7177,
-        21.4083,
-        21.0809,
-        20.3724,
-        19.6882,
-        19.0522
+        21.6326,
+        20.6313,
+        19.2849,
+        17.9407,
+        16.6019,
+        15.1377
        ]
       },
       "minimum": {
        "angle_deg": 81.938,
        "au_milieu_de_course": false,
        "a_la_butee": {
-        "cm": 19.0522,
-        "paire": "FR2_sq_main_pouce_mcp_joue_r.L / FR2_sq_lombaire_r4_couronne"
+        "cm": 15.1377,
+        "paire": "FR2_sq_main_pouce_bout.L / FR2_sq_lombaire_r4_couronne"
        }
       },
       "classe": "conditionnelle",
@@ -20814,7 +20898,7 @@
       "remplacees_par_fr3dv2_16": [],
       "partage": {
        "regle": "moitié chacune : deux coques face à face se partagent la marge à parts égales",
-       "par_coque_cm": 9.5261
+       "par_coque_cm": 7.5689
       },
       "incertitude_hanche": {
        "depend_du_centre_de_hanche": false,
@@ -20835,14 +20919,14 @@
      }
     },
     "flexion+inclinaison_cubitale": {
-     "FR2_sq_main_pouce_cmc_manchon.L / D13_forearm.L": {
+     "FR2_sq_main_pouce_mcp_joue_r.L / D13_forearm.L": {
       "module": "B4_poignet",
       "cote": "L",
       "mouvement": "flexion+inclinaison_cubitale",
-      "paire": "FR2_sq_main_pouce_cmc_manchon.L / D13_forearm.L",
+      "paire": "FR2_sq_main_pouce_mcp_joue_r.L / D13_forearm.L",
       "cible": "avant_bras",
-      "cm": 10.9375,
-      "H": 0.06836,
+      "cm": 10.7932,
+      "H": 0.06746,
       "butee_deg": 81.938,
       "combinee": {
        "mouvements": [
@@ -20857,19 +20941,19 @@
       "temoins": [
        {
         "role": "mobile",
-        "piece": "FR2_sq_main_pouce_cmc_manchon.L",
+        "piece": "FR2_sq_main_pouce_mcp_joue_r.L",
         "os": "FR2_os_pouce_mc.L",
         "point_local": [
-         18.9698,
-         -10.2394,
-         76.3856
+         17.9544,
+         -12.1856,
+         73.4128
         ],
         "normale_local": [
-         -0.98854,
-         0.14993,
-         -0.01767
+         -0.911,
+         0.31177,
+         0.26995
         ],
-        "couverture_axe_deg": 19.7
+        "couverture_axe_deg": 3.5
        },
        {
         "role": "fixe",
@@ -20877,21 +20961,21 @@
         "os": "FR2_os_avant_bras.L",
         "point_local": [
          13.8475,
-         -8.1577,
+         -8.4187,
          90.1717
         ],
         "normale_local": [
-         0.11642,
+         -0.22211,
          0.0,
-         -0.9932
+         -0.97502
         ],
         "couverture_axe_deg": 12.4
        }
       ],
       "normale_monde": [
-       0.07805,
-       0.99683,
-       0.01553
+       0.40022,
+       0.91296,
+       0.07961
       ],
       "axe_repos": {
        "centre": [
@@ -20904,7 +20988,7 @@
         1.0,
         0.0
        ],
-       "normale_sur_axe": 0.14993
+       "normale_sur_axe": 0.31177
       },
       "nature": "locale",
       "course": {
@@ -20923,8 +21007,8 @@
        ],
        "cm": [
         13.7287,
-        13.7757,
-        13.7327,
+        13.7794,
+        13.7512,
         13.4726,
         13.0862,
         12.7008,
@@ -20932,15 +21016,15 @@
         11.9985,
         11.7109,
         11.482,
-        10.9375
+        10.7932
        ]
       },
       "minimum": {
        "angle_deg": 81.938,
        "au_milieu_de_course": false,
        "a_la_butee": {
-        "cm": 10.9375,
-        "paire": "FR2_sq_main_pouce_cmc_manchon.L / D13_forearm.L"
+        "cm": 10.7932,
+        "paire": "FR2_sq_main_pouce_mcp_joue_r.L / D13_forearm.L"
        }
       },
       "classe": "conditionnelle",
@@ -20957,7 +21041,7 @@
       "remplacees_par_fr3dv2_16": [],
       "partage": {
        "regle": "moitié chacune : deux coques face à face se partagent la marge à parts égales",
-       "par_coque_cm": 5.4688
+       "par_coque_cm": 5.3966
       },
       "incertitude_hanche": {
        "depend_du_centre_de_hanche": false,
@@ -21133,14 +21217,14 @@
       },
       "avant_apres": "hors avant / après : section mesurée sur l'ossature publiée seulement (PR B)"
      },
-     "FR2_sq_main_auriculaire_ipd_joue_c.L / FR2_sq_hanche_butee_flexion.L": {
+     "FR2_sq_main_pouce_bout.L / FR2_sq_lombaire_r4_plateau": {
       "module": "B4_poignet",
       "cote": "L",
       "mouvement": "flexion+inclinaison_cubitale",
-      "paire": "FR2_sq_main_auriculaire_ipd_joue_c.L / FR2_sq_hanche_butee_flexion.L",
+      "paire": "FR2_sq_main_pouce_bout.L / FR2_sq_lombaire_r4_plateau",
       "cible": "torse",
-      "cm": 17.4973,
-      "H": 0.10936,
+      "cm": 15.1665,
+      "H": 0.09479,
       "butee_deg": 81.938,
       "combinee": {
        "mouvements": [
@@ -21155,41 +21239,41 @@
       "temoins": [
        {
         "role": "mobile",
-        "piece": "FR2_sq_main_auriculaire_ipd_joue_c.L",
-        "os": "FR2_os_auriculaire_p2.L",
+        "piece": "FR2_sq_main_pouce_bout.L",
+        "os": "FR2_os_pouce_p2.L",
         "point_local": [
-         22.243,
-         -3.4424,
-         67.8402
+         17.1478,
+         -15.9847,
+         68.5959
         ],
         "normale_local": [
-         -0.87828,
-         0.35854,
-         -0.31636
+         -0.99023,
+         0.07252,
+         -0.11914
         ],
-        "couverture_axe_deg": 6.1
+        "couverture_axe_deg": 2.5
        },
        {
         "role": "fixe",
-        "piece": "FR2_sq_hanche_butee_flexion.L",
-        "os": "FR2_os_bassin",
+        "piece": "FR2_sq_lombaire_r4_plateau",
+        "os": "FR2_os_lombaire_3",
         "point_local": [
-         8.8423,
-         -14.0803,
-         85.1718
+         0.1272,
+         -11.6937,
+         101.75
         ],
         "normale_local": [
-         -0.0,
-         -0.93599,
-         0.35202
+         0.04906,
+         -0.99879,
+         -0.00418
         ],
-        "couverture_axe_deg": 0.0
+        "couverture_axe_deg": 8.9
        }
       ],
       "normale_monde": [
-       0.0,
-       0.93599,
-       -0.35202
+       -0.04906,
+       0.99879,
+       0.00418
       ],
       "axe_repos": {
        "centre": [
@@ -21202,7 +21286,7 @@
         1.0,
         0.0
        ],
-       "normale_sur_axe": 0.35854
+       "normale_sur_axe": 0.07252
       },
       "nature": "locale",
       "course": {
@@ -21227,26 +21311,22 @@
         21.2954,
         20.9174,
         20.5808,
-        20.2944,
-        19.7601,
-        18.8477,
-        17.4973
+        20.2619,
+        18.6744,
+        17.0385,
+        15.1665
        ]
       },
       "minimum": {
        "angle_deg": 81.938,
        "au_milieu_de_course": false,
        "a_la_butee": {
-        "cm": 17.4973,
-        "paire": "FR2_sq_main_auriculaire_ipd_joue_c.L / FR2_sq_hanche_butee_flexion.L"
+        "cm": 15.1665,
+        "paire": "FR2_sq_main_pouce_bout.L / FR2_sq_lombaire_r4_plateau"
        }
       },
       "classe": "conditionnelle",
       "conditions": [
-       {
-        "articulation": "A1",
-        "pose": "repos"
-       },
        {
         "articulation": "B2.L",
         "pose": "repos"
@@ -21265,7 +21345,7 @@
       "remplacees_par_fr3dv2_16": [],
       "partage": {
        "regle": "moitié chacune : deux coques face à face se partagent la marge à parts égales",
-       "par_coque_cm": 8.7486
+       "par_coque_cm": 7.5832
       },
       "incertitude_hanche": {
        "depend_du_centre_de_hanche": false,
@@ -21965,54 +22045,54 @@
       },
       "avant_apres": "hors avant / après : section mesurée sur l'ossature publiée seulement (PR B)"
      },
-     "FR2_sq_main_pouce_ip_joue_r.L / D13_chest": {
+     "FR2_sq_main_pouce_cmc_manchon.L / D13_chest": {
       "module": "B4_poignet",
       "cote": "L",
       "mouvement": "inclinaison_radiale",
-      "paire": "FR2_sq_main_pouce_ip_joue_r.L / D13_chest",
+      "paire": "FR2_sq_main_pouce_cmc_manchon.L / D13_chest",
       "cible": "torse",
-      "cm": 21.9343,
-      "H": 0.13709,
+      "cm": 22.1189,
+      "H": 0.13824,
       "butee_deg": 22.125,
       "combinee": null,
       "temoins": [
        {
         "role": "mobile",
-        "piece": "FR2_sq_main_pouce_ip_joue_r.L",
-        "os": "FR2_os_pouce_p1.L",
+        "piece": "FR2_sq_main_pouce_cmc_manchon.L",
+        "os": "FR2_os_pouce_mc.L",
         "point_local": [
-         20.3288,
-         -17.5209,
-         73.7097
+         19.1201,
+         -10.6412,
+         77.2366
         ],
         "normale_local": [
-         -0.30428,
-         -0.57058,
-         0.76279
+         -0.50454,
+         -0.5035,
+         0.70137
         ],
-        "couverture_axe_deg": 4.8
+        "couverture_axe_deg": 15.5
        },
        {
         "role": "fixe",
         "piece": "D13_chest",
         "os": "FR2_os_thorax",
         "point_local": [
-         7.6809,
+         4.6267,
          -9.5716,
-         117.8139
+         107.984
         ],
         "normale_local": [
-         0.19987,
-         -0.96201,
-         -0.18599
+         0.39111,
+         -0.91618,
+         -0.08746
         ],
-        "couverture_axe_deg": 27.0
+        "couverture_axe_deg": 42.3
        }
       ],
       "normale_monde": [
-       -0.19987,
-       0.96201,
-       0.18599
+       -0.39111,
+       0.91618,
+       0.08746
       ],
       "axe_repos": {
        "centre": [
@@ -22025,7 +22105,7 @@
         0.0,
         -0.25882
        ],
-       "normale_sur_axe": 0.09649
+       "normale_sur_axe": 0.30582
       },
       "nature": "locale",
       "course": {
@@ -22046,22 +22126,22 @@
         22.943,
         23.0969,
         23.2498,
-        23.2399,
-        23.0978,
-        22.9511,
-        22.7906,
-        22.6287,
-        22.4668,
-        22.3051,
-        21.9343
+        23.2249,
+        23.0785,
+        22.9312,
+        22.7787,
+        22.6148,
+        22.4507,
+        22.2854,
+        22.1189
        ]
       },
       "minimum": {
        "angle_deg": 22.125,
        "au_milieu_de_course": false,
        "a_la_butee": {
-        "cm": 21.9343,
-        "paire": "FR2_sq_main_pouce_ip_joue_r.L / D13_chest"
+        "cm": 22.1189,
+        "paire": "FR2_sq_main_pouce_cmc_manchon.L / D13_chest"
        }
       },
       "classe": "conditionnelle",
@@ -22086,7 +22166,7 @@
       "remplacees_par_fr3dv2_16": [],
       "partage": {
        "regle": "moitié chacune : deux coques face à face se partagent la marge à parts égales",
-       "par_coque_cm": 10.9672
+       "par_coque_cm": 11.0595
       },
       "incertitude_hanche": {
        "depend_du_centre_de_hanche": false,
@@ -22319,17 +22399,17 @@
         26.7681,
         27.017,
         27.2913,
-        27.4672,
-        27.0994,
-        26.7386,
-        26.3945
+        27.506,
+        27.1187,
+        26.7429,
+        26.3817
        ]
       },
       "minimum": {
        "angle_deg": 0.0,
        "au_milieu_de_course": true,
        "a_la_butee": {
-        "cm": 26.3945,
+        "cm": 26.3817,
         "paire": "FR2_sq_main_pouce_cmc_manchon.L / FR2_sq_hanche_coque_haut.L"
        }
       },
@@ -22382,8 +22462,8 @@
       "mouvement": "pronation",
       "paire": "FR2_sq_main_pouce_cmc_manchon.L / FR2_sq_lombaire_r4_plateau",
       "cible": "torse",
-      "cm": 22.6443,
-      "H": 0.14153,
+      "cm": 22.655,
+      "H": 0.14159,
       "butee_deg": 81.938,
       "combinee": null,
       "temoins": [
@@ -22392,16 +22472,16 @@
         "piece": "FR2_sq_main_pouce_cmc_manchon.L",
         "os": "FR2_os_pouce_mc.L",
         "point_local": [
-         19.2288,
-         -10.5397,
-         77.3533
+         19.1248,
+         -10.5051,
+         77.3127
         ],
         "normale_local": [
-         -0.3132,
-         -0.38786,
-         0.86688
+         -0.36849,
+         -0.37203,
+         0.85194
         ],
-        "couverture_axe_deg": 17.2
+        "couverture_axe_deg": 17.4
        },
        {
         "role": "fixe",
@@ -22410,20 +22490,20 @@
         "point_local": [
          1.1172,
          -11.4202,
-         101.75
+         102.15
         ],
         "normale_local": [
-         0.45356,
-         -0.89122,
-         -0.00091
+         0.4539,
+         -0.89105,
+         0.00195
         ],
         "couverture_axe_deg": 2.1
        }
       ],
       "normale_monde": [
-       -0.45356,
-       0.89122,
-       0.00091
+       -0.4539,
+       0.89105,
+       -0.00195
       ],
       "axe_repos": {
        "centre": [
@@ -22436,7 +22516,7 @@
         0.0,
         -0.96593
        ],
-       "normale_sur_axe": 0.9184
+       "normale_sur_axe": 0.91829
       },
       "nature": "locale",
       "course": {
@@ -22457,18 +22537,18 @@
         22.943,
         23.0388,
         23.1787,
-        23.077,
-        22.9099,
-        22.7796,
-        22.6917,
-        22.6461,
-        22.6443,
-        22.68,
+        23.0695,
+        22.901,
+        22.7738,
+        22.691,
+        22.655,
+        22.6607,
+        22.6837,
         22.7494
        ]
       },
       "minimum": {
-       "angle_deg": 65.55,
+       "angle_deg": 57.357,
        "au_milieu_de_course": true,
        "a_la_butee": {
         "cm": 22.7494,
@@ -22495,7 +22575,7 @@
       "remplacees_par_fr3dv2_16": [],
       "partage": {
        "regle": "moitié chacune : deux coques face à face se partagent la marge à parts égales",
-       "par_coque_cm": 11.3222
+       "par_coque_cm": 11.3275
       },
       "incertitude_hanche": {
        "depend_du_centre_de_hanche": false,
@@ -23625,14 +23705,14 @@
       },
       "avant_apres": "hors avant / après : section mesurée sur l'ossature publiée seulement (PR B)"
      },
-     "FR2_sq_main_pouce_ip_joue_c.R / D13_chest": {
+     "FR2_sq_main_paume.R / D13_chest": {
       "module": "B4_poignet",
       "cote": "R",
       "mouvement": "extension+inclinaison_radiale",
-      "paire": "FR2_sq_main_pouce_ip_joue_c.R / D13_chest",
+      "paire": "FR2_sq_main_paume.R / D13_chest",
       "cible": "torse",
-      "cm": 21.9619,
-      "H": 0.13726,
+      "cm": 22.6306,
+      "H": 0.14144,
       "butee_deg": 72.0,
       "combinee": {
        "mouvements": [
@@ -23647,41 +23727,41 @@
       "temoins": [
        {
         "role": "mobile",
-        "piece": "FR2_sq_main_pouce_ip_joue_c.R",
-        "os": "FR2_os_pouce_p1.R",
+        "piece": "FR2_sq_main_paume.R",
+        "os": "FR2_os_main.R",
         "point_local": [
-         -21.2544,
-         -17.132,
-         73.2604
+         -21.0258,
+         -9.7924,
+         77.1143
         ],
         "normale_local": [
-         -0.7034,
-         -0.40053,
-         0.58721
+         -0.55267,
+         -0.42474,
+         0.71705
         ],
-        "couverture_axe_deg": 8.2
+        "couverture_axe_deg": 25.1
        },
        {
         "role": "fixe",
         "piece": "D13_chest",
         "os": "FR2_os_thorax",
         "point_local": [
-         -7.6809,
+         -4.6419,
          -9.5716,
-         117.8139
+         108.0674
         ],
         "normale_local": [
-         -0.32593,
-         -0.93078,
-         -0.16557
+         -0.49872,
+         -0.86198,
+         -0.09093
         ],
-        "couverture_axe_deg": 44.6
+        "couverture_axe_deg": 11.9
        }
       ],
       "normale_monde": [
-       0.32593,
-       0.93078,
-       0.16557
+       0.49872,
+       0.86198,
+       0.09093
       ],
       "axe_repos": {
        "centre": [
@@ -23694,7 +23774,7 @@
         -1.0,
         -0.0
        ],
-       "normale_sur_axe": 0.40053
+       "normale_sur_axe": 0.42474
       },
       "nature": "locale",
       "course": {
@@ -23720,17 +23800,17 @@
         23.5376,
         23.4219,
         23.295,
-        22.989,
-        22.4592,
-        21.9619
+        23.1622,
+        22.9196,
+        22.6306
        ]
       },
       "minimum": {
        "angle_deg": 72.0,
        "au_milieu_de_course": false,
        "a_la_butee": {
-        "cm": 21.9619,
-        "paire": "FR2_sq_main_pouce_ip_joue_c.R / D13_chest"
+        "cm": 22.6306,
+        "paire": "FR2_sq_main_paume.R / D13_chest"
        }
       },
       "classe": "conditionnelle",
@@ -23742,10 +23822,6 @@
        {
         "articulation": "B3.R",
         "pose": "90°"
-       },
-       {
-        "articulation": "B5.R",
-        "pose": "repos"
        }
       ],
       "provisoire": true,
@@ -23755,7 +23831,7 @@
       "remplacees_par_fr3dv2_16": [],
       "partage": {
        "regle": "moitié chacune : deux coques face à face se partagent la marge à parts égales",
-       "par_coque_cm": 10.9809
+       "par_coque_cm": 11.3153
       },
       "incertitude_hanche": {
        "depend_du_centre_de_hanche": false,
@@ -23777,54 +23853,54 @@
      }
     },
     "flexion": {
-     "FR2_sq_main_pouce_cmc_manchon.R / D13_forearm.R": {
+     "FR2_sq_main_pouce_mcp_joue_r.R / D13_forearm.R": {
       "module": "B4_poignet",
       "cote": "R",
       "mouvement": "flexion",
-      "paire": "FR2_sq_main_pouce_cmc_manchon.R / D13_forearm.R",
+      "paire": "FR2_sq_main_pouce_mcp_joue_r.R / D13_forearm.R",
       "cible": "avant_bras",
-      "cm": 10.6559,
-      "H": 0.0666,
+      "cm": 10.2163,
+      "H": 0.06385,
       "butee_deg": 81.938,
       "combinee": null,
       "temoins": [
        {
         "role": "mobile",
-        "piece": "FR2_sq_main_pouce_cmc_manchon.R",
+        "piece": "FR2_sq_main_pouce_mcp_joue_r.R",
         "os": "FR2_os_pouce_mc.R",
         "point_local": [
-         -18.9623,
-         -10.3174,
-         76.3872
+         -17.9198,
+         -12.219,
+         73.299
         ],
         "normale_local": [
-         0.99602,
-         0.06999,
-         -0.05518
+         0.93098,
+         0.30762,
+         0.19659
         ],
-        "couverture_axe_deg": 19.7
+        "couverture_axe_deg": 3.5
        },
        {
         "role": "fixe",
         "piece": "D13_forearm.R",
         "os": "FR2_os_avant_bras.R",
         "point_local": [
-         -14.4182,
-         -9.5716,
-         90.3246
+         -13.9398,
+         -9.0763,
+         90.1964
         ],
         "normale_local": [
-         -0.19432,
-         -0.06999,
-         -0.97844
+         0.06409,
+         -0.30762,
+         -0.94935
         ],
         "couverture_axe_deg": 28.2
        }
       ],
       "normale_monde": [
-       -0.01395,
-       0.99755,
-       -0.06859
+       -0.30331,
+       0.91861,
+       -0.25331
       ],
       "axe_repos": {
        "centre": [
@@ -23837,7 +23913,7 @@
         -1.0,
         -0.0
        ],
-       "normale_sur_axe": 0.06999
+       "normale_sur_axe": 0.30762
       },
       "nature": "locale",
       "course": {
@@ -23856,24 +23932,24 @@
        ],
        "cm": [
         13.7287,
-        13.5829,
-        13.3649,
-        13.1147,
-        12.8377,
-        12.5393,
-        12.2258,
-        11.9034,
-        11.5674,
-        11.1113,
-        10.6559
+        13.583,
+        13.3738,
+        13.1275,
+        12.8492,
+        12.5476,
+        12.2281,
+        11.897,
+        11.563,
+        11.0878,
+        10.2163
        ]
       },
       "minimum": {
        "angle_deg": 81.938,
        "au_milieu_de_course": false,
        "a_la_butee": {
-        "cm": 10.6559,
-        "paire": "FR2_sq_main_pouce_cmc_manchon.R / D13_forearm.R"
+        "cm": 10.2163,
+        "paire": "FR2_sq_main_pouce_mcp_joue_r.R / D13_forearm.R"
        }
       },
       "classe": "conditionnelle",
@@ -23890,7 +23966,7 @@
       "remplacees_par_fr3dv2_16": [],
       "partage": {
        "regle": "moitié chacune : deux coques face à face se partagent la marge à parts égales",
-       "par_coque_cm": 5.328
+       "par_coque_cm": 5.1082
       },
       "incertitude_hanche": {
        "depend_du_centre_de_hanche": false,
@@ -24051,54 +24127,54 @@
       },
       "avant_apres": "hors avant / après : section mesurée sur l'ossature publiée seulement (PR B)"
      },
-     "FR2_sq_main_pouce_mcp_joue_r.R / FR2_sq_lombaire_r4_couronne": {
+     "FR2_sq_main_pouce_bout.R / FR2_sq_lombaire_r4_couronne": {
       "module": "B4_poignet",
       "cote": "R",
       "mouvement": "flexion",
-      "paire": "FR2_sq_main_pouce_mcp_joue_r.R / FR2_sq_lombaire_r4_couronne",
+      "paire": "FR2_sq_main_pouce_bout.R / FR2_sq_lombaire_r4_couronne",
       "cible": "torse",
-      "cm": 19.0522,
-      "H": 0.11908,
+      "cm": 15.1377,
+      "H": 0.09461,
       "butee_deg": 81.938,
       "combinee": null,
       "temoins": [
        {
         "role": "mobile",
-        "piece": "FR2_sq_main_pouce_mcp_joue_r.R",
-        "os": "FR2_os_pouce_mc.R",
+        "piece": "FR2_sq_main_pouce_bout.R",
+        "os": "FR2_os_pouce_p2.R",
         "point_local": [
-         -19.2394,
-         -14.1307,
-         74.4
+         -17.1733,
+         -15.9459,
+         68.5101
         ],
         "normale_local": [
-         0.87403,
-         0.04687,
-         -0.48361
+         0.95341,
+         0.17337,
+         -0.24689
         ],
-        "couverture_axe_deg": 10.3
+        "couverture_axe_deg": 2.5
        },
        {
         "role": "fixe",
         "piece": "FR2_sq_lombaire_r4_couronne",
         "os": "FR2_os_thorax",
         "point_local": [
-         -0.8763,
-         -11.4057,
+         -0.4468,
+         -11.536,
          105.73
         ],
         "normale_local": [
-         -0.41677,
-         -0.89957,
-         0.13069
+         -0.15595,
+         -0.96566,
+         0.20778
         ],
         "couverture_axe_deg": 10.7
        }
       ],
       "normale_monde": [
-       0.41677,
-       0.89957,
-       -0.13069
+       0.15595,
+       0.96566,
+       -0.20778
       ],
       "axe_repos": {
        "centre": [
@@ -24111,7 +24187,7 @@
         -1.0,
         -0.0
        ],
-       "normale_sur_axe": 0.04687
+       "normale_sur_axe": 0.17337
       },
       "nature": "locale",
       "course": {
@@ -24134,20 +24210,20 @@
         22.5357,
         22.2864,
         22.0122,
-        21.7177,
-        21.4083,
-        21.0809,
-        20.3724,
-        19.6882,
-        19.0522
+        21.6326,
+        20.6313,
+        19.2849,
+        17.9407,
+        16.6019,
+        15.1377
        ]
       },
       "minimum": {
        "angle_deg": 81.938,
        "au_milieu_de_course": false,
        "a_la_butee": {
-        "cm": 19.0522,
-        "paire": "FR2_sq_main_pouce_mcp_joue_r.R / FR2_sq_lombaire_r4_couronne"
+        "cm": 15.1377,
+        "paire": "FR2_sq_main_pouce_bout.R / FR2_sq_lombaire_r4_couronne"
        }
       },
       "classe": "conditionnelle",
@@ -24170,7 +24246,7 @@
       "remplacees_par_fr3dv2_16": [],
       "partage": {
        "regle": "moitié chacune : deux coques face à face se partagent la marge à parts égales",
-       "par_coque_cm": 9.5261
+       "par_coque_cm": 7.5689
       },
       "incertitude_hanche": {
        "depend_du_centre_de_hanche": false,
@@ -24191,14 +24267,14 @@
      }
     },
     "flexion+inclinaison_cubitale": {
-     "FR2_sq_main_pouce_cmc_manchon.R / D13_forearm.R": {
+     "FR2_sq_main_pouce_mcp_joue_r.R / D13_forearm.R": {
       "module": "B4_poignet",
       "cote": "R",
       "mouvement": "flexion+inclinaison_cubitale",
-      "paire": "FR2_sq_main_pouce_cmc_manchon.R / D13_forearm.R",
+      "paire": "FR2_sq_main_pouce_mcp_joue_r.R / D13_forearm.R",
       "cible": "avant_bras",
-      "cm": 10.9375,
-      "H": 0.06836,
+      "cm": 10.7932,
+      "H": 0.06746,
       "butee_deg": 81.938,
       "combinee": {
        "mouvements": [
@@ -24213,19 +24289,19 @@
       "temoins": [
        {
         "role": "mobile",
-        "piece": "FR2_sq_main_pouce_cmc_manchon.R",
+        "piece": "FR2_sq_main_pouce_mcp_joue_r.R",
         "os": "FR2_os_pouce_mc.R",
         "point_local": [
-         -18.9698,
-         -10.2394,
-         76.3856
+         -17.9544,
+         -12.1856,
+         73.4128
         ],
         "normale_local": [
-         0.98854,
-         0.14993,
-         -0.01767
+         0.911,
+         0.31177,
+         0.26995
         ],
-        "couverture_axe_deg": 19.7
+        "couverture_axe_deg": 3.5
        },
        {
         "role": "fixe",
@@ -24233,21 +24309,21 @@
         "os": "FR2_os_avant_bras.R",
         "point_local": [
          -13.8475,
-         -8.1577,
+         -8.4187,
          90.1717
         ],
         "normale_local": [
-         -0.11642,
+         0.22211,
          0.0,
-         -0.9932
+         -0.97502
         ],
         "couverture_axe_deg": 12.4
        }
       ],
       "normale_monde": [
-       -0.07805,
-       0.99683,
-       0.01553
+       -0.40022,
+       0.91296,
+       0.07961
       ],
       "axe_repos": {
        "centre": [
@@ -24260,7 +24336,7 @@
         -1.0,
         -0.0
        ],
-       "normale_sur_axe": 0.14993
+       "normale_sur_axe": 0.31177
       },
       "nature": "locale",
       "course": {
@@ -24279,8 +24355,8 @@
        ],
        "cm": [
         13.7287,
-        13.7757,
-        13.7327,
+        13.7794,
+        13.7512,
         13.4726,
         13.0862,
         12.7008,
@@ -24288,15 +24364,15 @@
         11.9985,
         11.7109,
         11.482,
-        10.9375
+        10.7932
        ]
       },
       "minimum": {
        "angle_deg": 81.938,
        "au_milieu_de_course": false,
        "a_la_butee": {
-        "cm": 10.9375,
-        "paire": "FR2_sq_main_pouce_cmc_manchon.R / D13_forearm.R"
+        "cm": 10.7932,
+        "paire": "FR2_sq_main_pouce_mcp_joue_r.R / D13_forearm.R"
        }
       },
       "classe": "conditionnelle",
@@ -24313,7 +24389,7 @@
       "remplacees_par_fr3dv2_16": [],
       "partage": {
        "regle": "moitié chacune : deux coques face à face se partagent la marge à parts égales",
-       "par_coque_cm": 5.4688
+       "par_coque_cm": 5.3966
       },
       "incertitude_hanche": {
        "depend_du_centre_de_hanche": false,
@@ -24489,14 +24565,14 @@
       },
       "avant_apres": "hors avant / après : section mesurée sur l'ossature publiée seulement (PR B)"
      },
-     "FR2_sq_main_auriculaire_ipd_joue_c.R / FR2_sq_hanche_butee_flexion.R": {
+     "FR2_sq_main_pouce_bout.R / FR2_sq_lombaire_r4_plateau": {
       "module": "B4_poignet",
       "cote": "R",
       "mouvement": "flexion+inclinaison_cubitale",
-      "paire": "FR2_sq_main_auriculaire_ipd_joue_c.R / FR2_sq_hanche_butee_flexion.R",
+      "paire": "FR2_sq_main_pouce_bout.R / FR2_sq_lombaire_r4_plateau",
       "cible": "torse",
-      "cm": 17.4973,
-      "H": 0.10936,
+      "cm": 15.1665,
+      "H": 0.09479,
       "butee_deg": 81.938,
       "combinee": {
        "mouvements": [
@@ -24511,41 +24587,41 @@
       "temoins": [
        {
         "role": "mobile",
-        "piece": "FR2_sq_main_auriculaire_ipd_joue_c.R",
-        "os": "FR2_os_auriculaire_p2.R",
+        "piece": "FR2_sq_main_pouce_bout.R",
+        "os": "FR2_os_pouce_p2.R",
         "point_local": [
-         -22.243,
-         -3.4424,
-         67.8402
+         -17.1478,
+         -15.9847,
+         68.5959
         ],
         "normale_local": [
-         0.87828,
-         0.35854,
-         -0.31636
+         0.99023,
+         0.07252,
+         -0.11914
         ],
-        "couverture_axe_deg": 6.1
+        "couverture_axe_deg": 2.5
        },
        {
         "role": "fixe",
-        "piece": "FR2_sq_hanche_butee_flexion.R",
-        "os": "FR2_os_bassin",
+        "piece": "FR2_sq_lombaire_r4_plateau",
+        "os": "FR2_os_lombaire_3",
         "point_local": [
-         -8.8423,
-         -14.0803,
-         85.1718
+         -0.1272,
+         -11.6937,
+         101.75
         ],
         "normale_local": [
-         0.0,
-         -0.93599,
-         0.35202
+         -0.04906,
+         -0.99879,
+         -0.00418
         ],
-        "couverture_axe_deg": 0.0
+        "couverture_axe_deg": 8.9
        }
       ],
       "normale_monde": [
-       -0.0,
-       0.93599,
-       -0.35202
+       0.04906,
+       0.99879,
+       0.00418
       ],
       "axe_repos": {
        "centre": [
@@ -24558,7 +24634,7 @@
         -1.0,
         -0.0
        ],
-       "normale_sur_axe": 0.35854
+       "normale_sur_axe": 0.07252
       },
       "nature": "locale",
       "course": {
@@ -24583,26 +24659,22 @@
         21.2954,
         20.9174,
         20.5808,
-        20.2944,
-        19.7601,
-        18.8477,
-        17.4973
+        20.2619,
+        18.6744,
+        17.0385,
+        15.1665
        ]
       },
       "minimum": {
        "angle_deg": 81.938,
        "au_milieu_de_course": false,
        "a_la_butee": {
-        "cm": 17.4973,
-        "paire": "FR2_sq_main_auriculaire_ipd_joue_c.R / FR2_sq_hanche_butee_flexion.R"
+        "cm": 15.1665,
+        "paire": "FR2_sq_main_pouce_bout.R / FR2_sq_lombaire_r4_plateau"
        }
       },
       "classe": "conditionnelle",
       "conditions": [
-       {
-        "articulation": "A1",
-        "pose": "repos"
-       },
        {
         "articulation": "B2.R",
         "pose": "repos"
@@ -24621,7 +24693,7 @@
       "remplacees_par_fr3dv2_16": [],
       "partage": {
        "regle": "moitié chacune : deux coques face à face se partagent la marge à parts égales",
-       "par_coque_cm": 8.7486
+       "par_coque_cm": 7.5832
       },
       "incertitude_hanche": {
        "depend_du_centre_de_hanche": false,
@@ -25321,54 +25393,54 @@
       },
       "avant_apres": "hors avant / après : section mesurée sur l'ossature publiée seulement (PR B)"
      },
-     "FR2_sq_main_pouce_ip_joue_r.R / D13_chest": {
+     "FR2_sq_main_pouce_cmc_manchon.R / D13_chest": {
       "module": "B4_poignet",
       "cote": "R",
       "mouvement": "inclinaison_radiale",
-      "paire": "FR2_sq_main_pouce_ip_joue_r.R / D13_chest",
+      "paire": "FR2_sq_main_pouce_cmc_manchon.R / D13_chest",
       "cible": "torse",
-      "cm": 21.9343,
-      "H": 0.13709,
+      "cm": 22.1189,
+      "H": 0.13824,
       "butee_deg": 22.125,
       "combinee": null,
       "temoins": [
        {
         "role": "mobile",
-        "piece": "FR2_sq_main_pouce_ip_joue_r.R",
-        "os": "FR2_os_pouce_p1.R",
+        "piece": "FR2_sq_main_pouce_cmc_manchon.R",
+        "os": "FR2_os_pouce_mc.R",
         "point_local": [
-         -20.3288,
-         -17.5209,
-         73.7097
+         -19.1201,
+         -10.6412,
+         77.2366
         ],
         "normale_local": [
-         0.30428,
-         -0.57058,
-         0.76279
+         0.50454,
+         -0.5035,
+         0.70137
         ],
-        "couverture_axe_deg": 4.8
+        "couverture_axe_deg": 15.5
        },
        {
         "role": "fixe",
         "piece": "D13_chest",
         "os": "FR2_os_thorax",
         "point_local": [
-         -7.6809,
+         -4.6267,
          -9.5716,
-         117.8139
+         107.984
         ],
         "normale_local": [
-         -0.19987,
-         -0.96201,
-         -0.18599
+         -0.39111,
+         -0.91618,
+         -0.08746
         ],
-        "couverture_axe_deg": 27.0
+        "couverture_axe_deg": 42.3
        }
       ],
       "normale_monde": [
-       0.19987,
-       0.96201,
-       0.18599
+       0.39111,
+       0.91618,
+       0.08746
       ],
       "axe_repos": {
        "centre": [
@@ -25381,7 +25453,7 @@
         -0.0,
         0.25882
        ],
-       "normale_sur_axe": 0.09649
+       "normale_sur_axe": 0.30582
       },
       "nature": "locale",
       "course": {
@@ -25402,22 +25474,22 @@
         22.943,
         23.0969,
         23.2498,
-        23.2399,
-        23.0978,
-        22.9511,
-        22.7906,
-        22.6287,
-        22.4668,
-        22.3051,
-        21.9343
+        23.2249,
+        23.0785,
+        22.9312,
+        22.7787,
+        22.6148,
+        22.4507,
+        22.2854,
+        22.1189
        ]
       },
       "minimum": {
        "angle_deg": 22.125,
        "au_milieu_de_course": false,
        "a_la_butee": {
-        "cm": 21.9343,
-        "paire": "FR2_sq_main_pouce_ip_joue_r.R / D13_chest"
+        "cm": 22.1189,
+        "paire": "FR2_sq_main_pouce_cmc_manchon.R / D13_chest"
        }
       },
       "classe": "conditionnelle",
@@ -25442,7 +25514,7 @@
       "remplacees_par_fr3dv2_16": [],
       "partage": {
        "regle": "moitié chacune : deux coques face à face se partagent la marge à parts égales",
-       "par_coque_cm": 10.9672
+       "par_coque_cm": 11.0595
       },
       "incertitude_hanche": {
        "depend_du_centre_de_hanche": false,
@@ -25675,17 +25747,17 @@
         26.7681,
         27.017,
         27.2913,
-        27.4672,
-        27.0994,
-        26.7386,
-        26.3945
+        27.506,
+        27.1187,
+        26.7429,
+        26.3817
        ]
       },
       "minimum": {
        "angle_deg": 0.0,
        "au_milieu_de_course": true,
        "a_la_butee": {
-        "cm": 26.3945,
+        "cm": 26.3817,
         "paire": "FR2_sq_main_pouce_cmc_manchon.R / FR2_sq_hanche_coque_haut.R"
        }
       },
@@ -25738,8 +25810,8 @@
       "mouvement": "pronation",
       "paire": "FR2_sq_main_pouce_cmc_manchon.R / FR2_sq_lombaire_r4_plateau",
       "cible": "torse",
-      "cm": 22.6443,
-      "H": 0.14153,
+      "cm": 22.655,
+      "H": 0.14159,
       "butee_deg": 81.938,
       "combinee": null,
       "temoins": [
@@ -25748,16 +25820,16 @@
         "piece": "FR2_sq_main_pouce_cmc_manchon.R",
         "os": "FR2_os_pouce_mc.R",
         "point_local": [
-         -19.2288,
-         -10.5397,
-         77.3533
+         -19.1248,
+         -10.5051,
+         77.3127
         ],
         "normale_local": [
-         0.3132,
-         -0.38786,
-         0.86688
+         0.36849,
+         -0.37203,
+         0.85194
         ],
-        "couverture_axe_deg": 17.2
+        "couverture_axe_deg": 17.4
        },
        {
         "role": "fixe",
@@ -25766,20 +25838,20 @@
         "point_local": [
          -1.1172,
          -11.4202,
-         101.75
+         102.15
         ],
         "normale_local": [
-         -0.45356,
-         -0.89122,
-         -0.00091
+         -0.4539,
+         -0.89105,
+         0.00195
         ],
         "couverture_axe_deg": 2.1
        }
       ],
       "normale_monde": [
-       0.45356,
-       0.89122,
-       0.00091
+       0.4539,
+       0.89105,
+       -0.00195
       ],
       "axe_repos": {
        "centre": [
@@ -25792,7 +25864,7 @@
         -0.0,
         0.96593
        ],
-       "normale_sur_axe": 0.9184
+       "normale_sur_axe": 0.91829
       },
       "nature": "locale",
       "course": {
@@ -25813,18 +25885,18 @@
         22.943,
         23.0388,
         23.1787,
-        23.077,
-        22.9099,
-        22.7796,
-        22.6917,
-        22.6461,
-        22.6443,
-        22.68,
+        23.0695,
+        22.901,
+        22.7738,
+        22.691,
+        22.655,
+        22.6607,
+        22.6837,
         22.7494
        ]
       },
       "minimum": {
-       "angle_deg": 65.55,
+       "angle_deg": 57.357,
        "au_milieu_de_course": true,
        "a_la_butee": {
         "cm": 22.7494,
@@ -25851,7 +25923,7 @@
       "remplacees_par_fr3dv2_16": [],
       "partage": {
        "regle": "moitié chacune : deux coques face à face se partagent la marge à parts égales",
-       "par_coque_cm": 11.3222
+       "par_coque_cm": 11.3275
       },
       "incertitude_hanche": {
        "depend_du_centre_de_hanche": false,
