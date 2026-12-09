@@ -16,7 +16,13 @@ B5 = "fr3d/articulations/mesures_b5.json"
 
 
 def base(p):
+    """La copie à 5c91e7a (historique, voulue par les rouges « sur la ligne de base 5c91e7a elle-même »)."""
     return co.lire_json(BASE / p.replace("/", "__"))
+
+
+def base_courante(p):
+    """La copie à la ligne de base de l'artefact (b1ea430 pour mesures_b5.json depuis FR3DV2-26, 5c91e7a sinon)."""
+    return co.lire_json(RACINE / co.copie_ligne_de_base(p))
 
 
 class TestOssatureMontee(unittest.TestCase):
@@ -88,27 +94,61 @@ class TestSymetrie(unittest.TestCase):
 
 class TestLigneDeBase(unittest.TestCase):
     def test_copies_integres(self):
-        for ligne in (BASE / "SHA256SUMS").read_text(encoding="utf-8").splitlines():
-            h, nom, chemin, *_ = ligne.split()
-            self.assertEqual(co.sha256(BASE / nom), h, nom)
-            self.assertIn(chemin, co.SCENES)
+        for sha in {co.LIGNE_DE_BASE, *co.LIGNES_DE_BASE.values()}:
+            sums = co.sommes_ligne_de_base(RACINE, sha)
+            self.assertTrue(sums, sha)
+            for chemin, (h, nom) in sums.items():
+                self.assertEqual(co.sha256(RACINE / "fr3d/ligne_de_base" / sha / nom), h, nom)
+                self.assertIn(chemin, co.SCENES)
+
+    def test_chaque_scene_a_sa_copie(self):
+        for p in co.SCENES:
+            self.assertIn(p, co.sommes_ligne_de_base(RACINE, co.ligne_de_base(p)), p)
+            self.assertTrue((RACINE / co.copie_ligne_de_base(p)).is_file(), p)
+
+    def test_base_b5_b1ea430(self):
+        """FR3DV2-26 : mesures_b5.json se compare à b1ea430 ; les autres artefacts à 5c91e7a."""
+        self.assertEqual(co.ligne_de_base(B5), "b1ea430")
+        self.assertEqual(co.copie_ligne_de_base(B5), "fr3d/ligne_de_base/b1ea430/fr3d__articulations__mesures_b5.json")
+        for p in co.SCENES:
+            if p != B5:
+                self.assertEqual(co.ligne_de_base(p), co.LIGNE_DE_BASE, p)
+
+    def test_annulaire_entre_les_deux_bases(self):
+        """L'annulaire droit, déclaré contre 5c91e7a (PR A), est l'écart constaté entre les deux copies de B5."""
+        fa, fb = dict(co._feuilles(base(B5))), dict(co._feuilles(base_courante(B5)))
+        for s, (a, b) in co.DELTAS_DECLARES_5C91E7A[B5].items():
+            c = tuple(s.split("/"))
+            self.assertEqual((fa[c], fb[c]), (a, b), s)
+        self.assertNotIn(B5, co.DELTAS_DECLARES)
+
+    def test_rouge_b5_contre_l_ancienne_base(self):
+        """Comparée à 5c91e7a, la scène des mains rejouée (CMC en selle) a des chiffres non déclarés : c'est la raison
+        de la bascule ; le pouce, le repos main–cuisse et le poignet B4 en font partie."""
+        r = co.ecarts_ligne_de_base(base(B5), co.lire_json(RACINE / B5), co.AJOUTS + co.AJOUTS_PAR_ARTEFACT.get(B5, ()),
+                                    co.DELTAS_DECLARES_5C91E7A[B5], co.CADRAGE)
+        nd = [x[0] for x in r["non_declares"]]
+        self.assertIn("butees/B5_main/L/pouce_mcp_extension/distance_cm", nd)
+        self.assertIn("repos/jeu_main_cuisse/L/apres_b5/cuisse_cm", nd)
+        self.assertIn("poignet_b4/apres_b5/L/flexion/distances_cm/main_corps", nd)
 
     def test_rouge_chiffre_non_declare(self):
         art = co.lire_json(RACINE / B5)
         faux = copy.deepcopy(art)
         faux["butees"]["B5_main"]["L"]["majeur_mcp_flexion"]["distance_cm"] += 0.01
         # la déclaration complète du build (ajouts de l'artefact, cadrages : passe du pied) : seul le chiffre faussé reste
-        r = co.ecarts_ligne_de_base(base(B5), faux, co.AJOUTS + co.AJOUTS_PAR_ARTEFACT.get(B5, ()),
-                                    co.DELTAS_DECLARES[B5], co.CADRAGE)
+        r = co.ecarts_ligne_de_base(base_courante(B5), faux, co.AJOUTS + co.AJOUTS_PAR_ARTEFACT.get(B5, ()),
+                                    co.DELTAS_DECLARES.get(B5, {}), co.CADRAGE)
         self.assertEqual([x[0] for x in r["non_declares"]], ["butees/B5_main/L/majeur_mcp_flexion/distance_cm"])
 
     def test_rien_ne_bouge_sans_declaration(self):
-        """PR A : seul l'annulaire ; PR B : en plus, les écarts mesurés avant / après dans la même scène (avant_apres)."""
+        """PR A : seul l'annulaire ; PR B : en plus, les écarts mesurés avant / après dans la même scène (avant_apres) ;
+        FR3DV2-26 : chaque artefact contre SA ligne de base (b1ea430 pour B5)."""
         for p in co.SCENES:
             art = co.lire_json(RACINE / p)
             mesures = {s: (d["avant"], d["apres"]) for s, d in art.get("avant_apres", {}).get("deltas", {}).items()
                        if d["avant"] != d["apres"]}
-            r = co.ecarts_ligne_de_base(base(p), art, co.AJOUTS + co.AJOUTS_PAR_ARTEFACT.get(p, ()),
+            r = co.ecarts_ligne_de_base(base_courante(p), art, co.AJOUTS + co.AJOUTS_PAR_ARTEFACT.get(p, ()),
                                         {**co.DELTAS_DECLARES.get(p, {}), **mesures},
                                         co.CADRAGE if p not in co.GELES else ())
             self.assertEqual(r["non_declares"], [], p)

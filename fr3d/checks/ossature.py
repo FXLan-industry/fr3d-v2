@@ -28,7 +28,23 @@ DROITE = ("copie", "miroir")
 MAINS = ("dummy13", "b5", "aucune")
 LIGNE_DE_BASE = "5c91e7a"
 DOSSIER_LIGNE_DE_BASE = f"fr3d/ligne_de_base/{LIGNE_DE_BASE}"
+# FR3DV2-26 : la ligne de base de mesures_b5.json passe à b1ea430 (scène des mains rejouée avec la CMC en selle, partage
+# 27 / 18°). Les écarts 5c91e7a -> b1ea430 sont écrits dans le message de b1ea430 (l'annulaire droit de la PR A, déclaré
+# contre 5c91e7a, est désormais DANS la base : DELTAS_DECLARES_5C91E7A, contrôlé entre les deux copies) ; 5c91e7a reste
+# la ligne de base des autres artefacts (leur « avant », main de Dummy 13, s'y compare) et reste dans l'historique
+# (copies fr3d/ligne_de_base/5c91e7a/, contrôlées). Une base par artefact : `ligne_de_base(chemin)`.
+LIGNES_DE_BASE = {"fr3d/articulations/mesures_b5.json": "b1ea430"}
 TOLERANCE_SYMETRIE_CM = 2e-4
+
+
+def ligne_de_base(chemin: str) -> str:
+    """Le SHA de la ligne de base d'un artefact : LIGNES_DE_BASE s'il y figure, LIGNE_DE_BASE sinon."""
+    return LIGNES_DE_BASE.get(chemin, LIGNE_DE_BASE)
+
+
+def dossier_ligne_de_base(chemin: str) -> str:
+    """Le dossier (relatif au dépôt) des copies de la ligne de base d'un artefact."""
+    return f"fr3d/ligne_de_base/{ligne_de_base(chemin)}"
 
 # Ce que chaque scène monte AUJOURD'HUI. PR B de l'étape 8 : les quatre scènes vivantes qui montaient la main de Dummy 13
 # montent B5, côté droit en miroir (docs/FR3DV2-4-etape8-pr-b.md § 1) ; les deux scènes historiques ne bougent pas.
@@ -306,11 +322,16 @@ CAUSE_ANNULAIRE = ("cuisse droite de Dummy 13 posée en copie de la gauche (mêm
 CAUSE_TALON = ("passe du pied : la pose talonnée à 5 cm (mesure nouvelle, poses/talon_5cm) porte le bout des orteils à "
                "0,4679 cm du sol, plus bas que le bec de flexion à l'extension 61°, pied à plat (0,4714) : le point le "
                "plus bas de TOUTES les poses de la scène change, aucune mesure ancienne ne bouge ; toujours > 0")
+# Écarts déclarés, chacun contre la ligne de base DE SON ARTEFACT (`ligne_de_base(chemin)`).
 DELTAS_DECLARES = {
     "fr3d/articulations/mesures_c4.json": {
         "sol/point_bas_global/z_cm": (0.4714, 0.4679),
         "sol/point_bas_global/piece": ("FR2_sq_orteils_bec_flexion_laterale.L", "FR2_sq_orteils_bout.L"),
     },
+}
+# FR3DV2-26 : l'annulaire droit (PR A), déclaré contre 5c91e7a, est dans la ligne de base b1ea430 de mesures_b5.json ;
+# il n'est plus un écart à constater. Gardé ici, et contrôlé entre les deux copies (5c91e7a -> b1ea430).
+DELTAS_DECLARES_5C91E7A = {
     "fr3d/articulations/mesures_b5.json": {
         "butees/B5_main/R/annulaire_mcp_flexion/distance_cm": (0.2858, 0.3594),
         "butees/B5_main/R/annulaire_mcp_flexion/par_cible/corps/cm": (0.2858, 0.3594),
@@ -433,8 +454,19 @@ def lire_json(chemin: Path):
 
 
 def copie_ligne_de_base(chemin: str) -> str:
-    """Chemin (relatif au dépôt) de la copie d'un artefact à la ligne de base : `fr3d/a/b.json` -> `…/fr3d__a__b.json`."""
-    return f"{DOSSIER_LIGNE_DE_BASE}/{chemin.replace('/', '__')}"
+    """Chemin (relatif au dépôt) de la copie d'un artefact à SA ligne de base : `fr3d/a/b.json` -> `…/fr3d__a__b.json`."""
+    return f"{dossier_ligne_de_base(chemin)}/{chemin.replace('/', '__')}"
+
+
+def sommes_ligne_de_base(racine: Path, sha: str) -> dict:
+    """{chemin d'artefact: (sha256, nom de la copie)} lu dans fr3d/ligne_de_base/<sha>/SHA256SUMS ({} s'il manque)."""
+    f = Path(racine) / "fr3d/ligne_de_base" / sha / "SHA256SUMS"
+    out = {}
+    if f.is_file():
+        for ligne in f.read_text(encoding="utf-8").splitlines():
+            h, nom, chemin, *_ = ligne.split()
+            out[chemin] = (h, nom)
+    return out
 
 
 def _chemin(c) -> str:

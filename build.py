@@ -305,22 +305,33 @@ def controles_etape8(b: Build, rapport: dict):
             err.append(f"{p} : l'artefact d'une scène historique a changé (sha256 {s[:16]}… ≠ {(sha or 'non fixé')[:16]}…)")
     etape("étape 8 — 5. scene_coude et scene_longueurs gelées (historiques) : artefacts inchangés", lignes, err)
 
-    # --- 6. ligne de base 5c91e7a : copies intègres, et seuls les écarts déclarés
-    base = RACINE / co.DOSSIER_LIGNE_DE_BASE
-    sums = {}
-    if (base / "SHA256SUMS").is_file():
-        for ligne in (base / "SHA256SUMS").read_text(encoding="utf-8").splitlines():
-            h, nom, chemin, *_ = ligne.split()
-            sums[chemin] = (h, nom)
+    # --- 6. ligne de base (5c91e7a ; b1ea430 pour mesures_b5.json, FR3DV2-26) : copies intègres, seuls les écarts déclarés
     lignes, err = [], []
+    for sha in sorted({co.LIGNE_DE_BASE, *co.LIGNES_DE_BASE.values()}):   # toutes les copies, historiques comprises
+        for p, (h, nom) in sorted(co.sommes_ligne_de_base(RACINE, sha).items()):
+            if co.sha256(RACINE / "fr3d/ligne_de_base" / sha / nom) != h:
+                err.append(f"copie de ligne de base {sha}/{nom} altérée")
+    # l'annulaire droit de la PR A, déclaré contre 5c91e7a, est bien l'écart entre les deux copies de mesures_b5.json
+    for p, dd in co.DELTAS_DECLARES_5C91E7A.items():
+        if co.ligne_de_base(p) == co.LIGNE_DE_BASE:
+            continue
+        fa = dict(co._feuilles(co.lire_json(RACINE / co.DOSSIER_LIGNE_DE_BASE / p.replace("/", "__"))))
+        fb = dict(co._feuilles(co.lire_json(RACINE / co.copie_ligne_de_base(p))))
+        for s, (v0, v1) in dd.items():   # pas `b` : c'est l'objet du build dans cette fonction
+            c = tuple(s.split("/"))
+            if (fa.get(c), fb.get(c)) != (v0, v1):
+                err.append(f"{p} : {s} : {fa.get(c)} -> {fb.get(c)} entre {co.LIGNE_DE_BASE} et {co.ligne_de_base(p)}, "
+                           f"déclaré {v0} -> {v1}")
     for p in co.SCENES:
+        sha = co.ligne_de_base(p)
+        sums = co.sommes_ligne_de_base(RACINE, sha)
         if p not in sums:
-            err.append(f"{p} : absent de la ligne de base {co.LIGNE_DE_BASE}")
+            err.append(f"{p} : absent de la ligne de base {sha}")
             continue
         h, nom = sums[p]
+        base = RACINE / co.dossier_ligne_de_base(p)
         if co.sha256(base / nom) != h:
-            err.append(f"copie de ligne de base {nom} altérée")
-            continue
+            continue   # copie altérée : déjà signalée
         if arts[p] is None:
             continue
         # écarts déclarés : ceux de la PR A (l'annulaire), et ceux que la scène a mesurés dans le même passage (PR B :
@@ -334,18 +345,20 @@ def controles_etape8(b: Build, rapport: dict):
         cadrage = co.CADRAGE if p not in co.GELES else ()
         r = co.ecarts_ligne_de_base(co.lire_json(base / nom), arts[p], co.AJOUTS + co.AJOUTS_PAR_ARTEFACT.get(p, ()),
                                     deltas, cadrage)
-        lignes.append(f"{p} : {r['ajouts']} champ(s) ajouté(s), {len(r['declares'])} écart(s) déclaré(s) (dont "
+        lignes.append(f"{p} (base {sha}) : {r['ajouts']} champ(s) ajouté(s), {len(r['declares'])} écart(s) déclaré(s) (dont "
                       f"{sum(1 for s, _, _ in r['declares'] if s in mesures)} mesurés avant / après dans la scène), "
                       f"{len(r['cadrage'])} cadrage(s) de planche, {len(r['non_declares'])} non déclaré(s)")
         lignes += [f"    CADRAGE {s} : {a} -> {v} ({co.CAUSE_CADRAGE[:70]}…)" for s, a, v in r["cadrage"]]
         lignes += [f"    DÉCLARÉ {s} : {a} -> {v} ({(co.CAUSE_TALON if s.startswith('sol/point_bas') else co.CAUSE_ANNULAIRE)[:60]}…)" for s, a, v in r["declares"]
                    if s in co.DELTAS_DECLARES.get(p, {})]
-        err += [f"{p} : {s} : {a} -> {v} (écart non déclaré à la ligne de base {co.LIGNE_DE_BASE})"
+        err += [f"{p} : {s} : {a} -> {v} (écart non déclaré à la ligne de base {sha})"
                 for s, a, v in r["non_declares"]]
         for s in co.DELTAS_DECLARES.get(p, {}):
             if s not in {x[0] for x in r["declares"]}:
                 err.append(f"{p} : écart déclaré {s} {co.DELTAS_DECLARES[p][s]} non constaté")
-    etape(f"étape 8 — 6. ligne de base {co.LIGNE_DE_BASE} : aucun chiffre ne bouge hors des écarts déclarés", lignes, err)
+    bases = ", ".join(f"{sha} pour {p.rsplit('/', 1)[-1]}" for p, sha in sorted(co.LIGNES_DE_BASE.items()))
+    etape(f"étape 8 — 6. ligne de base {co.LIGNE_DE_BASE} ({bases}) : aucun chiffre ne bouge hors des écarts déclarés",
+          lignes, err)
 
     # --- 3. symétrie miroir de B5, mesure par mesure
     b5 = arts["fr3d/articulations/mesures_b5.json"]
