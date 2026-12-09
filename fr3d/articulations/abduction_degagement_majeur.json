@@ -2,7 +2,8 @@
  "script": "fr3d/blender/abduction_degagement_majeur.py",
  "longueur_main_cm": 18.1831,
  "facteurs_doigts": {
-  "auriculaire": 1.078172
+  "auriculaire": 1.078172,
+  "index": 0.97038
  },
  "plancher_cm": 0.001,
  "seuil_cm": 0.1,
@@ -18,9 +19,9 @@
     "butee_mcp_deg": 90.688,
     "a_zero": {
      "abduction_deg": 0.0,
-     "corps_cm": 0.5344,
+     "corps_cm": 0.7989,
      "paire_corps": "FR2_sq_main_index_bout.L / D13_thigh.L",
-     "cuisse_cm": 0.5344,
+     "cuisse_cm": 0.7989,
      "paire_cuisse": "FR2_sq_main_index_bout.L / D13_thigh.L",
      "profondeur_dans_la_cuisse_cm": 0.0,
      "piece_la_plus_profonde": null
@@ -36,73 +37,73 @@
     "balayage": [
      {
       "abduction_deg": 0.0,
-      "corps_cm": 0.5344,
+      "corps_cm": 0.7989,
       "profondeur_dans_la_cuisse_cm": 0.0,
       "paire_corps": "FR2_sq_main_index_bout.L / D13_thigh.L"
      },
      {
       "abduction_deg": 0.5,
-      "corps_cm": 1.0429,
+      "corps_cm": 1.3064,
       "profondeur_dans_la_cuisse_cm": 0.0,
       "paire_corps": "FR2_sq_main_index_bout.L / D13_thigh.L"
      },
      {
       "abduction_deg": 1.0,
-      "corps_cm": 1.5515,
+      "corps_cm": 1.8142,
       "profondeur_dans_la_cuisse_cm": 0.0,
       "paire_corps": "FR2_sq_main_index_bout.L / D13_thigh.L"
      },
      {
       "abduction_deg": 1.5,
-      "corps_cm": 2.0601,
+      "corps_cm": 2.3222,
       "profondeur_dans_la_cuisse_cm": 0.0,
       "paire_corps": "FR2_sq_main_index_bout.L / D13_thigh.L"
      },
      {
       "abduction_deg": 2.0,
-      "corps_cm": 2.5687,
+      "corps_cm": 2.8302,
       "profondeur_dans_la_cuisse_cm": 0.0,
       "paire_corps": "FR2_sq_main_index_bout.L / D13_thigh.L"
      },
      {
       "abduction_deg": 2.5,
-      "corps_cm": 3.0771,
+      "corps_cm": 3.3381,
       "profondeur_dans_la_cuisse_cm": 0.0,
       "paire_corps": "FR2_sq_main_index_bout.L / D13_thigh.L"
      },
      {
       "abduction_deg": 3.0,
-      "corps_cm": 3.5854,
+      "corps_cm": 3.846,
       "profondeur_dans_la_cuisse_cm": 0.0,
       "paire_corps": "FR2_sq_main_index_bout.L / D13_thigh.L"
      },
      {
       "abduction_deg": 3.5,
-      "corps_cm": 4.0937,
+      "corps_cm": 4.3538,
       "profondeur_dans_la_cuisse_cm": 0.0,
       "paire_corps": "FR2_sq_main_index_bout.L / D13_thigh.L"
      },
      {
       "abduction_deg": 4.0,
-      "corps_cm": 4.6019,
+      "corps_cm": 4.8616,
       "profondeur_dans_la_cuisse_cm": 0.0,
       "paire_corps": "FR2_sq_main_index_bout.L / D13_thigh.L"
      },
      {
       "abduction_deg": 4.5,
-      "corps_cm": 5.1099,
+      "corps_cm": 5.3692,
       "profondeur_dans_la_cuisse_cm": 0.0,
       "paire_corps": "FR2_sq_main_index_bout.L / D13_thigh.L"
      },
      {
       "abduction_deg": 5.0,
-      "corps_cm": 5.6178,
+      "corps_cm": 5.8767,
       "profondeur_dans_la_cuisse_cm": 0.0,
       "paire_corps": "FR2_sq_main_index_bout.L / D13_thigh.L"
      },
      {
       "abduction_deg": 5.5,
-      "corps_cm": 6.1257,
+      "corps_cm": 6.3841,
       "profondeur_dans_la_cuisse_cm": 0.0,
       "paire_corps": "FR2_sq_main_index_bout.L / D13_thigh.L"
      },
@@ -1112,9 +1113,9 @@
     "butee_mcp_deg": 90.688,
     "a_zero": {
      "abduction_deg": 0.0,
-     "corps_cm": 0.5344,
+     "corps_cm": 0.7989,
      "paire_corps": "FR2_sq_main_index_bout.R / D13_thigh.R",
-     "cuisse_cm": 0.5344,
+     "cuisse_cm": 0.7989,
      "paire_cuisse": "FR2_sq_main_index_bout.R / D13_thigh.R",
      "profondeur_dans_la_cuisse_cm": 0.0,
      "piece_la_plus_profonde": null
@@ -1130,73 +1131,73 @@
     "balayage": [
      {
       "abduction_deg": 0.0,
-      "corps_cm": 0.5344,
+      "corps_cm": 0.7989,
       "profondeur_dans_la_cuisse_cm": 0.0,
       "paire_corps": "FR2_sq_main_index_bout.R / D13_thigh.R"
      },
      {
       "abduction_deg": 0.5,
-      "corps_cm": 1.0429,
+      "corps_cm": 1.3064,
       "profondeur_dans_la_cuisse_cm": 0.0,
       "paire_corps": "FR2_sq_main_index_bout.R / D13_thigh.R"
      },
      {
       "abduction_deg": 1.0,
-      "corps_cm": 1.5515,
+      "corps_cm": 1.8142,
       "profondeur_dans_la_cuisse_cm": 0.0,
       "paire_corps": "FR2_sq_main_index_bout.R / D13_thigh.R"
      },
      {
       "abduction_deg": 1.5,
-      "corps_cm": 2.0601,
+      "corps_cm": 2.3222,
       "profondeur_dans_la_cuisse_cm": 0.0,
       "paire_corps": "FR2_sq_main_index_bout.R / D13_thigh.R"
      },
      {
       "abduction_deg": 2.0,
-      "corps_cm": 2.5687,
+      "corps_cm": 2.8302,
       "profondeur_dans_la_cuisse_cm": 0.0,
       "paire_corps": "FR2_sq_main_index_bout.R / D13_thigh.R"
      },
      {
       "abduction_deg": 2.5,
-      "corps_cm": 3.0771,
+      "corps_cm": 3.3381,
       "profondeur_dans_la_cuisse_cm": 0.0,
       "paire_corps": "FR2_sq_main_index_bout.R / D13_thigh.R"
      },
      {
       "abduction_deg": 3.0,
-      "corps_cm": 3.5854,
+      "corps_cm": 3.846,
       "profondeur_dans_la_cuisse_cm": 0.0,
       "paire_corps": "FR2_sq_main_index_bout.R / D13_thigh.R"
      },
      {
       "abduction_deg": 3.5,
-      "corps_cm": 4.0937,
+      "corps_cm": 4.3538,
       "profondeur_dans_la_cuisse_cm": 0.0,
       "paire_corps": "FR2_sq_main_index_bout.R / D13_thigh.R"
      },
      {
       "abduction_deg": 4.0,
-      "corps_cm": 4.6019,
+      "corps_cm": 4.8616,
       "profondeur_dans_la_cuisse_cm": 0.0,
       "paire_corps": "FR2_sq_main_index_bout.R / D13_thigh.R"
      },
      {
       "abduction_deg": 4.5,
-      "corps_cm": 5.1099,
+      "corps_cm": 5.3692,
       "profondeur_dans_la_cuisse_cm": 0.0,
       "paire_corps": "FR2_sq_main_index_bout.R / D13_thigh.R"
      },
      {
       "abduction_deg": 5.0,
-      "corps_cm": 5.6178,
+      "corps_cm": 5.8767,
       "profondeur_dans_la_cuisse_cm": 0.0,
       "paire_corps": "FR2_sq_main_index_bout.R / D13_thigh.R"
      },
      {
       "abduction_deg": 5.5,
-      "corps_cm": 6.1257,
+      "corps_cm": 6.3841,
       "profondeur_dans_la_cuisse_cm": 0.0,
       "paire_corps": "FR2_sq_main_index_bout.R / D13_thigh.R"
      },
@@ -2202,5 +2203,5 @@
    }
   }
  },
- "duree_s": 115.3
+ "duree_s": 150.7
 }

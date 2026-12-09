@@ -1,8 +1,9 @@
 {
- "etat": "apres_doigt_entier",
+ "etat": "apres_index",
  "longueur_main_cm": 18.1831,
  "facteurs_doigts": {
-  "auriculaire": 1.078172
+  "auriculaire": 1.078172,
+  "index": 0.97038
  },
  "plancher_cm": 0.001,
  "doigts": {
@@ -11,9 +12,9 @@
     "butee_deg": 90.688,
     "a_la_butee": {
      "angle_deg": 90.688,
-     "corps_cm": 0.5344,
+     "corps_cm": 0.7989,
      "paire_corps": "FR2_sq_main_index_bout.L / D13_thigh.L",
-     "cuisse_cm": 0.5344,
+     "cuisse_cm": 0.7989,
      "paire_cuisse": "FR2_sq_main_index_bout.L / D13_thigh.L",
      "profondeur_dans_la_cuisse_cm": 0.0,
      "piece_la_plus_profonde": null
@@ -28,7 +29,7 @@
        "ipp": 59.0,
        "ipd": 41.3
       },
-      "corps_cm": 2.6408,
+      "corps_cm": 2.84,
       "paire": "FR2_sq_main_index_bout.L / D13_thigh.L"
      }
     }
@@ -128,9 +129,9 @@
     "butee_deg": 90.688,
     "a_la_butee": {
      "angle_deg": 90.688,
-     "corps_cm": 0.5344,
+     "corps_cm": 0.7989,
      "paire_corps": "FR2_sq_main_index_bout.R / D13_thigh.R",
-     "cuisse_cm": 0.5344,
+     "cuisse_cm": 0.7989,
      "paire_cuisse": "FR2_sq_main_index_bout.R / D13_thigh.R",
      "profondeur_dans_la_cuisse_cm": 0.0,
      "piece_la_plus_profonde": null
@@ -145,7 +146,7 @@
        "ipp": 59.0,
        "ipd": 41.3
       },
-      "corps_cm": 2.6408,
+      "corps_cm": 2.84,
       "paire": "FR2_sq_main_index_bout.R / D13_thigh.R"
      }
     }
@@ -241,5 +242,5 @@
    }
   }
  },
- "duree_s": 288.8
+ "duree_s": 285.7
 }

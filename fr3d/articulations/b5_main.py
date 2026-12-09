@@ -207,7 +207,10 @@ class Parametres:
     # métacarpien, la MCP et la paume ne bougent pas (`u_mcp` lit les rapports de Buchholz seuls). Relatif à
     # `longueur_main` : il suit les × 0,9 / 1,1 de la pince. Valeur : longueur_main_p1.json, `residuels.apres_P1`,
     # `facteur_doigt_entier`, arrondi à 1e-6 ; test `test_facteur_doigt_entier_mesure`.
-    facteurs_doigts: tuple = (("auriculaire", 1.078172),)
+    # FR3DV2-29 passe 3, § 12.2 (décision de Pepper, point 4) : l'index, à −0,2720 cm après P1 (|Δ| au-delà de 0,10 cm),
+    # est corrigé au doigt entier de la même façon (facteur 0,970380 : le doigt RACCOURCI de 0,2720 cm) ; la pince
+    # pouce–index a été relue avant (marge 5,00° aux trois longueurs).
+    facteurs_doigts: tuple = (("auriculaire", 1.078172), ("index", 0.97038))
     segments: int = 16
 
     def butee(self, joint: str) -> float:

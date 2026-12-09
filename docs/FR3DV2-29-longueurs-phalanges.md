@@ -820,3 +820,46 @@ l'ergot radial du poignet, 6,30 cm, constant). L'index, l'annulaire (0,123 cm) e
 d'épaule qui le lève **0,346°** (contact nul) / **0,442°** (+0,10 cm). Pour comparaison, les abductions déjà posées par
 les scènes : 7,5° (jambes, abduction de hanche), 13° (colonne-cou), 20° (planches des mains). Classement écrit ici ; les
 tests, les butées et la doc des limites ne sont pas touchés dans cette passe (point 3 de Pepper).
+
+### 12.2 L'index corrigé au doigt entier, et la pince relue
+
+**L'index a bougé : −0,2720 cm** (raccourci), décision de Pepper (point 4 : |Δ| = 0,27 au-delà de 0,10 cm).
+
+- **Longueur totale du doigt sur la peau** (même règle que l'auriculaire, § 10.3) : `S = D_s − |W → MCP| = 17,4344 −
+  8,5239 =` **8,9105 cm** ; somme des phalanges de B5 après P1 : 9,1825 cm ; **facteur du doigt entier λ = 8,9105 /
+  9,1825 = 0,970380** (`residuels.apres_P1`, `facteur_doigt_entier`, arrondi à 10⁻⁶).
+- **Réparti dans les proportions actuelles de B5** (Buchholz) : **p1 4,8185 → 4,6758 (−0,1427), p2 2,6002 → 2,5232
+  (−0,0770), p3 1,7638 → 1,7115 (−0,0523) cm**. Métacarpien, MCP, paume : inchangés. Pas de correction phalange par
+  phalange.
+- Où c'est écrit : `b5_main.Parametres.facteurs_doigts = (("auriculaire", 1.078172), ("index", 0.97038))` ;
+  `test_facteur_doigt_entier_mesure` tient la décision (l'index entre parce que Δ < −0,10 cm ; le pouce n'entre pas).
+- **Résiduels après correction** (`--residuels apres_index`) : index **G 0,0000** (D +0,1133, pour information : le côté
+  droit de la peau est plus long, § 10.1) ; les autres doigts inchangés.
+- **Lecture de méthode, pour Pepper** (pas une objection) : au § 2.3, un Δ négatif n'est pas un excès prouvé (la peau
+  peut être fléchie). Raccourcir l'index à sa corde de peau suppose l'index de la silhouette tendu ; s'il est fléchi,
+  l'index de B5 devient un peu court. Le chiffre est celui de la décision.
+
+**La pince, aux trois longueurs, relue avant le commit** (le solveur du build, `mesure_crisco_marge.mesurer`, sur une
+copie des paramètres ; puis relevée après le commit par `python -m fr3d.checks.longueur_main_p1 --etat apres_index`) :
+
+| état | face à face × 0,9 / 1,0 / 1,1 | marge min aux butées de CMC (× 0,9 / 1,0 / 1,1) | CMC flexion | exacte, bouts |
+|---|---|---|---|---|
+| avant (P1 + auriculaire) | 86,83 / 84,64 / 82,56° | 5,00 / 5,00 / 5,00° (abduction) | 16,66 / 16,12 / 15,52° | oui, 0,05 cm |
+| **index × 0,970380** | **83,47 / 81,19 / 79,03°** | **5,00 / 5,00 / 5,00°** (abduction) | 12,51 / 11,63 / 10,72° | oui, 0,05 cm |
+
+**Tenue** : marge ≥ 4,99° aux trois longueurs, face à face < 90°, plus en face de 3,4 à 3,5°. Comme avant, la marge la plus
+faible est sur la butée d'**abduction** (le solveur rend la pince la plus en face, qui s'appuie sur la marge de 5°,
+FR3DV2-26) ; les marges de flexion grandissent (9,8 / 10,4 / 11,0 → 14,0 / 14,9 / 15,8°). Le commit est fait.
+
+**Scènes rejouées avec l'index corrigé** (Blender 4.5.9, en parallèle : mains, épaule-poignet, colonne-cou, jambes,
+orteils, contact, abduction) ; `degagements.json` et sa vue régénérés (`python -m fr3d.checks.degagement --ecrire`, 326
+entrées). Ce qui bouge (G = D) :
+- `mesures_b5.json` : **index à sa butée MCP, bout → cuisse 0,5344 → 0,7989 cm** (plus court, plus loin) ; flexion couplée,
+  minimum de l'index 2,6408 → 2,8400 cm ; extension MCP index / majeur 0,55 → 0,5697 / 0,5689 cm (main) ; IPD index /
+  majeur, voisins 0,8989 → 0,9000 cm ; pince : § ci-dessus ; **majeur (contact 0,269 cm), annulaire 0,1230, auriculaire
+  1,3215, pouce 3,7607 : inchangés** ; erreurs de scène : les deux mêmes lignes du contact du majeur, rien d'autre ;
+- `mesures_a1_a4.json` (colonne-cou) : inclinaison latérale, bras / jambes à la butée 0,9153 → 0,8446 cm ; abduction
+  nécessaire 12,19 → 12,25° (inclinaison disponible bras pendant 12,31°, abduction posée 13° : inchangées) ;
+- `mesures_c1_c3.json`, `mesures_c4.json` : cadrage de caméras seulement ; `mesures_b2_b4.json` : inchangé ;
+- `contact_doigts_cuisse.json`, `abduction_degagement_majeur.json` : l'index seul ; **le majeur y est identique au
+  millième** (contact nul 0,346°, +0,10 cm 0,442°).
