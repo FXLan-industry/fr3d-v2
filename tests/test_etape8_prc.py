@@ -17,7 +17,10 @@ from fr3d.render.planches import VUES
 RACINE = Path(__file__).resolve().parents[1]
 DOSSIER_10 = RACINE / "content/rendus/FR3DV2-4-passe-10"
 ARTEFACT_10 = RACINE / vues.PASSE_10
-CLE_INDET = ("C1_hanche", "R", "extension", "D13_thigh.R / FR2_sq_main_paume.R")
+# L'écart « indéterminée » de la table. PR B : C1 D extension (D13_thigh.R / main_paume.R), bornée à 1e-4 cm.
+# FR3DV2-26 (pouce au repos dans le constructeur commun, scène des jambes rejouée) : le segment main / cuisse passe sur
+# le pouce ; l'extension devient « main », la rotation interne D devient « indéterminée » (miroir +0,0494 cm).
+CLE_INDET = ("C1_hanche", "R", "rotation_interne", "D13_thigh.R / FR2_sq_main_pouce_mcp_joue_r.R")
 
 
 def lire(p):
@@ -65,16 +68,31 @@ class BorneIndeterminee(unittest.TestCase):
     def test_la_ligne_de_la_table_porte_la_borne(self):
         d = entree(table())["avant_apres"]["segment"]
         self.assertEqual(d["cause"], "indéterminée")
-        self.assertEqual(d["libelle"], "indéterminée, bornée à 1e-4 cm")
-        self.assertEqual(d["borne_cm"], 0.0001)
-        self.assertIn("indéterminée, bornée à 1e-4 cm", (RACINE / cd.VUE).read_text(encoding="utf-8"))
+        self.assertEqual(d["libelle"], "indéterminée, bornée à 5e-2 cm")
+        self.assertEqual(d["borne_cm"], 0.0494)
+        self.assertIn("indéterminée, bornée à 5e-2 cm", (RACINE / cd.VUE).read_text(encoding="utf-8"))
 
-    def test_trois_indeterminees_bornes_mesurees(self):
-        """Les trois écarts « indéterminée » de la PR B : 1e-4, 1e-4 et 4e-4 cm (la fente D ne vaut PAS 1e-4)."""
+    def test_indeterminees_bornes_mesurees(self):
+        """Les écarts « indéterminée » en cm, mesurés (FR3DV2-26, rejeu des jambes) : C1 D rotation interne, segment
+        main / cuisse, 3,3893 -> 6,182 (main) -> 6,2314 (miroir) : 5e-2 cm (butée et dégagement). PR B : C1 D extension
+        1e-4 / 1e-4, fente D 4e-4 — devenues « main » (le pouce est la pièce la plus proche)."""
         x = {i["feuille"]: i["libelle"] for i in cd.indeterminees(RACINE)}
-        self.assertEqual(x, {"butees/C1_hanche/R/extension/segment_cm": "indéterminée, bornée à 1e-4 cm",
-                             "degagement/C1_hanche/R/extension/segment_cm": "indéterminée, bornée à 1e-4 cm",
-                             "poses_fonctionnelles/fente/par_jambe/R/segment_cm": "indéterminée, bornée à 4e-4 cm"})
+        self.assertEqual(x, {"butees/C1_hanche/R/rotation_interne/segment_cm": "indéterminée, bornée à 5e-2 cm",
+                             "degagement/C1_hanche/R/rotation_interne/segment_cm": "indéterminée, bornée à 5e-2 cm"})
+
+    def test_ni_paire_ni_fraction_de_h_bornees(self):
+        """Un écart « indéterminée » non chiffré (nom de paire, A1-A4 repos : G et D ex aequo) ou en fraction de H
+        (segment_H) existe dans les artefacts, mais n'est pas borné en cm : il ne fait pas planter la liste et n'y est
+        pas (sa distance en cm porte la borne)."""
+        a14 = lire(RACINE / "fr3d/articulations/mesures_a1_a4.json")["avant_apres"]["deltas"]
+        c13 = lire(RACINE / "fr3d/articulations/mesures_c1_c3.json")["avant_apres"]["deltas"]
+        paire = "repos/paires_les_plus_proches/haut_du_corps_bas_du_corps"
+        frac = "degagement/C1_hanche/R/rotation_interne/segment_H"
+        self.assertEqual((a14[paire]["cause"], "part_miroir" in a14[paire]), ("indéterminée", False))
+        self.assertEqual(c13[frac]["cause"], "indéterminée")
+        feuilles = {i["feuille"] for i in cd.indeterminees(RACINE)}
+        self.assertNotIn(paire, feuilles)
+        self.assertNotIn(frac, feuilles)
 
     def test_rouge_etiquette_seule(self):
         e = copy.deepcopy(entree(table()))

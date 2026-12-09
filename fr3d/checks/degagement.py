@@ -259,13 +259,20 @@ def avant_apres_mesure(art: dict, module: str, cote: str, mouvement: str, mesure
 
 
 def indeterminees(racine: Path = RACINE) -> list[dict]:
-    """Tous les écarts « indéterminée » des artefacts de scène (table ou non), avec leur borne."""
+    """Tous les écarts « indéterminée » des DISTANCES EN CM des artefacts de scène (table ou non), avec leur borne
+    (REGLE_BORNE : |part miroir| en cm). FR3DV2-26, deux sortes d'écarts n'en relèvent pas, la distance en cm qu'ils
+    accompagnent portant sa propre borne :
+    - non numérique (nom de paire : ossature.deltas_avant_apres ne lui donne pas de parts) — avec le pouce au repos, G
+      et D sont ex aequo au repos de A1-A4 (4,9545 cm) et la paire la plus proche change de côté aux deux pas ;
+    - fraction de H (feuille `H` ou `*_H` : la distance / 160 cm) — une borne « en cm » y serait fausse d'unité."""
     from fr3d.checks import ossature as co
     out = []
     for p in sorted(co.SECTIONS_MESUREES):
         art = json.loads((racine / p).read_text(encoding="utf-8"))
         for s, d in sorted((art.get("avant_apres") or {}).get("deltas", {}).items()):
-            if d["cause"] == "indéterminée":
+            feuille = s.rsplit("/", 1)[-1]
+            fraction_h = feuille == "H" or feuille.endswith("_H")
+            if d["cause"] == "indéterminée" and "part_miroir" in d and not fraction_h:
                 out.append({"artefact": p, "feuille": s, "avant": d["avant"], "main_b5": d["main_b5"],
                             "apres": d["apres"], "part_main": d["part_main"], "part_miroir": d["part_miroir"],
                             "borne_cm": borne_indeterminee(d), "libelle": libelle_cause(d)})

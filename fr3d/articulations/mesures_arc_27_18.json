@@ -1,0 +1,1091 @@
+{
+ "commande": "python -m fr3d.checks.mesure_arc_27_18 --processus N",
+ "duree_s": 68.1,
+ "lecture_solveur_sans_marge": {
+  "x0.9": {
+   "angles_index_deg": {
+    "ipd": 36.37,
+    "ipp": 51.95,
+    "mcp": 46.76
+   },
+   "angles_pouce_deg": {
+    "pouce_ip": 45.39,
+    "pouce_mcp": 34.04
+   },
+   "cmc_abduction_deg": 27.0,
+   "cmc_flexion_deg": 9.893,
+   "controle": [],
+   "distance_bouts_cm": 0.05,
+   "doigt": "index",
+   "duree_s": 36.9,
+   "exacte": true,
+   "face_a_face_deg": 78.01,
+   "flexion_pouce_deg": 34.042,
+   "marge_min_cmc_deg": 0.0,
+   "marges_cmc_deg": {
+    "abduction": 0.0,
+    "adduction": 45.0,
+    "extension": 36.393,
+    "flexion": 16.607
+   },
+   "ok": true,
+   "pronation_deg": 18.447,
+   "residu_cm": 1e-06,
+   "t_index_deg": 51.954
+  },
+  "x1.0": {
+   "angles_index_deg": {
+    "ipd": 37.52,
+    "ipp": 53.59,
+    "mcp": 48.23
+   },
+   "angles_pouce_deg": {
+    "pouce_ip": 45.46,
+    "pouce_mcp": 34.1
+   },
+   "cmc_abduction_deg": 27.0,
+   "cmc_flexion_deg": 8.467,
+   "controle": [],
+   "distance_bouts_cm": 0.05,
+   "doigt": "index",
+   "duree_s": 41.4,
+   "exacte": true,
+   "face_a_face_deg": 75.42,
+   "flexion_pouce_deg": 34.095,
+   "marge_min_cmc_deg": 0.0,
+   "marges_cmc_deg": {
+    "abduction": 0.0,
+    "adduction": 45.0,
+    "extension": 34.967,
+    "flexion": 18.033
+   },
+   "ok": true,
+   "pronation_deg": 17.733,
+   "residu_cm": 1e-06,
+   "t_index_deg": 53.593
+  },
+  "x1.1": {
+   "angles_index_deg": {
+    "ipd": 38.54,
+    "ipp": 55.05,
+    "mcp": 49.55
+   },
+   "angles_pouce_deg": {
+    "pouce_ip": 45.81,
+    "pouce_mcp": 34.36
+   },
+   "cmc_abduction_deg": 27.0,
+   "cmc_flexion_deg": 7.068,
+   "controle": [],
+   "distance_bouts_cm": 0.05,
+   "doigt": "index",
+   "duree_s": 43.8,
+   "exacte": true,
+   "face_a_face_deg": 73.01,
+   "flexion_pouce_deg": 34.355,
+   "marge_min_cmc_deg": 0.0,
+   "marges_cmc_deg": {
+    "abduction": 0.0,
+    "adduction": 45.0,
+    "extension": 33.568,
+    "flexion": 19.432
+   },
+   "ok": true,
+   "pronation_deg": 17.034,
+   "residu_cm": 1e-06,
+   "t_index_deg": 55.052
+  }
+ },
+ "oppositions": {
+  "annulaire": {
+   "x0.9": {
+    "angles_index_deg": {
+     "ipd": 33.37,
+     "ipp": 47.67,
+     "mcp": 42.91
+    },
+    "angles_pouce_deg": {
+     "pouce_ip": 52.08,
+     "pouce_mcp": 39.06
+    },
+    "cmc_abduction_deg": 22.0,
+    "cmc_flexion_deg": 21.5,
+    "controle": [
+     "pouce -> annulaire : non atteinte (résidu 2.448423 cm)"
+    ],
+    "distance_bouts_cm": 1.7934,
+    "doigt": "annulaire",
+    "duree_s": 9.8,
+    "exacte": false,
+    "face_a_face_deg": 83.47,
+    "flexion_pouce_deg": 39.058,
+    "marge_min_cmc_deg": 5.0,
+    "marges_cmc_deg": {
+     "abduction": 5.0,
+     "adduction": 40.0,
+     "extension": 48.0,
+     "flexion": 5.0
+    },
+    "ok": false,
+    "pronation_deg": 21.75,
+    "residu_cm": 2.448423,
+    "t_index_deg": 47.675
+   },
+   "x1.0": {
+    "angles_index_deg": {
+     "ipd": 34.17,
+     "ipp": 48.81,
+     "mcp": 43.93
+    },
+    "angles_pouce_deg": {
+     "pouce_ip": 50.08,
+     "pouce_mcp": 37.56
+    },
+    "cmc_abduction_deg": 22.0,
+    "cmc_flexion_deg": 21.5,
+    "controle": [
+     "pouce -> annulaire : non atteinte (résidu 2.342986 cm)"
+    ],
+    "distance_bouts_cm": 1.6651,
+    "doigt": "annulaire",
+    "duree_s": 7.9,
+    "exacte": false,
+    "face_a_face_deg": 83.33,
+    "flexion_pouce_deg": 37.559,
+    "marge_min_cmc_deg": 5.0,
+    "marges_cmc_deg": {
+     "abduction": 5.0,
+     "adduction": 40.0,
+     "extension": 48.0,
+     "flexion": 5.0
+    },
+    "ok": false,
+    "pronation_deg": 21.75,
+    "residu_cm": 2.342986,
+    "t_index_deg": 48.814
+   },
+   "x1.1": {
+    "angles_index_deg": {
+     "ipd": 35.04,
+     "ipp": 50.05,
+     "mcp": 45.05
+    },
+    "angles_pouce_deg": {
+     "pouce_ip": 46.59,
+     "pouce_mcp": 34.94
+    },
+    "cmc_abduction_deg": 22.0,
+    "cmc_flexion_deg": 21.5,
+    "controle": [
+     "pouce -> annulaire : non atteinte (résidu 2.272785 cm)"
+    ],
+    "distance_bouts_cm": 1.5766,
+    "doigt": "annulaire",
+    "duree_s": 8.3,
+    "exacte": false,
+    "face_a_face_deg": 83.17,
+    "flexion_pouce_deg": 34.941,
+    "marge_min_cmc_deg": 5.0,
+    "marges_cmc_deg": {
+     "abduction": 5.0,
+     "adduction": 40.0,
+     "extension": 48.0,
+     "flexion": 5.0
+    },
+    "ok": false,
+    "pronation_deg": 21.75,
+    "residu_cm": 2.272785,
+    "t_index_deg": 50.052
+   }
+  },
+  "auriculaire": {
+   "x0.9": {
+    "angles_index_deg": {
+     "ipd": 35.42,
+     "ipp": 50.6,
+     "mcp": 45.54
+    },
+    "angles_pouce_deg": {
+     "pouce_ip": 66.42,
+     "pouce_mcp": 49.81
+    },
+    "cmc_abduction_deg": 22.0,
+    "cmc_flexion_deg": 21.5,
+    "controle": [
+     "pouce -> auriculaire : non atteinte (résidu 3.425743 cm)"
+    ],
+    "distance_bouts_cm": 2.8371,
+    "doigt": "auriculaire",
+    "duree_s": 12.4,
+    "exacte": false,
+    "face_a_face_deg": 80.04,
+    "flexion_pouce_deg": 49.814,
+    "marge_min_cmc_deg": 5.0,
+    "marges_cmc_deg": {
+     "abduction": 5.0,
+     "adduction": 40.0,
+     "extension": 48.0,
+     "flexion": 5.0
+    },
+    "ok": false,
+    "pronation_deg": 21.75,
+    "residu_cm": 3.425743,
+    "t_index_deg": 50.599
+   },
+   "x1.0": {
+    "angles_index_deg": {
+     "ipd": 36.03,
+     "ipp": 51.48,
+     "mcp": 46.33
+    },
+    "angles_pouce_deg": {
+     "pouce_ip": 66.34,
+     "pouce_mcp": 49.76
+    },
+    "cmc_abduction_deg": 22.0,
+    "cmc_flexion_deg": 21.5,
+    "controle": [
+     "pouce -> auriculaire : non atteinte (résidu 3.104968 cm)"
+    ],
+    "distance_bouts_cm": 2.495,
+    "doigt": "auriculaire",
+    "duree_s": 9.5,
+    "exacte": false,
+    "face_a_face_deg": 80.5,
+    "flexion_pouce_deg": 49.756,
+    "marge_min_cmc_deg": 5.0,
+    "marges_cmc_deg": {
+     "abduction": 5.0,
+     "adduction": 40.0,
+     "extension": 48.0,
+     "flexion": 5.0
+    },
+    "ok": false,
+    "pronation_deg": 21.75,
+    "residu_cm": 3.104968,
+    "t_index_deg": 51.478
+   },
+   "x1.1": {
+    "angles_index_deg": {
+     "ipd": 36.64,
+     "ipp": 52.35,
+     "mcp": 47.11
+    },
+    "angles_pouce_deg": {
+     "pouce_ip": 65.6,
+     "pouce_mcp": 49.2
+    },
+    "cmc_abduction_deg": 22.0,
+    "cmc_flexion_deg": 21.5,
+    "controle": [
+     "pouce -> auriculaire : non atteinte (résidu 2.810943 cm)"
+    ],
+    "distance_bouts_cm": 2.1767,
+    "doigt": "auriculaire",
+    "duree_s": 11.3,
+    "exacte": false,
+    "face_a_face_deg": 80.89,
+    "flexion_pouce_deg": 49.198,
+    "marge_min_cmc_deg": 5.0,
+    "marges_cmc_deg": {
+     "abduction": 5.0,
+     "adduction": 40.0,
+     "extension": 48.0,
+     "flexion": 5.0
+    },
+    "ok": false,
+    "pronation_deg": 21.75,
+    "residu_cm": 2.810943,
+    "t_index_deg": 52.348
+   }
+  }
+ },
+ "parametres": {
+  "borne_pronation_deg": 27.0,
+  "butees_cmc_deg": {
+   "abduction": 27.0,
+   "adduction": 18.0,
+   "extension": 26.5,
+   "flexion": 26.5
+  },
+  "ecart_bouts_cm": 0.05,
+  "face_a_face_max_deg": 90.0,
+  "ka": 0.5,
+  "kf": 0.5,
+  "marge_butees_cmc_deg": 5.0,
+  "orientation_axiale_deg": 19.1,
+  "pas_trajectoire": 10
+ },
+ "pince": {
+  "x0.9": {
+   "angles_index_deg": {
+    "ipd": 34.13,
+    "ipp": 48.76,
+    "mcp": 43.88
+   },
+   "angles_pouce_deg": {
+    "pouce_ip": 37.2,
+    "pouce_mcp": 27.9
+   },
+   "cmc_abduction_deg": 22.0,
+   "cmc_flexion_deg": 16.894,
+   "controle": [],
+   "controle_trajectoire": [],
+   "distance_bouts_cm": 0.05,
+   "doigt": "index",
+   "duree_s": 67.2,
+   "exacte": true,
+   "face_a_face_deg": 87.89,
+   "flexion_pouce_deg": 27.902,
+   "marge_min_cmc_deg": 5.0,
+   "marges_cmc_deg": {
+    "abduction": 5.0,
+    "adduction": 40.0,
+    "extension": 43.394,
+    "flexion": 9.606
+   },
+   "ok": true,
+   "pronation_deg": 19.447,
+   "residu_cm": 1e-06,
+   "t_index_deg": 48.76,
+   "trajectoire": [
+    {
+     "face_a_face_deg": 83.6406,
+     "face_sans_pronation_deg": 83.6406,
+     "face_signe_contraire_deg": 83.6406,
+     "pronation_deg": 0.0,
+     "s": 0.0
+    },
+    {
+     "face_a_face_deg": 85.6185,
+     "face_sans_pronation_deg": 85.8382,
+     "face_signe_contraire_deg": 85.8094,
+     "pronation_deg": 1.9447,
+     "s": 0.1
+    },
+    {
+     "face_a_face_deg": 87.3738,
+     "face_sans_pronation_deg": 88.2473,
+     "face_signe_contraire_deg": 88.1329,
+     "pronation_deg": 3.8894,
+     "s": 0.2
+    },
+    {
+     "face_a_face_deg": 88.8458,
+     "face_sans_pronation_deg": 90.7909,
+     "face_signe_contraire_deg": 90.5364,
+     "pronation_deg": 5.8341,
+     "s": 0.3
+    },
+    {
+     "face_a_face_deg": 89.9799,
+     "face_sans_pronation_deg": 93.3883,
+     "face_signe_contraire_deg": 92.9424,
+     "pronation_deg": 7.7788,
+     "s": 0.4
+    },
+    {
+     "face_a_face_deg": 90.7301,
+     "face_sans_pronation_deg": 95.9554,
+     "face_signe_contraire_deg": 95.2714,
+     "pronation_deg": 9.7235,
+     "s": 0.5
+    },
+    {
+     "face_a_face_deg": 91.0605,
+     "face_sans_pronation_deg": 98.4058,
+     "face_signe_contraire_deg": 97.4428,
+     "pronation_deg": 11.6682,
+     "s": 0.6
+    },
+    {
+     "face_a_face_deg": 90.9466,
+     "face_sans_pronation_deg": 100.6512,
+     "face_signe_contraire_deg": 99.3759,
+     "pronation_deg": 13.6129,
+     "s": 0.7
+    },
+    {
+     "face_a_face_deg": 90.3767,
+     "face_sans_pronation_deg": 102.6033,
+     "face_signe_contraire_deg": 100.992,
+     "pronation_deg": 15.5576,
+     "s": 0.8
+    },
+    {
+     "face_a_face_deg": 89.352,
+     "face_sans_pronation_deg": 104.1758,
+     "face_signe_contraire_deg": 102.217,
+     "pronation_deg": 17.5023,
+     "s": 0.9
+    },
+    {
+     "face_a_face_deg": 87.8861,
+     "face_sans_pronation_deg": 105.2886,
+     "face_signe_contraire_deg": 102.9844,
+     "pronation_deg": 19.447,
+     "s": 1.0
+    }
+   ]
+  },
+  "x1.0": {
+   "angles_index_deg": {
+    "ipd": 35.07,
+    "ipp": 50.1,
+    "mcp": 45.09
+   },
+   "angles_pouce_deg": {
+    "pouce_ip": 36.33,
+    "pouce_mcp": 27.25
+   },
+   "cmc_abduction_deg": 22.0,
+   "cmc_flexion_deg": 16.414,
+   "controle": [],
+   "controle_trajectoire": [],
+   "distance_bouts_cm": 0.05,
+   "doigt": "index",
+   "duree_s": 67.5,
+   "exacte": true,
+   "face_a_face_deg": 85.77,
+   "flexion_pouce_deg": 27.248,
+   "marge_min_cmc_deg": 5.0,
+   "marges_cmc_deg": {
+    "abduction": 5.0,
+    "adduction": 40.0,
+    "extension": 42.914,
+    "flexion": 10.086
+   },
+   "ok": true,
+   "pronation_deg": 19.207,
+   "residu_cm": 1e-06,
+   "t_index_deg": 50.095,
+   "trajectoire": [
+    {
+     "face_a_face_deg": 80.7732,
+     "face_sans_pronation_deg": 80.7732,
+     "face_signe_contraire_deg": 80.7732,
+     "pronation_deg": 0.0,
+     "s": 0.0
+    },
+    {
+     "face_a_face_deg": 82.5049,
+     "face_sans_pronation_deg": 82.7173,
+     "face_signe_contraire_deg": 82.6865,
+     "pronation_deg": 1.9207,
+     "s": 0.1
+    },
+    {
+     "face_a_face_deg": 84.0839,
+     "face_sans_pronation_deg": 84.9278,
+     "face_signe_contraire_deg": 84.8053,
+     "pronation_deg": 3.8414,
+     "s": 0.2
+    },
+    {
+     "face_a_face_deg": 85.4529,
+     "face_sans_pronation_deg": 87.3321,
+     "face_signe_contraire_deg": 87.0596,
+     "pronation_deg": 5.7621,
+     "s": 0.3
+    },
+    {
+     "face_a_face_deg": 86.5602,
+     "face_sans_pronation_deg": 89.8534,
+     "face_signe_contraire_deg": 89.3761,
+     "pronation_deg": 7.6828,
+     "s": 0.4
+    },
+    {
+     "face_a_face_deg": 87.36,
+     "face_sans_pronation_deg": 92.4118,
+     "face_signe_contraire_deg": 91.6795,
+     "pronation_deg": 9.6035,
+     "s": 0.5
+    },
+    {
+     "face_a_face_deg": 87.8149,
+     "face_sans_pronation_deg": 94.9251,
+     "face_signe_contraire_deg": 93.8935,
+     "pronation_deg": 11.5242,
+     "s": 0.6
+    },
+    {
+     "face_a_face_deg": 87.8964,
+     "face_sans_pronation_deg": 97.3092,
+     "face_signe_contraire_deg": 95.9412,
+     "pronation_deg": 13.4449,
+     "s": 0.7
+    },
+    {
+     "face_a_face_deg": 87.5861,
+     "face_sans_pronation_deg": 99.4793,
+     "face_signe_contraire_deg": 97.747,
+     "pronation_deg": 15.3656,
+     "s": 0.8
+    },
+    {
+     "face_a_face_deg": 86.8769,
+     "face_sans_pronation_deg": 101.3512,
+     "face_signe_contraire_deg": 99.2379,
+     "pronation_deg": 17.2863,
+     "s": 0.9
+    },
+    {
+     "face_a_face_deg": 85.7721,
+     "face_sans_pronation_deg": 102.844,
+     "face_signe_contraire_deg": 100.3462,
+     "pronation_deg": 19.207,
+     "s": 1.0
+    }
+   ]
+  },
+  "x1.1": {
+   "angles_index_deg": {
+    "ipd": 35.88,
+    "ipp": 51.26,
+    "mcp": 46.13
+   },
+   "angles_pouce_deg": {
+    "pouce_ip": 35.82,
+    "pouce_mcp": 26.87
+   },
+   "cmc_abduction_deg": 22.0,
+   "cmc_flexion_deg": 15.874,
+   "controle": [],
+   "controle_trajectoire": [],
+   "distance_bouts_cm": 0.05,
+   "doigt": "index",
+   "duree_s": 62.9,
+   "exacte": true,
+   "face_a_face_deg": 83.74,
+   "flexion_pouce_deg": 26.868,
+   "marge_min_cmc_deg": 5.0,
+   "marges_cmc_deg": {
+    "abduction": 5.0,
+    "adduction": 40.0,
+    "extension": 42.374,
+    "flexion": 10.626
+   },
+   "ok": true,
+   "pronation_deg": 18.937,
+   "residu_cm": 1e-06,
+   "t_index_deg": 51.26,
+   "trajectoire": [
+    {
+     "face_a_face_deg": 78.2798,
+     "face_sans_pronation_deg": 78.2798,
+     "face_signe_contraire_deg": 78.2798,
+     "pronation_deg": 0.0,
+     "s": 0.0
+    },
+    {
+     "face_a_face_deg": 79.8056,
+     "face_sans_pronation_deg": 80.0123,
+     "face_signe_contraire_deg": 79.9789,
+     "pronation_deg": 1.8937,
+     "s": 0.1
+    },
+    {
+     "face_a_face_deg": 81.2351,
+     "face_sans_pronation_deg": 82.0565,
+     "face_signe_contraire_deg": 81.9238,
+     "pronation_deg": 3.7874,
+     "s": 0.2
+    },
+    {
+     "face_a_face_deg": 82.513,
+     "face_sans_pronation_deg": 84.3419,
+     "face_signe_contraire_deg": 84.0467,
+     "pronation_deg": 5.6811,
+     "s": 0.3
+    },
+    {
+     "face_a_face_deg": 83.5882,
+     "face_sans_pronation_deg": 86.7934,
+     "face_signe_contraire_deg": 86.2765,
+     "pronation_deg": 7.5748,
+     "s": 0.4
+    },
+    {
+     "face_a_face_deg": 84.4149,
+     "face_sans_pronation_deg": 89.3328,
+     "face_signe_contraire_deg": 88.5399,
+     "pronation_deg": 9.4685,
+     "s": 0.5
+    },
+    {
+     "face_a_face_deg": 84.9539,
+     "face_sans_pronation_deg": 91.8797,
+     "face_signe_contraire_deg": 90.7626,
+     "pronation_deg": 11.3622,
+     "s": 0.6
+    },
+    {
+     "face_a_face_deg": 85.1738,
+     "face_sans_pronation_deg": 94.352,
+     "face_signe_contraire_deg": 92.87,
+     "pronation_deg": 13.2559,
+     "s": 0.7
+    },
+    {
+     "face_a_face_deg": 85.0518,
+     "face_sans_pronation_deg": 96.6671,
+     "face_signe_contraire_deg": 94.7883,
+     "pronation_deg": 15.1496,
+     "s": 0.8
+    },
+    {
+     "face_a_face_deg": 84.5748,
+     "face_sans_pronation_deg": 98.7422,
+     "face_signe_contraire_deg": 96.4461,
+     "pronation_deg": 17.0433,
+     "s": 0.9
+    },
+    {
+     "face_a_face_deg": 83.7395,
+     "face_sans_pronation_deg": 100.4967,
+     "face_signe_contraire_deg": 97.7755,
+     "pronation_deg": 18.937,
+     "s": 1.0
+    }
+   ]
+  }
+ },
+ "rouge_signe_contraire": {
+  "x0.9": {
+   "angles_index_deg": {
+    "ipd": 37.44,
+    "ipp": 53.49,
+    "mcp": 48.14
+   },
+   "angles_pouce_deg": {
+    "pouce_ip": 49.03,
+    "pouce_mcp": 36.78
+   },
+   "cmc_abduction_deg": 22.0,
+   "cmc_flexion_deg": 7.253,
+   "controle": [],
+   "controle_trajectoire": [
+    "à s = 0.1, le signe contraire tourne mieux la pulpe : 75.007° (loi) ≥ 74.899° (−k_f)",
+    "à s = 0.2, le signe contraire tourne mieux la pulpe : 76.680° (loi) ≥ 76.252° (−k_f)",
+    "à s = 0.3, le signe contraire tourne mieux la pulpe : 78.428° (loi) ≥ 77.483° (−k_f)",
+    "à s = 0.4, le signe contraire tourne mieux la pulpe : 80.127° (loi) ≥ 78.492° (−k_f)",
+    "à s = 0.5, le signe contraire tourne mieux la pulpe : 81.665° (loi) ≥ 79.197° (−k_f)",
+    "à s = 0.6, le signe contraire tourne mieux la pulpe : 82.944° (loi) ≥ 79.539° (−k_f)",
+    "à s = 0.7, le signe contraire tourne mieux la pulpe : 83.880° (loi) ≥ 79.481° (−k_f)",
+    "à s = 0.8, le signe contraire tourne mieux la pulpe : 84.414° (loi) ≥ 79.011° (−k_f)",
+    "à s = 0.9, le signe contraire tourne mieux la pulpe : 84.504° (loi) ≥ 78.141° (−k_f)",
+    "à s = 1.0, le signe contraire tourne mieux la pulpe : 84.135° (loi) ≥ 76.909° (−k_f)"
+   ],
+   "distance_bouts_cm": 0.05,
+   "doigt": "index",
+   "duree_s": 15.0,
+   "exacte": true,
+   "face_a_face_deg": 84.14,
+   "flexion_pouce_deg": 36.776,
+   "marge_min_cmc_deg": 5.0,
+   "marges_cmc_deg": {
+    "abduction": 5.0,
+    "adduction": 40.0,
+    "extension": 33.753,
+    "flexion": 19.247
+   },
+   "ok": true,
+   "pronation_deg": 7.373,
+   "residu_cm": 1e-06,
+   "t_index_deg": 53.491,
+   "trajectoire": [
+    {
+     "face_a_face_deg": 73.5372,
+     "face_sans_pronation_deg": 73.5372,
+     "face_signe_contraire_deg": 73.5372,
+     "pronation_deg": 0.0,
+     "s": 0.0
+    },
+    {
+     "face_a_face_deg": 75.0072,
+     "face_sans_pronation_deg": 75.1172,
+     "face_signe_contraire_deg": 74.899,
+     "pronation_deg": 0.7374,
+     "s": 0.1
+    },
+    {
+     "face_a_face_deg": 76.6804,
+     "face_sans_pronation_deg": 77.1154,
+     "face_signe_contraire_deg": 76.2524,
+     "pronation_deg": 1.4747,
+     "s": 0.2
+    },
+    {
+     "face_a_face_deg": 78.4281,
+     "face_sans_pronation_deg": 79.3877,
+     "face_signe_contraire_deg": 77.4831,
+     "pronation_deg": 2.212,
+     "s": 0.3
+    },
+    {
+     "face_a_face_deg": 80.1272,
+     "face_sans_pronation_deg": 81.7873,
+     "face_signe_contraire_deg": 78.4916,
+     "pronation_deg": 2.9494,
+     "s": 0.4
+    },
+    {
+     "face_a_face_deg": 81.6653,
+     "face_sans_pronation_deg": 84.1704,
+     "face_signe_contraire_deg": 79.1968,
+     "pronation_deg": 3.6867,
+     "s": 0.5
+    },
+    {
+     "face_a_face_deg": 82.9436,
+     "face_sans_pronation_deg": 86.4001,
+     "face_signe_contraire_deg": 79.5389,
+     "pronation_deg": 4.4241,
+     "s": 0.6
+    },
+    {
+     "face_a_face_deg": 83.8805,
+     "face_sans_pronation_deg": 88.3498,
+     "face_signe_contraire_deg": 79.481,
+     "pronation_deg": 5.1614,
+     "s": 0.7
+    },
+    {
+     "face_a_face_deg": 84.4139,
+     "face_sans_pronation_deg": 89.9066,
+     "face_signe_contraire_deg": 79.0111,
+     "pronation_deg": 5.8988,
+     "s": 0.8
+    },
+    {
+     "face_a_face_deg": 84.504,
+     "face_sans_pronation_deg": 90.9757,
+     "face_signe_contraire_deg": 78.1415,
+     "pronation_deg": 6.6362,
+     "s": 0.9
+    },
+    {
+     "face_a_face_deg": 84.1352,
+     "face_sans_pronation_deg": 91.4846,
+     "face_signe_contraire_deg": 76.9087,
+     "pronation_deg": 7.3735,
+     "s": 1.0
+    }
+   ]
+  },
+  "x1.0": {
+   "angles_index_deg": {
+    "ipd": 38.32,
+    "ipp": 54.74,
+    "mcp": 49.27
+   },
+   "angles_pouce_deg": {
+    "pouce_ip": 48.24,
+    "pouce_mcp": 36.18
+   },
+   "cmc_abduction_deg": 22.0,
+   "cmc_flexion_deg": 6.543,
+   "controle": [],
+   "controle_trajectoire": [
+    "à s = 0.1, le signe contraire tourne mieux la pulpe : 72.096° (loi) ≥ 72.000° (−k_f)",
+    "à s = 0.2, le signe contraire tourne mieux la pulpe : 73.554° (loi) ≥ 73.174° (−k_f)",
+    "à s = 0.3, le signe contraire tourne mieux la pulpe : 75.150° (loi) ≥ 74.310° (−k_f)",
+    "à s = 0.4, le signe contraire tourne mieux la pulpe : 76.766° (loi) ≥ 75.311° (−k_f)",
+    "à s = 0.5, le signe contraire tourne mieux la pulpe : 78.291° (loi) ≥ 76.093° (−k_f)",
+    "à s = 0.6, le signe contraire tourne mieux la pulpe : 79.629° (loi) ≥ 76.594° (−k_f)",
+    "à s = 0.7, le signe contraire tourne mieux la pulpe : 80.698° (loi) ≥ 76.768° (−k_f)",
+    "à s = 0.8, le signe contraire tourne mieux la pulpe : 81.434° (loi) ≥ 76.597° (−k_f)",
+    "à s = 0.9, le signe contraire tourne mieux la pulpe : 81.794° (loi) ≥ 76.081° (−k_f)",
+    "à s = 1.0, le signe contraire tourne mieux la pulpe : 81.757° (loi) ≥ 75.245° (−k_f)"
+   ],
+   "distance_bouts_cm": 0.05,
+   "doigt": "index",
+   "duree_s": 15.8,
+   "exacte": true,
+   "face_a_face_deg": 81.76,
+   "flexion_pouce_deg": 36.182,
+   "marge_min_cmc_deg": 5.0,
+   "marges_cmc_deg": {
+    "abduction": 5.0,
+    "adduction": 40.0,
+    "extension": 33.043,
+    "flexion": 19.957
+   },
+   "ok": true,
+   "pronation_deg": 7.729,
+   "residu_cm": 1e-06,
+   "t_index_deg": 54.743,
+   "trajectoire": [
+    {
+     "face_a_face_deg": 70.9003,
+     "face_sans_pronation_deg": 70.9003,
+     "face_signe_contraire_deg": 70.9003,
+     "pronation_deg": 0.0,
+     "s": 0.0
+    },
+    {
+     "face_a_face_deg": 72.0958,
+     "face_sans_pronation_deg": 72.2092,
+     "face_signe_contraire_deg": 71.9998,
+     "pronation_deg": 0.7729,
+     "s": 0.1
+    },
+    {
+     "face_a_face_deg": 73.5536,
+     "face_sans_pronation_deg": 74.0025,
+     "face_signe_contraire_deg": 73.1736,
+     "pronation_deg": 1.5457,
+     "s": 0.2
+    },
+    {
+     "face_a_face_deg": 75.1499,
+     "face_sans_pronation_deg": 76.1411,
+     "face_signe_contraire_deg": 74.3102,
+     "pronation_deg": 2.3186,
+     "s": 0.3
+    },
+    {
+     "face_a_face_deg": 76.7656,
+     "face_sans_pronation_deg": 78.4812,
+     "face_signe_contraire_deg": 75.311,
+     "pronation_deg": 3.0914,
+     "s": 0.4
+    },
+    {
+     "face_a_face_deg": 78.2909,
+     "face_sans_pronation_deg": 80.8813,
+     "face_signe_contraire_deg": 76.0934,
+     "pronation_deg": 3.8643,
+     "s": 0.5
+    },
+    {
+     "face_a_face_deg": 79.6287,
+     "face_sans_pronation_deg": 83.2063,
+     "face_signe_contraire_deg": 76.5936,
+     "pronation_deg": 4.6371,
+     "s": 0.6
+    },
+    {
+     "face_a_face_deg": 80.6975,
+     "face_sans_pronation_deg": 85.3305,
+     "face_signe_contraire_deg": 76.7684,
+     "pronation_deg": 5.4099,
+     "s": 0.7
+    },
+    {
+     "face_a_face_deg": 81.4339,
+     "face_sans_pronation_deg": 87.1408,
+     "face_signe_contraire_deg": 76.5971,
+     "pronation_deg": 6.1828,
+     "s": 0.8
+    },
+    {
+     "face_a_face_deg": 81.7945,
+     "face_sans_pronation_deg": 88.5397,
+     "face_signe_contraire_deg": 76.0813,
+     "pronation_deg": 6.9557,
+     "s": 0.9
+    },
+    {
+     "face_a_face_deg": 81.7573,
+     "face_sans_pronation_deg": 89.4489,
+     "face_signe_contraire_deg": 75.2454,
+     "pronation_deg": 7.7285,
+     "s": 1.0
+    }
+   ]
+  },
+  "x1.1": {
+   "angles_index_deg": {
+    "ipd": 39.07,
+    "ipp": 55.82,
+    "mcp": 50.24
+   },
+   "angles_pouce_deg": {
+    "pouce_ip": 47.7,
+    "pouce_mcp": 35.77
+   },
+   "cmc_abduction_deg": 22.0,
+   "cmc_flexion_deg": 5.916,
+   "controle": [],
+   "controle_trajectoire": [
+    "à s = 0.1, le signe contraire tourne mieux la pulpe : 69.610° (loi) ≥ 69.525° (−k_f)",
+    "à s = 0.2, le signe contraire tourne mieux la pulpe : 70.881° (loi) ≥ 70.541° (−k_f)",
+    "à s = 0.3, le signe contraire tourne mieux la pulpe : 72.343° (loi) ≥ 71.592° (−k_f)",
+    "à s = 0.4, le signe contraire tourne mieux la pulpe : 73.880° (loi) ≥ 72.578° (−k_f)",
+    "à s = 0.5, le signe contraire tourne mieux la pulpe : 75.383° (loi) ≥ 73.415° (−k_f)",
+    "à s = 0.6, le signe contraire tourne mieux la pulpe : 76.757° (loi) ≥ 74.036° (−k_f)",
+    "à s = 0.7, le signe contraire tourne mieux la pulpe : 77.919° (loi) ≥ 74.393° (−k_f)",
+    "à s = 0.8, le signe contraire tourne mieux la pulpe : 78.805° (loi) ≥ 74.459° (−k_f)",
+    "à s = 0.9, le signe contraire tourne mieux la pulpe : 79.370° (loi) ≥ 74.227° (−k_f)",
+    "à s = 1.0, le signe contraire tourne mieux la pulpe : 79.588° (loi) ≥ 73.713° (−k_f)"
+   ],
+   "distance_bouts_cm": 0.05,
+   "doigt": "index",
+   "duree_s": 16.8,
+   "exacte": true,
+   "face_a_face_deg": 79.59,
+   "flexion_pouce_deg": 35.772,
+   "marge_min_cmc_deg": 5.0,
+   "marges_cmc_deg": {
+    "abduction": 5.0,
+    "adduction": 40.0,
+    "extension": 32.416,
+    "flexion": 20.584
+   },
+   "ok": true,
+   "pronation_deg": 8.042,
+   "residu_cm": 1e-06,
+   "t_index_deg": 55.819,
+   "trajectoire": [
+    {
+     "face_a_face_deg": 68.6518,
+     "face_sans_pronation_deg": 68.6518,
+     "face_signe_contraire_deg": 68.6518,
+     "pronation_deg": 0.0,
+     "s": 0.0
+    },
+    {
+     "face_a_face_deg": 69.6103,
+     "face_sans_pronation_deg": 69.7268,
+     "face_signe_contraire_deg": 69.5246,
+     "pronation_deg": 0.8042,
+     "s": 0.1
+    },
+    {
+     "face_a_face_deg": 70.8806,
+     "face_sans_pronation_deg": 71.3426,
+     "face_signe_contraire_deg": 70.541,
+     "pronation_deg": 1.6084,
+     "s": 0.2
+    },
+    {
+     "face_a_face_deg": 72.3427,
+     "face_sans_pronation_deg": 73.3635,
+     "face_signe_contraire_deg": 71.5916,
+     "pronation_deg": 2.4126,
+     "s": 0.3
+    },
+    {
+     "face_a_face_deg": 73.8797,
+     "face_sans_pronation_deg": 75.6473,
+     "face_signe_contraire_deg": 72.5776,
+     "pronation_deg": 3.2168,
+     "s": 0.4
+    },
+    {
+     "face_a_face_deg": 75.3831,
+     "face_sans_pronation_deg": 78.053,
+     "face_signe_contraire_deg": 73.4148,
+     "pronation_deg": 4.021,
+     "s": 0.5
+    },
+    {
+     "face_a_face_deg": 76.7567,
+     "face_sans_pronation_deg": 80.4456,
+     "face_signe_contraire_deg": 74.0359,
+     "pronation_deg": 4.8252,
+     "s": 0.6
+    },
+    {
+     "face_a_face_deg": 77.9189,
+     "face_sans_pronation_deg": 82.6997,
+     "face_signe_contraire_deg": 74.393,
+     "pronation_deg": 5.6294,
+     "s": 0.7
+    },
+    {
+     "face_a_face_deg": 78.8053,
+     "face_sans_pronation_deg": 84.7016,
+     "face_signe_contraire_deg": 74.4588,
+     "pronation_deg": 6.4336,
+     "s": 0.8
+    },
+    {
+     "face_a_face_deg": 79.3702,
+     "face_sans_pronation_deg": 86.3521,
+     "face_signe_contraire_deg": 74.2272,
+     "pronation_deg": 7.2378,
+     "s": 0.9
+    },
+    {
+     "face_a_face_deg": 79.5879,
+     "face_sans_pronation_deg": 87.5694,
+     "face_signe_contraire_deg": 73.7134,
+     "pronation_deg": 8.042,
+     "s": 1.0
+    }
+   ]
+  }
+ },
+ "section": "docs/FR3DV2-26-main-doigts.md § 10.12 (méthode), § 11.9 (chiffres)",
+ "test_rouge_pince_par_le_cote_sans_pronation": {
+  "angles_index_deg": {
+   "ipd": 44.87,
+   "ipp": 64.1,
+   "mcp": 57.69
+  },
+  "angles_pouce_deg": {
+   "pouce_ip": 69.19,
+   "pouce_mcp": 51.9
+  },
+  "cmc_abduction_deg": 5.501,
+  "cmc_flexion_deg": 2.534,
+  "controle": [
+   "pouce -> index : par le côté (face à face 107.75° ≥ 90.0°)"
+  ],
+  "distance_bouts_cm": 0.05,
+  "doigt": "index",
+  "duree_s": 11.4,
+  "exacte": true,
+  "face_a_face_deg": 107.75,
+  "flexion_pouce_deg": 51.895,
+  "marge_min_cmc_deg": 21.499,
+  "marges_cmc_deg": {
+   "abduction": 21.499,
+   "adduction": 23.501,
+   "extension": 29.034,
+   "flexion": 23.966
+  },
+  "ok": false,
+  "pronation_deg": 0.0,
+  "residu_cm": 0.0,
+  "t_index_deg": 64.096
+ },
+ "test_rouge_pouce_sans_flexion": {
+  "angles_index_deg": {
+   "ipd": 31.3,
+   "ipp": 44.72,
+   "mcp": 40.25
+  },
+  "angles_pouce_deg": {
+   "pouce_ip": 2.0,
+   "pouce_mcp": 1.5
+  },
+  "cmc_abduction_deg": 18.276,
+  "cmc_flexion_deg": 21.5,
+  "controle": [
+   "pouce -> index : non atteinte (résidu 3.298254 cm)",
+   "pouce -> index : par le côté (face à face 106.49° ≥ 90.0°)"
+  ],
+  "distance_bouts_cm": 2.9711,
+  "doigt": "index",
+  "duree_s": 9.4,
+  "exacte": false,
+  "face_a_face_deg": 106.49,
+  "flexion_pouce_deg": 1.5,
+  "marge_min_cmc_deg": 5.0,
+  "marges_cmc_deg": {
+   "abduction": 8.724,
+   "adduction": 36.276,
+   "extension": 48.0,
+   "flexion": 5.0
+  },
+  "ok": false,
+  "pronation_deg": 19.888,
+  "residu_cm": 3.298254,
+  "t_index_deg": 44.72
+ },
+ "ticket": "FR3DV2-26"
+}

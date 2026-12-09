@@ -13,12 +13,17 @@ jobs:
     # Dépôt public : runner hébergé par GitHub (gratuit), jamais un runner auto-hébergé
     # sur lequel une PR externe pourrait exécuter du code.
     runs-on: ubuntu-latest
-    # 30 min : depuis l'étape 5 (PR B), les amplitudes de C1, C2, C3 sont mesurées en Python pur (~19 min en local)
-    timeout-minutes: 30
+    # 30 min : depuis l'étape 5 (PR B), les amplitudes de C1, C2, C3 sont mesurées en Python pur (~19 min en local).
+    # 60 min depuis FR3DV2-26 : la suite de tests seule prend 1 519 s sur le runner (run 48349362311), et le build
+    # était coupé à 30 min avant la fin de ses contrôles (runs 48287886547 et 48349362311, annulés par le timeout).
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"  # la version du Python de Blender 4.5.9
       - name: python build.py --sans-blender
-        run: python build.py --sans-blender
+        # numpy (fourni par le Python de Blender en local) : sans lui, test_pose_repos_pouce est ignoré en CI.
+        run: |
+          pip install numpy
+          python build.py --sans-blender

@@ -92,8 +92,8 @@ def textes_main(A, sujet, c):
         r = A["poing"][c]["majeur"]
         return f"{g} poing (butées) · MCP/IPP/IPD {ang(r['angles_deg'])}°"
     p = A["pince"][c]
-    return (f"{g} pince · index t {fr(p['t_index_deg'], 1)}°, pouce opp. {fr(p['opposition_deg'], 0)}° "
-            f"flex. {fr(p['flexion_pouce_deg'], 0)}°")
+    return (f"{g} pince · index t {fr(p['t_index_deg'], 1)}°, pouce CMC {fr(p['cmc_flexion_deg'], 0)}° / "
+            f"{fr(p['cmc_abduction_deg'], 0)}° flex. {fr(p['flexion_pouce_deg'], 0)}°")
 
 
 def poser_encart(sc, cal, A, sujet, vue, k, masque0, occupes):

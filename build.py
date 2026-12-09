@@ -149,7 +149,10 @@ def controles_enveloppes(b: Build, rapport: dict):
     etape("FR3DV2-24 — 7. marge appliquée = marge fixe 0,175 cm (révision 5), gabarit au seuil 2 m", ce.controle_marge(art))
     etape("FR3DV2-24 — 8. recoupement avec la table des dégagements (enveloppe ≤ moitié du dégagement)",
           ce.controle_recoupement(art, table))
-    vue = (RACINE / ce.VUE).read_text(encoding="utf-8") if (RACINE / ce.VUE).is_file() else None
+    etape("FR3DV2-26 — 9. main.L et doigts.L : enveloppes surfaciques (statut, poches, prudence, poses de la table)",
+          ce.controle_surfacique(art, json.loads((RACINE / ce.REGLE_SURFACE["artefact_arret"]).read_text(encoding="utf-8"))
+                                 if (RACINE / ce.REGLE_SURFACE["artefact_arret"]).is_file() else None))
+    vue =(RACINE / ce.VUE).read_text(encoding="utf-8") if (RACINE / ce.VUE).is_file() else None
     etape("FR3DV2-24 — vue de la carte des épaisseurs régénérée et identique",
           ([f"{ce.VUE} : {'identique' if vue == ce.vue_texte(art) else 'DIFFÉRENTE ou absente'}"],
            [] if vue == ce.vue_texte(art) else [f"{ce.VUE} périmée : python -m fr3d.checks.enveloppes --vue"]))
@@ -302,22 +305,33 @@ def controles_etape8(b: Build, rapport: dict):
             err.append(f"{p} : l'artefact d'une scène historique a changé (sha256 {s[:16]}… ≠ {(sha or 'non fixé')[:16]}…)")
     etape("étape 8 — 5. scene_coude et scene_longueurs gelées (historiques) : artefacts inchangés", lignes, err)
 
-    # --- 6. ligne de base 5c91e7a : copies intègres, et seuls les écarts déclarés
-    base = RACINE / co.DOSSIER_LIGNE_DE_BASE
-    sums = {}
-    if (base / "SHA256SUMS").is_file():
-        for ligne in (base / "SHA256SUMS").read_text(encoding="utf-8").splitlines():
-            h, nom, chemin, *_ = ligne.split()
-            sums[chemin] = (h, nom)
+    # --- 6. ligne de base (5c91e7a ; b1ea430 pour mesures_b5.json, FR3DV2-26) : copies intègres, seuls les écarts déclarés
     lignes, err = [], []
+    for sha in sorted({co.LIGNE_DE_BASE, *co.LIGNES_DE_BASE.values()}):   # toutes les copies, historiques comprises
+        for p, (h, nom) in sorted(co.sommes_ligne_de_base(RACINE, sha).items()):
+            if co.sha256(RACINE / "fr3d/ligne_de_base" / sha / nom) != h:
+                err.append(f"copie de ligne de base {sha}/{nom} altérée")
+    # l'annulaire droit de la PR A, déclaré contre 5c91e7a, est bien l'écart entre les deux copies de mesures_b5.json
+    for p, dd in co.DELTAS_DECLARES_5C91E7A.items():
+        if co.ligne_de_base(p) == co.LIGNE_DE_BASE:
+            continue
+        fa = dict(co._feuilles(co.lire_json(RACINE / co.DOSSIER_LIGNE_DE_BASE / p.replace("/", "__"))))
+        fb = dict(co._feuilles(co.lire_json(RACINE / co.copie_ligne_de_base(p))))
+        for s, (v0, v1) in dd.items():   # pas `b` : c'est l'objet du build dans cette fonction
+            c = tuple(s.split("/"))
+            if (fa.get(c), fb.get(c)) != (v0, v1):
+                err.append(f"{p} : {s} : {fa.get(c)} -> {fb.get(c)} entre {co.LIGNE_DE_BASE} et {co.ligne_de_base(p)}, "
+                           f"déclaré {v0} -> {v1}")
     for p in co.SCENES:
+        sha = co.ligne_de_base(p)
+        sums = co.sommes_ligne_de_base(RACINE, sha)
         if p not in sums:
-            err.append(f"{p} : absent de la ligne de base {co.LIGNE_DE_BASE}")
+            err.append(f"{p} : absent de la ligne de base {sha}")
             continue
         h, nom = sums[p]
+        base = RACINE / co.dossier_ligne_de_base(p)
         if co.sha256(base / nom) != h:
-            err.append(f"copie de ligne de base {nom} altérée")
-            continue
+            continue   # copie altérée : déjà signalée
         if arts[p] is None:
             continue
         # écarts déclarés : ceux de la PR A (l'annulaire), et ceux que la scène a mesurés dans le même passage (PR B :
@@ -331,18 +345,20 @@ def controles_etape8(b: Build, rapport: dict):
         cadrage = co.CADRAGE if p not in co.GELES else ()
         r = co.ecarts_ligne_de_base(co.lire_json(base / nom), arts[p], co.AJOUTS + co.AJOUTS_PAR_ARTEFACT.get(p, ()),
                                     deltas, cadrage)
-        lignes.append(f"{p} : {r['ajouts']} champ(s) ajouté(s), {len(r['declares'])} écart(s) déclaré(s) (dont "
+        lignes.append(f"{p} (base {sha}) : {r['ajouts']} champ(s) ajouté(s), {len(r['declares'])} écart(s) déclaré(s) (dont "
                       f"{sum(1 for s, _, _ in r['declares'] if s in mesures)} mesurés avant / après dans la scène), "
                       f"{len(r['cadrage'])} cadrage(s) de planche, {len(r['non_declares'])} non déclaré(s)")
         lignes += [f"    CADRAGE {s} : {a} -> {v} ({co.CAUSE_CADRAGE[:70]}…)" for s, a, v in r["cadrage"]]
         lignes += [f"    DÉCLARÉ {s} : {a} -> {v} ({(co.CAUSE_TALON if s.startswith('sol/point_bas') else co.CAUSE_ANNULAIRE)[:60]}…)" for s, a, v in r["declares"]
                    if s in co.DELTAS_DECLARES.get(p, {})]
-        err += [f"{p} : {s} : {a} -> {v} (écart non déclaré à la ligne de base {co.LIGNE_DE_BASE})"
+        err += [f"{p} : {s} : {a} -> {v} (écart non déclaré à la ligne de base {sha})"
                 for s, a, v in r["non_declares"]]
         for s in co.DELTAS_DECLARES.get(p, {}):
             if s not in {x[0] for x in r["declares"]}:
                 err.append(f"{p} : écart déclaré {s} {co.DELTAS_DECLARES[p][s]} non constaté")
-    etape(f"étape 8 — 6. ligne de base {co.LIGNE_DE_BASE} : aucun chiffre ne bouge hors des écarts déclarés", lignes, err)
+    bases = ", ".join(f"{sha} pour {p.rsplit('/', 1)[-1]}" for p, sha in sorted(co.LIGNES_DE_BASE.items()))
+    etape(f"étape 8 — 6. ligne de base {co.LIGNE_DE_BASE} ({bases}) : aucun chiffre ne bouge hors des écarts déclarés",
+          lignes, err)
 
     # --- 3. symétrie miroir de B5, mesure par mesure
     b5 = arts["fr3d/articulations/mesures_b5.json"]
@@ -611,9 +627,13 @@ def controles_main(b: Build, rapport: dict):
     etape("B5 2. un degré de liberté par doigt : IPD/IPP 0,70 (Rijpkema & Girard), MCP/IPP 0,90 (choix de conception) ; "
           "pouce à deux degrés de liberté",
           [f"IPD = {B5.RAPPORT_IPD_IPP} IPP ; MCP = {B5.RAPPORT_MCP_IPP} IPP (choix de conception, aucun couplage "
-           f"anatomique fixe) ; pouce : opposition + flexion (IP = {B5.RAPPORT_IP_MCP_POUCE:.3f} MCP)"],
+           f"anatomique fixe) ; pouce : CMC en selle à deux axes (flexion-extension, abduction-adduction, FR3DV2-26 "
+           f"§ 10) + flexion (IP = {B5.RAPPORT_IP_MCP_POUCE:.3f} MCP) ; écartement à la MCP des quatre doigts"],
           B5.controles_propres("L")
-          + ([] if {m_.nom for m_ in B5.MOUVEMENTS} >= {"pouce_opposition", "pouce_flexion"} else ["pouce : il faut deux DDL"]))
+          + ([] if {m_.nom for m_ in B5.MOUVEMENTS} >= {"pouce_cmc_flexion", "pouce_cmc_abduction", "pouce_flexion"}
+             else ["pouce : il faut la CMC à deux axes et la flexion"])
+          + [f"{d} : pas d'écartement à la MCP" for d in B5.DOIGTS
+             if f"{d}_ecartement" not in {m_.nom for m_ in B5.MOUVEMENTS}])
 
     # --- 3. butées mesurées (boucle générale du build : rapport["modules"]["B5_main.<côté>"])
     bt = _butees(rapport, "B5_main")
@@ -642,24 +662,56 @@ def controles_main(b: Build, rapport: dict):
         p = B5.avec_longueur(B5.PARAMS.longueur_main * k)
         s = cm.resoudre_pince("L", p)
         inter = cm.interpenetrations(cm.poser(cm.pose_pince(s), "L", p))
-        lignes.append(f"longueur × {k} : résidu {s['residu_cm']} cm ; index t {s['t_index_deg']}° ; pouce opposition "
-                      f"{s['opposition_deg']}°, flexion {s['flexion_pouce_deg']}° ; bouts à {s['distance_bouts_cm']} cm, "
-                      f"face à face {s['face_a_face_deg']}° ; interpénétrations {inter or 'aucune'}")
-        if not s["ok"]:
+        dans = cm.controle_pince_dans_butees(s, p)
+        psi = B5.pronation_cmc(s["cmc_flexion_deg"], s["cmc_abduction_deg"], p)
+        lignes.append(f"longueur × {k} : résidu {s['residu_cm']} cm ; index t {s['t_index_deg']}° ; pouce CMC flexion "
+                      f"{s['cmc_flexion_deg']}° / abduction {s['cmc_abduction_deg']}° (depuis le neutre), pronation "
+                      f"couplée {psi:.2f}°, flexion {s['flexion_pouce_deg']}° ; bouts à {s['distance_bouts_cm']} cm, "
+                      f"face à face {s['face_a_face_deg']}° ; dans les butées : {'oui' if not dans else dans} ; "
+                      f"interpénétrations {inter or 'aucune'}")
+        if not s["exacte"]:
             err.append(f"× {k} : pas de pince (résidu {s['residu_cm']} cm)")
+        err += [f"× {k} : {x}" for x in dans if s["exacte"]]
         if s["face_a_face_deg"] >= 90.0:
             err.append(f"× {k} : contact hors des bouts (face à face {s['face_a_face_deg']}°)")
         if s["distance_bouts_cm"] <= cm.PLANCHER_CM:
             err.append(f"× {k} : bouts en contact dur")
         err += [f"× {k} : {x}" for x in inter]
     lignes.append("pince pulpe contre pulpe : impossible sous ce couplage (IPD tendue exigée) — dette FR3DV2-16")
-    etape("B5 5. pince pouce–index bout à bout, résolue, qui survit à ± 10 % de longueur", lignes, err)
+    lignes.append(f"pronation couplée (§ 10.7) : ψ = {B5.PARAMS.pronation_par_flexion} × flexion + "
+                  f"{B5.PARAMS.pronation_par_abduction} × abduction, max {B5.pronation_max():.2f}° sur les butées "
+                  f"(borne {B5.PARAMS.butee_pronation_deg}°)")
+    if B5.pronation_max() > B5.PARAMS.butee_pronation_deg + 1e-9:
+        err.append(f"pronation max {B5.pronation_max():.2f}° > borne {B5.PARAMS.butee_pronation_deg}°")
+    etape("B5 5. pince pouce–index bout à bout, résolue dans les butées (CMC à deux axes + pronation couplée), qui "
+          "survit à ± 10 % de longueur", lignes, err)
 
-    # --- 6. interpénétration (binaire) : repos et opposition du pouce
+    # --- 5 bis. oppositions pouce -> annulaire / auriculaire (FR3DV2-26 § 10.10), rapportées à part de la pince.
+    # § 10.11 (Pepper) : ÉCHEC ATTENDU, rattaché à FR3DV2-27 (arche palmaire, mobilité des métacarpiens 4 et 5). Chaque
+    # manquement est écrit en ligne ; une opposition qui PASSE est une erreur (succès inattendu : à signaler).
+    lignes, err = [], []
+    for d in cm.DOIGTS_OPPOSITION:
+        for k in (1.0, 0.9, 1.1):
+            p = B5.avec_longueur(B5.PARAMS.longueur_main * k)
+            s = cm.resoudre_opposition(d, "L", p)
+            manque = cm.controle_opposition(s, p)
+            lignes.append(f"pouce -> {d}, × {k} : résidu {s['residu_cm']} cm ; t {s['t_index_deg']}° ; CMC flexion "
+                          f"{s['cmc_flexion_deg']}° / abduction {s['cmc_abduction_deg']}° ; flexion du pouce "
+                          f"{s['flexion_pouce_deg']}° ; face à face {s['face_a_face_deg']}° ; échec attendu "
+                          f"(FR3DV2-27) : {'; '.join(manque) or 'AUCUN MANQUEMENT'}")
+            if not manque:
+                err.append(f"× {k} : pouce -> {d} PASSE — succès inattendu d'un échec attendu (FR3DV2-27) : à signaler")
+    etape("B5 5 bis. oppositions pouce -> annulaire et pouce -> auriculaire, pulpe à pulpe (face à face < 90°) : échec "
+          "attendu, rattaché à FR3DV2-27 « Arche palmaire et mobilité des métacarpiens 4 et 5 » (un succès est une "
+          "erreur)", lignes, err)
+
+    # --- 6. interpénétration (binaire) : repos (pouce au neutre) et CMC du pouce aux quatre coins de ses butées
     lignes, err = [f"exclusions ({len(cm.exclusions('L'))} paires d'os qui partagent un axe), écrites dans "
                    f"{cm.ARTEFACT}"], []
-    for nom, pose in (("repos", None), ("opposition 60°", {"pouce": {"opposition": 60.0}}),
-                      ("opposition 120°", {"pouce": {"opposition": 120.0}})):
+    bp = B5.bornes_pouce()
+    coins = [(f"CMC flexion {fe:+g}° / abduction {aa:+g}°", {"pouce": {"cmc_flexion": fe, "cmc_abduction": aa}})
+             for fe in bp["cmc_flexion"] for aa in bp["cmc_abduction"]]
+    for nom, pose in [("repos", None)] + coins:
         x = cm.interpenetrations(cm.poser(pose))
         lignes.append(f"{nom} : {x or 'aucune'}")
         err += [f"{nom} : {y}" for y in x]

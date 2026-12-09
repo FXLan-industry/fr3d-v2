@@ -302,12 +302,31 @@ def elements(coupes, gabarits, mat, *, main: str, droite: str) -> list[Element]:
         out.append(Element(piece.nom, maillage_blender(piece.nom, piece.maillage), np.eye(4), "fixe", c,
                            "torse" if groupe == "bassin" else "corps", mat))
     if main == "b5":   # B5 (étape 7) sur l'os main de B4 : niveau « main », du membre, comme la main de Dummy 13
-        from fr3d.articulations import b5_main as B5
-        for c in COTES:
-            for piece in B5.pieces(c):
-                out.append(Element(piece.nom, maillage_blender(piece.nom, piece.maillage), np.eye(4), "main", c,
-                                   "membre", mat))
+        out += elements_b5(mat)
     return out
+
+
+def pieces_b5(cote: str, au_repos: bool = True) -> list[tuple]:
+    """(pièce, os de B5, matrice de base 4 × 4) de chaque pièce de B5 du côté `cote` : SEUL endroit des scènes où les
+    pièces de B5 sont prises (le constructeur commun scene_colonne_cou.elements_b5 et elements_b5 ci-dessous passent
+    par ici). FR3DV2-26 : les pièces du pouce sont construites dans leur pose de CONSTRUCTION ; `au_repos` (défaut) :
+    la base est la transformation de repos de son os, `B5.transformations_repos` (source unique : pouce au neutre
+    mesuré). `au_repos=False` : identité, pour une scène qui applique elle-même toute la pose de main par-dessus
+    (scene_mains, dont la pose vide est la même `transformations_repos`). Sans cette base, le pouce était monté en pose
+    de construction (main–corps en flexion B4 : 19,0522 cm contre 15,1377)."""
+    from fr3d.articulations import b5_main as B5
+    repos = B5.transformations_repos(cote=cote)
+    out = []
+    for piece in B5.pieces(cote):
+        o = B5.os_de_piece(piece)
+        out.append((piece, o, np.array(repos[o].matrice4()) if au_repos else np.eye(4)))
+    return out
+
+
+def elements_b5(mat) -> list[Element]:
+    """Les pièces de B5 au repos, des deux côtés, sur l'os main de B4 (niveau « main », groupe « membre »)."""
+    return [Element(piece.nom, maillage_blender(piece.nom, piece.maillage), base, "main", c, "membre", mat)
+            for c in COTES for piece, _, base in pieces_b5(c)]
 
 
 # ------------------------------------------------------------------------------------ mesures
