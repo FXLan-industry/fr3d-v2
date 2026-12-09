@@ -168,8 +168,10 @@ class TestPoingPince(unittest.TestCase):
         self.assertFalse(cm.resoudre_pince("L", p)["ok"])
 
     def test_rouge_pince_par_le_cote_sans_pronation(self):
-        """FR3DV2-26 § 10.7 : sans la pronation couplée (les deux axes seuls), la pince exacte touche par le côté."""
-        p = replace(B5.PARAMS, pronation_par_flexion=0.0, pronation_par_abduction=0.0)
+        """FR3DV2-26 § 10.7, § 11.6 : sans aucune rotation axiale du métacarpien (ni pronation couplée, ni orientation
+        axiale), la pince exacte touche par le côté (107,8°). (Avec l'orientation axiale estimée seule, elle est en face,
+        81,98° : § 11.6.)"""
+        p = replace(B5.PARAMS, pronation_par_flexion=0.0, pronation_par_abduction=0.0, pouce_orientation_axiale_deg=0.0)
         s = cm.resoudre_pince("L", p)
         self.assertTrue(s["exacte"], s)
         self.assertGreaterEqual(s["face_a_face_deg"], 90.0, s)
@@ -250,9 +252,11 @@ class TestNeutreCMC(unittest.TestCase):
         self.assertTrue(40.0 <= 2 * p.butee_cmc("abduction") <= 45.0)
 
     def test_signe_de_crisco_par_le_cote(self):
-        """§ 11.5 : avec le neutre mesuré, le signe de Crisco (pronation avec la flexion) donne une pince exacte mais
-        par le côté (face à face ≥ 90°) : c'est le chiffre qui fait garder le signe inversé comme choix de modèle."""
+        """§ 11.5, § 11.6 : avec le neutre mesuré, les axes obliques de Hollister et l'orientation axiale estimée, le
+        signe de Crisco (pronation avec la flexion) donne à × 0,9 une pince exacte mais pas en face (face à face ≥ 90°,
+        90,03°) : c'est le chiffre qui fait garder le signe inversé comme choix de modèle (règle du § 10.8)."""
         p = replace(B5.PARAMS, pronation_par_flexion=0.5)
+        p = B5.avec_longueur(p.longueur_main * 0.9, p)
         s = cm.resoudre_pince("L", p)
         self.assertTrue(s["exacte"], s)
         self.assertGreaterEqual(s["face_a_face_deg"], 90.0, s)

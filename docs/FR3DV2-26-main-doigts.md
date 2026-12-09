@@ -1321,3 +1321,153 @@ construction à 45° et du chemin construction → neutre à deux axes), l'**ort
 donne non orthogonaux et non concourants), et le **partage de l'arc d'abduction** (le critère 3 tient à × 1,0 et × 1,1
 avec 5° de marge, pas à × 0,9 : il y manque 1,0° de face à face). Le résidu du pouce dans B5
 (1,94 cm) est lui une affaire de MCP / IP et du critère de profondeur (§ 9.3), pas de la CMC.
+
+### 11.6 Axes obliques et décalés (Hollister) — les chiffres (écrits après le commit de la méthode, `8c90330`)
+
+Calculs : `python -m fr3d.checks.orientation_axiale_cmc` (l'orientation axiale, sur `pulpe_pouce_silhouette.json` écrit par
+`fr3d/blender/pulpe_pouce.py`, Blender 4.5.9) ; `python -m fr3d.checks.mesure_pince_hollister --partie <signe> <base|i>`
+(24 morceaux en parallèle), puis `--assembler` → artefact `fr3d/articulations/mesures_pince_hollister.json` ; recalage
+`fr3d/blender/recalage_main.py` (Blender 4.5.9) → `recalage_main_b5_hollister.json` (signe inversé, celui du code) et
+`recalage_main_b5_hollister_crisco.json` (`--pronation-par-flexion 0.5`). Les artefacts des § 9 à § 11.5 sont gardés.
+
+**Les deux axes retenus (lus dans l'artefact, × 1,0 ; × 0,9 / × 1,1 à l'échelle).** Torsion de FE à AA **−100°** (les
+droites à **80°**) ; normale commune **1,030 cm** (0,927 / 1,132) — c'est aussi la distance mesurée entre les deux
+droites ; axe AA à **0,541 cm** de la base du métacarpien (0,487 / 0,595) ; axe AA à 86,0° du métacarpien (Hollister,
+lu chez Santos : projections 83,6° et 78,3°) ; axe FE (−w) à 66,2° du métacarpien. Source : Santos & Valero-Cuevas 2006
+(Hollister 1992 non lu), § 10.9. Pose de construction relue avec ces axes (`cmc_de_construction_lue`) : **(−26,48° ;
+−24,19°)** du neutre — la flexion à 0,02° de la butée d'extension, l'abduction **hors** du domaine (−24,19 < −21) : la
+pose de construction reste non admissible (elle l'était déjà au § 10.8 : (−22,4 ; −23,8)).
+
+**L'orientation axiale.** Estimation **+19,06°** (lecture ±2,5° ; quatre fenêtres 63,9 / 62,9 / 62,8 / 66,5° d'azimut de
+la pulpe, modèle 45,0°), retenue 19,1°. La pulpe du maillage, dans (u, v, w) : (0,40 ; 0,82 ; 0,40) — vers les doigts et
+la paume, signe lisible sur les quatre fenêtres ; aplatissement de la section 0,78 à 0,86.
+
+**Les deux signes, côte à côte** (`resoudre_pince` ; marges en degrés jusqu'à chaque butée, ±26,5° FE, ±21° AA ; ψ =
+pronation couplée, hors orientation axiale).
+
+| | Crisco × 0,9 | Crisco × 1,0 | Crisco × 1,1 | inversé × 0,9 | inversé × 1,0 | inversé × 1,1 |
+|---|---:|---:|---:|---:|---:|---:|
+| **face à face** (< 90°) | **90,03°** | 88,05° | 86,15° | **85,75°** | **83,39°** | **81,23°** |
+| résidu (cm) | 8,9·10⁻⁴ | 9,9·10⁻⁴ | 8,7·10⁻⁴ | 1·10⁻⁶ | 1·10⁻⁶ | 1·10⁻⁶ |
+| écart des bouts (cm) | 0,0491 | 0,0490 | 0,0491 | 0,0500 | 0,0500 | 0,0500 |
+| CMC flexion / abduction | +18,55 / **+21,0** | +18,34 / **+21,0** | +18,04 / **+21,0** | +7,91 / **+21,0** | +7,24 / **+21,0** | +6,64 / **+21,0** |
+| marge flexion / extension | 7,9 / 45,1 | 8,2 / 44,8 | 8,5 / 44,5 | 18,6 / 34,4 | 19,3 / 33,7 | 19,9 / 33,1 |
+| marge abduction / adduction | **0,0** / 42,0 | **0,0** / 42,0 | **0,0** / 42,0 | **0,0** / 42,0 | **0,0** / 42,0 | **0,0** / 42,0 |
+| ψ atteinte (borne 24°) | +19,8° | +19,7° | +19,5° | +6,5° | +6,9° | +7,2° |
+| MCP / IP du pouce ; index t | 26,4 / 35,2 ; 48,0 | 25,5 / 34,0 ; 49,3 | 24,9 / 33,2 ; 50,4 | 36,3 / 48,5 ; 53,2 | 35,7 / 47,6 ; 54,5 | 35,3 / 47,0 ; 55,5 |
+| hors butées / interpénétrations | aucun / aucune | aucun / aucune | aucun / aucune | aucun / aucune | aucun / aucune | aucun / aucune |
+| `ok` | faux | vrai | vrai | vrai | vrai | vrai |
+
+- **Crisco échoue au critère 1 à × 0,9, de 0,03°** (90,03°). Ce n'est pas le solveur : reprojetée (Gauss-Newton seul,
+  pour lecture), la même pince est exacte (9·10⁻⁷ cm) à **90,05°** (88,07 / 86,17° à × 1,0 / × 1,1). Il échoue aussi au
+  critère 2 tel que rendu par `resoudre_pince` (résidu ≈ 9·10⁻⁴ cm, bouts à 0,049 cm : la descente le long des pinces
+  s'arrête sous la tolérance de 10⁻³ cm du solveur, pas à 10⁻⁶) — un défaut de précision de `_affiner_face`, pas de la
+  géométrie (reprojeté : exact). Non corrigé ici.
+- **Le signe inversé tient les critères 1 et 2** (85,75 / 83,39 / 81,23° ; 10⁻⁶ cm ; 0,0500 cm).
+- **L'abduction de CMC est sur sa butée (+21°) pour les deux signes, aux trois longueurs : le critère 3 échoue toujours
+  (marge 0,0°).** Les axes obliques ne l'ont pas levé.
+- **Lecture, domaine réduit de 5° sur chaque butée** : inversé 94,16 / 91,95 / **89,89°** ; Crisco 96,39 / 94,57 /
+  92,33°. Avec 5° de marge sur chaque butée, seule la pince inversée à × 1,1 reste en face (au § 11.5 : inversé 91,01 /
+  88,17 / 85,76°).
+
+**Le test rouge du pouce sans flexion (MCP et IP bloquées à 2°), non modifié** : `ok` faux pour les deux signes, rouge
+par la position (résidu **2,544 cm** inversé, 2,553 cm Crisco ; face à face de la meilleure 105,4° / 108,7°).
+
+**Sensibilités du face à face** (une valeur changée à la fois ; × 0,9 / × 1,0 / × 1,1 ; ✗ = critère 1 non tenu). Dans
+toutes les variantes sauf « orientation axiale 0 » pour Crisco, l'abduction de CMC est sur sa butée (+21°).
+
+| variante | Crisco | inversé |
+|---|---|---|
+| **retenue** (−100°, 1,03 cm, 0,54 cm, 19,1°) | 90,03 ✗ / 88,05 / 86,15 | 85,75 / 83,39 / 81,23 |
+| torsion −90° (orthogonaux, mêmes décalages) | 88,62 / 86,48 / 84,42 | 85,65 / 83,33 / 81,19 |
+| torsion −110° | 93,04 ✗ / 91,31 ✗ / 89,63 | 86,97 / 84,59 / 82,42 |
+| torsion −80° (signe opposé de la conversion) | 88,82 / 86,63 / 84,52 | 86,72 / 84,45 / 82,35 |
+| normale commune −0,2 cm | 89,97 / 87,97 / 86,06 | 85,70 / 83,33 / 81,17 |
+| normale commune +0,2 cm | 90,08 ✗ / 88,13 / 86,24 | 85,79 / 83,44 / 81,29 |
+| axe AA −0,2 cm (vers la base) | 88,48 / 86,43 / 84,46 | 84,64 / 82,28 / 80,12 |
+| axe AA +0,2 cm (vers le distal) | 91,56 ✗ / 89,65 / 87,81 | 86,86 / 84,50 / 82,34 |
+| **orientation axiale −10°** (9,1°) | 84,87 / 82,08 / 79,69 | 84,61 / 82,00 / 79,71 |
+| **orientation axiale +10°** (29,1°) | 92,76 ✗ / 90,66 ✗ / 88,76 (ψ sur sa borne, FE sur la butée de flexion) | 87,98 / 85,88 / 83,92 |
+| orientation axiale 0 (celle du § 10.8) | 97,45 ✗ / 98,25 ✗ / 97,62 ✗ (marge 6,3 / 10,4 / 11,8°) | 86,07 / 83,50 / 81,39 |
+| axes du § 10.8 (orthogonaux, concourants) + orientation estimée | 84,23 / 81,84 / 79,56 | 82,50 / 80,17 / 78,05 |
+
+Lecture :
+- **Ce qui tient à la source (les axes de Hollister lus chez Santos)** : ±10° sur la torsion, ±0,2 cm sur chaque
+  décalage déplacent le face à face de **±1,5° au plus** pour le signe inversé, de **−1,6 à +3,3°** pour Crisco. Ils ne
+  changent pas le verdict du signe inversé ; pour Crisco, ils le font basculer de part et d'autre de 90° à × 0,9 (il est
+  à 0,03° du seuil).
+- **Ce qui tient au modèle : l'orientation axiale.** Sans elle (0), Crisco revient à ~98° ; avec elle (19,1°), 88° à
+  × 1,0. C'est elle, pas l'obliquité des axes, qui retourne la pulpe vers l'index : les axes du § 10.8 avec l'orientation
+  estimée font passer Crisco aux trois longueurs (84,2 / 81,8 / 79,6°), et les axes de Hollister le dégradent d'environ
+  6°. Pour le signe inversé, ils coûtent environ 3° (82,5 → 85,75° à × 0,9).
+- ±10° d'orientation axiale (au-delà de la lecture ±2,5°) : inversé 84,6–88,0° à × 0,9, tient toujours ; Crisco
+  84,9–92,8°, ne tient que du côté −10°.
+- **Trouvé par le build (`test_rouge_pince_par_le_cote_sans_pronation`)** : **sans la loi de couplage** (k_f = k_a = 0),
+  avec les axes de Hollister et l'orientation axiale estimée, la pince est **en face : 84,60 / 81,98 / 79,68°**
+  (exacte, abduction sur sa butée) — mieux que les deux signes de la loi. Sans loi **et** sans orientation axiale :
+  109,39 / 107,75 / 106,02° (par le côté). La rotation axiale dont la pince a besoin est donc portée par l'orientation
+  mesurée sur le maillage, pas par la loi. Le test affirmait « sans pronation couplée, par le côté » (§ 10.7) : ce n'est
+  plus vrai ; il affirme maintenant « sans aucune rotation axiale, par le côté » (107,75°), et le chiffre sans loi est
+  écrit ici. La loi n'est **pas** changée (consigne de la passe) ; c'est une question pour Pepper (point 5 ci-dessous).
+
+**Le recalage B5** (référence § 9.6 : 1,73 cm ; § 11.5 : 1,942 cm). État avant reproduit (**14 910 / 16 950, max
+4,51 cm**), rigide inchangé (6,52°).
+
+| | § 11.5 (orthogonaux, inversé) | **Hollister, inversé (retenu)** | Hollister, Crisco |
+|---|---:|---:|---:|
+| **métacarpien du pouce** (p95) | 0,04 | **0,024** | 0,019 |
+| **résidu des quatre doigts longs** | 0,269 (index p1) | **0,269 (index p1)** | 0,269 (index p1) |
+| points hors du corps (sur 16 950) | 2 305 | **2 286** | 2 288 |
+| dont doigts longs / pouce | 1 351 / 954 | 1 351 / 935 | 1 351 / 937 |
+| phalanges ≥ 0,22 cm | 4 | 4 (pouce p1 0,27, pouce p2 2,00, index p1 0,27, index p2 0,23) | 4 (pouce p1 0,30, p2 1,91, index p1, p2) |
+| pouce entier, p95 max (mc / p1 / p2), **pour information** | 1,942 (0,04 / 0,29 / 1,94) | 1,999 (0,02 / 0,27 / 2,00) | 1,912 (0,02 / 0,30 / 1,91) |
+| CMC retenue (depuis le neutre) / ψ | (−0,5 ; −2,25) / −0,9° | (−0,25 ; −2,25) / −1,0° | (−1,0 ; −2,5) / −1,75° |
+| MCP / IP du pouce | −0,5 / 80,5 (butées) | −0,5 / 80,5 (butées, meilleur élargi au bord) | idem |
+
+Le recalage place encore la CMC à ~2° du neutre mesuré (troisième lecture concordante du neutre). Le pouce p2 reste fait
+par la MCP et l'IP en butée (la signature du § 9.3) : hors de cette passe, en revue avec les autres phalanges.
+
+**Les critères de Pepper.**
+
+| critère | signe inversé (retenu) | signe de Crisco |
+|---|---|---|
+| 1. face à face < 90° (× 0,9 / 1,0 / 1,1) | **tenu** (85,75 / 83,39 / 81,23°) | **échec à × 0,9** (90,03° ; reprojeté 90,05°) ; tenu à × 1,0 / 1,1 |
+| 2. résidu ≤ 3·10⁻⁵ cm, bouts 0,05 ± 0,0005 cm | **tenu** (1·10⁻⁶ ; 0,0500) | **échec tel que rendu** (≈ 9·10⁻⁴ cm ; 0,0490–0,0491 cm) — précision du solveur, exact une fois reprojeté |
+| 3. ≥ 5° de marge sur chaque butée de CMC | **échec** : abduction à **0,0°** de sa butée (+21°) aux trois longueurs ; flexion 18,6–19,9°, extension 33–34° | **échec** : abduction 0,0° ; flexion 7,9–8,5° |
+| 4. test rouge du pouce sans flexion rouge | **tenu** (`ok` faux, résidu 2,544 cm) | **tenu** (`ok` faux, 2,553 cm) |
+| 5. métacarpien ≤ 0,10 cm, doigts longs ≤ 0,27 cm | **tenu** (0,024 cm ; 0,269 cm, 1 351 points, mêmes phalanges) | **tenu** (0,019 ; 0,269 cm) |
+
+**Le signe gardé dans le code.** Par la règle du § 10.8 / § 10.9 : Crisco ne tient pas le critère 1 aux trois longueurs
+(90,03° à × 0,9) → **k_f = −0,5 reste, documenté comme choix de modèle**, avec les deux colonnes. Le test
+`test_signe_de_crisco_par_le_cote` fixe ce chiffre (à × 0,9 désormais). **À lire : l'échec de Crisco tient à 0,03°, et
+les sensibilités le font basculer.** La règle est appliquée telle qu'écrite ; le basculement est une décision pour Pepper.
+
+**La borne de pronation.** ψ à la pince : 6,5–7,2° (signe gardé), sous la moitié de l'arc de Cooney (±8,5°) ; Crisco
+19,5–19,8°. La borne reste **24°, provisoire, non sourcée** ; écart à Cooney 1981 (17° d'arc, contre 47,5° pour la loi) :
+**dette**. Avec l'orientation axiale, la rotation axiale du métacarpien à la pince, comptée depuis l'orientation du
+§ 10.8, est 19,1 + ψ ≈ 26° (inversé), 39° (Crisco) : la borne porte sur ψ, mais c'est cette grandeur qu'il faudrait
+comparer à Cooney pour une borne sourcée.
+
+**Ce qui n'a pas bougé.** `degagements.json` et `mesures_b5.json` non touchés, ligne de base `5c91e7a` conservée ; B5 7
+reste en erreur comme depuis `13bca90` (`mesures_b5.json` périmé, laissé tel quel, § 11.5).
+
+**Build** (`python build.py --sans-blender`, 1 142 s) : **587 tests OK** (2 ignorés) ; B5 1 à B5 6 et B5 8 à B5 11 OK
+(B5 5 : la pince du tableau ci-dessus ; B5 6 : aucune interpénétration aux quatre coins des butées de la CMC avec les axes
+décalés) ; **une erreur, B5 7** (`mesures_b5.json` périmé), déjà présente depuis `13bca90`, laissée telle quelle. Un
+premier build de cette passe avait 1 échec de plus : `test_rouge_pince_par_le_cote_sans_pronation` dans son ancienne
+forme (voir la lecture des sensibilités ci-dessus).
+
+**Ce qui attend une décision de Pepper.**
+1. **Le critère 3 n'est pas levé par les axes obliques** : l'abduction palmaire de CMC est sur sa butée dans toutes les
+   variantes (sauf Crisco sans orientation axiale, qui pince par le côté). ±10° de torsion n'y changent rien. Ce qui
+   reste : le **partage de l'arc d'abduction** autour du neutre (symétrique, § 10.8, hypothèse minimale), ou la cible de
+   la pince (une pince pulpe à pulpe hors des arcs moyens de Cooney).
+2. **Crisco à 0,03° du seuil** : garder l'inversé (règle appliquée) ou trancher autrement, sachant que c'est
+   l'orientation axiale (estimée sur le maillage, pas sourcée) qui décide.
+3. **La précision de `_affiner_face`** (résidu ≈ 9·10⁻⁴ cm rendu pour Crisco) : une reprojection finale serrée rendrait
+   le critère 2 lisible pour tous les signes ; non faite (changement du solveur, hors périmètre).
+4. **Hollister non lu** : si le texte devient accessible, vérifier la torsion (≈ 80°) et la normale commune (Santos les
+   reconstruit avec ses propres dimensions d'os), et lire β de l'axe FE (13,6°, non utilisé).
+5. **La loi de couplage est-elle encore nécessaire ?** Avec l'orientation axiale estimée, la pince sans loi (84,60 /
+   81,98 / 79,68°) est plus en face que celle des deux signes ; la loi n'apporte plus le critère 1, elle le dégrade
+   (inversé +1,2°, Crisco +5,4° à × 0,9). Garder la loi (et quel signe), la réduire, ou la retirer : décision de modèle.

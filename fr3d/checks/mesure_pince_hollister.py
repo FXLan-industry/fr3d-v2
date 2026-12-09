@@ -69,8 +69,66 @@ def geometrie(p: B5.Parametres) -> dict:
             "construction_lue_axes_obliques_deg": [round(x, 3) for x in B5.cmc_de_construction_lue(p)]}
 
 
+PARTIES = RACINE / "out/mesure_pince_hollister"
+
+
+def partie(signe: str, quoi: str) -> Path:
+    """Un morceau du calcul (pour le lancer en parallèle) : `base` (pince, test rouge, domaine réduit) ou le numéro d'une
+    variante de sensibilité ; écrit dans out/mesure_pince_hollister/<signe>__<quoi>.json."""
+    P = B5.PARAMS
+    p = replace(P, pronation_par_flexion=SIGNES[signe])
+    t0 = time.time()
+    if quoi == "base":
+        rouge = replace(p, butee_pouce=(("pouce_mcp", 2.0), ("pouce_ip", 2.0)))
+        r = {"pince": {f"x{k}": mpn.pince(B5.avec_longueur(p.longueur_main * k, p)) for k in LONGUEURS},
+             "test_rouge_pouce_sans_flexion": mpn.pince(rouge),
+             "lecture_domaine_reduit_de_5_deg": {
+                 f"x{k}": mpn.pince(B5.avec_longueur(p.longueur_main * k, mpn.domaine_reduit(p, mpn.MARGE_EXIGEE_DEG)),
+                                    B5.avec_longueur(p.longueur_main * k, p)) for k in LONGUEURS}}
+    else:
+        vn, pv = list(variantes(p).items())[int(quoi)]
+        r = {"variante": vn, "resultat": {f"x{k}": resume(mpn.pince(B5.avec_longueur(pv.longueur_main * k, pv)))
+                                          for k in LONGUEURS}}
+    r["duree_s"] = round(time.time() - t0, 1)
+    PARTIES.mkdir(parents=True, exist_ok=True)
+    f = PARTIES / f"{signe}__{quoi}.json"
+    f.write_text(json.dumps(r, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    return f
+
+
+def assembler() -> dict:
+    """Assemble les morceaux (tous exigés) dans l'artefact."""
+    P = B5.PARAMS
+    out = {"ticket": "FR3DV2-26", "section": "docs/FR3DV2-26-main-doigts.md § 10.9 (méthode), § 11.6 (chiffres)",
+           "commande": "python -m fr3d.checks.mesure_pince_hollister --partie <signe> <base|i> (en parallèle), puis "
+                       "--assembler",
+           "parametres": {"torsion_deg": P.cmc_torsion_deg, "decalage_rel": P.cmc_decalage_rel,
+                          "aa_depuis_base_rel": P.cmc_aa_depuis_base_rel,
+                          "orientation_axiale_deg": P.pouce_orientation_axiale_deg,
+                          "neutre_deg": [P.pouce_neutre_radial_deg, P.pouce_neutre_palmaire_deg],
+                          "butees_cmc_deg": dict(P.butees_cmc), "borne_pronation_deg": P.butee_pronation_deg},
+           "geometrie": {f"x{k}": geometrie(B5.avec_longueur(P.longueur_main * k, P)) for k in LONGUEURS},
+           "orientation_axiale_estimee": oa.estimer(), "signes": {}, "sensibilites": {}}
+    for signe in SIGNES:
+        out["signes"][signe] = json.loads((PARTIES / f"{signe}__base.json").read_text(encoding="utf-8"))
+        n = len(variantes(replace(P, pronation_par_flexion=SIGNES[signe])))
+        for i in range(n):
+            r = json.loads((PARTIES / f"{signe}__{i}.json").read_text(encoding="utf-8"))
+            out["sensibilites"].setdefault(signe, {})[r["variante"]] = r["resultat"]
+    SORTIE.write_text(json.dumps(out, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    return out
+
+
 def main():
     sys.stdout.reconfigure(encoding="utf-8")
+    if "--partie" in sys.argv:
+        i = sys.argv.index("--partie")
+        print(partie(sys.argv[i + 1], sys.argv[i + 2]))
+        return
+    if "--assembler" in sys.argv:
+        assembler()
+        print(f"écrit {SORTIE}")
+        return
     sens = "--sans-sensibilites" not in sys.argv
     P = B5.PARAMS
     t0 = time.time()
