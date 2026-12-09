@@ -49,6 +49,8 @@ SCENES = {
     "planche_repos_bras": COMMUN,
     "scene_epaule_poignet": "scene_epaule_poignet.elements_b5",
     "scene_mains": "scene_mains.elements_b5 + matrices_mains (pose vide)",
+    # FR3DV2-29 passe 2 : la mesure du contact doigt / cuisse monte B5 par scene_mains (elements_b5, poser)
+    "contact_doigts_cuisse": "scene_mains.elements_b5 + matrices_mains (pose vide)",
 }
 ANGLES = tuple(B5.ANGLES_REPOS_POUCE) + ("cmc_rotation_axiale",)
 ATTENDU = {**B5.ANGLES_REPOS_POUCE, "cmc_rotation_axiale": 0.0}

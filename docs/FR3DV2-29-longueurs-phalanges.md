@@ -763,3 +763,21 @@ gauche ; le droit en miroir), chaque écart porte sa cause « main » dans `avan
 **Ligne de base de `mesures_b5.json`** : b1ea430 → **72ccf42** (la scène rejouée ; copie `fr3d/ligne_de_base/72ccf42/`,
 contrôlée) ; b1ea430 reste une base historique contrôlée, et l'annulaire droit de la PR A est vérifié entre 5c91e7a et
 b1ea430, la base où il est entré (`ossature.BASE_ANNULAIRE_5C91E7A`). Les autres scènes restent sur 5c91e7a.
+
+**Build** (`python -u build.py`, avec Blender, sur `0fa262b`, 1 889 s) : **ÉCHEC, 11 erreurs**, toutes expliquées :
+- **7 dues au contact du majeur** (§ 10.5, la décision attendue) : tests `test_etape8_prb.TestDegagement.test_table_conforme`
+  et `test_main.TestArtefact.test_sans_erreur_ni_coque` ; contrôles « B5 7 » (2 lignes : erreurs de scène G, D),
+  « B5 11 » (2 : dégagement −1,0 cm G, D), « étape 8 — 9 » (2 : la table des dégagements porte le contact) — elles
+  tomberont avec la décision, sans rien d'autre à changer ;
+- **2 tests épinglés sur l'état d'avant, corrigés ensuite** (commit suivant, relancés seuls : OK) :
+  `test_pose_repos_pouce` (le nouveau script de contact monte B5 : ajouté à la liste des scènes vérifiées, le pouce y est
+  au repos) et `test_planche_repos_bras` (la planche publiée de la passe 9 montre 7,0° d'abduction d'épaule pour la
+  main d'alors ; la scène des jambes rejouée pose 7,5° ; la planche est gelée, pas re-rendue : le test la tient pour
+  historique) ;
+- **1 contrôle des enveloppes, « FR3DV2-24 — 8 » (recoupement)** : un témoin de la table n'est pas recoupé
+  (`A1 inclinaison_gauche`, la paire la plus proche est passée de `index_ipd_bec_flexion` à `index_ipd_joue_r` / cuisse) :
+  `enveloppes.json` date d'avant P1 (§ 10.6, dette). Sa régénération (`enveloppes_lancer.py`, ~6 550 s la dernière fois)
+  n'est **pas** faite ici : elle dépend de la butée MCP du majeur (que les enveloppes lisent) et de FR3DV2-30 ; la faire
+  maintenant serait la refaire après la décision.
+- Tout le reste du build est vert (géométrie, butées, pince « B5 5 », oppositions « B5 5 bis » en échec attendu, poignet
+  « B5 9 », lignes de base de l'étape 8, passe du pied, Blender).

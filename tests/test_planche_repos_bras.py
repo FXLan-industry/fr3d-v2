@@ -106,13 +106,16 @@ class PlancheReposBras(unittest.TestCase):
                 self.assertEqual(len(page["traits"]), 2)
 
     def test_angles_lus_dans_l_artefact_de_scene_jambes(self):
-        """Aucune mesure changée : les deux abductions sont celles de mesures_c1_c3.json (avant / après)."""
+        """Aucune mesure changée au passage de la planche : l'« avant » est celui de mesures_c1_c3.json ; l'« après »
+        (7,0°) est celui de la main B5 de la passe 9. FR3DV2-29 passe 2 (P1 et l'auriculaire, main plus longue) : la scène
+        des jambes rejouée pose désormais 7,5° ; la planche publiée (passe 9, gelée : aucun re-rendu en place) reste
+        celle de sa main — HISTORIQUE, écrit ici, pas re-rendue."""
         dd = lire(RACINE / "fr3d/articulations/mesures_c1_c3.json")["avant_apres"]["deltas"]
         for c in ("L", "R"):
             d = dd[f"butees/C1_hanche/{c}/abduction/bras/abduction_epaule_posee_deg"]
             self.assertEqual(self.art["mesures"]["avant"][c]["abduction_epaule_deg"], d["avant"])
-            self.assertEqual(self.art["mesures"]["apres"][c]["abduction_epaule_deg"], d["apres"])
-        self.assertEqual((d["avant"], d["apres"]), (10.5, 7.0))
+            self.assertEqual(self.art["mesures"]["apres"][c]["abduction_epaule_deg"], 7.0)
+        self.assertEqual((d["avant"], d["apres"]), (10.5, 7.5))
 
     def test_ossatures_sans_coque_sans_contact(self):
         o = self.art["ossatures"]
