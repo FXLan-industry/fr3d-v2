@@ -781,3 +781,42 @@ b1ea430, la base où il est entré (`ossature.BASE_ANNULAIRE_5C91E7A`). Les autr
   maintenant serait la refaire après la décision.
 - Tout le reste du build est vert (géométrie, butées, pince « B5 5 », oppositions « B5 5 bis » en échec attendu, poignet
   « B5 9 », lignes de base de l'étape 8, passe du pied, Blender).
+
+## 12. Passe 3 — trois mesures avant tout reclassement
+
+Décisions de Pepper sur le § 11 (écrites, pas rediscutées) : charnières du majeur **libres** (la pose « MCP à 90°, IPP /
+IPD tendues » existe : le couplage 0,9 n'est pas une contrainte mécanique, on ne l'introduit pas) ; **butée MCP gardée à
+90°** ; le contact du majeur est un **contact corps contre corps** (cuisse devant le doigt, bras pendant), de la famille
+du contact bras–cuisse à 12,49°, **sous la condition mesurée au § 12.1** ; index corrigé au doigt entier (§ 12.2) ; pouce
+non corrigé, origine de sa mesure à donner (§ 12.3). **Rien d'autre ne bouge dans cette passe** : aucune butée, aucun
+test reclassé, `enveloppes.json` non régénéré, doc des limites non écrite (points 3, 6, 7 de Pepper : après décision).
+
+### 12.1 L'abduction d'épaule qui dégage le majeur à sa butée MCP
+
+`fr3d/blender/abduction_degagement_majeur.py` (Blender 4.5.9, 115 s) → `fr3d/articulations/abduction_degagement_majeur.json`.
+Scène et pose **du contact constaté** (§ 10.5, `contact_doigts_cuisse.py`) : ossature entière, côté droit en miroir, la
+MCP du doigt seule à sa butée de flexion mesurée (**90,688°**), IPP / IPD à 0°, les autres doigts au repos ; **seule
+différence** : l'épaule du côté mesuré en abduction de `a` (le mouvement `("abduction", a)` des scènes colonne-cou et
+jambes), coude tendu. Balayage `a = 0 … 20°` au pas de 0,5°, puis dichotomie à 0,001° ; critère « contact nul » :
+distance au corps > `PLANCHER_CM` **et** aucun sommet du doigt dans la cuisse (parité de rayons) ; critère « +0,10 cm » :
+distance au corps > 0,10 cm. L'abduction seule suffit : aucun décalage du bras n'a été nécessaire.
+
+**Contrôle de reproduction** (`a = 0`) : majeur **dans la cuisse de 0,269 cm** (`majeur_bout / D13_thigh`), index 0,5344,
+annulaire 0,1230, auriculaire 1,3215 cm — les chiffres du § 10.5, à 10⁻⁴ cm.
+
+| majeur, MCP à 90,688° (G = D) | abduction d'épaule | distance à la cuisse |
+|---|---:|---:|
+| contact constaté (bras pendant) | 0° | dans la cuisse, 0,269 cm |
+| **contact nul** | **0,346°** (0,345° : encore en contact) | 0,0019 cm |
+| **+0,10 cm** | **0,442°** (0,441° : sous 0,10 cm) | 0,0999 cm (à l'angle arrondi au millième) |
+
+Le dégagement croît d'environ **1,02 cm par degré** d'abduction (0,16 cm à 0,5°, 1,69 cm à 2°, 3,73 cm à 4°, 6,28 cm à
+6,5°) et ne se reperd pas jusqu'à 20° (à partir de 7°, la paire la plus proche n'est plus la cuisse mais le bec MCP /
+l'ergot radial du poignet, 6,30 cm, constant). L'index, l'annulaire (0,123 cm) et l'auriculaire sont libres bras pendant
+(abduction nécessaire 0°).
+
+**Verdict : local à la pose** (0,44° ≪ 5°). Le contact du majeur à sa butée MCP est une **limite connue** de la pose
+« bras pendant, abduction 0° » : profondeur **0,269 cm**, dernier angle MCP libre bras pendant **86,119°**, abduction
+d'épaule qui le lève **0,346°** (contact nul) / **0,442°** (+0,10 cm). Pour comparaison, les abductions déjà posées par
+les scènes : 7,5° (jambes, abduction de hanche), 13° (colonne-cou), 20° (planches des mains). Classement écrit ici ; les
+tests, les butées et la doc des limites ne sont pas touchés dans cette passe (point 3 de Pepper).

@@ -1,0 +1,2206 @@
+{
+ "script": "fr3d/blender/abduction_degagement_majeur.py",
+ "longueur_main_cm": 18.1831,
+ "facteurs_doigts": {
+  "auriculaire": 1.078172
+ },
+ "plancher_cm": 0.001,
+ "seuil_cm": 0.1,
+ "balayage": {
+  "de_deg": 0.0,
+  "a_deg": 20.0,
+  "pas_deg": 0.5
+ },
+ "pose": "MCP seule à sa butée de flexion mesurée, IPP / IPD à 0°, autres doigts au repos ; épaule du côté mesuré en abduction (coude tendu), le reste de l'ossature au repos",
+ "doigts": {
+  "L": {
+   "index": {
+    "butee_mcp_deg": 90.688,
+    "a_zero": {
+     "abduction_deg": 0.0,
+     "corps_cm": 0.5344,
+     "paire_corps": "FR2_sq_main_index_bout.L / D13_thigh.L",
+     "cuisse_cm": 0.5344,
+     "paire_cuisse": "FR2_sq_main_index_bout.L / D13_thigh.L",
+     "profondeur_dans_la_cuisse_cm": 0.0,
+     "piece_la_plus_profonde": null
+    },
+    "contact_nul": {
+     "abduction_deg": 0.0,
+     "deja_libre_au_repos": true
+    },
+    "plus_0_10_cm": {
+     "abduction_deg": 0.0,
+     "deja_libre_au_repos": true
+    },
+    "balayage": [
+     {
+      "abduction_deg": 0.0,
+      "corps_cm": 0.5344,
+      "profondeur_dans_la_cuisse_cm": 0.0,
+      "paire_corps": "FR2_sq_main_index_bout.L / D13_thigh.L"
+     },
+     {
+      "abduction_deg": 0.5,
+      "corps_cm": 1.0429,
+      "profondeur_dans_la_cuisse_cm": 0.0,
+      "paire_corps": "FR2_sq_main_index_bout.L / D13_thigh.L"
+     },
+     {
+      "abduction_deg": 1.0,
+      "corps_cm": 1.5515,
+      "profondeur_dans_la_cuisse_cm": 0.0,
+      "paire_corps": "FR2_sq_main_index_bout.L / D13_thigh.L"
+     },
+     {
+      "abduction_deg": 1.5,
+      "corps_cm": 2.0601,
+      "profondeur_dans_la_cuisse_cm": 0.0,
+      "paire_corps": "FR2_sq_main_index_bout.L / D13_thigh.L"
+     },
+     {
+      "abduction_deg": 2.0,
+      "corps_cm": 2.5687,
+      "profondeur_dans_la_cuisse_cm": 0.0,
+      "paire_corps": "FR2_sq_main_index_bout.L / D13_thigh.L"
+     },
+     {
+      "abduction_deg": 2.5,
+      "corps_cm": 3.0771,
+      "profondeur_dans_la_cuisse_cm": 0.0,
+      "paire_corps": "FR2_sq_main_index_bout.L / D13_thigh.L"
+     },
+     {
+      "abduction_deg": 3.0,
+      "corps_cm": 3.5854,
+      "profondeur_dans_la_cuisse_cm": 0.0,
+      "paire_corps": "FR2_sq_main_index_bout.L / D13_thigh.L"
+     },
+     {
+      "abduction_deg": 3.5,
+      "corps_cm": 4.0937,
+      "profondeur_dans_la_cuisse_cm": 0.0,
+      "paire_corps": "FR2_sq_main_index_bout.L / D13_thigh.L"
+     },
+     {
+      "abduction_deg": 4.0,
+      "corps_cm": 4.6019,
+      "profondeur_dans_la_cuisse_cm": 0.0,
+      "paire_corps": "FR2_sq_main_index_bout.L / D13_thigh.L"
+     },
+     {
+      "abduction_deg": 4.5,
+      "corps_cm": 5.1099,
+      "profondeur_dans_la_cuisse_cm": 0.0,
+      "paire_corps": "FR2_sq_main_index_bout.L / D13_thigh.L"
+     },
+     {
+      "abduction_deg": 5.0,
+      "corps_cm": 5.6178,
+      "profondeur_dans_la_cuisse_cm": 0.0,
+      "paire_corps": "FR2_sq_main_index_bout.L / D13_thigh.L"
+     },
+     {
+      "abduction_deg": 5.5,
+      "corps_cm": 6.1257,
+      "profondeur_dans_la_cuisse_cm": 0.0,
+      "paire_corps": "FR2_sq_main_index_bout.L / D13_thigh.L"
+     },
+     {
+      "abduction_deg": 6.0,
+      "corps_cm": 6.5516,
+      "profondeur_dans_la_cuisse_cm": 0.0,
+      "paire_corps": "FR2_sq_main_index_mcp_bec_flexion.L / FR2_sq_poignet_ergot_radial.L"
+     },
+     {
+      "abduction_deg": 6.5,
+      "corps_cm": 6.5516,
+      "profondeur_dans_la_cuisse_cm": 0.0,
+      "paire_corps": "FR2_sq_main_index_mcp_bec_flexion.L / FR2_sq_poignet_ergot_radial.L"
+     },
+     {
+      "abduction_deg": 7.0,
+      "corps_cm": 6.5516,
+      "profondeur_dans_la_cuisse_cm": 0.0,
+      "paire_corps": "FR2_sq_main_index_mcp_bec_flexion.L / FR2_sq_poignet_ergot_radial.L"
+     },
+     {
+      "abduction_deg": 7.5,
+      "corps_cm": 6.5516,
+      "profondeur_dans_la_cuisse_cm": 0.0,
+      "paire_corps": "FR2_sq_main_index_mcp_bec_flexion.L / FR2_sq_poignet_ergot_radial.L"
+     },
+     {
+      "abduction_deg": 8.0,
+      "corps_cm": 6.5516,
+      "profondeur_dans_la_cuisse_cm": 0.0,
+      "paire_corps": "FR2_sq_main_index_mcp_bec_flexion.L / FR2_sq_poignet_ergot_radial.L"
+     },
+     {
+      "abduction_deg": 8.5,
+      "corps_cm": 6.5516,
+      "profondeur_dans_la_cuisse_cm": 0.0,
+      "paire_corps": "FR2_sq_main_index_mcp_bec_flexion.L / FR2_sq_poignet_ergot_radial.L"
+     },
+     {
+      "abduction_deg": 9.0,
+      "corps_cm": 6.5516,
+      "profondeur_dans_la_cuisse_cm": 0.0,
+      "paire_corps": "FR2_sq_main_index_mcp_bec_flexion.L / FR2_sq_poignet_ergot_radial.L"
+     },
+     {
+      "abduction_deg": 9.5,
+      "corps_cm": 6.5516,
+      "profondeur_dans_la_cuisse_cm": 0.0,
+      "paire_corps": "FR2_sq_main_index_mcp_bec_flexion.L / FR2_sq_poignet_ergot_radial.L"
+     },
+     {
+      "abduction_deg": 10.0,
+      "corps_cm": 6.5516,
+      "profondeur_dans_la_cuisse_cm": 0.0,
+      "paire_corps": "FR2_sq_main_index_mcp_bec_flexion.L / FR2_sq_poignet_ergot_radial.L"
+     },
+     {
+      "abduction_deg": 10.5,
+      "corps_cm": 6.5516,
+      "profondeur_dans_la_cuisse_cm": 0.0,
+      "paire_corps": "FR2_sq_main_index_mcp_bec_flexion.L / FR2_sq_poignet_ergot_radial.L"
+     },
+     {
+      "abduction_deg": 11.0,
+      "corps_cm": 6.5516,
+      "profondeur_dans_la_cuisse_cm": 0.0,
+      "paire_corps": "FR2_sq_main_index_mcp_bec_flexion.L / FR2_sq_poignet_ergot_radial.L"
+     },
+     {
+      "abduction_deg": 11.5,
+      "corps_cm": 6.5516,
+      "profondeur_dans_la_cuisse_cm": 0.0,
+      "paire_corps": "FR2_sq_main_index_mcp_bec_flexion.L / FR2_sq_poignet_ergot_radial.L"
+     },
+     {
+      "abduction_deg": 12.0,
+      "corps_cm": 6.5516,
+      "profondeur_dans_la_cuisse_cm": 0.0,
+      "paire_corps": "FR2_sq_main_index_mcp_bec_flexion.L / FR2_sq_poignet_ergot_radial.L"
+     },
+     {
+      "abduction_deg": 12.5,
+      "corps_cm": 6.5516,
+      "profondeur_dans_la_cuisse_cm": 0.0,
+      "paire_corps": "FR2_sq_main_index_mcp_bec_flexion.L / FR2_sq_poignet_ergot_radial.L"
+     },
+     {
+      "abduction_deg": 13.0,
+      "corps_cm": 6.5516,
+      "profondeur_dans_la_cuisse_cm": 0.0,
+      "paire_corps": "FR2_sq_main_index_mcp_bec_flexion.L / FR2_sq_poignet_ergot_radial.L"
+     },
+     {
+      "abduction_deg": 13.5,
+      "corps_cm": 6.5516,
+      "profondeur_dans_la_cuisse_cm": 0.0,
+      "paire_corps": "FR2_sq_main_index_mcp_bec_flexion.L / FR2_sq_poignet_ergot_radial.L"
+     },
+     {
+      "abduction_deg": 14.0,
+      "corps_cm": 6.5516,
+      "profondeur_dans_la_cuisse_cm": 0.0,
+      "paire_corps": "FR2_sq_main_index_mcp_bec_flexion.L / FR2_sq_poignet_ergot_radial.L"
+     },
+     {
+      "abduction_deg": 14.5,
+      "corps_cm": 6.5516,
+      "profondeur_dans_la_cuisse_cm": 0.0,
+      "paire_corps": "FR2_sq_main_index_mcp_bec_flexion.L / FR2_sq_poignet_ergot_radial.L"
+     },
+     {
+      "abduction_deg": 15.0,
+      "corps_cm": 6.5516,
+      "profondeur_dans_la_cuisse_cm": 0.0,
+      "paire_corps": "FR2_sq_main_index_mcp_bec_flexion.L / FR2_sq_poignet_ergot_radial.L"
+     },
+     {
+      "abduction_deg": 15.5,
+      "corps_cm": 6.5516,
+      "profondeur_dans_la_cuisse_cm": 0.0,
+      "paire_corps": "FR2_sq_main_index_mcp_bec_flexion.L / FR2_sq_poignet_ergot_radial.L"
+     },
+     {
+      "abduction_deg": 16.0,
+      "corps_cm": 6.5516,
+      "profondeur_dans_la_cuisse_cm": 0.0,
+      "paire_corps": "FR2_sq_main_index_mcp_bec_flexion.L / FR2_sq_poignet_ergot_radial.L"
+     },
+     {
+      "abduction_deg": 16.5,
+      "corps_cm": 6.5516,
+      "profondeur_dans_la_cuisse_cm": 0.0,
+      "paire_corps": "FR2_sq_main_index_mcp_bec_flexion.L / FR2_sq_poignet_ergot_radial.L"
+     },
+     {
+      "abduction_deg": 17.0,
+      "corps_cm": 6.5516,
+      "profondeur_dans_la_cuisse_cm": 0.0,
+      "paire_corps": "FR2_sq_main_index_mcp_bec_flexion.L / FR2_sq_poignet_ergot_radial.L"
+     },
+     {
+      "abduction_deg": 17.5,
+      "corps_cm": 6.5516,
+      "profondeur_dans_la_cuisse_cm": 0.0,
+      "paire_corps": "FR2_sq_main_index_mcp_bec_flexion.L / FR2_sq_poignet_ergot_radial.L"
+     },
+     {
+      "abduction_deg": 18.0,
+      "corps_cm": 6.5516,
+      "profondeur_dans_la_cuisse_cm": 0.0,
+      "paire_corps": "FR2_sq_main_index_mcp_bec_flexion.L / FR2_sq_poignet_ergot_radial.L"
+     },
+     {
+      "abduction_deg": 18.5,
+      "corps_cm": 6.5516,
+      "profondeur_dans_la_cuisse_cm": 0.0,
+      "paire_corps": "FR2_sq_main_index_mcp_bec_flexion.L / FR2_sq_poignet_ergot_radial.L"
+     },
+     {
+      "abduction_deg": 19.0,
+      "corps_cm": 6.5516,
+      "profondeur_dans_la_cuisse_cm": 0.0,
+      "paire_corps": "FR2_sq_main_index_mcp_bec_flexion.L / FR2_sq_poignet_ergot_radial.L"
+     },
+     {
+      "abduction_deg": 19.5,
+      "corps_cm": 6.5516,
+      "profondeur_dans_la_cuisse_cm": 0.0,
+      "paire_corps": "FR2_sq_main_index_mcp_bec_flexion.L / FR2_sq_poignet_ergot_radial.L"
+     },
+     {
+      "abduction_deg": 20.0,
+      "corps_cm": 6.5516,
+      "profondeur_dans_la_cuisse_cm": 0.0,
+      "paire_corps": "FR2_sq_main_index_mcp_bec_flexion.L / FR2_sq_poignet_ergot_radial.L"
+     }
+    ]
+   },
+   "majeur": {
+    "butee_mcp_deg": 90.688,
+    "a_zero": {
+     "abduction_deg": 0.0,
+     "corps_cm": -1.0,
+     "paire_corps": "FR2_sq_main_majeur_bout.L / D13_thigh.L",
+     "cuisse_cm": -1.0,
+     "paire_cuisse": "FR2_sq_main_majeur_bout.L / D13_thigh.L",
+     "profondeur_dans_la_cuisse_cm": 0.269,
+     "piece_la_plus_profonde": "FR2_sq_main_majeur_bout.L"
+    },
+    "contact_nul": {
+     "abduction_deg": 0.346,
+     "dernier_angle_en_defaut_deg": 0.345,
+     "a_l_angle": {
+      "abduction_deg": 0.346,
+      "corps_cm": 0.0019,
+      "paire_corps": "FR2_sq_main_majeur_bout.L / D13_thigh.L",
+      "cuisse_cm": 0.0019,
+      "paire_cuisse": "FR2_sq_main_majeur_bout.L / D13_thigh.L",
+      "profondeur_dans_la_cuisse_cm": 0.0,
+      "piece_la_plus_profonde": null
+     },
+     "stable_jusqu_a_20_deg": true
+    },
+    "plus_0_10_cm": {
+     "abduction_deg": 0.442,
+     "dernier_angle_en_defaut_deg": 0.441,
+     "a_l_angle": {
+      "abduction_deg": 0.442,
+      "corps_cm": 0.0999,
+      "paire_corps": "FR2_sq_main_majeur_bout.L / D13_thigh.L",
+      "cuisse_cm": 0.0999,
+      "paire_cuisse": "FR2_sq_main_majeur_bout.L / D13_thigh.L",
+      "profondeur_dans_la_cuisse_cm": 0.0,
+      "piece_la_plus_profonde": null
+     },
+     "stable_jusqu_a_20_deg": true
+    },
+    "balayage": [
+     {
+      "abduction_deg": 0.0,
+      "corps_cm": -1.0,
+      "profondeur_dans_la_cuisse_cm": 0.269,
+      "paire_corps": "FR2_sq_main_majeur_bout.L / D13_thigh.L"
+     },
+     {
+      "abduction_deg": 0.5,
+      "corps_cm": 0.1591,
+      "profondeur_dans_la_cuisse_cm": 0.0,
+      "paire_corps": "FR2_sq_main_majeur_bout.L / D13_thigh.L"
+     },
+     {
+      "abduction_deg": 1.0,
+      "corps_cm": 0.6696,
+      "profondeur_dans_la_cuisse_cm": 0.0,
+      "paire_corps": "FR2_sq_main_majeur_bout.L / D13_thigh.L"
+     },
+     {
+      "abduction_deg": 1.5,
+      "corps_cm": 1.1802,
+      "profondeur_dans_la_cuisse_cm": 0.0,
+      "paire_corps": "FR2_sq_main_majeur_bout.L / D13_thigh.L"
+     },
+     {
+      "abduction_deg": 2.0,
+      "corps_cm": 1.6908,
+      "profondeur_dans_la_cuisse_cm": 0.0,
+      "paire_corps": "FR2_sq_main_majeur_bout.L / D13_thigh.L"
+     },
+     {
+      "abduction_deg": 2.5,
+      "corps_cm": 2.2013,
+      "profondeur_dans_la_cuisse_cm": 0.0,
+      "paire_corps": "FR2_sq_main_majeur_bout.L / D13_thigh.L"
+     },
+     {
+      "abduction_deg": 3.0,
+      "corps_cm": 2.7119,
+      "profondeur_dans_la_cuisse_cm": 0.0,
+      "paire_corps": "FR2_sq_main_majeur_bout.L / D13_thigh.L"
+     },
+     {
+      "abduction_deg": 3.5,
+      "corps_cm": 3.2223,
+      "profondeur_dans_la_cuisse_cm": 0.0,
+      "paire_corps": "FR2_sq_main_majeur_bout.L / D13_thigh.L"
+     },
+     {
+      "abduction_deg": 4.0,
+      "corps_cm": 3.7325,
+      "profondeur_dans_la_cuisse_cm": 0.0,
+      "paire_corps": "FR2_sq_main_majeur_bout.L / D13_thigh.L"
+     },
+     {
+      "abduction_deg": 4.5,
+      "corps_cm": 4.2427,
+      "profondeur_dans_la_cuisse_cm": 0.0,
+      "paire_corps": "FR2_sq_main_majeur_bout.L / D13_thigh.L"
+     },
+     {
+      "abduction_deg": 5.0,
+      "corps_cm": 4.7525,
+      "profondeur_dans_la_cuisse_cm": 0.0,
+      "paire_corps": "FR2_sq_main_majeur_bout.L / D13_thigh.L"
+     },
+     {
+      "abduction_deg": 5.5,
+      "corps_cm": 5.2622,
+      "profondeur_dans_la_cuisse_cm": 0.0,
+      "paire_corps": "FR2_sq_main_majeur_bout.L / D13_thigh.L"
+     },
+     {
+      "abduction_deg": 6.0,
+      "corps_cm": 5.7715,
+      "profondeur_dans_la_cuisse_cm": 0.0,
+      "paire_corps": "FR2_sq_main_majeur_bout.L / D13_thigh.L"
+     },
+     {
+      "abduction_deg": 6.5,
+      "corps_cm": 6.2807,
+      "profondeur_dans_la_cuisse_cm": 0.0,
+      "paire_corps": "FR2_sq_main_majeur_bout.L / D13_thigh.L"
+     },
+     {
+      "abduction_deg": 7.0,
+      "corps_cm": 6.3024,
+      "profondeur_dans_la_cuisse_cm": 0.0,
+      "paire_corps": "FR2_sq_main_majeur_mcp_bec_flexion.L / FR2_sq_poignet_ergot_radial.L"
+     },
+     {
+      "abduction_deg": 7.5,
+      "corps_cm": 6.3024,
+      "profondeur_dans_la_cuisse_cm": 0.0,
+      "paire_corps": "FR2_sq_main_majeur_mcp_bec_flexion.L / FR2_sq_poignet_ergot_radial.L"
+     },
+     {
+      "abduction_deg": 8.0,
+      "corps_cm": 6.3024,
+      "profondeur_dans_la_cuisse_cm": 0.0,
+      "paire_corps": "FR2_sq_main_majeur_mcp_bec_flexion.L / FR2_sq_poignet_ergot_radial.L"
+     },
+     {
+      "abduction_deg": 8.5,
+      "corps_cm": 6.3024,
+      "profondeur_dans_la_cuisse_cm": 0.0,
+      "paire_corps": "FR2_sq_main_majeur_mcp_bec_flexion.L / FR2_sq_poignet_ergot_radial.L"
+     },
+     {
+      "abduction_deg": 9.0,
+      "corps_cm": 6.3024,
+      "profondeur_dans_la_cuisse_cm": 0.0,
+      "paire_corps": "FR2_sq_main_majeur_mcp_bec_flexion.L / FR2_sq_poignet_ergot_radial.L"
+     },
+     {
+      "abduction_deg": 9.5,
+      "corps_cm": 6.3024,
+      "profondeur_dans_la_cuisse_cm": 0.0,
+      "paire_corps": "FR2_sq_main_majeur_mcp_bec_flexion.L / FR2_sq_poignet_ergot_radial.L"
+     },
+     {
+      "abduction_deg": 10.0,
+      "corps_cm": 6.3024,
+      "profondeur_dans_la_cuisse_cm": 0.0,
+      "paire_corps": "FR2_sq_main_majeur_mcp_bec_flexion.L / FR2_sq_poignet_ergot_radial.L"
+     },
+     {
+      "abduction_deg": 10.5,
+      "corps_cm": 6.3024,
+      "profondeur_dans_la_cuisse_cm": 0.0,
+      "paire_corps": "FR2_sq_main_majeur_mcp_bec_flexion.L / FR2_sq_poignet_ergot_radial.L"
+     },
+     {
+      "abduction_deg": 11.0,
+      "corps_cm": 6.3024,
+      "profondeur_dans_la_cuisse_cm": 0.0,
+      "paire_corps": "FR2_sq_main_majeur_mcp_bec_flexion.L / FR2_sq_poignet_ergot_radial.L"
+     },
+     {
+      "abduction_deg": 11.5,
+      "corps_cm": 6.3024,
+      "profondeur_dans_la_cuisse_cm": 0.0,
+      "paire_corps": "FR2_sq_main_majeur_mcp_bec_flexion.L / FR2_sq_poignet_ergot_radial.L"
+     },
+     {
+      "abduction_deg": 12.0,
+      "corps_cm": 6.3024,
+      "profondeur_dans_la_cuisse_cm": 0.0,
+      "paire_corps": "FR2_sq_main_majeur_mcp_bec_flexion.L / FR2_sq_poignet_ergot_radial.L"
+     },
+     {
+      "abduction_deg": 12.5,
+      "corps_cm": 6.3024,
+      "profondeur_dans_la_cuisse_cm": 0.0,
+      "paire_corps": "FR2_sq_main_majeur_mcp_bec_flexion.L / FR2_sq_poignet_ergot_radial.L"
+     },
+     {
+      "abduction_deg": 13.0,
+      "corps_cm": 6.3024,
+      "profondeur_dans_la_cuisse_cm": 0.0,
+      "paire_corps": "FR2_sq_main_majeur_mcp_bec_flexion.L / FR2_sq_poignet_ergot_radial.L"
+     },
+     {
+      "abduction_deg": 13.5,
+      "corps_cm": 6.3024,
+      "profondeur_dans_la_cuisse_cm": 0.0,
+      "paire_corps": "FR2_sq_main_majeur_mcp_bec_flexion.L / FR2_sq_poignet_ergot_radial.L"
+     },
+     {
+      "abduction_deg": 14.0,
+      "corps_cm": 6.3024,
+      "profondeur_dans_la_cuisse_cm": 0.0,
+      "paire_corps": "FR2_sq_main_majeur_mcp_bec_flexion.L / FR2_sq_poignet_ergot_radial.L"
+     },
+     {
+      "abduction_deg": 14.5,
+      "corps_cm": 6.3024,
+      "profondeur_dans_la_cuisse_cm": 0.0,
+      "paire_corps": "FR2_sq_main_majeur_mcp_bec_flexion.L / FR2_sq_poignet_ergot_radial.L"
+     },
+     {
+      "abduction_deg": 15.0,
+      "corps_cm": 6.3024,
+      "profondeur_dans_la_cuisse_cm": 0.0,
+      "paire_corps": "FR2_sq_main_majeur_mcp_bec_flexion.L / FR2_sq_poignet_ergot_radial.L"
+     },
+     {
+      "abduction_deg": 15.5,
+      "corps_cm": 6.3024,
+      "profondeur_dans_la_cuisse_cm": 0.0,
+      "paire_corps": "FR2_sq_main_majeur_mcp_bec_flexion.L / FR2_sq_poignet_ergot_radial.L"
+     },
+     {
+      "abduction_deg": 16.0,
+      "corps_cm": 6.3024,
+      "profondeur_dans_la_cuisse_cm": 0.0,
+      "paire_corps": "FR2_sq_main_majeur_mcp_bec_flexion.L / FR2_sq_poignet_ergot_radial.L"
+     },
+     {
+      "abduction_deg": 16.5,
+      "corps_cm": 6.3024,
+      "profondeur_dans_la_cuisse_cm": 0.0,
+      "paire_corps": "FR2_sq_main_majeur_mcp_bec_flexion.L / FR2_sq_poignet_ergot_radial.L"
+     },
+     {
+      "abduction_deg": 17.0,
+      "corps_cm": 6.3024,
+      "profondeur_dans_la_cuisse_cm": 0.0,
+      "paire_corps": "FR2_sq_main_majeur_mcp_bec_flexion.L / FR2_sq_poignet_ergot_radial.L"
+     },
+     {
+      "abduction_deg": 17.5,
+      "corps_cm": 6.3024,
+      "profondeur_dans_la_cuisse_cm": 0.0,
+      "paire_corps": "FR2_sq_main_majeur_mcp_bec_flexion.L / FR2_sq_poignet_ergot_radial.L"
+     },
+     {
+      "abduction_deg": 18.0,
+      "corps_cm": 6.3024,
+      "profondeur_dans_la_cuisse_cm": 0.0,
+      "paire_corps": "FR2_sq_main_majeur_mcp_bec_flexion.L / FR2_sq_poignet_ergot_radial.L"
+     },
+     {
+      "abduction_deg": 18.5,
+      "corps_cm": 6.3024,
+      "profondeur_dans_la_cuisse_cm": 0.0,
+      "paire_corps": "FR2_sq_main_majeur_mcp_bec_flexion.L / FR2_sq_poignet_ergot_radial.L"
+     },
+     {
+      "abduction_deg": 19.0,
+      "corps_cm": 6.3024,
+      "profondeur_dans_la_cuisse_cm": 0.0,
+      "paire_corps": "FR2_sq_main_majeur_mcp_bec_flexion.L / FR2_sq_poignet_ergot_radial.L"
+     },
+     {
+      "abduction_deg": 19.5,
+      "corps_cm": 6.3024,
+      "profondeur_dans_la_cuisse_cm": 0.0,
+      "paire_corps": "FR2_sq_main_majeur_mcp_bec_flexion.L / FR2_sq_poignet_ergot_radial.L"
+     },
+     {
+      "abduction_deg": 20.0,
+      "corps_cm": 6.3024,
+      "profondeur_dans_la_cuisse_cm": 0.0,
+      "paire_corps": "FR2_sq_main_majeur_mcp_bec_flexion.L / FR2_sq_poignet_ergot_radial.L"
+     }
+    ]
+   },
+   "annulaire": {
+    "butee_mcp_deg": 90.688,
+    "a_zero": {
+     "abduction_deg": 0.0,
+     "corps_cm": 0.123,
+     "paire_corps": "FR2_sq_main_annulaire_bout.L / D13_thigh.L",
+     "cuisse_cm": 0.123,
+     "paire_cuisse": "FR2_sq_main_annulaire_bout.L / D13_thigh.L",
+     "profondeur_dans_la_cuisse_cm": 0.0,
+     "piece_la_plus_profonde": null
+    },
+    "contact_nul": {
+     "abduction_deg": 0.0,
+     "deja_libre_au_repos": true
+    },
+    "plus_0_10_cm": {
+     "abduction_deg": 0.0,
+     "deja_libre_au_repos": true
+    },
+    "balayage": [
+     {
+      "abduction_deg": 0.0,
+      "corps_cm": 0.123,
+      "profondeur_dans_la_cuisse_cm": 0.0,
+      "paire_corps": "FR2_sq_main_annulaire_bout.L / D13_thigh.L"
+     },
+     {
+      "abduction_deg": 0.5,
+      "corps_cm": 0.4809,
+      "profondeur_dans_la_cuisse_cm": 0.0,
+      "paire_corps": "FR2_sq_main_annulaire_bout.L / D13_thigh.L"
+     },
+     {
+      "abduction_deg": 1.0,
+      "corps_cm": 0.9522,
+      "profondeur_dans_la_cuisse_cm": 0.0,
+      "paire_corps": "FR2_sq_main_annulaire_bout.L / D13_thigh.L"
+     },
+     {
+      "abduction_deg": 1.5,
+      "corps_cm": 1.4455,
+      "profondeur_dans_la_cuisse_cm": 0.0,
+      "paire_corps": "FR2_sq_main_annulaire_bout.L / D13_thigh.L"
+     },
+     {
+      "abduction_deg": 2.0,
+      "corps_cm": 1.9399,
+      "profondeur_dans_la_cuisse_cm": 0.0,
+      "paire_corps": "FR2_sq_main_annulaire_bout.L / D13_thigh.L"
+     },
+     {
+      "abduction_deg": 2.5,
+      "corps_cm": 2.4381,
+      "profondeur_dans_la_cuisse_cm": 0.0,
+      "paire_corps": "FR2_sq_main_annulaire_bout.L / D13_thigh.L"
+     },
+     {
+      "abduction_deg": 3.0,
+      "corps_cm": 2.9382,
+      "profondeur_dans_la_cuisse_cm": 0.0,
+      "paire_corps": "FR2_sq_main_annulaire_bout.L / D13_thigh.L"
+     },
+     {
+      "abduction_deg": 3.5,
+      "corps_cm": 3.4392,
+      "profondeur_dans_la_cuisse_cm": 0.0,
+      "paire_corps": "FR2_sq_main_annulaire_bout.L / D13_thigh.L"
+     },
+     {
+      "abduction_deg": 4.0,
+      "corps_cm": 3.9407,
+      "profondeur_dans_la_cuisse_cm": 0.0,
+      "paire_corps": "FR2_sq_main_annulaire_bout.L / D13_thigh.L"
+     },
+     {
+      "abduction_deg": 4.5,
+      "corps_cm": 4.4424,
+      "profondeur_dans_la_cuisse_cm": 0.0,
+      "paire_corps": "FR2_sq_main_annulaire_bout.L / D13_thigh.L"
+     },
+     {
+      "abduction_deg": 5.0,
+      "corps_cm": 4.9442,
+      "profondeur_dans_la_cuisse_cm": 0.0,
+      "paire_corps": "FR2_sq_main_annulaire_bout.L / D13_thigh.L"
+     },
+     {
+      "abduction_deg": 5.5,
+      "corps_cm": 5.446,
+      "profondeur_dans_la_cuisse_cm": 0.0,
+      "paire_corps": "FR2_sq_main_annulaire_bout.L / D13_thigh.L"
+     },
+     {
+      "abduction_deg": 6.0,
+      "corps_cm": 5.8023,
+      "profondeur_dans_la_cuisse_cm": 0.0,
+      "paire_corps": "FR2_sq_main_annulaire_mcp_bec_flexion.L / FR2_sq_poignet_ergot_cubital.L"
+     },
+     {
+      "abduction_deg": 6.5,
+      "corps_cm": 5.8023,
+      "profondeur_dans_la_cuisse_cm": 0.0,
+      "paire_corps": "FR2_sq_main_annulaire_mcp_bec_flexion.L / FR2_sq_poignet_ergot_cubital.L"
+     },
+     {
+      "abduction_deg": 7.0,
+      "corps_cm": 5.8023,
+      "profondeur_dans_la_cuisse_cm": 0.0,
+      "paire_corps": "FR2_sq_main_annulaire_mcp_bec_flexion.L / FR2_sq_poignet_ergot_cubital.L"
+     },
+     {
+      "abduction_deg": 7.5,
+      "corps_cm": 5.8023,
+      "profondeur_dans_la_cuisse_cm": 0.0,
+      "paire_corps": "FR2_sq_main_annulaire_mcp_bec_flexion.L / FR2_sq_poignet_ergot_cubital.L"
+     },
+     {
+      "abduction_deg": 8.0,
+      "corps_cm": 5.8023,
+      "profondeur_dans_la_cuisse_cm": 0.0,
+      "paire_corps": "FR2_sq_main_annulaire_mcp_bec_flexion.L / FR2_sq_poignet_ergot_cubital.L"
+     },
+     {
+      "abduction_deg": 8.5,
+      "corps_cm": 5.8023,
+      "profondeur_dans_la_cuisse_cm": 0.0,
+      "paire_corps": "FR2_sq_main_annulaire_mcp_bec_flexion.L / FR2_sq_poignet_ergot_cubital.L"
+     },
+     {
+      "abduction_deg": 9.0,
+      "corps_cm": 5.8023,
+      "profondeur_dans_la_cuisse_cm": 0.0,
+      "paire_corps": "FR2_sq_main_annulaire_mcp_bec_flexion.L / FR2_sq_poignet_ergot_cubital.L"
+     },
+     {
+      "abduction_deg": 9.5,
+      "corps_cm": 5.8023,
+      "profondeur_dans_la_cuisse_cm": 0.0,
+      "paire_corps": "FR2_sq_main_annulaire_mcp_bec_flexion.L / FR2_sq_poignet_ergot_cubital.L"
+     },
+     {
+      "abduction_deg": 10.0,
+      "corps_cm": 5.8023,
+      "profondeur_dans_la_cuisse_cm": 0.0,
+      "paire_corps": "FR2_sq_main_annulaire_mcp_bec_flexion.L / FR2_sq_poignet_ergot_cubital.L"
+     },
+     {
+      "abduction_deg": 10.5,
+      "corps_cm": 5.8023,
+      "profondeur_dans_la_cuisse_cm": 0.0,
+      "paire_corps": "FR2_sq_main_annulaire_mcp_bec_flexion.L / FR2_sq_poignet_ergot_cubital.L"
+     },
+     {
+      "abduction_deg": 11.0,
+      "corps_cm": 5.8023,
+      "profondeur_dans_la_cuisse_cm": 0.0,
+      "paire_corps": "FR2_sq_main_annulaire_mcp_bec_flexion.L / FR2_sq_poignet_ergot_cubital.L"
+     },
+     {
+      "abduction_deg": 11.5,
+      "corps_cm": 5.8023,
+      "profondeur_dans_la_cuisse_cm": 0.0,
+      "paire_corps": "FR2_sq_main_annulaire_mcp_bec_flexion.L / FR2_sq_poignet_ergot_cubital.L"
+     },
+     {
+      "abduction_deg": 12.0,
+      "corps_cm": 5.8023,
+      "profondeur_dans_la_cuisse_cm": 0.0,
+      "paire_corps": "FR2_sq_main_annulaire_mcp_bec_flexion.L / FR2_sq_poignet_ergot_cubital.L"
+     },
+     {
+      "abduction_deg": 12.5,
+      "corps_cm": 5.8023,
+      "profondeur_dans_la_cuisse_cm": 0.0,
+      "paire_corps": "FR2_sq_main_annulaire_mcp_bec_flexion.L / FR2_sq_poignet_ergot_cubital.L"
+     },
+     {
+      "abduction_deg": 13.0,
+      "corps_cm": 5.8023,
+      "profondeur_dans_la_cuisse_cm": 0.0,
+      "paire_corps": "FR2_sq_main_annulaire_mcp_bec_flexion.L / FR2_sq_poignet_ergot_cubital.L"
+     },
+     {
+      "abduction_deg": 13.5,
+      "corps_cm": 5.8023,
+      "profondeur_dans_la_cuisse_cm": 0.0,
+      "paire_corps": "FR2_sq_main_annulaire_mcp_bec_flexion.L / FR2_sq_poignet_ergot_cubital.L"
+     },
+     {
+      "abduction_deg": 14.0,
+      "corps_cm": 5.8023,
+      "profondeur_dans_la_cuisse_cm": 0.0,
+      "paire_corps": "FR2_sq_main_annulaire_mcp_bec_flexion.L / FR2_sq_poignet_ergot_cubital.L"
+     },
+     {
+      "abduction_deg": 14.5,
+      "corps_cm": 5.8023,
+      "profondeur_dans_la_cuisse_cm": 0.0,
+      "paire_corps": "FR2_sq_main_annulaire_mcp_bec_flexion.L / FR2_sq_poignet_ergot_cubital.L"
+     },
+     {
+      "abduction_deg": 15.0,
+      "corps_cm": 5.8023,
+      "profondeur_dans_la_cuisse_cm": 0.0,
+      "paire_corps": "FR2_sq_main_annulaire_mcp_bec_flexion.L / FR2_sq_poignet_ergot_cubital.L"
+     },
+     {
+      "abduction_deg": 15.5,
+      "corps_cm": 5.8023,
+      "profondeur_dans_la_cuisse_cm": 0.0,
+      "paire_corps": "FR2_sq_main_annulaire_mcp_bec_flexion.L / FR2_sq_poignet_ergot_cubital.L"
+     },
+     {
+      "abduction_deg": 16.0,
+      "corps_cm": 5.8023,
+      "profondeur_dans_la_cuisse_cm": 0.0,
+      "paire_corps": "FR2_sq_main_annulaire_mcp_bec_flexion.L / FR2_sq_poignet_ergot_cubital.L"
+     },
+     {
+      "abduction_deg": 16.5,
+      "corps_cm": 5.8023,
+      "profondeur_dans_la_cuisse_cm": 0.0,
+      "paire_corps": "FR2_sq_main_annulaire_mcp_bec_flexion.L / FR2_sq_poignet_ergot_cubital.L"
+     },
+     {
+      "abduction_deg": 17.0,
+      "corps_cm": 5.8023,
+      "profondeur_dans_la_cuisse_cm": 0.0,
+      "paire_corps": "FR2_sq_main_annulaire_mcp_bec_flexion.L / FR2_sq_poignet_ergot_cubital.L"
+     },
+     {
+      "abduction_deg": 17.5,
+      "corps_cm": 5.8023,
+      "profondeur_dans_la_cuisse_cm": 0.0,
+      "paire_corps": "FR2_sq_main_annulaire_mcp_bec_flexion.L / FR2_sq_poignet_ergot_cubital.L"
+     },
+     {
+      "abduction_deg": 18.0,
+      "corps_cm": 5.8023,
+      "profondeur_dans_la_cuisse_cm": 0.0,
+      "paire_corps": "FR2_sq_main_annulaire_mcp_bec_flexion.L / FR2_sq_poignet_ergot_cubital.L"
+     },
+     {
+      "abduction_deg": 18.5,
+      "corps_cm": 5.8023,
+      "profondeur_dans_la_cuisse_cm": 0.0,
+      "paire_corps": "FR2_sq_main_annulaire_mcp_bec_flexion.L / FR2_sq_poignet_ergot_cubital.L"
+     },
+     {
+      "abduction_deg": 19.0,
+      "corps_cm": 5.8023,
+      "profondeur_dans_la_cuisse_cm": 0.0,
+      "paire_corps": "FR2_sq_main_annulaire_mcp_bec_flexion.L / FR2_sq_poignet_ergot_cubital.L"
+     },
+     {
+      "abduction_deg": 19.5,
+      "corps_cm": 5.8023,
+      "profondeur_dans_la_cuisse_cm": 0.0,
+      "paire_corps": "FR2_sq_main_annulaire_mcp_bec_flexion.L / FR2_sq_poignet_ergot_cubital.L"
+     },
+     {
+      "abduction_deg": 20.0,
+      "corps_cm": 5.8023,
+      "profondeur_dans_la_cuisse_cm": 0.0,
+      "paire_corps": "FR2_sq_main_annulaire_mcp_bec_flexion.L / FR2_sq_poignet_ergot_cubital.L"
+     }
+    ]
+   },
+   "auriculaire": {
+    "butee_mcp_deg": 90.688,
+    "a_zero": {
+     "abduction_deg": 0.0,
+     "corps_cm": 1.3215,
+     "paire_corps": "FR2_sq_main_auriculaire_bout.L / D13_thigh.L",
+     "cuisse_cm": 1.3215,
+     "paire_cuisse": "FR2_sq_main_auriculaire_bout.L / D13_thigh.L",
+     "profondeur_dans_la_cuisse_cm": 0.0,
+     "piece_la_plus_profonde": null
+    },
+    "contact_nul": {
+     "abduction_deg": 0.0,
+     "deja_libre_au_repos": true
+    },
+    "plus_0_10_cm": {
+     "abduction_deg": 0.0,
+     "deja_libre_au_repos": true
+    },
+    "balayage": [
+     {
+      "abduction_deg": 0.0,
+      "corps_cm": 1.3215,
+      "profondeur_dans_la_cuisse_cm": 0.0,
+      "paire_corps": "FR2_sq_main_auriculaire_bout.L / D13_thigh.L"
+     },
+     {
+      "abduction_deg": 0.5,
+      "corps_cm": 1.7752,
+      "profondeur_dans_la_cuisse_cm": 0.0,
+      "paire_corps": "FR2_sq_main_auriculaire_bout.L / D13_thigh.L"
+     },
+     {
+      "abduction_deg": 1.0,
+      "corps_cm": 2.2462,
+      "profondeur_dans_la_cuisse_cm": 0.0,
+      "paire_corps": "FR2_sq_main_auriculaire_bout.L / D13_thigh.L"
+     },
+     {
+      "abduction_deg": 1.5,
+      "corps_cm": 2.7254,
+      "profondeur_dans_la_cuisse_cm": 0.0,
+      "paire_corps": "FR2_sq_main_auriculaire_bout.L / D13_thigh.L"
+     },
+     {
+      "abduction_deg": 2.0,
+      "corps_cm": 3.2092,
+      "profondeur_dans_la_cuisse_cm": 0.0,
+      "paire_corps": "FR2_sq_main_auriculaire_bout.L / D13_thigh.L"
+     },
+     {
+      "abduction_deg": 2.5,
+      "corps_cm": 3.6939,
+      "profondeur_dans_la_cuisse_cm": 0.0,
+      "paire_corps": "FR2_sq_main_auriculaire_bout.L / D13_thigh.L"
+     },
+     {
+      "abduction_deg": 3.0,
+      "corps_cm": 4.1802,
+      "profondeur_dans_la_cuisse_cm": 0.0,
+      "paire_corps": "FR2_sq_main_auriculaire_bout.L / D13_thigh.L"
+     },
+     {
+      "abduction_deg": 3.5,
+      "corps_cm": 4.6679,
+      "profondeur_dans_la_cuisse_cm": 0.0,
+      "paire_corps": "FR2_sq_main_auriculaire_bout.L / D13_thigh.L"
+     },
+     {
+      "abduction_deg": 4.0,
+      "corps_cm": 5.1566,
+      "profondeur_dans_la_cuisse_cm": 0.0,
+      "paire_corps": "FR2_sq_main_auriculaire_bout.L / D13_thigh.L"
+     },
+     {
+      "abduction_deg": 4.5,
+      "corps_cm": 5.2795,
+      "profondeur_dans_la_cuisse_cm": 0.0,
+      "paire_corps": "FR2_sq_main_auriculaire_mcp_bec_flexion.L / FR2_sq_poignet_ergot_cubital.L"
+     },
+     {
+      "abduction_deg": 5.0,
+      "corps_cm": 5.2795,
+      "profondeur_dans_la_cuisse_cm": 0.0,
+      "paire_corps": "FR2_sq_main_auriculaire_mcp_bec_flexion.L / FR2_sq_poignet_ergot_cubital.L"
+     },
+     {
+      "abduction_deg": 5.5,
+      "corps_cm": 5.2795,
+      "profondeur_dans_la_cuisse_cm": 0.0,
+      "paire_corps": "FR2_sq_main_auriculaire_mcp_bec_flexion.L / FR2_sq_poignet_ergot_cubital.L"
+     },
+     {
+      "abduction_deg": 6.0,
+      "corps_cm": 5.2795,
+      "profondeur_dans_la_cuisse_cm": 0.0,
+      "paire_corps": "FR2_sq_main_auriculaire_mcp_bec_flexion.L / FR2_sq_poignet_ergot_cubital.L"
+     },
+     {
+      "abduction_deg": 6.5,
+      "corps_cm": 5.2795,
+      "profondeur_dans_la_cuisse_cm": 0.0,
+      "paire_corps": "FR2_sq_main_auriculaire_mcp_bec_flexion.L / FR2_sq_poignet_ergot_cubital.L"
+     },
+     {
+      "abduction_deg": 7.0,
+      "corps_cm": 5.2795,
+      "profondeur_dans_la_cuisse_cm": 0.0,
+      "paire_corps": "FR2_sq_main_auriculaire_mcp_bec_flexion.L / FR2_sq_poignet_ergot_cubital.L"
+     },
+     {
+      "abduction_deg": 7.5,
+      "corps_cm": 5.2795,
+      "profondeur_dans_la_cuisse_cm": 0.0,
+      "paire_corps": "FR2_sq_main_auriculaire_mcp_bec_flexion.L / FR2_sq_poignet_ergot_cubital.L"
+     },
+     {
+      "abduction_deg": 8.0,
+      "corps_cm": 5.2795,
+      "profondeur_dans_la_cuisse_cm": 0.0,
+      "paire_corps": "FR2_sq_main_auriculaire_mcp_bec_flexion.L / FR2_sq_poignet_ergot_cubital.L"
+     },
+     {
+      "abduction_deg": 8.5,
+      "corps_cm": 5.2795,
+      "profondeur_dans_la_cuisse_cm": 0.0,
+      "paire_corps": "FR2_sq_main_auriculaire_mcp_bec_flexion.L / FR2_sq_poignet_ergot_cubital.L"
+     },
+     {
+      "abduction_deg": 9.0,
+      "corps_cm": 5.2795,
+      "profondeur_dans_la_cuisse_cm": 0.0,
+      "paire_corps": "FR2_sq_main_auriculaire_mcp_bec_flexion.L / FR2_sq_poignet_ergot_cubital.L"
+     },
+     {
+      "abduction_deg": 9.5,
+      "corps_cm": 5.2795,
+      "profondeur_dans_la_cuisse_cm": 0.0,
+      "paire_corps": "FR2_sq_main_auriculaire_mcp_bec_flexion.L / FR2_sq_poignet_ergot_cubital.L"
+     },
+     {
+      "abduction_deg": 10.0,
+      "corps_cm": 5.2795,
+      "profondeur_dans_la_cuisse_cm": 0.0,
+      "paire_corps": "FR2_sq_main_auriculaire_mcp_bec_flexion.L / FR2_sq_poignet_ergot_cubital.L"
+     },
+     {
+      "abduction_deg": 10.5,
+      "corps_cm": 5.2795,
+      "profondeur_dans_la_cuisse_cm": 0.0,
+      "paire_corps": "FR2_sq_main_auriculaire_mcp_bec_flexion.L / FR2_sq_poignet_ergot_cubital.L"
+     },
+     {
+      "abduction_deg": 11.0,
+      "corps_cm": 5.2795,
+      "profondeur_dans_la_cuisse_cm": 0.0,
+      "paire_corps": "FR2_sq_main_auriculaire_mcp_bec_flexion.L / FR2_sq_poignet_ergot_cubital.L"
+     },
+     {
+      "abduction_deg": 11.5,
+      "corps_cm": 5.2795,
+      "profondeur_dans_la_cuisse_cm": 0.0,
+      "paire_corps": "FR2_sq_main_auriculaire_mcp_bec_flexion.L / FR2_sq_poignet_ergot_cubital.L"
+     },
+     {
+      "abduction_deg": 12.0,
+      "corps_cm": 5.2795,
+      "profondeur_dans_la_cuisse_cm": 0.0,
+      "paire_corps": "FR2_sq_main_auriculaire_mcp_bec_flexion.L / FR2_sq_poignet_ergot_cubital.L"
+     },
+     {
+      "abduction_deg": 12.5,
+      "corps_cm": 5.2795,
+      "profondeur_dans_la_cuisse_cm": 0.0,
+      "paire_corps": "FR2_sq_main_auriculaire_mcp_bec_flexion.L / FR2_sq_poignet_ergot_cubital.L"
+     },
+     {
+      "abduction_deg": 13.0,
+      "corps_cm": 5.2795,
+      "profondeur_dans_la_cuisse_cm": 0.0,
+      "paire_corps": "FR2_sq_main_auriculaire_mcp_bec_flexion.L / FR2_sq_poignet_ergot_cubital.L"
+     },
+     {
+      "abduction_deg": 13.5,
+      "corps_cm": 5.2795,
+      "profondeur_dans_la_cuisse_cm": 0.0,
+      "paire_corps": "FR2_sq_main_auriculaire_mcp_bec_flexion.L / FR2_sq_poignet_ergot_cubital.L"
+     },
+     {
+      "abduction_deg": 14.0,
+      "corps_cm": 5.2795,
+      "profondeur_dans_la_cuisse_cm": 0.0,
+      "paire_corps": "FR2_sq_main_auriculaire_mcp_bec_flexion.L / FR2_sq_poignet_ergot_cubital.L"
+     },
+     {
+      "abduction_deg": 14.5,
+      "corps_cm": 5.2795,
+      "profondeur_dans_la_cuisse_cm": 0.0,
+      "paire_corps": "FR2_sq_main_auriculaire_mcp_bec_flexion.L / FR2_sq_poignet_ergot_cubital.L"
+     },
+     {
+      "abduction_deg": 15.0,
+      "corps_cm": 5.2795,
+      "profondeur_dans_la_cuisse_cm": 0.0,
+      "paire_corps": "FR2_sq_main_auriculaire_mcp_bec_flexion.L / FR2_sq_poignet_ergot_cubital.L"
+     },
+     {
+      "abduction_deg": 15.5,
+      "corps_cm": 5.2795,
+      "profondeur_dans_la_cuisse_cm": 0.0,
+      "paire_corps": "FR2_sq_main_auriculaire_mcp_bec_flexion.L / FR2_sq_poignet_ergot_cubital.L"
+     },
+     {
+      "abduction_deg": 16.0,
+      "corps_cm": 5.2795,
+      "profondeur_dans_la_cuisse_cm": 0.0,
+      "paire_corps": "FR2_sq_main_auriculaire_mcp_bec_flexion.L / FR2_sq_poignet_ergot_cubital.L"
+     },
+     {
+      "abduction_deg": 16.5,
+      "corps_cm": 5.2795,
+      "profondeur_dans_la_cuisse_cm": 0.0,
+      "paire_corps": "FR2_sq_main_auriculaire_mcp_bec_flexion.L / FR2_sq_poignet_ergot_cubital.L"
+     },
+     {
+      "abduction_deg": 17.0,
+      "corps_cm": 5.2795,
+      "profondeur_dans_la_cuisse_cm": 0.0,
+      "paire_corps": "FR2_sq_main_auriculaire_mcp_bec_flexion.L / FR2_sq_poignet_ergot_cubital.L"
+     },
+     {
+      "abduction_deg": 17.5,
+      "corps_cm": 5.2795,
+      "profondeur_dans_la_cuisse_cm": 0.0,
+      "paire_corps": "FR2_sq_main_auriculaire_mcp_bec_flexion.L / FR2_sq_poignet_ergot_cubital.L"
+     },
+     {
+      "abduction_deg": 18.0,
+      "corps_cm": 5.2795,
+      "profondeur_dans_la_cuisse_cm": 0.0,
+      "paire_corps": "FR2_sq_main_auriculaire_mcp_bec_flexion.L / FR2_sq_poignet_ergot_cubital.L"
+     },
+     {
+      "abduction_deg": 18.5,
+      "corps_cm": 5.2795,
+      "profondeur_dans_la_cuisse_cm": 0.0,
+      "paire_corps": "FR2_sq_main_auriculaire_mcp_bec_flexion.L / FR2_sq_poignet_ergot_cubital.L"
+     },
+     {
+      "abduction_deg": 19.0,
+      "corps_cm": 5.2795,
+      "profondeur_dans_la_cuisse_cm": 0.0,
+      "paire_corps": "FR2_sq_main_auriculaire_mcp_bec_flexion.L / FR2_sq_poignet_ergot_cubital.L"
+     },
+     {
+      "abduction_deg": 19.5,
+      "corps_cm": 5.2795,
+      "profondeur_dans_la_cuisse_cm": 0.0,
+      "paire_corps": "FR2_sq_main_auriculaire_mcp_bec_flexion.L / FR2_sq_poignet_ergot_cubital.L"
+     },
+     {
+      "abduction_deg": 20.0,
+      "corps_cm": 5.2795,
+      "profondeur_dans_la_cuisse_cm": 0.0,
+      "paire_corps": "FR2_sq_main_auriculaire_mcp_bec_flexion.L / FR2_sq_poignet_ergot_cubital.L"
+     }
+    ]
+   }
+  },
+  "R": {
+   "index": {
+    "butee_mcp_deg": 90.688,
+    "a_zero": {
+     "abduction_deg": 0.0,
+     "corps_cm": 0.5344,
+     "paire_corps": "FR2_sq_main_index_bout.R / D13_thigh.R",
+     "cuisse_cm": 0.5344,
+     "paire_cuisse": "FR2_sq_main_index_bout.R / D13_thigh.R",
+     "profondeur_dans_la_cuisse_cm": 0.0,
+     "piece_la_plus_profonde": null
+    },
+    "contact_nul": {
+     "abduction_deg": 0.0,
+     "deja_libre_au_repos": true
+    },
+    "plus_0_10_cm": {
+     "abduction_deg": 0.0,
+     "deja_libre_au_repos": true
+    },
+    "balayage": [
+     {
+      "abduction_deg": 0.0,
+      "corps_cm": 0.5344,
+      "profondeur_dans_la_cuisse_cm": 0.0,
+      "paire_corps": "FR2_sq_main_index_bout.R / D13_thigh.R"
+     },
+     {
+      "abduction_deg": 0.5,
+      "corps_cm": 1.0429,
+      "profondeur_dans_la_cuisse_cm": 0.0,
+      "paire_corps": "FR2_sq_main_index_bout.R / D13_thigh.R"
+     },
+     {
+      "abduction_deg": 1.0,
+      "corps_cm": 1.5515,
+      "profondeur_dans_la_cuisse_cm": 0.0,
+      "paire_corps": "FR2_sq_main_index_bout.R / D13_thigh.R"
+     },
+     {
+      "abduction_deg": 1.5,
+      "corps_cm": 2.0601,
+      "profondeur_dans_la_cuisse_cm": 0.0,
+      "paire_corps": "FR2_sq_main_index_bout.R / D13_thigh.R"
+     },
+     {
+      "abduction_deg": 2.0,
+      "corps_cm": 2.5687,
+      "profondeur_dans_la_cuisse_cm": 0.0,
+      "paire_corps": "FR2_sq_main_index_bout.R / D13_thigh.R"
+     },
+     {
+      "abduction_deg": 2.5,
+      "corps_cm": 3.0771,
+      "profondeur_dans_la_cuisse_cm": 0.0,
+      "paire_corps": "FR2_sq_main_index_bout.R / D13_thigh.R"
+     },
+     {
+      "abduction_deg": 3.0,
+      "corps_cm": 3.5854,
+      "profondeur_dans_la_cuisse_cm": 0.0,
+      "paire_corps": "FR2_sq_main_index_bout.R / D13_thigh.R"
+     },
+     {
+      "abduction_deg": 3.5,
+      "corps_cm": 4.0937,
+      "profondeur_dans_la_cuisse_cm": 0.0,
+      "paire_corps": "FR2_sq_main_index_bout.R / D13_thigh.R"
+     },
+     {
+      "abduction_deg": 4.0,
+      "corps_cm": 4.6019,
+      "profondeur_dans_la_cuisse_cm": 0.0,
+      "paire_corps": "FR2_sq_main_index_bout.R / D13_thigh.R"
+     },
+     {
+      "abduction_deg": 4.5,
+      "corps_cm": 5.1099,
+      "profondeur_dans_la_cuisse_cm": 0.0,
+      "paire_corps": "FR2_sq_main_index_bout.R / D13_thigh.R"
+     },
+     {
+      "abduction_deg": 5.0,
+      "corps_cm": 5.6178,
+      "profondeur_dans_la_cuisse_cm": 0.0,
+      "paire_corps": "FR2_sq_main_index_bout.R / D13_thigh.R"
+     },
+     {
+      "abduction_deg": 5.5,
+      "corps_cm": 6.1257,
+      "profondeur_dans_la_cuisse_cm": 0.0,
+      "paire_corps": "FR2_sq_main_index_bout.R / D13_thigh.R"
+     },
+     {
+      "abduction_deg": 6.0,
+      "corps_cm": 6.5516,
+      "profondeur_dans_la_cuisse_cm": 0.0,
+      "paire_corps": "FR2_sq_main_index_mcp_bec_flexion.R / FR2_sq_poignet_ergot_radial.R"
+     },
+     {
+      "abduction_deg": 6.5,
+      "corps_cm": 6.5516,
+      "profondeur_dans_la_cuisse_cm": 0.0,
+      "paire_corps": "FR2_sq_main_index_mcp_bec_flexion.R / FR2_sq_poignet_ergot_radial.R"
+     },
+     {
+      "abduction_deg": 7.0,
+      "corps_cm": 6.5516,
+      "profondeur_dans_la_cuisse_cm": 0.0,
+      "paire_corps": "FR2_sq_main_index_mcp_bec_flexion.R / FR2_sq_poignet_ergot_radial.R"
+     },
+     {
+      "abduction_deg": 7.5,
+      "corps_cm": 6.5516,
+      "profondeur_dans_la_cuisse_cm": 0.0,
+      "paire_corps": "FR2_sq_main_index_mcp_bec_flexion.R / FR2_sq_poignet_ergot_radial.R"
+     },
+     {
+      "abduction_deg": 8.0,
+      "corps_cm": 6.5516,
+      "profondeur_dans_la_cuisse_cm": 0.0,
+      "paire_corps": "FR2_sq_main_index_mcp_bec_flexion.R / FR2_sq_poignet_ergot_radial.R"
+     },
+     {
+      "abduction_deg": 8.5,
+      "corps_cm": 6.5516,
+      "profondeur_dans_la_cuisse_cm": 0.0,
+      "paire_corps": "FR2_sq_main_index_mcp_bec_flexion.R / FR2_sq_poignet_ergot_radial.R"
+     },
+     {
+      "abduction_deg": 9.0,
+      "corps_cm": 6.5516,
+      "profondeur_dans_la_cuisse_cm": 0.0,
+      "paire_corps": "FR2_sq_main_index_mcp_bec_flexion.R / FR2_sq_poignet_ergot_radial.R"
+     },
+     {
+      "abduction_deg": 9.5,
+      "corps_cm": 6.5516,
+      "profondeur_dans_la_cuisse_cm": 0.0,
+      "paire_corps": "FR2_sq_main_index_mcp_bec_flexion.R / FR2_sq_poignet_ergot_radial.R"
+     },
+     {
+      "abduction_deg": 10.0,
+      "corps_cm": 6.5516,
+      "profondeur_dans_la_cuisse_cm": 0.0,
+      "paire_corps": "FR2_sq_main_index_mcp_bec_flexion.R / FR2_sq_poignet_ergot_radial.R"
+     },
+     {
+      "abduction_deg": 10.5,
+      "corps_cm": 6.5516,
+      "profondeur_dans_la_cuisse_cm": 0.0,
+      "paire_corps": "FR2_sq_main_index_mcp_bec_flexion.R / FR2_sq_poignet_ergot_radial.R"
+     },
+     {
+      "abduction_deg": 11.0,
+      "corps_cm": 6.5516,
+      "profondeur_dans_la_cuisse_cm": 0.0,
+      "paire_corps": "FR2_sq_main_index_mcp_bec_flexion.R / FR2_sq_poignet_ergot_radial.R"
+     },
+     {
+      "abduction_deg": 11.5,
+      "corps_cm": 6.5516,
+      "profondeur_dans_la_cuisse_cm": 0.0,
+      "paire_corps": "FR2_sq_main_index_mcp_bec_flexion.R / FR2_sq_poignet_ergot_radial.R"
+     },
+     {
+      "abduction_deg": 12.0,
+      "corps_cm": 6.5516,
+      "profondeur_dans_la_cuisse_cm": 0.0,
+      "paire_corps": "FR2_sq_main_index_mcp_bec_flexion.R / FR2_sq_poignet_ergot_radial.R"
+     },
+     {
+      "abduction_deg": 12.5,
+      "corps_cm": 6.5516,
+      "profondeur_dans_la_cuisse_cm": 0.0,
+      "paire_corps": "FR2_sq_main_index_mcp_bec_flexion.R / FR2_sq_poignet_ergot_radial.R"
+     },
+     {
+      "abduction_deg": 13.0,
+      "corps_cm": 6.5516,
+      "profondeur_dans_la_cuisse_cm": 0.0,
+      "paire_corps": "FR2_sq_main_index_mcp_bec_flexion.R / FR2_sq_poignet_ergot_radial.R"
+     },
+     {
+      "abduction_deg": 13.5,
+      "corps_cm": 6.5516,
+      "profondeur_dans_la_cuisse_cm": 0.0,
+      "paire_corps": "FR2_sq_main_index_mcp_bec_flexion.R / FR2_sq_poignet_ergot_radial.R"
+     },
+     {
+      "abduction_deg": 14.0,
+      "corps_cm": 6.5516,
+      "profondeur_dans_la_cuisse_cm": 0.0,
+      "paire_corps": "FR2_sq_main_index_mcp_bec_flexion.R / FR2_sq_poignet_ergot_radial.R"
+     },
+     {
+      "abduction_deg": 14.5,
+      "corps_cm": 6.5516,
+      "profondeur_dans_la_cuisse_cm": 0.0,
+      "paire_corps": "FR2_sq_main_index_mcp_bec_flexion.R / FR2_sq_poignet_ergot_radial.R"
+     },
+     {
+      "abduction_deg": 15.0,
+      "corps_cm": 6.5516,
+      "profondeur_dans_la_cuisse_cm": 0.0,
+      "paire_corps": "FR2_sq_main_index_mcp_bec_flexion.R / FR2_sq_poignet_ergot_radial.R"
+     },
+     {
+      "abduction_deg": 15.5,
+      "corps_cm": 6.5516,
+      "profondeur_dans_la_cuisse_cm": 0.0,
+      "paire_corps": "FR2_sq_main_index_mcp_bec_flexion.R / FR2_sq_poignet_ergot_radial.R"
+     },
+     {
+      "abduction_deg": 16.0,
+      "corps_cm": 6.5516,
+      "profondeur_dans_la_cuisse_cm": 0.0,
+      "paire_corps": "FR2_sq_main_index_mcp_bec_flexion.R / FR2_sq_poignet_ergot_radial.R"
+     },
+     {
+      "abduction_deg": 16.5,
+      "corps_cm": 6.5516,
+      "profondeur_dans_la_cuisse_cm": 0.0,
+      "paire_corps": "FR2_sq_main_index_mcp_bec_flexion.R / FR2_sq_poignet_ergot_radial.R"
+     },
+     {
+      "abduction_deg": 17.0,
+      "corps_cm": 6.5516,
+      "profondeur_dans_la_cuisse_cm": 0.0,
+      "paire_corps": "FR2_sq_main_index_mcp_bec_flexion.R / FR2_sq_poignet_ergot_radial.R"
+     },
+     {
+      "abduction_deg": 17.5,
+      "corps_cm": 6.5516,
+      "profondeur_dans_la_cuisse_cm": 0.0,
+      "paire_corps": "FR2_sq_main_index_mcp_bec_flexion.R / FR2_sq_poignet_ergot_radial.R"
+     },
+     {
+      "abduction_deg": 18.0,
+      "corps_cm": 6.5516,
+      "profondeur_dans_la_cuisse_cm": 0.0,
+      "paire_corps": "FR2_sq_main_index_mcp_bec_flexion.R / FR2_sq_poignet_ergot_radial.R"
+     },
+     {
+      "abduction_deg": 18.5,
+      "corps_cm": 6.5516,
+      "profondeur_dans_la_cuisse_cm": 0.0,
+      "paire_corps": "FR2_sq_main_index_mcp_bec_flexion.R / FR2_sq_poignet_ergot_radial.R"
+     },
+     {
+      "abduction_deg": 19.0,
+      "corps_cm": 6.5516,
+      "profondeur_dans_la_cuisse_cm": 0.0,
+      "paire_corps": "FR2_sq_main_index_mcp_bec_flexion.R / FR2_sq_poignet_ergot_radial.R"
+     },
+     {
+      "abduction_deg": 19.5,
+      "corps_cm": 6.5516,
+      "profondeur_dans_la_cuisse_cm": 0.0,
+      "paire_corps": "FR2_sq_main_index_mcp_bec_flexion.R / FR2_sq_poignet_ergot_radial.R"
+     },
+     {
+      "abduction_deg": 20.0,
+      "corps_cm": 6.5516,
+      "profondeur_dans_la_cuisse_cm": 0.0,
+      "paire_corps": "FR2_sq_main_index_mcp_bec_flexion.R / FR2_sq_poignet_ergot_radial.R"
+     }
+    ]
+   },
+   "majeur": {
+    "butee_mcp_deg": 90.688,
+    "a_zero": {
+     "abduction_deg": 0.0,
+     "corps_cm": -1.0,
+     "paire_corps": "FR2_sq_main_majeur_bout.R / D13_thigh.R",
+     "cuisse_cm": -1.0,
+     "paire_cuisse": "FR2_sq_main_majeur_bout.R / D13_thigh.R",
+     "profondeur_dans_la_cuisse_cm": 0.269,
+     "piece_la_plus_profonde": "FR2_sq_main_majeur_bout.R"
+    },
+    "contact_nul": {
+     "abduction_deg": 0.346,
+     "dernier_angle_en_defaut_deg": 0.345,
+     "a_l_angle": {
+      "abduction_deg": 0.346,
+      "corps_cm": 0.0019,
+      "paire_corps": "FR2_sq_main_majeur_bout.R / D13_thigh.R",
+      "cuisse_cm": 0.0019,
+      "paire_cuisse": "FR2_sq_main_majeur_bout.R / D13_thigh.R",
+      "profondeur_dans_la_cuisse_cm": 0.0,
+      "piece_la_plus_profonde": null
+     },
+     "stable_jusqu_a_20_deg": true
+    },
+    "plus_0_10_cm": {
+     "abduction_deg": 0.442,
+     "dernier_angle_en_defaut_deg": 0.441,
+     "a_l_angle": {
+      "abduction_deg": 0.442,
+      "corps_cm": 0.0999,
+      "paire_corps": "FR2_sq_main_majeur_bout.R / D13_thigh.R",
+      "cuisse_cm": 0.0999,
+      "paire_cuisse": "FR2_sq_main_majeur_bout.R / D13_thigh.R",
+      "profondeur_dans_la_cuisse_cm": 0.0,
+      "piece_la_plus_profonde": null
+     },
+     "stable_jusqu_a_20_deg": true
+    },
+    "balayage": [
+     {
+      "abduction_deg": 0.0,
+      "corps_cm": -1.0,
+      "profondeur_dans_la_cuisse_cm": 0.269,
+      "paire_corps": "FR2_sq_main_majeur_bout.R / D13_thigh.R"
+     },
+     {
+      "abduction_deg": 0.5,
+      "corps_cm": 0.1591,
+      "profondeur_dans_la_cuisse_cm": 0.0,
+      "paire_corps": "FR2_sq_main_majeur_bout.R / D13_thigh.R"
+     },
+     {
+      "abduction_deg": 1.0,
+      "corps_cm": 0.6696,
+      "profondeur_dans_la_cuisse_cm": 0.0,
+      "paire_corps": "FR2_sq_main_majeur_bout.R / D13_thigh.R"
+     },
+     {
+      "abduction_deg": 1.5,
+      "corps_cm": 1.1802,
+      "profondeur_dans_la_cuisse_cm": 0.0,
+      "paire_corps": "FR2_sq_main_majeur_bout.R / D13_thigh.R"
+     },
+     {
+      "abduction_deg": 2.0,
+      "corps_cm": 1.6908,
+      "profondeur_dans_la_cuisse_cm": 0.0,
+      "paire_corps": "FR2_sq_main_majeur_bout.R / D13_thigh.R"
+     },
+     {
+      "abduction_deg": 2.5,
+      "corps_cm": 2.2013,
+      "profondeur_dans_la_cuisse_cm": 0.0,
+      "paire_corps": "FR2_sq_main_majeur_bout.R / D13_thigh.R"
+     },
+     {
+      "abduction_deg": 3.0,
+      "corps_cm": 2.7119,
+      "profondeur_dans_la_cuisse_cm": 0.0,
+      "paire_corps": "FR2_sq_main_majeur_bout.R / D13_thigh.R"
+     },
+     {
+      "abduction_deg": 3.5,
+      "corps_cm": 3.2223,
+      "profondeur_dans_la_cuisse_cm": 0.0,
+      "paire_corps": "FR2_sq_main_majeur_bout.R / D13_thigh.R"
+     },
+     {
+      "abduction_deg": 4.0,
+      "corps_cm": 3.7325,
+      "profondeur_dans_la_cuisse_cm": 0.0,
+      "paire_corps": "FR2_sq_main_majeur_bout.R / D13_thigh.R"
+     },
+     {
+      "abduction_deg": 4.5,
+      "corps_cm": 4.2427,
+      "profondeur_dans_la_cuisse_cm": 0.0,
+      "paire_corps": "FR2_sq_main_majeur_bout.R / D13_thigh.R"
+     },
+     {
+      "abduction_deg": 5.0,
+      "corps_cm": 4.7525,
+      "profondeur_dans_la_cuisse_cm": 0.0,
+      "paire_corps": "FR2_sq_main_majeur_bout.R / D13_thigh.R"
+     },
+     {
+      "abduction_deg": 5.5,
+      "corps_cm": 5.2622,
+      "profondeur_dans_la_cuisse_cm": 0.0,
+      "paire_corps": "FR2_sq_main_majeur_bout.R / D13_thigh.R"
+     },
+     {
+      "abduction_deg": 6.0,
+      "corps_cm": 5.7715,
+      "profondeur_dans_la_cuisse_cm": 0.0,
+      "paire_corps": "FR2_sq_main_majeur_bout.R / D13_thigh.R"
+     },
+     {
+      "abduction_deg": 6.5,
+      "corps_cm": 6.2807,
+      "profondeur_dans_la_cuisse_cm": 0.0,
+      "paire_corps": "FR2_sq_main_majeur_bout.R / D13_thigh.R"
+     },
+     {
+      "abduction_deg": 7.0,
+      "corps_cm": 6.3024,
+      "profondeur_dans_la_cuisse_cm": 0.0,
+      "paire_corps": "FR2_sq_main_majeur_mcp_bec_flexion.R / FR2_sq_poignet_ergot_radial.R"
+     },
+     {
+      "abduction_deg": 7.5,
+      "corps_cm": 6.3024,
+      "profondeur_dans_la_cuisse_cm": 0.0,
+      "paire_corps": "FR2_sq_main_majeur_mcp_bec_flexion.R / FR2_sq_poignet_ergot_radial.R"
+     },
+     {
+      "abduction_deg": 8.0,
+      "corps_cm": 6.3024,
+      "profondeur_dans_la_cuisse_cm": 0.0,
+      "paire_corps": "FR2_sq_main_majeur_mcp_bec_flexion.R / FR2_sq_poignet_ergot_radial.R"
+     },
+     {
+      "abduction_deg": 8.5,
+      "corps_cm": 6.3024,
+      "profondeur_dans_la_cuisse_cm": 0.0,
+      "paire_corps": "FR2_sq_main_majeur_mcp_bec_flexion.R / FR2_sq_poignet_ergot_radial.R"
+     },
+     {
+      "abduction_deg": 9.0,
+      "corps_cm": 6.3024,
+      "profondeur_dans_la_cuisse_cm": 0.0,
+      "paire_corps": "FR2_sq_main_majeur_mcp_bec_flexion.R / FR2_sq_poignet_ergot_radial.R"
+     },
+     {
+      "abduction_deg": 9.5,
+      "corps_cm": 6.3024,
+      "profondeur_dans_la_cuisse_cm": 0.0,
+      "paire_corps": "FR2_sq_main_majeur_mcp_bec_flexion.R / FR2_sq_poignet_ergot_radial.R"
+     },
+     {
+      "abduction_deg": 10.0,
+      "corps_cm": 6.3024,
+      "profondeur_dans_la_cuisse_cm": 0.0,
+      "paire_corps": "FR2_sq_main_majeur_mcp_bec_flexion.R / FR2_sq_poignet_ergot_radial.R"
+     },
+     {
+      "abduction_deg": 10.5,
+      "corps_cm": 6.3024,
+      "profondeur_dans_la_cuisse_cm": 0.0,
+      "paire_corps": "FR2_sq_main_majeur_mcp_bec_flexion.R / FR2_sq_poignet_ergot_radial.R"
+     },
+     {
+      "abduction_deg": 11.0,
+      "corps_cm": 6.3024,
+      "profondeur_dans_la_cuisse_cm": 0.0,
+      "paire_corps": "FR2_sq_main_majeur_mcp_bec_flexion.R / FR2_sq_poignet_ergot_radial.R"
+     },
+     {
+      "abduction_deg": 11.5,
+      "corps_cm": 6.3024,
+      "profondeur_dans_la_cuisse_cm": 0.0,
+      "paire_corps": "FR2_sq_main_majeur_mcp_bec_flexion.R / FR2_sq_poignet_ergot_radial.R"
+     },
+     {
+      "abduction_deg": 12.0,
+      "corps_cm": 6.3024,
+      "profondeur_dans_la_cuisse_cm": 0.0,
+      "paire_corps": "FR2_sq_main_majeur_mcp_bec_flexion.R / FR2_sq_poignet_ergot_radial.R"
+     },
+     {
+      "abduction_deg": 12.5,
+      "corps_cm": 6.3024,
+      "profondeur_dans_la_cuisse_cm": 0.0,
+      "paire_corps": "FR2_sq_main_majeur_mcp_bec_flexion.R / FR2_sq_poignet_ergot_radial.R"
+     },
+     {
+      "abduction_deg": 13.0,
+      "corps_cm": 6.3024,
+      "profondeur_dans_la_cuisse_cm": 0.0,
+      "paire_corps": "FR2_sq_main_majeur_mcp_bec_flexion.R / FR2_sq_poignet_ergot_radial.R"
+     },
+     {
+      "abduction_deg": 13.5,
+      "corps_cm": 6.3024,
+      "profondeur_dans_la_cuisse_cm": 0.0,
+      "paire_corps": "FR2_sq_main_majeur_mcp_bec_flexion.R / FR2_sq_poignet_ergot_radial.R"
+     },
+     {
+      "abduction_deg": 14.0,
+      "corps_cm": 6.3024,
+      "profondeur_dans_la_cuisse_cm": 0.0,
+      "paire_corps": "FR2_sq_main_majeur_mcp_bec_flexion.R / FR2_sq_poignet_ergot_radial.R"
+     },
+     {
+      "abduction_deg": 14.5,
+      "corps_cm": 6.3024,
+      "profondeur_dans_la_cuisse_cm": 0.0,
+      "paire_corps": "FR2_sq_main_majeur_mcp_bec_flexion.R / FR2_sq_poignet_ergot_radial.R"
+     },
+     {
+      "abduction_deg": 15.0,
+      "corps_cm": 6.3024,
+      "profondeur_dans_la_cuisse_cm": 0.0,
+      "paire_corps": "FR2_sq_main_majeur_mcp_bec_flexion.R / FR2_sq_poignet_ergot_radial.R"
+     },
+     {
+      "abduction_deg": 15.5,
+      "corps_cm": 6.3024,
+      "profondeur_dans_la_cuisse_cm": 0.0,
+      "paire_corps": "FR2_sq_main_majeur_mcp_bec_flexion.R / FR2_sq_poignet_ergot_radial.R"
+     },
+     {
+      "abduction_deg": 16.0,
+      "corps_cm": 6.3024,
+      "profondeur_dans_la_cuisse_cm": 0.0,
+      "paire_corps": "FR2_sq_main_majeur_mcp_bec_flexion.R / FR2_sq_poignet_ergot_radial.R"
+     },
+     {
+      "abduction_deg": 16.5,
+      "corps_cm": 6.3024,
+      "profondeur_dans_la_cuisse_cm": 0.0,
+      "paire_corps": "FR2_sq_main_majeur_mcp_bec_flexion.R / FR2_sq_poignet_ergot_radial.R"
+     },
+     {
+      "abduction_deg": 17.0,
+      "corps_cm": 6.3024,
+      "profondeur_dans_la_cuisse_cm": 0.0,
+      "paire_corps": "FR2_sq_main_majeur_mcp_bec_flexion.R / FR2_sq_poignet_ergot_radial.R"
+     },
+     {
+      "abduction_deg": 17.5,
+      "corps_cm": 6.3024,
+      "profondeur_dans_la_cuisse_cm": 0.0,
+      "paire_corps": "FR2_sq_main_majeur_mcp_bec_flexion.R / FR2_sq_poignet_ergot_radial.R"
+     },
+     {
+      "abduction_deg": 18.0,
+      "corps_cm": 6.3024,
+      "profondeur_dans_la_cuisse_cm": 0.0,
+      "paire_corps": "FR2_sq_main_majeur_mcp_bec_flexion.R / FR2_sq_poignet_ergot_radial.R"
+     },
+     {
+      "abduction_deg": 18.5,
+      "corps_cm": 6.3024,
+      "profondeur_dans_la_cuisse_cm": 0.0,
+      "paire_corps": "FR2_sq_main_majeur_mcp_bec_flexion.R / FR2_sq_poignet_ergot_radial.R"
+     },
+     {
+      "abduction_deg": 19.0,
+      "corps_cm": 6.3024,
+      "profondeur_dans_la_cuisse_cm": 0.0,
+      "paire_corps": "FR2_sq_main_majeur_mcp_bec_flexion.R / FR2_sq_poignet_ergot_radial.R"
+     },
+     {
+      "abduction_deg": 19.5,
+      "corps_cm": 6.3024,
+      "profondeur_dans_la_cuisse_cm": 0.0,
+      "paire_corps": "FR2_sq_main_majeur_mcp_bec_flexion.R / FR2_sq_poignet_ergot_radial.R"
+     },
+     {
+      "abduction_deg": 20.0,
+      "corps_cm": 6.3024,
+      "profondeur_dans_la_cuisse_cm": 0.0,
+      "paire_corps": "FR2_sq_main_majeur_mcp_bec_flexion.R / FR2_sq_poignet_ergot_radial.R"
+     }
+    ]
+   },
+   "annulaire": {
+    "butee_mcp_deg": 90.688,
+    "a_zero": {
+     "abduction_deg": 0.0,
+     "corps_cm": 0.123,
+     "paire_corps": "FR2_sq_main_annulaire_bout.R / D13_thigh.R",
+     "cuisse_cm": 0.123,
+     "paire_cuisse": "FR2_sq_main_annulaire_bout.R / D13_thigh.R",
+     "profondeur_dans_la_cuisse_cm": 0.0,
+     "piece_la_plus_profonde": null
+    },
+    "contact_nul": {
+     "abduction_deg": 0.0,
+     "deja_libre_au_repos": true
+    },
+    "plus_0_10_cm": {
+     "abduction_deg": 0.0,
+     "deja_libre_au_repos": true
+    },
+    "balayage": [
+     {
+      "abduction_deg": 0.0,
+      "corps_cm": 0.123,
+      "profondeur_dans_la_cuisse_cm": 0.0,
+      "paire_corps": "FR2_sq_main_annulaire_bout.R / D13_thigh.R"
+     },
+     {
+      "abduction_deg": 0.5,
+      "corps_cm": 0.4809,
+      "profondeur_dans_la_cuisse_cm": 0.0,
+      "paire_corps": "FR2_sq_main_annulaire_bout.R / D13_thigh.R"
+     },
+     {
+      "abduction_deg": 1.0,
+      "corps_cm": 0.9522,
+      "profondeur_dans_la_cuisse_cm": 0.0,
+      "paire_corps": "FR2_sq_main_annulaire_bout.R / D13_thigh.R"
+     },
+     {
+      "abduction_deg": 1.5,
+      "corps_cm": 1.4455,
+      "profondeur_dans_la_cuisse_cm": 0.0,
+      "paire_corps": "FR2_sq_main_annulaire_bout.R / D13_thigh.R"
+     },
+     {
+      "abduction_deg": 2.0,
+      "corps_cm": 1.9399,
+      "profondeur_dans_la_cuisse_cm": 0.0,
+      "paire_corps": "FR2_sq_main_annulaire_bout.R / D13_thigh.R"
+     },
+     {
+      "abduction_deg": 2.5,
+      "corps_cm": 2.4381,
+      "profondeur_dans_la_cuisse_cm": 0.0,
+      "paire_corps": "FR2_sq_main_annulaire_bout.R / D13_thigh.R"
+     },
+     {
+      "abduction_deg": 3.0,
+      "corps_cm": 2.9382,
+      "profondeur_dans_la_cuisse_cm": 0.0,
+      "paire_corps": "FR2_sq_main_annulaire_bout.R / D13_thigh.R"
+     },
+     {
+      "abduction_deg": 3.5,
+      "corps_cm": 3.4392,
+      "profondeur_dans_la_cuisse_cm": 0.0,
+      "paire_corps": "FR2_sq_main_annulaire_bout.R / D13_thigh.R"
+     },
+     {
+      "abduction_deg": 4.0,
+      "corps_cm": 3.9407,
+      "profondeur_dans_la_cuisse_cm": 0.0,
+      "paire_corps": "FR2_sq_main_annulaire_bout.R / D13_thigh.R"
+     },
+     {
+      "abduction_deg": 4.5,
+      "corps_cm": 4.4424,
+      "profondeur_dans_la_cuisse_cm": 0.0,
+      "paire_corps": "FR2_sq_main_annulaire_bout.R / D13_thigh.R"
+     },
+     {
+      "abduction_deg": 5.0,
+      "corps_cm": 4.9442,
+      "profondeur_dans_la_cuisse_cm": 0.0,
+      "paire_corps": "FR2_sq_main_annulaire_bout.R / D13_thigh.R"
+     },
+     {
+      "abduction_deg": 5.5,
+      "corps_cm": 5.446,
+      "profondeur_dans_la_cuisse_cm": 0.0,
+      "paire_corps": "FR2_sq_main_annulaire_bout.R / D13_thigh.R"
+     },
+     {
+      "abduction_deg": 6.0,
+      "corps_cm": 5.8023,
+      "profondeur_dans_la_cuisse_cm": 0.0,
+      "paire_corps": "FR2_sq_main_annulaire_mcp_bec_flexion.R / FR2_sq_poignet_ergot_cubital.R"
+     },
+     {
+      "abduction_deg": 6.5,
+      "corps_cm": 5.8023,
+      "profondeur_dans_la_cuisse_cm": 0.0,
+      "paire_corps": "FR2_sq_main_annulaire_mcp_bec_flexion.R / FR2_sq_poignet_ergot_cubital.R"
+     },
+     {
+      "abduction_deg": 7.0,
+      "corps_cm": 5.8023,
+      "profondeur_dans_la_cuisse_cm": 0.0,
+      "paire_corps": "FR2_sq_main_annulaire_mcp_bec_flexion.R / FR2_sq_poignet_ergot_cubital.R"
+     },
+     {
+      "abduction_deg": 7.5,
+      "corps_cm": 5.8023,
+      "profondeur_dans_la_cuisse_cm": 0.0,
+      "paire_corps": "FR2_sq_main_annulaire_mcp_bec_flexion.R / FR2_sq_poignet_ergot_cubital.R"
+     },
+     {
+      "abduction_deg": 8.0,
+      "corps_cm": 5.8023,
+      "profondeur_dans_la_cuisse_cm": 0.0,
+      "paire_corps": "FR2_sq_main_annulaire_mcp_bec_flexion.R / FR2_sq_poignet_ergot_cubital.R"
+     },
+     {
+      "abduction_deg": 8.5,
+      "corps_cm": 5.8023,
+      "profondeur_dans_la_cuisse_cm": 0.0,
+      "paire_corps": "FR2_sq_main_annulaire_mcp_bec_flexion.R / FR2_sq_poignet_ergot_cubital.R"
+     },
+     {
+      "abduction_deg": 9.0,
+      "corps_cm": 5.8023,
+      "profondeur_dans_la_cuisse_cm": 0.0,
+      "paire_corps": "FR2_sq_main_annulaire_mcp_bec_flexion.R / FR2_sq_poignet_ergot_cubital.R"
+     },
+     {
+      "abduction_deg": 9.5,
+      "corps_cm": 5.8023,
+      "profondeur_dans_la_cuisse_cm": 0.0,
+      "paire_corps": "FR2_sq_main_annulaire_mcp_bec_flexion.R / FR2_sq_poignet_ergot_cubital.R"
+     },
+     {
+      "abduction_deg": 10.0,
+      "corps_cm": 5.8023,
+      "profondeur_dans_la_cuisse_cm": 0.0,
+      "paire_corps": "FR2_sq_main_annulaire_mcp_bec_flexion.R / FR2_sq_poignet_ergot_cubital.R"
+     },
+     {
+      "abduction_deg": 10.5,
+      "corps_cm": 5.8023,
+      "profondeur_dans_la_cuisse_cm": 0.0,
+      "paire_corps": "FR2_sq_main_annulaire_mcp_bec_flexion.R / FR2_sq_poignet_ergot_cubital.R"
+     },
+     {
+      "abduction_deg": 11.0,
+      "corps_cm": 5.8023,
+      "profondeur_dans_la_cuisse_cm": 0.0,
+      "paire_corps": "FR2_sq_main_annulaire_mcp_bec_flexion.R / FR2_sq_poignet_ergot_cubital.R"
+     },
+     {
+      "abduction_deg": 11.5,
+      "corps_cm": 5.8023,
+      "profondeur_dans_la_cuisse_cm": 0.0,
+      "paire_corps": "FR2_sq_main_annulaire_mcp_bec_flexion.R / FR2_sq_poignet_ergot_cubital.R"
+     },
+     {
+      "abduction_deg": 12.0,
+      "corps_cm": 5.8023,
+      "profondeur_dans_la_cuisse_cm": 0.0,
+      "paire_corps": "FR2_sq_main_annulaire_mcp_bec_flexion.R / FR2_sq_poignet_ergot_cubital.R"
+     },
+     {
+      "abduction_deg": 12.5,
+      "corps_cm": 5.8023,
+      "profondeur_dans_la_cuisse_cm": 0.0,
+      "paire_corps": "FR2_sq_main_annulaire_mcp_bec_flexion.R / FR2_sq_poignet_ergot_cubital.R"
+     },
+     {
+      "abduction_deg": 13.0,
+      "corps_cm": 5.8023,
+      "profondeur_dans_la_cuisse_cm": 0.0,
+      "paire_corps": "FR2_sq_main_annulaire_mcp_bec_flexion.R / FR2_sq_poignet_ergot_cubital.R"
+     },
+     {
+      "abduction_deg": 13.5,
+      "corps_cm": 5.8023,
+      "profondeur_dans_la_cuisse_cm": 0.0,
+      "paire_corps": "FR2_sq_main_annulaire_mcp_bec_flexion.R / FR2_sq_poignet_ergot_cubital.R"
+     },
+     {
+      "abduction_deg": 14.0,
+      "corps_cm": 5.8023,
+      "profondeur_dans_la_cuisse_cm": 0.0,
+      "paire_corps": "FR2_sq_main_annulaire_mcp_bec_flexion.R / FR2_sq_poignet_ergot_cubital.R"
+     },
+     {
+      "abduction_deg": 14.5,
+      "corps_cm": 5.8023,
+      "profondeur_dans_la_cuisse_cm": 0.0,
+      "paire_corps": "FR2_sq_main_annulaire_mcp_bec_flexion.R / FR2_sq_poignet_ergot_cubital.R"
+     },
+     {
+      "abduction_deg": 15.0,
+      "corps_cm": 5.8023,
+      "profondeur_dans_la_cuisse_cm": 0.0,
+      "paire_corps": "FR2_sq_main_annulaire_mcp_bec_flexion.R / FR2_sq_poignet_ergot_cubital.R"
+     },
+     {
+      "abduction_deg": 15.5,
+      "corps_cm": 5.8023,
+      "profondeur_dans_la_cuisse_cm": 0.0,
+      "paire_corps": "FR2_sq_main_annulaire_mcp_bec_flexion.R / FR2_sq_poignet_ergot_cubital.R"
+     },
+     {
+      "abduction_deg": 16.0,
+      "corps_cm": 5.8023,
+      "profondeur_dans_la_cuisse_cm": 0.0,
+      "paire_corps": "FR2_sq_main_annulaire_mcp_bec_flexion.R / FR2_sq_poignet_ergot_cubital.R"
+     },
+     {
+      "abduction_deg": 16.5,
+      "corps_cm": 5.8023,
+      "profondeur_dans_la_cuisse_cm": 0.0,
+      "paire_corps": "FR2_sq_main_annulaire_mcp_bec_flexion.R / FR2_sq_poignet_ergot_cubital.R"
+     },
+     {
+      "abduction_deg": 17.0,
+      "corps_cm": 5.8023,
+      "profondeur_dans_la_cuisse_cm": 0.0,
+      "paire_corps": "FR2_sq_main_annulaire_mcp_bec_flexion.R / FR2_sq_poignet_ergot_cubital.R"
+     },
+     {
+      "abduction_deg": 17.5,
+      "corps_cm": 5.8023,
+      "profondeur_dans_la_cuisse_cm": 0.0,
+      "paire_corps": "FR2_sq_main_annulaire_mcp_bec_flexion.R / FR2_sq_poignet_ergot_cubital.R"
+     },
+     {
+      "abduction_deg": 18.0,
+      "corps_cm": 5.8023,
+      "profondeur_dans_la_cuisse_cm": 0.0,
+      "paire_corps": "FR2_sq_main_annulaire_mcp_bec_flexion.R / FR2_sq_poignet_ergot_cubital.R"
+     },
+     {
+      "abduction_deg": 18.5,
+      "corps_cm": 5.8023,
+      "profondeur_dans_la_cuisse_cm": 0.0,
+      "paire_corps": "FR2_sq_main_annulaire_mcp_bec_flexion.R / FR2_sq_poignet_ergot_cubital.R"
+     },
+     {
+      "abduction_deg": 19.0,
+      "corps_cm": 5.8023,
+      "profondeur_dans_la_cuisse_cm": 0.0,
+      "paire_corps": "FR2_sq_main_annulaire_mcp_bec_flexion.R / FR2_sq_poignet_ergot_cubital.R"
+     },
+     {
+      "abduction_deg": 19.5,
+      "corps_cm": 5.8023,
+      "profondeur_dans_la_cuisse_cm": 0.0,
+      "paire_corps": "FR2_sq_main_annulaire_mcp_bec_flexion.R / FR2_sq_poignet_ergot_cubital.R"
+     },
+     {
+      "abduction_deg": 20.0,
+      "corps_cm": 5.8023,
+      "profondeur_dans_la_cuisse_cm": 0.0,
+      "paire_corps": "FR2_sq_main_annulaire_mcp_bec_flexion.R / FR2_sq_poignet_ergot_cubital.R"
+     }
+    ]
+   },
+   "auriculaire": {
+    "butee_mcp_deg": 90.688,
+    "a_zero": {
+     "abduction_deg": 0.0,
+     "corps_cm": 1.3215,
+     "paire_corps": "FR2_sq_main_auriculaire_bout.R / D13_thigh.R",
+     "cuisse_cm": 1.3215,
+     "paire_cuisse": "FR2_sq_main_auriculaire_bout.R / D13_thigh.R",
+     "profondeur_dans_la_cuisse_cm": 0.0,
+     "piece_la_plus_profonde": null
+    },
+    "contact_nul": {
+     "abduction_deg": 0.0,
+     "deja_libre_au_repos": true
+    },
+    "plus_0_10_cm": {
+     "abduction_deg": 0.0,
+     "deja_libre_au_repos": true
+    },
+    "balayage": [
+     {
+      "abduction_deg": 0.0,
+      "corps_cm": 1.3215,
+      "profondeur_dans_la_cuisse_cm": 0.0,
+      "paire_corps": "FR2_sq_main_auriculaire_bout.R / D13_thigh.R"
+     },
+     {
+      "abduction_deg": 0.5,
+      "corps_cm": 1.7752,
+      "profondeur_dans_la_cuisse_cm": 0.0,
+      "paire_corps": "FR2_sq_main_auriculaire_bout.R / D13_thigh.R"
+     },
+     {
+      "abduction_deg": 1.0,
+      "corps_cm": 2.2462,
+      "profondeur_dans_la_cuisse_cm": 0.0,
+      "paire_corps": "FR2_sq_main_auriculaire_bout.R / D13_thigh.R"
+     },
+     {
+      "abduction_deg": 1.5,
+      "corps_cm": 2.7254,
+      "profondeur_dans_la_cuisse_cm": 0.0,
+      "paire_corps": "FR2_sq_main_auriculaire_bout.R / D13_thigh.R"
+     },
+     {
+      "abduction_deg": 2.0,
+      "corps_cm": 3.2092,
+      "profondeur_dans_la_cuisse_cm": 0.0,
+      "paire_corps": "FR2_sq_main_auriculaire_bout.R / D13_thigh.R"
+     },
+     {
+      "abduction_deg": 2.5,
+      "corps_cm": 3.6939,
+      "profondeur_dans_la_cuisse_cm": 0.0,
+      "paire_corps": "FR2_sq_main_auriculaire_bout.R / D13_thigh.R"
+     },
+     {
+      "abduction_deg": 3.0,
+      "corps_cm": 4.1802,
+      "profondeur_dans_la_cuisse_cm": 0.0,
+      "paire_corps": "FR2_sq_main_auriculaire_bout.R / D13_thigh.R"
+     },
+     {
+      "abduction_deg": 3.5,
+      "corps_cm": 4.6679,
+      "profondeur_dans_la_cuisse_cm": 0.0,
+      "paire_corps": "FR2_sq_main_auriculaire_bout.R / D13_thigh.R"
+     },
+     {
+      "abduction_deg": 4.0,
+      "corps_cm": 5.1566,
+      "profondeur_dans_la_cuisse_cm": 0.0,
+      "paire_corps": "FR2_sq_main_auriculaire_bout.R / D13_thigh.R"
+     },
+     {
+      "abduction_deg": 4.5,
+      "corps_cm": 5.2795,
+      "profondeur_dans_la_cuisse_cm": 0.0,
+      "paire_corps": "FR2_sq_main_auriculaire_mcp_bec_flexion.R / FR2_sq_poignet_ergot_cubital.R"
+     },
+     {
+      "abduction_deg": 5.0,
+      "corps_cm": 5.2795,
+      "profondeur_dans_la_cuisse_cm": 0.0,
+      "paire_corps": "FR2_sq_main_auriculaire_mcp_bec_flexion.R / FR2_sq_poignet_ergot_cubital.R"
+     },
+     {
+      "abduction_deg": 5.5,
+      "corps_cm": 5.2795,
+      "profondeur_dans_la_cuisse_cm": 0.0,
+      "paire_corps": "FR2_sq_main_auriculaire_mcp_bec_flexion.R / FR2_sq_poignet_ergot_cubital.R"
+     },
+     {
+      "abduction_deg": 6.0,
+      "corps_cm": 5.2795,
+      "profondeur_dans_la_cuisse_cm": 0.0,
+      "paire_corps": "FR2_sq_main_auriculaire_mcp_bec_flexion.R / FR2_sq_poignet_ergot_cubital.R"
+     },
+     {
+      "abduction_deg": 6.5,
+      "corps_cm": 5.2795,
+      "profondeur_dans_la_cuisse_cm": 0.0,
+      "paire_corps": "FR2_sq_main_auriculaire_mcp_bec_flexion.R / FR2_sq_poignet_ergot_cubital.R"
+     },
+     {
+      "abduction_deg": 7.0,
+      "corps_cm": 5.2795,
+      "profondeur_dans_la_cuisse_cm": 0.0,
+      "paire_corps": "FR2_sq_main_auriculaire_mcp_bec_flexion.R / FR2_sq_poignet_ergot_cubital.R"
+     },
+     {
+      "abduction_deg": 7.5,
+      "corps_cm": 5.2795,
+      "profondeur_dans_la_cuisse_cm": 0.0,
+      "paire_corps": "FR2_sq_main_auriculaire_mcp_bec_flexion.R / FR2_sq_poignet_ergot_cubital.R"
+     },
+     {
+      "abduction_deg": 8.0,
+      "corps_cm": 5.2795,
+      "profondeur_dans_la_cuisse_cm": 0.0,
+      "paire_corps": "FR2_sq_main_auriculaire_mcp_bec_flexion.R / FR2_sq_poignet_ergot_cubital.R"
+     },
+     {
+      "abduction_deg": 8.5,
+      "corps_cm": 5.2795,
+      "profondeur_dans_la_cuisse_cm": 0.0,
+      "paire_corps": "FR2_sq_main_auriculaire_mcp_bec_flexion.R / FR2_sq_poignet_ergot_cubital.R"
+     },
+     {
+      "abduction_deg": 9.0,
+      "corps_cm": 5.2795,
+      "profondeur_dans_la_cuisse_cm": 0.0,
+      "paire_corps": "FR2_sq_main_auriculaire_mcp_bec_flexion.R / FR2_sq_poignet_ergot_cubital.R"
+     },
+     {
+      "abduction_deg": 9.5,
+      "corps_cm": 5.2795,
+      "profondeur_dans_la_cuisse_cm": 0.0,
+      "paire_corps": "FR2_sq_main_auriculaire_mcp_bec_flexion.R / FR2_sq_poignet_ergot_cubital.R"
+     },
+     {
+      "abduction_deg": 10.0,
+      "corps_cm": 5.2795,
+      "profondeur_dans_la_cuisse_cm": 0.0,
+      "paire_corps": "FR2_sq_main_auriculaire_mcp_bec_flexion.R / FR2_sq_poignet_ergot_cubital.R"
+     },
+     {
+      "abduction_deg": 10.5,
+      "corps_cm": 5.2795,
+      "profondeur_dans_la_cuisse_cm": 0.0,
+      "paire_corps": "FR2_sq_main_auriculaire_mcp_bec_flexion.R / FR2_sq_poignet_ergot_cubital.R"
+     },
+     {
+      "abduction_deg": 11.0,
+      "corps_cm": 5.2795,
+      "profondeur_dans_la_cuisse_cm": 0.0,
+      "paire_corps": "FR2_sq_main_auriculaire_mcp_bec_flexion.R / FR2_sq_poignet_ergot_cubital.R"
+     },
+     {
+      "abduction_deg": 11.5,
+      "corps_cm": 5.2795,
+      "profondeur_dans_la_cuisse_cm": 0.0,
+      "paire_corps": "FR2_sq_main_auriculaire_mcp_bec_flexion.R / FR2_sq_poignet_ergot_cubital.R"
+     },
+     {
+      "abduction_deg": 12.0,
+      "corps_cm": 5.2795,
+      "profondeur_dans_la_cuisse_cm": 0.0,
+      "paire_corps": "FR2_sq_main_auriculaire_mcp_bec_flexion.R / FR2_sq_poignet_ergot_cubital.R"
+     },
+     {
+      "abduction_deg": 12.5,
+      "corps_cm": 5.2795,
+      "profondeur_dans_la_cuisse_cm": 0.0,
+      "paire_corps": "FR2_sq_main_auriculaire_mcp_bec_flexion.R / FR2_sq_poignet_ergot_cubital.R"
+     },
+     {
+      "abduction_deg": 13.0,
+      "corps_cm": 5.2795,
+      "profondeur_dans_la_cuisse_cm": 0.0,
+      "paire_corps": "FR2_sq_main_auriculaire_mcp_bec_flexion.R / FR2_sq_poignet_ergot_cubital.R"
+     },
+     {
+      "abduction_deg": 13.5,
+      "corps_cm": 5.2795,
+      "profondeur_dans_la_cuisse_cm": 0.0,
+      "paire_corps": "FR2_sq_main_auriculaire_mcp_bec_flexion.R / FR2_sq_poignet_ergot_cubital.R"
+     },
+     {
+      "abduction_deg": 14.0,
+      "corps_cm": 5.2795,
+      "profondeur_dans_la_cuisse_cm": 0.0,
+      "paire_corps": "FR2_sq_main_auriculaire_mcp_bec_flexion.R / FR2_sq_poignet_ergot_cubital.R"
+     },
+     {
+      "abduction_deg": 14.5,
+      "corps_cm": 5.2795,
+      "profondeur_dans_la_cuisse_cm": 0.0,
+      "paire_corps": "FR2_sq_main_auriculaire_mcp_bec_flexion.R / FR2_sq_poignet_ergot_cubital.R"
+     },
+     {
+      "abduction_deg": 15.0,
+      "corps_cm": 5.2795,
+      "profondeur_dans_la_cuisse_cm": 0.0,
+      "paire_corps": "FR2_sq_main_auriculaire_mcp_bec_flexion.R / FR2_sq_poignet_ergot_cubital.R"
+     },
+     {
+      "abduction_deg": 15.5,
+      "corps_cm": 5.2795,
+      "profondeur_dans_la_cuisse_cm": 0.0,
+      "paire_corps": "FR2_sq_main_auriculaire_mcp_bec_flexion.R / FR2_sq_poignet_ergot_cubital.R"
+     },
+     {
+      "abduction_deg": 16.0,
+      "corps_cm": 5.2795,
+      "profondeur_dans_la_cuisse_cm": 0.0,
+      "paire_corps": "FR2_sq_main_auriculaire_mcp_bec_flexion.R / FR2_sq_poignet_ergot_cubital.R"
+     },
+     {
+      "abduction_deg": 16.5,
+      "corps_cm": 5.2795,
+      "profondeur_dans_la_cuisse_cm": 0.0,
+      "paire_corps": "FR2_sq_main_auriculaire_mcp_bec_flexion.R / FR2_sq_poignet_ergot_cubital.R"
+     },
+     {
+      "abduction_deg": 17.0,
+      "corps_cm": 5.2795,
+      "profondeur_dans_la_cuisse_cm": 0.0,
+      "paire_corps": "FR2_sq_main_auriculaire_mcp_bec_flexion.R / FR2_sq_poignet_ergot_cubital.R"
+     },
+     {
+      "abduction_deg": 17.5,
+      "corps_cm": 5.2795,
+      "profondeur_dans_la_cuisse_cm": 0.0,
+      "paire_corps": "FR2_sq_main_auriculaire_mcp_bec_flexion.R / FR2_sq_poignet_ergot_cubital.R"
+     },
+     {
+      "abduction_deg": 18.0,
+      "corps_cm": 5.2795,
+      "profondeur_dans_la_cuisse_cm": 0.0,
+      "paire_corps": "FR2_sq_main_auriculaire_mcp_bec_flexion.R / FR2_sq_poignet_ergot_cubital.R"
+     },
+     {
+      "abduction_deg": 18.5,
+      "corps_cm": 5.2795,
+      "profondeur_dans_la_cuisse_cm": 0.0,
+      "paire_corps": "FR2_sq_main_auriculaire_mcp_bec_flexion.R / FR2_sq_poignet_ergot_cubital.R"
+     },
+     {
+      "abduction_deg": 19.0,
+      "corps_cm": 5.2795,
+      "profondeur_dans_la_cuisse_cm": 0.0,
+      "paire_corps": "FR2_sq_main_auriculaire_mcp_bec_flexion.R / FR2_sq_poignet_ergot_cubital.R"
+     },
+     {
+      "abduction_deg": 19.5,
+      "corps_cm": 5.2795,
+      "profondeur_dans_la_cuisse_cm": 0.0,
+      "paire_corps": "FR2_sq_main_auriculaire_mcp_bec_flexion.R / FR2_sq_poignet_ergot_cubital.R"
+     },
+     {
+      "abduction_deg": 20.0,
+      "corps_cm": 5.2795,
+      "profondeur_dans_la_cuisse_cm": 0.0,
+      "paire_corps": "FR2_sq_main_auriculaire_mcp_bec_flexion.R / FR2_sq_poignet_ergot_cubital.R"
+     }
+    ]
+   }
+  }
+ },
+ "duree_s": 115.3
+}
