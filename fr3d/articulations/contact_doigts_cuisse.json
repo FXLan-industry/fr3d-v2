@@ -1,0 +1,245 @@
+{
+ "etat": "apres_doigt_entier",
+ "longueur_main_cm": 18.1831,
+ "facteurs_doigts": {
+  "auriculaire": 1.078172
+ },
+ "plancher_cm": 0.001,
+ "doigts": {
+  "L": {
+   "index": {
+    "butee_deg": 90.688,
+    "a_la_butee": {
+     "angle_deg": 90.688,
+     "corps_cm": 0.5344,
+     "paire_corps": "FR2_sq_main_index_bout.L / D13_thigh.L",
+     "cuisse_cm": 0.5344,
+     "paire_cuisse": "FR2_sq_main_index_bout.L / D13_thigh.L",
+     "profondeur_dans_la_cuisse_cm": 0.0,
+     "piece_la_plus_profonde": null
+    },
+    "flexion_couplee": {
+     "t_fin_deg": 100.5,
+     "pas_deg": 1.0,
+     "minimum": {
+      "t_deg": 59.0,
+      "angles_deg": {
+       "mcp": 53.1,
+       "ipp": 59.0,
+       "ipd": 41.3
+      },
+      "corps_cm": 2.6408,
+      "paire": "FR2_sq_main_index_bout.L / D13_thigh.L"
+     }
+    }
+   },
+   "majeur": {
+    "butee_deg": 90.688,
+    "a_la_butee": {
+     "angle_deg": 90.688,
+     "corps_cm": -1.0,
+     "paire_corps": "FR2_sq_main_majeur_bout.L / D13_thigh.L",
+     "cuisse_cm": -1.0,
+     "paire_cuisse": "FR2_sq_main_majeur_bout.L / D13_thigh.L",
+     "profondeur_dans_la_cuisse_cm": 0.269,
+     "piece_la_plus_profonde": "FR2_sq_main_majeur_bout.L"
+    },
+    "angle_dernier_sans_contact_deg": 86.119,
+    "au_dernier_angle_sans_contact": {
+     "angle_deg": 86.119,
+     "corps_cm": 0.0011,
+     "paire_corps": "FR2_sq_main_majeur_bout.L / D13_thigh.L",
+     "cuisse_cm": 0.0011,
+     "paire_cuisse": "FR2_sq_main_majeur_bout.L / D13_thigh.L",
+     "profondeur_dans_la_cuisse_cm": 0.0,
+     "piece_la_plus_profonde": null
+    },
+    "butee_a_retirer_deg": 4.569,
+    "flexion_couplee": {
+     "t_fin_deg": 100.5,
+     "pas_deg": 1.0,
+     "minimum": {
+      "t_deg": 58.0,
+      "angles_deg": {
+       "mcp": 52.2,
+       "ipp": 58.0,
+       "ipd": 40.599999999999994
+      },
+      "corps_cm": 1.8762,
+      "paire": "FR2_sq_main_majeur_bout.L / D13_thigh.L"
+     }
+    }
+   },
+   "annulaire": {
+    "butee_deg": 90.688,
+    "a_la_butee": {
+     "angle_deg": 90.688,
+     "corps_cm": 0.123,
+     "paire_corps": "FR2_sq_main_annulaire_bout.L / D13_thigh.L",
+     "cuisse_cm": 0.123,
+     "paire_cuisse": "FR2_sq_main_annulaire_bout.L / D13_thigh.L",
+     "profondeur_dans_la_cuisse_cm": 0.0,
+     "piece_la_plus_profonde": null
+    },
+    "flexion_couplee": {
+     "t_fin_deg": 100.5,
+     "pas_deg": 1.0,
+     "minimum": {
+      "t_deg": 55.0,
+      "angles_deg": {
+       "mcp": 49.5,
+       "ipp": 55.0,
+       "ipd": 38.5
+      },
+      "corps_cm": 2.023,
+      "paire": "FR2_sq_main_annulaire_bout.L / D13_thigh.L"
+     }
+    }
+   },
+   "auriculaire": {
+    "butee_deg": 90.688,
+    "a_la_butee": {
+     "angle_deg": 90.688,
+     "corps_cm": 1.3215,
+     "paire_corps": "FR2_sq_main_auriculaire_bout.L / D13_thigh.L",
+     "cuisse_cm": 1.3215,
+     "paire_cuisse": "FR2_sq_main_auriculaire_bout.L / D13_thigh.L",
+     "profondeur_dans_la_cuisse_cm": 0.0,
+     "piece_la_plus_profonde": null
+    },
+    "flexion_couplee": {
+     "t_fin_deg": 100.5,
+     "pas_deg": 1.0,
+     "minimum": {
+      "t_deg": 56.0,
+      "angles_deg": {
+       "mcp": 50.4,
+       "ipp": 56.0,
+       "ipd": 39.199999999999996
+      },
+      "corps_cm": 3.0716,
+      "paire": "FR2_sq_main_auriculaire_bout.L / D13_thigh.L"
+     }
+    }
+   }
+  },
+  "R": {
+   "index": {
+    "butee_deg": 90.688,
+    "a_la_butee": {
+     "angle_deg": 90.688,
+     "corps_cm": 0.5344,
+     "paire_corps": "FR2_sq_main_index_bout.R / D13_thigh.R",
+     "cuisse_cm": 0.5344,
+     "paire_cuisse": "FR2_sq_main_index_bout.R / D13_thigh.R",
+     "profondeur_dans_la_cuisse_cm": 0.0,
+     "piece_la_plus_profonde": null
+    },
+    "flexion_couplee": {
+     "t_fin_deg": 100.5,
+     "pas_deg": 1.0,
+     "minimum": {
+      "t_deg": 59.0,
+      "angles_deg": {
+       "mcp": 53.1,
+       "ipp": 59.0,
+       "ipd": 41.3
+      },
+      "corps_cm": 2.6408,
+      "paire": "FR2_sq_main_index_bout.R / D13_thigh.R"
+     }
+    }
+   },
+   "majeur": {
+    "butee_deg": 90.688,
+    "a_la_butee": {
+     "angle_deg": 90.688,
+     "corps_cm": -1.0,
+     "paire_corps": "FR2_sq_main_majeur_bout.R / D13_thigh.R",
+     "cuisse_cm": -1.0,
+     "paire_cuisse": "FR2_sq_main_majeur_bout.R / D13_thigh.R",
+     "profondeur_dans_la_cuisse_cm": 0.269,
+     "piece_la_plus_profonde": "FR2_sq_main_majeur_bout.R"
+    },
+    "angle_dernier_sans_contact_deg": 86.119,
+    "au_dernier_angle_sans_contact": {
+     "angle_deg": 86.119,
+     "corps_cm": 0.0011,
+     "paire_corps": "FR2_sq_main_majeur_bout.R / D13_thigh.R",
+     "cuisse_cm": 0.0011,
+     "paire_cuisse": "FR2_sq_main_majeur_bout.R / D13_thigh.R",
+     "profondeur_dans_la_cuisse_cm": 0.0,
+     "piece_la_plus_profonde": null
+    },
+    "butee_a_retirer_deg": 4.569,
+    "flexion_couplee": {
+     "t_fin_deg": 100.5,
+     "pas_deg": 1.0,
+     "minimum": {
+      "t_deg": 58.0,
+      "angles_deg": {
+       "mcp": 52.2,
+       "ipp": 58.0,
+       "ipd": 40.599999999999994
+      },
+      "corps_cm": 1.8762,
+      "paire": "FR2_sq_main_majeur_bout.R / D13_thigh.R"
+     }
+    }
+   },
+   "annulaire": {
+    "butee_deg": 90.688,
+    "a_la_butee": {
+     "angle_deg": 90.688,
+     "corps_cm": 0.123,
+     "paire_corps": "FR2_sq_main_annulaire_bout.R / D13_thigh.R",
+     "cuisse_cm": 0.123,
+     "paire_cuisse": "FR2_sq_main_annulaire_bout.R / D13_thigh.R",
+     "profondeur_dans_la_cuisse_cm": 0.0,
+     "piece_la_plus_profonde": null
+    },
+    "flexion_couplee": {
+     "t_fin_deg": 100.5,
+     "pas_deg": 1.0,
+     "minimum": {
+      "t_deg": 55.0,
+      "angles_deg": {
+       "mcp": 49.5,
+       "ipp": 55.0,
+       "ipd": 38.5
+      },
+      "corps_cm": 2.023,
+      "paire": "FR2_sq_main_annulaire_bout.R / D13_thigh.R"
+     }
+    }
+   },
+   "auriculaire": {
+    "butee_deg": 90.688,
+    "a_la_butee": {
+     "angle_deg": 90.688,
+     "corps_cm": 1.3215,
+     "paire_corps": "FR2_sq_main_auriculaire_bout.R / D13_thigh.R",
+     "cuisse_cm": 1.3215,
+     "paire_cuisse": "FR2_sq_main_auriculaire_bout.R / D13_thigh.R",
+     "profondeur_dans_la_cuisse_cm": 0.0,
+     "piece_la_plus_profonde": null
+    },
+    "flexion_couplee": {
+     "t_fin_deg": 100.5,
+     "pas_deg": 1.0,
+     "minimum": {
+      "t_deg": 56.0,
+      "angles_deg": {
+       "mcp": 50.4,
+       "ipp": 56.0,
+       "ipd": 39.199999999999996
+      },
+      "corps_cm": 3.0716,
+      "paire": "FR2_sq_main_auriculaire_bout.R / D13_thigh.R"
+     }
+    }
+   }
+  }
+ },
+ "duree_s": 288.8
+}

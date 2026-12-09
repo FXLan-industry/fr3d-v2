@@ -611,3 +611,136 @@ butées, la CMC du pouce (`Parametres.cmc` est en cm absolus : la base du pouce 
 Un Δ négatif n'est pas un excès prouvé (la silhouette peut être fléchie, § 2.3) : seul un Δ positif est un déficit. Après
 P1, **seul l'auriculaire** reste court au-delà du seuil (la projection disait 0,78 cm ; la mesure dit **0,59 cm**).
 **L'index ne bouge pas** (Δ = −0,27) : la pince pouce–index n'est pas touchée par la correction des doigts (§ 9.5).
+
+### 10.3 Correction au niveau du doigt entier : l'auriculaire
+
+Un seul doigt au-delà de 0,10 cm après P1 : **l'auriculaire, +0,5913 cm** (G). Pas l'index, pas le pouce : **la pince
+n'est pas touchée** par cette correction (§ 9.5).
+
+- **Longueur totale du doigt sur la peau** : `S = D_s − |W → MCP| = 15,3264 − 7,1709 =` **8,1555 cm** ; somme des
+  phalanges de B5 après P1 : 7,5642 cm ; **facteur du doigt entier λ = 8,1555 / 7,5642 = 1,078172** (arrondi à 10⁻⁶).
+- **Répartie dans les proportions actuelles de B5** (Buchholz 0,206 / 0,117 / 0,093) : **p1 3,7457 → 4,0385 (+0,2928),
+  p2 2,1274 → 2,2937 (+0,1663), p3 1,6910 → 1,8232 (+0,1322) cm**. Métacarpien, MCP, paume : inchangés
+  (`u_mcp` sur les rapports de Buchholz seuls ; test `test_doigt_entier_ne_deplace_ni_mcp_ni_proportions`).
+- **Pas de correction phalange par phalange** : la peau de la silhouette ne donne aucune référence par phalange (§ 2.2) ;
+  la répartition est celle de B5, pas une observation.
+- Où c'est écrit : `b5_main.Parametres.facteurs_doigts = (("auriculaire", 1.078172),)`, relatif à `longueur_main` (il
+  suit les × 0,9 / 1,1) ; `Parametres.longueurs(doigt)` l'applique aux phalanges ; test `test_facteur_doigt_entier_mesure`
+  (la valeur = `residuels.apres_P1` de l'artefact, et plus aucun doigt au-delà du seuil après correction).
+
+**Tableau des résiduels** (G ; D pour information ; `--residuels apres_P1` puis `--residuels apres_doigt_entier`) :
+
+| doigt | Δ avant P1 (projection 17,2333, peau du § 9.2) | **Δ après P1** | correction | **Δ après correction du doigt entier** |
+|---|---:|---:|---|---:|
+| pouce | −2,3779 (D −2,3041) | −2,9525 (D −2,8787) | aucune | −2,9525 (D −2,8787) |
+| index | +0,6096 (D +0,7229) | **−0,2720** (D −0,1587) | aucune (sous le seuil ; la pince) | −0,2720 (D −0,1587) |
+| majeur | +0,9000 (D +0,9871) | −0,0472 (D +0,0399) | aucune | −0,0472 (D +0,0399) |
+| annulaire | +0,8749 (D +0,9017) | −0,0142 (D +0,0126) | aucune | −0,0142 (D +0,0126) |
+| auriculaire | +1,3096 (D +1,3099) | **+0,5913** (D +0,5916) | **λ = 1,078172** sur p1, p2, p3 | **0,0000** (D +0,0003) |
+
+(La colonne « avant P1 » est la borne du § 9.4 avec le repère du § 9.2 ; la passe 1 donnait 0,75 / 1,19 / 1,26 / 1,79
+avec le poignet de la source et le bout géodésique, § 6.3 : les deux poignets diffèrent de 0,58 cm.)
+
+### 10.4 La pince, aux trois longueurs (contrôle « B5 5 », critères inchangés)
+
+`python -m fr3d.checks.longueur_main_p1 --etat <état> --scene <mesures_b5.json rejouée>` (le solveur du build,
+`mesure_crisco_marge.mesurer`, aux × 0,9 / 1,0 / 1,1 de `longueur_main`) :
+
+| état | longueur_main | face à face × 0,9 / 1,0 / 1,1 | marge min aux butées de CMC | CMC flexion | exacte, bouts |
+|---|---:|---|---|---|---|
+| ligne de base `1db6678` | 17,2333 | 87,89 / 85,77 / 83,74° | 5,00 / 5,00 / 5,00° | 16,89 / 16,41 / 15,87° | oui, 0,05 cm |
+| **après P1** | 18,1831 | **86,83 / 84,64 / 82,56°** | **5,00 / 5,00 / 5,00°** | — | oui, 0,05 cm |
+| **après P1 + auriculaire** | 18,1831 | **86,83 / 84,64 / 82,56°** | **5,00 / 5,00 / 5,00°** | — | oui, 0,05 cm |
+
+**Tenue** : face à face < 90° et marge ≥ 4,99° aux trois longueurs. La projection donnait 86,51 / 84,30 / 82,22° **à
+18,47 cm** ; à la longueur mesurée (18,1831) c'est 86,83 / 84,64 / 82,56° — plus en face que la ligne de base de 1,06 à
+1,18°. La correction de l'auriculaire ne change pas la pince (l'index et le pouce n'ont pas bougé) : chiffres
+identiques au centième.
+
+### 10.5 Les dégagements, relus dans la scène rejouée — **un contact : le majeur**
+
+`scene_mains.py` rejouée deux fois (P1 seule : `out/p1/`, hors dépôt ; P1 + auriculaire : `fr3d/articulations/
+mesures_b5.json`). Pose : la charnière MCP seule à sa butée de flexion (90,688°, mesurée, inchangée), les autres au
+repos, bras pendant (`degagement_butee`). Distance de ce que porte la MCP à la cuisse (`par_cible.corps`, paire
+`<doigt>_bout / D13_thigh`) ; G = D partout.
+
+| doigt (butée MCP 90,688°) | ligne de base `1db6678` | après P1 | **après P1 + auriculaire** |
+|---|---:|---:|---:|
+| index | 0,9882 | 0,5344 | **0,5344** |
+| **majeur** | 0,2467 | **contact** | **contact : 0,269 cm dans la cuisse** |
+| annulaire | 0,3594 | 0,1230 | **0,1230** |
+| auriculaire | 2,1806 | 1,8536 | **1,3215** |
+| (pouce, butée MCP 60,562°) | 3,9165 | 3,7607 | 3,7607 |
+
+Profondeur et angle de contact : `fr3d/blender/contact_doigts_cuisse.py` → `fr3d/articulations/contact_doigts_cuisse.json`
+(même scène ; profondeur = plus grande distance d'un sommet des pièces du doigt au-dedans de `D13_thigh`, parité de
+rayons ; angle = plus grand angle de flexion MCP sans contact, dichotomie à 0,001°).
+
+**Le contact (bloquant, présenté avant de toucher aux butées — aucune butée n'a été déplacée)** :
+- **pose** : majeur, MCP seule fléchie à sa butée **90,688°** (IPP et IPD à 0°), tous les autres doigts au repos, bras
+  pendant au repos (ossature entière, côté droit en miroir) ; G et D ;
+- **pièce** : `FR2_sq_main_majeur_bout.<c>` (le bout du majeur) contre `D13_thigh.<c>` (la membrure de cuisse de
+  Dummy 13) ;
+- **profondeur** : **0,269 cm** dans la cuisse ;
+- **ce que la butée devrait devenir pour l'éviter** : le dernier angle sans contact est **86,119°** (distance 0,0011 cm) :
+  la butée de flexion MCP du majeur devrait descendre à **≤ 86,1°** (−4,57°), **sous la cible AMA de 90°** (contrôle
+  « B5 3 » : cible ≤ butée ≤ cible + 1°) — ce serait un écart déclaré, pas un réglage. Autres voies, hors de cette passe :
+  écarter le bras (abduction de repos), ou relire la cuisse provisoire de Dummy 13.
+- **effet sur le build** : la scène des mains écrit le contact dans ses erreurs (« B5 L / R majeur_mcp flexion : contact
+  à la butée ») ; les contrôles « B5 7 » et « B5 11 » échouent sur ces deux lignes et rien d'autre (§ 10.7).
+
+**L'annulaire passe à 0,123 cm** et l'index à 0,534 cm : positifs, mais l'annulaire est à 1,2 mm de la cuisse.
+
+**La pose du contact est-elle atteignable ?** C'est la question que la décision demande, et elle n'est pas tranchée par
+le dépôt. La pose de la table des butées (FR3DV2-24) fléchit **la MCP seule**, IPP et IPD tendues. Or B5 est décrit
+avec **un degré de liberté par doigt** (MCP = 0,9 t, IPD = 0,7 t ; FR3DV2-4 étape 7 § 1.7, « choix de conception ») —
+mais **aucune réalisation mécanique du couplage n'est écrite** : chaque charnière a son axe, ses becs et son pont, et
+rien n'empêche, sur la pièce imprimée, de plier la MCP seule. Le long de la **flexion couplée** (t de 0 à 100,5°, pas
+de 1°, même scène, bras pendant), le bout de chaque doigt reste loin de la cuisse :
+
+| doigt (G = D) | minimum au corps sous la flexion couplée | à t (MCP / IPP / IPD) |
+|---|---:|---|
+| index | 2,6408 cm | 59° (53,1 / 59,0 / 41,3°) |
+| **majeur** | **1,8762 cm** | 58° (52,2 / 58,0 / 40,6°) |
+| annulaire | 2,0230 cm | 55° (49,5 / 55,0 / 38,5°) |
+| auriculaire | 3,0716 cm | 56° (50,4 / 56,0 / 39,2°) |
+
+Donc : **si le couplage est mécanique** (un tendon, une bielle), la pose du contact n'est pas atteignable et rien ne
+touche ; **si les charnières sont libres** (charnières à friction, comme Dummy 13), elle l'est, et le majeur entre de
+0,269 cm dans la cuisse. Décision de Pepper (§ 11).
+
+### 10.6 Ce que P1 entraîne hors des doigts — relu, pas corrigé
+
+- **Le neutre de la CMC du pouce** (`pouce_neutre_radial_deg` / `_palmaire_deg` = 37,6 / 23,8°, FR3DV2-26 § 10.8) est une
+  **mesure qui lit la longueur du métacarpien de B5** (`fr3d.checks.neutre_cmc` : la MCP de la silhouette est prise à
+  `L_mc` de la CMC sur l'axe proximal du pouce). À 17,2333 : 37,6458 / 23,7918° (→ 37,6 / 23,8) ; **à 18,1831 (P1) :
+  37,7228 / 23,4086°** (→ 37,7 / 23,4), avec le repère rigide du poignet du recalage d'alors (`recalage_main_b5.json`,
+  calculé aux anciennes longueurs ; le rejouer demande les points de peau de FR3DV2-26 passe 2, qui ne sont plus sur
+  disque). **Non changé ici** : il déplacerait le pouce, et la pince est décidée sous FR3DV2-26. Effet lu sur une copie
+  des paramètres : avec 37,7 / 23,4°, la pince serait **87,96 / 85,84 / 83,84°, marge 5,00°** — elle tiendrait.
+  `test_neutre_mesure` compare désormais à la mesure faite **avec la géométrie de son recalage** (longueur 17,2333) ;
+  c'est écrit dans le test. L'orientation axiale (19,1°) ne bouge pas : 19,0645 → 19,0835°.
+- **Les scènes qui montent B5** : rejouées toutes les cinq (mains, épaule-poignet, colonne-cou, jambes, orteils), table
+  des dégagements régénérée ; ce qui bouge est relevé en § 10.7. Ligne de base de `mesures_b5.json` déplacée (§ 10.7).
+- **Les enveloppes (FR3DV2-24, `enveloppes.json`)** gardent les points d'ossature de `main.L` / `doigts.L` (31 / 49 points)
+  **aux anciennes longueurs** ; aucun contrôle ne le voit (les entrées B5 de la table sont « à mesurer »). À régénérer
+  après FR3DV2-30, qui change encore les pièces de la main : **dette écrite**, pas corrigée ici.
+- **Les points de peau hors du corps** (§ 9.7) : non rejoués.
+
+## 11. Ce qui attend la décision de Pepper (passe 2)
+
+0. **L'index n'a pas bougé** (Δ = −0,27 cm après P1) : la pince pouce–index n'est touchée par aucune correction de doigt.
+1. **Le contact du majeur à sa butée de flexion MCP** (§ 10.5) : 0,269 cm dans la cuisse, MCP seule à 90,688°, bras
+   pendant ; dernier angle libre 86,119°. Aucune butée déplacée. À trancher : la pose « MCP seule, IP tendues » est-elle
+   atteignable (charnières libres) ou non (couplage mécanique) ? Si oui : butée MCP du majeur à ≤ 86,1° (écart déclaré
+   sous la cible de 90°), ou repos du bras plus écarté, ou autre. Le build reste rouge sur ces deux lignes de scène tant
+   que ce n'est pas tranché.
+2. **Le repère du poignet** (§ 10.1) : la longueur mesurée dépend du seuil de 10 % de la source à ≈ 0,13 cm par point
+   (+0,79 / −0,50 cm à 5 / 15 %). 18,1831 cm est la valeur de la méthode ; une précision de 0,10 cm sur la longueur de
+   main demanderait un repère du poignet sourcé (seuil justifié, ou repère anatomique lu sur une main squelettée).
+3. **Le neutre de la CMC du pouce** (§ 10.6) : à P1 sa mesure donne 37,72 / 23,41° au lieu de 37,6 / 23,8° ; non changé.
+   Le relire proprement demande de rejouer le recalage (et donc de régénérer les points de peau de FR3DV2-26 passe 2).
+4. **L'annulaire à 0,123 cm** de la cuisse à sa butée MCP : positif, mais à 1,2 mm.
+5. **Enveloppes FR3DV2-24** : points d'ossature de la main aux anciennes longueurs ; à régénérer après FR3DV2-30.
+6. FR3DV2-30 (sections des charnières) et FR3DV2-27 (arche palmaire) : non traités ici, comme demandé ; les
+   oppositions annulaire / auriculaire restent en échec attendu après P1 et la correction de l'auriculaire.

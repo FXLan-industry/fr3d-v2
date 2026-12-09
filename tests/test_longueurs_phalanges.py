@@ -87,7 +87,7 @@ class TestArtefact(unittest.TestCase):
         il reste la mesure de ce SHA après P1 (passe 2, § 9.3), qui change la source."""
         from dataclasses import replace
         art = json.loads(ARTEFACT.read_text(encoding="utf-8"))
-        m = LP.mesurer(replace(B5.PARAMS, longueur_main=17.2333))
+        m = LP.mesurer(replace(B5.PARAMS, longueur_main=17.2333, facteurs_doigts=()))
         for a, b in zip(art["b5"]["lignes"], m["lignes"]):
             self.assertEqual((a["doigt"], a["piece"]), (b["doigt"], b["piece"]))
             self.assertAlmostEqual(a["mesure_G_cm"], b["mesure_G_cm"], places=9)

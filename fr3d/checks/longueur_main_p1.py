@@ -127,13 +127,21 @@ def main():
     if "--points-relus" in a:
         art["points_hors_du_corps_relus"] = points_relus()
         print(json.dumps(art["points_hors_du_corps_relus"], ensure_ascii=False))
+    if "--sans-facteurs" in a:
+        # relevé de l'état « P1 seule » (avant la correction du doigt entier) : la pince ne lit que l'index et le pouce,
+        # inchangés par le facteur de l'auriculaire ; seul le contrôle « scène à jour » a besoin des paramètres d'alors
+        from dataclasses import replace
+        B5.PARAMS = replace(B5.PARAMS, facteurs_doigts=())
     if "--etat" in a:
         nom = a[a.index("--etat") + 1]
         scene = json.loads(Path(a[a.index("--scene") + 1]).read_text(encoding="utf-8"))
         n = int(a[a.index("--processus") + 1]) if "--processus" in a else 3
         e = {"longueur_main_cm": B5.PARAMS.longueur_main, "facteurs_doigts": dict(getattr(B5.PARAMS, "facteurs_doigts", ())),
              "pince": pince(n), "scene": releve_scene(scene)}
-        if scene.get("parametres") != cm.parametres_scene():
+        attendu = cm.parametres_scene()
+        if not attendu["B5"].get("facteurs_doigts") and "facteurs_doigts" not in scene.get("parametres", {}).get("B5", {}):
+            attendu["B5"].pop("facteurs_doigts", None)   # scène jouée avant le champ (état « P1 seule », commit 5604f36)
+        if scene.get("parametres") != attendu:
             e["scene_perimee"] = "la scène relue n'a pas les paramètres de B5 du code : relancer scene_mains.py"
         art.setdefault("etats", {})[nom] = e
         print(json.dumps(e, ensure_ascii=False, indent=1))
