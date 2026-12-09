@@ -950,3 +950,29 @@ Le § 12.2 reste dans le texte, marqué annulé.
 **Tenue** : face à face < 90°, marge ≥ 4,99° aux trois longueurs. Ce sont les chiffres « après P1 + auriculaire » du
 § 10.4, retrouvés au centième. Relevé de la scène dans le même état : index à sa butée MCP 0,5344 cm de la cuisse,
 annulaire 0,1230, auriculaire 1,3215, pouce 3,7607 ; majeur en contact (les deux lignes de scène, rien d'autre).
+
+### 13.2 La ligne de base de `mesures_b5.json` revient à `72ccf42`
+
+Le commit `25921f0` (bascule 72ccf42 → d6b9e3f) est défait : `ossature.LIGNES_DE_BASE` remet `mesures_b5.json` sur
+**`72ccf42`**, `BASES_HISTORIQUES` redevient `(b1ea430,)`, la copie `fr3d/ligne_de_base/d6b9e3f/` est retirée,
+`test_base_b5_72ccf42` revient (et `test_rouge_b5_contre_72ccf42`, propre à la bascule, s'en va). La bascule n'avait
+qu'une cause, l'index ; l'index annulé, **les 147 écarts disparaissent**, et rien d'autre ne sépare la scène de la base.
+
+**Vérifié par la mesure, pas par le seul retour des fichiers** — les scènes qui montent B5 **rejouées** sur le code du
+§ 13.1 (Blender 4.5.9, en parallèle, hors dépôt dans `out/annul/`), comparées clé par clé (durées et chemins de sortie
+exclus) aux artefacts versionnés :
+
+| scène | valeurs comparées | différences |
+|---|---:|---:|
+| mains (`mesures_b5.json`) | 2 725 | **0** |
+| épaule-poignet (`mesures_b2_b4.json`) | 11 289 | **0** |
+| colonne-cou (`mesures_a1_a4.json`) | 4 478 | **0** |
+| jambes (`mesures_c1_c3.json`) | 2 478 | **0** |
+| orteils (`mesures_c4.json`) | 1 137 | **0** |
+| contact (`contact_doigts_cuisse.json`) | 150 | 0 (hors l'étiquette `etat`, le script lancé sans `--etat`) |
+| abduction (`abduction_degagement_majeur.json`) | 1 449 | **0** |
+
+Et la scène des mains rejouée contre la copie `fr3d/ligne_de_base/72ccf42/` (`ossature.ecarts_ligne_de_base`, ajouts et
+cadrage du code) : **0 écart non déclaré, 0 déclaré, 0 de cadrage** ; le fichier versionné est identique octet pour octet
+à la copie. **Aucun écart restant** : ni attendu (P1, auriculaire — ils sont déjà dans `72ccf42`), ni à expliquer. La
+ligne de base revient sans rien déplacer.
