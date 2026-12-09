@@ -191,6 +191,206 @@ sur une **copie** des paramètres (rien n'est écrit dans B5) :
 
 **Rien n'est appliqué.** Le tableau et les propositions sont soumis à Pepper.
 
-## 6. Chiffres
+## 6. Chiffres (écrits après les commits de méthode `f3d9afc` et `eda2c0a`)
 
-*(commit séparé, après celui de cette méthode)*
+Calculs, sur `1db6678` : `fr3d.checks.longueurs_phalanges` (Python pur, longueurs de B5) ;
+`fr3d/blender/longueurs_phalanges.py` (Blender 4.5.9, 4 s : peau, états S0 → S3) ;
+`fr3d/blender/longueurs_phalanges_recalage.py` (le recalage de FR3DV2-26 rejoué à d'autres longueurs, 3 × ~70 s,
+pour lecture) ; `fr3d.checks.longueurs_phalanges_effets` (pince et oppositions des propositions, 73 s, 12 processus).
+Artefact : `fr3d/articulations/longueurs_phalanges.json`. **Rien n'a bougé dans B5, la pose, la silhouette ni les
+contrôles.** Contrôles de reproduction : S0 redonne **14 910** points hors du corps (FR3DV2-26 § 7.4), S1 **2 288**
+(§ 11.9), le recalage rejoué sans changement **2 288**, la pince « actuel » **87,89 / 85,77 / 83,74°** et les
+oppositions **2,45 / 2,34 / 2,27** et **3,43 / 3,10 / 2,81 cm** : tous identiques.
+
+### 6.1 Anomalies, en tête
+
+1. **La source des dimensions de B5 sous-estime la main de 1,24 cm.** `longueur_main = 17,2333 cm` est une
+   *projection* : (z du pli du poignet − z du bout des doigts) / cos(21,8°), la hauteur divisée par le cosinus de
+   l'inclinaison du bras (`silhouette.py`, `longueur_main_le_long_de_l_axe`). Sur le même maillage, entre les **mêmes deux
+   points** (centre du poignet `W_s`, bout du majeur), la distance vraie est **18,47 cm** à gauche (vecteur
+   +7,19 / −7,13 / −15,45 cm : la main n'est pas dans la direction supposée, écart de 21°). Le doigt de la silhouette
+   est un peu fléchi : 18,47 cm est un **minorant** de la longueur de la main tendue.
+2. **Cette source n'est pas plus fine que 0,25 cm.** Les deux hauteurs qu'elle utilise sont des niveaux de tranche au
+   pas de 0,25 cm (poignet 83,3867 / 83,1367 cm, bout 67,3867 cm, exactement 16,00 cm plus bas) : la même mesure donne
+   **17,2333 cm à gauche et 16,9696 cm à droite** (0,264 cm d'écart, une tranche). Le sommet le plus bas des bouts de
+   doigts est à 67,7153 cm (G), pas à 67,3867 cm. **Une référence qui bouge d'une tranche entre G et D ne calibre pas
+   au seuil de 0,10 cm.**
+3. **Les doigts longs de B5 sont trop courts, et c'est prouvé sans pose** (§ 2.3, borne) : déficit **d'au moins 0,75
+   (index), 1,19 (majeur), 1,26 (annulaire), 1,79 cm (auriculaire)** à gauche, 0,53 / 0,88 / 0,92 / 1,45 cm à droite.
+   **Aucune pose** ne met leur bout au bout de la peau.
+4. **Corriger les longueurs ne ferme pas le trou des doigts** (§ 6.4) : sous toutes les variantes calculées, la part
+   « longueur » des points hors du corps est **nulle ou négative** (+73 à +1 752 points). Après le placement, le trou
+   est d'abord une **question de section** : 53 % des points et 78 % de la profondeur.
+5. **Le « 3,92 cm » des dégagements est celui du pouce**, pas le plus petit de la main : à leur butée de flexion MCP,
+   les bouts du **majeur (0,2467 cm), de l'annulaire (0,3594), de l'index (0,9882)** et de l'auriculaire (2,1806) sont
+   plus près de la cuisse (`mesures_b5.json`, ligne de base `b1ea430`). Tout allongement des doigts longs se lit contre
+   ces chiffres, pas contre 3,92.
+6. **Les chiffres qu'on traîne ne sont pas des longueurs** (§ 0). Et les **14 910** points de FR3DV2-26 § 7.4 sont
+   ceux du pouce en **pose de construction** ; au repos de `1db6678` (pouce au neutre), c'est **12 409** (pouce 3 842 →
+   1 341). S0 garde 14 910 pour la reproduction, le chiffre du repos courant est publié à côté.
+7. **La peau ne donne pas les centres articulaires** (§ 2.2) : la référence de peau phalange par phalange n'existe pas
+   sur cette silhouette. Les écarts de peau sont **par doigt** ; leur répartition par phalange est au prorata de
+   Buchholz, **pas observée**.
+
+### 6.2 Les 30 phalanges et les métacarpiens (cm) — centre à centre, pièces montées, `1db6678`
+
+Mesure sur les pièces montées (§ 1), référence « même source » R_src = Buchholz × 17,2333 (§ 2.1). **G = D** pour toutes
+les pièces (|G − D| < 1·10⁻⁹ cm) ; **écart à la source < 1·10⁻¹³ cm** partout ; **invariance de pose** 2,4·10⁻¹⁴ cm au
+plus (critère 1·10⁻⁶) : aucune part de pose. Dernière colonne : l'écart G / D **de la source elle-même** (k × 0,2637 cm,
+la longueur de main G − D de la silhouette), ce qu'une B5 construite sur chaque côté de la silhouette aurait d'écart.
+
+| doigt | pièce | mesuré G | mesuré D | R_src | écart (mesuré − R_src) | G − D (B5) | G − D de la source |
+|---|---|---:|---:|---:|---:|---:|---:|
+| pouce | mc (CMC → MCP) | 4,3256 | 4,3256 | 4,3256 | 0,0000 | 0,0000 | 0,0662 |
+| pouce | p1 | 3,3777 | 3,3777 | 3,3777 | 0,0000 | 0,0000 | 0,0517 |
+| pouce | p2 (IP → bout) | 2,7229 | 2,7229 | 2,7229 | 0,0000 | 0,0000 | 0,0417 |
+| index | p1 | 4,5668 | 4,5668 | 4,5668 | 0,0000 | 0,0000 | 0,0699 |
+| index | p2 | 2,4644 | 2,4644 | 2,4644 | 0,0000 | 0,0000 | 0,0377 |
+| index | p3 | 1,6716 | 1,6716 | 1,6716 | 0,0000 | 0,0000 | 0,0256 |
+| majeur | p1 | 4,7736 | 4,7736 | 4,7736 | 0,0000 | 0,0000 | 0,0730 |
+| majeur | p2 | 2,9297 | 2,9297 | 2,9297 | 0,0000 | 0,0000 | 0,0448 |
+| majeur | p3 | 1,8612 | 1,8612 | 1,8612 | 0,0000 | 0,0000 | 0,0285 |
+| annulaire | p1 | 4,4634 | 4,4634 | 4,4634 | 0,0000 | 0,0000 | 0,0683 |
+| annulaire | p2 | 2,8435 | 2,8435 | 2,8435 | 0,0000 | 0,0000 | 0,0435 |
+| annulaire | p3 | 1,8440 | 1,8440 | 1,8440 | 0,0000 | 0,0000 | 0,0282 |
+| auriculaire | p1 | 3,5501 | 3,5501 | 3,5501 | 0,0000 | 0,0000 | 0,0543 |
+| auriculaire | p2 | 2,0163 | 2,0163 | 2,0163 | 0,0000 | 0,0000 | 0,0309 |
+| auriculaire | p3 | 1,6027 | 1,6027 | 1,6027 | 0,0000 | 0,0000 | 0,0245 |
+| index | rayon de paume W → MCP | 8,1219 | 8,1219 | 8,1219 | 0,0000 | 0,0000 | — |
+| majeur | rayon de paume W → MCP | 7,7186 | 7,7186 | 7,7186 | 0,0000 | 0,0000 | — |
+| annulaire | rayon de paume W → MCP | 7,0854 | 7,0854 | 7,0854 | 0,0000 | 0,0000 | — |
+| auriculaire | rayon de paume W → MCP | 6,8477 | 6,8477 | 6,8477 | 0,0000 | 0,0000 | — |
+| pouce | W → CMC (dépend de la pose : axes décalés) | 4,6314 | 4,6314 | 4,6314 | 0,0000 | 0,0000 | — |
+| index / majeur / annulaire / auriculaire | métacarpien **de construction** (u_MCP − u_CMC implicite, CMC implicite à u = 1,2408 cm pour les quatre) | 6,4453 / 6,4280 / 5,7904 / 5,0838 | = G | = | non mesurable (pas de CMC dans B5) | — | 0,0986 / 0,0984 / 0,0886 / 0,0778 |
+
+**Au-dessus de 0,10 cm contre la source : aucune pièce.** B5 réalise exactement ses cotes. **Gauche / droite** : B5
+n'en a aucun (miroir exact) ; l'**asymétrie miroir de Dummy 13 (+0,0494 cm) n'entre dans aucune longueur** (aucune
+pièce de Dummy 13 dans B5) ; **tout l'écart G / D vient de la silhouette** : 0,264 cm sur la longueur de main source,
+0,23 à 0,34 cm sur les cordes de peau (§ 6.3).
+
+### 6.3 Contre la peau, par doigt (§ 2.3) — dimension et pose séparées
+
+| doigt | corde de peau W_s → bout, G / D | incertitude du bout G / D | portée B5 (sans pose) | **Δ_min G / D (dimension, prouvée)** | corde B5 recalée | **Δ à pose appariée (G)** | part de la flexion (Δ − Δ_min) | bout B5 recalé → bout de peau |
+|---|---|---|---:|---|---:|---:|---:|---:|
+| pouce | 12,5125 / 12,2178 | 0,17 / 0,20 | 15,0576 | −2,55 / −2,84 (aucun déficit prouvé) | 12,6303 | −0,12 | — | 2,48 |
+| index | 17,5769 / 17,3511 | 0,12 / 0,08 | 16,8248 | **+0,75 / +0,53** | 15,9554 | **+1,62** | 0,87 | 4,34 |
+| majeur | 18,4700 / 18,1625 | 0,08 / 0,10 | 17,2831 | **+1,19 / +0,88** | 17,0513 | **+1,42** | 0,23 | 1,49 |
+| annulaire | 17,4991 / 17,1599 | 0,05 / 0,05 | 16,2363 | **+1,26 / +0,92** | 15,9646 | **+1,53** | 0,27 | 1,66 |
+| auriculaire | 15,8038 / 15,4661 | 0,04 / 0,08 | 14,0168 | **+1,79 / +1,45** | 13,1358 | **+2,67** | 0,88 | 4,94 |
+
+**Doigts nommés au-dessus de 0,10 cm** (dimension, sans pose) : **index +0,75, majeur +1,19, annulaire +1,26,
+auriculaire +1,79 cm** (G). Le pouce n'a pas de déficit prouvable (sa corde de peau est plus courte que sa portée : la
+silhouette le tient fléchi et en abduction) ; à pose appariée il serait 0,12 cm trop long, mais son bout recalé est à
+2,48 cm du bout de la peau : c'est un **écart de pose**, pas un chiffre de longueur. L'index et l'auriculaire recalés ont
+leur bout à **4,3 et 4,9 cm** du bout de leur doigt de peau : leur posture recalée n'est pas celle de la silhouette
+(le critère du recalage récompense toute profondeur, FR3DV2-26 § 9.3) ; pour eux, `Δ` mélange encore de la pose, et
+**seul `Δ_min` est un chiffre de dimension**.
+
+### 6.4 Longueur contre épaisseur : la réponse chiffrée
+
+**Points de peau des doigts hors du corps (gauche, 16 950 points ; n et somme des profondeurs, cm)**
+
+| état | pouce | index | majeur | annulaire | auriculaire | **tous** |
+|---|---|---|---|---|---|---|
+| S0, pose de référence (pouce en construction) | 3 842 / 7 368 | 2 534 / 1 773 | 2 498 / 1 955 | 3 035 / 2 379 | 3 001 / 3 333 | **14 910 / 16 808** |
+| S0, repos courant (pouce au neutre), lecture | 1 341 / 632 | idem | idem | idem | idem | 12 409 / 10 071 |
+| **S1, placement** (recalage du modèle courant) | 937 / 466 | 645 / 109 | 136 / 7 | 263 / 21 | 307 / 31 | **2 288 / 634** |
+| **S2, S1 + longueur Δ** (angles de S1, méthode) | 896 / 434 | 1 113 / 385 | 370 / 64 | 724 / 145 | 937 / 377 | **4 040 / 1 404** |
+| S2′, longueur Δ sur S0 (ordre inverse) | 3 842 / 7 303 | 2 614 / 2 436 | 2 609 / 2 872 | 3 066 / 3 266 | 3 001 / 4 023 | 15 132 / 19 900 |
+| *lecture :* longueur Δ_min, recalage **rejoué** | 937 | 231 | 260 | 475 | 458 | **2 361** |
+| *lecture :* longueur Δ, recalage **rejoué** | 902 | 417 | 293 | 515 | 594 | **2 721** |
+
+- **Placement** (S0 → S1) : **−12 622 points (85 %)**, −16 174 de profondeur (96 %).
+- **Longueur** : **0 %**. Allonger les doigts **ajoute** des points dehors dans les quatre calculs : +1 752 (angles de
+  S1), +222 (ordre inverse), +73 (Δ_min, pose réajustée), +433 (Δ, pose réajustée). Seul l'index gagne (645 → 231 avec
+  Δ_min) ; le majeur, l'annulaire et l'auriculaire perdent. Les deux ordres donnent le même signe (pas de réserve de
+  10 % à faire : la part est négative dans les deux).
+- **Pourquoi** : allongés, les doigts portent leurs charnières plus loin, là où la peau est plus fine. Rayon inscrit de
+  la peau des doigts (§ 4, révision 1), médiane **0,62 / 0,59 / 0,58 / 0,54 / 0,47 cm** (pouce → auriculaire) ; les
+  **joues des charnières font 0,63 cm** de rayon : elles ne tiennent pas, **même centrées**, sur **50 / 68 / 70 / 79 /
+  100 %** de la ligne médiane de chaque doigt. Les fûts (0,22–0,28 cm) tiennent sur 89 à 93 % de la ligne médiane.
+
+**Ce qui reste dehors après le placement (S1, 2 288 points), par la règle S3** :
+
+| | section | placement résiduel | avant la commissure |
+|---|---|---|---|
+| points | **1 219 (53 %)** | 370 (16 %) | 699 (31 %) |
+| somme des profondeurs (cm) | **494 (78 %)** | 38 (6 %) | 102 (16 %) |
+| par type de pièce (S1) | charnières 1 699 points (223 cm), fûts 497 (313 cm, dont pouce 338 / 295), bouts 92 (98 cm) | | |
+
+(S3 sur S2, la règle de la méthode : section 2 075 / 955, placement résiduel 1 654 / 421, avant la commissure 311 / 29.)
+
+**Réponse à Pepper : non, corriger les longueurs ne ferme pas le trou des doigts.** La part de la longueur dans les
+points hors du corps est **nulle (négative)** ; après le placement, **53 % des points et 78 % de la profondeur sont de la
+section** — d'abord les **charnières** (joues de 0,63 cm dans des doigts de 0,47 à 0,62 cm de rayon inscrit), et le
+**pouce** (452 des 494 cm de profondeur classés « section » ; ses fûts et son bout y pèsent plus que ses charnières). Le reste : 31 % des points avant la commissure (index et
+auriculaire, la paume de la silhouette entre les doigts) et 16 % de placement résiduel. **Les deux sont à corriger,
+mais pas pour la même raison** : la longueur parce que les doigts sont trop courts de 0,75 à 1,79 cm (prouvé, § 6.3)
+— ce qui ne se voit pas dans les points dehors, puisqu'un doigt trop court reste *dedans* ; la section parce que c'est
+elle qui fait sortir la peau.
+
+## 7. Propositions (rien n'est appliqué)
+
+Seuil dépassé par doigt, pas par phalange (§ 6.1, 7) : les propositions corrigent des doigts. Effets calculés sur une
+copie des paramètres, recopiés dans l'artefact (`complements.effets`). Pour rejouer :
+
+```
+python -m fr3d.checks.longueurs_phalanges_effets --propositions <json> --sortie <effets.json> --processus 12
+blender -b --factory-startup --python-exit-code 1 --python fr3d/blender/longueurs_phalanges_recalage.py -- \
+    --facteurs '{"index": 1.086421, ...}' --dossier <travail> --bundle <…> --cache <…> --peau <r1_doigts_L> --sortie <r.json>
+blender -b --factory-startup --python-exit-code 1 --python fr3d/blender/longueurs_phalanges.py -- --bundle <…> \
+    --cache <…> --peau <r1_doigts_L> --sortie fr3d/articulations/longueurs_phalanges.json \
+    --recalages base=<r0.json> delta_min=<r1.json> delta_pose_appariee=<r2.json> --effets <effets.json>
+```
+
+Propositions calculées : `{"source_18_47": {"longueur_main": 18.47}, "phalanges_delta_min": {"facteurs": {"index":
+1.086421, "majeur": 1.124094, "annulaire": 1.137997, "auriculaire": 1.249264}}}` ; recalages rejoués avec `{}`, ces
+facteurs, et ceux de Δ (pouce 0,98069, index 1,186319, majeur 1,14833, annulaire 1,167689, auriculaire 1,372155).
+
+### 7.1 P1 — corriger la source : `longueur_main` 17,2333 → **18,47 cm** (+1,2367 cm, × 1,0718), toute la main à l'échelle
+
+La correction porte sur **la mesure de la source** (§ 6.1, 1), pas sur un rapport de Buchholz : 18,47 cm = la distance
+vraie W_s → bout du majeur (G), mesurée sur le même maillage. Chaque pièce × 1,0718 : pouce mc / p1 / p2 +0,31 / +0,24 /
++0,20 ; index p1 / p2 / p3 +0,33 / +0,18 / +0,12 ; majeur +0,34 / +0,21 / +0,13 ; annulaire +0,32 / +0,20 / +0,13 ;
+auriculaire +0,25 / +0,14 / +0,12 ; rayons de paume +0,49 à +0,58 cm.
+- **Ce qu'il reste contre la peau** (Δ_min après P1, G / D) : index −0,46 / −0,68, majeur −0,05 / −0,36, annulaire
+  **+0,10** / −0,24, **auriculaire +0,78 / +0,44** : le majeur est ramené à sa peau (par construction), l'**auriculaire
+  reste court de 0,78 cm** (le rapport de Buchholz de l'auriculaire ne colle pas à cette silhouette).
+- **Pince** (× 0,9 / 1,0 / 1,1 de 18,47 cm) : **exacte, 86,51 / 84,30 / 82,22°**, marge **5,00°** partout, CMC +16,6 /
+  +16,0 / +15,4°, abduction 22,0° (aujourd'hui 87,89 / 85,77 / 83,74°) : **tenue, plus en face de 1,4 à 1,5°**.
+- **Dégagements** (borne `d' ≥ d − déplacement du bout`, déplacement ≤ 0,0718 × portée) : pouce 3,92 → ≥ 2,84 cm ;
+  auriculaire 2,18 → ≥ 1,18 ; **index 0,99 → ≥ −0,22, majeur 0,25 → ≥ −0,99, annulaire 0,36 → ≥ −0,81** : la borne
+  n'exclut plus le contact avec la cuisse aux butées de flexion MCP de ces trois doigts. Le chiffre exact demande la
+  scène des mains rejouée (Blender, `scene_mains.py`), **non faite** ici.
+- **Opposition** annulaire / auriculaire : **reste en échec** (résidu 2,38 / 2,30 / 2,21 et 3,21 / 2,89 / 2,69 cm,
+  aujourd'hui 2,45 / 2,34 / 2,27 et 3,43 / 3,10 / 2,81) ; FR3DV2-27, pas touchée.
+- Effet sur les points de peau : **non calculé** (une main à l'échelle demande un nouveau tirage des points de peau de
+  B5 ; § 6.4 dit déjà que la longueur ne ferme pas le trou).
+
+### 7.2 P2 — phalanges seules, de Δ_min, MCP et CMC fixes (pour comparaison)
+
+Index × 1,0864, majeur × 1,1241, annulaire × 1,1380, auriculaire × 1,2493 sur p1, p2, p3 (prorata de Buchholz) ; pouce
+inchangé. Index p1 / p2 / p3 +0,39 / +0,21 / +0,14 ; majeur +0,59 / +0,36 / +0,23 ; annulaire +0,62 / +0,39 / +0,25 ;
+auriculaire +0,88 / +0,50 / +0,40 cm.
+- **Pince : perdue.** Résidu **0,38 / 0,42 / 0,46 cm**, pas exacte, bouts qui se recouvrent (−0,18 / −0,12 / −0,23 cm),
+  CMC au coin du domaine réduit (21,5 / 22,0°). Un index plus long sans pouce plus long sort de la portée du pouce.
+- **Dégagements** : index → ≥ 0,24, auriculaire → ≥ 0,39, **majeur → ≥ −0,94, annulaire → ≥ −0,90** ; pouce inchangé.
+- **Opposition** : échec, plus loin (3,03–3,07 et 3,51–3,84 cm).
+- Points de peau (recalage rejoué) : 2 288 → 2 361.
+- **Non recommandée** : elle casse la pince et ne ferme pas le trou.
+
+## 8. Ce qui attend la décision de Pepper
+
+1. **La source** : remplacer `longueur_main = 17,2333` (projection, au pas de 0,25 cm) par une distance vraie W_s → bout
+   du majeur (18,47 cm à gauche, 18,16 cm à droite), et **choisir le côté ou la moyenne** (la silhouette diffère de
+   0,23 à 0,34 cm entre G et D). P1 est l'option chiffrée ; elle garde la pince.
+2. **L'auriculaire** : après P1, encore 0,78 cm (G) / 0,44 cm (D) trop court : changer son rapport (Buchholz 0,295 /
+   0,206 / 0,117 / 0,093) ou l'accepter.
+3. **Les sections** : les joues des charnières (rayon 0,63 cm, `Charniere.distance_pont`) dépassent la peau des doigts
+   sur 50 à 100 % de leur longueur ; c'est la première cause du trou (53 % des points, 78 % de la profondeur). À
+   rouvrir avec FR3DV2-16 (forme fine) ou dans un ticket de charnière : la longueur ne le réglera pas.
+4. **Les dégagements des doigts longs à la butée MCP** (0,25 / 0,36 / 0,99 cm aujourd'hui) : toute correction de
+   longueur doit être rejouée dans la scène des mains avant d'être appliquée.
+5. **La répartition par phalange** n'est pas observable sur cette peau : si Pepper veut une correction phalange par
+   phalange, il faut une autre référence (une main squelettée, ou des repères posés à la main sur la silhouette).
+6. **Opposition annulaire / auriculaire** : inchangée, FR3DV2-27.
