@@ -1123,6 +1123,97 @@ la pronation et l'orientation axiale n'ont pas de pièce.
 fichier suivi (pas la version régénérée) ; rien n'est déclaré ni régénéré pour FR3DV2-24 (le commit de ligne de base se
 fera à part, après validation de Pepper, une fois la CMC stabilisée). Pas de merge.
 
+### 10.10 La loi de couplage sous condition, les oppositions, le partage de l'arc d'abduction (méthode, écrite avant les chiffres du § 11.7)
+
+*Décisions de Pepper (2026-12-09), après le § 11.6, appliquées telles quelles.* Code : `fr3d/checks/main.py`
+(`resoudre_opposition`, `controle_opposition`, `DOIGTS_OPPOSITION` ; `bouts`, `resoudre_pince` et leurs auxiliaires
+prennent le doigt opposé en argument, l'index par défaut), `fr3d/checks/mesure_oppositions.py` (artefact
+`fr3d/articulations/mesures_oppositions.json`), `build.py` (B5 5 bis), tests `TestOppositions`. *Transparence : comme
+aux § 10.7 à § 10.9, des lectures ont tourné pendant l'écriture (pince sans loi reproduite, 84,60 / 81,98 / 79,68° ;
+oppositions sans loi et avec les deux signes, dans les butées et à flexion de CMC élargie ; pince en fonction de la
+butée d'abduction). Les règles ci-dessous sont celles de Pepper ; la seule qui m'appartient — le partage exact de l'arc
+— est écrite comme une règle, et ses chiffres viennent au § 11.7.*
+
+**1. La loi de couplage : supprimée sous condition.** Sans la loi, la pince pouce-index est plus en face qu'avec
+(81,98° contre 83,39° à × 1,0, § 11.6) : l'orientation axiale estimée (+19,1° ± 2,5°, constante) suffit à tourner la
+pulpe vers l'index. Mais en anatomie la pronation sert surtout à l'opposition vers les doigts **éloignés**. D'où la
+condition, qui décide :
+
+- **les contrôles** : opposition **pouce → annulaire** et **pouce → auriculaire**, pulpe à pulpe, **face à face < 90°**,
+  aux trois longueurs (× 0,9 / × 1,0 / × 1,1), **sans loi de couplage** (k_f = k_a = 0 : pronation nulle, l'orientation
+  axiale gardée), **rapportés à part** de la pince pouce-index ;
+- **si les deux passent** aux trois longueurs : la loi est **supprimée** — pronation nulle, `pronation_par_flexion` =
+  `pronation_par_abduction` = 0, l'orientation axiale reste la seule constante (§ 10.9 : +19,1° ± 2,5°, lecture) ;
+- **si elles échouent** : la loi **revient**, et ce sont **les oppositions qui fixent son signe** — pas la pince
+  pouce-index (Crisco à 90,03° à × 0,9 ne décide de rien). Règle écrite ici : le signe retenu est celui (Crisco
+  k_f = +0,5, ou inversé k_f = −0,5 ; k_a = +0,5) sous lequel **les deux oppositions passent** aux trois longueurs, dans
+  les butées. **Si aucun signe ne les fait passer, le signe n'est pas fixé par cette passe** : le code garde la loi de
+  `c9bd35b` (signe inversé) sans la changer, et la lecture des deux signes (face à face à l'atteinte la plus proche, et
+  à flexion de CMC élargie, ci-dessous) est donnée pour que Pepper tranche.
+
+**Le contrôle d'opposition, à part entière** (`resoudre_opposition`, `controle_opposition`). C'est le contrôle de la
+pince appliqué à un autre doigt, rien de plus, rien de moins : **mêmes 4 inconnues** (t du doigt opposé, sous le même
+couplage MCP / IPP / IPD et les mêmes butées dessinées ; flexion et abduction de CMC ; flexion du pouce), **même
+résidu** (le centre du bout du pouce sur l'axe du bout du doigt, à r + r + 0,05 cm devant lui), **même lecture des
+bouts** (`bouts(..., doigt=)`, la sphère du bout de la phalange distale et sa direction), **même métrique face à face**
+(angle entre la direction du bout du pouce et l'opposée de celle du bout du doigt), **même seuil** (< 90°,
+`FACE_A_FACE_MAX_DEG`), **mêmes départs** et même descente le long des solutions exactes (`_affiner_face`). L'écartement
+du doigt opposé n'est pas une inconnue (0, comme pour l'index) : l'ajouter rendrait le contrôle plus facile que celui
+de la pince. Conforme = **exacte** (résidu < 10⁻³ cm), **face à face < 90°**, **dans les butées**
+(`controle_pince_dans_butees`, inchangé), **sans interpénétration**. Une opposition non atteinte se dit avec son résidu.
+Pour lecture seulement (aucune butée de B5 ne change) : la même opposition avec la **flexion de CMC portée à 90°** (la
+flexion que l'opposition demanderait, et le face à face qu'elle aurait si la CMC y allait), jugée sur les vraies butées.
+
+**2. Le partage de l'arc d'abduction autour du neutre mesuré.** La cible reste la pince. Le partage symétrique du § 10.8
+(±21°) était l'hypothèse minimale ; Pepper demande plus d'amplitude côté **abduction palmaire**, **45° au plus** au
+total. Règle :
+
+1. **arc total : 45°**, la borne haute de la plage de Pepper (40–45°) ; l'arc moyen de Cooney (42°) y est contenu, la
+   différence (3°) est un **choix**, pas une mesure ;
+2. **butée d'abduction A = A₀ + 5°**, où A₀ est la plus petite butée d'abduction entière (pas de 1°, grille 16–26°,
+   adduction et flexion-extension inchangées) pour laquelle la pince de `resoudre_pince` est **face à face < 90° aux
+   trois longueurs**, avec la loi du code (point 1). C'est la part de l'arc qu'exige la pince avec 5° de marge ;
+3. **butée d'adduction = 45° − A** ; elle doit rester ≥ **7,5°** (le recalage place la CMC à −2,5° d'abduction, § 11.6,
+   plus 5° de marge). Si A > 37,5°, le partage est **impossible dans 45°** : l'arc qu'il faudrait (A + 7,5°) est donné
+   et on s'arrête là, sans élargir ;
+4. la flexion-extension reste **±26,5°** (Cooney, partagée également) ; la borne de pronation reste **le maximum de la
+   loi sur les butées, arrondi au degré supérieur** (règle du § 10.7, dette inchangée).
+
+**Pourquoi ce partage, et ce qu'il ne fait pas.** Cooney et al. 1981 donnent des arcs, pas leur répartition ; aucune
+source lue ne place le repos du trapézo-métacarpien au milieu de sa course en abduction. La seule donnée chiffrée que le
+modèle a sur ce partage est fonctionnelle : la pince pulpe à pulpe, qui demande de l'abduction palmaire (§ 11.6 : sur sa
+butée dans toutes les variantes). Le côté adduction n'a pas de besoin fonctionnel dans B5 au-delà du recalage
+(−2,5°) ; la pose de construction (métacarpien dans le plan de la paume, −24,2° d'abduction lue) était déjà hors du
+domaine et le reste — elle n'est pas une pose admissible (§ 10.3). **Ce que la règle ne garantit pas** : la pince que
+rend `resoudre_pince` est **la plus face à face** que le modèle permet, et le face à face baisse quand l'abduction monte
+(lecture : butée 30° → 72,97°, 40° → 63,3° à × 0,9) ; elle reste donc **sur la butée d'abduction, quelle qu'elle soit**.
+Le critère 4 (≥ 5° de marge **sur la pince rendue**) n'est pas tenu par un partage : la règle donne une pince en face qui
+**garde** 5° de marge (lue à domaine réduit de 5°), pas une pince rendue loin de la butée. Le critère est appliqué tel
+qu'écrit et son chiffre donné.
+
+**3. Sensibilité à l'orientation axiale.** Tout repose sur l'orientation axiale estimée (+19,1° ± 2,5°). Le face à face
+de la pince est redonné pour **−10, −5, −2,5, +2,5, +5, +10°** autour de 19,1°, aux trois longueurs, avec le modèle
+retenu (loi et partage) ; on dit si le critère 1 tient sur **±2,5°** (l'incertitude de lecture) et sur ±10°.
+
+**4. Ce qui ne change pas.** `_affiner_face` : **pas de reprojection** (si le résidu rendu dépasse 3·10⁻⁵ cm, le
+critère 3 échoue et se dit avec son chiffre). Hollister **non bloquant** : Santos & Valero-Cuevas 2006 suffit ; la dette
+(β = 13,6° de l'axe FE, t/T) reste au § 10.9 (b). `test_rouge_pince_par_le_cote_sans_pronation` (« sans aucune rotation
+axiale, par le côté ») et `test_rouge_pouce_sans_flexion` restent **tels quels**.
+
+**Les critères de la passe (Pepper), aux trois longueurs.**
+1. pince pouce-index **face à face < 90°** ;
+2. oppositions **pouce → annulaire** et **pouce → auriculaire**, pulpe à pulpe, **face à face < 90°**, rapportées à part ;
+3. position et écart entre les bouts inchangés (**résidu ≤ 3·10⁻⁵ cm ; 0,05 cm ± 0,0005**) ;
+4. **au moins 5° de marge** sur les butées de flexion **et** d'abduction de la CMC (sur la pince rendue) ;
+5. `test_rouge_pouce_sans_flexion` **rouge** (`ok` faux) ;
+6. recalage B5 : **métacarpien ≤ 0,10 cm, doigts longs ≤ 0,27 cm**, sans régression (2 305 points hors du corps, 4
+   phalanges au-dessus de 0,22 cm, au plus). Le pouce **entier** et sa phalange distale sont donnés à part, pour
+   information.
+
+Un critère non tenu se dit avec son chiffre. **Aucun seuil déplacé**, aucune butée élargie hors de la règle du point 2.
+`degagements.json` intouché, ligne de base `5c91e7a` conservée, `mesures_b5.json` reste le fichier suivi,
+`diagnostic_pince_cmc.json` reste non suivi. PR #29 en brouillon.
+
 ## 11. Pronation couplée — les chiffres (écrits après le commit de la méthode, `0c86d4c`)
 
 Calculs : `python -m fr3d.checks.mesure_pince_pronation` (chiffres bruts :

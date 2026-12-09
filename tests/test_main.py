@@ -314,6 +314,60 @@ class TestAxesHollister(unittest.TestCase):
         self.assertNotIn("pouce_orientation_axiale", {m.nom for m in B5.MOUVEMENTS})
 
 
+class TestOppositions(unittest.TestCase):
+    """FR3DV2-26 § 10.10 : oppositions pouce -> annulaire et pouce -> auriculaire, pulpe à pulpe — le contrôle de la
+    pince appliqué à un autre doigt (mêmes inconnues, même résidu, même lecture des bouts, même face à face)."""
+
+    def test_meme_lecture_des_bouts(self):
+        """`bouts` par défaut = l'index ; pour l'annulaire, le bout suit l'annulaire et pas l'index."""
+        pose = {"doigts": {"index": 30.0, "annulaire": 60.0}, "pouce": {"cmc_flexion": 5.0, "cmc_abduction": 3.0,
+                                                                           "flexion": 20.0}}
+        a, b = cm.bouts(pose), cm.bouts(pose, "L", B5.PARAMS, "index")
+        for k in ("index", "dir_index", "pouce", "dir_pouce"):
+            for i in range(3):
+                self.assertEqual(a[k][i], b[k][i])
+        c = cm.bouts(pose, "L", B5.PARAMS, "annulaire")
+        T = B5.transformations(pose)["annulaire_p3"]
+        attendu = T.point(cm.add(B5.centres_doigt("annulaire")["bout"], scale(B5.repere()["u"], -B5.PARAMS.rayons[2])))
+        for i in range(3):
+            self.assertAlmostEqual(c["index"][i], attendu[i], places=12)
+            self.assertEqual(c["pouce"][i], a["pouce"][i])
+        self.assertGreater(math.dist(c["index"], a["index"]), 2.0)
+
+    def test_memes_inconnues_et_meme_residu(self):
+        """4 inconnues, mêmes bornes que la pince ; le résidu et le face à face lisent le doigt opposé."""
+        x = (50.0, 10.0, 5.0, 30.0)
+        self.assertEqual(cm._pose_pince(x, "auriculaire")["doigts"], {"auriculaire": 50.0})
+        self.assertEqual(cm._pose_pince(x)["doigts"], {"index": 50.0})
+        self.assertNotEqual(cm._residu(x, "L", B5.PARAMS, "auriculaire"), cm._residu(x, "L", B5.PARAMS))
+        # à même t, les doigts longs fléchissent dans des plans parallèles (axe v) : même direction de bout, même face
+        # à face ; c'est la position du bout (le résidu) qui distingue les doigts, la métrique est la même
+        self.assertAlmostEqual(cm._face(x, "L", B5.PARAMS, "annulaire"), cm._face(x, "L", B5.PARAMS), places=9)
+        self.assertNotAlmostEqual(cm._face((70.0,) + x[1:], "L", B5.PARAMS, "annulaire"), cm._face(x, "L", B5.PARAMS))
+
+    def test_rouge_controle_opposition(self):
+        """Le contrôle voit une opposition non atteinte et un contact par le côté (même seuil que la pince)."""
+        base = {"doigt": "annulaire", "exacte": True, "residu_cm": 1e-6, "face_a_face_deg": 80.0, "t_index_deg": 40.0,
+                "cmc_flexion_deg": 0.0, "cmc_abduction_deg": 0.0, "flexion_pouce_deg": 10.0}
+        self.assertEqual([x for x in cm.controle_opposition(base) if "face à face" in x or "atteinte" in x], [])
+        e = cm.controle_opposition(dict(base, face_a_face_deg=cm.FACE_A_FACE_MAX_DEG))
+        self.assertTrue(any("par le côté" in x for x in e), e)
+        e = cm.controle_opposition(dict(base, exacte=False, residu_cm=1.2))
+        self.assertTrue(any("non atteinte (résidu 1.2 cm)" in x for x in e), e)
+        e = cm.controle_opposition(dict(base, cmc_flexion_deg=B5.PARAMS.butee_cmc("flexion") + 1.0))
+        self.assertTrue(any("pouce_cmc_flexion" in x for x in e), e)
+        with self.assertRaises(ValueError):
+            cm.resoudre_opposition("pouce")
+
+    def test_oppositions_pulpe_a_pulpe_aux_trois_longueurs(self):
+        """Le contrat (§ 10.10, critère 2) : exacte, face à face < 90°, dans les butées, sans interpénétration."""
+        for d in cm.DOIGTS_OPPOSITION:
+            for k in (0.9, 1.0, 1.1):
+                p = B5.avec_longueur(B5.PARAMS.longueur_main * k)
+                s = cm.resoudre_opposition(d, "L", p)
+                self.assertEqual(cm.controle_opposition(s, p), [], (d, k, s))
+
+
 class TestReferenceOpposition(unittest.TestCase):
     """L'ancien modèle à l'opposition reste disponible (commit 21c6769) et reproduit son face à face (17,38°)."""
 

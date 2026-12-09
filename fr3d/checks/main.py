@@ -291,10 +291,12 @@ def poing(cote: str = "L", p: B5.Parametres = B5.PARAMS, butees: dict | None = N
 ECART_PINCE_CM = 0.05      # jeu visé entre les deux bouts (ni contact dur, ni interpénétration)
 
 
-def bouts(pose: dict, cote: str = "L", p: B5.Parametres = B5.PARAMS) -> dict:
-    """Centres des sphères du bout de l'index et du pouce, et direction de leur dernière phalange, posés."""
+def bouts(pose: dict, cote: str = "L", p: B5.Parametres = B5.PARAMS, doigt: str = "index") -> dict:
+    """Centres des sphères du bout du doigt `doigt` (l'index par défaut, la pince) et du pouce, et direction de leur
+    dernière phalange, posés. Les clés gardent le nom « index » pour le doigt opposé au pouce, quel qu'il soit
+    (FR3DV2-26 § 10.10 : la même lecture des bouts pour la pince et pour les oppositions)."""
     T = B5.transformations(pose, p, cote)
-    ci, cp = B5.centres_doigt("index", p), B5.centres_pouce(p)
+    ci, cp = B5.centres_doigt(doigt, p), B5.centres_pouce(p)
     ri, rp = p.rayons[2], p.rayons[1]
     r = B5.repere()
     ui = r["u"]
@@ -304,14 +306,15 @@ def bouts(pose: dict, cote: str = "L", p: B5.Parametres = B5.PARAMS) -> dict:
         ci = {k: m(v) for k, v in ci.items()}
         cp = {k: m(v) for k, v in cp.items()}
         ui, up = m(ui), m(up)
-    return {"index": T["index_p3"].point(add(ci["bout"], scale(ui, -ri))), "dir_index": T["index_p3"].vecteur(ui),
+    Td = T[f"{doigt}_p3"]
+    return {"index": Td.point(add(ci["bout"], scale(ui, -ri))), "dir_index": Td.vecteur(ui),
             "pouce": T["pouce_p2"].point(add(cp["bout"], scale(up, -rp))), "dir_pouce": T["pouce_p2"].vecteur(up),
             "r_index": ri, "r_pouce": rp}
 
 
-def _pose_pince(x) -> dict:
+def _pose_pince(x, doigt: str = "index") -> dict:
     t, fe, aa, b = x
-    return {"doigts": {"index": t}, "pouce": {"cmc_flexion": fe, "cmc_abduction": aa, "flexion": b}}
+    return {"doigts": {doigt: t}, "pouce": {"cmc_flexion": fe, "cmc_abduction": aa, "flexion": b}}
 
 
 def bornes_pince(p: B5.Parametres = B5.PARAMS) -> tuple:
@@ -321,9 +324,9 @@ def bornes_pince(p: B5.Parametres = B5.PARAMS) -> tuple:
             (0.0, min(p.butee("pouce_mcp"), p.butee("pouce_ip") / B5.RAPPORT_IP_MCP_POUCE)))
 
 
-def _residu(x, cote, p) -> tuple:
-    """Bout à bout : le centre du bout du pouce sur l'axe du bout de l'index, à r_i + r_p + jeu devant lui."""
-    q = bouts(_pose_pince(x), cote, p)
+def _residu(x, cote, p, doigt: str = "index") -> tuple:
+    """Bout à bout : le centre du bout du pouce sur l'axe du bout du doigt, à r_i + r_p + jeu devant lui."""
+    q = bouts(_pose_pince(x, doigt), cote, p, doigt)
     cible = add(q["index"], scale(q["dir_index"], q["r_index"] + q["r_pouce"] + ECART_PINCE_CM))
     return sub(q["pouce"], cible)
 
@@ -331,32 +334,32 @@ def _residu(x, cote, p) -> tuple:
 FACE_A_FACE_MAX_DEG = 90.0   # bout à bout : seuil du build B5 5 et de test_pince_survit_aux_longueurs (inchangé)
 
 
-def _face(x, cote, p) -> float:
-    q = bouts(_pose_pince(x), cote, p)
+def _face(x, cote, p, doigt: str = "index") -> float:
+    q = bouts(_pose_pince(x, doigt), cote, p, doigt)
     return math.degrees(math.acos(max(-1.0, min(1.0, -dot(q["dir_index"], q["dir_pouce"])))))
 
 
-def _jacobien(x, cote, p, f):
+def _jacobien(x, cote, p, f, doigt: str = "index"):
     """J[k][i] = d f_i / d x_k (différences finies, pas 1e-3°)."""
     J = []
     for k in range(len(x)):
         y = list(x)
         y[k] += 1e-3
-        fk = _residu(y, cote, p)
+        fk = _residu(y, cote, p, doigt)
         J.append([(fk[i] - f[i]) / 1e-3 for i in range(3)])
     return J
 
 
-def _projeter(x, bornes, cote, p, iterations: int = 60):
+def _projeter(x, bornes, cote, p, iterations: int = 60, doigt: str = "index"):
     """Gauss-Newton amorti, pas de norme minimale, chaque itéré ramené dans les bornes : ramène x sur la pince."""
     n = len(bornes)
     x = [min(max(x[k], bornes[k][0]), bornes[k][1]) for k in range(n)]
     for _ in range(iterations):
-        f = _residu(x, cote, p)
+        f = _residu(x, cote, p, doigt)
         nf = norm(f)
         if nf < 1e-6:
             break
-        J = _jacobien(x, cote, p, f)
+        J = _jacobien(x, cote, p, f, doigt)
         # pas de norme minimale : dx = Jt (J Jt)^-1 (-f), J (3 × n) de lignes i
         A = [[sum(J[k][i] * J[k][j] for k in range(n)) for j in range(3)] for i in range(3)]
         lam = _resoudre3(A, [-f[i] for i in range(3)])
@@ -366,7 +369,7 @@ def _projeter(x, bornes, cote, p, iterations: int = 60):
         pas = 1.0
         while pas > 1e-3:
             y = [min(max(x[k] + pas * dx[k], bornes[k][0]), bornes[k][1]) for k in range(n)]
-            if norm(_residu(y, cote, p)) < nf:
+            if norm(_residu(y, cote, p, doigt)) < nf:
                 x = y
                 break
             pas /= 2
@@ -375,22 +378,22 @@ def _projeter(x, bornes, cote, p, iterations: int = 60):
     return x
 
 
-def _affiner_face(x, bornes, cote, p, iterations: int = 80):
+def _affiner_face(x, bornes, cote, p, iterations: int = 80, doigt: str = "index"):
     """Parmi les pinces exactes (4 inconnues, 3 équations : une famille à un paramètre), descend le face à face le long
     de la famille : pas dans le noyau de J (qui garde le résidu au premier ordre) dans le sens qui baisse le face à face,
     puis reprojection (`_projeter`). Un pas n'est gardé que si la pince reste exacte (< 1e-3 cm) et dans les bornes. Ne
     change ni le critère ni les bornes : il trouve la pince la plus face à face que le modèle permet."""
     n = len(bornes)
-    face = _face(x, cote, p)
+    face = _face(x, cote, p, doigt)
     pas = 4.0
     for _ in range(iterations):
-        f = _residu(x, cote, p)
-        J = _jacobien(x, cote, p, f)
+        f = _residu(x, cote, p, doigt)
+        J = _jacobien(x, cote, p, f, doigt)
         g = []
         for k in range(n):
             y = list(x)
             y[k] += 1e-3
-            g.append((_face(y, cote, p) - face) / 1e-3)
+            g.append((_face(y, cote, p, doigt) - face) / 1e-3)
         # projection de g sur le noyau de J : g - Jt (J Jt)^-1 J g
         A = [[sum(J[k][i] * J[k][j] for k in range(n)) for j in range(3)] for i in range(3)]
         lam = _resoudre3(A, [sum(J[k][i] * g[k] for k in range(n)) for i in range(3)])
@@ -403,9 +406,9 @@ def _affiner_face(x, bornes, cote, p, iterations: int = 80):
         ameliore = False
         while pas > 1e-3:
             y = [x[k] - pas * d[k] / nd for k in range(n)]
-            y = _projeter(y, bornes, cote, p, 20)
-            fy = _face(y, cote, p)
-            if norm(_residu(y, cote, p)) < 1e-3 and fy < face - 1e-4:
+            y = _projeter(y, bornes, cote, p, 20, doigt)
+            fy = _face(y, cote, p, doigt)
+            if norm(_residu(y, cote, p, doigt)) < 1e-3 and fy < face - 1e-4:
                 x, face, ameliore = y, fy, True
                 break
             pas /= 2
@@ -415,14 +418,16 @@ def _affiner_face(x, bornes, cote, p, iterations: int = 80):
     return x
 
 
-def resoudre_pince(cote: str = "L", p: B5.Parametres = B5.PARAMS, departs=None) -> dict:
+def resoudre_pince(cote: str = "L", p: B5.Parametres = B5.PARAMS, departs=None, doigt: str = "index") -> dict:
     """Gauss-Newton amorti, pas de norme minimale, sur (t de l'index, flexion et abduction de CMC, flexion du pouce) :
     4 inconnues, 3 équations ; plusieurs départs ; chaque itéré est ramené dans les bornes (butées) ; la meilleure
     pince exacte est ensuite descendue le long de la famille des pinces exactes vers le face à face le plus petit
     (`_affiner_face`). La pronation du pouce n'est PAS une inconnue : elle suit la loi de couplage de la CMC
     (`B5.pronation_cmc`, § 10.7). `ok` = exacte (résidu < 1e-3 cm) ET bout à bout (face à face < 90°) ; `exacte` =
     la position seule. La pince n'est PAS la pose de repos du pouce (§ 10) : c'est une pose atteinte depuis le neutre ;
-    `controle_pince_dans_butees` le vérifie sur la pose rendue."""
+    `controle_pince_dans_butees` le vérifie sur la pose rendue. `doigt` : le doigt opposé au pouce ; l'index par défaut
+    (la pince), l'annulaire et l'auriculaire pour les oppositions (§ 10.10, `resoudre_opposition`) — même solveur, même
+    métrique, même lecture des bouts, mêmes bornes (t du doigt sous ses butées dessinées)."""
     bornes = bornes_pince(p)
     n = len(bornes)
     if departs is None:
@@ -432,23 +437,23 @@ def resoudre_pince(cote: str = "L", p: B5.Parametres = B5.PARAMS, departs=None) 
                    for f1 in (0.5, 0.9) for f2 in (0.5, 0.9) for b in (20.0, 40.0)]
     meilleur = None
     for x in departs:
-        x = _projeter(x, bornes, cote, p)
-        nf = norm(_residu(x, cote, p))
-        face = _face(x, cote, p)
+        x = _projeter(x, bornes, cote, p, doigt=doigt)
+        nf = norm(_residu(x, cote, p, doigt))
+        face = _face(x, cote, p, doigt)
         # une solution exacte (résidu < 1e-3 cm) l'emporte ; entre deux, la plus face à face (bout à bout)
         cle = (0 if nf < 1e-3 else 1, face if nf < 1e-3 else nf)
         if meilleur is None or cle < meilleur[0]:
             meilleur = (cle, x)
     x = meilleur[1]
-    if norm(_residu(x, cote, p)) < 1e-3:
-        x = _affiner_face(x, bornes, cote, p)
-    nf = norm(_residu(x, cote, p))
-    q = bouts(_pose_pince(x), cote, p)
-    face = _face(x, cote, p)
+    if norm(_residu(x, cote, p, doigt)) < 1e-3:
+        x = _affiner_face(x, bornes, cote, p, doigt=doigt)
+    nf = norm(_residu(x, cote, p, doigt))
+    q = bouts(_pose_pince(x, doigt), cote, p, doigt)
+    face = _face(x, cote, p, doigt)
     # FR3DV2-26 § 10.7 : une pince est un contact BOUT À BOUT — exacte en position ET face à face (< 90°) ; un contact
     # par le côté, même exact en position, n'est pas une pince (le critère était déjà celui du build B5 5)
     return {"ok": nf < 1e-3 and face < FACE_A_FACE_MAX_DEG, "exacte": nf < 1e-3, "residu_cm": round(nf, 6),
-            "t_index_deg": round(x[0], 3),
+            "doigt": doigt, "t_index_deg": round(x[0], 3),
             "cmc_flexion_deg": round(x[1], 3), "cmc_abduction_deg": round(x[2], 3), "flexion_pouce_deg": round(x[3], 3),
             "angles_index_deg": {j: round(a, 2) for j, a in B5.angles_doigt(x[0]).items()},
             "angles_pouce_deg": {j: round(a, 2) for j, a in B5.angles_pouce(x[3]).items()},
@@ -473,7 +478,7 @@ def _resoudre3(A, b):
 
 
 def pose_pince(sol: dict) -> dict:
-    return {"doigts": {"index": sol["t_index_deg"]},
+    return {"doigts": {sol.get("doigt", "index"): sol["t_index_deg"]},
             "pouce": {"cmc_flexion": sol["cmc_flexion_deg"], "cmc_abduction": sol["cmc_abduction_deg"],
                       "flexion": sol["flexion_pouce_deg"]}}
 
@@ -532,4 +537,34 @@ def controle_pince_dans_butees(sol: dict, p: B5.Parametres = B5.PARAMS, tol_deg:
         lo, hi = dom[k]
         if not lo - tol_deg <= a <= hi + tol_deg:
             e.append(f"{k} = {a:.3f}° hors de [{lo} ; {hi}]° (butée {'basse' if a < lo else 'haute'})")
+    return e
+
+
+# --------------------------------------------------------------------------------------------- 5 ter. oppositions
+DOIGTS_OPPOSITION = ("annulaire", "auriculaire")   # FR3DV2-26 § 10.10 : les doigts éloignés, rapportés à part
+
+
+def resoudre_opposition(doigt: str, cote: str = "L", p: B5.Parametres = B5.PARAMS, departs=None) -> dict:
+    """Opposition pouce -> `doigt`, pulpe à pulpe (FR3DV2-26 § 10.10) : le contrôle de la pince (`resoudre_pince`)
+    appliqué à un autre doigt — mêmes 4 inconnues (t du doigt, flexion et abduction de CMC, flexion du pouce), même
+    résidu bout à bout (jeu `ECART_PINCE_CM`), même métrique face à face, même seuil (`FACE_A_FACE_MAX_DEG`), mêmes
+    butées. L'écartement du doigt n'est pas une inconnue (il reste à 0, comme pour la pince). `ok` = exacte ET face à
+    face < 90°."""
+    if doigt not in B5.DOIGTS:
+        raise ValueError(f"doigt inconnu : {doigt}")
+    return resoudre_pince(cote, p, departs, doigt=doigt)
+
+
+def controle_opposition(sol: dict, p: B5.Parametres = B5.PARAMS, cote: str = "L") -> list[str]:
+    """Contrat d'une opposition (ou de la pince) : exacte, face à face < 90°, dans les butées, sans interpénétration.
+    Liste vide = conforme ; sinon chaque manquement avec son chiffre."""
+    d = sol.get("doigt", "index")
+    e = []
+    if not sol["exacte"]:
+        e.append(f"pouce -> {d} : non atteinte (résidu {sol['residu_cm']} cm)")
+    if sol["face_a_face_deg"] >= FACE_A_FACE_MAX_DEG:
+        e.append(f"pouce -> {d} : par le côté (face à face {sol['face_a_face_deg']}° ≥ {FACE_A_FACE_MAX_DEG}°)")
+    if sol["exacte"]:
+        e += [f"pouce -> {d} : {x}" for x in controle_pince_dans_butees(sol, p)]
+        e += [f"pouce -> {d} : {x}" for x in interpenetrations(poser(pose_pince(sol), cote, p), cote)]
     return e
