@@ -430,3 +430,113 @@ sont plus sur disque, § 9.7), les points hors du corps et les p95. Ce sont les 
 | points de peau de B5 hors du corps (16 950, relus) | S0 construction **14 910** (p95 3,03 cm) ; S0 repos courant 12 409 (p95 1,57) ; **S1 placement 2 288 (p95 0,187 cm, max 2,11)** |
 | S1 par doigt, pouce / index / majeur / annulaire / auriculaire | 937 / 645 / 136 / 263 / 307 points ; p95 0,94 / 0,25 / −0,02 / 0,05 / 0,09 cm |
 
+### 9.2 La longueur de la main : définition, écrite avant la mesure
+
+**Ce qu'on mesure** : la distance **euclidienne** du **centre du poignet** `W_c` au **sommet de peau le plus distal du
+majeur** `T`, lue **sur les sommets du maillage**. Aucune tranche horizontale, aucune projection, aucun cosinus.
+
+**La peau** : la silhouette de la source, **Human Base Meshes v1.4.1, `GEO-body_female_realistic`, multirésolution
+niveau 2, mise à 160,00 cm** (`exploration_dummy13.silhouette(scène, bundle, 2)`, le maillage même des passes 1 et
+FR3DV2-26). Côté **gauche** = `x > 0` ; côté **droit** = le même maillage miroir en X (`x → −x`), mesuré par la même
+procédure (les points de départ du côté droit sont ceux de `details_silhouette_cote_droit`, déjà ramenés à `x > 0`).
+
+**Le centre du poignet `W_c`** — comment il est obtenu :
+1. **Repère : l'axe de l'avant-bras de la peau**, `a`. Départ : la direction coude → poignet de la source
+   (`coude_apose_xyz` → `poignet_apose_xyz`), qui ne sert que de point de départ. Le long de cette direction, sections
+   **planes perpendiculaires** de l'avant-bras à `s = −12 … −3 cm` du poignet de la source (pas de 0,5 cm) ; `a` = la
+   droite des moindres carrés (SVD) par leurs centroïdes ; on recommence une fois avec `a`. L'axe est donc celui de la
+   peau, pas celui des niveaux de tranche.
+2. **Section** : intersection **exacte** du maillage par le plan normal à `a` à l'abscisse `s` (chaque arête qui
+   traverse le plan donne un point, par interpolation linéaire sur l'arête), points à moins de 6 cm de l'axe (le
+   poignet seul ; le corps est à plus de 15 cm). **Périmètre** = périmètre de l'enveloppe convexe de ces points (la
+   mesure de la source, `perimetre_convexe`) ; **centre de la section** = centroïde d'aire de cette enveloppe convexe.
+3. **Où est le poignet le long de `a`** : la **règle même de la source** (`silhouette.py` : « bout distal de
+   l'étranglement de l'avant-bras, périmètre à moins de 10 % du minimum, là où la main commence à s'élargir »), lue en
+   **continu** au lieu de tranches de 0,25 cm : `p_min` = minimum du périmètre sur `s ∈ [−12 ; +1] cm` (balayage au pas
+   de 0,05 cm, puis section dorée à 10⁻⁴ cm) ; `s_W` = la **première** abscisse distale du minimum où le périmètre
+   dépasse `1,10 · p_min` (bissection à 10⁻⁴ cm entre le dernier pas sous le seuil et le premier au-dessus).
+4. `W_c` = le **centre de la section** à `s_W`.
+
+**Pourquoi ce point-là** :
+- c'est le point que **la source** appelle le pli du poignet (même règle, même seuil de 10 %) : on change la précision
+  de la lecture (continue, dans le plan de l'avant-bras), **pas** le repère anatomique ; la valeur mesurée remplace la
+  source sans changer ce qu'elle désigne ;
+- c'est le point que le recalage de FR3DV2-26 associe à **W**, le centre du poignet de B4 (`W ↔ W_s`) ; et W est
+  l'origine d'où B5 compte `longueur_main` (le majeur finit à `longueur_main` de W le long de u, `b5_main.u_mcp`) : la
+  longueur mesurée depuis ce point est donc exactement celle que B5 doit réaliser depuis W ;
+- le **centre** de la section (et non un point de la peau dorsale ou palmaire) parce que W est un centre articulaire :
+  sur la peau, le seul point qui lui correspond sans hypothèse d'épaisseur est le centre de la section du poignet.
+
+**Ce qu'il ne contient pas, et la sensibilité publiée** : `W_c` est un repère de peau, pas le centre de rotation du
+carpe (la silhouette n'a pas de squelette, § 2.2). Publiés à côté de la mesure : le déplacement de `W_c` et de la
+longueur pour un seuil de **5 % et 15 %** au lieu de 10 %, et pour une fenêtre du minimum de **[−10 ; +1] cm** ; la
+distance de `W_c` au poignet de la source (`poignet_apose_xyz`).
+
+**Le bout `T`** : `T = argmax |v − W_c|` sur les **sommets de la branche du majeur** (branches de `lignes_mediane`,
+FR3DV2-26 § 8.2, inchangée, partant de `W_c` et de `a`). Sur un maillage triangulé, la distance à un point est convexe :
+son maximum sur la surface est **atteint en un sommet**. `L = |T − W_c|` est donc la distance exacte, sur ce maillage,
+du centre du poignet au point de peau le plus distal du majeur — sans erreur de lecture du bout. Le majeur de la
+silhouette est un peu fléchi : `L` est un minorant de la main tendue (dit, pas corrigé).
+
+**Les deux côtés** : `L_G` et `L_D`. **On retient le côté gauche**, côté source (B5 droit est le miroir de B5 gauche).
+L'écart `L_G − L_D` est publié **pour information** ; il appartient à l'asymétrie connue de la silhouette / Dummy 13
+(l'asymétrie miroir de Dummy 13, +0,0494 cm) et n'entre **pas** dans la source.
+
+**Contrôle de reproduction** : la même procédure, avec le poignet de la source `poignet_apose_xyz` à la place de `W_c` et
+le bout géodésique de la passe 1, doit redonner **18,4700 cm** (G) — sinon le maillage ou les branches ont changé.
+
+### 9.3 P1 : la source de B5 remplacée par la mesure
+
+- `b5_main.Parametres.longueur_main` (aujourd'hui **17,2333**, la projection `longueur_main_le_long_de_l_axe` de
+  `mesures_silhouette.json`) devient **`L_G` arrondie à 10⁻⁴ cm**. Toutes les longueurs de B5 restent
+  `Buchholz × longueur_main` : **toute la main à l'échelle** (P1). La constante n'est écrite **qu'à un endroit**
+  (`Parametres.longueur_main`) ; un test la compare à l'artefact de la mesure (comme `test_neutre_mesure`).
+- Le **protocole de proportions** (contrôle « B5 1 », `fr3d.checks.main.reference`) lit aujourd'hui sa longueur de
+  référence dans la projection (17,2333 ± 0,5386 cm, deux tranches / cos). Il lira **la mesure exacte**
+  (`longueur_main_p1.json`), et sa tolérance devient le **seuil de calibrage de 0,10 cm** (la mesure n'a plus
+  l'incertitude de deux tranches). La projection reste dans `mesures_silhouette.json` (artefact d'exploration), lue par
+  plus personne pour B5.
+- **Critères de la pince inchangés** : face à face < 90° et marge ≥ 4,99° aux trois longueurs (× 0,9 / 1,0 / 1,1) — lus
+  dans le contrôle « B5 5 » du build, pas recopiés de la projection (86,51 / 84,30 / 82,22° y étaient calculés à 18,47).
+
+### 9.4 Le déficit résiduel par doigt, après P1
+
+Même borne **sans pose** qu'au § 2.3, avec le repère du § 9.2 : `D_s(f) = max |v − W_c|` sur les sommets de la branche
+du doigt `f` (même définition que `L`, doigt par doigt) ; `P_B5(f) = |W → MCP| + p1 + p2 + p3` (pouce : `|W → CMC| +
+mc + p1 + p2`), sur les pièces montées après P1 (`fr3d.checks.longueurs_phalanges`) ; **déficit résiduel**
+`Δ(f) = D_s(f) − P_B5(f)` (G ; D pour information). Le majeur est ~0 par construction (il est la définition de `L`, à
+l'écart près de `|W → MCP|` à `u_MCP`, l'entraxe).
+
+### 9.5 La correction au niveau du doigt entier
+
+Chaque doigt à **Δ(f) > 0,10 cm** après P1 :
+- **longueur totale du doigt sur la peau** : `S(f) = D_s(f) − |W → MCP(f)|` (pouce : `− |W → CMC| − mc`), la somme des
+  phalanges qui met la portée de B5 au bout de la peau ;
+- **répartie entre ses phalanges dans les proportions actuelles de B5** (Buchholz) : `p_i' = S(f) · k_i / Σ k`, soit un
+  facteur unique `λ(f) = S(f) / Σ p_i` sur les trois phalanges ; **la MCP ne bouge pas** (le métacarpien et la paume
+  restent ceux de P1) ;
+- écrite dans B5 comme **un facteur par doigt** (`Parametres.facteurs_doigts`, arrondi à 10⁻⁶), relatif à
+  `longueur_main` (il suit donc les × 0,9 / 1,1 de la pince) ; `u_mcp` reste calculé sur les rapports de Buchholz seuls
+  (la paume ne change pas avec un doigt).
+- **Pas de correction phalange par phalange** : la peau de la silhouette ne donne **aucune** référence par phalange
+  (§ 2.2 : pas de squelette, pas de relief articulaire, arêtes de 0,21 cm) ; la répartition est celle de B5, **pas
+  observée**, et on n'en invente pas d'autre.
+- **L'index et le pouce** : leur correction toucherait la pince pouce–index. Si l'un d'eux est au-dessus de 0,10 cm
+  après P1, il **n'est pas corrigé dans cette passe** : son chiffre et l'effet attendu sur la pince (calculé sur une
+  copie des paramètres) sont donnés, et la décision attend Pepper.
+
+### 9.6 Les dégagements, relus dans la scène rejouée
+
+Après P1 et la correction des doigts : `scene_mains.py` **rejouée** (pas de borne, pas de projection) ; pour chaque doigt
+long, **à sa butée de flexion MCP** (une charnière seule à sa butée, les autres au repos, bras pendant : la pose de
+`degagement_butee`, inchangée), la plus petite distance de ce que porte la charnière à la cuisse (`par_cible.corps`) —
+avant (§ 9.1) et après. Les autres butées et les poses de la scène sont relues par le même artefact (erreurs de scène).
+**Un dégagement nul ou négatif** (contact) dans une pose atteignable **bloque** : aucune butée n'est déplacée ; sont
+donnés la pose, la pièce, la profondeur (distance signée du bout au maillage de la cuisse) et la butée qui l'éviterait.
+
+### 9.7 Ce que cette passe ne mesure pas
+
+Les **points de peau hors du corps** après P1 : il faudrait un nouveau tirage des points de peau de B5 (passe 2 de
+FR3DV2-26, `enveloppes_surface`) et un recalage rejoué ; les points de la passe 1 (`r1_doigts_L`) ne sont plus sur disque.
+Leur question — la section — est celle de FR3DV2-30. Les valeurs « avant » (14 910 / 2 288 / p95) sont relevées au
+§ 9.1 pour que FR3DV2-30 parte d'elles.
