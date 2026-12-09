@@ -304,8 +304,16 @@ def elements(coupes, gabarits, mat, *, main: str, droite: str) -> list[Element]:
     if main == "b5":   # B5 (étape 7) sur l'os main de B4 : niveau « main », du membre, comme la main de Dummy 13
         from fr3d.articulations import b5_main as B5
         for c in COTES:
+            # FR3DV2-26 : les pièces du pouce sont construites dans leur pose de construction ; la main AU REPOS est
+            # B5.transformations(None) (pouce au neutre mesuré : passage construction -> neutre), comme dans
+            # scene_mains. Sans elle, le pouce était monté en pose de construction (main–corps en flexion B4 :
+            # 19,0522 cm ici contre 15,1377 dans scene_mains).
+            repos = B5.transformations(None, cote=c)
             for piece in B5.pieces(c):
-                out.append(Element(piece.nom, maillage_blender(piece.nom, piece.maillage), np.eye(4), "main", c,
+                T = repos[piece.os.split("_os_")[1][:-2]]
+                base = np.eye(4)
+                base[:3, :3], base[:3, 3] = np.array(T.R), np.array(T.t)
+                out.append(Element(piece.nom, maillage_blender(piece.nom, piece.maillage), base, "main", c,
                                    "membre", mat))
     return out
 
