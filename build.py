@@ -614,9 +614,13 @@ def controles_main(b: Build, rapport: dict):
     etape("B5 2. un degré de liberté par doigt : IPD/IPP 0,70 (Rijpkema & Girard), MCP/IPP 0,90 (choix de conception) ; "
           "pouce à deux degrés de liberté",
           [f"IPD = {B5.RAPPORT_IPD_IPP} IPP ; MCP = {B5.RAPPORT_MCP_IPP} IPP (choix de conception, aucun couplage "
-           f"anatomique fixe) ; pouce : opposition + flexion (IP = {B5.RAPPORT_IP_MCP_POUCE:.3f} MCP)"],
+           f"anatomique fixe) ; pouce : CMC en selle à deux axes (flexion-extension, abduction-adduction, FR3DV2-26 "
+           f"§ 10) + flexion (IP = {B5.RAPPORT_IP_MCP_POUCE:.3f} MCP) ; écartement à la MCP des quatre doigts"],
           B5.controles_propres("L")
-          + ([] if {m_.nom for m_ in B5.MOUVEMENTS} >= {"pouce_opposition", "pouce_flexion"} else ["pouce : il faut deux DDL"]))
+          + ([] if {m_.nom for m_ in B5.MOUVEMENTS} >= {"pouce_cmc_flexion", "pouce_cmc_abduction", "pouce_flexion"}
+             else ["pouce : il faut la CMC à deux axes et la flexion"])
+          + [f"{d} : pas d'écartement à la MCP" for d in B5.DOIGTS
+             if f"{d}_ecartement" not in {m_.nom for m_ in B5.MOUVEMENTS}])
 
     # --- 3. butées mesurées (boucle générale du build : rapport["modules"]["B5_main.<côté>"])
     bt = _butees(rapport, "B5_main")
@@ -645,24 +649,37 @@ def controles_main(b: Build, rapport: dict):
         p = B5.avec_longueur(B5.PARAMS.longueur_main * k)
         s = cm.resoudre_pince("L", p)
         inter = cm.interpenetrations(cm.poser(cm.pose_pince(s), "L", p))
-        lignes.append(f"longueur × {k} : résidu {s['residu_cm']} cm ; index t {s['t_index_deg']}° ; pouce opposition "
-                      f"{s['opposition_deg']}°, flexion {s['flexion_pouce_deg']}° ; bouts à {s['distance_bouts_cm']} cm, "
-                      f"face à face {s['face_a_face_deg']}° ; interpénétrations {inter or 'aucune'}")
-        if not s["ok"]:
+        dans = cm.controle_pince_dans_butees(s, p)
+        psi = B5.pronation_cmc(s["cmc_flexion_deg"], s["cmc_abduction_deg"], p)
+        lignes.append(f"longueur × {k} : résidu {s['residu_cm']} cm ; index t {s['t_index_deg']}° ; pouce CMC flexion "
+                      f"{s['cmc_flexion_deg']}° / abduction {s['cmc_abduction_deg']}° (depuis le neutre), pronation "
+                      f"couplée {psi:.2f}°, flexion {s['flexion_pouce_deg']}° ; bouts à {s['distance_bouts_cm']} cm, "
+                      f"face à face {s['face_a_face_deg']}° ; dans les butées : {'oui' if not dans else dans} ; "
+                      f"interpénétrations {inter or 'aucune'}")
+        if not s["exacte"]:
             err.append(f"× {k} : pas de pince (résidu {s['residu_cm']} cm)")
+        err += [f"× {k} : {x}" for x in dans if s["exacte"]]
         if s["face_a_face_deg"] >= 90.0:
             err.append(f"× {k} : contact hors des bouts (face à face {s['face_a_face_deg']}°)")
         if s["distance_bouts_cm"] <= cm.PLANCHER_CM:
             err.append(f"× {k} : bouts en contact dur")
         err += [f"× {k} : {x}" for x in inter]
     lignes.append("pince pulpe contre pulpe : impossible sous ce couplage (IPD tendue exigée) — dette FR3DV2-16")
-    etape("B5 5. pince pouce–index bout à bout, résolue, qui survit à ± 10 % de longueur", lignes, err)
+    lignes.append(f"pronation couplée (§ 10.7) : ψ = {B5.PARAMS.pronation_par_flexion} × flexion + "
+                  f"{B5.PARAMS.pronation_par_abduction} × abduction, max {B5.pronation_max():.2f}° sur les butées "
+                  f"(borne {B5.PARAMS.butee_pronation_deg}°)")
+    if B5.pronation_max() > B5.PARAMS.butee_pronation_deg + 1e-9:
+        err.append(f"pronation max {B5.pronation_max():.2f}° > borne {B5.PARAMS.butee_pronation_deg}°")
+    etape("B5 5. pince pouce–index bout à bout, résolue dans les butées (CMC à deux axes + pronation couplée), qui "
+          "survit à ± 10 % de longueur", lignes, err)
 
-    # --- 6. interpénétration (binaire) : repos et opposition du pouce
+    # --- 6. interpénétration (binaire) : repos (pouce au neutre) et CMC du pouce aux quatre coins de ses butées
     lignes, err = [f"exclusions ({len(cm.exclusions('L'))} paires d'os qui partagent un axe), écrites dans "
                    f"{cm.ARTEFACT}"], []
-    for nom, pose in (("repos", None), ("opposition 60°", {"pouce": {"opposition": 60.0}}),
-                      ("opposition 120°", {"pouce": {"opposition": 120.0}})):
+    bp = B5.bornes_pouce()
+    coins = [(f"CMC flexion {fe:+g}° / abduction {aa:+g}°", {"pouce": {"cmc_flexion": fe, "cmc_abduction": aa}})
+             for fe in bp["cmc_flexion"] for aa in bp["cmc_abduction"]]
+    for nom, pose in [("repos", None)] + coins:
         x = cm.interpenetrations(cm.poser(pose))
         lignes.append(f"{nom} : {x or 'aucune'}")
         err += [f"{nom} : {y}" for y in x]

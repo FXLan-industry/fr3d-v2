@@ -18,7 +18,8 @@ Pièces (une pièce = un os, chaque phalange est une pièce séparée et nommée
 - os `<doigt>_p1`, `<doigt>_p2`, `<doigt>_p3` (index, majeur, annulaire, auriculaire) : une phalange par os
   (`<doigt>_p1`…), son tenon sur l'axe de la charnière du côté proximal, et, sauf p3, la chape de la charnière
   suivante ;
-- os `pouce_mc` (le métacarpien du pouce, tourne sur `pouce_cmc_axe` : l'opposition), `pouce_p1`, `pouce_p2`.
+- os `pouce_mc` (le métacarpien du pouce, sur la CMC en selle à deux axes, FR3DV2-26 § 10 ; les pièces `pouce_cmc_*`
+  restent dans leur axe de construction : le cardan est une dette), `pouce_p1`, `pouce_p2`.
 
 Charnière (MCP, IPP, IPD ; MCP et IP du pouce) — même dessin partout, paramétré par doigt :
 - côté proximal (os A), FEMELLE : un axe (`*_axe`) perpendiculaire au doigt, deux joues (`*_joue_r`, `*_joue_c`,
@@ -32,8 +33,9 @@ Charnière (MCP, IPP, IPD ; MCP et IP du pouce) — même dessin partout, param�
 Couplage (un degré de liberté par doigt) : le paramètre est l'angle de l'IPP, t ; IPD = 0,70 t (couplage tendineux,
 Rijpkema & Girard 1991 — le rapport 0,70 est aussi celui des cibles 70° / 100° : les deux butées arrivent ensemble) ;
 MCP = 0,90 t, un CHOIX DE CONCEPTION (aucun couplage anatomique fixe entre MCP et IPP) : 90° / 100°, la MCP arrive à sa
-cible avec l'IPP. Pouce : opposition (rotation du métacarpien autour de `AXE_OPPOSITION`) et flexion couplée MCP / IP
-(IP = 80/60 de la MCP, choix de conception).
+cible avec l'IPP. Écartement des doigts à la MCP (abduction / adduction, axe ±w, butées ±, FR3DV2-26 § 10). Pouce : CMC
+en selle (flexion-extension + abduction-adduction depuis la position neutre, butées de Cooney et al. 1981 ; plus d'axe
+d'opposition) et flexion couplée MCP / IP (IP = 80/60 de la MCP, choix de conception).
 """
 from __future__ import annotations
 
@@ -132,18 +134,43 @@ class Parametres:
     butee_flexion: tuple = (("mcp", 90.5), ("ipp", 100.5), ("ipd", 70.5))
     butee_extension_deg: float = 0.5
     # --- pouce
-    cmc: tuple = (2.6, -3.7, 1.0)        # centre de l'opposition (u, v, w depuis W)
-    angle_pouce_repos_deg: float = 60.0  # métacarpien du pouce, depuis u vers −v, dans le plan de la paume
-    inclinaison_flexion_pouce_deg: float = 45.0  # plan de flexion du pouce : à 45° entre le plan de la paume et +w
+    cmc: tuple = (2.6, -3.7, 1.0)        # centre de la CMC du pouce (u, v, w depuis W) : les deux axes y passent
+    # pose de CONSTRUCTION des pièces du pouce (pose de liaison, « bind pose ») : le métacarpien à 60° de u vers −v dans
+    # le plan de la paume. Ce N'EST PLUS le repos (FR3DV2-26, § 10) : le repos est la position neutre ci-dessous.
+    angle_pouce_repos_deg: float = 60.0  # (nom gardé : pièces inchangées) angle de construction du métacarpien
+    inclinaison_flexion_pouce_deg: float = 45.0  # plan de flexion MCP / IP du pouce : à 45° entre paume et +w (inchangé)
     rayon_axe_cmc: float = 0.18
     rayon_manchon_cmc: float = 0.40
     longueur_manchon_cmc: float = 1.0
     butee_pouce: tuple = (("pouce_mcp", 60.5), ("pouce_ip", 80.5))
-    axe_opposition: tuple = (1.0, 0.0, 0.5)   # (u, v, w) : axe de l'opposition, par la CMC, incliné vers la paume
+    # --- FR3DV2-26 § 10 : CMC du pouce en selle, deux axes (flexion-extension, abduction-adduction), plus d'axe
+    # d'opposition : l'opposition est leur combinaison. Position neutre anatomique (le repos) : angles du métacarpien
+    # du pouce depuis u (axe du 2e métacarpien) : abduction radiale (dans le plan de la paume, vers −v) et abduction
+    # palmaire (vers +w).
+    pouce_neutre_radial_deg: float = 15.0
+    pouce_neutre_palmaire_deg: float = 30.0
+    # butées de la CMC depuis la position neutre (degrés) : arcs de Cooney et al. 1981 (FE 53°, AA 42°), partagés
+    butees_cmc: tuple = (("flexion", 26.5), ("extension", 26.5), ("abduction", 21.0), ("adduction", 21.0))
+    # pronation du métacarpien (rotation axiale propre), COUPLÉE, pas un degré de liberté (§ 10.7) :
+    # ψ = kf · flexion + ka · abduction, nulle au neutre ; ψ > 0 tourne la pulpe vers les doigts. kf < 0 : la pronation
+    # accompagne l'EXTENSION de ce modèle (la direction qui mène le pouce à l'index), ka > 0 : l'abduction palmaire.
+    pronation_par_flexion: float = -0.5
+    pronation_par_abduction: float = 0.5
+    # borne de la pronation : max de la loi sur les butées de la CMC = 0,5 × 26,5 + 0,5 × 21 = 23,75° au coin
+    # (extension 26,5°, abduction 21°) ; borne retenue 24° — PAS une valeur de la littérature (dette, § 10.7)
+    butee_pronation_deg: float = 24.0
+    # écartement des doigts à la MCP (abduction / adduction de part et d'autre de l'axe du majeur), butées ± (Pepper)
+    butees_ecartement: tuple = (("index", 20.0), ("majeur", 10.0), ("annulaire", 15.0), ("auriculaire", 20.0))
     segments: int = 16
 
     def butee(self, joint: str) -> float:
         return dict(self.butee_flexion + self.butee_pouce)[joint]
+
+    def butee_cmc(self, sens: str) -> float:
+        return dict(self.butees_cmc)[sens]
+
+    def butee_ecartement(self, doigt: str) -> float:
+        return dict(self.butees_ecartement)[doigt]
 
     def longueurs(self, doigt: str) -> tuple:
         return tuple(k * self.longueur_main for k in SEGMENTS_BUCHHOLZ[doigt])
@@ -188,14 +215,76 @@ def centres_doigt(doigt: str, p: Parametres = PARAMS) -> dict:
             "bout": local((u0 + L[1] + L[2] + L[3], v0, 0.0))}
 
 
+# Axe des PIÈCES de la CMC (cylindre, manchon, bras) dans la pose de construction : c'était l'axe de l'opposition.
+# FR3DV2-26 § 10 : ce n'est plus un degré de liberté (la CMC est en selle, deux axes) ; la géométrie des pièces est
+# gardée telle quelle — sa réalisation mécanique en cardan est une dette (§ 10.6).
+AXE_PIECES_CMC = (1.0, 0.0, 0.5)
+
+
 def repere_pouce(p: Parametres = PARAMS) -> dict:
-    """Pouce au repos : C (centre de l'opposition), t (le long du pouce), n (sens de la flexion : vers les doigts,
-    dans le plan de la paume au repos), k (axe de flexion, t -> n), a (axe de l'opposition)."""
+    """Pouce dans la pose de CONSTRUCTION des pièces : C (centre de la CMC), t (le long du pouce), n (sens de la
+    flexion MCP / IP : vers les doigts), k (axe de flexion MCP / IP, t -> n), a (axe des pièces de la CMC)."""
     b = math.radians(p.angle_pouce_repos_deg)
     t = direction((math.cos(b), -math.sin(b), 0.0))
     g = math.radians(p.inclinaison_flexion_pouce_deg)
     n = direction((math.sin(b) * math.cos(g), math.cos(b) * math.cos(g), math.sin(g)))
-    return {"C": local(p.cmc), "t": t, "n": n, "k": unit(cross(t, n)), "a": direction(p.axe_opposition)}
+    return {"C": local(p.cmc), "t": t, "n": n, "k": unit(cross(t, n)), "a": direction(AXE_PIECES_CMC)}
+
+
+def axes_cmc(p: Parametres = PARAMS) -> dict:
+    """CMC du pouce en selle (FR3DV2-26 § 10) : axes et métacarpien en position NEUTRE.
+
+    - `t_neutre` : direction du métacarpien au repos (neutre anatomique) : abduction radiale ρ (vers −v) et palmaire π
+      (vers +w) depuis u ;
+    - `fe` : axe de flexion-extension, fixe dans la paume (−w, normale à la paume) : flexion > 0 amène le métacarpien
+      vers +v (à travers la paume, côté cubital) ; extension < 0 ;
+    - `aa` : axe d'abduction-adduction AU NEUTRE (t_neutre × w) : abduction > 0 éloigne le métacarpien de la paume
+      (vers +w, abduction palmaire) ; adduction < 0. Il est porté par le métacarpien (appliqué d'abord, puis la
+      flexion-extension autour de l'axe fixe) — axe FE dans le trapèze, AA dans la base du métacarpien (Hollister et
+      al. 1992), simplifiés ici en deux axes orthogonaux concourants en C."""
+    r = repere()
+    rr, pp = math.radians(p.pouce_neutre_radial_deg), math.radians(p.pouce_neutre_palmaire_deg)
+    t_n = direction((math.cos(pp) * math.cos(rr), -math.cos(pp) * math.sin(rr), math.sin(pp)))
+    return {"C": local(p.cmc), "t_neutre": t_n, "fe": scale(r["w"], -1.0), "aa": unit(cross(t_n, r["w"]))}
+
+
+def pronation_cmc(flexion: float, abduction: float, p: Parametres = PARAMS) -> float:
+    """Pronation du métacarpien du pouce (degrés), LOI DE COUPLAGE de la CMC (FR3DV2-26 § 10.7) : une fonction de la
+    flexion et de l'abduction, nulle au neutre. Ce n'est pas un degré de liberté : aucune pose ne la donne."""
+    return p.pronation_par_flexion * flexion + p.pronation_par_abduction * abduction
+
+
+def rigide_cmc(flexion: float, abduction: float, p: Parametres = PARAMS, pronation: bool = True) -> Rigide:
+    """Pouce NEUTRE -> pouce à (flexion, abduction) de CMC : pronation couplée autour de l'axe propre du métacarpien
+    (`pronation_cmc`), puis abduction autour de l'axe porté par le métacarpien, puis flexion-extension autour de l'axe
+    fixe. `pronation=False` : les deux axes seuls (ne sert qu'à définir la pose de construction des pièces)."""
+    a = axes_cmc(p)
+    T = rot(a["C"], a["fe"], flexion).apres(rot(a["C"], a["aa"], abduction))
+    return T.apres(rot(a["C"], a["t_neutre"], pronation_cmc(flexion, abduction, p))) if pronation else T
+
+
+def cmc_de_construction(p: Parametres = PARAMS) -> tuple:
+    """Angles de CMC (flexion, abduction) de la pose de construction des pièces, depuis le neutre : le métacarpien de
+    construction est dans le plan de la paume (abduction palmaire 0) à `angle_pouce_repos_deg` de u vers −v."""
+    return (p.pouce_neutre_radial_deg - p.angle_pouce_repos_deg, -p.pouce_neutre_palmaire_deg)
+
+
+def rigide_pouce(flexion: float, abduction: float, p: Parametres = PARAMS) -> Rigide:
+    """Pièces du pouce (pose de construction) -> pouce à (flexion, abduction) de CMC depuis le neutre. La pose de
+    construction est définie par les deux axes SEULS (sans pronation) : au neutre, le pouce est exactement celui de la
+    CMC à deux axes (pronation nulle au neutre, § 10.7)."""
+    return rigide_cmc(flexion, abduction, p).apres(rigide_cmc(*cmc_de_construction(p), p, pronation=False).inverse())
+
+
+def sens_ecartement(doigt: str) -> float:
+    """+1 si l'abduction du doigt va vers +v (cubital), −1 vers −v (radial). Abduction = s'éloigner de l'axe du
+    majeur ; pour le majeur lui-même, abduction = vers l'index (radiale), adduction = vers l'annulaire (cubitale)."""
+    return -1.0 if doigt in ("index", "majeur") else 1.0
+
+
+def axe_ecartement(doigt: str) -> Vec:
+    """Axe de l'écartement à la MCP, fixe dans la paume, ±w : un angle > 0 (abduction) amène u vers sens × v."""
+    return scale(repere()["w"], -sens_ecartement(doigt))
 
 
 def centres_pouce(p: Parametres = PARAMS) -> dict:
@@ -226,6 +315,10 @@ class Rigide:
     def maillage(self, m: Maillage) -> Maillage:
         return Maillage(tuple(self.point(q) for q in m.sommets), m.faces, dict(m.meta))
 
+    def inverse(self) -> "Rigide":
+        Rt = tuple(tuple(self.R[j][i] for j in range(3)) for i in range(3))
+        return Rigide(Rt, scale(appliquer(Rt, self.t), -1.0))
+
     def miroir(self) -> "Rigide":
         """S T S, S = symétrie par X = 0 : la transformation du côté droit."""
         S = (-1.0, 1.0, 1.0)
@@ -251,10 +344,18 @@ def angles_pouce(flexion_mcp: float) -> dict:
 def transformations(pose: dict | None, p: Parametres = PARAMS, cote: str = "L") -> dict:
     """Transformation de chaque os de la main (repère squelette), l'os `main` fixe.
 
-    pose : {"doigts": {doigt: t_ipp} | ou {doigt: {"mcp": a, "ipp": b, "ipd": c}} (angles libres, mesures),
-            "pouce": {"opposition": α, "flexion": β} ou {"opposition": α, "pouce_mcp": a, "pouce_ip": b}}.
+    pose : {"doigts": {doigt: t_ipp} | ou {doigt: {"mcp": a, "ipp": b, "ipd": c, "ecart": e}} (angles libres),
+            "pouce": {"cmc_flexion": φ, "cmc_abduction": α, "flexion": β}
+                     ou {"cmc_flexion": φ, "cmc_abduction": α, "pouce_mcp": a, "pouce_ip": b}}.
+    `ecart` : écartement à la MCP (abduction > 0, `sens_ecartement`), appliqué avant la flexion (axe fixe dans la
+    paume, la flexion tourne autour de l'axe v emporté). Pouce : angles de CMC depuis la position NEUTRE ; la pose
+    vide met le pouce au neutre (le repos), pas dans la pose de construction des pièces (§ 10).
     """
     pose = pose or {}
+    if "opposition" in (pose.get("pouce") or {}):
+        raise ValueError("B5 n'a plus d'axe d'opposition (FR3DV2-26 § 10) : cmc_flexion + cmc_abduction")
+    if "pronation" in (pose.get("pouce") or {}):
+        raise ValueError("la pronation du pouce n'est pas un degré de liberté : elle suit la CMC (FR3DV2-26 § 10.7)")
     r = repere()
     k = r["v"]
     out = {"main": Rigide()}
@@ -262,14 +363,14 @@ def transformations(pose: dict | None, p: Parametres = PARAMS, cote: str = "L") 
         x = (pose.get("doigts") or {}).get(d, 0.0)
         ang = x if isinstance(x, dict) else angles_doigt(x)
         c = centres_doigt(d, p)
-        T = Rigide()
+        T = rot(c["mcp"], axe_ecartement(d), ang.get("ecart", 0.0))
         for j, ph in zip(JOINTS, PHALANGES):
             T = T.apres(rot(c[j], k, ang.get(j, 0.0)))
             out[f"{d}_{ph}"] = T
     pp = pose.get("pouce") or {}
     rp, cp = repere_pouce(p), centres_pouce(p)
     ang = angles_pouce(pp["flexion"]) if "flexion" in pp else {j: pp.get(j, 0.0) for j in ("pouce_mcp", "pouce_ip")}
-    T = rot(rp["C"], rp["a"], pp.get("opposition", 0.0))
+    T = rigide_pouce(pp.get("cmc_flexion", 0.0), pp.get("cmc_abduction", 0.0), p)
     out["pouce_mc"] = T
     T = T.apres(rot(cp["pouce_mcp"], rp["k"], ang["pouce_mcp"]))
     out["pouce_p1"] = T
@@ -353,7 +454,7 @@ def _pieces_gauche(p: Parametres) -> list[tuple[str, str, Maillage]]:
                 suivant = c[noms[i + 1]]
                 out.append((f"{d}_{ph}", os_ph, _barre(debut, add(suivant, scale(u, -dp)), rr, seg)))
             os_prec = os_ph
-    # --- pouce : opposition (os pouce_mc sur l'axe de la paume), puis MCP et IP
+    # --- pouce : CMC (os pouce_mc ; pièces dans leur axe de construction, cardan = dette § 10.6), puis MCP et IP
     rp, cp = repere_pouce(p), centres_pouce(p)
     C, a, t, n, k = rp["C"], rp["a"], rp["t"], rp["n"], rp["k"]
     lm = p.longueur_manchon_cmc
@@ -441,9 +542,26 @@ def mouvements() -> list[Mouvement]:
     couplée, cible = celle de l'IPP), deux pour le pouce."""
     v = repere()["v"]
     out = [Mouvement(f"{d}_flexion", v, CIBLES_FLEXION["ipp"], tuple(f"{d}_{ph}" for ph in PHALANGES)) for d in DOIGTS]
-    out += [Mouvement("pouce_opposition", repere_pouce()["a"], 0.0, POUCE_OS),
+    out += [Mouvement(f"{d}_ecartement", axe_ecartement(d), PARAMS.butee_ecartement(d),
+                      tuple(f"{d}_{ph}" for ph in PHALANGES)) for d in DOIGTS]
+    a = axes_cmc()
+    out += [Mouvement("pouce_cmc_flexion", a["fe"], PARAMS.butee_cmc("flexion"), POUCE_OS),
+            Mouvement("pouce_cmc_abduction", a["aa"], PARAMS.butee_cmc("abduction"), POUCE_OS),
             Mouvement("pouce_flexion", repere_pouce()["k"], CIBLES_POUCE["pouce_mcp"], POUCE_OS[1:])]
     return out
+
+
+def bornes_pouce(p: Parametres = PARAMS) -> dict:
+    """Domaines admissibles des deux angles de CMC (depuis le neutre)."""
+    return {"cmc_flexion": (-p.butee_cmc("extension"), p.butee_cmc("flexion")),
+            "cmc_abduction": (-p.butee_cmc("adduction"), p.butee_cmc("abduction"))}
+
+
+def pronation_max(p: Parametres = PARAMS) -> float:
+    """Plus grande |pronation| de la loi sur le domaine admissible de la CMC : la loi est linéaire, son extremum est à
+    un coin du rectangle des butées (§ 10.7)."""
+    bp = bornes_pouce(p)
+    return max(abs(pronation_cmc(f, a, p)) for f in bp["cmc_flexion"] for a in bp["cmc_abduction"])
 
 
 MOUVEMENTS = mouvements()

@@ -8,6 +8,12 @@
 Mesure seulement : rien n'est déplacé dans le dépôt (ni pose de référence, ni B5, ni silhouette). Les points de peau sont
 ceux de la passe 2 (§ 7), relus. Étape 1 : repère rigide du poignet (Kabsch sur W + 4 MCP). Étape 2 : angles des doigts
 dans les butées admissibles de B5. Distances signées (positives hors du corps) au maillage de la silhouette, à trois états.
+
+FR3DV2-26 § 10 : l'axe d'opposition n'existe plus. Le pouce a la CMC en selle à deux axes (`pouce_cmc_flexion`,
+`pouce_cmc_abduction`, depuis la position neutre) et chaque doigt long a l'écartement à la MCP (`<doigt>_ecart`) : ce sont
+des degrés de liberté de placement, ajustés à l'étape 2 dans leurs butées (`fr3d.checks.main.domaines`, la même table que
+`controle_pince_dans_butees`). L'état « avant » reste la pose de référence telle quelle, pièces dans leur pose de
+construction (le pouce y est hors des butées de la CMC, § 10.3) : c'est l'état du § 7.4, reproduit.
 """
 from __future__ import annotations
 
@@ -27,6 +33,7 @@ import numpy as np  # noqa: E402
 from fr3d.articulations import b4_poignet as B4  # noqa: E402
 from fr3d.articulations import b5_main as B5  # noqa: E402
 from fr3d.checks import enveloppes as ce  # noqa: E402
+from fr3d.checks import main as cm  # noqa: E402
 
 DEBUT = time.time()
 SEUIL_RESIDU_CM = 0.22          # rayon de la phalange distale (§ 8.4)
@@ -36,7 +43,24 @@ PROXIMAL_CM = 2.0                # axe proximal du doigt : 2 premiers cm de la b
 LONGUEUR_MIN_BRANCHE_CM = 2.5    # une branche plus courte n'est pas un doigt (bosse du maillage)
 DOIGTS5 = ("pouce", "index", "majeur", "annulaire", "auriculaire")
 PH = {"pouce": ("mc", "p1", "p2"), **{d: ("p1", "p2", "p3") for d in B5.DOIGTS}}
-ELARGI = {"opposition": (-60.0, 180.0), "autre": (-45.0, 135.0)}
+ELARGI_FLEXION = (-45.0, 135.0)   # § 8.3 : charnières de flexion (MCP, IPP, IPD ; MCP et IP du pouce), inchangé
+MARGE_ELARGI_DEG = 45.0          # § 10.5 : CMC (deux axes) et écartement, domaine admissible ± 45° (même ordre que
+                                 # la marge des flexions : 44,5° au-delà de la butée d'extension et de la MCP)
+DDL_PLACEMENT = ("pouce_cmc_flexion", "pouce_cmc_abduction") + tuple(f"{d}_ecart" for d in B5.DOIGTS)
+
+
+def elargi(nom, lo, hi):
+    """Domaine élargi de la recherche « hors butée » (§ 8.3, § 10.5)."""
+    if nom in DDL_PLACEMENT:
+        return lo - MARGE_ELARGI_DEG, hi + MARGE_ELARGI_DEG
+    return ELARGI_FLEXION
+
+
+def angles_avant():
+    """Angles de l'état « avant » (pièces dans leur pose de construction) : 0 partout, sauf la CMC du pouce, dont la pose
+    de construction est à `cmc_de_construction` du neutre (§ 10.3)."""
+    fe, aa = B5.cmc_de_construction()
+    return {"pouce_cmc_flexion": fe, "pouce_cmc_abduction": aa}
 
 
 def journal(msg):
@@ -51,6 +75,8 @@ def arguments():
     p.add_argument("--peau", required=True, help="préfixe de la sortie de la passe 2 (doigts.L) : .npz et .json")
     p.add_argument("--peau-main", help="préfixe de la sortie de la passe 2 (main.L), pour lecture de l'étape 1")
     p.add_argument("--sortie", required=True)
+    p.add_argument("--sans-pronation", action="store_true",
+                   help="comparaison seulement (§ 11) : CMC à deux axes, pronation couplée mise à 0")
     return p.parse_args(argv)
 
 
@@ -121,11 +147,25 @@ def m4(rig):
 
 
 def pose_b5(angles):
-    """angles : {articulation: degrés} -> {os: 4×4} (repère squelette), angles libres (§ 8.3)."""
-    pose = {"doigts": {d: {j: angles.get(f"{d}_{j}", 0.0) for j in B5.JOINTS} for d in B5.DOIGTS},
-            "pouce": {"opposition": angles.get("pouce_opposition", 0.0), "pouce_mcp": angles.get("pouce_mcp", 0.0),
-                      "pouce_ip": angles.get("pouce_ip", 0.0)}}
-    return {o: m4(r) for o, r in B5.transformations(pose).items()}
+    """angles : {articulation: degrés} -> {os: 4×4} (repère squelette), angles libres (§ 8.3), écartement à la MCP et
+    CMC du pouce à deux axes depuis le neutre (§ 10)."""
+    return {o: m4(r) for o, r in B5.transformations(pose_de(angles)).items()}
+
+
+def pose_de(angles):
+    """{articulation: degrés} -> pose de B5 (`b5_main.transformations`)."""
+    return {"doigts": {d: {**{j: angles.get(f"{d}_{j}", 0.0) for j in B5.JOINTS}, "ecart": angles.get(f"{d}_ecart", 0.0)}
+                       for d in B5.DOIGTS},
+            "pouce": {"cmc_flexion": angles.get("pouce_cmc_flexion", 0.0),
+                      "cmc_abduction": angles.get("pouce_cmc_abduction", 0.0),
+                      "pouce_mcp": angles.get("pouce_mcp", 0.0), "pouce_ip": angles.get("pouce_ip", 0.0)}}
+
+
+def hors_des_butees(angles, p=B5.PARAMS):
+    """Angles de la pose rendue hors de leur domaine admissible (relus de la pose, comme `controle_pince_dans_butees`)."""
+    dom = cm.domaines(p)
+    return [f"{k} = {a:.3f}° hors de [{dom[k][0]} ; {dom[k][1]}]°"
+            for k, a in sorted(cm.angles_de_pose(pose_de(angles)).items()) if not dom[k][0] - 1e-9 <= a <= dom[k][1] + 1e-9]
 
 
 def appliquer(M, P):
@@ -276,6 +316,9 @@ def main():
     from mathutils import Vector  # noqa: F401
     from fr3d.blender import exploration_dummy13 as ex
     a = arguments()
+    if a.sans_pronation:   # comparaison (§ 11) : la loi de couplage annulée, la CMC redevient à deux axes seuls
+        B5.pronation_cmc = lambda flexion, abduction, p=None: 0.0
+    journal(f"pronation couplée : {'ANNULÉE (comparaison)' if a.sans_pronation else 'loi du § 10.7'}")
     sc = ex.scene_vide()
     s_obj, _, s_info = ex.silhouette(sc, Path(a.bundle), 2)
     me = s_obj.data
@@ -377,12 +420,16 @@ def main():
 
     # ---------------- étape 2 : angles, dans les butées
     p = B5.PARAMS
-    joints = [("pouce", "pouce_opposition", (0.0, 120.0), ("pouce_mc", "pouce_p1", "pouce_p2")),
-              ("pouce", "pouce_mcp", (-p.butee_extension_deg, p.butee("pouce_mcp")), ("pouce_p1", "pouce_p2")),
-              ("pouce", "pouce_ip", (-p.butee_extension_deg, p.butee("pouce_ip")), ("pouce_p2",))]
+    dom = cm.domaines(p)   # butées de B5 : flexions, écartement à la MCP, CMC à deux axes (§ 10)
+    joints = [("pouce", "pouce_cmc_flexion", dom["pouce_cmc_flexion"], B5.POUCE_OS),
+              ("pouce", "pouce_cmc_abduction", dom["pouce_cmc_abduction"], B5.POUCE_OS),
+              ("pouce", "pouce_mcp", dom["pouce_mcp"], ("pouce_p1", "pouce_p2")),
+              ("pouce", "pouce_ip", dom["pouce_ip"], ("pouce_p2",))]
     for d in B5.DOIGTS:
+        joints.append((d, f"{d}_ecart", dom[f"{d}_ecart"], tuple(f"{d}_{ph}" for ph in B5.PHALANGES)))
         for j in B5.JOINTS:
-            joints.append((d, f"{d}_{j}", (-p.butee_extension_deg, p.butee(j)), B5.os_aval(B5.os_du_joint(f"{d}_{j}"))))
+            joints.append((d, f"{d}_{j}", dom[f"{d}_{j}"], B5.os_aval(B5.os_du_joint(f"{d}_{j}"))))
+    avant_ang = angles_avant()
     sous = np.zeros(len(P), bool)
     sous[::3] = True
     angles = {}
@@ -417,13 +464,19 @@ def main():
     for cycle in range(2):
         for d, nom, (lo, hi), os_portes in joints:
             v, c = chercher(nom, lo, hi, os_portes)
-            elo, ehi = ELARGI["opposition"] if nom == "pouce_opposition" else ELARGI["autre"]
+            elo, ehi = elargi(nom, lo, hi)
             ve, cel = chercher(nom, elo, ehi, os_portes)
             angles[nom] = v
-            notes[nom] = {"domaine_admissible_deg": [lo, hi], "retenu_deg": round(v, 2), "critere_cm": round(c, 4),
-                          "meilleur_elargi_deg": round(ve, 2), "critere_elargi_cm": round(cel, 4),
-                          "hors_butee": bool(not (lo - 1e-9 <= ve <= hi + 1e-9) and cel < c - 1e-6)}
+            notes[nom] = {"domaine_admissible_deg": [lo, hi], "domaine_elargi_deg": [elo, ehi],
+                          "avant_deg": round(avant_ang.get(nom, 0.0), 3), "retenu_deg": round(v, 2),
+                          "critere_cm": round(c, 4), "meilleur_elargi_deg": round(ve, 2),
+                          "critere_elargi_cm": round(cel, 4),
+                          "hors_butee": bool(not (lo - 1e-9 <= ve <= hi + 1e-9) and cel < c - 1e-6),
+                          "bord_elargi": bool(abs(ve - elo) < 1e-9 or abs(ve - ehi) < 1e-9)}
         journal(f"angles, cycle {cycle + 1} ({time.time() - t0:.0f} s) : { {k: round(v, 2) for k, v in angles.items()} }")
+    hors = hors_des_butees(angles, p)
+    if hors:   # le mécanisme de recherche garantit le domaine ; ceci le vérifie sur la pose rendue, relue
+        raise SystemExit(f"angles rendus hors des butées de B5 : {hors}")
     Tb = pose_b5(angles)
     X2 = np.empty_like(P)
     for o in set(os_p.tolist()):
@@ -471,9 +524,11 @@ def main():
         return max(r)
 
     r_av, r_ri, r_an = residu(tab["avant"]), residu(tab["apres_rigide"]), residu(tab["apres_angles"])
-    bouges = {k: v for k, v in angles.items() if abs(v) > 0.5}
+    # « bougé » = depuis l'état avant (pose de construction des pièces : CMC à cmc_de_construction, le reste à 0)
+    deplacement = {k: v - avant_ang.get(k, 0.0) for k, v in angles.items()}
+    bouges = {k: v for k, v in deplacement.items() if abs(v) > 0.5}
     placement_present = (r_av[0] - r_an[0] >= SEUIL_RESIDU_CM) and (
-        any(abs(v) > SEUIL_ANGLE_PLACEMENT_DEG for v in angles.values()) or ang >= SEUIL_ANGLE_PLACEMENT_DEG
+        any(abs(v) > SEUIL_ANGLE_PLACEMENT_DEG for v in deplacement.values()) or ang >= SEUIL_ANGLE_PLACEMENT_DEG
         or float(np.linalg.norm(tg + Rg @ W_ref - W_ref)) >= SEUIL_RESIDU_CM)
     au_dessus = [(f, p_, tab["apres_angles"][f][p_]["p95"]) for f in DOIGTS5 for p_ in PH[f]
                  if tab["apres_angles"][f][p_] and tab["apres_angles"][f][p_]["p95"] >= SEUIL_RESIDU_CM]
@@ -488,10 +543,16 @@ def main():
                "phalange_du_residu": {"avant": f"{r_av[1]} {r_av[2]}", "apres_rigide": f"{r_ri[1]} {r_ri[2]}",
                                       "apres_angles": f"{r_an[1]} {r_an[2]}"},
                "baisse_du_residu_cm": round(r_av[0] - r_an[0], 4), "placement_present": bool(placement_present),
-               "phalanges_au_dessus_du_seuil": [{"doigt": f, "phalange": p_, "p95_cm": v} for f, p_, v in au_dessus]}
+               "phalanges_au_dessus_du_seuil": [{"doigt": f, "phalange": p_, "p95_cm": v} for f, p_, v in au_dessus],
+               # § 10.5 : la remesure demandée par « les deux » (§ 9.6) ; lecture binaire au seuil (Pepper)
+               "lecture_de_la_remesure": ("placement" if r_an[0] <= SEUIL_RESIDU_CM
+                                          else "longueurs, phalange par phalange")}
     journal(f"verdict : {verdict}")
-    art = {"ticket": "FR3DV2-26", "section": "docs/FR3DV2-26-main-doigts.md § 8 (méthode) et § 9 (chiffres)",
-           "nature": "mesure diagnostique : rien n'est modifié (pose de référence, B5, silhouette, contrôles)",
+    art = {"ticket": "FR3DV2-26",
+           "section": "docs/FR3DV2-26-main-doigts.md § 8 et § 10 (méthode), § 11 (chiffres ; § 9 : la passe sans "
+                      "écartement ni CMC à deux axes)",
+           "nature": "mesure diagnostique : rien n'est modifié (pose de référence, longueurs de B5, silhouette, "
+                     "contrôles) ; degrés de liberté de placement : CMC du pouce à deux axes, écartement à la MCP",
            "cote": "L", "points": {"source": "sortie de la passe 2 (§ 7), doigts.L, δ_s 0,1 cm, graine 26",
                                    "n": int(len(P)), "signe": "+ hors du corps (parité 3 axes, vote 2/3)"},
            "silhouette": {"info": s_info, "main": info_br, "doigts": desc_sil},
@@ -499,7 +560,21 @@ def main():
            "etape1_rigide": rigide,
            "etape2_angles": {"ordre": [n for _, n, _, _ in joints], "cycles": 2,
                              "critere": "moyenne de la distance signée (signe par la normale, sous-échantillon 1/3)",
-                             "articulations": notes, "bougees_plus_de_0_5_deg": {k: round(v, 2) for k, v in bouges.items()},
+                             "depart": "pose vide de B5 (pouce au neutre, doigts à 0)",
+                             "etat_avant": {k: round(v, 3) for k, v in avant_ang.items()},
+                             "domaine_elargi": {"flexions": list(ELARGI_FLEXION),
+                                                "cmc_et_ecartement": f"admissible ± {MARGE_ELARGI_DEG}°"},
+                             "articulations": notes,
+                             "bougees_plus_de_0_5_deg_depuis_avant": {k: round(v, 2) for k, v in bouges.items()},
+                             "angles_hors_des_butees_de_B5": hors,
+                             # § 10.7 : la pronation n'est pas ajustée, elle suit la CMC (loi de couplage)
+                             "pronation_couplee": {
+                                 "annulee_pour_comparaison": bool(a.sans_pronation),
+                                 "loi": "psi = kf * cmc_flexion + ka * cmc_abduction",
+                                 "kf": p.pronation_par_flexion, "ka": p.pronation_par_abduction,
+                                 "psi_retenue_deg": round(B5.pronation_cmc(angles.get("pouce_cmc_flexion", 0.0),
+                                                                           angles.get("pouce_cmc_abduction", 0.0), p), 3),
+                                 "psi_max_sur_les_butees_deg": round(B5.pronation_max(p), 3)},
                              "couplage_B5_observe": couplage},
            "distances_cm": tab, "bout_des_doigts_apres_angles_cm": bouts, "tiers_par_os_apres_angles": tiers,
            "paume_main_L": paume, "verdict": verdict, "duree_s": round(time.time() - DEBUT, 1)}

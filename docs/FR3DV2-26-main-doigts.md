@@ -659,3 +659,227 @@ silhouette).
    charnière suivante, pas le corps de la phalange.
 4. **Une révision possible de la méthode** (à Pepper) : critère d'angle restreint au doigt correspondant de la silhouette
    (distance à la ligne médiane de sa branche), pour que le pouce et l'auriculaire ne s'enroulent pas dans la paume.
+
+## 10. Écartement à la MCP et CMC du pouce en selle à deux axes — méthode (écrite avant tout chiffre du recalage)
+
+*Décision de méthode, commitée avant la remesure du § 11.* Elle répond aux observations 1 et 2 du § 9.6 : l'écartement des
+doigts n'était pas un degré de liberté de B5, et le pouce n'avait qu'un axe (l'opposition), choisi pour la pince. Rien
+d'autre ne change dans B5 : ni longueurs, ni rayons, ni butées de flexion, ni pièces, ni pose de référence, ni contrôle
+existant. Code : `fr3d/articulations/b5_main.py`, `fr3d/checks/main.py`, `fr3d/blender/recalage_main.py`, `build.py`
+(contrôles B5 2, 5, 6), `tests/test_main.py`.
+
+### 10.1 La décision
+
+- **Écartement à la MCP** (abduction / adduction) pour l'index, le majeur, l'annulaire et l'auriculaire : une rotation
+  autour d'un axe **fixe dans la paume**, ±w (normale à la paume), par le centre de la MCP, appliquée **avant** la
+  flexion (la flexion tourne ensuite autour de l'axe v emporté). Abduction > 0 = s'éloigner de l'axe du majeur ; pour le
+  majeur, abduction = vers l'index (`b5_main.sens_ecartement`). Mouvements `<doigt>_ecartement`, pose
+  `{"doigts": {d: {..., "ecart": e}}}`.
+- **CMC du pouce en selle, deux axes** concourants en C (le centre de la CMC, inchangé) : **flexion-extension** autour
+  d'un axe fixe dans la paume (−w ; flexion > 0 amène le métacarpien à travers la paume, côté cubital) et
+  **abduction-adduction** autour d'un axe porté par le métacarpien (t_neutre × w ; abduction > 0 = abduction palmaire,
+  le métacarpien quitte le plan de la paume). L'abduction est appliquée d'abord, puis la flexion-extension (axe FE dans le
+  trapèze, axe AA dans la base du métacarpien, Hollister et al. 1992 ; simplifiés ici en deux axes orthogonaux
+  concourants). Mouvements `pouce_cmc_flexion`, `pouce_cmc_abduction` ; pose `{"pouce": {"cmc_flexion": φ,
+  "cmc_abduction": α, ...}}`, angles **depuis la position neutre**.
+- **L'axe d'opposition est supprimé** : l'opposition est la combinaison des deux axes. Une pose qui donne encore
+  `"opposition"` lève `ValueError` (test rouge `test_rouge_opposition_refusee`). La rotation axiale propre du métacarpien
+  (pronation du pouce) n'est pas un degré de liberté : c'est une **loi de couplage** des deux axes (§ 10.7, décision
+  du 2026-12-09).
+
+### 10.2 Les valeurs et leurs sources
+
+| degré de liberté | butées (depuis le neutre) | source |
+|---|---|---|
+| CMC flexion-extension | ±26,5° (arc 53°) | Cooney et al. 1981 (arc FE moyen du trapézo-métacarpien), partagé également de part et d'autre du neutre |
+| CMC abduction-adduction | ±21,0° (arc 42°) | Cooney et al. 1981 (arc AA moyen), partagé également |
+| écartement index | ±20° | Pepper |
+| écartement majeur | ±10° | Pepper |
+| écartement annulaire | ±15° | Pepper |
+| écartement auriculaire | ±20° | Pepper |
+
+Le partage symétrique des arcs de Cooney autour du neutre est un **choix de conception** (Cooney donne des arcs, pas leur
+répartition). Ces butées sont des **domaines admissibles** (`b5_main.bornes_pouce`, `fr3d.checks.main.domaines`) : aucune
+pièce ne les matérialise encore (§ 10.6).
+
+### 10.3 La position neutre, et pourquoi le repos n'est plus la pose de construction des pièces
+
+- **Neutre** (le repos du pouce) : le métacarpien à **15° d'abduction radiale** (dans le plan de la paume, vers −v) et
+  **30° d'abduction palmaire** (vers +w) depuis u, l'axe du 2ᵉ métacarpien (`pouce_neutre_radial_deg`,
+  `pouce_neutre_palmaire_deg`). Ces deux valeurs sont un choix de conception (pouce de repos hors du plan de la paume),
+  pas une mesure sourcée.
+- **Pose de construction** des pièces du pouce (inchangée, « bind pose ») : le métacarpien à 60° de u vers −v **dans** le
+  plan de la paume (`angle_pouce_repos_deg`), soit, en angles de CMC depuis le neutre, **(flexion −45°, abduction −30°)**
+  (`b5_main.cmc_de_construction`). C'est **hors des butées** de Cooney (−45 < −26,5 ; −30 < −21) : la pose de construction
+  n'est pas une pose admissible. Le repos ne peut donc plus être la pose de construction : **la pose vide de
+  `transformations` met le pouce au neutre** (`rigide_pouce` = CMC(φ, α) ∘ CMC(construction)⁻¹ ; à φ, α = construction,
+  c'est l'identité, test `test_repos_pouce_au_neutre`).
+- Conséquence pour les mesures de butée et le poing (`fr3d/checks/main.py`) : le reste de la main est **posé au repos**
+  (pouce au neutre), plus pris dans la pose de construction.
+- Conséquence pour le recalage : l'état « **avant** » reste la pose de référence telle quelle, pièces dans leur pose de
+  construction — c'est l'état du § 7.4, et les points de peau y ont été échantillonnés ; il doit redonner **14 910 points
+  hors du corps sur 16 950, max 4,51 cm** (contrôle de reproduction). Le « déplacement » d'une articulation (§ 8.4, seuil
+  de 5°) se compte **depuis l'état avant** : pour la CMC, depuis (−45°, −30°).
+
+### 10.4 Preuve exigée : la pince pouce-index reste atteignable dans ces butées
+
+**État au 2026-12-09, avant la pronation (CMC à deux axes seuls) : la preuve n'est PAS faite.** Ce paragraphe est la
+référence « avant » ; la décision qui en sort est au § 10.7, les chiffres « après » au § 11.
+
+- `resoudre_pince` (Gauss-Newton, 4 inconnues bornées) trouve une pince **exacte dans les butées** aux trois longueurs
+  (× 1,0 : résidu 1·10⁻⁶ cm, index t 64,3°, CMC flexion −20,7° / abduction −1,4°, flexion du pouce 52,3° ; × 0,9 et
+  × 1,1 : résidu 0) ; `controle_pince_dans_butees` est vide ; aucune interpénétration.
+- **Mais le contrôle existant « bout à bout » échoue** (build B5 5, `test_pince_survit_aux_longueurs`) : le face à face
+  vaut **108,4°** (× 1,0), 110,2° (× 0,9), 106,5° (× 1,1), pour un seuil < 90° (ancienne pince à l'opposition : 17,4°).
+  Le pouce touche le bout de l'index par le côté, pas pulpe en face.
+- **Ce n'est pas le choix du solveur** : 300 départs répartis sur tout le domaine (t, CMC FE, CMC AA, flexion) donnent
+  299 pinces exactes ; leur face à face va de **102,6°** à 114,4°. Aucune n'est sous 90°.
+- **Pourquoi** (explorations de diagnostic, butées élargies **pour lecture seulement**, rien n'est changé dans B5) :
+  - CMC élargie à ±70° (FE) / ±60° (AA) : 225 pinces exactes, face à face minimal **toujours 102,6°**, à la borne
+    flexion du pouce = 0 ;
+  - CMC élargie à ±90° autour de l'ancienne pince : face à face **51,5°**, mais à CMC **flexion −90°** (extension, la
+    borne de l'exploration), abduction +44,5°, flexion du pouce 59,4°.
+  - L'ancienne pince (opposition 101,2°) mettait le métacarpien presque perpendiculaire à la paume (composante sur w :
+    0,999), soit ≈ (flexion −74°, abduction +57°) depuis le neutre en direction du métacarpien.
+  Une pince en face n'existe donc, avec ces deux axes et ce neutre, qu'à **70–90° d'extension de CMC**, trois fois l'arc
+  de Cooney (26,5°). Ce n'est pas la largeur des butées qui manque d'abord, c'est la géométrie (neutre et orientation
+  des axes, absence de rotation axiale du métacarpien qui oriente le plan de flexion MCP / IP du pouce).
+- **Le test rouge `test_rouge_pouce_sans_flexion` ne rougit plus** : avec la MCP et l'IP du pouce bloquées à 2°, la
+  pince est encore trouvée exacte (`ok` vrai). Les deux axes de CMC suffisent à poser le bout du pouce devant le bout de
+  l'index, par le côté : le résidu seul (position) ne distingue plus une pince d'un contact latéral ; il faut le face à
+  face dans le critère de réussite de la pince.
+- Rien n'a été ajusté (ni butée, ni neutre, ni longueur) pour faire passer le contrôle. Ce qui peut lever le blocage
+  (décision Pepper, pas prise ici) : la **position neutre** (choix de conception, § 10.3) ou la **répartition** des arcs
+  de Cooney autour du neutre ; la **rotation axiale** du métacarpien (non modélisée) ; ou la définition du critère
+  « face à face < 90° » pour une CMC à deux axes.
+
+### 10.5 Le recalage avec les nouveaux degrés de liberté (`recalage_main.py`)
+
+- **Degrés de liberté ajustés à l'étape 2** (§ 8.3), en plus des flexions : `pouce_cmc_flexion`, `pouce_cmc_abduction`
+  (ils portent pouce_mc, p1, p2), et `<doigt>_ecart` pour les quatre doigts longs (il porte p1, p2, p3). Ce sont des
+  degrés de liberté de **placement** : ils sont ajustés, jamais figés à zéro.
+- **Ordre** : pouce (CMC flexion, CMC abduction, MCP, IP), puis chaque doigt (écartement, MCP, IPP, IPD) — du proximal au
+  distal, deux cycles. **Départ** : la pose vide de B5 (pouce au neutre, doigts à 0).
+- **Domaines admissibles** : la table unique `fr3d.checks.main.domaines` (flexions du § 8.3 inchangées ; écartement et CMC
+  du § 10.2) — la même que celle de `controle_pince_dans_butees`.
+- **Domaine élargi** (note `hors butée`, § 8.3) : flexions inchangées ([−45 ; 135]°) ; CMC et écartement : **domaine
+  admissible ± 45°** (CMC FE [−71,5 ; 71,5], AA [−66 ; 66] ; écartement index [−65 ; 65], etc.). L'ancien domaine
+  élargi de l'opposition ([−60 ; 180]°) disparaît avec elle. Comme avant, le meilleur angle élargi ne sert qu'à la note ;
+  l'angle retenu est le meilleur **dans** le domaine admissible.
+- **Contrôle sur la pose rendue** : après les deux cycles, chaque angle de la pose est relu (`angles_de_pose`) et comparé
+  à son domaine ; un seul angle hors butée **arrête le calcul** (rien n'est écrit). La liste (vide) est dans l'artefact.
+- **Lecture du résidu** : le § 9.6 avait conclu « les deux : corriger le placement d'abord, et remesurer ». Cette passe
+  **est** la remesure. Lecture au seuil **0,22 cm** (Pepper) : résidu de la main ≤ 0,22 cm → **placement** ; > 0,22 cm →
+  et seulement alors, on regarde les **longueurs phalange par phalange**. La branche du § 8.4 est aussi recalculée et
+  écrite (`verdict.branche`) ; la lecture de la remesure est `verdict.lecture_de_la_remesure`.
+- **Reportés, pas traités ici** : le critère (b) (frange sous 0,05 cm, § 7.2) et la paume vidée par la cuisse (§ 7.4).
+
+### 10.6 Dette assumée
+
+- **Les pièces de la CMC** (`pouce_cmc_axe`, `pouce_cmc_bras` sur la paume ; `pouce_cmc_manchon` sur pouce_mc) restent
+  dans leur axe de construction (`AXE_PIECES_CMC`, l'ancien axe d'opposition). Le manchon suit le métacarpien et n'est
+  plus coaxial à l'axe dès que la CMC bouge ; la paire paume / pouce_mc étant exclue du contrôle d'interpénétration (elles
+  partagent l'articulation), ce désalignement n'est pas vu. **Leur réalisation mécanique en cardan (deux axes) reste une
+  dette.**
+- **L'écartement n'a pas de pièce** : les chapes MCP (joues, tenon) sont dessinées pour la flexion seule ; les butées
+  d'écartement sont des domaines, pas des contacts bec / pont mesurés.
+- **La position neutre** (15°, 30°) est un choix de conception, pas une mesure sourcée.
+- **La pronation n'a pas de pièce** : elle tourne le métacarpien autour de son axe propre, que le manchon de la CMC
+  (axe de construction) ne porte pas. Mécaniquement, un cardan à deux axes ne la donne pas : il faut une troisième
+  liaison (rotule à deux butées et un doigt de guidage, ou une came qui impose ψ(φ, α)). **Dette mécanique des pièces.**
+- **La loi de couplage (§ 10.7) est géométrique, pas mesurée** : son signe en flexion est l'opposé de celui des mesures
+  in vivo, et sa borne (24°) n'est pas une valeur de la littérature.
+
+### 10.7 La pronation du pouce, loi de couplage de la CMC (décision du 2026-12-09, écrite avant les chiffres du § 11)
+
+*Décision de Tony (2026-12-09, 12:41) : « On ajoute la pronation ». Précision de Pepper (12:47), contraignante : la
+pronation est une fonction de la flexion et de l'abduction de la CMC, nulle au neutre, jamais choisie par le solveur ; la
+loi et ses bornes s'écrivent ici, avec les chiffres.* Code : `b5_main.pronation_cmc`, `rigide_cmc`, `pronation_max` ;
+`fr3d/checks/main.py` (`resoudre_pince`) ; tests `TestPronation`, `TestReferenceOpposition`.
+
+**Ce qu'est la pronation dans le modèle.** Une rotation d'angle ψ du métacarpien du pouce **autour de son axe propre**
+(`t_neutre`, par C), appliquée **avant** l'abduction et la flexion-extension :
+`CMC(φ, α) = FE(φ) ∘ AA(α) ∘ AX(ψ(φ, α))`. **ψ > 0 = pronation** : elle tourne la pulpe du pouce (la direction de flexion
+MCP / IP, `n`) vers les doigts (au neutre, ψ = +20° fait passer la composante de `n` sur v de 0,775 à 0,930 et sur u de
+−0,158 à +0,030 : la pulpe se tourne vers la pulpe de l'index fléchi). La pose de construction des pièces reste définie
+par les deux axes seuls (`rigide_cmc(..., pronation=False)`), si bien qu'**au neutre le pouce est exactement celui de la
+CMC à deux axes** (test `test_nulle_au_neutre`).
+
+**La loi retenue : linéaire, sans terme constant.**
+
+> ψ(φ, α) = k_f · φ + k_a · α, avec **k_f = −0,5** et **k_a = +0,5**, soit **ψ = 0,5 · (α − φ)** (degrés)
+
+- **Nulle au neutre** : ψ(0, 0) = 0, sans décalage (pas de terme constant).
+- **Fonction des deux axes**, pas un degré de liberté : aucune pose ne la donne (`"pronation"` dans une pose lève
+  `ValueError`), le solveur de la pince garde **4 inconnues** (t de l'index, φ, α, flexion du pouce), aucun mouvement
+  `pouce_pronation` n'existe (test `test_pas_un_degre_de_liberte`).
+- **Pourquoi linéaire** : c'est le premier ordre d'un couplage autour du neutre, et la seule forme qui ne demande aucun
+  paramètre de plus que les deux pentes ; les données in vivo disponibles (Crisco et al. 2015, ci-dessous) décrivent la
+  rotation couplée comme **proportionnelle** à l'amplitude de la rotation du métacarpien (rotation axiale = θ · sin(ele),
+  ele fonction de la seule direction du mouvement) — c'est-à-dire linéaire dans chaque direction.
+- **Pourquoi ces signes — la géométrie, pas la littérature, et c'est une dette.** Les mesures in vivo couplent la
+  rotation interne (pronation) à la **flexion et** à l'**abduction** (Crisco et al. 2015, J Biomech Eng 137(10):101002 :
+  « the flexion (90 deg) and abduction (180 deg) screw axes were both positive, … coupled with internal rotation » ; leur
+  harmonique, amplitude 36,6°, déphasage −2,347 rad, donne ele ≈ +26° en flexion pure et en abduction pure, soit environ
+  **0,44° de rotation interne par degré** — c'est mon calcul sur leur tableau 1, pas un chiffre du texte). **La loi
+  anatomique (k_f = k_a = +0,44) a été essayée dans ce modèle : la pince exacte la plus face à face vaut 102,6° à × 1,0
+  (106,1° à × 0,9, 99,6° à × 1,1), à CMC (+22,6°, +7,3°)** — elle échoue au seuil de 90°, comme sans pronation. La raison
+  est géométrique : avec le neutre de B5 (15° radial, 30° palmaire, § 10.3, choix de conception non sourcé) et ses deux
+  axes orthogonaux, la direction de la CMC qui amène la pulpe du pouce vers la pulpe de l'index est **l'extension avec
+  l'abduction palmaire** (la pince à deux axes est déjà à φ ≈ −21°, § 10.4) ; c'est donc là que la pronation doit
+  croître. La loi retenue garde le signe anatomique sur l'abduction (k_a > 0) et prend sur la flexion le signe que la
+  géométrie impose (k_f < 0). Ce désaccord de signe avec les mesures in vivo dit que **le neutre et l'orientation des
+  axes de B5 ne sont pas anatomiques** ; le corriger (axes de Hollister non orthogonaux, neutre mesuré) est une dette, pas
+  traitée ici.
+- **Pourquoi 0,5** : la plus petite pente « ronde », égale en valeur absolue sur les deux axes, qui passe le contrôle du
+  face à face aux trois tirages de longueur avec une marge d'environ 10°. Lois balayées (face à face de la pince
+  exacte la plus en face trouvée, × 0,9 / 1,0 / 1,1, exploration pour lecture ; † = premier solveur, sans la descente
+  `_affiner_face`, donc une borne haute) : (k_f, k_a) = (0, 0) → 110,2 / 108,4 / 106,5° ; (+0,44, +0,44) → 106,1 /
+  102,6 / 99,6° ; (0, +0,44) → 106,8 / 109,0 / 99,6° ; (0, +1)† → 97,5 / 104,9 / 108,4° ; (−0,3, +0,6)† → 86,8 /
+  88,7 / 86,9° ; (−0,4, +0,4) → 86,4 / 86,0 / 85,5° (marge < 5°) ; **(−0,5, +0,5) → 80,6 / 80,4 / 80,0°** ; (−1, 0) →
+  75,2 / 74,3 / 73,4°, mais ne dépend que d'un axe (refusé : Pepper demande une fonction des deux). La pente n'est pas
+  une mesure : c'est le choix de conception le plus petit, au pas de 0,1, qui tient le contrat avec 10° de marge.
+
+**Les bornes, avec les chiffres.**
+
+| grandeur | valeur | où |
+|---|---|---|
+| domaine de la CMC (inchangé, § 10.2) | φ ∈ [−26,5 ; +26,5]°, α ∈ [−21 ; +21]° | Cooney et al. 1981 |
+| **pronation maximale** atteinte par la loi | **+23,75°** | au coin **(φ = −26,5° extension, α = +21° abduction)** |
+| supination maximale (ψ minimal) | −23,75° | au coin (φ = +26,5° flexion, α = −21° adduction) |
+| au neutre | 0° | (0, 0) |
+| **borne retenue** `butee_pronation_deg` | **24°** (|ψ| ≤ 24° sur tout le domaine) | contrôlée par `test_borne_atteinte_dans_les_butees` |
+
+**Source de la borne — il n'y en a pas de fiable pour ce modèle, je le dis.** Cooney et al. 1981 (J Bone Joint Surg Am
+63(9):1371-1381) donnent un **arc de rotation axiale de 17°** au trapézo-métacarpien (chiffre lu dans les résumés, le
+texte complet n'a pas pu être relu, lien mort) : notre ±23,75° le dépasse (arc 47,5°). Crisco et al. 2015 donnent une
+enveloppe in vivo où la rotation du métacarpien atteint θ = 77° et ele ≈ 36,6° vers l'opposition, soit une rotation
+interne de l'ordre de 77 × sin(36,6°) ≈ 46° (mon calcul) : notre borne est dedans. Les deux sources ne mesurent pas la
+même chose (in vitro / in vivo, axes différents) et aucune ne donne une butée de pronation pour une CMC à deux axes
+orthogonaux. **La borne de 24° est donc la borne de la loi elle-même (son maximum sur les butées de Cooney, arrondi),
+pas une butée de la littérature — dette documentée.** Une valeur « prudente » plus petite (l'arc de Cooney partagé,
+±8,5°) a été regardée : à pronation constante de 8,5°, la pince la plus face à face vaut encore 93,7° (échec) ; il faut
+≈ 15° de pronation à la pince pour passer sous 90° (exploration à pronation imposée, pour lecture seulement).
+
+**Ce que la pronation ne peut pas faire — le test rouge du pouce sans flexion.** Pouce droit (MCP = IP = 0) : son bout
+est **sur l'axe propre du métacarpien**, la pronation tourne le pouce autour de cet axe et **ne déplace pas son bout**
+(test `test_le_bout_du_pouce_droit_ne_depend_pas_de_la_pronation`). Le résidu de position de `test_rouge_pouce_sans_flexion`
+(MCP et IP bloquées à 2°) est donc **indépendant de toute loi de pronation** : il vaut 1·10⁻⁶ cm avec ou sans elle. Ce
+que la pronation change, c'est l'orientation ; et un pouce droit, quelle que soit la loi, touche par le côté (face à face
+≥ 102,6°). Le contrat demandait « résidu ≥ 0,001 cm et `ok` faux » : **la moitié « résidu ≥ 0,001 » n'est pas tenable
+par une pronation, par construction.** Ce qui rend le test rouge, sans le toucher, est la définition de la pince :
+
+**La pince est bout à bout : `ok` = exacte ET face à face < 90°.** `resoudre_pince` renvoie `ok` vrai seulement si le
+résidu est < 1·10⁻³ cm **et** le face à face < 90° (le seuil du build B5 5 et de `test_pince_survit_aux_longueurs`,
+inchangé, `FACE_A_FACE_MAX_DEG`) ; `exacte` garde la position seule. Rien n'est relâché : c'est le critère déjà exigé par
+le build, mis dans la définition de la réussite (§ 10.4 l'avait demandé : « il faut le face à face dans le critère de
+réussite de la pince »). Le solveur, lui, cherche mieux : après les départs, la meilleure pince exacte est descendue
+**le long de la famille des pinces exactes** (4 inconnues, 3 équations) vers le face à face le plus petit
+(`_affiner_face` : pas dans le noyau du jacobien, reprojection de Gauss-Newton, bornes respectées), pour qu'un échec
+dise « le modèle ne le permet pas » et pas « le solveur ne l'a pas trouvé ».
+
+**Ce qui est vérifié (§ 11, chiffres) :** les quatre points du contrat — face à face < 90° aux trois longueurs ; position
+inchangée (résidu ~0, bouts à 0,05 cm ± 0,0005) ; aucun angle hors bornes (`controle_pince_dans_butees`, avec ψ ≤ 24°) ;
+`test_rouge_pouce_sans_flexion` rouge, tel quel — et l'ancien modèle `opposition` (commit `21c6769`, relu par
+`git archive`, test `test_opposition_21c6769`) qui doit reproduire 17,38° ± 0,1 à × 1,0. Puis le recalage B5 (§ 10.5)
+refait avec la pronation couplée, comparé à **1,73 cm** (§ 9.6).
