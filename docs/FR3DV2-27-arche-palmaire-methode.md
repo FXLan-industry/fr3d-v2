@@ -606,3 +606,24 @@ CMC 5°.
 - **Comparaison au tableau 0.1** (lecture, pas un recalcul) : le dernier modèle mesuré avant P1 (§ 11.9) donnait
   2,45 / 2,34 / 2,27 (annulaire) et 3,43 / 3,10 / 2,81 (auriculaire) ; M0 donne 2,39 / 2,29 / 2,22 et 3,42 / 3,15 /
   2,90. Écart −0,06 à +0,09 cm.
+
+### 7.2 M1 — le majeur et l'index, même solveur, pour lecture
+
+`python -m fr3d.checks.mesure_arche m1 --processus 2` → `fr3d/articulations/mesures_arche_m1.json` (173,3 s). Index :
+`cm.resoudre_pince` (la pince) ; majeur : `cm.resoudre_opposition("majeur")`. Même diagnostic qu'en M0.
+
+| doigt | × | résidu (cm) | vecteur (u ; v ; w) cm | face à face | t (°) | CMC fl. / abd. (°) | flex. pouce (°) | bornes actives | `controle_opposition` |
+|---|---|---|---|---|---|---|---|---|---|
+| index | 0,9 | 1·10⁻⁶ | 0 ; 0 ; 0 | **86,83°** | 49,45 | 16,66 / 22,0 | 27,54 | CMC abduction (haute) | vide (conforme) |
+| index | 1,0 | 1·10⁻⁶ | 0 ; 0 ; 0 | **84,64°** | 50,76 | 16,12 / 22,0 | 27,01 | idem | vide |
+| index | 1,1 | 2·10⁻⁶ | 0 ; 0 ; 0 | **82,56°** | 51,90 | 15,52 / 22,0 | 26,74 | idem | vide |
+| majeur | 0,9 | **1,360** | +0,255 ; −0,723 ; −1,124 | 82,19° | 51,57 | 21,5 / 22,0 | 31,96 | CMC flexion, CMC abduction (hautes) | non atteinte |
+| majeur | 1,0 | **1,386** | +0,511 ; −0,736 ; −1,058 | 80,24° | 53,23 | 21,5 / 22,0 | 29,62 | idem | non atteinte |
+| majeur | 1,1 | **1,390** | +0,547 ; −0,583 ; −1,137 | 78,94° | 54,11 | 21,5 / 22,0 | 29,06 | idem | non atteinte |
+
+- **Index** : la pince publiée est retrouvée à l'identique (86,83 / 84,64 / 82,56°, bouts à 0,05 cm, marge CMC
+  5,00° sur l'abduction) — contrôle du banc de mesure.
+- **Majeur : non atteint aux trois longueurs**, résidu 1,36–1,39 cm, CMC du pouce sur ses deux bornes hautes ; le
+  résidu **ne baisse pas** quand la main s'allonge (1,360 → 1,386 → 1,390), contrairement à l'annulaire et à
+  l'auriculaire. Son vecteur est dominé par **w** (−1,06 à −1,14 cm), v vient après (−0,58 à −0,74 cm).
+- **Gradient de portée** (résidu à × 1,0) : index 0 → majeur 1,39 → annulaire 2,29 → auriculaire 3,15 cm.
