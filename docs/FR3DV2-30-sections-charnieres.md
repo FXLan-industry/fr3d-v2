@@ -1596,3 +1596,44 @@ le même outil, sur la même peau.)
 - La MCP de l'auriculaire (`s` 0,87 provisoire) : limite connue, inchangée, reprise avec FR3DV2-27.
 - La CMC du pouce n'est pas une charnière construite par `charniere` (axe + manchon, cardan, dette § 10.6) : le
   contrôle ne la balaie pas.
+
+### 18.8 Les neuf cas, un par un (remesurés avant la régénération d'`enveloppes.json`)
+
+Condition posée par Pepper : aucune régénération sur une pièce retouchée dont l'épaisseur restante passerait sous
+0,10 cm. Chaque chiffre ci-dessous est **remesuré** dans cette passe, pas recopié :
+
+- **jeu avant / angle** : `fr3d.checks.jeux.balayer` (le contrôle de `f7f6332`, inchangé depuis) sur la géométrie de
+  `c8734a4` ; **jeu après** : le même balayage sur `2ba6dbf` ; les deux côtés, G = D au chiffre près partout ;
+- **jeu radial** : lu sur les pièces (plus petit rayon des sommets de l'alésage − plus grand rayon de l'axe) ;
+- **épaisseur restante** : lue **sur le maillage** de la pièce retouchée (étendue des sommets du méplat le long de la
+  normale à la face retouchée ; pour le tenon, rayon du tenon − alésage lu sur les sommets) — égale à la formule
+  du § 18.4 partout (palmaire : 0,4783 lu, 0,4781 formule) ;
+- **marge** : l'excès contre la peau, `fr3d/blender/jeu_minimal.py` rejoué sur une copie de l'artefact (20 s), avant
+  = après au chiffre près.
+
+Le tableau du § 18.3 a **neuf lignes** ; deux d'entre elles (6 et 9) portent chacune **deux charnières** au même
+chiffre (même échelle) : onze charnières-cas en tout, chacune des deux côtés.
+
+| # | charnière | côté | pièce retouchée / pièce en regard | jeu avant | angle du minimum | face retouchée | matière retirée | épaisseur restante | jeu après | marge (excès, G / D) |
+|---|---|---|---|---:|---|---|---:|---:|---:|---:|
+| 1 | index IPP (`s` 0,74) | G et D | P2 / joue c, P2 / joue r | 0,0090 | aucun (constant sur l'amplitude, lu à −0,5°) | P2, les deux latérales | 0,021 par face | **0,458** (P2 entre méplats) | 0,0300 | −0,0056 / −0,0051 |
+| 2 | annulaire IPP (`s` 0,74) | G et D | P2 / joue c, P2 / joue r | 0,0090 | idem | P2, les deux latérales | 0,021 par face | **0,458** | 0,0300 | −0,0064 / −0,0252 |
+| 3 | auriculaire IPP (compacte) | G et D | P2 / P1 | 0,0081 (0,00814) | 100,5° (butée de flexion) | P2, palmaire | 0,0219 | **0,478** (palmaire–dorsale) | 0,0300 (0,03004 à 100,5°) | −0,1621 / −0,1698 |
+| 4 | annulaire MCP (`s` 0,87) | G et D | P1 / joue c, P1 / joue r | 0,0245 | aucun (constant, lu à −0,5°) | P1, les deux latérales | 0,0055 par face | **0,549** | 0,0300 | −0,0045 / −0,0054 |
+| 5 | auriculaire MCP (`s` 0,87, provisoire) | G et D | P1 / joue c, P1 / joue r | 0,0245 | idem | P1, les deux latérales | 0,0055 par face | **0,549** | 0,0300 | non mesurable (P1 illisible sous la commissure, § 13.3 — limite connue) |
+| 6a | index IPP (`s` 0,74) | G et D | tenon / axe (jeu radial) | 0,0222 | à tout angle (rotation autour de l'axe) | tenon, alésage | 0,0078 (rayon 0,0962 → 0,104) | **0,118** (paroi du tenon) | 0,0300 | −0,0056 / −0,0051 |
+| 6b | annulaire IPP (`s` 0,74) | G et D | tenon / axe | 0,0222 | à tout angle | tenon, alésage | 0,0078 | **0,118** | 0,0300 | −0,0064 / −0,0252 |
+| 7 | majeur IPP (`s` 0,81) | G et D | tenon / axe | 0,0243 | à tout angle | tenon, alésage | 0,0057 (0,1053 → 0,111) | **0,132** | 0,0300 | −0,0061 / −0,0154 |
+| 8 | IP du pouce (`s` 0,82) | G et D | tenon / axe | 0,0246 | à tout angle | tenon, alésage | 0,0054 (0,1066 → 0,112) | **0,134** | 0,0300 | −0,0042 / −0,0003 |
+| 9a | annulaire MCP (`s` 0,87) | G et D | tenon / axe | 0,0261 | à tout angle | tenon, alésage | 0,0039 (0,1131 → 0,117) | **0,144** | 0,0300 | −0,0045 / −0,0054 |
+| 9b | auriculaire MCP (`s` 0,87, provisoire) | G et D | tenon / axe | 0,0261 | à tout angle | tenon, alésage | 0,0039 | **0,144** | 0,0300 | non mesurable (§ 13.3) |
+
+**Épaisseur restante la plus faible : 0,118 cm** (paroi du tenon, index et annulaire IPP) — **au-dessus du plancher
+de 0,10** ; aucune pièce hors plancher : la régénération d'`enveloppes.json` peut se faire (§ 19).
+
+Deux remarques lues au passage :
+- le majeur IPP (`s` 0,81) a un jeu P2 / joues de **0,0335**, au-dessus de 0,03 : ce n'est pas un cas, rien n'y a été
+  retiré (seul son alésage, cas 7) ;
+- au voisinage de l'IPP de l'auriculaire (compacte), d'autres paires sont **pile à 0,0300** (becs / joues, becs / P1
+  à 76,3°, tenon / joues, P2 / joues) et le tenon / pont à 0,03006 : c'est le jeu dessiné de la compacte (§ 17),
+  identique avant et après.
