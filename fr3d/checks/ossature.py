@@ -33,7 +33,12 @@ DOSSIER_LIGNE_DE_BASE = f"fr3d/ligne_de_base/{LIGNE_DE_BASE}"
 # contre 5c91e7a, est désormais DANS la base : DELTAS_DECLARES_5C91E7A, contrôlé entre les deux copies) ; 5c91e7a reste
 # la ligne de base des autres artefacts (leur « avant », main de Dummy 13, s'y compare) et reste dans l'historique
 # (copies fr3d/ligne_de_base/5c91e7a/, contrôlées). Une base par artefact : `ligne_de_base(chemin)`.
-LIGNES_DE_BASE = {"fr3d/articulations/mesures_b5.json": "73a3f24"}
+LIGNES_DE_BASE = {"fr3d/articulations/mesures_b5.json": "b79bae5"}
+# FR3DV2-30, charnière distale compacte (§§ 16-17) : b79bae5 = la scène des mains rejouée avec la charnière compacte sur
+# les quatre IPD et l'IPP de l'auriculaire (Parametres.charnieres_compactes) ; 73a3f24 devient une base HISTORIQUE
+# (copie toujours contrôlée). Écarts 73a3f24 -> b79bae5 (message de b79bae5, doc § 17.6) : les 10 butées de flexion de
+# la famille LUES 70,688 -> 70,5° et 100,688 -> 100,5° (butées dessinées inchangées), le dégagement au segment voisin
+# en baisse à ces charnières (dont 0,0081 cm à l'IPP de l'auriculaire, point surveillé), le reste en hausse.
 # FR3DV2-30, mise à l'échelle des charnières (étapes 1 à 5) : 73a3f24 = la scène des mains rejouée sans la réduction
 # dans les axes (abandonnée, § 14.8) et avec Parametres.echelles_charnieres (IPP index / majeur / annulaire, IP du pouce,
 # MCP annulaire et auriculaire, docs/FR3DV2-30-sections-charnieres.md § 15) ; 3c04730 devient une base HISTORIQUE (copie
@@ -51,7 +56,7 @@ LIGNES_DE_BASE = {"fr3d/articulations/mesures_b5.json": "73a3f24"}
 # sa copie est toujours contrôlée (sha256), et c'est entre 5c91e7a et b1ea430 que l'annulaire droit de la PR A est entré
 # dans la base (DELTAS_DECLARES_5C91E7A, contrôlé entre ces deux copies, plus contre la base courante).
 BASE_ANNULAIRE_5C91E7A = "b1ea430"
-BASES_HISTORIQUES = (BASE_ANNULAIRE_5C91E7A, "72ccf42", "6ff8e2f", "3c04730")
+BASES_HISTORIQUES = (BASE_ANNULAIRE_5C91E7A, "72ccf42", "6ff8e2f", "3c04730", "73a3f24")
 TOLERANCE_SYMETRIE_CM = 2e-4
 
 

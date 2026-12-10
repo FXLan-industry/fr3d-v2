@@ -106,14 +106,15 @@ class TestLigneDeBase(unittest.TestCase):
             self.assertIn(p, co.sommes_ligne_de_base(RACINE, co.ligne_de_base(p)), p)
             self.assertTrue((RACINE / co.copie_ligne_de_base(p)).is_file(), p)
 
-    def test_base_b5_73a3f24(self):
+    def test_base_b5_b79bae5(self):
         """FR3DV2-26 : mesures_b5.json se comparait à b1ea430 ; FR3DV2-29 passe 2 (P1, auriculaire) : à 72ccf42 ;
         FR3DV2-30 révision 2 (congé des joues) : à 6ff8e2f ; FR3DV2-30 point 2 (réduction dans les axes) : à 3c04730 ;
-        FR3DV2-30 mise à l'échelle des charnières : à 73a3f24, b1ea430, 72ccf42, 6ff8e2f et 3c04730 restant des bases
-        historiques contrôlées ; les autres artefacts à 5c91e7a."""
-        self.assertEqual(co.ligne_de_base(B5), "73a3f24")
-        self.assertEqual(co.copie_ligne_de_base(B5), "fr3d/ligne_de_base/73a3f24/fr3d__articulations__mesures_b5.json")
-        for h in ("b1ea430", "72ccf42", "6ff8e2f", "3c04730"):
+        FR3DV2-30 mise à l'échelle des charnières : à 73a3f24 ; FR3DV2-30 charnière distale compacte : à b79bae5,
+        b1ea430, 72ccf42, 6ff8e2f, 3c04730 et 73a3f24 restant des bases historiques contrôlées ; les autres artefacts à
+        5c91e7a."""
+        self.assertEqual(co.ligne_de_base(B5), "b79bae5")
+        self.assertEqual(co.copie_ligne_de_base(B5), "fr3d/ligne_de_base/b79bae5/fr3d__articulations__mesures_b5.json")
+        for h in ("b1ea430", "72ccf42", "6ff8e2f", "3c04730", "73a3f24"):
             self.assertIn(h, co.BASES_HISTORIQUES)
         for p in co.SCENES:
             if p != B5:
@@ -173,14 +174,31 @@ class TestLigneDeBase(unittest.TestCase):
         """FR3DV2-30 mise à l'échelle : comparée à 3c04730, la scène rejouée avec les échelles a des chiffres non
         déclarés (la raison de la bascule à 73a3f24) : le jeu main–cuisse au repos, le dégagement de l'IPP de l'index et
         de la MCP de l'auriculaire — et aucun angle de butée."""
+        # comparée à la copie 73a3f24 (la scène de cette bascule) : la charnière compacte (b79bae5) a changé depuis la
+        # lecture de dix butées, qui n'appartient pas à cette bascule-ci
         b0 = co.lire_json(RACINE / "fr3d/ligne_de_base/3c04730" / B5.replace("/", "__"))
-        r = co.ecarts_ligne_de_base(b0, co.lire_json(RACINE / B5), co.AJOUTS + co.AJOUTS_PAR_ARTEFACT.get(B5, ()),
-                                    {}, co.CADRAGE)
+        b1 = co.lire_json(RACINE / "fr3d/ligne_de_base/73a3f24" / B5.replace("/", "__"))
+        r = co.ecarts_ligne_de_base(b0, b1, co.AJOUTS + co.AJOUTS_PAR_ARTEFACT.get(B5, ()), {}, co.CADRAGE)
         nd = [x[0] for x in r["non_declares"]]
         self.assertIn("repos/jeu_main_cuisse/L/apres_b5/cuisse_cm", nd)
         self.assertIn("butees/B5_main/L/index_ipp_flexion/distance_cm", nd)
         self.assertIn("butees/B5_main/L/auriculaire_mcp_flexion/distance_cm", nd)
         self.assertEqual([k for k in nd if k.endswith("butee_deg")], [])
+
+    def test_rouge_b5_contre_73a3f24(self):
+        """FR3DV2-30 charnière distale compacte : comparée à 73a3f24, la scène rejouée avec la compacte a des chiffres
+        non déclarés (la raison de la bascule à b79bae5) : le dégagement des IPD, et des butées LUES — exactement les
+        flexions des cinq charnières de la famille, des deux côtés (70,688 -> 70,5°, 100,688 -> 100,5°), aucune autre."""
+        b0 = co.lire_json(RACINE / "fr3d/ligne_de_base/73a3f24" / B5.replace("/", "__"))
+        r = co.ecarts_ligne_de_base(b0, co.lire_json(RACINE / B5), co.AJOUTS + co.AJOUTS_PAR_ARTEFACT.get(B5, ()),
+                                    {}, co.CADRAGE)
+        nd = {x[0]: x[1:] for x in r["non_declares"]}
+        self.assertIn("butees/B5_main/L/index_ipd_flexion/distance_cm", nd)
+        famille = ("index_ipd", "majeur_ipd", "annulaire_ipd", "auriculaire_ipd", "auriculaire_ipp")
+        lues = {k: v for k, v in nd.items() if k.startswith("butees/B5_main/") and k.endswith("/butee_deg")}
+        self.assertEqual(set(lues), {f"butees/B5_main/{c}/{j}_flexion/butee_deg" for c in "LR" for j in famille})
+        for k, (a, b) in lues.items():
+            self.assertEqual((a, b), (100.688, 100.5) if "_ipp_" in k else (70.688, 70.5), k)
 
     def test_rouge_chiffre_non_declare(self):
         art = co.lire_json(RACINE / B5)
