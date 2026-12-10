@@ -1,0 +1,229 @@
+"""FR3DV2-30 — sections des charnières des doigts (docs/FR3DV2-30-sections-charnieres.md, §§ 1 et 2).
+
+Python pur (numpy) : la charnière LUE SUR LES PIÈCES MONTÉES de B5 (repère, tranche, rayon de section h(ξ, θ)), la
+géométrie plane commune à la charnière et à la peau (section exacte d'un ensemble de triangles par un plan, rayons
+dans le plan), et l'assemblage du tableau (excès = rayon + marge − peau). La peau est lue dans Blender
+(`fr3d/blender/sections_charnieres.py`), qui appelle ce module. Rien n'est modifié dans B5.
+"""
+from __future__ import annotations
+
+import math
+
+import numpy as np
+
+from fr3d.articulations import b5_main as B5
+
+# --- méthode (§§ 1 à 3), fixée avant les chiffres
+PAS_PLAN_CM = 0.05               # § 1.3 : plans de la tranche
+N_DIRECTIONS = 72                # § 1.5 : pas de 5°
+RAYON_MAX_PEAU_CM = 1.5          # § 1.5 / § 1.6 : au-delà, la direction n'a pas de peau locale
+RAYON_MAX_CHARNIERE_CM = 2.0     # au-delà, rien de la charnière (elle tient dans un disque de 0,84 cm)
+DEMI_FENETRE_AXE_CM = 0.75       # § 1.5 : centroïdes de la branche à ± 0,75 cm pour l'axe local de la peau
+DECALAGE_STATION_CM = 0.3        # § 1.4 : sensibilité de la station
+BRUIT_PEAU_CM = 0.04             # § 1.3 : bruit de station à station de la peau (FR3DV2-29 § 2.2)
+ASYMETRIE_MIROIR_D13_CM = 0.0579  # § 2 : FR3DV2-29 § 14.3
+MARGE_RETENUE_CM = 0.21          # § 3.2 : un élément médian de la peau de la main
+MARGES_CM = (0.0, 0.10, 0.21, 0.31, 0.35)   # § 3.3
+PAS_ORIENTATION_DEG = 5.0        # § 1.5 : balayage des orientations de la charnière autour de son axe
+TYPES_CHARNIERE = ("axe", "joue_c", "joue_r", "pont", "tenon", "bec_flexion", "bec_extension")
+CHARNIERES = tuple((d, j) for d in B5.DOIGTS for j in B5.JOINTS) + (("pouce", "mcp"), ("pouce", "ip"))
+
+
+def thetas() -> np.ndarray:
+    return np.radians(np.arange(N_DIRECTIONS) * 360.0 / N_DIRECTIONS)
+
+
+def nom_charniere(doigt: str, joint: str) -> str:
+    return f"{doigt}_{joint}"
+
+
+# ------------------------------------------------------------------------------------------------ géométrie plane
+def triangles(maillages) -> np.ndarray:
+    """(n, 3, 3) : triangles en éventail de maillages (faces convexes planes)."""
+    out = []
+    for m in maillages:
+        out += m.triangles()
+    return np.array(out, float).reshape(-1, 3, 3)
+
+
+def segments_section(T: np.ndarray, O: np.ndarray, n: np.ndarray) -> np.ndarray:
+    """Section exacte des triangles T (n, 3, 3) par le plan (O, n) : segments (m, 2, 3). Un triangle qui traverse le
+    plan donne le segment entre les deux points où le plan coupe ses arêtes (interpolation linéaire, exacte)."""
+    d = (T - O) @ n                                    # (n, 3)
+    signe = np.sign(d)
+    signe[signe == 0] = 1.0                            # un sommet sur le plan compte du côté positif (pas de doublon)
+    croise = ~(np.all(signe > 0, axis=1) | np.all(signe < 0, axis=1))
+    T, d, signe = T[croise], d[croise], signe[croise]
+    segs = []
+    for (i, j) in ((0, 1), (1, 2), (2, 0)):
+        m = signe[:, i] != signe[:, j]
+        t = np.where(m, d[:, i] / np.where(m, d[:, i] - d[:, j], 1.0), np.nan)
+        segs.append(T[:, i] + t[:, None] * (T[:, j] - T[:, i]))
+    P = np.stack(segs, axis=1)                         # (m, 3, 3), une arête non coupée = nan
+    ok = ~np.isnan(P[:, :, 0])
+    out = []
+    for k in range(len(P)):
+        q = P[k][ok[k]]
+        if len(q) >= 2:
+            out.append(q[:2])
+    return np.array(out, float).reshape(-1, 2, 3)
+
+
+def rayons_plan(S: np.ndarray, c: np.ndarray, e1: np.ndarray, e2: np.ndarray, th: np.ndarray, rmax: float,
+                premier: bool) -> np.ndarray:
+    """Distance de c, le long de cos θ e1 + sin θ e2, aux segments S (m, 2, 3) du plan : la PREMIÈRE intersection
+    (peau) ou la PLUS LOINTAINE (bord extérieur de la charnière), à moins de rmax ; nan si aucune."""
+    if len(S) == 0:
+        return np.full(len(th), np.nan)
+    A = np.c_[(S[:, 0] - c) @ e1, (S[:, 0] - c) @ e2]
+    B = np.c_[(S[:, 1] - c) @ e1, (S[:, 1] - c) @ e2]
+    D = B - A
+    out = np.full(len(th), np.nan)
+    for i, t in enumerate(th):
+        u = np.array([math.cos(t), math.sin(t)])
+        # r u = A + s D  ->  [u, -D] [r, s]^T = A
+        det = u[0] * (-D[:, 1]) - u[1] * (-D[:, 0])
+        ok = np.abs(det) > 1e-14
+        r = np.where(ok, (A[:, 0] * (-D[:, 1]) - A[:, 1] * (-D[:, 0])) / np.where(ok, det, 1.0), np.nan)
+        s = np.where(ok, (u[0] * A[:, 1] - u[1] * A[:, 0]) / np.where(ok, det, 1.0), np.nan)
+        m = ok & (s >= -1e-12) & (s <= 1 + 1e-12) & (r > 1e-9) & (r <= rmax)
+        if m.any():
+            out[i] = r[m].min() if premier else r[m].max()
+    return out
+
+
+def centroide_polygone(S: np.ndarray, O: np.ndarray, e1: np.ndarray, e2: np.ndarray) -> np.ndarray:
+    """§ 1.5 : centroïde d'aire du polygone des extrémités des segments rangées par angle autour de O (3D)."""
+    P = S.reshape(-1, 3)
+    q = np.c_[(P - O) @ e1, (P - O) @ e2]
+    q = q[np.argsort(np.arctan2(q[:, 1], q[:, 0]))]
+    s = np.roll(q, -1, axis=0)
+    cr = q[:, 0] * s[:, 1] - s[:, 0] * q[:, 1]
+    A = cr.sum() / 2.0
+    cx = ((q[:, 0] + s[:, 0]) * cr).sum() / (6.0 * A)
+    cy = ((q[:, 1] + s[:, 1]) * cr).sum() / (6.0 * A)
+    return O + cx * e1 + cy * e2
+
+
+# ------------------------------------------------------------------------------------------------ la charnière (§ 1.2)
+def _gauche(P: np.ndarray, cote: str) -> np.ndarray:
+    """Côté droit ramené au côté gauche par le miroir X (B5 droit est le miroir de B5 gauche)."""
+    return P * np.array([-1.0, 1.0, 1.0]) if cote == "R" else P
+
+
+def pieces_montees(cote: str, p=B5.PARAMS) -> dict:
+    """{nom court : sommets (repère squelette) et triangles}, pièces de `B5.pieces(côté)` portées par
+    `B5.transformations_repos(côté)`, ramenées au côté gauche."""
+    T = B5.transformations_repos(p, cote)
+    out = {}
+    for pc in B5.pieces(cote, p):
+        court = pc.nom.split("_sq_main_")[1].rsplit(".", 1)[0]
+        m = T[B5.os_de_piece(pc)].maillage(pc.maillage)
+        tri = triangles([m])
+        out[court] = {"sommets": _gauche(np.array(m.sommets, float), cote),
+                      "triangles": _gauche(tri.reshape(-1, 3), cote).reshape(-1, 3, 3)}
+    return out
+
+
+def charniere(pm: dict, doigt: str, joint: str) -> dict:
+    """§ 1.2 et § 1.4 : repère, tranche et σ_J d'une charnière, lus sur les pièces montées `pm`."""
+    pre = nom_charniere(doigt, joint)
+    noms = [f"{pre}_{t}" for t in TYPES_CHARNIERE]
+    manquantes = [n for n in noms if n not in pm]
+    if manquantes:
+        raise ValueError(f"{pre} : pièces absentes {manquantes}")
+    ax = pm[f"{pre}_axe"]["sommets"]
+    J = ax.mean(0)
+    _, _, vt = np.linalg.svd(ax - J)
+    k = vt[0] / np.linalg.norm(vt[0])
+    # signe de k : celui de l'axe de flexion de B5 (v ; pouce : k du pouce porté par le repos), pour que e_w = k × a
+    # soit le côté de la flexion sur toutes les charnières (le vecteur propre n'a pas de signe)
+    if doigt == "pouce":
+        k_b5 = np.array(B5.transformations_repos(B5.PARAMS, "L")["pouce_mc"].vecteur(B5.repere_pouce()["k"]))
+    else:
+        k_b5 = np.array(B5.repere()["v"])
+    if k @ k_b5 < 0:
+        k = -k
+    # direction du doigt : du centre de l'axe vers le bout du doigt, rendue orthogonale à k
+    bout = pm["pouce_bout" if doigt == "pouce" else f"{doigt}_bout"]["sommets"]
+    cb = bout.mean(0)
+    rb = float(np.linalg.norm(bout - cb, axis=1).max())
+    a = cb - J
+    a = a - (a @ k) * k
+    a /= np.linalg.norm(a)
+    if (cb - J) @ k > 1e-6 * np.linalg.norm(cb - J):
+        raise ValueError(f"{pre} : le bout n'est pas dans le plan normal à l'axe")
+    e_w = np.cross(k, a)
+    T = np.concatenate([pm[n]["triangles"] for n in noms])
+    xi = (T.reshape(-1, 3) - J) @ a
+    sigma_J = float((cb - J) @ a + rb)
+    return {"nom": pre, "doigt": doigt, "joint": joint, "J": J, "k": k, "a": a, "e_w": e_w, "triangles": T,
+            "xi_min": float(xi.min()), "xi_max": float(xi.max()), "sigma_J": sigma_J,
+            "rayon_bout": rb, "centre_bout": cb}
+
+
+def plans(ch: dict) -> np.ndarray:
+    """§ 1.3 : plans de la tranche [ξ_min ; ξ_max] au pas de 0,05 cm, bords inclus."""
+    n = int(math.ceil((ch["xi_max"] - ch["xi_min"]) / PAS_PLAN_CM - 1e-9))
+    return np.linspace(ch["xi_min"], ch["xi_max"], n + 1)
+
+
+def rayons_charniere(ch: dict, xi: np.ndarray, th: np.ndarray | None = None) -> np.ndarray:
+    """h(ξ, θ) (len(xi), N_DIRECTIONS) : bord extérieur de la charnière, depuis l'axe du doigt (J + ξ a), dans la
+    direction cos θ k + sin θ e_w. Le plan qui touche exactement un bord est pris 1e-9 cm à l'intérieur."""
+    th = thetas() if th is None else th
+    out = np.empty((len(xi), len(th)))
+    for i, x in enumerate(xi):
+        x = min(max(x, ch["xi_min"] + 1e-9), ch["xi_max"] - 1e-9)
+        O = ch["J"] + x * ch["a"]
+        S = segments_section(ch["triangles"], O, ch["a"])
+        out[i] = rayons_plan(S, O, ch["k"], ch["e_w"], th, RAYON_MAX_CHARNIERE_CM, premier=False)
+    return out
+
+
+def toutes(cote: str, p=B5.PARAMS) -> list[dict]:
+    pm = pieces_montees(cote, p)
+    return [charniere(pm, d, j) for d, j in CHARNIERES]
+
+
+def controle_tranches(chs: list[dict]) -> list[str]:
+    """§ 1.3 : deux tranches d'un même doigt ne se chevauchent pas (le long du doigt, depuis le bout)."""
+    err = []
+    for d in B5.DOIGTS + ("pouce",):
+        c = sorted([x for x in chs if x["doigt"] == d], key=lambda x: x["sigma_J"])
+        for c1, c2 in zip(c, c[1:]):
+            # c1 distale : sa tranche va de σ_J1 − ξ_max1 à σ_J1 − ξ_min1 ; c2 proximale de σ_J2 − ξ_max2 à ...
+            if c1["sigma_J"] - c1["xi_min"] > c2["sigma_J"] - c2["xi_max"]:
+                err.append(f"tranches de {c1['nom']} et {c2['nom']} chevauchantes")
+    return err
+
+
+# ------------------------------------------------------------------------------------------------ § 2 : assemblage
+def tourner(h: np.ndarray, psi_deg: float) -> np.ndarray:
+    """h dans le repère de la peau quand la charnière est tournée de ψ autour de son axe (pas de 5°)."""
+    k = int(round(psi_deg / (360.0 / N_DIRECTIONS)))
+    return np.roll(h, k, axis=1)
+
+
+def exces(h: np.ndarray, s: np.ndarray, m: float) -> dict:
+    """§ 2 : E = max (h + m − s) sur les plans et directions ; rayon et peau au point critique ; E = rayon + m − peau."""
+    if np.isnan(s).any():
+        raise ValueError("peau absente dans une direction : la charnière n'est pas mesurable (§ 1.6)")
+    if np.isnan(h).all():
+        raise ValueError("aucune pièce de la charnière dans la tranche")
+    # h = nan : rien de la charnière dans cette direction à ce plan (bout d'une joue, bord de la tranche) : rien à
+    # loger, la case ne compte pas
+    e = np.where(np.isnan(h), -np.inf, h + m - s)
+    i, t = np.unravel_index(int(np.argmax(e)), e.shape)
+    E = float(e[i, t])
+    return {"exces_cm": E, "rayon_cm": float(h[i, t]), "peau_cm": float(s[i, t]), "marge_cm": m, "plan": int(i),
+            "direction": int(t), "theta_deg": float(t * 360.0 / N_DIRECTIONS),
+            "part_en_exces": float(np.mean(e[np.isfinite(e)] > 0)), "tient": E <= 0.0}
+
+
+def lieu(theta_deg: float) -> str:
+    """θ depuis k (latéral) vers e_w (palmaire) : nom de la direction."""
+    t = theta_deg % 360.0
+    noms = [(0, "latéral"), (45, "diagonal palmaire"), (90, "palmaire"), (135, "diagonal palmaire"),
+            (180, "latéral"), (225, "diagonal dorsal"), (270, "dorsal"), (315, "diagonal dorsal"), (360, "latéral")]
+    return min(noms, key=lambda x: abs(x[0] - t))[1]
