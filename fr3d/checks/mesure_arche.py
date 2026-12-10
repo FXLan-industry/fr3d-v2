@@ -4,6 +4,7 @@
     python -m fr3d.checks.mesure_arche m1 [--processus N]   # majeur et index, même solveur, lecture
     python -m fr3d.checks.mesure_arche m2 [--processus N]   # arche virtuelle : obliquité × angle, 4 inconnues
     python -m fr3d.checks.mesure_arche m3 [--processus N]   # collisions de l'arche virtuelle (lit l'artefact de M2)
+    python -m fr3d.checks.mesure_arche butees               # butée d'arche requise, lue du domaine réduit (lit M2)
 
 MESURES SEULES. Rien n'est modifié dans B5 : ni pièce, ni paramètre, ni butée, ni marqueur. Le solveur est celui du
 code (`cm.resoudre_opposition`, marge CMC 5°, 24 départs, `_affiner_face`), appelé tel quel.
@@ -38,7 +39,7 @@ from fr3d.conventions import nom_os
 from fr3d.mesh.maillage import add, dot, norm, scale, sub
 
 RACINE = Path(__file__).resolve().parents[2]
-SORTIES = {k: RACINE / f"fr3d/articulations/mesures_arche_{k}.json" for k in ("m0", "m1", "m2", "m3")}
+SORTIES = {k: RACINE / f"fr3d/articulations/mesures_arche_{k}.json" for k in ("m0", "m1", "m2", "m3", "butees")}
 LONGUEURS = (0.9, 1.0, 1.1)
 # β de −10° (contrôle du sens) à 90° (axe le long de −u : rotation axiale pure du métacarpien), au pas de 10°
 OBLIQUITES_DEG = tuple(float(b) for b in range(-10, 91, 10))
@@ -180,6 +181,38 @@ def tache_m2(arg):
         "duree_s": round(time.time() - t0, 1), "serie": serie}
 
 
+# ------------------------------------------------------------------------------------------------ butée requise (§ 7.6)
+def butee_requise(doigt: str, angles_conformes: list) -> int | None:
+    """La plus petite butée d'arche (grille de 1°) dont le domaine de RECHERCHE (`cm.bornes_arche`, réduit de la marge
+    de la décision 2) contient un angle conforme de la série. La marge vient du domaine, pas d'un + 5° à la main.
+    None : aucun angle conforme jusqu'à ARCHE_MAX_DEG."""
+    for b in range(0, ARCHE_MAX_DEG + int(math.ceil(cm.MARGE_BUTEES_ARCHE_DEG)) + 1):
+        lo, hi = cm.bornes_arche({doigt: float(b)})[doigt]
+        if any(lo <= a <= hi for a in angles_conformes):
+            return b
+    return None
+
+
+def butees_requises(m2: dict) -> dict:
+    """Pour chaque (doigt, centre, β) de l'artefact de M2 : la butée requise à chaque longueur, puis celle qui tient
+    aux trois (la plus grande ; None si une longueur n'a aucun angle conforme)."""
+    out = {}
+    for d, par_k in m2["resultats"].items():
+        for k, par_c in par_k.items():
+            for c, par_b in par_c.items():
+                for b, r in par_b.items():
+                    ok = [x["a_deg"] for x in r["serie"] if x["conforme_hors_interpenetration"]]
+                    out.setdefault(d, {}).setdefault(c, {}).setdefault(b, {"par_longueur": {}})["par_longueur"][k] = {
+                        "plus_petit_angle_conforme_deg": r["plus_petit_angle_conforme_deg"],
+                        "angles_conformes_deg": ok, "butee_requise_deg": butee_requise(d, ok)}
+    for d in out:
+        for c in out[d]:
+            for b, x in out[d][c].items():
+                v = [y["butee_requise_deg"] for y in x["par_longueur"].values()]
+                x["butee_requise_deg"] = None if None in v else max(v)
+    return out
+
+
 # ------------------------------------------------------------------------------------------------ M3 : collisions
 def _pieces_posees_arche(doigt, beta, a, centre, pose, p):
     """Pièces de la main gauche posées avec l'arche virtuelle : la chaîne du doigt (via l'enveloppe) ET les pièces de
@@ -292,6 +325,20 @@ def main():
     n = int(sys.argv[sys.argv.index("--processus") + 1]) if "--processus" in sys.argv else 8
     t0 = time.time()
     out = entete(mesure)
+    if mesure == "butees":
+        # § 7.6 / § 9 : la butée « il faut » de chaque série de M2, lue par le domaine réduit (`cm.bornes_arche`)
+        m2 = json.loads(SORTIES["m2"].read_text(encoding="utf-8"))
+        out.update(commande="python -m fr3d.checks.mesure_arche butees", source_m2=m2["b5_au_commit"],
+                   marge_arche_deg=cm.MARGE_BUTEES_ARCHE_DEG,
+                   regle="butée requise = la plus petite butée (pas de 1°) dont le domaine de recherche "
+                         "cm.bornes_arche (domaines réduit de la marge, de chaque côté) contient un angle conforme ; "
+                         "aux trois longueurs = la plus grande des trois",
+                   butees_requises=butees_requises(m2))
+        SORTIES["butees"].write_text(json.dumps(out, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+        for d, par_c in out["butees_requises"].items():
+            for c, par_b in par_c.items():
+                print(d, c, {b: x["butee_requise_deg"] for b, x in par_b.items()})
+        return
     if mesure in ("m0", "m1"):
         doigts = ("annulaire", "auriculaire") if mesure == "m0" else ("index", "majeur")
         T = [(d, k) for d in doigts for k in LONGUEURS]

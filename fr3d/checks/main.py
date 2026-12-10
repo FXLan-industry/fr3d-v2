@@ -593,9 +593,13 @@ def _resoudre3(A, b):
 
 
 def pose_pince(sol: dict) -> dict:
-    return {"doigts": {sol.get("doigt", "index"): sol["t_index_deg"]},
+    pose = {"doigts": {sol.get("doigt", "index"): sol["t_index_deg"]},
             "pouce": {"cmc_flexion": sol["cmc_flexion_deg"], "cmc_abduction": sol["cmc_abduction_deg"],
                       "flexion": sol["flexion_pouce_deg"]}}
+    if sol.get("arche_deg"):
+        # FR3DV2-27 § 1.3 : l'angle d'arche de la pose ({doigt: degrés}), porté jusqu'au contrôle des butées
+        pose["arche"] = dict(sol["arche_deg"])
+    return pose
 
 
 def pose_poing(res_poing: dict) -> dict:
@@ -620,12 +624,23 @@ def angles_de_pose(pose: dict, p: B5.Parametres = B5.PARAMS) -> dict:
                 # § 10.7 : la pronation n'est pas lue de la pose (elle n'y est pas), elle est recalculée par la loi
                 "pouce_cmc_pronation": float(B5.pronation_cmc(fe, aa, p)),
                 "pouce_mcp": float(a["pouce_mcp"]), "pouce_ip": float(a["pouce_ip"])})
+    # FR3DV2-27 § 1.3 : l'angle d'arche (CMC 4 / CMC 5) du rayon <d>, quand la pose en porte un
+    for d, x in (pose.get("arche") or {}).items():
+        out[f"{d}_arche"] = float(x)
     return out
 
 
-def domaines(p: B5.Parametres = B5.PARAMS) -> dict:
+# FR3DV2-27, décision 2 de Pepper (§ 4) : la marge de 5° de la CMC du pouce (§ 10.11 de FR3DV2-26) s'applique aussi à
+# la butée d'arche — l'opposition se cherche dans le domaine d'arche réduit de cette marge (`bornes_arche`) ;
+# `domaines` garde la butée anatomique.
+MARGE_BUTEES_ARCHE_DEG = MARGE_BUTEES_CMC_DEG
+
+
+def domaines(p: B5.Parametres = B5.PARAMS, butees_arche: dict | None = None) -> dict:
     """Domaine admissible de chaque articulation : les butées dessinées (flexion), la butée d'extension, les butées
-    d'écartement (±) et de CMC (FR3DV2-26 § 10)."""
+    d'écartement (±) et de CMC (FR3DV2-26 § 10). `butees_arche` ({doigt: degrés}, FR3DV2-27 § 1.3) : l'angle d'arche
+    du rayon de 0 (la main au repos, sans extension du métacarpien) à sa butée ; absent, aucune clé d'arche (B5 n'a
+    pas d'arche : le domaine est celui d'avant FR3DV2-27)."""
     ext = -p.butee_extension_deg
     out = {}
     for d in B5.DOIGTS:
@@ -637,18 +652,34 @@ def domaines(p: B5.Parametres = B5.PARAMS) -> dict:
     out.update({"pouce_cmc_flexion": bp["cmc_flexion"], "pouce_cmc_abduction": bp["cmc_abduction"],
                 "pouce_cmc_pronation": (-p.butee_pronation_deg, p.butee_pronation_deg),
                 "pouce_mcp": (ext, p.butee("pouce_mcp")), "pouce_ip": (ext, p.butee("pouce_ip"))})
+    for d, b in (butees_arche or {}).items():
+        out[f"{d}_arche"] = (0.0, float(b))
     return out
 
 
-def controle_pince_dans_butees(sol: dict, p: B5.Parametres = B5.PARAMS, tol_deg: float = 1e-6) -> list[str]:
+def bornes_arche(butees_arche: dict, marge_deg: float = MARGE_BUTEES_ARCHE_DEG,
+                 p: B5.Parametres = B5.PARAMS) -> dict:
+    """Domaine de RECHERCHE de l'angle d'arche de chaque rayon ({doigt: (bas, haut)}) : son domaine de `domaines`
+    réduit de `marge_deg` de chaque côté — la règle de `bornes_pince` pour la CMC du pouce (décision 2)."""
+    dom = domaines(p, butees_arche)
+    return {d: (dom[f"{d}_arche"][0] + marge_deg, dom[f"{d}_arche"][1] - marge_deg) for d in butees_arche}
+
+
+def controle_pince_dans_butees(sol: dict, p: B5.Parametres = B5.PARAMS, tol_deg: float = 1e-6,
+                               butees_arche: dict | None = None) -> list[str]:
     """La pince est une pose ATTEIGNABLE dans les butées (FR3DV2-26 § 10.4) : la solution doit être exacte (résidu
     < 1e-3 cm) ET chaque angle de la pose rendue (couplages déroulés, recalculés ici, pas lus du solveur) doit être
-    dans son domaine admissible. Liste vide = conforme ; sinon, chaque angle hors butée est nommé avec sa butée."""
+    dans son domaine admissible. Liste vide = conforme ; sinon, chaque angle hors butée est nommé avec sa butée.
+    FR3DV2-27 : un angle d'arche de la pose (`sol["arche_deg"]`) est contrôlé contre `butees_arche` ; sans butée pour
+    son rayon, il est un manquement (une arche ne passe jamais le contrôle sans butée)."""
     e = []
     if not sol.get("exacte", sol.get("ok")):
         e.append(f"pince non atteinte dans les butées (résidu {sol.get('residu_cm')} cm)")
-    dom = domaines(p)
+    dom = domaines(p, butees_arche)
     for k, a in sorted(angles_de_pose(pose_pince(sol), p).items()):
+        if k not in dom:
+            e.append(f"{k} = {a:.3f}° : aucune butée d'arche dans domaines")
+            continue
         lo, hi = dom[k]
         if not lo - tol_deg <= a <= hi + tol_deg:
             e.append(f"{k} = {a:.3f}° hors de [{lo} ; {hi}]° (butée {'basse' if a < lo else 'haute'})")

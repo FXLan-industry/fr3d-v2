@@ -788,8 +788,11 @@ angle du pouce et du doigt (pronation de la loi comprise) dans `domaines`. **L'a
 | auriculaire | 1,1 | buchholz | — | — | — | **33** | **27** | **24** |
 | auriculaire | 1,1 | barre | — | **40** | **32** | **28** | **25** | **24** |
 
-**Axe par axe : l'angle qu'il faut, contre ce que la source donne.** Butée à écrire (décision 2) = plus grand des
-trois plus petits angles + 5°. Source : Buffi, Crisco & Murray 2013 (§ 7.3, `sources_cmc4_cmc5.json`), **Table 1**
+**Axe par axe : l'angle qu'il faut, contre ce que la source donne.** Butée à écrire (décision 2) = la plus petite
+butée dont le **domaine de recherche** (`cm.bornes_arche` : `domaines` réduit de la marge de 5°) contient un angle
+conforme, aux trois longueurs — **lue par `python -m fr3d.checks.mesure_arche butees`** →
+`fr3d/articulations/mesures_arche_butees.json` (§ 9 ; elle remplace l'ancien « plus grand des trois plus petits
+angles + 5° » ajouté à la main : mêmes chiffres, tous). Source : Buffi, Crisco & Murray 2013 (§ 7.3, `sources_cmc4_cmc5.json`), **Table 1**
 (étendue sur 7 postures, un sujet) et **Table 2** (« Extended » → « Jar Top Grasp », une prise réelle).
 
 | axe (β) | grandeur de la source | annulaire (CMC 4) : il faut | source CMC 4 (T1 / T2) | auriculaire (CMC 5) : il faut | source CMC 5 (T1 / T2) | verdict |
@@ -885,9 +888,10 @@ Buchholz, × 1,0 et × 1,1, à 40°) ; auriculaire — `auriculaire_mcp_pont / p
    (`tache_m2` → `_transformations_arche`) ne tourne que les transformations de `<d>_p1 … <d>_p3` ; les femelles de la
    MCP (pièces de l'os `main`) ne sont emportées qu'en M3 (`_pieces_posees_arche`). Sans effet sur les chiffres de M2
    (les pièces n'entrent ni dans le résidu ni dans `domaines`), mais l'écart existe.
-2. **§ 1.3 / décision 2** : `domaines` et `bornes_pince` ne portent **pas** l'angle d'arche ; la « marge de 5° » est
-   appliquée ici à la main (plus petit angle + 5°), pas par le solveur. C'est prévu (le test rouge vient avec la
-   géométrie) ; le chiffre « il faut » du § 7.6 est donc une lecture, pas un contrôle.
+2. ~~**§ 1.3 / décision 2** : `domaines` et `bornes_pince` ne portent **pas** l'angle d'arche ; la « marge de 5° »
+   est appliquée ici à la main (plus petit angle + 5°), pas par le solveur.~~ **Corrigé (§ 9)** : `domaines` porte
+   l'angle d'arche, `bornes_arche` sa marge, le contrôle des butées le lit, et le chiffre « il faut » du § 7.6 vient du
+   domaine. Les points 1, 3, 4, 5 et 6 restent **signalés, pas corrigés**.
 3. **Grille d'angle `a` ∈ [0 ; 45°]** : les angles négatifs (extension du métacarpien, vers le dos) ne sont pas
    balayés ; or le vecteur de M0 demande du **−w** (vers le dos). β = −10° ne contrôle que l'inclinaison de l'axe,
    pas le signe de l'angle. La grille est celle de la méthode ; elle n'est pas étendue ici.
@@ -1009,3 +1013,73 @@ le porte devant la paume) est sur la borne haute de son domaine réduit (22,0°)
 
 **La suite (pas dans cette session)** : l'audit des butées de la CMC du pouce contre leur source — les arcs du code
 (flexion ±26,5°, abduction 27 / 18°, pronation 27°) comparés aux arcs publiés, **sans rien changer**.
+
+---
+
+## 9. `domaines` porte l'angle d'arche, avec sa marge (écart § 7.8, point 2)
+
+**Le rouge d'abord** (commit `aba7717`) : `tests/test_main.py`, `TestDomaineArche`, quatre tests, écrits sur l'état
+de `7c3e079` + § 8 et lancés avant tout code — `python -m unittest tests.test_main.TestDomaineArche` → **4 erreurs**
+(`domaines() takes from 0 to 1 positional arguments but 2 were given` ; `module 'fr3d.checks.main' has no attribute
+'MARGE_BUTEES_ARCHE_DEG'` ; `controle_pince_dans_butees() got an unexpected keyword argument 'butees_arche'` ; et
+`mesure_arche.butees_requises` absent).
+
+| test | ce qu'il exige |
+|---|---|
+| `test_domaines_porte_l_angle_d_arche` | `domaines(p, {"annulaire": 29, "auriculaire": 37})` porte `annulaire_arche` = (0 ; 29) et `auriculaire_arche` = (0 ; 37) ; sans butée d'arche, `domaines(p)` est **exactement** celui d'avant (aucune clé d'arche) |
+| `test_marge_d_arche_appliquee_par_le_domaine` | `MARGE_BUTEES_ARCHE_DEG` = `MARGE_BUTEES_CMC_DEG` = 5° ; `bornes_arche` rend (5 ; 24) et (5 ; 32) — le domaine réduit de 5° de chaque côté, comme `bornes_pince` pour la CMC du pouce |
+| `test_rouge_pose_d_arche_hors_butee` | une pose (`sol["arche_deg"]`) à 30° pour une butée de 37° passe ; à 38° elle échoue (`auriculaire_arche = 38.000° hors de [0.0 ; 37.0]° (butée haute)`) ; **sans butée d'arche, elle échoue aussi** (« aucune butée d'arche dans domaines ») — une arche ne passe jamais le contrôle en silence (§ 1.3) |
+| `test_butee_requise_de_m2_vient_du_domaine` | sur `mesures_arche_m2.json` : β = 90°, il faut **29°** (CMC 4) et **37°** (CMC 5) ; par longueur (auriculaire) 37 / 33 / 29 ; à chaque longueur, le domaine réduit de la butée requise contient le plus petit angle conforme, celui de la butée − 1° n'en contient aucun ; β = 0 : aucune |
+
+**Puis le code** (commit du vert, ci-dessous) :
+
+- `fr3d/checks/main.py` : `domaines(p, butees_arche=None)` — l'angle d'arche `<d>_arche` de 0 (la main au repos, pas
+  d'extension du métacarpien) à sa butée ; `MARGE_BUTEES_ARCHE_DEG` (= la marge de la CMC, décision 2) ;
+  `bornes_arche(butees_arche, marge)` — le domaine de recherche réduit ; `angles_de_pose` déroule `pose["arche"]` ;
+  `pose_pince` porte `sol["arche_deg"]` ; `controle_pince_dans_butees(..., butees_arche=None)` contrôle l'angle d'arche
+  et nomme un angle d'arche sans butée. **Sans arche dans la pose et sans butée d'arche, tout est identique à
+  avant** (les appelants actuels — `build.py`, `recalage_main.py`, `mesure_pince_*` — ne changent pas).
+- `fr3d/checks/mesure_arche.py` : `butee_requise` / `butees_requises` et la commande `butees`. **La marge ajoutée à la
+  main disparaît** : la butée requise est la plus petite butée (pas de 1°) dont `bornes_arche` contient un angle
+  conforme de la série — le + 5° n'est écrit nulle part ailleurs que dans `MARGE_BUTEES_ARCHE_DEG`.
+
+`python -m fr3d.checks.mesure_arche butees` → `fr3d/articulations/mesures_arche_butees.json` (< 1 s, lit M2, ne
+résout rien). Butée requise aux trois longueurs (°), `—` : aucune :
+
+| doigt | centre | β −10 à 50° | 60° | 70° | 80° | 90° |
+|---|---|---|---|---|---|---|
+| annulaire | Buchholz | — | — | 45 | 33 | **29** |
+| annulaire | barre | — | 42 | 35 | 31 | **29** |
+| auriculaire | Buchholz | — | — | 46 | 40 | **37** |
+| auriculaire | barre | — | 47 | 41 | 39 | **37** |
+
+**Les mêmes chiffres** que la colonne « il faut » du § 7.6, tous (la lecture à la main était juste ; elle est
+maintenant un calcul du domaine). Rien d'autre ne change : la grille de M2, ses angles, ses artefacts, B5, ses
+butées, les marqueurs.
+
+**Ce que ce point ne fait pas** : il n'écrit **aucune butée d'arche** dans B5 (aucune n'a de source qui la justifie,
+§ 7.6 et § 10) ; le domaine **accepte** une butée, il n'en choisit pas. `bornes_pince` garde ses 4 entrées (décision 1 :
+l'arche couplée à `t`, pas une inconnue de plus) ; `resoudre_opposition` est inchangé.
+
+---
+
+## 10. La seconde source des CMC 4 et 5 : pas de source
+
+**Ce qui était cherché** : l'orientation de l'**axe oblique** des CMC 4 et 5 (Buffi 2013, Fig. 3 — graphique, non
+chiffrée, § 7.3) et des **amplitudes de pronation-supination** des CMC 4 et 5 autres que Buffi 2013 Table 1, pour
+savoir si les β 60–90° de M2 ont un fondement publié. Détail dans `fr3d/articulations/sources_cmc4_cmc5.json`,
+rubrique `seconde_source`.
+
+**Réponse : pas de source.** Aucune valeur citable (auteur, année, tableau ou page) ne s'ajoute à Buffi 2013.
+
+| candidat | ce qu'il mesure | lu | valeur citable |
+|---|---|---|---|
+| Shimawaki S, Koya D, Nakabayashi M, Yoshida K, Sugimoto H, Toishi M, « Influence of the Diameter of Grasped Spheres on the Rotation Angle and Axis of the Second to Fifth Carpometacarpal Joints », *J Med Biol Eng* 2019 ; 39(5) : 646–652, doi:10.1007/s40846-018-0448-0 | **l'axe** (hélicoïdal fini, CT, prises de sphères) des CMC 2 à 5 — exactement l'objet cherché | **référence seulement** (Crossref) : texte intégral refusé (Springer, page de connexion), aucun résumé dans Crossref, Europe PMC : 0 résultat | **aucune** |
+| El-Shennawy et al., *J Hand Surg Am* 2001 ; 26(6) : 1030–1035 | les trois rotations des CMC 2 à 5 (cadavre) | résumé seulement (déjà écarté en M5) : l'axe de pronation-supination passe par la base du métacarpien (sauf CMC 3) ; ses amplitudes ne sont pas attribuables articulation par articulation | **aucune** |
+
+Les chiffres de Shimawaki 2019 qui circulent dans les moteurs de recherche ne sont **pas recopiés** : ils n'ont pas
+été lus à la source. Si le texte intégral devient lisible (accès institutionnel), c'est la lecture à faire en premier.
+
+**Conséquence** : rien ne change. β 60–80° **reste sans source** ; β = 90° **reste au-delà de Buffi 2013 Table 1**
+(CMC 4 : 29° requis contre 8,44° ; CMC 5 : 37° contre 27,30°). **Aucune butée d'arche n'est écrite**, ni dans B5, ni
+en dette (refusé par Pepper).
