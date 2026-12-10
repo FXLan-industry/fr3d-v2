@@ -124,8 +124,12 @@ class Charniere:
 
 @dataclass(frozen=True)
 class Parametres:
-    # --- protocole (§ 1) : longueur pli du poignet -> bout du majeur, silhouette (mesures_silhouette.json)
-    longueur_main: float = 17.2333
+    # --- protocole (§ 1) : longueur centre du poignet -> bout du majeur de la silhouette, côté gauche (côté source).
+    # FR3DV2-29 passe 2 (P1, docs/FR3DV2-29-longueurs-phalanges.md § 9.2, § 9.3) : la DISTANCE MESURÉE sur les sommets
+    # du maillage (`fr3d/blender/longueur_main_exacte.py` -> longueur_main_p1.json, `mesure.retenu`), arrondie à 1e-4 cm,
+    # remplace la projection 17,2333 (`longueur_main_le_long_de_l_axe` de mesures_silhouette.json : (z poignet − z bout)
+    # / cos 21,8°, sur des tranches de 0,25 cm). SEUL endroit où la valeur est écrite ; test `test_longueur_main_mesuree`.
+    longueur_main: float = 18.1831
     # --- paume (os main) : plaque ; ses cotes sont celles de l'OSSATURE, sous les plafonds de peau du § 1
     # le long de u depuis W. À 2,2 cm (juste après le col de la main de B4), la paume s'approchait des joues du radius
     # aux inclinaisons du poignet (0,71 / 0,45 cm, contre 0,91 / 0,66 pour le col de B4) : reculée à 2,7 cm, la paire la
@@ -197,6 +201,13 @@ class Parametres:
     pouce_orientation_axiale_deg: float = 19.1
     # écartement des doigts à la MCP (abduction / adduction de part et d'autre de l'axe du majeur), butées ± (Pepper)
     butees_ecartement: tuple = (("index", 20.0), ("majeur", 10.0), ("annulaire", 15.0), ("auriculaire", 20.0))
+    # FR3DV2-29 passe 2, § 9.5 : correction AU NIVEAU DU DOIGT ENTIER du déficit résiduel après P1 (> 0,10 cm) : un
+    # facteur unique sur les trois phalanges du doigt = (longueur du doigt sur la peau) / (somme de ses phalanges), donc la
+    # répartition entre phalanges reste celle de Buchholz (la peau ne donne aucune référence par phalange) ; le
+    # métacarpien, la MCP et la paume ne bougent pas (`u_mcp` lit les rapports de Buchholz seuls). Relatif à
+    # `longueur_main` : il suit les × 0,9 / 1,1 de la pince. Valeur : longueur_main_p1.json, `residuels.apres_P1`,
+    # `facteur_doigt_entier`, arrondi à 1e-6 ; test `test_facteur_doigt_entier_mesure`.
+    facteurs_doigts: tuple = (("auriculaire", 1.078172),)
     segments: int = 16
 
     def butee(self, joint: str) -> float:
@@ -208,8 +219,18 @@ class Parametres:
     def butee_ecartement(self, doigt: str) -> float:
         return dict(self.butees_ecartement)[doigt]
 
-    def longueurs(self, doigt: str) -> tuple:
+    def longueurs_buchholz(self, doigt: str) -> tuple:
+        """Les longueurs de Buchholz seules (k × longueur_main), sans la correction du doigt entier."""
         return tuple(k * self.longueur_main for k in SEGMENTS_BUCHHOLZ[doigt])
+
+    def facteur_doigt(self, doigt: str) -> float:
+        return dict(self.facteurs_doigts).get(doigt, 1.0)
+
+    def longueurs(self, doigt: str) -> tuple:
+        """(métacarpien, phalanges…) : Buchholz × longueur_main, phalanges × le facteur du doigt entier (§ 9.5)."""
+        L = self.longueurs_buchholz(doigt)
+        f = self.facteur_doigt(doigt)
+        return (L[0],) + tuple(x * f for x in L[1:])
 
 
 PARAMS = Parametres()
@@ -237,8 +258,9 @@ def v_doigt(doigt: str, p: Parametres = PARAMS) -> float:
 
 
 def u_mcp(doigt: str, p: Parametres = PARAMS) -> float:
-    """Le majeur finit à longueur_main ; les autres MCP se placent par la différence des métacarpiens (Buchholz)."""
-    m = p.longueurs("majeur")
+    """Le majeur finit à longueur_main ; les autres MCP se placent par la différence des métacarpiens (Buchholz).
+    FR3DV2-29 § 9.5 : sur les rapports de Buchholz SEULS — corriger un doigt entier ne déplace aucune MCP."""
+    m = p.longueurs_buchholz("majeur")
     u_maj = p.longueur_main - (m[1] + m[2] + m[3])
     return u_maj + (p.longueurs(doigt)[0] - m[0])
 

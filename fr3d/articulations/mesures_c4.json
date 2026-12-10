@@ -319,7 +319,7 @@
           "cible": "meme_jambe",
           "par_cible": {
             "tronc_bras": {
-              "cm": 59.5956,
+              "cm": 58.7885,
               "paire": "FR2_sq_orteils_bout.L / FR2_sq_main_majeur_bout.L"
             },
             "autre_jambe": {
@@ -403,7 +403,7 @@
           "cible": "meme_jambe",
           "par_cible": {
             "tronc_bras": {
-              "cm": 61.8814,
+              "cm": 61.0534,
               "paire": "FR2_sq_orteils_bec_extension_laterale.L / FR2_sq_main_majeur_bout.L"
             },
             "autre_jambe": {
@@ -489,7 +489,7 @@
           "cible": "meme_jambe",
           "par_cible": {
             "tronc_bras": {
-              "cm": 59.5956,
+              "cm": 58.7885,
               "paire": "FR2_sq_orteils_bout.R / FR2_sq_main_majeur_bout.R"
             },
             "autre_jambe": {
@@ -573,7 +573,7 @@
           "cible": "meme_jambe",
           "par_cible": {
             "tronc_bras": {
-              "cm": 61.8814,
+              "cm": 61.0534,
               "paire": "FR2_sq_orteils_bec_extension_laterale.R / FR2_sq_main_majeur_bout.R"
             },
             "autre_jambe": {
@@ -1759,13 +1759,13 @@
     "deltas": {
       "butees/C4_orteils/L/extension/par_cible/tronc_bras/cm": {
         "avant": 58.165,
-        "main_b5": 59.5956,
-        "apres": 59.5956,
+        "main_b5": 58.7885,
+        "apres": 58.7885,
         "cause": "main",
         "cote": "L",
-        "part_main": 1.4306,
+        "part_main": 0.6235,
         "part_miroir": 0.0,
-        "total": 1.4306
+        "total": 0.6235
       },
       "butees/C4_orteils/L/extension/par_cible/tronc_bras/paire": {
         "avant": "FR2_sq_orteils_bout.L / D13_hand.L",
@@ -1776,13 +1776,13 @@
       },
       "butees/C4_orteils/L/flexion/par_cible/tronc_bras/cm": {
         "avant": 60.5134,
-        "main_b5": 61.8814,
-        "apres": 61.8814,
+        "main_b5": 61.0534,
+        "apres": 61.0534,
         "cause": "main",
         "cote": "L",
-        "part_main": 1.368,
+        "part_main": 0.54,
         "part_miroir": 0.0,
-        "total": 1.368
+        "total": 0.54
       },
       "butees/C4_orteils/L/flexion/par_cible/tronc_bras/paire": {
         "avant": "FR2_sq_orteils_bec_extension_laterale.L / D13_hand.L",
@@ -1793,13 +1793,13 @@
       },
       "butees/C4_orteils/R/extension/par_cible/tronc_bras/cm": {
         "avant": 58.165,
-        "main_b5": 59.5956,
-        "apres": 59.5956,
+        "main_b5": 58.7885,
+        "apres": 58.7885,
         "cause": "main",
         "cote": "R",
-        "part_main": 1.4306,
+        "part_main": 0.6235,
         "part_miroir": 0.0,
-        "total": 1.4306
+        "total": 0.6235
       },
       "butees/C4_orteils/R/extension/par_cible/tronc_bras/paire": {
         "avant": "FR2_sq_orteils_bout.R / D13_hand.R",
@@ -1810,13 +1810,13 @@
       },
       "butees/C4_orteils/R/flexion/par_cible/tronc_bras/cm": {
         "avant": 60.5134,
-        "main_b5": 61.8814,
-        "apres": 61.8814,
+        "main_b5": 61.0534,
+        "apres": 61.0534,
         "cause": "main",
         "cote": "R",
-        "part_main": 1.368,
+        "part_main": 0.54,
         "part_miroir": 0.0,
-        "total": 1.368
+        "total": 0.54
       },
       "butees/C4_orteils/R/flexion/par_cible/tronc_bras/paire": {
         "avant": "FR2_sq_orteils_bec_extension_laterale.R / D13_hand.R",
@@ -1849,7 +1849,7 @@
           81.831
         ],
         "etendue_cm": [
-          143.742,
+          144.233,
           159.529
         ],
         "points": 210754,
@@ -1922,12 +1922,12 @@
         },
         "echelle_cm": 400.211,
         "centre": [
-          -3.4916,
-          -3.4916,
+          -3.472,
+          -3.472,
           81.831
         ],
         "etendue_cm": [
-          133.178,
+          133.53,
           159.529
         ],
         "points": 210754,
@@ -1962,13 +1962,13 @@
           0.707107,
           -0.0,
           0.707107,
-          1410.721924
+          1410.741455
         ],
         [
           0.707107,
           -0.0,
           -0.707107,
-          -1417.705078
+          -1417.685547
         ],
         [
           0.0,

@@ -411,8 +411,8 @@
               "paire": null
             }
           },
-          "segment_cm": 7.0504,
-          "segment_paire": "D13_thigh.L / FR2_sq_main_pouce_ip_joue_r.L",
+          "segment_cm": 7.0344,
+          "segment_paire": "D13_thigh.L / FR2_sq_main_pouce_mcp_joue_r.L",
           "segment_cible": "tronc_bras",
           "contacts_inattendus": [],
           "butee_deg": 20.625,
@@ -431,13 +431,13 @@
           "premiere_collision_paire": null
         },
         "abduction": {
-          "distance_cm": 0.7158,
-          "paire": "D13_thigh.L / FR2_sq_main_majeur_bout.L",
+          "distance_cm": 0.9104,
+          "paire": "D13_thigh.L / FR2_sq_main_majeur_p3.L",
           "cible": "tronc_bras",
           "par_cible": {
             "tronc_bras": {
-              "cm": 0.7158,
-              "paire": "D13_thigh.L / FR2_sq_main_majeur_bout.L"
+              "cm": 0.9104,
+              "paire": "D13_thigh.L / FR2_sq_main_majeur_p3.L"
             },
             "autre_jambe": {
               "cm": 13.661,
@@ -448,15 +448,15 @@
               "paire": null
             }
           },
-          "segment_cm": 0.7158,
-          "segment_paire": "D13_thigh.L / FR2_sq_main_majeur_bout.L",
+          "segment_cm": 0.9104,
+          "segment_paire": "D13_thigh.L / FR2_sq_main_majeur_p3.L",
           "segment_cible": "tronc_bras",
           "contacts_inattendus": [],
           "bras": {
             "cote": "L",
-            "amplitude_disponible_bras_pendant_deg": 31.25,
-            "abduction_epaule_necessaire_deg": 6.31,
-            "abduction_epaule_posee_deg": 7.0
+            "amplitude_disponible_bras_pendant_deg": 30.62,
+            "abduction_epaule_necessaire_deg": 6.69,
+            "abduction_epaule_posee_deg": 7.5
           },
           "butee_deg": 45.938,
           "pose": {
@@ -470,8 +470,8 @@
           "butee_contact": [
             "FR2_sq_hanche_coque_pole.L / FR2_sq_hanche_tige.L"
           ],
-          "premiere_collision_corps_deg": 47.41,
-          "premiere_collision_paire": "D13_thigh.L / FR2_sq_main_majeur_bout.L"
+          "premiere_collision_corps_deg": 48.03,
+          "premiere_collision_paire": "D13_thigh.L / FR2_sq_main_majeur_p3.L"
         },
         "adduction": {
           "distance_cm": 1.1049,
@@ -528,7 +528,7 @@
               "paire": null
             }
           },
-          "segment_cm": 6.2314,
+          "segment_cm": 6.2322,
           "segment_paire": "D13_thigh.L / FR2_sq_main_pouce_mcp_joue_r.L",
           "segment_cible": "tronc_bras",
           "contacts_inattendus": [],
@@ -566,8 +566,8 @@
               "paire": null
             }
           },
-          "segment_cm": 4.6526,
-          "segment_paire": "D13_thigh.L / FR2_sq_main_pouce_ip_joue_r.L",
+          "segment_cm": 4.649,
+          "segment_paire": "D13_thigh.L / FR2_sq_main_pouce_mcp_joue_r.L",
           "segment_cible": "tronc_bras",
           "contacts_inattendus": [],
           "butee_deg": 45.938,
@@ -643,8 +643,8 @@
               "paire": null
             }
           },
-          "segment_cm": 7.0504,
-          "segment_paire": "D13_thigh.R / FR2_sq_main_pouce_ip_joue_r.R",
+          "segment_cm": 7.0344,
+          "segment_paire": "D13_thigh.R / FR2_sq_main_pouce_mcp_joue_r.R",
           "segment_cible": "tronc_bras",
           "contacts_inattendus": [],
           "butee_deg": 20.625,
@@ -663,13 +663,13 @@
           "premiere_collision_paire": null
         },
         "abduction": {
-          "distance_cm": 0.7158,
-          "paire": "D13_thigh.R / FR2_sq_main_majeur_bout.R",
+          "distance_cm": 0.9104,
+          "paire": "D13_thigh.R / FR2_sq_main_majeur_p3.R",
           "cible": "tronc_bras",
           "par_cible": {
             "tronc_bras": {
-              "cm": 0.7158,
-              "paire": "D13_thigh.R / FR2_sq_main_majeur_bout.R"
+              "cm": 0.9104,
+              "paire": "D13_thigh.R / FR2_sq_main_majeur_p3.R"
             },
             "autre_jambe": {
               "cm": 13.661,
@@ -680,15 +680,15 @@
               "paire": null
             }
           },
-          "segment_cm": 0.7158,
-          "segment_paire": "D13_thigh.R / FR2_sq_main_majeur_bout.R",
+          "segment_cm": 0.9104,
+          "segment_paire": "D13_thigh.R / FR2_sq_main_majeur_p3.R",
           "segment_cible": "tronc_bras",
           "contacts_inattendus": [],
           "bras": {
             "cote": "R",
-            "amplitude_disponible_bras_pendant_deg": 31.25,
-            "abduction_epaule_necessaire_deg": 6.31,
-            "abduction_epaule_posee_deg": 7.0
+            "amplitude_disponible_bras_pendant_deg": 30.62,
+            "abduction_epaule_necessaire_deg": 6.69,
+            "abduction_epaule_posee_deg": 7.5
           },
           "butee_deg": 45.938,
           "pose": {
@@ -702,8 +702,8 @@
           "butee_contact": [
             "FR2_sq_hanche_coque_pole.R / FR2_sq_hanche_tige.R"
           ],
-          "premiere_collision_corps_deg": 47.41,
-          "premiere_collision_paire": "D13_thigh.R / FR2_sq_main_majeur_bout.R"
+          "premiere_collision_corps_deg": 48.03,
+          "premiere_collision_paire": "D13_thigh.R / FR2_sq_main_majeur_p3.R"
         },
         "adduction": {
           "distance_cm": 1.1049,
@@ -760,7 +760,7 @@
               "paire": null
             }
           },
-          "segment_cm": 6.2314,
+          "segment_cm": 6.2322,
           "segment_paire": "D13_thigh.R / FR2_sq_main_pouce_mcp_joue_r.R",
           "segment_cible": "tronc_bras",
           "contacts_inattendus": [],
@@ -798,8 +798,8 @@
               "paire": null
             }
           },
-          "segment_cm": 4.6526,
-          "segment_paire": "D13_thigh.R / FR2_sq_main_pouce_ip_joue_r.R",
+          "segment_cm": 4.649,
+          "segment_paire": "D13_thigh.R / FR2_sq_main_pouce_mcp_joue_r.R",
           "segment_cible": "tronc_bras",
           "contacts_inattendus": [],
           "butee_deg": 45.938,
@@ -828,7 +828,7 @@
           "cible": "meme_jambe",
           "par_cible": {
             "tronc_bras": {
-              "cm": 14.2158,
+              "cm": 13.9483,
               "paire": "D13_shin.L / FR2_sq_main_auriculaire_ipd_joue_c.L"
             },
             "autre_jambe": {
@@ -860,7 +860,7 @@
           "cible": "meme_jambe",
           "par_cible": {
             "tronc_bras": {
-              "cm": 22.7906,
+              "cm": 22.2378,
               "paire": "FR2_sq_genou_bec.L / FR2_sq_main_majeur_bout.L"
             },
             "autre_jambe": {
@@ -894,7 +894,7 @@
           "cible": "meme_jambe",
           "par_cible": {
             "tronc_bras": {
-              "cm": 14.2158,
+              "cm": 13.9483,
               "paire": "D13_shin.R / FR2_sq_main_auriculaire_ipd_joue_c.R"
             },
             "autre_jambe": {
@@ -926,7 +926,7 @@
           "cible": "meme_jambe",
           "par_cible": {
             "tronc_bras": {
-              "cm": 22.7906,
+              "cm": 22.2378,
               "paire": "FR2_sq_genou_bec.R / FR2_sq_main_majeur_bout.R"
             },
             "autre_jambe": {
@@ -962,7 +962,7 @@
           "cible": "meme_jambe",
           "par_cible": {
             "tronc_bras": {
-              "cm": 54.1261,
+              "cm": 53.3096,
               "paire": "FR2_sq_cheville_bec_dorsal.L / FR2_sq_main_majeur_bout.L"
             },
             "autre_jambe": {
@@ -999,7 +999,7 @@
           "cible": "meme_jambe",
           "par_cible": {
             "tronc_bras": {
-              "cm": 54.1064,
+              "cm": 53.2907,
               "paire": "FR2_sq_cheville_bec_plantaire.L / FR2_sq_main_majeur_bout.L"
             },
             "autre_jambe": {
@@ -1036,7 +1036,7 @@
           "cible": "meme_jambe",
           "par_cible": {
             "tronc_bras": {
-              "cm": 58.4388,
+              "cm": 57.6141,
               "paire": "FR2_sq_cheville_joue_st_avant.L / FR2_sq_main_majeur_bout.L"
             },
             "autre_jambe": {
@@ -1073,7 +1073,7 @@
           "cible": "meme_jambe",
           "par_cible": {
             "tronc_bras": {
-              "cm": 58.4379,
+              "cm": 57.6137,
               "paire": "FR2_sq_cheville_joue_st_avant.L / FR2_sq_main_majeur_bout.L"
             },
             "autre_jambe": {
@@ -1112,7 +1112,7 @@
           "cible": "meme_jambe",
           "par_cible": {
             "tronc_bras": {
-              "cm": 54.1261,
+              "cm": 53.3096,
               "paire": "FR2_sq_cheville_bec_dorsal.R / FR2_sq_main_majeur_bout.R"
             },
             "autre_jambe": {
@@ -1149,7 +1149,7 @@
           "cible": "meme_jambe",
           "par_cible": {
             "tronc_bras": {
-              "cm": 54.1064,
+              "cm": 53.2907,
               "paire": "FR2_sq_cheville_bec_plantaire.R / FR2_sq_main_majeur_bout.R"
             },
             "autre_jambe": {
@@ -1186,7 +1186,7 @@
           "cible": "meme_jambe",
           "par_cible": {
             "tronc_bras": {
-              "cm": 58.4388,
+              "cm": 57.6141,
               "paire": "FR2_sq_cheville_joue_st_avant.R / FR2_sq_main_majeur_bout.R"
             },
             "autre_jambe": {
@@ -1223,7 +1223,7 @@
           "cible": "meme_jambe",
           "par_cible": {
             "tronc_bras": {
-              "cm": 58.4379,
+              "cm": 57.6137,
               "paire": "FR2_sq_cheville_joue_st_avant.R / FR2_sq_main_majeur_bout.R"
             },
             "autre_jambe": {
@@ -1294,7 +1294,7 @@
               "paire": "D13_shin.L / D13_shin.R"
             }
           },
-          "segment_cm": 8.4311,
+          "segment_cm": 8.4563,
           "segment_paire": "D13_thigh.L / FR2_sq_main_pouce_ip_joue_r.L",
           "segment_cible": "tronc_bras"
         },
@@ -1312,7 +1312,7 @@
               "paire": "D13_shin.R / D13_shin.L"
             }
           },
-          "segment_cm": 8.4311,
+          "segment_cm": 8.4563,
           "segment_paire": "D13_thigh.R / FR2_sq_main_pouce_ip_joue_r.R",
           "segment_cible": "tronc_bras"
         }
@@ -1355,7 +1355,7 @@
               "paire": "D13_shin.L / D13_shin.R"
             }
           },
-          "segment_cm": 4.9545,
+          "segment_cm": 4.9453,
           "segment_paire": "D13_thigh.L / FR2_sq_main_pouce_ip_joue_r.L",
           "segment_cible": "tronc_bras"
         },
@@ -1373,7 +1373,7 @@
               "paire": "D13_shin.R / D13_shin.L"
             }
           },
-          "segment_cm": 4.9545,
+          "segment_cm": 4.9453,
           "segment_paire": "D13_thigh.R / FR2_sq_main_pouce_ip_joue_r.R",
           "segment_cible": "tronc_bras"
         }
@@ -1427,7 +1427,7 @@
               "paire": "FR2_sq_hanche_coque_fond.L / FR2_sq_hanche_coque_fond.R"
             }
           },
-          "segment_cm": 8.4311,
+          "segment_cm": 8.4563,
           "segment_paire": "D13_thigh.L / FR2_sq_main_pouce_ip_joue_r.L",
           "segment_cible": "tronc_bras"
         },
@@ -1445,8 +1445,8 @@
               "paire": "FR2_sq_hanche_coque_fond.R / FR2_sq_hanche_coque_fond.L"
             }
           },
-          "segment_cm": 6.9639,
-          "segment_paire": "D13_thigh.R / FR2_sq_main_pouce_ip_joue_r.R",
+          "segment_cm": 6.9782,
+          "segment_paire": "D13_thigh.R / FR2_sq_main_pouce_mcp_joue_r.R",
           "segment_cible": "tronc_bras"
         }
       },
@@ -1458,9 +1458,9 @@
       "L": {
         "abduction": {
           "butee_deg": 45.938,
-          "cm": 0.7158,
-          "H": 0.00447,
-          "paire": "D13_thigh.L / FR2_sq_main_majeur_bout.L",
+          "cm": 0.9104,
+          "H": 0.00569,
+          "paire": "D13_thigh.L / FR2_sq_main_majeur_p3.L",
           "cible": "tronc_bras",
           "pose": {
             "hanche": [
@@ -1470,11 +1470,11 @@
               ]
             ]
           },
-          "segment_cm": 0.7158,
-          "segment_H": 0.00447,
-          "segment_paire": "D13_thigh.L / FR2_sq_main_majeur_bout.L",
+          "segment_cm": 0.9104,
+          "segment_H": 0.00569,
+          "segment_paire": "D13_thigh.L / FR2_sq_main_majeur_p3.L",
           "bras": {
-            "abduction_epaule_deg": 7.0
+            "abduction_epaule_deg": 7.5
           }
         },
         "adduction": {
@@ -1510,9 +1510,9 @@
               ]
             ]
           },
-          "segment_cm": 7.0504,
-          "segment_H": 0.04407,
-          "segment_paire": "D13_thigh.L / FR2_sq_main_pouce_ip_joue_r.L",
+          "segment_cm": 7.0344,
+          "segment_H": 0.04396,
+          "segment_paire": "D13_thigh.L / FR2_sq_main_pouce_mcp_joue_r.L",
           "bras": null
         },
         "flexion": {
@@ -1549,9 +1549,9 @@
             ],
             "genou": 90.0
           },
-          "segment_cm": 4.6526,
-          "segment_H": 0.02908,
-          "segment_paire": "D13_thigh.L / FR2_sq_main_pouce_ip_joue_r.L",
+          "segment_cm": 4.649,
+          "segment_H": 0.02906,
+          "segment_paire": "D13_thigh.L / FR2_sq_main_pouce_mcp_joue_r.L",
           "bras": null
         },
         "rotation_interne": {
@@ -1569,7 +1569,7 @@
             ],
             "genou": 90.0
           },
-          "segment_cm": 6.2314,
+          "segment_cm": 6.2322,
           "segment_H": 0.03895,
           "segment_paire": "D13_thigh.L / FR2_sq_main_pouce_mcp_joue_r.L",
           "bras": null
@@ -1578,9 +1578,9 @@
       "R": {
         "abduction": {
           "butee_deg": 45.938,
-          "cm": 0.7158,
-          "H": 0.00447,
-          "paire": "D13_thigh.R / FR2_sq_main_majeur_bout.R",
+          "cm": 0.9104,
+          "H": 0.00569,
+          "paire": "D13_thigh.R / FR2_sq_main_majeur_p3.R",
           "cible": "tronc_bras",
           "pose": {
             "hanche": [
@@ -1590,11 +1590,11 @@
               ]
             ]
           },
-          "segment_cm": 0.7158,
-          "segment_H": 0.00447,
-          "segment_paire": "D13_thigh.R / FR2_sq_main_majeur_bout.R",
+          "segment_cm": 0.9104,
+          "segment_H": 0.00569,
+          "segment_paire": "D13_thigh.R / FR2_sq_main_majeur_p3.R",
           "bras": {
-            "abduction_epaule_deg": 7.0
+            "abduction_epaule_deg": 7.5
           }
         },
         "adduction": {
@@ -1630,9 +1630,9 @@
               ]
             ]
           },
-          "segment_cm": 7.0504,
-          "segment_H": 0.04407,
-          "segment_paire": "D13_thigh.R / FR2_sq_main_pouce_ip_joue_r.R",
+          "segment_cm": 7.0344,
+          "segment_H": 0.04396,
+          "segment_paire": "D13_thigh.R / FR2_sq_main_pouce_mcp_joue_r.R",
           "bras": null
         },
         "flexion": {
@@ -1669,9 +1669,9 @@
             ],
             "genou": 90.0
           },
-          "segment_cm": 4.6526,
-          "segment_H": 0.02908,
-          "segment_paire": "D13_thigh.R / FR2_sq_main_pouce_ip_joue_r.R",
+          "segment_cm": 4.649,
+          "segment_H": 0.02906,
+          "segment_paire": "D13_thigh.R / FR2_sq_main_pouce_mcp_joue_r.R",
           "bras": null
         },
         "rotation_interne": {
@@ -1689,7 +1689,7 @@
             ],
             "genou": 90.0
           },
-          "segment_cm": 6.2314,
+          "segment_cm": 6.2322,
           "segment_H": 0.03895,
           "segment_paire": "D13_thigh.R / FR2_sq_main_pouce_mcp_joue_r.R",
           "bras": null
@@ -1952,145 +1952,145 @@
     "deltas": {
       "butees/C1_hanche/L/abduction/bras/abduction_epaule_necessaire_deg": {
         "avant": 9.94,
-        "main_b5": 6.31,
-        "apres": 6.31,
+        "main_b5": 6.69,
+        "apres": 6.69,
         "cause": "main",
         "cote": "L",
-        "part_main": -3.63,
+        "part_main": -3.25,
         "part_miroir": 0.0,
-        "total": -3.63
+        "total": -3.25
       },
       "butees/C1_hanche/L/abduction/bras/abduction_epaule_posee_deg": {
         "avant": 10.5,
-        "main_b5": 7.0,
-        "apres": 7.0,
+        "main_b5": 7.5,
+        "apres": 7.5,
         "cause": "main",
         "cote": "L",
-        "part_main": -3.5,
+        "part_main": -3.0,
         "part_miroir": 0.0,
-        "total": -3.5
+        "total": -3.0
       },
       "butees/C1_hanche/L/abduction/bras/amplitude_disponible_bras_pendant_deg": {
         "avant": 19.0,
-        "main_b5": 31.25,
-        "apres": 31.25,
+        "main_b5": 30.62,
+        "apres": 30.62,
         "cause": "main",
         "cote": "L",
-        "part_main": 12.25,
+        "part_main": 11.62,
         "part_miroir": 0.0,
-        "total": 12.25
+        "total": 11.62
       },
       "butees/C1_hanche/L/abduction/distance_cm": {
         "avant": 0.3441,
-        "main_b5": 0.7158,
-        "apres": 0.7158,
+        "main_b5": 0.9104,
+        "apres": 0.9104,
         "cause": "main",
         "cote": "L",
-        "part_main": 0.3717,
+        "part_main": 0.5663,
         "part_miroir": 0.0,
-        "total": 0.3717
+        "total": 0.5663
       },
       "butees/C1_hanche/L/abduction/paire": {
         "avant": "D13_thigh.L / D13_hand.L",
-        "main_b5": "D13_thigh.L / FR2_sq_main_majeur_bout.L",
-        "apres": "D13_thigh.L / FR2_sq_main_majeur_bout.L",
+        "main_b5": "D13_thigh.L / FR2_sq_main_majeur_p3.L",
+        "apres": "D13_thigh.L / FR2_sq_main_majeur_p3.L",
         "cause": "main",
         "cote": "L"
       },
       "butees/C1_hanche/L/abduction/par_cible/tronc_bras/cm": {
         "avant": 0.3441,
-        "main_b5": 0.7158,
-        "apres": 0.7158,
+        "main_b5": 0.9104,
+        "apres": 0.9104,
         "cause": "main",
         "cote": "L",
-        "part_main": 0.3717,
+        "part_main": 0.5663,
         "part_miroir": 0.0,
-        "total": 0.3717
+        "total": 0.5663
       },
       "butees/C1_hanche/L/abduction/par_cible/tronc_bras/paire": {
         "avant": "D13_thigh.L / D13_hand.L",
-        "main_b5": "D13_thigh.L / FR2_sq_main_majeur_bout.L",
-        "apres": "D13_thigh.L / FR2_sq_main_majeur_bout.L",
+        "main_b5": "D13_thigh.L / FR2_sq_main_majeur_p3.L",
+        "apres": "D13_thigh.L / FR2_sq_main_majeur_p3.L",
         "cause": "main",
         "cote": "L"
       },
       "butees/C1_hanche/L/abduction/premiere_collision_corps_deg": {
         "avant": 47.25,
-        "main_b5": 47.41,
-        "apres": 47.41,
+        "main_b5": 48.03,
+        "apres": 48.03,
         "cause": "main",
         "cote": "L",
-        "part_main": 0.16,
+        "part_main": 0.78,
         "part_miroir": 0.0,
-        "total": 0.16
+        "total": 0.78
       },
       "butees/C1_hanche/L/abduction/premiere_collision_paire": {
         "avant": "D13_thigh.L / D13_hand.L",
-        "main_b5": "D13_thigh.L / FR2_sq_main_majeur_bout.L",
-        "apres": "D13_thigh.L / FR2_sq_main_majeur_bout.L",
+        "main_b5": "D13_thigh.L / FR2_sq_main_majeur_p3.L",
+        "apres": "D13_thigh.L / FR2_sq_main_majeur_p3.L",
         "cause": "main",
         "cote": "L"
       },
       "butees/C1_hanche/L/abduction/segment_cm": {
         "avant": 0.3441,
-        "main_b5": 0.7158,
-        "apres": 0.7158,
+        "main_b5": 0.9104,
+        "apres": 0.9104,
         "cause": "main",
         "cote": "L",
-        "part_main": 0.3717,
+        "part_main": 0.5663,
         "part_miroir": 0.0,
-        "total": 0.3717
+        "total": 0.5663
       },
       "butees/C1_hanche/L/abduction/segment_paire": {
         "avant": "D13_thigh.L / D13_hand.L",
-        "main_b5": "D13_thigh.L / FR2_sq_main_majeur_bout.L",
-        "apres": "D13_thigh.L / FR2_sq_main_majeur_bout.L",
+        "main_b5": "D13_thigh.L / FR2_sq_main_majeur_p3.L",
+        "apres": "D13_thigh.L / FR2_sq_main_majeur_p3.L",
         "cause": "main",
         "cote": "L"
       },
       "butees/C1_hanche/L/extension/segment_cm": {
         "avant": 2.9279,
-        "main_b5": 7.0504,
-        "apres": 7.0504,
+        "main_b5": 7.0344,
+        "apres": 7.0344,
         "cause": "main",
         "cote": "L",
-        "part_main": 4.1225,
+        "part_main": 4.1065,
         "part_miroir": 0.0,
-        "total": 4.1225
+        "total": 4.1065
       },
       "butees/C1_hanche/L/extension/segment_paire": {
         "avant": "D13_thigh.L / D13_hand.L",
-        "main_b5": "D13_thigh.L / FR2_sq_main_pouce_ip_joue_r.L",
-        "apres": "D13_thigh.L / FR2_sq_main_pouce_ip_joue_r.L",
+        "main_b5": "D13_thigh.L / FR2_sq_main_pouce_mcp_joue_r.L",
+        "apres": "D13_thigh.L / FR2_sq_main_pouce_mcp_joue_r.L",
         "cause": "main",
         "cote": "L"
       },
       "butees/C1_hanche/L/rotation_externe/segment_cm": {
         "avant": 4.9989,
-        "main_b5": 4.6526,
-        "apres": 4.6526,
+        "main_b5": 4.649,
+        "apres": 4.649,
         "cause": "main",
         "cote": "L",
-        "part_main": -0.3463,
+        "part_main": -0.3499,
         "part_miroir": 0.0,
-        "total": -0.3463
+        "total": -0.3499
       },
       "butees/C1_hanche/L/rotation_externe/segment_paire": {
         "avant": "D13_thigh.L / D13_hand.L",
-        "main_b5": "D13_thigh.L / FR2_sq_main_pouce_ip_joue_r.L",
-        "apres": "D13_thigh.L / FR2_sq_main_pouce_ip_joue_r.L",
+        "main_b5": "D13_thigh.L / FR2_sq_main_pouce_mcp_joue_r.L",
+        "apres": "D13_thigh.L / FR2_sq_main_pouce_mcp_joue_r.L",
         "cause": "main",
         "cote": "L"
       },
       "butees/C1_hanche/L/rotation_interne/segment_cm": {
         "avant": 3.3893,
-        "main_b5": 6.2314,
-        "apres": 6.2314,
+        "main_b5": 6.2322,
+        "apres": 6.2322,
         "cause": "main",
         "cote": "L",
-        "part_main": 2.8421,
+        "part_main": 2.8429,
         "part_miroir": 0.0,
-        "total": 2.8421
+        "total": 2.8429
       },
       "butees/C1_hanche/L/rotation_interne/segment_paire": {
         "avant": "D13_thigh.L / D13_hand.L",
@@ -2101,145 +2101,145 @@
       },
       "butees/C1_hanche/R/abduction/bras/abduction_epaule_necessaire_deg": {
         "avant": 9.94,
-        "main_b5": 6.31,
-        "apres": 6.31,
+        "main_b5": 6.69,
+        "apres": 6.69,
         "cause": "main",
         "cote": "R",
-        "part_main": -3.63,
+        "part_main": -3.25,
         "part_miroir": 0.0,
-        "total": -3.63
+        "total": -3.25
       },
       "butees/C1_hanche/R/abduction/bras/abduction_epaule_posee_deg": {
         "avant": 10.5,
-        "main_b5": 7.0,
-        "apres": 7.0,
+        "main_b5": 7.5,
+        "apres": 7.5,
         "cause": "main",
         "cote": "R",
-        "part_main": -3.5,
+        "part_main": -3.0,
         "part_miroir": 0.0,
-        "total": -3.5
+        "total": -3.0
       },
       "butees/C1_hanche/R/abduction/bras/amplitude_disponible_bras_pendant_deg": {
         "avant": 19.0,
-        "main_b5": 31.25,
-        "apres": 31.25,
+        "main_b5": 30.62,
+        "apres": 30.62,
         "cause": "main",
         "cote": "R",
-        "part_main": 12.25,
+        "part_main": 11.62,
         "part_miroir": 0.0,
-        "total": 12.25
+        "total": 11.62
       },
       "butees/C1_hanche/R/abduction/distance_cm": {
         "avant": 0.3441,
-        "main_b5": 0.7158,
-        "apres": 0.7158,
+        "main_b5": 0.9104,
+        "apres": 0.9104,
         "cause": "main",
         "cote": "R",
-        "part_main": 0.3717,
+        "part_main": 0.5663,
         "part_miroir": 0.0,
-        "total": 0.3717
+        "total": 0.5663
       },
       "butees/C1_hanche/R/abduction/paire": {
         "avant": "D13_thigh.R / D13_hand.R",
-        "main_b5": "D13_thigh.R / FR2_sq_main_majeur_bout.R",
-        "apres": "D13_thigh.R / FR2_sq_main_majeur_bout.R",
+        "main_b5": "D13_thigh.R / FR2_sq_main_majeur_p3.R",
+        "apres": "D13_thigh.R / FR2_sq_main_majeur_p3.R",
         "cause": "main",
         "cote": "R"
       },
       "butees/C1_hanche/R/abduction/par_cible/tronc_bras/cm": {
         "avant": 0.3441,
-        "main_b5": 0.7158,
-        "apres": 0.7158,
+        "main_b5": 0.9104,
+        "apres": 0.9104,
         "cause": "main",
         "cote": "R",
-        "part_main": 0.3717,
+        "part_main": 0.5663,
         "part_miroir": 0.0,
-        "total": 0.3717
+        "total": 0.5663
       },
       "butees/C1_hanche/R/abduction/par_cible/tronc_bras/paire": {
         "avant": "D13_thigh.R / D13_hand.R",
-        "main_b5": "D13_thigh.R / FR2_sq_main_majeur_bout.R",
-        "apres": "D13_thigh.R / FR2_sq_main_majeur_bout.R",
+        "main_b5": "D13_thigh.R / FR2_sq_main_majeur_p3.R",
+        "apres": "D13_thigh.R / FR2_sq_main_majeur_p3.R",
         "cause": "main",
         "cote": "R"
       },
       "butees/C1_hanche/R/abduction/premiere_collision_corps_deg": {
         "avant": 47.25,
-        "main_b5": 47.41,
-        "apres": 47.41,
+        "main_b5": 48.03,
+        "apres": 48.03,
         "cause": "main",
         "cote": "R",
-        "part_main": 0.16,
+        "part_main": 0.78,
         "part_miroir": 0.0,
-        "total": 0.16
+        "total": 0.78
       },
       "butees/C1_hanche/R/abduction/premiere_collision_paire": {
         "avant": "D13_thigh.R / D13_hand.R",
-        "main_b5": "D13_thigh.R / FR2_sq_main_majeur_bout.R",
-        "apres": "D13_thigh.R / FR2_sq_main_majeur_bout.R",
+        "main_b5": "D13_thigh.R / FR2_sq_main_majeur_p3.R",
+        "apres": "D13_thigh.R / FR2_sq_main_majeur_p3.R",
         "cause": "main",
         "cote": "R"
       },
       "butees/C1_hanche/R/abduction/segment_cm": {
         "avant": 0.3441,
-        "main_b5": 0.7158,
-        "apres": 0.7158,
+        "main_b5": 0.9104,
+        "apres": 0.9104,
         "cause": "main",
         "cote": "R",
-        "part_main": 0.3717,
+        "part_main": 0.5663,
         "part_miroir": 0.0,
-        "total": 0.3717
+        "total": 0.5663
       },
       "butees/C1_hanche/R/abduction/segment_paire": {
         "avant": "D13_thigh.R / D13_hand.R",
-        "main_b5": "D13_thigh.R / FR2_sq_main_majeur_bout.R",
-        "apres": "D13_thigh.R / FR2_sq_main_majeur_bout.R",
+        "main_b5": "D13_thigh.R / FR2_sq_main_majeur_p3.R",
+        "apres": "D13_thigh.R / FR2_sq_main_majeur_p3.R",
         "cause": "main",
         "cote": "R"
       },
       "butees/C1_hanche/R/extension/segment_cm": {
         "avant": 2.9279,
-        "main_b5": 7.0504,
-        "apres": 7.0504,
+        "main_b5": 7.0344,
+        "apres": 7.0344,
         "cause": "main",
         "cote": "R",
-        "part_main": 4.1225,
+        "part_main": 4.1065,
         "part_miroir": 0.0,
-        "total": 4.1225
+        "total": 4.1065
       },
       "butees/C1_hanche/R/extension/segment_paire": {
         "avant": "D13_thigh.R / D13_hand.R",
-        "main_b5": "D13_thigh.R / FR2_sq_main_pouce_ip_joue_r.R",
-        "apres": "D13_thigh.R / FR2_sq_main_pouce_ip_joue_r.R",
+        "main_b5": "D13_thigh.R / FR2_sq_main_pouce_mcp_joue_r.R",
+        "apres": "D13_thigh.R / FR2_sq_main_pouce_mcp_joue_r.R",
         "cause": "main",
         "cote": "R"
       },
       "butees/C1_hanche/R/rotation_externe/segment_cm": {
         "avant": 4.9989,
-        "main_b5": 4.6526,
-        "apres": 4.6526,
+        "main_b5": 4.649,
+        "apres": 4.649,
         "cause": "main",
         "cote": "R",
-        "part_main": -0.3463,
+        "part_main": -0.3499,
         "part_miroir": 0.0,
-        "total": -0.3463
+        "total": -0.3499
       },
       "butees/C1_hanche/R/rotation_externe/segment_paire": {
         "avant": "D13_thigh.R / D13_hand.R",
-        "main_b5": "D13_thigh.R / FR2_sq_main_pouce_ip_joue_r.R",
-        "apres": "D13_thigh.R / FR2_sq_main_pouce_ip_joue_r.R",
+        "main_b5": "D13_thigh.R / FR2_sq_main_pouce_mcp_joue_r.R",
+        "apres": "D13_thigh.R / FR2_sq_main_pouce_mcp_joue_r.R",
         "cause": "main",
         "cote": "R"
       },
       "butees/C1_hanche/R/rotation_interne/segment_cm": {
         "avant": 3.3893,
-        "main_b5": 6.182,
-        "apres": 6.2314,
+        "main_b5": 6.1743,
+        "apres": 6.2322,
         "cause": "indéterminée",
         "cote": "R",
-        "part_main": 2.7927,
-        "part_miroir": 0.0494,
-        "total": 2.8421
+        "part_main": 2.785,
+        "part_miroir": 0.0579,
+        "total": 2.8429
       },
       "butees/C1_hanche/R/rotation_interne/segment_paire": {
         "avant": "D13_thigh.R / D13_hand.R",
@@ -2250,13 +2250,13 @@
       },
       "butees/C2_genou/L/extension/par_cible/tronc_bras/cm": {
         "avant": 20.6186,
-        "main_b5": 22.7906,
-        "apres": 22.7906,
+        "main_b5": 22.2378,
+        "apres": 22.2378,
         "cause": "main",
         "cote": "L",
-        "part_main": 2.172,
+        "part_main": 1.6192,
         "part_miroir": 0.0,
-        "total": 2.172
+        "total": 1.6192
       },
       "butees/C2_genou/L/extension/par_cible/tronc_bras/paire": {
         "avant": "FR2_sq_genou_bec.L / D13_hand.L",
@@ -2267,13 +2267,13 @@
       },
       "butees/C2_genou/L/flexion/par_cible/tronc_bras/cm": {
         "avant": 9.5897,
-        "main_b5": 14.2158,
-        "apres": 14.2158,
+        "main_b5": 13.9483,
+        "apres": 13.9483,
         "cause": "main",
         "cote": "L",
-        "part_main": 4.6261,
+        "part_main": 4.3586,
         "part_miroir": 0.0,
-        "total": 4.6261
+        "total": 4.3586
       },
       "butees/C2_genou/L/flexion/par_cible/tronc_bras/paire": {
         "avant": "D13_shin.L / D13_hand.L",
@@ -2284,13 +2284,13 @@
       },
       "butees/C2_genou/R/extension/par_cible/tronc_bras/cm": {
         "avant": 20.6186,
-        "main_b5": 22.7906,
-        "apres": 22.7906,
+        "main_b5": 22.2378,
+        "apres": 22.2378,
         "cause": "main",
         "cote": "R",
-        "part_main": 2.172,
+        "part_main": 1.6192,
         "part_miroir": 0.0,
-        "total": 2.172
+        "total": 1.6192
       },
       "butees/C2_genou/R/extension/par_cible/tronc_bras/paire": {
         "avant": "FR2_sq_genou_bec.R / D13_hand.R",
@@ -2301,13 +2301,13 @@
       },
       "butees/C2_genou/R/flexion/par_cible/tronc_bras/cm": {
         "avant": 9.5897,
-        "main_b5": 14.2158,
-        "apres": 14.2158,
+        "main_b5": 13.9483,
+        "apres": 13.9483,
         "cause": "main",
         "cote": "R",
-        "part_main": 4.6261,
+        "part_main": 4.3586,
         "part_miroir": 0.0,
-        "total": 4.6261
+        "total": 4.3586
       },
       "butees/C2_genou/R/flexion/par_cible/tronc_bras/paire": {
         "avant": "D13_shin.R / D13_hand.R",
@@ -2318,13 +2318,13 @@
       },
       "butees/C3_cheville/L/eversion/par_cible/tronc_bras/cm": {
         "avant": 57.0077,
-        "main_b5": 58.4379,
-        "apres": 58.4379,
+        "main_b5": 57.6137,
+        "apres": 57.6137,
         "cause": "main",
         "cote": "L",
-        "part_main": 1.4302,
+        "part_main": 0.606,
         "part_miroir": 0.0,
-        "total": 1.4302
+        "total": 0.606
       },
       "butees/C3_cheville/L/eversion/par_cible/tronc_bras/paire": {
         "avant": "FR2_sq_cheville_joue_st_avant.L / D13_hand.L",
@@ -2335,13 +2335,13 @@
       },
       "butees/C3_cheville/L/flexion_dorsale/par_cible/tronc_bras/cm": {
         "avant": 52.6698,
-        "main_b5": 54.1261,
-        "apres": 54.1261,
+        "main_b5": 53.3096,
+        "apres": 53.3096,
         "cause": "main",
         "cote": "L",
-        "part_main": 1.4563,
+        "part_main": 0.6398,
         "part_miroir": 0.0,
-        "total": 1.4563
+        "total": 0.6398
       },
       "butees/C3_cheville/L/flexion_dorsale/par_cible/tronc_bras/paire": {
         "avant": "FR2_sq_cheville_bec_dorsal.L / D13_hand.L",
@@ -2352,13 +2352,13 @@
       },
       "butees/C3_cheville/L/flexion_plantaire/par_cible/tronc_bras/cm": {
         "avant": 52.6273,
-        "main_b5": 54.1064,
-        "apres": 54.1064,
+        "main_b5": 53.2907,
+        "apres": 53.2907,
         "cause": "main",
         "cote": "L",
-        "part_main": 1.4791,
+        "part_main": 0.6634,
         "part_miroir": 0.0,
-        "total": 1.4791
+        "total": 0.6634
       },
       "butees/C3_cheville/L/flexion_plantaire/par_cible/tronc_bras/paire": {
         "avant": "FR2_sq_cheville_bec_plantaire.L / D13_hand.L",
@@ -2369,13 +2369,13 @@
       },
       "butees/C3_cheville/L/inversion/par_cible/tronc_bras/cm": {
         "avant": 57.0077,
-        "main_b5": 58.4388,
-        "apres": 58.4388,
+        "main_b5": 57.6141,
+        "apres": 57.6141,
         "cause": "main",
         "cote": "L",
-        "part_main": 1.4311,
+        "part_main": 0.6064,
         "part_miroir": 0.0,
-        "total": 1.4311
+        "total": 0.6064
       },
       "butees/C3_cheville/L/inversion/par_cible/tronc_bras/paire": {
         "avant": "FR2_sq_cheville_joue_st_avant.L / D13_hand.L",
@@ -2386,13 +2386,13 @@
       },
       "butees/C3_cheville/R/eversion/par_cible/tronc_bras/cm": {
         "avant": 57.0077,
-        "main_b5": 58.4379,
-        "apres": 58.4379,
+        "main_b5": 57.6137,
+        "apres": 57.6137,
         "cause": "main",
         "cote": "R",
-        "part_main": 1.4302,
+        "part_main": 0.606,
         "part_miroir": 0.0,
-        "total": 1.4302
+        "total": 0.606
       },
       "butees/C3_cheville/R/eversion/par_cible/tronc_bras/paire": {
         "avant": "FR2_sq_cheville_joue_st_avant.R / D13_hand.R",
@@ -2403,13 +2403,13 @@
       },
       "butees/C3_cheville/R/flexion_dorsale/par_cible/tronc_bras/cm": {
         "avant": 52.6698,
-        "main_b5": 54.1261,
-        "apres": 54.1261,
+        "main_b5": 53.3096,
+        "apres": 53.3096,
         "cause": "main",
         "cote": "R",
-        "part_main": 1.4563,
+        "part_main": 0.6398,
         "part_miroir": 0.0,
-        "total": 1.4563
+        "total": 0.6398
       },
       "butees/C3_cheville/R/flexion_dorsale/par_cible/tronc_bras/paire": {
         "avant": "FR2_sq_cheville_bec_dorsal.R / D13_hand.R",
@@ -2420,13 +2420,13 @@
       },
       "butees/C3_cheville/R/flexion_plantaire/par_cible/tronc_bras/cm": {
         "avant": 52.6273,
-        "main_b5": 54.1064,
-        "apres": 54.1064,
+        "main_b5": 53.2907,
+        "apres": 53.2907,
         "cause": "main",
         "cote": "R",
-        "part_main": 1.4791,
+        "part_main": 0.6634,
         "part_miroir": 0.0,
-        "total": 1.4791
+        "total": 0.6634
       },
       "butees/C3_cheville/R/flexion_plantaire/par_cible/tronc_bras/paire": {
         "avant": "FR2_sq_cheville_bec_plantaire.R / D13_hand.R",
@@ -2437,13 +2437,13 @@
       },
       "butees/C3_cheville/R/inversion/par_cible/tronc_bras/cm": {
         "avant": 57.0077,
-        "main_b5": 58.4388,
-        "apres": 58.4388,
+        "main_b5": 57.6141,
+        "apres": 57.6141,
         "cause": "main",
         "cote": "R",
-        "part_main": 1.4311,
+        "part_main": 0.6064,
         "part_miroir": 0.0,
-        "total": 1.4311
+        "total": 0.6064
       },
       "butees/C3_cheville/R/inversion/par_cible/tronc_bras/paire": {
         "avant": "FR2_sq_cheville_joue_st_avant.R / D13_hand.R",
@@ -2454,119 +2454,119 @@
       },
       "degagement/C1_hanche/L/abduction/H": {
         "avant": 0.00215,
-        "main_b5": 0.00447,
-        "apres": 0.00447,
+        "main_b5": 0.00569,
+        "apres": 0.00569,
         "cause": "main",
         "cote": "L",
-        "part_main": 0.00232,
+        "part_main": 0.00354,
         "part_miroir": 0.0,
-        "total": 0.00232
+        "total": 0.00354
       },
       "degagement/C1_hanche/L/abduction/bras/abduction_epaule_deg": {
         "avant": 10.5,
-        "main_b5": 7.0,
-        "apres": 7.0,
+        "main_b5": 7.5,
+        "apres": 7.5,
         "cause": "main",
         "cote": "L",
-        "part_main": -3.5,
+        "part_main": -3.0,
         "part_miroir": 0.0,
-        "total": -3.5
+        "total": -3.0
       },
       "degagement/C1_hanche/L/abduction/cm": {
         "avant": 0.3441,
-        "main_b5": 0.7158,
-        "apres": 0.7158,
+        "main_b5": 0.9104,
+        "apres": 0.9104,
         "cause": "main",
         "cote": "L",
-        "part_main": 0.3717,
+        "part_main": 0.5663,
         "part_miroir": 0.0,
-        "total": 0.3717
+        "total": 0.5663
       },
       "degagement/C1_hanche/L/abduction/paire": {
         "avant": "D13_thigh.L / D13_hand.L",
-        "main_b5": "D13_thigh.L / FR2_sq_main_majeur_bout.L",
-        "apres": "D13_thigh.L / FR2_sq_main_majeur_bout.L",
+        "main_b5": "D13_thigh.L / FR2_sq_main_majeur_p3.L",
+        "apres": "D13_thigh.L / FR2_sq_main_majeur_p3.L",
         "cause": "main",
         "cote": "L"
       },
       "degagement/C1_hanche/L/abduction/segment_H": {
         "avant": 0.00215,
-        "main_b5": 0.00447,
-        "apres": 0.00447,
+        "main_b5": 0.00569,
+        "apres": 0.00569,
         "cause": "main",
         "cote": "L",
-        "part_main": 0.00232,
+        "part_main": 0.00354,
         "part_miroir": 0.0,
-        "total": 0.00232
+        "total": 0.00354
       },
       "degagement/C1_hanche/L/abduction/segment_cm": {
         "avant": 0.3441,
-        "main_b5": 0.7158,
-        "apres": 0.7158,
+        "main_b5": 0.9104,
+        "apres": 0.9104,
         "cause": "main",
         "cote": "L",
-        "part_main": 0.3717,
+        "part_main": 0.5663,
         "part_miroir": 0.0,
-        "total": 0.3717
+        "total": 0.5663
       },
       "degagement/C1_hanche/L/abduction/segment_paire": {
         "avant": "D13_thigh.L / D13_hand.L",
-        "main_b5": "D13_thigh.L / FR2_sq_main_majeur_bout.L",
-        "apres": "D13_thigh.L / FR2_sq_main_majeur_bout.L",
+        "main_b5": "D13_thigh.L / FR2_sq_main_majeur_p3.L",
+        "apres": "D13_thigh.L / FR2_sq_main_majeur_p3.L",
         "cause": "main",
         "cote": "L"
       },
       "degagement/C1_hanche/L/extension/segment_H": {
         "avant": 0.0183,
-        "main_b5": 0.04407,
-        "apres": 0.04407,
+        "main_b5": 0.04396,
+        "apres": 0.04396,
         "cause": "main",
         "cote": "L",
-        "part_main": 0.02577,
+        "part_main": 0.02566,
         "part_miroir": 0.0,
-        "total": 0.02577
+        "total": 0.02566
       },
       "degagement/C1_hanche/L/extension/segment_cm": {
         "avant": 2.9279,
-        "main_b5": 7.0504,
-        "apres": 7.0504,
+        "main_b5": 7.0344,
+        "apres": 7.0344,
         "cause": "main",
         "cote": "L",
-        "part_main": 4.1225,
+        "part_main": 4.1065,
         "part_miroir": 0.0,
-        "total": 4.1225
+        "total": 4.1065
       },
       "degagement/C1_hanche/L/extension/segment_paire": {
         "avant": "D13_thigh.L / D13_hand.L",
-        "main_b5": "D13_thigh.L / FR2_sq_main_pouce_ip_joue_r.L",
-        "apres": "D13_thigh.L / FR2_sq_main_pouce_ip_joue_r.L",
+        "main_b5": "D13_thigh.L / FR2_sq_main_pouce_mcp_joue_r.L",
+        "apres": "D13_thigh.L / FR2_sq_main_pouce_mcp_joue_r.L",
         "cause": "main",
         "cote": "L"
       },
       "degagement/C1_hanche/L/rotation_externe/segment_H": {
         "avant": 0.03124,
-        "main_b5": 0.02908,
-        "apres": 0.02908,
+        "main_b5": 0.02906,
+        "apres": 0.02906,
         "cause": "main",
         "cote": "L",
-        "part_main": -0.00216,
+        "part_main": -0.00218,
         "part_miroir": 0.0,
-        "total": -0.00216
+        "total": -0.00218
       },
       "degagement/C1_hanche/L/rotation_externe/segment_cm": {
         "avant": 4.9989,
-        "main_b5": 4.6526,
-        "apres": 4.6526,
+        "main_b5": 4.649,
+        "apres": 4.649,
         "cause": "main",
         "cote": "L",
-        "part_main": -0.3463,
+        "part_main": -0.3499,
         "part_miroir": 0.0,
-        "total": -0.3463
+        "total": -0.3499
       },
       "degagement/C1_hanche/L/rotation_externe/segment_paire": {
         "avant": "D13_thigh.L / D13_hand.L",
-        "main_b5": "D13_thigh.L / FR2_sq_main_pouce_ip_joue_r.L",
-        "apres": "D13_thigh.L / FR2_sq_main_pouce_ip_joue_r.L",
+        "main_b5": "D13_thigh.L / FR2_sq_main_pouce_mcp_joue_r.L",
+        "apres": "D13_thigh.L / FR2_sq_main_pouce_mcp_joue_r.L",
         "cause": "main",
         "cote": "L"
       },
@@ -2582,13 +2582,13 @@
       },
       "degagement/C1_hanche/L/rotation_interne/segment_cm": {
         "avant": 3.3893,
-        "main_b5": 6.2314,
-        "apres": 6.2314,
+        "main_b5": 6.2322,
+        "apres": 6.2322,
         "cause": "main",
         "cote": "L",
-        "part_main": 2.8421,
+        "part_main": 2.8429,
         "part_miroir": 0.0,
-        "total": 2.8421
+        "total": 2.8429
       },
       "degagement/C1_hanche/L/rotation_interne/segment_paire": {
         "avant": "D13_thigh.L / D13_hand.L",
@@ -2599,141 +2599,141 @@
       },
       "degagement/C1_hanche/R/abduction/H": {
         "avant": 0.00215,
-        "main_b5": 0.00447,
-        "apres": 0.00447,
+        "main_b5": 0.00569,
+        "apres": 0.00569,
         "cause": "main",
         "cote": "R",
-        "part_main": 0.00232,
+        "part_main": 0.00354,
         "part_miroir": 0.0,
-        "total": 0.00232
+        "total": 0.00354
       },
       "degagement/C1_hanche/R/abduction/bras/abduction_epaule_deg": {
         "avant": 10.5,
-        "main_b5": 7.0,
-        "apres": 7.0,
+        "main_b5": 7.5,
+        "apres": 7.5,
         "cause": "main",
         "cote": "R",
-        "part_main": -3.5,
+        "part_main": -3.0,
         "part_miroir": 0.0,
-        "total": -3.5
+        "total": -3.0
       },
       "degagement/C1_hanche/R/abduction/cm": {
         "avant": 0.3441,
-        "main_b5": 0.7158,
-        "apres": 0.7158,
+        "main_b5": 0.9104,
+        "apres": 0.9104,
         "cause": "main",
         "cote": "R",
-        "part_main": 0.3717,
+        "part_main": 0.5663,
         "part_miroir": 0.0,
-        "total": 0.3717
+        "total": 0.5663
       },
       "degagement/C1_hanche/R/abduction/paire": {
         "avant": "D13_thigh.R / D13_hand.R",
-        "main_b5": "D13_thigh.R / FR2_sq_main_majeur_bout.R",
-        "apres": "D13_thigh.R / FR2_sq_main_majeur_bout.R",
+        "main_b5": "D13_thigh.R / FR2_sq_main_majeur_p3.R",
+        "apres": "D13_thigh.R / FR2_sq_main_majeur_p3.R",
         "cause": "main",
         "cote": "R"
       },
       "degagement/C1_hanche/R/abduction/segment_H": {
         "avant": 0.00215,
-        "main_b5": 0.00447,
-        "apres": 0.00447,
+        "main_b5": 0.00569,
+        "apres": 0.00569,
         "cause": "main",
         "cote": "R",
-        "part_main": 0.00232,
+        "part_main": 0.00354,
         "part_miroir": 0.0,
-        "total": 0.00232
+        "total": 0.00354
       },
       "degagement/C1_hanche/R/abduction/segment_cm": {
         "avant": 0.3441,
-        "main_b5": 0.7158,
-        "apres": 0.7158,
+        "main_b5": 0.9104,
+        "apres": 0.9104,
         "cause": "main",
         "cote": "R",
-        "part_main": 0.3717,
+        "part_main": 0.5663,
         "part_miroir": 0.0,
-        "total": 0.3717
+        "total": 0.5663
       },
       "degagement/C1_hanche/R/abduction/segment_paire": {
         "avant": "D13_thigh.R / D13_hand.R",
-        "main_b5": "D13_thigh.R / FR2_sq_main_majeur_bout.R",
-        "apres": "D13_thigh.R / FR2_sq_main_majeur_bout.R",
+        "main_b5": "D13_thigh.R / FR2_sq_main_majeur_p3.R",
+        "apres": "D13_thigh.R / FR2_sq_main_majeur_p3.R",
         "cause": "main",
         "cote": "R"
       },
       "degagement/C1_hanche/R/extension/segment_H": {
         "avant": 0.0183,
-        "main_b5": 0.04407,
-        "apres": 0.04407,
+        "main_b5": 0.04396,
+        "apres": 0.04396,
         "cause": "main",
         "cote": "R",
-        "part_main": 0.02577,
+        "part_main": 0.02566,
         "part_miroir": 0.0,
-        "total": 0.02577
+        "total": 0.02566
       },
       "degagement/C1_hanche/R/extension/segment_cm": {
         "avant": 2.9279,
-        "main_b5": 7.0504,
-        "apres": 7.0504,
+        "main_b5": 7.0344,
+        "apres": 7.0344,
         "cause": "main",
         "cote": "R",
-        "part_main": 4.1225,
+        "part_main": 4.1065,
         "part_miroir": 0.0,
-        "total": 4.1225
+        "total": 4.1065
       },
       "degagement/C1_hanche/R/extension/segment_paire": {
         "avant": "D13_thigh.R / D13_hand.R",
-        "main_b5": "D13_thigh.R / FR2_sq_main_pouce_ip_joue_r.R",
-        "apres": "D13_thigh.R / FR2_sq_main_pouce_ip_joue_r.R",
+        "main_b5": "D13_thigh.R / FR2_sq_main_pouce_mcp_joue_r.R",
+        "apres": "D13_thigh.R / FR2_sq_main_pouce_mcp_joue_r.R",
         "cause": "main",
         "cote": "R"
       },
       "degagement/C1_hanche/R/rotation_externe/segment_H": {
         "avant": 0.03124,
-        "main_b5": 0.02908,
-        "apres": 0.02908,
+        "main_b5": 0.02906,
+        "apres": 0.02906,
         "cause": "main",
         "cote": "R",
-        "part_main": -0.00216,
+        "part_main": -0.00218,
         "part_miroir": 0.0,
-        "total": -0.00216
+        "total": -0.00218
       },
       "degagement/C1_hanche/R/rotation_externe/segment_cm": {
         "avant": 4.9989,
-        "main_b5": 4.6526,
-        "apres": 4.6526,
+        "main_b5": 4.649,
+        "apres": 4.649,
         "cause": "main",
         "cote": "R",
-        "part_main": -0.3463,
+        "part_main": -0.3499,
         "part_miroir": 0.0,
-        "total": -0.3463
+        "total": -0.3499
       },
       "degagement/C1_hanche/R/rotation_externe/segment_paire": {
         "avant": "D13_thigh.R / D13_hand.R",
-        "main_b5": "D13_thigh.R / FR2_sq_main_pouce_ip_joue_r.R",
-        "apres": "D13_thigh.R / FR2_sq_main_pouce_ip_joue_r.R",
+        "main_b5": "D13_thigh.R / FR2_sq_main_pouce_mcp_joue_r.R",
+        "apres": "D13_thigh.R / FR2_sq_main_pouce_mcp_joue_r.R",
         "cause": "main",
         "cote": "R"
       },
       "degagement/C1_hanche/R/rotation_interne/segment_H": {
         "avant": 0.02118,
-        "main_b5": 0.03864,
+        "main_b5": 0.03859,
         "apres": 0.03895,
         "cause": "indéterminée",
         "cote": "R",
-        "part_main": 0.01746,
-        "part_miroir": 0.00031,
+        "part_main": 0.01741,
+        "part_miroir": 0.00036,
         "total": 0.01777
       },
       "degagement/C1_hanche/R/rotation_interne/segment_cm": {
         "avant": 3.3893,
-        "main_b5": 6.182,
-        "apres": 6.2314,
+        "main_b5": 6.1743,
+        "apres": 6.2322,
         "cause": "indéterminée",
         "cote": "R",
-        "part_main": 2.7927,
-        "part_miroir": 0.0494,
-        "total": 2.8421
+        "part_main": 2.785,
+        "part_miroir": 0.0579,
+        "total": 2.8429
       },
       "degagement/C1_hanche/R/rotation_interne/segment_paire": {
         "avant": "D13_thigh.R / D13_hand.R",
@@ -2744,13 +2744,13 @@
       },
       "poses_fonctionnelles/assise/par_jambe/L/segment_cm": {
         "avant": 4.031,
-        "main_b5": 8.4311,
-        "apres": 8.4311,
+        "main_b5": 8.4563,
+        "apres": 8.4563,
         "cause": "main",
         "cote": "L",
-        "part_main": 4.4001,
+        "part_main": 4.4253,
         "part_miroir": 0.0,
-        "total": 4.4001
+        "total": 4.4253
       },
       "poses_fonctionnelles/assise/par_jambe/L/segment_paire": {
         "avant": "D13_thigh.L / D13_hand.L",
@@ -2761,13 +2761,13 @@
       },
       "poses_fonctionnelles/assise/par_jambe/R/segment_cm": {
         "avant": 4.031,
-        "main_b5": 8.4311,
-        "apres": 8.4311,
+        "main_b5": 8.4563,
+        "apres": 8.4563,
         "cause": "main",
         "cote": "R",
-        "part_main": 4.4001,
+        "part_main": 4.4253,
         "part_miroir": 0.0,
-        "total": 4.4001
+        "total": 4.4253
       },
       "poses_fonctionnelles/assise/par_jambe/R/segment_paire": {
         "avant": "D13_thigh.R / D13_hand.R",
@@ -2778,13 +2778,13 @@
       },
       "poses_fonctionnelles/fente/par_jambe/L/segment_cm": {
         "avant": 4.031,
-        "main_b5": 8.4311,
-        "apres": 8.4311,
+        "main_b5": 8.4563,
+        "apres": 8.4563,
         "cause": "main",
         "cote": "L",
-        "part_main": 4.4001,
+        "part_main": 4.4253,
         "part_miroir": 0.0,
-        "total": 4.4001
+        "total": 4.4253
       },
       "poses_fonctionnelles/fente/par_jambe/L/segment_paire": {
         "avant": "D13_thigh.L / D13_hand.L",
@@ -2795,30 +2795,30 @@
       },
       "poses_fonctionnelles/fente/par_jambe/R/segment_cm": {
         "avant": 2.9279,
-        "main_b5": 6.9639,
-        "apres": 6.9639,
+        "main_b5": 6.9782,
+        "apres": 6.9782,
         "cause": "main",
         "cote": "R",
-        "part_main": 4.036,
+        "part_main": 4.0503,
         "part_miroir": 0.0,
-        "total": 4.036
+        "total": 4.0503
       },
       "poses_fonctionnelles/fente/par_jambe/R/segment_paire": {
         "avant": "D13_thigh.R / D13_hand.R",
-        "main_b5": "D13_thigh.R / FR2_sq_main_pouce_ip_joue_r.R",
-        "apres": "D13_thigh.R / FR2_sq_main_pouce_ip_joue_r.R",
+        "main_b5": "D13_thigh.R / FR2_sq_main_pouce_mcp_joue_r.R",
+        "apres": "D13_thigh.R / FR2_sq_main_pouce_mcp_joue_r.R",
         "cause": "main",
         "cote": "R"
       },
       "poses_fonctionnelles/genoux/par_jambe/L/segment_cm": {
         "avant": 3.4416,
-        "main_b5": 4.9545,
-        "apres": 4.9545,
+        "main_b5": 4.9453,
+        "apres": 4.9453,
         "cause": "main",
         "cote": "L",
-        "part_main": 1.5129,
+        "part_main": 1.5037,
         "part_miroir": 0.0,
-        "total": 1.5129
+        "total": 1.5037
       },
       "poses_fonctionnelles/genoux/par_jambe/L/segment_paire": {
         "avant": "D13_thigh.L / D13_hand.L",
@@ -2829,13 +2829,13 @@
       },
       "poses_fonctionnelles/genoux/par_jambe/R/segment_cm": {
         "avant": 3.4416,
-        "main_b5": 4.9545,
-        "apres": 4.9545,
+        "main_b5": 4.9453,
+        "apres": 4.9453,
         "cause": "main",
         "cote": "R",
-        "part_main": 1.5129,
+        "part_main": 1.5037,
         "part_miroir": 0.0,
-        "total": 1.5129
+        "total": 1.5037
       },
       "poses_fonctionnelles/genoux/par_jambe/R/segment_paire": {
         "avant": "D13_thigh.R / D13_hand.R",
@@ -2849,7 +2849,7 @@
   "cameras": {
     "hanche_face": {
       "objet": "REF_camera_hanche_face",
-      "ortho_scale_cm": 465.277,
+      "ortho_scale_cm": 465.537,
       "resolution": [
         2880,
         1640
@@ -2861,14 +2861,14 @@
           "part_corps": 0.7,
           "marge_largeur": 1.06
         },
-        "echelle_cm": 465.277,
+        "echelle_cm": 465.537,
         "centre": [
-          5.0995,
+          4.9765,
           0.0,
           81.8695
         ],
         "etendue_cm": [
-          438.94,
+          439.186,
           159.45
         ],
         "points": 526885,
@@ -2894,9 +2894,9 @@
         ],
         "pieces_provisoires": [],
         "debord": {
-          "marge_min_cm": 13.168,
+          "marge_min_cm": 13.175,
           "marge_min_px": 81.5,
-          "objet": "FR2_sq_main_majeur_bout.R~hanche_face_0",
+          "objet": "FR2_sq_orteils_joue_laterale.L~hanche_face_4",
           "provisoire": false
         }
       },
@@ -2906,7 +2906,7 @@
           1.0,
           0.0,
           0.0,
-          5.0995
+          4.9765
         ],
         [
           0.0,
@@ -2930,7 +2930,7 @@
     },
     "hanche_trois-quarts": {
       "objet": "REF_camera_hanche_trois-quarts",
-      "ortho_scale_cm": 473.276,
+      "ortho_scale_cm": 473.433,
       "resolution": [
         2880,
         1640
@@ -2942,14 +2942,14 @@
           "part_corps": 0.7,
           "marge_largeur": 1.06
         },
-        "echelle_cm": 473.276,
+        "echelle_cm": 473.433,
         "centre": [
-          6.5172,
-          6.5172,
+          6.4647,
+          6.4647,
           81.8695
         ],
         "etendue_cm": [
-          446.487,
+          446.635,
           159.45
         ],
         "points": 526885,
@@ -2975,7 +2975,7 @@
         ],
         "pieces_provisoires": [],
         "debord": {
-          "marge_min_cm": 13.395,
+          "marge_min_cm": 13.399,
           "marge_min_px": 81.5,
           "objet": "FR2_sq_main_index_ipd_joue_r.R~hanche_trois-quarts_0",
           "provisoire": false
@@ -2987,13 +2987,13 @@
           0.707107,
           -0.0,
           0.707107,
-          1420.730713
+          1420.678223
         ],
         [
           0.707107,
           -0.0,
           -0.707107,
-          -1407.696289
+          -1407.748779
         ],
         [
           0.0,
@@ -3111,7 +3111,7 @@
           76.9577
         ],
         "etendue_cm": [
-          333.742,
+          334.233,
           169.474
         ],
         "points": 421508,
@@ -3186,12 +3186,12 @@
         },
         "echelle_cm": 425.161,
         "centre": [
-          -3.4916,
-          -3.4916,
+          -3.472,
+          -3.472,
           76.9577
         ],
         "etendue_cm": [
-          323.178,
+          323.53,
           169.474
         ],
         "points": 421508,
@@ -3228,13 +3228,13 @@
           0.707107,
           -0.0,
           0.707107,
-          1410.721924
+          1410.741455
         ],
         [
           0.707107,
           -0.0,
           -0.707107,
-          -1417.705078
+          -1417.685547
         ],
         [
           0.0,
@@ -3351,7 +3351,7 @@
           99.851
         ],
         "etendue_cm": [
-          48.742,
+          49.233,
           122.753
         ],
         "points": 105377,
@@ -3423,12 +3423,12 @@
         },
         "echelle_cm": 192.47,
         "centre": [
-          -13.4115,
-          -13.4115,
+          -13.3394,
+          -13.3394,
           99.851
         ],
         "etendue_cm": [
-          66.236,
+          66.44,
           122.753
         ],
         "points": 105377,
@@ -3462,13 +3462,13 @@
           0.707107,
           -0.0,
           0.707107,
-          1400.802002
+          1400.874146
         ],
         [
           0.707107,
           -0.0,
           -0.707107,
-          -1427.625
+          -1427.552856
         ],
         [
           0.0,
@@ -3582,7 +3582,7 @@
           100.4806
         ],
         "etendue_cm": [
-          48.742,
+          49.233,
           121.468
         ],
         "points": 105377,
@@ -3654,12 +3654,12 @@
         },
         "echelle_cm": 190.455,
         "centre": [
-          1.0329,
-          1.0329,
+          0.9804,
+          0.9804,
           100.4806
         ],
         "etendue_cm": [
-          50.975,
+          51.123,
           121.468
         ],
         "points": 105377,
@@ -3693,13 +3693,13 @@
           0.707107,
           -0.0,
           0.707107,
-          1415.24646
+          1415.193848
         ],
         [
           0.707107,
           -0.0,
           -0.707107,
-          -1413.180542
+          -1413.233154
         ],
         [
           0.0,
@@ -3732,11 +3732,11 @@
         "echelle_cm": 190.455,
         "centre": [
           0.0,
-          6.113,
+          5.9526,
           100.4806
         ],
         "etendue_cm": [
-          44.722,
+          45.042,
           121.468
         ],
         "points": 105377,
@@ -3776,7 +3776,7 @@
           1.0,
           0.0,
           0.0,
-          6.113
+          5.9526
         ],
         [
           0.0,
@@ -3813,7 +3813,7 @@
           84.7048
         ],
         "etendue_cm": [
-          48.742,
+          49.233,
           153.664
         ],
         "points": 105377,
@@ -3885,12 +3885,12 @@
         },
         "echelle_cm": 240.936,
         "centre": [
-          -9.0154,
-          -9.0154,
+          -8.9432,
+          -8.9432,
           84.7048
         ],
         "etendue_cm": [
-          53.801,
+          54.005,
           153.664
         ],
         "points": 105377,
@@ -3924,13 +3924,13 @@
           0.707107,
           -0.0,
           0.707107,
-          1405.19812
+          1405.270264
         ],
         [
           0.707107,
           -0.0,
           -0.707107,
-          -1423.228882
+          -1423.156738
         ],
         [
           0.0,

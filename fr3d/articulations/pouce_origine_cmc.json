@@ -1,0 +1,98 @@
+{
+ "script": "fr3d/blender/pouce_origine_cmc.py",
+ "cote": "G (la CMC n'est portée dans la silhouette que du côté gauche : les recalages sont faits sur doigts.L)",
+ "nommage_concordant": true,
+ "W_c": [
+  33.7376,
+  -11.5321,
+  82.9105
+ ],
+ "sommets_branche_pouce": 815,
+ "B5": {
+  "pieces_cm": {
+   "mc": 4.564,
+   "p1": 3.5639,
+   "p2": 2.8729
+  },
+  "W_vers_CMC_cm": 4.6314,
+  "portee_depuis_W_cm": 15.6322,
+  "portee_depuis_CMC_cm": 11.0008
+ },
+ "depuis_le_poignet": {
+  "origine": "W_c (centre du poignet de la peau, § 9.2)",
+  "corde_cm": 12.6797,
+  "sommet": 29758,
+  "delta_cm": -2.9525
+ },
+ "depuis_la_cmc": {
+  "fr3d/articulations/recalage_main_b5.json": {
+   "C_s": [
+    33.8928,
+    -16.1114,
+    81.8839
+   ],
+   "distance_a_l_axe_proximal_du_pouce_cm": 0.5586,
+   "neutre_lu_deg": [
+    37.7228,
+    23.4086
+   ],
+   "corde_cm": 8.2302,
+   "sommet": 164716,
+   "T": [
+    34.4978,
+    -22.7476,
+    77.0537
+   ],
+   "delta_cm": -2.7706,
+   "distance_W_c_C_s_cm": 4.6955
+  },
+  "fr3d/articulations/recalage_main_b5_arc_27_18.json": {
+   "C_s": [
+    33.8928,
+    -16.1114,
+    81.8839
+   ],
+   "distance_a_l_axe_proximal_du_pouce_cm": 0.5586,
+   "neutre_lu_deg": [
+    37.7228,
+    23.4086
+   ],
+   "corde_cm": 8.2302,
+   "sommet": 164716,
+   "T": [
+    34.4978,
+    -22.7476,
+    77.0537
+   ],
+   "delta_cm": -2.7706,
+   "distance_W_c_C_s_cm": 4.6955
+  },
+  "translatee_de_W_c_moins_W_s": {
+   "C_s": [
+    34.0834,
+    -15.8489,
+    81.4077
+   ],
+   "distance_a_l_axe_proximal_du_pouce_cm": 0.5586,
+   "neutre_lu_deg": [
+    37.7228,
+    23.4086
+   ],
+   "translation_cm": [
+    0.1906,
+    0.2625,
+    -0.4762
+   ],
+   "corde_cm": 8.1683,
+   "sommet": 164716,
+   "T": [
+    34.4978,
+    -22.7476,
+    77.0537
+   ],
+   "delta_cm": -2.8325,
+   "distance_W_c_C_s_cm": 4.584
+  }
+ },
+ "duree_s": 2.6
+}

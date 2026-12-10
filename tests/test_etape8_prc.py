@@ -68,17 +68,19 @@ class BorneIndeterminee(unittest.TestCase):
     def test_la_ligne_de_la_table_porte_la_borne(self):
         d = entree(table())["avant_apres"]["segment"]
         self.assertEqual(d["cause"], "indéterminée")
-        self.assertEqual(d["libelle"], "indéterminée, bornée à 5e-2 cm")
-        self.assertEqual(d["borne_cm"], 0.0494)
-        self.assertIn("indéterminée, bornée à 5e-2 cm", (RACINE / cd.VUE).read_text(encoding="utf-8"))
+        self.assertEqual(d["libelle"], "indéterminée, bornée à 6e-2 cm")
+        self.assertEqual(d["borne_cm"], 0.0579)
+        self.assertIn("indéterminée, bornée à 6e-2 cm", (RACINE / cd.VUE).read_text(encoding="utf-8"))
 
     def test_indeterminees_bornes_mesurees(self):
-        """Les écarts « indéterminée » en cm, mesurés (FR3DV2-26, rejeu des jambes) : C1 D rotation interne, segment
-        main / cuisse, 3,3893 -> 6,182 (main) -> 6,2314 (miroir) : 5e-2 cm (butée et dégagement). PR B : C1 D extension
-        1e-4 / 1e-4, fente D 4e-4 — devenues « main » (le pouce est la pièce la plus proche)."""
+        """Les écarts « indéterminée » en cm, mesurés : C1 D rotation interne, segment main / cuisse. FR3DV2-26 (rejeu
+        des jambes) : 3,3893 -> 6,182 (main) -> 6,2314 (miroir), part miroir 0,0494 : 5e-2 cm. FR3DV2-29 passe 2 (P1 et
+        auriculaire, la main a changé) : 3,3893 -> 6,1743 -> 6,2322, part miroir 0,0579 : 6e-2 cm (butée et
+        dégagement). PR B : C1 D extension 1e-4 / 1e-4, fente D 4e-4 — devenues « main » (le pouce est la pièce la plus
+        proche)."""
         x = {i["feuille"]: i["libelle"] for i in cd.indeterminees(RACINE)}
-        self.assertEqual(x, {"butees/C1_hanche/R/rotation_interne/segment_cm": "indéterminée, bornée à 5e-2 cm",
-                             "degagement/C1_hanche/R/rotation_interne/segment_cm": "indéterminée, bornée à 5e-2 cm"})
+        self.assertEqual(x, {"butees/C1_hanche/R/rotation_interne/segment_cm": "indéterminée, bornée à 6e-2 cm",
+                             "degagement/C1_hanche/R/rotation_interne/segment_cm": "indéterminée, bornée à 6e-2 cm"})
 
     def test_ni_paire_ni_fraction_de_h_bornees(self):
         """Un écart « indéterminée » non chiffré (nom de paire, A1-A4 repos : G et D ex aequo) ou en fraction de H

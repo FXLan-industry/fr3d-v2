@@ -132,7 +132,23 @@ class TestDegagement(unittest.TestCase):
         self.assertEqual(self.t, co.normaliser(cd.construire_table(RACINE)))
 
     def test_table_conforme(self):
-        self.assertEqual(cd.controler(self.t, {}), [])
+        """FR3DV2-29 passe 4 : la table est conforme hors les contacts attendus et documentés (le majeur à sa butée MCP,
+        bras pendant ; fr3d.checks.main.CONTACTS_ATTENDUS, doc des limites § 14), qui y figurent exactement, G et D."""
+        from fr3d.checks import main as cm
+        attendues, autres = cm.separer_contacts_attendus(cd.controler(self.t, {}))
+        self.assertEqual(autres, [])
+        self.assertEqual(sorted(attendues), sorted(x for x in cm.lignes_contacts_attendus()
+                                                   if x.endswith("(contact à une butée simple)")))
+
+    def test_rouge_contact_non_declare(self):
+        """Le filtre ne laisse passer que les lignes déclarées : un contact de l'annulaire à sa butée reste une erreur."""
+        from fr3d.checks import main as cm
+        t = copy.deepcopy(self.t)
+        e = next(x for x in cd.entrees(t) if x["module"] == "B5_main" and x["cote"] == "L"
+                 and x["mouvement"] == "annulaire_mcp_flexion")
+        e["cm"] = -1.0
+        _, autres = cm.separer_contacts_attendus(cd.controler(t, {}))
+        self.assertTrue(any("annulaire_mcp_flexion" in x for x in autres))
 
     def test_index_module_cote_mouvement_paire(self):
         for e in cd.entrees(self.t):

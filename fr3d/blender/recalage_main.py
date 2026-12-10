@@ -266,7 +266,8 @@ def lignes_mediane(co, tri, W_s, axe):
         sv = np.array(sorted(sommets))
         bout = pts[sv[np.argmax(g[sv])]]
         branches.append({"separation_cm": propres[0][0] * PAS_BANDE_CM, "centroides": cen, "bout": bout,
-                         "longueur_cm": long_, "g_bout_cm": float(g[sv].max())})
+                         "longueur_cm": long_, "g_bout_cm": float(g[sv].max()),
+                         "sommets": idx[sv]})   # FR3DV2-29 § 9.2 : indices (maillage) des sommets de la branche
     info = {"sommets_main": int(len(idx)), "sommets_source": int(len(source)), "geodesique_max_cm": round(gmax, 3),
             "niveaux": len(niveaux), "branches_brutes": [round(b["longueur_cm"], 2) for b in branches]}
     branches = [b for b in branches if b["longueur_cm"] >= LONGUEUR_MIN_BRANCHE_CM]

@@ -27,12 +27,56 @@ TOLERANCE_MARGE_DEG = 0.01
 
 class TestProtocole(unittest.TestCase):
     def test_tolerance_de_la_methode(self):
-        """± 2 tranches de 0,25 cm rapportées à l'axe du bras (§ 1.2) : 0,54 cm, écrite avant la mesure."""
+        """Historique : ± 2 tranches de 0,25 cm rapportées à l'axe du bras (§ 1.2), 0,54 cm — la tolérance de la
+        projection. FR3DV2-29 § 9.3 : la référence est la distance mesurée, au seuil de calibrage de 0,10 cm."""
         self.assertAlmostEqual(cm.tolerance_longueur(SIL["details_silhouette"]["inclinaison_bras_deg"]), 0.5385, places=3)
         ref = cm.reference(SIL)
-        self.assertAlmostEqual(ref["longueur_cm"], 17.2333, places=3)
+        self.assertAlmostEqual(ref["longueur_cm"], 18.1831, places=4)
+        self.assertEqual(ref["tolerance_cm"], 0.10)
         self.assertAlmostEqual(ref["largeur_max_cm"], 7.683, places=2)     # ANSUR II, femmes : 78,2 / 1628,5 × 160
         self.assertEqual(ref["epaisseur_max_cm"], 3.0)                      # hypothèse (dette)
+
+    def test_longueur_main_mesuree(self):
+        """FR3DV2-29 § 9.3 (P1) : `Parametres.longueur_main` est la mesure exacte du côté gauche (longueur_main_p1.json,
+        `mesure.retenu`) arrondie à 1e-4 cm — et non plus la projection de mesures_silhouette.json."""
+        self.assertEqual(B5.PARAMS.longueur_main, round(cm.longueur_main_mesuree(), 4))
+        self.assertNotAlmostEqual(B5.PARAMS.longueur_main,
+                                  SIL["details_silhouette"]["longueur_main_le_long_de_l_axe"], places=2)
+
+    def test_facteur_doigt_entier_mesure(self):
+        """FR3DV2-29 § 9.5 : un facteur par doigt au-delà de 0,10 cm après P1 (longueur_main_p1.json,
+        `residuels.apres_P1`), arrondi à 1e-6 ; ni l'index ni le pouce (la pince) ; après correction, plus aucun doigt au-delà
+        du seuil (même borne sans pose, sur les pièces montées)."""
+        from fr3d.checks import longueur_main_p1 as P1
+        art = P1.lire()
+        r = art["residuels"]["apres_P1"]["doigts"]
+        attendu = {f: round(e["facteur_doigt_entier"], 6) for f, e in r.items() if e["au_dela_du_seuil"]}
+        self.assertEqual(dict(B5.PARAMS.facteurs_doigts), attendu)
+        self.assertNotIn("index", attendu)
+        self.assertNotIn("pouce", attendu)
+        m = art["mesure"]
+        peau = {c: {f: m[c]["doigts"][f]["corde_cm"] for f in r} for c in ("G", "D")}
+        apres = P1.residuels(peau)
+        for f, e in apres.items():
+            self.assertLessEqual(e["delta_G_cm"], P1.SEUIL_CM, f)
+        self.assertLess(abs(apres["auriculaire"]["delta_G_cm"]), 1e-3)
+
+    def test_doigt_entier_ne_deplace_ni_mcp_ni_proportions(self):
+        """§ 9.5 : le facteur du doigt multiplie ses trois phalanges (proportions de Buchholz gardées) ; métacarpien et
+        MCP inchangés ; les autres doigts inchangés."""
+        p0 = replace(B5.PARAMS, facteurs_doigts=())
+        for d in B5.DOIGTS:
+            self.assertAlmostEqual(B5.u_mcp(d), B5.u_mcp(d, p0), places=12)
+            f = B5.PARAMS.facteur_doigt(d)
+            a, b = B5.PARAMS.longueurs(d), p0.longueurs(d)
+            self.assertAlmostEqual(a[0], b[0], places=12)
+            for x, y in zip(a[1:], b[1:]):
+                self.assertAlmostEqual(x, y * f, places=12)
+
+    def test_rouge_longueur_main_projection(self):
+        """Rouge : une main B5 bâtie sur la projection (17,2333) sort du protocole."""
+        m = cm.mesures_modele(B5.avec_longueur(SIL["details_silhouette"]["longueur_main_le_long_de_l_axe"]))
+        self.assertTrue(cm.controle_proportions(m, cm.reference(SIL)))
 
     def test_rouge_main_dummy13(self):
         """Le rouge prévu : la main de Dummy 13 échoue en longueur et en épaisseur."""
@@ -43,11 +87,14 @@ class TestProtocole(unittest.TestCase):
     def test_main_b5_conforme(self):
         m = cm.mesures_modele()
         self.assertEqual(cm.controle_proportions(m, cm.reference(SIL)), [])
-        self.assertAlmostEqual(m["longueur_cm"], 17.23, delta=0.01)
+        self.assertAlmostEqual(m["longueur_cm"], 18.18, delta=0.01)
 
     def test_rouge_main_trop_longue(self):
-        m = cm.mesures_modele(B5.avec_longueur(18.05))
-        self.assertTrue(cm.controle_proportions(m, cm.reference(SIL)))
+        # FR3DV2-29 § 9.3 : la référence est 18,1831 ± 0,10 ; 18,05 (la main de Dummy 13) est désormais trop COURTE,
+        # le rouge « trop longue » se vérifie au-dessus de la référence
+        for L in (18.05, 18.40):
+            m = cm.mesures_modele(B5.avec_longueur(L))
+            self.assertTrue(cm.controle_proportions(m, cm.reference(SIL)), L)
 
 
 class TestButees(unittest.TestCase):
@@ -235,9 +282,13 @@ class TestNeutreCMC(unittest.TestCase):
     """FR3DV2-26 § 10.8 : le neutre de la CMC du pouce est la pose de construction du maillage, mesurée."""
 
     def test_neutre_mesure(self):
-        """Le neutre de B5 est la mesure (`fr3d.checks.neutre_cmc`) arrondie au dixième de degré."""
+        """Le neutre de B5 est la mesure (`fr3d.checks.neutre_cmc`) arrondie au dixième de degré — mesure faite avec la
+        géométrie de son recalage (`recalage_main_b5.json`, longueur de main 17,2333). FR3DV2-29 passe 2 (§ 10.6) : P1
+        change la longueur du métacarpien du pouce ; la même mesure à 18,1831 (avec le rigide du recalage d'alors) donne
+        37,72 / 23,41° ; le neutre n'est PAS changé dans cette passe (décision de Pepper, § 11) : le test reste sur la
+        géométrie de la mesure."""
         from fr3d.checks import neutre_cmc
-        m = neutre_cmc.mesurer()
+        m = neutre_cmc.mesurer(p=replace(B5.PARAMS, longueur_main=17.2333, facteurs_doigts=()))
         self.assertAlmostEqual(B5.PARAMS.pouce_neutre_radial_deg, m["radial_deg"], delta=0.05)
         self.assertAlmostEqual(B5.PARAMS.pouce_neutre_palmaire_deg, m["palmaire_deg"], delta=0.05)
 
@@ -263,8 +314,10 @@ class TestNeutreCMC(unittest.TestCase):
         """HISTORIQUE (§ 11.5, § 11.6) : avec le neutre mesuré, les axes obliques de Hollister et l'orientation axiale
         estimée, le signe de Crisco donnait à × 0,9 une pince exacte mais pas en face (90,03°), le chiffre qui avait fait
         garder le signe inversé. Épinglé sur ce modèle-là : arc d'abduction ±21°, solveur sans marge (pince cherchée
-        jusque sur les butées). Depuis le § 10.11, le signe de Crisco est celui du code (décision de Pepper)."""
-        p = replace(B5.PARAMS, pronation_par_flexion=0.5, butee_pronation_deg=24.0,
+        jusque sur les butées). Depuis le § 10.11, le signe de Crisco est celui du code (décision de Pepper).
+        FR3DV2-29 passe 2 : épinglé aussi sur la longueur de main de ce modèle-là (17,2333, avant P1)."""
+        p = replace(B5.PARAMS, longueur_main=17.2333, facteurs_doigts=(),
+                    pronation_par_flexion=0.5, butee_pronation_deg=24.0,
                     butees_cmc=(("flexion", 26.5), ("extension", 26.5), ("abduction", 21.0), ("adduction", 21.0)))
         p = B5.avec_longueur(p.longueur_main * 0.9, p)
         s = cm.resoudre_pince("L", p, marge_cmc_deg=0.0)
@@ -482,7 +535,31 @@ class TestArtefact(unittest.TestCase):
         self.assertEqual(ART["exclusions"]["L"], cm.exclusions("L"))
 
     def test_sans_erreur_ni_coque(self):
-        self.assertEqual(ART["erreurs"], [])
+        """FR3DV2-29 passe 4 (décision de Pepper) : sans erreur hors les contacts attendus et documentés — le majeur à sa
+        butée MCP, bras pendant (profondeur 0,269 cm, dernier angle libre 86,119°, abduction de dégagement 0,346° /
+        0,442° ; cm.CONTACTS_ATTENDUS, doc des limites § 14) — présents exactement, G et D, et tenus par la mesure."""
+        attendues, autres = cm.separer_contacts_attendus(ART["erreurs"])
+        self.assertEqual(autres, [])
+        self.assertEqual(sorted(attendues), sorted(x for x in cm.lignes_contacts_attendus() if x.startswith("B5 ")))
+        self.assertEqual(cm.controle_contacts_attendus(RACINE, ART), [])
+
+    def test_rouge_contact_non_declare(self):
+        """Seules les lignes déclarées passent : un contact de l'annulaire à sa butée MCP reste une erreur."""
+        e = "B5 L annulaire_mcp flexion : contact à la butée (FR2_sq_main_annulaire_bout.L / D13_thigh.L)"
+        self.assertEqual(cm.separer_contacts_attendus([e]), ([], [e]))
+
+    def test_rouge_contact_attendu_qui_bouge(self):
+        """Le contact déclaré est tenu par la mesure : plus profond, ou disparu de la scène, il redevient rouge."""
+        import copy
+        a = copy.deepcopy(ART)
+        a["butees"]["B5_main"]["L"]["majeur_mcp_flexion"]["par_cible"]["corps"]["cm"] = 0.2
+        self.assertTrue(any("ne porte plus ce contact" in x for x in cm.controle_contacts_attendus(RACINE, a)))
+        x = cm.CONTACTS_ATTENDUS["majeur"]
+        try:
+            x["profondeur_cm"] = 0.2
+            self.assertTrue(any("profondeur" in y for y in cm.controle_contacts_attendus(RACINE, ART)))
+        finally:
+            x["profondeur_cm"] = 0.269
         self.assertEqual(ART["ossature"]["coques_dans_la_scene"], [])
         self.assertFalse(ART["ossature"]["main_dummy13_montee"])
 

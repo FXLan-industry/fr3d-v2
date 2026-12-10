@@ -307,20 +307,22 @@ def controles_etape8(b: Build, rapport: dict):
 
     # --- 6. ligne de base (5c91e7a ; b1ea430 pour mesures_b5.json, FR3DV2-26) : copies intègres, seuls les écarts déclarés
     lignes, err = [], []
-    for sha in sorted({co.LIGNE_DE_BASE, *co.LIGNES_DE_BASE.values()}):   # toutes les copies, historiques comprises
+    for sha in sorted({co.LIGNE_DE_BASE, *co.LIGNES_DE_BASE.values(), *co.BASES_HISTORIQUES}):   # toutes les copies
         for p, (h, nom) in sorted(co.sommes_ligne_de_base(RACINE, sha).items()):
             if co.sha256(RACINE / "fr3d/ligne_de_base" / sha / nom) != h:
                 err.append(f"copie de ligne de base {sha}/{nom} altérée")
-    # l'annulaire droit de la PR A, déclaré contre 5c91e7a, est bien l'écart entre les deux copies de mesures_b5.json
+    # l'annulaire droit de la PR A, déclaré contre 5c91e7a, est bien l'écart entre les copies 5c91e7a et b1ea430 de
+    # mesures_b5.json (la base où il est entré ; FR3DV2-29 : la base courante a changé depuis)
     for p, dd in co.DELTAS_DECLARES_5C91E7A.items():
         if co.ligne_de_base(p) == co.LIGNE_DE_BASE:
             continue
         fa = dict(co._feuilles(co.lire_json(RACINE / co.DOSSIER_LIGNE_DE_BASE / p.replace("/", "__"))))
-        fb = dict(co._feuilles(co.lire_json(RACINE / co.copie_ligne_de_base(p))))
+        fb = dict(co._feuilles(co.lire_json(RACINE / "fr3d/ligne_de_base" / co.BASE_ANNULAIRE_5C91E7A
+                                            / p.replace("/", "__"))))
         for s, (v0, v1) in dd.items():   # pas `b` : c'est l'objet du build dans cette fonction
             c = tuple(s.split("/"))
             if (fa.get(c), fb.get(c)) != (v0, v1):
-                err.append(f"{p} : {s} : {fa.get(c)} -> {fb.get(c)} entre {co.LIGNE_DE_BASE} et {co.ligne_de_base(p)}, "
+                err.append(f"{p} : {s} : {fa.get(c)} -> {fb.get(c)} entre {co.LIGNE_DE_BASE} et {co.BASE_ANNULAIRE_5C91E7A}, "
                            f"déclaré {v0} -> {v1}")
     for p in co.SCENES:
         sha = co.ligne_de_base(p)
@@ -525,7 +527,10 @@ def controles_etape8_prb(etape, arts: dict):
                 "B2_epaule": {c: [m.nom for m in b2_epaule.MOUVEMENTS] for c in COTES},
                 "B3_coude": {c: ["flexion"] for c in COTES},
                 "B4_poignet": {c: [m.nom for m in b4_poignet.MOUVEMENTS] for c in COTES}}
-    err += cd.controler(t, attendus)
+    from fr3d.checks import main as cm_b5
+    contacts, autres = cm_b5.separer_contacts_attendus(cd.controler(t, attendus))
+    err += autres
+    lignes += [f"contact attendu et documenté ({cm_b5.DOC_LIMITES}) : {e}" for e in contacts]
     r = cd.resume(t)
     lignes.append(f"{cd.TABLE} : {r['entrees']} entrées (module / côté / mouvement / paire), dont {r['etendues']} au "
                   f"format étendu (A1, A4, B2, B3, B4 : témoins, normale, course entière) ; poses combinées "
@@ -608,8 +613,10 @@ def controles_main(b: Build, rapport: dict):
     m, d = cm.mesures_modele(), cm.mesures_dummy13(sil)
     rouge = cm.controle_proportions(d, ref)
     hh = cm.en_h(m)
-    lignes = [f"référence : longueur {ref['longueur_cm']} ± {ref['tolerance_cm']} cm (silhouette ; 2 tranches de 0,25 cm "
-              f"/ cos {sil['details_silhouette']['inclinaison_bras_deg']:.2f}°) ; largeur <= {ref['largeur_max_cm']} cm "
+    lignes = [f"référence : longueur {ref['longueur_cm']} ± {ref['tolerance_cm']} cm (silhouette, distance mesurée centre "
+              f"du poignet -> bout du majeur, FR3DV2-29 § 9.2 ; la projection "
+              f"{sil['details_silhouette']['longueur_main_le_long_de_l_axe']:.4f} cm n'est plus lue) ; "
+              f"largeur <= {ref['largeur_max_cm']} cm "
               f"(ANSUR II, femmes) ; épaisseur <= {ref['epaisseur_max_cm']} cm (HYPOTHÈSE, source manquante)",
               f"contrôles croisés : 0,108 H = {ref['controles_croises_cm']['drillis_contini_0_108_H']} cm ; ANSUR II "
               f"{ref['controles_croises_cm']['ansur_ii_femmes']} cm",
@@ -735,9 +742,13 @@ def controles_main(b: Build, rapport: dict):
         err.append("liste d'exclusions de l'artefact différente du code")
     if art.get("butees_modules_deg", {}).get("B5_main") != bt:
         err.append("butées de la scène différentes de celles du build")
-    err += [f"scène : {e}" for e in art.get("erreurs", [])]
+    # FR3DV2-29 passe 4 : un contact attendu et documenté (cm.CONTACTS_ATTENDUS, tenu par la mesure) n'est pas une erreur
+    attendues, autres = cm.separer_contacts_attendus(art.get("erreurs", []))
+    err += [f"scène : {e}" for e in autres]
+    err += cm.controle_contacts_attendus(RACINE, art)
     etape("B5 7. artefact de scène à jour, sans erreur, sans coque ; exclusions et butées identiques au build",
-          [f"{cm.ARTEFACT}, Blender {art.get('blender')}"], err)
+          [f"{cm.ARTEFACT}, Blender {art.get('blender')}"]
+          + [f"contact attendu et documenté ({cm.DOC_LIMITES}) : {e}" for e in attendues], err)
 
     coude = json.loads((RACINE / "fr3d/articulations/mesures_b3_coude.json").read_text(encoding="utf-8"))
     lignes, err = [], []
@@ -803,12 +814,14 @@ def controles_main(b: Build, rapport: dict):
           "rien sous z = 0", lignes, err)
 
     attendus = {"B5_main": sorted(bt["L"])}
-    err = cj.controle_degagement(art.get("degagement", {}), attendus)
+    contacts, err = cm.separer_contacts_attendus(cj.controle_degagement(art.get("degagement", {}), attendus))
     if art.get("degagement") != cj.degagement(art["butees"], cj.H, ("B5_main",)):
         err.append("section degagement différente des mesures de butée")
-    dmin = min(((e["cm"], k, e["paire"]) for k, e in art["degagement"]["B5_main"]["L"].items()), key=lambda x: x[0])
+    dmin = min(((e["cm"], k, e["paire"]) for k, e in art["degagement"]["B5_main"]["L"].items()
+                if e["cm"] is not None and e["cm"] > 0), key=lambda x: x[0])
     etape("B5 11. dégagement par butée pour FR3DV2-24 (cm et fraction de H, paire nommée, exclusions écrites)",
-          [f"{len(bt['L'])} butées par côté ; la plus serrée : {dmin[1]} {dmin[0]} cm ({dmin[2]})"], err)
+          [f"{len(bt['L'])} butées par côté ; la plus serrée hors contact attendu : {dmin[1]} {dmin[0]} cm ({dmin[2]})"]
+          + [f"contact attendu et documenté ({cm.DOC_LIMITES}) : {e}" for e in contacts], err)
 
 
 def controles_orteils(b: Build, rapport: dict):
