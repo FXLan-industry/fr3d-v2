@@ -408,6 +408,92 @@ class TestEchelle(unittest.TestCase):
                 self.assertAlmostEqual(x["diametre_axe_cm"], 2 * B5.PARAMS.charniere.rayon_axe * s, places=4)
 
 
+class TestCompacte(unittest.TestCase):
+    """§ 16 : la charnière compacte (chape à axe traversant) — la règle du choix, ce que le dessin garde (axe de
+    flexion, longueurs, butées), le plancher, les contrôles, des maillages fermés. Les tests portent sur la famille
+    rendue compacte ici (`PC`), quel que soit l'état de B5."""
+
+    NOMS = SC.FAMILLE_COMPACTE
+
+    @classmethod
+    def setUpClass(cls):
+        fam = set(cls.NOMS)
+        cls.PC = replace(B5.PARAMS, charnieres_compactes=tuple(sorted((n, True) for n in fam)),
+                         conges_joues=tuple((k, v) for k, v in B5.PARAMS.conges_joues if k not in fam))
+        cls.P0 = replace(B5.PARAMS, charnieres_compactes=())
+        cls.a = {c["nom"]: c for c in SC.toutes("L", cls.P0)}
+        cls.b = {c["nom"]: c for c in SC.toutes("L", cls.PC)}
+
+    def test_regle_du_choix(self):
+        def essai(lib, beta, E):
+            return {"jeux": lib, "angle_pont_deg": beta, "exces": {"x": {"G": E, "D": E - 0.001}}}
+        b5, un = (lib for lib, _ in SC.JEUX_COMPACTE)
+        self.assertIsNone(SC.compacte_retenue([essai(b5, 0.0, 0.01), essai(un, 0.0, 0.002)]))
+        # les jeux de B5 d'abord, même si le jeu unique donnerait plus de marge
+        r = SC.compacte_retenue([essai(b5, 0.0, 0.01), essai(b5, 5.0, -0.001), essai(un, 5.0, -0.05)])
+        self.assertEqual((r["jeux"], r["angle_pont_deg"]), (b5, 5.0))
+        # la plus grande marge minimale ; à égalité, le plus petit angle
+        r = SC.compacte_retenue([essai(un, 10.0, -0.02), essai(un, 20.0, -0.03), essai(un, 30.0, -0.03)])
+        self.assertEqual((r["jeux"], r["angle_pont_deg"], r["marge_min_cm"]), (un, 20.0, 0.03))
+
+    def test_ce_qui_ne_bouge_pas(self):
+        """J, k, a (l'axe et le plan de flexion), σ_J (les longueurs) ; les centres des doigts ; les butées dessinées."""
+        for n in self.NOMS:
+            A, B = self.a[n], self.b[n]
+            np.testing.assert_allclose(A["J"], B["J"], atol=1e-9, err_msg=n)
+            np.testing.assert_allclose(A["k"], B["k"], atol=1e-9, err_msg=n)
+            np.testing.assert_allclose(A["a"], B["a"], atol=1e-9, err_msg=n)
+            self.assertAlmostEqual(A["sigma_J"], B["sigma_J"], places=9)
+        for d in B5.DOIGTS:
+            self.assertEqual(B5.centres_doigt(d, self.PC), B5.centres_doigt(d, self.P0))
+        self.assertEqual(self.PC.butee_flexion, self.P0.butee_flexion)
+        self.assertEqual(self.PC.butee_extension_deg, self.P0.butee_extension_deg)
+        # les autres charnières, à l'identique
+        autres = [x for x in B5.pieces("L", self.P0) if not any(f"_{n}_" in x.nom for n in self.NOMS)
+                  and not any(x.nom.endswith(f"_{d}_{ph}.L") for d in ("index", "majeur", "annulaire", "auriculaire")
+                              for ph in ("p1", "p2", "p3"))]
+        pc = {x.nom: x.maillage.empreinte() for x in B5.pieces("L", self.PC)}
+        for x in autres:
+            self.assertEqual(pc[x.nom], x.maillage.empreinte(), x.nom)
+
+    def test_butees_a_la_mesure(self):
+        """Le bec bute sur le pont à la butée dessinée (mesure du build, une IPD et l'IPP de l'auriculaire, G et D)."""
+        from fr3d.checks import main as cm
+        for j, cible in (("auriculaire_ipd", 70.0), ("auriculaire_ipp", 100.0)):
+            for cote in ("L", "R"):
+                f = cm.mesurer_butee(j, "flexion", cote, self.PC)
+                self.assertTrue(cible <= f["butee_deg"] <= cible + 1.0, (j, cote, f))
+                self.assertEqual(f["contact"], [f"FR2_sq_main_{j}_bec_flexion.{cote} / FR2_sq_main_{j}_pont.{cote}"])
+                x = cm.mesurer_butee(j, "extension", cote, self.PC)
+                self.assertTrue(0.0 < x["butee_deg"] <= 1.0, (j, cote, x))
+                self.assertEqual(x["contact"], [f"FR2_sq_main_{j}_bec_extension.{cote} / FR2_sq_main_{j}_pont.{cote}"])
+
+    def test_plancher_et_controles(self):
+        cc = B5.PARAMS.charniere_compacte
+        ep = B5.epaisseurs_pieces(cc)
+        self.assertAlmostEqual(min(ep.values()), B5.PLANCHER_EPAISSEUR_CM, places=12)
+        self.assertGreaterEqual(min(ep.values()), B5.PLANCHER_EPAISSEUR_CM - 1e-12)
+        self.assertEqual(B5.controles_propres("L", self.PC), [])
+        self.assertEqual(B5.controles_propres("R", self.PC), [])
+        for table, motif in (((("index_xxx", True),), "inconnue"), ((("index_ipd", 1),), "booléen")):
+            e = B5.controles_propres("L", replace(self.PC, charnieres_compactes=table))
+            self.assertTrue(any(motif in x for x in e), e)
+        e = B5.controles_propres("L", replace(self.PC, conges_joues=self.PC.conges_joues + (("index_ipd", 0.05),)))
+        self.assertTrue(any("congé" in x for x in e), e)
+        e = B5.controles_propres("L", replace(self.PC, charniere_compacte=replace(cc, paroi_joue=0.09)))
+        self.assertTrue(any("sous le plancher" in x for x in e), e)
+
+    def test_maillages_fermes_et_gauche_droite(self):
+        for cote in ("L", "R"):
+            for x in B5.pieces(cote, self.PC):
+                if any(f"_{n}_" in x.nom for n in self.NOMS):
+                    self.assertEqual(maillage.controler(x.maillage), [], x.nom)
+        g = {x.nom[:-2]: x.maillage for x in B5.pieces("L", self.PC)}
+        d = {x.nom[:-2]: x.maillage for x in B5.pieces("R", self.PC)}
+        for n in g:
+            self.assertEqual(g[n].miroir_x().empreinte(), d[n].empreinte(), n)
+
+
 @unittest.skipIf(ART is None or "station_mcp" not in (ART or {}), "station des MCP absente")
 class TestStationMCP(unittest.TestCase):
     """§ 13 (point 1) : la station et l'axe des huit MCP, des deux côtés, pour chaque lecture ; mesure seule."""

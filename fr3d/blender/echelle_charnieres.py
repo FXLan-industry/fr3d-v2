@@ -72,10 +72,11 @@ class Mesureur:
             self.mcp_p1[f] = (SB.preparer_mcp(ctx, ch0, SC.plans(ch0), lecture="p1")
                               if ctx.p1[(f, "p1")] is not None else None)
 
-    def exces(self, nom, echelles, m):
-        """Excès de la charnière `nom` (règle de sa mesure) pour B5 avec `echelles`."""
+    def exces(self, nom, echelles, m, p=None):
+        """Excès de la charnière `nom` (règle de sa mesure) pour B5 avec `echelles` — ou pour les paramètres `p` tels
+        quels s'ils sont donnés (FR3DV2-30 § 16, charnière compacte)."""
         r = self.r
-        p = params_avec(echelles)
+        p = p if p is not None else params_avec(echelles)
         pm = SC.pieces_montees(self.cb, p)
         d, j = nom.rsplit("_", 1)
         ch = SC.charniere(pm, d, j)

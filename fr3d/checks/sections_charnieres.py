@@ -104,6 +104,39 @@ def reduction_depuis_limite_ronde(limites_cm) -> float:
     return math.ceil(round(x * 100.0, 6)) / 100.0
 
 
+# § 16 (Pepper) : la CHARNIÈRE COMPACTE (`b5_main.CharniereCompacte`) pour la famille distale — les quatre IPD et
+# l'IPP de l'auriculaire, que l'échelle ne sauve pas (§ 15.2, § 15.3). Un seul dessin pour les cinq, le même à gauche et
+# à droite. Ses pièces sont au plancher (`b5_main.PLANCHER_EPAISSEUR_CM`) ; ce qui reste à choisir, ce sont les JEUX et
+# l'ANGLE DU PONT, par la règle `compacte_retenue`, écrite ici seulement, avant les mesures.
+FAMILLE_COMPACTE = ("index_ipd", "majeur_ipd", "annulaire_ipd", "auriculaire_ipd", "auriculaire_ipp")
+# les jeux essayés, DANS CET ORDRE : d'abord ceux de B5 (jeu radial 0,03 ; jeu axial 0,05 ; la phalange distale tenue
+# au jeu radial du disque des joues), puis, seulement si aucun angle ne fait tenir la famille avec eux, un jeu unique de
+# 0,03 cm partout — le plus petit jeu DESSINÉ de B5 (son jeu radial). Rien en dessous : si aucun ne tient, on s'arrête.
+JEUX_COMPACTE = (("jeux de B5", {"jeu_radial": 0.03, "jeu_axial": 0.05, "jeu_phalange": 0.03}),
+                 ("jeu unique 0,03", {"jeu_radial": 0.03, "jeu_axial": 0.03, "jeu_phalange": 0.03}))
+ANGLES_PONT_DEG = tuple(float(x) for x in range(0, 50, 5))   # 0 à 45° au pas de 5°, de −a vers le dos
+
+
+def compacte_retenue(essais: list[dict]) -> dict | None:
+    """§ 16 — LA règle du choix des jeux et de l'angle du pont, écrite ici seulement. `essais` : une entrée par
+    (jeux, angle) mesurée, {"jeux": libellé de JEUX_COMPACTE, "angle_pont_deg": β, "exces": {charnière: {"G": E,
+    "D": E}}}. Le premier jeu de JEUX_COMPACTE pour lequel au moins un angle fait tenir TOUTE la famille (E ≤ 0 des deux
+    côtés, les cinq charnières) ; parmi ces angles, celui dont la plus petite marge (−max E) est la plus grande (à
+    égalité, le plus petit angle). None si aucun jeu ne tient : on s'arrête et on présente les chiffres."""
+    for lib, _ in JEUX_COMPACTE:
+        ok = []
+        for x in essais:
+            if x["jeux"] != lib:
+                continue
+            E = max(v for ch in x["exces"].values() for v in ch.values())
+            if E <= 0.0:
+                ok.append((-E, -x["angle_pont_deg"], x))
+        if ok:
+            marge, _, x = max(ok, key=lambda t: (t[0], t[1]))
+            return {"jeux": lib, "angle_pont_deg": x["angle_pont_deg"], "marge_min_cm": marge}
+    return None
+
+
 def thetas() -> np.ndarray:
     return np.radians(np.arange(N_DIRECTIONS) * 360.0 / N_DIRECTIONS)
 

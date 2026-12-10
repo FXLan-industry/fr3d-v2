@@ -1218,3 +1218,83 @@ ne suffirait pas si l'on imposait un jeu fonctionnel (impression, frottement de 
 demanderait `s` ≥ 0,772 (index et annulaire IPP ne tiendraient plus la marge : 0,746 / 0,748 au mieux). Ce serait une
 décision de Pepper (un jeu minimal à définir), pas une conséquence de la règle actuelle. Le test le surveille : si
 une cote le fait bouger, il échoue.
+
+## 16. La charnière distale compacte (décision de Pepper) — le dessin et la méthode, avant les chiffres
+
+**La famille** (`SC.FAMILLE_COMPACTE`) : les **quatre IPD** et **l'IPP de l'auriculaire** — les cinq charnières que
+l'échelle ne sauve pas (§ 15.2, § 15.3 : il reste de l'excès au plancher, `s` = 0,59). Ce n'est **pas une échelle** :
+c'est un **autre dessin**, propre à ces cinq articulations, le même pour les cinq et des deux côtés.
+
+**Pourquoi un autre dessin.** Dans le dessin de `charniere`, la phalange distale **passe entre les joues** depuis le
+tenon : la largeur du tenon est liée au rayon de la phalange (P3 0,22, P2 0,25), donc la demi-largeur de la charnière
+ne peut pas descendre sous ~0,34 cm, et les joues sont des disques de rayon `distance_pont` (le pont doit être hors de
+portée du tenon). C'est ce coin (demi-largeur × rayon des joues) qui déborde en diagonale. Une homothétie écrase tout
+uniformément et touche d'abord le plancher (paroi du tenon). Les deux leviers de la consigne :
+
+- **dimensionner les épaisseurs une à une au plancher** dans ce même dessin (variante « tenon au plancher ») ;
+- **supprimer le tenon** au profit d'une **chape à axe traversant** (la charnière compacte ci-dessous).
+
+Les deux sont mesurées (§ 17), avec l'homothétie au plancher pour référence (§ 15.3).
+
+### 16.1 Le dessin (`b5_main.CharniereCompacte`, `b5_main.charniere_compacte`)
+
+Repère du plan de flexion : `e1 = −a`, `e2 = −n` (le dos), `k` l'axe ; `(e1, e2, k)` est direct.
+
+| pièce (nom inchangé) | os | forme | cote |
+|---|---|---|---|
+| `axe` | proximal | cylindre traversant, affleurant (`depassement_axe` 0) | Ø 0,10 (plancher) |
+| `joue_c`, `joue_r` | proximal | prisme sur l'**enveloppe convexe** du cercle de la joue autour de l'axe, du cercle du pont et du cercle où s'arrête la phalange proximale | épaisseur 0,10 (plancher) ; `rayon_joue` = rayon de l'axe + `paroi_joue` 0,10 (plancher) = 0,15 |
+| `pont` | proximal | cylindre parallèle à l'axe, entre les faces extérieures des joues, à `distance_pont` de J, tourné de `angle_pont_deg` de −a vers le dos | Ø 0,10 (plancher) |
+| `tenon` (la **lame**) | distal | disque percé autour de l'axe | largeur 0,10 (plancher) ; rayon `rayon_tenon` |
+| `bec_flexion`, `bec_extension` | distal | barres radiales dans la lame, de `rayon_tenon − 0,05` à `distance_pont`, posées à `angle_pont ∓ (butée + angle_bec)` | Ø 0,10 (plancher) |
+
+Les cotes qui en découlent (`CharniereCompacte`, propriétés) :
+- `j0 = largeur_lame / 2 + jeu_axial`, `j1 = j0 + epaisseur_joue` (la demi-largeur) ;
+- `rayon_tenon = rayon_joue + jeu_phalange + entree_phalange` : **la phalange distale n'entre plus entre les joues** —
+  elle s'attache à la lame AU-DELÀ du disque des joues (`rayon_joue + jeu_phalange` depuis J), où elle peut être plus
+  large que la lame ; la lame, elle, tient l'axe avec une paroi de `rayon_tenon − rayon_axe − jeu_radial` ;
+- `distance_pont = rayon_tenon + jeu_axial + rayon_pont` (comme `Charniere`) ; `angle_bec = asin((rayon_pont +
+  rayon_bec) / distance_pont)` (comme `Charniere`) : le bec touche le pont **exactement à la butée** ;
+- `fin_proximale = portee_becs + jeu_axial`, `portee_becs = hypot(distance_pont, rayon_bec)` : la phalange proximale
+  (un cylindre plein, plus large que la fente entre les joues) s'arrête **hors de portée des becs**, et les joues se
+  prolongent jusqu'à elle. *Trouvé à la mesure pendant la mise au point* : avec la phalange arrêtée au centre du pont
+  (la règle de `charniere`) et le pont tourné, le bec de flexion passe par −a en balayant et heurte la phalange
+  proximale à 19,7° (IPD) / 49,7° (IPP) — avant le pont. La règle `fin_proximale` le supprime (vérifié aux butées) ;
+  `controles_propres` refuse un dessin où la phalange proximale serait à portée des becs.
+
+### 16.2 Ce qui ne bouge pas, et comment c'est vérifié
+
+- **L'axe de flexion** (J, k, le plan de flexion) et **les longueurs** (les centres des articulations) : la compacte
+  est construite autour du même J, avec les mêmes a, n, k (`TestCompacte.test_ce_qui_ne_bouge_pas`) ;
+- **les butées et les amplitudes** : les becs sont posés à `butée + angle_bec` du pont, comme dans `charniere` ; la
+  butée est relative au pont, l'angle du pont ne la change pas. Vérifié à la mesure (fonction du build,
+  `fr3d.checks.main.mesurer_butee`, paires au contact = bec / pont) — `test_butees_a_la_mesure` ;
+- **le plancher** : chaque pièce au plancher, rien dessous (`epaisseurs_pieces`, avec la paroi de la joue autour de
+  l'axe) ; `controles_propres` le vérifie, refuse un congé sur une compacte, une valeur non booléenne, un nom inconnu ;
+- **gauche = droite** : un seul jeu de cotes ; la main droite est le miroir de la gauche (pièce par pièce, testé) ;
+- **la marge (0,21 cm) et le plancher (0,10 cm)** ne sont pas des paramètres de ce dessin : ils sont lus, jamais
+  ajustés.
+- **Les autres charnières** : à l'identique (pièces hors famille comparées une à une).
+
+### 16.3 Les paramètres, et l'empreinte
+
+`Parametres.charniere_compacte` (la structure, déclarée paramètre de charnière) et `Parametres.charnieres_compactes`
+(la table `(nom, True)`, neutre False). Les deux entrent dans l'empreinte d'`enveloppes.json` **par construction**
+(introspection, § 12) ; la compacte est construite PAR `b5_main.charniere` (argument `compacte=`), donc la signature
+des charnières (`signature_charnieres`, qui espionne `charniere`) la voit : c'est
+`test_tout_champ_de_charniere_entre_dans_l_empreinte`, **non modifié**, qui le prouve (rien hors de l'empreinte, rien
+de non sondé). Au commit du dessin, la table est vide : aucune charnière ne change.
+
+### 16.4 Ce qui reste à choisir : les jeux et l'angle du pont — la règle (`SC.compacte_retenue`)
+
+Toutes les pièces sont au plancher ; il reste les **jeux** et l'**angle du pont**.
+- **Les jeux, dans cet ordre** (`SC.JEUX_COMPACTE`) : d'abord **ceux de B5** (radial 0,03 ; axial 0,05 ; phalange au
+  disque des joues 0,03) ; seulement si aucun angle ne fait tenir la famille avec eux, **un jeu unique de 0,03 cm** —
+  le plus petit jeu *dessiné* de B5 (son jeu radial). Rien en dessous : si aucun ne tient, **arrêt**, chiffres
+  présentés. (Il n'y a pas de jeu minimal dans le projet, § 15.7 ; ce plancher de jeu est le choix de ce dessin.)
+- **L'angle du pont** : de 0 à 45° au pas de 5° (`SC.ANGLES_PONT_DEG`) ; on garde celui dont la **plus petite marge**
+  sur la famille (cinq charnières, deux côtés) est la plus grande ; à égalité, le plus petit.
+- **Le verdict est la mesure** (`fr3d/blender/charniere_compacte.py`, clé `compacte` de l'artefact) : la règle de
+  mesure de chaque charnière, inchangée — § 2 (IPD), § 6.2 exacte à la commissure (IPP de l'auriculaire), marge du
+  maillage (§ 9). Chaque essai publie, par charnière et par côté, l'excès, la direction θ et le plan ξ où il est
+  atteint, et les épaisseurs des pièces.

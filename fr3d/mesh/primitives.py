@@ -86,6 +86,44 @@ def cylindre(rayon: float, z0: float, z1: float, segments: int = 32) -> Maillage
     return revolution([(0.0, z0), (rayon, z0), (rayon, z1), (0.0, z1)], segments)
 
 
+def enveloppe_convexe(points: list[tuple[float, float]]) -> list[tuple[float, float]]:
+    """Enveloppe convexe d'un nuage du plan (chaîne monotone d'Andrew), sens trigonométrique, sans point aligné."""
+    pts = sorted(set((float(x), float(y)) for x, y in points))
+    if len(pts) < 3:
+        raise ValueError("au moins trois points distincts")
+
+    def croix(o, a, b):
+        return (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0])
+    bas, haut = [], []
+    for p in pts:
+        while len(bas) >= 2 and croix(bas[-2], bas[-1], p) <= 0:
+            bas.pop()
+        bas.append(p)
+    for p in reversed(pts):
+        while len(haut) >= 2 and croix(haut[-2], haut[-1], p) <= 0:
+            haut.pop()
+        haut.append(p)
+    return bas[:-1] + haut[:-1]
+
+
+def prisme(polygone: list[tuple[float, float]], z0: float, z1: float) -> Maillage:
+    """FR3DV2-30 § 16 : prisme droit d'axe +Z entre z0 et z1 sur un polygone CONVEXE du plan (x, y) — solide fermé de
+    genre 0, normales sortantes. Sert aux joues de la charnière compacte (enveloppe du cercle de l'axe et du pont)."""
+    if not z0 < z1:
+        raise ValueError("il faut z0 < z1")
+    n = len(polygone)
+    if n < 3:
+        raise ValueError("au moins trois sommets")
+    aire = sum(polygone[i][0] * polygone[(i + 1) % n][1] - polygone[(i + 1) % n][0] * polygone[i][1]
+               for i in range(n)) / 2.0
+    if aire < 0:
+        polygone = list(reversed(polygone))
+    sommets = tuple((x, y, z0) for x, y in polygone) + tuple((x, y, z1) for x, y in polygone)
+    faces = [tuple(reversed(range(n))), tuple(range(n, 2 * n))]
+    faces += [(i, (i + 1) % n, n + (i + 1) % n, n + i) for i in range(n)]
+    return Maillage(sommets, tuple(faces))
+
+
 def calotte(r_int: float, r_ext: float, couverture_deg: float, segments: int = 32, pas: int = 12) -> Maillage:
     """Coque sphérique creuse, fond au pôle -Z, ouverte vers +Z.
 
