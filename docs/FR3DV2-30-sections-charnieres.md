@@ -966,6 +966,13 @@ angle de butée, aucune amplitude ne change** ; le contact attendu et documenté
 MCP (FR3DV2-29 passe 4) est inchangé. `enveloppes.json` n'est pas régénéré (consigne) ; son contrôle d'empreinte
 (§ 12) ne couvre pas `reductions_axes` (§ 14.7).
 
+### 14.6 Le pincement, recontrôlé
+
+Recalculé comme l'étape « B5 5. » du build (`fr3d.checks.main.resoudre_pince`, côté gauche, aux trois longueurs de
+main), avant et après la réduction : **identique au bit près** — face à face **86,83 / 84,64 / 82,56°** (× 0,9 / 1,0 /
+1,1), marge de la CMC en abduction **5,00°**, résidu ≤ 2·10⁻⁶ cm, bouts à 0,05 cm, dans les butées, **aucune
+interpénétration** (relue sur les pièces réduites). La réduction ne fait pas sortir la pince du domaine.
+
 ### 14.7 Ce qui attend la décision de Pepper
 
 1. **Les IPD** (non touchées, comme demandé) : 0,25 à 0,38 cm de limite ronde (§ 8.5), **dans le plan de flexion** (bec
@@ -973,14 +980,7 @@ MCP (FR3DV2-29 passe 4) est inchangé. `enveloppes.json` n'est pas régénéré 
    pont : la réduction dans les axes ne peut pas s'appliquer aux IPD sans redessiner la butée.
 2. **L'IPP de l'auriculaire** (§ 14.4) : 0,19 cm demandés, 0,1275 cm possibles sans toucher la butée.
 3. **Le coin des joues** : les quatre charnières réduites ne tiennent toujours pas (0,08 à 0,13 cm, en diagonale) ;
-   leur section ronde tiendrait.
+   en section ronde, les trois IPP tiendraient, pas l'IP du pouce (0,015 / 0,020).
 4. **L'IP du pouce sur `e_w`** : 0,031 cm retirés sur 0,05 demandés (inclinaison des becs, § 14.3).
 5. **L'empreinte d'`enveloppes.json`** (§ 12, autre session) ne couvre pas `Parametres.reductions_axes` : à y ajouter,
    sinon un `enveloppes.json` calculé sans la réduction passerait le contrôle. Non touché ici (consigne).
-
-### 14.6 Le pincement, recontrôlé
-
-Recalculé comme l'étape « B5 5. » du build (`fr3d.checks.main.resoudre_pince`, côté gauche, aux trois longueurs de
-main), avant et après la réduction : **identique au bit près** — face à face **86,83 / 84,64 / 82,56°** (× 0,9 / 1,0 /
-1,1), marge de la CMC en abduction **5,00°**, résidu ≤ 2·10⁻⁶ cm, bouts à 0,05 cm, dans les butées, **aucune
-interpénétration** (relue sur les pièces réduites). La réduction ne fait pas sortir la pince du domaine.
