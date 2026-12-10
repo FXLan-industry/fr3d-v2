@@ -56,6 +56,25 @@ def marge_depuis_maillage(longueurs_aretes) -> float:
     return round(float(np.median(a)), 2)
 
 
+CHARNIERES_REDUITES = ("index_ipp", "majeur_ipp", "annulaire_ipp", "auriculaire_ipp", "pouce_ip")   # § 14 (point 2)
+
+
+def reduction_depuis_limite_ronde(limites_cm) -> float:
+    """§ 14 (point 2, Pepper) — LA règle de la réduction dans les axes, écrite ici seulement : la valeur retirée sur `k`
+    et sur `e_w` d'une charnière = sa « limite ronde » (§ 8.2 / § 8.5 : l'excès qui resterait si la section était ronde,
+    c'est-à-dire ce qui dépasse DANS LES AXES), MAXIMUM DES DEUX CÔTÉS, ARRONDI AU 0,01 cm SUPÉRIEUR (gauche et droite
+    restent identiques ; on retire au moins ce qui dépasse). Une limite ≤ 0 ne demande rien : 0. Appliquée par le
+    script (clé `reduction_axes.selection` de l'artefact), portée par `b5_main.Parametres.reductions_axes`, relue par
+    `test_reductions_retenues`."""
+    a = np.asarray(limites_cm, float)
+    if a.size == 0 or np.isnan(a).any():
+        raise ValueError("limite ronde absente : pas de réduction")
+    x = float(a.max())
+    if x <= 0.0:
+        return 0.0
+    return math.ceil(round(x * 100.0, 6)) / 100.0
+
+
 def thetas() -> np.ndarray:
     return np.radians(np.arange(N_DIRECTIONS) * 360.0 / N_DIRECTIONS)
 

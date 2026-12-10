@@ -515,7 +515,8 @@ B5 (MCP posées par B5) : 0,55 cm index–majeur, 0,60 cm entre les autres, 3,92
 
 ### 7.2 La commissure (§ 6.2)
 
-- **IPP de l'auriculaire** : non remesurée (borne ≥ 0,3735 G, ≥ 0,3757 D, ≥ m : **ne tient pas**).
+- **IPP de l'auriculaire** : non remesurée (borne ≥ 0,3735 G, ≥ 0,3757 D, ≥ m : **ne tient pas**). **→ § 14.1** :
+  mesurée exactement pour le point 2 ; la borne basse était l'excès exact.
 - **IP du pouce, mesure exacte** : **0,1988 cm (G), 0,2027 cm (D) : elle ne tient pas.** Le point critique n'est
   **pas** dans la commissure : c'est un plan complet, au coin des joues (diagonal dorsal, ξ −0,01, rayon 0,819 / peau
   0,830 G). Dans les 9 plans de la commissure (G ; D 8), le côté libre a au pire 0,026 cm d'excès (G ; D 0,006) et le
@@ -863,3 +864,123 @@ Excès `E` (§ 6.1, marge 0,21), B5 actuel (congé de 0,20 cm) ; entre parenthè
   deux lectures : même excès (le terme est la peau, jeu à l'auriculaire 0,18–0,82 cm).
 - **Rien n'est réduit** pour les MCP, et pas l'index : ce résultat est celui qu'attendait sa réduction (décision de
   Pepper).
+
+## 14. La réduction dans les axes des IPP et de l'IP du pouce (point 2)
+
+**Décision de Pepper** : pour chaque IPP et l'IP du pouce, retirer sur `k` et sur `e_w` ce qui dépasse dans les axes —
+la colonne « limite ronde » du § 8.5 —, **maximum des deux côtés, arrondi au 0,01 cm supérieur**, pour que gauche et
+droite restent identiques. Ni l'axe de flexion, ni une butée, ni une longueur, ni une amplitude ne bougent ; ni une
+MCP, ni une IPD.
+
+### 14.1 L'IPP de l'auriculaire, mesurée exactement
+
+Elle n'avait qu'une borne basse (§ 7.2 : ≥ 0,181 / ≥ 0,178 en section ronde). Mesure exacte par la règle de la
+commissure (§ 6.2, orientation des doigts longs : la radio-cubitale), clé `reduction_axes.<côté>.auriculaire_ipp` :
+
+| | G | D |
+|---|---:|---:|
+| excès, B5 au congé | **0,3161** | **0,3149** |
+| limite ronde (la valeur de la règle) | **0,1807** | **0,1779** |
+| point critique (ronde) | plan complet, θ 120°, rayon 0,600 / peau 0,629 | plan complet, θ 120°, rayon 0,600 / peau 0,632 |
+| plans dans la commissure | 11 | 16 |
+| pire côté libre / côté palmé (ronde) | 0,136 / 0,087 | 0,136 / 0,134 |
+
+**La borne basse était l'excès exact** : le point critique est sur un plan complet, les plans de la commissure ne
+coincent pas (comme pour l'IP du pouce, § 7.2). Le chiffre de la doc ne change donc pas : 0,181 / 0,178 (≥ devient =).
+
+### 14.2 La règle, et les valeurs
+
+Écrite une fois : `fr3d.checks.sections_charnieres.reduction_depuis_limite_ronde` ; portée par
+`b5_main.Parametres.reductions_axes` (un paramètre par charnière, valeur, origine et règle d'arrondi écrites à côté) ;
+relue par `test_reductions_retenues` contre l'artefact (`reduction_axes.selection`).
+
+| charnière | limite ronde G | limite ronde D | **réduction** (règle) | lecture de Pepper | appliquée ? |
+|---|---:|---:|---:|---:|---|
+| index IPP | 0,0544 | 0,0540 | **0,06** | 0,06 | oui |
+| majeur IPP | 0,0368 | 0,0388 | **0,04** | 0,04 | oui |
+| annulaire IPP | 0,0890 | 0,0858 | **0,09** | 0,09 | oui |
+| auriculaire IPP | 0,1807 | 0,1779 | **0,19** | (borne ≥ 0,181) | **non — § 14.4** |
+| pouce IP | 0,0456 | 0,0479 | **0,05** | 0,05 | oui |
+
+### 14.3 Ce que la réduction retire, et ce qu'elle ne touche pas
+
+De la même valeur `v`, dans `b5_main.charniere` / `joue` :
+- **sur `k`** : la face extérieure des joues passe de `j1` = 0,55 à 0,55 − `v` (la joue s'amincit de `v`, sa face
+  intérieure contre le tenon ne bouge pas), le bout de l'axe de 0,60 à 0,60 − `v`, le pont s'arrête aux joues ;
+- **sur `e_w`** : le rayon des joues et le bout des becs passent de `distance_pont` = 0,63 à 0,63 − `v` ;
+- **le congé** des joues reste le congé maximal : plafonné à l'épaisseur de joue restante (`conge_effectif`, § 8.2) —
+  0,14 (index), 0,16 (majeur), 0,11 (annulaire), 0,15 (pouce) ;
+- **ne bougent pas** : l'axe de flexion (`J`, `k`), le pont (position `distance_pont`, rayon) — donc l'angle des becs
+  et les **butées** —, le tenon, les jeux, les longueurs, les amplitudes, les MCP, les IPD (tests
+  `TestReductionAxes`, `B5.controles_propres`).
+
+**Ce que « sur `e_w` » ne peut pas faire tout à fait** : dans le plan `x_k = 0` (θ = 90 / 270°) il n'y a pas de joue,
+seulement les becs, inclinés (37,6° et 137,6° depuis l'axe du doigt pour l'IPP) : raccourcir le bec de `v` ne retire
+que `v · sin` de son étendue sur `e_w`. Retirer `v` exactement sur `e_w` demanderait de raccourcir les becs de
+`v / sin φ` : pour l'annulaire (0,09 / 0,674 = 0,134 cm), le bout du bec tomberait à 0,496 cm, **sous le contact bec /
+pont (0,5025 cm)** — la butée disparaîtrait. Ce n'est donc pas fait : la réduction sur `e_w` est celle du rayon (0,63 −
+`v`), et la réduction effective est publiée (§ 14.5).
+
+### 14.4 L'IPP de l'auriculaire : la règle donne 0,19 cm, qui supprime la butée — non appliquée
+
+À 0,19 cm, le bout des becs passerait à 0,44 cm, **en deçà du contact bec / pont (0,5025 cm)** : le bec n'atteindrait
+plus le pont, **l'IPP de l'auriculaire n'aurait plus de butée de flexion** ; et la joue ne garderait que 0,01 cm
+d'épaisseur. Toucher une butée est exclu : **la réduction n'est pas appliquée**, l'IPP de l'auriculaire reste au congé
+de 0,20 cm (excès 0,316 / 0,315). La plus grande réduction qui garde le bec sur le pont est 0,1275 cm (0,63 − 0,5025),
+sous ce que demande la règle. **À la décision de Pepper** (le dessin de la butée, ou la marge, ou l'auriculaire
+lui-même).
+
+### 14.5 Après la réduction (B5 actuel)
+
+Calcul : `fr3d/blender/sections_charnieres.py`, clé `reduction_axes.<côté>.<charnière>` (`avant` = B5 au congé, sans
+réduction, le § 8.5 ; `apres` = B5 actuel ; `*_section_ronde` ; `rayons_axes_avant / apres` : plus grande étendue
+sur `k`, sur `e_w` et en diagonale sur la tranche). Les clés des §§ 4 à 13 sont recalculées **à l'identique** (leur
+B5 est celui d'avant la réduction : `params_sans_reduction`).
+
+| charnière | `v` | sur `k` | sur `e_w` | diagonale | excès avant (G / D) | **excès après** (G / D) | limite ronde après (G / D) | tient ? |
+|---|---:|---|---|---|---|---|---|---|
+| index IPP | 0,06 | 0,60 → 0,54 | 0,483 → 0,438 | 0,753 → 0,693 | 0,190 / 0,191 | **0,127 / 0,132** | −0,006 / −0,006 | non |
+| majeur IPP | 0,04 | 0,60 → 0,56 | 0,483 → 0,458 | 0,753 → 0,713 | 0,138 / 0,127 | **0,098 / 0,086** | −0,003 / −0,001 | non |
+| annulaire IPP | 0,09 | 0,60 → 0,51 | 0,483 → 0,438 | 0,753 → 0,663 | 0,191 / 0,175 | **0,101 / 0,085** | −0,001 / −0,004 | non |
+| auriculaire IPP | — (non appliquée) | 0,60 | 0,483 | 0,753 | 0,316 / 0,315 | **0,316 / 0,315** | 0,181 / 0,178 | non |
+| pouce IP | 0,05 | 0,60 → 0,55 | 0,589 → 0,558 | 0,753 → 0,704 | 0,131 / 0,135 | **0,082 / 0,086** | **0,015 / 0,020** | non |
+
+(cm, marge 0,21.) Ce que ça dit :
+- **Sur `k`, la réduction est exacte** (0,60 → 0,60 − `v`) ; la tranche se termine à 0,63 − `v`.
+- **La limite ronde est résorbée aux trois IPP réduites** (−0,001 à −0,006) : ce qui dépassait dans les axes est
+  retiré. **Pas à l'IP du pouce** (0,015 / 0,020) : son point critique en section ronde est **palmaire** (θ 90°, sur
+  `e_w`), là où les becs ne rendent que `v · sin φ` (0,031 sur 0,05 ; § 14.3).
+- **Aucune ne tient pour autant** : il reste **0,085 à 0,132 cm**, en diagonale (θ 225–310°), sur le quart de cercle du
+  congé et l'arête intérieure des joues (rayon 0,65 à 0,71) — c'est le coin de la section, plus l'axe. La réduction
+  retire 0,04 à 0,09 cm d'excès (≈ `v`). Une section entièrement ronde tiendrait désormais, de justesse, aux trois IPP
+  réduites (limite ronde ≤ 0) : ce qui reste à décider est le coin des joues (§ 8.2 : le rendre rond, c'est réduire la
+  joue dans le plan de flexion).
+
+**`mesures_b5.json`** rejoué (`fr3d/blender/scene_mains.py`, le build l'exige : les paramètres de B5 ont changé) et
+`degagements.json` régénéré : **seuls bougent, en hausse**, des jeux où la réduction retire de la matière — jeu
+main–cuisse au repos 5,0191 → **5,0691 cm** (G = D) ; dégagements aux butées : IPP index 0,85 → 0,89, majeur 0,85 →
+0,91, auriculaire 0,9242 → 1,012 (flexion), 0,60 → 0,69 (extension) ; MCP index et majeur en extension 0,55 → 0,60,
+annulaire 0,60 → 0,607, auriculaire 0,60 → 0,69 ; IPD auriculaire 0,9106 → 1,0003 ; IP du pouce 2,41 → 2,45 ; pouce
+MCP en extension / corps 5,0349 → 5,0849 ; des paires critiques passent d'un axe d'IPP à une pièce d'IPD. **Aucun
+angle de butée, aucune amplitude ne change** ; le contact attendu et documenté du majeur contre la cuisse à sa butée
+MCP (FR3DV2-29 passe 4) est inchangé. `enveloppes.json` n'est pas régénéré (consigne) ; son contrôle d'empreinte
+(§ 12) ne couvre pas `reductions_axes` (§ 14.7).
+
+### 14.7 Ce qui attend la décision de Pepper
+
+1. **Les IPD** (non touchées, comme demandé) : 0,25 à 0,38 cm de limite ronde (§ 8.5), **dans le plan de flexion** (bec
+   / pont, 0,62) — la même règle leur demanderait 0,26 à 0,38 cm, **au-delà des 0,1275 cm** qui gardent le bec sur le
+   pont : la réduction dans les axes ne peut pas s'appliquer aux IPD sans redessiner la butée.
+2. **L'IPP de l'auriculaire** (§ 14.4) : 0,19 cm demandés, 0,1275 cm possibles sans toucher la butée.
+3. **Le coin des joues** : les quatre charnières réduites ne tiennent toujours pas (0,08 à 0,13 cm, en diagonale) ;
+   leur section ronde tiendrait.
+4. **L'IP du pouce sur `e_w`** : 0,031 cm retirés sur 0,05 demandés (inclinaison des becs, § 14.3).
+5. **L'empreinte d'`enveloppes.json`** (§ 12, autre session) ne couvre pas `Parametres.reductions_axes` : à y ajouter,
+   sinon un `enveloppes.json` calculé sans la réduction passerait le contrôle. Non touché ici (consigne).
+
+### 14.6 Le pincement, recontrôlé
+
+Recalculé comme l'étape « B5 5. » du build (`fr3d.checks.main.resoudre_pince`, côté gauche, aux trois longueurs de
+main), avant et après la réduction : **identique au bit près** — face à face **86,83 / 84,64 / 82,56°** (× 0,9 / 1,0 /
+1,1), marge de la CMC en abduction **5,00°**, résidu ≤ 2·10⁻⁶ cm, bouts à 0,05 cm, dans les butées, **aucune
+interpénétration** (relue sur les pièces réduites). La réduction ne fait pas sortir la pince du domaine.

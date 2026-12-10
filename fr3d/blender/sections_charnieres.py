@@ -718,6 +718,22 @@ class Revision2:
         self.mcp = {f: preparer_mcp(ctx, self.by0[f"{f}_mcp"], SC.plans(self.by0[f"{f}_mcp"])) for f in DOIGTS5}
         ch = self.by0["pouce_ip"]
         self.pouce_ip = preparer_commissure(ctx, ch, SC.plans(ch), lambda a: ctx.k_porte(ch, a))
+        # § 14 (point 2) : l'IPP de l'auriculaire mesurée EXACTEMENT par la règle de la commissure (§ 6.2), orientation
+        # des doigts longs (la radio-cubitale, § 1.5) — elle n'avait qu'une borne basse (§ 7.2)
+        cha = self.by0["auriculaire_ipp"]
+        self.auriculaire_ipp = preparer_commissure(ctx, cha, SC.plans(cha), lambda a: axes_plan(a, ctx.e_v)[0])
+
+    def auriculaire_ipp_exacte(self, chs, m, rond=False):
+        """§ 14 : excès exact de l'IPP de l'auriculaire (§ 6.2) pour une géométrie de B5 donnée."""
+        ch = {c["nom"]: c for c in chs}["auriculaire_ipp"]
+        h = SC.rayons_charniere(ch, SC.plans(self.by0["auriculaire_ipp"]))
+        if rond:
+            h = section_ronde(h)
+        x = evaluer_commissure(self.auriculaire_ipp, h, m)
+        x["statut"] = "mesuree"
+        x["regle"] = "§ 6.2 (commissure, mesure exacte) — § 14"
+        x["h_diag_max_cm"] = float(np.nanmax(h[:, DIAG]))
+        return x
 
     def evaluer(self, chs, m, psi=0.0, rond=False):
         """rond=True : § 8, la limite « section ronde » — h écrêté, plan par plan, au plus grand de ses rayons dans les
@@ -728,9 +744,7 @@ class Revision2:
             xi = SC.plans(self.by0[nom])
             h = SC.tourner(SC.rayons_charniere(ch, xi), psi) if psi else SC.rayons_charniere(ch, xi)
             if rond:
-                ax = h[:, [0, 18, 36, 54]]
-                rr = np.where(np.isnan(ax).all(1), np.inf, np.nanmax(np.where(np.isnan(ax), -np.inf, ax), axis=1))
-                h = np.where(np.isnan(h), np.nan, np.minimum(h, rr[:, None]))
+                h = section_ronde(h)
             if ch["joint"] == "mcp":
                 f = ch["doigt"]
                 vs = {v: (self.mcp[v], by[f"{v}_mcp"]) for v in VOISINES[f]}
@@ -758,19 +772,34 @@ class Revision2:
 
 TH_DEG = np.degrees(SC.thetas())
 DIAG = np.array([min(abs(((t - c) + 180) % 360 - 180) for c in (45, 135, 225, 315)) <= 22.5 for t in TH_DEG])
+AXES_IDX = [0, 18, 36, 54]          # θ = 0, 90, 180, 270° : k, e_w, −k, −e_w
+
+
+def section_ronde(h):
+    """§ 8.2 : h écrêté, plan par plan, au plus grand de ses rayons dans les axes (la limite « section ronde »)."""
+    ax = h[:, AXES_IDX]
+    rr = np.where(np.isnan(ax).all(1), np.inf, np.nanmax(np.where(np.isnan(ax), -np.inf, ax), axis=1))
+    return np.where(np.isnan(h), np.nan, np.minimum(h, rr[:, None]))
+
+
+def params_sans_reduction():
+    """B5 avec le congé (§ 8.5) et SANS la réduction dans les axes (§ 14) : la géométrie des §§ 8 et 13, relue à
+    l'identique après le point 2."""
+    import dataclasses
+    from fr3d.articulations import b5_main as B5
+    return dataclasses.replace(B5.PARAMS, reductions_axes=()) if hasattr(B5.PARAMS, "reductions_axes") else B5.PARAMS
 
 
 def params_sans_conge():
     """B5 tel qu'à 3f93800 : aucun congé (les §§ 4 et 7 sont la géométrie d'avant le congé)."""
     import dataclasses
-    from fr3d.articulations import b5_main as B5
-    return dataclasses.replace(B5.PARAMS, conges_joues=()) if hasattr(B5.PARAMS, "conges_joues") else B5.PARAMS
+    p = params_sans_reduction()
+    return dataclasses.replace(p, conges_joues=()) if hasattr(p, "conges_joues") else p
 
 
 def params_conge(conges):
     import dataclasses
-    from fr3d.articulations import b5_main as B5
-    return dataclasses.replace(B5.PARAMS, conges_joues=tuple(sorted(conges.items())))
+    return dataclasses.replace(params_sans_reduction(), conges_joues=tuple(sorted(conges.items())))
 
 
 def grille_conge():
@@ -876,14 +905,77 @@ def revision2(rv, sans_conge):
     out["selection"] = selection
     voulu = tuple(sorted((n, s["conge_cm"]) for n, s in selection.items() if s["conge_cm"] > 0))
     out["b5_porte_la_selection"] = tuple(sorted(B5.PARAMS.conges_joues)) == voulu
+    p_conge = params_sans_reduction()     # § 8.5 : B5 avec le congé, avant la réduction du § 14 (relu à l'identique)
     for cote, (r, chs) in rv.items():
         cb = "L" if cote == "G" else "R"
-        ap = r.evaluer(SC.toutes(cb, B5.PARAMS), m)
+        ap = r.evaluer(SC.toutes(cb, p_conge), m)
         out[cote]["apres"] = {n: resume(x) for n, x in ap.items()}
         out[cote]["apres_section_ronde"] = {n: resume(x) for n, x in
-                                            r.evaluer(SC.toutes(cb, B5.PARAMS), m, rond=True).items()}
+                                            r.evaluer(SC.toutes(cb, p_conge), m, rond=True).items()}
         for n, x in ap.items():
             journal(f"{cote} après {n} : congé {selection[n]['conge_cm']} E {_e(x)}")
+    return out
+
+
+def rayons_axes(ch, xi):
+    """§ 14 : la plus grande étendue de la charnière dans ses axes, sur sa tranche : le long de k (θ = 0 / 180°) et de
+    e_w (θ = 90 / 270°)."""
+    h = SC.rayons_charniere(ch, xi)
+    return {"k_cm": r4(np.nanmax(h[:, [0, 36]])), "e_w_cm": r4(np.nanmax(h[:, [18, 54]])),
+            "diagonal_cm": r4(np.nanmax(h[:, DIAG]))}
+
+
+def reduction_axes(rv, m):
+    """§ 14 (point 2) : la réduction dans les axes des IPP et de l'IP du pouce. Limite ronde de chaque charnière avec B5
+    au congé et sans réduction (§ 8.5 ; IPP de l'auriculaire : mesure exacte, § 6.2), valeur retenue par la règle
+    unique (`SC.reduction_depuis_limite_ronde`), puis l'excès avec B5 tel qu'il est (réduction portée par
+    `Parametres.reductions_axes`)."""
+    from fr3d.articulations import b5_main as B5
+    p_av = params_sans_reduction()
+    out = {"charnieres": list(SC.CHARNIERES_REDUITES),
+           "regle": "fr3d.checks.sections_charnieres.reduction_depuis_limite_ronde : limite ronde (§ 8.5), maximum des "
+                    "deux côtés, arrondie au 0,01 cm supérieur ; retirée sur k et sur e_w (§ 14)",
+           "auriculaire_ipp": "mesure exacte par la règle de la commissure (§ 6.2), au lieu de la borne basse du § 7.2"}
+    lim = {}
+    for cote, (r, chs) in rv.items():
+        cb = "L" if cote == "G" else "R"
+        ch_av, ch_ap = SC.toutes(cb, p_av), SC.toutes(cb, B5.PARAMS)
+        by_av, by_ap = {c["nom"]: c for c in ch_av}, {c["nom"]: c for c in ch_ap}
+        res = {"avant": r.evaluer(ch_av, m), "avant_section_ronde": r.evaluer(ch_av, m, rond=True),
+               "apres": r.evaluer(ch_ap, m), "apres_section_ronde": r.evaluer(ch_ap, m, rond=True)}
+        for k, chs_ in (("avant", ch_av), ("apres", ch_ap)):
+            for rond in (False, True):
+                cle = k + ("_section_ronde" if rond else "")
+                res[cle]["auriculaire_ipp"] = r.auriculaire_ipp_exacte(chs_, m, rond)
+        o = {}
+        for n in SC.CHARNIERES_REDUITES:
+            xi = SC.plans(r.by0[n])
+            o[n] = {k: resume(v[n]) for k, v in res.items()}
+            o[n]["rayons_axes_avant"] = rayons_axes(by_av[n], xi)
+            o[n]["rayons_axes_apres"] = rayons_axes(by_ap[n], xi)
+            o[n]["tranche_xi_cm_apres"] = [r4(by_ap[n]["xi_min"]), r4(by_ap[n]["xi_max"])]
+            lim[(cote, n)] = res["avant_section_ronde"][n]["exces_cm"]
+            journal(f"{cote} § 14 {n} : limite ronde {lim[(cote, n)]:.4f} ; après réduction E "
+                    f"{res['apres'][n]['exces_cm']:.4f} (ronde {res['apres_section_ronde'][n]['exces_cm']:.4f})")
+        out[cote] = o
+    sel = {}
+    ch = B5.PARAMS.charniere
+    contact = ch.distance_pont * math.cos(math.radians(ch.angle_bec))   # le bec touche le pont à cette distance
+    for n in SC.CHARNIERES_REDUITES:
+        g, d = lim[("G", n)], lim[("D", n)]
+        v = SC.reduction_depuis_limite_ronde([g, d])
+        sel[n] = {"limite_ronde_cm": {"G": r4(g), "D": r4(d)}, "reduction_cm": v,
+                  "epaisseur_joue_restante_cm": r4(ch.epaisseur_joue - v), "bout_des_becs_cm": r4(ch.distance_pont - v),
+                  "contact_bec_pont_cm": r4(contact)}
+        # interdit (Pepper) : toucher une butée. Un bec qui n'atteint plus le pont supprime la butée : non appliquée
+        if ch.distance_pont - v <= contact or v >= ch.epaisseur_joue:
+            sel[n]["non_appliquee"] = True
+            sel[n]["raison"] = (f"le bout des becs ({ch.distance_pont - v:.3f} cm) n'atteindrait plus le pont (contact à "
+                                f"{contact:.3f} cm) : la butée disparaîtrait ; réduction maximale qui garde la butée sur "
+                                f"e_w : {ch.distance_pont - contact:.3f} cm — à la décision de Pepper")
+    out["selection"] = sel
+    voulu = {n: s["reduction_cm"] for n, s in sel.items() if s["reduction_cm"] > 0 and not s.get("non_appliquee")}
+    out["b5_porte_la_selection"] = dict(getattr(B5.PARAMS, "reductions_axes", ())) == voulu
     return out
 
 
@@ -938,6 +1030,8 @@ def main():
     art["anomalies_rayons"] = anomalies_rayons(chs_g)
     art["revision2"] = revision2(rv, a.sans_conge)
     art["station_mcp"] = station_mcp(rv, art["revision2"]["marge_cm"])   # § 13 (point 1)
+    if not a.sans_conge:
+        art["reduction_axes"] = reduction_axes(rv, art["revision2"]["marge_cm"])   # § 14 (point 2)
     # écart G − D de l'excès (marge retenue), contre l'asymétrie miroir de Dummy 13
     k = f"{SC.MARGE_PASSE1_CM:.2f}"
     gd = {}
