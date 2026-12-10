@@ -565,3 +565,44 @@ Python : la forme canonique au micron est stable d'un interpréteur à l'autre.
 
 Marqueurs retirés : `build.py` « FR3DV2-30 — 10 » redevient un contrôle ordinaire ; `TestArtefactPublie` sans
 `expectedFailure`.
+
+---
+
+## 7. Les mesures M0 à M5 (chiffres) — mesures seules
+
+Script : `fr3d/checks/mesure_arche.py` (M0 à M3 ; M4 par `fr3d/blender/recalage_main.py --arche-obliquite`).
+**Rien n'est modifié dans B5** : ni pièce, ni paramètre, ni butée, ni marqueur ; aucune enveloppe régénérée. Le
+solveur est celui du code, appelé tel quel (`cm.resoudre_opposition`, marge CMC 5°, 24 départs, `_affiner_face`,
+reprojection). B5 et `fr3d/checks/main.py` sont **identiques à `484dd3d`** (`git diff --stat 484dd3d HEAD --
+fr3d/articulations/b5_main.py fr3d/checks/main.py fr3d/mesh` : vide) ; l'empreinte est la v4 (§ 6).
+
+**Repère de la paume** (§ 1.1) : u vers les doigts, v côté cubital, w palmaire. **Résidu en vecteur** = centre du
+pouce − point-cible (devant le bout du doigt visé) : c'est **le déplacement qui manque au point-cible**, donc au bout
+du doigt visé, pour que l'opposition soit exacte. Composante v < 0 : le bout doit aller vers le pouce ; w < 0 : vers
+le dos de la main.
+
+### 7.1 M0 — la ligne de base sur `484dd3d` + v4 (remplace le tableau 0.1 comme référence)
+
+`python -m fr3d.checks.mesure_arche m0 --processus 2` → `fr3d/articulations/mesures_arche_m0.json` (40,7 s). Côté
+gauche, `longueur_main` = 18,1831 cm × 0,9 / 1,0 / 1,1, auriculaire × 1,078172, loi de Crisco, arc 27 / 18°, marge
+CMC 5°.
+
+| doigt | × | résidu (cm) | vecteur (u ; v ; w) cm | face à face | t (°) | CMC fl. / abd. (°) | flex. pouce (°) | bornes actives |
+|---|---|---|---|---|---|---|---|---|
+| annulaire | 0,9 | **2,394** | −0,060 ; −1,920 ; −1,428 | 83,43° | 48,27 | 21,5 / 22,0 | 38,28 | CMC flexion, CMC abduction (bornes hautes) |
+| annulaire | 1,0 | **2,293** | +0,007 ; −1,731 ; −1,504 | 83,19° | 49,36 | 21,5 / 22,0 | 36,77 | idem |
+| annulaire | 1,1 | **2,223** | +0,227 ; −1,671 ; −1,448 | 82,81° | 50,53 | 21,5 / 22,0 | 34,42 | idem |
+| auriculaire | 0,9 | **3,417** | −0,591 ; −3,236 ; −0,925 | 80,58° | 42,85 | 21,5 / 22,0 | 45,54 | idem |
+| auriculaire | 1,0 | **3,152** | +0,831 ; −2,805 ; −1,173 | 80,68° | 52,47 | 21,5 / 22,0 | 46,84 | idem |
+| auriculaire | 1,1 | **2,895** | +0,855 ; −2,451 ; −1,283 | 80,80° | 53,33 | 21,5 / 22,0 | 46,39 | idem |
+
+- **Aucune des six n'est exacte** ; le seul manquement de `controle_opposition` est `non atteinte (résidu …)` ; le face
+  à face est sous 90° partout (80,6–83,4°) ; butées et interpénétration ne sont pas lues (pose non exacte, § 1.4).
+- **Bornes actives** : flexion et abduction de CMC du pouce, toutes deux **sur leur borne haute du domaine réduit**
+  (21,5° et 22,0°), aux six cas ; marges anatomiques CMC 5,00° (flexion) et 5,00° (abduction). `t` et la flexion du
+  pouce sont libres (intérieurs).
+- **Le vecteur** : la plus grande composante est **v négative** (−1,67 à −3,24 cm), puis **w négative** (−0,92 à
+  −1,50 cm) ; u est petit (−0,59 à +0,86 cm).
+- **Comparaison au tableau 0.1** (lecture, pas un recalcul) : le dernier modèle mesuré avant P1 (§ 11.9) donnait
+  2,45 / 2,34 / 2,27 (annulaire) et 3,43 / 3,10 / 2,81 (auriculaire) ; M0 donne 2,39 / 2,29 / 2,22 et 3,42 / 3,15 /
+  2,90. Écart −0,06 à +0,09 cm.

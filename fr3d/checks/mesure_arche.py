@@ -1,0 +1,338 @@
+"""FR3DV2-27 — mesures avant tout dessin de l'arche palmaire (docs/FR3DV2-27-arche-palmaire-methode.md § 2.6, § 7).
+
+    python -m fr3d.checks.mesure_arche m0 [--processus N]   # ligne de base : annulaire, auriculaire, B5 tel quel
+    python -m fr3d.checks.mesure_arche m1 [--processus N]   # majeur et index, même solveur, lecture
+    python -m fr3d.checks.mesure_arche m2 [--processus N]   # arche virtuelle : obliquité × angle, 4 inconnues
+    python -m fr3d.checks.mesure_arche m3 [--processus N]   # collisions de l'arche virtuelle (lit l'artefact de M2)
+
+MESURES SEULES. Rien n'est modifié dans B5 : ni pièce, ni paramètre, ni butée, ni marqueur. Le solveur est celui du
+code (`cm.resoudre_opposition`, marge CMC 5°, 24 départs, `_affiner_face`), appelé tel quel.
+
+L'arche VIRTUELLE (M2, M3) vit dans ce script seulement : une rotation rigide d'angle `a` autour d'un axe passant par le
+centre de CMC du doigt visé est composée APRÈS la transformation de chaque os de la chaîne du doigt (`<d>_p1` … `<d>_p3`)
+— le métacarpien emporte tout le doigt, qui garde ses charnières dans son propre repère. Elle est installée dans le
+processus par `installer_arche` (remplacement de `B5.transformations` par une enveloppe), jamais dans le module.
+
+Repère de la paume (§ 1.1) : u vers les doigts, v côté cubital, w palmaire ; (u, v, w) est indirect (u × v = −w).
+Axe d'arche d'obliquité β (dans le plan de la paume) : `cos β · v − sin β · u`. β = 0 : l'axe des charnières des
+doigts (+v) — la flexion de CMC amène la tête du métacarpien vers +w (paume), dans le plan du doigt. β > 0 : le plan
+de flexion du métacarpien s'incline, et la tête gagne en plus une composante vers −v (vers le pouce), au second ordre
+(sin β cos β (1 − cos a)) ; l'axe de flexion du doigt (+v, emporté) tourne vers le pouce. Le signe est vérifié par
+`controle_signe_obliquite` (écrit dans l'artefact).
+
+Centres de CMC candidats : `buchholz` — base du métacarpien de Buchholz (u = u_mcp − L_mc, v = v_doigt, w = 0) ;
+`barre` — début de la barre `<d>_mc` de B5 (u = fin de plaque − 0,3, v = v_doigt, w = 0).
+"""
+from __future__ import annotations
+
+import json
+import math
+import sys
+import time
+from multiprocessing import Pool
+from pathlib import Path
+
+from fr3d.articulations import b5_main as B5
+from fr3d.checks import main as cm
+from fr3d.conventions import nom_os
+from fr3d.mesh.maillage import add, dot, norm, scale, sub
+
+RACINE = Path(__file__).resolve().parents[2]
+SORTIES = {k: RACINE / f"fr3d/articulations/mesures_arche_{k}.json" for k in ("m0", "m1", "m2", "m3")}
+LONGUEURS = (0.9, 1.0, 1.1)
+# β de −10° (contrôle du sens) à 90° (axe le long de −u : rotation axiale pure du métacarpien), au pas de 10°
+OBLIQUITES_DEG = tuple(float(b) for b in range(-10, 91, 10))
+ARCHE_MAX_DEG = 45                       # lecture : grille 0 … 45°, pas de 1° (le pas de la grille A₀, FR3DV2-26 § 10.10)
+CENTRES = ("buchholz", "barre")
+TOL_BORNE_DEG = 1e-3
+DOC = "docs/FR3DV2-27-arche-palmaire-methode.md"
+
+
+# ------------------------------------------------------------------------------------------------ arche virtuelle
+def centre_cmc(doigt: str, quel: str, p: B5.Parametres = B5.PARAMS) -> tuple:
+    """(u, v, w) du centre de CMC candidat du doigt."""
+    if quel == "buchholz":
+        return (B5.u_mcp(doigt, p) - p.longueurs(doigt)[0], B5.v_doigt(doigt, p), 0.0)
+    if quel == "barre":
+        fin = min(B5.u_mcp(d, p) for d in B5.DOIGTS) - p.charniere.distance_pont
+        return (fin - 0.3, B5.v_doigt(doigt, p), 0.0)
+    raise ValueError(quel)
+
+
+def axe_arche(beta_deg: float) -> tuple:
+    b = math.radians(beta_deg)
+    return B5.direction((-math.sin(b), math.cos(b), 0.0))
+
+
+def rigide_arche(doigt: str, beta_deg: float, a_deg: float, centre: str, p: B5.Parametres = B5.PARAMS):
+    return B5.rot(B5.local(centre_cmc(doigt, centre, p)), axe_arche(beta_deg), a_deg)
+
+
+_ORIGINAL = B5.transformations
+_ARCHE: dict = {}
+
+
+def _transformations_arche(pose=None, p: B5.Parametres = B5.PARAMS, cote: str = "L") -> dict:
+    out = _ORIGINAL(pose, p, cote)
+    if _ARCHE:
+        R = rigide_arche(_ARCHE["doigt"], _ARCHE["beta"], _ARCHE["a"], _ARCHE["centre"], p)
+        if cote == "R":
+            R = R.miroir()
+        for ph in B5.PHALANGES:
+            k = f"{_ARCHE['doigt']}_{ph}"
+            out[k] = R.apres(out[k])
+    return out
+
+
+def installer_arche(doigt: str | None = None, beta: float = 0.0, a: float = 0.0, centre: str = "buchholz"):
+    """Dans CE processus seulement : B5.transformations devient l'enveloppe (arche posée sur le doigt visé)."""
+    B5.transformations = _transformations_arche
+    _ARCHE.clear()
+    if doigt is not None:
+        _ARCHE.update(doigt=doigt, beta=beta, a=a, centre=centre)
+
+
+def controle_signe_obliquite() -> dict:
+    """La tête du métacarpien de l'auriculaire (MCP) déplacée par l'arche à 20° : composantes (u, v, w), pour β = 0 et
+    β = 30° — w > 0 (vers la paume) dans les deux cas ; v < 0 (vers le pouce) seulement pour β > 0."""
+    r = B5.repere()
+    out = {}
+    for beta in (0.0, 30.0):
+        R = rigide_arche("auriculaire", beta, 20.0, "buchholz")
+        m = B5.centres_doigt("auriculaire")["mcp"]
+        dlt = sub(R.point(m), m)
+        out[f"beta_{beta:g}"] = {k: round(dot(dlt, r[k]), 4) for k in ("u", "v", "w")}
+    return out
+
+
+# ------------------------------------------------------------------------------------------------ diagnostic § 1.1
+def diagnostic(s: dict, p: B5.Parametres) -> dict:
+    """Résidu en vecteur dans le repère de la paume (centre du pouce − point-cible : le déplacement qui manque au bout
+    du doigt visé), bornes actives (domaine réduit de 5° pour la CMC), contrôle complet, marges CMC anatomiques."""
+    d = s["doigt"]
+    x = (s["t_index_deg"], s["cmc_flexion_deg"], s["cmc_abduction_deg"], s["flexion_pouce_deg"])
+    res = cm._residu(x, "L", p, d)
+    r = B5.repere()
+    bornes = cm.bornes_pince(p, cm.MARGE_BUTEES_CMC_DEG)
+    noms = ("t_doigt", "cmc_flexion", "cmc_abduction", "flexion_pouce")
+    actives = []
+    for nom, xi, (lo, hi) in zip(noms, x, bornes):
+        if xi <= lo + TOL_BORNE_DEG:
+            actives.append(f"{nom} = {xi:g}° (borne basse {lo:g}°)")
+        elif xi >= hi - TOL_BORNE_DEG:
+            actives.append(f"{nom} = {xi:g}° (borne haute {hi:g}°)")
+    return {"residu_vecteur_uvw_cm": {k: round(dot(res, r[k]), 4) for k in ("u", "v", "w")},
+            "bornes_actives": actives,
+            "bornes_recherche_deg": {n: [round(b[0], 4), round(b[1], 4)] for n, b in zip(noms, bornes)},
+            "marges_cmc_deg": cm.marges_cmc(s, p)}
+
+
+def _longueur(k: float) -> B5.Parametres:
+    return B5.avec_longueur(B5.PARAMS.longueur_main * k)
+
+
+def tache_base(arg):
+    """M0 / M1 : une opposition (ou la pince), B5 tel quel."""
+    doigt, k = arg
+    installer_arche(None)
+    p = _longueur(k)
+    t0 = time.time()
+    s = cm.resoudre_opposition(doigt, "L", p) if doigt != "index" else cm.resoudre_pince("L", p)
+    s["duree_s"] = round(time.time() - t0, 1)
+    s.update(diagnostic(s, p))
+    s["controle"] = cm.controle_opposition(s, p)
+    return (doigt, f"x{k}"), s
+
+
+def conforme_sans_interpenetration(s: dict, p: B5.Parametres) -> list[str]:
+    """Le contrat de `controle_opposition` moins l'interpénétration (rapportée à part, M3) : exacte, face à face < 90°,
+    angles du pouce et du doigt dans `domaines`. L'angle d'arche n'a pas encore de butée : il est la variable lue."""
+    e = []
+    if not s["exacte"]:
+        e.append(f"non atteinte (résidu {s['residu_cm']} cm)")
+    if s["face_a_face_deg"] >= cm.FACE_A_FACE_MAX_DEG:
+        e.append(f"par le côté (face à face {s['face_a_face_deg']}°)")
+    if s["exacte"]:
+        e += [x for x in cm.controle_pince_dans_butees(s, p) if not x.startswith("pince non atteinte")]
+    return e
+
+
+def tache_m2(arg):
+    """M2 : une série (doigt, longueur, centre, obliquité), l'angle d'arche de 0 à ARCHE_MAX_DEG au pas de 1°."""
+    doigt, k, centre, beta = arg
+    p = _longueur(k)
+    serie = []
+    t0 = time.time()
+    for a in range(0, ARCHE_MAX_DEG + 1):
+        installer_arche(doigt, beta, float(a), centre)
+        s = cm.resoudre_opposition(doigt, "L", p)
+        e = conforme_sans_interpenetration(s, p)
+        serie.append({"a_deg": a, "conforme_hors_interpenetration": not e, "manquements": e,
+                      "residu_cm": s["residu_cm"], "face_a_face_deg": s["face_a_face_deg"],
+                      "t_doigt_deg": s["t_index_deg"], "cmc_flexion_deg": s["cmc_flexion_deg"],
+                      "cmc_abduction_deg": s["cmc_abduction_deg"], "flexion_pouce_deg": s["flexion_pouce_deg"],
+                      "residu_vecteur_uvw_cm": diagnostic(s, p)["residu_vecteur_uvw_cm"]})
+    installer_arche(None)
+    ok = [x["a_deg"] for x in serie if x["conforme_hors_interpenetration"]]
+    return (doigt, f"x{k}", centre, f"{beta:g}"), {
+        "plus_petit_angle_conforme_deg": ok[0] if ok else None,
+        "conforme_jusqu_a_45_sans_trou": (ok == list(range(ok[0], ARCHE_MAX_DEG + 1))) if ok else None,
+        "duree_s": round(time.time() - t0, 1), "serie": serie}
+
+
+# ------------------------------------------------------------------------------------------------ M3 : collisions
+def _pieces_posees_arche(doigt, beta, a, centre, pose, p):
+    """Pièces de la main gauche posées avec l'arche virtuelle : la chaîne du doigt (via l'enveloppe) ET les pièces de
+    l'os `main` qui appartiennent au rayon du doigt (barre `<d>_mc`, femelles de la MCP `<d>_mcp_*`), emportées par la
+    même rotation et rangées sur un os virtuel `<d>_mc_arche` (pour que le contrôle les confronte à `main`)."""
+    installer_arche(doigt, beta, a, centre)
+    T = B5.transformations(pose, p, "L")
+    R = rigide_arche(doigt, beta, a, centre, p)
+    os_v = f"{doigt}_mc_arche"
+    out = []
+    for x in B5.pieces("L", p):
+        o = B5.os_de_piece(x)
+        brut = x.nom.split("_sq_main_")[1][:-2] if "_sq_main_" in x.nom else x.nom
+        if o == "main" and (brut == f"{doigt}_mc" or brut.startswith(f"{doigt}_mcp_")):
+            out.append((x.nom, os_v, R.maillage(x.maillage)))
+        else:
+            out.append((x.nom, x.os, T[o].maillage(x.maillage)))
+    installer_arche(None)
+    return out
+
+
+def interpenetrations_arche(posees, doigt) -> list[str]:
+    """`cm.interpenetrations` avec une exclusion de plus : l'os virtuel et la p1 du doigt (ils partagent l'axe MCP)."""
+    os_v, p1 = f"{doigt}_mc_arche", nom_os(f"{doigt}_p1", "L")
+    excl = {tuple(sorted(e)) for e in cm.exclusions("L")} | {tuple(sorted((os_v, p1)))}
+    boites = [(n, o, m, m.boite()) for n, o, m in posees]
+    out = []
+    for i, (na, oa, ma, ba) in enumerate(boites):
+        for nb, ob, mb, bb in boites[i + 1:]:
+            if oa == ob or tuple(sorted((oa, ob))) in excl:
+                continue
+            if any(ba[1][q] < bb[0][q] or bb[1][q] < ba[0][q] for q in range(3)):
+                continue
+            if cm.collision(ma, mb):
+                out.append(f"{min(na, nb)} / {max(na, nb)}")
+    return sorted(out)
+
+
+def _mobiles(posees, doigt):
+    os_v = f"{doigt}_mc_arche"
+    ch = {nom_os(f"{doigt}_{ph}", "L") for ph in B5.PHALANGES} | {os_v}
+    return {n for n, o, _ in posees if o in ch}
+
+
+def tache_m3_balayage(arg):
+    """Doigt au repos (t = 0, pouce au neutre) : l'arche de 0 à 45°, au pas de 1° ; à chaque angle, les paires en
+    interpénétration qui font intervenir une pièce emportée par l'arche. Première apparition de chaque paire."""
+    doigt, centre, beta = arg
+    p = B5.PARAMS
+    premiere = {}
+    base = None
+    for a in range(0, ARCHE_MAX_DEG + 1):
+        posees = _pieces_posees_arche(doigt, beta, float(a), centre, None, p)
+        mob = _mobiles(posees, doigt)
+        paires = [x for x in interpenetrations_arche(posees, doigt) if any(m in mob for m in x.split(" / "))]
+        if a == 0:
+            base = paires
+        for x in paires:
+            premiere.setdefault(x, a)
+    return (doigt, centre, f"{beta:g}"), {"au_repos_a_0": base,
+                                          "premiere_apparition_deg": dict(sorted(premiere.items(), key=lambda kv: kv[1]))}
+
+
+def tache_m3_pose(arg):
+    """À la pose d'opposition du plus petit angle conforme de M2 : toutes les interpénétrations (pièces posées)."""
+    doigt, k, centre, beta, a, x = arg
+    p = _longueur(k)
+    pose = {"doigts": {doigt: x["t_doigt_deg"]},
+            "pouce": {"cmc_flexion": x["cmc_flexion_deg"], "cmc_abduction": x["cmc_abduction_deg"],
+                      "flexion": x["flexion_pouce_deg"]}}
+    posees = _pieces_posees_arche(doigt, beta, float(a), centre, pose, p)
+    mob = _mobiles(posees, doigt)
+    tout = interpenetrations_arche(posees, doigt)
+    return (doigt, f"x{k}", centre, f"{beta:g}"), {
+        "a_deg": a, "interpenetrations": tout,
+        "avec_piece_de_l_arche": [x for x in tout if any(m in mob for m in x.split(" / "))]}
+
+
+# ------------------------------------------------------------------------------------------------ sorties
+def ranger(out: dict, cle: tuple, val):
+    d = out
+    for c in cle[:-1]:
+        d = d.setdefault(c, {})
+    d[cle[-1]] = val
+
+
+def entete(mesure: str) -> dict:
+    import subprocess
+    sha = subprocess.run(["git", "rev-parse", "HEAD"], cwd=RACINE, capture_output=True, text=True).stdout.strip()
+    p = B5.PARAMS
+    return {"ticket": "FR3DV2-27", "mesure": mesure, "section": f"{DOC} § 7",
+            "nature": "mesure seule : B5, ses paramètres, ses butées et ses marqueurs ne sont pas modifiés",
+            "b5_au_commit": sha,
+            "commande": f"python -m fr3d.checks.mesure_arche {mesure} --processus N",
+            "parametres": {"longueur_main_cm": p.longueur_main, "facteurs_doigts": dict(p.facteurs_doigts),
+                           "longueurs": list(LONGUEURS), "marge_cmc_deg": cm.MARGE_BUTEES_CMC_DEG,
+                           "face_a_face_max_deg": cm.FACE_A_FACE_MAX_DEG, "ecart_bouts_cm": cm.ECART_PINCE_CM,
+                           "butees_cmc_deg": dict(p.butees_cmc), "kf_ka": [p.pronation_par_flexion,
+                                                                            p.pronation_par_abduction]}}
+
+
+def main():
+    sys.stdout.reconfigure(encoding="utf-8")
+    mesure = sys.argv[1]
+    n = int(sys.argv[sys.argv.index("--processus") + 1]) if "--processus" in sys.argv else 8
+    t0 = time.time()
+    out = entete(mesure)
+    if mesure in ("m0", "m1"):
+        doigts = ("annulaire", "auriculaire") if mesure == "m0" else ("index", "majeur")
+        T = [(d, k) for d in doigts for k in LONGUEURS]
+        fn = tache_base
+    elif mesure == "m2":
+        out["arche"] = {"obliquites_deg": list(OBLIQUITES_DEG), "angles_deg": [0, ARCHE_MAX_DEG, 1],
+                        "centres": {c: {d: [round(x, 4) for x in centre_cmc(d, c)] for d in cm.DOIGTS_OPPOSITION}
+                                    for c in CENTRES},
+                        "axe": "cos β · v − sin β · u (plan de la paume)",
+                        "controle_signe_obliquite_mcp_auriculaire_a_20deg_cm": controle_signe_obliquite(),
+                        "conforme": "exacte, face à face < 90°, angles du pouce et du doigt dans domaines ; "
+                                    "interpénétration rapportée à part (M3)"}
+        T = [(d, k, c, b) for d in cm.DOIGTS_OPPOSITION for k in LONGUEURS for c in CENTRES for b in OBLIQUITES_DEG]
+        fn = tache_m2
+    elif mesure == "m3":
+        m2 = json.loads(SORTIES["m2"].read_text(encoding="utf-8"))
+        out["source_m2"] = m2["b5_au_commit"]
+        T1 = [(d, c, b) for d in cm.DOIGTS_OPPOSITION for c in CENTRES for b in OBLIQUITES_DEG]
+        T2 = []
+        for d in cm.DOIGTS_OPPOSITION:
+            for k in LONGUEURS:
+                for c in CENTRES:
+                    for b in OBLIQUITES_DEG:
+                        r = m2["resultats"][d][f"x{k}"][c][f"{b:g}"]
+                        a = r["plus_petit_angle_conforme_deg"]
+                        if a is not None:
+                            T2.append((d, k, c, b, a, r["serie"][a]))
+        with Pool(n) as pool:
+            for cle, val in pool.imap_unordered(tache_m3_balayage, T1):
+                ranger(out.setdefault("balayage_au_repos", {}), cle, val)
+                print("balayage", cle, flush=True)
+            for cle, val in pool.imap_unordered(tache_m3_pose, T2):
+                ranger(out.setdefault("pose_du_plus_petit_angle", {}), cle, val)
+                print("pose", cle, flush=True)
+        out["duree_s"] = round(time.time() - t0, 1)
+        SORTIES[mesure].write_text(json.dumps(out, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+        return
+    else:
+        raise SystemExit(f"mesure inconnue : {mesure}")
+    with Pool(n) as pool:
+        for cle, val in pool.imap_unordered(fn, T):
+            ranger(out.setdefault("resultats", {}), cle, val)
+            print(cle, val.get("residu_cm", val.get("plus_petit_angle_conforme_deg")), flush=True)
+    out["duree_s"] = round(time.time() - t0, 1)
+    SORTIES[mesure].write_text(json.dumps(out, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+
+
+if __name__ == "__main__":
+    main()
