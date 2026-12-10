@@ -33,13 +33,16 @@ DOSSIER_LIGNE_DE_BASE = f"fr3d/ligne_de_base/{LIGNE_DE_BASE}"
 # contre 5c91e7a, est désormais DANS la base : DELTAS_DECLARES_5C91E7A, contrôlé entre les deux copies) ; 5c91e7a reste
 # la ligne de base des autres artefacts (leur « avant », main de Dummy 13, s'y compare) et reste dans l'historique
 # (copies fr3d/ligne_de_base/5c91e7a/, contrôlées). Une base par artefact : `ligne_de_base(chemin)`.
-LIGNES_DE_BASE = {"fr3d/articulations/mesures_b5.json": "72ccf42"}
+LIGNES_DE_BASE = {"fr3d/articulations/mesures_b5.json": "6ff8e2f"}
+# FR3DV2-30 révision 2 : 6ff8e2f = la scène des mains rejouée avec le congé des joues (Parametres.conges_joues,
+# docs/FR3DV2-30-sections-charnieres.md § 8.5) ; 72ccf42 devient une base HISTORIQUE (copie toujours contrôlée). Les
+# écarts 72ccf42 -> 6ff8e2f sont écrits dans le message de 6ff8e2f (jeux en hausse seulement).
 # FR3DV2-29 passe 2 : 72ccf42 = la scène des mains rejouée avec P1 et l'auriculaire (b1ea430 avant) (docs/FR3DV2-29-longueurs-phalanges.md § 10) : la ligne de base de mesures_b5.json passe à la scène
 # rejouée avec P1 et la correction de l'auriculaire (longueurs de B5 changées). b1ea430 reste une base HISTORIQUE :
 # sa copie est toujours contrôlée (sha256), et c'est entre 5c91e7a et b1ea430 que l'annulaire droit de la PR A est entré
 # dans la base (DELTAS_DECLARES_5C91E7A, contrôlé entre ces deux copies, plus contre la base courante).
 BASE_ANNULAIRE_5C91E7A = "b1ea430"
-BASES_HISTORIQUES = (BASE_ANNULAIRE_5C91E7A,)
+BASES_HISTORIQUES = (BASE_ANNULAIRE_5C91E7A, "72ccf42")
 TOLERANCE_SYMETRIE_CM = 2e-4
 
 
