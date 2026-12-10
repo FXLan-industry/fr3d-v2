@@ -1104,3 +1104,18 @@ raccourcit pas un doigt sur cette base.**
 
 Les **sections des charnières** (§ 8, 3) : **FR3DV2-30**. L'**arche palmaire** et les oppositions annulaire /
 auriculaire (en échec attendu) : **FR3DV2-27**. Les points de peau hors du corps (§ 9.7) : non rejoués.
+
+### 13.4 `enveloppes.json` régénéré, une fois, en dernier
+
+Quand plus rien ne bougeait (points 1 à 4 commités, build complet sur `ab7dfc2` : 622 tests OK, une seule erreur,
+« FR3DV2-24 — 8 », la dette du § 10.6 — `enveloppes.json` d'avant P1). Une seule régénération, cache neuf :
+`python fr3d/blender/enveloppes_lancer.py --refs … --bundle … --mesures fr3d/articulations/enveloppes.json --cache
+<neuf> --processus 14` (Blender 4.5.9, **5 063 s** : prep 191 s ; niveaux 1 332 s, 525 tâches ; niveau 3 985 s, 421
+tâches ; essai de la règle d'arrêt 2 444 s, 1 030 tâches ; assemblage), puis `python -m fr3d.checks.enveloppes --vue`.
+
+Ce qui change : **erreurs []** ; plan identique (42 paires retenues, niveau 3 pour 30 ; 55 paires) ; **cuisse.L 780,88 →
+682,12 cm³** (non convergé, comme avant : la main de P1, plus longue, descend plus près de la cuisse), thorax 4 532,88
+→ 4 528,75 cm³, main.L 0,00 → 0,12 cm³ (reporté, comme avant) ; les autres segments inchangés ; vérification exacte
+262 → 264 mesures, distance min 0,3804 cm (inchangée) ; recoupement 231 unités, 0 contradiction, cas 0 : 122, cas 2 :
+109 (inchangés). Le contrôle « FR3DV2-24 — 8 » passe. **Build complet (`python build.py --sans-blender`) : SUCCÈS,
+0 erreur, 622 tests OK** (1 971 s).
