@@ -166,6 +166,8 @@ n'est plus un matériau qui se déforme, c'est un décalage de collision. Le min
 v1.4.1, multirésolution 2, 1,60 m), main gauche : **médiane des arêtes 0,21 cm**, p95 0,35 cm (FR3DV2-29 § 2.2). D'où
 **m = 0,21 cm** (la médiane : un élément typique). La médiane des arêtes **des triangles de la peau locale** (§ 1.5) est
 remesurée et publiée par le script, pour contrôle ; la marge n'en dépend pas (elle est fixée ici, avant les chiffres).
+**Révision 2 (§ 9)** : la marge n'est plus écrite en dur ; elle est **calculée depuis le maillage** (médiane des arêtes
+de la main, arrondie au centième, `marge_depuis_maillage`) — elle vient du maillage, pas de l'anatomie.
 
 **Ce que cette marge n'est pas** : ni une épaisseur anatomique (une recherche de valeurs de référence d'épaisseur des
 tissus mous dorsaux sur les articulations des doigts n'a rien donné de chiffré et de fiable : **aucun chiffre anatomique
@@ -637,3 +639,35 @@ intérieure** de la joue (rayon 0,73 à 0,75 cm). **Et même une section entièr
 MCP de bord — **dans les axes** cette fois : latéral (le bout de l'axe, 0,60) aux IPP, palmaire / dorsal (bec et pont,
 0,62) aux IPD. C'est-à-dire : **ce qui reste est le rayon dans l'axe, que Pepper a exclu de toucher.** Sans marge, la
 limite ronde tiendrait aux IPP et à l'IP du pouce (0,04 − 0,21 < 0), pas aux IPD (0,25 à 0,38 − 0,21 = 0,04 à 0,17 cm).
+
+## 9. La marge, liée au maillage (point 1)
+
+**Décision de Pepper** : la valeur reste **0,21 cm** — l'argument est celui du § 3.2 (un élément du maillage de peau dans
+l'épaisseur de la sous-couche) — mais elle **n'est plus écrite en dur** : c'est un **paramètre lié à la médiane des
+arêtes de la main**, calculé depuis le maillage.
+
+**Elle vient du maillage, pas de l'anatomie.** Aucune épaisseur de tissu n'est dans ce chiffre (§ 3.2 : aucune valeur
+anatomique fiable n'a été trouvée, aucune n'est inventée). Si le maillage de la silhouette change (autre niveau de
+multirésolution, autre silhouette, remaillage), **la marge suit** : c'est la propriété qui compte, pas le nombre 0,21.
+
+**La règle, écrite à un seul endroit** : `fr3d.checks.sections_charnieres.marge_depuis_maillage(longueurs)` = la
+**médiane des longueurs d'arêtes de la main de peau, arrondie au centième** (la résolution des rayons de ce ticket,
+§ 8.4).
+- **La main de peau** : les triangles dont les trois sommets sont dans la main (§ 6.1 : atteints depuis l'anneau du
+  poignet, au-delà de son plan, composante des branches des doigts) ; les arêtes : chaque arête de ces triangles une
+  fois.
+- **Côté gauche** : la source (§ 2) ; le côté droit est publié pour contrôle.
+- **Calcul** : `fr3d/blender/sections_charnieres.py` (il lit le maillage) appelle la règle et écrit
+  `revision2.marge` dans l'artefact : `mediane_aretes_main_cm` (G et D), `marge_cm`, `regle`. Toutes les mesures des
+  §§ 6 à 8 utilisent **cette** valeur.
+- **Lu par le contrôle** : `tests/test_sections_charnieres.py`, `test_marge_du_maillage` — la marge de l'artefact est
+  la règle appliquée à la médiane enregistrée, et c'est celle qu'ont utilisée les excès.
+- **Lu par la doc** : ce paragraphe renvoie à la clé `revision2.marge` ; le chiffre ci-dessous en est la copie.
+
+**Valeur sur la silhouette de référence** : médiane **0,2082 cm** (G, 31 839 arêtes ; D 0,2086), p95 0,330 →
+**m = 0,21 cm**. Elle redonne la valeur de FR3DV2-29 § 2.2 (0,21, mesurée hors dépôt) : la marge ne change pas, sa
+source est maintenant dans le code.
+
+**Ce qui reste à 0,21 écrit** : le § 4 (passe 1) est un historique : sa marge (0,21, fixée avant les chiffres) et ses
+marges alternatives (§ 3.3) restent ce qu'elles étaient (`MARGE_PASSE1_CM`, `MARGES_PASSE1_CM`), pour que l'artefact
+de la passe 1 se relise à l'identique.

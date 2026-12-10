@@ -829,9 +829,9 @@
     "h_par_plan_et_direction": null,
     "plans_exploitables": 21,
     "causes_par_plan": {
+     "avant_commissure": 5,
      "peau_incomplete": 6,
-     "ok": 21,
-     "avant_commissure": 5
+     "ok": 21
     },
     "statut": "sans_peau_exploitable",
     "cause": "avant_commissure+peau_incomplete",
@@ -1021,9 +1021,9 @@
     "h_par_plan_et_direction": null,
     "plans_exploitables": 23,
     "causes_par_plan": {
+     "avant_commissure": 1,
      "peau_incomplete": 8,
-     "ok": 23,
-     "avant_commissure": 1
+     "ok": 23
     },
     "statut": "sans_peau_exploitable",
     "cause": "avant_commissure+peau_incomplete",
@@ -1874,9 +1874,9 @@
     "h_par_plan_et_direction": null,
     "plans_exploitables": 16,
     "causes_par_plan": {
+     "avant_commissure": 12,
      "peau_incomplete": 4,
-     "ok": 16,
-     "avant_commissure": 12
+     "ok": 16
     },
     "statut": "sans_peau_exploitable",
     "cause": "avant_commissure+peau_incomplete",
@@ -2125,7 +2125,21 @@
  "anomalies_rayons": [],
  "revision2": {
   "marge_cm": 0.21,
-  "sections": "docs/FR3DV2-30-sections-charnieres.md §§ 6 à 8",
+  "sections": "docs/FR3DV2-30-sections-charnieres.md §§ 6 à 9",
+  "marge": {
+   "marge_cm": 0.21,
+   "mediane_aretes_main_cm": {
+    "G": 0.208244,
+    "D": 0.208608
+   },
+   "aretes_main": {
+    "G": 31839,
+    "D": 31851
+   },
+   "source": "G",
+   "regle": "fr3d.checks.sections_charnieres.marge_depuis_maillage : médiane des arêtes de la main de peau, arrondie au centième ; vient du maillage, pas de l'anatomie (§ 9)",
+   "marge_droite_si_source_D": 0.21
+  },
   "G": {
    "avant": {
     "index_mcp": {
@@ -8488,5 +8502,5 @@
    "au_dessus_asymetrie_miroir": false
   }
  },
- "duree_s": 117.9
+ "duree_s": 121.7
 }

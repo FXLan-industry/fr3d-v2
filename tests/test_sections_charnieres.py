@@ -202,8 +202,26 @@ class TestExces(unittest.TestCase):
 @unittest.skipIf(ART is None, "artefact absent")
 class TestArtefact(unittest.TestCase):
     def test_rien_n_est_modifie(self):
-        self.assertEqual(ART["regle"]["marge_retenue_cm"], SC.MARGE_RETENUE_CM)
+        self.assertEqual(ART["regle"]["marge_retenue_cm"], SC.MARGE_PASSE1_CM)
         self.assertEqual(B5.PARAMS.charniere, B5.Charniere())      # aucun rayon touché
+
+    def test_marge_du_maillage(self):
+        """§ 9 : la marge des §§ 6 à 8 est la règle appliquée à la médiane des arêtes de la main enregistrée (côté
+        gauche), et c'est elle qui est dans chaque excès (rayon + marge − peau)."""
+        mg = ART["revision2"]["marge"]
+        med = mg["mediane_aretes_main_cm"]["G"]
+        self.assertEqual(mg["marge_cm"], SC.marge_depuis_maillage([med]))
+        self.assertEqual(ART["revision2"]["marge_cm"], mg["marge_cm"])
+        self.assertEqual(mg["marge_cm"], 0.21)    # la valeur retenue par Pepper sur la silhouette de référence
+        for cote in ("G", "D"):
+            for nom, x in ART["revision2"][cote]["apres"].items():
+                if x.get("statut") == "mesuree" and x.get("regle") == "§ 2":
+                    self.assertAlmostEqual(x["rayon_cm"] + mg["marge_cm"] - x["peau_cm"], x["exces_cm"], delta=2e-4)
+
+    def test_regle_de_marge(self):
+        self.assertEqual(SC.marge_depuis_maillage([0.2, 0.2082, 0.3]), 0.21)
+        with self.assertRaises(ValueError):
+            SC.marge_depuis_maillage([])
 
     def test_chaque_ligne_coherente(self):
         for cote in ("G", "D"):

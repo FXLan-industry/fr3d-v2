@@ -22,11 +22,24 @@ DEMI_FENETRE_AXE_CM = 0.75       # § 1.5 : centroïdes de la branche à ± 0,75
 DECALAGE_STATION_CM = 0.3        # § 1.4 : sensibilité de la station
 BRUIT_PEAU_CM = 0.04             # § 1.3 : bruit de station à station de la peau (FR3DV2-29 § 2.2)
 ASYMETRIE_MIROIR_D13_CM = 0.0579  # § 2 : FR3DV2-29 § 14.3
-MARGE_RETENUE_CM = 0.21          # § 3.2 : un élément médian de la peau de la main
-MARGES_CM = (0.0, 0.10, 0.21, 0.31, 0.35)   # § 3.3
+# § 4 (passe 1, historique) : la marge fixée avant les chiffres de la passe 1 et ses alternatives (§ 3.3). Gardées pour
+# que l'artefact de la passe 1 se relise à l'identique. La marge des §§ 6 à 8 est `marge_depuis_maillage` (§ 9).
+MARGE_PASSE1_CM = 0.21
+MARGES_PASSE1_CM = (0.0, 0.10, 0.21, 0.31, 0.35)
 PAS_ORIENTATION_DEG = 5.0        # § 1.5 : balayage des orientations de la charnière autour de son axe
 TYPES_CHARNIERE = ("axe", "joue_c", "joue_r", "pont", "tenon", "bec_flexion", "bec_extension")
 CHARNIERES = tuple((d, j) for d in B5.DOIGTS for j in B5.JOINTS) + (("pouce", "mcp"), ("pouce", "ip"))
+
+
+def marge_depuis_maillage(longueurs_aretes) -> float:
+    """§ 9 (point 1, Pepper) — LA règle de la marge, écrite ici seulement : un élément de la peau de la main = la
+    médiane des longueurs d'arêtes de la main de peau (§ 6.1), arrondie au centième (la résolution des rayons, § 8.4).
+    Elle vient du MAILLAGE, pas de l'anatomie : si le maillage change, la marge suit. Appliquée par le script (qui a le
+    maillage, clé `revision2.marge` de l'artefact), relue par le contrôle (`test_marge_du_maillage`) et par la doc (§ 9)."""
+    a = np.asarray(longueurs_aretes, float)
+    if a.size == 0:
+        raise ValueError("aucune arête : pas de marge")
+    return round(float(np.median(a)), 2)
 
 
 def thetas() -> np.ndarray:

@@ -225,7 +225,7 @@ def mesurer_cote(co, tri, ds, bouts_ref, cote, p0):
                 # révision 1, 2 : borne basse prouvée sur les plans exploitables (pas une estimation)
                 e["plans_exploitables_xi_cm"] = [r4(xi[ok].min()), r4(xi[ok].max())]
                 e["borne_basse_exces_cm"] = {}
-                for m in SC.MARGES_CM:
+                for m in SC.MARGES_PASSE1_CM:
                     x = SC.exces(h[ok], s[ok], m)
                     e["borne_basse_exces_cm"][f"{m:.2f}"] = {
                         "au_moins_cm": r4(x["exces_cm"]), "rayon_cm": r4(x["rayon_cm"]), "peau_cm": r4(x["peau_cm"]),
@@ -237,13 +237,13 @@ def mesurer_cote(co, tri, ds, bouts_ref, cote, p0):
         e["rayon_inscrit_peau_cm"] = r4(min(r_in))
         e["decentrage_centre_peau_station_max_cm"] = r4(max(dc)) if dc else None
         e["par_marge"] = {}
-        for m in SC.MARGES_CM:
+        for m in SC.MARGES_PASSE1_CM:
             x = SC.exces(h, s, m)
             x["xi_cm"] = r4(xi[x["plan"]])
             x["lieu"] = SC.lieu(x["theta_deg"])
             x["controle_rayon_plus_marge_moins_peau"] = abs(x["rayon_cm"] + m - x["peau_cm"] - x["exces_cm"]) < 1e-9
             e["par_marge"][f"{m:.2f}"] = {k: (r4(v) if isinstance(v, float) else v) for k, v in x.items()}
-        m0 = SC.MARGE_RETENUE_CM
+        m0 = SC.MARGE_PASSE1_CM
         ori = [SC.exces(SC.tourner(h, psi), s, m0)["exces_cm"] for psi in np.arange(0.0, 180.0, SC.PAS_ORIENTATION_DEG)]
         e["orientations_exces_min_max_cm"] = [r4(min(ori)), r4(max(ori))]
         e["orientations_verdict_change"] = (min(ori) <= 0.0) != (max(ori) <= 0.0)
@@ -598,8 +598,16 @@ def _e(x):
 
 
 def revision2(rv, sans_conge):
-    m = SC.MARGE_RETENUE_CM
-    out = {"marge_cm": m, "sections": "docs/FR3DV2-30-sections-charnieres.md §§ 6 à 8"}
+    # § 9 : la marge vient du maillage (côté gauche, la source), par la règle unique de SC
+    med = {c: float(np.median(r.ctx.aretes_main)) for c, (r, _) in rv.items()}
+    m = SC.marge_depuis_maillage(rv["G"][0].ctx.aretes_main)
+    out = {"marge_cm": m, "sections": "docs/FR3DV2-30-sections-charnieres.md §§ 6 à 9",
+           "marge": {"marge_cm": m, "mediane_aretes_main_cm": {c: round(v, 6) for c, v in med.items()},
+                     "aretes_main": {c: int(len(r.ctx.aretes_main)) for c, (r, _) in rv.items()},
+                     "source": "G",
+                     "regle": "fr3d.checks.sections_charnieres.marge_depuis_maillage : médiane des arêtes de la main "
+                              "de peau, arrondie au centième ; vient du maillage, pas de l'anatomie (§ 9)",
+                     "marge_droite_si_source_D": SC.marge_depuis_maillage(rv["D"][0].ctx.aretes_main)}}
     for cote, (r, chs) in rv.items():
         journal(f"{cote} révision 2 : avant")
         av = r.evaluer(chs, m)
@@ -725,7 +733,7 @@ def main():
            "regle": {"pas_plan_cm": SC.PAS_PLAN_CM, "directions": SC.N_DIRECTIONS,
                      "rayon_max_peau_cm": SC.RAYON_MAX_PEAU_CM, "demi_fenetre_axe_cm": SC.DEMI_FENETRE_AXE_CM,
                      "decalage_station_cm": SC.DECALAGE_STATION_CM, "bruit_peau_cm": SC.BRUIT_PEAU_CM,
-                     "marge_retenue_cm": SC.MARGE_RETENUE_CM, "marges_cm": SC.MARGES_CM,
+                     "marge_retenue_cm": SC.MARGE_PASSE1_CM, "marges_cm": SC.MARGES_PASSE1_CM,
                      "asymetrie_miroir_d13_cm": SC.ASYMETRIE_MIROIR_D13_CM}}
     chs_g = None
     p0 = params_sans_conge()
@@ -739,7 +747,7 @@ def main():
     art["anomalies_rayons"] = anomalies_rayons(chs_g)
     art["revision2"] = revision2(rv, a.sans_conge)
     # écart G − D de l'excès (marge retenue), contre l'asymétrie miroir de Dummy 13
-    k = f"{SC.MARGE_RETENUE_CM:.2f}"
+    k = f"{SC.MARGE_PASSE1_CM:.2f}"
     gd = {}
     for nom, eg in art["G"]["charnieres"].items():
         ed = art["D"]["charnieres"][nom]
