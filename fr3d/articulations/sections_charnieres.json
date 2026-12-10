@@ -829,8 +829,8 @@
     "h_par_plan_et_direction": null,
     "plans_exploitables": 21,
     "causes_par_plan": {
-     "avant_commissure": 5,
      "peau_incomplete": 6,
+     "avant_commissure": 5,
      "ok": 21
     },
     "statut": "sans_peau_exploitable",
@@ -1016,13 +1016,15 @@
     "orientation": {
      "angle_axe_principal_radio_cubital_deg": 75.82657524910019,
      "anisotropie_section": 1.0827356889867805,
-     "e_ws_vers_index_cos": 0.5065275010773591
+     "e_ws_vers_index_cos": 0.5065275010773591,
+     "controle": "information, sans seuil (§ 10 : seuil de 30° retiré pour le pouce, section ronde)",
+     "seuil_deg": null
     },
     "h_par_plan_et_direction": null,
     "plans_exploitables": 23,
     "causes_par_plan": {
-     "avant_commissure": 1,
      "peau_incomplete": 8,
+     "avant_commissure": 1,
      "ok": 23
     },
     "statut": "sans_peau_exploitable",
@@ -1874,8 +1876,8 @@
     "h_par_plan_et_direction": null,
     "plans_exploitables": 16,
     "causes_par_plan": {
-     "avant_commissure": 12,
      "peau_incomplete": 4,
+     "avant_commissure": 12,
      "ok": 16
     },
     "statut": "sans_peau_exploitable",
@@ -2061,7 +2063,9 @@
     "orientation": {
      "angle_axe_principal_radio_cubital_deg": 73.99810705172624,
      "anisotropie_section": 1.042031447941341,
-     "e_ws_vers_index_cos": 0.5252376135238583
+     "e_ws_vers_index_cos": 0.5252376135238583,
+     "controle": "information, sans seuil (§ 10 : seuil de 30° retiré pour le pouce, section ronde)",
+     "seuil_deg": null
     },
     "h_par_plan_et_direction": null,
     "plans_exploitables": 24,
@@ -8502,5 +8506,5 @@
    "au_dessus_asymetrie_miroir": false
   }
  },
- "duree_s": 121.7
+ "duree_s": 123.4
 }

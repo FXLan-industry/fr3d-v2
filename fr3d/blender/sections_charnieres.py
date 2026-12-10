@@ -159,7 +159,10 @@ def orientation(doigt, ch, e_v, index_doigt):
     cible = L[int(np.argmin(np.linalg.norm(L - O, axis=1)))] - O
     e_l = pa if np.cross(pa, a) @ cible > 0 else -pa
     return e_l, {"angle_axe_principal_radio_cubital_deg": ang, "anisotropie_section": aniso,
-                 "e_ws_vers_index_cos": float(unit(np.cross(e_l, a)) @ unit(cible - (cible @ a) * a))}
+                 "e_ws_vers_index_cos": float(unit(np.cross(e_l, a)) @ unit(cible - (cible @ a) * a)),
+                 # § 10 : information seulement, aucun seuil (SC.SEUIL_ORIENTATION_SECTION_DEG["pouce"] is None)
+                 "controle": "information, sans seuil (§ 10 : seuil de 30° retiré pour le pouce, section ronde)",
+                 "seuil_deg": SC.SEUIL_ORIENTATION_SECTION_DEG["pouce"]}
 
 
 # ------------------------------------------------------------------------------------------------ par côté

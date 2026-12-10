@@ -223,6 +223,18 @@ class TestArtefact(unittest.TestCase):
         with self.assertRaises(ValueError):
             SC.marge_depuis_maillage([])
 
+    def test_seuil_orientation_pouce_retire(self):
+        """§ 10 : pas de seuil d'orientation sur la section du pouce (section ronde) ; l'angle est une information."""
+        self.assertIsNone(SC.SEUIL_ORIENTATION_SECTION_DEG["pouce"])
+        for cote in ("G", "D"):
+            for nom in ("pouce_mcp", "pouce_ip"):
+                o = ART[cote]["charnieres"][nom]["orientation"]
+                if "angle_axe_principal_radio_cubital_deg" in o:
+                    self.assertIsNone(o["seuil_deg"])
+                    self.assertTrue(o["controle"].startswith("information"))
+        anomalies = json.dumps(ART.get("anomalies_rayons", []), ensure_ascii=False)
+        self.assertNotIn("orientation", anomalies)
+
     def test_chaque_ligne_coherente(self):
         for cote in ("G", "D"):
             for nom, e in ART[cote]["charnieres"].items():

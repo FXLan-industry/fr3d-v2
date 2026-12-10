@@ -141,7 +141,7 @@ Pour chaque charnière mesurée, chaque plan `ξ` de sa tranche, chaque directio
 - **Anomalies, en tête du rapport** : charnière sans peau exploitable ; rayon de section ≤ 0 ou absent dans une
   direction où la charnière existe ; excès qui ne vérifie pas `rayon + marge − peau` à 10⁻⁹ près ; `h` différent entre
   deux charnières de même dessin (toutes ont la même `Charniere`) de plus de 10⁻⁶ cm à même (ξ, θ) ; contrôle
-  d'orientation du pouce en désaccord (> 30°).
+  d'orientation du pouce en désaccord (> 30°) — **retiré en révision 2 (§ 10) : non applicable à une section ronde**.
 
 ## 3. La marge pour la sous-couche souple
 
@@ -212,7 +212,7 @@ sont complets.
    80,5°). La comparaison à 10⁻⁶ cm se fait donc **entre charnières d'une même articulation** des quatre doigts longs.
    Les deux charnières du pouce n'ont pas de partenaire de même dessin : non comparées, dit. (La première version
    comparait toutes les charnières à `index_mcp` et signalait à tort les écarts de becs.)
-4. **Contrôle d'orientation du pouce** (§ 2, anomalies, > 30°) : l'angle publié est celui entre `e_ws` (côté de la
+4. **Contrôle d'orientation du pouce** (§ 2, anomalies, > 30° ; **retiré en révision 2, § 10**) : l'angle publié est celui entre `e_ws` (côté de la
    flexion, par l'axe principal) et la direction de l'index ; il est publié pour chaque charnière du pouce **même sans
    peau exploitable**.
 
@@ -234,7 +234,7 @@ par `fr3d.checks.sections_charnieres` (Python pur). Artefact : `fr3d/articulatio
      leur pont est sur la commissure. **Borne basse** (révision 1), à la marge retenue : **IP du pouce ≥ 0,1992 cm**
      (D ≥ 0,2031), **IPP de l'auriculaire ≥ 0,3735 cm** (D ≥ 0,3757), au coin des joues. Elles **ne tiennent pas**,
      d'**au moins** ces valeurs. Sans marge : pouce ≥ −0,0108 (rien de prouvé), auriculaire ≥ 0,1635.
-2. **Le contrôle d'orientation du pouce est en désaccord** : `e_ws` (par l'axe principal de la section) fait **59,6°**
+2. **Le contrôle d'orientation du pouce est en désaccord** (contrôle **retiré** en révision 2, § 10 : sans objet sur une section ronde) : `e_ws` (par l'axe principal de la section) fait **59,6°**
    (G ; D 58,3°) avec la direction de l'index (seuil 30°). La section du pouce est presque ronde (anisotropie 1,08 /
    1,04) : son axe principal ne désigne pas l'axe de flexion. C'est sans effet sur le tableau (l'IP du pouce n'y a pas
    d'excès), mais la borne basse du pouce dépend de cette orientation.
@@ -671,3 +671,25 @@ source est maintenant dans le code.
 **Ce qui reste à 0,21 écrit** : le § 4 (passe 1) est un historique : sa marge (0,21, fixée avant les chiffres) et ses
 marges alternatives (§ 3.3) restent ce qu'elles étaient (`MARGE_PASSE1_CM`, `MARGES_PASSE1_CM`), pour que l'artefact
 de la passe 1 se relise à l'identique.
+
+## 10. L'orientation du pouce : le seuil de 30° est retiré (point 5)
+
+**Ce qui est retiré** : le contrôle « orientation du pouce en désaccord (> 30°) » des anomalies (§ 2, révision 1,
+point 4). Il comparait la direction de flexion lue sur la **section de peau** (son axe principal) à la direction de
+l'index ; il était en désaccord (59,6° / 58,3°, § 4.1, 2).
+
+**Pourquoi, pour que personne ne le réintroduise** :
+- **une section presque ronde ne contient pas d'orientation.** L'axe principal d'une section est la direction de sa
+  plus grande étendue ; quand la section est ronde (anisotropie 1,04 à 1,08 au pouce, § 4.1), les deux étendues sont
+  égales au bruit près, et l'axe principal est **n'importe quelle direction** : le lire, c'est lire le bruit du
+  maillage. Un seuil sur cet angle ne mesure rien ;
+- **la robustesse le montre** : tourner la charnière autour de son axe ne change **aucun** verdict (§ 4.4 ; § 7.2 pour
+  l'IP du pouce : 0,17 à 0,28 cm d'excès sur tous les angles, jamais tenue) — l'orientation n'est pas ce qui décide ;
+- **la référence existe ailleurs, et elle est contrôlée** : c'est **l'axe de la charnière défini par B5**, contrôlé par
+  **la pince** (pulpes face à face : 86,83 / 84,64 / 82,56° aux trois longueurs de main, FR3DV2-29 § 10), déjà validée.
+  C'est lui qui oriente le pouce dans les mesures des §§ 6 à 8 (§ 6.2 : porté sur la peau par le repère de la main).
+
+**Règle générale** (écrite dans le code, `SEUIL_ORIENTATION_SECTION_DEG`, verrou `test_seuil_orientation_pouce_retire`) : un seuil d'orientation lu sur une section de
+peau **n'est pas applicable à une section ronde** ; il est retiré pour le pouce. L'angle entre l'axe principal et la
+direction de l'index reste **publié pour information** dans l'artefact (`orientation`), sans verdict. Les doigts longs
+n'avaient pas ce contrôle (leur orientation est la radio-cubitale, § 1.5) : rien ne change pour eux.

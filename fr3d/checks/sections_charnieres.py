@@ -26,6 +26,12 @@ ASYMETRIE_MIROIR_D13_CM = 0.0579  # § 2 : FR3DV2-29 § 14.3
 # que l'artefact de la passe 1 se relise à l'identique. La marge des §§ 6 à 8 est `marge_depuis_maillage` (§ 9).
 MARGE_PASSE1_CM = 0.21
 MARGES_PASSE1_CM = (0.0, 0.10, 0.21, 0.31, 0.35)
+# § 10 (point 5, Pepper) : AUCUN seuil d'orientation lu sur une section de peau pour le pouce. Une section presque ronde
+# (anisotropie 1,04 à 1,08) ne contient pas d'orientation : son axe principal est le bruit du maillage. La référence est
+# l'axe de charnière de B5, contrôlé par la pince (86,83 / 84,64 / 82,56°). Le seuil de 30° de la révision 1 est RETIRÉ
+# et NE DOIT PAS ÊTRE RÉINTRODUIT (doc § 10 ; verrou : test_seuil_orientation_pouce_retire). L'angle reste publié pour
+# information. Les doigts longs n'ont jamais eu ce seuil (orientation = la radio-cubitale, § 1.5).
+SEUIL_ORIENTATION_SECTION_DEG = {"pouce": None}
 PAS_ORIENTATION_DEG = 5.0        # § 1.5 : balayage des orientations de la charnière autour de son axe
 TYPES_CHARNIERE = ("axe", "joue_c", "joue_r", "pont", "tenon", "bec_flexion", "bec_extension")
 CHARNIERES = tuple((d, j) for d in B5.DOIGTS for j in B5.JOINTS) + (("pouce", "mcp"), ("pouce", "ip"))
