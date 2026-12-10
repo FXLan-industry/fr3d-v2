@@ -70,6 +70,24 @@ VOIE_ABANDONNEE_14 = {
     "remplacee_par": "§ 15 : mise à l'échelle homothétique de la charnière (Parametres.echelles_charnieres)"}
 
 
+# § 15 (Pepper) : MISE À L'ÉCHELLE HOMOTHÉTIQUE des charnières qui ne tiennent pas, par famille (un commit par famille).
+# `lies` : charnières qui reçoivent le facteur d'une autre (auriculaire MCP : provisoire, celui de l'annulaire, § 15.3).
+FAMILLES_ECHELLE = {
+    "ipp": {"charnieres": ("index_ipp", "majeur_ipp", "annulaire_ipp", "auriculaire_ipp", "pouce_ip")},
+    "ipd": {"charnieres": ("index_ipd", "majeur_ipd", "annulaire_ipd", "auriculaire_ipd")},
+    "mcp": {"charnieres": ("annulaire_mcp",), "lies": {"annulaire_mcp": ("auriculaire_mcp",)}},
+}
+PAS_DICHOTOMIE_ECHELLE = 0.001
+
+
+def echelle_retenue(s_dichotomie: float) -> float:
+    """§ 15 — LA règle d'arrondi du facteur d'échelle, écrite ici seulement : le s de la dichotomie (au 0,001), ARRONDI
+    AU 0,01 INFÉRIEUR (on garde au moins la marge), la même valeur des deux côtés."""
+    if not 0.0 < s_dichotomie <= 1.0:
+        raise ValueError(f"échelle {s_dichotomie} hors de ]0 ; 1]")
+    return math.floor(round(s_dichotomie * 100.0, 6)) / 100.0
+
+
 def reduction_depuis_limite_ronde(limites_cm) -> float:
     """§ 14 (point 2, Pepper ; VOIE ABANDONNÉE, § 14.8) — la règle de la réduction dans les axes : la valeur retirée sur `k`
     et sur `e_w` d'une charnière = sa « limite ronde » (§ 8.2 / § 8.5 : l'excès qui resterait si la section était ronde,

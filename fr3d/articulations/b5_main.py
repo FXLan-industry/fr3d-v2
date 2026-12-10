@@ -42,7 +42,7 @@ choix de conception).
 from __future__ import annotations
 
 import math
-from dataclasses import dataclass, field, replace
+from dataclasses import dataclass, field, fields, replace
 
 from fr3d.articulations import b4_poignet as B4
 from fr3d.articulations.base import Fiche, Mouvement, Piece
@@ -120,6 +120,34 @@ class Charniere:
     def angle_bec(self) -> float:
         """Écart angulaire bec / pont au contact (bec radial, pont parallèle à l'axe) — comme C4."""
         return math.degrees(math.asin((self.rayon_pont + self.rayon_bec) / self.distance_pont))
+
+    def a_l_echelle(self, s: float) -> "Charniere":
+        """FR3DV2-30 § 15 : la même charnière, homothétique de rapport s (centre J) : TOUTES les cotes × s — axe,
+        jeux, tenon, joues, pont, becs. angle_bec est un rapport de longueurs : il ne change pas (les butées non plus).
+        s = 1 : la charnière elle-même."""
+        if s == 1.0:
+            return self
+        if not 0.0 < s <= 1.0:
+            raise ValueError(f"échelle {s} hors de ]0 ; 1] (FR3DV2-30 § 15)")
+        return Charniere(**{f.name: getattr(self, f.name) * s for f in fields(self)})
+
+
+# FR3DV2-30 § 15 : garde-fou de la mise à l'échelle — aucune pièce sous cette épaisseur (cm)
+PLANCHER_EPAISSEUR_CM = 0.10
+# ce qui, dans une charnière, est rattaché aux os en dehors des pièces : la phalange distale entre dans le tenon de
+# 0,02 cm (`_pieces_gauche`) et les becs partent à 0,05 cm sous le rayon du tenon ; homothétiques eux aussi
+ENTREE_PHALANGE_TENON_CM = 0.02
+RETRAIT_BEC_CM = 0.05
+
+
+def epaisseurs_pieces(ch: Charniere, s: float = 1.0) -> dict:
+    """FR3DV2-30 § 15 : l'épaisseur de chaque pièce de la charnière à l'échelle s (cm) — la plus petite cote à travers
+    la pièce : joue (épaisseur), paroi du tenon (rayon du tenon − alésage), largeur du tenon, diamètres de l'axe, du pont
+    et des becs. Le garde-fou compare leur minimum à PLANCHER_EPAISSEUR_CM."""
+    c = ch.a_l_echelle(s)
+    return {"joue": c.epaisseur_joue, "paroi_tenon": c.rayon_tenon - c.rayon_axe - c.jeu_radial,
+            "largeur_tenon": c.largeur_tenon, "axe": 2.0 * c.rayon_axe, "pont": 2.0 * c.rayon_pont,
+            "bec": 2.0 * c.rayon_bec}
 
 
 # FR3DV2-30 (étape 1, empreinte générique) : un PARAMÈTRE DE CHARNIÈRE se déclare À SA DÉFINITION, dans `Parametres`,
@@ -245,7 +273,18 @@ class Parametres:
     # FR3DV2-30 (Pepper, mise à l'échelle homothétique) : FACTEUR D'ÉCHELLE s PAR CHARNIÈRE, le même à gauche et à
     # droite ; absent = 1 = la charnière dessinée par `charniere`, à l'identique. Valeurs, origine et règle : étapes 3 à 5
     # (docs/FR3DV2-30-sections-charnieres.md § 15). Paramètre de charnière : il entre dans l'empreinte par construction.
-    echelles_charnieres: tuple = champ_de_charniere((), neutre=1.0)
+    # - Ce que s fait : homothétie CENTRÉE SUR J de toutes les pièces de la charnière (`charniere(echelle=s)`) ; elle ne
+    #   touche NI l'axe de flexion (J, k), NI les butées (angle_bec invariant), NI les longueurs, NI les amplitudes.
+    # - Origine : sections_charnieres.json, `echelle.<famille>.charnieres.<nom>` (fr3d/blender/echelle_charnieres.py) —
+    #   le plus grand s, le même des deux côtés, qui garde la marge (0,21 cm) dans toutes les directions θ ;
+    #   dichotomie au 0,001, ARRONDI AU 0,01 INFÉRIEUR (fr3d.checks.sections_charnieres.echelle_retenue), verdict à la
+    #   mesure. Plancher : aucune pièce sous PLANCHER_EPAISSEUR_CM (s >= 0,588) — sinon non appliqué, présenté.
+    # - Famille IPP + IP du pouce (étape 3, § 15.2) : index 0,74 (s* 0,746), majeur 0,81 (0,817), annulaire 0,74
+    #   (0,748), pouce IP 0,82 (0,820). IPP de l'auriculaire : s* 0,576 -> 0,57, SOUS LE PLANCHER (paroi du tenon
+    #   0,097 cm) : NON appliquée, présentée à Pepper.
+    # Test : test_echelles_retenues.
+    echelles_charnieres: tuple = champ_de_charniere((("annulaire_ipp", 0.74), ("index_ipp", 0.74), ("majeur_ipp", 0.81),
+                                                     ("pouce_ip", 0.82)), neutre=1.0)
     segments: int = champ_de_charniere(16)   # résolution des maillages, charnières comprises
 
     def butee(self, joint: str) -> float:
@@ -638,9 +677,15 @@ def joue(ch: Charniere, conge: float, cote: int, seg: int) -> Maillage:
 
 def charniere(prefixe: str, J: Vec, a: Vec, n: Vec, k: Vec, ch: Charniere, butee_flexion: float,
               butee_extension: float, os_a: str, os_b: str, seg: int,
-              conge: float = 0.0) -> list[tuple[str, str, Maillage]]:
+              conge: float = 0.0, echelle: float = 1.0) -> list[tuple[str, str, Maillage]]:
     """Charnière d'axe k en J ; a = direction du segment distal au repos, n = où la flexion l'amène (rotation autour
-    de k : a -> n). Pièces femelles sur os_a, mâles sur os_b. conge : rayon du congé des joues (FR3DV2-30 § 8)."""
+    de k : a -> n). Pièces femelles sur os_a, mâles sur os_b. conge : rayon du congé des joues (FR3DV2-30 § 8).
+    echelle : FR3DV2-30 § 15 — homothétie de rapport s CENTRÉE SUR J appliquée à toutes les pièces (cotes de `ch`,
+    congé, retrait des becs) ; J, k, a, n (l'axe de flexion et le plan de flexion) et les angles des becs (butée +
+    angle_bec, angle_bec invariant) ne bougent pas. s = 1 : à l'identique."""
+    retrait = RETRAIT_BEC_CM
+    if echelle != 1.0:
+        ch, conge, retrait = ch.a_l_echelle(echelle), conge * echelle, RETRAIT_BEC_CM * echelle
     e1, e2 = scale(a, -1.0), scale(n, -1.0)   # la flexion tourne e1 vers e2 ; le pont est en e1
     dp = ch.distance_pont
     xa = ch.j1 + ch.depassement_axe
@@ -653,7 +698,7 @@ def charniere(prefixe: str, J: Vec, a: Vec, n: Vec, k: Vec, ch: Charniere, butee
         (f"{prefixe}_tenon", os_b, oriente(tube(ch.rayon_axe + ch.jeu_radial, ch.rayon_tenon, -ch.largeur_tenon / 2,
                                                  ch.largeur_tenon / 2, seg * 2), k, J)),
     ]
-    debut = ch.rayon_tenon - 0.05
+    debut = ch.rayon_tenon - retrait
     for sens, phi in (("flexion", -(butee_flexion + ch.angle_bec)), ("extension", butee_extension + ch.angle_bec)):
         d = _polaire(e1, e2, phi)
         out.append((f"{prefixe}_bec_{sens}", os_b, oriente(cylindre(ch.rayon_bec, debut, dp, seg), d, J)))
@@ -664,7 +709,18 @@ def _pieces_gauche(p: Parametres) -> list[tuple[str, str, Maillage]]:
     r = repere()
     u, v, w = r["u"], r["v"], r["w"]
     ch, seg = p.charniere, p.segments
-    dp = ch.distance_pont
+    dp = ch.distance_pont      # la paume (plaque, largeur des chapes) suit la charnière DESSINÉE, pas son échelle
+
+    # FR3DV2-30 § 15 : ce qui rattache les phalanges à une charnière mise à l'échelle suit la charnière (homothétie
+    # centrée sur J) : la phalange proximale s'arrête au centre du pont (J − dp·s), la distale entre dans le tenon
+    # (J + (rayon_tenon − 0,02)·s). Les centres J (donc les longueurs des phalanges) ne bougent pas.
+    def dp_de(nom):
+        return ch.a_l_echelle(p.echelle_charniere(nom)).distance_pont
+
+    def entree_de(nom):
+        s = p.echelle_charniere(nom)
+        return ch.a_l_echelle(s).rayon_tenon - ENTREE_PHALANGE_TENON_CM * s
+
     out = []
     # --- paume : plaque de debut_paume au pont MCP le plus proche (auriculaire), largeur des quatre chapes
     fin = min(u_mcp(d, p) for d in DOIGTS) - dp
@@ -676,14 +732,14 @@ def _pieces_gauche(p: Parametres) -> list[tuple[str, str, Maillage]]:
     for d in DOIGTS:
         c = centres_doigt(d, p)
         mc_debut = local((fin - 0.3, v_doigt(d, p), 0.0))
-        out.append((f"{d}_mc", "main", _barre(mc_debut, add(c["mcp"], scale(u, -dp)), p.rayon_mc, seg)))
+        out.append((f"{d}_mc", "main", _barre(mc_debut, add(c["mcp"], scale(u, -dp_de(f"{d}_mcp"))), p.rayon_mc, seg)))
         os_prec = "main"
         noms = ("mcp", "ipp", "ipd")
         for i, (j, ph) in enumerate(zip(noms, PHALANGES)):
             os_ph = f"{d}_{ph}"
             out += charniere(f"{d}_{j}", c[j], u, w, v, ch, p.butee(j), p.butee_extension_deg, os_prec, os_ph, seg,
-                             conge=p.conge_joue(f"{d}_{j}"))
-            debut = add(c[j], scale(u, ch.rayon_tenon - 0.02))
+                             conge=p.conge_joue(f"{d}_{j}"), echelle=p.echelle_charniere(f"{d}_{j}"))
+            debut = add(c[j], scale(u, entree_de(f"{d}_{j}")))
             rr = p.rayons[i]
             if ph == "p3":
                 bout = add(c["bout"], scale(u, -rr))
@@ -691,7 +747,8 @@ def _pieces_gauche(p: Parametres) -> list[tuple[str, str, Maillage]]:
                 out.append((f"{d}_bout", os_ph, sphere(rr, seg, seg // 2).translate(bout)))
             else:
                 suivant = c[noms[i + 1]]
-                out.append((f"{d}_{ph}", os_ph, _barre(debut, add(suivant, scale(u, -dp)), rr, seg)))
+                out.append((f"{d}_{ph}", os_ph, _barre(debut, add(suivant, scale(u, -dp_de(f"{d}_{noms[i + 1]}"))),
+                                                       rr, seg)))
             os_prec = os_ph
     # --- pouce : CMC (os pouce_mc ; pièces dans leur axe de construction, cardan = dette § 10.6), puis MCP et IP
     rp, cp = repere_pouce(p), centres_pouce(p)
@@ -709,16 +766,17 @@ def _pieces_gauche(p: Parametres) -> list[tuple[str, str, Maillage]]:
     # le métacarpien part du manchon sans approcher l'axe (distance à l'axe >= rayon de l'axe + jeu + son rayon)
     s_mc = (p.rayon_axe_cmc + ch.jeu_radial + p.rayon_mc + 0.05) / math.sin(math.radians(p.angle_pouce_repos_deg))
     out.append(("pouce_mc", "pouce_mc", _barre(add(C, scale(t, s_mc)),
-                                               add(cp["pouce_mcp"], scale(t, -dp)), p.rayon_mc, seg)))
+                                               add(cp["pouce_mcp"], scale(t, -dp_de("pouce_mcp"))), p.rayon_mc, seg)))
     out += charniere("pouce_mcp", cp["pouce_mcp"], t, n, k, ch, p.butee("pouce_mcp"), p.butee_extension_deg,
-                     "pouce_mc", "pouce_p1", seg, conge=p.conge_joue("pouce_mcp"))
-    out.append(("pouce_p1", "pouce_p1", _barre(add(cp["pouce_mcp"], scale(t, ch.rayon_tenon - 0.02)),
-                                               add(cp["pouce_ip"], scale(t, -dp)), p.rayons[0], seg)))
+                     "pouce_mc", "pouce_p1", seg, conge=p.conge_joue("pouce_mcp"),
+                     echelle=p.echelle_charniere("pouce_mcp"))
+    out.append(("pouce_p1", "pouce_p1", _barre(add(cp["pouce_mcp"], scale(t, entree_de("pouce_mcp"))),
+                                               add(cp["pouce_ip"], scale(t, -dp_de("pouce_ip"))), p.rayons[0], seg)))
     out += charniere("pouce_ip", cp["pouce_ip"], t, n, k, ch, p.butee("pouce_ip"), p.butee_extension_deg,
-                     "pouce_p1", "pouce_p2", seg, conge=p.conge_joue("pouce_ip"))
+                     "pouce_p1", "pouce_p2", seg, conge=p.conge_joue("pouce_ip"), echelle=p.echelle_charniere("pouce_ip"))
     rr = p.rayons[1]
     bout = add(cp["bout"], scale(t, -rr))
-    out.append(("pouce_p2", "pouce_p2", _barre(add(cp["pouce_ip"], scale(t, ch.rayon_tenon - 0.02)), bout, rr, seg)))
+    out.append(("pouce_p2", "pouce_p2", _barre(add(cp["pouce_ip"], scale(t, entree_de("pouce_ip"))), bout, rr, seg)))
     out.append(("pouce_bout", "pouce_p2", sphere(rr, seg, seg // 2).translate(bout)))
     return out
 
@@ -829,6 +887,24 @@ def controles_propres(cote: str, p: Parametres = PARAMS) -> list[str]:
         e.append("phalange plus large que le pont : le bec d'extension la toucherait avant le pont")
     if 2 * ch.j1 >= p.entraxe_doigts:
         e.append(f"chape ({2 * ch.j1:.2f} cm) plus large que l'entraxe des doigts ({p.entraxe_doigts} cm)")
+    # FR3DV2-30 § 15 : chaque charnière mise à l'échelle — nom connu, 0 < s ≤ 1, aucune pièce sous le plancher, et la
+    # phalange distale (qui passe entre les joues, depuis le tenon) plus étroite que l'écart des joues mis à l'échelle
+    connues = {f"{d}_{j}" for d in DOIGTS for j in JOINTS} | {"pouce_mcp", "pouce_ip"}
+    for nom, s in p.echelles_charnieres:
+        if nom not in connues:
+            e.append(f"échelle de {nom} : charnière inconnue")
+            continue
+        if not 0.0 < s <= 1.0:
+            e.append(f"échelle de {nom} {s} hors de ]0 ; 1]")
+            continue
+        ep = epaisseurs_pieces(ch, s)
+        pire = min(ep, key=ep.get)
+        if ep[pire] < PLANCHER_EPAISSEUR_CM - 1e-12:
+            e.append(f"échelle de {nom} {s} : {pire} {ep[pire]:.4f} cm sous le plancher {PLANCHER_EPAISSEUR_CM} cm")
+        rr = p.rayons[{"mcp": 0, "ipp": 1, "ipd": 2, "ip": 1}[nom.rsplit("_", 1)[1]]]
+        if rr >= ch.a_l_echelle(s).j0:
+            e.append(f"échelle de {nom} {s} : la phalange distale (rayon {rr}) touche les joues (écart "
+                     f"{ch.a_l_echelle(s).j0:.4f} cm)")
     for j, cible in CIBLES_FLEXION.items():
         if not cible < p.butee(j) <= cible + TOLERANCE_DEPASSEMENT_DEG:
             e.append(f"butée {j} {p.butee(j)}° hors de ]{cible} ; {cible + TOLERANCE_DEPASSEMENT_DEG}]")

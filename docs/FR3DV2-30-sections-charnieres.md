@@ -1041,3 +1041,61 @@ l'échelle de son doigt, pas une charnière rognée**.
 **Le paramètre** : `b5_main.Parametres.echelles_charnieres` — un facteur `s` par charnière (`<doigt>_<articulation>`,
 le même à gauche et à droite ; absent = 1), lu par `Parametres.echelle_charniere(nom)`. Déclaré paramètre de charnière
 (`champ_de_charniere`, neutre 1) : il entre dans l'empreinte d'`enveloppes.json` par construction (§ 12).
+
+### 15.1 La règle
+
+- **Ce que `s` fait** (`b5_main.charniere(..., echelle=s)`, `Charniere.a_l_echelle`) : une **homothétie de rapport `s`
+  centrée sur `J`** appliquée à **toutes** les pièces de la charnière — axe, jeux (radial, axial), tenon, joues, congé
+  des joues, pont, becs (rayon, retrait sous le tenon). Les attaches des phalanges suivent : la phalange proximale
+  s'arrête au centre du pont (`J − dp·s`), la distale entre dans le tenon (`J + (rayon_tenon − 0,02)·s`).
+- **Ce qui ne bouge pas** : `J`, `k`, le plan de flexion (donc **l'axe de flexion**), les centres des articulations
+  (donc **les longueurs des phalanges**), les rayons des phalanges, la paume ; les **angles des becs** (`butée +
+  angle_bec` ; `angle_bec = asin((rayon_pont + rayon_bec) / distance_pont)` est un rapport de longueurs, invariant par
+  homothétie) — donc **les butées** et **les amplitudes**, par construction ; et vérifiées à la mesure, butée par
+  butée, des deux côtés (§ 15.4). Vérifié aussi : sommets de la charnière à l'échelle, ramenés par `1/s` autour de `J`,
+  sur ceux de la charnière dessinée à 4·10⁻¹⁴ cm près (`TestEchelle`).
+- **La valeur de `s`** (`fr3d/blender/echelle_charnieres.py`, clé `echelle.<famille>` de l'artefact) : le **plus grand
+  `s`, le même des deux côtés, qui donne au moins la marge (0,21 cm) dans toutes les directions θ** — l'excès
+  `E(s) ≤ 0` des deux côtés, avec la règle de mesure de la charnière (§ 2 ; MCP : § 6.1 avec la station du § 13 ;
+  commissure : § 6.2). Estimation de départ publiée (`1 − E / rayon` au point critique) ; **le verdict est la mesure** :
+  dichotomie sur `s` au 0,001 dans [0,30 ; 1], puis **arrondi au 0,01 inférieur** (règle écrite une fois :
+  `SC.echelle_retenue`), puis `E(s retenu) ≤ 0` relu des deux côtés, et `E > 0` à chaque pas de 0,01 au-dessus
+  (`grille_au_dessus`, `monotone_au_dessus`).
+- **Garde-fou inchangé : aucune pièce sous 0,10 cm** (`B5.PLANCHER_EPAISSEUR_CM`, `B5.epaisseurs_pieces`) — joue,
+  paroi du tenon, largeur du tenon, diamètres de l'axe, du pont, des becs. La plus mince est la **paroi du tenon**
+  (0,30 − 0,10 − 0,03 = 0,17 cm à `s` = 1) : le plancher est atteint à **`s` = 0,10 / 0,17 = 0,588**. Une charnière qui
+  demande moins est **publiée avec son chiffre et non appliquée**. Le diamètre d'axe qui en résulte (0,20·`s`) est
+  publié. `B5.controles_propres` refuse aussi une phalange distale aussi large que l'écart des joues à l'échelle
+  (`j0·s`).
+- **Après chaque famille**, le pincement est recontrôlé (résolveur du build, trois longueurs) ; hors du domaine, on
+  s'arrête, sans compenser sur une butée.
+
+### 15.2 Famille IPP et IP du pouce (étape 3)
+
+Clé `echelle.ipp` (B5 au départ : aucune échelle ; marge 0,21 ; 96 s). Excès en cm, G / D.
+
+| charnière | estimation (G / D) | `s*` (0,001) | **`s` retenu** | excès à `s` = 1 | **excès à `s`** | où (à `s`) | épaisseur min. (pièce) | diamètre d'axe | tient ? |
+|---|---|---:|---:|---|---|---|---:|---:|---|
+| index IPP | 0,742 / 0,746 | 0,746 | **0,74** | 0,190 / 0,191 | **−0,006 / −0,005** | diagonal dorsal | 0,126 (paroi du tenon) | 0,148 | **oui** |
+| majeur IPP | 0,816 / 0,828 | 0,817 | **0,81** | 0,138 / 0,127 | **−0,006 / −0,015** | diagonal dorsal | 0,138 | 0,162 | **oui** |
+| annulaire IPP | 0,742 / 0,764 | 0,748 | **0,74** | 0,191 / 0,175 | **−0,006 / −0,025** | diagonal dorsal | 0,126 | 0,148 | **oui** |
+| auriculaire IPP | 0,577 / 0,578 | 0,576 | (0,57) | 0,316 / 0,315 | (−0,005 / −0,006) | diagonal palmaire | **0,097 < 0,10** | (0,114) | **non appliquée : sous le plancher** |
+| pouce IP | 0,825 / 0,820 | 0,820 | **0,82** | 0,131 / 0,135 | **−0,004 / −0,000** | diagonal dorsal | 0,139 | 0,164 | **oui** |
+
+- **Vérification de la règle** : à chaque `s` retenu, l'excès est ≤ 0 des deux côtés, et il est > 0 à **chaque** pas
+  de 0,01 au-dessus jusqu'à 1 (`monotone_au_dessus` vrai pour les cinq) : `s` est bien le plus grand au 0,01.
+  L'excès à `s` = 1 relu par ce script est celui du § 8.5 au 1e-4 près (même règle, même peau).
+- **L'IP du pouce** tient à 0,0003 cm du côté droit : la règle d'arrondi le garantit (0,82 = `s*`), la mesure le
+  confirme ; à 0,83, 0,007 d'excès.
+- **L'IPP de l'auriculaire** (anomalie) : il lui faudrait `s` = 0,57 (`s*` 0,576) ; la paroi du tenon tomberait à
+  **0,097 cm**, sous le plancher de 0,10 (atteint à 0,588). **Non appliquée** ; elle garde la charnière dessinée
+  (excès 0,316 / 0,315). Présentée à Pepper (§ 15.6).
+- **Ce qui serre ailleurs** (publié, pas un critère de Pepper) : la phalange distale passe entre les joues depuis le
+  tenon ; à 0,74, l'écart des joues (`j0·s` = 0,259) ne laisse que **0,009 cm** à P2 (rayon 0,25) — la paroi
+  intérieure des joues est à 0,009 cm de la phalange, sans contact (contrôle `controles_propres`, butées mesurées).
+- **Butées, à la mesure** (`fr3d.checks.main.mesurer_butee`, comme l'étape « B5 3. » du build, L et R, flexion et
+  extension) : les **56 butées identiques** à celles de l'étape 2, et les **mêmes paires au contact** (bec / pont) —
+  l'invariance par construction est confirmée butée par butée. Poing identique ; interpénétrations (repos, coins de la
+  CMC, poing, pince) : aucune ; `controles_propres` L / R : vides.
+- **Pincement** après la famille : **86,83 / 84,64 / 82,56°** (× 0,9 / 1,0 / 1,1), marge CMC **5,00°**, résidu
+  ≤ 2·10⁻⁶ cm, dans les butées : **dans le domaine**, inchangé.

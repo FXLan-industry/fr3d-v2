@@ -294,6 +294,98 @@ class TestReductionAbandonnee(unittest.TestCase):
         self.assertTrue(sel["auriculaire_ipp"]["non_appliquee"])
 
 
+class TestEchelle(unittest.TestCase):
+    """§ 15 : la mise à l'échelle homothétique — la règle d'arrondi, ce que l'homothétie fait (centrée sur J), ce qui
+    ne bouge pas (axe de flexion, longueurs, butées), le plancher ; et B5 porte les facteurs retenus par la mesure."""
+
+    S = 0.8
+
+    @classmethod
+    def setUpClass(cls):
+        cls.p1 = replace(B5.PARAMS, echelles_charnieres=())
+        noms = [SC.nom_charniere(d, j) for d, j in SC.CHARNIERES]
+        cls.ps = replace(B5.PARAMS, echelles_charnieres=tuple((n, cls.S) for n in noms))
+        cls.a = {c["nom"]: c for c in SC.toutes("L", cls.p1)}
+        cls.b = {c["nom"]: c for c in SC.toutes("L", cls.ps)}
+
+    def test_regle_d_arrondi(self):
+        self.assertEqual(SC.echelle_retenue(0.7469), 0.74)
+        self.assertEqual(SC.echelle_retenue(0.75), 0.75)
+        self.assertEqual(SC.echelle_retenue(0.999), 0.99)
+        self.assertEqual(SC.echelle_retenue(1.0), 1.0)
+        for x in (0.0, 1.2):
+            with self.assertRaises(ValueError):
+                SC.echelle_retenue(x)
+
+    def test_homothetie_centree_sur_J(self):
+        """Toutes les pièces de chaque charnière, ramenées par 1/s autour de J, retombent sur la charnière dessinée."""
+        for n, A in self.a.items():
+            B = self.b[n]
+            np.testing.assert_allclose((B["triangles"] - B["J"]) / self.S, A["triangles"] - A["J"], atol=1e-12,
+                                       err_msg=n)
+
+    def test_ce_qui_ne_bouge_pas(self):
+        """J, k (l'axe de flexion), σ_J (les longueurs), les butées et l'angle des becs."""
+        for n, A in self.a.items():
+            B = self.b[n]
+            np.testing.assert_allclose(A["J"], B["J"], atol=1e-12)
+            np.testing.assert_allclose(A["k"], B["k"], atol=1e-12)
+            np.testing.assert_allclose(A["a"], B["a"], atol=1e-12)
+            self.assertAlmostEqual(A["sigma_J"], B["sigma_J"], places=12)
+        ch = B5.PARAMS.charniere
+        self.assertAlmostEqual(ch.a_l_echelle(0.6).angle_bec, ch.angle_bec, places=12)
+        self.assertEqual(self.ps.butee_flexion, self.p1.butee_flexion)
+        self.assertEqual(self.ps.butee_pouce, self.p1.butee_pouce)
+        for d in B5.DOIGTS:
+            self.assertEqual(B5.centres_doigt(d, self.ps), B5.centres_doigt(d, self.p1))
+
+    def test_echelle_un_identique(self):
+        q = replace(B5.PARAMS, echelles_charnieres=(("index_ipp", 1.0),))
+        self.assertEqual([x.maillage.empreinte() for x in B5.pieces("L", q)],
+                         [x.maillage.empreinte() for x in B5.pieces("L", self.p1)])
+        self.assertIs(B5.PARAMS.charniere.a_l_echelle(1.0), B5.PARAMS.charniere)
+
+    def test_plancher_et_phalange(self):
+        ch = B5.PARAMS.charniere
+        ep = B5.epaisseurs_pieces(ch, 1.0)
+        self.assertEqual(min(ep, key=ep.get), "paroi_tenon")
+        self.assertAlmostEqual(min(ep.values()), 0.17, places=12)
+        self.assertGreaterEqual(min(B5.epaisseurs_pieces(ch, 0.59).values()), B5.PLANCHER_EPAISSEUR_CM)
+        self.assertLess(min(B5.epaisseurs_pieces(ch, 0.58).values()), B5.PLANCHER_EPAISSEUR_CM)
+        e = B5.controles_propres("L", replace(B5.PARAMS, echelles_charnieres=(("index_ipd", 0.58),)))
+        self.assertTrue(any("sous le plancher" in x for x in e), e)
+        e = B5.controles_propres("L", replace(B5.PARAMS, echelles_charnieres=(("index_ipp", 0.70),)))
+        self.assertTrue(any("touche les joues" in x for x in e), e)      # p2 0,25 contre j0 · 0,70 = 0,245
+        e = B5.controles_propres("L", replace(B5.PARAMS, echelles_charnieres=(("index_xxx", 0.9),)))
+        self.assertTrue(any("inconnue" in x for x in e), e)
+        self.assertEqual(B5.controles_propres("L"), [])
+        self.assertEqual(B5.controles_propres("R"), [])
+
+    @unittest.skipIf(ART is None or "echelle" not in (ART or {}), "échelle absente de l'artefact")
+    def test_echelles_retenues(self):
+        """B5 porte exactement les facteurs retenus par la mesure (s retenu = règle d'arrondi appliquée au s de la
+        dichotomie, ou plus bas si la mesure l'a exigé ; tenue des deux côtés ; non appliqué sous le plancher)."""
+        porte = dict(B5.PARAMS.echelles_charnieres)
+        for fam, res in ART["echelle"].items():
+            self.assertEqual(tuple(res["charnieres"]), SC.FAMILLES_ECHELLE[fam]["charnieres"])
+            for n, x in res["charnieres"].items():
+                s = x.get("s_retenu")
+                lies = x.get("lies", [])
+                if s is None or x.get("sous_le_plancher"):
+                    self.assertNotIn(n, porte, n)
+                    continue
+                self.assertLessEqual(s, SC.echelle_retenue(x["s_dichotomie"]), n)
+                for c in ("G", "D"):
+                    self.assertLessEqual(x["apres"][c]["exces_cm"], 0.0, (n, c))
+                if s == 1.0:
+                    self.assertNotIn(n, porte)
+                    continue
+                self.assertEqual(porte.get(n), s, n)
+                for l_ in lies:
+                    self.assertEqual(porte.get(l_), s, l_)
+                self.assertAlmostEqual(x["diametre_axe_cm"], 2 * B5.PARAMS.charniere.rayon_axe * s, places=4)
+
+
 @unittest.skipIf(ART is None or "station_mcp" not in (ART or {}), "station des MCP absente")
 class TestStationMCP(unittest.TestCase):
     """§ 13 (point 1) : la station et l'axe des huit MCP, des deux côtés, pour chaque lecture ; mesure seule."""
