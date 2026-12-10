@@ -14436,6 +14436,332 @@
     }
    },
    "duree_s": 125.9
+  },
+  "mcp": {
+   "famille": "mcp",
+   "marge_cm": 0.21,
+   "silhouette": {
+    "objet_bundle": "GEO-body_female_realistic",
+    "niveau_multires": 2,
+    "sommets": 169362,
+    "hauteur_brute_cm": 163.9445,
+    "hauteur_mesuree_cm": 160.0,
+    "z_min_cm": 0.0,
+    "x_etendue_cm": [
+     -41.101,
+     41.101
+    ],
+    "y_etendue_cm": [
+     -25.015,
+     2.739
+    ]
+   },
+   "b5_echelles_au_depart": {
+    "annulaire_ipp": 0.74,
+    "index_ipp": 0.74,
+    "majeur_ipp": 0.81,
+    "pouce_ip": 0.82
+   },
+   "regle": "plus grand s, le même des deux côtés, avec E(s) ≤ 0 (marge ≥ m dans toutes les directions θ) des deux côtés ; dichotomie au 0,001 depuis [S_MIN ; 1] (estimation de départ publiée), arrondi au 0,01 inférieur (SC.echelle_retenue) ; verdict à la mesure ; plancher 0.1 cm d'épaisseur de pièce (B5.epaisseurs_pieces)",
+   "charnieres": {
+    "annulaire_mcp": {
+     "a_s_1": {
+      "G": {
+       "exces_cm": 0.0895,
+       "tient": false,
+       "statut": "mesuree",
+       "terme": "peau",
+       "E_peau": {
+        "exces_cm": 0.0895,
+        "rayon_cm": 0.7243,
+        "peau_cm": 0.8447,
+        "plan": 19,
+        "direction": 60,
+        "theta_deg": 300.0,
+        "part_en_exces": 0.0655,
+        "tient": false
+       },
+       "E_voisine_cm": 0.0062,
+       "variantes": {
+        "base": {
+         "exces_cm": 0.0895,
+         "E_voisine_cm": 0.0062,
+         "terme": "peau",
+         "voisines_g_min_cm": {
+          "majeur": 0.8953,
+          "auriculaire": 0.2038
+         }
+        },
+        "poignet_base": {
+         "exces_cm": 0.0895,
+         "E_voisine_cm": -0.3229,
+         "terme": "peau",
+         "voisines_g_min_cm": {
+          "majeur": 0.8953,
+          "auriculaire": 0.5329
+         }
+        }
+       },
+       "regle": "§ 6.1 / § 13 (MCP, station sur l'axe de P1 ; voisine non lisible : pire des deux lectures)",
+       "rayons_axes": {
+        "k_cm": 0.6,
+        "e_w_cm": 0.54,
+        "diagonal_cm": 0.7525
+       }
+      },
+      "D": {
+       "exces_cm": 0.0886,
+       "tient": false,
+       "statut": "mesuree",
+       "terme": "peau",
+       "E_peau": {
+        "exces_cm": 0.0886,
+        "rayon_cm": 0.7243,
+        "peau_cm": 0.8457,
+        "plan": 19,
+        "direction": 60,
+        "theta_deg": 300.0,
+        "part_en_exces": 0.0604,
+        "tient": false
+       },
+       "E_voisine_cm": -0.6133,
+       "variantes": {
+        "base": {
+         "exces_cm": 0.0886,
+         "E_voisine_cm": -0.6133,
+         "terme": "peau",
+         "voisines_g_min_cm": {
+          "majeur": 0.8994,
+          "auriculaire": 0.8233
+         }
+        },
+        "poignet_base": {
+         "exces_cm": 0.0886,
+         "E_voisine_cm": -0.4382,
+         "terme": "peau",
+         "voisines_g_min_cm": {
+          "majeur": 0.8994,
+          "auriculaire": 0.6482
+         }
+        }
+       },
+       "regle": "§ 6.1 / § 13 (MCP, station sur l'axe de P1 ; voisine non lisible : pire des deux lectures)",
+       "rayons_axes": {
+        "k_cm": 0.6,
+        "e_w_cm": 0.54,
+        "diagonal_cm": 0.7525
+       }
+      }
+     },
+     "estimation_depart": {
+      "G": null,
+      "D": null
+     },
+     "dichotomie": [
+      [
+       0.65,
+       -0.16511
+      ],
+      [
+       0.825,
+       -0.03702
+      ],
+      [
+       0.9125,
+       0.02625
+      ],
+      [
+       0.86875,
+       -0.00538
+      ],
+      [
+       0.890625,
+       0.01044
+      ],
+      [
+       0.879687,
+       0.00253
+      ],
+      [
+       0.874219,
+       -0.00143
+      ],
+      [
+       0.876953,
+       0.00055
+      ],
+      [
+       0.875586,
+       -0.00044
+      ],
+      [
+       0.87627,
+       6e-05
+      ]
+     ],
+     "s_dichotomie": 0.876,
+     "s_retenu": 0.87,
+     "grille_au_dessus": [
+      [
+       0.88,
+       0.00275
+      ],
+      [
+       0.89,
+       0.00998
+      ],
+      [
+       0.9,
+       0.01721
+      ],
+      [
+       0.91,
+       0.02444
+      ],
+      [
+       0.92,
+       0.03167
+      ],
+      [
+       0.93,
+       0.03891
+      ],
+      [
+       0.94,
+       0.04614
+      ],
+      [
+       0.95,
+       0.05337
+      ],
+      [
+       0.96,
+       0.0606
+      ],
+      [
+       0.97,
+       0.06783
+      ],
+      [
+       0.98,
+       0.07506
+      ],
+      [
+       0.99,
+       0.08229
+      ],
+      [
+       1.0,
+       0.08952
+      ]
+     ],
+     "monotone_au_dessus": true,
+     "epaisseurs_pieces_cm": {
+      "joue": 0.174,
+      "paroi_tenon": 0.1479,
+      "largeur_tenon": 0.522,
+      "axe": 0.174,
+      "pont": 0.4872,
+      "bec": 0.174
+     },
+     "epaisseur_min_cm": 0.1479,
+     "diametre_axe_cm": 0.174,
+     "sous_le_plancher": false,
+     "apres": {
+      "G": {
+       "exces_cm": -0.0045,
+       "tient": true,
+       "statut": "mesuree",
+       "terme": "peau",
+       "E_peau": {
+        "exces_cm": -0.0045,
+        "rayon_cm": 0.6303,
+        "peau_cm": 0.8447,
+        "plan": 19,
+        "direction": 60,
+        "theta_deg": 300.0,
+        "part_en_exces": 0.0,
+        "tient": true
+       },
+       "E_voisine_cm": -0.183,
+       "variantes": {
+        "base": {
+         "exces_cm": -0.0045,
+         "E_voisine_cm": -0.183,
+         "terme": "peau",
+         "voisines_g_min_cm": {
+          "majeur": 0.9668,
+          "auriculaire": 0.393
+         }
+        },
+        "poignet_base": {
+         "exces_cm": -0.0045,
+         "E_voisine_cm": -0.509,
+         "terme": "peau",
+         "voisines_g_min_cm": {
+          "majeur": 0.9668,
+          "auriculaire": 0.719
+         }
+        }
+       },
+       "regle": "§ 6.1 / § 13 (MCP, station sur l'axe de P1 ; voisine non lisible : pire des deux lectures)",
+       "rayons_axes": {
+        "k_cm": 0.522,
+        "e_w_cm": 0.4748,
+        "diagonal_cm": 0.6546
+       }
+      },
+      "D": {
+       "exces_cm": -0.0054,
+       "tient": true,
+       "statut": "mesuree",
+       "terme": "peau",
+       "E_peau": {
+        "exces_cm": -0.0054,
+        "rayon_cm": 0.6303,
+        "peau_cm": 0.8457,
+        "plan": 19,
+        "direction": 60,
+        "theta_deg": 300.0,
+        "part_en_exces": 0.0,
+        "tient": true
+       },
+       "E_voisine_cm": -0.7675,
+       "variantes": {
+        "base": {
+         "exces_cm": -0.0054,
+         "E_voisine_cm": -0.7675,
+         "terme": "peau",
+         "voisines_g_min_cm": {
+          "majeur": 0.9775,
+          "auriculaire": 0.9946
+         }
+        },
+        "poignet_base": {
+         "exces_cm": -0.0054,
+         "E_voisine_cm": -0.6224,
+         "terme": "peau",
+         "voisines_g_min_cm": {
+          "majeur": 0.9775,
+          "auriculaire": 0.8324
+         }
+        }
+       },
+       "regle": "§ 6.1 / § 13 (MCP, station sur l'axe de P1 ; voisine non lisible : pire des deux lectures)",
+       "rayons_axes": {
+        "k_cm": 0.522,
+        "e_w_cm": 0.4748,
+        "diagonal_cm": 0.6546
+       }
+      }
+     },
+     "s_plancher": 0.5882,
+     "lies": [
+      "auriculaire_mcp"
+     ]
+    }
+   },
+   "duree_s": 41.1
   }
  }
 }

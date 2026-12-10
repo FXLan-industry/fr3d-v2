@@ -282,9 +282,15 @@ class Parametres:
     # - Famille IPP + IP du pouce (étape 3, § 15.2) : index 0,74 (s* 0,746), majeur 0,81 (0,817), annulaire 0,74
     #   (0,748), pouce IP 0,82 (0,820). IPP de l'auriculaire : s* 0,576 -> 0,57, SOUS LE PLANCHER (paroi du tenon
     #   0,097 cm) : NON appliquée, présentée à Pepper.
+    # - IPD (étape 4, § 15.3) : toutes sous le plancher (s 0,51 / 0,53 / 0,45 / 0,33) : AUCUNE appliquée.
+    # - MCP (étape 5, § 15.4) : annulaire 0,87 (s* 0,876). Auriculaire : PROVISOIRE, le facteur de l'annulaire — sa
+    #   peau n'est pas lisible sous la commissure (P1 non lisible, § 13.3), et un doigt plus fin ne peut pas exiger une
+    #   charnière plus grande que son voisin. Majeur : tient (rien). Index : 0,012 cm, accepté par Pepper comme dans le
+    #   bruit (rien).
     # Test : test_echelles_retenues.
-    echelles_charnieres: tuple = champ_de_charniere((("annulaire_ipp", 0.74), ("index_ipp", 0.74), ("majeur_ipp", 0.81),
-                                                     ("pouce_ip", 0.82)), neutre=1.0)
+    echelles_charnieres: tuple = champ_de_charniere((("annulaire_ipp", 0.74), ("annulaire_mcp", 0.87),
+                                                     ("auriculaire_mcp", 0.87), ("index_ipp", 0.74),
+                                                     ("majeur_ipp", 0.81), ("pouce_ip", 0.82)), neutre=1.0)
     segments: int = champ_de_charniere(16)   # résolution des maillages, charnières comprises
 
     def butee(self, joint: str) -> float:

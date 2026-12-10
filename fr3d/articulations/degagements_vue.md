@@ -12,36 +12,36 @@ Colonnes : distance en cm (`cm` de la table) ; nature (`radiale` / `locale`, « 
 | 2 | contact | B5_main | R | majeur_mcp_flexion | `FR2_sq_main_majeur_bout.R / D13_thigh.R` | à mesurer | conditionnelle : A1, B2.R, B3.R, B4.R, C1.R | oui (D13_thigh.R) | **sous ± 1.59** | non mesuré |
 | 3 | 0.123 | B5_main | L | annulaire_mcp_flexion | `FR2_sq_main_annulaire_bout.L / D13_thigh.L` | à mesurer | conditionnelle : A1, B2.L, B3.L, B4.L, C1.L | oui (D13_thigh.L) | **sous ± 1.59** | non mesuré |
 | 4 | 0.123 | B5_main | R | annulaire_mcp_flexion | `FR2_sq_main_annulaire_bout.R / D13_thigh.R` | à mesurer | conditionnelle : A1, B2.R, B3.R, B4.R, C1.R | oui (D13_thigh.R) | **sous ± 1.59** | non mesuré |
-| 5 | 0.1601 | C4_orteils | L | extension | `FR2_sq_orteils_joue_mediale.L / FR2_sq_cheville_avant_pied.L` | à mesurer | intrinsèque | non | — | inchangé |
-| 6 | 0.1601 | C4_orteils | R | extension | `FR2_sq_orteils_joue_mediale.R / FR2_sq_cheville_avant_pied.R` | à mesurer | intrinsèque | non | — | inchangé |
-| 7 | 0.1604 | C4_orteils | L | flexion | `FR2_sq_orteils_joue_mediale.L / FR2_sq_cheville_avant_pied.L` | à mesurer | intrinsèque | non | — | inchangé |
-| 8 | 0.1604 | C4_orteils | R | flexion | `FR2_sq_orteils_joue_mediale.R / FR2_sq_cheville_avant_pied.R` | à mesurer | intrinsèque | non | — | inchangé |
-| 9 | 0.3171 | B5_main | L | annulaire_ipp_flexion | `FR2_sq_main_annulaire_p2.L / FR2_sq_main_annulaire_p1.L` | à mesurer | intrinsèque | non | — | non mesuré |
-| 10 | 0.3171 | B5_main | L | auriculaire_ipp_flexion | `FR2_sq_main_auriculaire_p2.L / FR2_sq_main_auriculaire_p1.L` | à mesurer | intrinsèque | non | — | non mesuré |
-| 11 | 0.3171 | B5_main | R | annulaire_ipp_flexion | `FR2_sq_main_annulaire_p2.R / FR2_sq_main_annulaire_p1.R` | à mesurer | intrinsèque | non | — | non mesuré |
-| 12 | 0.3171 | B5_main | R | auriculaire_ipp_flexion | `FR2_sq_main_auriculaire_p2.R / FR2_sq_main_auriculaire_p1.R` | à mesurer | intrinsèque | non | — | non mesuré |
-| 13 | 0.3172 | B5_main | L | index_ipp_flexion | `FR2_sq_main_index_p2.L / FR2_sq_main_index_p1.L` | à mesurer | intrinsèque | non | — | non mesuré |
-| 14 | 0.3172 | B5_main | L | majeur_ipp_flexion | `FR2_sq_main_majeur_p2.L / FR2_sq_main_majeur_p1.L` | à mesurer | intrinsèque | non | — | non mesuré |
-| 15 | 0.3172 | B5_main | R | index_ipp_flexion | `FR2_sq_main_index_p2.R / FR2_sq_main_index_p1.R` | à mesurer | intrinsèque | non | — | non mesuré |
-| 16 | 0.3172 | B5_main | R | majeur_ipp_flexion | `FR2_sq_main_majeur_p2.R / FR2_sq_main_majeur_p1.R` | à mesurer | intrinsèque | non | — | non mesuré |
-| 17 | 0.3466 | B5_main | L | annulaire_mcp_flexion | `FR2_sq_main_annulaire_p1.L / FR2_sq_main_annulaire_mc.L` | à mesurer | intrinsèque | non | — | non mesuré |
-| 18 | 0.3466 | B5_main | L | auriculaire_mcp_flexion | `FR2_sq_main_auriculaire_p1.L / FR2_sq_main_auriculaire_mc.L` | à mesurer | intrinsèque | non | — | non mesuré |
-| 19 | 0.3466 | B5_main | L | index_mcp_flexion | `FR2_sq_main_index_p1.L / FR2_sq_main_index_mc.L` | à mesurer | intrinsèque | non | — | non mesuré |
-| 20 | 0.3466 | B5_main | L | majeur_mcp_flexion | `FR2_sq_main_majeur_p1.L / FR2_sq_main_majeur_mc.L` | à mesurer | intrinsèque | non | — | non mesuré |
-| 21 | 0.3466 | B5_main | R | annulaire_mcp_flexion | `FR2_sq_main_annulaire_p1.R / FR2_sq_main_annulaire_mc.R` | à mesurer | intrinsèque | non | — | non mesuré |
-| 22 | 0.3466 | B5_main | R | auriculaire_mcp_flexion | `FR2_sq_main_auriculaire_p1.R / FR2_sq_main_auriculaire_mc.R` | à mesurer | intrinsèque | non | — | non mesuré |
-| 23 | 0.3466 | B5_main | R | index_mcp_flexion | `FR2_sq_main_index_p1.R / FR2_sq_main_index_mc.R` | à mesurer | intrinsèque | non | — | non mesuré |
-| 24 | 0.3466 | B5_main | R | majeur_mcp_flexion | `FR2_sq_main_majeur_p1.R / FR2_sq_main_majeur_mc.R` | à mesurer | intrinsèque | non | — | non mesuré |
-| 25 | 0.4095 | B3_coude | L | flexion | `D13_forearm.L / D13_upper_arm.L` | locale | intrinsèque | oui (D13_forearm.L, D13_upper_arm.L) | — | hors avant / après |
-| 26 | 0.4095 | B3_coude | L | flexion+pronation | `D13_forearm.L / D13_upper_arm.L` | locale | intrinsèque | oui (D13_forearm.L, D13_upper_arm.L) | — | hors avant / après |
-| 27 | 0.4095 | B3_coude | R | flexion | `D13_forearm.R / D13_upper_arm.R` | locale | intrinsèque | oui (D13_forearm.R, D13_upper_arm.R) | — | hors avant / après |
-| 28 | 0.4095 | B3_coude | R | flexion+pronation | `D13_forearm.R / D13_upper_arm.R` | locale | intrinsèque | oui (D13_forearm.R, D13_upper_arm.R) | — | hors avant / après |
-| 29 | 0.4228 | B2_epaule | L | rotation_externe | `D13_upper_arm.L / D13_chest` | locale | intrinsèque | oui (D13_chest, D13_upper_arm.L) | — | hors avant / après |
-| 30 | 0.4228 | B2_epaule | R | rotation_externe | `D13_upper_arm.R / D13_chest` | locale | intrinsèque | oui (D13_chest, D13_upper_arm.R) | — | hors avant / après |
-| 31 | 0.4236 | B2_epaule | L | rotation_interne | `D13_upper_arm.L / D13_chest` | locale | intrinsèque | oui (D13_chest, D13_upper_arm.L) | — | hors avant / après |
-| 32 | 0.4236 | B2_epaule | R | rotation_interne | `D13_upper_arm.R / D13_chest` | locale | intrinsèque | oui (D13_chest, D13_upper_arm.R) | — | hors avant / après |
-| 33 | 0.4313 | B5_main | L | pouce_ip_flexion | `FR2_sq_main_pouce_p2.L / FR2_sq_main_pouce_p1.L` | à mesurer | intrinsèque | non | — | non mesuré |
-| 34 | 0.4313 | B5_main | R | pouce_ip_flexion | `FR2_sq_main_pouce_p2.R / FR2_sq_main_pouce_p1.R` | à mesurer | intrinsèque | non | — | non mesuré |
+| 5 | 0.1562 | B5_main | L | annulaire_ipp_flexion | `FR2_sq_main_annulaire_p2.L / FR2_sq_main_annulaire_p1.L` | à mesurer | intrinsèque | non | — | non mesuré |
+| 6 | 0.1562 | B5_main | L | index_ipp_flexion | `FR2_sq_main_index_p2.L / FR2_sq_main_index_p1.L` | à mesurer | intrinsèque | non | — | non mesuré |
+| 7 | 0.1562 | B5_main | R | annulaire_ipp_flexion | `FR2_sq_main_annulaire_p2.R / FR2_sq_main_annulaire_p1.R` | à mesurer | intrinsèque | non | — | non mesuré |
+| 8 | 0.1562 | B5_main | R | index_ipp_flexion | `FR2_sq_main_index_p2.R / FR2_sq_main_index_p1.R` | à mesurer | intrinsèque | non | — | non mesuré |
+| 9 | 0.1601 | C4_orteils | L | extension | `FR2_sq_orteils_joue_mediale.L / FR2_sq_cheville_avant_pied.L` | à mesurer | intrinsèque | non | — | inchangé |
+| 10 | 0.1601 | C4_orteils | R | extension | `FR2_sq_orteils_joue_mediale.R / FR2_sq_cheville_avant_pied.R` | à mesurer | intrinsèque | non | — | inchangé |
+| 11 | 0.1604 | C4_orteils | L | flexion | `FR2_sq_orteils_joue_mediale.L / FR2_sq_cheville_avant_pied.L` | à mesurer | intrinsèque | non | — | inchangé |
+| 12 | 0.1604 | C4_orteils | R | flexion | `FR2_sq_orteils_joue_mediale.R / FR2_sq_cheville_avant_pied.R` | à mesurer | intrinsèque | non | — | inchangé |
+| 13 | 0.1995 | B5_main | L | majeur_ipp_flexion | `FR2_sq_main_majeur_p2.L / FR2_sq_main_majeur_p1.L` | à mesurer | intrinsèque | non | — | non mesuré |
+| 14 | 0.1995 | B5_main | R | majeur_ipp_flexion | `FR2_sq_main_majeur_p2.R / FR2_sq_main_majeur_p1.R` | à mesurer | intrinsèque | non | — | non mesuré |
+| 15 | 0.2647 | B5_main | L | annulaire_mcp_flexion | `FR2_sq_main_annulaire_p1.L / FR2_sq_main_annulaire_mc.L` | à mesurer | intrinsèque | non | — | non mesuré |
+| 16 | 0.2647 | B5_main | L | auriculaire_mcp_flexion | `FR2_sq_main_auriculaire_p1.L / FR2_sq_main_auriculaire_mc.L` | à mesurer | intrinsèque | non | — | non mesuré |
+| 17 | 0.2647 | B5_main | R | annulaire_mcp_flexion | `FR2_sq_main_annulaire_p1.R / FR2_sq_main_annulaire_mc.R` | à mesurer | intrinsèque | non | — | non mesuré |
+| 18 | 0.2647 | B5_main | R | auriculaire_mcp_flexion | `FR2_sq_main_auriculaire_p1.R / FR2_sq_main_auriculaire_mc.R` | à mesurer | intrinsèque | non | — | non mesuré |
+| 19 | 0.308 | B5_main | L | pouce_ip_flexion | `FR2_sq_main_pouce_p2.L / FR2_sq_main_pouce_p1.L` | à mesurer | intrinsèque | non | — | non mesuré |
+| 20 | 0.308 | B5_main | R | pouce_ip_flexion | `FR2_sq_main_pouce_p2.R / FR2_sq_main_pouce_p1.R` | à mesurer | intrinsèque | non | — | non mesuré |
+| 21 | 0.3171 | B5_main | L | auriculaire_ipp_flexion | `FR2_sq_main_auriculaire_p2.L / FR2_sq_main_auriculaire_p1.L` | à mesurer | intrinsèque | non | — | non mesuré |
+| 22 | 0.3171 | B5_main | R | auriculaire_ipp_flexion | `FR2_sq_main_auriculaire_p2.R / FR2_sq_main_auriculaire_p1.R` | à mesurer | intrinsèque | non | — | non mesuré |
+| 23 | 0.3466 | B5_main | L | index_mcp_flexion | `FR2_sq_main_index_p1.L / FR2_sq_main_index_mc.L` | à mesurer | intrinsèque | non | — | non mesuré |
+| 24 | 0.3466 | B5_main | L | majeur_mcp_flexion | `FR2_sq_main_majeur_p1.L / FR2_sq_main_majeur_mc.L` | à mesurer | intrinsèque | non | — | non mesuré |
+| 25 | 0.3466 | B5_main | R | index_mcp_flexion | `FR2_sq_main_index_p1.R / FR2_sq_main_index_mc.R` | à mesurer | intrinsèque | non | — | non mesuré |
+| 26 | 0.3466 | B5_main | R | majeur_mcp_flexion | `FR2_sq_main_majeur_p1.R / FR2_sq_main_majeur_mc.R` | à mesurer | intrinsèque | non | — | non mesuré |
+| 27 | 0.4095 | B3_coude | L | flexion | `D13_forearm.L / D13_upper_arm.L` | locale | intrinsèque | oui (D13_forearm.L, D13_upper_arm.L) | — | hors avant / après |
+| 28 | 0.4095 | B3_coude | L | flexion+pronation | `D13_forearm.L / D13_upper_arm.L` | locale | intrinsèque | oui (D13_forearm.L, D13_upper_arm.L) | — | hors avant / après |
+| 29 | 0.4095 | B3_coude | R | flexion | `D13_forearm.R / D13_upper_arm.R` | locale | intrinsèque | oui (D13_forearm.R, D13_upper_arm.R) | — | hors avant / après |
+| 30 | 0.4095 | B3_coude | R | flexion+pronation | `D13_forearm.R / D13_upper_arm.R` | locale | intrinsèque | oui (D13_forearm.R, D13_upper_arm.R) | — | hors avant / après |
+| 31 | 0.4228 | B2_epaule | L | rotation_externe | `D13_upper_arm.L / D13_chest` | locale | intrinsèque | oui (D13_chest, D13_upper_arm.L) | — | hors avant / après |
+| 32 | 0.4228 | B2_epaule | R | rotation_externe | `D13_upper_arm.R / D13_chest` | locale | intrinsèque | oui (D13_chest, D13_upper_arm.R) | — | hors avant / après |
+| 33 | 0.4236 | B2_epaule | L | rotation_interne | `D13_upper_arm.L / D13_chest` | locale | intrinsèque | oui (D13_chest, D13_upper_arm.L) | — | hors avant / après |
+| 34 | 0.4236 | B2_epaule | R | rotation_interne | `D13_upper_arm.R / D13_chest` | locale | intrinsèque | oui (D13_chest, D13_upper_arm.R) | — | hors avant / après |
 | 35 | 0.5223 | B5_main | L | annulaire_ipd_flexion | `FR2_sq_main_annulaire_p3.L / FR2_sq_main_annulaire_p2.L` | à mesurer | intrinsèque | non | — | non mesuré |
 | 36 | 0.5223 | B5_main | L | auriculaire_ipd_flexion | `FR2_sq_main_auriculaire_p3.L / FR2_sq_main_auriculaire_p2.L` | à mesurer | intrinsèque | non | — | non mesuré |
 | 37 | 0.5223 | B5_main | L | index_ipd_flexion | `FR2_sq_main_index_p3.L / FR2_sq_main_index_p2.L` | à mesurer | intrinsèque | non | — | non mesuré |
@@ -70,12 +70,12 @@ Colonnes : distance en cm (`cm` de la table) ; nature (`radiale` / `locale`, « 
 | 60 | 0.6066 | B5_main | R | annulaire_ipp_extension | `FR2_sq_main_annulaire_ipd_axe.R / FR2_sq_main_majeur_ipd_pont.R` | à mesurer | intrinsèque | non | — | non mesuré |
 | 61 | 0.607 | B5_main | L | annulaire_mcp_extension | `FR2_sq_main_annulaire_ipd_axe.L / FR2_sq_main_majeur_ipd_pont.L` | à mesurer | intrinsèque | non | — | non mesuré |
 | 62 | 0.607 | B5_main | R | annulaire_mcp_extension | `FR2_sq_main_annulaire_ipd_axe.R / FR2_sq_main_majeur_ipd_pont.R` | à mesurer | intrinsèque | non | — | non mesuré |
-| 63 | 0.69 | B5_main | L | auriculaire_ipp_extension | `FR2_sq_main_auriculaire_ipd_pont.L / FR2_sq_main_annulaire_ipp_axe.L` | à mesurer | intrinsèque | non | — | non mesuré |
-| 64 | 0.69 | B5_main | L | auriculaire_mcp_extension | `FR2_sq_main_auriculaire_ipd_pont.L / FR2_sq_main_annulaire_ipp_axe.L` | à mesurer | intrinsèque | non | — | non mesuré |
-| 65 | 0.69 | B5_main | R | auriculaire_ipp_extension | `FR2_sq_main_auriculaire_ipd_pont.R / FR2_sq_main_annulaire_ipp_axe.R` | à mesurer | intrinsèque | non | — | non mesuré |
-| 66 | 0.69 | B5_main | R | auriculaire_mcp_extension | `FR2_sq_main_auriculaire_ipd_pont.R / FR2_sq_main_annulaire_ipp_axe.R` | à mesurer | intrinsèque | non | — | non mesuré |
-| 67 | 0.89 | B5_main | L | index_ipp_flexion | `FR2_sq_main_index_ipp_tenon.L / FR2_sq_main_majeur_ipp_axe.L` | à mesurer | intrinsèque | non | — | non mesuré |
-| 68 | 0.89 | B5_main | R | index_ipp_flexion | `FR2_sq_main_index_ipp_tenon.R / FR2_sq_main_majeur_ipp_axe.R` | à mesurer | intrinsèque | non | — | non mesuré |
+| 63 | 0.744 | B5_main | L | pouce_ip_extension | `FR2_sq_main_pouce_p2.L / FR2_sq_main_pouce_p1.L` | à mesurer | intrinsèque | non | — | non mesuré |
+| 64 | 0.744 | B5_main | R | pouce_ip_extension | `FR2_sq_main_pouce_p2.R / FR2_sq_main_pouce_p1.R` | à mesurer | intrinsèque | non | — | non mesuré |
+| 65 | 0.756 | B5_main | L | auriculaire_ipp_extension | `FR2_sq_main_auriculaire_ipd_pont.L / FR2_sq_main_annulaire_ipp_axe.L` | à mesurer | intrinsèque | non | — | non mesuré |
+| 66 | 0.756 | B5_main | L | auriculaire_mcp_extension | `FR2_sq_main_auriculaire_ipd_pont.L / FR2_sq_main_annulaire_ipp_axe.L` | à mesurer | intrinsèque | non | — | non mesuré |
+| 67 | 0.756 | B5_main | R | auriculaire_ipp_extension | `FR2_sq_main_auriculaire_ipd_pont.R / FR2_sq_main_annulaire_ipp_axe.R` | à mesurer | intrinsèque | non | — | non mesuré |
+| 68 | 0.756 | B5_main | R | auriculaire_mcp_extension | `FR2_sq_main_auriculaire_ipd_pont.R / FR2_sq_main_annulaire_ipp_axe.R` | à mesurer | intrinsèque | non | — | non mesuré |
 | 69 | 0.8989 | B5_main | L | index_ipd_extension | `FR2_sq_main_index_ipd_tenon.L / FR2_sq_main_majeur_ipd_axe.L` | à mesurer | intrinsèque | non | — | non mesuré |
 | 70 | 0.8989 | B5_main | L | majeur_ipd_extension | `FR2_sq_main_majeur_ipd_tenon.L / FR2_sq_main_index_ipd_axe.L` | à mesurer | intrinsèque | non | — | non mesuré |
 | 71 | 0.8989 | B5_main | R | index_ipd_extension | `FR2_sq_main_index_ipd_tenon.R / FR2_sq_main_majeur_ipd_axe.R` | à mesurer | intrinsèque | non | — | non mesuré |
@@ -86,44 +86,44 @@ Colonnes : distance en cm (`cm` de la table) ; nature (`radiale` / `locale`, « 
 | 76 | 0.8992 | B5_main | R | majeur_ipd_flexion | `FR2_sq_main_majeur_ipd_tenon.R / FR2_sq_main_index_ipd_axe.R` | à mesurer | intrinsèque | non | — | non mesuré |
 | 77 | 0.9 | B5_main | L | annulaire_ipd_extension | `FR2_sq_main_annulaire_ipd_tenon.L / FR2_sq_main_majeur_ipd_pont.L` | à mesurer | intrinsèque | non | — | non mesuré |
 | 78 | 0.9 | B5_main | L | annulaire_ipd_flexion | `FR2_sq_main_annulaire_ipd_tenon.L / FR2_sq_main_majeur_ipd_pont.L` | à mesurer | intrinsèque | non | — | non mesuré |
-| 79 | 0.9 | B5_main | L | annulaire_ipp_flexion | `FR2_sq_main_annulaire_ipp_tenon.L / FR2_sq_main_auriculaire_ipd_pont.L` | à mesurer | intrinsèque | non | — | non mesuré |
-| 80 | 0.9 | B5_main | R | annulaire_ipd_extension | `FR2_sq_main_annulaire_ipd_tenon.R / FR2_sq_main_majeur_ipd_pont.R` | à mesurer | intrinsèque | non | — | non mesuré |
-| 81 | 0.9 | B5_main | R | annulaire_ipd_flexion | `FR2_sq_main_annulaire_ipd_tenon.R / FR2_sq_main_majeur_ipd_pont.R` | à mesurer | intrinsèque | non | — | non mesuré |
-| 82 | 0.9 | B5_main | R | annulaire_ipp_flexion | `FR2_sq_main_annulaire_ipp_tenon.R / FR2_sq_main_auriculaire_ipd_pont.R` | à mesurer | intrinsèque | non | — | non mesuré |
-| 83 | 0.9075 | B5_main | L | pouce_mcp_extension | `FR2_sq_main_pouce_p1.L / FR2_sq_main_pouce_mc.L` | à mesurer | intrinsèque | non | — | non mesuré |
-| 84 | 0.9075 | B5_main | R | pouce_mcp_extension | `FR2_sq_main_pouce_p1.R / FR2_sq_main_pouce_mc.R` | à mesurer | intrinsèque | non | — | non mesuré |
-| 85 | 0.9078 | B5_main | L | pouce_ip_extension | `FR2_sq_main_pouce_p2.L / FR2_sq_main_pouce_p1.L` | à mesurer | intrinsèque | non | — | non mesuré |
-| 86 | 0.9078 | B5_main | R | pouce_ip_extension | `FR2_sq_main_pouce_p2.R / FR2_sq_main_pouce_p1.R` | à mesurer | intrinsèque | non | — | non mesuré |
-| 87 | 0.9081 | B5_main | L | annulaire_ipd_extension | `FR2_sq_main_annulaire_p3.L / FR2_sq_main_annulaire_p2.L` | à mesurer | intrinsèque | non | — | non mesuré |
-| 88 | 0.9081 | B5_main | L | auriculaire_ipd_extension | `FR2_sq_main_auriculaire_p3.L / FR2_sq_main_auriculaire_p2.L` | à mesurer | intrinsèque | non | — | non mesuré |
-| 89 | 0.9081 | B5_main | L | index_ipd_extension | `FR2_sq_main_index_p3.L / FR2_sq_main_index_p2.L` | à mesurer | intrinsèque | non | — | non mesuré |
-| 90 | 0.9081 | B5_main | L | majeur_ipd_extension | `FR2_sq_main_majeur_p3.L / FR2_sq_main_majeur_p2.L` | à mesurer | intrinsèque | non | — | non mesuré |
-| 91 | 0.9081 | B5_main | R | annulaire_ipd_extension | `FR2_sq_main_annulaire_p3.R / FR2_sq_main_annulaire_p2.R` | à mesurer | intrinsèque | non | — | non mesuré |
-| 92 | 0.9081 | B5_main | R | auriculaire_ipd_extension | `FR2_sq_main_auriculaire_p3.R / FR2_sq_main_auriculaire_p2.R` | à mesurer | intrinsèque | non | — | non mesuré |
-| 93 | 0.9081 | B5_main | R | index_ipd_extension | `FR2_sq_main_index_p3.R / FR2_sq_main_index_p2.R` | à mesurer | intrinsèque | non | — | non mesuré |
-| 94 | 0.9081 | B5_main | R | majeur_ipd_extension | `FR2_sq_main_majeur_p3.R / FR2_sq_main_majeur_p2.R` | à mesurer | intrinsèque | non | — | non mesuré |
-| 95 | 0.91 | B5_main | L | majeur_ipp_flexion | `FR2_sq_main_majeur_ipp_tenon.L / FR2_sq_main_index_ipp_axe.L` | à mesurer | intrinsèque | non | — | non mesuré |
-| 96 | 0.91 | B5_main | R | majeur_ipp_flexion | `FR2_sq_main_majeur_ipp_tenon.R / FR2_sq_main_index_ipp_axe.R` | à mesurer | intrinsèque | non | — | non mesuré |
-| 97 | 0.9104 | C1_hanche | L | abduction | `D13_thigh.L / FR2_sq_main_majeur_p3.L` | à mesurer | conditionnelle : B2.L (abduction 7.5°), A1, B3.L, B4.L, B5.L | oui (D13_thigh.L) | **sous ± 1.59** | articulation 0.3441 → 0.9104 (main) ; segment 0.3441 → 0.9104 (main) |
-| 98 | 0.9104 | C1_hanche | R | abduction | `D13_thigh.R / FR2_sq_main_majeur_p3.R` | à mesurer | conditionnelle : B2.R (abduction 7.5°), A1, B3.R, B4.R, B5.R | oui (D13_thigh.R) | **sous ± 1.59** | articulation 0.3441 → 0.9104 (main) ; segment 0.3441 → 0.9104 (main) |
-| 99 | 0.9153 | A1_lombaire | centre | inclinaison_droite | `FR2_sq_main_index_ipd_joue_r.R / D13_thigh.R` | locale | conditionnelle : B2.R (abduction 13.0°), B3.R, B4.R, B5.R, C1.R | oui (D13_thigh.R) | **sous ± 1.59** | hors avant / après |
-| 100 | 0.9153 | A1_lombaire | centre | inclinaison_gauche | `FR2_sq_main_index_ipd_joue_r.L / D13_thigh.L` | locale | conditionnelle : B2.L (abduction 13.0°), B3.L, B4.L, B5.L, C1.L | oui (D13_thigh.L) | **sous ± 1.59** | hors avant / après |
-| 101 | 0.98 | B5_main | L | auriculaire_ipd_extension | `FR2_sq_main_auriculaire_bout.L / FR2_sq_main_annulaire_ipd_pont.L` | à mesurer | intrinsèque | non | — | non mesuré |
-| 102 | 0.98 | B5_main | R | auriculaire_ipd_extension | `FR2_sq_main_auriculaire_bout.R / FR2_sq_main_annulaire_ipd_pont.R` | à mesurer | intrinsèque | non | — | non mesuré |
-| 103 | 1.0003 | B5_main | L | auriculaire_ipd_flexion | `FR2_sq_main_auriculaire_ipd_tenon.L / FR2_sq_main_annulaire_ipp_joue_c.L` | à mesurer | intrinsèque | non | — | non mesuré |
-| 104 | 1.0003 | B5_main | R | auriculaire_ipd_flexion | `FR2_sq_main_auriculaire_ipd_tenon.R / FR2_sq_main_annulaire_ipp_joue_c.R` | à mesurer | intrinsèque | non | — | non mesuré |
-| 105 | 1.012 | B5_main | L | auriculaire_ipp_flexion | `FR2_sq_main_auriculaire_ipp_tenon.L / FR2_sq_main_annulaire_ipp_pont.L` | à mesurer | intrinsèque | non | — | non mesuré |
-| 106 | 1.012 | B5_main | R | auriculaire_ipp_flexion | `FR2_sq_main_auriculaire_ipp_tenon.R / FR2_sq_main_annulaire_ipp_pont.R` | à mesurer | intrinsèque | non | — | non mesuré |
-| 107 | 1.1049 | C1_hanche | L | adduction | `FR2_sq_hanche_coque_fond.L / D13_hips` | à mesurer | intrinsèque | oui (D13_hips) | **sous ± 1.59** | inchangé |
-| 108 | 1.1049 | C1_hanche | R | adduction | `FR2_sq_hanche_coque_fond.R / D13_hips` | à mesurer | intrinsèque | oui (D13_hips) | **sous ± 1.59** | inchangé |
-| 109 | 1.1068 | C1_hanche | L | rotation_externe | `FR2_sq_hanche_coque_bande.L / D13_hips` | à mesurer | intrinsèque | oui (D13_hips) | **sous ± 1.59** | inchangé |
-| 110 | 1.1068 | C1_hanche | R | rotation_externe | `FR2_sq_hanche_coque_bande.R / D13_hips` | à mesurer | intrinsèque | oui (D13_hips) | **sous ± 1.59** | inchangé |
-| 111 | 1.1072 | C1_hanche | L | rotation_interne | `FR2_sq_hanche_coque_bande.L / D13_hips` | à mesurer | intrinsèque | oui (D13_hips) | **sous ± 1.59** | inchangé |
-| 112 | 1.1072 | C1_hanche | R | rotation_interne | `FR2_sq_hanche_coque_bande.R / D13_hips` | à mesurer | intrinsèque | oui (D13_hips) | **sous ± 1.59** | inchangé |
+| 79 | 0.9 | B5_main | R | annulaire_ipd_extension | `FR2_sq_main_annulaire_ipd_tenon.R / FR2_sq_main_majeur_ipd_pont.R` | à mesurer | intrinsèque | non | — | non mesuré |
+| 80 | 0.9 | B5_main | R | annulaire_ipd_flexion | `FR2_sq_main_annulaire_ipd_tenon.R / FR2_sq_main_majeur_ipd_pont.R` | à mesurer | intrinsèque | non | — | non mesuré |
+| 81 | 0.9075 | B5_main | L | pouce_mcp_extension | `FR2_sq_main_pouce_p1.L / FR2_sq_main_pouce_mc.L` | à mesurer | intrinsèque | non | — | non mesuré |
+| 82 | 0.9075 | B5_main | R | pouce_mcp_extension | `FR2_sq_main_pouce_p1.R / FR2_sq_main_pouce_mc.R` | à mesurer | intrinsèque | non | — | non mesuré |
+| 83 | 0.9081 | B5_main | L | annulaire_ipd_extension | `FR2_sq_main_annulaire_p3.L / FR2_sq_main_annulaire_p2.L` | à mesurer | intrinsèque | non | — | non mesuré |
+| 84 | 0.9081 | B5_main | L | auriculaire_ipd_extension | `FR2_sq_main_auriculaire_p3.L / FR2_sq_main_auriculaire_p2.L` | à mesurer | intrinsèque | non | — | non mesuré |
+| 85 | 0.9081 | B5_main | L | index_ipd_extension | `FR2_sq_main_index_p3.L / FR2_sq_main_index_p2.L` | à mesurer | intrinsèque | non | — | non mesuré |
+| 86 | 0.9081 | B5_main | L | majeur_ipd_extension | `FR2_sq_main_majeur_p3.L / FR2_sq_main_majeur_p2.L` | à mesurer | intrinsèque | non | — | non mesuré |
+| 87 | 0.9081 | B5_main | R | annulaire_ipd_extension | `FR2_sq_main_annulaire_p3.R / FR2_sq_main_annulaire_p2.R` | à mesurer | intrinsèque | non | — | non mesuré |
+| 88 | 0.9081 | B5_main | R | auriculaire_ipd_extension | `FR2_sq_main_auriculaire_p3.R / FR2_sq_main_auriculaire_p2.R` | à mesurer | intrinsèque | non | — | non mesuré |
+| 89 | 0.9081 | B5_main | R | index_ipd_extension | `FR2_sq_main_index_p3.R / FR2_sq_main_index_p2.R` | à mesurer | intrinsèque | non | — | non mesuré |
+| 90 | 0.9081 | B5_main | R | majeur_ipd_extension | `FR2_sq_main_majeur_p3.R / FR2_sq_main_majeur_p2.R` | à mesurer | intrinsèque | non | — | non mesuré |
+| 91 | 0.9104 | C1_hanche | L | abduction | `D13_thigh.L / FR2_sq_main_majeur_p3.L` | à mesurer | conditionnelle : B2.L (abduction 7.5°), A1, B3.L, B4.L, B5.L | oui (D13_thigh.L) | **sous ± 1.59** | articulation 0.3441 → 0.9104 (main) ; segment 0.3441 → 0.9104 (main) |
+| 92 | 0.9104 | C1_hanche | R | abduction | `D13_thigh.R / FR2_sq_main_majeur_p3.R` | à mesurer | conditionnelle : B2.R (abduction 7.5°), A1, B3.R, B4.R, B5.R | oui (D13_thigh.R) | **sous ± 1.59** | articulation 0.3441 → 0.9104 (main) ; segment 0.3441 → 0.9104 (main) |
+| 93 | 0.9153 | A1_lombaire | centre | inclinaison_droite | `FR2_sq_main_index_ipd_joue_r.R / D13_thigh.R` | locale | conditionnelle : B2.R (abduction 13.0°), B3.R, B4.R, B5.R, C1.R | oui (D13_thigh.R) | **sous ± 1.59** | hors avant / après |
+| 94 | 0.9153 | A1_lombaire | centre | inclinaison_gauche | `FR2_sq_main_index_ipd_joue_r.L / D13_thigh.L` | locale | conditionnelle : B2.L (abduction 13.0°), B3.L, B4.L, B5.L, C1.L | oui (D13_thigh.L) | **sous ± 1.59** | hors avant / après |
+| 95 | 0.9529 | B5_main | L | annulaire_ipp_flexion | `FR2_sq_main_annulaire_p2.L / FR2_sq_main_auriculaire_ipd_pont.L` | à mesurer | intrinsèque | non | — | non mesuré |
+| 96 | 0.9529 | B5_main | R | annulaire_ipp_flexion | `FR2_sq_main_annulaire_p2.R / FR2_sq_main_auriculaire_ipd_pont.R` | à mesurer | intrinsèque | non | — | non mesuré |
+| 97 | 0.98 | B5_main | L | auriculaire_ipd_extension | `FR2_sq_main_auriculaire_bout.L / FR2_sq_main_annulaire_ipd_pont.L` | à mesurer | intrinsèque | non | — | non mesuré |
+| 98 | 0.98 | B5_main | R | auriculaire_ipd_extension | `FR2_sq_main_auriculaire_bout.R / FR2_sq_main_annulaire_ipd_pont.R` | à mesurer | intrinsèque | non | — | non mesuré |
+| 99 | 1.0407 | B5_main | L | index_ipp_flexion | `FR2_sq_main_index_p2.L / FR2_sq_main_majeur_ipp_axe.L` | à mesurer | intrinsèque | non | — | non mesuré |
+| 100 | 1.0407 | B5_main | R | index_ipp_flexion | `FR2_sq_main_index_p2.R / FR2_sq_main_majeur_ipp_axe.R` | à mesurer | intrinsèque | non | — | non mesuré |
+| 101 | 1.063 | B5_main | L | majeur_ipp_flexion | `FR2_sq_main_majeur_ipp_tenon.L / FR2_sq_main_index_ipp_axe.L` | à mesurer | intrinsèque | non | — | non mesuré |
+| 102 | 1.063 | B5_main | R | majeur_ipp_flexion | `FR2_sq_main_majeur_ipp_tenon.R / FR2_sq_main_index_ipp_axe.R` | à mesurer | intrinsèque | non | — | non mesuré |
+| 103 | 1.0712 | B5_main | L | auriculaire_ipd_flexion | `FR2_sq_main_auriculaire_ipd_tenon.L / FR2_sq_main_annulaire_ipp_joue_c.L` | à mesurer | intrinsèque | non | — | non mesuré |
+| 104 | 1.0712 | B5_main | R | auriculaire_ipd_flexion | `FR2_sq_main_auriculaire_ipd_tenon.R / FR2_sq_main_annulaire_ipp_joue_c.R` | à mesurer | intrinsèque | non | — | non mesuré |
+| 105 | 1.1049 | C1_hanche | L | adduction | `FR2_sq_hanche_coque_fond.L / D13_hips` | à mesurer | intrinsèque | oui (D13_hips) | **sous ± 1.59** | inchangé |
+| 106 | 1.1049 | C1_hanche | R | adduction | `FR2_sq_hanche_coque_fond.R / D13_hips` | à mesurer | intrinsèque | oui (D13_hips) | **sous ± 1.59** | inchangé |
+| 107 | 1.1068 | C1_hanche | L | rotation_externe | `FR2_sq_hanche_coque_bande.L / D13_hips` | à mesurer | intrinsèque | oui (D13_hips) | **sous ± 1.59** | inchangé |
+| 108 | 1.1068 | C1_hanche | R | rotation_externe | `FR2_sq_hanche_coque_bande.R / D13_hips` | à mesurer | intrinsèque | oui (D13_hips) | **sous ± 1.59** | inchangé |
+| 109 | 1.1072 | C1_hanche | L | rotation_interne | `FR2_sq_hanche_coque_bande.L / D13_hips` | à mesurer | intrinsèque | oui (D13_hips) | **sous ± 1.59** | inchangé |
+| 110 | 1.1072 | C1_hanche | R | rotation_interne | `FR2_sq_hanche_coque_bande.R / D13_hips` | à mesurer | intrinsèque | oui (D13_hips) | **sous ± 1.59** | inchangé |
+| 111 | 1.1341 | B5_main | L | auriculaire_ipp_flexion | `FR2_sq_main_auriculaire_ipp_tenon.L / FR2_sq_main_annulaire_ipp_pont.L` | à mesurer | intrinsèque | non | — | non mesuré |
+| 112 | 1.1341 | B5_main | R | auriculaire_ipp_flexion | `FR2_sq_main_auriculaire_ipp_tenon.R / FR2_sq_main_annulaire_ipp_pont.R` | à mesurer | intrinsèque | non | — | non mesuré |
 | 113 | 1.1375 | C2_genou | L | flexion | `D13_shin.L / D13_thigh.L` | à mesurer | intrinsèque | oui (D13_shin.L, D13_thigh.L) | — | inchangé |
 | 114 | 1.1375 | C2_genou | R | flexion | `D13_shin.R / D13_thigh.R` | à mesurer | intrinsèque | oui (D13_shin.R, D13_thigh.R) | — | inchangé |
-| 115 | 1.1595 | B5_main | L | auriculaire_mcp_flexion | `FR2_sq_main_auriculaire_mcp_tenon.L / FR2_sq_main_annulaire_mcp_tenon.L` | à mesurer | intrinsèque | non | — | non mesuré |
-| 116 | 1.1595 | B5_main | R | auriculaire_mcp_flexion | `FR2_sq_main_auriculaire_mcp_tenon.R / FR2_sq_main_annulaire_mcp_tenon.R` | à mesurer | intrinsèque | non | — | non mesuré |
+| 115 | 1.2485 | B5_main | L | auriculaire_mcp_flexion | `FR2_sq_main_auriculaire_mcp_tenon.L / FR2_sq_main_annulaire_mcp_tenon.L` | à mesurer | intrinsèque | non | — | non mesuré |
+| 116 | 1.2485 | B5_main | R | auriculaire_mcp_flexion | `FR2_sq_main_auriculaire_mcp_tenon.R / FR2_sq_main_annulaire_mcp_tenon.R` | à mesurer | intrinsèque | non | — | non mesuré |
 | 117 | 1.277 | C1_hanche | L | extension | `FR2_sq_hanche_coque_fond.L / D13_hips` | à mesurer | intrinsèque | oui (D13_hips) | **sous ± 1.59** | inchangé |
 | 118 | 1.277 | C1_hanche | L | flexion | `FR2_sq_hanche_coque_fond.L / D13_hips` | à mesurer | intrinsèque | oui (D13_hips) | **sous ± 1.59** | inchangé |
 | 119 | 1.277 | C1_hanche | R | extension | `FR2_sq_hanche_coque_fond.R / D13_hips` | à mesurer | intrinsèque | oui (D13_hips) | **sous ± 1.59** | inchangé |
@@ -132,10 +132,10 @@ Colonnes : distance en cm (`cm` de la table) ; nature (`radiale` / `locale`, « 
 | 122 | 1.4229 | B2_epaule | R | abduction+rotation_externe | `D13_forearm.R / D13_head` | locale | conditionnelle : B3.R (90°), A4 | oui (D13_forearm.R, D13_head) | — | hors avant / après |
 | 123 | 1.7372 | B2_epaule | R | flexion+rotation_interne | `D13_forearm.R / D13_head` | locale | conditionnelle : B3.R (90°), A4 | oui (D13_forearm.R, D13_head) | — | hors avant / après |
 | 124 | 2.1437 | B2_epaule | L | flexion+rotation_interne | `D13_forearm.L / D13_head` | locale | conditionnelle : B3.L (90°), A4 | oui (D13_forearm.L, D13_head) | — | hors avant / après |
-| 125 | 2.4486 | B5_main | L | pouce_ip_flexion | `FR2_sq_main_pouce_ip_bec_flexion.L / FR2_sq_main_pouce_mcp_joue_c.L` | à mesurer | intrinsèque | non | — | non mesuré |
-| 126 | 2.4486 | B5_main | R | pouce_ip_flexion | `FR2_sq_main_pouce_ip_bec_flexion.R / FR2_sq_main_pouce_mcp_joue_c.R` | à mesurer | intrinsèque | non | — | non mesuré |
-| 127 | 2.4496 | B5_main | L | pouce_ip_extension | `FR2_sq_main_pouce_ip_bec_extension.L / FR2_sq_main_pouce_mcp_joue_r.L` | à mesurer | intrinsèque | non | — | non mesuré |
-| 128 | 2.4496 | B5_main | R | pouce_ip_extension | `FR2_sq_main_pouce_ip_bec_extension.R / FR2_sq_main_pouce_mcp_joue_r.R` | à mesurer | intrinsèque | non | — | non mesuré |
+| 125 | 2.507 | B5_main | L | pouce_ip_flexion | `FR2_sq_main_pouce_ip_bec_flexion.L / FR2_sq_main_pouce_mcp_joue_c.L` | à mesurer | intrinsèque | non | — | non mesuré |
+| 126 | 2.507 | B5_main | R | pouce_ip_flexion | `FR2_sq_main_pouce_ip_bec_flexion.R / FR2_sq_main_pouce_mcp_joue_c.R` | à mesurer | intrinsèque | non | — | non mesuré |
+| 127 | 2.5088 | B5_main | L | pouce_ip_extension | `FR2_sq_main_pouce_ip_bec_extension.L / FR2_sq_main_pouce_mcp_joue_r.L` | à mesurer | intrinsèque | non | — | non mesuré |
+| 128 | 2.5088 | B5_main | R | pouce_ip_extension | `FR2_sq_main_pouce_ip_bec_extension.R / FR2_sq_main_pouce_mcp_joue_r.R` | à mesurer | intrinsèque | non | — | non mesuré |
 | 129 | 2.679 | B2_epaule | L | extension | `D13_upper_arm.L / D13_chest` | locale | intrinsèque | oui (D13_chest, D13_upper_arm.L) | — | hors avant / après |
 | 130 | 2.679 | B2_epaule | R | extension | `D13_upper_arm.R / D13_chest` | locale | intrinsèque | oui (D13_chest, D13_upper_arm.R) | — | hors avant / après |
 | 131 | 2.6793 | C1_hanche | L | adduction | `D13_shin.L / D13_shin.R` | à mesurer | conditionnelle : C1.R, C2.L, C2.R | oui (D13_shin.L, D13_shin.R) | dépend (± 1.59) | inchangé |

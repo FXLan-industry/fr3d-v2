@@ -1038,6 +1038,12 @@ l'artefact (`reduction_axes`, **figés**, avec leur statut `SC.VOIE_ABANDONNEE_1
 becs inclinés du pouce ; le dessin de charnière est unique alors que les doigts ne le sont pas. Donc **une charnière à
 l'échelle de son doigt, pas une charnière rognée**.
 
+**Anomalies, en tête** : **cinq charnières passent sous le plancher de 0,10 cm** et ne sont **pas** mises à l'échelle —
+les quatre IPD (`s` 0,51 / 0,53 / 0,45 / 0,33, paroi du tenon 0,087 / 0,090 / 0,077 / 0,056 cm, § 15.3) et l'IPP de
+l'auriculaire (`s` 0,57, 0,097 cm, § 15.2). **Le pincement ne sort jamais du domaine** (86,83 / 84,64 / 82,56°, marge
+5,00°, à chaque famille, § 15.5). Appliqués : IPP index 0,74, majeur 0,81, annulaire 0,74, IP du pouce 0,82, MCP
+annulaire 0,87 et auriculaire 0,87 (provisoire).
+
 **Le paramètre** : `b5_main.Parametres.echelles_charnieres` — un facteur `s` par charnière (`<doigt>_<articulation>`,
 le même à gauche et à droite ; absent = 1), lu par `Parametres.echelle_charniere(nom)`. Déclaré paramètre de charnière
 (`champ_de_charniere`, neutre 1) : il entre dans l'empreinte d'`enveloppes.json` par construction (§ 12).
@@ -1123,3 +1129,57 @@ partiellement ; elles gardent la charnière dessinée.
   82,56°**, marge 5,00°.
 - **À la décision de Pepper** (§ 15.6) : la marge des IPD, ou un plancher plus bas, ou un autre dessin de charnière pour
   les IPD (la paroi du tenon est la pièce qui limite).
+
+### 15.4 MCP : l'annulaire, et l'auriculaire par provision (étape 5)
+
+Clé `echelle.mcp` (B5 au départ : la famille IPP ; 41 s). Règle de mesure : § 6.1 avec la station lue sur l'axe de P1
+(§ 13) ; la voisine dont P1 n'est pas lisible (l'auriculaire) est posée par les deux autres lectures (`base`,
+`poignet_base`) et l'excès retenu est **le pire des deux** ; l'auriculaire reçoit le même `s` pendant la recherche
+(`lies`), puisqu'il le recevra.
+
+| MCP | décision | `s` | excès à `s` = 1 (G / D) | excès à `s` (G / D) | terme / où | jeu à l'auriculaire (G / D, pire lecture) | épaisseur min. | diamètre d'axe |
+|---|---|---:|---|---|---|---|---:|---:|
+| index | **tient à 0,012 cm, accepté par Pepper comme dans le bruit** — non touchée | 1 | 0,012 / 0,046 | — | peau, diagonal dorsal | — | 0,17 | 0,20 |
+| majeur | tient — rien à faire | 1 | −0,331 / −0,296 | — | peau | — | 0,17 | 0,20 |
+| annulaire | même règle d'échelle : `s*` 0,876 | **0,87** | 0,0895 / 0,0886 | **−0,0045 / −0,0054** | peau, diagonal dorsal (θ 300°) | 0,393 / 0,832 (à `s` = 1 : 0,204 / 0,648) | 0,148 | 0,174 |
+| auriculaire | **PROVISOIRE : le facteur de l'annulaire** | **0,87** | non lisible | non lisible | — | — | 0,148 | 0,174 |
+
+- **Annulaire** : 0,87 tient des deux côtés, et 0,88 ne tient plus (0,003) ; la grille au-dessus est monotone. Son
+  terme de voisine à l'auriculaire, qui frôlait la marge à gauche avec la lecture `base` (jeu 0,204 < 0,21, excès
+  0,006), passe à **0,393** avec les deux MCP à 0,87.
+- **Auriculaire, provisoire, et pourquoi** : sa peau n'est **pas lisible sous la commissure** (P1 sous la palmure,
+  0,3 / 0,1 cm de plans complets, § 13.3) : aucun excès ne peut être mesuré, donc aucun `s` propre. Il reçoit **le
+  facteur de son voisin**, l'annulaire : **un doigt plus fin ne peut pas exiger une charnière plus grande**. Ce n'est
+  pas une mesure ; à remplacer par la sienne quand la peau de son P1 sera lisible.
+- **Index** : non réduit (consigne), son excès de 0,012 cm est accepté comme dans le bruit (0,04, § 1.3) ; documenté.
+- **Butées, à la mesure**, avec les deux MCP à 0,87 : les 56 butées (L + R, flexion et extension) **identiques** à
+  celles de l'étape 2, mêmes paires au contact (bec / pont) ; poing identique ; aucune interpénétration ;
+  `controles_propres` vides (P1, rayon 0,28, contre l'écart des joues 0,35 × 0,87 = 0,3045 : 0,025 cm de jeu).
+
+### 15.5 Le pincement, famille par famille
+
+Résolveur du build (`fr3d.checks.main.resoudre_pince`, côté gauche, longueur × 0,9 / 1,0 / 1,1), relu après chaque
+étape, avec la mise en butée et les interpénétrations de la pose :
+
+| après | face à face (× 0,9 / 1,0 / 1,1) | marge CMC min. | résidu max. | butées (56) | erreurs |
+|---|---|---:|---:|---|---:|
+| étape 2 (rabotage annulé) | 86,83 / 84,64 / 82,56° | 5,00° | 2·10⁻⁶ cm | référence | 0 |
+| étape 3 (IPP, IP du pouce) | 86,83 / 84,64 / 82,56° | 5,00° | 2·10⁻⁶ cm | identiques | 0 |
+| étape 4 (IPD : rien appliqué) | inchangé (B5 identique) | 5,00° | — | — | — |
+| étape 5 (MCP annulaire, auriculaire) | 86,83 / 84,64 / 82,56° | 5,00° | 2·10⁻⁶ cm | identiques | 0 |
+
+**Le pincement reste dans le domaine à chaque famille** ; aucune butée n'a bougé (et aucune n'a été touchée pour le
+garder).
+
+### 15.6 Ce qui reste pour Pepper
+
+1. **Les quatre IPD** (§ 15.3) : `s` 0,51 / 0,53 / 0,45 / 0,33, toutes sous le plancher (paroi du tenon 0,056 à
+   0,090 cm) ; au plancher, il reste 0,04 à 0,19 cm d'excès. À décider : la marge aux IPD, un plancher plus bas, ou un
+   autre dessin pour les IPD (paroi du tenon, et P3 qui traverserait les joues pour `s` < 0,63).
+2. **L'IPP de l'auriculaire** (§ 15.2) : `s` 0,57, juste sous le plancher (0,097 cm ; le plancher est à 0,588, où il
+   reste 0,010 cm d'excès). Elle garde la charnière dessinée (0,316 / 0,315 d'excès).
+3. **L'auriculaire MCP** est **provisoire** (§ 15.4) : le facteur de l'annulaire, faute de peau lisible.
+4. **`enveloppes.json`** : à régénérer, en dernier, en session séparée (consigne) ; son contrôle d'empreinte est
+   générique (§ 12) et reste en échec attendu jusque-là — retirer alors les deux marqueurs.
+5. **Les jeux serrés que l'échelle crée** (pas des critères, publiés) : P2 à 0,009 cm des joues aux IPP de l'index et
+   de l'annulaire (0,74).
