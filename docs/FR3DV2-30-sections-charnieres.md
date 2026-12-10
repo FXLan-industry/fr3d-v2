@@ -188,3 +188,28 @@ valeur retenue — ou réduite à un décalage — elle peut descendre sous un �
 L'effet est **exactement additif** sur une charnière qui ne tient pas (`E = max (h − s) + m`) ; une charnière qui tient
 à la marge retenue peut basculer à une marge plus grande : la colonne de chaque marge est publiée, pas seulement le
 décalage.
+
+### Révision 1 (§ 1.6 et § 2) — écrite après le premier passage, avant tout chiffre qu'elle produit
+
+**Ce que le premier passage a montré** (statuts et comptes de plans seulement, script `14edad6` + code) : sur 10
+charnières par côté qui ne sont pas des MCP de doigts longs, deux ont une tranche **en partie** sur la commissure —
+**l'IP du pouce** (G : 23 plans exploitables sur 32 ; D : 24) et **l'IPP de l'auriculaire** (G : 21 ; D : 16). Les plans
+manquants sont tous du **côté proximal** de la tranche (le pont, ξ < −0,41 cm) : la branche du doigt de peau n'y fait
+pas encore le tour (des directions sans peau locale, puis avant la commissure). Les plans des joues (ξ ≥ −0,41 cm) y
+sont complets.
+
+**Ce qui change** :
+1. **Statut inchangé** : ces charnières restent **sans peau exploitable** (règle du § 1.6) et n'ont **pas** d'excès dans
+   le tableau.
+2. **Ajout, pour lecture : une borne basse prouvée.** Pour une charnière sans peau exploitable dont **au moins un** plan
+   est exploitable, on publie `E_min = max (h + m − s)` **sur les seuls plans exploitables** : l'excès vrai est **au
+   moins** `E_min` (un maximum sur une partie ne dépasse pas le maximum sur le tout). Ce n'est **pas** une estimation de
+   l'excès (aucun plan manquant n'est extrapolé) ; elle est écrite « ≥ » et jamais dans la colonne « excès ».
+3. **Contrôle « même dessin »** (§ 2, anomalies) : le dessin d'une charnière est la `Charniere` commune **et les butées
+   de son articulation** (les becs sont posés à butée + angle de bec : MCP 90,5°, IPP 100,5°, IPD 70,5°, pouce 60,5° /
+   80,5°). La comparaison à 10⁻⁶ cm se fait donc **entre charnières d'une même articulation** des quatre doigts longs.
+   Les deux charnières du pouce n'ont pas de partenaire de même dessin : non comparées, dit. (La première version
+   comparait toutes les charnières à `index_mcp` et signalait à tort les écarts de becs.)
+4. **Contrôle d'orientation du pouce** (§ 2, anomalies, > 30°) : l'angle publié est celui entre `e_ws` (côté de la
+   flexion, par l'axe principal) et la direction de l'index ; il est publié pour chaque charnière du pouce **même sans
+   peau exploitable**.
