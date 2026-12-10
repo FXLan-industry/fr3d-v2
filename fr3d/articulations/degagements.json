@@ -26634,11 +26634,11 @@
      }
     },
     "annulaire_ipp_flexion": {
-     "FR2_sq_main_annulaire_ipp_tenon.L / FR2_sq_main_auriculaire_ipd_joue_r.L": {
+     "FR2_sq_main_annulaire_ipp_tenon.L / FR2_sq_main_auriculaire_ipd_pont.L": {
       "module": "B5_main",
       "cote": "L",
       "mouvement": "annulaire_ipp_flexion",
-      "paire": "FR2_sq_main_annulaire_ipp_tenon.L / FR2_sq_main_auriculaire_ipd_joue_r.L",
+      "paire": "FR2_sq_main_annulaire_ipp_tenon.L / FR2_sq_main_auriculaire_ipd_pont.L",
       "cible": "main",
       "cm": 0.9,
       "H": 0.00562,
@@ -26902,8 +26902,8 @@
       "mouvement": "auriculaire_ipd_extension",
       "paire": "FR2_sq_main_auriculaire_ipd_tenon.L / FR2_sq_main_annulaire_ipp_joue_c.L",
       "cible": "main",
-      "cm": 0.9,
-      "H": 0.00562,
+      "cm": 0.9107,
+      "H": 0.00569,
       "butee_deg": 0.5,
       "combinee": null,
       "temoins": "à mesurer",
@@ -26922,7 +26922,7 @@
       "remplacees_par_fr3dv2_16": [],
       "partage": {
        "regle": "moitié chacune : deux coques face à face se partagent la marge à parts égales",
-       "par_coque_cm": 0.45
+       "par_coque_cm": 0.4553
       },
       "incertitude_hanche": {
        "depend_du_centre_de_hanche": false,
@@ -26996,8 +26996,8 @@
       "mouvement": "auriculaire_ipd_flexion",
       "paire": "FR2_sq_main_auriculaire_ipd_tenon.L / FR2_sq_main_annulaire_ipp_joue_c.L",
       "cible": "main",
-      "cm": 0.9,
-      "H": 0.00562,
+      "cm": 0.9106,
+      "H": 0.00569,
       "butee_deg": 70.688,
       "combinee": null,
       "temoins": "à mesurer",
@@ -27016,7 +27016,7 @@
       "remplacees_par_fr3dv2_16": [],
       "partage": {
        "regle": "moitié chacune : deux coques face à face se partagent la marge à parts égales",
-       "par_coque_cm": 0.45
+       "par_coque_cm": 0.4553
       },
       "incertitude_hanche": {
        "depend_du_centre_de_hanche": false,
@@ -27558,11 +27558,11 @@
      }
     },
     "index_ipp_extension": {
-     "FR2_sq_main_index_ipd_joue_c.L / FR2_sq_main_majeur_ipd_axe.L": {
+     "FR2_sq_main_index_ipd_axe.L / FR2_sq_main_majeur_ipd_pont.L": {
       "module": "B5_main",
       "cote": "L",
       "mouvement": "index_ipp_extension",
-      "paire": "FR2_sq_main_index_ipd_joue_c.L / FR2_sq_main_majeur_ipd_axe.L",
+      "paire": "FR2_sq_main_index_ipd_axe.L / FR2_sq_main_majeur_ipd_pont.L",
       "cible": "main",
       "cm": 0.6,
       "H": 0.00375,
@@ -28057,11 +28057,11 @@
      }
     },
     "majeur_ipp_extension": {
-     "FR2_sq_main_majeur_ipd_axe.L / FR2_sq_main_index_ipd_joue_c.L": {
+     "FR2_sq_main_majeur_ipd_pont.L / FR2_sq_main_index_ipd_axe.L": {
       "module": "B5_main",
       "cote": "L",
       "mouvement": "majeur_ipp_extension",
-      "paire": "FR2_sq_main_majeur_ipd_axe.L / FR2_sq_main_index_ipd_joue_c.L",
+      "paire": "FR2_sq_main_majeur_ipd_pont.L / FR2_sq_main_index_ipd_axe.L",
       "cible": "main",
       "cm": 0.6,
       "H": 0.00375,
@@ -28967,11 +28967,11 @@
      }
     },
     "annulaire_ipp_flexion": {
-     "FR2_sq_main_annulaire_ipp_tenon.R / FR2_sq_main_auriculaire_ipd_joue_r.R": {
+     "FR2_sq_main_annulaire_ipp_tenon.R / FR2_sq_main_auriculaire_ipd_pont.R": {
       "module": "B5_main",
       "cote": "R",
       "mouvement": "annulaire_ipp_flexion",
-      "paire": "FR2_sq_main_annulaire_ipp_tenon.R / FR2_sq_main_auriculaire_ipd_joue_r.R",
+      "paire": "FR2_sq_main_annulaire_ipp_tenon.R / FR2_sq_main_auriculaire_ipd_pont.R",
       "cible": "main",
       "cm": 0.9,
       "H": 0.00562,
@@ -29235,8 +29235,8 @@
       "mouvement": "auriculaire_ipd_extension",
       "paire": "FR2_sq_main_auriculaire_ipd_tenon.R / FR2_sq_main_annulaire_ipp_joue_c.R",
       "cible": "main",
-      "cm": 0.9,
-      "H": 0.00562,
+      "cm": 0.9107,
+      "H": 0.00569,
       "butee_deg": 0.5,
       "combinee": null,
       "temoins": "à mesurer",
@@ -29255,7 +29255,7 @@
       "remplacees_par_fr3dv2_16": [],
       "partage": {
        "regle": "moitié chacune : deux coques face à face se partagent la marge à parts égales",
-       "par_coque_cm": 0.45
+       "par_coque_cm": 0.4553
       },
       "incertitude_hanche": {
        "depend_du_centre_de_hanche": false,
@@ -29329,8 +29329,8 @@
       "mouvement": "auriculaire_ipd_flexion",
       "paire": "FR2_sq_main_auriculaire_ipd_tenon.R / FR2_sq_main_annulaire_ipp_joue_c.R",
       "cible": "main",
-      "cm": 0.9,
-      "H": 0.00562,
+      "cm": 0.9106,
+      "H": 0.00569,
       "butee_deg": 70.688,
       "combinee": null,
       "temoins": "à mesurer",
@@ -29349,7 +29349,7 @@
       "remplacees_par_fr3dv2_16": [],
       "partage": {
        "regle": "moitié chacune : deux coques face à face se partagent la marge à parts égales",
-       "par_coque_cm": 0.45
+       "par_coque_cm": 0.4553
       },
       "incertitude_hanche": {
        "depend_du_centre_de_hanche": false,
@@ -29891,11 +29891,11 @@
      }
     },
     "index_ipp_extension": {
-     "FR2_sq_main_index_ipd_joue_c.R / FR2_sq_main_majeur_ipd_axe.R": {
+     "FR2_sq_main_index_ipd_axe.R / FR2_sq_main_majeur_ipd_pont.R": {
       "module": "B5_main",
       "cote": "R",
       "mouvement": "index_ipp_extension",
-      "paire": "FR2_sq_main_index_ipd_joue_c.R / FR2_sq_main_majeur_ipd_axe.R",
+      "paire": "FR2_sq_main_index_ipd_axe.R / FR2_sq_main_majeur_ipd_pont.R",
       "cible": "main",
       "cm": 0.6,
       "H": 0.00375,
@@ -30390,11 +30390,11 @@
      }
     },
     "majeur_ipp_extension": {
-     "FR2_sq_main_majeur_ipd_axe.R / FR2_sq_main_index_ipd_joue_c.R": {
+     "FR2_sq_main_majeur_ipd_pont.R / FR2_sq_main_index_ipd_axe.R": {
       "module": "B5_main",
       "cote": "R",
       "mouvement": "majeur_ipp_extension",
-      "paire": "FR2_sq_main_majeur_ipd_axe.R / FR2_sq_main_index_ipd_joue_c.R",
+      "paire": "FR2_sq_main_majeur_ipd_pont.R / FR2_sq_main_index_ipd_axe.R",
       "cible": "main",
       "cm": 0.6,
       "H": 0.00375,

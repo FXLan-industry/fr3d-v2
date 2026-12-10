@@ -645,6 +645,13 @@ MCP de bord — **dans les axes** cette fois : latéral (le bout de l'axe, 0,60)
 0,62) aux IPD. C'est-à-dire : **ce qui reste est le rayon dans l'axe, que Pepper a exclu de toucher.** Sans marge, la
 limite ronde tiendrait aux IPP et à l'IP du pouce (0,04 − 0,21 < 0), pas aux IPD (0,25 à 0,38 − 0,21 = 0,04 à 0,17 cm).
 
+**Scène des mains rejouée** (`fr3d/blender/scene_mains.py` → `mesures_b5.json`, le build l'exige quand les paramètres
+de B5 changent) : seuls bougent, en **hausse**, des jeux où l'arrondi retire de la matière — jeu main–cuisse au repos
+4,9453 → **5,0191 cm** (G et D), dégagement de l'IPD de l'auriculaire à sa butée 0,90 → **0,9106 cm**, pouce MCP en
+extension / corps 4,9608 → **5,0349 cm** ; trois paires critiques passent d'une joue à l'axe ou au pont voisins. Le
+contact attendu et documenté du majeur contre la cuisse à sa butée MCP (FR3DV2-29 passe 4) est **inchangé** (le bout
+du doigt n'est pas touché). Aucune butée, aucune amplitude ne change. `enveloppes.json` n'est pas régénéré (consigne).
+
 ## 9. La marge, liée au maillage (point 1)
 
 **Décision de Pepper** : la valeur reste **0,21 cm** — l'argument est celui du § 3.2 (un élément du maillage de peau dans
