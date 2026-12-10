@@ -1728,3 +1728,65 @@ cuisse.
 **OK** ; « FR3DV2-30 — 10 » : **succès inattendu** de l'échec attendu (le marqueur reste, session finale).
 Tests rapides : `test_*enveloppe*.py` 123 tests, **un seul écart, le succès inattendu de `TestArtefactPublie`** ;
 `test_jeu_minimal.py` 5 tests OK.
+
+## 20. L'empreinte voit les plats et l'alésage (v3), puis `enveloppes.json` régénéré, puis les marqueurs retirés
+
+Ordre de Pepper : le correctif de l'empreinte d'abord, les marqueurs ensuite — retirer un marqueur sur une empreinte
+qu'on sait aveugle (§ 19.2, anomalie) déclarerait vert un contrôle qui ne voit pas une partie de ce qu'il garde.
+
+### 20.1 L'empreinte v3 : les deux paramètres entrent par construction
+
+- **Le jeu minimal devient un paramètre** : `Parametres.jeu_minimal_cm = 0,03`, déclaré `champ_de_charniere`. La
+  constante de module `b5_main.JEU_MINIMAL_CM` est **supprimée** ; la géométrie lit le champ, explicitement :
+  `rayon_alesage(ch, jeu_minimal)`, `portee_retrait(portee, jeu_minimal)`, `charniere(…, jeu_minimal=…)` et
+  `charniere_compacte(…, jeu_minimal=…)` (argument nommé **obligatoire**, aucune valeur par défaut cachée),
+  `epaisseurs_pieces(…, jeu_minimal)`. Le contrôle du jeu (`fr3d.checks.jeux`) garde **la règle** comme seuil
+  (`jeux.JEU_MINIMAL_CM = 0,03`) et ne lit pas le paramètre : un paramètre mis à 0 ne rend pas le contrôle aveugle ;
+  `test_le_parametre_est_la_regle` exige l'égalité des deux et l'absence de constante dans B5.
+- **Les plats sur les phalanges** : `retraits_phalanges` est déclaré `champ_de_charniere`. Et l'oracle
+  (`signature_charnieres`) **les voit** : chaque phalange construite avec des méplats (`_barre_retraits` non vide) est
+  rejouée dans un repère canonique (départ en 0, axe de flexion z, longueur fixe 10 cm) et hachée sous
+  « `<charnière>/phalange` ». Sa longueur et sa position n'y entrent pas ; son rayon, la face, la profondeur et la
+  portée de chaque méplat (jeu minimal compris) oui.
+- **Conséquence que l'oracle impose, dite** : `rayons` (rayon des phalanges) devient aussi un paramètre de charnière.
+  Le méplat est taillé dans ce rayon, et la portée du méplat palmaire dépend du rayon de la phalange proximale :
+  l'oracle le nomme hors de l'empreinte tant qu'il n'est pas déclaré. Déclaré, donc (aucune géométrie touchée).
+- Empreinte **v3** (`VERSION_EMPREINTE = 3`), 12 composantes : `butee_extension_deg`, `butee_flexion`, `butee_pouce`,
+  `charniere`, `charniere_compacte`, `charnieres_compactes`, `conges_joues`, `echelles_charnieres`, `jeu_minimal_cm`,
+  `rayons`, `retraits_phalanges`, `segments`. Aucune liste écrite : `champs_de_charniere` lit les déclarations.
+
+**Géométrie inchangée, au bit près** : les 252 pièces de B5 (L et R), sommets en `repr` et faces, ont le même SHA-256
+à `112041f` et après le correctif (`c2954c90562d…`) ; `controles_propres` vide des deux côtés.
+
+**La preuve qu'elle mord** (même protocole que § 19.2 ; script `preuve_empreinte.py`, hors dépôt) :
+
+| | `112041f` (v2) | après (v3) |
+|---|---|---|
+| base | `73ccf4a58b93…` | `565537738967b9aa5bff0dd15d55acc881886ecb0287eb1fe076559509900d7c` |
+| sans `retraits_phalanges` | `73ccf4a58b93…` — **identique** (aveugle) | `191894588311a8216ef51a8a96468ef8311d1e3f555465cda99e4c860115eac0` — bouge, par `retraits_phalanges` seule |
+| jeu minimal à 0 | `73ccf4a58b93…` — **identique** (aveugle) | `2b3fc0593e06552f9851d8b2ea27c33e0e9c275cadc5f8bebb1333aaddc9d72c` — bouge, par `jeu_minimal_cm` seule |
+
+**Le test générique couvre les deux cas** : `champs_hors_empreinte()` rend `([], [])` (aucun champ hors, aucun non
+sondé) ; avec l'empreinte v2 reproduite (`empreinte_v2` du test : la v3 sans ces trois composantes), il nomme
+`['rayons', 'retraits_phalanges', 'jeu_minimal_cm']` — `test_l_empreinte_v2_avait_le_trou_des_plats_et_de_l_alesage`.
+Un champ qui change une charnière ou un méplat sans entrer dans l'empreinte fait échouer
+`test_tout_champ_de_charniere_entre_dans_l_empreinte`, quel qu'il soit. `test_plats_et_alesage_font_bouger_l_empreinte`
+rejoue le protocole (et vérifie que la forme a vraiment bougé, pas l'empreinte seule).
+
+**Limite, dite** : une phalange **sans** méplat n'entre pas dans la signature (sinon `rayons` serait un paramètre de
+charnière même sans méplat — vrai, mais hors du sujet de l'empreinte). Un méplat posé demain sur une phalange y entre
+d'office.
+
+`mesures_b5.json` consigne `asdict(PARAMS)` : le nouveau champ le rend périmé. Scène des mains rejouée par la voie
+normale (`scene_mains.py`) — résultat au § 20.2.
+
+### 20.2 La scène des mains rejouée : aucune mesure ne bouge
+
+`blender -b --factory-startup --python-exit-code 1 --python fr3d/blender/scene_mains.py -- --refs … --bundle …
+--mesures fr3d/articulations/mesures_b5.json` : 308 s, sortie 1 = le contact documenté du majeur à sa butée MCP contre
+la cuisse (L et R, `CONTACTS_ATTENDUS`, inchangé). Comparaison feuille à feuille avec `mesures_b5.json` de `112041f`
+(= la copie de base `0abc217`) : 2 785 feuilles avant, 2 786 après, **une seule différente : `parametres/B5/jeu_minimal_cm`
+absente → 0,03**. Aucune mesure ne bouge. La vue des dégagements (`degagement.ecrire`) est régénérée identique.
+
+Le champ est donc **déclaré comme ajout** (`ossature.AJOUTS_PAR_ARTEFACT["fr3d/articulations/mesures_b5.json"]`), pas
+une bascule de la ligne de base : la base `0abc217` reste. `tests/test_etape8*.py` : 90 tests OK.

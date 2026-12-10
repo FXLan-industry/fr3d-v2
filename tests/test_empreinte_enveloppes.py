@@ -39,7 +39,10 @@ class TestEmpreinte(unittest.TestCase):
         # par introspection (étape 1) : les champs déclarés et les structures, pas une liste écrite ici
         self.assertEqual(list(e["composantes"]), ce.champs_de_charniere(B5.PARAMS))
         self.assertTrue({"charniere", "conges_joues", "echelles_charnieres", "butee_flexion", "butee_pouce",
-                         "butee_extension_deg", "segments"} <= set(e["composantes"]))
+                         "butee_extension_deg", "segments", "retraits_phalanges", "jeu_minimal_cm",
+                         "rayons"} <= set(e["composantes"]))
+        self.assertEqual(e["composantes"]["jeu_minimal_cm"], 0.03)
+        self.assertEqual(e["composantes"]["retraits_phalanges"], dict(sorted(B5.PARAMS.retraits_phalanges)))
         self.assertEqual(set(e["composantes"]["charniere"]), {f.name for f in fields(B5.Charniere)})
         self.assertEqual(e["composantes"]["conges_joues"],
                          {k: r for k, r in sorted(B5.PARAMS.conges_joues) if r != 0.0})
@@ -68,6 +71,14 @@ def empreinte_v1(params):
             "conges_joues": ce._canonique({str(k): float(r) for k, r in params.conges_joues if float(r) != 0.0})}
     sha = {k: ce._sha(v) for k, v in comp.items()}
     return {"version": 1, "composantes": comp, "sha256": sha, "sha256_total": ce._sha(sha)}
+
+
+def empreinte_v2(params):
+    """L'empreinte v2 (112041f), reproduite pour la preuve : la v3 sans les champs qu'elle ne voyait pas (les méplats,
+    le jeu minimal, et le rayon des phalanges qui porte les méplats)."""
+    e = ce.empreinte_charnieres(params)
+    sha = {k: v for k, v in e["sha256"].items() if k not in ("retraits_phalanges", "jeu_minimal_cm", "rayons")}
+    return {"version": 2, "sha256": sha, "sha256_total": ce._sha(sha)}
 
 
 # un champ factice qui change les charnières (il décale les butées, donc les becs) — NON déclaré, puis déclaré
@@ -133,6 +144,30 @@ class TestEmpreinteGenerique(unittest.TestCase):
         if hasattr(B5.PARAMS, "reductions_axes"):
             self.assertIn("reductions_axes", hors)
 
+    def test_l_empreinte_v2_avait_le_trou_des_plats_et_de_l_alesage(self):
+        """FR3DV2-30 (plats, alésage) : l'empreinte v2 (112041f) ne voyait ni les méplats des phalanges ni le jeu
+        minimal. Reproduite (la v3 sans ces composantes), le test générique les NOMME hors de l'empreinte : l'oracle
+        les voit désormais, un champ de ce genre qui sortirait de l'empreinte fait échouer
+        `test_tout_champ_de_charniere_entre_dans_l_empreinte`."""
+        hors, _ = ce.champs_hors_empreinte(empreinte=empreinte_v2)
+        self.assertTrue({"retraits_phalanges", "jeu_minimal_cm"} <= set(hors), hors)
+
+    def test_plats_et_alesage_font_bouger_l_empreinte(self):
+        """Le protocole de la preuve : sans les retraits de phalange, et avec le jeu minimal à zéro, l'empreinte bouge
+        — par la composante du champ, et seulement par elle."""
+        base = ce.empreinte_charnieres()
+        for nom, p in (("retraits_phalanges", replace(B5.PARAMS, retraits_phalanges=())),
+                       ("jeu_minimal_cm", replace(B5.PARAMS, jeu_minimal_cm=0.0))):
+            e = ce.empreinte_charnieres(p)
+            self.assertNotEqual(e["sha256_total"], base["sha256_total"], nom)
+            self.assertEqual([k for k in base["sha256"] if e["sha256"][k] != base["sha256"][k]], [nom])
+            # et la forme des charnières a vraiment bougé (ce n'est pas l'empreinte seule)
+            self.assertNotEqual(ce.signature_charnieres(p), ce.signature_charnieres(B5.PARAMS), nom)
+        # la signature lit chaque phalange à méplat, sous le nom de sa charnière
+        s = ce.signature_charnieres(B5.PARAMS)
+        self.assertEqual(sorted(k[:-len("/phalange")] for k in s if k.endswith("/phalange")),
+                         sorted({n for n, _, _ in B5.PARAMS.retraits_lus()}))
+
     def test_facteur_d_echelle_dans_l_empreinte(self):
         base = ce.empreinte_charnieres()
         self.assertIn("echelles_charnieres", base["composantes"])
@@ -149,12 +184,18 @@ class TestEmpreinteGenerique(unittest.TestCase):
         self.assertEqual(ce.signature_charnieres(replace(B5.PARAMS, longueur_main=19.0)), s0)
         # FR3DV2-30 § 17 : les charnières compactes ont leurs propres cotes (charniere_compacte), les autres celles de
         # `charniere` — chaque famille change avec ses cotes, et seulement avec elles
+        # (une phalange à méplat, « <charnière>/phalange », ne bouge jamais avec les cotes de l'AUTRE famille ; avec
+        # celles de la sienne, seulement si le méplat en dépend — le rayon de l'axe ne fixe pas la portée latérale)
         compactes = {n for n, v in B5.PARAMS.charnieres_compactes if v}
+        pieces = [k for k in s0 if "/" not in k]
+        phalanges = [k for k in s0 if "/" in k]
         s1 = ce.signature_charnieres(replace(B5.PARAMS, charniere=replace(B5.PARAMS.charniere, rayon_axe=0.11)))
-        self.assertTrue(all((s1[k] != s0[k]) == (k not in compactes) for k in s0))
+        self.assertTrue(all((s1[k] != s0[k]) == (k not in compactes) for k in pieces))
+        self.assertFalse([k for k in phalanges if s1[k] != s0[k] and k.split("/")[0] in compactes])
         s2 = ce.signature_charnieres(replace(B5.PARAMS, charniere_compacte=replace(B5.PARAMS.charniere_compacte,
                                                                                     rayon_axe=0.06)))
-        self.assertTrue(all((s2[k] != s0[k]) == (k in compactes) for k in s0))
+        self.assertTrue(all((s2[k] != s0[k]) == (k in compactes) for k in pieces))
+        self.assertFalse([k for k in phalanges if s2[k] != s0[k] and k.split("/")[0] not in compactes])
 
 
 class TestControleMord(unittest.TestCase):

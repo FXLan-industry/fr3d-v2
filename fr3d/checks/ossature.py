@@ -337,7 +337,12 @@ AJOUTS_PAR_ARTEFACT = {"fr3d/articulations/mesures_a1_a4.json": ("degagement",),
                        # l'assise du talon et de l'appui de l'avant-pied (deux points du sol liés au pied) — des
                        # mesures nouvelles, aucune ancienne ne change
                        "fr3d/articulations/mesures_c4.json": ("poses/talon_*", "sol/poses/talon_*",
-                                                              "*/assise_talon_z", "*/appui_avant_z")}
+                                                              "*/assise_talon_z", "*/appui_avant_z"),
+                       # FR3DV2-30 (empreinte v3) : le jeu minimal devient un champ de Parametres (il était une constante
+                       # de module) ; la scène des mains rejouée ne change AUCUNE mesure (une seule feuille de plus,
+                       # celle-ci, comparée feuille à feuille à 0abc217 — doc § 20.2) : un champ nouveau, pas une
+                       # bascule de la ligne de base
+                       "fr3d/articulations/mesures_b5.json": ("parametres/B5/jeu_minimal_cm",)}
 # Passe du pied : le cadre de chaque caméra de scène est calculé sur l'ossature (fr3d.render.cadrage.cadre_scene) et
 # porte son bloc `cadre` (règle, points, débord des pièces provisoires) ; un champ nouveau, qui ne mesure rien.
 AJOUTS = AJOUTS + ("cameras/*/cadre",)

@@ -120,20 +120,26 @@ ARTEFACT = "fr3d/articulations/enveloppes.json"
 #     valent le neutre déclaré du champ (congé 0, échelle 1 : une entrée neutre et une entrée absente donnent la même
 #     charnière) ;
 #   - scalaire : sa valeur. Flottants arrondis à 1e-9.
-# Aujourd'hui : charniere, butee_flexion, butee_extension_deg, butee_pouce, conges_joues, echelles_charnieres, segments
-# (reductions_axes en était aussi, jusqu'à son retrait, § 14.8). Chaque composante est hachée à part (SHA-256 du JSON canonique : clés
+# Aujourd'hui : rayons, charniere, butee_flexion, butee_extension_deg, butee_pouce, conges_joues, echelles_charnieres,
+# charniere_compacte, charnieres_compactes, segments, retraits_phalanges, jeu_minimal_cm (reductions_axes en était aussi,
+# jusqu'à son retrait, § 14.8). Version 3 (FR3DV2-30, plats et alésage) : la v2 ne voyait ni les méplats des phalanges
+# (retraits_phalanges : les phalanges n'étaient pas dans la signature) ni le jeu minimal (une constante de module,
+# lue par `rayon_alesage` hors de Parametres) ; les deux sont désormais des champs déclarés, et l'oracle lit les
+# méplats sur la phalange construite — d'où `rayons`, qu'il nomme aussi (le méplat est taillé dans ce rayon).
+# Chaque composante est hachée à part (SHA-256 du JSON canonique : clés
 # triées, séparateurs compacts), pour que le contrôle dise laquelle diffère ; les valeurs sont gardées dans le fichier
 # pour qu'il dise aussi quel champ.
 #
 # Ce qui dit qu'un champ EST un paramètre de charnière, indépendamment de la marque : `champs_hors_empreinte` change
 # chaque champ de `Parametres`, un à un, et regarde si la forme d'une charnière dans son propre repère change (les
-# pièces que `b5_main.charniere` construit, rejouées dans un repère fixe : `signature_charnieres`) ; si oui, l'empreinte
+# pièces que `b5_main.charniere` construit et les méplats des phalanges, rejoués dans un repère fixe :
+# `signature_charnieres`) ; si oui, l'empreinte
 # doit changer aussi. Le test `test_tout_champ_de_charniere_entre_dans_l_empreinte` exige que la liste soit vide.
 #
-# Ce qu'elle NE couvre PAS : les champs de `Parametres` qui ne changent aucune charnière (longueur_main, rayons des
-# phalanges, paume, pouce, facteurs_doigts…), le CODE qui construit les pièces, la silhouette (couverte par son propre
+# Ce qu'elle NE couvre PAS : les champs de `Parametres` qui ne changent aucune charnière (longueur_main, rayon_mc,
+# paume, pouce, facteurs_doigts…), le CODE qui construit les pièces, la silhouette (couverte par son propre
 # bundle_sha256), les autres modules d'articulation. Un changement là ne fait pas échouer ce contrôle.
-VERSION_EMPREINTE = 2
+VERSION_EMPREINTE = 3
 PRODUCTEUR_VOLUMIQUE = "fr3d/blender/enveloppes.py"
 PRODUCTEUR_SURFACIQUE = "fr3d/blender/enveloppes_surface.py"
 
@@ -192,26 +198,49 @@ def empreinte_charnieres(params=None) -> dict:
 
 
 # --- ce qu'est un paramètre de charnière, indépendamment de la marque (le contrôle de l'empreinte)
+LONGUEUR_PHALANGE_CANONIQUE_CM = 10.0   # signature des méplats : longueur fixe (plus longue que toute phalange)
+
+
+def _sha_maillage(m) -> list:
+    return [[[round(c, 9) + 0.0 for c in s] for s in m.sommets], [list(f) for f in m.faces]]
+
+
 def signature_charnieres(params) -> dict:
     """{charnière : SHA-256 de ses pièces dans son PROPRE repère} : chaque appel de `b5_main.charniere` fait en
     construisant la main est rejoué avec J = 0 et (a, n, k) = la base canonique, mêmes autres arguments ; les sommets
     (arrondis à 1e-9) et les faces sont hachés. Position et orientation de la charnière n'y entrent pas : une longueur
-    de phalange ou un repère qui change ne change pas la signature ; une cote, une butée, un congé, une échelle oui."""
+    de phalange ou un repère qui change ne change pas la signature ; une cote, une butée, un congé, une échelle, le jeu
+    minimal (l'alésage) oui.
+
+    FR3DV2-30 (empreinte, plats) : la charnière ne s'arrête pas à ses pièces — la phalange mobile y porte des MÉPLATS
+    (§ 18, `b5_main._barre_retraits`). Chaque phalange construite AVEC des méplats est rejouée de même dans un repère
+    canonique (départ en 0, direction x, axe de flexion z) sur une longueur fixe (LONGUEUR_PHALANGE_CANONIQUE_CM) et
+    hachée sous « <charnière>/phalange » (la charnière construite juste avant elle). Ce qui y entre : son rayon, la
+    face, la profondeur et la portée de chaque méplat (jeu minimal compris) ; pas sa longueur ni sa position. Une
+    phalange sans méplat (barre ronde) n'y entre pas : elle ne porte rien de la charnière."""
     from fr3d.articulations import b5_main as B5
-    orig = B5.charniere
+    orig, orig_barre = B5.charniere, B5._barre_retraits
     sig = {}
+    derniere = [None]
 
     def espion(prefixe, J, a, n, k, *args, **kw):
         loc = orig(prefixe, (0.0, 0.0, 0.0), (1.0, 0.0, 0.0), (0.0, 1.0, 0.0), (0.0, 0.0, 1.0), *args, **kw)
-        sig[prefixe] = _sha([[nom, os_, [[round(c, 9) + 0.0 for c in s] for s in m.sommets], [list(f) for f in m.faces]]
-                             for nom, os_, m in loc])
+        sig[prefixe] = _sha([[nom, os_, *_sha_maillage(m)] for nom, os_, m in loc])
+        derniere[0] = prefixe
         return orig(prefixe, J, a, n, k, *args, **kw)
 
-    B5.charniere = espion
+    def espion_barre(a, b, r, seg, k, retraits):
+        if retraits:
+            loc = orig_barre((0.0, 0.0, 0.0), (LONGUEUR_PHALANGE_CANONIQUE_CM, 0.0, 0.0), r, seg, (0.0, 0.0, 1.0),
+                             retraits)
+            sig[f"{derniere[0]}/phalange"] = _sha(_sha_maillage(loc))
+        return orig_barre(a, b, r, seg, k, retraits)
+
+    B5.charniere, B5._barre_retraits = espion, espion_barre
     try:
         B5._pieces_gauche(params)
     finally:
-        B5.charniere = orig
+        B5.charniere, B5._barre_retraits = orig, orig_barre
     return sig
 
 

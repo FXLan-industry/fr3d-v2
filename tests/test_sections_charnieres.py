@@ -325,22 +325,17 @@ class TestEchelle(unittest.TestCase):
     def test_homothetie_centree_sur_J(self):
         """Toutes les pièces de chaque charnière, ramenées par 1/s autour de J, retombent sur la charnière dessinée —
         l'homothétie du DESSIN (§ 15). § 18 : la règle du jeu minimal y fait UNE exception, l'alésage du tenon (jeu
-        radial gardé à 0,03, pas 0,03·s) : sans elle (JEU_MINIMAL_CM neutralisé) l'homothétie est exacte ; avec elle,
-        seuls les sommets de l'alésage diffèrent, de 0,03 − 0,03·s."""
-        jm = B5.JEU_MINIMAL_CM
-        B5.JEU_MINIMAL_CM = 0.0
-        try:
-            a = {c["nom"]: c for c in SC.toutes("L", self.p1)}
-            b = {c["nom"]: c for c in SC.toutes("L", self.ps)}
-        finally:
-            B5.JEU_MINIMAL_CM = jm
+        radial gardé à 0,03, pas 0,03·s) : sans elle (Parametres.jeu_minimal_cm = 0) l'homothétie est exacte ; avec
+        elle, seuls les sommets de l'alésage diffèrent, de 0,03 − 0,03·s."""
+        a = {c["nom"]: c for c in SC.toutes("L", replace(self.p1, jeu_minimal_cm=0.0))}
+        b = {c["nom"]: c for c in SC.toutes("L", replace(self.ps, jeu_minimal_cm=0.0))}
         for n, A in a.items():
             B = b[n]
             np.testing.assert_allclose((B["triangles"] - B["J"]) / self.S, A["triangles"] - A["J"], atol=1e-12,
                                        err_msg=n)
             # avec la règle : seul l'alésage s'écarte de l'homothétie, et de la quantité attendue
             ecart = np.abs(self.b[n]["triangles"] - B["triangles"]).max()
-            attendu = B5.JEU_MINIMAL_CM - 0.03 * self.S      # jeu radial dessiné 0,03 (B5 et compacte), × s
+            attendu = B5.PARAMS.jeu_minimal_cm - 0.03 * self.S      # jeu radial dessiné 0,03 (B5 et compacte), × s
             self.assertLessEqual(ecart, attendu + 1e-12, n)
 
     def test_ce_qui_ne_bouge_pas(self):

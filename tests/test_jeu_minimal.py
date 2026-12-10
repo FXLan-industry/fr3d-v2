@@ -19,6 +19,19 @@ class TestJeuMinimal(unittest.TestCase):
         self.assertEqual(cm.PLANCHER_CM, 1e-3)
         self.assertGreater(J.JEU_MINIMAL_CM, 10 * cm.PLANCHER_CM)
 
+    def test_le_parametre_est_la_regle(self):
+        """FR3DV2-30 (empreinte) : la géométrie lit son jeu minimal dans les paramètres (`Parametres.jeu_minimal_cm`,
+        un paramètre de charnière, dans l'empreinte d'enveloppes.json) ; le contrôle garde la règle (son seuil). Ils
+        coïncident ; le module B5 n'a plus de constante de jeu minimal (une constante échappait à l'empreinte)."""
+        self.assertEqual(B5.PARAMS.jeu_minimal_cm, J.JEU_MINIMAL_CM)
+        self.assertFalse(hasattr(B5, "JEU_MINIMAL_CM"))
+        # le paramètre agit : à 0, l'alésage des charnières mises à l'échelle revient à 0,03·s et le contrôle le voit
+        p = replace(B5.PARAMS, jeu_minimal_cm=0.0)
+        radial = J.jeux_radiaux_aux_axes(p)
+        for nom, s in B5.PARAMS.echelles_charnieres:
+            self.assertAlmostEqual(radial[nom], 0.03 * s, places=9, msg=nom)
+        self.assertTrue(all(abs(x - 0.03) < 1e-9 for x in J.jeux_radiaux_aux_axes().values()))
+
     def test_charnieres_lues_sur_leur_construction(self):
         """Toutes les charnières de la main, et rien que celles que `charniere` construit (espion), avec leurs os et
         leurs butées dessinées ; une charnière de plus dans la construction est vue sans toucher au contrôle."""
@@ -39,7 +52,7 @@ class TestJeuMinimal(unittest.TestCase):
             out = orig(p)
             r = B5.repere()
             return out + B5.charniere("essai_xyz", (0.0, 0.0, 50.0), r["u"], r["w"], r["v"], p.charniere, 30.0, 0.5,
-                                      "main", "index_p1", p.segments)
+                                      "main", "index_p1", p.segments, jeu_minimal=p.jeu_minimal_cm)
         B5._pieces_gauche = une_de_plus
         try:
             self.assertIn("essai_xyz", [c["nom"] for c in J.charnieres_definies()])

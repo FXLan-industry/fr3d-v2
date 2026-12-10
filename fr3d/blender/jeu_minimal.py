@@ -6,7 +6,7 @@
 Retirer de la matière ne peut qu'améliorer la marge ; on la remesure quand même, par charnière touchée. Les
 charnières touchées sont lues sur B5, pas listées ici : celles qui portent un retrait de phalange
 (`Parametres.retraits_phalanges`) et celles dont l'alésage est agrandi par la règle (`b5_main.rayon_alesage` : jeu
-radial dessiné sous `JEU_MINIMAL_CM`). Pour chacune, des deux côtés, la règle de mesure de la charnière, inchangée
+radial dessiné sous `Parametres.jeu_minimal_cm`). Pour chacune, des deux côtés, la règle de mesure de la charnière, inchangée
 (`echelle_charnieres.Mesureur.exces` : § 2, § 6.1 / § 13 pour les MCP, § 6.2 exacte à la commissure) :
 - « avant » : B5 sans les retraits et sans la règle de l'alésage (l'état `c8734a4`) ;
 - « après » : B5 tel qu'il est.
@@ -50,7 +50,7 @@ def arguments():
 def touchees(p=B5.PARAMS) -> list[str]:
     retraits = {n for n, _, _ in p.retraits_lus()}
     toutes = {f"{d}_{j}" for d in B5.DOIGTS for j in B5.JOINTS} | {"pouce_mcp", "pouce_ip"}
-    alesage = {n for n in toutes if p.dessin(n).a_l_echelle(p.echelle_charniere(n)).jeu_radial < B5.JEU_MINIMAL_CM}
+    alesage = {n for n in toutes if p.dessin(n).a_l_echelle(p.echelle_charniere(n)).jeu_radial < p.jeu_minimal_cm}
     return sorted(retraits | alesage)
 
 
@@ -95,16 +95,12 @@ def main():
         journal(f"{cote} : peau lue")
     m = SC.marge_depuis_maillage(aretes)
     noms = touchees()
-    res = {"charnieres": noms, "marge_cm": m, "silhouette": s_info, "jeu_minimal_cm": B5.JEU_MINIMAL_CM,
+    res = {"charnieres": noms, "marge_cm": m, "silhouette": s_info, "jeu_minimal_cm": B5.PARAMS.jeu_minimal_cm,
            "retraits_phalanges": [list(x) for x in B5.PARAMS.retraits_phalanges]}
     res["apres"] = mesurer(mes, B5.PARAMS, m, noms)
     journal("après mesuré")
-    jm = B5.JEU_MINIMAL_CM
-    B5.JEU_MINIMAL_CM = 0.0          # l'alésage d'avant (jeu radial 0,03·s) — la règle lit ce global à la construction
-    try:
-        res["avant"] = mesurer(mes, replace(B5.PARAMS, retraits_phalanges=()), m, noms)
-    finally:
-        B5.JEU_MINIMAL_CM = jm
+    # l'état d'avant : alésage à jeu radial 0,03·s (jeu minimal 0) et sans méplats — deux paramètres de B5
+    res["avant"] = mesurer(mes, replace(B5.PARAMS, retraits_phalanges=(), jeu_minimal_cm=0.0), m, noms)
     journal("avant mesuré")
     res["epaisseurs"] = {}
     for n in noms:

@@ -235,6 +235,7 @@
           0.021
         ]
       ],
+      "jeu_minimal_cm": 0.03,
       "couplage": {
         "ipd_ipp": 0.7,
         "mcp_ipp": 0.9,

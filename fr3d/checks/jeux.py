@@ -32,7 +32,10 @@ from __future__ import annotations
 
 import math
 
-from fr3d.articulations.b5_main import JEU_MINIMAL_CM  # noqa: E402  (0,03 cm, la règle est écrite dans B5)
+# LA RÈGLE (Pepper, § 18), le seuil du contrôle. La géométrie de B5 lit son propre paramètre,
+# `b5_main.Parametres.jeu_minimal_cm` (alésage, portée des méplats) ; le contrôle ne le lit PAS : un paramètre mis à 0
+# ne doit pas rendre le contrôle aveugle. `tests/test_jeu_minimal.py::test_le_parametre_est_la_regle` exige l'égalité.
+JEU_MINIMAL_CM = 0.03
 # le seuil est inclusif ; cette tolérance absorbe seulement l'arrondi des flottants (un jeu dessiné à 0,03 relu
 # 0,029999999999), elle n'est pas un jeu : 1e-9 cm, six ordres sous le détecteur de contact
 TOLERANCE_FLOTTANTE_CM = 1e-9
