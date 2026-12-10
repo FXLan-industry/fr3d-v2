@@ -418,3 +418,47 @@ pas de la peau.
 
 **Excès de la MCP** : `E = max(E_peau, E_voisine)`, les deux publiés ; `E_peau = max (h + m − s)` sur les plans et les
 directions avec peau ; `E_voisine = max (m − g)` sur les plans et les voisines. Elle **tient** si `E ≤ 0`.
+
+### 6.2 La règle à la commissure
+
+**Quand elle s'applique** : à un plan d'une charnière **hors MCP** dont la peau de doigt est incomplète (§ 1.6 :
+`peau_incomplete`, ou `avant_commissure` pour un plan dont la charnière a d'autres plans sur le doigt) — la tranche est
+à cheval sur la commissure. Ce sont, au § 4.1, les plans proximaux de **l'IP du pouce** et de **l'IPP de
+l'auriculaire** (ξ < −0,41 cm).
+
+**Une borne basse suffit si elle est ≥ m.** La question posée est « la charnière tient-elle ? ». Une borne basse prouvée
+(révision 1, 2) **≥ m** — c'est-à-dire un excès d'au moins une marge — y répond déjà : **non**, et l'ordre de grandeur
+est connu. Une mesure exacte n'est demandée que si la borne est **sous m**. Conséquence, sans autre mesure :
+- **IPP de l'auriculaire** : borne ≥ 0,3735 cm (G), ≥ 0,3757 (D), ≥ m : **elle ne tient pas** ; **elle n'est pas
+  remesurée** (décision de Pepper : pas de mesure pour le plaisir). Le congé (§ 8) la relit avec la même borne, sur les
+  mêmes plans exploitables, sans la règle de la commissure ;
+- **IP du pouce** : borne ≥ 0,1992 (G), ≥ 0,2031 (D), **sous m** : la **mesure exacte** est faite, avec la règle
+  ci-dessous.
+
+**La règle, plan par plan, dans la zone de la commissure.**
+- **Section** : la section complète de la main (les triangles de la main, § 6.1) par le plan normal à l'axe local du
+  doigt de peau `a_s` à la station (§ 1.5 : la ligne médiane et son axe existent tant que la station est sur la
+  branche ; un plan avant la commissure prend la station sur l'axe prolongé, comme au § 6.1).
+- **Centre** : la charnière est rigide et droite ; elle est centrée sur son doigt là où le doigt existe. Son centre dans
+  un plan de la commissure est **sur la droite des moindres carrés des centres des plans complets de la même tranche**
+  (§ 1.5 : centroïdes de section), prolongée. Le centroïde de la section de la main n'est **pas** pris : il est tiré
+  vers la palmure.
+- **Côté libre et côté palmé, direction par direction** : la demi-droite depuis le centre dans la direction θ ; sa
+  première intersection avec la section de la main, à moins de 1,5 cm :
+  - sur un triangle **de la branche du doigt** : c'est le **côté libre**, la peau du doigt — `e = h + m − s`, comme au
+    § 2 ;
+  - sur un triangle **hors de la branche** (palmure, paume) : c'est le **côté palmé**, la **surface de la commissure** —
+    `e = h + m − s`, avec `s` la distance à cette surface dans la direction θ ;
+  - **aucune** intersection à moins de 1,5 cm : la direction file dans l'épaisseur de la palmure. Le point de la
+    charnière dans cette direction, `X = c + h(θ) u_θ`, est dans la main ; son dégagement est sa **plus petite distance
+    à la section de la main** `d(X)` (la surface de la commissure la plus proche, quelle que soit sa direction) :
+    `e = m − d(X)`.
+- **Excès de la charnière** : le maximum de `e` sur **tous** ses plans (complets : § 2 ; commissure : cette règle). Les
+  deux côtés sont publiés à part (`E_libre`, `E_palmé`), avec le nombre de directions de chaque espèce.
+
+**Orientation du pouce pour cette mesure** (conséquence du point 5, § 10) : `e_ℓ` n'est plus lu sur la section. C'est
+**l'axe de la charnière de B5** (`k` des pièces montées, § 1.2) porté sur la peau par le **repère de la main** :
+`(u, v, w)` de B5 ↦ `(u_s, v_s, w_s)` de la peau, avec `v_s` = la radio-cubitale de la peau (§ 1.5), `u_s` = la
+direction de `W_c` au centroïde des bases des quatre doigts longs, rendue orthogonale à `v_s`, `w_s` complétant le
+trièdre avec la même orientation que B5. `k` porté est projeté dans le plan de la section. Le balayage des orientations
+(§ 1.5, pas de 5°) est publié comme avant.
