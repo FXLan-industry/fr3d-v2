@@ -1812,3 +1812,26 @@ autres inchangées depuis § 19.2).
 
 `build.controles_enveloppes` seul : FR3DV2-24 1 à 8, FR3DV2-26 9, vue, scène du balayage **OK** ; « FR3DV2-30 — 10 » :
 **succès inattendu** de l'échec attendu — le marqueur est retiré au § 20.4.
+
+### 20.4 Marqueurs d'échec attendu retirés (FR3DV2-30)
+
+Les deux marqueurs de FR3DV2-30, retirés **parce que le contrôle passe** (pas avant) :
+
+- `build.py`, étape « FR3DV2-30 — 10 » : redevient un contrôle ordinaire (`controle_empreinte_charnieres`, un écart =
+  une erreur) ;
+- `tests/test_empreinte_enveloppes.py::TestArtefactPublie` : `@unittest.expectedFailure` retiré.
+
+Vérifié : `build.controles_enveloppes` seul, **12 étapes OK, 0 échec** (dont « FR3DV2-30 — 10 ») ;
+`test_*enveloppe*.py` **125 tests OK**, aucun échec attendu, aucun succès inattendu. Il n'y avait aucun autre marqueur
+lié à FR3DV2-30 dans `build.py` ni `tests/`.
+
+**Restent marqués, inchangés** : les deux oppositions de **FR3DV2-27** (`tests/test_main.py`, deux
+`expectedFailure` ; étape du build § 10.11 qui exige leur échec) — elles appartiennent au ticket suivant.
+`test_main.py` : 59 tests, OK (2 échecs attendus).
+
+### 20.5 Ce qui reste
+
+- Le **build complet**, une fois, dans la session finale : attendu vert avec seulement les deux échecs attendus de
+  FR3DV2-27 ; puis la fusion (Pepper).
+- Rien touché à la géométrie (ni `s`, ni l'axe, ni les butées, ni les longueurs, ni le plancher 0,10, ni la marge
+  0,21) ; la MCP de l'auriculaire reste à 0,87 provisoire (FR3DV2-27).

@@ -1,7 +1,7 @@
 """FR3DV2-30 : empreinte des paramètres de charnière dans enveloppes.json (fr3d.checks.enveloppes).
 
 L'empreinte se calcule à un seul endroit (`empreinte_charnieres`) ; le contrôle (`controle_empreinte_charnieres`) la
-compare à celle du build. Sur le fichier publié, il est en ÉCHEC ATTENDU (FR3DV2-30) jusqu'à la régénération.
+compare à celle du build. Sur le fichier publié, il passe depuis la régénération sur 08aa471 (empreinte v3).
 """
 import copy
 import json
@@ -253,12 +253,9 @@ class TestArtefactPublie(unittest.TestCase):
     def setUp(self):
         self.art = json.loads((RACINE / ce.ARTEFACT).read_text(encoding="utf-8"))
 
-    @unittest.expectedFailure
     def test_enveloppes_json_porte_l_empreinte_du_build(self):
-        """ÉCHEC ATTENDU (FR3DV2-30) : enveloppes.json a été calculé avant l'empreinte (aucune empreinte, et la v2
-        générique a une autre forme), sans le congé des joues ni les échelles de charnière. À la régénération, ce test
-        PASSE : retirer `expectedFailure` ici et le marqueur de l'étape « FR3DV2-30 — 10 » de build.py (un succès
-        inattendu fait échouer le build)."""
+        """FR3DV2-30 : enveloppes.json porte l'empreinte (v3) des paramètres de charnière du build — régénéré sur
+        08aa471 (doc § 20.3). Un paramètre de charnière, un méplat ou le jeu minimal changé sans régénération : rouge."""
         lignes, err = ce.controle_empreinte_charnieres(self.art)
         self.assertEqual(err, [], "FR3DV2-30 : " + " | ".join(err))
 
