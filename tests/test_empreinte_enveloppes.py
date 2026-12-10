@@ -1,7 +1,7 @@
 """FR3DV2-30 : empreinte des paramètres de charnière dans enveloppes.json (fr3d.checks.enveloppes).
 
 L'empreinte se calcule à un seul endroit (`empreinte_charnieres`) ; le contrôle (`controle_empreinte_charnieres`) la
-compare à celle du build. Sur le fichier publié, il passe depuis la régénération sur 08aa471 (empreinte v3).
+compare à celle du build. Sur le fichier publié, il passe depuis la régénération sur 599db57 (empreinte v4, FR3DV2-27).
 """
 import copy
 import json
@@ -384,12 +384,10 @@ class TestArtefactPublie(unittest.TestCase):
     def setUp(self):
         self.art = json.loads((RACINE / ce.ARTEFACT).read_text(encoding="utf-8"))
 
-    @unittest.expectedFailure
     def test_enveloppes_json_porte_l_empreinte_du_build(self):
-        """ÉCHEC ATTENDU (FR3DV2-27) : enveloppes.json porte l'empreinte v3 ; le build calcule la v4 (pièces de B5 au
-        repos : liste, os porteur, géométrie). À la régénération sur la géométrie de main, ce test PASSE : retirer
-        `expectedFailure` ici et le marqueur de l'étape « FR3DV2-30 — 10 » de build.py (un succès inattendu fait
-        échouer le build)."""
+        """FR3DV2-27 : enveloppes.json porte l'empreinte (v4) du build — régénéré sur 599db57 (méthode FR3DV2-27
+        § 6.3). Un paramètre de charnière, une pièce de B5 (ajoutée, retirée, changée d'os ou de forme) changé sans
+        régénération : rouge."""
         lignes, err = ce.controle_empreinte_charnieres(self.art)
         self.assertEqual(err, [], "FR3DV2-30 : " + " | ".join(err))
 

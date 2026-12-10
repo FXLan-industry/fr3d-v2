@@ -507,4 +507,27 @@ Ce que la v4 ne couvre toujours pas : la silhouette (son `bundle_sha256`), les a
 champs de B5 qui ne changent aucune pièce au repos (amplitudes, cibles : lus par la cinématique).
 
 Marqueurs d'échec attendu (comme FR3DV2-30) jusqu'à la régénération : `build.py` « FR3DV2-30 — 10 » et
-`TestArtefactPublie` (`expectedFailure`) — `enveloppes.json` porte la v3, le build calcule la v4.
+`TestArtefactPublie` (`expectedFailure`) — `enveloppes.json` portait la v3, le build calculait la v4 (commit
+`599db57`). Retirés au § 6.3, **parce que le contrôle passe**.
+
+### 6.3 Une régénération unique sur la géométrie de `main` : contenu identique, seule l'empreinte change
+
+Une fois, cache neuf (hors dépôt), géométrie de `599db57` = celle de `main` (`484dd3d` : B5 inchangé depuis) :
+`python fr3d/blender/enveloppes_lancer.py --refs … --bundle … --mesures <hors dépôt>/enveloppes.json --cache <neuf>
+--processus 14` (Blender 4.5.9, **5 202 s** : prep 201 s ; niveaux 1 357 s, 525 tâches ; plan **42 paires retenues,
+niveau 3 pour 30** (identique) ; niveau 3 1 002 s, 421 tâches ; essai de la règle d'arrêt 2 504 s, 1 030 tâches ;
+assemblage), puis copié tel quel et `python -m fr3d.checks.enveloppes --vue` (vue `epaisseurs_vue.md` **identique**).
+Rien retouché à la main.
+
+**Comparaison valeur par valeur** avec l'`enveloppes.json` de `main` (blob `67c486c`, toutes les feuilles du JSON hors
+`empreintes_charnieres`, script `comparer_enveloppes.py` hors dépôt) : **281 399 feuilles avant, 281 399 après,
+281 399 comparées ; 137 différentes, et les 137 sont des durées de calcul** (`durees/*_s` : 5,
+`paires/<paire>/niveaux/<n>/duree_s` : 132) ; **0 différence de contenu**, aucune feuille ajoutée ni retirée.
+
+L'empreinte, seule à changer : `fr3d/blender/enveloppes.py` v3 `565537738967…` → **v4
+`31775cb83dd011a69d4e0d3b51ecad7b3775bfccbdfd38cfc6921d0e576b42db`**, 13 composantes (les 12 de la v3, inchangées, et
+`ossature_main 7f6a97b5ca1b`, 126 pièces) — calculée dans Blender, **identique** à celle que le build recalcule en
+Python : la forme canonique au micron est stable d'un interpréteur à l'autre.
+
+Marqueurs retirés : `build.py` « FR3DV2-30 — 10 » redevient un contrôle ordinaire ; `TestArtefactPublie` sans
+`expectedFailure`.
