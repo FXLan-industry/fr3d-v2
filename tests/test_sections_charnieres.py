@@ -3,12 +3,15 @@ pièces montées, la géométrie plane, l'excès ; et l'artefact, s'il existe, r
 import json
 import math
 import unittest
+from dataclasses import replace
 from pathlib import Path
 
 import numpy as np
 
 from fr3d.articulations import b5_main as B5
+from fr3d.checks import maillage
 from fr3d.checks import sections_charnieres as SC
+from fr3d.mesh.primitives import cylindre
 
 RACINE = Path(__file__).resolve().parents[1]
 CHEMIN = RACINE / "fr3d/articulations/sections_charnieres.json"
@@ -101,11 +104,15 @@ class TestCharniere(unittest.TestCase):
     def test_rayon_de_section_au_plan_de_l_axe(self):
         """§ 1.2 : au plan de l'axe, latéral = bout de l'axe (j1 + dépassement = 0,60) ; dans le plan de flexion, le
         tenon (0,30) ; en diagonale, les joues (≈ 0,78 à 45°)."""
-        c = self.chs["index_ipp"]
+        # la charnière du § 1.2 : sans congé (B5 de 3f93800) ; avec le congé maximal (§ 8), la diagonale tombe à 0,74
+        c = {x["nom"]: x for x in SC.toutes("L", replace(B5.PARAMS, conges_joues=()))}["index_ipp"]
         h = SC.rayons_charniere(c, np.array([0.0]))[0]
         self.assertAlmostEqual(h[0], 0.60, places=6)
         self.assertAlmostEqual(h[18], 0.30, delta=0.002)
         self.assertGreater(h[9], 0.75)
+        h = SC.rayons_charniere(self.chs["index_ipp"], np.array([0.0]))[0]
+        self.assertAlmostEqual(h[0], 0.60, places=6)
+        self.assertLess(h[9], 0.75)
 
     def test_cote_droit_miroir(self):
         d = {c["nom"]: c for c in SC.toutes("R")}
@@ -120,6 +127,61 @@ class TestCharniere(unittest.TestCase):
         self.assertAlmostEqual(self.chs["index_ipp"]["sigma_J"], L[2] + L[3], places=6)
         L = B5.PARAMS.longueurs("pouce")
         self.assertAlmostEqual(self.chs["pouce_mcp"]["sigma_J"], L[1] + L[2], places=6)
+
+
+class TestConge(unittest.TestCase):
+    """§ 8 : le congé de l'arête extérieure des joues — ce qui change (le coin diagonal) et ce qui ne bouge pas."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.p0 = replace(B5.PARAMS, conges_joues=())
+        cls.pmax = replace(B5.PARAMS, conges_joues=tuple((SC.nom_charniere(d, j), B5.PARAMS.charniere.epaisseur_joue)
+                                                         for d, j in SC.CHARNIERES))
+        cls.av = {c["nom"]: c for c in SC.toutes("L", cls.p0)}
+        cls.ap = {c["nom"]: c for c in SC.toutes("L", cls.pmax)}
+
+    def test_sans_conge_identique(self):
+        """conge = 0 : la joue est le cylindre d'avant, sommet pour sommet."""
+        ch = B5.PARAMS.charniere
+        for cote, (z0, z1) in ((1, (ch.j0, ch.j1)), (-1, (-ch.j1, -ch.j0))):
+            self.assertEqual(B5.joue(ch, 0.0, cote, 32).empreinte(),
+                             cylindre(ch.distance_pont, z0, z1, 32).empreinte())
+
+    def test_joue_fermee(self):
+        ch = B5.PARAMS.charniere
+        for f in (0.05, 0.2):
+            for cote in (1, -1):
+                self.assertEqual(maillage.controler(B5.joue(ch, f, cote, 32)), [])
+
+    def test_conge_maximal_borne(self):
+        with self.assertRaises(ValueError):
+            B5.joue(B5.PARAMS.charniere, 0.21, 1, 32)
+
+    def test_invariants(self):
+        """§ 8.3 : plan de flexion identique, rayon latéral 0,60, tranche inchangée ; le coin diagonal passe de 0,82 à
+        ≤ 0,76 (quart de cercle au plus loin à |(0,35 ; 0,43)| + 0,20 = 0,754, à la flèche des polygones près)."""
+        for nom in ("index_ipp", "pouce_ip", "majeur_mcp"):
+            a, b = self.av[nom], self.ap[nom]
+            self.assertAlmostEqual(a["xi_min"], b["xi_min"], places=9)
+            self.assertAlmostEqual(a["xi_max"], b["xi_max"], places=9)
+            xi = SC.plans(a)
+            ha, hb = SC.rayons_charniere(a, xi), SC.rayons_charniere(b, xi)
+            np.testing.assert_allclose(np.nan_to_num(ha[:, [18, 54]], nan=-1), np.nan_to_num(hb[:, [18, 54]], nan=-1),
+                                       atol=1e-9)
+            self.assertAlmostEqual(np.nanmax(hb[:, [0, 36]]), np.nanmax(ha[:, [0, 36]]), places=6)
+            self.assertAlmostEqual(np.nanmax(hb[:, [0, 36]]), 0.60, places=3)
+            self.assertGreater(np.nanmax(ha), 0.80)
+            self.assertLess(np.nanmax(hb), 0.76)
+        self.assertEqual(self.pmax.charniere, B5.Charniere())
+        self.assertEqual(self.pmax.butee_flexion, B5.PARAMS.butee_flexion)
+        self.assertEqual(self.pmax.butee_pouce, B5.PARAMS.butee_pouce)
+
+    @unittest.skipIf(ART is None or "selection" not in (ART or {}).get("revision2", {}), "sélection absente")
+    def test_conges_retenus(self):
+        """B5 porte exactement les rayons retenus au § 8.5 (artefact, `revision2.selection`)."""
+        voulu = {n: s["conge_cm"] for n, s in ART["revision2"]["selection"].items() if s["conge_cm"] > 0}
+        self.assertEqual(dict(B5.PARAMS.conges_joues), voulu)
+        self.assertTrue(ART["revision2"]["b5_porte_la_selection"])
 
 
 class TestExces(unittest.TestCase):

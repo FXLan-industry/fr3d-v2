@@ -212,8 +212,8 @@
      "+0.3": {
       "statut": "sans_peau_exploitable",
       "causes": {
-       "ok": 28,
-       "peau_incomplete": 4
+       "peau_incomplete": 4,
+       "ok": 28
       }
      }
     },
@@ -829,9 +829,9 @@
     "h_par_plan_et_direction": null,
     "plans_exploitables": 21,
     "causes_par_plan": {
+     "peau_incomplete": 6,
      "ok": 21,
-     "avant_commissure": 5,
-     "peau_incomplete": 6
+     "avant_commissure": 5
     },
     "statut": "sans_peau_exploitable",
     "cause": "avant_commissure+peau_incomplete",
@@ -1021,9 +1021,9 @@
     "h_par_plan_et_direction": null,
     "plans_exploitables": 23,
     "causes_par_plan": {
+     "peau_incomplete": 8,
      "ok": 23,
-     "avant_commissure": 1,
-     "peau_incomplete": 8
+     "avant_commissure": 1
     },
     "statut": "sans_peau_exploitable",
     "cause": "avant_commissure+peau_incomplete",
@@ -1253,8 +1253,8 @@
      "+0.3": {
       "statut": "sans_peau_exploitable",
       "causes": {
-       "ok": 31,
-       "peau_incomplete": 1
+       "peau_incomplete": 1,
+       "ok": 31
       }
      }
     },
@@ -1725,8 +1725,8 @@
      "+0.3": {
       "statut": "sans_peau_exploitable",
       "causes": {
-       "ok": 31,
-       "peau_incomplete": 1
+       "peau_incomplete": 1,
+       "ok": 31
       }
      }
     },
@@ -1874,9 +1874,9 @@
     "h_par_plan_et_direction": null,
     "plans_exploitables": 16,
     "causes_par_plan": {
+     "peau_incomplete": 4,
      "ok": 16,
-     "avant_commissure": 12,
-     "peau_incomplete": 4
+     "avant_commissure": 12
     },
     "statut": "sans_peau_exploitable",
     "cause": "avant_commissure+peau_incomplete",
@@ -2066,8 +2066,8 @@
     "h_par_plan_et_direction": null,
     "plans_exploitables": 24,
     "causes_par_plan": {
-     "ok": 24,
-     "peau_incomplete": 8
+     "peau_incomplete": 8,
+     "ok": 24
     },
     "statut": "sans_peau_exploitable",
     "cause": "peau_incomplete",
@@ -2857,6 +2857,2374 @@
     "annulaire-auriculaire": 0.6,
     "auriculaire-annulaire": 0.6,
     "pouce-index": 3.917
+   },
+   "grille_conge": {
+    "index_mcp": [
+     {
+      "conge_cm": 0.0,
+      "statut": "mesuree",
+      "exces_cm": 0.5059,
+      "h_diag_max_cm": 0.8203
+     },
+     {
+      "conge_cm": 0.01,
+      "statut": "mesuree",
+      "exces_cm": 0.5037,
+      "h_diag_max_cm": 0.8203
+     },
+     {
+      "conge_cm": 0.02,
+      "statut": "mesuree",
+      "exces_cm": 0.4995,
+      "h_diag_max_cm": 0.8203
+     },
+     {
+      "conge_cm": 0.03,
+      "statut": "mesuree",
+      "exces_cm": 0.4949,
+      "h_diag_max_cm": 0.8193
+     },
+     {
+      "conge_cm": 0.04,
+      "statut": "mesuree",
+      "exces_cm": 0.4903,
+      "h_diag_max_cm": 0.8166
+     },
+     {
+      "conge_cm": 0.05,
+      "statut": "mesuree",
+      "exces_cm": 0.4857,
+      "h_diag_max_cm": 0.813
+     },
+     {
+      "conge_cm": 0.06,
+      "statut": "mesuree",
+      "exces_cm": 0.4811,
+      "h_diag_max_cm": 0.8093
+     },
+     {
+      "conge_cm": 0.07,
+      "statut": "mesuree",
+      "exces_cm": 0.4765,
+      "h_diag_max_cm": 0.8057
+     },
+     {
+      "conge_cm": 0.08,
+      "statut": "mesuree",
+      "exces_cm": 0.4719,
+      "h_diag_max_cm": 0.8018
+     },
+     {
+      "conge_cm": 0.09,
+      "statut": "mesuree",
+      "exces_cm": 0.4673,
+      "h_diag_max_cm": 0.7977
+     },
+     {
+      "conge_cm": 0.1,
+      "statut": "mesuree",
+      "exces_cm": 0.4627,
+      "h_diag_max_cm": 0.7936
+     },
+     {
+      "conge_cm": 0.11,
+      "statut": "mesuree",
+      "exces_cm": 0.4581,
+      "h_diag_max_cm": 0.7895
+     },
+     {
+      "conge_cm": 0.12,
+      "statut": "mesuree",
+      "exces_cm": 0.4535,
+      "h_diag_max_cm": 0.7854
+     },
+     {
+      "conge_cm": 0.13,
+      "statut": "mesuree",
+      "exces_cm": 0.4489,
+      "h_diag_max_cm": 0.7812
+     },
+     {
+      "conge_cm": 0.14,
+      "statut": "mesuree",
+      "exces_cm": 0.4443,
+      "h_diag_max_cm": 0.7771
+     },
+     {
+      "conge_cm": 0.15,
+      "statut": "mesuree",
+      "exces_cm": 0.4399,
+      "h_diag_max_cm": 0.773
+     },
+     {
+      "conge_cm": 0.16,
+      "statut": "mesuree",
+      "exces_cm": 0.4356,
+      "h_diag_max_cm": 0.7689
+     },
+     {
+      "conge_cm": 0.17,
+      "statut": "mesuree",
+      "exces_cm": 0.4312,
+      "h_diag_max_cm": 0.7648
+     },
+     {
+      "conge_cm": 0.18,
+      "statut": "mesuree",
+      "exces_cm": 0.4269,
+      "h_diag_max_cm": 0.7607
+     },
+     {
+      "conge_cm": 0.19,
+      "statut": "mesuree",
+      "exces_cm": 0.4226,
+      "h_diag_max_cm": 0.7566
+     },
+     {
+      "conge_cm": 0.2,
+      "statut": "mesuree",
+      "exces_cm": 0.4187,
+      "h_diag_max_cm": 0.7525
+     }
+    ],
+    "index_ipp": [
+     {
+      "conge_cm": 0.0,
+      "statut": "mesuree",
+      "exces_cm": 0.2528,
+      "h_diag_max_cm": 0.8203
+     },
+     {
+      "conge_cm": 0.01,
+      "statut": "mesuree",
+      "exces_cm": 0.2528,
+      "h_diag_max_cm": 0.8203
+     },
+     {
+      "conge_cm": 0.02,
+      "statut": "mesuree",
+      "exces_cm": 0.2528,
+      "h_diag_max_cm": 0.8203
+     },
+     {
+      "conge_cm": 0.03,
+      "statut": "mesuree",
+      "exces_cm": 0.2518,
+      "h_diag_max_cm": 0.8193
+     },
+     {
+      "conge_cm": 0.04,
+      "statut": "mesuree",
+      "exces_cm": 0.2491,
+      "h_diag_max_cm": 0.8166
+     },
+     {
+      "conge_cm": 0.05,
+      "statut": "mesuree",
+      "exces_cm": 0.2464,
+      "h_diag_max_cm": 0.813
+     },
+     {
+      "conge_cm": 0.06,
+      "statut": "mesuree",
+      "exces_cm": 0.2428,
+      "h_diag_max_cm": 0.8093
+     },
+     {
+      "conge_cm": 0.07,
+      "statut": "mesuree",
+      "exces_cm": 0.2391,
+      "h_diag_max_cm": 0.8057
+     },
+     {
+      "conge_cm": 0.08,
+      "statut": "mesuree",
+      "exces_cm": 0.2355,
+      "h_diag_max_cm": 0.8018
+     },
+     {
+      "conge_cm": 0.09,
+      "statut": "mesuree",
+      "exces_cm": 0.2324,
+      "h_diag_max_cm": 0.7977
+     },
+     {
+      "conge_cm": 0.1,
+      "statut": "mesuree",
+      "exces_cm": 0.2286,
+      "h_diag_max_cm": 0.7936
+     },
+     {
+      "conge_cm": 0.11,
+      "statut": "mesuree",
+      "exces_cm": 0.2248,
+      "h_diag_max_cm": 0.7895
+     },
+     {
+      "conge_cm": 0.12,
+      "statut": "mesuree",
+      "exces_cm": 0.221,
+      "h_diag_max_cm": 0.7854
+     },
+     {
+      "conge_cm": 0.13,
+      "statut": "mesuree",
+      "exces_cm": 0.2171,
+      "h_diag_max_cm": 0.7812
+     },
+     {
+      "conge_cm": 0.14,
+      "statut": "mesuree",
+      "exces_cm": 0.2133,
+      "h_diag_max_cm": 0.7771
+     },
+     {
+      "conge_cm": 0.15,
+      "statut": "mesuree",
+      "exces_cm": 0.2095,
+      "h_diag_max_cm": 0.773
+     },
+     {
+      "conge_cm": 0.16,
+      "statut": "mesuree",
+      "exces_cm": 0.2057,
+      "h_diag_max_cm": 0.7689
+     },
+     {
+      "conge_cm": 0.17,
+      "statut": "mesuree",
+      "exces_cm": 0.2018,
+      "h_diag_max_cm": 0.7648
+     },
+     {
+      "conge_cm": 0.18,
+      "statut": "mesuree",
+      "exces_cm": 0.1975,
+      "h_diag_max_cm": 0.7607
+     },
+     {
+      "conge_cm": 0.19,
+      "statut": "mesuree",
+      "exces_cm": 0.1934,
+      "h_diag_max_cm": 0.7566
+     },
+     {
+      "conge_cm": 0.2,
+      "statut": "mesuree",
+      "exces_cm": 0.1897,
+      "h_diag_max_cm": 0.7525
+     }
+    ],
+    "index_ipd": [
+     {
+      "conge_cm": 0.0,
+      "statut": "mesuree",
+      "exces_cm": 0.4331,
+      "h_diag_max_cm": 0.8203
+     },
+     {
+      "conge_cm": 0.01,
+      "statut": "mesuree",
+      "exces_cm": 0.4331,
+      "h_diag_max_cm": 0.8203
+     },
+     {
+      "conge_cm": 0.02,
+      "statut": "mesuree",
+      "exces_cm": 0.4331,
+      "h_diag_max_cm": 0.8203
+     },
+     {
+      "conge_cm": 0.03,
+      "statut": "mesuree",
+      "exces_cm": 0.4326,
+      "h_diag_max_cm": 0.8193
+     },
+     {
+      "conge_cm": 0.04,
+      "statut": "mesuree",
+      "exces_cm": 0.4303,
+      "h_diag_max_cm": 0.8166
+     },
+     {
+      "conge_cm": 0.05,
+      "statut": "mesuree",
+      "exces_cm": 0.4273,
+      "h_diag_max_cm": 0.813
+     },
+     {
+      "conge_cm": 0.06,
+      "statut": "mesuree",
+      "exces_cm": 0.4236,
+      "h_diag_max_cm": 0.8093
+     },
+     {
+      "conge_cm": 0.07,
+      "statut": "mesuree",
+      "exces_cm": 0.4199,
+      "h_diag_max_cm": 0.8057
+     },
+     {
+      "conge_cm": 0.08,
+      "statut": "mesuree",
+      "exces_cm": 0.4161,
+      "h_diag_max_cm": 0.8018
+     },
+     {
+      "conge_cm": 0.09,
+      "statut": "mesuree",
+      "exces_cm": 0.4123,
+      "h_diag_max_cm": 0.7977
+     },
+     {
+      "conge_cm": 0.1,
+      "statut": "mesuree",
+      "exces_cm": 0.4081,
+      "h_diag_max_cm": 0.7936
+     },
+     {
+      "conge_cm": 0.11,
+      "statut": "mesuree",
+      "exces_cm": 0.4039,
+      "h_diag_max_cm": 0.7895
+     },
+     {
+      "conge_cm": 0.12,
+      "statut": "mesuree",
+      "exces_cm": 0.3998,
+      "h_diag_max_cm": 0.7854
+     },
+     {
+      "conge_cm": 0.13,
+      "statut": "mesuree",
+      "exces_cm": 0.3956,
+      "h_diag_max_cm": 0.7812
+     },
+     {
+      "conge_cm": 0.14,
+      "statut": "mesuree",
+      "exces_cm": 0.3914,
+      "h_diag_max_cm": 0.7771
+     },
+     {
+      "conge_cm": 0.15,
+      "statut": "mesuree",
+      "exces_cm": 0.3872,
+      "h_diag_max_cm": 0.773
+     },
+     {
+      "conge_cm": 0.16,
+      "statut": "mesuree",
+      "exces_cm": 0.3831,
+      "h_diag_max_cm": 0.7689
+     },
+     {
+      "conge_cm": 0.17,
+      "statut": "mesuree",
+      "exces_cm": 0.3789,
+      "h_diag_max_cm": 0.7648
+     },
+     {
+      "conge_cm": 0.18,
+      "statut": "mesuree",
+      "exces_cm": 0.3747,
+      "h_diag_max_cm": 0.7607
+     },
+     {
+      "conge_cm": 0.19,
+      "statut": "mesuree",
+      "exces_cm": 0.3705,
+      "h_diag_max_cm": 0.7566
+     },
+     {
+      "conge_cm": 0.2,
+      "statut": "mesuree",
+      "exces_cm": 0.3664,
+      "h_diag_max_cm": 0.7525
+     }
+    ],
+    "majeur_mcp": [
+     {
+      "conge_cm": 0.0,
+      "statut": "mesuree",
+      "exces_cm": -0.1308,
+      "h_diag_max_cm": 0.8203
+     },
+     {
+      "conge_cm": 0.01,
+      "statut": "mesuree",
+      "exces_cm": -0.1308,
+      "h_diag_max_cm": 0.8203
+     },
+     {
+      "conge_cm": 0.02,
+      "statut": "mesuree",
+      "exces_cm": -0.1308,
+      "h_diag_max_cm": 0.8203
+     },
+     {
+      "conge_cm": 0.03,
+      "statut": "mesuree",
+      "exces_cm": -0.1308,
+      "h_diag_max_cm": 0.8193
+     },
+     {
+      "conge_cm": 0.04,
+      "statut": "mesuree",
+      "exces_cm": -0.1308,
+      "h_diag_max_cm": 0.8166
+     },
+     {
+      "conge_cm": 0.05,
+      "statut": "mesuree",
+      "exces_cm": -0.1308,
+      "h_diag_max_cm": 0.813
+     },
+     {
+      "conge_cm": 0.06,
+      "statut": "mesuree",
+      "exces_cm": -0.1308,
+      "h_diag_max_cm": 0.8093
+     },
+     {
+      "conge_cm": 0.07,
+      "statut": "mesuree",
+      "exces_cm": -0.1308,
+      "h_diag_max_cm": 0.8057
+     },
+     {
+      "conge_cm": 0.08,
+      "statut": "mesuree",
+      "exces_cm": -0.1308,
+      "h_diag_max_cm": 0.8018
+     },
+     {
+      "conge_cm": 0.09,
+      "statut": "mesuree",
+      "exces_cm": -0.1308,
+      "h_diag_max_cm": 0.7977
+     },
+     {
+      "conge_cm": 0.1,
+      "statut": "mesuree",
+      "exces_cm": -0.1308,
+      "h_diag_max_cm": 0.7936
+     },
+     {
+      "conge_cm": 0.11,
+      "statut": "mesuree",
+      "exces_cm": -0.1308,
+      "h_diag_max_cm": 0.7895
+     },
+     {
+      "conge_cm": 0.12,
+      "statut": "mesuree",
+      "exces_cm": -0.1308,
+      "h_diag_max_cm": 0.7854
+     },
+     {
+      "conge_cm": 0.13,
+      "statut": "mesuree",
+      "exces_cm": -0.1308,
+      "h_diag_max_cm": 0.7812
+     },
+     {
+      "conge_cm": 0.14,
+      "statut": "mesuree",
+      "exces_cm": -0.1308,
+      "h_diag_max_cm": 0.7771
+     },
+     {
+      "conge_cm": 0.15,
+      "statut": "mesuree",
+      "exces_cm": -0.1308,
+      "h_diag_max_cm": 0.773
+     },
+     {
+      "conge_cm": 0.16,
+      "statut": "mesuree",
+      "exces_cm": -0.1308,
+      "h_diag_max_cm": 0.7689
+     },
+     {
+      "conge_cm": 0.17,
+      "statut": "mesuree",
+      "exces_cm": -0.1308,
+      "h_diag_max_cm": 0.7648
+     },
+     {
+      "conge_cm": 0.18,
+      "statut": "mesuree",
+      "exces_cm": -0.1308,
+      "h_diag_max_cm": 0.7607
+     },
+     {
+      "conge_cm": 0.19,
+      "statut": "mesuree",
+      "exces_cm": -0.1308,
+      "h_diag_max_cm": 0.7566
+     },
+     {
+      "conge_cm": 0.2,
+      "statut": "mesuree",
+      "exces_cm": -0.1308,
+      "h_diag_max_cm": 0.7525
+     }
+    ],
+    "majeur_ipp": [
+     {
+      "conge_cm": 0.0,
+      "statut": "mesuree",
+      "exces_cm": 0.2051,
+      "h_diag_max_cm": 0.8203
+     },
+     {
+      "conge_cm": 0.01,
+      "statut": "mesuree",
+      "exces_cm": 0.2051,
+      "h_diag_max_cm": 0.8203
+     },
+     {
+      "conge_cm": 0.02,
+      "statut": "mesuree",
+      "exces_cm": 0.2051,
+      "h_diag_max_cm": 0.8203
+     },
+     {
+      "conge_cm": 0.03,
+      "statut": "mesuree",
+      "exces_cm": 0.2041,
+      "h_diag_max_cm": 0.8193
+     },
+     {
+      "conge_cm": 0.04,
+      "statut": "mesuree",
+      "exces_cm": 0.2013,
+      "h_diag_max_cm": 0.8166
+     },
+     {
+      "conge_cm": 0.05,
+      "statut": "mesuree",
+      "exces_cm": 0.1978,
+      "h_diag_max_cm": 0.813
+     },
+     {
+      "conge_cm": 0.06,
+      "statut": "mesuree",
+      "exces_cm": 0.1942,
+      "h_diag_max_cm": 0.8093
+     },
+     {
+      "conge_cm": 0.07,
+      "statut": "mesuree",
+      "exces_cm": 0.1905,
+      "h_diag_max_cm": 0.8057
+     },
+     {
+      "conge_cm": 0.08,
+      "statut": "mesuree",
+      "exces_cm": 0.1869,
+      "h_diag_max_cm": 0.8018
+     },
+     {
+      "conge_cm": 0.09,
+      "statut": "mesuree",
+      "exces_cm": 0.1832,
+      "h_diag_max_cm": 0.7977
+     },
+     {
+      "conge_cm": 0.1,
+      "statut": "mesuree",
+      "exces_cm": 0.1792,
+      "h_diag_max_cm": 0.7936
+     },
+     {
+      "conge_cm": 0.11,
+      "statut": "mesuree",
+      "exces_cm": 0.1751,
+      "h_diag_max_cm": 0.7895
+     },
+     {
+      "conge_cm": 0.12,
+      "statut": "mesuree",
+      "exces_cm": 0.1709,
+      "h_diag_max_cm": 0.7854
+     },
+     {
+      "conge_cm": 0.13,
+      "statut": "mesuree",
+      "exces_cm": 0.1668,
+      "h_diag_max_cm": 0.7812
+     },
+     {
+      "conge_cm": 0.14,
+      "statut": "mesuree",
+      "exces_cm": 0.1626,
+      "h_diag_max_cm": 0.7771
+     },
+     {
+      "conge_cm": 0.15,
+      "statut": "mesuree",
+      "exces_cm": 0.1585,
+      "h_diag_max_cm": 0.773
+     },
+     {
+      "conge_cm": 0.16,
+      "statut": "mesuree",
+      "exces_cm": 0.1544,
+      "h_diag_max_cm": 0.7689
+     },
+     {
+      "conge_cm": 0.17,
+      "statut": "mesuree",
+      "exces_cm": 0.1502,
+      "h_diag_max_cm": 0.7648
+     },
+     {
+      "conge_cm": 0.18,
+      "statut": "mesuree",
+      "exces_cm": 0.1461,
+      "h_diag_max_cm": 0.7607
+     },
+     {
+      "conge_cm": 0.19,
+      "statut": "mesuree",
+      "exces_cm": 0.1419,
+      "h_diag_max_cm": 0.7566
+     },
+     {
+      "conge_cm": 0.2,
+      "statut": "mesuree",
+      "exces_cm": 0.1378,
+      "h_diag_max_cm": 0.7525
+     }
+    ],
+    "majeur_ipd": [
+     {
+      "conge_cm": 0.0,
+      "statut": "mesuree",
+      "exces_cm": 0.4011,
+      "h_diag_max_cm": 0.8203
+     },
+     {
+      "conge_cm": 0.01,
+      "statut": "mesuree",
+      "exces_cm": 0.4011,
+      "h_diag_max_cm": 0.8203
+     },
+     {
+      "conge_cm": 0.02,
+      "statut": "mesuree",
+      "exces_cm": 0.4011,
+      "h_diag_max_cm": 0.8203
+     },
+     {
+      "conge_cm": 0.03,
+      "statut": "mesuree",
+      "exces_cm": 0.4,
+      "h_diag_max_cm": 0.8193
+     },
+     {
+      "conge_cm": 0.04,
+      "statut": "mesuree",
+      "exces_cm": 0.3973,
+      "h_diag_max_cm": 0.8166
+     },
+     {
+      "conge_cm": 0.05,
+      "statut": "mesuree",
+      "exces_cm": 0.3937,
+      "h_diag_max_cm": 0.813
+     },
+     {
+      "conge_cm": 0.06,
+      "statut": "mesuree",
+      "exces_cm": 0.3901,
+      "h_diag_max_cm": 0.8093
+     },
+     {
+      "conge_cm": 0.07,
+      "statut": "mesuree",
+      "exces_cm": 0.3864,
+      "h_diag_max_cm": 0.8057
+     },
+     {
+      "conge_cm": 0.08,
+      "statut": "mesuree",
+      "exces_cm": 0.3826,
+      "h_diag_max_cm": 0.8018
+     },
+     {
+      "conge_cm": 0.09,
+      "statut": "mesuree",
+      "exces_cm": 0.3784,
+      "h_diag_max_cm": 0.7977
+     },
+     {
+      "conge_cm": 0.1,
+      "statut": "mesuree",
+      "exces_cm": 0.3743,
+      "h_diag_max_cm": 0.7936
+     },
+     {
+      "conge_cm": 0.11,
+      "statut": "mesuree",
+      "exces_cm": 0.3702,
+      "h_diag_max_cm": 0.7895
+     },
+     {
+      "conge_cm": 0.12,
+      "statut": "mesuree",
+      "exces_cm": 0.3661,
+      "h_diag_max_cm": 0.7854
+     },
+     {
+      "conge_cm": 0.13,
+      "statut": "mesuree",
+      "exces_cm": 0.362,
+      "h_diag_max_cm": 0.7812
+     },
+     {
+      "conge_cm": 0.14,
+      "statut": "mesuree",
+      "exces_cm": 0.3579,
+      "h_diag_max_cm": 0.7771
+     },
+     {
+      "conge_cm": 0.15,
+      "statut": "mesuree",
+      "exces_cm": 0.3538,
+      "h_diag_max_cm": 0.773
+     },
+     {
+      "conge_cm": 0.16,
+      "statut": "mesuree",
+      "exces_cm": 0.3497,
+      "h_diag_max_cm": 0.7689
+     },
+     {
+      "conge_cm": 0.17,
+      "statut": "mesuree",
+      "exces_cm": 0.3455,
+      "h_diag_max_cm": 0.7648
+     },
+     {
+      "conge_cm": 0.18,
+      "statut": "mesuree",
+      "exces_cm": 0.3419,
+      "h_diag_max_cm": 0.7607
+     },
+     {
+      "conge_cm": 0.19,
+      "statut": "mesuree",
+      "exces_cm": 0.3392,
+      "h_diag_max_cm": 0.7566
+     },
+     {
+      "conge_cm": 0.2,
+      "statut": "mesuree",
+      "exces_cm": 0.3361,
+      "h_diag_max_cm": 0.7525
+     }
+    ],
+    "annulaire_mcp": [
+     {
+      "conge_cm": 0.0,
+      "statut": "mesuree",
+      "exces_cm": -0.072,
+      "h_diag_max_cm": 0.8203
+     },
+     {
+      "conge_cm": 0.01,
+      "statut": "mesuree",
+      "exces_cm": -0.072,
+      "h_diag_max_cm": 0.8203
+     },
+     {
+      "conge_cm": 0.02,
+      "statut": "mesuree",
+      "exces_cm": -0.072,
+      "h_diag_max_cm": 0.8203
+     },
+     {
+      "conge_cm": 0.03,
+      "statut": "mesuree",
+      "exces_cm": -0.0731,
+      "h_diag_max_cm": 0.8193
+     },
+     {
+      "conge_cm": 0.04,
+      "statut": "mesuree",
+      "exces_cm": -0.0758,
+      "h_diag_max_cm": 0.8166
+     },
+     {
+      "conge_cm": 0.05,
+      "statut": "mesuree",
+      "exces_cm": -0.0794,
+      "h_diag_max_cm": 0.813
+     },
+     {
+      "conge_cm": 0.06,
+      "statut": "mesuree",
+      "exces_cm": -0.083,
+      "h_diag_max_cm": 0.8093
+     },
+     {
+      "conge_cm": 0.07,
+      "statut": "mesuree",
+      "exces_cm": -0.0867,
+      "h_diag_max_cm": 0.8057
+     },
+     {
+      "conge_cm": 0.08,
+      "statut": "mesuree",
+      "exces_cm": -0.0879,
+      "h_diag_max_cm": 0.8018
+     },
+     {
+      "conge_cm": 0.09,
+      "statut": "mesuree",
+      "exces_cm": -0.0879,
+      "h_diag_max_cm": 0.7977
+     },
+     {
+      "conge_cm": 0.1,
+      "statut": "mesuree",
+      "exces_cm": -0.0879,
+      "h_diag_max_cm": 0.7936
+     },
+     {
+      "conge_cm": 0.11,
+      "statut": "mesuree",
+      "exces_cm": -0.0879,
+      "h_diag_max_cm": 0.7895
+     },
+     {
+      "conge_cm": 0.12,
+      "statut": "mesuree",
+      "exces_cm": -0.089,
+      "h_diag_max_cm": 0.7854
+     },
+     {
+      "conge_cm": 0.13,
+      "statut": "mesuree",
+      "exces_cm": -0.0902,
+      "h_diag_max_cm": 0.7812
+     },
+     {
+      "conge_cm": 0.14,
+      "statut": "mesuree",
+      "exces_cm": -0.0914,
+      "h_diag_max_cm": 0.7771
+     },
+     {
+      "conge_cm": 0.15,
+      "statut": "mesuree",
+      "exces_cm": -0.0941,
+      "h_diag_max_cm": 0.773
+     },
+     {
+      "conge_cm": 0.16,
+      "statut": "mesuree",
+      "exces_cm": -0.0967,
+      "h_diag_max_cm": 0.7689
+     },
+     {
+      "conge_cm": 0.17,
+      "statut": "mesuree",
+      "exces_cm": -0.0994,
+      "h_diag_max_cm": 0.7648
+     },
+     {
+      "conge_cm": 0.18,
+      "statut": "mesuree",
+      "exces_cm": -0.102,
+      "h_diag_max_cm": 0.7607
+     },
+     {
+      "conge_cm": 0.19,
+      "statut": "mesuree",
+      "exces_cm": -0.1029,
+      "h_diag_max_cm": 0.7566
+     },
+     {
+      "conge_cm": 0.2,
+      "statut": "mesuree",
+      "exces_cm": -0.104,
+      "h_diag_max_cm": 0.7525
+     }
+    ],
+    "annulaire_ipp": [
+     {
+      "conge_cm": 0.0,
+      "statut": "mesuree",
+      "exces_cm": 0.2575,
+      "h_diag_max_cm": 0.8203
+     },
+     {
+      "conge_cm": 0.01,
+      "statut": "mesuree",
+      "exces_cm": 0.2575,
+      "h_diag_max_cm": 0.8203
+     },
+     {
+      "conge_cm": 0.02,
+      "statut": "mesuree",
+      "exces_cm": 0.2567,
+      "h_diag_max_cm": 0.8203
+     },
+     {
+      "conge_cm": 0.03,
+      "statut": "mesuree",
+      "exces_cm": 0.2557,
+      "h_diag_max_cm": 0.8193
+     },
+     {
+      "conge_cm": 0.04,
+      "statut": "mesuree",
+      "exces_cm": 0.2533,
+      "h_diag_max_cm": 0.8166
+     },
+     {
+      "conge_cm": 0.05,
+      "statut": "mesuree",
+      "exces_cm": 0.2505,
+      "h_diag_max_cm": 0.813
+     },
+     {
+      "conge_cm": 0.06,
+      "statut": "mesuree",
+      "exces_cm": 0.247,
+      "h_diag_max_cm": 0.8093
+     },
+     {
+      "conge_cm": 0.07,
+      "statut": "mesuree",
+      "exces_cm": 0.2433,
+      "h_diag_max_cm": 0.8057
+     },
+     {
+      "conge_cm": 0.08,
+      "statut": "mesuree",
+      "exces_cm": 0.2396,
+      "h_diag_max_cm": 0.8018
+     },
+     {
+      "conge_cm": 0.09,
+      "statut": "mesuree",
+      "exces_cm": 0.2359,
+      "h_diag_max_cm": 0.7977
+     },
+     {
+      "conge_cm": 0.1,
+      "statut": "mesuree",
+      "exces_cm": 0.232,
+      "h_diag_max_cm": 0.7936
+     },
+     {
+      "conge_cm": 0.11,
+      "statut": "mesuree",
+      "exces_cm": 0.2281,
+      "h_diag_max_cm": 0.7895
+     },
+     {
+      "conge_cm": 0.12,
+      "statut": "mesuree",
+      "exces_cm": 0.2243,
+      "h_diag_max_cm": 0.7854
+     },
+     {
+      "conge_cm": 0.13,
+      "statut": "mesuree",
+      "exces_cm": 0.2201,
+      "h_diag_max_cm": 0.7812
+     },
+     {
+      "conge_cm": 0.14,
+      "statut": "mesuree",
+      "exces_cm": 0.216,
+      "h_diag_max_cm": 0.7771
+     },
+     {
+      "conge_cm": 0.15,
+      "statut": "mesuree",
+      "exces_cm": 0.2119,
+      "h_diag_max_cm": 0.773
+     },
+     {
+      "conge_cm": 0.16,
+      "statut": "mesuree",
+      "exces_cm": 0.2077,
+      "h_diag_max_cm": 0.7689
+     },
+     {
+      "conge_cm": 0.17,
+      "statut": "mesuree",
+      "exces_cm": 0.2036,
+      "h_diag_max_cm": 0.7648
+     },
+     {
+      "conge_cm": 0.18,
+      "statut": "mesuree",
+      "exces_cm": 0.1994,
+      "h_diag_max_cm": 0.7607
+     },
+     {
+      "conge_cm": 0.19,
+      "statut": "mesuree",
+      "exces_cm": 0.1953,
+      "h_diag_max_cm": 0.7566
+     },
+     {
+      "conge_cm": 0.2,
+      "statut": "mesuree",
+      "exces_cm": 0.1911,
+      "h_diag_max_cm": 0.7525
+     }
+    ],
+    "annulaire_ipd": [
+     {
+      "conge_cm": 0.0,
+      "statut": "mesuree",
+      "exces_cm": 0.476,
+      "h_diag_max_cm": 0.8203
+     },
+     {
+      "conge_cm": 0.01,
+      "statut": "mesuree",
+      "exces_cm": 0.476,
+      "h_diag_max_cm": 0.8203
+     },
+     {
+      "conge_cm": 0.02,
+      "statut": "mesuree",
+      "exces_cm": 0.476,
+      "h_diag_max_cm": 0.8203
+     },
+     {
+      "conge_cm": 0.03,
+      "statut": "mesuree",
+      "exces_cm": 0.4749,
+      "h_diag_max_cm": 0.8193
+     },
+     {
+      "conge_cm": 0.04,
+      "statut": "mesuree",
+      "exces_cm": 0.4722,
+      "h_diag_max_cm": 0.8166
+     },
+     {
+      "conge_cm": 0.05,
+      "statut": "mesuree",
+      "exces_cm": 0.4686,
+      "h_diag_max_cm": 0.813
+     },
+     {
+      "conge_cm": 0.06,
+      "statut": "mesuree",
+      "exces_cm": 0.465,
+      "h_diag_max_cm": 0.8093
+     },
+     {
+      "conge_cm": 0.07,
+      "statut": "mesuree",
+      "exces_cm": 0.4613,
+      "h_diag_max_cm": 0.8057
+     },
+     {
+      "conge_cm": 0.08,
+      "statut": "mesuree",
+      "exces_cm": 0.4574,
+      "h_diag_max_cm": 0.8018
+     },
+     {
+      "conge_cm": 0.09,
+      "statut": "mesuree",
+      "exces_cm": 0.4533,
+      "h_diag_max_cm": 0.7977
+     },
+     {
+      "conge_cm": 0.1,
+      "statut": "mesuree",
+      "exces_cm": 0.4492,
+      "h_diag_max_cm": 0.7936
+     },
+     {
+      "conge_cm": 0.11,
+      "statut": "mesuree",
+      "exces_cm": 0.4451,
+      "h_diag_max_cm": 0.7895
+     },
+     {
+      "conge_cm": 0.12,
+      "statut": "mesuree",
+      "exces_cm": 0.441,
+      "h_diag_max_cm": 0.7854
+     },
+     {
+      "conge_cm": 0.13,
+      "statut": "mesuree",
+      "exces_cm": 0.4369,
+      "h_diag_max_cm": 0.7812
+     },
+     {
+      "conge_cm": 0.14,
+      "statut": "mesuree",
+      "exces_cm": 0.4327,
+      "h_diag_max_cm": 0.7771
+     },
+     {
+      "conge_cm": 0.15,
+      "statut": "mesuree",
+      "exces_cm": 0.4286,
+      "h_diag_max_cm": 0.773
+     },
+     {
+      "conge_cm": 0.16,
+      "statut": "mesuree",
+      "exces_cm": 0.4245,
+      "h_diag_max_cm": 0.7689
+     },
+     {
+      "conge_cm": 0.17,
+      "statut": "mesuree",
+      "exces_cm": 0.4204,
+      "h_diag_max_cm": 0.7648
+     },
+     {
+      "conge_cm": 0.18,
+      "statut": "mesuree",
+      "exces_cm": 0.4163,
+      "h_diag_max_cm": 0.7607
+     },
+     {
+      "conge_cm": 0.19,
+      "statut": "mesuree",
+      "exces_cm": 0.4122,
+      "h_diag_max_cm": 0.7566
+     },
+     {
+      "conge_cm": 0.2,
+      "statut": "mesuree",
+      "exces_cm": 0.4091,
+      "h_diag_max_cm": 0.7525
+     }
+    ],
+    "auriculaire_mcp": [
+     {
+      "conge_cm": 0.0,
+      "statut": "mesuree",
+      "exces_cm": -0.0361,
+      "h_diag_max_cm": 0.8203
+     },
+     {
+      "conge_cm": 0.01,
+      "statut": "mesuree",
+      "exces_cm": -0.0361,
+      "h_diag_max_cm": 0.8203
+     },
+     {
+      "conge_cm": 0.02,
+      "statut": "mesuree",
+      "exces_cm": -0.0361,
+      "h_diag_max_cm": 0.8203
+     },
+     {
+      "conge_cm": 0.03,
+      "statut": "mesuree",
+      "exces_cm": -0.0371,
+      "h_diag_max_cm": 0.8193
+     },
+     {
+      "conge_cm": 0.04,
+      "statut": "mesuree",
+      "exces_cm": -0.0398,
+      "h_diag_max_cm": 0.8166
+     },
+     {
+      "conge_cm": 0.05,
+      "statut": "mesuree",
+      "exces_cm": -0.0434,
+      "h_diag_max_cm": 0.813
+     },
+     {
+      "conge_cm": 0.06,
+      "statut": "mesuree",
+      "exces_cm": -0.0471,
+      "h_diag_max_cm": 0.8093
+     },
+     {
+      "conge_cm": 0.07,
+      "statut": "mesuree",
+      "exces_cm": -0.0507,
+      "h_diag_max_cm": 0.8057
+     },
+     {
+      "conge_cm": 0.08,
+      "statut": "mesuree",
+      "exces_cm": -0.0546,
+      "h_diag_max_cm": 0.8018
+     },
+     {
+      "conge_cm": 0.09,
+      "statut": "mesuree",
+      "exces_cm": -0.0587,
+      "h_diag_max_cm": 0.7977
+     },
+     {
+      "conge_cm": 0.1,
+      "statut": "mesuree",
+      "exces_cm": -0.0628,
+      "h_diag_max_cm": 0.7936
+     },
+     {
+      "conge_cm": 0.11,
+      "statut": "mesuree",
+      "exces_cm": -0.0638,
+      "h_diag_max_cm": 0.7895
+     },
+     {
+      "conge_cm": 0.12,
+      "statut": "mesuree",
+      "exces_cm": -0.0649,
+      "h_diag_max_cm": 0.7854
+     },
+     {
+      "conge_cm": 0.13,
+      "statut": "mesuree",
+      "exces_cm": -0.066,
+      "h_diag_max_cm": 0.7812
+     },
+     {
+      "conge_cm": 0.14,
+      "statut": "mesuree",
+      "exces_cm": -0.0673,
+      "h_diag_max_cm": 0.7771
+     },
+     {
+      "conge_cm": 0.15,
+      "statut": "mesuree",
+      "exces_cm": -0.07,
+      "h_diag_max_cm": 0.773
+     },
+     {
+      "conge_cm": 0.16,
+      "statut": "mesuree",
+      "exces_cm": -0.0726,
+      "h_diag_max_cm": 0.7689
+     },
+     {
+      "conge_cm": 0.17,
+      "statut": "mesuree",
+      "exces_cm": -0.0752,
+      "h_diag_max_cm": 0.7648
+     },
+     {
+      "conge_cm": 0.18,
+      "statut": "mesuree",
+      "exces_cm": -0.0779,
+      "h_diag_max_cm": 0.7607
+     },
+     {
+      "conge_cm": 0.19,
+      "statut": "mesuree",
+      "exces_cm": -0.0805,
+      "h_diag_max_cm": 0.7566
+     },
+     {
+      "conge_cm": 0.2,
+      "statut": "mesuree",
+      "exces_cm": -0.0836,
+      "h_diag_max_cm": 0.7525
+     }
+    ],
+    "auriculaire_ipp": [
+     {
+      "conge_cm": 0.0,
+      "statut": "borne_basse",
+      "exces_cm": 0.3735,
+      "h_diag_max_cm": 0.8203
+     },
+     {
+      "conge_cm": 0.01,
+      "statut": "borne_basse",
+      "exces_cm": 0.3735,
+      "h_diag_max_cm": 0.8203
+     },
+     {
+      "conge_cm": 0.02,
+      "statut": "borne_basse",
+      "exces_cm": 0.3735,
+      "h_diag_max_cm": 0.8203
+     },
+     {
+      "conge_cm": 0.03,
+      "statut": "borne_basse",
+      "exces_cm": 0.3726,
+      "h_diag_max_cm": 0.8193
+     },
+     {
+      "conge_cm": 0.04,
+      "statut": "borne_basse",
+      "exces_cm": 0.3698,
+      "h_diag_max_cm": 0.8166
+     },
+     {
+      "conge_cm": 0.05,
+      "statut": "borne_basse",
+      "exces_cm": 0.3664,
+      "h_diag_max_cm": 0.813
+     },
+     {
+      "conge_cm": 0.06,
+      "statut": "borne_basse",
+      "exces_cm": 0.3627,
+      "h_diag_max_cm": 0.8093
+     },
+     {
+      "conge_cm": 0.07,
+      "statut": "borne_basse",
+      "exces_cm": 0.3591,
+      "h_diag_max_cm": 0.8057
+     },
+     {
+      "conge_cm": 0.08,
+      "statut": "borne_basse",
+      "exces_cm": 0.3552,
+      "h_diag_max_cm": 0.8018
+     },
+     {
+      "conge_cm": 0.09,
+      "statut": "borne_basse",
+      "exces_cm": 0.3511,
+      "h_diag_max_cm": 0.7977
+     },
+     {
+      "conge_cm": 0.1,
+      "statut": "borne_basse",
+      "exces_cm": 0.347,
+      "h_diag_max_cm": 0.7936
+     },
+     {
+      "conge_cm": 0.11,
+      "statut": "borne_basse",
+      "exces_cm": 0.3429,
+      "h_diag_max_cm": 0.7895
+     },
+     {
+      "conge_cm": 0.12,
+      "statut": "borne_basse",
+      "exces_cm": 0.3388,
+      "h_diag_max_cm": 0.7854
+     },
+     {
+      "conge_cm": 0.13,
+      "statut": "borne_basse",
+      "exces_cm": 0.3347,
+      "h_diag_max_cm": 0.7812
+     },
+     {
+      "conge_cm": 0.14,
+      "statut": "borne_basse",
+      "exces_cm": 0.3324,
+      "h_diag_max_cm": 0.7771
+     },
+     {
+      "conge_cm": 0.15,
+      "statut": "borne_basse",
+      "exces_cm": 0.3297,
+      "h_diag_max_cm": 0.773
+     },
+     {
+      "conge_cm": 0.16,
+      "statut": "borne_basse",
+      "exces_cm": 0.3271,
+      "h_diag_max_cm": 0.7689
+     },
+     {
+      "conge_cm": 0.17,
+      "statut": "borne_basse",
+      "exces_cm": 0.3244,
+      "h_diag_max_cm": 0.7648
+     },
+     {
+      "conge_cm": 0.18,
+      "statut": "borne_basse",
+      "exces_cm": 0.3218,
+      "h_diag_max_cm": 0.7607
+     },
+     {
+      "conge_cm": 0.19,
+      "statut": "borne_basse",
+      "exces_cm": 0.3192,
+      "h_diag_max_cm": 0.7566
+     },
+     {
+      "conge_cm": 0.2,
+      "statut": "borne_basse",
+      "exces_cm": 0.3161,
+      "h_diag_max_cm": 0.7525
+     }
+    ],
+    "auriculaire_ipd": [
+     {
+      "conge_cm": 0.0,
+      "statut": "mesuree",
+      "exces_cm": 0.5451,
+      "h_diag_max_cm": 0.8203
+     },
+     {
+      "conge_cm": 0.01,
+      "statut": "mesuree",
+      "exces_cm": 0.5451,
+      "h_diag_max_cm": 0.8203
+     },
+     {
+      "conge_cm": 0.02,
+      "statut": "mesuree",
+      "exces_cm": 0.5451,
+      "h_diag_max_cm": 0.8203
+     },
+     {
+      "conge_cm": 0.03,
+      "statut": "mesuree",
+      "exces_cm": 0.544,
+      "h_diag_max_cm": 0.8193
+     },
+     {
+      "conge_cm": 0.04,
+      "statut": "mesuree",
+      "exces_cm": 0.5413,
+      "h_diag_max_cm": 0.8166
+     },
+     {
+      "conge_cm": 0.05,
+      "statut": "mesuree",
+      "exces_cm": 0.5377,
+      "h_diag_max_cm": 0.813
+     },
+     {
+      "conge_cm": 0.06,
+      "statut": "mesuree",
+      "exces_cm": 0.5341,
+      "h_diag_max_cm": 0.8093
+     },
+     {
+      "conge_cm": 0.07,
+      "statut": "mesuree",
+      "exces_cm": 0.5304,
+      "h_diag_max_cm": 0.8057
+     },
+     {
+      "conge_cm": 0.08,
+      "statut": "mesuree",
+      "exces_cm": 0.5265,
+      "h_diag_max_cm": 0.8018
+     },
+     {
+      "conge_cm": 0.09,
+      "statut": "mesuree",
+      "exces_cm": 0.5224,
+      "h_diag_max_cm": 0.7977
+     },
+     {
+      "conge_cm": 0.1,
+      "statut": "mesuree",
+      "exces_cm": 0.5183,
+      "h_diag_max_cm": 0.7936
+     },
+     {
+      "conge_cm": 0.11,
+      "statut": "mesuree",
+      "exces_cm": 0.5142,
+      "h_diag_max_cm": 0.7895
+     },
+     {
+      "conge_cm": 0.12,
+      "statut": "mesuree",
+      "exces_cm": 0.5101,
+      "h_diag_max_cm": 0.7854
+     },
+     {
+      "conge_cm": 0.13,
+      "statut": "mesuree",
+      "exces_cm": 0.506,
+      "h_diag_max_cm": 0.7812
+     },
+     {
+      "conge_cm": 0.14,
+      "statut": "mesuree",
+      "exces_cm": 0.5019,
+      "h_diag_max_cm": 0.7771
+     },
+     {
+      "conge_cm": 0.15,
+      "statut": "mesuree",
+      "exces_cm": 0.4977,
+      "h_diag_max_cm": 0.773
+     },
+     {
+      "conge_cm": 0.16,
+      "statut": "mesuree",
+      "exces_cm": 0.4936,
+      "h_diag_max_cm": 0.7689
+     },
+     {
+      "conge_cm": 0.17,
+      "statut": "mesuree",
+      "exces_cm": 0.4895,
+      "h_diag_max_cm": 0.7648
+     },
+     {
+      "conge_cm": 0.18,
+      "statut": "mesuree",
+      "exces_cm": 0.4854,
+      "h_diag_max_cm": 0.7607
+     },
+     {
+      "conge_cm": 0.19,
+      "statut": "mesuree",
+      "exces_cm": 0.4813,
+      "h_diag_max_cm": 0.7566
+     },
+     {
+      "conge_cm": 0.2,
+      "statut": "mesuree",
+      "exces_cm": 0.4784,
+      "h_diag_max_cm": 0.7525
+     }
+    ],
+    "pouce_mcp": [
+     {
+      "conge_cm": 0.0,
+      "statut": "mesuree",
+      "exces_cm": -0.0852,
+      "h_diag_max_cm": 0.8219
+     },
+     {
+      "conge_cm": 0.01,
+      "statut": "mesuree",
+      "exces_cm": -0.0852,
+      "h_diag_max_cm": 0.8219
+     },
+     {
+      "conge_cm": 0.02,
+      "statut": "mesuree",
+      "exces_cm": -0.0852,
+      "h_diag_max_cm": 0.8219
+     },
+     {
+      "conge_cm": 0.03,
+      "statut": "mesuree",
+      "exces_cm": -0.0859,
+      "h_diag_max_cm": 0.8205
+     },
+     {
+      "conge_cm": 0.04,
+      "statut": "mesuree",
+      "exces_cm": -0.0872,
+      "h_diag_max_cm": 0.8177
+     },
+     {
+      "conge_cm": 0.05,
+      "statut": "mesuree",
+      "exces_cm": -0.09,
+      "h_diag_max_cm": 0.8141
+     },
+     {
+      "conge_cm": 0.06,
+      "statut": "mesuree",
+      "exces_cm": -0.0933,
+      "h_diag_max_cm": 0.8104
+     },
+     {
+      "conge_cm": 0.07,
+      "statut": "mesuree",
+      "exces_cm": -0.097,
+      "h_diag_max_cm": 0.8068
+     },
+     {
+      "conge_cm": 0.08,
+      "statut": "mesuree",
+      "exces_cm": -0.1007,
+      "h_diag_max_cm": 0.8027
+     },
+     {
+      "conge_cm": 0.09,
+      "statut": "mesuree",
+      "exces_cm": -0.1045,
+      "h_diag_max_cm": 0.7986
+     },
+     {
+      "conge_cm": 0.1,
+      "statut": "mesuree",
+      "exces_cm": -0.1082,
+      "h_diag_max_cm": 0.7945
+     },
+     {
+      "conge_cm": 0.11,
+      "statut": "mesuree",
+      "exces_cm": -0.1123,
+      "h_diag_max_cm": 0.7904
+     },
+     {
+      "conge_cm": 0.12,
+      "statut": "mesuree",
+      "exces_cm": -0.1165,
+      "h_diag_max_cm": 0.7862
+     },
+     {
+      "conge_cm": 0.13,
+      "statut": "mesuree",
+      "exces_cm": -0.1207,
+      "h_diag_max_cm": 0.7821
+     },
+     {
+      "conge_cm": 0.14,
+      "statut": "mesuree",
+      "exces_cm": -0.1249,
+      "h_diag_max_cm": 0.778
+     },
+     {
+      "conge_cm": 0.15,
+      "statut": "mesuree",
+      "exces_cm": -0.1291,
+      "h_diag_max_cm": 0.7739
+     },
+     {
+      "conge_cm": 0.16,
+      "statut": "mesuree",
+      "exces_cm": -0.1333,
+      "h_diag_max_cm": 0.7698
+     },
+     {
+      "conge_cm": 0.17,
+      "statut": "mesuree",
+      "exces_cm": -0.1375,
+      "h_diag_max_cm": 0.7657
+     },
+     {
+      "conge_cm": 0.18,
+      "statut": "mesuree",
+      "exces_cm": -0.1417,
+      "h_diag_max_cm": 0.7615
+     },
+     {
+      "conge_cm": 0.19,
+      "statut": "mesuree",
+      "exces_cm": -0.1459,
+      "h_diag_max_cm": 0.7574
+     },
+     {
+      "conge_cm": 0.2,
+      "statut": "mesuree",
+      "exces_cm": -0.1492,
+      "h_diag_max_cm": 0.7533
+     }
+    ],
+    "pouce_ip": [
+     {
+      "conge_cm": 0.0,
+      "statut": "mesuree",
+      "exces_cm": 0.1988,
+      "h_diag_max_cm": 0.8219
+     },
+     {
+      "conge_cm": 0.01,
+      "statut": "mesuree",
+      "exces_cm": 0.1988,
+      "h_diag_max_cm": 0.8219
+     },
+     {
+      "conge_cm": 0.02,
+      "statut": "mesuree",
+      "exces_cm": 0.1988,
+      "h_diag_max_cm": 0.8219
+     },
+     {
+      "conge_cm": 0.03,
+      "statut": "mesuree",
+      "exces_cm": 0.198,
+      "h_diag_max_cm": 0.8205
+     },
+     {
+      "conge_cm": 0.04,
+      "statut": "mesuree",
+      "exces_cm": 0.1952,
+      "h_diag_max_cm": 0.8177
+     },
+     {
+      "conge_cm": 0.05,
+      "statut": "mesuree",
+      "exces_cm": 0.1918,
+      "h_diag_max_cm": 0.8141
+     },
+     {
+      "conge_cm": 0.06,
+      "statut": "mesuree",
+      "exces_cm": 0.1881,
+      "h_diag_max_cm": 0.8104
+     },
+     {
+      "conge_cm": 0.07,
+      "statut": "mesuree",
+      "exces_cm": 0.1845,
+      "h_diag_max_cm": 0.8068
+     },
+     {
+      "conge_cm": 0.08,
+      "statut": "mesuree",
+      "exces_cm": 0.1807,
+      "h_diag_max_cm": 0.8027
+     },
+     {
+      "conge_cm": 0.09,
+      "statut": "mesuree",
+      "exces_cm": 0.1766,
+      "h_diag_max_cm": 0.7986
+     },
+     {
+      "conge_cm": 0.1,
+      "statut": "mesuree",
+      "exces_cm": 0.1725,
+      "h_diag_max_cm": 0.7945
+     },
+     {
+      "conge_cm": 0.11,
+      "statut": "mesuree",
+      "exces_cm": 0.1683,
+      "h_diag_max_cm": 0.7904
+     },
+     {
+      "conge_cm": 0.12,
+      "statut": "mesuree",
+      "exces_cm": 0.1642,
+      "h_diag_max_cm": 0.7862
+     },
+     {
+      "conge_cm": 0.13,
+      "statut": "mesuree",
+      "exces_cm": 0.1601,
+      "h_diag_max_cm": 0.7821
+     },
+     {
+      "conge_cm": 0.14,
+      "statut": "mesuree",
+      "exces_cm": 0.156,
+      "h_diag_max_cm": 0.778
+     },
+     {
+      "conge_cm": 0.15,
+      "statut": "mesuree",
+      "exces_cm": 0.1519,
+      "h_diag_max_cm": 0.7739
+     },
+     {
+      "conge_cm": 0.16,
+      "statut": "mesuree",
+      "exces_cm": 0.1478,
+      "h_diag_max_cm": 0.7698
+     },
+     {
+      "conge_cm": 0.17,
+      "statut": "mesuree",
+      "exces_cm": 0.1436,
+      "h_diag_max_cm": 0.7657
+     },
+     {
+      "conge_cm": 0.18,
+      "statut": "mesuree",
+      "exces_cm": 0.1395,
+      "h_diag_max_cm": 0.7615
+     },
+     {
+      "conge_cm": 0.19,
+      "statut": "mesuree",
+      "exces_cm": 0.1354,
+      "h_diag_max_cm": 0.7574
+     },
+     {
+      "conge_cm": 0.2,
+      "statut": "mesuree",
+      "exces_cm": 0.1313,
+      "h_diag_max_cm": 0.7533
+     }
+    ]
+   },
+   "apres": {
+    "index_mcp": {
+     "statut": "mesuree",
+     "E_peau": {
+      "exces_cm": 0.4187,
+      "rayon_cm": 0.6069,
+      "peau_cm": 0.3982,
+      "plan": 4,
+      "direction": 41,
+      "theta_deg": 205.0,
+      "part_en_exces": 0.4618,
+      "tient": false
+     },
+     "directions_sans_peau": 1012,
+     "directions": 2304,
+     "voisines": {
+      "majeur": {
+       "g_min_cm": 1.1094,
+       "plan": 2,
+       "exces_cm": -0.8994
+      }
+     },
+     "E_voisine_cm": -0.8994,
+     "exces_cm": 0.4187,
+     "terme": "peau",
+     "tient": false,
+     "regle": "§ 6.1 (MCP)",
+     "h_diag_max_cm": 0.7525
+    },
+    "index_ipp": {
+     "exces_cm": 0.1897,
+     "rayon_cm": 0.7338,
+     "peau_cm": 0.7542,
+     "marge_cm": 0.21,
+     "plan": 21,
+     "direction": 45,
+     "theta_deg": 225.0,
+     "part_en_exces": 0.2392,
+     "tient": false,
+     "statut": "mesuree",
+     "regle": "§ 2",
+     "h_diag_max_cm": 0.7525
+    },
+    "index_ipd": {
+     "exces_cm": 0.3664,
+     "rayon_cm": 0.7483,
+     "peau_cm": 0.5919,
+     "marge_cm": 0.21,
+     "plan": 20,
+     "direction": 10,
+     "theta_deg": 50.0,
+     "part_en_exces": 0.6264,
+     "tient": false,
+     "statut": "mesuree",
+     "regle": "§ 2",
+     "h_diag_max_cm": 0.7525
+    },
+    "majeur_mcp": {
+     "statut": "mesuree",
+     "E_peau": {
+      "exces_cm": -0.1824,
+      "rayon_cm": 0.7473,
+      "peau_cm": 1.1397,
+      "plan": 19,
+      "direction": 47,
+      "theta_deg": 235.0,
+      "part_en_exces": 0.0,
+      "tient": true
+     },
+     "directions_sans_peau": 1581,
+     "directions": 2304,
+     "voisines": {
+      "index": {
+       "g_min_cm": 1.1217,
+       "plan": 1,
+       "exces_cm": -0.9117
+      },
+      "annulaire": {
+       "g_min_cm": 0.3408,
+       "plan": 0,
+       "exces_cm": -0.1308
+      }
+     },
+     "E_voisine_cm": -0.1308,
+     "exces_cm": -0.1308,
+     "terme": "voisine",
+     "tient": true,
+     "regle": "§ 6.1 (MCP)",
+     "h_diag_max_cm": 0.7525
+    },
+    "majeur_ipp": {
+     "exces_cm": 0.1378,
+     "rayon_cm": 0.7467,
+     "peau_cm": 0.819,
+     "marge_cm": 0.21,
+     "plan": 20,
+     "direction": 62,
+     "theta_deg": 310.0,
+     "part_en_exces": 0.3139,
+     "tient": false,
+     "statut": "mesuree",
+     "regle": "§ 2",
+     "h_diag_max_cm": 0.7525
+    },
+    "majeur_ipd": {
+     "exces_cm": 0.3361,
+     "rayon_cm": 0.7473,
+     "peau_cm": 0.6212,
+     "marge_cm": 0.21,
+     "plan": 19,
+     "direction": 61,
+     "theta_deg": 305.0,
+     "part_en_exces": 0.6259,
+     "tient": false,
+     "statut": "mesuree",
+     "regle": "§ 2",
+     "h_diag_max_cm": 0.7525
+    },
+    "annulaire_mcp": {
+     "statut": "mesuree",
+     "E_peau": {
+      "exces_cm": -0.104,
+      "rayon_cm": 0.7243,
+      "peau_cm": 1.0383,
+      "plan": 19,
+      "direction": 60,
+      "theta_deg": 300.0,
+      "part_en_exces": 0.0,
+      "tient": true
+     },
+     "directions_sans_peau": 1504,
+     "directions": 2304,
+     "voisines": {
+      "majeur": {
+       "g_min_cm": 0.3365,
+       "plan": 6,
+       "exces_cm": -0.1265
+      },
+      "auriculaire": {
+       "g_min_cm": 0.8024,
+       "plan": 0,
+       "exces_cm": -0.5924
+      }
+     },
+     "E_voisine_cm": -0.1265,
+     "exces_cm": -0.104,
+     "terme": "peau",
+     "tient": true,
+     "regle": "§ 6.1 (MCP)",
+     "h_diag_max_cm": 0.7525
+    },
+    "annulaire_ipp": {
+     "exces_cm": 0.1911,
+     "rayon_cm": 0.7404,
+     "peau_cm": 0.7593,
+     "marge_cm": 0.21,
+     "plan": 21,
+     "direction": 62,
+     "theta_deg": 310.0,
+     "part_en_exces": 0.5496,
+     "tient": false,
+     "statut": "mesuree",
+     "regle": "§ 2",
+     "h_diag_max_cm": 0.7525
+    },
+    "annulaire_ipd": {
+     "exces_cm": 0.4091,
+     "rayon_cm": 0.7473,
+     "peau_cm": 0.5482,
+     "marge_cm": 0.21,
+     "plan": 19,
+     "direction": 61,
+     "theta_deg": 305.0,
+     "part_en_exces": 0.6512,
+     "tient": false,
+     "statut": "mesuree",
+     "regle": "§ 2",
+     "h_diag_max_cm": 0.7525
+    },
+    "auriculaire_mcp": {
+     "statut": "mesuree",
+     "E_peau": {
+      "exces_cm": -0.0836,
+      "rayon_cm": 0.7473,
+      "peau_cm": 1.0409,
+      "plan": 19,
+      "direction": 61,
+      "theta_deg": 305.0,
+      "part_en_exces": 0.0,
+      "tient": true
+     },
+     "directions_sans_peau": 1230,
+     "directions": 2304,
+     "voisines": {
+      "annulaire": {
+       "g_min_cm": 0.778,
+       "plan": 3,
+       "exces_cm": -0.568
+      }
+     },
+     "E_voisine_cm": -0.568,
+     "exces_cm": -0.0836,
+     "terme": "peau",
+     "tient": true,
+     "regle": "§ 6.1 (MCP)",
+     "h_diag_max_cm": 0.7525
+    },
+    "auriculaire_ipp": {
+     "exces_cm": 0.3161,
+     "rayon_cm": 0.7468,
+     "peau_cm": 0.6406,
+     "marge_cm": 0.21,
+     "plan": 7,
+     "direction": 25,
+     "theta_deg": 125.0,
+     "part_en_exces": 0.7244,
+     "tient": false,
+     "statut": "borne_basse",
+     "regle": "§ 6.2 : borne basse >= m suffisante, non remesurée",
+     "h_diag_max_cm": 0.7525
+    },
+    "auriculaire_ipd": {
+     "exces_cm": 0.4784,
+     "rayon_cm": 0.7453,
+     "peau_cm": 0.4769,
+     "marge_cm": 0.21,
+     "plan": 19,
+     "direction": 25,
+     "theta_deg": 125.0,
+     "part_en_exces": 0.7108,
+     "tient": false,
+     "statut": "mesuree",
+     "regle": "§ 2",
+     "h_diag_max_cm": 0.7525
+    },
+    "pouce_mcp": {
+     "statut": "mesuree",
+     "E_peau": {
+      "exces_cm": -0.0852,
+      "rayon_cm": 0.8192,
+      "peau_cm": 1.1145,
+      "plan": 18,
+      "direction": 62,
+      "theta_deg": 310.0,
+      "part_en_exces": 0.0,
+      "tient": true
+     },
+     "directions_sans_peau": 920,
+     "directions": 2304,
+     "voisines": {
+      "index": {
+       "g_min_cm": "inf",
+       "plan": 0,
+       "exces_cm": "-inf"
+      }
+     },
+     "E_voisine_cm": "-inf",
+     "exces_cm": -0.0852,
+     "terme": "peau",
+     "tient": true,
+     "regle": "§ 6.1 (MCP)",
+     "h_diag_max_cm": 0.8219
+    },
+    "pouce_ip": {
+     "exces_cm": 0.1313,
+     "rayon_cm": 0.7517,
+     "peau_cm": 0.8304,
+     "plan": 18,
+     "direction": 46,
+     "theta_deg": 230.0,
+     "part_en_exces": 0.1359,
+     "tient": false,
+     "sorte": "doigt",
+     "E_libre_cm": 0.007,
+     "directions_libre": 403,
+     "E_palme_cm": 0.0069,
+     "directions_palme": 208,
+     "E_aucune_cm": null,
+     "directions_aucune": 0,
+     "E_doigt_cm": 0.1313,
+     "directions_doigt": 1368,
+     "plans_commissure": 9,
+     "statut": "mesuree",
+     "regle": "§ 6.2 (commissure, mesure exacte)",
+     "h_diag_max_cm": 0.7533
+    }
+   },
+   "apres_section_ronde": {
+    "index_mcp": {
+     "statut": "mesuree",
+     "E_peau": {
+      "exces_cm": 0.3703,
+      "rayon_cm": 0.55,
+      "peau_cm": 0.3897,
+      "plan": 3,
+      "direction": 41,
+      "theta_deg": 205.0,
+      "part_en_exces": 0.4515,
+      "tient": false
+     },
+     "directions_sans_peau": 1012,
+     "directions": 2304,
+     "voisines": {
+      "majeur": {
+       "g_min_cm": 1.1094,
+       "plan": 2,
+       "exces_cm": -0.8994
+      }
+     },
+     "E_voisine_cm": -0.8994,
+     "exces_cm": 0.3703,
+     "terme": "peau",
+     "tient": false,
+     "regle": "§ 6.1 (MCP)",
+     "h_diag_max_cm": 0.6
+    },
+    "index_ipp": {
+     "exces_cm": 0.0544,
+     "rayon_cm": 0.6,
+     "peau_cm": 0.7556,
+     "marge_cm": 0.21,
+     "plan": 20,
+     "direction": 44,
+     "theta_deg": 220.0,
+     "part_en_exces": 0.0588,
+     "tient": false,
+     "statut": "mesuree",
+     "regle": "§ 2",
+     "h_diag_max_cm": 0.6
+    },
+    "index_ipd": {
+     "exces_cm": 0.257,
+     "rayon_cm": 0.6187,
+     "peau_cm": 0.5717,
+     "marge_cm": 0.21,
+     "plan": 21,
+     "direction": 17,
+     "theta_deg": 85.0,
+     "part_en_exces": 0.6264,
+     "tient": false,
+     "statut": "mesuree",
+     "regle": "§ 2",
+     "h_diag_max_cm": 0.6187
+    },
+    "majeur_mcp": {
+     "statut": "mesuree",
+     "E_peau": {
+      "exces_cm": -0.311,
+      "rayon_cm": 0.6,
+      "peau_cm": 1.121,
+      "plan": 17,
+      "direction": 48,
+      "theta_deg": 240.0,
+      "part_en_exces": 0.0,
+      "tient": true
+     },
+     "directions_sans_peau": 1581,
+     "directions": 2304,
+     "voisines": {
+      "index": {
+       "g_min_cm": 1.1217,
+       "plan": 1,
+       "exces_cm": -0.9117
+      },
+      "annulaire": {
+       "g_min_cm": 0.3408,
+       "plan": 0,
+       "exces_cm": -0.1308
+      }
+     },
+     "E_voisine_cm": -0.1308,
+     "exces_cm": -0.1308,
+     "terme": "voisine",
+     "tient": true,
+     "regle": "§ 6.1 (MCP)",
+     "h_diag_max_cm": 0.6
+    },
+    "majeur_ipp": {
+     "exces_cm": 0.0368,
+     "rayon_cm": 0.6,
+     "peau_cm": 0.7732,
+     "marge_cm": 0.21,
+     "plan": 17,
+     "direction": 37,
+     "theta_deg": 185.0,
+     "part_en_exces": 0.0324,
+     "tient": false,
+     "statut": "mesuree",
+     "regle": "§ 2",
+     "h_diag_max_cm": 0.6
+    },
+    "majeur_ipd": {
+     "exces_cm": 0.2505,
+     "rayon_cm": 0.6187,
+     "peau_cm": 0.5782,
+     "marge_cm": 0.21,
+     "plan": 21,
+     "direction": 18,
+     "theta_deg": 90.0,
+     "part_en_exces": 0.6259,
+     "tient": false,
+     "statut": "mesuree",
+     "regle": "§ 2",
+     "h_diag_max_cm": 0.6187
+    },
+    "annulaire_mcp": {
+     "statut": "mesuree",
+     "E_peau": {
+      "exces_cm": -0.2256,
+      "rayon_cm": 0.6,
+      "peau_cm": 1.0356,
+      "plan": 20,
+      "direction": 60,
+      "theta_deg": 300.0,
+      "part_en_exces": 0.0,
+      "tient": true
+     },
+     "directions_sans_peau": 1504,
+     "directions": 2304,
+     "voisines": {
+      "majeur": {
+       "g_min_cm": 0.3365,
+       "plan": 6,
+       "exces_cm": -0.1265
+      },
+      "auriculaire": {
+       "g_min_cm": 0.8024,
+       "plan": 0,
+       "exces_cm": -0.5924
+      }
+     },
+     "E_voisine_cm": -0.1265,
+     "exces_cm": -0.1265,
+     "terme": "voisine",
+     "tient": true,
+     "regle": "§ 6.1 (MCP)",
+     "h_diag_max_cm": 0.6
+    },
+    "annulaire_ipp": {
+     "exces_cm": 0.089,
+     "rayon_cm": 0.6,
+     "peau_cm": 0.721,
+     "marge_cm": 0.21,
+     "plan": 20,
+     "direction": 35,
+     "theta_deg": 175.0,
+     "part_en_exces": 0.3871,
+     "tient": false,
+     "statut": "mesuree",
+     "regle": "§ 2",
+     "h_diag_max_cm": 0.6
+    },
+    "annulaire_ipd": {
+     "exces_cm": 0.3159,
+     "rayon_cm": 0.6187,
+     "peau_cm": 0.5128,
+     "marge_cm": 0.21,
+     "plan": 21,
+     "direction": 19,
+     "theta_deg": 95.0,
+     "part_en_exces": 0.6512,
+     "tient": false,
+     "statut": "mesuree",
+     "regle": "§ 2",
+     "h_diag_max_cm": 0.6187
+    },
+    "auriculaire_mcp": {
+     "statut": "mesuree",
+     "E_peau": {
+      "exces_cm": -0.2132,
+      "rayon_cm": 0.6,
+      "peau_cm": 1.0232,
+      "plan": 17,
+      "direction": 60,
+      "theta_deg": 300.0,
+      "part_en_exces": 0.0,
+      "tient": true
+     },
+     "directions_sans_peau": 1230,
+     "directions": 2304,
+     "voisines": {
+      "annulaire": {
+       "g_min_cm": 0.778,
+       "plan": 3,
+       "exces_cm": -0.568
+      }
+     },
+     "E_voisine_cm": -0.568,
+     "exces_cm": -0.2132,
+     "terme": "peau",
+     "tient": true,
+     "regle": "§ 6.1 (MCP)",
+     "h_diag_max_cm": 0.6
+    },
+    "auriculaire_ipp": {
+     "exces_cm": 0.1807,
+     "rayon_cm": 0.6,
+     "peau_cm": 0.6293,
+     "marge_cm": 0.21,
+     "plan": 9,
+     "direction": 24,
+     "theta_deg": 120.0,
+     "part_en_exces": 0.7244,
+     "tient": false,
+     "statut": "borne_basse",
+     "regle": "§ 6.2 : borne basse >= m suffisante, non remesurée",
+     "h_diag_max_cm": 0.6
+    },
+    "auriculaire_ipd": {
+     "exces_cm": 0.3641,
+     "rayon_cm": 0.6187,
+     "peau_cm": 0.4646,
+     "marge_cm": 0.21,
+     "plan": 21,
+     "direction": 24,
+     "theta_deg": 120.0,
+     "part_en_exces": 0.7098,
+     "tient": false,
+     "statut": "mesuree",
+     "regle": "§ 2",
+     "h_diag_max_cm": 0.6187
+    },
+    "pouce_mcp": {
+     "statut": "mesuree",
+     "E_peau": {
+      "exces_cm": -0.2629,
+      "rayon_cm": 0.6375,
+      "peau_cm": 1.1104,
+      "plan": 18,
+      "direction": 60,
+      "theta_deg": 300.0,
+      "part_en_exces": 0.0,
+      "tient": true
+     },
+     "directions_sans_peau": 920,
+     "directions": 2304,
+     "voisines": {
+      "index": {
+       "g_min_cm": "inf",
+       "plan": 0,
+       "exces_cm": "-inf"
+      }
+     },
+     "E_voisine_cm": "-inf",
+     "exces_cm": -0.2629,
+     "terme": "peau",
+     "tient": true,
+     "regle": "§ 6.1 (MCP)",
+     "h_diag_max_cm": 0.6375
+    },
+    "pouce_ip": {
+     "exces_cm": 0.0456,
+     "rayon_cm": 0.5888,
+     "peau_cm": 0.7533,
+     "plan": 23,
+     "direction": 18,
+     "theta_deg": 90.0,
+     "part_en_exces": 0.0045,
+     "tient": false,
+     "sorte": "doigt",
+     "E_libre_cm": -0.0447,
+     "directions_libre": 403,
+     "E_palme_cm": -0.0362,
+     "directions_palme": 208,
+     "E_aucune_cm": null,
+     "directions_aucune": 0,
+     "E_doigt_cm": 0.0456,
+     "directions_doigt": 1368,
+     "plans_commissure": 9,
+     "statut": "mesuree",
+     "regle": "§ 6.2 (commissure, mesure exacte)",
+     "h_diag_max_cm": 0.6
+    }
    }
   },
   "D": {
@@ -3590,8 +5958,2505 @@
     "annulaire-auriculaire": 0.6,
     "auriculaire-annulaire": 0.6,
     "pouce-index": 3.917
+   },
+   "grille_conge": {
+    "index_mcp": [
+     {
+      "conge_cm": 0.0,
+      "statut": "mesuree",
+      "exces_cm": 0.4527,
+      "h_diag_max_cm": 0.8203
+     },
+     {
+      "conge_cm": 0.01,
+      "statut": "mesuree",
+      "exces_cm": 0.4505,
+      "h_diag_max_cm": 0.8203
+     },
+     {
+      "conge_cm": 0.02,
+      "statut": "mesuree",
+      "exces_cm": 0.4467,
+      "h_diag_max_cm": 0.8203
+     },
+     {
+      "conge_cm": 0.03,
+      "statut": "mesuree",
+      "exces_cm": 0.4441,
+      "h_diag_max_cm": 0.8193
+     },
+     {
+      "conge_cm": 0.04,
+      "statut": "mesuree",
+      "exces_cm": 0.4404,
+      "h_diag_max_cm": 0.8166
+     },
+     {
+      "conge_cm": 0.05,
+      "statut": "mesuree",
+      "exces_cm": 0.4366,
+      "h_diag_max_cm": 0.813
+     },
+     {
+      "conge_cm": 0.06,
+      "statut": "mesuree",
+      "exces_cm": 0.4327,
+      "h_diag_max_cm": 0.8093
+     },
+     {
+      "conge_cm": 0.07,
+      "statut": "mesuree",
+      "exces_cm": 0.4288,
+      "h_diag_max_cm": 0.8057
+     },
+     {
+      "conge_cm": 0.08,
+      "statut": "mesuree",
+      "exces_cm": 0.4249,
+      "h_diag_max_cm": 0.8018
+     },
+     {
+      "conge_cm": 0.09,
+      "statut": "mesuree",
+      "exces_cm": 0.421,
+      "h_diag_max_cm": 0.7977
+     },
+     {
+      "conge_cm": 0.1,
+      "statut": "mesuree",
+      "exces_cm": 0.4172,
+      "h_diag_max_cm": 0.7936
+     },
+     {
+      "conge_cm": 0.11,
+      "statut": "mesuree",
+      "exces_cm": 0.4133,
+      "h_diag_max_cm": 0.7895
+     },
+     {
+      "conge_cm": 0.12,
+      "statut": "mesuree",
+      "exces_cm": 0.4095,
+      "h_diag_max_cm": 0.7854
+     },
+     {
+      "conge_cm": 0.13,
+      "statut": "mesuree",
+      "exces_cm": 0.4056,
+      "h_diag_max_cm": 0.7812
+     },
+     {
+      "conge_cm": 0.14,
+      "statut": "mesuree",
+      "exces_cm": 0.4013,
+      "h_diag_max_cm": 0.7771
+     },
+     {
+      "conge_cm": 0.15,
+      "statut": "mesuree",
+      "exces_cm": 0.397,
+      "h_diag_max_cm": 0.773
+     },
+     {
+      "conge_cm": 0.16,
+      "statut": "mesuree",
+      "exces_cm": 0.3927,
+      "h_diag_max_cm": 0.7689
+     },
+     {
+      "conge_cm": 0.17,
+      "statut": "mesuree",
+      "exces_cm": 0.3884,
+      "h_diag_max_cm": 0.7648
+     },
+     {
+      "conge_cm": 0.18,
+      "statut": "mesuree",
+      "exces_cm": 0.3841,
+      "h_diag_max_cm": 0.7607
+     },
+     {
+      "conge_cm": 0.19,
+      "statut": "mesuree",
+      "exces_cm": 0.3798,
+      "h_diag_max_cm": 0.7566
+     },
+     {
+      "conge_cm": 0.2,
+      "statut": "mesuree",
+      "exces_cm": 0.3755,
+      "h_diag_max_cm": 0.7525
+     }
+    ],
+    "index_ipp": [
+     {
+      "conge_cm": 0.0,
+      "statut": "mesuree",
+      "exces_cm": 0.2589,
+      "h_diag_max_cm": 0.8203
+     },
+     {
+      "conge_cm": 0.01,
+      "statut": "mesuree",
+      "exces_cm": 0.2589,
+      "h_diag_max_cm": 0.8203
+     },
+     {
+      "conge_cm": 0.02,
+      "statut": "mesuree",
+      "exces_cm": 0.2589,
+      "h_diag_max_cm": 0.8203
+     },
+     {
+      "conge_cm": 0.03,
+      "statut": "mesuree",
+      "exces_cm": 0.2579,
+      "h_diag_max_cm": 0.8193
+     },
+     {
+      "conge_cm": 0.04,
+      "statut": "mesuree",
+      "exces_cm": 0.2552,
+      "h_diag_max_cm": 0.8166
+     },
+     {
+      "conge_cm": 0.05,
+      "statut": "mesuree",
+      "exces_cm": 0.2516,
+      "h_diag_max_cm": 0.813
+     },
+     {
+      "conge_cm": 0.06,
+      "statut": "mesuree",
+      "exces_cm": 0.2479,
+      "h_diag_max_cm": 0.8093
+     },
+     {
+      "conge_cm": 0.07,
+      "statut": "mesuree",
+      "exces_cm": 0.2443,
+      "h_diag_max_cm": 0.8057
+     },
+     {
+      "conge_cm": 0.08,
+      "statut": "mesuree",
+      "exces_cm": 0.2404,
+      "h_diag_max_cm": 0.8018
+     },
+     {
+      "conge_cm": 0.09,
+      "statut": "mesuree",
+      "exces_cm": 0.2363,
+      "h_diag_max_cm": 0.7977
+     },
+     {
+      "conge_cm": 0.1,
+      "statut": "mesuree",
+      "exces_cm": 0.2322,
+      "h_diag_max_cm": 0.7936
+     },
+     {
+      "conge_cm": 0.11,
+      "statut": "mesuree",
+      "exces_cm": 0.2281,
+      "h_diag_max_cm": 0.7895
+     },
+     {
+      "conge_cm": 0.12,
+      "statut": "mesuree",
+      "exces_cm": 0.224,
+      "h_diag_max_cm": 0.7854
+     },
+     {
+      "conge_cm": 0.13,
+      "statut": "mesuree",
+      "exces_cm": 0.2198,
+      "h_diag_max_cm": 0.7812
+     },
+     {
+      "conge_cm": 0.14,
+      "statut": "mesuree",
+      "exces_cm": 0.2157,
+      "h_diag_max_cm": 0.7771
+     },
+     {
+      "conge_cm": 0.15,
+      "statut": "mesuree",
+      "exces_cm": 0.2116,
+      "h_diag_max_cm": 0.773
+     },
+     {
+      "conge_cm": 0.16,
+      "statut": "mesuree",
+      "exces_cm": 0.2075,
+      "h_diag_max_cm": 0.7689
+     },
+     {
+      "conge_cm": 0.17,
+      "statut": "mesuree",
+      "exces_cm": 0.2034,
+      "h_diag_max_cm": 0.7648
+     },
+     {
+      "conge_cm": 0.18,
+      "statut": "mesuree",
+      "exces_cm": 0.1993,
+      "h_diag_max_cm": 0.7607
+     },
+     {
+      "conge_cm": 0.19,
+      "statut": "mesuree",
+      "exces_cm": 0.1952,
+      "h_diag_max_cm": 0.7566
+     },
+     {
+      "conge_cm": 0.2,
+      "statut": "mesuree",
+      "exces_cm": 0.1911,
+      "h_diag_max_cm": 0.7525
+     }
+    ],
+    "index_ipd": [
+     {
+      "conge_cm": 0.0,
+      "statut": "mesuree",
+      "exces_cm": 0.4252,
+      "h_diag_max_cm": 0.8203
+     },
+     {
+      "conge_cm": 0.01,
+      "statut": "mesuree",
+      "exces_cm": 0.4252,
+      "h_diag_max_cm": 0.8203
+     },
+     {
+      "conge_cm": 0.02,
+      "statut": "mesuree",
+      "exces_cm": 0.4252,
+      "h_diag_max_cm": 0.8203
+     },
+     {
+      "conge_cm": 0.03,
+      "statut": "mesuree",
+      "exces_cm": 0.4241,
+      "h_diag_max_cm": 0.8193
+     },
+     {
+      "conge_cm": 0.04,
+      "statut": "mesuree",
+      "exces_cm": 0.4215,
+      "h_diag_max_cm": 0.8166
+     },
+     {
+      "conge_cm": 0.05,
+      "statut": "mesuree",
+      "exces_cm": 0.4184,
+      "h_diag_max_cm": 0.813
+     },
+     {
+      "conge_cm": 0.06,
+      "statut": "mesuree",
+      "exces_cm": 0.4147,
+      "h_diag_max_cm": 0.8093
+     },
+     {
+      "conge_cm": 0.07,
+      "statut": "mesuree",
+      "exces_cm": 0.411,
+      "h_diag_max_cm": 0.8057
+     },
+     {
+      "conge_cm": 0.08,
+      "statut": "mesuree",
+      "exces_cm": 0.4073,
+      "h_diag_max_cm": 0.8018
+     },
+     {
+      "conge_cm": 0.09,
+      "statut": "mesuree",
+      "exces_cm": 0.4035,
+      "h_diag_max_cm": 0.7977
+     },
+     {
+      "conge_cm": 0.1,
+      "statut": "mesuree",
+      "exces_cm": 0.3993,
+      "h_diag_max_cm": 0.7936
+     },
+     {
+      "conge_cm": 0.11,
+      "statut": "mesuree",
+      "exces_cm": 0.3951,
+      "h_diag_max_cm": 0.7895
+     },
+     {
+      "conge_cm": 0.12,
+      "statut": "mesuree",
+      "exces_cm": 0.3909,
+      "h_diag_max_cm": 0.7854
+     },
+     {
+      "conge_cm": 0.13,
+      "statut": "mesuree",
+      "exces_cm": 0.3868,
+      "h_diag_max_cm": 0.7812
+     },
+     {
+      "conge_cm": 0.14,
+      "statut": "mesuree",
+      "exces_cm": 0.3826,
+      "h_diag_max_cm": 0.7771
+     },
+     {
+      "conge_cm": 0.15,
+      "statut": "mesuree",
+      "exces_cm": 0.3784,
+      "h_diag_max_cm": 0.773
+     },
+     {
+      "conge_cm": 0.16,
+      "statut": "mesuree",
+      "exces_cm": 0.3742,
+      "h_diag_max_cm": 0.7689
+     },
+     {
+      "conge_cm": 0.17,
+      "statut": "mesuree",
+      "exces_cm": 0.3701,
+      "h_diag_max_cm": 0.7648
+     },
+     {
+      "conge_cm": 0.18,
+      "statut": "mesuree",
+      "exces_cm": 0.3673,
+      "h_diag_max_cm": 0.7607
+     },
+     {
+      "conge_cm": 0.19,
+      "statut": "mesuree",
+      "exces_cm": 0.3646,
+      "h_diag_max_cm": 0.7566
+     },
+     {
+      "conge_cm": 0.2,
+      "statut": "mesuree",
+      "exces_cm": 0.3619,
+      "h_diag_max_cm": 0.7525
+     }
+    ],
+    "majeur_mcp": [
+     {
+      "conge_cm": 0.0,
+      "statut": "mesuree",
+      "exces_cm": 0.21,
+      "h_diag_max_cm": 0.8203
+     },
+     {
+      "conge_cm": 0.01,
+      "statut": "mesuree",
+      "exces_cm": 0.21,
+      "h_diag_max_cm": 0.8203
+     },
+     {
+      "conge_cm": 0.02,
+      "statut": "mesuree",
+      "exces_cm": 0.21,
+      "h_diag_max_cm": 0.8203
+     },
+     {
+      "conge_cm": 0.03,
+      "statut": "mesuree",
+      "exces_cm": 0.21,
+      "h_diag_max_cm": 0.8193
+     },
+     {
+      "conge_cm": 0.04,
+      "statut": "mesuree",
+      "exces_cm": 0.21,
+      "h_diag_max_cm": 0.8166
+     },
+     {
+      "conge_cm": 0.05,
+      "statut": "mesuree",
+      "exces_cm": 0.21,
+      "h_diag_max_cm": 0.813
+     },
+     {
+      "conge_cm": 0.06,
+      "statut": "mesuree",
+      "exces_cm": 0.21,
+      "h_diag_max_cm": 0.8093
+     },
+     {
+      "conge_cm": 0.07,
+      "statut": "mesuree",
+      "exces_cm": 0.21,
+      "h_diag_max_cm": 0.8057
+     },
+     {
+      "conge_cm": 0.08,
+      "statut": "mesuree",
+      "exces_cm": 0.21,
+      "h_diag_max_cm": 0.8018
+     },
+     {
+      "conge_cm": 0.09,
+      "statut": "mesuree",
+      "exces_cm": 0.21,
+      "h_diag_max_cm": 0.7977
+     },
+     {
+      "conge_cm": 0.1,
+      "statut": "mesuree",
+      "exces_cm": 0.21,
+      "h_diag_max_cm": 0.7936
+     },
+     {
+      "conge_cm": 0.11,
+      "statut": "mesuree",
+      "exces_cm": 0.21,
+      "h_diag_max_cm": 0.7895
+     },
+     {
+      "conge_cm": 0.12,
+      "statut": "mesuree",
+      "exces_cm": 0.21,
+      "h_diag_max_cm": 0.7854
+     },
+     {
+      "conge_cm": 0.13,
+      "statut": "mesuree",
+      "exces_cm": 0.21,
+      "h_diag_max_cm": 0.7812
+     },
+     {
+      "conge_cm": 0.14,
+      "statut": "mesuree",
+      "exces_cm": 0.21,
+      "h_diag_max_cm": 0.7771
+     },
+     {
+      "conge_cm": 0.15,
+      "statut": "mesuree",
+      "exces_cm": 0.21,
+      "h_diag_max_cm": 0.773
+     },
+     {
+      "conge_cm": 0.16,
+      "statut": "mesuree",
+      "exces_cm": 0.21,
+      "h_diag_max_cm": 0.7689
+     },
+     {
+      "conge_cm": 0.17,
+      "statut": "mesuree",
+      "exces_cm": 0.21,
+      "h_diag_max_cm": 0.7648
+     },
+     {
+      "conge_cm": 0.18,
+      "statut": "mesuree",
+      "exces_cm": 0.21,
+      "h_diag_max_cm": 0.7607
+     },
+     {
+      "conge_cm": 0.19,
+      "statut": "mesuree",
+      "exces_cm": 0.21,
+      "h_diag_max_cm": 0.7566
+     },
+     {
+      "conge_cm": 0.2,
+      "statut": "mesuree",
+      "exces_cm": 0.21,
+      "h_diag_max_cm": 0.7525
+     }
+    ],
+    "majeur_ipp": [
+     {
+      "conge_cm": 0.0,
+      "statut": "mesuree",
+      "exces_cm": 0.1936,
+      "h_diag_max_cm": 0.8203
+     },
+     {
+      "conge_cm": 0.01,
+      "statut": "mesuree",
+      "exces_cm": 0.1936,
+      "h_diag_max_cm": 0.8203
+     },
+     {
+      "conge_cm": 0.02,
+      "statut": "mesuree",
+      "exces_cm": 0.1936,
+      "h_diag_max_cm": 0.8203
+     },
+     {
+      "conge_cm": 0.03,
+      "statut": "mesuree",
+      "exces_cm": 0.1926,
+      "h_diag_max_cm": 0.8193
+     },
+     {
+      "conge_cm": 0.04,
+      "statut": "mesuree",
+      "exces_cm": 0.1899,
+      "h_diag_max_cm": 0.8166
+     },
+     {
+      "conge_cm": 0.05,
+      "statut": "mesuree",
+      "exces_cm": 0.1863,
+      "h_diag_max_cm": 0.813
+     },
+     {
+      "conge_cm": 0.06,
+      "statut": "mesuree",
+      "exces_cm": 0.1827,
+      "h_diag_max_cm": 0.8093
+     },
+     {
+      "conge_cm": 0.07,
+      "statut": "mesuree",
+      "exces_cm": 0.179,
+      "h_diag_max_cm": 0.8057
+     },
+     {
+      "conge_cm": 0.08,
+      "statut": "mesuree",
+      "exces_cm": 0.1751,
+      "h_diag_max_cm": 0.8018
+     },
+     {
+      "conge_cm": 0.09,
+      "statut": "mesuree",
+      "exces_cm": 0.171,
+      "h_diag_max_cm": 0.7977
+     },
+     {
+      "conge_cm": 0.1,
+      "statut": "mesuree",
+      "exces_cm": 0.1669,
+      "h_diag_max_cm": 0.7936
+     },
+     {
+      "conge_cm": 0.11,
+      "statut": "mesuree",
+      "exces_cm": 0.1628,
+      "h_diag_max_cm": 0.7895
+     },
+     {
+      "conge_cm": 0.12,
+      "statut": "mesuree",
+      "exces_cm": 0.1587,
+      "h_diag_max_cm": 0.7854
+     },
+     {
+      "conge_cm": 0.13,
+      "statut": "mesuree",
+      "exces_cm": 0.1546,
+      "h_diag_max_cm": 0.7812
+     },
+     {
+      "conge_cm": 0.14,
+      "statut": "mesuree",
+      "exces_cm": 0.1504,
+      "h_diag_max_cm": 0.7771
+     },
+     {
+      "conge_cm": 0.15,
+      "statut": "mesuree",
+      "exces_cm": 0.1463,
+      "h_diag_max_cm": 0.773
+     },
+     {
+      "conge_cm": 0.16,
+      "statut": "mesuree",
+      "exces_cm": 0.1422,
+      "h_diag_max_cm": 0.7689
+     },
+     {
+      "conge_cm": 0.17,
+      "statut": "mesuree",
+      "exces_cm": 0.1381,
+      "h_diag_max_cm": 0.7648
+     },
+     {
+      "conge_cm": 0.18,
+      "statut": "mesuree",
+      "exces_cm": 0.1341,
+      "h_diag_max_cm": 0.7607
+     },
+     {
+      "conge_cm": 0.19,
+      "statut": "mesuree",
+      "exces_cm": 0.1304,
+      "h_diag_max_cm": 0.7566
+     },
+     {
+      "conge_cm": 0.2,
+      "statut": "mesuree",
+      "exces_cm": 0.1266,
+      "h_diag_max_cm": 0.7525
+     }
+    ],
+    "majeur_ipd": [
+     {
+      "conge_cm": 0.0,
+      "statut": "mesuree",
+      "exces_cm": 0.4136,
+      "h_diag_max_cm": 0.8203
+     },
+     {
+      "conge_cm": 0.01,
+      "statut": "mesuree",
+      "exces_cm": 0.4136,
+      "h_diag_max_cm": 0.8203
+     },
+     {
+      "conge_cm": 0.02,
+      "statut": "mesuree",
+      "exces_cm": 0.4136,
+      "h_diag_max_cm": 0.8203
+     },
+     {
+      "conge_cm": 0.03,
+      "statut": "mesuree",
+      "exces_cm": 0.4125,
+      "h_diag_max_cm": 0.8193
+     },
+     {
+      "conge_cm": 0.04,
+      "statut": "mesuree",
+      "exces_cm": 0.4098,
+      "h_diag_max_cm": 0.8166
+     },
+     {
+      "conge_cm": 0.05,
+      "statut": "mesuree",
+      "exces_cm": 0.4062,
+      "h_diag_max_cm": 0.813
+     },
+     {
+      "conge_cm": 0.06,
+      "statut": "mesuree",
+      "exces_cm": 0.4026,
+      "h_diag_max_cm": 0.8093
+     },
+     {
+      "conge_cm": 0.07,
+      "statut": "mesuree",
+      "exces_cm": 0.3989,
+      "h_diag_max_cm": 0.8057
+     },
+     {
+      "conge_cm": 0.08,
+      "statut": "mesuree",
+      "exces_cm": 0.395,
+      "h_diag_max_cm": 0.8018
+     },
+     {
+      "conge_cm": 0.09,
+      "statut": "mesuree",
+      "exces_cm": 0.3909,
+      "h_diag_max_cm": 0.7977
+     },
+     {
+      "conge_cm": 0.1,
+      "statut": "mesuree",
+      "exces_cm": 0.3868,
+      "h_diag_max_cm": 0.7936
+     },
+     {
+      "conge_cm": 0.11,
+      "statut": "mesuree",
+      "exces_cm": 0.3827,
+      "h_diag_max_cm": 0.7895
+     },
+     {
+      "conge_cm": 0.12,
+      "statut": "mesuree",
+      "exces_cm": 0.3786,
+      "h_diag_max_cm": 0.7854
+     },
+     {
+      "conge_cm": 0.13,
+      "statut": "mesuree",
+      "exces_cm": 0.3745,
+      "h_diag_max_cm": 0.7812
+     },
+     {
+      "conge_cm": 0.14,
+      "statut": "mesuree",
+      "exces_cm": 0.3704,
+      "h_diag_max_cm": 0.7771
+     },
+     {
+      "conge_cm": 0.15,
+      "statut": "mesuree",
+      "exces_cm": 0.3663,
+      "h_diag_max_cm": 0.773
+     },
+     {
+      "conge_cm": 0.16,
+      "statut": "mesuree",
+      "exces_cm": 0.3621,
+      "h_diag_max_cm": 0.7689
+     },
+     {
+      "conge_cm": 0.17,
+      "statut": "mesuree",
+      "exces_cm": 0.358,
+      "h_diag_max_cm": 0.7648
+     },
+     {
+      "conge_cm": 0.18,
+      "statut": "mesuree",
+      "exces_cm": 0.3539,
+      "h_diag_max_cm": 0.7607
+     },
+     {
+      "conge_cm": 0.19,
+      "statut": "mesuree",
+      "exces_cm": 0.3498,
+      "h_diag_max_cm": 0.7566
+     },
+     {
+      "conge_cm": 0.2,
+      "statut": "mesuree",
+      "exces_cm": 0.3466,
+      "h_diag_max_cm": 0.7525
+     }
+    ],
+    "annulaire_mcp": [
+     {
+      "conge_cm": 0.0,
+      "statut": "mesuree",
+      "exces_cm": 0.21,
+      "h_diag_max_cm": 0.8203
+     },
+     {
+      "conge_cm": 0.01,
+      "statut": "mesuree",
+      "exces_cm": 0.21,
+      "h_diag_max_cm": 0.8203
+     },
+     {
+      "conge_cm": 0.02,
+      "statut": "mesuree",
+      "exces_cm": 0.21,
+      "h_diag_max_cm": 0.8203
+     },
+     {
+      "conge_cm": 0.03,
+      "statut": "mesuree",
+      "exces_cm": 0.21,
+      "h_diag_max_cm": 0.8193
+     },
+     {
+      "conge_cm": 0.04,
+      "statut": "mesuree",
+      "exces_cm": 0.21,
+      "h_diag_max_cm": 0.8166
+     },
+     {
+      "conge_cm": 0.05,
+      "statut": "mesuree",
+      "exces_cm": 0.21,
+      "h_diag_max_cm": 0.813
+     },
+     {
+      "conge_cm": 0.06,
+      "statut": "mesuree",
+      "exces_cm": 0.21,
+      "h_diag_max_cm": 0.8093
+     },
+     {
+      "conge_cm": 0.07,
+      "statut": "mesuree",
+      "exces_cm": 0.21,
+      "h_diag_max_cm": 0.8057
+     },
+     {
+      "conge_cm": 0.08,
+      "statut": "mesuree",
+      "exces_cm": 0.21,
+      "h_diag_max_cm": 0.8018
+     },
+     {
+      "conge_cm": 0.09,
+      "statut": "mesuree",
+      "exces_cm": 0.21,
+      "h_diag_max_cm": 0.7977
+     },
+     {
+      "conge_cm": 0.1,
+      "statut": "mesuree",
+      "exces_cm": 0.21,
+      "h_diag_max_cm": 0.7936
+     },
+     {
+      "conge_cm": 0.11,
+      "statut": "mesuree",
+      "exces_cm": 0.21,
+      "h_diag_max_cm": 0.7895
+     },
+     {
+      "conge_cm": 0.12,
+      "statut": "mesuree",
+      "exces_cm": 0.21,
+      "h_diag_max_cm": 0.7854
+     },
+     {
+      "conge_cm": 0.13,
+      "statut": "mesuree",
+      "exces_cm": 0.21,
+      "h_diag_max_cm": 0.7812
+     },
+     {
+      "conge_cm": 0.14,
+      "statut": "mesuree",
+      "exces_cm": 0.21,
+      "h_diag_max_cm": 0.7771
+     },
+     {
+      "conge_cm": 0.15,
+      "statut": "mesuree",
+      "exces_cm": 0.21,
+      "h_diag_max_cm": 0.773
+     },
+     {
+      "conge_cm": 0.16,
+      "statut": "mesuree",
+      "exces_cm": 0.21,
+      "h_diag_max_cm": 0.7689
+     },
+     {
+      "conge_cm": 0.17,
+      "statut": "mesuree",
+      "exces_cm": 0.21,
+      "h_diag_max_cm": 0.7648
+     },
+     {
+      "conge_cm": 0.18,
+      "statut": "mesuree",
+      "exces_cm": 0.21,
+      "h_diag_max_cm": 0.7607
+     },
+     {
+      "conge_cm": 0.19,
+      "statut": "mesuree",
+      "exces_cm": 0.21,
+      "h_diag_max_cm": 0.7566
+     },
+     {
+      "conge_cm": 0.2,
+      "statut": "mesuree",
+      "exces_cm": 0.21,
+      "h_diag_max_cm": 0.7525
+     }
+    ],
+    "annulaire_ipp": [
+     {
+      "conge_cm": 0.0,
+      "statut": "mesuree",
+      "exces_cm": 0.2375,
+      "h_diag_max_cm": 0.8203
+     },
+     {
+      "conge_cm": 0.01,
+      "statut": "mesuree",
+      "exces_cm": 0.2375,
+      "h_diag_max_cm": 0.8203
+     },
+     {
+      "conge_cm": 0.02,
+      "statut": "mesuree",
+      "exces_cm": 0.2375,
+      "h_diag_max_cm": 0.8203
+     },
+     {
+      "conge_cm": 0.03,
+      "statut": "mesuree",
+      "exces_cm": 0.2364,
+      "h_diag_max_cm": 0.8193
+     },
+     {
+      "conge_cm": 0.04,
+      "statut": "mesuree",
+      "exces_cm": 0.2344,
+      "h_diag_max_cm": 0.8166
+     },
+     {
+      "conge_cm": 0.05,
+      "statut": "mesuree",
+      "exces_cm": 0.2324,
+      "h_diag_max_cm": 0.813
+     },
+     {
+      "conge_cm": 0.06,
+      "statut": "mesuree",
+      "exces_cm": 0.2297,
+      "h_diag_max_cm": 0.8093
+     },
+     {
+      "conge_cm": 0.07,
+      "statut": "mesuree",
+      "exces_cm": 0.2263,
+      "h_diag_max_cm": 0.8057
+     },
+     {
+      "conge_cm": 0.08,
+      "statut": "mesuree",
+      "exces_cm": 0.2226,
+      "h_diag_max_cm": 0.8018
+     },
+     {
+      "conge_cm": 0.09,
+      "statut": "mesuree",
+      "exces_cm": 0.219,
+      "h_diag_max_cm": 0.7977
+     },
+     {
+      "conge_cm": 0.1,
+      "statut": "mesuree",
+      "exces_cm": 0.2153,
+      "h_diag_max_cm": 0.7936
+     },
+     {
+      "conge_cm": 0.11,
+      "statut": "mesuree",
+      "exces_cm": 0.2116,
+      "h_diag_max_cm": 0.7895
+     },
+     {
+      "conge_cm": 0.12,
+      "statut": "mesuree",
+      "exces_cm": 0.2078,
+      "h_diag_max_cm": 0.7854
+     },
+     {
+      "conge_cm": 0.13,
+      "statut": "mesuree",
+      "exces_cm": 0.2036,
+      "h_diag_max_cm": 0.7812
+     },
+     {
+      "conge_cm": 0.14,
+      "statut": "mesuree",
+      "exces_cm": 0.1995,
+      "h_diag_max_cm": 0.7771
+     },
+     {
+      "conge_cm": 0.15,
+      "statut": "mesuree",
+      "exces_cm": 0.1953,
+      "h_diag_max_cm": 0.773
+     },
+     {
+      "conge_cm": 0.16,
+      "statut": "mesuree",
+      "exces_cm": 0.1912,
+      "h_diag_max_cm": 0.7689
+     },
+     {
+      "conge_cm": 0.17,
+      "statut": "mesuree",
+      "exces_cm": 0.187,
+      "h_diag_max_cm": 0.7648
+     },
+     {
+      "conge_cm": 0.18,
+      "statut": "mesuree",
+      "exces_cm": 0.1829,
+      "h_diag_max_cm": 0.7607
+     },
+     {
+      "conge_cm": 0.19,
+      "statut": "mesuree",
+      "exces_cm": 0.1788,
+      "h_diag_max_cm": 0.7566
+     },
+     {
+      "conge_cm": 0.2,
+      "statut": "mesuree",
+      "exces_cm": 0.1746,
+      "h_diag_max_cm": 0.7525
+     }
+    ],
+    "annulaire_ipd": [
+     {
+      "conge_cm": 0.0,
+      "statut": "mesuree",
+      "exces_cm": 0.4748,
+      "h_diag_max_cm": 0.8203
+     },
+     {
+      "conge_cm": 0.01,
+      "statut": "mesuree",
+      "exces_cm": 0.4748,
+      "h_diag_max_cm": 0.8203
+     },
+     {
+      "conge_cm": 0.02,
+      "statut": "mesuree",
+      "exces_cm": 0.4748,
+      "h_diag_max_cm": 0.8203
+     },
+     {
+      "conge_cm": 0.03,
+      "statut": "mesuree",
+      "exces_cm": 0.4737,
+      "h_diag_max_cm": 0.8193
+     },
+     {
+      "conge_cm": 0.04,
+      "statut": "mesuree",
+      "exces_cm": 0.471,
+      "h_diag_max_cm": 0.8166
+     },
+     {
+      "conge_cm": 0.05,
+      "statut": "mesuree",
+      "exces_cm": 0.4675,
+      "h_diag_max_cm": 0.813
+     },
+     {
+      "conge_cm": 0.06,
+      "statut": "mesuree",
+      "exces_cm": 0.4638,
+      "h_diag_max_cm": 0.8093
+     },
+     {
+      "conge_cm": 0.07,
+      "statut": "mesuree",
+      "exces_cm": 0.4602,
+      "h_diag_max_cm": 0.8057
+     },
+     {
+      "conge_cm": 0.08,
+      "statut": "mesuree",
+      "exces_cm": 0.4563,
+      "h_diag_max_cm": 0.8018
+     },
+     {
+      "conge_cm": 0.09,
+      "statut": "mesuree",
+      "exces_cm": 0.4522,
+      "h_diag_max_cm": 0.7977
+     },
+     {
+      "conge_cm": 0.1,
+      "statut": "mesuree",
+      "exces_cm": 0.448,
+      "h_diag_max_cm": 0.7936
+     },
+     {
+      "conge_cm": 0.11,
+      "statut": "mesuree",
+      "exces_cm": 0.4439,
+      "h_diag_max_cm": 0.7895
+     },
+     {
+      "conge_cm": 0.12,
+      "statut": "mesuree",
+      "exces_cm": 0.4398,
+      "h_diag_max_cm": 0.7854
+     },
+     {
+      "conge_cm": 0.13,
+      "statut": "mesuree",
+      "exces_cm": 0.4357,
+      "h_diag_max_cm": 0.7812
+     },
+     {
+      "conge_cm": 0.14,
+      "statut": "mesuree",
+      "exces_cm": 0.4316,
+      "h_diag_max_cm": 0.7771
+     },
+     {
+      "conge_cm": 0.15,
+      "statut": "mesuree",
+      "exces_cm": 0.4275,
+      "h_diag_max_cm": 0.773
+     },
+     {
+      "conge_cm": 0.16,
+      "statut": "mesuree",
+      "exces_cm": 0.4234,
+      "h_diag_max_cm": 0.7689
+     },
+     {
+      "conge_cm": 0.17,
+      "statut": "mesuree",
+      "exces_cm": 0.4193,
+      "h_diag_max_cm": 0.7648
+     },
+     {
+      "conge_cm": 0.18,
+      "statut": "mesuree",
+      "exces_cm": 0.4151,
+      "h_diag_max_cm": 0.7607
+     },
+     {
+      "conge_cm": 0.19,
+      "statut": "mesuree",
+      "exces_cm": 0.411,
+      "h_diag_max_cm": 0.7566
+     },
+     {
+      "conge_cm": 0.2,
+      "statut": "mesuree",
+      "exces_cm": 0.4076,
+      "h_diag_max_cm": 0.7525
+     }
+    ],
+    "auriculaire_mcp": [
+     {
+      "conge_cm": 0.0,
+      "statut": "mesuree",
+      "exces_cm": 0.3311,
+      "h_diag_max_cm": 0.8203
+     },
+     {
+      "conge_cm": 0.01,
+      "statut": "mesuree",
+      "exces_cm": 0.3311,
+      "h_diag_max_cm": 0.8203
+     },
+     {
+      "conge_cm": 0.02,
+      "statut": "mesuree",
+      "exces_cm": 0.3311,
+      "h_diag_max_cm": 0.8203
+     },
+     {
+      "conge_cm": 0.03,
+      "statut": "mesuree",
+      "exces_cm": 0.33,
+      "h_diag_max_cm": 0.8193
+     },
+     {
+      "conge_cm": 0.04,
+      "statut": "mesuree",
+      "exces_cm": 0.3273,
+      "h_diag_max_cm": 0.8166
+     },
+     {
+      "conge_cm": 0.05,
+      "statut": "mesuree",
+      "exces_cm": 0.324,
+      "h_diag_max_cm": 0.813
+     },
+     {
+      "conge_cm": 0.06,
+      "statut": "mesuree",
+      "exces_cm": 0.3204,
+      "h_diag_max_cm": 0.8093
+     },
+     {
+      "conge_cm": 0.07,
+      "statut": "mesuree",
+      "exces_cm": 0.3167,
+      "h_diag_max_cm": 0.8057
+     },
+     {
+      "conge_cm": 0.08,
+      "statut": "mesuree",
+      "exces_cm": 0.3131,
+      "h_diag_max_cm": 0.8018
+     },
+     {
+      "conge_cm": 0.09,
+      "statut": "mesuree",
+      "exces_cm": 0.3091,
+      "h_diag_max_cm": 0.7977
+     },
+     {
+      "conge_cm": 0.1,
+      "statut": "mesuree",
+      "exces_cm": 0.305,
+      "h_diag_max_cm": 0.7936
+     },
+     {
+      "conge_cm": 0.11,
+      "statut": "mesuree",
+      "exces_cm": 0.3009,
+      "h_diag_max_cm": 0.7895
+     },
+     {
+      "conge_cm": 0.12,
+      "statut": "mesuree",
+      "exces_cm": 0.2968,
+      "h_diag_max_cm": 0.7854
+     },
+     {
+      "conge_cm": 0.13,
+      "statut": "mesuree",
+      "exces_cm": 0.2927,
+      "h_diag_max_cm": 0.7812
+     },
+     {
+      "conge_cm": 0.14,
+      "statut": "mesuree",
+      "exces_cm": 0.2886,
+      "h_diag_max_cm": 0.7771
+     },
+     {
+      "conge_cm": 0.15,
+      "statut": "mesuree",
+      "exces_cm": 0.2844,
+      "h_diag_max_cm": 0.773
+     },
+     {
+      "conge_cm": 0.16,
+      "statut": "mesuree",
+      "exces_cm": 0.2803,
+      "h_diag_max_cm": 0.7689
+     },
+     {
+      "conge_cm": 0.17,
+      "statut": "mesuree",
+      "exces_cm": 0.2762,
+      "h_diag_max_cm": 0.7648
+     },
+     {
+      "conge_cm": 0.18,
+      "statut": "mesuree",
+      "exces_cm": 0.2721,
+      "h_diag_max_cm": 0.7607
+     },
+     {
+      "conge_cm": 0.19,
+      "statut": "mesuree",
+      "exces_cm": 0.268,
+      "h_diag_max_cm": 0.7566
+     },
+     {
+      "conge_cm": 0.2,
+      "statut": "mesuree",
+      "exces_cm": 0.2639,
+      "h_diag_max_cm": 0.7525
+     }
+    ],
+    "auriculaire_ipp": [
+     {
+      "conge_cm": 0.0,
+      "statut": "borne_basse",
+      "exces_cm": 0.3757,
+      "h_diag_max_cm": 0.8203
+     },
+     {
+      "conge_cm": 0.01,
+      "statut": "borne_basse",
+      "exces_cm": 0.3757,
+      "h_diag_max_cm": 0.8203
+     },
+     {
+      "conge_cm": 0.02,
+      "statut": "borne_basse",
+      "exces_cm": 0.3757,
+      "h_diag_max_cm": 0.8203
+     },
+     {
+      "conge_cm": 0.03,
+      "statut": "borne_basse",
+      "exces_cm": 0.3751,
+      "h_diag_max_cm": 0.8193
+     },
+     {
+      "conge_cm": 0.04,
+      "statut": "borne_basse",
+      "exces_cm": 0.3725,
+      "h_diag_max_cm": 0.8166
+     },
+     {
+      "conge_cm": 0.05,
+      "statut": "borne_basse",
+      "exces_cm": 0.3694,
+      "h_diag_max_cm": 0.813
+     },
+     {
+      "conge_cm": 0.06,
+      "statut": "borne_basse",
+      "exces_cm": 0.3656,
+      "h_diag_max_cm": 0.8093
+     },
+     {
+      "conge_cm": 0.07,
+      "statut": "borne_basse",
+      "exces_cm": 0.362,
+      "h_diag_max_cm": 0.8057
+     },
+     {
+      "conge_cm": 0.08,
+      "statut": "borne_basse",
+      "exces_cm": 0.3583,
+      "h_diag_max_cm": 0.8018
+     },
+     {
+      "conge_cm": 0.09,
+      "statut": "borne_basse",
+      "exces_cm": 0.3544,
+      "h_diag_max_cm": 0.7977
+     },
+     {
+      "conge_cm": 0.1,
+      "statut": "borne_basse",
+      "exces_cm": 0.3502,
+      "h_diag_max_cm": 0.7936
+     },
+     {
+      "conge_cm": 0.11,
+      "statut": "borne_basse",
+      "exces_cm": 0.346,
+      "h_diag_max_cm": 0.7895
+     },
+     {
+      "conge_cm": 0.12,
+      "statut": "borne_basse",
+      "exces_cm": 0.3419,
+      "h_diag_max_cm": 0.7854
+     },
+     {
+      "conge_cm": 0.13,
+      "statut": "borne_basse",
+      "exces_cm": 0.3378,
+      "h_diag_max_cm": 0.7812
+     },
+     {
+      "conge_cm": 0.14,
+      "statut": "borne_basse",
+      "exces_cm": 0.3337,
+      "h_diag_max_cm": 0.7771
+     },
+     {
+      "conge_cm": 0.15,
+      "statut": "borne_basse",
+      "exces_cm": 0.3296,
+      "h_diag_max_cm": 0.773
+     },
+     {
+      "conge_cm": 0.16,
+      "statut": "borne_basse",
+      "exces_cm": 0.3257,
+      "h_diag_max_cm": 0.7689
+     },
+     {
+      "conge_cm": 0.17,
+      "statut": "borne_basse",
+      "exces_cm": 0.323,
+      "h_diag_max_cm": 0.7648
+     },
+     {
+      "conge_cm": 0.18,
+      "statut": "borne_basse",
+      "exces_cm": 0.3204,
+      "h_diag_max_cm": 0.7607
+     },
+     {
+      "conge_cm": 0.19,
+      "statut": "borne_basse",
+      "exces_cm": 0.3177,
+      "h_diag_max_cm": 0.7566
+     },
+     {
+      "conge_cm": 0.2,
+      "statut": "borne_basse",
+      "exces_cm": 0.3149,
+      "h_diag_max_cm": 0.7525
+     }
+    ],
+    "auriculaire_ipd": [
+     {
+      "conge_cm": 0.0,
+      "statut": "mesuree",
+      "exces_cm": 0.5621,
+      "h_diag_max_cm": 0.8203
+     },
+     {
+      "conge_cm": 0.01,
+      "statut": "mesuree",
+      "exces_cm": 0.5621,
+      "h_diag_max_cm": 0.8203
+     },
+     {
+      "conge_cm": 0.02,
+      "statut": "mesuree",
+      "exces_cm": 0.5621,
+      "h_diag_max_cm": 0.8203
+     },
+     {
+      "conge_cm": 0.03,
+      "statut": "mesuree",
+      "exces_cm": 0.5613,
+      "h_diag_max_cm": 0.8193
+     },
+     {
+      "conge_cm": 0.04,
+      "statut": "mesuree",
+      "exces_cm": 0.559,
+      "h_diag_max_cm": 0.8166
+     },
+     {
+      "conge_cm": 0.05,
+      "statut": "mesuree",
+      "exces_cm": 0.5559,
+      "h_diag_max_cm": 0.813
+     },
+     {
+      "conge_cm": 0.06,
+      "statut": "mesuree",
+      "exces_cm": 0.5522,
+      "h_diag_max_cm": 0.8093
+     },
+     {
+      "conge_cm": 0.07,
+      "statut": "mesuree",
+      "exces_cm": 0.5485,
+      "h_diag_max_cm": 0.8057
+     },
+     {
+      "conge_cm": 0.08,
+      "statut": "mesuree",
+      "exces_cm": 0.5448,
+      "h_diag_max_cm": 0.8018
+     },
+     {
+      "conge_cm": 0.09,
+      "statut": "mesuree",
+      "exces_cm": 0.5409,
+      "h_diag_max_cm": 0.7977
+     },
+     {
+      "conge_cm": 0.1,
+      "statut": "mesuree",
+      "exces_cm": 0.5368,
+      "h_diag_max_cm": 0.7936
+     },
+     {
+      "conge_cm": 0.11,
+      "statut": "mesuree",
+      "exces_cm": 0.5326,
+      "h_diag_max_cm": 0.7895
+     },
+     {
+      "conge_cm": 0.12,
+      "statut": "mesuree",
+      "exces_cm": 0.5284,
+      "h_diag_max_cm": 0.7854
+     },
+     {
+      "conge_cm": 0.13,
+      "statut": "mesuree",
+      "exces_cm": 0.5242,
+      "h_diag_max_cm": 0.7812
+     },
+     {
+      "conge_cm": 0.14,
+      "statut": "mesuree",
+      "exces_cm": 0.5201,
+      "h_diag_max_cm": 0.7771
+     },
+     {
+      "conge_cm": 0.15,
+      "statut": "mesuree",
+      "exces_cm": 0.5159,
+      "h_diag_max_cm": 0.773
+     },
+     {
+      "conge_cm": 0.16,
+      "statut": "mesuree",
+      "exces_cm": 0.5117,
+      "h_diag_max_cm": 0.7689
+     },
+     {
+      "conge_cm": 0.17,
+      "statut": "mesuree",
+      "exces_cm": 0.5076,
+      "h_diag_max_cm": 0.7648
+     },
+     {
+      "conge_cm": 0.18,
+      "statut": "mesuree",
+      "exces_cm": 0.5035,
+      "h_diag_max_cm": 0.7607
+     },
+     {
+      "conge_cm": 0.19,
+      "statut": "mesuree",
+      "exces_cm": 0.4994,
+      "h_diag_max_cm": 0.7566
+     },
+     {
+      "conge_cm": 0.2,
+      "statut": "mesuree",
+      "exces_cm": 0.4953,
+      "h_diag_max_cm": 0.7525
+     }
+    ],
+    "pouce_mcp": [
+     {
+      "conge_cm": 0.0,
+      "statut": "mesuree",
+      "exces_cm": -0.2121,
+      "h_diag_max_cm": 0.8219
+     },
+     {
+      "conge_cm": 0.01,
+      "statut": "mesuree",
+      "exces_cm": -0.2123,
+      "h_diag_max_cm": 0.8219
+     },
+     {
+      "conge_cm": 0.02,
+      "statut": "mesuree",
+      "exces_cm": -0.2153,
+      "h_diag_max_cm": 0.8219
+     },
+     {
+      "conge_cm": 0.03,
+      "statut": "mesuree",
+      "exces_cm": -0.2192,
+      "h_diag_max_cm": 0.8205
+     },
+     {
+      "conge_cm": 0.04,
+      "statut": "mesuree",
+      "exces_cm": -0.2236,
+      "h_diag_max_cm": 0.8177
+     },
+     {
+      "conge_cm": 0.05,
+      "statut": "mesuree",
+      "exces_cm": -0.228,
+      "h_diag_max_cm": 0.8141
+     },
+     {
+      "conge_cm": 0.06,
+      "statut": "mesuree",
+      "exces_cm": -0.2319,
+      "h_diag_max_cm": 0.8104
+     },
+     {
+      "conge_cm": 0.07,
+      "statut": "mesuree",
+      "exces_cm": -0.2354,
+      "h_diag_max_cm": 0.8068
+     },
+     {
+      "conge_cm": 0.08,
+      "statut": "mesuree",
+      "exces_cm": -0.2391,
+      "h_diag_max_cm": 0.8027
+     },
+     {
+      "conge_cm": 0.09,
+      "statut": "mesuree",
+      "exces_cm": -0.2428,
+      "h_diag_max_cm": 0.7986
+     },
+     {
+      "conge_cm": 0.1,
+      "statut": "mesuree",
+      "exces_cm": -0.2464,
+      "h_diag_max_cm": 0.7945
+     },
+     {
+      "conge_cm": 0.11,
+      "statut": "mesuree",
+      "exces_cm": -0.2501,
+      "h_diag_max_cm": 0.7904
+     },
+     {
+      "conge_cm": 0.12,
+      "statut": "mesuree",
+      "exces_cm": -0.2541,
+      "h_diag_max_cm": 0.7862
+     },
+     {
+      "conge_cm": 0.13,
+      "statut": "mesuree",
+      "exces_cm": -0.2584,
+      "h_diag_max_cm": 0.7821
+     },
+     {
+      "conge_cm": 0.14,
+      "statut": "mesuree",
+      "exces_cm": -0.2626,
+      "h_diag_max_cm": 0.778
+     },
+     {
+      "conge_cm": 0.15,
+      "statut": "mesuree",
+      "exces_cm": -0.2668,
+      "h_diag_max_cm": 0.7739
+     },
+     {
+      "conge_cm": 0.16,
+      "statut": "mesuree",
+      "exces_cm": -0.2711,
+      "h_diag_max_cm": 0.7698
+     },
+     {
+      "conge_cm": 0.17,
+      "statut": "mesuree",
+      "exces_cm": -0.2753,
+      "h_diag_max_cm": 0.7657
+     },
+     {
+      "conge_cm": 0.18,
+      "statut": "mesuree",
+      "exces_cm": -0.2796,
+      "h_diag_max_cm": 0.7615
+     },
+     {
+      "conge_cm": 0.19,
+      "statut": "mesuree",
+      "exces_cm": -0.2836,
+      "h_diag_max_cm": 0.7574
+     },
+     {
+      "conge_cm": 0.2,
+      "statut": "mesuree",
+      "exces_cm": -0.2874,
+      "h_diag_max_cm": 0.7533
+     }
+    ],
+    "pouce_ip": [
+     {
+      "conge_cm": 0.0,
+      "statut": "mesuree",
+      "exces_cm": 0.2027,
+      "h_diag_max_cm": 0.8219
+     },
+     {
+      "conge_cm": 0.01,
+      "statut": "mesuree",
+      "exces_cm": 0.2027,
+      "h_diag_max_cm": 0.8219
+     },
+     {
+      "conge_cm": 0.02,
+      "statut": "mesuree",
+      "exces_cm": 0.2027,
+      "h_diag_max_cm": 0.8219
+     },
+     {
+      "conge_cm": 0.03,
+      "statut": "mesuree",
+      "exces_cm": 0.2019,
+      "h_diag_max_cm": 0.8205
+     },
+     {
+      "conge_cm": 0.04,
+      "statut": "mesuree",
+      "exces_cm": 0.1991,
+      "h_diag_max_cm": 0.8177
+     },
+     {
+      "conge_cm": 0.05,
+      "statut": "mesuree",
+      "exces_cm": 0.1957,
+      "h_diag_max_cm": 0.8141
+     },
+     {
+      "conge_cm": 0.06,
+      "statut": "mesuree",
+      "exces_cm": 0.192,
+      "h_diag_max_cm": 0.8104
+     },
+     {
+      "conge_cm": 0.07,
+      "statut": "mesuree",
+      "exces_cm": 0.1884,
+      "h_diag_max_cm": 0.8068
+     },
+     {
+      "conge_cm": 0.08,
+      "statut": "mesuree",
+      "exces_cm": 0.1846,
+      "h_diag_max_cm": 0.8027
+     },
+     {
+      "conge_cm": 0.09,
+      "statut": "mesuree",
+      "exces_cm": 0.1805,
+      "h_diag_max_cm": 0.7986
+     },
+     {
+      "conge_cm": 0.1,
+      "statut": "mesuree",
+      "exces_cm": 0.1764,
+      "h_diag_max_cm": 0.7945
+     },
+     {
+      "conge_cm": 0.11,
+      "statut": "mesuree",
+      "exces_cm": 0.1722,
+      "h_diag_max_cm": 0.7904
+     },
+     {
+      "conge_cm": 0.12,
+      "statut": "mesuree",
+      "exces_cm": 0.1681,
+      "h_diag_max_cm": 0.7862
+     },
+     {
+      "conge_cm": 0.13,
+      "statut": "mesuree",
+      "exces_cm": 0.164,
+      "h_diag_max_cm": 0.7821
+     },
+     {
+      "conge_cm": 0.14,
+      "statut": "mesuree",
+      "exces_cm": 0.1599,
+      "h_diag_max_cm": 0.778
+     },
+     {
+      "conge_cm": 0.15,
+      "statut": "mesuree",
+      "exces_cm": 0.1558,
+      "h_diag_max_cm": 0.7739
+     },
+     {
+      "conge_cm": 0.16,
+      "statut": "mesuree",
+      "exces_cm": 0.1517,
+      "h_diag_max_cm": 0.7698
+     },
+     {
+      "conge_cm": 0.17,
+      "statut": "mesuree",
+      "exces_cm": 0.1475,
+      "h_diag_max_cm": 0.7657
+     },
+     {
+      "conge_cm": 0.18,
+      "statut": "mesuree",
+      "exces_cm": 0.1434,
+      "h_diag_max_cm": 0.7615
+     },
+     {
+      "conge_cm": 0.19,
+      "statut": "mesuree",
+      "exces_cm": 0.1393,
+      "h_diag_max_cm": 0.7574
+     },
+     {
+      "conge_cm": 0.2,
+      "statut": "mesuree",
+      "exces_cm": 0.1352,
+      "h_diag_max_cm": 0.7533
+     }
+    ]
+   },
+   "apres": {
+    "index_mcp": {
+     "statut": "mesuree",
+     "E_peau": {
+      "exces_cm": 0.3755,
+      "rayon_cm": 0.7168,
+      "peau_cm": 0.5513,
+      "plan": 14,
+      "direction": 45,
+      "theta_deg": 225.0,
+      "part_en_exces": 0.3601,
+      "tient": false
+     },
+     "directions_sans_peau": 1008,
+     "directions": 2304,
+     "voisines": {
+      "majeur": {
+       "g_min_cm": 1.2459,
+       "plan": 17,
+       "exces_cm": -1.0359
+      }
+     },
+     "E_voisine_cm": -1.0359,
+     "exces_cm": 0.3755,
+     "terme": "peau",
+     "tient": false,
+     "regle": "§ 6.1 (MCP)",
+     "h_diag_max_cm": 0.7525
+    },
+    "index_ipp": {
+     "exces_cm": 0.1911,
+     "rayon_cm": 0.7525,
+     "peau_cm": 0.7714,
+     "marge_cm": 0.21,
+     "plan": 19,
+     "direction": 46,
+     "theta_deg": 230.0,
+     "part_en_exces": 0.2342,
+     "tient": false,
+     "statut": "mesuree",
+     "regle": "§ 2",
+     "h_diag_max_cm": 0.7525
+    },
+    "index_ipd": {
+     "exces_cm": 0.3619,
+     "rayon_cm": 0.7432,
+     "peau_cm": 0.5914,
+     "marge_cm": 0.21,
+     "plan": 20,
+     "direction": 11,
+     "theta_deg": 55.0,
+     "part_en_exces": 0.6284,
+     "tient": false,
+     "statut": "mesuree",
+     "regle": "§ 2",
+     "h_diag_max_cm": 0.7525
+    },
+    "majeur_mcp": {
+     "statut": "mesuree",
+     "E_peau": {
+      "exces_cm": -0.348,
+      "rayon_cm": 0.7236,
+      "peau_cm": 1.2816,
+      "plan": 18,
+      "direction": 12,
+      "theta_deg": 60.0,
+      "part_en_exces": 0.0,
+      "tient": true
+     },
+     "directions_sans_peau": 1515,
+     "directions": 2304,
+     "voisines": {
+      "index": {
+       "g_min_cm": 1.249,
+       "plan": 17,
+       "exces_cm": -1.039
+      },
+      "annulaire": {
+       "g_min_cm": 0.0,
+       "plan": 1,
+       "exces_cm": 0.21
+      }
+     },
+     "E_voisine_cm": 0.21,
+     "exces_cm": 0.21,
+     "terme": "voisine",
+     "tient": false,
+     "regle": "§ 6.1 (MCP)",
+     "h_diag_max_cm": 0.7525
+    },
+    "majeur_ipp": {
+     "exces_cm": 0.1266,
+     "rayon_cm": 0.7338,
+     "peau_cm": 0.8172,
+     "marge_cm": 0.21,
+     "plan": 21,
+     "direction": 45,
+     "theta_deg": 225.0,
+     "part_en_exces": 0.3069,
+     "tient": false,
+     "statut": "mesuree",
+     "regle": "§ 2",
+     "h_diag_max_cm": 0.7525
+    },
+    "majeur_ipd": {
+     "exces_cm": 0.3466,
+     "rayon_cm": 0.7473,
+     "peau_cm": 0.6107,
+     "marge_cm": 0.21,
+     "plan": 19,
+     "direction": 61,
+     "theta_deg": 305.0,
+     "part_en_exces": 0.6249,
+     "tient": false,
+     "statut": "mesuree",
+     "regle": "§ 2",
+     "h_diag_max_cm": 0.7525
+    },
+    "annulaire_mcp": {
+     "statut": "mesuree",
+     "E_peau": {
+      "exces_cm": -0.0509,
+      "rayon_cm": 0.7243,
+      "peau_cm": 0.9852,
+      "plan": 19,
+      "direction": 60,
+      "theta_deg": 300.0,
+      "part_en_exces": 0.0,
+      "tient": true
+     },
+     "directions_sans_peau": 1543,
+     "directions": 2304,
+     "voisines": {
+      "majeur": {
+       "g_min_cm": 0.0,
+       "plan": 10,
+       "exces_cm": 0.21
+      },
+      "auriculaire": {
+       "g_min_cm": 1.591,
+       "plan": 8,
+       "exces_cm": -1.381
+      }
+     },
+     "E_voisine_cm": 0.21,
+     "exces_cm": 0.21,
+     "terme": "voisine",
+     "tient": false,
+     "regle": "§ 6.1 (MCP)",
+     "h_diag_max_cm": 0.7525
+    },
+    "annulaire_ipp": {
+     "exces_cm": 0.1746,
+     "rayon_cm": 0.7404,
+     "peau_cm": 0.7758,
+     "marge_cm": 0.21,
+     "plan": 21,
+     "direction": 62,
+     "theta_deg": 310.0,
+     "part_en_exces": 0.5431,
+     "tient": false,
+     "statut": "mesuree",
+     "regle": "§ 2",
+     "h_diag_max_cm": 0.7525
+    },
+    "annulaire_ipd": {
+     "exces_cm": 0.4076,
+     "rayon_cm": 0.7473,
+     "peau_cm": 0.5497,
+     "marge_cm": 0.21,
+     "plan": 19,
+     "direction": 61,
+     "theta_deg": 305.0,
+     "part_en_exces": 0.6502,
+     "tient": false,
+     "statut": "mesuree",
+     "regle": "§ 2",
+     "h_diag_max_cm": 0.7525
+    },
+    "auriculaire_mcp": {
+     "statut": "mesuree",
+     "E_peau": {
+      "exces_cm": 0.2639,
+      "rayon_cm": 0.7499,
+      "peau_cm": 0.6961,
+      "plan": 17,
+      "direction": 62,
+      "theta_deg": 310.0,
+      "part_en_exces": 0.2541,
+      "tient": false
+     },
+     "directions_sans_peau": 1025,
+     "directions": 2304,
+     "voisines": {
+      "annulaire": {
+       "g_min_cm": 1.5982,
+       "plan": 17,
+       "exces_cm": -1.3882
+      }
+     },
+     "E_voisine_cm": -1.3882,
+     "exces_cm": 0.2639,
+     "terme": "peau",
+     "tient": false,
+     "regle": "§ 6.1 (MCP)",
+     "h_diag_max_cm": 0.7525
+    },
+    "auriculaire_ipp": {
+     "exces_cm": 0.3149,
+     "rayon_cm": 0.7453,
+     "peau_cm": 0.6404,
+     "marge_cm": 0.21,
+     "plan": 3,
+     "direction": 25,
+     "theta_deg": 125.0,
+     "part_en_exces": 0.7453,
+     "tient": false,
+     "statut": "borne_basse",
+     "regle": "§ 6.2 : borne basse >= m suffisante, non remesurée",
+     "h_diag_max_cm": 0.7525
+    },
+    "auriculaire_ipd": {
+     "exces_cm": 0.4953,
+     "rayon_cm": 0.7507,
+     "peau_cm": 0.4654,
+     "marge_cm": 0.21,
+     "plan": 19,
+     "direction": 26,
+     "theta_deg": 130.0,
+     "part_en_exces": 0.7098,
+     "tient": false,
+     "statut": "mesuree",
+     "regle": "§ 2",
+     "h_diag_max_cm": 0.7525
+    },
+    "pouce_mcp": {
+     "statut": "mesuree",
+     "E_peau": {
+      "exces_cm": -0.2121,
+      "rayon_cm": 0.7778,
+      "peau_cm": 1.2,
+      "plan": 24,
+      "direction": 63,
+      "theta_deg": 315.0,
+      "part_en_exces": 0.0,
+      "tient": true
+     },
+     "directions_sans_peau": 1435,
+     "directions": 2304,
+     "voisines": {
+      "index": {
+       "g_min_cm": 3.4721,
+       "plan": 30,
+       "exces_cm": -3.2621
+      }
+     },
+     "E_voisine_cm": -3.2621,
+     "exces_cm": -0.2121,
+     "terme": "peau",
+     "tient": true,
+     "regle": "§ 6.1 (MCP)",
+     "h_diag_max_cm": 0.8219
+    },
+    "pouce_ip": {
+     "exces_cm": 0.1352,
+     "rayon_cm": 0.7517,
+     "peau_cm": 0.8265,
+     "plan": 18,
+     "direction": 46,
+     "theta_deg": 230.0,
+     "part_en_exces": 0.1329,
+     "tient": false,
+     "sorte": "doigt",
+     "E_libre_cm": 0.0057,
+     "directions_libre": 449,
+     "E_palme_cm": -0.0083,
+     "directions_palme": 90,
+     "E_aucune_cm": null,
+     "directions_aucune": 0,
+     "E_doigt_cm": 0.1352,
+     "directions_doigt": 1440,
+     "plans_commissure": 8,
+     "statut": "mesuree",
+     "regle": "§ 6.2 (commissure, mesure exacte)",
+     "h_diag_max_cm": 0.7533
+    }
+   },
+   "apres_section_ronde": {
+    "index_mcp": {
+     "statut": "mesuree",
+     "E_peau": {
+      "exces_cm": 0.2724,
+      "rayon_cm": 0.55,
+      "peau_cm": 0.4876,
+      "plan": 3,
+      "direction": 41,
+      "theta_deg": 205.0,
+      "part_en_exces": 0.3573,
+      "tient": false
+     },
+     "directions_sans_peau": 1008,
+     "directions": 2304,
+     "voisines": {
+      "majeur": {
+       "g_min_cm": 1.2459,
+       "plan": 17,
+       "exces_cm": -1.0359
+      }
+     },
+     "E_voisine_cm": -1.0359,
+     "exces_cm": 0.2724,
+     "terme": "peau",
+     "tient": false,
+     "regle": "§ 6.1 (MCP)",
+     "h_diag_max_cm": 0.6
+    },
+    "index_ipp": {
+     "exces_cm": 0.054,
+     "rayon_cm": 0.6,
+     "peau_cm": 0.756,
+     "marge_cm": 0.21,
+     "plan": 20,
+     "direction": 44,
+     "theta_deg": 220.0,
+     "part_en_exces": 0.0518,
+     "tient": false,
+     "statut": "mesuree",
+     "regle": "§ 2",
+     "h_diag_max_cm": 0.6
+    },
+    "index_ipd": {
+     "exces_cm": 0.2605,
+     "rayon_cm": 0.6187,
+     "peau_cm": 0.5682,
+     "marge_cm": 0.21,
+     "plan": 21,
+     "direction": 17,
+     "theta_deg": 85.0,
+     "part_en_exces": 0.6284,
+     "tient": false,
+     "statut": "mesuree",
+     "regle": "§ 2",
+     "h_diag_max_cm": 0.6187
+    },
+    "majeur_mcp": {
+     "statut": "mesuree",
+     "E_peau": {
+      "exces_cm": -0.3766,
+      "rayon_cm": 0.5421,
+      "peau_cm": 1.1286,
+      "plan": 25,
+      "direction": 17,
+      "theta_deg": 85.0,
+      "part_en_exces": 0.0,
+      "tient": true
+     },
+     "directions_sans_peau": 1515,
+     "directions": 2304,
+     "voisines": {
+      "index": {
+       "g_min_cm": 1.249,
+       "plan": 17,
+       "exces_cm": -1.039
+      },
+      "annulaire": {
+       "g_min_cm": 0.0,
+       "plan": 1,
+       "exces_cm": 0.21
+      }
+     },
+     "E_voisine_cm": 0.21,
+     "exces_cm": 0.21,
+     "terme": "voisine",
+     "tient": false,
+     "regle": "§ 6.1 (MCP)",
+     "h_diag_max_cm": 0.6
+    },
+    "majeur_ipp": {
+     "exces_cm": 0.0388,
+     "rayon_cm": 0.6,
+     "peau_cm": 0.7712,
+     "marge_cm": 0.21,
+     "plan": 17,
+     "direction": 37,
+     "theta_deg": 185.0,
+     "part_en_exces": 0.0319,
+     "tient": false,
+     "statut": "mesuree",
+     "regle": "§ 2",
+     "h_diag_max_cm": 0.6
+    },
+    "majeur_ipd": {
+     "exces_cm": 0.257,
+     "rayon_cm": 0.6187,
+     "peau_cm": 0.5717,
+     "marge_cm": 0.21,
+     "plan": 21,
+     "direction": 19,
+     "theta_deg": 95.0,
+     "part_en_exces": 0.6249,
+     "tient": false,
+     "statut": "mesuree",
+     "regle": "§ 2",
+     "h_diag_max_cm": 0.6187
+    },
+    "annulaire_mcp": {
+     "statut": "mesuree",
+     "E_peau": {
+      "exces_cm": -0.1733,
+      "rayon_cm": 0.6,
+      "peau_cm": 0.9833,
+      "plan": 20,
+      "direction": 60,
+      "theta_deg": 300.0,
+      "part_en_exces": 0.0,
+      "tient": true
+     },
+     "directions_sans_peau": 1543,
+     "directions": 2304,
+     "voisines": {
+      "majeur": {
+       "g_min_cm": 0.0,
+       "plan": 10,
+       "exces_cm": 0.21
+      },
+      "auriculaire": {
+       "g_min_cm": 1.591,
+       "plan": 8,
+       "exces_cm": -1.381
+      }
+     },
+     "E_voisine_cm": 0.21,
+     "exces_cm": 0.21,
+     "terme": "voisine",
+     "tient": false,
+     "regle": "§ 6.1 (MCP)",
+     "h_diag_max_cm": 0.6
+    },
+    "annulaire_ipp": {
+     "exces_cm": 0.0858,
+     "rayon_cm": 0.6,
+     "peau_cm": 0.7242,
+     "marge_cm": 0.21,
+     "plan": 20,
+     "direction": 35,
+     "theta_deg": 175.0,
+     "part_en_exces": 0.3483,
+     "tient": false,
+     "statut": "mesuree",
+     "regle": "§ 2",
+     "h_diag_max_cm": 0.6
+    },
+    "annulaire_ipd": {
+     "exces_cm": 0.3156,
+     "rayon_cm": 0.6187,
+     "peau_cm": 0.5131,
+     "marge_cm": 0.21,
+     "plan": 21,
+     "direction": 18,
+     "theta_deg": 90.0,
+     "part_en_exces": 0.6502,
+     "tient": false,
+     "statut": "mesuree",
+     "regle": "§ 2",
+     "h_diag_max_cm": 0.6187
+    },
+    "auriculaire_mcp": {
+     "statut": "mesuree",
+     "E_peau": {
+      "exces_cm": 0.1232,
+      "rayon_cm": 0.6,
+      "peau_cm": 0.6868,
+      "plan": 18,
+      "direction": 65,
+      "theta_deg": 325.0,
+      "part_en_exces": 0.2464,
+      "tient": false
+     },
+     "directions_sans_peau": 1025,
+     "directions": 2304,
+     "voisines": {
+      "annulaire": {
+       "g_min_cm": 1.5982,
+       "plan": 17,
+       "exces_cm": -1.3882
+      }
+     },
+     "E_voisine_cm": -1.3882,
+     "exces_cm": 0.1232,
+     "terme": "peau",
+     "tient": false,
+     "regle": "§ 6.1 (MCP)",
+     "h_diag_max_cm": 0.6
+    },
+    "auriculaire_ipp": {
+     "exces_cm": 0.1779,
+     "rayon_cm": 0.6,
+     "peau_cm": 0.6321,
+     "marge_cm": 0.21,
+     "plan": 4,
+     "direction": 24,
+     "theta_deg": 120.0,
+     "part_en_exces": 0.7453,
+     "tient": false,
+     "statut": "borne_basse",
+     "regle": "§ 6.2 : borne basse >= m suffisante, non remesurée",
+     "h_diag_max_cm": 0.6
+    },
+    "auriculaire_ipd": {
+     "exces_cm": 0.3755,
+     "rayon_cm": 0.6187,
+     "peau_cm": 0.4532,
+     "marge_cm": 0.21,
+     "plan": 21,
+     "direction": 24,
+     "theta_deg": 120.0,
+     "part_en_exces": 0.7088,
+     "tient": false,
+     "statut": "mesuree",
+     "regle": "§ 2",
+     "h_diag_max_cm": 0.6187
+    },
+    "pouce_mcp": {
+     "statut": "mesuree",
+     "E_peau": {
+      "exces_cm": -0.2941,
+      "rayon_cm": 0.55,
+      "peau_cm": 1.0541,
+      "plan": 30,
+      "direction": 67,
+      "theta_deg": 335.0,
+      "part_en_exces": 0.0,
+      "tient": true
+     },
+     "directions_sans_peau": 1435,
+     "directions": 2304,
+     "voisines": {
+      "index": {
+       "g_min_cm": 3.4721,
+       "plan": 30,
+       "exces_cm": -3.2621
+      }
+     },
+     "E_voisine_cm": -3.2621,
+     "exces_cm": -0.2941,
+     "terme": "peau",
+     "tient": true,
+     "regle": "§ 6.1 (MCP)",
+     "h_diag_max_cm": 0.6375
+    },
+    "pouce_ip": {
+     "exces_cm": 0.0479,
+     "rayon_cm": 0.5888,
+     "peau_cm": 0.751,
+     "plan": 23,
+     "direction": 18,
+     "theta_deg": 90.0,
+     "part_en_exces": 0.0051,
+     "tient": false,
+     "sorte": "doigt",
+     "E_libre_cm": -0.0477,
+     "directions_libre": 449,
+     "E_palme_cm": -0.0385,
+     "directions_palme": 90,
+     "E_aucune_cm": null,
+     "directions_aucune": 0,
+     "E_doigt_cm": 0.0479,
+     "directions_doigt": 1440,
+     "plans_commissure": 8,
+     "statut": "mesuree",
+     "regle": "§ 6.2 (commissure, mesure exacte)",
+     "h_diag_max_cm": 0.6
+    }
    }
-  }
+  },
+  "selection": {
+   "index_mcp": {
+    "conge_cm": 0.2,
+    "tient_avec_conge": false,
+    "plus_petit_conge_qui_tient": {
+     "G": null,
+     "D": null
+    },
+    "critere": "aucun rayon de la grille ne fait tenir la charnière : congé maximal (épaisseur de la joue), la charnière s'arrête là"
+   },
+   "index_ipp": {
+    "conge_cm": 0.2,
+    "tient_avec_conge": false,
+    "plus_petit_conge_qui_tient": {
+     "G": null,
+     "D": null
+    },
+    "critere": "aucun rayon de la grille ne fait tenir la charnière : congé maximal (épaisseur de la joue), la charnière s'arrête là"
+   },
+   "index_ipd": {
+    "conge_cm": 0.2,
+    "tient_avec_conge": false,
+    "plus_petit_conge_qui_tient": {
+     "G": null,
+     "D": null
+    },
+    "critere": "aucun rayon de la grille ne fait tenir la charnière : congé maximal (épaisseur de la joue), la charnière s'arrête là"
+   },
+   "majeur_mcp": {
+    "conge_cm": 0.2,
+    "tient_avec_conge": false,
+    "plus_petit_conge_qui_tient": {
+     "G": 0.0,
+     "D": null
+    },
+    "critere": "aucun rayon de la grille ne fait tenir la charnière : congé maximal (épaisseur de la joue), la charnière s'arrête là"
+   },
+   "majeur_ipp": {
+    "conge_cm": 0.2,
+    "tient_avec_conge": false,
+    "plus_petit_conge_qui_tient": {
+     "G": null,
+     "D": null
+    },
+    "critere": "aucun rayon de la grille ne fait tenir la charnière : congé maximal (épaisseur de la joue), la charnière s'arrête là"
+   },
+   "majeur_ipd": {
+    "conge_cm": 0.2,
+    "tient_avec_conge": false,
+    "plus_petit_conge_qui_tient": {
+     "G": null,
+     "D": null
+    },
+    "critere": "aucun rayon de la grille ne fait tenir la charnière : congé maximal (épaisseur de la joue), la charnière s'arrête là"
+   },
+   "annulaire_mcp": {
+    "conge_cm": 0.2,
+    "tient_avec_conge": false,
+    "plus_petit_conge_qui_tient": {
+     "G": 0.0,
+     "D": null
+    },
+    "critere": "aucun rayon de la grille ne fait tenir la charnière : congé maximal (épaisseur de la joue), la charnière s'arrête là"
+   },
+   "annulaire_ipp": {
+    "conge_cm": 0.2,
+    "tient_avec_conge": false,
+    "plus_petit_conge_qui_tient": {
+     "G": null,
+     "D": null
+    },
+    "critere": "aucun rayon de la grille ne fait tenir la charnière : congé maximal (épaisseur de la joue), la charnière s'arrête là"
+   },
+   "annulaire_ipd": {
+    "conge_cm": 0.2,
+    "tient_avec_conge": false,
+    "plus_petit_conge_qui_tient": {
+     "G": null,
+     "D": null
+    },
+    "critere": "aucun rayon de la grille ne fait tenir la charnière : congé maximal (épaisseur de la joue), la charnière s'arrête là"
+   },
+   "auriculaire_mcp": {
+    "conge_cm": 0.2,
+    "tient_avec_conge": false,
+    "plus_petit_conge_qui_tient": {
+     "G": 0.0,
+     "D": null
+    },
+    "critere": "aucun rayon de la grille ne fait tenir la charnière : congé maximal (épaisseur de la joue), la charnière s'arrête là"
+   },
+   "auriculaire_ipp": {
+    "conge_cm": 0.2,
+    "tient_avec_conge": false,
+    "plus_petit_conge_qui_tient": {
+     "G": null,
+     "D": null
+    },
+    "critere": "aucun rayon de la grille ne fait tenir la charnière : congé maximal (épaisseur de la joue), la charnière s'arrête là"
+   },
+   "auriculaire_ipd": {
+    "conge_cm": 0.2,
+    "tient_avec_conge": false,
+    "plus_petit_conge_qui_tient": {
+     "G": null,
+     "D": null
+    },
+    "critere": "aucun rayon de la grille ne fait tenir la charnière : congé maximal (épaisseur de la joue), la charnière s'arrête là"
+   },
+   "pouce_mcp": {
+    "conge_cm": 0.0,
+    "tient_avec_conge": true,
+    "plus_petit_conge_qui_tient": {
+     "G": 0.0,
+     "D": 0.0
+    },
+    "critere": "plus petit rayon de la grille (pas 0,01 cm) où l'excès est ≤ 0 des deux côtés"
+   },
+   "pouce_ip": {
+    "conge_cm": 0.2,
+    "tient_avec_conge": false,
+    "plus_petit_conge_qui_tient": {
+     "G": null,
+     "D": null
+    },
+    "critere": "aucun rayon de la grille ne fait tenir la charnière : congé maximal (épaisseur de la joue), la charnière s'arrête là"
+   }
+  },
+  "b5_porte_la_selection": true
  },
  "ecart_G_D": {
   "index_ipp": {
@@ -3623,5 +8488,5 @@
    "au_dessus_asymetrie_miroir": false
   }
  },
- "duree_s": 31.7
+ "duree_s": 117.9
 }

@@ -48,7 +48,7 @@ from fr3d.articulations import b4_poignet as B4
 from fr3d.articulations.base import Fiche, Mouvement, Piece
 from fr3d.conventions import nom_os, nom_piece
 from fr3d.mesh.maillage import Maillage, Vec, add, appliquer, cross, dot, norm, rotation, scale, sub, unit
-from fr3d.mesh.primitives import cylindre, dans_repere, fleche_corde, oriente, sphere, tube
+from fr3d.mesh.primitives import cylindre, dans_repere, fleche_corde, oriente, revolution, sphere, tube
 
 FICHE = Fiche(
     code="B5",
@@ -208,10 +208,25 @@ class Parametres:
     # `longueur_main` : il suit les × 0,9 / 1,1 de la pince. Valeur : longueur_main_p1.json, `residuels.apres_P1`,
     # `facteur_doigt_entier`, arrondi à 1e-6 ; test `test_facteur_doigt_entier_mesure`.
     facteurs_doigts: tuple = (("auriculaire", 1.078172),)
+    # FR3DV2-30 § 8 (point 2, Pepper) : congé de l'arête extérieure des joues (entre la face cylindrique r =
+    # distance_pont et la face extérieure |x_k| = j1), UN RAYON PAR CHARNIÈRE (cm), le même des deux côtés ; absent = 0 =
+    # la joue cylindrique d'avant, à l'identique. Rayon ≤ epaisseur_joue (le congé maximal, § 8.2 : au-delà on réduirait
+    # la joue dans le plan de flexion). Valeurs : sections_charnieres.json, `revision2.selection` (le plus petit rayon au
+    # pas de 0,01 cm qui fait tenir la charnière des deux côtés, sinon le maximum) ; test `test_conges_retenus`.
+    # Retenu (§ 8.5) : 0,20 cm (le congé maximal) sur les 13 charnières qui ne tiennent pas même au maximum ; la MCP du
+    # pouce tient sans congé (0).
+    conges_joues: tuple = (("annulaire_ipd", 0.2), ("annulaire_ipp", 0.2), ("annulaire_mcp", 0.2),
+                           ("auriculaire_ipd", 0.2), ("auriculaire_ipp", 0.2), ("auriculaire_mcp", 0.2),
+                           ("index_ipd", 0.2), ("index_ipp", 0.2), ("index_mcp", 0.2),
+                           ("majeur_ipd", 0.2), ("majeur_ipp", 0.2), ("majeur_mcp", 0.2), ("pouce_ip", 0.2))
     segments: int = 16
 
     def butee(self, joint: str) -> float:
         return dict(self.butee_flexion + self.butee_pouce)[joint]
+
+    def conge_joue(self, charniere: str) -> float:
+        """FR3DV2-30 § 8 : rayon du congé des joues de la charnière `<doigt>_<articulation>` (0 : pas de congé)."""
+        return dict(self.conges_joues).get(charniere, 0.0)
 
     def butee_cmc(self, sens: str) -> float:
         return dict(self.butees_cmc)[sens]
@@ -565,18 +580,44 @@ def _polaire(e1: Vec, e2: Vec, phi_deg: float) -> Vec:
     return add(scale(e1, math.cos(t)), scale(e2, math.sin(t)))
 
 
+PAS_CONGE = 8   # FR3DV2-30 § 8.1 : pas du quart de cercle du congé des joues
+
+
+def joue(ch: Charniere, conge: float, cote: int, seg: int) -> Maillage:
+    """Joue d'axe +Z entre |z| = j0 (face intérieure, contre le tenon) et j1 (face extérieure), côté cote = +1 / −1.
+    FR3DV2-30 § 8.1 : congé de rayon `conge` sur l'arête extérieure (r = distance_pont, |z| = j1) — dans le demi-plan
+    méridien, le coin est remplacé par le quart de cercle de centre (dp − conge, j1 − conge). conge = 0 : le cylindre
+    d'avant, à l'identique. conge ≤ epaisseur_joue (§ 8.2, le congé maximal)."""
+    dp, j0, j1 = ch.distance_pont, ch.j0, ch.j1
+    if conge == 0.0:
+        return cylindre(dp, j0, j1, seg) if cote > 0 else cylindre(dp, -j1, -j0, seg)
+    if not 0.0 < conge <= ch.epaisseur_joue + 1e-12:
+        raise ValueError(f"congé de joue {conge} hors de ]0 ; {ch.epaisseur_joue}] (FR3DV2-30 § 8.2)")
+    profil = [(0.0, j0), (dp, j0)]
+    if conge < ch.epaisseur_joue - 1e-12:
+        profil.append((dp, j1 - conge))
+    for i in range(1, PAS_CONGE + 1):
+        phi = 0.5 * math.pi * i / PAS_CONGE
+        profil.append((dp - conge + conge * math.cos(phi), j1 - conge + conge * math.sin(phi)))
+    profil.append((0.0, j1))
+    if cote < 0:
+        profil = [(r, -z) for r, z in profil]
+    return revolution(profil, seg)
+
+
 def charniere(prefixe: str, J: Vec, a: Vec, n: Vec, k: Vec, ch: Charniere, butee_flexion: float,
-              butee_extension: float, os_a: str, os_b: str, seg: int) -> list[tuple[str, str, Maillage]]:
+              butee_extension: float, os_a: str, os_b: str, seg: int,
+              conge: float = 0.0) -> list[tuple[str, str, Maillage]]:
     """Charnière d'axe k en J ; a = direction du segment distal au repos, n = où la flexion l'amène (rotation autour
-    de k : a -> n). Pièces femelles sur os_a, mâles sur os_b."""
+    de k : a -> n). Pièces femelles sur os_a, mâles sur os_b. conge : rayon du congé des joues (FR3DV2-30 § 8)."""
     e1, e2 = scale(a, -1.0), scale(n, -1.0)   # la flexion tourne e1 vers e2 ; le pont est en e1
     dp = ch.distance_pont
     xa = ch.j1 + ch.depassement_axe
     pont = add(J, scale(e1, dp))
     out = [
         (f"{prefixe}_axe", os_a, oriente(cylindre(ch.rayon_axe, -xa, xa, seg), k, J)),
-        (f"{prefixe}_joue_c", os_a, oriente(cylindre(dp, ch.j0, ch.j1, seg * 2), k, J)),
-        (f"{prefixe}_joue_r", os_a, oriente(cylindre(dp, -ch.j1, -ch.j0, seg * 2), k, J)),
+        (f"{prefixe}_joue_c", os_a, oriente(joue(ch, conge, +1, seg * 2), k, J)),
+        (f"{prefixe}_joue_r", os_a, oriente(joue(ch, conge, -1, seg * 2), k, J)),
         (f"{prefixe}_pont", os_a, oriente(cylindre(ch.rayon_pont, -ch.j1, ch.j1, seg), k, pont)),
         (f"{prefixe}_tenon", os_b, oriente(tube(ch.rayon_axe + ch.jeu_radial, ch.rayon_tenon, -ch.largeur_tenon / 2,
                                                  ch.largeur_tenon / 2, seg * 2), k, J)),
@@ -609,7 +650,8 @@ def _pieces_gauche(p: Parametres) -> list[tuple[str, str, Maillage]]:
         noms = ("mcp", "ipp", "ipd")
         for i, (j, ph) in enumerate(zip(noms, PHALANGES)):
             os_ph = f"{d}_{ph}"
-            out += charniere(f"{d}_{j}", c[j], u, w, v, ch, p.butee(j), p.butee_extension_deg, os_prec, os_ph, seg)
+            out += charniere(f"{d}_{j}", c[j], u, w, v, ch, p.butee(j), p.butee_extension_deg, os_prec, os_ph, seg,
+                             conge=p.conge_joue(f"{d}_{j}"))
             debut = add(c[j], scale(u, ch.rayon_tenon - 0.02))
             rr = p.rayons[i]
             if ph == "p3":
@@ -638,11 +680,11 @@ def _pieces_gauche(p: Parametres) -> list[tuple[str, str, Maillage]]:
     out.append(("pouce_mc", "pouce_mc", _barre(add(C, scale(t, s_mc)),
                                                add(cp["pouce_mcp"], scale(t, -dp)), p.rayon_mc, seg)))
     out += charniere("pouce_mcp", cp["pouce_mcp"], t, n, k, ch, p.butee("pouce_mcp"), p.butee_extension_deg,
-                     "pouce_mc", "pouce_p1", seg)
+                     "pouce_mc", "pouce_p1", seg, conge=p.conge_joue("pouce_mcp"))
     out.append(("pouce_p1", "pouce_p1", _barre(add(cp["pouce_mcp"], scale(t, ch.rayon_tenon - 0.02)),
                                                add(cp["pouce_ip"], scale(t, -dp)), p.rayons[0], seg)))
     out += charniere("pouce_ip", cp["pouce_ip"], t, n, k, ch, p.butee("pouce_ip"), p.butee_extension_deg,
-                     "pouce_p1", "pouce_p2", seg)
+                     "pouce_p1", "pouce_p2", seg, conge=p.conge_joue("pouce_ip"))
     rr = p.rayons[1]
     bout = add(cp["bout"], scale(t, -rr))
     out.append(("pouce_p2", "pouce_p2", _barre(add(cp["pouce_ip"], scale(t, ch.rayon_tenon - 0.02)), bout, rr, seg)))

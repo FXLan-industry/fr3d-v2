@@ -574,3 +574,66 @@ Pour une MCP, le jeu à la voisine est calculé avec la voisine arrondie du mêm
 extérieures, presque pas touché par l'arrondi). Le tableau (§ 8.5) donne, par charnière et par côté : rayon diagonal
 avant (max de `h` dans les secteurs diagonaux, ± 22,5° autour de 45 / 135 / 225 / 315°), rayon diagonal après, congé
 appliqué, peau disponible au point critique après, excès restant, tient ou non.
+
+### 8.5 Le congé appliqué : le tableau avant / après, les deux côtés (écrit après le commit de définition `dfd2fa1`)
+
+Calcul : `fr3d/blender/sections_charnieres.py` (Blender 4.5.9, 118 s : la grille de 21 rayons × 14 charnières × 2
+côtés, puis la mesure avec B5 tel que retenu) ; artefact `revision2.<côté>.grille_conge` (l'excès pour chaque rayon),
+`revision2.selection` (rayon retenu, critère), `revision2.<côté>.apres` et `apres_section_ronde`. B5 porte la sélection
+(`Parametres.conges_joues`, `b5_porte_la_selection` = vrai, test `test_conges_retenus`).
+
+**Le résultat, en une ligne : le congé maximal ne fait tenir aucune charnière qui ne tenait pas.** Il gagne
+**0,062 à 0,087 cm** d'excès (le coin passe de 0,820 à 0,752 cm) ; l'excès à résorber était de 0,19 à 0,56. **Treize charnières
+reçoivent le congé maximal, 0,20 cm, et s'arrêtent là** ; la **MCP du pouce** tient sans congé (0,00 cm).
+
+Colonnes (cm, marge 0,21) : `rayon diag.` = max de `h` dans les secteurs diagonaux sur la tranche ; `congé` = le rayon
+retenu (§ 8.4) ; `peau` = peau disponible au point critique après (MCP : vers la peau, ou le jeu à la voisine quand c'est
+lui qui décide) ; `limite ronde` = l'excès si la section était entièrement ronde (§ 8.2, non appliquée, pour lecture).
+
+| charnière | rayon diag. avant | rayon diag. après | congé | peau (après) | excès avant | **excès restant** | tient ? | limite ronde |
+|---|---:|---:|---:|---:|---:|---:|---|---:|
+| index MCP G | 0,820 | 0,752 | 0,20 | 0,398 | 0,506 | **0,419** | **non** | 0,370 |
+| index IPP G | 0,820 | 0,752 | 0,20 | 0,754 | 0,253 | **0,190** | **non** | 0,054 |
+| index IPD G | 0,820 | 0,752 | 0,20 | 0,592 | 0,433 | **0,366** | **non** | 0,257 |
+| majeur MCP G | 0,820 | 0,752 | 0,20 | voisine, jeu 0,341 | −0,131 | **−0,131** | oui (D non) | −0,131 |
+| majeur IPP G | 0,820 | 0,752 | 0,20 | 0,819 | 0,205 | **0,138** | **non** | 0,037 |
+| majeur IPD G | 0,820 | 0,752 | 0,20 | 0,621 | 0,401 | **0,336** | **non** | 0,251 |
+| annulaire MCP G | 0,820 | 0,752 | 0,20 | 1,038 | −0,072 | **−0,104** | oui (D non) | −0,127 |
+| annulaire IPP G | 0,820 | 0,752 | 0,20 | 0,759 | 0,258 | **0,191** | **non** | 0,089 |
+| annulaire IPD G | 0,820 | 0,752 | 0,20 | 0,548 | 0,476 | **0,409** | **non** | 0,316 |
+| auriculaire MCP G | 0,820 | 0,752 | 0,20 | 1,041 | −0,036 | **−0,084** | oui (D non) | −0,213 |
+| auriculaire IPP G | 0,820 | 0,752 | 0,20 | 0,641 | ≥ 0,373 | **≥ 0,316** | **non** | ≥ 0,181 |
+| auriculaire IPD G | 0,820 | 0,752 | 0,20 | 0,477 | 0,545 | **0,478** | **non** | 0,364 |
+| pouce MCP G | 0,822 | 0,822 | 0,00 | 1,115 | −0,085 | **−0,085** | oui | — |
+| pouce IP G | 0,822 | 0,753 | 0,20 | 0,830 | 0,199 | **0,131** | **non** | 0,046 |
+| index MCP D | 0,820 | 0,752 | 0,20 | 0,551 | 0,453 | **0,376** | **non** | 0,272 |
+| index IPP D | 0,820 | 0,752 | 0,20 | 0,771 | 0,259 | **0,191** | **non** | 0,054 |
+| index IPD D | 0,820 | 0,752 | 0,20 | 0,591 | 0,425 | **0,362** | **non** | 0,261 |
+| majeur MCP D | 0,820 | 0,752 | 0,20 | voisine, jeu 0,000 | 0,210 | **0,210** | **non** | 0,210 |
+| majeur IPP D | 0,820 | 0,752 | 0,20 | 0,817 | 0,194 | **0,127** | **non** | 0,039 |
+| majeur IPD D | 0,820 | 0,752 | 0,20 | 0,611 | 0,414 | **0,347** | **non** | 0,257 |
+| annulaire MCP D | 0,820 | 0,752 | 0,20 | voisine, jeu 0,000 | 0,210 | **0,210** | **non** | 0,210 |
+| annulaire IPP D | 0,820 | 0,752 | 0,20 | 0,776 | 0,237 | **0,175** | **non** | 0,086 |
+| annulaire IPD D | 0,820 | 0,752 | 0,20 | 0,550 | 0,475 | **0,408** | **non** | 0,316 |
+| auriculaire MCP D | 0,820 | 0,752 | 0,20 | 0,696 | 0,331 | **0,264** | **non** | 0,123 |
+| auriculaire IPP D | 0,820 | 0,752 | 0,20 | 0,640 | ≥ 0,376 | **≥ 0,315** | **non** | ≥ 0,178 |
+| auriculaire IPD D | 0,820 | 0,752 | 0,20 | 0,465 | 0,562 | **0,495** | **non** | 0,376 |
+| pouce MCP D | 0,822 | 0,822 | 0,00 | 1,200 | −0,212 | **−0,212** | oui | — |
+| pouce IP D | 0,822 | 0,753 | 0,20 | 0,827 | 0,203 | **0,135** | **non** | 0,048 |
+
+**Le rayon retenu, et pourquoi** (critère du § 8.4, `revision2.selection`) :
+- **0,20 cm** (le congé maximal) pour index, majeur, annulaire, auriculaire — MCP, IPP, IPD — et l'IP du pouce : aucun
+  rayon de 0,00 à 0,20 ne les fait tenir d'un côté au moins. Pour les MCP du majeur, de l'annulaire et de l'auriculaire,
+  le côté gauche tient dès 0,00 mais le droit ne tient à aucun rayon (majeur et annulaire D : interpénétration des deux
+  MCP posées sur la peau, que l'arrondi ne touche pas ; auriculaire D : bord cubital, 0,264 au maximum) : le rayon couvre
+  les deux côtés, c'est donc le maximum ;
+- **0,00 cm** pour la MCP du pouce : elle tient sans congé des deux côtés (réserve 0,085 G, 0,212 D).
+- L'excès décroît régulièrement avec le rayon (0,006 à 0,020 cm par 0,05 cm de congé, `grille_conge`) : aucun
+  « palier » n'aurait permis de s'arrêter avant le maximum.
+
+**Où ça coince après le congé** : toujours en diagonale, mais plus au coin : sur le **quart de cercle** et l'**arête
+intérieure** de la joue (rayon 0,73 à 0,75 cm). **Et même une section entièrement ronde ne suffirait pas** (colonne
+`limite ronde`) : il resterait **0,04 à 0,09 cm aux IPP**, **0,25 à 0,38 aux IPD**, 0,05 à l'IP du pouce, 0,12 à 0,37 aux
+MCP de bord — **dans les axes** cette fois : latéral (le bout de l'axe, 0,60) aux IPP, palmaire / dorsal (bec et pont,
+0,62) aux IPD. C'est-à-dire : **ce qui reste est le rayon dans l'axe, que Pepper a exclu de toucher.** Sans marge, la
+limite ronde tiendrait aux IPP et à l'IP du pouce (0,04 − 0,21 < 0), pas aux IPD (0,25 à 0,38 − 0,21 = 0,04 à 0,17 cm).

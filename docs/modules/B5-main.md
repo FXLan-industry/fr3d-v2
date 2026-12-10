@@ -17,6 +17,9 @@ Toutes les articulations des doigts sont la même **charnière** : côté proxim
 derrière l'axe ; côté distal (mâle), un tenon percé enfilé sur l'axe entre les joues (jeu radial 0,03 cm, axial
 0,05 cm) et deux becs dans le plan du tenon. **Emboîtement** : le tenon est pris sur l'axe entre les joues, il ne peut
 que tourner. **Butées** : les becs viennent sur le pont — surface dédiée, jamais l'axe ni une phalange (contrôlé).
+**Congé des joues** (FR3DV2-30 § 8) : l'arête extérieure de chaque joue (face cylindrique / face extérieure) est
+arrondie d'un rayon **choisi charnière par charnière** (`Parametres.conges_joues`, 0 à l'épaisseur de joue 0,20 cm) ;
+le rayon de la joue dans le plan de flexion, l'axe, le tenon, le pont, les becs et les butées ne bougent pas.
 
 **Un degré de liberté par doigt** : t = angle de l'IPP ; IPD = **0,70** t (couplage tendineux, Rijpkema & Girard 1991,
 qui écrivent 2/3 ; 0,70 = 70/100, les deux butées arrivent ensemble) ; MCP = **0,90** t, **choix de conception** (aucun
