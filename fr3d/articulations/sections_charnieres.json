@@ -1,0 +1,2149 @@
+{
+ "ticket": "FR3DV2-30",
+ "sha_reference": "3f93800",
+ "section": "docs/FR3DV2-30-sections-charnieres.md §§ 1 à 3 (méthode), § 4 (chiffres)",
+ "nature": "mesure : aucun rayon, aucune section, aucune butée, aucune longueur modifiés",
+ "silhouette": {
+  "objet_bundle": "GEO-body_female_realistic",
+  "niveau_multires": 2,
+  "sommets": 169362,
+  "hauteur_brute_cm": 163.9445,
+  "hauteur_mesuree_cm": 160.0,
+  "z_min_cm": 0.0,
+  "x_etendue_cm": [
+   -41.101,
+   41.101
+  ],
+  "y_etendue_cm": [
+   -25.015,
+   2.739
+  ]
+ },
+ "script": "fr3d/blender/sections_charnieres.py",
+ "regle": {
+  "pas_plan_cm": 0.05,
+  "directions": 72,
+  "rayon_max_peau_cm": 1.5,
+  "demi_fenetre_axe_cm": 0.75,
+  "decalage_station_cm": 0.3,
+  "bruit_peau_cm": 0.04,
+  "marge_retenue_cm": 0.21,
+  "marges_cm": [
+   0.0,
+   0.1,
+   0.21,
+   0.31,
+   0.35
+  ],
+  "asymetrie_miroir_d13_cm": 0.0579
+ },
+ "G": {
+  "W_c": [
+   33.7376,
+   -11.5321,
+   82.9105
+  ],
+  "branches": {
+   "sommets_main": 11258,
+   "sommets_source": 177,
+   "geodesique_max_cm": 18.901,
+   "niveaux": 76,
+   "branches_brutes": [
+    3.76,
+    4.7,
+    5.58,
+    6.25,
+    7.09
+   ]
+  },
+  "doigts": {
+   "pouce": {
+    "longueur_ligne_mediane_cm": 3.7589,
+    "triangles_peau_locale": 1590,
+    "aretes_mediane_cm": 0.1708,
+    "aretes_p95_cm": 0.2766
+   },
+   "index": {
+    "longueur_ligne_mediane_cm": 5.5758,
+    "triangles_peau_locale": 2214,
+    "aretes_mediane_cm": 0.1622,
+    "aretes_p95_cm": 0.2788
+   },
+   "majeur": {
+    "longueur_ligne_mediane_cm": 7.1134,
+    "triangles_peau_locale": 2333,
+    "aretes_mediane_cm": 0.1714,
+    "aretes_p95_cm": 0.3177
+   },
+   "annulaire": {
+    "longueur_ligne_mediane_cm": 6.3066,
+    "triangles_peau_locale": 2292,
+    "aretes_mediane_cm": 0.1614,
+    "aretes_p95_cm": 0.2796
+   },
+   "auriculaire": {
+    "longueur_ligne_mediane_cm": 4.7808,
+    "triangles_peau_locale": 2020,
+    "aretes_mediane_cm": 0.1308,
+    "aretes_p95_cm": 0.2555
+   }
+  },
+  "charnieres": {
+   "index_mcp": {
+    "sigma_J_cm": 9.1825,
+    "tranche_xi_cm": [
+     -0.9076,
+     0.6287
+    ],
+    "plans": 32,
+    "longueur_ligne_mediane_cm": 5.5758,
+    "rayon_max_charniere_cm": 0.8203,
+    "orientation": {
+     "cause": "plan_de_J_avant_la_commissure"
+    },
+    "h_par_plan_et_direction": null,
+    "statut": "sans_peau_exploitable",
+    "cause": "plan_de_J_avant_la_commissure",
+    "plans_exploitables": 0,
+    "station_plan_de_J_au_dela_de_la_commissure_cm": 3.6066
+   },
+   "index_ipp": {
+    "sigma_J_cm": 4.3639,
+    "tranche_xi_cm": [
+     -0.9076,
+     0.6287
+    ],
+    "plans": 32,
+    "longueur_ligne_mediane_cm": 5.5758,
+    "rayon_max_charniere_cm": 0.8203,
+    "orientation": {
+     "angle_axe_principal_radio_cubital_deg": 42.441252745194575,
+     "anisotropie_section": 1.059314050294259
+    },
+    "h_par_plan_et_direction": null,
+    "plans_exploitables": 32,
+    "causes_par_plan": {
+     "ok": 32
+    },
+    "statut": "mesuree",
+    "rayon_inscrit_peau_cm": 0.6974,
+    "decentrage_centre_peau_station_max_cm": 0.1569,
+    "par_marge": {
+     "0.00": {
+      "exces_cm": 0.0428,
+      "rayon_cm": 0.8203,
+      "peau_cm": 0.7775,
+      "marge_cm": 0.0,
+      "plan": 19,
+      "direction": 46,
+      "theta_deg": 230.0,
+      "part_en_exces": 0.011,
+      "tient": false,
+      "xi_cm": 0.034,
+      "lieu": "diagonal dorsal",
+      "controle_rayon_plus_marge_moins_peau": true
+     },
+     "0.10": {
+      "exces_cm": 0.1428,
+      "rayon_cm": 0.8203,
+      "peau_cm": 0.7775,
+      "marge_cm": 0.1,
+      "plan": 19,
+      "direction": 46,
+      "theta_deg": 230.0,
+      "part_en_exces": 0.0966,
+      "tient": false,
+      "xi_cm": 0.034,
+      "lieu": "diagonal dorsal",
+      "controle_rayon_plus_marge_moins_peau": true
+     },
+     "0.21": {
+      "exces_cm": 0.2528,
+      "rayon_cm": 0.8203,
+      "peau_cm": 0.7775,
+      "marge_cm": 0.21,
+      "plan": 19,
+      "direction": 46,
+      "theta_deg": 230.0,
+      "part_en_exces": 0.2837,
+      "tient": false,
+      "xi_cm": 0.034,
+      "lieu": "diagonal dorsal",
+      "controle_rayon_plus_marge_moins_peau": true
+     },
+     "0.31": {
+      "exces_cm": 0.3528,
+      "rayon_cm": 0.8203,
+      "peau_cm": 0.7775,
+      "marge_cm": 0.31,
+      "plan": 19,
+      "direction": 46,
+      "theta_deg": 230.0,
+      "part_en_exces": 0.5854,
+      "tient": false,
+      "xi_cm": 0.034,
+      "lieu": "diagonal dorsal",
+      "controle_rayon_plus_marge_moins_peau": true
+     },
+     "0.35": {
+      "exces_cm": 0.3928,
+      "rayon_cm": 0.8203,
+      "peau_cm": 0.7775,
+      "marge_cm": 0.35,
+      "plan": 19,
+      "direction": 46,
+      "theta_deg": 230.0,
+      "part_en_exces": 0.6013,
+      "tient": false,
+      "xi_cm": 0.034,
+      "lieu": "diagonal dorsal",
+      "controle_rayon_plus_marge_moins_peau": true
+     }
+    },
+    "orientations_exces_min_max_cm": [
+     0.2286,
+     0.2721
+    ],
+    "orientations_verdict_change": false,
+    "station_decalee": {
+     "-0.3": {
+      "exces_cm": 0.2975
+     },
+     "+0.3": {
+      "statut": "sans_peau_exploitable",
+      "causes": {
+       "peau_incomplete": 4,
+       "ok": 28
+      }
+     }
+    },
+    "station_verdict_change": false
+   },
+   "index_ipd": {
+    "sigma_J_cm": 1.7638,
+    "tranche_xi_cm": [
+     -0.9076,
+     0.6287
+    ],
+    "plans": 32,
+    "longueur_ligne_mediane_cm": 5.5758,
+    "rayon_max_charniere_cm": 0.8203,
+    "orientation": {
+     "angle_axe_principal_radio_cubital_deg": 10.35769036362945,
+     "anisotropie_section": 1.1601624831524506
+    },
+    "h_par_plan_et_direction": null,
+    "plans_exploitables": 32,
+    "causes_par_plan": {
+     "ok": 32
+    },
+    "statut": "mesuree",
+    "rayon_inscrit_peau_cm": 0.5234,
+    "decentrage_centre_peau_station_max_cm": 0.1003,
+    "par_marge": {
+     "0.00": {
+      "exces_cm": 0.2231,
+      "rayon_cm": 0.815,
+      "peau_cm": 0.5919,
+      "marge_cm": 0.0,
+      "plan": 20,
+      "direction": 10,
+      "theta_deg": 50.0,
+      "part_en_exces": 0.2162,
+      "tient": false,
+      "xi_cm": 0.0835,
+      "lieu": "diagonal palmaire",
+      "controle_rayon_plus_marge_moins_peau": true
+     },
+     "0.10": {
+      "exces_cm": 0.3231,
+      "rayon_cm": 0.815,
+      "peau_cm": 0.5919,
+      "marge_cm": 0.1,
+      "plan": 20,
+      "direction": 10,
+      "theta_deg": 50.0,
+      "part_en_exces": 0.4379,
+      "tient": false,
+      "xi_cm": 0.0835,
+      "lieu": "diagonal palmaire",
+      "controle_rayon_plus_marge_moins_peau": true
+     },
+     "0.21": {
+      "exces_cm": 0.4331,
+      "rayon_cm": 0.815,
+      "peau_cm": 0.5919,
+      "marge_cm": 0.21,
+      "plan": 20,
+      "direction": 10,
+      "theta_deg": 50.0,
+      "part_en_exces": 0.6273,
+      "tient": false,
+      "xi_cm": 0.0835,
+      "lieu": "diagonal palmaire",
+      "controle_rayon_plus_marge_moins_peau": true
+     },
+     "0.31": {
+      "exces_cm": 0.5331,
+      "rayon_cm": 0.815,
+      "peau_cm": 0.5919,
+      "marge_cm": 0.31,
+      "plan": 20,
+      "direction": 10,
+      "theta_deg": 50.0,
+      "part_en_exces": 0.7374,
+      "tient": false,
+      "xi_cm": 0.0835,
+      "lieu": "diagonal palmaire",
+      "controle_rayon_plus_marge_moins_peau": true
+     },
+     "0.35": {
+      "exces_cm": 0.5731,
+      "rayon_cm": 0.815,
+      "peau_cm": 0.5919,
+      "marge_cm": 0.35,
+      "plan": 20,
+      "direction": 10,
+      "theta_deg": 50.0,
+      "part_en_exces": 0.8197,
+      "tient": false,
+      "xi_cm": 0.0835,
+      "lieu": "diagonal palmaire",
+      "controle_rayon_plus_marge_moins_peau": true
+     }
+    },
+    "orientations_exces_min_max_cm": [
+     0.3984,
+     0.4527
+    ],
+    "orientations_verdict_change": false,
+    "station_decalee": {
+     "-0.3": {
+      "exces_cm": 0.4572
+     },
+     "+0.3": {
+      "exces_cm": 0.4298
+     }
+    },
+    "station_verdict_change": false
+   },
+   "majeur_mcp": {
+    "sigma_J_cm": 10.0916,
+    "tranche_xi_cm": [
+     -0.9076,
+     0.6287
+    ],
+    "plans": 32,
+    "longueur_ligne_mediane_cm": 7.1134,
+    "rayon_max_charniere_cm": 0.8203,
+    "orientation": {
+     "cause": "plan_de_J_avant_la_commissure"
+    },
+    "h_par_plan_et_direction": null,
+    "statut": "sans_peau_exploitable",
+    "cause": "plan_de_J_avant_la_commissure",
+    "plans_exploitables": 0,
+    "station_plan_de_J_au_dela_de_la_commissure_cm": 2.9782
+   },
+   "majeur_ipp": {
+    "sigma_J_cm": 5.0549,
+    "tranche_xi_cm": [
+     -0.9076,
+     0.6287
+    ],
+    "plans": 32,
+    "longueur_ligne_mediane_cm": 7.1134,
+    "rayon_max_charniere_cm": 0.8203,
+    "orientation": {
+     "angle_axe_principal_radio_cubital_deg": 89.42923094648782,
+     "anisotropie_section": 1.0621683359751155
+    },
+    "h_par_plan_et_direction": null,
+    "plans_exploitables": 32,
+    "causes_par_plan": {
+     "ok": 32
+    },
+    "statut": "mesuree",
+    "rayon_inscrit_peau_cm": 0.6998,
+    "decentrage_centre_peau_station_max_cm": 0.1965,
+    "par_marge": {
+     "0.00": {
+      "exces_cm": -0.0049,
+      "rayon_cm": 0.8203,
+      "peau_cm": 0.8252,
+      "marge_cm": 0.0,
+      "plan": 19,
+      "direction": 62,
+      "theta_deg": 310.0,
+      "part_en_exces": 0.0,
+      "tient": true,
+      "xi_cm": 0.034,
+      "lieu": "diagonal dorsal",
+      "controle_rayon_plus_marge_moins_peau": true
+     },
+     "0.10": {
+      "exces_cm": 0.0951,
+      "rayon_cm": 0.8203,
+      "peau_cm": 0.8252,
+      "marge_cm": 0.1,
+      "plan": 19,
+      "direction": 62,
+      "theta_deg": 310.0,
+      "part_en_exces": 0.0722,
+      "tient": false,
+      "xi_cm": 0.034,
+      "lieu": "diagonal dorsal",
+      "controle_rayon_plus_marge_moins_peau": true
+     },
+     "0.21": {
+      "exces_cm": 0.2051,
+      "rayon_cm": 0.8203,
+      "peau_cm": 0.8252,
+      "marge_cm": 0.21,
+      "plan": 19,
+      "direction": 62,
+      "theta_deg": 310.0,
+      "part_en_exces": 0.3619,
+      "tient": false,
+      "xi_cm": 0.034,
+      "lieu": "diagonal dorsal",
+      "controle_rayon_plus_marge_moins_peau": true
+     },
+     "0.31": {
+      "exces_cm": 0.3051,
+      "rayon_cm": 0.8203,
+      "peau_cm": 0.8252,
+      "marge_cm": 0.31,
+      "plan": 19,
+      "direction": 62,
+      "theta_deg": 310.0,
+      "part_en_exces": 0.5898,
+      "tient": false,
+      "xi_cm": 0.034,
+      "lieu": "diagonal dorsal",
+      "controle_rayon_plus_marge_moins_peau": true
+     },
+     "0.35": {
+      "exces_cm": 0.3451,
+      "rayon_cm": 0.8203,
+      "peau_cm": 0.8252,
+      "marge_cm": 0.35,
+      "plan": 19,
+      "direction": 62,
+      "theta_deg": 310.0,
+      "part_en_exces": 0.6053,
+      "tient": false,
+      "xi_cm": 0.034,
+      "lieu": "diagonal dorsal",
+      "controle_rayon_plus_marge_moins_peau": true
+     }
+    },
+    "orientations_exces_min_max_cm": [
+     0.2051,
+     0.256
+    ],
+    "orientations_verdict_change": false,
+    "station_decalee": {
+     "-0.3": {
+      "exces_cm": 0.244
+     },
+     "+0.3": {
+      "exces_cm": 0.183
+     }
+    },
+    "station_verdict_change": false
+   },
+   "majeur_ipd": {
+    "sigma_J_cm": 1.9638,
+    "tranche_xi_cm": [
+     -0.9076,
+     0.6287
+    ],
+    "plans": 32,
+    "longueur_ligne_mediane_cm": 7.1134,
+    "rayon_max_charniere_cm": 0.8203,
+    "orientation": {
+     "angle_axe_principal_radio_cubital_deg": 3.4110299466066163,
+     "anisotropie_section": 1.10001936392106
+    },
+    "h_par_plan_et_direction": null,
+    "plans_exploitables": 32,
+    "causes_par_plan": {
+     "ok": 32
+    },
+    "statut": "mesuree",
+    "rayon_inscrit_peau_cm": 0.5648,
+    "decentrage_centre_peau_station_max_cm": 0.1061,
+    "par_marge": {
+     "0.00": {
+      "exces_cm": 0.1911,
+      "rayon_cm": 0.8203,
+      "peau_cm": 0.6292,
+      "marge_cm": 0.0,
+      "plan": 19,
+      "direction": 62,
+      "theta_deg": 310.0,
+      "part_en_exces": 0.1788,
+      "tient": false,
+      "xi_cm": 0.034,
+      "lieu": "diagonal dorsal",
+      "controle_rayon_plus_marge_moins_peau": true
+     },
+     "0.10": {
+      "exces_cm": 0.2911,
+      "rayon_cm": 0.8203,
+      "peau_cm": 0.6292,
+      "marge_cm": 0.1,
+      "plan": 19,
+      "direction": 62,
+      "theta_deg": 310.0,
+      "part_en_exces": 0.3727,
+      "tient": false,
+      "xi_cm": 0.034,
+      "lieu": "diagonal dorsal",
+      "controle_rayon_plus_marge_moins_peau": true
+     },
+     "0.21": {
+      "exces_cm": 0.4011,
+      "rayon_cm": 0.8203,
+      "peau_cm": 0.6292,
+      "marge_cm": 0.21,
+      "plan": 19,
+      "direction": 62,
+      "theta_deg": 310.0,
+      "part_en_exces": 0.6263,
+      "tient": false,
+      "xi_cm": 0.034,
+      "lieu": "diagonal dorsal",
+      "controle_rayon_plus_marge_moins_peau": true
+     },
+     "0.31": {
+      "exces_cm": 0.5011,
+      "rayon_cm": 0.8203,
+      "peau_cm": 0.6292,
+      "marge_cm": 0.31,
+      "plan": 19,
+      "direction": 62,
+      "theta_deg": 310.0,
+      "part_en_exces": 0.7177,
+      "tient": false,
+      "xi_cm": 0.034,
+      "lieu": "diagonal dorsal",
+      "controle_rayon_plus_marge_moins_peau": true
+     },
+     "0.35": {
+      "exces_cm": 0.5411,
+      "rayon_cm": 0.8203,
+      "peau_cm": 0.6292,
+      "marge_cm": 0.35,
+      "plan": 19,
+      "direction": 62,
+      "theta_deg": 310.0,
+      "part_en_exces": 0.8323,
+      "tient": false,
+      "xi_cm": 0.034,
+      "lieu": "diagonal dorsal",
+      "controle_rayon_plus_marge_moins_peau": true
+     }
+    },
+    "orientations_exces_min_max_cm": [
+     0.3828,
+     0.4534
+    ],
+    "orientations_verdict_change": false,
+    "station_decalee": {
+     "-0.3": {
+      "exces_cm": 0.4261
+     },
+     "+0.3": {
+      "exces_cm": 0.3853
+     }
+    },
+    "station_verdict_change": false
+   },
+   "annulaire_mcp": {
+    "sigma_J_cm": 9.6552,
+    "tranche_xi_cm": [
+     -0.9076,
+     0.6287
+    ],
+    "plans": 32,
+    "longueur_ligne_mediane_cm": 6.3066,
+    "rayon_max_charniere_cm": 0.8203,
+    "orientation": {
+     "cause": "plan_de_J_avant_la_commissure"
+    },
+    "h_par_plan_et_direction": null,
+    "statut": "sans_peau_exploitable",
+    "cause": "plan_de_J_avant_la_commissure",
+    "plans_exploitables": 0,
+    "station_plan_de_J_au_dela_de_la_commissure_cm": 3.3486
+   },
+   "annulaire_ipp": {
+    "sigma_J_cm": 4.9458,
+    "tranche_xi_cm": [
+     -0.9076,
+     0.6287
+    ],
+    "plans": 32,
+    "longueur_ligne_mediane_cm": 6.3066,
+    "rayon_max_charniere_cm": 0.8203,
+    "orientation": {
+     "angle_axe_principal_radio_cubital_deg": 62.55917755926238,
+     "anisotropie_section": 1.0278731057552346
+    },
+    "h_par_plan_et_direction": null,
+    "plans_exploitables": 32,
+    "causes_par_plan": {
+     "ok": 32
+    },
+    "statut": "mesuree",
+    "rayon_inscrit_peau_cm": 0.6413,
+    "decentrage_centre_peau_station_max_cm": 0.1521,
+    "par_marge": {
+     "0.00": {
+      "exces_cm": 0.0475,
+      "rayon_cm": 0.7778,
+      "peau_cm": 0.7303,
+      "marge_cm": 0.0,
+      "plan": 24,
+      "direction": 63,
+      "theta_deg": 315.0,
+      "part_en_exces": 0.0234,
+      "tient": false,
+      "xi_cm": 0.2818,
+      "lieu": "diagonal dorsal",
+      "controle_rayon_plus_marge_moins_peau": true
+     },
+     "0.10": {
+      "exces_cm": 0.1475,
+      "rayon_cm": 0.7778,
+      "peau_cm": 0.7303,
+      "marge_cm": 0.1,
+      "plan": 24,
+      "direction": 63,
+      "theta_deg": 315.0,
+      "part_en_exces": 0.1687,
+      "tient": false,
+      "xi_cm": 0.2818,
+      "lieu": "diagonal dorsal",
+      "controle_rayon_plus_marge_moins_peau": true
+     },
+     "0.21": {
+      "exces_cm": 0.2575,
+      "rayon_cm": 0.7778,
+      "peau_cm": 0.7303,
+      "marge_cm": 0.21,
+      "plan": 24,
+      "direction": 63,
+      "theta_deg": 315.0,
+      "part_en_exces": 0.566,
+      "tient": false,
+      "xi_cm": 0.2818,
+      "lieu": "diagonal dorsal",
+      "controle_rayon_plus_marge_moins_peau": true
+     },
+     "0.31": {
+      "exces_cm": 0.3575,
+      "rayon_cm": 0.7778,
+      "peau_cm": 0.7303,
+      "marge_cm": 0.31,
+      "plan": 24,
+      "direction": 63,
+      "theta_deg": 315.0,
+      "part_en_exces": 0.6078,
+      "tient": false,
+      "xi_cm": 0.2818,
+      "lieu": "diagonal dorsal",
+      "controle_rayon_plus_marge_moins_peau": true
+     },
+     "0.35": {
+      "exces_cm": 0.3975,
+      "rayon_cm": 0.7778,
+      "peau_cm": 0.7303,
+      "marge_cm": 0.35,
+      "plan": 24,
+      "direction": 63,
+      "theta_deg": 315.0,
+      "part_en_exces": 0.6202,
+      "tient": false,
+      "xi_cm": 0.2818,
+      "lieu": "diagonal dorsal",
+      "controle_rayon_plus_marge_moins_peau": true
+     }
+    },
+    "orientations_exces_min_max_cm": [
+     0.2565,
+     0.3064
+    ],
+    "orientations_verdict_change": false,
+    "station_decalee": {
+     "-0.3": {
+      "exces_cm": 0.3119
+     },
+     "+0.3": {
+      "exces_cm": 0.2252
+     }
+    },
+    "station_verdict_change": false
+   },
+   "annulaire_ipd": {
+    "sigma_J_cm": 1.9456,
+    "tranche_xi_cm": [
+     -0.9076,
+     0.6287
+    ],
+    "plans": 32,
+    "longueur_ligne_mediane_cm": 6.3066,
+    "rayon_max_charniere_cm": 0.8203,
+    "orientation": {
+     "angle_axe_principal_radio_cubital_deg": 4.975724733209693,
+     "anisotropie_section": 1.0934696310100125
+    },
+    "h_par_plan_et_direction": null,
+    "plans_exploitables": 32,
+    "causes_par_plan": {
+     "ok": 32
+    },
+    "statut": "mesuree",
+    "rayon_inscrit_peau_cm": 0.4997,
+    "decentrage_centre_peau_station_max_cm": 0.0598,
+    "par_marge": {
+     "0.00": {
+      "exces_cm": 0.266,
+      "rayon_cm": 0.8203,
+      "peau_cm": 0.5544,
+      "marge_cm": 0.0,
+      "plan": 19,
+      "direction": 62,
+      "theta_deg": 310.0,
+      "part_en_exces": 0.2793,
+      "tient": false,
+      "xi_cm": 0.034,
+      "lieu": "diagonal dorsal",
+      "controle_rayon_plus_marge_moins_peau": true
+     },
+     "0.10": {
+      "exces_cm": 0.366,
+      "rayon_cm": 0.8203,
+      "peau_cm": 0.5544,
+      "marge_cm": 0.1,
+      "plan": 19,
+      "direction": 62,
+      "theta_deg": 310.0,
+      "part_en_exces": 0.6045,
+      "tient": false,
+      "xi_cm": 0.034,
+      "lieu": "diagonal dorsal",
+      "controle_rayon_plus_marge_moins_peau": true
+     },
+     "0.21": {
+      "exces_cm": 0.476,
+      "rayon_cm": 0.8203,
+      "peau_cm": 0.5544,
+      "marge_cm": 0.21,
+      "plan": 19,
+      "direction": 62,
+      "theta_deg": 310.0,
+      "part_en_exces": 0.6515,
+      "tient": false,
+      "xi_cm": 0.034,
+      "lieu": "diagonal dorsal",
+      "controle_rayon_plus_marge_moins_peau": true
+     },
+     "0.31": {
+      "exces_cm": 0.576,
+      "rayon_cm": 0.8203,
+      "peau_cm": 0.5544,
+      "marge_cm": 0.31,
+      "plan": 19,
+      "direction": 62,
+      "theta_deg": 310.0,
+      "part_en_exces": 0.8535,
+      "tient": false,
+      "xi_cm": 0.034,
+      "lieu": "diagonal dorsal",
+      "controle_rayon_plus_marge_moins_peau": true
+     },
+     "0.35": {
+      "exces_cm": 0.616,
+      "rayon_cm": 0.8203,
+      "peau_cm": 0.5544,
+      "marge_cm": 0.35,
+      "plan": 19,
+      "direction": 62,
+      "theta_deg": 310.0,
+      "part_en_exces": 0.9061,
+      "tient": false,
+      "xi_cm": 0.034,
+      "lieu": "diagonal dorsal",
+      "controle_rayon_plus_marge_moins_peau": true
+     }
+    },
+    "orientations_exces_min_max_cm": [
+     0.4451,
+     0.5145
+    ],
+    "orientations_verdict_change": false,
+    "station_decalee": {
+     "-0.3": {
+      "exces_cm": 0.4912
+     },
+     "+0.3": {
+      "exces_cm": 0.4645
+     }
+    },
+    "station_verdict_change": false
+   },
+   "auriculaire_mcp": {
+    "sigma_J_cm": 8.1555,
+    "tranche_xi_cm": [
+     -0.9076,
+     0.6287
+    ],
+    "plans": 32,
+    "longueur_ligne_mediane_cm": 4.7808,
+    "rayon_max_charniere_cm": 0.8203,
+    "orientation": {
+     "cause": "plan_de_J_avant_la_commissure"
+    },
+    "h_par_plan_et_direction": null,
+    "statut": "sans_peau_exploitable",
+    "cause": "plan_de_J_avant_la_commissure",
+    "plans_exploitables": 0,
+    "station_plan_de_J_au_dela_de_la_commissure_cm": 3.3747
+   },
+   "auriculaire_ipp": {
+    "sigma_J_cm": 4.1169,
+    "tranche_xi_cm": [
+     -0.9076,
+     0.6287
+    ],
+    "plans": 32,
+    "longueur_ligne_mediane_cm": 4.7808,
+    "rayon_max_charniere_cm": 0.8203,
+    "orientation": {
+     "angle_axe_principal_radio_cubital_deg": 22.440227712159732,
+     "anisotropie_section": 1.053050637768654
+    },
+    "h_par_plan_et_direction": null,
+    "plans_exploitables": 21,
+    "causes_par_plan": {
+     "avant_commissure": 5,
+     "ok": 21,
+     "peau_incomplete": 6
+    },
+    "statut": "sans_peau_exploitable",
+    "cause": "avant_commissure+peau_incomplete",
+    "station_bord_proximal_au_dela_de_la_commissure_cm": 0.2437,
+    "plans_exploitables_xi_cm": [
+     -0.3625,
+     0.6287
+    ],
+    "borne_basse_exces_cm": {
+     "0.00": {
+      "au_moins_cm": 0.1635,
+      "rayon_cm": 0.8196,
+      "peau_cm": 0.6561,
+      "xi_cm": -0.0156,
+      "lieu": "diagonal palmaire"
+     },
+     "0.10": {
+      "au_moins_cm": 0.2635,
+      "rayon_cm": 0.8196,
+      "peau_cm": 0.6561,
+      "xi_cm": -0.0156,
+      "lieu": "diagonal palmaire"
+     },
+     "0.21": {
+      "au_moins_cm": 0.3735,
+      "rayon_cm": 0.8196,
+      "peau_cm": 0.6561,
+      "xi_cm": -0.0156,
+      "lieu": "diagonal palmaire"
+     },
+     "0.31": {
+      "au_moins_cm": 0.4735,
+      "rayon_cm": 0.8196,
+      "peau_cm": 0.6561,
+      "xi_cm": -0.0156,
+      "lieu": "diagonal palmaire"
+     },
+     "0.35": {
+      "au_moins_cm": 0.5135,
+      "rayon_cm": 0.8196,
+      "peau_cm": 0.6561,
+      "xi_cm": -0.0156,
+      "lieu": "diagonal palmaire"
+     }
+    }
+   },
+   "auriculaire_ipd": {
+    "sigma_J_cm": 1.8232,
+    "tranche_xi_cm": [
+     -0.9076,
+     0.6287
+    ],
+    "plans": 32,
+    "longueur_ligne_mediane_cm": 4.7808,
+    "rayon_max_charniere_cm": 0.8203,
+    "orientation": {
+     "angle_axe_principal_radio_cubital_deg": 31.032579111024912,
+     "anisotropie_section": 1.2037910666189953
+    },
+    "h_par_plan_et_direction": null,
+    "plans_exploitables": 32,
+    "causes_par_plan": {
+     "ok": 32
+    },
+    "statut": "mesuree",
+    "rayon_inscrit_peau_cm": 0.4357,
+    "decentrage_centre_peau_station_max_cm": 0.079,
+    "par_marge": {
+     "0.00": {
+      "exces_cm": 0.3351,
+      "rayon_cm": 0.8203,
+      "peau_cm": 0.4853,
+      "marge_cm": 0.0,
+      "plan": 19,
+      "direction": 62,
+      "theta_deg": 310.0,
+      "part_en_exces": 0.4278,
+      "tient": false,
+      "xi_cm": 0.034,
+      "lieu": "diagonal dorsal",
+      "controle_rayon_plus_marge_moins_peau": true
+     },
+     "0.10": {
+      "exces_cm": 0.4351,
+      "rayon_cm": 0.8203,
+      "peau_cm": 0.4853,
+      "marge_cm": 0.1,
+      "plan": 19,
+      "direction": 62,
+      "theta_deg": 310.0,
+      "part_en_exces": 0.6217,
+      "tient": false,
+      "xi_cm": 0.034,
+      "lieu": "diagonal dorsal",
+      "controle_rayon_plus_marge_moins_peau": true
+     },
+     "0.21": {
+      "exces_cm": 0.5451,
+      "rayon_cm": 0.8203,
+      "peau_cm": 0.4853,
+      "marge_cm": 0.21,
+      "plan": 19,
+      "direction": 62,
+      "theta_deg": 310.0,
+      "part_en_exces": 0.7111,
+      "tient": false,
+      "xi_cm": 0.034,
+      "lieu": "diagonal dorsal",
+      "controle_rayon_plus_marge_moins_peau": true
+     },
+     "0.31": {
+      "exces_cm": 0.6451,
+      "rayon_cm": 0.8203,
+      "peau_cm": 0.4853,
+      "marge_cm": 0.31,
+      "plan": 19,
+      "direction": 62,
+      "theta_deg": 310.0,
+      "part_en_exces": 0.8934,
+      "tient": false,
+      "xi_cm": 0.034,
+      "lieu": "diagonal dorsal",
+      "controle_rayon_plus_marge_moins_peau": true
+     },
+     "0.35": {
+      "exces_cm": 0.6851,
+      "rayon_cm": 0.8203,
+      "peau_cm": 0.4853,
+      "marge_cm": 0.35,
+      "plan": 19,
+      "direction": 62,
+      "theta_deg": 310.0,
+      "part_en_exces": 0.9328,
+      "tient": false,
+      "xi_cm": 0.034,
+      "lieu": "diagonal dorsal",
+      "controle_rayon_plus_marge_moins_peau": true
+     }
+    },
+    "orientations_exces_min_max_cm": [
+     0.4971,
+     0.5683
+    ],
+    "orientations_verdict_change": false,
+    "station_decalee": {
+     "-0.3": {
+      "exces_cm": 0.5676
+     },
+     "+0.3": {
+      "exces_cm": 0.5437
+     }
+    },
+    "station_verdict_change": false
+   },
+   "pouce_mcp": {
+    "sigma_J_cm": 6.4368,
+    "tranche_xi_cm": [
+     -0.906,
+     0.6298
+    ],
+    "plans": 32,
+    "longueur_ligne_mediane_cm": 3.7589,
+    "rayon_max_charniere_cm": 0.8219,
+    "orientation": {
+     "cause": "plan_de_J_avant_la_commissure"
+    },
+    "h_par_plan_et_direction": null,
+    "statut": "sans_peau_exploitable",
+    "cause": "plan_de_J_avant_la_commissure",
+    "plans_exploitables": 0,
+    "station_plan_de_J_au_dela_de_la_commissure_cm": 2.678
+   },
+   "pouce_ip": {
+    "sigma_J_cm": 2.8729,
+    "tranche_xi_cm": [
+     -0.906,
+     0.6298
+    ],
+    "plans": 32,
+    "longueur_ligne_mediane_cm": 3.7589,
+    "rayon_max_charniere_cm": 0.8219,
+    "orientation": {
+     "angle_axe_principal_radio_cubital_deg": 75.82657524910019,
+     "anisotropie_section": 1.0827356889867805,
+     "e_ws_vers_index_cos": 0.5065275010773591
+    },
+    "h_par_plan_et_direction": null,
+    "plans_exploitables": 23,
+    "causes_par_plan": {
+     "avant_commissure": 1,
+     "ok": 23,
+     "peau_incomplete": 8
+    },
+    "statut": "sans_peau_exploitable",
+    "cause": "avant_commissure+peau_incomplete",
+    "station_bord_proximal_au_dela_de_la_commissure_cm": 0.02,
+    "plans_exploitables_xi_cm": [
+     -0.4601,
+     0.6298
+    ],
+    "borne_basse_exces_cm": {
+     "0.00": {
+      "au_moins_cm": -0.0108,
+      "rayon_cm": 0.8192,
+      "peau_cm": 0.83,
+      "xi_cm": -0.0142,
+      "lieu": "diagonal dorsal"
+     },
+     "0.10": {
+      "au_moins_cm": 0.0892,
+      "rayon_cm": 0.8192,
+      "peau_cm": 0.83,
+      "xi_cm": -0.0142,
+      "lieu": "diagonal dorsal"
+     },
+     "0.21": {
+      "au_moins_cm": 0.1992,
+      "rayon_cm": 0.8192,
+      "peau_cm": 0.83,
+      "xi_cm": -0.0142,
+      "lieu": "diagonal dorsal"
+     },
+     "0.31": {
+      "au_moins_cm": 0.2992,
+      "rayon_cm": 0.8192,
+      "peau_cm": 0.83,
+      "xi_cm": -0.0142,
+      "lieu": "diagonal dorsal"
+     },
+     "0.35": {
+      "au_moins_cm": 0.3392,
+      "rayon_cm": 0.8192,
+      "peau_cm": 0.83,
+      "xi_cm": -0.0142,
+      "lieu": "diagonal dorsal"
+     }
+    }
+   }
+  },
+  "aretes_peau_locale_mediane_cm": 0.161,
+  "aretes_peau_locale_p95_cm": 0.2862
+ },
+ "D": {
+  "W_c": [
+   33.7069,
+   -11.471,
+   82.9386
+  ],
+  "branches": {
+   "sommets_main": 11281,
+   "sommets_source": 178,
+   "geodesique_max_cm": 18.932,
+   "niveaux": 76,
+   "branches_brutes": [
+    3.9,
+    4.36,
+    5.69,
+    6.25,
+    7.12
+   ]
+  },
+  "doigts": {
+   "pouce": {
+    "longueur_ligne_mediane_cm": 3.9619,
+    "triangles_peau_locale": 1629,
+    "aretes_mediane_cm": 0.172,
+    "aretes_p95_cm": 0.2756
+   },
+   "index": {
+    "longueur_ligne_mediane_cm": 5.7349,
+    "triangles_peau_locale": 2225,
+    "aretes_mediane_cm": 0.1642,
+    "aretes_p95_cm": 0.2768
+   },
+   "majeur": {
+    "longueur_ligne_mediane_cm": 7.1804,
+    "triangles_peau_locale": 2344,
+    "aretes_mediane_cm": 0.1727,
+    "aretes_p95_cm": 0.318
+   },
+   "annulaire": {
+    "longueur_ligne_mediane_cm": 6.2694,
+    "triangles_peau_locale": 2297,
+    "aretes_mediane_cm": 0.1662,
+    "aretes_p95_cm": 0.2795
+   },
+   "auriculaire": {
+    "longueur_ligne_mediane_cm": 4.4565,
+    "triangles_peau_locale": 1944,
+    "aretes_mediane_cm": 0.1243,
+    "aretes_p95_cm": 0.2548
+   }
+  },
+  "charnieres": {
+   "index_mcp": {
+    "sigma_J_cm": 9.1825,
+    "tranche_xi_cm": [
+     -0.9076,
+     0.6287
+    ],
+    "plans": 32,
+    "longueur_ligne_mediane_cm": 5.7349,
+    "rayon_max_charniere_cm": 0.8203,
+    "orientation": {
+     "cause": "plan_de_J_avant_la_commissure"
+    },
+    "h_par_plan_et_direction": null,
+    "statut": "sans_peau_exploitable",
+    "cause": "plan_de_J_avant_la_commissure",
+    "plans_exploitables": 0,
+    "station_plan_de_J_au_dela_de_la_commissure_cm": 3.4476
+   },
+   "index_ipp": {
+    "sigma_J_cm": 4.3639,
+    "tranche_xi_cm": [
+     -0.9076,
+     0.6287
+    ],
+    "plans": 32,
+    "longueur_ligne_mediane_cm": 5.7349,
+    "rayon_max_charniere_cm": 0.8203,
+    "orientation": {
+     "angle_axe_principal_radio_cubital_deg": 26.862161827331054,
+     "anisotropie_section": 1.0532023643086807
+    },
+    "h_par_plan_et_direction": null,
+    "plans_exploitables": 32,
+    "causes_par_plan": {
+     "ok": 32
+    },
+    "statut": "mesuree",
+    "rayon_inscrit_peau_cm": 0.7079,
+    "decentrage_centre_peau_station_max_cm": 0.1485,
+    "par_marge": {
+     "0.00": {
+      "exces_cm": 0.0489,
+      "rayon_cm": 0.8203,
+      "peau_cm": 0.7714,
+      "marge_cm": 0.0,
+      "plan": 19,
+      "direction": 46,
+      "theta_deg": 230.0,
+      "part_en_exces": 0.01,
+      "tient": false,
+      "xi_cm": 0.034,
+      "lieu": "diagonal dorsal",
+      "controle_rayon_plus_marge_moins_peau": true
+     },
+     "0.10": {
+      "exces_cm": 0.1489,
+      "rayon_cm": 0.8203,
+      "peau_cm": 0.7714,
+      "marge_cm": 0.1,
+      "plan": 19,
+      "direction": 46,
+      "theta_deg": 230.0,
+      "part_en_exces": 0.0941,
+      "tient": false,
+      "xi_cm": 0.034,
+      "lieu": "diagonal dorsal",
+      "controle_rayon_plus_marge_moins_peau": true
+     },
+     "0.21": {
+      "exces_cm": 0.2589,
+      "rayon_cm": 0.8203,
+      "peau_cm": 0.7714,
+      "marge_cm": 0.21,
+      "plan": 19,
+      "direction": 46,
+      "theta_deg": 230.0,
+      "part_en_exces": 0.2812,
+      "tient": false,
+      "xi_cm": 0.034,
+      "lieu": "diagonal dorsal",
+      "controle_rayon_plus_marge_moins_peau": true
+     },
+     "0.31": {
+      "exces_cm": 0.3589,
+      "rayon_cm": 0.8203,
+      "peau_cm": 0.7714,
+      "marge_cm": 0.31,
+      "plan": 19,
+      "direction": 46,
+      "theta_deg": 230.0,
+      "part_en_exces": 0.5854,
+      "tient": false,
+      "xi_cm": 0.034,
+      "lieu": "diagonal dorsal",
+      "controle_rayon_plus_marge_moins_peau": true
+     },
+     "0.35": {
+      "exces_cm": 0.3989,
+      "rayon_cm": 0.8203,
+      "peau_cm": 0.7714,
+      "marge_cm": 0.35,
+      "plan": 19,
+      "direction": 46,
+      "theta_deg": 230.0,
+      "part_en_exces": 0.6008,
+      "tient": false,
+      "xi_cm": 0.034,
+      "lieu": "diagonal dorsal",
+      "controle_rayon_plus_marge_moins_peau": true
+     }
+    },
+    "orientations_exces_min_max_cm": [
+     0.2288,
+     0.2735
+    ],
+    "orientations_verdict_change": false,
+    "station_decalee": {
+     "-0.3": {
+      "exces_cm": 0.2917
+     },
+     "+0.3": {
+      "statut": "sans_peau_exploitable",
+      "causes": {
+       "peau_incomplete": 1,
+       "ok": 31
+      }
+     }
+    },
+    "station_verdict_change": false
+   },
+   "index_ipd": {
+    "sigma_J_cm": 1.7638,
+    "tranche_xi_cm": [
+     -0.9076,
+     0.6287
+    ],
+    "plans": 32,
+    "longueur_ligne_mediane_cm": 5.7349,
+    "rayon_max_charniere_cm": 0.8203,
+    "orientation": {
+     "angle_axe_principal_radio_cubital_deg": 9.621159774422251,
+     "anisotropie_section": 1.1603217578033858
+    },
+    "h_par_plan_et_direction": null,
+    "plans_exploitables": 32,
+    "causes_par_plan": {
+     "ok": 32
+    },
+    "statut": "mesuree",
+    "rayon_inscrit_peau_cm": 0.5084,
+    "decentrage_centre_peau_station_max_cm": 0.1275,
+    "par_marge": {
+     "0.00": {
+      "exces_cm": 0.2152,
+      "rayon_cm": 0.8203,
+      "peau_cm": 0.6052,
+      "marge_cm": 0.0,
+      "plan": 19,
+      "direction": 46,
+      "theta_deg": 230.0,
+      "part_en_exces": 0.2167,
+      "tient": false,
+      "xi_cm": 0.034,
+      "lieu": "diagonal dorsal",
+      "controle_rayon_plus_marge_moins_peau": true
+     },
+     "0.10": {
+      "exces_cm": 0.3152,
+      "rayon_cm": 0.8203,
+      "peau_cm": 0.6052,
+      "marge_cm": 0.1,
+      "plan": 19,
+      "direction": 46,
+      "theta_deg": 230.0,
+      "part_en_exces": 0.4374,
+      "tient": false,
+      "xi_cm": 0.034,
+      "lieu": "diagonal dorsal",
+      "controle_rayon_plus_marge_moins_peau": true
+     },
+     "0.21": {
+      "exces_cm": 0.4252,
+      "rayon_cm": 0.8203,
+      "peau_cm": 0.6052,
+      "marge_cm": 0.21,
+      "plan": 19,
+      "direction": 46,
+      "theta_deg": 230.0,
+      "part_en_exces": 0.6293,
+      "tient": false,
+      "xi_cm": 0.034,
+      "lieu": "diagonal dorsal",
+      "controle_rayon_plus_marge_moins_peau": true
+     },
+     "0.31": {
+      "exces_cm": 0.5252,
+      "rayon_cm": 0.8203,
+      "peau_cm": 0.6052,
+      "marge_cm": 0.31,
+      "plan": 19,
+      "direction": 46,
+      "theta_deg": 230.0,
+      "part_en_exces": 0.749,
+      "tient": false,
+      "xi_cm": 0.034,
+      "lieu": "diagonal dorsal",
+      "controle_rayon_plus_marge_moins_peau": true
+     },
+     "0.35": {
+      "exces_cm": 0.5652,
+      "rayon_cm": 0.8203,
+      "peau_cm": 0.6052,
+      "marge_cm": 0.35,
+      "plan": 19,
+      "direction": 46,
+      "theta_deg": 230.0,
+      "part_en_exces": 0.8414,
+      "tient": false,
+      "xi_cm": 0.034,
+      "lieu": "diagonal dorsal",
+      "controle_rayon_plus_marge_moins_peau": true
+     }
+    },
+    "orientations_exces_min_max_cm": [
+     0.4009,
+     0.4568
+    ],
+    "orientations_verdict_change": false,
+    "station_decalee": {
+     "-0.3": {
+      "exces_cm": 0.4539
+     },
+     "+0.3": {
+      "exces_cm": 0.4101
+     }
+    },
+    "station_verdict_change": false
+   },
+   "majeur_mcp": {
+    "sigma_J_cm": 10.0916,
+    "tranche_xi_cm": [
+     -0.9076,
+     0.6287
+    ],
+    "plans": 32,
+    "longueur_ligne_mediane_cm": 7.1804,
+    "rayon_max_charniere_cm": 0.8203,
+    "orientation": {
+     "cause": "plan_de_J_avant_la_commissure"
+    },
+    "h_par_plan_et_direction": null,
+    "statut": "sans_peau_exploitable",
+    "cause": "plan_de_J_avant_la_commissure",
+    "plans_exploitables": 0,
+    "station_plan_de_J_au_dela_de_la_commissure_cm": 2.9112
+   },
+   "majeur_ipp": {
+    "sigma_J_cm": 5.0549,
+    "tranche_xi_cm": [
+     -0.9076,
+     0.6287
+    ],
+    "plans": 32,
+    "longueur_ligne_mediane_cm": 7.1804,
+    "rayon_max_charniere_cm": 0.8203,
+    "orientation": {
+     "angle_axe_principal_radio_cubital_deg": 85.43664491457199,
+     "anisotropie_section": 1.0811339189876568
+    },
+    "h_par_plan_et_direction": null,
+    "plans_exploitables": 32,
+    "causes_par_plan": {
+     "ok": 32
+    },
+    "statut": "mesuree",
+    "rayon_inscrit_peau_cm": 0.714,
+    "decentrage_centre_peau_station_max_cm": 0.2029,
+    "par_marge": {
+     "0.00": {
+      "exces_cm": -0.0164,
+      "rayon_cm": 0.8203,
+      "peau_cm": 0.8367,
+      "marge_cm": 0.0,
+      "plan": 19,
+      "direction": 46,
+      "theta_deg": 230.0,
+      "part_en_exces": 0.0,
+      "tient": true,
+      "xi_cm": 0.034,
+      "lieu": "diagonal dorsal",
+      "controle_rayon_plus_marge_moins_peau": true
+     },
+     "0.10": {
+      "exces_cm": 0.0836,
+      "rayon_cm": 0.8203,
+      "peau_cm": 0.8367,
+      "marge_cm": 0.1,
+      "plan": 19,
+      "direction": 46,
+      "theta_deg": 230.0,
+      "part_en_exces": 0.0652,
+      "tient": false,
+      "xi_cm": 0.034,
+      "lieu": "diagonal dorsal",
+      "controle_rayon_plus_marge_moins_peau": true
+     },
+     "0.21": {
+      "exces_cm": 0.1936,
+      "rayon_cm": 0.8203,
+      "peau_cm": 0.8367,
+      "marge_cm": 0.21,
+      "plan": 19,
+      "direction": 46,
+      "theta_deg": 230.0,
+      "part_en_exces": 0.3519,
+      "tient": false,
+      "xi_cm": 0.034,
+      "lieu": "diagonal dorsal",
+      "controle_rayon_plus_marge_moins_peau": true
+     },
+     "0.31": {
+      "exces_cm": 0.2936,
+      "rayon_cm": 0.8203,
+      "peau_cm": 0.8367,
+      "marge_cm": 0.31,
+      "plan": 19,
+      "direction": 46,
+      "theta_deg": 230.0,
+      "part_en_exces": 0.5893,
+      "tient": false,
+      "xi_cm": 0.034,
+      "lieu": "diagonal dorsal",
+      "controle_rayon_plus_marge_moins_peau": true
+     },
+     "0.35": {
+      "exces_cm": 0.3336,
+      "rayon_cm": 0.8203,
+      "peau_cm": 0.8367,
+      "marge_cm": 0.35,
+      "plan": 19,
+      "direction": 46,
+      "theta_deg": 230.0,
+      "part_en_exces": 0.6053,
+      "tient": false,
+      "xi_cm": 0.034,
+      "lieu": "diagonal dorsal",
+      "controle_rayon_plus_marge_moins_peau": true
+     }
+    },
+    "orientations_exces_min_max_cm": [
+     0.1936,
+     0.2566
+    ],
+    "orientations_verdict_change": false,
+    "station_decalee": {
+     "-0.3": {
+      "exces_cm": 0.2311
+     },
+     "+0.3": {
+      "exces_cm": 0.1843
+     }
+    },
+    "station_verdict_change": false
+   },
+   "majeur_ipd": {
+    "sigma_J_cm": 1.9638,
+    "tranche_xi_cm": [
+     -0.9076,
+     0.6287
+    ],
+    "plans": 32,
+    "longueur_ligne_mediane_cm": 7.1804,
+    "rayon_max_charniere_cm": 0.8203,
+    "orientation": {
+     "angle_axe_principal_radio_cubital_deg": 4.495071595620118,
+     "anisotropie_section": 1.1930467066265893
+    },
+    "h_par_plan_et_direction": null,
+    "plans_exploitables": 32,
+    "causes_par_plan": {
+     "ok": 32
+    },
+    "statut": "mesuree",
+    "rayon_inscrit_peau_cm": 0.558,
+    "decentrage_centre_peau_station_max_cm": 0.1214,
+    "par_marge": {
+     "0.00": {
+      "exces_cm": 0.2036,
+      "rayon_cm": 0.8203,
+      "peau_cm": 0.6168,
+      "marge_cm": 0.0,
+      "plan": 19,
+      "direction": 62,
+      "theta_deg": 310.0,
+      "part_en_exces": 0.1889,
+      "tient": false,
+      "xi_cm": 0.034,
+      "lieu": "diagonal dorsal",
+      "controle_rayon_plus_marge_moins_peau": true
+     },
+     "0.10": {
+      "exces_cm": 0.3036,
+      "rayon_cm": 0.8203,
+      "peau_cm": 0.6168,
+      "marge_cm": 0.1,
+      "plan": 19,
+      "direction": 62,
+      "theta_deg": 310.0,
+      "part_en_exces": 0.3929,
+      "tient": false,
+      "xi_cm": 0.034,
+      "lieu": "diagonal dorsal",
+      "controle_rayon_plus_marge_moins_peau": true
+     },
+     "0.21": {
+      "exces_cm": 0.4136,
+      "rayon_cm": 0.8203,
+      "peau_cm": 0.6168,
+      "marge_cm": 0.21,
+      "plan": 19,
+      "direction": 62,
+      "theta_deg": 310.0,
+      "part_en_exces": 0.6258,
+      "tient": false,
+      "xi_cm": 0.034,
+      "lieu": "diagonal dorsal",
+      "controle_rayon_plus_marge_moins_peau": true
+     },
+     "0.31": {
+      "exces_cm": 0.5136,
+      "rayon_cm": 0.8203,
+      "peau_cm": 0.6168,
+      "marge_cm": 0.31,
+      "plan": 19,
+      "direction": 62,
+      "theta_deg": 310.0,
+      "part_en_exces": 0.7202,
+      "tient": false,
+      "xi_cm": 0.034,
+      "lieu": "diagonal dorsal",
+      "controle_rayon_plus_marge_moins_peau": true
+     },
+     "0.35": {
+      "exces_cm": 0.5536,
+      "rayon_cm": 0.8203,
+      "peau_cm": 0.6168,
+      "marge_cm": 0.35,
+      "plan": 19,
+      "direction": 62,
+      "theta_deg": 310.0,
+      "part_en_exces": 0.8303,
+      "tient": false,
+      "xi_cm": 0.034,
+      "lieu": "diagonal dorsal",
+      "controle_rayon_plus_marge_moins_peau": true
+     }
+    },
+    "orientations_exces_min_max_cm": [
+     0.3916,
+     0.4571
+    ],
+    "orientations_verdict_change": false,
+    "station_decalee": {
+     "-0.3": {
+      "exces_cm": 0.4339
+     },
+     "+0.3": {
+      "exces_cm": 0.3988
+     }
+    },
+    "station_verdict_change": false
+   },
+   "annulaire_mcp": {
+    "sigma_J_cm": 9.6552,
+    "tranche_xi_cm": [
+     -0.9076,
+     0.6287
+    ],
+    "plans": 32,
+    "longueur_ligne_mediane_cm": 6.2694,
+    "rayon_max_charniere_cm": 0.8203,
+    "orientation": {
+     "cause": "plan_de_J_avant_la_commissure"
+    },
+    "h_par_plan_et_direction": null,
+    "statut": "sans_peau_exploitable",
+    "cause": "plan_de_J_avant_la_commissure",
+    "plans_exploitables": 0,
+    "station_plan_de_J_au_dela_de_la_commissure_cm": 3.3859
+   },
+   "annulaire_ipp": {
+    "sigma_J_cm": 4.9458,
+    "tranche_xi_cm": [
+     -0.9076,
+     0.6287
+    ],
+    "plans": 32,
+    "longueur_ligne_mediane_cm": 6.2694,
+    "rayon_max_charniere_cm": 0.8203,
+    "orientation": {
+     "angle_axe_principal_radio_cubital_deg": 89.59668365163387,
+     "anisotropie_section": 1.041158794405208
+    },
+    "h_par_plan_et_direction": null,
+    "plans_exploitables": 32,
+    "causes_par_plan": {
+     "ok": 32
+    },
+    "statut": "mesuree",
+    "rayon_inscrit_peau_cm": 0.653,
+    "decentrage_centre_peau_station_max_cm": 0.1469,
+    "par_marge": {
+     "0.00": {
+      "exces_cm": 0.0275,
+      "rayon_cm": 0.8203,
+      "peau_cm": 0.7929,
+      "marge_cm": 0.0,
+      "plan": 19,
+      "direction": 62,
+      "theta_deg": 310.0,
+      "part_en_exces": 0.0139,
+      "tient": false,
+      "xi_cm": 0.034,
+      "lieu": "diagonal dorsal",
+      "controle_rayon_plus_marge_moins_peau": true
+     },
+     "0.10": {
+      "exces_cm": 0.1275,
+      "rayon_cm": 0.8203,
+      "peau_cm": 0.7929,
+      "marge_cm": 0.1,
+      "plan": 19,
+      "direction": 62,
+      "theta_deg": 310.0,
+      "part_en_exces": 0.1483,
+      "tient": false,
+      "xi_cm": 0.034,
+      "lieu": "diagonal dorsal",
+      "controle_rayon_plus_marge_moins_peau": true
+     },
+     "0.21": {
+      "exces_cm": 0.2375,
+      "rayon_cm": 0.8203,
+      "peau_cm": 0.7929,
+      "marge_cm": 0.21,
+      "plan": 19,
+      "direction": 62,
+      "theta_deg": 310.0,
+      "part_en_exces": 0.5605,
+      "tient": false,
+      "xi_cm": 0.034,
+      "lieu": "diagonal dorsal",
+      "controle_rayon_plus_marge_moins_peau": true
+     },
+     "0.31": {
+      "exces_cm": 0.3375,
+      "rayon_cm": 0.8203,
+      "peau_cm": 0.7929,
+      "marge_cm": 0.31,
+      "plan": 19,
+      "direction": 62,
+      "theta_deg": 310.0,
+      "part_en_exces": 0.6053,
+      "tient": false,
+      "xi_cm": 0.034,
+      "lieu": "diagonal dorsal",
+      "controle_rayon_plus_marge_moins_peau": true
+     },
+     "0.35": {
+      "exces_cm": 0.3775,
+      "rayon_cm": 0.8203,
+      "peau_cm": 0.7929,
+      "marge_cm": 0.35,
+      "plan": 19,
+      "direction": 62,
+      "theta_deg": 310.0,
+      "part_en_exces": 0.6182,
+      "tient": false,
+      "xi_cm": 0.034,
+      "lieu": "diagonal dorsal",
+      "controle_rayon_plus_marge_moins_peau": true
+     }
+    },
+    "orientations_exces_min_max_cm": [
+     0.2353,
+     0.3019
+    ],
+    "orientations_verdict_change": false,
+    "station_decalee": {
+     "-0.3": {
+      "exces_cm": 0.2961
+     },
+     "+0.3": {
+      "statut": "sans_peau_exploitable",
+      "causes": {
+       "peau_incomplete": 1,
+       "ok": 31
+      }
+     }
+    },
+    "station_verdict_change": false
+   },
+   "annulaire_ipd": {
+    "sigma_J_cm": 1.9456,
+    "tranche_xi_cm": [
+     -0.9076,
+     0.6287
+    ],
+    "plans": 32,
+    "longueur_ligne_mediane_cm": 6.2694,
+    "rayon_max_charniere_cm": 0.8203,
+    "orientation": {
+     "angle_axe_principal_radio_cubital_deg": 12.236071094033223,
+     "anisotropie_section": 1.1472624675871033
+    },
+    "h_par_plan_et_direction": null,
+    "plans_exploitables": 32,
+    "causes_par_plan": {
+     "ok": 32
+    },
+    "statut": "mesuree",
+    "rayon_inscrit_peau_cm": 0.5026,
+    "decentrage_centre_peau_station_max_cm": 0.0573,
+    "par_marge": {
+     "0.00": {
+      "exces_cm": 0.2648,
+      "rayon_cm": 0.8203,
+      "peau_cm": 0.5555,
+      "marge_cm": 0.0,
+      "plan": 19,
+      "direction": 62,
+      "theta_deg": 310.0,
+      "part_en_exces": 0.2783,
+      "tient": false,
+      "xi_cm": 0.034,
+      "lieu": "diagonal dorsal",
+      "controle_rayon_plus_marge_moins_peau": true
+     },
+     "0.10": {
+      "exces_cm": 0.3648,
+      "rayon_cm": 0.8203,
+      "peau_cm": 0.5555,
+      "marge_cm": 0.1,
+      "plan": 19,
+      "direction": 62,
+      "theta_deg": 310.0,
+      "part_en_exces": 0.6051,
+      "tient": false,
+      "xi_cm": 0.034,
+      "lieu": "diagonal dorsal",
+      "controle_rayon_plus_marge_moins_peau": true
+     },
+     "0.21": {
+      "exces_cm": 0.4748,
+      "rayon_cm": 0.8203,
+      "peau_cm": 0.5555,
+      "marge_cm": 0.21,
+      "plan": 19,
+      "direction": 62,
+      "theta_deg": 310.0,
+      "part_en_exces": 0.6505,
+      "tient": false,
+      "xi_cm": 0.034,
+      "lieu": "diagonal dorsal",
+      "controle_rayon_plus_marge_moins_peau": true
+     },
+     "0.31": {
+      "exces_cm": 0.5748,
+      "rayon_cm": 0.8203,
+      "peau_cm": 0.5555,
+      "marge_cm": 0.31,
+      "plan": 19,
+      "direction": 62,
+      "theta_deg": 310.0,
+      "part_en_exces": 0.85,
+      "tient": false,
+      "xi_cm": 0.034,
+      "lieu": "diagonal dorsal",
+      "controle_rayon_plus_marge_moins_peau": true
+     },
+     "0.35": {
+      "exces_cm": 0.6148,
+      "rayon_cm": 0.8203,
+      "peau_cm": 0.5555,
+      "marge_cm": 0.35,
+      "plan": 19,
+      "direction": 62,
+      "theta_deg": 310.0,
+      "part_en_exces": 0.9051,
+      "tient": false,
+      "xi_cm": 0.034,
+      "lieu": "diagonal dorsal",
+      "controle_rayon_plus_marge_moins_peau": true
+     }
+    },
+    "orientations_exces_min_max_cm": [
+     0.4471,
+     0.5163
+    ],
+    "orientations_verdict_change": false,
+    "station_decalee": {
+     "-0.3": {
+      "exces_cm": 0.4874
+     },
+     "+0.3": {
+      "exces_cm": 0.4626
+     }
+    },
+    "station_verdict_change": false
+   },
+   "auriculaire_mcp": {
+    "sigma_J_cm": 8.1555,
+    "tranche_xi_cm": [
+     -0.9076,
+     0.6287
+    ],
+    "plans": 32,
+    "longueur_ligne_mediane_cm": 4.4565,
+    "rayon_max_charniere_cm": 0.8203,
+    "orientation": {
+     "cause": "plan_de_J_avant_la_commissure"
+    },
+    "h_par_plan_et_direction": null,
+    "statut": "sans_peau_exploitable",
+    "cause": "plan_de_J_avant_la_commissure",
+    "plans_exploitables": 0,
+    "station_plan_de_J_au_dela_de_la_commissure_cm": 3.699
+   },
+   "auriculaire_ipp": {
+    "sigma_J_cm": 4.1169,
+    "tranche_xi_cm": [
+     -0.9076,
+     0.6287
+    ],
+    "plans": 32,
+    "longueur_ligne_mediane_cm": 4.4565,
+    "rayon_max_charniere_cm": 0.8203,
+    "orientation": {
+     "angle_axe_principal_radio_cubital_deg": 32.9690958171937,
+     "anisotropie_section": 1.0274182819108943
+    },
+    "h_par_plan_et_direction": null,
+    "plans_exploitables": 16,
+    "causes_par_plan": {
+     "avant_commissure": 12,
+     "ok": 16,
+     "peau_incomplete": 4
+    },
+    "statut": "sans_peau_exploitable",
+    "cause": "avant_commissure+peau_incomplete",
+    "station_bord_proximal_au_dela_de_la_commissure_cm": 0.5681,
+    "plans_exploitables_xi_cm": [
+     -0.1147,
+     0.6287
+    ],
+    "borne_basse_exces_cm": {
+     "0.00": {
+      "au_moins_cm": 0.1657,
+      "rayon_cm": 0.8174,
+      "peau_cm": 0.6517,
+      "xi_cm": 0.034,
+      "lieu": "diagonal palmaire"
+     },
+     "0.10": {
+      "au_moins_cm": 0.2657,
+      "rayon_cm": 0.8174,
+      "peau_cm": 0.6517,
+      "xi_cm": 0.034,
+      "lieu": "diagonal palmaire"
+     },
+     "0.21": {
+      "au_moins_cm": 0.3757,
+      "rayon_cm": 0.8174,
+      "peau_cm": 0.6517,
+      "xi_cm": 0.034,
+      "lieu": "diagonal palmaire"
+     },
+     "0.31": {
+      "au_moins_cm": 0.4757,
+      "rayon_cm": 0.8174,
+      "peau_cm": 0.6517,
+      "xi_cm": 0.034,
+      "lieu": "diagonal palmaire"
+     },
+     "0.35": {
+      "au_moins_cm": 0.5157,
+      "rayon_cm": 0.8174,
+      "peau_cm": 0.6517,
+      "xi_cm": 0.034,
+      "lieu": "diagonal palmaire"
+     }
+    }
+   },
+   "auriculaire_ipd": {
+    "sigma_J_cm": 1.8232,
+    "tranche_xi_cm": [
+     -0.9076,
+     0.6287
+    ],
+    "plans": 32,
+    "longueur_ligne_mediane_cm": 4.4565,
+    "rayon_max_charniere_cm": 0.8203,
+    "orientation": {
+     "angle_axe_principal_radio_cubital_deg": 31.536532919532828,
+     "anisotropie_section": 1.1775790436505047
+    },
+    "h_par_plan_et_direction": null,
+    "plans_exploitables": 32,
+    "causes_par_plan": {
+     "ok": 32
+    },
+    "statut": "mesuree",
+    "rayon_inscrit_peau_cm": 0.4322,
+    "decentrage_centre_peau_station_max_cm": 0.0696,
+    "par_marge": {
+     "0.00": {
+      "exces_cm": 0.3521,
+      "rayon_cm": 0.8196,
+      "peau_cm": 0.4675,
+      "marge_cm": 0.0,
+      "plan": 18,
+      "direction": 26,
+      "theta_deg": 130.0,
+      "part_en_exces": 0.451,
+      "tient": false,
+      "xi_cm": -0.0156,
+      "lieu": "diagonal palmaire",
+      "controle_rayon_plus_marge_moins_peau": true
+     },
+     "0.10": {
+      "exces_cm": 0.4521,
+      "rayon_cm": 0.8196,
+      "peau_cm": 0.4675,
+      "marge_cm": 0.1,
+      "plan": 18,
+      "direction": 26,
+      "theta_deg": 130.0,
+      "part_en_exces": 0.6207,
+      "tient": false,
+      "xi_cm": -0.0156,
+      "lieu": "diagonal palmaire",
+      "controle_rayon_plus_marge_moins_peau": true
+     },
+     "0.21": {
+      "exces_cm": 0.5621,
+      "rayon_cm": 0.8196,
+      "peau_cm": 0.4675,
+      "marge_cm": 0.21,
+      "plan": 18,
+      "direction": 26,
+      "theta_deg": 130.0,
+      "part_en_exces": 0.7101,
+      "tient": false,
+      "xi_cm": -0.0156,
+      "lieu": "diagonal palmaire",
+      "controle_rayon_plus_marge_moins_peau": true
+     },
+     "0.31": {
+      "exces_cm": 0.6621,
+      "rayon_cm": 0.8196,
+      "peau_cm": 0.4675,
+      "marge_cm": 0.31,
+      "plan": 18,
+      "direction": 26,
+      "theta_deg": 130.0,
+      "part_en_exces": 0.8919,
+      "tient": false,
+      "xi_cm": -0.0156,
+      "lieu": "diagonal palmaire",
+      "controle_rayon_plus_marge_moins_peau": true
+     },
+     "0.35": {
+      "exces_cm": 0.7021,
+      "rayon_cm": 0.8196,
+      "peau_cm": 0.4675,
+      "marge_cm": 0.35,
+      "plan": 18,
+      "direction": 26,
+      "theta_deg": 130.0,
+      "part_en_exces": 0.9318,
+      "tient": false,
+      "xi_cm": -0.0156,
+      "lieu": "diagonal palmaire",
+      "controle_rayon_plus_marge_moins_peau": true
+     }
+    },
+    "orientations_exces_min_max_cm": [
+     0.4981,
+     0.572
+    ],
+    "orientations_verdict_change": false,
+    "station_decalee": {
+     "-0.3": {
+      "exces_cm": 0.5769
+     },
+     "+0.3": {
+      "exces_cm": 0.5574
+     }
+    },
+    "station_verdict_change": false
+   },
+   "pouce_mcp": {
+    "sigma_J_cm": 6.4368,
+    "tranche_xi_cm": [
+     -0.906,
+     0.6298
+    ],
+    "plans": 32,
+    "longueur_ligne_mediane_cm": 3.9619,
+    "rayon_max_charniere_cm": 0.8219,
+    "orientation": {
+     "cause": "plan_de_J_avant_la_commissure"
+    },
+    "h_par_plan_et_direction": null,
+    "statut": "sans_peau_exploitable",
+    "cause": "plan_de_J_avant_la_commissure",
+    "plans_exploitables": 0,
+    "station_plan_de_J_au_dela_de_la_commissure_cm": 2.4749
+   },
+   "pouce_ip": {
+    "sigma_J_cm": 2.8729,
+    "tranche_xi_cm": [
+     -0.906,
+     0.6298
+    ],
+    "plans": 32,
+    "longueur_ligne_mediane_cm": 3.9619,
+    "rayon_max_charniere_cm": 0.8219,
+    "orientation": {
+     "angle_axe_principal_radio_cubital_deg": 73.99810705172624,
+     "anisotropie_section": 1.042031447941341,
+     "e_ws_vers_index_cos": 0.5252376135238583
+    },
+    "h_par_plan_et_direction": null,
+    "plans_exploitables": 24,
+    "causes_par_plan": {
+     "peau_incomplete": 8,
+     "ok": 24
+    },
+    "statut": "sans_peau_exploitable",
+    "cause": "peau_incomplete",
+    "station_bord_proximal_au_dela_de_la_commissure_cm": -0.183,
+    "plans_exploitables_xi_cm": [
+     -0.5096,
+     0.6298
+    ],
+    "borne_basse_exces_cm": {
+     "0.00": {
+      "au_moins_cm": -0.0069,
+      "rayon_cm": 0.8192,
+      "peau_cm": 0.8261,
+      "xi_cm": -0.0142,
+      "lieu": "diagonal dorsal"
+     },
+     "0.10": {
+      "au_moins_cm": 0.0931,
+      "rayon_cm": 0.8192,
+      "peau_cm": 0.8261,
+      "xi_cm": -0.0142,
+      "lieu": "diagonal dorsal"
+     },
+     "0.21": {
+      "au_moins_cm": 0.2031,
+      "rayon_cm": 0.8192,
+      "peau_cm": 0.8261,
+      "xi_cm": -0.0142,
+      "lieu": "diagonal dorsal"
+     },
+     "0.31": {
+      "au_moins_cm": 0.3031,
+      "rayon_cm": 0.8192,
+      "peau_cm": 0.8261,
+      "xi_cm": -0.0142,
+      "lieu": "diagonal dorsal"
+     },
+     "0.35": {
+      "au_moins_cm": 0.3431,
+      "rayon_cm": 0.8192,
+      "peau_cm": 0.8261,
+      "xi_cm": -0.0142,
+      "lieu": "diagonal dorsal"
+     }
+    }
+   }
+  },
+  "aretes_peau_locale_mediane_cm": 0.1627,
+  "aretes_peau_locale_p95_cm": 0.2859
+ },
+ "anomalies_rayons": [],
+ "ecart_G_D": {
+  "index_ipp": {
+   "G_moins_D_cm": -0.0061,
+   "au_dessus_asymetrie_miroir": false
+  },
+  "index_ipd": {
+   "G_moins_D_cm": 0.0079,
+   "au_dessus_asymetrie_miroir": false
+  },
+  "majeur_ipp": {
+   "G_moins_D_cm": 0.0115,
+   "au_dessus_asymetrie_miroir": false
+  },
+  "majeur_ipd": {
+   "G_moins_D_cm": -0.0125,
+   "au_dessus_asymetrie_miroir": false
+  },
+  "annulaire_ipp": {
+   "G_moins_D_cm": 0.02,
+   "au_dessus_asymetrie_miroir": false
+  },
+  "annulaire_ipd": {
+   "G_moins_D_cm": 0.0012,
+   "au_dessus_asymetrie_miroir": false
+  },
+  "auriculaire_ipd": {
+   "G_moins_D_cm": -0.017,
+   "au_dessus_asymetrie_miroir": false
+  }
+ },
+ "duree_s": 10.2
+}

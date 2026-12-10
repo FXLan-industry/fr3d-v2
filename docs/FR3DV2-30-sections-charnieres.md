@@ -213,3 +213,144 @@ sont complets.
 4. **Contrôle d'orientation du pouce** (§ 2, anomalies, > 30°) : l'angle publié est celui entre `e_ws` (côté de la
    flexion, par l'axe principal) et la direction de l'index ; il est publié pour chaque charnière du pouce **même sans
    peau exploitable**.
+
+## 4. Chiffres (écrits après les commits de méthode `14edad6` et `40fea3e`)
+
+Calcul sur `3f93800` (B5 inchangé) : `fr3d/blender/sections_charnieres.py` (Blender 4.5.9, 10 s) ; la charnière est lue
+par `fr3d.checks.sections_charnieres` (Python pur). Artefact : `fr3d/articulations/sections_charnieres.json`. Tests :
+`tests/test_sections_charnieres.py`. **Aucun rayon, aucune section, aucune butée, aucune longueur n'a bougé**
+(`test_rien_n_est_modifie` : `PARAMS.charniere == Charniere()`).
+
+### 4.1 Anomalies, en tête
+
+1. **Sept charnières sur quatorze, de chaque côté, n'ont pas de peau exploitable** :
+   - **les quatre MCP des doigts longs et la MCP du pouce** : le plan de l'axe tombe **avant la commissure**, à
+     **3,61 / 2,98 / 3,35 / 3,37 cm** au-delà (index / majeur / annulaire / auriculaire, G ; D : 3,45 / 2,91 / 3,39 /
+     3,70) et à **2,68 cm** pour le pouce (D : 2,47). C'est la paume (et l'éminence thénar) de la silhouette, pas un
+     doigt. Aucun plan n'est exploitable : **rien n'est estimé** ;
+   - **l'IP du pouce** (23 plans exploitables sur 32 à G, 24 à D) et **l'IPP de l'auriculaire** (21 sur 32 à G, 16 à D) :
+     leur pont est sur la commissure. **Borne basse** (révision 1), à la marge retenue : **IP du pouce ≥ 0,1992 cm**
+     (D ≥ 0,2031), **IPP de l'auriculaire ≥ 0,3735 cm** (D ≥ 0,3757), au coin des joues. Elles **ne tiennent pas**,
+     d'**au moins** ces valeurs. Sans marge : pouce ≥ −0,0108 (rien de prouvé), auriculaire ≥ 0,1635.
+2. **Le contrôle d'orientation du pouce est en désaccord** : `e_ws` (par l'axe principal de la section) fait **59,6°**
+   (G ; D 58,3°) avec la direction de l'index (seuil 30°). La section du pouce est presque ronde (anisotropie 1,08 /
+   1,04) : son axe principal ne désigne pas l'axe de flexion. C'est sans effet sur le tableau (l'IP du pouce n'y a pas
+   d'excès), mais la borne basse du pouce dépend de cette orientation.
+3. **Aucune charnière mesurée ne tient à la marge retenue** : les **sept** charnières mesurées de chaque côté (IPP et
+   IPD des doigts longs, sauf l'IPP de l'auriculaire) dépassent de **0,19 à 0,56 cm**. Toutes coincent au **coin des
+   joues** (diagonale, rayon 0,78 à 0,82 cm), aucune dans l'axe de la flexion.
+4. **Pas d'autre anomalie** : aucun rayon ≤ 0 ; `excès = rayon + marge − peau` vérifié à 10⁻⁹ sur chaque ligne et pour
+   chaque marge ; même dessin, même rayon à 10⁻⁶ cm (les MCP, les IPP et les IPD des quatre doigts longs, comparées
+   entre elles) ; écarts G − D tous sous l'asymétrie miroir de Dummy 13 (§ 4.4).
+
+### 4.2 Le rayon de section, lu sur les pièces montées
+
+Toutes les charnières ont la même `Charniere` (axe 0,10 ; tenon 0,30 ; joues de rayon `distance_pont` 0,63 ; pont
+0,28 cm). Lue sur les pièces : tranche **ξ = −0,9076 → +0,6287 cm** (pouce −0,9060 → +0,6298 : polygones tournés par la
+pose de repos), 32 plans. Au plan de l'axe : **latéral 0,60** (bout de l'axe) ; **dans le plan de flexion 0,30** (le
+tenon : la joue n'est pas sur cette droite) ; **à 45° 0,78**. Maximum **0,8203 cm** (pouce 0,8219), au coin des joues :
+le coin théorique, √(0,55² + 0,63²) = 0,836, est coupé par les polygones à 32 côtés et le pas des plans. C'est ce coin
+qui coince partout : dans sa section, la charnière est un **pavé de 1,1 × 1,26 cm**, logé dans une section de doigt
+presque ronde (anisotropie 1,0 à 1,2).
+
+### 4.3 Le tableau, par charnière (cm ; marge retenue 0,21)
+
+`rayon` = bord de la charnière au point critique ; `peau` = peau disponible dans la même direction, au même plan ;
+`excès` = rayon + marge − peau (« — » si ≤ 0) ; `sans marge` = l'excès à m = 0 (la charnière sort-elle de la peau
+elle-même ?).
+
+| charnière | rayon de section | peau disponible | marge | excès | où | sans marge | rayon inscrit de la peau |
+|---|---:|---:|---:|---:|---|---:|---:|
+| index MCP G | — | **sans peau exploitable** (0 / 32, avant la commissure) | 0,21 | non estimé | | | |
+| index IPP G | 0,8203 | 0,7775 | 0,21 | **0,2528** | diagonal dorsal, ξ 0,03 | 0,0428 | 0,6974 |
+| index IPD G | 0,8150 | 0,5919 | 0,21 | **0,4331** | diagonal palmaire, ξ 0,08 | 0,2231 | 0,5234 |
+| majeur MCP G | — | **sans peau exploitable** (0 / 32) | 0,21 | non estimé | | | |
+| majeur IPP G | 0,8203 | 0,8252 | 0,21 | **0,2051** | diagonal dorsal, ξ 0,03 | −0,0049 (tient) | 0,6998 |
+| majeur IPD G | 0,8203 | 0,6292 | 0,21 | **0,4011** | diagonal dorsal, ξ 0,03 | 0,1911 | 0,5648 |
+| annulaire MCP G | — | **sans peau exploitable** (0 / 32) | 0,21 | non estimé | | | |
+| annulaire IPP G | 0,7778 | 0,7303 | 0,21 | **0,2575** | diagonal dorsal, ξ 0,28 | 0,0475 | 0,6413 |
+| annulaire IPD G | 0,8203 | 0,5544 | 0,21 | **0,4760** | diagonal dorsal, ξ 0,03 | 0,2660 | 0,4997 |
+| auriculaire MCP G | — | **sans peau exploitable** (0 / 32) | 0,21 | non estimé | | | |
+| auriculaire IPP G | — | **sans peau exploitable** (21 / 32) | 0,21 | non estimé (≥ 0,3735) | | (≥ 0,1635) | |
+| auriculaire IPD G | 0,8203 | 0,4853 | 0,21 | **0,5451** | diagonal dorsal, ξ 0,03 | 0,3351 | 0,4357 |
+| pouce MCP G | — | **sans peau exploitable** (0 / 32) | 0,21 | non estimé | | | |
+| pouce IP G | — | **sans peau exploitable** (23 / 32) | 0,21 | non estimé (≥ 0,1992) | | (≥ −0,0108) | |
+| index MCP D | — | **sans peau exploitable** (0 / 32) | 0,21 | non estimé | | | |
+| index IPP D | 0,8203 | 0,7714 | 0,21 | **0,2589** | diagonal dorsal, ξ 0,03 | 0,0489 | 0,7079 |
+| index IPD D | 0,8203 | 0,6052 | 0,21 | **0,4252** | diagonal dorsal, ξ 0,03 | 0,2152 | 0,5084 |
+| majeur MCP D | — | **sans peau exploitable** (0 / 32) | 0,21 | non estimé | | | |
+| majeur IPP D | 0,8203 | 0,8367 | 0,21 | **0,1936** | diagonal dorsal, ξ 0,03 | −0,0164 (tient) | 0,7140 |
+| majeur IPD D | 0,8203 | 0,6168 | 0,21 | **0,4136** | diagonal dorsal, ξ 0,03 | 0,2036 | 0,5580 |
+| annulaire MCP D | — | **sans peau exploitable** (0 / 32) | 0,21 | non estimé | | | |
+| annulaire IPP D | 0,8203 | 0,7929 | 0,21 | **0,2375** | diagonal dorsal, ξ 0,03 | 0,0275 | 0,6530 |
+| annulaire IPD D | 0,8203 | 0,5555 | 0,21 | **0,4748** | diagonal dorsal, ξ 0,03 | 0,2648 | 0,5026 |
+| auriculaire MCP D | — | **sans peau exploitable** (0 / 32) | 0,21 | non estimé | | | |
+| auriculaire IPP D | — | **sans peau exploitable** (16 / 32) | 0,21 | non estimé (≥ 0,3757) | | (≥ 0,1657) | |
+| auriculaire IPD D | 0,8196 | 0,4675 | 0,21 | **0,5621** | diagonal palmaire, ξ −0,02 | 0,3521 | 0,4322 |
+| pouce MCP D | — | **sans peau exploitable** (0 / 32) | 0,21 | non estimé | | | |
+| pouce IP D | — | **sans peau exploitable** (24 / 32) | 0,21 | non estimé (≥ 0,2031) | | (≥ −0,0069) | |
+
+**Lecture.**
+- **Ce qui tient** : à la marge retenue, **aucune** charnière mesurée. Sans marge, **l'IPP du majeur tient** (G −0,005,
+  D −0,016 : dans le bruit de ± 0,04 cm) ; les IPP de l'index et de l'annulaire sortent de **0,03 à 0,05 cm**, à la
+  limite du bruit. **Aux IPP, l'excès vient presque tout de la marge** ; **aux IPD, la charnière sort de la peau
+  elle-même de 0,19 à 0,35 cm**, avant toute marge.
+- **Rayon inscrit contre directionnel** : la peau la plus étroite (rayon inscrit 0,43 à 0,71 cm) n'est pas dans la
+  direction du coin des joues ; mais le coin (0,78 à 0,82 cm) dépasse aussi la peau **dans sa propre direction** (0,47 à
+  0,84 cm). La méthode de FR3DV2-29 ne se trompait pas sur le verdict ; elle ne disait ni où ni de combien.
+- **Part des (plans × directions) en excès** à la marge retenue : 28 à 36 % aux IPP de l'index et du majeur, 56 % à
+  l'IPP de l'annulaire, 63 à 71 % aux IPD (artefact, `part_en_exces`).
+
+### 4.4 Robustesse
+
+- **Orientation** (la charnière tournée autour de son axe, pas de 5°, marge retenue) : entre la meilleure et la pire
+  orientation, l'excès varie de **0,04 à 0,07 cm** ; **aucun verdict ne change** (le meilleur cas reste en excès d'au
+  moins 0,19 cm). Aux IPP du majeur et de l'annulaire, la section de peau est presque ronde (anisotropie 1,0–1,1) et son
+  axe principal est quelconque (85–90° de la radio-cubitale) : c'est pourquoi on a pris la radio-cubitale (§ 1.5). Ce
+  choix ne change aucun verdict.
+- **Station ± 0,3 cm** : excès de **0,18 à 0,58 cm** ; **aucun verdict ne change**. Décalée de +0,3 cm vers la paume,
+  l'IPP de l'index (G et D) et l'IPP de l'annulaire (D) perdent leurs plans les plus proximaux sur la commissure (28 / 32
+  et 31 / 32 plans exploitables) : elles sont à **0,1 à 0,3 cm** de devenir « sans peau exploitable ».
+- **Centre de la peau** : le centroïde de la section est à 0,06–0,20 cm du point de la ligne médiane (bandes
+  géodésiques). C'est le centroïde qui sert de centre (§ 1.5).
+- **Gauche / droite** (marge retenue) : écarts d'excès de **−0,017 à +0,020 cm**, tous **sous l'asymétrie miroir de
+  Dummy 13 (0,0579 cm)**. B5 droit est le miroir exact du gauche (mêmes rayons à 10⁻⁹ près) : ces écarts viennent de la
+  silhouette.
+
+### 4.5 La marge : contrôle et alternatives
+
+**Contrôle de l'élément** (§ 3.2) : la médiane des arêtes **de la peau locale des doigts** (triangles des cinq branches)
+est de **0,161 cm** (G ; D 0,163), p95 0,286. C'est plus fin que la médiane de toute la main (0,21, FR3DV2-29 § 2.2) :
+les doigts sont maillés plus finement que la paume. La marge reste **0,21** (fixée avant les chiffres) ; **avec
+l'élément local, elle serait de 0,16 cm**, soit −0,05 cm sur chaque excès, et **aucun verdict ne change** (le plus petit
+excès mesuré passerait de 0,19 à 0,14 cm).
+
+| marge | index IPP G | index IPD G | majeur IPP G | majeur IPD G | annulaire IPP G | annulaire IPD G | auriculaire IPD G | tiennent (G / D) |
+|---|---:|---:|---:|---:|---:|---:|---:|---|
+| 0 | 0,043 | 0,223 | **−0,005** | 0,191 | 0,048 | 0,266 | 0,335 | IPP du majeur / IPP du majeur |
+| 0,10 | 0,143 | 0,323 | 0,095 | 0,291 | 0,148 | 0,366 | 0,435 | aucune |
+| **0,21** | **0,253** | **0,433** | **0,205** | **0,401** | **0,258** | **0,476** | **0,545** | **aucune** |
+| 0,31 | 0,353 | 0,533 | 0,305 | 0,501 | 0,358 | 0,576 | 0,645 | aucune |
+| 0,35 | 0,393 | 0,573 | 0,345 | 0,541 | 0,398 | 0,616 | 0,685 | aucune |
+
+(D : même lecture ; les chiffres sont dans l'artefact, clé `par_marge`.)
+
+## 5. Ce qui attend la décision de Pepper
+
+1. **La marge** : 0,21 cm retenue (un élément médian de la main) ; 0,16 cm si l'élément de référence est celui des
+   doigts ; + `e_p` si une peau à épaisseur propre est voulue ; 0,10 si la sous-couche n'est qu'un décalage. Sous toutes
+   ces valeurs, les sept charnières mesurées de chaque côté sont en excès ; seule l'IPP du majeur tiendrait, et
+   seulement sans marge.
+2. **Ce qui est à corriger, et où** : le **coin des joues** (diagonale, 0,82 cm), pas le rayon dans l'axe de flexion.
+   Aux **IPD**, la charnière sort de la peau même sans marge (0,19 à 0,35 cm) ; aux **IPP**, l'excès est celui de la
+   marge. Ce qu'il faut gagner sur le coin, à la marge retenue : **0,19 à 0,56 cm**.
+3. **Les MCP (doigts longs et pouce) n'ont pas de peau de doigt** : leur section se juge **contre la paume**, qui n'a
+   pas de branche de doigt. Il faut une autre définition de la peau locale (épaisseur de la paume, plan dorso-palmaire),
+   à décider avant de la mesurer. Rien n'est estimé ici.
+4. **L'IP du pouce et l'IPP de l'auriculaire** : en excès d'au moins 0,20 et 0,37 cm. Leur chiffre exact demande une
+   règle pour la commissure (ou d'accepter la borne).
+5. **L'orientation du pouce** : l'axe principal de sa section ne donne pas l'axe de flexion (59° de la direction de
+   l'index). Une autre référence est à choisir (le plan de l'ongle, ou l'orientation du recalage) avant de mesurer le
+   pouce.
+6. **FR3DV2-27** (arche palmaire) reste bloqué derrière ce ticket. `enveloppes.json` sera à régénérer après la
+   correction des sections (dette connue, FR3DV2-29 passe 2).
