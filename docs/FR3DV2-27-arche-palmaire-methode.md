@@ -1031,7 +1031,8 @@ de `7c3e079` + § 8 et lancés avant tout code — `python -m unittest tests.tes
 | `test_rouge_pose_d_arche_hors_butee` | une pose (`sol["arche_deg"]`) à 30° pour une butée de 37° passe ; à 38° elle échoue (`auriculaire_arche = 38.000° hors de [0.0 ; 37.0]° (butée haute)`) ; **sans butée d'arche, elle échoue aussi** (« aucune butée d'arche dans domaines ») — une arche ne passe jamais le contrôle en silence (§ 1.3) |
 | `test_butee_requise_de_m2_vient_du_domaine` | sur `mesures_arche_m2.json` : β = 90°, il faut **29°** (CMC 4) et **37°** (CMC 5) ; par longueur (auriculaire) 37 / 33 / 29 ; à chaque longueur, le domaine réduit de la butée requise contient le plus petit angle conforme, celui de la butée − 1° n'en contient aucun ; β = 0 : aucune |
 
-**Puis le code** (commit du vert, ci-dessous) :
+**Puis le code** (commit `84dedfe`, le vert : `python -m unittest tests.test_main.TestDomaineArche` → `Ran 4 tests …
+OK`) :
 
 - `fr3d/checks/main.py` : `domaines(p, butees_arche=None)` — l'angle d'arche `<d>_arche` de 0 (la main au repos, pas
   d'extension du métacarpien) à sa butée ; `MARGE_BUTEES_ARCHE_DEG` (= la marge de la CMC, décision 2) ;
@@ -1056,6 +1057,10 @@ résout rien). Butée requise aux trois longueurs (°), `—` : aucune :
 **Les mêmes chiffres** que la colonne « il faut » du § 7.6, tous (la lecture à la main était juste ; elle est
 maintenant un calcul du domaine). Rien d'autre ne change : la grille de M2, ses angles, ses artefacts, B5, ses
 butées, les marqueurs.
+
+**Contrôle d'ensemble** sur `84dedfe` + `a810b8b` : `python build.py --sans-blender` → **`SUCCÈS en 2219.7 s : 0
+erreur(s)`**, `Ran 706 tests … OK (skipped=1, expected failures=2)` — les deux échecs attendus sont ceux des lignes 482
+et 491 (B5 5 bis : « échec attendu, rattaché à FR3DV2-27 »), marqueurs inchangés.
 
 **Ce que ce point ne fait pas** : il n'écrit **aucune butée d'arche** dans B5 (aucune n'a de source qui la justifie,
 § 7.6 et § 10) ; le domaine **accepte** une butée, il n'en choisit pas. `bornes_pince` garde ses 4 entrées (décision 1 :
