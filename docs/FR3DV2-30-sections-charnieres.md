@@ -517,3 +517,60 @@ B5 (MCP posées par B5) : 0,55 cm index–majeur, 0,60 cm entre les autres, 3,92
 - Orientations (axe de B5 tourné de 0 à 175°) : 0,172 à 0,273 cm (G), 0,173 à 0,284 (D) : **aucun verdict ne change**.
   L'axe porté de B5 fait 9,9° (G ; D 14,0°) avec l'axe de la peau à la base du pouce, et son `k` sort du plan de la
   section de 4,5° (G ; D 0,6°) : la projection est faible.
+
+## 8. Le congé des joues (point 2) — la définition, avant les chiffres
+
+### 8.1 Où, et quoi
+
+Une joue est un disque d'axe `k` : rayon `distance_pont` = 0,63 cm, entre `|x_k| = j0` = 0,35 (sa **face intérieure**,
+contre le tenon) et `|x_k| = j1` = 0,55 (sa **face extérieure**). Dans une section normale au doigt, elle est une
+bande `x_k ∈ [0,35 ; 0,55]`, `|x_w| ≤ √(0,63² − ξ²)` ; son coin extérieur est **l'arête circulaire entre la face
+cylindrique (r = 0,63) et la face extérieure (|x_k| = 0,55)** : c'est le coin diagonal du § 4.2 (0,82 cm de l'axe du
+doigt), qui coince partout.
+
+**Le congé** est un arrondi de rayon `f` de **cette arête seulement**, sur les deux joues de la charnière : dans le
+demi-plan méridien de la joue `(r, |x_k|)`, le coin `(0,63 ; 0,55)` est remplacé par le quart de cercle de centre
+`(0,63 − f ; 0,55 − f)` et de rayon `f`, tangent aux deux faces ; la joue est la révolution de ce profil autour de `k`
+(`fr3d.mesh.primitives.revolution`, 32 segments comme les joues d'avant, 8 pas sur le quart de cercle). Paramètre :
+`Parametres.conges_joues`, un rayon **par charnière** (nom `<doigt>_<articulation>`), le même à gauche et à droite (B5
+droit est le miroir de B5 gauche : le rayon retenu couvre les deux côtés).
+
+### 8.2 Le congé maximal
+
+`f` va de 0 à **l'épaisseur de la joue, 0,20 cm**. À `f` = 0,20, le quart de cercle va de la face intérieure à
+`r = 0,43` sur la face extérieure : il ne reste rien de la face cylindrique que son arête intérieure, **la section de la
+joue est ronde à son coin**. Au-delà, l'arrondi mangerait la **face intérieure** — celle qui tient l'axe et guide le
+tenon, et qui porte le rayon de la joue dans le plan de flexion (0,63) : ce ne serait plus un congé, ce serait
+**réduire la section dans l'axe**, exclu par Pepper. **0,20 cm est donc le congé maximal.**
+
+**Ce que le congé maximal ne fait pas** : rendre la section entière ronde. L'arête **intérieure** de la joue, `(r = 0,63 ;
+|x_k| = 0,35)`, reste à √(0,35² + 0,63²) = **0,72 cm** de l'axe du doigt, et le quart de cercle au plus loin à
+|(0,35 ; 0,43)| + 0,20 = **0,75 cm** (contre 0,84 avant). Une section **entièrement ronde** (chaque rayon `h(ξ, θ)`
+ramené au plus grand de ses rayons dans les axes θ = 0, 90, 180, 270° au même plan) demanderait de réduire la joue dans
+le plan de flexion. Elle **n'est pas appliquée** ; son excès est **publié pour lecture** (« limite ronde ») pour chaque
+charnière qui ne tient pas avec le congé maximal : il dit si même une section ronde suffirait.
+
+### 8.3 Ce qui ne bouge pas (vérifié par des tests)
+
+- Le **rayon dans le plan de flexion** : `h(ξ, 90°)` et `h(ξ, 270°)` identiques avant / après à chaque plan (le plan
+  `x_k = 0` ne contient aucune joue) ; le rayon de la joue sur sa face intérieure (0,63) ;
+- le **rayon latéral** : `max_ξ h(ξ, 0°)` = 0,60 (le bout de l'axe), inchangé ;
+- les **butées** (becs et pont ne sont pas touchés : `angle_bec`, `distance_pont`, `butee_flexion` inchangés), les
+  **longueurs**, les **amplitudes**, la tranche `[ξ_min ; ξ_max]` (l'arête intérieure garde r = 0,63).
+
+### 8.4 Le choix du rayon, charnière par charnière
+
+Grille : `f` = 0,00 à 0,20 cm **au pas de 0,01 cm** (la résolution demandée). Pour chaque charnière et chaque côté :
+l'excès de la charnière (§ 2 pour les IPP / IPD ; § 6.1 pour les MCP ; § 6.2 pour l'IP du pouce ; borne basse du § 6.2
+pour l'IPP de l'auriculaire) avec les **deux joues** arrondies de `f`, la peau étant celle des §§ 2, 6.1, 6.2 (elle ne
+dépend pas de `f`). **Critère** : le **plus petit** `f` de la grille où l'excès est **≤ 0 des deux côtés** — le plus petit
+arrondi qui fait tenir, pour ne rien enlever de plus que nécessaire. Si aucun `f` ≤ 0,20 ne fait tenir la charnière
+(d'un côté au moins), elle reçoit **le congé maximal, 0,20 cm**, et **s'arrête là** : elle est présentée avec son
+excès au congé maximal et sa limite ronde, **sans réduire la section dans l'axe**. Une charnière jugée par une borne
+basse ne peut pas « tenir » (une borne basse ≤ 0 ne prouve rien) : si sa borne reste > 0 au congé maximal, elle ne tient
+pas ; sinon, c'est dit.
+
+Pour une MCP, le jeu à la voisine est calculé avec la voisine arrondie du même `f` (le jeu est entre axes et joues
+extérieures, presque pas touché par l'arrondi). Le tableau (§ 8.5) donne, par charnière et par côté : rayon diagonal
+avant (max de `h` dans les secteurs diagonaux, ± 22,5° autour de 45 / 135 / 225 / 315°), rayon diagonal après, congé
+appliqué, peau disponible au point critique après, excès restant, tient ou non.
