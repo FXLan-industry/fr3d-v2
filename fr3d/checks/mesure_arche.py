@@ -230,6 +230,7 @@ def tache_m3_balayage(arg):
     doigt, centre, beta = arg
     p = B5.PARAMS
     premiere = {}
+    presents = {}
     base = None
     for a in range(0, ARCHE_MAX_DEG + 1):
         posees = _pieces_posees_arche(doigt, beta, float(a), centre, None, p)
@@ -239,8 +240,12 @@ def tache_m3_balayage(arg):
             base = paires
         for x in paires:
             premiere.setdefault(x, a)
+            presents.setdefault(x, []).append(a)
+    # FR3DV2-27 M3 (reprise) : les angles où chaque paire est en interpénétration, pas seulement le premier — une paire
+    # présente à 0° (barre / plaque, aujourd'hui sur le même os) peut disparaître, une autre peut n'exister qu'un temps
     return (doigt, centre, f"{beta:g}"), {"au_repos_a_0": base,
-                                          "premiere_apparition_deg": dict(sorted(premiere.items(), key=lambda kv: kv[1]))}
+                                          "premiere_apparition_deg": dict(sorted(premiere.items(), key=lambda kv: kv[1])),
+                                          "angles_en_interpenetration_deg": dict(sorted(presents.items()))}
 
 
 def tache_m3_pose(arg):
@@ -314,6 +319,31 @@ def main():
                         a = r["plus_petit_angle_conforme_deg"]
                         if a is not None:
                             T2.append((d, k, c, b, a, r["serie"][a]))
+        if "--parts" in sys.argv:
+            # reprenable, comme M2 : une tâche finie = un fichier (hors dépôt) ; une relance saute les fichiers écrits
+            parts = Path(sys.argv[sys.argv.index("--parts") + 1])
+            parts.mkdir(parents=True, exist_ok=True)
+            def f1(t):
+                return parts / ("balayage_" + "_".join((t[0], t[1], f"{t[2]:g}")) + ".json")
+            def f2(t):
+                return parts / ("pose_" + "_".join((t[0], f"x{t[1]}", t[2], f"{t[3]:g}")) + ".json")
+            r1 = [t for t in T1 if not f1(t).is_file()]
+            r2 = [t for t in T2 if not f2(t).is_file()]
+            print(f"balayage : {len(T1) - len(r1)} faites, {len(r1)} à faire ; pose : {len(T2) - len(r2)} faites, "
+                  f"{len(r2)} à faire", flush=True)
+            with Pool(n) as pool:
+                for fn3, reste, pref in ((tache_m3_balayage, r1, "balayage_"), (tache_m3_pose, r2, "pose_")):
+                    for cle, val in pool.imap_unordered(fn3, reste):
+                        (parts / (pref + "_".join(cle) + ".json")).write_text(
+                            json.dumps([list(cle), val], ensure_ascii=False), encoding="utf-8")
+                        print(pref, cle, flush=True)
+            for T_, f_, rub in ((T1, f1, "balayage_au_repos"), (T2, f2, "pose_du_plus_petit_angle")):
+                for t in T_:
+                    cle, val = json.loads(f_(t).read_text(encoding="utf-8"))
+                    ranger(out.setdefault(rub, {}), tuple(cle), val)
+            out["duree_s"] = "voir le journal (calcul reprenable, en plusieurs passages)"
+            SORTIES[mesure].write_text(json.dumps(out, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+            return
         with Pool(n) as pool:
             for cle, val in pool.imap_unordered(tache_m3_balayage, T1):
                 ranger(out.setdefault("balayage_au_repos", {}), cle, val)
@@ -326,6 +356,26 @@ def main():
         return
     else:
         raise SystemExit(f"mesure inconnue : {mesure}")
+    if "--parts" in sys.argv:
+        # reprenable : chaque tâche finie est écrite dans son propre fichier (hors dépôt) ; une relance saute les tâches
+        # déjà écrites ; l'artefact est assemblé à partir de tous les fichiers quand il n'en manque aucun
+        parts = Path(sys.argv[sys.argv.index("--parts") + 1])
+        parts.mkdir(parents=True, exist_ok=True)
+        def nom(t):   # la clé que la tâche rangera : (doigt, x<k>, centre, β) — M2 seulement
+            return "_".join((t[0], f"x{t[1]}", t[2], f"{t[3]:g}")) + ".json"
+        reste = [t for t in T if not (parts / nom(t)).is_file()]
+        print(f"{len(T) - len(reste)} tâches déjà faites, {len(reste)} à faire", flush=True)
+        with Pool(n) as pool:
+            for cle, val in pool.imap_unordered(fn, reste):
+                (parts / ("_".join(cle) + ".json")).write_text(json.dumps([list(cle), val], ensure_ascii=False),
+                                                              encoding="utf-8")
+                print(cle, val.get("residu_cm", val.get("plus_petit_angle_conforme_deg")), flush=True)
+        for t in T:
+            cle, val = json.loads((parts / nom(t)).read_text(encoding="utf-8"))
+            ranger(out.setdefault("resultats", {}), tuple(cle), val)
+        out["duree_s"] = "voir le journal (calcul reprenable, en plusieurs passages)"
+        SORTIES[mesure].write_text(json.dumps(out, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+        return
     with Pool(n) as pool:
         for cle, val in pool.imap_unordered(fn, T):
             ranger(out.setdefault("resultats", {}), cle, val)

@@ -746,3 +746,173 @@ maillage 0,21 cm, voisine annulaire posée par sa lecture `p1` (§ 13.3 de FR3DV
 § 3.4 et à la décision 7, l'échelle **reste 0,87, provisoire**, et rien n'est changé. Les chiffres disent aussi, sans
 que ce soit un verdict, que les deux lectures nouvelles placent la MCP de l'auriculaire **plus haut dans l'excès**
 (+0,36 à +0,86 cm) que les deux lectures de FR3DV2-30 (−0,30 à +0,17 cm).
+
+### 7.6 M2 — l'arche virtuelle : le plus petit angle conforme, axe par axe, contre la source
+
+`python -m fr3d.checks.mesure_arche m2 --processus 15 --parts <hors dépôt>` →
+`fr3d/articulations/mesures_arche_m2.json`. **Calcul reprenable** (option `--parts`, ajoutée au script pour cette
+mesure) : chaque série (doigt, longueur, centre, β) est écrite dans son propre fichier dès qu'elle finit ; une relance
+saute les fichiers écrits ; l'artefact est assemblé quand les 132 y sont. 43 séries ont été calculées par la session
+coupée à 165 min (relues et validées : clé = nom du fichier, 46 angles), les 89 autres par la reprise (~80 min, 15
+processus ; 380 à 1 722 s par série). B5 et `fr3d/checks/main.py` identiques à `484dd3d` pendant tout le calcul.
+
+Grille : 2 doigts × 3 longueurs × 2 centres de CMC (`buchholz` : base du métacarpien de Buchholz, u = 1,309 cm ;
+`barre` : début de la barre `_mc`, u = 5,743 cm ; v = v du doigt, w = 0) × 11 obliquités β (−10 à 90°, pas 10°) ×
+angle d'arche `a` de 0 à 45° au pas de 1° ; à chaque point le solveur du code, tel quel. Axe d'arche `cos β · v − sin β
+· u` : **β = 0 → flexion-extension** du métacarpien (axe des charnières des doigts), **β = 90° → rotation autour du
+métacarpien** (pronation-supination). Contrôle du sens (dans l'artefact) : MCP de l'auriculaire à 20°, β = 0 :
+(u ; v ; w) = (−0,32 ; 0,00 ; **+1,83**) cm (vers la paume) ; β = 30° : (−0,24 ; **−0,14** ; +1,59) (vers le pouce).
+
+**Contrôles du banc.** (1) À `a` = 0, les 132 séries redonnent M0 au chiffre près (2,394 / 2,293 / 2,223 et 3,417 /
+3,152 / 2,895 cm). (2) À β = 90°, les deux centres donnent des séries identiques (l'axe −u passe par les deux) :
+attendu. (3) Aucune série n'a de trou : dès le plus petit angle conforme, tout angle jusqu'à 45° l'est aussi.
+
+**« Conforme »** = `controle_opposition` moins l'interpénétration (rapportée en M3) : exacte, face à face < 90°, chaque
+angle du pouce et du doigt (pronation de la loi comprise) dans `domaines`. **L'angle d'arche n'a pas de butée dans
+`domaines`** (§ 1.3) : c'est lui qu'on lit, et on le confronte ci-dessous à la source.
+
+**Plus petit angle d'arche conforme (°)** — `—` : aucun dans [0 ; 45°].
+
+| doigt | × | centre | β −10 à 40° | β 50° | β 60° | β 70° | β 80° | β 90° |
+|---|---|---|---|---|---|---|---|---|
+| annulaire | 0,9 | buchholz | — | — | — | **40** | **28** | **24** |
+| annulaire | 0,9 | barre | — | — | **37** | **30** | **26** | **24** |
+| annulaire | 1,0 | buchholz | — | — | — | **40** | **27** | **22** |
+| annulaire | 1,0 | barre | — | — | **37** | **28** | **24** | **22** |
+| annulaire | 1,1 | buchholz | — | — | — | **40** | **26** | **20** |
+| annulaire | 1,1 | barre | — | — | **36** | **27** | **23** | **20** |
+| auriculaire | 0,9 | buchholz | — | — | — | **41** | **35** | **32** |
+| auriculaire | 0,9 | barre | — | — | **42** | **36** | **34** | **32** |
+| auriculaire | 1,0 | buchholz | — | — | — | **36** | **30** | **28** |
+| auriculaire | 1,0 | barre | — | **45** | **36** | **31** | **29** | **28** |
+| auriculaire | 1,1 | buchholz | — | — | — | **33** | **27** | **24** |
+| auriculaire | 1,1 | barre | — | **40** | **32** | **28** | **25** | **24** |
+
+**Axe par axe : l'angle qu'il faut, contre ce que la source donne.** Butée à écrire (décision 2) = plus grand des
+trois plus petits angles + 5°. Source : Buffi, Crisco & Murray 2013 (§ 7.3, `sources_cmc4_cmc5.json`), **Table 1**
+(étendue sur 7 postures, un sujet) et **Table 2** (« Extended » → « Jar Top Grasp », une prise réelle).
+
+| axe (β) | grandeur de la source | annulaire (CMC 4) : il faut | source CMC 4 (T1 / T2) | auriculaire (CMC 5) : il faut | source CMC 5 (T1 / T2) | verdict |
+|---|---|---|---|---|---|---|
+| 0° (flexion-extension) | flexion-extension, axe 1 | **aucun angle ≤ 45°** | 7,65 / 3,19° | **aucun angle ≤ 45°** | 14,67 / 5,34° | l'axe de flexion **ne rend aucune opposition conforme**, à aucun angle |
+| −10°, 10 à 40° | — | aucun angle ≤ 45° | **pas de source** | aucun angle ≤ 45° | **pas de source** | idem |
+| 50° | — | aucun | **pas de source** | barre : × 0,9 aucun (non conforme) | **pas de source** | pas aux trois longueurs |
+| 60° | — | barre : 37 / 37 / 36 → **42°** ; Buchholz : aucun | **pas de source** | barre : 42 / 36 / 32 → **47°** ; Buchholz : aucun | **pas de source** | **pas de source** |
+| 70° | — | 40 / 40 / 40 → 45° (B.) ; 30 / 28 / 27 → 35° (barre) | **pas de source** | 41 / 36 / 33 → 46° ; 36 / 31 / 28 → 41° | **pas de source** | **pas de source** |
+| 80° | — | 28 / 27 / 26 → 33° ; 26 / 24 / 23 → 31° | **pas de source** | 35 / 30 / 27 → 40° ; 34 / 29 / 25 → 39° | **pas de source** | **pas de source** |
+| 90° (rotation axiale) | pronation-supination, axe 3 | 24 / 22 / 20 → **29°** | **8,44** / 3,60° | 32 / 28 / 24 → **37°** | **27,30** / 23,77° | **hors de la source pour les deux** : CMC 4 il manque **20,6°** (T1), CMC 5 il manque **9,7°** (T1) |
+| abduction-adduction (axe 2, autour de w) | 3,07 / 2,37° (CMC 4) ; 11,37 / 8,58° (CMC 5) | — | — | — | — | **non mesuré** : l'axe w n'est pas dans la grille (β tourne dans le plan de la paume) |
+| angle équivalent (axe unique, Results) | 11,64° (CMC 4) ; 31,67° (CMC 5) | — | — | — | — | orientation **non chiffrée** par la source (Fig. 3 graphique) : ne peut être rattaché à aucun β |
+
+Les trois longueurs sont dans l'ordre × 0,9 / 1,0 / 1,1. La comparaison porte sur des **étendues** (Table 1 : de
+l'extrême à l'extrême sur 7 postures) ; **le signe** de la rotation de la source (pronation ou supination à `a` > 0)
+n'est pas rapproché de celui du script : la source n'est lue ici qu'en amplitude.
+
+**Le modèle du pouce à la pose du plus petit angle conforme** (les 44 cas du tableau, détail dans l'artefact,
+`serie[a]`) : **l'abduction de CMC du pouce est sur la borne haute du domaine réduit, 22,00°, dans les 44 cas**
+(marge anatomique 5,00° à la butée de 27°) ; la flexion de CMC est intérieure (7,99 à 21,45° pour une borne de
+21,5°) ; flexion du pouce 17,8 à 45,3° ; `t` du doigt 25,8 à 47,1°. Face à face : annulaire 74,3 à 89,7°, auriculaire
+50,9 à 74,0°. Toutes ces poses sont **dans les butées du pouce et du doigt** (c'est le critère) : c'est l'angle
+d'arche, et lui seul, qui sort de la source.
+
+**Les séries sans angle conforme** (détail dans l'artefact) : aux petites obliquités (annulaire β ≤ 30° au centre Buchholz — et β = 40° à × 1,0 / 1,1 —,
+β ≤ 20° au centre « barre » ; auriculaire β ≤ 10° au centre Buchholz — 20° à × 1,0 / 1,1 —, β ≤ 0° au centre
+« barre »), **le meilleur point est `a` = 0** — l'arche en flexion **augmente** le résidu (annulaire
+× 1,0, β = 0 : 2,29 → 5,24 cm à 45°). Raison lisible dans le vecteur de M0 : il manque au bout du doigt un
+déplacement **vers le pouce (−v) et vers le dos (−w)** ; la flexion du métacarpien le pousse **vers la paume (+w)**.
+Les meilleurs résidus non conformes s'approchent de zéro vers β = 40–60° et 44–45° d'arche (0,03 à 1,03 cm), souvent par
+le côté (face à face > 90°).
+
+**Ce que M2 dit, sans décider** : (1) avec un seul degré de liberté d'arche dans le plan de la paume, le modèle actuel
+du pouce n'atteint l'annulaire et l'auriculaire **que par une rotation proche de l'axe du métacarpien** (β ≥ 60°) ;
+(2) à l'axe pur (β = 90°, le seul axe oblique de la grille qui ait une source), l'angle qu'il faut est **au-delà de
+l'étendue de Buffi 2013** pour les deux CMC — de beaucoup pour la CMC 4 (29° contre 8,44°), de peu pour la CMC 5 (37°
+contre 27,30°) ; (3) entre 60 et 80°, **aucune source** ne dit quel angle est permis ; (4) le rapport CMC 4 / CMC 5 des
+angles requis à β = 90° (22 / 28 à × 1,0 = 0,79) respecte « CMC 5 plus mobile que CMC 4 » (décision 4), mais la
+source donne 0,31 (8,44 / 27,30).
+
+### 7.7 M3 — les collisions de l'arche virtuelle
+
+`python -m fr3d.checks.mesure_arche m3 --processus 15 --parts <hors dépôt>` → `fr3d/articulations/mesures_arche_m3.json`
+(reprenable comme M2 ; ~2 min). Deux lectures, sur les **pièces actuelles** de B5 : la chaîne du doigt visé **et** les
+pièces de l'os `main` de son rayon (`<d>_mc`, `<d>_mcp_axe`, `_joue_c`, `_joue_r`, `_pont`) emportées par la même
+rotation sur un os virtuel `<d>_mc_arche` ; contrôle `cm.collision` (arêtes qui traversent + point contenu), exclusions
+des os qui partagent un axe, plus (os virtuel, p1 du doigt). Seules les paires où entre une pièce emportée par l'arche
+sont retenues.
+
+1. **Balayage au repos** (`t` = 0, pouce au neutre, × 1,0), `a` de 0 à 45° au pas de 1°, 2 doigts × 2 centres × 11 β :
+   pour chaque paire, **les angles où elle s'interpénètre** (champ `angles_en_interpenetration_deg`, ajouté par
+   cette reprise : le script d'origine ne gardait que la première apparition).
+2. **À la pose d'opposition du plus petit angle conforme de M2** (les 44 cas), toutes les paires posées.
+
+**Résultat, en une ligne : la seule pièce que l'arche rencontre est la plaque `paume`.** Aucune paire avec le rayon
+voisin (barre, joues, pont de l'annulaire ou de l'auriculaire), aucune avec la MCP du majeur, aucune avec le pouce ou
+ses pièces de CMC, ni au repos ni aux 44 poses d'opposition (à ces poses, le nombre total de paires — arche ou non — est
+égal au nombre de paires avec la plaque).
+
+**Balayage au repos — angles (°) où chaque pièce emportée traverse la plaque** (à `a` = 0, `<d>_mc / paume` — et pour
+l'auriculaire `auriculaire_mcp_pont / paume` — se chevauchent déjà : ce sont aujourd'hui des pièces du même os).
+
+| doigt | centre | β −10 à 10° | β 20° | β 30° | β 40° | β 50° | β 60° | β 70° | β 80–90° |
+|---|---|---|---|---|---|---|---|---|---|
+| annulaire | Buchholz | `mc` 0–11 | 0–12 | 0–13 | 0–14 | 0–17 | 0–23 | 0–34 | 0–45 |
+| annulaire | barre | `mc` 0–45 | 0–45 | 0–45 | 0–45 | 0–45 | 0–45 | 0–45 | 0–45 |
+| auriculaire | Buchholz | `mc` 0–11 ; `pont` 0–10 | 0–12 ; 0–11 | 0–13 ; 0–12 | 0–14 ; 0–14 | 0–17 ; 0–17 | 0–23 ; 0–24 | 0–34 ; 0–41 | 0–45 ; 0–45 |
+| auriculaire | barre | `mc`, `pont` 0–45 ; + `joue_c` dès 26 / 25 / 25°, `joue_r` dès 25 / 25 / 26° (β −10 / 0 / 10°) | + `joue_c` dès 25, `joue_r` dès 28 | + 26, 32 | + 29, 39 | + `joue_c` dès 33 | + `joue_c` dès 40 | `mc`, `pont` 0–45 seuls | `mc`, `pont` 0–45 seuls |
+
+(« 0–11 » : la pièce est dans la plaque de 0 à 11°, puis en sort ; « 0–45 » : elle y reste sur toute la grille ;
+« dès 25 » : de 25 à 45°. Les joues de la MCP de l'auriculaire n'entrent dans la plaque qu'avec le centre « barre ».)
+
+**Aux poses d'opposition** : annulaire — `annulaire_mc / paume` dans 19 cas sur 21, **aucune paire** dans 2 (β = 70°,
+Buchholz, × 1,0 et × 1,1, à 40°) ; auriculaire — `auriculaire_mcp_pont / paume` dans les 23 cas, plus
+`auriculaire_mc / paume` dans 20, plus `auriculaire_mcp_joue_c / paume` dans 3 (centre « barre », β 50° et 60°).
+
+**Ce que M3 ne mesure pas — ce qui manque pour le mesurer** (dit, pas approché) :
+
+- **Les charnières CMC 4 et 5 n'existent pas** (aucune pièce) : leurs collisions, leurs butées et leur jeu ne peuvent
+  pas être lus. La coupe de la plaque non plus : M3 dit **que** la plaque est traversée et **par quelles pièces**, pas
+  la forme de la coupe.
+- **Le jeu minimal de 0,03 cm** (§ 2.4) n'est pas lu : `cm.collision` est binaire (interpénétration oui / non) ;
+  « aucune paire avec le rayon voisin » ne dit pas que le jeu y est tenu.
+- **Les deux rayons ne bougent jamais ensemble** : M2 et M3 posent l'arche sur le doigt visé seul, le voisin reste à
+  `a` = 0. Le couplage CMC 4 = `r · a` (§ 2.2) n'est pas mesurable tant que `r` n'est pas décidé (décision 4) ; le
+  contact `annulaire_mc` / `auriculaire_mc` quand ils tournent d'angles différents **n'est donc pas mesuré**.
+- Le balayage au repos est à × 1,0 seulement ; les poses d'opposition sont aux trois longueurs.
+
+### 7.8 Écarts entre la méthode écrite et le code (signalés, pas corrigés), et ce qui reste
+
+1. **§ 2.6 M2** dit que la rotation s'applique « à la chaîne du doigt visé … **et ses femelles de MCP** ». Le code de M2
+   (`tache_m2` → `_transformations_arche`) ne tourne que les transformations de `<d>_p1 … <d>_p3` ; les femelles de la
+   MCP (pièces de l'os `main`) ne sont emportées qu'en M3 (`_pieces_posees_arche`). Sans effet sur les chiffres de M2
+   (les pièces n'entrent ni dans le résidu ni dans `domaines`), mais l'écart existe.
+2. **§ 1.3 / décision 2** : `domaines` et `bornes_pince` ne portent **pas** l'angle d'arche ; la « marge de 5° » est
+   appliquée ici à la main (plus petit angle + 5°), pas par le solveur. C'est prévu (le test rouge vient avec la
+   géométrie) ; le chiffre « il faut » du § 7.6 est donc une lecture, pas un contrôle.
+3. **Grille d'angle `a` ∈ [0 ; 45°]** : les angles négatifs (extension du métacarpien, vers le dos) ne sont pas
+   balayés ; or le vecteur de M0 demande du **−w** (vers le dos). β = −10° ne contrôle que l'inclinaison de l'axe,
+   pas le signe de l'angle. La grille est celle de la méthode ; elle n'est pas étendue ici.
+4. **Axe d'abduction-adduction** des CMC 4 / 5 (Buffi, axe 2, autour de w) : hors de la grille (β tourne dans le
+   plan de la paume) ; ni M2 ni M3 ne le lisent.
+5. **M3, script d'origine** : il ne gardait que la première apparition de chaque paire ; la reprise ajoute les angles
+   où elle est présente (une paire présente à 0° peut disparaître — c'est le cas de toutes les paires `mc` / plaque au
+   centre Buchholz).
+6. 43 des 132 séries de M2 ont été calculées par la session coupée (son commit n'est pas écrit dans les fichiers de
+   série ; sa branche de travail était à `6e69e0c`), les 89 autres sur `6e69e0c` ; B5 et le solveur sont identiques
+   depuis `484dd3d` (`git diff --stat 484dd3d HEAD -- fr3d/articulations/b5_main.py
+   fr3d/checks/main.py fr3d/mesh` : vide). L'en-tête de l'artefact porte le commit de l'assemblage.
+
+**Ce qui reste pour Pepper** (aucun n'est tranché ici) :
+
+- **L'axe.** Les mesures excluent l'axe de flexion pur (β ≤ 40–50°) : il n'atteint rien. Les axes qui marchent
+  (β 60–90°) sont des rotations **surtout axiales** du métacarpien. Pour β 60–80° **il n'y a pas de source** ; pour
+  β = 90° la source (Buffi 2013, T1) est **dépassée** : CMC 4 29° contre 8,44°, CMC 5 37° contre 27,30°. Trois voies :
+  accepter une butée au-delà de la source (dette dite) ; chercher une seconde source sur l'axe oblique de Buffi Fig. 3
+  ou sur les amplitudes de pronation de CMC 4 / 5 ; ou reconsidérer ce que l'arche seule peut faire (le pouce est sur
+  sa borne d'abduction dans les 44 poses : la limite est aussi de son côté).
+- **Le signe de l'angle** : faut-il balayer `a` < 0 (point 3) avant de conclure sur la flexion ?
+- **Le centre** : « barre » donne des angles plus petits que Buchholz à β 60–80° (jusqu'à 13° de moins), mais fait
+  entrer les joues de la MCP de l'auriculaire dans la plaque à partir de 25° ; aucune source ne situe le centre.
+- **La coupe de la plaque** : nécessaire dans tous les cas (seule pièce traversée), entre le rayon 3 et le rayon 4
+  (décision 3) ; M3 ne trouve aucun conflit avec la MCP du majeur.
+- **Le couplage des deux rayons (`r`)** et le jeu de 0,03 cm entre `annulaire_mc` et `auriculaire_mc` : à mesurer une
+  fois `r` décidé.
