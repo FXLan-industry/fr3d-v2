@@ -1637,3 +1637,94 @@ Deux remarques lues au passage :
 - au voisinage de l'IPP de l'auriculaire (compacte), d'autres paires sont **pile à 0,0300** (becs / joues, becs / P1
   à 76,3°, tenon / joues, P2 / joues) et le tenon / pont à 0,03006 : c'est le jeu dessiné de la compacte (§ 17),
   identique avant et après.
+
+## 19. `enveloppes.json` régénéré, une fois, sur la géométrie de `2ba6dbf`
+
+### 19.1 La passe
+
+Une seule régénération, cache neuf (hors dépôt), géométrie de `2ba6dbf` (chape à axe traversant, six échelles, MCP
+documentées, neuf retraits) : `python fr3d/blender/enveloppes_lancer.py --refs … --bundle … --mesures
+fr3d/articulations/enveloppes.json --cache <neuf> --processus 14` (Blender 4.5.9, **5 447 s** : prep 190 s ; niveaux
+1 428 s, 525 tâches ; plan **42 paires retenues, niveau 3 pour 30** (identique) ; niveau 3 1 067 s, 421 tâches ; essai
+de la règle d'arrêt 2 642 s, 1 030 tâches ; assemblage), puis `python -m fr3d.checks.enveloppes --vue`. Rien n'est
+retouché à la main.
+
+Preuve que l'artefact porte bien la géométrie retouchée : le site `doigts.L` y compte **7 804 sommets**, exactement ceux
+des pièces de doigts de `2ba6dbf` (7 644 sans les méplats des phalanges).
+
+### 19.2 L'empreinte, avant / après
+
+| | empreinte des charnières dans le fichier | empreinte du build (`2ba6dbf`) |
+|---|---|---|
+| avant (`dba5345`) | **aucune** (fichier d'avant l'empreinte, v2 inconnue) | `73ccf4a58b93…` |
+| après | `73ccf4a58b9355e0105c5a94ac78e1ebba804a6a42be5f64f40f6ad8621d0d3c` (producteur `fr3d/blender/enveloppes.py`) | `73ccf4a58b93…` — **identique**, les neuf composantes |
+
+Composantes (12 premiers caractères, fichier = build) : `butee_extension_deg d2cbad71ff33`, `butee_flexion
+6535493c9c3d`, `butee_pouce 6cefb29625b6`, `charniere 8d66ff88e2fb`, `charniere_compacte 318857bd634b`,
+`charnieres_compactes 2fe4eea1109c`, `conges_joues 4f5487064792`, `echelles_charnieres e2c0bd95ed6f`, `segments
+b17ef6d19c7a`.
+
+Conséquence voulue : l'étape de build « FR3DV2-30 — 10 » et `TestArtefactPublie` deviennent des **succès inattendus**
+d'échecs attendus — les marqueurs restent en place dans cette passe ; on les retire dans la session finale.
+
+**Anomalie de l'empreinte** (constatée, non corrigée ici) : elle **ne voit pas les retraits du § 18**. Retirer
+`retraits_phalanges` change cinq phalanges (`index_p2`, `annulaire_p1/p2`, `auriculaire_p1/p2`) et laisse l'empreinte
+identique ; mettre `JEU_MINIMAL_CM` à 0 change six tenons et les mêmes phalanges, empreinte identique. Raison : les
+méplats sont sur des phalanges (pas des pièces que `charniere` construit, donc hors de `signature_charnieres`), et la
+règle de l'alésage lit un global de module, pas un champ de `Parametres`. L'artefact d'avant (`dba5345`) n'avait pas
+d'empreinte du tout, donc rien n'a été masqué cette fois, mais une retouche future des retraits ou du jeu minimal ne
+rendrait pas `enveloppes.json` périmé aux yeux du contrôle.
+
+### 19.3 Ce qui a bougé, par charnière
+
+L'artefact volumique ne range pas par charnière : les pièces des charnières entrent dans deux sites, `main` (ce que
+porte l'os de la main : axe, joues, pont des MCP) et `doigts` (tout le reste, phalanges comprises). La main et les
+doigts ont leur propre passe surfacique (`main.L` « reporté », FR3DV2-26) : ce que la passe volumique en dit, c'est
+**leur volume de site** et **leur effet sur les voisins**. Forme de chaque charnière dans son repère (hachage des
+pièces, méthode de `signature_charnieres`), géométrie de `dba5345` (celle de l'ancien artefact) → `2ba6dbf` :
+
+| charnière | forme | pièces changées | site(s) | ce qui l'a changée |
+|---|---|---|---|---|
+| index MCP, majeur MCP | changée | joues c / r | `main` | congé des joues (§ 8) |
+| annulaire MCP, auriculaire MCP | changée | les 7 | `main` (axe, joues, pont) + `doigts` (tenon, becs) ; P1 à méplats | échelle 0,87 ; alésage ; méplats P1 |
+| index IPP, annulaire IPP | changée | les 7 | `doigts` ; P2 à méplats | échelle 0,74 ; alésage ; méplats P2 |
+| majeur IPP | changée | les 7 | `doigts` | échelle 0,81 ; alésage |
+| IP du pouce | changée | les 7 | `doigts` | échelle 0,82 ; alésage |
+| les quatre IPD | changée | les 7 | `doigts` | charnière compacte (§ 16-17) |
+| auriculaire IPP | changée | les 7 | `doigts` ; P2 à méplat palmaire | compacte ; méplat P2 |
+| **MCP du pouce** | **identique** | — | `doigts` | rien |
+
+Ce que l'artefact en montre (avant `dba5345` → après) :
+
+| ce qui est lu | avant | après |
+|---|---:|---:|
+| site `doigts.L` / `.R` : sommets | 5 952 | **7 804** |
+| site `doigts.L` / `.R` : somme des pièces / nœuds dedans (cm³) | 18,49 / 18,75 | **12,26 / 11,00** (−34 % : compactes et échelles) |
+| site `main.L` / `.R` : sommets | 1 614 | **3 406** |
+| site `main.L` / `.R` : somme des pièces / nœuds dedans (cm³) | 33,95 / 32,62 | **33,23 / 31,25** |
+| ossature de `doigts` / `main` (points) | 48 / 33 | 44 / 32 |
+| enveloppe `main.L` (reportée) | 0,12 cm³ | 0,00 cm³ |
+| enveloppe `cuisse.L` (voisine des doigts et de la main) | 682,12 cm³ | **696,25 cm³** (+2,1 %) ; épaisseur min/max 0,00 / 5,55 → 0,03 / 5,55 |
+| paire cuisse.L / doigts.L : marge de criblage | −7,0699 | −7,1833 |
+| paire cuisse.L / main.L : marge de criblage | −2,7406 | −2,7597 |
+| vérification exacte | 264 mesures, min 0,3804 cm | 260 mesures, min 0,3804 cm |
+| recoupement | 231 unités, 0 contradiction | 231 unités, 0 contradiction (entrée 32 : épaisseur 0,25 → 0,40) |
+| erreurs | [] | [] |
+
+Tous les autres segments (avant-bras, bassin, bras, cou, pied, tête, thorax, tibia) sont **inchangés au chiffre près**
+(seules leurs durées de calcul bougent).
+
+**À signaler — ce qui ne bouge pas alors que les charnières ont changé** : les marges de criblage des paires
+bassin / doigts (1,9705), bassin / main (1,1789), carpe / main (−0,7243), doigts / main (−0,2126) et main / radius
+(−0,5378) sont **identiques**, à charnières pourtant toutes changées sauf la MCP du pouce : leur minimum est tenu par
+des parties que les retouches n'ont pas touchées (les dehors des charnières n'ont pas bougé, § 18.4 ; la plaque de la
+paume suit la charnière dessinée). Et la passe volumique ne publie **aucune enveloppe propre** à la main ni aux doigts
+(main.L reportée, segments surfaciques vides) : par charnière, le mouvement n'est visible que par les sites et par la
+cuisse.
+
+### 19.4 Contrôles
+
+`build.controles_enveloppes` seul (pas le build complet) : FR3DV2-24 1 à 8, FR3DV2-26 9, vue, scène du balayage :
+**OK** ; « FR3DV2-30 — 10 » : **succès inattendu** de l'échec attendu (le marqueur reste, session finale).
+Tests rapides : `test_*enveloppe*.py` 123 tests, **un seul écart, le succès inattendu de `TestArtefactPublie`** ;
+`test_jeu_minimal.py` 5 tests OK.
