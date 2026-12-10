@@ -218,7 +218,7 @@ def mesurer_cote(co, tri, ds, bouts_ref, cote, p0):
         n_ok = sum(c == "ok" for c in causes)
         peau[ch["nom"]] = (s, np.array([c == "ok" for c in causes]))
         e["plans_exploitables"] = n_ok
-        e["causes_par_plan"] = {c: causes.count(c) for c in set(causes)}
+        e["causes_par_plan"] = {c: causes.count(c) for c in sorted(set(causes))}
         if n_ok < len(xi):
             e.update({"statut": "sans_peau_exploitable",
                       "cause": "+".join(sorted(set(c for c in causes if c != "ok"))),
@@ -254,7 +254,7 @@ def mesurer_cote(co, tri, ds, bouts_ref, cote, p0):
         for dec in (-SC.DECALAGE_STATION_CM, SC.DECALAGE_STATION_CM):
             s2, c2, _, _ = peau_plans(d, ch["sigma_J"] - xi + dec, e_l)
             if any(c != "ok" for c in c2):
-                sens[f"{dec:+.1f}"] = {"statut": "sans_peau_exploitable", "causes": {c: c2.count(c) for c in set(c2)}}
+                sens[f"{dec:+.1f}"] = {"statut": "sans_peau_exploitable", "causes": {c: c2.count(c) for c in sorted(set(c2))}}
             else:
                 sens[f"{dec:+.1f}"] = {"exces_cm": r4(SC.exces(h, s2, m0)["exces_cm"])}
         e["station_decalee"] = sens
@@ -730,8 +730,9 @@ def main():
     ms = json.loads((RACINE / "fr3d/exploration/mesures_silhouette.json").read_text(encoding="utf-8"))
     lp = json.loads((RACINE / "fr3d/articulations/longueurs_phalanges.json").read_text(encoding="utf-8"))
     art = {"ticket": "FR3DV2-30", "sha_reference": "3f93800",
-           "section": "docs/FR3DV2-30-sections-charnieres.md §§ 1 à 3 (méthode), § 4 (chiffres)",
-           "nature": "mesure : aucun rayon, aucune section, aucune butée, aucune longueur modifiés",
+           "section": "docs/FR3DV2-30-sections-charnieres.md §§ 1 à 3 (méthode), § 4 (chiffres), §§ 6 à 10 (révision 2)",
+           "nature": "§§ 1 à 7 : mesure sur B5 sans congé (3f93800) ; § 8 : congé des joues (Parametres.conges_joues) ; "
+                     "aucun rayon dans l'axe, aucune butée, aucune longueur, aucune amplitude modifiés",
            "silhouette": s_info, "script": "fr3d/blender/sections_charnieres.py",
            "regle": {"pas_plan_cm": SC.PAS_PLAN_CM, "directions": SC.N_DIRECTIONS,
                      "rayon_max_peau_cm": SC.RAYON_MAX_PEAU_CM, "demi_fenetre_axe_cm": SC.DEMI_FENETRE_AXE_CM,

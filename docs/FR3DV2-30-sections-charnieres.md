@@ -5,6 +5,11 @@ la passe : `3f93800`** (`longueur_main` = 18,1831 cm, auriculaire × 1,078172). 
 **aucun rayon, aucune section, aucune butée, aucune longueur n'est modifié** ; `enveloppes.json` et les lignes de base
 ne sont pas régénérés ; l'arche palmaire (FR3DV2-27) n'est pas traitée. Le tableau est soumis à Pepper.
 
+**Révision 2 (§§ 6 à 11, décisions de Pepper du 10 décembre)** : définitions MCP et commissure, puis **le congé des
+joues — seule modification de B5** (`Parametres.conges_joues`, § 8) ; marge liée au maillage (§ 9) ; seuil d'orientation
+du pouce retiré (§ 10). Rayons dans l'axe, butées, longueurs, amplitudes inchangés ; `enveloppes.json` **non** régénéré
+(à faire à part, à la fin). **L'anomalie en tête de la révision 2 est au § 11.**
+
 **Ordre d'écriture.** Les §§ 1 à 3 (méthode et marge) sont écrits et committés **seuls, avant tout chiffre de
 section** ; le code et les chiffres (§ 4 et suivants) viennent dans des commits séparés.
 
@@ -693,3 +698,37 @@ l'index ; il était en désaccord (59,6° / 58,3°, § 4.1, 2).
 peau **n'est pas applicable à une section ronde** ; il est retiré pour le pouce. L'angle entre l'axe principal et la
 direction de l'index reste **publié pour information** dans l'artefact (`orientation`), sans verdict. Les doigts longs
 n'avaient pas ce contrôle (leur orientation est la radio-cubitale, § 1.5) : rien ne change pour eux.
+
+## 11. Révision 2 : l'anomalie en tête, et ce qui attend la décision de Pepper
+
+### 11.1 L'anomalie
+
+1. **Le congé maximal ne fait tenir aucune charnière.** Sur 14 charnières par côté, **13 ne tiennent pas même avec le
+   congé maximal** (0,20 cm, l'épaisseur de la joue) : les huit IPP / IPD, l'IP du pouce, les quatre MCP des doigts
+   longs (au moins d'un côté). Le congé gagne 0,06 à 0,09 cm ; il reste **0,13 à 0,50 cm** d'excès (§ 8.5). Seule la
+   **MCP du pouce** tient, sans congé. Elles **s'arrêtent là**, au congé maximal, sans réduction dans l'axe.
+2. **Même une section entièrement ronde ne suffirait pas** (limite ronde, § 8.2 et § 8.5, non appliquée) : il reste
+   0,04 à 0,09 cm aux IPP, **0,25 à 0,38 cm aux IPD**, 0,05 cm à l'IP du pouce — et ce reste est **dans les axes** : le
+   bout de l'axe (latéral, 0,60 cm) aux IPP et à l'IP du pouce, le bec / le pont (plan de flexion, 0,62 cm) aux IPD.
+   Pepper l'avait anticipé pour les IPD : **elles sortent de la peau même sans marge** (0,04 à 0,17 cm en section
+   ronde). Aucune géométrie de joue ne les fait tenir : il faut toucher à ce qui est dans l'axe, ou à la marge.
+3. **La station des MCP n'est pas robuste** (§ 7.1) : selon la lecture de l'axe du métacarpien sous la paume (axe de
+   la base du doigt, la définition ; ou du poignet à la base du doigt), le verdict des MCP change pour l'index (G, D),
+   le majeur, l'annulaire et l'auriculaire (D). Avec la définition, majeur et annulaire droits **s'interpénètrent**
+   (jeu 0), l'index sort par le bord radial (0,38 à 0,42 cm après congé), l'auriculaire droit par le bord cubital
+   (0,26). Avec la seconde lecture, les dix MCP tiennent. Les chiffres MCP sont publiés ; **leur verdict dépend d'une
+   hypothèse que la peau ne fixe pas.**
+
+### 11.2 Ce qui attend la décision de Pepper
+
+1. **Les IPD, et plus largement toutes les charnières qui ne tiennent pas au congé maximal** : le dessin de la
+   charnière doit changer **dans l'axe** (longueur de l'axe 1,20 cm, joues ± 0,55, rayon du pont / des becs dans le plan
+   de flexion), ou la marge descendre (§ 3.3 : à 0,10 cm, les IPP tiendraient en section ronde, pas les IPD). C'est
+   exactement ce que Pepper a exclu pour cette passe : **rien n'a été réduit dans l'axe**.
+2. **Garder ou non le congé de 0,20 cm** sur les 13 charnières : il est appliqué (il réduit l'excès partout, ne touche
+   ni l'axe ni les butées), mais il ne fait tenir aucune d'elles ; si le dessin change dans l'axe, il sera à rechoisir.
+3. **La station des MCP** (§ 7.1, § 11.1, 3) : choisir la lecture de l'axe du métacarpien sous la paume, ou une autre
+   référence (B5 posé par le recalage de la main, FR3DV2-26 § 8), avant de croire les verdicts MCP.
+4. **`enveloppes.json`** n'est pas régénéré (consigne) : B5 a changé (les joues), il sera à régénérer à part, à la fin.
+   **FR3DV2-27** reste bloqué derrière ce ticket.
+

@@ -1,8 +1,8 @@
 {
  "ticket": "FR3DV2-30",
  "sha_reference": "3f93800",
- "section": "docs/FR3DV2-30-sections-charnieres.md §§ 1 à 3 (méthode), § 4 (chiffres)",
- "nature": "mesure : aucun rayon, aucune section, aucune butée, aucune longueur modifiés",
+ "section": "docs/FR3DV2-30-sections-charnieres.md §§ 1 à 3 (méthode), § 4 (chiffres), §§ 6 à 10 (révision 2)",
+ "nature": "§§ 1 à 7 : mesure sur B5 sans congé (3f93800) ; § 8 : congé des joues (Parametres.conges_joues) ; aucun rayon dans l'axe, aucune butée, aucune longueur, aucune amplitude modifiés",
  "silhouette": {
   "objet_bundle": "GEO-body_female_realistic",
   "niveau_multires": 2,
@@ -212,8 +212,8 @@
      "+0.3": {
       "statut": "sans_peau_exploitable",
       "causes": {
-       "peau_incomplete": 4,
-       "ok": 28
+       "ok": 28,
+       "peau_incomplete": 4
       }
      }
     },
@@ -829,9 +829,9 @@
     "h_par_plan_et_direction": null,
     "plans_exploitables": 21,
     "causes_par_plan": {
-     "peau_incomplete": 6,
      "avant_commissure": 5,
-     "ok": 21
+     "ok": 21,
+     "peau_incomplete": 6
     },
     "statut": "sans_peau_exploitable",
     "cause": "avant_commissure+peau_incomplete",
@@ -1023,9 +1023,9 @@
     "h_par_plan_et_direction": null,
     "plans_exploitables": 23,
     "causes_par_plan": {
-     "peau_incomplete": 8,
      "avant_commissure": 1,
-     "ok": 23
+     "ok": 23,
+     "peau_incomplete": 8
     },
     "statut": "sans_peau_exploitable",
     "cause": "avant_commissure+peau_incomplete",
@@ -1255,8 +1255,8 @@
      "+0.3": {
       "statut": "sans_peau_exploitable",
       "causes": {
-       "peau_incomplete": 1,
-       "ok": 31
+       "ok": 31,
+       "peau_incomplete": 1
       }
      }
     },
@@ -1727,8 +1727,8 @@
      "+0.3": {
       "statut": "sans_peau_exploitable",
       "causes": {
-       "peau_incomplete": 1,
-       "ok": 31
+       "ok": 31,
+       "peau_incomplete": 1
       }
      }
     },
@@ -1876,9 +1876,9 @@
     "h_par_plan_et_direction": null,
     "plans_exploitables": 16,
     "causes_par_plan": {
-     "peau_incomplete": 4,
      "avant_commissure": 12,
-     "ok": 16
+     "ok": 16,
+     "peau_incomplete": 4
     },
     "statut": "sans_peau_exploitable",
     "cause": "avant_commissure+peau_incomplete",
@@ -2070,8 +2070,8 @@
     "h_par_plan_et_direction": null,
     "plans_exploitables": 24,
     "causes_par_plan": {
-     "peau_incomplete": 8,
-     "ok": 24
+     "ok": 24,
+     "peau_incomplete": 8
     },
     "statut": "sans_peau_exploitable",
     "cause": "peau_incomplete",
@@ -8506,5 +8506,5 @@
    "au_dessus_asymetrie_miroir": false
   }
  },
- "duree_s": 123.4
+ "duree_s": 115.5
 }
