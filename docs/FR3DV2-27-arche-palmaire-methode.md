@@ -1088,3 +1088,63 @@ Les chiffres de Shimawaki 2019 qui circulent dans les moteurs de recherche ne so
 **Conséquence** : rien ne change. β 60–80° **reste sans source** ; β = 90° **reste au-delà de Buffi 2013 Table 1**
 (CMC 4 : 29° requis contre 8,44° ; CMC 5 : 37° contre 27,30°). **Aucune butée d'arche n'est écrite**, ni dans B5, ni
 en dette (refusé par Pepper).
+
+---
+
+## 11. Audit des butées de la CMC du pouce contre leur source (lecture seule, rien n'est corrigé)
+
+**Ce qui est lu** : les butées du code, dans le code ; les arcs publiés, dans la source que le code cite. **Aucune butée,
+aucune géométrie, aucun paramètre n'est modifié** : un écart se constate ; une correction demanderait la source et la
+décision de Pepper.
+
+**L'arc du code — où.** `fr3d/articulations/b5_main.py`, classe `Parametres` :
+
+- `butees_cmc = (("flexion", 26.5), ("extension", 26.5), ("abduction", 27.0), ("adduction", 18.0))` (ligne 325) —
+  **quatre bornes distinctes** depuis le neutre mesuré (`pouce_neutre_radial_deg` 37,6°, `pouce_neutre_palmaire_deg`
+  23,8°), lues par `butee_cmc` et assemblées par `bornes_pouce` (ligne 1155) en deux domaines : flexion-extension
+  **[−26,5 ; +26,5]°** (symétrique), abduction-adduction **[−18 ; +27]°** (asymétrique) ;
+- `butee_pronation_deg = 27.0` (ligne 338) — la pronation **n'est pas un degré de liberté** : elle suit la loi
+  `pronation_cmc` ψ = 0,5 φ + 0,5 α (`pronation_par_flexion`, `pronation_par_abduction`, lignes 331-332) ; `domaines`
+  (`fr3d/checks/main.py`, ligne 653) la borne **symétriquement**, [−27 ; +27]° ; sur le domaine de la CMC la loi atteint
+  **[−22,25 ; +26,75]°** (coins (−26,5 ; −18) et (+26,5 ; +27)) ;
+- le solveur des oppositions cherche dans ces domaines **réduits de 5° de chaque côté** (`cm.bornes_pince`,
+  `MARGE_BUTEES_CMC_DEG`) : flexion [−21,5 ; +21,5]°, abduction [−13 ; +22]° ; la pronation n'y est pas une inconnue.
+
+**L'arc publié — la référence.** Le code et FR3DV2-26 § 10.2 / § 10.7 citent **Cooney WP, Lucca MJ, Chao EYS,
+Linscheid RL, « The kinesiology of the thumb trapeziometacarpal joint », *J Bone Joint Surg Am* 1981 ; 63(9) :
+1371–1381, doi:10.2106/00004623-198163090-00002, PMID 7320028**. Lu cette fois **dans le résumé** (Europe PMC, notice
+PMID 7320028 ; le texte intégral n'a pas été lu) : les mouvements totaux moyens « were 53 degrees of flexion-extension,
+42 degrees of abduction-adduction, and 17 degrees of axial rotation (pronation-supination) ». *Correction de
+référence* : FR3DV2-26 § 10.7 disait « lien mort » ; la notice existe, sous le PMID 7320028 (le 7320027 voisin est un
+autre article).
+
+| degré de liberté | arc du code | arc publié | référence exacte | écart (code − source) |
+|---|---|---|---|---|
+| **flexion-extension** | **53°** = +26,5 / −26,5° (deux bornes, symétriques ; `butees_cmc` « flexion », « extension ») | **53°** (arc total moyen) | Cooney et al. 1981, *JBJS Am* 63(9):1371–1381, résumé, doi:10.2106/00004623-198163090-00002 | **0°** sur l'arc. Le partage 26,5 / 26,5 : **pas de source** (Cooney donne l'arc, pas sa répartition ; FR3DV2-26 § 10.2 : « choix de conception ») |
+| **abduction-adduction** | **45°** = +27 / −18° (deux bornes distinctes ; « abduction », « adduction ») | **42°** (arc total moyen) | Cooney et al. 1981, même résumé | **+3°, le code est plus permissif**. La part 27 / 18 : **pas de source** (voir ci-dessous) |
+| **pronation (rotation axiale)** | **54°** de domaine (±27°, `butee_pronation_deg`, une butée symétrique) ; **49°** atteints par la loi sur le domaine (−22,25 à +26,75°) | **17°** (arc total moyen, « axial rotation (pronation-supination) ») | Cooney et al. 1981, même résumé | **+37° sur le domaine, +32° sur ce que la loi atteint : le code est beaucoup plus permissif**. La borne 27° : **pas de source** — c'est le maximum de la loi sur les butées, arrondi (règle de FR3DV2-26 § 10.7, dette déjà nommée) |
+
+**La répartition 27 / 18 — d'où elle vient.** **Elle n'est pas dans la source.** Cooney 1981 donne un arc total
+(42°), pas sa répartition autour d'un repos ; le résumé ne contient aucune paire « abduction X / adduction Y ». Ce que
+le résumé dit d'autre ne s'y rapporte pas : les axes de référence du trapèze sont alignés, par rapport au 3ᵉ
+métacarpien, à des angles médians de « 48 degrees of flexion, 38 degrees of abduction, and 80 degrees of pronation »
+(une orientation d'axes, pas une course). La répartition vient du **code**, par une règle fonctionnelle (FR3DV2-26
+§ 10.10, recalculée au § 10.12) :
+
+1. **arc 45°** = la borne haute de la plage **donnée par Pepper** (40–45°), pas Cooney (42°) — d'où les +3° ;
+2. **27° = A₀ + 5°**, A₀ = 22° = la plus petite butée d'abduction entière où **la pince pouce-index** est face à face
+   < 90° aux trois longueurs avec la loi de Crisco (21° donne 90,03° à × 0,9) ; + 5° = la marge de § 10.11 ;
+3. **18° = 45 − 27**.
+
+C'est donc un partage **calibré sur la pince de B5**, pas une mesure. FR3DV2-26 § 10.10 le disait déjà : « aucune
+source lue ne place le repos du trapézo-métacarpien au milieu de sa course en abduction ».
+
+**Ce que dit l'autre source citée par le code** (pour le signe de la loi, pas pour les butées) : Crisco JJ, Patel T,
+Halilaj E, Moore DC, « The Envelope of Physiological Motion of the First Carpometacarpal Joint », *J Biomech Eng*
+2015 ; 137(10) : 101002, doi:10.1115/1.4031117, PMID 26201612, PMC4574857. Son résumé ne donne **aucune amplitude en
+degrés** (texte intégral non relu : Europe PMC répond 500). Il ne peut donc ni confirmer ni contredire un arc.
+
+**Anomalie, en tête** : **la pronation est le seul degré de liberté où le code est très au-delà de la source** — 54°
+de domaine (49° atteints) contre **17°** chez Cooney 1981, soit environ **3 fois** l'arc publié. L'abduction-adduction
+dépasse de 3° (45 contre 42, la plage de Pepper) ; sa répartition 27 / 18 n'a **pas de source**. La flexion-extension
+est **à l'arc publié**, partagée sans source.
