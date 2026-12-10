@@ -154,10 +154,18 @@ def controles_enveloppes(b: Build, rapport: dict):
     etape("FR3DV2-26 — 9. main.L et doigts.L : enveloppes surfaciques (statut, poches, prudence, poses de la table)",
           ce.controle_surfacique(art, json.loads((RACINE / ce.REGLE_SURFACE["artefact_arret"]).read_text(encoding="utf-8"))
                                  if (RACINE / ce.REGLE_SURFACE["artefact_arret"]).is_file() else None))
-    # FR3DV2-30 : empreinte des paramètres de charnière (v3 : charnières, méplats des phalanges, jeu minimal). Contrôle
-    # ordinaire depuis la régénération sur 08aa471 (doc § 20.3-20.4) : un écart est une erreur — régénérer.
+    # FR3DV2-30 : empreinte des paramètres de charnière (v3 : charnières, méplats des phalanges, jeu minimal ; v4,
+    # FR3DV2-27 : les pièces de B5 au repos — liste, os porteur, géométrie). ÉCHEC ATTENDU tant que enveloppes.json
+    # n'est pas régénéré (il porte la v3) : chaque écart est écrit en ligne, et c'est un contrôle qui PASSE qui est une
+    # erreur — il force à retirer ce marqueur à la régénération.
+    lignes, err = ce.controle_empreinte_charnieres(art)
+    lignes += [f"échec attendu (FR3DV2-27, empreinte v4) : {e}" for e in err]
     etape("FR3DV2-30 — 10. empreinte des paramètres de charnière (tous les champs de charnière de B5, par "
-          "introspection) = celle du build", ce.controle_empreinte_charnieres(art))
+          "introspection, et ses pièces au repos) = celle du build : échec attendu, rattaché à FR3DV2-27 (un succès "
+          "est une erreur : retirer le marqueur)",
+          (lignes, [] if err else ["l'empreinte PASSE — succès inattendu d'un échec attendu (FR3DV2-27) : "
+                                   "enveloppes.json régénéré ? retirer le marqueur dans build.py et "
+                                   "tests/test_empreinte_enveloppes.py"]))
     vue =(RACINE / ce.VUE).read_text(encoding="utf-8") if (RACINE / ce.VUE).is_file() else None
     etape("FR3DV2-24 — vue de la carte des épaisseurs régénérée et identique",
           ([f"{ce.VUE} : {'identique' if vue == ce.vue_texte(art) else 'DIFFÉRENTE ou absente'}"],

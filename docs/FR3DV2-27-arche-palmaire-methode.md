@@ -451,3 +451,60 @@ Aucun seuil nouveau : ce sont ceux de FR3DV2-30 § 13.
 - Il ne traite pas les limites connues hors de la portée des oppositions : le contact bras / cuisse à 12,49° pour
   17,57° (FR3DV2-26 § 11.11, qui cite FR3DV2-27 comme une reprise possible — à revoir après M4, pas avant), le
   `mesures_b5.json` et les lignes de base.
+
+---
+
+## 6. L'empreinte v4 (§ 2.5, point 2) — fermée avant toute géométrie d'arche
+
+Trois commits, dans cet ordre : le test rouge, le code, la régénération. **Aucune géométrie d'arche**, aucun
+paramètre de B5 touché (MCP de l'auriculaire 0,87, pince, marges, jeu 0,03 cm, plancher 0,10 cm : inchangés ; les deux
+échecs attendus de `test_main.py` et la docstring à 1,97 cm : inchangés).
+
+### 6.1 Le rouge : la v3 est aveugle aux trois cas
+
+`tests/test_empreinte_enveloppes.py::TestEmpreinteOssature` simule les trois changements que l'arche fera sans toucher
+un champ de charnière, sur les pièces que B5 construit (`b5_main._pieces_gauche`, **parcourues telles qu'elles sont**,
+aucune pièce nommée dans le test) :
+
+1. **os porteur changé** : chaque pièce, l'une après l'autre, passe sur l'os suivant (126 cas) ;
+2. **plaque de paume coupée** : plan normal à `v` entre le rayon 3 et le rayon 4 ; la pièce de l'os fixe que le plan
+   traverse est trouvée par le plan (aujourd'hui `paume`, et elle seule), sa partie cubitale est retirée ;
+3. **pièce ajoutée** : copie de chaque pièce sous un nom nouveau (126 cas) ; et une pièce retirée (126 cas).
+
+Sur la v3 (commit du test seul) : **3 échecs, 19 OK**. Les trois empreintes sont **identiques** à la base,
+`sha256_total = 565537738967b9aa5bff0dd15d55acc881886ecb0287eb1fe076559509900d7c` (celle d'`enveloppes.json`) : la base,
+`paume` passée de `main` à `majeur_p1`, la plaque coupée, `paume_ajoutee` — aucune composante ne bouge.
+
+### 6.2 La v4 : la composante `ossature_main`
+
+`fr3d.checks.enveloppes.ossature_main(params)`, ajoutée à `empreinte_charnieres` (`VERSION_EMPREINTE = 4`) : pour
+**chaque pièce que B5 construit au repos** (côté gauche ; le droit en est le miroir),
+`{pièce : {"os" : l'os porteur, "geometrie" : Maillage.empreinte()}}` (forme canonique au micron, celle de toute la
+chaîne). Par construction, sans liste : la **liste des pièces** (ajout, retrait, renommage), **l'os porteur** de
+chacune et sa **géométrie au repos** — la plaque de paume comprise, et tout ce qui déplace ou change une pièce
+(`longueur_main`, `rayon_mc`, paume, pouce, et le code qui construit les pièces, par son résultat). Deux pièces de même
+nom : erreur.
+
+Le contrôle dit ce qui a changé, par nature : `ossature_main : pièces ajoutées au build (n) / pièces absentes du build
+(n) / os porteur changé (n) : <pièce> : <os fichier> -> <os build> / géométrie changée (n)`.
+
+**Pourquoi chacun des trois cas mord** (`test_chaque_cas_mord_pour_la_bonne_raison`, et la sortie de la preuve) : seule
+la composante `ossature_main` change — aucun champ — et dans la bonne catégorie :
+
+| cas | `sha256_total` v4 | ce qui change |
+|---|---|---|
+| base | `31775cb83dd011a69d4e0d3b51ecad7b3775bfccbdfd38cfc6921d0e576b42db` | — |
+| 1. os porteur | `e0050acfa3f1b470237c74a01147d196696dc780061757c0db2b4df16fb3ef61` | `os porteur changé (1) : paume : main -> majeur_p1` |
+| 2. plaque coupée | `30b5927c61c83ac4672d746e7c02fbfba2181ba5c8e8c5f46d4e2dc121fc1389` | `géométrie changée (1) : paume` |
+| 3. pièce ajoutée | `9e5b1d8f2f54d007c1b5bc716ec2d552e9add286b8ac1138e940e976fff6919e` | `pièces ajoutées au build (1) : paume_ajoutee` |
+
+Ce que ça change ailleurs : un champ de charnière modifié change désormais **deux** composantes (la sienne, et
+`ossature_main` par la géométrie) ; le contrôle écrit les deux. `champs_hors_empreinte` (« tout champ de charnière est
+nommé ») juge les composantes **des champs seules** (`empreinte_charnieres(p, ossature=False)`) : sans cela, la
+géométrie couvrirait tout champ non déclaré, et le contrôle ne saurait plus dire **quel champ** a bougé.
+
+Ce que la v4 ne couvre toujours pas : la silhouette (son `bundle_sha256`), les autres modules d'articulation, les
+champs de B5 qui ne changent aucune pièce au repos (amplitudes, cibles : lus par la cinématique).
+
+Marqueurs d'échec attendu (comme FR3DV2-30) jusqu'à la régénération : `build.py` « FR3DV2-30 — 10 » et
+`TestArtefactPublie` (`expectedFailure`) — `enveloppes.json` porte la v3, le build calcule la v4.

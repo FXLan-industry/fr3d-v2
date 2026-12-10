@@ -39,7 +39,8 @@ class TestEmpreinte(unittest.TestCase):
     def test_couvre_tous_les_champs_de_charniere(self):
         e = ce.empreinte_charnieres()
         # par introspection (étape 1) : les champs déclarés et les structures, pas une liste écrite ici
-        self.assertEqual(list(e["composantes"]), ce.champs_de_charniere(B5.PARAMS))
+        # (v4, FR3DV2-27 : plus la composante des pièces au repos, construite elle aussi sans liste)
+        self.assertEqual(list(e["composantes"]), ce.champs_de_charniere(B5.PARAMS) + [ce.COMPOSANTE_OSSATURE])
         self.assertTrue({"charniere", "conges_joues", "echelles_charnieres", "butee_flexion", "butee_pouce",
                          "butee_extension_deg", "segments", "retraits_phalanges", "jeu_minimal_cm",
                          "rayons"} <= set(e["composantes"]))
@@ -78,7 +79,7 @@ def empreinte_v1(params):
 def empreinte_v2(params):
     """L'empreinte v2 (112041f), reproduite pour la preuve : la v3 sans les champs qu'elle ne voyait pas (les méplats,
     le jeu minimal, et le rayon des phalanges qui porte les méplats)."""
-    e = ce.empreinte_charnieres(params)
+    e = ce.empreinte_charnieres(params, ossature=False)
     sha = {k: v for k, v in e["sha256"].items() if k not in ("retraits_phalanges", "jeu_minimal_cm", "rayons")}
     return {"version": 2, "sha256": sha, "sha256_total": ce._sha(sha)}
 
@@ -162,7 +163,9 @@ class TestEmpreinteGenerique(unittest.TestCase):
                        ("jeu_minimal_cm", replace(B5.PARAMS, jeu_minimal_cm=0.0))):
             e = ce.empreinte_charnieres(p)
             self.assertNotEqual(e["sha256_total"], base["sha256_total"], nom)
-            self.assertEqual([k for k in base["sha256"] if e["sha256"][k] != base["sha256"][k]], [nom])
+            # la composante du champ, et (v4) celle des pièces au repos : la géométrie a bougé avec lui
+            self.assertEqual([k for k in base["sha256"] if e["sha256"][k] != base["sha256"][k]],
+                             [nom, ce.COMPOSANTE_OSSATURE])
             # et la forme des charnières a vraiment bougé (ce n'est pas l'empreinte seule)
             self.assertNotEqual(ce.signature_charnieres(p), ce.signature_charnieres(B5.PARAMS), nom)
         # la signature lit chaque phalange à méplat, sous le nom de sa charnière
@@ -288,6 +291,39 @@ class TestEmpreinteOssature(unittest.TestCase):
                     if _empreinte_avec(self.pieces[:i] + self.pieces[i + 1:])["sha256_total"] == self.base]
         self.assertEqual(retirees, [], f"pièce retirée sans que l'empreinte change ({len(retirees)} cas)")
 
+    def test_chaque_cas_mord_pour_la_bonne_raison(self):
+        """Ce qui change dans l'empreinte, pour chaque cas : la composante des pièces SEULE (aucun champ n'a bougé), et
+        dans la bonne catégorie — l'os de la pièce, la géométrie de la plaque, la liste des pièces. Rien d'autre."""
+        base = _empreinte_avec(self.pieces)
+        traversees, coupees = pieces_coupees(self.pieces)
+        for i in range(len(self.pieces)):
+            nom, os_, _ = self.pieces[i]
+            autre = os_porteur_change(self.pieces, i)[i][1]
+            cas = [(os_porteur_change(self.pieces, i), [f"os porteur changé (1) : {nom} : {os_} -> {autre}"]),
+                   (piece_ajoutee(self.pieces, i), [f"pièces ajoutées au build (1) : {nom}_ajoutee"]),
+                   (self.pieces[:i] + self.pieces[i + 1:], [f"pièces absentes du build (1) : {nom}"])]
+            if i == 0:
+                cas.append((coupees, [f"géométrie changée (1) : {traversees[0]}"]))
+            for pieces, attendu in cas:
+                e = _empreinte_avec(pieces)
+                self.assertEqual([k for k in base["sha256"] if e["sha256"].get(k) != base["sha256"][k]],
+                                 [ce.COMPOSANTE_OSSATURE], attendu)
+                # ce que le contrôle écrit (fichier = base, build = le cas)
+                self.assertEqual(ce.ecarts_ossature(base["composantes"][ce.COMPOSANTE_OSSATURE],
+                                                    e["composantes"][ce.COMPOSANTE_OSSATURE]),
+                                 [f"{ce.COMPOSANTE_OSSATURE} : {x}" for x in attendu])
+
+    def test_composante_ossature(self):
+        """Une entrée par pièce que B5 construit (l'os qui la porte, la forme canonique de son maillage) ; stable."""
+        o = ce.empreinte_charnieres()["composantes"][ce.COMPOSANTE_OSSATURE]
+        self.assertEqual(sorted(o), sorted(n for n, _, _ in self.pieces))
+        self.assertEqual({n: v["os"] for n, v in o.items()}, {n: os_ for n, os_, _ in self.pieces})
+        self.assertEqual({n: v["geometrie"] for n, v in o.items()}, {n: m.empreinte() for n, _, m in self.pieces})
+        self.assertEqual(ce.empreinte_charnieres(), ce.empreinte_charnieres(replace(B5.PARAMS)))
+        # deux pièces de même nom : l'empreinte refuse (elle ne pourrait pas les distinguer)
+        with self.assertRaises(ValueError):
+            _empreinte_avec(self.pieces + [self.pieces[0]])
+
 
 class TestControleMord(unittest.TestCase):
     """Le contrôle regarde vraiment quelque chose : une empreinte juste passe, une empreinte faussée échoue."""
@@ -300,7 +336,10 @@ class TestControleMord(unittest.TestCase):
     def test_champ_de_charniere_faux_echoue(self):
         art = artefact_tamponne(replace(B5.PARAMS, charniere=replace(B5.PARAMS.charniere, epaisseur_joue=0.25)))
         _, err = ce.controle_empreinte_charnieres(art)
-        self.assertEqual(len(err), 1, err)
+        # v4 : le champ, et la géométrie des pièces qu'il change
+        self.assertEqual(len(err), 2, err)
+        self.assertIn(f"« {ce.COMPOSANTE_OSSATURE} »", err[1])
+        self.assertIn("géométrie changée", err[1])
         self.assertIn("« charniere »", err[0])
         self.assertIn("charniere.epaisseur_joue : 0.25 (fichier) ≠ 0.2 (build)", err[0])
         self.assertIn("d'autres paramètres de charnière", err[0])
@@ -309,7 +348,8 @@ class TestControleMord(unittest.TestCase):
     def test_conge_faux_echoue(self):
         # le cas réel de FR3DV2-30 : enveloppes calculées sans le congé des joues
         _, err = ce.controle_empreinte_charnieres(artefact_tamponne(replace(B5.PARAMS, conges_joues=())))
-        self.assertEqual(len(err), 1, err)
+        self.assertEqual(len(err), 2, err)
+        self.assertIn(f"« {ce.COMPOSANTE_OSSATURE} »", err[1])
         self.assertIn("« conges_joues »", err[0])
         self.assertIn("conges_joues.index_ipp : absent (fichier) ≠ 0.2 (build)", err[0])
 
@@ -333,8 +373,8 @@ class TestControleMord(unittest.TestCase):
         art = artefact_tamponne(surfacique=True)
         ce.tamponner(art, ce.PRODUCTEUR_SURFACIQUE, replace(B5.PARAMS, conges_joues=()))
         _, err = ce.controle_empreinte_charnieres(art)
-        self.assertEqual(len(err), 1, err)
-        self.assertTrue(err[0].startswith(ce.PRODUCTEUR_SURFACIQUE))
+        self.assertEqual(len(err), 2, err)   # conges_joues et ossature_main, du seul producteur surfacique
+        self.assertTrue(all(e.startswith(ce.PRODUCTEUR_SURFACIQUE) for e in err), err)
         # et une passe surfacique publiée sans empreinte échoue aussi
         del art["empreintes_charnieres"][ce.PRODUCTEUR_SURFACIQUE]
         self.assertTrue(ce.controle_empreinte_charnieres(art)[1])
@@ -344,9 +384,12 @@ class TestArtefactPublie(unittest.TestCase):
     def setUp(self):
         self.art = json.loads((RACINE / ce.ARTEFACT).read_text(encoding="utf-8"))
 
+    @unittest.expectedFailure
     def test_enveloppes_json_porte_l_empreinte_du_build(self):
-        """FR3DV2-30 : enveloppes.json porte l'empreinte (v3) des paramètres de charnière du build — régénéré sur
-        08aa471 (doc § 20.3). Un paramètre de charnière, un méplat ou le jeu minimal changé sans régénération : rouge."""
+        """ÉCHEC ATTENDU (FR3DV2-27) : enveloppes.json porte l'empreinte v3 ; le build calcule la v4 (pièces de B5 au
+        repos : liste, os porteur, géométrie). À la régénération sur la géométrie de main, ce test PASSE : retirer
+        `expectedFailure` ici et le marqueur de l'étape « FR3DV2-30 — 10 » de build.py (un succès inattendu fait
+        échouer le build)."""
         lignes, err = ce.controle_empreinte_charnieres(self.art)
         self.assertEqual(err, [], "FR3DV2-30 : " + " | ".join(err))
 

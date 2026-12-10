@@ -136,10 +136,20 @@ ARTEFACT = "fr3d/articulations/enveloppes.json"
 # `signature_charnieres`) ; si oui, l'empreinte
 # doit changer aussi. Le test `test_tout_champ_de_charniere_entre_dans_l_empreinte` exige que la liste soit vide.
 #
-# Ce qu'elle NE couvre PAS : les champs de `Parametres` qui ne changent aucune charnière (longueur_main, rayon_mc,
-# paume, pouce, facteurs_doigts…), le CODE qui construit les pièces, la silhouette (couverte par son propre
-# bundle_sha256), les autres modules d'articulation. Un changement là ne fait pas échouer ce contrôle.
-VERSION_EMPREINTE = 3
+# Version 4 (FR3DV2-27, méthode § 2.5) : la v3 ne lisait que des CHAMPS ; elle restait verte quand l'os porteur d'une
+# pièce changeait, quand la plaque de paume était coupée, quand une pièce était ajoutée ou retirée — tout ce que
+# l'arche palmaire fait sans toucher un champ de charnière. Composante `ossature_main`, par construction elle aussi :
+# les pièces que B5 construit au repos (`b5_main._pieces_gauche`, côté gauche ; le droit en est le miroir), parcourues
+# telles qu'elles sont, {pièce : {"os" : l'os qui la porte, "geometrie" : `Maillage.empreinte()`, forme canonique au
+# micron}}. La LISTE des pièces est donc dans l'empreinte (ajout, retrait, renommage), l'OS PORTEUR de chacune, et la
+# GÉOMÉTRIE au repos de chacune — la plaque de paume comprise, et tout champ de `Parametres` qui déplace ou change une
+# pièce (longueur_main, rayon_mc, paume, pouce…), ainsi que le code qui les construit, par son résultat.
+#
+# Ce qu'elle NE couvre PAS : la silhouette (couverte par son propre bundle_sha256), les autres modules d'articulation,
+# les champs de B5 qui ne changent aucune pièce au repos (amplitudes, cibles de pose : lus par la cinématique, pas par
+# la géométrie). Un changement là ne fait pas échouer ce contrôle.
+VERSION_EMPREINTE = 4
+COMPOSANTE_OSSATURE = "ossature_main"
 PRODUCTEUR_VOLUMIQUE = "fr3d/blender/enveloppes.py"
 PRODUCTEUR_SURFACIQUE = "fr3d/blender/enveloppes_surface.py"
 
@@ -183,16 +193,35 @@ def champs_de_charniere(params) -> list[str]:
             if f.metadata.get(B5.CHAMP_CHARNIERE) or dataclasses.is_dataclass(getattr(params, f.name))]
 
 
-def empreinte_charnieres(params=None) -> dict:
+def ossature_main(params) -> dict:
+    """FR3DV2-27 (empreinte v4) : {pièce : {"os", "geometrie"}} de TOUTES les pièces que B5 construit au repos
+    (`b5_main._pieces_gauche`), sans liste : une pièce ajoutée, retirée, renommée, portée par un autre os ou de forme
+    différente (la plaque de paume coupée) change la composante. Deux pièces de même nom : erreur (l'empreinte ne
+    pourrait pas les distinguer)."""
+    from fr3d.articulations import b5_main as B5
+    out = {}
+    for nom, os_, m in B5._pieces_gauche(params):
+        if nom in out:
+            raise ValueError(f"empreinte : deux pièces de B5 s'appellent « {nom} »")
+        out[nom] = {"os": os_, "geometrie": m.empreinte()}
+    return dict(sorted(out.items()))
+
+
+def empreinte_charnieres(params=None, ossature: bool = True) -> dict:
     """L'empreinte des paramètres de charnière de B5 (`params`, par défaut `b5_main.PARAMS`) : le SEUL endroit où elle
     se calcule — le générateur l'écrit, le contrôle la recalcule, avec cette fonction. Même valeurs -> même empreinte.
-    Construite par introspection des champs (`champs_de_charniere`), une composante par champ."""
+    Construite par introspection des champs (`champs_de_charniere`), une composante par champ, plus (v4) la composante
+    `ossature_main` (les pièces de B5 au repos). `ossature=False` : les composantes des champs seules — ce que juge
+    `champs_hors_empreinte` (la géométrie voit tout champ qui change une pièce ; le diagnostic, lui, veut que chaque
+    champ de charnière soit NOMMÉ dans sa composante)."""
     import dataclasses
     if params is None:
         from fr3d.articulations import b5_main as B5
         params = B5.PARAMS
     neutres = {f.name: f.metadata.get("neutre") for f in dataclasses.fields(params)}
     comp = {n: _valeur_champ(getattr(params, n), neutres[n]) for n in champs_de_charniere(params)}
+    if ossature:
+        comp[COMPOSANTE_OSSATURE] = ossature_main(params)
     sha = {k: _sha(v) for k, v in comp.items()}
     return {"version": VERSION_EMPREINTE, "composantes": comp, "sha256": sha, "sha256_total": _sha(sha)}
 
@@ -288,12 +317,14 @@ def _feuilles(obj, prefixe=()):
 def champs_hors_empreinte(params=None, empreinte=None) -> tuple[list[str], list[str]]:
     """(hors, non_sondes). Chaque champ de `params` (récursivement dans les structures) est changé, valeur par valeur ;
     si la forme d'une charnière change (`signature_charnieres`) et que l'empreinte (`empreinte`, par défaut
-    `empreinte_charnieres`) ne change pas, le champ est un paramètre de charnière HORS de l'empreinte : `hors` le nomme
-    (chemin pointé). `non_sondes` : les champs qu'aucune valeur voisine n'a pu sonder (B5 les refuse) — dits, pas tus."""
+    `empreinte_charnieres` SANS la composante `ossature_main`) ne change pas, le champ est un paramètre de charnière HORS
+    de ses composantes : `hors` le nomme (chemin pointé). `non_sondes` : les champs qu'aucune valeur voisine n'a pu
+    sonder (B5 les refuse) — dits, pas tus. (Depuis la v4, un tel champ change quand même l'empreinte complète, par la
+    géométrie des pièces ; ce contrôle garde le diagnostic : le contrôle doit pouvoir dire QUEL champ a changé.)"""
     if params is None:
         from fr3d.articulations import b5_main as B5
         params = B5.PARAMS
-    empreinte = empreinte or empreinte_charnieres
+    empreinte = empreinte or (lambda p: empreinte_charnieres(p, ossature=False))
     sig0, emp0 = signature_charnieres(params), empreinte(params)["sha256_total"]
     hors, non_sondes = [], []
     for chemin, v in _feuilles(params):
@@ -322,11 +353,27 @@ def tamponner(art: dict, producteur: str, params=None) -> dict:
     return art
 
 
+def ecarts_ossature(a: dict, b: dict, n_max: int = 8) -> list[str]:
+    """Ce qui diffère entre deux `ossature_main` (a : fichier, b : build), par nature : pièces ajoutées au build,
+    retirées du build, os porteur changé (fichier -> build), géométrie changée."""
+    def liste(noms):
+        return ", ".join(noms[:n_max]) + (f" … (+{len(noms) - n_max})" if len(noms) > n_max else "")
+    communes = sorted(set(a) & set(b))
+    quoi = [("pièces ajoutées au build", sorted(set(b) - set(a))),
+            ("pièces absentes du build", sorted(set(a) - set(b))),
+            ("os porteur changé", [f"{k} : {a[k].get('os')} -> {b[k].get('os')}" for k in communes
+                                   if a[k].get("os") != b[k].get("os")]),
+            ("géométrie changée", [k for k in communes if a[k].get("geometrie") != b[k].get("geometrie")])]
+    return [f"{COMPOSANTE_OSSATURE} : {t} ({len(n)}) : {liste(n)}" for t, n in quoi if n]
+
+
 def _ecarts_composante(nom: str, enr: dict, cour: dict) -> list[str]:
     a, b = (enr.get("composantes") or {}).get(nom), cour["composantes"].get(nom)
     if not isinstance(a, dict) or not isinstance(b, dict):
         return [f"{nom} : {a!r} (fichier) ≠ {b!r} (build)"] if a is not None and b is not None else \
             [f"{nom} : composante absente {'du build' if b is None else 'du fichier'}"]
+    if nom == COMPOSANTE_OSSATURE:
+        return ecarts_ossature(a, b)
     out = []
     for k in sorted(set(a) | set(b)):
         if a.get(k) != b.get(k):
