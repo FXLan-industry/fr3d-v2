@@ -30,5 +30,16 @@
   {"citation": "Bade H, Koebke J, Bilger H. Handchir Mikrochir Plast Chir. 1993;25(3):116-120", "raison": "résumé anglais seulement (article en allemand)"},
   {"citation": "McRae MC et al. Cureus 2019;11(12):e6447 ; Qi Y et al. Orthop Surg 2021;13(5):1596-1601", "raison": "morphologie des facettes de l'hamatum (angles de surface), pas une cinématique ni un axe de rotation"},
   {"citation": "Aljasim O et al. J Hand Microsurg 2025 ; Yang Y et al. J Wrist Surg 2015 ; Qi 2021 (Discussion)", "raison": "citations secondaires d'El-Shennawy ou d'autres, non vérifiables à la source, et discordantes entre elles"}
- ]
+ ],
+ "seconde_source": {
+  "cherche_le": "2026-12-11",
+  "section": "docs/FR3DV2-27-arche-palmaire-methode.md § 10",
+  "objet": "l'orientation de l'axe oblique des CMC 4 et 5 (Buffi 2013, Fig. 3, graphique seulement) et les amplitudes de pronation-supination des CMC 4 et 5, pour savoir si les beta 60-90 deg de M2 ont un fondement publié",
+  "verdict": "pas de source : aucune valeur citable (auteur, année, tableau ou page) en plus de Buffi 2013",
+  "candidats": [
+   {"citation": "Shimawaki S, Koya D, Nakabayashi M, Yoshida K, Sugimoto H, Toishi M. Influence of the Diameter of Grasped Spheres on the Rotation Angle and Axis of the Second to Fifth Carpometacarpal Joints. J Med Biol Eng. 2019;39(5):646-652 (en ligne 2018-09-26). doi:10.1007/s40846-018-0448-0", "pertinence": "la seule trouvée qui mesure l'orientation de l'axe (axe hélicoïdal fini, CT, prise de sphères) des CMC 2 à 5 : exactement l'objet cherché", "lu": "référence bibliographique seulement (Crossref) : texte intégral refusé (Springer, redirection vers une page de connexion) ; aucun résumé dans Crossref ; Europe PMC : 0 résultat", "valeurs_citables": null, "raison": "aucune page, aucun tableau lu ; les chiffres qui circulent dans les moteurs de recherche (angles de rotation, tendance de l'angle alpha) ne sont pas lus à la source : non recopiés"},
+   {"citation": "El-Shennawy M, Nakamura K, Patterson RM, Viegas SF. J Hand Surg Am. 2001;26(6):1030-1035. doi:10.1053/jhsu.2001.28761", "lu": "résumé seulement (déjà écarté en M5, § 7.3) : l'axe de pronation-supination passe par la base du métacarpien (sauf CMC 3), mais les amplitudes du résumé ne sont pas attribuables articulation par articulation", "valeurs_citables": null}
+  ],
+  "consequence": "aucune butée d'arche n'est écrite ; beta 60-80 deg reste sans source, beta 90 deg reste au-delà de Buffi 2013 Table 1 (CMC 4 : 29 contre 8,44 deg ; CMC 5 : 37 contre 27,30 deg)"
+ }
 }
