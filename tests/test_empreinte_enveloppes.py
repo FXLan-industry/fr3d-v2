@@ -8,9 +8,11 @@ import json
 import unittest
 from dataclasses import dataclass, field, fields, replace
 from pathlib import Path
+from unittest import mock
 
 from fr3d.articulations import b5_main as B5
 from fr3d.checks import enveloppes as ce
+from fr3d.mesh.maillage import Maillage
 
 RACINE = Path(__file__).resolve().parents[1]
 
@@ -196,6 +198,95 @@ class TestEmpreinteGenerique(unittest.TestCase):
                                                                                     rayon_axe=0.06)))
         self.assertTrue(all((s2[k] != s0[k]) == (k in compactes) for k in pieces))
         self.assertFalse([k for k in phalanges if s2[k] != s0[k] and k.split("/")[0] not in compactes])
+
+
+# ------------------------------------------------------------------------------------------------ FR3DV2-27 : v4
+# Ce que la v3 ne voit pas (méthode FR3DV2-27 § 2.5) : l'arche palmaire change l'OS PORTEUR des pièces des rayons 4 et
+# 5, COUPE la plaque de paume et AJOUTE des pièces (charnières CMC) — sans toucher un champ de charnière. Les trois cas
+# sont simulés sur les pièces que B5 construit (`b5_main._pieces_gauche`), parcourues telles qu'elles sont : aucune pièce
+# n'est nommée ici, une pièce ajoutée demain est couverte sans toucher à ce test.
+
+def _pieces():
+    return B5._pieces_gauche(B5.PARAMS)
+
+
+def _empreinte_avec(pieces):
+    """L'empreinte du build si B5 construisait `pieces` (mêmes paramètres)."""
+    with mock.patch.object(B5, "_pieces_gauche", lambda p: list(pieces)):
+        return ce.empreinte_charnieres(B5.PARAMS)
+
+
+def os_porteur_change(pieces, i):
+    """La pièce i passe sur un autre os de B5 (le suivant, dans l'ordre, parmi ceux qui portent des pièces)."""
+    tous = sorted({o for _, o, _ in pieces})
+    nom, os_, m = pieces[i]
+    return pieces[:i] + [(nom, tous[(tous.index(os_) + 1) % len(tous)], m)] + pieces[i + 1:]
+
+
+def plan_de_coupe():
+    """Le plan de coupe de la plaque de paume (méthode § 2.2) : entre le rayon 3 et le rayon 4, normal à v."""
+    v = B5.repere()["v"]
+    milieu = (B5.v_doigt("majeur", B5.PARAMS) + B5.v_doigt("annulaire", B5.PARAMS)) / 2
+    return v, milieu
+
+
+def _cote(p, v, origine):
+    return sum((p[k] - origine[k]) * v[k] for k in range(3))
+
+
+def pieces_coupees(pieces):
+    """Les pièces de l'os fixe de la main que le plan de coupe traverse (des sommets des deux côtés) — aujourd'hui la
+    plaque de paume — et ces pièces coupées : la partie cubitale (au-delà du plan) est retirée, ses sommets ramenés sur
+    le plan (la partie cubitale « supprimée », l'une des deux options de la méthode)."""
+    v, milieu = plan_de_coupe()
+    origine = B5.local((0.0, milieu, 0.0))
+    traversees, out = [], []
+    for nom, os_, m in pieces:
+        cotes = [_cote(p, v, origine) for p in m.sommets]
+        if os_ == B5.FICHE.os_fixe and min(cotes) < -1e-6 and max(cotes) > 1e-6:
+            traversees.append(nom)
+            m = Maillage(tuple(tuple(p[k] - max(c, 0.0) * v[k] for k in range(3)) for p, c in zip(m.sommets, cotes)),
+                         m.faces)
+        out.append((nom, os_, m))
+    return traversees, out
+
+
+def piece_ajoutee(pieces, i):
+    """Une pièce de plus : la copie de la pièce i, sous un nom nouveau, sur le même os."""
+    nom, os_, m = pieces[i]
+    return pieces + [(f"{nom}_ajoutee", os_, m)]
+
+
+class TestEmpreinteOssature(unittest.TestCase):
+    """FR3DV2-27 : l'empreinte doit voir l'os porteur de chaque pièce, la plaque de paume et la liste des pièces. Sur la
+    v3, les trois cas laissent l'empreinte IDENTIQUE (elle ne lit que les champs de charnière de `Parametres`)."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.pieces = _pieces()
+        cls.base = _empreinte_avec(cls.pieces)["sha256_total"]
+
+    def test_l_os_porteur_change_l_empreinte(self):
+        """Chaque pièce, l'une après l'autre, portée par un autre os : l'empreinte change à chaque fois."""
+        aveugles = [self.pieces[i][0] for i in range(len(self.pieces))
+                    if _empreinte_avec(os_porteur_change(self.pieces, i))["sha256_total"] == self.base]
+        self.assertEqual(aveugles, [], f"os porteur changé sans que l'empreinte change ({len(aveugles)} pièces "
+                                       f"sur {len(self.pieces)})")
+
+    def test_la_plaque_de_paume_coupee_change_l_empreinte(self):
+        traversees, coupees = pieces_coupees(self.pieces)
+        self.assertEqual(len(traversees), 1, traversees)   # la plaque, et elle seule, est traversée par la coupe
+        self.assertNotEqual(_empreinte_avec(coupees)["sha256_total"], self.base,
+                            f"plaque de paume coupée ({traversees[0]}) sans que l'empreinte change")
+
+    def test_une_piece_ajoutee_change_l_empreinte(self):
+        """Une pièce de plus, copie de chacune des pièces l'une après l'autre ; et une pièce de moins."""
+        aveugles = [self.pieces[i][0] for i in range(len(self.pieces))
+                    if _empreinte_avec(piece_ajoutee(self.pieces, i))["sha256_total"] == self.base]
+        self.assertEqual(aveugles, [], f"pièce ajoutée sans que l'empreinte change ({len(aveugles)} cas)")
+        retirees = [self.pieces[i][0] for i in range(len(self.pieces))
+                    if _empreinte_avec(self.pieces[:i] + self.pieces[i + 1:])["sha256_total"] == self.base]
+        self.assertEqual(retirees, [], f"pièce retirée sans que l'empreinte change ({len(retirees)} cas)")
 
 
 class TestControleMord(unittest.TestCase):
