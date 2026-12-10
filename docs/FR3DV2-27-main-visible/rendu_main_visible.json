@@ -1,0 +1,188 @@
+{
+ "ticket": "FR3DV2-27",
+ "script": "fr3d/blender/rendu_main_visible.py",
+ "blender": "4.5.9 LTS",
+ "nature": "rendu seul ; B5 non modifiée ; poses lues dans les artefacts publiés",
+ "cote": "L",
+ "facteur_longueur": 1.0,
+ "longueur_main_cm": 18.1831,
+ "resolution": [
+  1200,
+  1500
+ ],
+ "echantillons": 128,
+ "echelle_repos_cm": 18.0485,
+ "echelle_oppositions_cm": 18.0485,
+ "px_par_cm_repos": 83.11,
+ "px_par_cm_oppositions": 83.11,
+ "oppositions": {
+  "opposition_index": {
+   "doigt": "index",
+   "artefact": "fr3d/articulations/mesures_arche_m1.json",
+   "b5_au_commit_artefact": "23fcef91909c7808447a8af64983e412bcb18877",
+   "x": [
+    50.756,
+    16.123,
+    22.0,
+    27.01
+   ],
+   "pose": {
+    "doigts": {
+     "index": 50.756
+    },
+    "pouce": {
+     "cmc_flexion": 16.123,
+     "cmc_abduction": 22.0,
+     "flexion": 27.01
+    }
+   },
+   "residu_artefact_cm": 1e-06,
+   "residu_relu_cm": 4.8e-05,
+   "ecart_relecture_cm": 4.7e-05,
+   "face_a_face_deg": 84.64,
+   "exacte": true,
+   "pouce": [
+    14.97713337277576,
+    -9.242396554991025,
+    68.13823538765396
+   ],
+   "cible": [
+    14.977113723754883,
+    -9.242429733276367,
+    68.13825988769531
+   ],
+   "refus": null
+  },
+  "opposition_annulaire": {
+   "doigt": "annulaire",
+   "artefact": "fr3d/articulations/mesures_arche_m0.json",
+   "b5_au_commit_artefact": "23fcef91909c7808447a8af64983e412bcb18877",
+   "x": [
+    49.362,
+    21.5,
+    22.0,
+    36.766
+   ],
+   "pose": {
+    "doigts": {
+     "annulaire": 49.362
+    },
+    "pouce": {
+     "cmc_flexion": 21.5,
+     "cmc_abduction": 22.0,
+     "flexion": 36.766
+    }
+   },
+   "residu_artefact_cm": 2.292795,
+   "residu_relu_cm": 2.292792,
+   "ecart_relecture_cm": 3e-06,
+   "face_a_face_deg": 83.19,
+   "exacte": false,
+   "pouce": [
+    15.803224949594522,
+    -7.47319844776991,
+    68.98848278909566
+   ],
+   "cible": [
+    14.349020004272461,
+    -5.742429733276367,
+    68.6055679321289
+   ],
+   "refus": null
+  },
+  "opposition_auriculaire": {
+   "doigt": "auriculaire",
+   "artefact": "fr3d/articulations/mesures_arche_m0.json",
+   "b5_au_commit_artefact": "23fcef91909c7808447a8af64983e412bcb18877",
+   "x": [
+    52.473,
+    21.5,
+    22.0,
+    46.841
+   ],
+   "pose": {
+    "doigts": {
+     "auriculaire": 52.473
+    },
+    "pouce": {
+     "cmc_flexion": 21.5,
+     "cmc_abduction": 22.0,
+     "flexion": 46.841
+    }
+   },
+   "residu_artefact_cm": 3.152066,
+   "residu_relu_cm": 3.152062,
+   "ecart_relecture_cm": 4e-06,
+   "face_a_face_deg": 80.68,
+   "exacte": false,
+   "pouce": [
+    16.57306784470854,
+    -6.797840763384201,
+    70.10115877348662
+   ],
+   "cible": [
+    15.22536849975586,
+    -3.992429733276367,
+    70.60002899169922
+   ],
+   "refus": null
+  }
+ },
+ "images": {
+  "poing_repos_paume": {
+   "rendu": true,
+   "fichier": "poing_repos_paume.png",
+   "vue": "paume",
+   "duree_s": 10.1
+  },
+  "poing_repos_dos": {
+   "rendu": true,
+   "fichier": "poing_repos_dos.png",
+   "vue": "dos",
+   "duree_s": 9.8
+  },
+  "poing_repos_cote": {
+   "rendu": true,
+   "fichier": "poing_repos_cote.png",
+   "vue": "cote",
+   "duree_s": 7.1
+  },
+  "opposition_index": {
+   "rendu": true,
+   "fichier": "opposition_index.png",
+   "vue": "paume",
+   "duree_s": 9.9
+  },
+  "opposition_annulaire": {
+   "rendu": true,
+   "fichier": "opposition_annulaire.png",
+   "vue": "paume",
+   "duree_s": 10.2
+  },
+  "opposition_auriculaire": {
+   "rendu": true,
+   "fichier": "opposition_auriculaire.png",
+   "vue": "paume",
+   "duree_s": 11.2
+  },
+  "opposition_index_cote": {
+   "rendu": true,
+   "fichier": "opposition_index_cote.png",
+   "vue": "cote",
+   "duree_s": 7.6
+  },
+  "opposition_annulaire_cote": {
+   "rendu": true,
+   "fichier": "opposition_annulaire_cote.png",
+   "vue": "cote",
+   "duree_s": 7.7
+  },
+  "opposition_auriculaire_cote": {
+   "rendu": true,
+   "fichier": "opposition_auriculaire_cote.png",
+   "vue": "cote",
+   "duree_s": 7.6
+  }
+ },
+ "duree_totale_s": 81.6
+}
