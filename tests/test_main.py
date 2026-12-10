@@ -554,6 +554,45 @@ class TestDomaineArche(unittest.TestCase):
             self.assertFalse(any(lo <= a <= hi for a in x[k]["angles_conformes_deg"]))
 
 
+class TestMesureCombinee(unittest.TestCase):
+    """FR3DV2-27 § 12 : la mesure combinée lit l'arche à son maximum légitime — β = 90°, butées de Buffi 2013 Table 1,
+    angle posé = borne haute du domaine de recherche (`bornes_arche`, marge comprise) — et B5 n'est pas touché."""
+
+    def setUp(self):
+        self.m = json.loads((RACINE / "fr3d/articulations/mesures_arche_combinee.json").read_text(encoding="utf-8"))
+
+    def test_angles_poses_viennent_du_domaine_borne_a_la_source(self):
+        from fr3d.checks import mesure_arche as MA
+        self.assertEqual(MA.BUTEES_ARCHE_BUFFI_DEG, {"annulaire": 8.44, "auriculaire": 27.30})
+        self.assertEqual(self.m["beta_deg"], 90.0)
+        for d, b in MA.BUTEES_ARCHE_BUFFI_DEG.items():
+            hi = cm.bornes_arche({d: b})[d][1]
+            for k in ("x0.9", "x1.0", "x1.1"):
+                self.assertAlmostEqual(self.m["resultats"][d][k]["maximum_legitime_marge_5"]["arche_deg"][d], hi, 6)
+        # CMC 4 : la marge de 5° de chaque côté vide le domaine de recherche (5 > 3,44) — constaté, pas corrigé
+        lo, hi = cm.bornes_arche({"annulaire": 8.44})["annulaire"]
+        self.assertGreater(lo, hi)
+
+    def test_residu_restant_au_maximum_legitime(self):
+        """Aucune des six oppositions n'est atteinte ; le pouce est sur les bornes hautes de flexion et d'abduction de
+        CMC du domaine réduit, et ce sont elles qui bloquent ; la pronation couplée n'est sur aucune borne."""
+        for d in ("annulaire", "auriculaire"):
+            for k in ("x0.9", "x1.0", "x1.1"):
+                s = self.m["resultats"][d][k]["maximum_legitime_marge_5"]
+                self.assertFalse(s["exacte"])
+                self.assertGreater(s["residu_cm"], 0.1)
+                b = s["bornes_pouce"]
+                self.assertEqual((b["cmc_flexion"]["sur_borne"], b["cmc_flexion"]["bloque"]), ("haute", True))
+                self.assertEqual((b["cmc_abduction"]["sur_borne"], b["cmc_abduction"]["bloque"]), ("haute", True))
+                self.assertFalse(b["cmc_pronation"]["bloque"])
+
+    def test_b5_inchange(self):
+        self.assertEqual(dict(B5.PARAMS.butees_cmc),
+                         {"flexion": 26.5, "extension": 26.5, "abduction": 27.0, "adduction": 18.0})
+        self.assertEqual(B5.PARAMS.butee_pronation_deg, 27.0)
+        self.assertEqual(self.m["parametres"]["butees_cmc_deg"], dict(B5.PARAMS.butees_cmc))
+
+
 class TestReferenceOpposition(unittest.TestCase):
     """L'ancien modèle à l'opposition reste disponible (commit 21c6769) et reproduit son face à face (17,38°)."""
 

@@ -1148,3 +1148,112 @@ degrés** (texte intégral non relu : Europe PMC répond 500). Il ne peut donc n
 de domaine (49° atteints) contre **17°** chez Cooney 1981, soit environ **3 fois** l'arc publié. L'abduction-adduction
 dépasse de 3° (45 contre 42, la plage de Pepper) ; sa répartition 27 / 18 n'a **pas de source**. La flexion-extension
 est **à l'arc publié**, partagée sans source.
+
+---
+
+## 12. La mesure combinée : l'arche à son maximum légitime, puis ce qui manque au pouce
+
+### 12.1 Le cadre anatomique (Pepper, 2026-12-11)
+
+La composante utile de la CMC 5 **n'est pas la flexion pure** : c'est **la rotation du métacarpien autour de son grand
+axe**, qui tourne le plan de flexion de l'auriculaire **vers le pouce**. Dans la grille de M2, c'est le cas **β = 90°**
+(axe d'arche −u, le long du métacarpien ; § 8.3 : à a > 0, la face palmaire du rayon tourne vers −v, le pouce). Le
+§ 8 l'a démontré : une rotation autour d'un axe parallèle à v ne déplace rien en v, donc **l'arche en flexion seule ne
+peut pas fournir** le manque principal, qui est en v.
+
+**La source.** **Buffi JH, Crisco JJ, Murray WM, *J Biomech* 2013 ; 46(12) : 2104–2108,
+doi:10.1016/j.jbiomech.2013.05.019, Table 1** (étendue de pronation-supination sur 7 postures, un sujet, in vivo) :
+**8,44° pour la CMC 4, 27,30° pour la CMC 5**. **Buffi 2013 est la seule source pour les CMC 4 et 5** — aucune seconde
+source n'a pu être lue à la source (§ 10 : Shimawaki 2019 derrière une connexion, El-Shennawy 2001 résumé seulement),
+et aucune n'est cherchée ici. **L'arche reste utile, mais bornée à la source** : 8,44° et 27,30° sont ses butées, et
+la marge de 5° (décision 2) est **comprise** dans ces chiffres — appliquée par le domaine (`cm.bornes_arche`), donc
+par le solveur, pas ajoutée à la main.
+
+### 12.2 La mesure
+
+`python -m fr3d.checks.mesure_arche combinee --processus 12` → `fr3d/articulations/mesures_arche_combinee.json`
+(≈ 5 min ; lecture seule, B5 inchangé ; même arche virtuelle et même solveur que M2, `cm.resoudre_opposition` tel
+quel, marge CMC 5°). Pour chaque opposition (annulaire = CMC 4, auriculaire = CMC 5, l'arche posée sur le rayon du
+doigt visé), aux trois longueurs :
+
+- **angle d'arche posé** = la borne haute du domaine de recherche, `cm.bornes_arche({d: butée})` : **CMC 4 : 8,44 − 5 =
+  3,44°** ; **CMC 5 : 27,30 − 5 = 22,30°** (centre Buchholz ; à β = 90° les deux centres donnent la même chose, § 7.6) ;
+- **le résidu restant** (norme et vecteur pouce − cible dans le repère de la paume, § 8.1) et le face à face ;
+- **le degré de liberté du pouce qui bloque** : à la pose rendue, chaque inconnue sur une borne de recherche, et la
+  dérivée de la norme du résidu par rapport à elle (différence finie 10⁻³°, `lecture_kkt`). Une borne **bloque** si la
+  pousser vers l'extérieur **baisse** le résidu — lecture au premier ordre, **aucune borne n'est déplacée** ;
+- la pronation (couplée, pas une inconnue) : sa valeur et sa marge à ±27° ;
+- **l'interpénétration, à part** (pièces posées avec l'arche, comme M3) : elle ne s'ajoute pas au résidu.
+
+Contrôle du banc : les résidus tombent entre les points entiers de M2 à β = 90° (annulaire × 0,9 : M2 2,095 à 3°,
+1,994 à 4° → **2,050** à 3,44° ; auriculaire × 1,0 : 0,601 à 22° → **0,595** à 22,30°). Deux passes, chiffres
+identiques.
+
+**Anomalie de domaine (constatée, pas corrigée).** Pour la CMC 4, la marge « de chaque côté » rend le domaine de
+recherche **vide** : `bornes_arche({"annulaire": 8.44})` = **(5 ; 3,44)**, borne basse > borne haute. La borne basse
+(0 + 5°) vient de ce que `domaines` met l'arche au repos à 0 et que `bornes_arche` réduit les deux côtés, comme pour la
+CMC du pouce. Ici l'angle posé est la **borne haute** (le maximum, ce que la mesure demande) ; un solveur qui
+chercherait l'arche dans ce domaine n'y trouverait **aucun angle**. Toute butée d'arche < 10° est dans ce cas. À
+trancher par Pepper (marge du seul côté de la butée pour l'arche ?) — non touché.
+
+### 12.3 Résultat : le résidu restant, l'arche à son maximum légitime
+
+| doigt (CMC) | × | arche | **résidu restant** (cm) | vecteur (u ; v ; w) cm | face à face | rappel M0 (arche 0) | gain de l'arche |
+|---|---|---|---|---|---|---|---|
+| annulaire (CMC 4) | 0,9 | 3,44° | **2,050** | (−0,04 ; **−1,58** ; −1,30) | 81,7° | 2,394 | 0,34 |
+| annulaire (CMC 4) | 1,0 | 3,44° | **1,948** | (+0,17 ; **−1,48** ; −1,25) | 81,8° | 2,293 | 0,34 |
+| annulaire (CMC 4) | 1,1 | 3,44° | **1,847** | (+0,21 ; **−1,27** ; −1,32) | 81,3° | 2,223 | 0,38 |
+| auriculaire (CMC 5) | 0,9 | 22,30° | **1,032** | (+0,03 ; **−0,94** ; −0,43) | 61,5° | 3,417 | 2,39 |
+| auriculaire (CMC 5) | 1,0 | 22,30° | **0,595** | (+0,09 ; **−0,56** ; −0,17) | 64,1° | 3,152 | 2,56 |
+| auriculaire (CMC 5) | 1,1 | 22,30° | **0,163** | (+0,09 ; −0,12 ; −0,06) | 65,5° | 2,895 | 2,73 |
+
+**Aucune des six oppositions n'est atteinte.** Le face à face serait tenu (< 90° partout) : ce qui manque est la
+**position**, surtout **en v (vers le bord cubital)** et en **−w** (vers le dos, côté annulaire).
+
+**Le degré de liberté du pouce qui bloque — le même dans les six cas.** À la pose rendue :
+
+| degré de liberté | valeur | borne de recherche | sur la borne | d‖résidu‖ / d° (cm / °) | bloque ? |
+|---|---|---|---|---|---|
+| **CMC flexion** | **21,5°** | [−21,5 ; +21,5]° (butée 26,5° − 5) | **haute** | **−0,064 à −0,099** | **oui** — le premier bloquant (pente la plus forte, dans les six cas) |
+| **CMC abduction** | **22,0°** | [−13 ; +22]° (butée 27° − 5) | **haute** | **−0,015 à −0,059** | **oui** — le second |
+| CMC pronation (couplée) | 21,75° (= 0,5 × 21,5 + 0,5 × 22) | domaine ±27° (pas une inconnue) | non (marge 5,25°) | — | **non** : elle n'est jamais sur sa borne ; elle suit φ et α |
+| flexion du pouce (MCP + IP) | 33,3 à 44,7° | [0 ; 60,5]° | non | — | non |
+| t du doigt visé | 45,9 à 50,1° | sous ses butées | non | — | non |
+
+Détail par cas (pentes, valeurs) dans l'artefact, `resultats.<doigt>.<×>.maximum_legitime_marge_5.bornes_pouce`.
+**Les deux bornes qui bloquent sont celles du domaine réduit de 5°** (21,5 et 22°) ; les butées anatomiques du code
+(26,5 et 27°) sont 5° au-delà. Le pouce est **en flexion de CMC maximale (vers +v, à travers la paume) et en abduction
+palmaire maximale** : il va le plus loin qu'il peut vers le bord cubital et devant la paume, et la cible est encore
+plus loin.
+
+**Interpénétration, à part** (ne corrige pas le résidu) : la seule pièce traversée reste la **plaque `paume`** —
+`annulaire_mc / paume` (CMC 4) ; `auriculaire_mc / paume` et `auriculaire_mcp_pont / paume` (CMC 5), dans les six cas,
+comme en M3. Aucune paire avec le pouce, le rayon voisin ou la MCP du majeur.
+
+### 12.4 Lecture secondaire : l'arche à la butée source elle-même, sans la marge
+
+Pour situer la marge (pas une proposition : la marge est une décision de Pepper) — arche à **8,44°** (CMC 4) et
+**27,30°** (CMC 5) :
+
+| doigt | × 0,9 | × 1,0 | × 1,1 |
+|---|---|---|---|
+| annulaire, 8,44° | 1,558 cm (flexion et abduction de CMC sur leurs bornes hautes) | 1,412 cm (idem) | 1,348 cm (idem) |
+| auriculaire, 27,30° | 0,518 cm (idem) | **atteinte** (face 59,1° ; CMC 21,14 / 22,0°) | **atteinte** (face 58,4° ; CMC 14,98 / 22,0°) |
+
+Même sans marge d'arche, **l'annulaire reste à 1,35–1,56 cm** : la CMC 4 de la source (8,44°) est loin des 29° que
+M2 demande. L'auriculaire passerait à × 1,0 et × 1,1, pas à × 0,9.
+
+### 12.5 Ce que ça chiffre, pour la décision de Pepper
+
+- **Ce qui manque une fois l'arche à son maximum légitime** : **1,85 à 2,05 cm** pour l'annulaire, **0,16 à 1,03 cm**
+  pour l'auriculaire. Le résidu ne tombe pas à zéro ; c'est le résultat.
+- **Le pouce bloque sur deux bornes** : **flexion de CMC, borne haute** (21,5° = Cooney 26,5° − 5) d'abord, **abduction
+  de CMC, borne haute** (22° = 27° − 5) ensuite. **Pas la pronation.**
+- **Ce que l'audit (§ 11) dit de ces deux bornes** : la flexion-extension est **à l'arc de Cooney 1981** (53°), seule
+  sa répartition symétrique est sans source ; l'abduction-adduction est **déjà 3° au-delà** de Cooney (45 contre 42) et
+  sa part palmaire (27°) est **calibrée sur la pince**, pas sourcée. Le seul degré de liberté nettement plus permissif
+  que la source — la **pronation** (54° contre 17°) — **n'est pas celui qui bloque**.
+- Donc : **aucune révision de butée du pouce n'est justifiée par la source lue**. Élargir la flexion dépasserait l'arc
+  publié ; élargir l'abduction creuserait un écart déjà existant. La seule voie sourcée qui reste ouverte est une
+  **répartition** différente de l'arc de flexion-extension autour du neutre (plus de flexion, moins d'extension) — mais
+  Cooney ne donne pas de répartition, donc elle n'a pas de source non plus.

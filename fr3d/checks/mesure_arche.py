@@ -5,6 +5,7 @@
     python -m fr3d.checks.mesure_arche m2 [--processus N]   # arche virtuelle : obliquité × angle, 4 inconnues
     python -m fr3d.checks.mesure_arche m3 [--processus N]   # collisions de l'arche virtuelle (lit l'artefact de M2)
     python -m fr3d.checks.mesure_arche butees               # butée d'arche requise, lue du domaine réduit (lit M2)
+    python -m fr3d.checks.mesure_arche combinee [--processus N]  # § 12 : arche β 90° bornée à Buffi 2013, marge comprise
 
 MESURES SEULES. Rien n'est modifié dans B5 : ni pièce, ni paramètre, ni butée, ni marqueur. Le solveur est celui du
 code (`cm.resoudre_opposition`, marge CMC 5°, 24 départs, `_affiner_face`), appelé tel quel.
@@ -39,7 +40,8 @@ from fr3d.conventions import nom_os
 from fr3d.mesh.maillage import add, dot, norm, scale, sub
 
 RACINE = Path(__file__).resolve().parents[2]
-SORTIES = {k: RACINE / f"fr3d/articulations/mesures_arche_{k}.json" for k in ("m0", "m1", "m2", "m3", "butees")}
+SORTIES = {k: RACINE / f"fr3d/articulations/mesures_arche_{k}.json" for k in ("m0", "m1", "m2", "m3", "butees",
+                                                                                   "combinee")}
 LONGUEURS = (0.9, 1.0, 1.1)
 # β de −10° (contrôle du sens) à 90° (axe le long de −u : rotation axiale pure du métacarpien), au pas de 10°
 OBLIQUITES_DEG = tuple(float(b) for b in range(-10, 91, 10))
@@ -296,6 +298,87 @@ def tache_m3_pose(arg):
         "avec_piece_de_l_arche": [x for x in tout if any(m in mob for m in x.split(" / "))]}
 
 
+# ------------------------------------------------------------------------------------------------ mesure combinée (§ 12)
+# FR3DV2-27 § 12 : l'arche à son MAXIMUM LÉGITIME. β = 90° (rotation du métacarpien autour de son grand axe, le seul axe
+# de la grille qui ait une source) ; butées = étendues de pronation-supination de Buffi, Crisco & Murray 2013, Table 1
+# (CMC 4 : 8,44° ; CMC 5 : 27,30°), le seul chiffre publié ; la marge de 5° (décision 2) est appliquée par le domaine
+# (`cm.bornes_arche`), donc l'angle posé est la borne HAUTE du domaine de recherche. Rien n'est modifié dans B5.
+BETA_COMBINEE_DEG = 90.0
+BUTEES_ARCHE_BUFFI_DEG = {"annulaire": 8.44, "auriculaire": 27.30}
+NOMS_POUCE = ("t_doigt", "cmc_flexion", "cmc_abduction", "flexion_pouce")
+
+
+def lecture_kkt(s: dict, p: B5.Parametres, pas: float = 1e-3) -> dict:
+    """À la pose rendue : pour chaque inconnue, la dérivée de la norme du résidu (cm / °) et, si l'inconnue est sur une
+    borne de recherche, ce que pousser cette borne vers l'extérieur ferait au résidu (lecture au premier ordre : aucune
+    borne n'est déplacée). Une borne « bloque » si la pousser BAISSE le résidu."""
+    d = s["doigt"]
+    x = [s["t_index_deg"], s["cmc_flexion_deg"], s["cmc_abduction_deg"], s["flexion_pouce_deg"]]
+    bornes = cm.bornes_pince(p, cm.MARGE_BUTEES_CMC_DEG)
+    r0 = norm(cm._residu(x, "L", p, d))
+    out = {}
+    for k, nom in enumerate(NOMS_POUCE):
+        lo, hi = bornes[k]
+        y = list(x)
+        y[k] += pas
+        g = (norm(cm._residu(y, "L", p, d)) - r0) / pas
+        e = {"valeur_deg": round(x[k], 4), "bornes_recherche_deg": [round(lo, 4), round(hi, 4)],
+             "d_residu_cm_par_deg": round(g, 5), "sur_borne": None, "bloque": False}
+        # résidu nul (opposition exacte) : rien ne bloque la position, la dérivée de la norme n'y a pas de sens
+        if x[k] >= hi - TOL_BORNE_DEG:
+            e["sur_borne"] = "haute"
+            e["bloque"] = (not s["exacte"]) and g < 0   # monter au-delà de la borne haute baisserait le résidu
+        elif x[k] <= lo + TOL_BORNE_DEG:
+            e["sur_borne"] = "basse"
+            e["bloque"] = (not s["exacte"]) and g > 0   # descendre sous la borne basse baisserait le résidu
+        out[nom] = e
+    psi = B5.pronation_cmc(x[1], x[2], p)
+    out["cmc_pronation"] = {"valeur_deg": round(psi, 4), "nature": "couplée (loi ψ = kf·φ + ka·α), pas une inconnue",
+                            "domaine_deg": [-p.butee_pronation_deg, p.butee_pronation_deg],
+                            "marge_a_la_butee_deg": round(p.butee_pronation_deg - abs(psi), 4),
+                            "sur_borne": None, "bloque": False}
+    return out
+
+
+def tache_combinee(arg):
+    """Une opposition, l'arche du doigt visé posée à `a` (β = 90°), le solveur du code tel quel ; diagnostic, lecture des
+    bornes, contrôle d'interpénétration à part (pièces posées avec l'arche, comme M3)."""
+    doigt, k, a, quoi = arg
+    p = _longueur(k)
+    t0 = time.time()
+    installer_arche(doigt, BETA_COMBINEE_DEG, a, "buchholz")
+    s = cm.resoudre_opposition(doigt, "L", p)
+    s.update(diagnostic(s, p))
+    s["bornes_pouce"] = lecture_kkt(s, p)
+    installer_arche(None)
+    # contrat de M2 (exacte, face à face, pouce et doigt dans `domaines`) PUIS l'angle d'arche contre sa butée source
+    s["manquements_hors_interpenetration"] = conforme_sans_interpenetration(s, p)
+    s["arche_deg"] = {doigt: a}
+    s["manquements_hors_interpenetration"] += [
+        x for x in cm.controle_pince_dans_butees(s, p, butees_arche={doigt: BUTEES_ARCHE_BUFFI_DEG[doigt]})
+        if x.startswith(f"{doigt}_arche")]
+    pose = {"doigts": {doigt: s["t_index_deg"]},
+            "pouce": {"cmc_flexion": s["cmc_flexion_deg"], "cmc_abduction": s["cmc_abduction_deg"],
+                      "flexion": s["flexion_pouce_deg"]}}
+    posees = _pieces_posees_arche(doigt, BETA_COMBINEE_DEG, a, "buchholz", pose, p)
+    tout = interpenetrations_arche(posees, doigt)
+    mob = _mobiles(posees, doigt)
+    s["interpenetrations_a_part"] = {"toutes": tout,
+                                     "avec_piece_de_l_arche": [x for x in tout if any(m in mob for m in x.split(" / "))]}
+    s["duree_s"] = round(time.time() - t0, 1)
+    return (doigt, f"x{k}", quoi), s
+
+
+def taches_combinee() -> list:
+    T = []
+    for d, b in BUTEES_ARCHE_BUFFI_DEG.items():
+        hi = cm.bornes_arche({d: b})[d][1]
+        for k in LONGUEURS:
+            T.append((d, k, round(hi, 6), "maximum_legitime_marge_5"))
+            T.append((d, k, b, "lecture_a_la_butee_source_sans_marge"))
+    return T
+
+
 # ------------------------------------------------------------------------------------------------ sorties
 def ranger(out: dict, cle: tuple, val):
     d = out
@@ -338,6 +421,25 @@ def main():
         for d, par_c in out["butees_requises"].items():
             for c, par_b in par_c.items():
                 print(d, c, {b: x["butee_requise_deg"] for b, x in par_b.items()})
+        return
+    if mesure == "combinee":
+        out.update(commande="python -m fr3d.checks.mesure_arche combinee --processus N", beta_deg=BETA_COMBINEE_DEG,
+                   centre="buchholz (à β = 90° l'axe −u passe par les deux centres : séries identiques, § 7.6)",
+                   butees_arche_source_deg=BUTEES_ARCHE_BUFFI_DEG,
+                   source="Buffi JH, Crisco JJ, Murray WM, J Biomech 2013;46(12):2104-2108, "
+                          "doi:10.1016/j.jbiomech.2013.05.019, Table 1, pronation-supination (étendue, 7 postures)",
+                   marge_arche_deg=cm.MARGE_BUTEES_ARCHE_DEG,
+                   domaine_de_recherche_arche_deg={d: list(cm.bornes_arche({d: b})[d])
+                                                   for d, b in BUTEES_ARCHE_BUFFI_DEG.items()},
+                   regle="angle posé = borne haute de cm.bornes_arche (butée source − marge) ; lecture secondaire à "
+                         "la butée source elle-même ; pouce : solveur du code (marge CMC 5°), inchangé")
+        T = taches_combinee()
+        with Pool(n) as pool:
+            for cle, val in pool.imap_unordered(tache_combinee, T):
+                ranger(out.setdefault("resultats", {}), cle, val)
+                print(cle, val["residu_cm"], val["face_a_face_deg"], val["bornes_actives"], flush=True)
+        out["duree_s"] = round(time.time() - t0, 1)
+        SORTIES[mesure].write_text(json.dumps(out, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
         return
     if mesure in ("m0", "m1"):
         doigts = ("annulaire", "auriculaire") if mesure == "m0" else ("index", "majeur")
