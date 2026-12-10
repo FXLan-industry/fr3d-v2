@@ -1,0 +1,453 @@
+# FR3DV2-27 — arche palmaire et oppositions du pouce : la méthode, avant tout chiffre
+
+Branche `fr3dv2-27-arche-palmaire`, partie de `origin/main = 484dd3d` (fusion de la PR #31, FR3DV2-30). **SHA de
+référence de la passe : `484dd3d`** (`longueur_main` = 18,1831 cm, auriculaire × 1,078172, charnières de FR3DV2-30,
+empreinte v3, `enveloppes.json` régénéré sur `08aa471`).
+
+**Passe de méthode, sans code.** Ce document est le seul livrable de ce commit : **aucune géométrie, aucun paramètre,
+aucun seuil, aucun test n'est modifié**, aucun artefact n'est régénéré. **Aucun chiffre de mesure nouveau** : les
+valeurs citées sont celles déjà commitées, avec leur section d'origine. Les chiffres que ce document demande viennent
+dans des commits ultérieurs, **après** lui.
+
+**Ce que le ticket doit obtenir.** Les deux oppositions pouce → annulaire et pouce → auriculaire
+(`tests/test_main.py`, lignes 482 et 491, aujourd'hui `expectedFailure`) **passent à la fin du ticket**, sans qu'un
+seuil, une butée du pouce ou un contrat ne soit affaibli. Le moyen est anatomique (FR3DV2-26 § 10.11, point 2) : dans
+une vraie main, le pouce atteint l'auriculaire parce que **la paume se creuse** — 4ᵉ et 5ᵉ métacarpiens fléchis à leur
+base, le 5ᵉ plus que le 4ᵉ — et que le doigt visé fléchit vers le pouce. B5 n'a ni arche palmaire ni métacarpien
+mobile.
+
+---
+
+## 0. L'état de départ — ce qui est déjà commité
+
+### 0.1 Les chiffres d'opposition publiés, et le modèle qui les a produits
+
+Tous ont été mesurés **avant P1** (`longueur_main` = 17,2333 cm), avec le contrat du § 1.3 ci-dessous. Résidu en cm,
+aux longueurs × 0,9 / × 1,0 / × 1,1 (le résidu baisse quand la main s'allonge).
+
+| source | modèle du pouce | annulaire (cm) | auriculaire (cm) |
+|---|---|---|---|
+| FR3DV2-26 § 11.7, **sans loi** (lecture) | k_f = k_a = 0, arc 24 / 21°, solveur sans marge | **1,35 / 0,95 / 0,60** | **2,95 / 2,55 / 2,17** |
+| FR3DV2-26 § 11.7, signe inversé (le code d'alors) | k_f = −0,5, arc 24 / 21°, sans marge | 1,30 / 0,91 / 0,57 | 3,02 / 2,65 / 2,25 |
+| FR3DV2-26 § 11.7, signe de Crisco (lecture) | k_f = +0,5, arc 24 / 21°, sans marge | 2,09 / 1,95 / 1,84 | 3,05 / 2,74 / 2,44 |
+| FR3DV2-26 § 11.8 | Crisco, arc 24 / 21°, **marge 5°** | 2,54 / 2,47 / 2,40 | 3,42 / 3,13 / 2,93 |
+| FR3DV2-26 § 11.9 = **le modèle du code** | Crisco, arc **27 / 18°**, marge 5° | **2,45 / 2,34 / 2,27** | **3,43 / 3,10 / 2,81** |
+| FR3DV2-29 § 6 (ligne de base rejouée, avant P1) | idem § 11.9 | 2,45 / 2,34 / 2,27 (identiques) | 3,43 / 3,10 / 2,81 (identiques) |
+| FR3DV2-29 § 7.1 (proposition P1 à 18,47 cm, lecture) | idem | 2,38 / 2,30 / 2,21 | 3,21 / 2,89 / 2,69 |
+
+Dans tous les cas, la flexion de CMC est **sur sa butée** (+26,5° sans marge, ou au coin du domaine réduit de 5° :
++21,5 / +22,0° au § 11.9) : **c'est la portée qui manque**, pas la précision du solveur ni l'orientation seule.
+
+**Ce que dit la lecture « CMC à 90° » (FR3DV2-26 § 11.7, rien n'a été élargi dans B5).** Avec une flexion de CMC
+autorisée jusqu'à 90°, les oppositions deviennent exactes mais demandent **54 à 84°** de flexion de CMC, et même
+alors, avec le signe de Crisco, **l'annulaire reste par le côté (97–99°)**, seul l'auriculaire à × 1,0 / × 1,1 passe
+(89,4 / 88,4°). C'est la donnée qui oriente la géométrie (§ 2.3) : **donner de la portée ne suffit pas, il faut aussi
+tourner le doigt visé vers le pouce.**
+
+### 0.2 Aucun chiffre d'opposition n'est publié sur B5 tel qu'il est à `484dd3d`
+
+Depuis le § 11.9, trois changements ont touché la main sans qu'aucune opposition ne soit republiée en chiffres :
+P1 (`longueur_main` 17,2333 → 18,1831 cm, FR3DV2-29 § 10.2) ; l'auriculaire corrigé au doigt entier (λ = 1,078172 sur
+p1, p2, p3, FR3DV2-29 § 10.3 — il allonge le doigt visé, mais ne déplace ni sa MCP ni son métacarpien) ; les charnières
+de FR3DV2-30 (échelles, congés, charnière compacte, méplats). FR3DV2-29 § 10.7 / § 11 et FR3DV2-30 § 20.4 disent
+seulement que les deux oppositions **restent en échec attendu**. La pince, elle, est publiée sur B5 actuel :
+**86,83 / 84,64 / 82,56°**, marge CMC 5,00°, bouts à 0,05 cm (FR3DV2-29 § 10.4, FR3DV2-30 § 17.5 et § 18.6).
+
+Conséquence : **la ligne de base de FR3DV2-27 n'est aucune des lignes du tableau 0.1**. C'est la mesure M0 (§ 2.6),
+faite sur `484dd3d` avant tout dessin. Les valeurs 0,60–1,35 / 2,17–2,95 cm citées dans le ticket sont celles d'un
+modèle du pouce **qui n'est plus celui du code** (sans loi, arc 24 / 21°, sans marge) : elles restent vraies pour ce
+modèle, elles ne sont pas contredites, mais elles ne servent pas de référence.
+
+### 0.3 Les docstrings des deux tests citent des chiffres périmés (signalé, pas corrigé)
+
+- `test_opposition_pouce_annulaire_aux_trois_longueurs` : « § 11.7 : 0,57 à 2,09 cm » — c'est l'enveloppe des deux
+  signes du § 11.7 (inversé 0,57 … Crisco 2,09) ; le modèle du code donne 2,27–2,45 (§ 11.9).
+- `test_opposition_pouce_auriculaire_aux_trois_longueurs` : « § 11.7 : 1,97 à 3,05 cm » — **1,97 n'apparaît dans
+  aucun tableau commité** (le plus petit résidu d'auriculaire au § 11.7 est 2,17, sans loi) ; 3,05 est le Crisco × 0,9.
+
+Les tests ne sont pas touchés dans cette passe (consigne). La correction des docstrings se fait au moment où leurs
+marqueurs tombent (§ 1.4).
+
+---
+
+## 1. Comment on mesure les oppositions du pouce vers chaque doigt
+
+### 1.1 La grandeur mesurée
+
+**Ce qui est gardé tel quel — le contrat de FR3DV2-26 § 10.10, déjà dans le code** (`fr3d/checks/main.py`,
+`bouts`, `_residu`, `_face`, `resoudre_opposition`, `controle_opposition`) :
+
+- **Pas la peau.** Les deux pulpes sont représentées par les **sphères de bout de la dernière phalange** des pièces de
+  B5 : pour le doigt visé, la sphère de rayon `rayons[2]` (p3) au bout de `<doigt>_p3` ; pour le pouce, celle de rayon
+  `rayons[1]` au bout de `pouce_p2`. La silhouette (la peau de référence) n'entre pas dans le contrat.
+- **Le résidu (une distance entre deux points, pas entre deux surfaces).** Le centre de la sphère du pouce doit être
+  sur l'axe du bout du doigt visé, **devant lui**, à `r_doigt + r_pouce + 0,05 cm` de son centre (`ECART_PINCE_CM` :
+  jeu visé, ni contact dur ni interpénétration). Le résidu est la norme de l'écart entre le centre du pouce et ce
+  point-cible. Résidu nul ⇔ les deux sphères sont à 0,05 cm l'une de l'autre, **le long de l'axe du doigt visé**.
+- **Le face à face** : l'angle entre la direction du bout du pouce et l'opposée de la direction du bout du doigt
+  (directions des deux dernières phalanges). Bout à bout < 90° ; par le côté ≥ 90°.
+- **L'interpénétration** : binaire, sur **toutes les pièces de B5** posées (`interpenetrations(poser(...))`), avec les
+  exclusions des paires d'os qui partagent un axe.
+
+**Vers chaque doigt.**
+
+| doigt visé | statut | où |
+|---|---|---|
+| index | **contrat** : la pince (B5 5, `test_pince_survit_aux_longueurs`, `test_pince_dans_les_butees`) | inchangée, invariant de FR3DV2-27 (§ 2.4) |
+| majeur | **lecture seulement**, nouvelle : même solveur, même contrat, publié, sans test | M1 (§ 2.6) |
+| annulaire | **contrat** : `test_opposition_pouce_annulaire_aux_trois_longueurs` (ligne 482), B5 5 bis | la cible |
+| auriculaire | **contrat** : `test_opposition_pouce_auriculaire_aux_trois_longueurs` (ligne 491), B5 5 bis | la cible |
+
+Le majeur n'a jamais été mesuré. Il est ajouté **pour lecture** parce que l'arche le laisse fixe (§ 2.2) : il dit si
+un trou s'ouvre entre l'index (qui passe) et l'annulaire (qui passera). En faire un contrat est un choix de Pepper
+(§ 4).
+
+**Ce qui est ajouté, pour diagnostic (hors contrat)** : le résidu publié aussi **en vecteur**, dans le repère de la
+paume (u vers les doigts, v côté cubital, w palmaire), et la liste des bornes actives de la pose rendue. C'est ce qui
+dit **dans quelle direction** le bout du doigt visé doit aller (vers w, vers −v) et donc quel axe d'arche sert.
+
+### 1.2 Le balayage
+
+**Le solveur, inchangé** (`resoudre_pince(..., doigt=d)`, FR3DV2-26 § 10.10 et § 10.11) :
+
+- **Ce qui bouge** : 4 inconnues — `t` du doigt visé (une seule variable : MCP = 0,90 t, IPP = t, IPD = 0,70 t, sous
+  ses butées dessinées), flexion et abduction de CMC du pouce, flexion du pouce (MCP, IP = 80/60 de la MCP). La
+  pronation du pouce n'est pas une inconnue : elle suit la loi de Crisco (k_f = k_a = +0,5). L'écartement du doigt visé
+  reste à 0 (l'ajouter rendrait le contrôle plus facile que celui de la pince, § 10.10).
+- **Ce qui reste où** : les trois autres doigts longs au repos (t = 0) ; le poignet et la main dans le repère de B4.
+- **Amplitude** : `t` ∈ [0 ; `t_max_couplage`] ; CMC dans le domaine de ses butées **réduit de 5° de chaque côté**
+  (`MARGE_BUTEES_CMC_DEG`, flexion [−21,5 ; +21,5]°, abduction [−13 ; +22]°) ; flexion du pouce sous ses butées.
+- **Ordre et pas** : 24 départs (`t` ∈ {40, 60, 80}°, CMC à 50 / 90 % de chaque domaine, flexion du pouce 20 / 40°),
+  Gauss-Newton amorti à norme minimale, itérés ramenés dans les bornes ; la meilleure solution exacte est descendue le
+  long de la famille des solutions exactes vers le plus petit face à face (`_affiner_face`), puis reprojetée à 10⁻⁶ cm.
+- **Choix de la pose** : parmi les poses exactes, **la plus face à face** ; à défaut d'exacte, la plus proche.
+- **Longueurs** : × 0,9 / × 1,0 / × 1,1 de `longueur_main` (`B5.avec_longueur`).
+
+**Ce qui change : l'angle d'arche dans la pose.** L'arche (§ 2.2) ajoute un degré de liberté au doigt visé. Le
+solveur doit dire comment il le pose. Trois options, **le choix est à Pepper** :
+
+- **(A) couplé au `t` du doigt visé** (recommandée) : l'angle d'arche est une fonction fixe de `t`, écrite comme les
+  couplages existants (choix de conception, borné par sa butée) — le doigt visé « fléchit vers le pouce » en une seule
+  variable. **4 inconnues gardées** : `test_memes_inconnues_et_meme_residu` et
+  `test_orientation_axiale_pas_un_degre_de_liberte` (`len(bornes_pince()) == 4`) restent vrais sans être touchés ; la
+  pince n'est pas affectée (l'index n'a pas d'arche). Le rapport de couplage est un paramètre de conception, pas une
+  mesure.
+- **(B) une 5ᵉ inconnue**, propre aux oppositions : plus de liberté que la pince (l'argument du § 10.10 contre
+  l'écartement s'applique), et les deux tests cités en (A) devraient changer. Non recommandée.
+- **(C) couplé au pouce** (CMC du pouce) : aucune base anatomique dans les sources lues. Écartée.
+
+**Le balayage de lecture (hors contrat, publié avec M2).** L'angle d'arche fixé sur une grille de 0 à sa butée, au
+pas de 1° (le pas de la grille A₀ de FR3DV2-26 § 10.10), le problème à 4 inconnues résolu à chaque angle : la courbe
+résidu(arche) et face à face(arche), aux trois longueurs, pour l'annulaire et l'auriculaire. Elle donne **le plus petit
+angle d'arche** qui rend chaque opposition conforme, et donc la butée qu'il faut, avant que (A) n'en fixe la loi.
+
+### 1.3 Le verdict
+
+**Conforme** = `controle_opposition(s, p)` **vide**, à chacune des trois longueurs. Chaque terme, avec son origine :
+
+| terme | valeur | origine |
+|---|---|---|
+| exacte | résidu < 10⁻³ cm | **numérique** : seuil d'exactitude du solveur (`ok` de `resoudre_pince`) |
+| écart entre les bouts | 0,05 cm, le long de l'axe du doigt | **choix de conception** (`ECART_PINCE_CM`, FR3DV2-26) : ni contact dur, ni interpénétration |
+| face à face | < 90° (`FACE_A_FACE_MAX_DEG`) | **définition** du contact bout à bout (FR3DV2-26 § 10.7 ; le critère du build B5 5) |
+| dans les butées | chaque angle de la pose rendue dans `domaines(p)` | **mécanique** : les butées dessinées de B5 (et celles de Cooney pour la CMC du pouce) |
+| marge CMC | recherche dans le domaine réduit de 5° | **règle de Pepper** (FR3DV2-26 § 10.11, point 3) |
+| interpénétration | aucune, sur les pièces posées | **mécanique** |
+
+**Aucun terme ne vient de la silhouette.** Rien n'est déplacé : 10⁻³ cm, 0,05 cm, 90°, 5°, les butées actuelles.
+
+**Ce qui doit être étendu pour que le verdict ne soit pas aveugle** : `angles_de_pose` et `domaines` doivent porter
+**les angles d'arche** (déroulés du couplage, comme l'IPD l'est de `t`), avec leurs butées. Sans cela, une pose qui
+sort de la butée de l'arche passerait `controle_pince_dans_butees`. Un test rouge l'exige (une pose d'arche hors
+butée fait échouer le contrôle), écrit **avant** la géométrie.
+
+**Question ouverte (Pepper)** : la marge de 5° du § 10.11 s'applique-t-elle aussi à la butée de l'arche (l'opposition
+cherchée dans un domaine d'arche réduit de 5°) ? Par analogie avec la CMC du pouce, oui ; ce document ne le décide pas.
+
+### 1.4 Les deux tests de `test_main.py` (lignes 482 et 491) — ce qu'ils vérifient, pourquoi ils échouent, quand ils passent
+
+**Ce qu'ils vérifient aujourd'hui** (`TestOppositions._contrat`, lignes 498–503). Pour `d` = `"annulaire"` (ligne 482)
+puis `"auriculaire"` (ligne 491), pour chaque `k` ∈ {0,9 ; 1,0 ; 1,1} :
+`p = B5.avec_longueur(B5.PARAMS.longueur_main * k)`, `s = cm.resoudre_opposition(d, "L", p)` (marge CMC 5° par
+défaut), puis `assertEqual(cm.controle_opposition(s, p), [])`. Côté gauche seulement. Les deux sont marqués
+`@unittest.expectedFailure` ; un succès inattendu fait échouer la suite (`build.py` le compte comme un échec), et
+l'étape de build **B5 5 bis** lève une erreur si une opposition **passe**. État vérifié à `484dd3d`, à l'écriture de
+ce document : `python -m unittest tests.test_main.TestOppositions -v` → 5 tests, `OK (expected failures=2)` — les
+deux de FR3DV2-27, et eux seuls (aucun chiffre d'opposition n'est relevé ici).
+
+**Pourquoi ils échouent.** Le premier manquement est `non atteinte (résidu … cm)` : le pouce n'atteint pas le bout du
+doigt visé, la flexion de CMC est au coin du domaine réduit (§ 0.1). Comme la solution n'est pas exacte, `controle_opposition`
+n'examine ni les butées ni l'interpénétration (elles ne sont lues que pour une pose exacte), et le face à face
+s'ajoute s'il est ≥ 90°. Avec le modèle du code avant P1, la pose la plus proche est à 83–84° (annulaire) et 80–81°
+(auriculaire) de face à face (§ 11.9) : **seule la portée manque à ce modèle-là**. Sur B5 actuel, M0 le redira.
+
+**À quelle condition ils passent, à la fin du ticket.** Les deux à la fois, à chacune des trois longueurs, côté
+gauche, avec `resoudre_opposition` à ses valeurs par défaut :
+
+1. la pose rendue est **exacte** (résidu < 10⁻³ cm) ;
+2. son face à face est **< 90°** ;
+3. tous ses angles — y compris **ceux de l'arche**, déroulés — sont dans `domaines(p)` ;
+4. aucune paire de pièces posées ne s'interpénètre (pièces de l'arche comprises, avec les exclusions de leurs axes).
+
+Rien d'autre ne change dans ces tests : **le corps de `_contrat` et ses assertions restent mot pour mot**. Le jour où
+ils passent, **dans le même commit** que la géométrie qui les fait passer (sinon la suite casse sur un succès
+inattendu) : les deux décorateurs `@unittest.expectedFailure` sont retirés ; la phrase « ÉCHEC ATTENDU … » de leurs
+docstrings et les chiffres périmés (§ 0.3) sont remplacés par la référence au document de FR3DV2-27 ; **B5 5 bis**
+redevient un contrôle ordinaire (un manquement = une erreur), comme l'a fait FR3DV2-30 § 20.4 pour ses propres
+marqueurs. Vérifié par `python -m unittest tests.test_main` (aucun échec attendu, aucun succès inattendu) puis le build
+complet.
+
+S'ils ne passent pas avec la géométrie retenue, **ils restent marqués**, le manquement est publié avec son chiffre, et
+rien n'est affaibli pour les faire passer (ni le seuil de 90°, ni la marge, ni les butées du pouce).
+
+### 1.5 Ce que la nouvelle mesure garde, ce qu'elle change
+
+| | gardé | changé |
+|---|---|---|
+| grandeur | sphères de bout, résidu à 0,05 cm le long de l'axe du doigt, face à face, interpénétration | résidu aussi publié en vecteur (diagnostic) |
+| inconnues | 4 (option A) | l'angle d'arche entre dans la pose, par couplage |
+| domaine | butées du pouce (±26,5°, 27 / 18°, pronation 27°), marge 5°, butées des doigts | + la butée d'arche |
+| longueurs | × 0,9 / 1,0 / 1,1 | — |
+| doigts | index (contrat pince), annulaire, auriculaire (contrats) | + majeur, pour lecture |
+| référence chiffrée | — | **M0 sur `484dd3d`**, pas les chiffres d'avant P1 |
+
+**Contradiction avec des chiffres commités : aucune.** Les chiffres du tableau 0.1 décrivent des modèles antérieurs
+(longueur 17,2333, d'autres lois et d'autres arcs) ; la nouvelle mesure ne les recalcule pas, elle mesure un autre
+modèle. La seule chose que ce document **retire** aux chiffres commités est leur rôle de référence pour FR3DV2-27.
+
+---
+
+## 2. La géométrie d'arche proposée
+
+### 2.1 B5 aujourd'hui : une paume plate et rigide
+
+`fr3d/articulations/b5_main.py`, `_pieces_gauche` : l'os `main` porte **une plaque** (`paume`, de `debut_paume` = 2,7 cm
+au pont MCP le plus proche, largeur des quatre chapes, épaisseur `epaisseur_paume`), **une barre par métacarpien**
+(`<doigt>_mc`, rayon `rayon_mc` = 0,28, de la fin de la plaque à la MCP) et les **pièces femelles de chaque MCP**
+(axe, joues, pont). Les quatre MCP sont dans le plan de la paume (w = 0), à `u_mcp` (Buchholz, le majeur finit à
+`longueur_main`) et à `v_doigt` (entraxe). **Rien n'est mobile dans la paume** : la flexion de chaque doigt tourne
+autour de +v, dans des plans parallèles (c'est pourquoi le face à face est le même pour tous les doigts à `t` égal,
+`test_memes_inconnues_et_meme_residu`).
+
+### 2.2 La proposition : deux rayons mobiles, un axe chacun, à la base du métacarpien
+
+- **Deux os nouveaux**, `annulaire_mc` et `auriculaire_mc` (noms selon `docs/CONVENTIONS.md` § 3), chacun en
+  **rotation autour d'un axe fixe dans la paume**, passant par la base du métacarpien (articulation
+  carpo-métacarpienne, CMC 4 et CMC 5 : u = `u_mcp(d)` − longueur du métacarpien de Buchholz, v = `v_doigt(d)`, w = 0).
+- **Chaque os porte** : la barre `<doigt>_mc`, les pièces femelles de la MCP du doigt (axe, joues, pont), et par la
+  chaîne, tout le doigt. Le doigt garde ses charnières, ses longueurs et ses butées **dans son propre repère**.
+- **Ce qui reste fixe** : l'os `main` avec les rayons 2 et 3 (index, majeur) — la voûte fixe de la main —, la CMC du
+  pouce et ses pièces.
+- **La plaque de paume** : elle couvre aujourd'hui les quatre rayons d'un tenant ; elle doit être **coupée** entre
+  le rayon 3 et le rayon 4 (partie radiale fixe sur `main` ; partie cubitale portée par les métacarpiens mobiles, ou
+  supprimée). Le dessin exact sort de M3 (§ 2.6).
+- **L'axe** : la flexion de la CMC amène la tête du métacarpien vers la paume (+w) ; un axe **oblique** (incliné dans
+  le plan de la paume par rapport à v) ajoute une composante vers le pouce (−v) et **incline le plan de flexion du doigt
+  vers le pouce**. L'obliquité de chaque axe est un **paramètre**, pris d'une source anatomique à lire et citer avant
+  l'écriture des butées (aucune n'est lue dans cette passe : ce document ne cite aucune amplitude de CMC 4 / 5), et
+  contrôlé par la lecture M2.
+- **Un degré de liberté d'arche**, CMC 5 plus que CMC 4 (FR3DV2-26 § 10.11, point 2) : un angle d'arche `a`,
+  CMC 5 = `a`, CMC 4 = `r · a` avec `r` < 1 (choix de conception, comme MCP = 0,90 t). Au repos, **`a` = 0** : la main
+  au repos est exactement celle d'aujourd'hui.
+- **Une charnière CMC par rayon**, du même dessin que les autres (femelle sur `main`, mâle sur le métacarpien), avec
+  ses butées sur des surfaces dédiées et le **jeu minimal de 0,03 cm** entre pièces en mouvement relatif (FR3DV2-30
+  § 18) — y compris entre les deux métacarpiens mobiles, qui ne tournent pas du même angle.
+
+### 2.3 Ce que ça change pour les oppositions
+
+- **Le pouce ne gagne rien** : ses axes, ses butées (±26,5°, 27 / 18°), sa loi et son orientation axiale ne bougent
+  pas. Tout le gain est **du côté du doigt visé**.
+- **Portée** : la flexion de CMC 4 / 5 amène la MCP — donc tout le doigt — vers la paume et, par l'obliquité, vers le
+  pouce : c'est le terme qui manque au § 0.1 (2,27–3,43 cm dans le dernier modèle mesuré).
+- **Orientation** : l'axe oblique incline le plan de flexion du doigt visé vers le pouce, ce qui baisse le face à face.
+  La lecture « CMC à 90° » (§ 0.1) dit que ce terme est **nécessaire** pour l'annulaire : de la portée seule laisse
+  l'annulaire par le côté.
+- **De combien** : ce document ne le chiffre pas. M2 (§ 2.6) donne, par doigt et par longueur, le plus petit angle
+  d'arche qui rend l'opposition conforme, en fonction de l'obliquité de l'axe.
+- **Effets de bord attendus, à mesurer et à dire** : le **poing** (`cm.poing`) si l'arche est couplée à `t` (option A)
+  — les rayons 4 et 5 se creusent quand les doigts se ferment ; le dégagement des doigts contre la cuisse
+  (`CONTACTS_ATTENDUS`, majeur) n'est pas concerné à `a` = 0.
+
+### 2.4 Les invariants, et comment chacun se vérifie
+
+À **`a` = 0**, la main doit être celle de `484dd3d`. Chaque invariant a sa vérification, écrite avant la géométrie :
+
+| invariant | valeur commitée | vérification |
+|---|---|---|
+| longueurs des phalanges et des métacarpiens | Buchholz × `longueur_main` ; auriculaire × 1,078172 | `test_doigt_entier_ne_deplace_ni_mcp_ni_proportions`, `test_facteur_doigt_entier_mesure`, inchangés |
+| butées des doigts longs | les 56 butées L + R (FR3DV2-30 § 15.4, § 17.5) | `mesurer_butee` / `mesurer_amplitudes`, identiques à `484dd3d`, mêmes paires au contact |
+| pince pouce-index | **86,83 / 84,64 / 82,56°**, marge CMC 5,00°, bouts 0,05 cm | identique (l'index n'a pas d'arche ; aucun os de la pince ne change) |
+| marge de sous-couche | **0,21 cm** | aucune section de charnière existante ne change |
+| jeu minimal | **0,03 cm** | `fr3d.checks.jeux` / `tests/test_jeu_minimal.py`, étendus aux paires nouvelles (CMC 4, CMC 5, mc 4 / mc 5) |
+| plancher de paroi | **0,10 cm** | s'applique aux charnières CMC nouvelles comme aux autres |
+| axe de flexion des doigts | +v à chaque charnière, au repos | **dans le repère de son os**, inchangé ; à `a` = 0, +v dans la paume, comme aujourd'hui ; à `a` ≠ 0, il tourne avec le métacarpien — c'est le but, pas une violation |
+| main au repos | `transformations_repos` | `a` = 0 dans `ANGLES_REPOS` ; `tests/test_pose_repos_pouce.py` et sa liste de scènes |
+| recalage B5 sur la silhouette | dernier artefact publié | rejoué à `a` = 0 : identique |
+
+Ce qui **n'est pas** un invariant, et se dit : le poing (option A), et l'ensemble des pièces de B5 (la plaque coupée,
+les pièces de CMC nouvelles, l'os porteur des pièces des rayons 4 et 5) — leur SHA change ; c'est la **géométrie posée
+au repos** des pièces existantes qui doit rester identique, hors de la plaque.
+
+### 2.5 La contrainte nouvelle : toucher un rayon périme `enveloppes.json`
+
+**Règle, écrite noir sur blanc** : toucher un rayon de phalange (`Parametres.rayons`) **périme `enveloppes.json`** ;
+toute modification de rayon s'accompagne d'une **régénération des enveloppes dans le même commit**.
+
+**L'arche touche-t-elle un rayon ?** Telle que proposée, **non** : ni `rayons`, ni `rayon_mc`, ni une section de
+charnière existante. **Mais elle périme quand même `enveloppes.json`**, et l'empreinte ne le verrait pas :
+
+- elle change **l'os porteur** des pièces des rayons 4 et 5 (barre `_mc`, femelles de la MCP : `main` → nouvel os),
+  **la plaque** `paume`, et **ajoute des pièces** (charnières CMC) ; les enveloppes sont calculées par segment
+  (`main.L`, `doigts.L`, …) à partir des pièces de B5 ;
+- l'empreinte v3 (FR3DV2-30 § 12, § 20.1) couvre les **champs de charnière** de `Parametres` ; elle **ne couvre pas**
+  « `rayon_mc`, paume, le code qui construit les pièces » (`fr3d/checks/enveloppes.py`, commentaire de l'empreinte).
+  Un `enveloppes.json` calculé sans l'arche passerait le contrôle « FR3DV2-30 — 10 ».
+
+D'où, pour FR3DV2-27 :
+
+1. **La règle est étendue** : tout commit qui change une pièce de B5 au repos, son os porteur, un rayon ou une échelle
+   de charnière **porte dans le même commit** `enveloppes.json` régénéré par la voie normale
+   (`fr3d/blender/enveloppes_lancer.py`, cache neuf — 5 230 s au dernier passage, FR3DV2-30 § 20.3), la vue
+   (`python -m fr3d.checks.enveloppes --vue`), et le contrôle « FR3DV2-30 — 10 » vert.
+2. **L'angle mort est fermé avant la géométrie** (proposition, à Pepper) : une composante d'empreinte v4,
+   `ossature_main` — la liste triée (pièce, os) de B5 et le SHA de la géométrie de ses pièces au repos —, avec la
+   preuve qu'elle mord sur le protocole de FR3DV2-30 § 20.1 (la v3 ne bouge pas quand la plaque est coupée, la v4
+   bouge). Commit séparé, **avant** celui de l'arche, avec sa propre régénération (empreinte seule, contenu identique,
+   comme § 20.3).
+3. **Une seule régénération pour la géométrie** : l'arche et l'échelle de la MCP de l'auriculaire (§ 3, si elle
+   change) entrent dans **le même commit de géométrie**, régénération comprise — pas deux régénérations de 1 h 30.
+   Les états intermédiaires de dessin ne sont **pas** commités : ils vivent dans les lectures (M2, M3) qui posent l'arche
+   **virtuellement**, dans le script de mesure, sans toucher B5.
+4. **Le balayage des enveloppes et l'arche** : les poses des enveloppes (FR3DV2-26 § 2.3, « rien de neuf, rien de
+   retiré ») n'ont pas d'angle d'arche. Deux options, à Pepper : `a` = 0 dans toutes les poses d'enveloppe (l'enveloppe
+   ne couvre pas le creusement de la paume : dette dite), ou l'arche balayée comme une articulation de plus (le plan des
+   paires change, le coût aussi). Et l'affectation des nouveaux os aux segments (`main.L` ou `doigts.L`).
+
+### 2.6 L'ordre des travaux, et ce qui se mesure avant de dessiner
+
+**Mesurable sur B5 actuel sans rien toucher** (scripts de mesure et artefacts nouveaux, dans des commits après
+celui-ci ; aucun paramètre de B5 ne change) :
+
+- **M0 — la ligne de base.** Les deux oppositions sur `484dd3d`, aux trois longueurs, avec le diagnostic du § 1.1
+  (résidu en vecteur dans le repère de la paume, bornes actives, face à face, pose). Remplace le tableau 0.1 comme
+  référence.
+- **M1 — le majeur et l'index**, même solveur, pour lecture : le gradient de portée d'un rayon à l'autre.
+- **M2 — l'arche virtuelle.** Dans le script de mesure seulement : une rotation rigide autour d'un axe candidat passant
+  par la base du métacarpien est appliquée aux transformations de la chaîne du doigt visé (`<d>_p1` … `<d>_p3`,
+  et ses femelles de MCP) ; grille d'obliquité de l'axe × angle d'arche ; à chaque point, le problème à 4 inconnues
+  résolu. Résultat : par doigt et par longueur, **le plus petit angle d'arche conforme** (sans l'interpénétration,
+  rapportée à part — les pièces ne sont pas encore coupées), et sa sensibilité à la position du centre de CMC (base
+  du métacarpien de Buchholz ou début de la barre `_mc`).
+- **M3 — la carte des collisions** de M2 : quelles pièces actuelles la rotation virtuelle traverse (la plaque, la barre
+  et les joues du rayon voisin, la MCP du majeur). C'est ce qui dit où couper la plaque et quel jeu donner.
+- **M4 — la peau** : le recalage de FR3DV2-26 § 8 rejoué **en lecture** avec l'arche comme articulation de plus à
+  l'étape 2 (domaine élargi, comme les autres) : la paume de la silhouette est-elle creusée au repos ? Il donne aussi
+  une lecture de l'axe du 5ᵉ métacarpien (§ 3.2).
+- **M5 — la source** : les amplitudes et les axes des CMC 4 et 5, lus et cités (une source, ses tableaux), avant
+  qu'une butée ne soit écrite.
+
+**L'ordre.**
+
+1. Ce document (seul).
+2. M0 à M5, et la lecture de la MCP de l'auriculaire (§ 3), **mesures seules**, chiffres publiés dans une section
+   ajoutée à ce document.
+3. Décisions de Pepper (§ 4).
+4. La méthode de la géométrie retenue (axes, couplage, butées, coupe de la plaque, tests rouges de la butée d'arche et
+   de l'extension de `domaines`), commitée **avant** son code.
+5. Empreinte v4 (§ 2.5, si retenue), avec sa régénération.
+6. **Le commit de géométrie** : B5, tests, invariants du § 2.4 vérifiés, `enveloppes.json` régénéré, scène des mains
+   rejouée (`mesures_b5.json`) ; et, si les deux oppositions passent, les marqueurs retirés dans ce même commit (§ 1.4).
+7. Le build complet, une fois.
+
+---
+
+## 3. L'échelle provisoire de la MCP de l'auriculaire (0,87)
+
+### 3.1 Rappel
+
+FR3DV2-30 § 15.4 : la MCP de l'auriculaire reçoit **`s` = 0,87, provisoire**, le facteur de sa voisine l'annulaire, par
+la règle « un doigt plus fin ne peut pas exiger une charnière plus grande » — **ce n'est pas une mesure**. Parce que
+**P1 n'est pas lisible sur la peau sous la palmure** (§ 13.3 : 0,3 / 0,1 cm de plans complets, G / D, pour 0,75 cm
+exigés ; la branche de peau commence 0,66 / 0,34 cm avant l'IPP de B5 ; l'axe de P2, fléchi de 20 à 24°, ne peut pas
+le remplacer). Les deux autres lectures de la station ne concluent pas : **`base` −0,084 (G) / 0,264 (D)**,
+**`poignet_base` −0,198 / −0,124** (§ 13.5) ; et `base` diffère d'une bande géodésique entre les deux côtés (§ 13.2).
+Les cas de jeu 5 et 9b de l'auriculaire sont « non mesurables » (§ 18.8).
+
+### 3.2 La méthode pour la reprendre
+
+La définition ne change pas (FR3DV2-30 § 6.1 : B5 au repos, l'axe du métacarpien est le prolongement de l'axe de P1 ;
+la station sur cet axe). Ce qui manque, c'est **une lecture de l'axe** qui ne passe pas par la peau de P1. Deux
+lectures, **indépendantes l'une de l'autre** :
+
+- **(a) L'axe du 5ᵉ métacarpien lu sous la paume, sur la peau de la main.** Le 5ᵉ métacarpien porte le bord cubital
+  de la main. Sur des **sections planes de la peau de la paume** (même outil qu'au § 13.3 : section exacte des
+  triangles par le plan normal à l'axe courant, plans complets seulement), du plan du poignet à la commissure
+  annulaire-auriculaire, au pas de 0,10 cm : dans chaque section, le point du **bord cubital** (le point extrême de la
+  section dans une direction fixée par la méthode révisée, entre +v et le dos de la main — le dos, où le métacarpien est
+  sous la peau, plutôt que l'éminence hypothénar) ; droite des moindres carrés de ces points ; itération sur l'axe
+  courant comme au § 13.3. L'axe de P1 de l'auriculaire est **pris parallèle à cet axe et passant par `B`**, la base de
+  la branche (§ 13.1) — c'est l'hypothèse de la définition (le métacarpien prolonge P1 au repos), appliquée dans
+  l'autre sens.
+- **(b) B5 posé par le recalage de la main** (FR3DV2-26 § 8). L'axe du métacarpien de l'auriculaire de B5, après le
+  repère rigide (Kabsch sur W et les quatre MCP) et, avec M4, l'angle d'arche lu. **Limite à dire** : la MCP de
+  l'auriculaire de la silhouette (`MCP_s`) y est tirée de l'axe proximal `L_f`, lu sur **les 2,0 premiers cm de la
+  branche après la séparation** (§ 8.2) — pour l'auriculaire, la branche commence 0,66 / 0,34 cm avant l'IPP de B5 :
+  `L_f` mélange P1 et P2. Le recalage pose donc l'auriculaire **par le modèle** (Kabsch répartit l'écart sur cinq
+  points) plus que par sa peau : c'est une lecture de B5, pas de la silhouette.
+
+### 3.3 Comment on prouve que la lecture est bonne (critères écrits avant les chiffres)
+
+Aucun seuil nouveau : ce sont ceux de FR3DV2-30 § 13.
+
+1. **Convergence** : la lecture (a) converge (dernière itération et résidu des points à la droite publiés, comme au
+   § 13.3).
+2. **Symétrie** : avec la lecture, l'écart d'excès G − D de la MCP de l'auriculaire est **sous l'asymétrie miroir de la
+   silhouette, 0,058 cm** — le critère qui a validé la lecture `p1` des trois autres MCP (§ 13.4).
+3. **Stabilité** : le verdict (tient / ne tient pas) ne change pas quand la station bouge de **± 0,3 cm** (la colonne
+   du § 13.5).
+4. **Accord** : (a) et (b) donnent **le même verdict des deux côtés**. Si elles divergent, aucune n'est retenue — c'est
+   le cas « illisible » du § 3.4.
+
+### 3.4 Ce qui arrive selon le résultat
+
+- **Lisible (1 à 4 tenus)** : `s` de l'auriculaire par **la règle d'échelle du § 15.4** (grille `s*` au pas de 0,01,
+  monotonie vérifiée, plancher de paroi 0,10 cm, jeu à la voisine, marge 0,21) ; les cas de jeu 5 et 9b deviennent
+  mesurables. `echelles_charnieres` change → l'empreinte change → **régénération** dans le commit de géométrie de
+  l'arche (§ 2.5, point 3), pas à part.
+- **Illisible** : deux issues, **la décision est à Pepper** :
+  - (α) **reste provisoire et documentée**, comme aujourd'hui, limite connue, avec la raison (et la lecture qui a
+    échoué) ;
+  - (β) **se tranche comme règle de conception** : « l'auriculaire reçoit l'échelle de l'annulaire » devient une règle
+    écrite (pas une mesure), épinglée par un test d'égalité des deux facteurs ; le mot « provisoire » disparaît, la
+    raison reste.
+  **Ce qui décide** : si l'arche change la MCP de l'auriculaire (M4 : une paume creusée au repos déplace la station ;
+  ou la coupe de la plaque touche ses joues), la question se repose sur la nouvelle géométrie et (α) s'impose jusqu'à
+  la remesure ; sinon, (β) est possible.
+- **Dans l'ordre des travaux** : la lecture se fait à l'étape 2 (§ 2.6), **avant** le dessin, pour que le commit de
+  géométrie porte la valeur finale de `s` et une seule régénération.
+
+---
+
+## 4. Ce qui reste ouvert — les choix de Pepper
+
+1. **Comment l'arche entre dans l'opposition** : couplée au `t` du doigt visé (A, recommandée, 4 inconnues), 5ᵉ
+   inconnue (B), ou autre (§ 1.2) ; et si couplée, le rapport.
+2. **La marge de 5° sur la butée d'arche** dans la recherche (§ 1.3).
+3. **Le majeur** : lecture seulement, ou contrat (§ 1.1).
+4. **La géométrie** : obliquité des axes CMC 4 / 5, rapport `r` entre CMC 4 et CMC 5, butées (après M2 et la source
+   M5) ; coupe de la plaque de paume (après M3).
+5. **L'empreinte v4** `ossature_main` avant la géométrie (§ 2.5, point 2).
+6. **Les enveloppes et l'arche** : `a` = 0 dans les poses d'enveloppe (dette) ou l'arche balayée ; segment des nouveaux
+   os (§ 2.5, point 4).
+7. **Le poing** sous l'option A : accepter qu'il change (et le republier), ou découpler l'arche dans le poing.
+8. **La MCP de l'auriculaire** si la lecture reste illisible : (α) provisoire documentée, ou (β) règle de conception
+   (§ 3.4).
+
+## 5. Ce que ce document ne fait pas
+
+- Il ne modifie ni B5, ni un test, ni un seuil, ni un artefact ; il ne régénère rien et ne lance pas de build.
+- Il ne calcule aucun chiffre : ni la portée qu'il faut, ni un angle d'arche, ni une échelle.
+- Il ne lit aucune source anatomique sur les CMC 4 et 5 (M5) et n'écrit aucune amplitude.
+- Il ne traite pas les limites connues hors de la portée des oppositions : le contact bras / cuisse à 12,49° pour
+  17,57° (FR3DV2-26 § 11.11, qui cite FR3DV2-27 comme une reprise possible — à revoir après M4, pas avant), le
+  `mesures_b5.json` et les lignes de base.
