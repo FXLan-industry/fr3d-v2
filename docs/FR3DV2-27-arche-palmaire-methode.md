@@ -916,3 +916,96 @@ Buchholz, × 1,0 et × 1,1, à 40°) ; auriculaire — `auriculaire_mcp_pont / p
   (décision 3) ; M3 ne trouve aucun conflit avec la MCP du majeur.
 - **Le couplage des deux rayons (`r`)** et le jeu de 0,03 cm entre `annulaire_mc` et `auriculaire_mc` : à mesurer une
   fois `r` décidé.
+
+---
+
+## 8. Les trois conventions de M2, prouvées sur un cas lisible
+
+**Le doute (Pepper)** : dans une vraie main, la flexion des métacarpiens 4 et 5 **aide** l'opposition vers l'annulaire
+et l'auriculaire, elle ne l'aggrave jamais. M2 dit qu'à β = 0 l'arche augmente le résidu (§ 7.6). Avant d'admettre cette
+conclusion, les trois conventions dont elle dépend sont vérifiées **sur le code**, pas sur sa documentation.
+
+`python -m fr3d.checks.conventions_arche` → `fr3d/articulations/conventions_arche.json` (< 1 s ; lecture seule, B5
+inchangé ; l'arche virtuelle est celle de `mesure_arche`, même `installer_arche`).
+
+**Anomalie : aucune.** Les trois conventions sont justes ; les chiffres de M2 se lisent tels qu'ils sont publiés.
+
+### 8.1 Le signe du résidu : « pouce − cible »
+
+`cm._residu` (`fr3d/checks/main.py`, ligne 437) rend `sub(q["pouce"], cible)`. Vérifié sur la pose de M0 de
+l'auriculaire × 1,0 (t = 52,473°, CMC 21,5 / 22,0°, flexion du pouce 46,841°), en recalculant les deux différences à
+partir de `cm.bouts` :
+
+| | u | v | w (cm) |
+|---|---|---|---|
+| centre du pouce | 8,3217 | −0,1804 | 5,5161 |
+| cible (devant le bout de l'auriculaire) | 7,4911 | 2,6250 | 6,6888 |
+| **résidu rendu par le code** | **+0,8307** | **−2,8054** | **−1,1727** |
+| pouce − cible | +0,8307 | −2,8054 | −1,1727 |
+| cible − pouce | −0,8307 | +2,8054 | +1,1727 |
+
+Écart du résidu rendu à « pouce − cible » : **0** ; à « cible − pouce » : 6,30 cm (deux fois sa norme). Cible avancée
+du résidu, même pose : distance au pouce **0**. **Le résidu est le déplacement qui manque à la cible**, donc au bout
+du doigt : v < 0 = vers le pouce, w < 0 = vers le dos. C'est ce que disent le § 7 et le tableau de M0.
+
+### 8.2 Le sens de +w : palmaire
+
+Trois ancrages indépendants de M2 :
+
+- **(a) le repère de B4** (`b4_poignet.repere_gauche`) : w = (−0,966 ; 0 ; −0,259). La main gauche est à x = +19,75 cm ;
+  w pointe vers le plan médian du corps (x = 0), c'est-à-dire vers la cuisse : le côté de la **paume**, main pendante
+  en position neutre (la paume contre la cuisse, FR3DV2-26). Le repère (u, v, w) est indirect : (u × v) · w = −1
+  (déjà écrit dans `mesure_arche`).
+- **(b) la flexion d'un doigt** : t = +30° (le côté des butées dessinées : MCP jusqu'à 90,5°, extension −0,5°)
+  déplace le bout de l'auriculaire de (u ; v ; w) = (−2,929 ; 0 ; **+5,541**) cm. Un doigt se fléchit vers la paume.
+- **(c) le neutre du pouce**, mesuré sur la peau (FR3DV2-26 § 10.8, `pouce_neutre_palmaire_deg` = +23,8°) : le
+  métacarpien du pouce au repos a la direction (0,725 ; −0,558 ; **+0,404**) — le pouce est devant le plan de la paume.
+
+**+w = palmaire.** Le texte des § 1.1 et § 7 (« w palmaire ») est juste.
+
+### 8.3 Le sens de rotation : un angle d'arche positif fléchit le métacarpien vers la paume
+
+- `B5.rotation` est **directe** (règle de la main droite) : +90° autour de z amène x sur +y (0 ; 1 ; 0).
+- À β = 0, l'axe d'arche est **+v**, le même vecteur que l'axe de flexion des doigts (`B5.transformations`, `k =
+  r["v"]`), et le même signe : un angle d'arche positif tourne le métacarpien **dans le sens de la flexion des
+  doigts** — la tête va vers +w (paume). Avec un repère indirect, une rotation directe d'angle +a autour de +v envoie u
+  vers v × u = +w : le calcul à la main et le code disent la même chose.
+- À β = 90°, l'axe est −u ; à a = +10°, la normale palmaire w devient (0 ; **−0,174** ; 0,985) : la face palmaire du
+  rayon tourne **vers le pouce** (−v), et le bout de l'auriculaire fléchi à t = 60° gagne −1,06 cm en v. Le signe des
+  angles de M2 à β = 90° est donc le sens qui sert l'opposition. Son nom anatomique (pronation ou supination de la
+  source) n'est pas rapproché ici : la source n'est lue qu'en amplitude (§ 7.6).
+
+### 8.4 Le cas de contrôle : la CMC 5 seule, 10° de flexion
+
+β = 0, a = +10°, l'auriculaire au repos (t = 0), le pouce au neutre, rien d'autre ne bouge. Déplacement du **centre
+du bout de l'auriculaire** (cm), et le même calcul à la main (rotation de 10° autour d'un axe ∥ v passant par le
+centre de CMC ; L = distance du centre au bout le long de u : Δu = L (cos 10° − 1), Δv = 0, Δw = L sin 10°) :
+
+| centre de CMC | L (cm) | Δu | Δv | Δw | à la main (Δu ; Δv ; Δw) |
+|---|---|---|---|---|---|
+| **Buchholz** (u = 1,309) | 13,5195 | **−0,205** | **0** | **+2,348** | −0,205 ; 0 ; +2,348 |
+| barre (u = 5,743) | 9,0855 | −0,138 | 0 | +1,578 | −0,138 ; 0 ; +1,578 |
+
+**Lecture** : 10° de flexion de la CMC 5 portent le bout de l'auriculaire de **2,35 cm vers la paume**, de 0,21 cm
+vers le poignet, et de **rien vers le pouce**. Code et calcul à la main identiques au 1/1000 de cm.
+
+**La même flexion posée sur l'opposition de M0** (× 1,0, Buchholz ; angles du pouce et du doigt de M0 gardés) : le
+résidu (pouce − cible) passe de (+0,831 ; −2,805 ; −1,173) à (+2,086 ; −2,805 ; −2,145), soit **3,15 → 4,10 cm**. La
+composante v ne bouge pas (l'axe de flexion n'a pas de composante qui mène vers le pouce) ; w s'aggrave parce que la
+cible est **déjà plus palmaire que le pouce** (w 6,69 contre 5,52 cm) et que la flexion l'y enfonce davantage.
+
+### 8.5 Ce que la vérification dit de M2
+
+**Les trois conventions sont justes : la conclusion de M2 (« l'arche seule ne suffit pas ») est admise.** Aucun chiffre
+de M2 n'est à redire. Les angles négatifs ne sont **pas** balayés : la vérification ne laisse pas de doute qui le
+demande (consigne : diagnostic seulement, et seulement en cas de doute).
+
+Ce qui réconcilie M2 et l'anatomie, en lecture : le manque principal de M0 est **en v** (−2,81 cm : le pouce n'arrive
+pas au bord cubital), et une flexion autour d'un axe parallèle à v **ne produit aucun déplacement en v** (8.4). Elle
+ne peut aider que par l'obliquité de l'axe (β > 0, la composante vers le pouce) — ce que M2 trouve (β ≥ 60°). Quant à
+w, le manque est **du côté du pouce** : la cible est plus palmaire que lui, et l'abduction de CMC du pouce (celle qui
+le porte devant la paume) est sur la borne haute de son domaine réduit (22,0°) dans les six cas de M0 et dans les
+44 poses conformes de M2.
+
+**La suite (pas dans cette session)** : l'audit des butées de la CMC du pouce contre leur source — les arcs du code
+(flexion ±26,5°, abduction 27 / 18°, pronation 27°) comparés aux arcs publiés, **sans rien changer**.
