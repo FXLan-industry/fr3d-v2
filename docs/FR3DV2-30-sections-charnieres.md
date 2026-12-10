@@ -1099,3 +1099,27 @@ Clé `echelle.ipp` (B5 au départ : aucune échelle ; marge 0,21 ; 96 s). Excès
   CMC, poing, pince) : aucune ; `controles_propres` L / R : vides.
 - **Pincement** après la famille : **86,83 / 84,64 / 82,56°** (× 0,9 / 1,0 / 1,1), marge CMC **5,00°**, résidu
   ≤ 2·10⁻⁶ cm, dans les butées : **dans le domaine**, inchangé.
+
+### 15.3 Les quatre IPD (étape 4) — toutes sous le plancher : arrêt, rien n'est appliqué
+
+Clé `echelle.ipd` (B5 au départ : la famille IPP du § 15.2 ; 126 s). **Les quatre IPD demandent un `s` qui fait passer
+la paroi du tenon sous 0,10 cm** : conformément à la consigne, **aucune n'est mise à l'échelle**, pas même
+partiellement ; elles gardent la charnière dessinée.
+
+| charnière | `s*` (0,001) | `s` (règle) | excès à `s` = 1 (G / D) | excès à `s` (G / D) | où | **épaisseur min. à `s`** (paroi du tenon) | diamètre d'axe à `s` | excès au plancher, `s` = 0,59 (pire côté) |
+|---|---:|---:|---|---|---|---:|---:|---:|
+| index IPD | 0,510 | 0,51 | 0,366 / 0,362 | −0,000 / −0,005 | diagonal palmaire | **0,087** | 0,102 | 0,060 |
+| majeur IPD | 0,538 | 0,53 | 0,336 / 0,347 | −0,017 / −0,006 | diagonal dorsal | **0,090** | 0,106 | 0,039 |
+| annulaire IPD | 0,455 | 0,45 | 0,409 / 0,408 | −0,004 / −0,006 | diagonal dorsal | **0,077** | 0,090 | 0,101 |
+| auriculaire IPD | 0,339 | 0,33 | 0,478 / 0,495 | −0,022 / −0,007 | diagonal palmaire | **0,056** | 0,066 | 0,188 |
+
+(cm, marge 0,21 ; plancher atteint à `s` = 0,588.) Ce que ça dit :
+- **Aucune IPD ne tient sans casser le plancher**, et il ne s'en faut pas de peu : au plancher (`s` = 0,59), il reste
+  0,04 (majeur) à 0,19 cm (auriculaire) d'excès. L'auriculaire demanderait une charnière au tiers.
+- **Autre limite, au-delà du plancher** : P3 (rayon 0,22) passe entre les joues depuis le tenon ; l'écart des joues
+  (`j0·s` = 0,35·`s`) lui serait inférieur pour tout `s` < 0,63 — aux `s` demandés (0,33 à 0,53), la phalange
+  traverserait les joues. Une IPD à l'échelle demanderait donc aussi une phalange plus fine près de l'articulation.
+- **Pincement** : B5 n'a pas bougé à cette étape (252 pièces identiques à l'étape 3) : il reste **86,83 / 84,64 /
+  82,56°**, marge 5,00°.
+- **À la décision de Pepper** (§ 15.6) : la marge des IPD, ou un plancher plus bas, ou un autre dessin de charnière pour
+  les IPD (la paroi du tenon est la pièce qui limite).
