@@ -48,6 +48,8 @@ def tests() -> list[str]:
     suite = unittest.defaultTestLoader.discover(str(RACINE / "tests"), top_level_dir=str(RACINE))
     res = unittest.TextTestRunner(verbosity=1, stream=sys.stdout).run(suite)
     out = [f"{t.id()} : échec" for t, _ in res.failures] + [f"{t.id()} : erreur" for t, _ in res.errors]
+    # un échec attendu qui passe est un échec (FR3DV2-30) : il force à retirer le marqueur
+    out += [f"{t.id()} : succès inattendu d'un échec attendu" for t in res.unexpectedSuccesses]
     if res.testsRun == 0:
         out.append("aucun test trouvé")
     return out
@@ -152,6 +154,10 @@ def controles_enveloppes(b: Build, rapport: dict):
     etape("FR3DV2-26 — 9. main.L et doigts.L : enveloppes surfaciques (statut, poches, prudence, poses de la table)",
           ce.controle_surfacique(art, json.loads((RACINE / ce.REGLE_SURFACE["artefact_arret"]).read_text(encoding="utf-8"))
                                  if (RACINE / ce.REGLE_SURFACE["artefact_arret"]).is_file() else None))
+    # FR3DV2-30 : empreinte des paramètres de charnière (v3 : charnières, méplats des phalanges, jeu minimal). Contrôle
+    # ordinaire depuis la régénération sur 08aa471 (doc § 20.3-20.4) : un écart est une erreur — régénérer.
+    etape("FR3DV2-30 — 10. empreinte des paramètres de charnière (tous les champs de charnière de B5, par "
+          "introspection) = celle du build", ce.controle_empreinte_charnieres(art))
     vue =(RACINE / ce.VUE).read_text(encoding="utf-8") if (RACINE / ce.VUE).is_file() else None
     etape("FR3DV2-24 — vue de la carte des épaisseurs régénérée et identique",
           ([f"{ce.VUE} : {'identique' if vue == ce.vue_texte(art) else 'DIFFÉRENTE ou absente'}"],

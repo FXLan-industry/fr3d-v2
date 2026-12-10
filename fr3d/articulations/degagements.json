@@ -26397,14 +26397,14 @@
   "B5_main": {
    "L": {
     "annulaire_ipd_extension": {
-     "FR2_sq_main_annulaire_ipd_tenon.L / FR2_sq_main_majeur_ipd_pont.L": {
+     "FR2_sq_main_annulaire_p3.L / FR2_sq_main_majeur_p2.L": {
       "module": "B5_main",
       "cote": "L",
       "mouvement": "annulaire_ipd_extension",
-      "paire": "FR2_sq_main_annulaire_ipd_tenon.L / FR2_sq_main_majeur_ipd_pont.L",
+      "paire": "FR2_sq_main_annulaire_p3.L / FR2_sq_main_majeur_p2.L",
       "cible": "main",
-      "cm": 0.9,
-      "H": 0.00562,
+      "cm": 1.28,
+      "H": 0.008,
       "butee_deg": 0.5,
       "combinee": null,
       "temoins": "à mesurer",
@@ -26423,7 +26423,7 @@
       "remplacees_par_fr3dv2_16": [],
       "partage": {
        "regle": "moitié chacune : deux coques face à face se partagent la marge à parts égales",
-       "par_coque_cm": 0.45
+       "par_coque_cm": 0.64
       },
       "incertitude_hanche": {
        "depend_du_centre_de_hanche": false,
@@ -26449,8 +26449,8 @@
       "mouvement": "annulaire_ipd_extension",
       "paire": "FR2_sq_main_annulaire_p3.L / FR2_sq_main_annulaire_p2.L",
       "cible": "main",
-      "cm": 0.9081,
-      "H": 0.00568,
+      "cm": 0.4925,
+      "H": 0.00308,
       "butee_deg": 0.5,
       "combinee": null,
       "temoins": "à mesurer",
@@ -26469,7 +26469,7 @@
       "remplacees_par_fr3dv2_16": [],
       "partage": {
        "regle": "moitié chacune : deux coques face à face se partagent la marge à parts égales",
-       "par_coque_cm": 0.4541
+       "par_coque_cm": 0.2462
       },
       "incertitude_hanche": {
        "depend_du_centre_de_hanche": false,
@@ -26491,15 +26491,15 @@
      }
     },
     "annulaire_ipd_flexion": {
-     "FR2_sq_main_annulaire_ipd_tenon.L / FR2_sq_main_majeur_ipd_pont.L": {
+     "FR2_sq_main_annulaire_p3.L / FR2_sq_main_majeur_p2.L": {
       "module": "B5_main",
       "cote": "L",
       "mouvement": "annulaire_ipd_flexion",
-      "paire": "FR2_sq_main_annulaire_ipd_tenon.L / FR2_sq_main_majeur_ipd_pont.L",
+      "paire": "FR2_sq_main_annulaire_p3.L / FR2_sq_main_majeur_p2.L",
       "cible": "main",
-      "cm": 0.9,
-      "H": 0.00562,
-      "butee_deg": 70.688,
+      "cm": 1.2912,
+      "H": 0.00807,
+      "butee_deg": 70.5,
       "combinee": null,
       "temoins": "à mesurer",
       "normale_monde": "à mesurer",
@@ -26507,7 +26507,7 @@
       "nature": "à mesurer",
       "course": "à mesurer",
       "minimum": {
-       "angle_deg": 70.688,
+       "angle_deg": 70.5,
        "au_milieu_de_course": "à mesurer"
       },
       "classe": "intrinsèque",
@@ -26517,7 +26517,7 @@
       "remplacees_par_fr3dv2_16": [],
       "partage": {
        "regle": "moitié chacune : deux coques face à face se partagent la marge à parts égales",
-       "par_coque_cm": 0.45
+       "par_coque_cm": 0.6456
       },
       "incertitude_hanche": {
        "depend_du_centre_de_hanche": false,
@@ -26528,7 +26528,7 @@
       "pose": {
        "doigts": {
         "annulaire": {
-         "ipd": 70.688
+         "ipd": 70.5
         }
        }
       },
@@ -26543,9 +26543,9 @@
       "mouvement": "annulaire_ipd_flexion",
       "paire": "FR2_sq_main_annulaire_p3.L / FR2_sq_main_annulaire_p2.L",
       "cible": "main",
-      "cm": 0.5223,
-      "H": 0.00326,
-      "butee_deg": 70.688,
+      "cm": 0.1671,
+      "H": 0.00104,
+      "butee_deg": 70.5,
       "combinee": null,
       "temoins": "à mesurer",
       "normale_monde": "à mesurer",
@@ -26553,7 +26553,7 @@
       "nature": "à mesurer",
       "course": "à mesurer",
       "minimum": {
-       "angle_deg": 70.688,
+       "angle_deg": 70.5,
        "au_milieu_de_course": "à mesurer"
       },
       "classe": "intrinsèque",
@@ -26563,7 +26563,7 @@
       "remplacees_par_fr3dv2_16": [],
       "partage": {
        "regle": "moitié chacune : deux coques face à face se partagent la marge à parts égales",
-       "par_coque_cm": 0.2611
+       "par_coque_cm": 0.0835
       },
       "incertitude_hanche": {
        "depend_du_centre_de_hanche": false,
@@ -26574,7 +26574,7 @@
       "pose": {
        "doigts": {
         "annulaire": {
-         "ipd": 70.688
+         "ipd": 70.5
         }
        }
       },
@@ -26585,14 +26585,14 @@
      }
     },
     "annulaire_ipp_extension": {
-     "FR2_sq_main_annulaire_ipd_axe.L / FR2_sq_main_majeur_ipd_pont.L": {
+     "FR2_sq_main_annulaire_p2.L / FR2_sq_main_majeur_ipp_axe.L": {
       "module": "B5_main",
       "cote": "L",
       "mouvement": "annulaire_ipp_extension",
-      "paire": "FR2_sq_main_annulaire_ipd_axe.L / FR2_sq_main_majeur_ipd_pont.L",
+      "paire": "FR2_sq_main_annulaire_p2.L / FR2_sq_main_majeur_ipp_axe.L",
       "cible": "main",
-      "cm": 0.6066,
-      "H": 0.00379,
+      "cm": 1.014,
+      "H": 0.00634,
       "butee_deg": 0.5,
       "combinee": null,
       "temoins": "à mesurer",
@@ -26611,7 +26611,7 @@
       "remplacees_par_fr3dv2_16": [],
       "partage": {
        "regle": "moitié chacune : deux coques face à face se partagent la marge à parts égales",
-       "par_coque_cm": 0.3033
+       "par_coque_cm": 0.507
       },
       "incertitude_hanche": {
        "depend_du_centre_de_hanche": false,
@@ -26627,21 +26627,66 @@
        }
       },
       "mesures": [
-       "articulation",
+       "articulation"
+      ],
+      "avant_apres": "non mesuré avant / après : la scène n'a pas de section avant_apres"
+     },
+     "FR2_sq_main_annulaire_p2.L / FR2_sq_main_annulaire_p1.L": {
+      "module": "B5_main",
+      "cote": "L",
+      "mouvement": "annulaire_ipp_extension",
+      "paire": "FR2_sq_main_annulaire_p2.L / FR2_sq_main_annulaire_p1.L",
+      "cible": "main",
+      "cm": 0.6712,
+      "H": 0.00419,
+      "butee_deg": 0.5,
+      "combinee": null,
+      "temoins": "à mesurer",
+      "normale_monde": "à mesurer",
+      "axe_repos": "à mesurer",
+      "nature": "à mesurer",
+      "course": "à mesurer",
+      "minimum": {
+       "angle_deg": 0.5,
+       "au_milieu_de_course": "à mesurer"
+      },
+      "classe": "intrinsèque",
+      "conditions": [],
+      "provisoire": false,
+      "pieces_provisoires": [],
+      "remplacees_par_fr3dv2_16": [],
+      "partage": {
+       "regle": "moitié chacune : deux coques face à face se partagent la marge à parts égales",
+       "par_coque_cm": 0.3356
+      },
+      "incertitude_hanche": {
+       "depend_du_centre_de_hanche": false,
+       "incertitude_cm": 1.59,
+       "sous_incertitude": false
+      },
+      "source": "fr3d/articulations/mesures_b5.json",
+      "pose": {
+       "doigts": {
+        "annulaire": {
+         "ipp": -0.5
+        }
+       }
+      },
+      "mesures": [
        "segment"
       ],
       "avant_apres": "non mesuré avant / après : la scène n'a pas de section avant_apres"
      }
     },
     "annulaire_ipp_flexion": {
-     "FR2_sq_main_annulaire_ipp_tenon.L / FR2_sq_main_auriculaire_ipd_joue_r.L": {
+     "FR2_sq_main_annulaire_ipp_tenon.L / FR2_sq_main_majeur_ipp_pont.L": {
       "module": "B5_main",
       "cote": "L",
       "mouvement": "annulaire_ipp_flexion",
-      "paire": "FR2_sq_main_annulaire_ipp_tenon.L / FR2_sq_main_auriculaire_ipd_joue_r.L",
+      "paire": "FR2_sq_main_annulaire_ipp_tenon.L / FR2_sq_main_majeur_ipp_pont.L",
       "cible": "main",
-      "cm": 0.9,
-      "H": 0.00562,
+      "cm": 1.0834,
+      "H": 0.00677,
       "butee_deg": 100.688,
       "combinee": null,
       "temoins": "à mesurer",
@@ -26660,7 +26705,7 @@
       "remplacees_par_fr3dv2_16": [],
       "partage": {
        "regle": "moitié chacune : deux coques face à face se partagent la marge à parts égales",
-       "par_coque_cm": 0.45
+       "par_coque_cm": 0.5417
       },
       "incertitude_hanche": {
        "depend_du_centre_de_hanche": false,
@@ -26686,8 +26731,8 @@
       "mouvement": "annulaire_ipp_flexion",
       "paire": "FR2_sq_main_annulaire_p2.L / FR2_sq_main_annulaire_p1.L",
       "cible": "main",
-      "cm": 0.3171,
-      "H": 0.00198,
+      "cm": 0.1562,
+      "H": 0.00098,
       "butee_deg": 100.688,
       "combinee": null,
       "temoins": "à mesurer",
@@ -26706,7 +26751,7 @@
       "remplacees_par_fr3dv2_16": [],
       "partage": {
        "regle": "moitié chacune : deux coques face à face se partagent la marge à parts égales",
-       "par_coque_cm": 0.1585
+       "par_coque_cm": 0.0781
       },
       "incertitude_hanche": {
        "depend_du_centre_de_hanche": false,
@@ -26728,14 +26773,14 @@
      }
     },
     "annulaire_mcp_extension": {
-     "FR2_sq_main_annulaire_ipp_axe.L / FR2_sq_main_auriculaire_ipd_pont.L": {
+     "FR2_sq_main_annulaire_ipp_axe.L / FR2_sq_main_majeur_ipp_pont.L": {
       "module": "B5_main",
       "cote": "L",
       "mouvement": "annulaire_mcp_extension",
-      "paire": "FR2_sq_main_annulaire_ipp_axe.L / FR2_sq_main_auriculaire_ipd_pont.L",
+      "paire": "FR2_sq_main_annulaire_ipp_axe.L / FR2_sq_main_majeur_ipp_pont.L",
       "cible": "main",
-      "cm": 0.6,
-      "H": 0.00375,
+      "cm": 0.8826,
+      "H": 0.00552,
       "butee_deg": 0.5,
       "combinee": null,
       "temoins": "à mesurer",
@@ -26754,7 +26799,7 @@
       "remplacees_par_fr3dv2_16": [],
       "partage": {
        "regle": "moitié chacune : deux coques face à face se partagent la marge à parts égales",
-       "par_coque_cm": 0.3
+       "par_coque_cm": 0.4413
       },
       "incertitude_hanche": {
        "depend_du_centre_de_hanche": false,
@@ -26770,7 +26815,52 @@
        }
       },
       "mesures": [
-       "articulation",
+       "articulation"
+      ],
+      "avant_apres": "non mesuré avant / après : la scène n'a pas de section avant_apres"
+     },
+     "FR2_sq_main_annulaire_p1.L / FR2_sq_main_annulaire_mc.L": {
+      "module": "B5_main",
+      "cote": "L",
+      "mouvement": "annulaire_mcp_extension",
+      "paire": "FR2_sq_main_annulaire_p1.L / FR2_sq_main_annulaire_mc.L",
+      "cible": "main",
+      "cm": 0.7893,
+      "H": 0.00493,
+      "butee_deg": 0.5,
+      "combinee": null,
+      "temoins": "à mesurer",
+      "normale_monde": "à mesurer",
+      "axe_repos": "à mesurer",
+      "nature": "à mesurer",
+      "course": "à mesurer",
+      "minimum": {
+       "angle_deg": 0.5,
+       "au_milieu_de_course": "à mesurer"
+      },
+      "classe": "intrinsèque",
+      "conditions": [],
+      "provisoire": false,
+      "pieces_provisoires": [],
+      "remplacees_par_fr3dv2_16": [],
+      "partage": {
+       "regle": "moitié chacune : deux coques face à face se partagent la marge à parts égales",
+       "par_coque_cm": 0.3947
+      },
+      "incertitude_hanche": {
+       "depend_du_centre_de_hanche": false,
+       "incertitude_cm": 1.59,
+       "sous_incertitude": false
+      },
+      "source": "fr3d/articulations/mesures_b5.json",
+      "pose": {
+       "doigts": {
+        "annulaire": {
+         "mcp": -0.5
+        }
+       }
+      },
+      "mesures": [
        "segment"
       ],
       "avant_apres": "non mesuré avant / après : la scène n'a pas de section avant_apres"
@@ -26854,8 +26944,8 @@
       "mouvement": "annulaire_mcp_flexion",
       "paire": "FR2_sq_main_annulaire_p1.L / FR2_sq_main_annulaire_mc.L",
       "cible": "corps",
-      "cm": 0.3466,
-      "H": 0.00217,
+      "cm": 0.2647,
+      "H": 0.00165,
       "butee_deg": 90.688,
       "combinee": null,
       "temoins": "à mesurer",
@@ -26874,7 +26964,7 @@
       "remplacees_par_fr3dv2_16": [],
       "partage": {
        "regle": "moitié chacune : deux coques face à face se partagent la marge à parts égales",
-       "par_coque_cm": 0.1733
+       "par_coque_cm": 0.1323
       },
       "incertitude_hanche": {
        "depend_du_centre_de_hanche": false,
@@ -26896,14 +26986,14 @@
      }
     },
     "auriculaire_ipd_extension": {
-     "FR2_sq_main_auriculaire_ipd_tenon.L / FR2_sq_main_annulaire_ipp_joue_c.L": {
+     "FR2_sq_main_auriculaire_p3.L / FR2_sq_main_annulaire_p2.L": {
       "module": "B5_main",
       "cote": "L",
       "mouvement": "auriculaire_ipd_extension",
-      "paire": "FR2_sq_main_auriculaire_ipd_tenon.L / FR2_sq_main_annulaire_ipp_joue_c.L",
+      "paire": "FR2_sq_main_auriculaire_p3.L / FR2_sq_main_annulaire_p2.L",
       "cible": "main",
-      "cm": 0.9,
-      "H": 0.00562,
+      "cm": 1.28,
+      "H": 0.008,
       "butee_deg": 0.5,
       "combinee": null,
       "temoins": "à mesurer",
@@ -26922,7 +27012,7 @@
       "remplacees_par_fr3dv2_16": [],
       "partage": {
        "regle": "moitié chacune : deux coques face à face se partagent la marge à parts égales",
-       "par_coque_cm": 0.45
+       "par_coque_cm": 0.64
       },
       "incertitude_hanche": {
        "depend_du_centre_de_hanche": false,
@@ -26948,8 +27038,8 @@
       "mouvement": "auriculaire_ipd_extension",
       "paire": "FR2_sq_main_auriculaire_p3.L / FR2_sq_main_auriculaire_p2.L",
       "cible": "main",
-      "cm": 0.9081,
-      "H": 0.00568,
+      "cm": 0.4925,
+      "H": 0.00308,
       "butee_deg": 0.5,
       "combinee": null,
       "temoins": "à mesurer",
@@ -26968,7 +27058,7 @@
       "remplacees_par_fr3dv2_16": [],
       "partage": {
        "regle": "moitié chacune : deux coques face à face se partagent la marge à parts égales",
-       "par_coque_cm": 0.4541
+       "par_coque_cm": 0.2462
       },
       "incertitude_hanche": {
        "depend_du_centre_de_hanche": false,
@@ -26990,15 +27080,15 @@
      }
     },
     "auriculaire_ipd_flexion": {
-     "FR2_sq_main_auriculaire_ipd_tenon.L / FR2_sq_main_annulaire_ipp_joue_c.L": {
+     "FR2_sq_main_auriculaire_p3.L / FR2_sq_main_annulaire_ipp_joue_c.L": {
       "module": "B5_main",
       "cote": "L",
       "mouvement": "auriculaire_ipd_flexion",
-      "paire": "FR2_sq_main_auriculaire_ipd_tenon.L / FR2_sq_main_annulaire_ipp_joue_c.L",
+      "paire": "FR2_sq_main_auriculaire_p3.L / FR2_sq_main_annulaire_ipp_joue_c.L",
       "cible": "main",
-      "cm": 0.9,
-      "H": 0.00562,
-      "butee_deg": 70.688,
+      "cm": 1.2574,
+      "H": 0.00786,
+      "butee_deg": 70.5,
       "combinee": null,
       "temoins": "à mesurer",
       "normale_monde": "à mesurer",
@@ -27006,7 +27096,7 @@
       "nature": "à mesurer",
       "course": "à mesurer",
       "minimum": {
-       "angle_deg": 70.688,
+       "angle_deg": 70.5,
        "au_milieu_de_course": "à mesurer"
       },
       "classe": "intrinsèque",
@@ -27016,7 +27106,7 @@
       "remplacees_par_fr3dv2_16": [],
       "partage": {
        "regle": "moitié chacune : deux coques face à face se partagent la marge à parts égales",
-       "par_coque_cm": 0.45
+       "par_coque_cm": 0.6287
       },
       "incertitude_hanche": {
        "depend_du_centre_de_hanche": false,
@@ -27027,7 +27117,7 @@
       "pose": {
        "doigts": {
         "auriculaire": {
-         "ipd": 70.688
+         "ipd": 70.5
         }
        }
       },
@@ -27042,9 +27132,9 @@
       "mouvement": "auriculaire_ipd_flexion",
       "paire": "FR2_sq_main_auriculaire_p3.L / FR2_sq_main_auriculaire_p2.L",
       "cible": "main",
-      "cm": 0.5223,
-      "H": 0.00326,
-      "butee_deg": 70.688,
+      "cm": 0.1671,
+      "H": 0.00104,
+      "butee_deg": 70.5,
       "combinee": null,
       "temoins": "à mesurer",
       "normale_monde": "à mesurer",
@@ -27052,7 +27142,7 @@
       "nature": "à mesurer",
       "course": "à mesurer",
       "minimum": {
-       "angle_deg": 70.688,
+       "angle_deg": 70.5,
        "au_milieu_de_course": "à mesurer"
       },
       "classe": "intrinsèque",
@@ -27062,7 +27152,7 @@
       "remplacees_par_fr3dv2_16": [],
       "partage": {
        "regle": "moitié chacune : deux coques face à face se partagent la marge à parts égales",
-       "par_coque_cm": 0.2611
+       "par_coque_cm": 0.0835
       },
       "incertitude_hanche": {
        "depend_du_centre_de_hanche": false,
@@ -27073,7 +27163,7 @@
       "pose": {
        "doigts": {
         "auriculaire": {
-         "ipd": 70.688
+         "ipd": 70.5
         }
        }
       },
@@ -27084,14 +27174,14 @@
      }
     },
     "auriculaire_ipp_extension": {
-     "FR2_sq_main_auriculaire_ipd_pont.L / FR2_sq_main_annulaire_ipp_axe.L": {
+     "FR2_sq_main_auriculaire_p2.L / FR2_sq_main_annulaire_ipp_axe.L": {
       "module": "B5_main",
       "cote": "L",
       "mouvement": "auriculaire_ipp_extension",
-      "paire": "FR2_sq_main_auriculaire_ipd_pont.L / FR2_sq_main_annulaire_ipp_axe.L",
+      "paire": "FR2_sq_main_auriculaire_p2.L / FR2_sq_main_annulaire_ipp_axe.L",
       "cible": "main",
-      "cm": 0.6,
-      "H": 0.00375,
+      "cm": 1.056,
+      "H": 0.0066,
       "butee_deg": 0.5,
       "combinee": null,
       "temoins": "à mesurer",
@@ -27110,7 +27200,7 @@
       "remplacees_par_fr3dv2_16": [],
       "partage": {
        "regle": "moitié chacune : deux coques face à face se partagent la marge à parts égales",
-       "par_coque_cm": 0.3
+       "par_coque_cm": 0.528
       },
       "incertitude_hanche": {
        "depend_du_centre_de_hanche": false,
@@ -27126,55 +27216,6 @@
        }
       },
       "mesures": [
-       "articulation",
-       "segment"
-      ],
-      "avant_apres": "non mesuré avant / après : la scène n'a pas de section avant_apres"
-     }
-    },
-    "auriculaire_ipp_flexion": {
-     "FR2_sq_main_auriculaire_ipp_tenon.L / FR2_sq_main_annulaire_ipp_pont.L": {
-      "module": "B5_main",
-      "cote": "L",
-      "mouvement": "auriculaire_ipp_flexion",
-      "paire": "FR2_sq_main_auriculaire_ipp_tenon.L / FR2_sq_main_annulaire_ipp_pont.L",
-      "cible": "main",
-      "cm": 0.9242,
-      "H": 0.00578,
-      "butee_deg": 100.688,
-      "combinee": null,
-      "temoins": "à mesurer",
-      "normale_monde": "à mesurer",
-      "axe_repos": "à mesurer",
-      "nature": "à mesurer",
-      "course": "à mesurer",
-      "minimum": {
-       "angle_deg": 100.688,
-       "au_milieu_de_course": "à mesurer"
-      },
-      "classe": "intrinsèque",
-      "conditions": [],
-      "provisoire": false,
-      "pieces_provisoires": [],
-      "remplacees_par_fr3dv2_16": [],
-      "partage": {
-       "regle": "moitié chacune : deux coques face à face se partagent la marge à parts égales",
-       "par_coque_cm": 0.4621
-      },
-      "incertitude_hanche": {
-       "depend_du_centre_de_hanche": false,
-       "incertitude_cm": 1.59,
-       "sous_incertitude": false
-      },
-      "source": "fr3d/articulations/mesures_b5.json",
-      "pose": {
-       "doigts": {
-        "auriculaire": {
-         "ipp": 100.688
-        }
-       }
-      },
-      "mesures": [
        "articulation"
       ],
       "avant_apres": "non mesuré avant / après : la scène n'a pas de section avant_apres"
@@ -27182,59 +27223,11 @@
      "FR2_sq_main_auriculaire_p2.L / FR2_sq_main_auriculaire_p1.L": {
       "module": "B5_main",
       "cote": "L",
-      "mouvement": "auriculaire_ipp_flexion",
+      "mouvement": "auriculaire_ipp_extension",
       "paire": "FR2_sq_main_auriculaire_p2.L / FR2_sq_main_auriculaire_p1.L",
       "cible": "main",
-      "cm": 0.3171,
-      "H": 0.00198,
-      "butee_deg": 100.688,
-      "combinee": null,
-      "temoins": "à mesurer",
-      "normale_monde": "à mesurer",
-      "axe_repos": "à mesurer",
-      "nature": "à mesurer",
-      "course": "à mesurer",
-      "minimum": {
-       "angle_deg": 100.688,
-       "au_milieu_de_course": "à mesurer"
-      },
-      "classe": "intrinsèque",
-      "conditions": [],
-      "provisoire": false,
-      "pieces_provisoires": [],
-      "remplacees_par_fr3dv2_16": [],
-      "partage": {
-       "regle": "moitié chacune : deux coques face à face se partagent la marge à parts égales",
-       "par_coque_cm": 0.1585
-      },
-      "incertitude_hanche": {
-       "depend_du_centre_de_hanche": false,
-       "incertitude_cm": 1.59,
-       "sous_incertitude": false
-      },
-      "source": "fr3d/articulations/mesures_b5.json",
-      "pose": {
-       "doigts": {
-        "auriculaire": {
-         "ipp": 100.688
-        }
-       }
-      },
-      "mesures": [
-       "segment"
-      ],
-      "avant_apres": "non mesuré avant / après : la scène n'a pas de section avant_apres"
-     }
-    },
-    "auriculaire_mcp_extension": {
-     "FR2_sq_main_auriculaire_ipd_pont.L / FR2_sq_main_annulaire_ipp_axe.L": {
-      "module": "B5_main",
-      "cote": "L",
-      "mouvement": "auriculaire_mcp_extension",
-      "paire": "FR2_sq_main_auriculaire_ipd_pont.L / FR2_sq_main_annulaire_ipp_axe.L",
-      "cible": "main",
-      "cm": 0.6,
-      "H": 0.00375,
+      "cm": 0.4922,
+      "H": 0.00308,
       "butee_deg": 0.5,
       "combinee": null,
       "temoins": "à mesurer",
@@ -27253,7 +27246,149 @@
       "remplacees_par_fr3dv2_16": [],
       "partage": {
        "regle": "moitié chacune : deux coques face à face se partagent la marge à parts égales",
-       "par_coque_cm": 0.3
+       "par_coque_cm": 0.2461
+      },
+      "incertitude_hanche": {
+       "depend_du_centre_de_hanche": false,
+       "incertitude_cm": 1.59,
+       "sous_incertitude": false
+      },
+      "source": "fr3d/articulations/mesures_b5.json",
+      "pose": {
+       "doigts": {
+        "auriculaire": {
+         "ipp": -0.5
+        }
+       }
+      },
+      "mesures": [
+       "segment"
+      ],
+      "avant_apres": "non mesuré avant / après : la scène n'a pas de section avant_apres"
+     }
+    },
+    "auriculaire_ipp_flexion": {
+     "FR2_sq_main_auriculaire_p2.L / FR2_sq_main_annulaire_p1.L": {
+      "module": "B5_main",
+      "cote": "L",
+      "mouvement": "auriculaire_ipp_flexion",
+      "paire": "FR2_sq_main_auriculaire_p2.L / FR2_sq_main_annulaire_p1.L",
+      "cible": "main",
+      "cm": 1.2328,
+      "H": 0.0077,
+      "butee_deg": 100.5,
+      "combinee": null,
+      "temoins": "à mesurer",
+      "normale_monde": "à mesurer",
+      "axe_repos": "à mesurer",
+      "nature": "à mesurer",
+      "course": "à mesurer",
+      "minimum": {
+       "angle_deg": 100.5,
+       "au_milieu_de_course": "à mesurer"
+      },
+      "classe": "intrinsèque",
+      "conditions": [],
+      "provisoire": false,
+      "pieces_provisoires": [],
+      "remplacees_par_fr3dv2_16": [],
+      "partage": {
+       "regle": "moitié chacune : deux coques face à face se partagent la marge à parts égales",
+       "par_coque_cm": 0.6164
+      },
+      "incertitude_hanche": {
+       "depend_du_centre_de_hanche": false,
+       "incertitude_cm": 1.59,
+       "sous_incertitude": false
+      },
+      "source": "fr3d/articulations/mesures_b5.json",
+      "pose": {
+       "doigts": {
+        "auriculaire": {
+         "ipp": 100.5
+        }
+       }
+      },
+      "mesures": [
+       "articulation"
+      ],
+      "avant_apres": "non mesuré avant / après : la scène n'a pas de section avant_apres"
+     },
+     "FR2_sq_main_auriculaire_p2.L / FR2_sq_main_auriculaire_p1.L": {
+      "module": "B5_main",
+      "cote": "L",
+      "mouvement": "auriculaire_ipp_flexion",
+      "paire": "FR2_sq_main_auriculaire_p2.L / FR2_sq_main_auriculaire_p1.L",
+      "cible": "main",
+      "cm": 0.03,
+      "H": 0.00019,
+      "butee_deg": 100.5,
+      "combinee": null,
+      "temoins": "à mesurer",
+      "normale_monde": "à mesurer",
+      "axe_repos": "à mesurer",
+      "nature": "à mesurer",
+      "course": "à mesurer",
+      "minimum": {
+       "angle_deg": 100.5,
+       "au_milieu_de_course": "à mesurer"
+      },
+      "classe": "intrinsèque",
+      "conditions": [],
+      "provisoire": false,
+      "pieces_provisoires": [],
+      "remplacees_par_fr3dv2_16": [],
+      "partage": {
+       "regle": "moitié chacune : deux coques face à face se partagent la marge à parts égales",
+       "par_coque_cm": 0.015
+      },
+      "incertitude_hanche": {
+       "depend_du_centre_de_hanche": false,
+       "incertitude_cm": 1.59,
+       "sous_incertitude": false
+      },
+      "source": "fr3d/articulations/mesures_b5.json",
+      "pose": {
+       "doigts": {
+        "auriculaire": {
+         "ipp": 100.5
+        }
+       }
+      },
+      "mesures": [
+       "segment"
+      ],
+      "avant_apres": "non mesuré avant / après : la scène n'a pas de section avant_apres"
+     }
+    },
+    "auriculaire_mcp_extension": {
+     "FR2_sq_main_auriculaire_p2.L / FR2_sq_main_annulaire_ipp_axe.L": {
+      "module": "B5_main",
+      "cote": "L",
+      "mouvement": "auriculaire_mcp_extension",
+      "paire": "FR2_sq_main_auriculaire_p2.L / FR2_sq_main_annulaire_ipp_axe.L",
+      "cible": "main",
+      "cm": 1.056,
+      "H": 0.0066,
+      "butee_deg": 0.5,
+      "combinee": null,
+      "temoins": "à mesurer",
+      "normale_monde": "à mesurer",
+      "axe_repos": "à mesurer",
+      "nature": "à mesurer",
+      "course": "à mesurer",
+      "minimum": {
+       "angle_deg": 0.5,
+       "au_milieu_de_course": "à mesurer"
+      },
+      "classe": "intrinsèque",
+      "conditions": [],
+      "provisoire": false,
+      "pieces_provisoires": [],
+      "remplacees_par_fr3dv2_16": [],
+      "partage": {
+       "regle": "moitié chacune : deux coques face à face se partagent la marge à parts égales",
+       "par_coque_cm": 0.528
       },
       "incertitude_hanche": {
        "depend_du_centre_de_hanche": false,
@@ -27269,7 +27404,52 @@
        }
       },
       "mesures": [
-       "articulation",
+       "articulation"
+      ],
+      "avant_apres": "non mesuré avant / après : la scène n'a pas de section avant_apres"
+     },
+     "FR2_sq_main_auriculaire_p1.L / FR2_sq_main_auriculaire_mc.L": {
+      "module": "B5_main",
+      "cote": "L",
+      "mouvement": "auriculaire_mcp_extension",
+      "paire": "FR2_sq_main_auriculaire_p1.L / FR2_sq_main_auriculaire_mc.L",
+      "cible": "main",
+      "cm": 0.7893,
+      "H": 0.00493,
+      "butee_deg": 0.5,
+      "combinee": null,
+      "temoins": "à mesurer",
+      "normale_monde": "à mesurer",
+      "axe_repos": "à mesurer",
+      "nature": "à mesurer",
+      "course": "à mesurer",
+      "minimum": {
+       "angle_deg": 0.5,
+       "au_milieu_de_course": "à mesurer"
+      },
+      "classe": "intrinsèque",
+      "conditions": [],
+      "provisoire": false,
+      "pieces_provisoires": [],
+      "remplacees_par_fr3dv2_16": [],
+      "partage": {
+       "regle": "moitié chacune : deux coques face à face se partagent la marge à parts égales",
+       "par_coque_cm": 0.3947
+      },
+      "incertitude_hanche": {
+       "depend_du_centre_de_hanche": false,
+       "incertitude_cm": 1.59,
+       "sous_incertitude": false
+      },
+      "source": "fr3d/articulations/mesures_b5.json",
+      "pose": {
+       "doigts": {
+        "auriculaire": {
+         "mcp": -0.5
+        }
+       }
+      },
+      "mesures": [
        "segment"
       ],
       "avant_apres": "non mesuré avant / après : la scène n'a pas de section avant_apres"
@@ -27282,8 +27462,8 @@
       "mouvement": "auriculaire_mcp_flexion",
       "paire": "FR2_sq_main_auriculaire_mcp_tenon.L / FR2_sq_main_annulaire_mcp_tenon.L",
       "cible": "main",
-      "cm": 1.1595,
-      "H": 0.00725,
+      "cm": 1.2485,
+      "H": 0.0078,
       "butee_deg": 90.688,
       "combinee": null,
       "temoins": "à mesurer",
@@ -27302,7 +27482,7 @@
       "remplacees_par_fr3dv2_16": [],
       "partage": {
        "regle": "moitié chacune : deux coques face à face se partagent la marge à parts égales",
-       "par_coque_cm": 0.5797
+       "par_coque_cm": 0.6242
       },
       "incertitude_hanche": {
        "depend_du_centre_de_hanche": false,
@@ -27328,8 +27508,8 @@
       "mouvement": "auriculaire_mcp_flexion",
       "paire": "FR2_sq_main_auriculaire_p1.L / FR2_sq_main_auriculaire_mc.L",
       "cible": "main",
-      "cm": 0.3466,
-      "H": 0.00217,
+      "cm": 0.2647,
+      "H": 0.00165,
       "butee_deg": 90.688,
       "combinee": null,
       "temoins": "à mesurer",
@@ -27348,7 +27528,7 @@
       "remplacees_par_fr3dv2_16": [],
       "partage": {
        "regle": "moitié chacune : deux coques face à face se partagent la marge à parts égales",
-       "par_coque_cm": 0.1733
+       "par_coque_cm": 0.1323
       },
       "incertitude_hanche": {
        "depend_du_centre_de_hanche": false,
@@ -27370,14 +27550,14 @@
      }
     },
     "index_ipd_extension": {
-     "FR2_sq_main_index_ipd_tenon.L / FR2_sq_main_majeur_ipd_axe.L": {
+     "FR2_sq_main_index_p3.L / FR2_sq_main_majeur_p2.L": {
       "module": "B5_main",
       "cote": "L",
       "mouvement": "index_ipd_extension",
-      "paire": "FR2_sq_main_index_ipd_tenon.L / FR2_sq_main_majeur_ipd_axe.L",
+      "paire": "FR2_sq_main_index_p3.L / FR2_sq_main_majeur_p2.L",
       "cible": "main",
-      "cm": 0.8989,
-      "H": 0.00562,
+      "cm": 1.28,
+      "H": 0.008,
       "butee_deg": 0.5,
       "combinee": null,
       "temoins": "à mesurer",
@@ -27396,7 +27576,7 @@
       "remplacees_par_fr3dv2_16": [],
       "partage": {
        "regle": "moitié chacune : deux coques face à face se partagent la marge à parts égales",
-       "par_coque_cm": 0.4495
+       "par_coque_cm": 0.64
       },
       "incertitude_hanche": {
        "depend_du_centre_de_hanche": false,
@@ -27422,8 +27602,8 @@
       "mouvement": "index_ipd_extension",
       "paire": "FR2_sq_main_index_p3.L / FR2_sq_main_index_p2.L",
       "cible": "main",
-      "cm": 0.9081,
-      "H": 0.00568,
+      "cm": 0.4925,
+      "H": 0.00308,
       "butee_deg": 0.5,
       "combinee": null,
       "temoins": "à mesurer",
@@ -27442,7 +27622,7 @@
       "remplacees_par_fr3dv2_16": [],
       "partage": {
        "regle": "moitié chacune : deux coques face à face se partagent la marge à parts égales",
-       "par_coque_cm": 0.4541
+       "par_coque_cm": 0.2462
       },
       "incertitude_hanche": {
        "depend_du_centre_de_hanche": false,
@@ -27464,15 +27644,15 @@
      }
     },
     "index_ipd_flexion": {
-     "FR2_sq_main_index_ipd_tenon.L / FR2_sq_main_majeur_ipd_axe.L": {
+     "FR2_sq_main_index_p3.L / FR2_sq_main_majeur_p2.L": {
       "module": "B5_main",
       "cote": "L",
       "mouvement": "index_ipd_flexion",
-      "paire": "FR2_sq_main_index_ipd_tenon.L / FR2_sq_main_majeur_ipd_axe.L",
+      "paire": "FR2_sq_main_index_p3.L / FR2_sq_main_majeur_p2.L",
       "cible": "main",
-      "cm": 0.8992,
-      "H": 0.00562,
-      "butee_deg": 70.688,
+      "cm": 1.2912,
+      "H": 0.00807,
+      "butee_deg": 70.5,
       "combinee": null,
       "temoins": "à mesurer",
       "normale_monde": "à mesurer",
@@ -27480,7 +27660,7 @@
       "nature": "à mesurer",
       "course": "à mesurer",
       "minimum": {
-       "angle_deg": 70.688,
+       "angle_deg": 70.5,
        "au_milieu_de_course": "à mesurer"
       },
       "classe": "intrinsèque",
@@ -27490,7 +27670,7 @@
       "remplacees_par_fr3dv2_16": [],
       "partage": {
        "regle": "moitié chacune : deux coques face à face se partagent la marge à parts égales",
-       "par_coque_cm": 0.4496
+       "par_coque_cm": 0.6456
       },
       "incertitude_hanche": {
        "depend_du_centre_de_hanche": false,
@@ -27501,7 +27681,7 @@
       "pose": {
        "doigts": {
         "index": {
-         "ipd": 70.688
+         "ipd": 70.5
         }
        }
       },
@@ -27516,9 +27696,9 @@
       "mouvement": "index_ipd_flexion",
       "paire": "FR2_sq_main_index_p3.L / FR2_sq_main_index_p2.L",
       "cible": "main",
-      "cm": 0.5223,
-      "H": 0.00326,
-      "butee_deg": 70.688,
+      "cm": 0.1671,
+      "H": 0.00104,
+      "butee_deg": 70.5,
       "combinee": null,
       "temoins": "à mesurer",
       "normale_monde": "à mesurer",
@@ -27526,7 +27706,7 @@
       "nature": "à mesurer",
       "course": "à mesurer",
       "minimum": {
-       "angle_deg": 70.688,
+       "angle_deg": 70.5,
        "au_milieu_de_course": "à mesurer"
       },
       "classe": "intrinsèque",
@@ -27536,7 +27716,7 @@
       "remplacees_par_fr3dv2_16": [],
       "partage": {
        "regle": "moitié chacune : deux coques face à face se partagent la marge à parts égales",
-       "par_coque_cm": 0.2611
+       "par_coque_cm": 0.0835
       },
       "incertitude_hanche": {
        "depend_du_centre_de_hanche": false,
@@ -27547,7 +27727,7 @@
       "pose": {
        "doigts": {
         "index": {
-         "ipd": 70.688
+         "ipd": 70.5
         }
        }
       },
@@ -27558,14 +27738,14 @@
      }
     },
     "index_ipp_extension": {
-     "FR2_sq_main_index_ipd_joue_c.L / FR2_sq_main_majeur_ipd_axe.L": {
+     "FR2_sq_main_index_p2.L / FR2_sq_main_majeur_ipp_axe.L": {
       "module": "B5_main",
       "cote": "L",
       "mouvement": "index_ipp_extension",
-      "paire": "FR2_sq_main_index_ipd_joue_c.L / FR2_sq_main_majeur_ipd_axe.L",
+      "paire": "FR2_sq_main_index_p2.L / FR2_sq_main_majeur_ipp_axe.L",
       "cible": "main",
-      "cm": 0.6,
-      "H": 0.00375,
+      "cm": 1.035,
+      "H": 0.00647,
       "butee_deg": 0.5,
       "combinee": null,
       "temoins": "à mesurer",
@@ -27584,7 +27764,7 @@
       "remplacees_par_fr3dv2_16": [],
       "partage": {
        "regle": "moitié chacune : deux coques face à face se partagent la marge à parts égales",
-       "par_coque_cm": 0.3
+       "par_coque_cm": 0.5175
       },
       "incertitude_hanche": {
        "depend_du_centre_de_hanche": false,
@@ -27600,7 +27780,52 @@
        }
       },
       "mesures": [
-       "articulation",
+       "articulation"
+      ],
+      "avant_apres": "non mesuré avant / après : la scène n'a pas de section avant_apres"
+     },
+     "FR2_sq_main_index_p2.L / FR2_sq_main_index_p1.L": {
+      "module": "B5_main",
+      "cote": "L",
+      "mouvement": "index_ipp_extension",
+      "paire": "FR2_sq_main_index_p2.L / FR2_sq_main_index_p1.L",
+      "cible": "main",
+      "cm": 0.6712,
+      "H": 0.00419,
+      "butee_deg": 0.5,
+      "combinee": null,
+      "temoins": "à mesurer",
+      "normale_monde": "à mesurer",
+      "axe_repos": "à mesurer",
+      "nature": "à mesurer",
+      "course": "à mesurer",
+      "minimum": {
+       "angle_deg": 0.5,
+       "au_milieu_de_course": "à mesurer"
+      },
+      "classe": "intrinsèque",
+      "conditions": [],
+      "provisoire": false,
+      "pieces_provisoires": [],
+      "remplacees_par_fr3dv2_16": [],
+      "partage": {
+       "regle": "moitié chacune : deux coques face à face se partagent la marge à parts égales",
+       "par_coque_cm": 0.3356
+      },
+      "incertitude_hanche": {
+       "depend_du_centre_de_hanche": false,
+       "incertitude_cm": 1.59,
+       "sous_incertitude": false
+      },
+      "source": "fr3d/articulations/mesures_b5.json",
+      "pose": {
+       "doigts": {
+        "index": {
+         "ipp": -0.5
+        }
+       }
+      },
+      "mesures": [
        "segment"
       ],
       "avant_apres": "non mesuré avant / après : la scène n'a pas de section avant_apres"
@@ -27613,8 +27838,8 @@
       "mouvement": "index_ipp_flexion",
       "paire": "FR2_sq_main_index_ipp_tenon.L / FR2_sq_main_majeur_ipp_axe.L",
       "cible": "main",
-      "cm": 0.85,
-      "H": 0.00531,
+      "cm": 1.042,
+      "H": 0.00651,
       "butee_deg": 100.688,
       "combinee": null,
       "temoins": "à mesurer",
@@ -27633,7 +27858,7 @@
       "remplacees_par_fr3dv2_16": [],
       "partage": {
        "regle": "moitié chacune : deux coques face à face se partagent la marge à parts égales",
-       "par_coque_cm": 0.425
+       "par_coque_cm": 0.521
       },
       "incertitude_hanche": {
        "depend_du_centre_de_hanche": false,
@@ -27659,8 +27884,8 @@
       "mouvement": "index_ipp_flexion",
       "paire": "FR2_sq_main_index_p2.L / FR2_sq_main_index_p1.L",
       "cible": "main",
-      "cm": 0.3172,
-      "H": 0.00198,
+      "cm": 0.1562,
+      "H": 0.00098,
       "butee_deg": 100.688,
       "combinee": null,
       "temoins": "à mesurer",
@@ -27679,7 +27904,7 @@
       "remplacees_par_fr3dv2_16": [],
       "partage": {
        "regle": "moitié chacune : deux coques face à face se partagent la marge à parts égales",
-       "par_coque_cm": 0.1586
+       "par_coque_cm": 0.0781
       },
       "incertitude_hanche": {
        "depend_du_centre_de_hanche": false,
@@ -27707,8 +27932,8 @@
       "mouvement": "index_mcp_extension",
       "paire": "FR2_sq_main_index_ipp_axe.L / FR2_sq_main_majeur_ipp_axe.L",
       "cible": "main",
-      "cm": 0.55,
-      "H": 0.00344,
+      "cm": 0.8215,
+      "H": 0.00513,
       "butee_deg": 0.5,
       "combinee": null,
       "temoins": "à mesurer",
@@ -27727,7 +27952,7 @@
       "remplacees_par_fr3dv2_16": [],
       "partage": {
        "regle": "moitié chacune : deux coques face à face se partagent la marge à parts égales",
-       "par_coque_cm": 0.275
+       "par_coque_cm": 0.4108
       },
       "incertitude_hanche": {
        "depend_du_centre_de_hanche": false,
@@ -27869,14 +28094,14 @@
      }
     },
     "majeur_ipd_extension": {
-     "FR2_sq_main_majeur_ipd_tenon.L / FR2_sq_main_index_ipd_axe.L": {
+     "FR2_sq_main_majeur_p3.L / FR2_sq_main_index_p3.L": {
       "module": "B5_main",
       "cote": "L",
       "mouvement": "majeur_ipd_extension",
-      "paire": "FR2_sq_main_majeur_ipd_tenon.L / FR2_sq_main_index_ipd_axe.L",
+      "paire": "FR2_sq_main_majeur_p3.L / FR2_sq_main_index_p3.L",
       "cible": "main",
-      "cm": 0.8989,
-      "H": 0.00562,
+      "cm": 1.31,
+      "H": 0.00819,
       "butee_deg": 0.5,
       "combinee": null,
       "temoins": "à mesurer",
@@ -27895,7 +28120,7 @@
       "remplacees_par_fr3dv2_16": [],
       "partage": {
        "regle": "moitié chacune : deux coques face à face se partagent la marge à parts égales",
-       "par_coque_cm": 0.4495
+       "par_coque_cm": 0.655
       },
       "incertitude_hanche": {
        "depend_du_centre_de_hanche": false,
@@ -27921,8 +28146,8 @@
       "mouvement": "majeur_ipd_extension",
       "paire": "FR2_sq_main_majeur_p3.L / FR2_sq_main_majeur_p2.L",
       "cible": "main",
-      "cm": 0.9081,
-      "H": 0.00568,
+      "cm": 0.4925,
+      "H": 0.00308,
       "butee_deg": 0.5,
       "combinee": null,
       "temoins": "à mesurer",
@@ -27941,7 +28166,7 @@
       "remplacees_par_fr3dv2_16": [],
       "partage": {
        "regle": "moitié chacune : deux coques face à face se partagent la marge à parts égales",
-       "par_coque_cm": 0.4541
+       "par_coque_cm": 0.2462
       },
       "incertitude_hanche": {
        "depend_du_centre_de_hanche": false,
@@ -27963,15 +28188,15 @@
      }
     },
     "majeur_ipd_flexion": {
-     "FR2_sq_main_majeur_ipd_tenon.L / FR2_sq_main_index_ipd_axe.L": {
+     "FR2_sq_main_majeur_p3.L / FR2_sq_main_index_p3.L": {
       "module": "B5_main",
       "cote": "L",
       "mouvement": "majeur_ipd_flexion",
-      "paire": "FR2_sq_main_majeur_ipd_tenon.L / FR2_sq_main_index_ipd_axe.L",
+      "paire": "FR2_sq_main_majeur_p3.L / FR2_sq_main_index_p3.L",
       "cible": "main",
-      "cm": 0.8992,
-      "H": 0.00562,
-      "butee_deg": 70.688,
+      "cm": 1.3209,
+      "H": 0.00826,
+      "butee_deg": 70.5,
       "combinee": null,
       "temoins": "à mesurer",
       "normale_monde": "à mesurer",
@@ -27979,7 +28204,7 @@
       "nature": "à mesurer",
       "course": "à mesurer",
       "minimum": {
-       "angle_deg": 70.688,
+       "angle_deg": 70.5,
        "au_milieu_de_course": "à mesurer"
       },
       "classe": "intrinsèque",
@@ -27989,7 +28214,7 @@
       "remplacees_par_fr3dv2_16": [],
       "partage": {
        "regle": "moitié chacune : deux coques face à face se partagent la marge à parts égales",
-       "par_coque_cm": 0.4496
+       "par_coque_cm": 0.6604
       },
       "incertitude_hanche": {
        "depend_du_centre_de_hanche": false,
@@ -28000,7 +28225,7 @@
       "pose": {
        "doigts": {
         "majeur": {
-         "ipd": 70.688
+         "ipd": 70.5
         }
        }
       },
@@ -28015,9 +28240,9 @@
       "mouvement": "majeur_ipd_flexion",
       "paire": "FR2_sq_main_majeur_p3.L / FR2_sq_main_majeur_p2.L",
       "cible": "main",
-      "cm": 0.5223,
-      "H": 0.00326,
-      "butee_deg": 70.688,
+      "cm": 0.1671,
+      "H": 0.00104,
+      "butee_deg": 70.5,
       "combinee": null,
       "temoins": "à mesurer",
       "normale_monde": "à mesurer",
@@ -28025,7 +28250,7 @@
       "nature": "à mesurer",
       "course": "à mesurer",
       "minimum": {
-       "angle_deg": 70.688,
+       "angle_deg": 70.5,
        "au_milieu_de_course": "à mesurer"
       },
       "classe": "intrinsèque",
@@ -28035,7 +28260,7 @@
       "remplacees_par_fr3dv2_16": [],
       "partage": {
        "regle": "moitié chacune : deux coques face à face se partagent la marge à parts égales",
-       "par_coque_cm": 0.2611
+       "par_coque_cm": 0.0835
       },
       "incertitude_hanche": {
        "depend_du_centre_de_hanche": false,
@@ -28046,7 +28271,7 @@
       "pose": {
        "doigts": {
         "majeur": {
-         "ipd": 70.688
+         "ipd": 70.5
         }
        }
       },
@@ -28057,14 +28282,14 @@
      }
     },
     "majeur_ipp_extension": {
-     "FR2_sq_main_majeur_ipd_axe.L / FR2_sq_main_index_ipd_joue_c.L": {
+     "FR2_sq_main_majeur_ipp_tenon.L / FR2_sq_main_index_ipp_axe.L": {
       "module": "B5_main",
       "cote": "L",
       "mouvement": "majeur_ipp_extension",
-      "paire": "FR2_sq_main_majeur_ipd_axe.L / FR2_sq_main_index_ipd_joue_c.L",
+      "paire": "FR2_sq_main_majeur_ipp_tenon.L / FR2_sq_main_index_ipp_axe.L",
       "cible": "main",
-      "cm": 0.6,
-      "H": 0.00375,
+      "cm": 1.063,
+      "H": 0.00664,
       "butee_deg": 0.5,
       "combinee": null,
       "temoins": "à mesurer",
@@ -28083,7 +28308,7 @@
       "remplacees_par_fr3dv2_16": [],
       "partage": {
        "regle": "moitié chacune : deux coques face à face se partagent la marge à parts égales",
-       "par_coque_cm": 0.3
+       "par_coque_cm": 0.5315
       },
       "incertitude_hanche": {
        "depend_du_centre_de_hanche": false,
@@ -28099,7 +28324,52 @@
        }
       },
       "mesures": [
-       "articulation",
+       "articulation"
+      ],
+      "avant_apres": "non mesuré avant / après : la scène n'a pas de section avant_apres"
+     },
+     "FR2_sq_main_majeur_p2.L / FR2_sq_main_majeur_p1.L": {
+      "module": "B5_main",
+      "cote": "L",
+      "mouvement": "majeur_ipp_extension",
+      "paire": "FR2_sq_main_majeur_p2.L / FR2_sq_main_majeur_p1.L",
+      "cible": "main",
+      "cm": 0.7349,
+      "H": 0.00459,
+      "butee_deg": 0.5,
+      "combinee": null,
+      "temoins": "à mesurer",
+      "normale_monde": "à mesurer",
+      "axe_repos": "à mesurer",
+      "nature": "à mesurer",
+      "course": "à mesurer",
+      "minimum": {
+       "angle_deg": 0.5,
+       "au_milieu_de_course": "à mesurer"
+      },
+      "classe": "intrinsèque",
+      "conditions": [],
+      "provisoire": false,
+      "pieces_provisoires": [],
+      "remplacees_par_fr3dv2_16": [],
+      "partage": {
+       "regle": "moitié chacune : deux coques face à face se partagent la marge à parts égales",
+       "par_coque_cm": 0.3674
+      },
+      "incertitude_hanche": {
+       "depend_du_centre_de_hanche": false,
+       "incertitude_cm": 1.59,
+       "sous_incertitude": false
+      },
+      "source": "fr3d/articulations/mesures_b5.json",
+      "pose": {
+       "doigts": {
+        "majeur": {
+         "ipp": -0.5
+        }
+       }
+      },
+      "mesures": [
        "segment"
       ],
       "avant_apres": "non mesuré avant / après : la scène n'a pas de section avant_apres"
@@ -28112,8 +28382,8 @@
       "mouvement": "majeur_ipp_flexion",
       "paire": "FR2_sq_main_majeur_ipp_tenon.L / FR2_sq_main_index_ipp_axe.L",
       "cible": "main",
-      "cm": 0.85,
-      "H": 0.00531,
+      "cm": 1.063,
+      "H": 0.00664,
       "butee_deg": 100.688,
       "combinee": null,
       "temoins": "à mesurer",
@@ -28132,7 +28402,7 @@
       "remplacees_par_fr3dv2_16": [],
       "partage": {
        "regle": "moitié chacune : deux coques face à face se partagent la marge à parts égales",
-       "par_coque_cm": 0.425
+       "par_coque_cm": 0.5315
       },
       "incertitude_hanche": {
        "depend_du_centre_de_hanche": false,
@@ -28158,8 +28428,8 @@
       "mouvement": "majeur_ipp_flexion",
       "paire": "FR2_sq_main_majeur_p2.L / FR2_sq_main_majeur_p1.L",
       "cible": "main",
-      "cm": 0.3172,
-      "H": 0.00198,
+      "cm": 0.1995,
+      "H": 0.00125,
       "butee_deg": 100.688,
       "combinee": null,
       "temoins": "à mesurer",
@@ -28178,7 +28448,7 @@
       "remplacees_par_fr3dv2_16": [],
       "partage": {
        "regle": "moitié chacune : deux coques face à face se partagent la marge à parts égales",
-       "par_coque_cm": 0.1586
+       "par_coque_cm": 0.0998
       },
       "incertitude_hanche": {
        "depend_du_centre_de_hanche": false,
@@ -28206,8 +28476,8 @@
       "mouvement": "majeur_mcp_extension",
       "paire": "FR2_sq_main_majeur_ipp_axe.L / FR2_sq_main_index_ipp_axe.L",
       "cible": "main",
-      "cm": 0.55,
-      "H": 0.00344,
+      "cm": 0.8216,
+      "H": 0.00513,
       "butee_deg": 0.5,
       "combinee": null,
       "temoins": "à mesurer",
@@ -28226,7 +28496,7 @@
       "remplacees_par_fr3dv2_16": [],
       "partage": {
        "regle": "moitié chacune : deux coques face à face se partagent la marge à parts égales",
-       "par_coque_cm": 0.275
+       "par_coque_cm": 0.4108
       },
       "incertitude_hanche": {
        "depend_du_centre_de_hanche": false,
@@ -28374,8 +28644,8 @@
       "mouvement": "pouce_ip_extension",
       "paire": "FR2_sq_main_pouce_ip_bec_extension.L / FR2_sq_main_pouce_mcp_joue_r.L",
       "cible": "main",
-      "cm": 2.4124,
-      "H": 0.01508,
+      "cm": 2.5088,
+      "H": 0.01568,
       "butee_deg": 0.5,
       "combinee": null,
       "temoins": "à mesurer",
@@ -28394,7 +28664,7 @@
       "remplacees_par_fr3dv2_16": [],
       "partage": {
        "regle": "moitié chacune : deux coques face à face se partagent la marge à parts égales",
-       "par_coque_cm": 1.2062
+       "par_coque_cm": 1.2544
       },
       "incertitude_hanche": {
        "depend_du_centre_de_hanche": false,
@@ -28418,8 +28688,8 @@
       "mouvement": "pouce_ip_extension",
       "paire": "FR2_sq_main_pouce_p2.L / FR2_sq_main_pouce_p1.L",
       "cible": "main",
-      "cm": 0.9078,
-      "H": 0.00567,
+      "cm": 0.744,
+      "H": 0.00465,
       "butee_deg": 0.5,
       "combinee": null,
       "temoins": "à mesurer",
@@ -28438,7 +28708,7 @@
       "remplacees_par_fr3dv2_16": [],
       "partage": {
        "regle": "moitié chacune : deux coques face à face se partagent la marge à parts égales",
-       "par_coque_cm": 0.4539
+       "par_coque_cm": 0.372
       },
       "incertitude_hanche": {
        "depend_du_centre_de_hanche": false,
@@ -28464,8 +28734,8 @@
       "mouvement": "pouce_ip_flexion",
       "paire": "FR2_sq_main_pouce_ip_bec_flexion.L / FR2_sq_main_pouce_mcp_joue_c.L",
       "cible": "main",
-      "cm": 2.4127,
-      "H": 0.01508,
+      "cm": 2.507,
+      "H": 0.01567,
       "butee_deg": 80.562,
       "combinee": null,
       "temoins": "à mesurer",
@@ -28484,7 +28754,7 @@
       "remplacees_par_fr3dv2_16": [],
       "partage": {
        "regle": "moitié chacune : deux coques face à face se partagent la marge à parts égales",
-       "par_coque_cm": 1.2064
+       "par_coque_cm": 1.2535
       },
       "incertitude_hanche": {
        "depend_du_centre_de_hanche": false,
@@ -28508,8 +28778,8 @@
       "mouvement": "pouce_ip_flexion",
       "paire": "FR2_sq_main_pouce_p2.L / FR2_sq_main_pouce_p1.L",
       "cible": "main",
-      "cm": 0.4313,
-      "H": 0.0027,
+      "cm": 0.308,
+      "H": 0.00193,
       "butee_deg": 80.562,
       "combinee": null,
       "temoins": "à mesurer",
@@ -28528,7 +28798,7 @@
       "remplacees_par_fr3dv2_16": [],
       "partage": {
        "regle": "moitié chacune : deux coques face à face se partagent la marge à parts égales",
-       "par_coque_cm": 0.2157
+       "par_coque_cm": 0.154
       },
       "incertitude_hanche": {
        "depend_du_centre_de_hanche": false,
@@ -28730,14 +29000,14 @@
    },
    "R": {
     "annulaire_ipd_extension": {
-     "FR2_sq_main_annulaire_ipd_tenon.R / FR2_sq_main_majeur_ipd_pont.R": {
+     "FR2_sq_main_annulaire_p3.R / FR2_sq_main_majeur_p2.R": {
       "module": "B5_main",
       "cote": "R",
       "mouvement": "annulaire_ipd_extension",
-      "paire": "FR2_sq_main_annulaire_ipd_tenon.R / FR2_sq_main_majeur_ipd_pont.R",
+      "paire": "FR2_sq_main_annulaire_p3.R / FR2_sq_main_majeur_p2.R",
       "cible": "main",
-      "cm": 0.9,
-      "H": 0.00562,
+      "cm": 1.28,
+      "H": 0.008,
       "butee_deg": 0.5,
       "combinee": null,
       "temoins": "à mesurer",
@@ -28756,7 +29026,7 @@
       "remplacees_par_fr3dv2_16": [],
       "partage": {
        "regle": "moitié chacune : deux coques face à face se partagent la marge à parts égales",
-       "par_coque_cm": 0.45
+       "par_coque_cm": 0.64
       },
       "incertitude_hanche": {
        "depend_du_centre_de_hanche": false,
@@ -28782,8 +29052,8 @@
       "mouvement": "annulaire_ipd_extension",
       "paire": "FR2_sq_main_annulaire_p3.R / FR2_sq_main_annulaire_p2.R",
       "cible": "main",
-      "cm": 0.9081,
-      "H": 0.00568,
+      "cm": 0.4925,
+      "H": 0.00308,
       "butee_deg": 0.5,
       "combinee": null,
       "temoins": "à mesurer",
@@ -28802,7 +29072,7 @@
       "remplacees_par_fr3dv2_16": [],
       "partage": {
        "regle": "moitié chacune : deux coques face à face se partagent la marge à parts égales",
-       "par_coque_cm": 0.4541
+       "par_coque_cm": 0.2462
       },
       "incertitude_hanche": {
        "depend_du_centre_de_hanche": false,
@@ -28824,15 +29094,15 @@
      }
     },
     "annulaire_ipd_flexion": {
-     "FR2_sq_main_annulaire_ipd_tenon.R / FR2_sq_main_majeur_ipd_pont.R": {
+     "FR2_sq_main_annulaire_p3.R / FR2_sq_main_majeur_p2.R": {
       "module": "B5_main",
       "cote": "R",
       "mouvement": "annulaire_ipd_flexion",
-      "paire": "FR2_sq_main_annulaire_ipd_tenon.R / FR2_sq_main_majeur_ipd_pont.R",
+      "paire": "FR2_sq_main_annulaire_p3.R / FR2_sq_main_majeur_p2.R",
       "cible": "main",
-      "cm": 0.9,
-      "H": 0.00562,
-      "butee_deg": 70.688,
+      "cm": 1.2912,
+      "H": 0.00807,
+      "butee_deg": 70.5,
       "combinee": null,
       "temoins": "à mesurer",
       "normale_monde": "à mesurer",
@@ -28840,7 +29110,7 @@
       "nature": "à mesurer",
       "course": "à mesurer",
       "minimum": {
-       "angle_deg": 70.688,
+       "angle_deg": 70.5,
        "au_milieu_de_course": "à mesurer"
       },
       "classe": "intrinsèque",
@@ -28850,7 +29120,7 @@
       "remplacees_par_fr3dv2_16": [],
       "partage": {
        "regle": "moitié chacune : deux coques face à face se partagent la marge à parts égales",
-       "par_coque_cm": 0.45
+       "par_coque_cm": 0.6456
       },
       "incertitude_hanche": {
        "depend_du_centre_de_hanche": false,
@@ -28861,7 +29131,7 @@
       "pose": {
        "doigts": {
         "annulaire": {
-         "ipd": 70.688
+         "ipd": 70.5
         }
        }
       },
@@ -28876,9 +29146,9 @@
       "mouvement": "annulaire_ipd_flexion",
       "paire": "FR2_sq_main_annulaire_p3.R / FR2_sq_main_annulaire_p2.R",
       "cible": "main",
-      "cm": 0.5223,
-      "H": 0.00326,
-      "butee_deg": 70.688,
+      "cm": 0.1671,
+      "H": 0.00104,
+      "butee_deg": 70.5,
       "combinee": null,
       "temoins": "à mesurer",
       "normale_monde": "à mesurer",
@@ -28886,7 +29156,7 @@
       "nature": "à mesurer",
       "course": "à mesurer",
       "minimum": {
-       "angle_deg": 70.688,
+       "angle_deg": 70.5,
        "au_milieu_de_course": "à mesurer"
       },
       "classe": "intrinsèque",
@@ -28896,7 +29166,7 @@
       "remplacees_par_fr3dv2_16": [],
       "partage": {
        "regle": "moitié chacune : deux coques face à face se partagent la marge à parts égales",
-       "par_coque_cm": 0.2611
+       "par_coque_cm": 0.0835
       },
       "incertitude_hanche": {
        "depend_du_centre_de_hanche": false,
@@ -28907,7 +29177,7 @@
       "pose": {
        "doigts": {
         "annulaire": {
-         "ipd": 70.688
+         "ipd": 70.5
         }
        }
       },
@@ -28918,14 +29188,14 @@
      }
     },
     "annulaire_ipp_extension": {
-     "FR2_sq_main_annulaire_ipd_axe.R / FR2_sq_main_majeur_ipd_pont.R": {
+     "FR2_sq_main_annulaire_p2.R / FR2_sq_main_majeur_ipp_axe.R": {
       "module": "B5_main",
       "cote": "R",
       "mouvement": "annulaire_ipp_extension",
-      "paire": "FR2_sq_main_annulaire_ipd_axe.R / FR2_sq_main_majeur_ipd_pont.R",
+      "paire": "FR2_sq_main_annulaire_p2.R / FR2_sq_main_majeur_ipp_axe.R",
       "cible": "main",
-      "cm": 0.6066,
-      "H": 0.00379,
+      "cm": 1.014,
+      "H": 0.00634,
       "butee_deg": 0.5,
       "combinee": null,
       "temoins": "à mesurer",
@@ -28944,7 +29214,7 @@
       "remplacees_par_fr3dv2_16": [],
       "partage": {
        "regle": "moitié chacune : deux coques face à face se partagent la marge à parts égales",
-       "par_coque_cm": 0.3033
+       "par_coque_cm": 0.507
       },
       "incertitude_hanche": {
        "depend_du_centre_de_hanche": false,
@@ -28960,21 +29230,66 @@
        }
       },
       "mesures": [
-       "articulation",
+       "articulation"
+      ],
+      "avant_apres": "non mesuré avant / après : la scène n'a pas de section avant_apres"
+     },
+     "FR2_sq_main_annulaire_p2.R / FR2_sq_main_annulaire_p1.R": {
+      "module": "B5_main",
+      "cote": "R",
+      "mouvement": "annulaire_ipp_extension",
+      "paire": "FR2_sq_main_annulaire_p2.R / FR2_sq_main_annulaire_p1.R",
+      "cible": "main",
+      "cm": 0.6712,
+      "H": 0.00419,
+      "butee_deg": 0.5,
+      "combinee": null,
+      "temoins": "à mesurer",
+      "normale_monde": "à mesurer",
+      "axe_repos": "à mesurer",
+      "nature": "à mesurer",
+      "course": "à mesurer",
+      "minimum": {
+       "angle_deg": 0.5,
+       "au_milieu_de_course": "à mesurer"
+      },
+      "classe": "intrinsèque",
+      "conditions": [],
+      "provisoire": false,
+      "pieces_provisoires": [],
+      "remplacees_par_fr3dv2_16": [],
+      "partage": {
+       "regle": "moitié chacune : deux coques face à face se partagent la marge à parts égales",
+       "par_coque_cm": 0.3356
+      },
+      "incertitude_hanche": {
+       "depend_du_centre_de_hanche": false,
+       "incertitude_cm": 1.59,
+       "sous_incertitude": false
+      },
+      "source": "fr3d/articulations/mesures_b5.json",
+      "pose": {
+       "doigts": {
+        "annulaire": {
+         "ipp": -0.5
+        }
+       }
+      },
+      "mesures": [
        "segment"
       ],
       "avant_apres": "non mesuré avant / après : la scène n'a pas de section avant_apres"
      }
     },
     "annulaire_ipp_flexion": {
-     "FR2_sq_main_annulaire_ipp_tenon.R / FR2_sq_main_auriculaire_ipd_joue_r.R": {
+     "FR2_sq_main_annulaire_ipp_tenon.R / FR2_sq_main_majeur_ipp_pont.R": {
       "module": "B5_main",
       "cote": "R",
       "mouvement": "annulaire_ipp_flexion",
-      "paire": "FR2_sq_main_annulaire_ipp_tenon.R / FR2_sq_main_auriculaire_ipd_joue_r.R",
+      "paire": "FR2_sq_main_annulaire_ipp_tenon.R / FR2_sq_main_majeur_ipp_pont.R",
       "cible": "main",
-      "cm": 0.9,
-      "H": 0.00562,
+      "cm": 1.0834,
+      "H": 0.00677,
       "butee_deg": 100.688,
       "combinee": null,
       "temoins": "à mesurer",
@@ -28993,7 +29308,7 @@
       "remplacees_par_fr3dv2_16": [],
       "partage": {
        "regle": "moitié chacune : deux coques face à face se partagent la marge à parts égales",
-       "par_coque_cm": 0.45
+       "par_coque_cm": 0.5417
       },
       "incertitude_hanche": {
        "depend_du_centre_de_hanche": false,
@@ -29019,8 +29334,8 @@
       "mouvement": "annulaire_ipp_flexion",
       "paire": "FR2_sq_main_annulaire_p2.R / FR2_sq_main_annulaire_p1.R",
       "cible": "main",
-      "cm": 0.3171,
-      "H": 0.00198,
+      "cm": 0.1562,
+      "H": 0.00098,
       "butee_deg": 100.688,
       "combinee": null,
       "temoins": "à mesurer",
@@ -29039,7 +29354,7 @@
       "remplacees_par_fr3dv2_16": [],
       "partage": {
        "regle": "moitié chacune : deux coques face à face se partagent la marge à parts égales",
-       "par_coque_cm": 0.1585
+       "par_coque_cm": 0.0781
       },
       "incertitude_hanche": {
        "depend_du_centre_de_hanche": false,
@@ -29061,14 +29376,14 @@
      }
     },
     "annulaire_mcp_extension": {
-     "FR2_sq_main_annulaire_ipp_axe.R / FR2_sq_main_auriculaire_ipd_pont.R": {
+     "FR2_sq_main_annulaire_ipp_axe.R / FR2_sq_main_majeur_ipp_pont.R": {
       "module": "B5_main",
       "cote": "R",
       "mouvement": "annulaire_mcp_extension",
-      "paire": "FR2_sq_main_annulaire_ipp_axe.R / FR2_sq_main_auriculaire_ipd_pont.R",
+      "paire": "FR2_sq_main_annulaire_ipp_axe.R / FR2_sq_main_majeur_ipp_pont.R",
       "cible": "main",
-      "cm": 0.6,
-      "H": 0.00375,
+      "cm": 0.8826,
+      "H": 0.00552,
       "butee_deg": 0.5,
       "combinee": null,
       "temoins": "à mesurer",
@@ -29087,7 +29402,7 @@
       "remplacees_par_fr3dv2_16": [],
       "partage": {
        "regle": "moitié chacune : deux coques face à face se partagent la marge à parts égales",
-       "par_coque_cm": 0.3
+       "par_coque_cm": 0.4413
       },
       "incertitude_hanche": {
        "depend_du_centre_de_hanche": false,
@@ -29103,7 +29418,52 @@
        }
       },
       "mesures": [
-       "articulation",
+       "articulation"
+      ],
+      "avant_apres": "non mesuré avant / après : la scène n'a pas de section avant_apres"
+     },
+     "FR2_sq_main_annulaire_p1.R / FR2_sq_main_annulaire_mc.R": {
+      "module": "B5_main",
+      "cote": "R",
+      "mouvement": "annulaire_mcp_extension",
+      "paire": "FR2_sq_main_annulaire_p1.R / FR2_sq_main_annulaire_mc.R",
+      "cible": "main",
+      "cm": 0.7893,
+      "H": 0.00493,
+      "butee_deg": 0.5,
+      "combinee": null,
+      "temoins": "à mesurer",
+      "normale_monde": "à mesurer",
+      "axe_repos": "à mesurer",
+      "nature": "à mesurer",
+      "course": "à mesurer",
+      "minimum": {
+       "angle_deg": 0.5,
+       "au_milieu_de_course": "à mesurer"
+      },
+      "classe": "intrinsèque",
+      "conditions": [],
+      "provisoire": false,
+      "pieces_provisoires": [],
+      "remplacees_par_fr3dv2_16": [],
+      "partage": {
+       "regle": "moitié chacune : deux coques face à face se partagent la marge à parts égales",
+       "par_coque_cm": 0.3947
+      },
+      "incertitude_hanche": {
+       "depend_du_centre_de_hanche": false,
+       "incertitude_cm": 1.59,
+       "sous_incertitude": false
+      },
+      "source": "fr3d/articulations/mesures_b5.json",
+      "pose": {
+       "doigts": {
+        "annulaire": {
+         "mcp": -0.5
+        }
+       }
+      },
+      "mesures": [
        "segment"
       ],
       "avant_apres": "non mesuré avant / après : la scène n'a pas de section avant_apres"
@@ -29187,8 +29547,8 @@
       "mouvement": "annulaire_mcp_flexion",
       "paire": "FR2_sq_main_annulaire_p1.R / FR2_sq_main_annulaire_mc.R",
       "cible": "corps",
-      "cm": 0.3466,
-      "H": 0.00217,
+      "cm": 0.2647,
+      "H": 0.00165,
       "butee_deg": 90.688,
       "combinee": null,
       "temoins": "à mesurer",
@@ -29207,7 +29567,7 @@
       "remplacees_par_fr3dv2_16": [],
       "partage": {
        "regle": "moitié chacune : deux coques face à face se partagent la marge à parts égales",
-       "par_coque_cm": 0.1733
+       "par_coque_cm": 0.1323
       },
       "incertitude_hanche": {
        "depend_du_centre_de_hanche": false,
@@ -29229,14 +29589,14 @@
      }
     },
     "auriculaire_ipd_extension": {
-     "FR2_sq_main_auriculaire_ipd_tenon.R / FR2_sq_main_annulaire_ipp_joue_c.R": {
+     "FR2_sq_main_auriculaire_p3.R / FR2_sq_main_annulaire_p2.R": {
       "module": "B5_main",
       "cote": "R",
       "mouvement": "auriculaire_ipd_extension",
-      "paire": "FR2_sq_main_auriculaire_ipd_tenon.R / FR2_sq_main_annulaire_ipp_joue_c.R",
+      "paire": "FR2_sq_main_auriculaire_p3.R / FR2_sq_main_annulaire_p2.R",
       "cible": "main",
-      "cm": 0.9,
-      "H": 0.00562,
+      "cm": 1.28,
+      "H": 0.008,
       "butee_deg": 0.5,
       "combinee": null,
       "temoins": "à mesurer",
@@ -29255,7 +29615,7 @@
       "remplacees_par_fr3dv2_16": [],
       "partage": {
        "regle": "moitié chacune : deux coques face à face se partagent la marge à parts égales",
-       "par_coque_cm": 0.45
+       "par_coque_cm": 0.64
       },
       "incertitude_hanche": {
        "depend_du_centre_de_hanche": false,
@@ -29281,8 +29641,8 @@
       "mouvement": "auriculaire_ipd_extension",
       "paire": "FR2_sq_main_auriculaire_p3.R / FR2_sq_main_auriculaire_p2.R",
       "cible": "main",
-      "cm": 0.9081,
-      "H": 0.00568,
+      "cm": 0.4925,
+      "H": 0.00308,
       "butee_deg": 0.5,
       "combinee": null,
       "temoins": "à mesurer",
@@ -29301,7 +29661,7 @@
       "remplacees_par_fr3dv2_16": [],
       "partage": {
        "regle": "moitié chacune : deux coques face à face se partagent la marge à parts égales",
-       "par_coque_cm": 0.4541
+       "par_coque_cm": 0.2462
       },
       "incertitude_hanche": {
        "depend_du_centre_de_hanche": false,
@@ -29323,15 +29683,15 @@
      }
     },
     "auriculaire_ipd_flexion": {
-     "FR2_sq_main_auriculaire_ipd_tenon.R / FR2_sq_main_annulaire_ipp_joue_c.R": {
+     "FR2_sq_main_auriculaire_p3.R / FR2_sq_main_annulaire_ipp_joue_c.R": {
       "module": "B5_main",
       "cote": "R",
       "mouvement": "auriculaire_ipd_flexion",
-      "paire": "FR2_sq_main_auriculaire_ipd_tenon.R / FR2_sq_main_annulaire_ipp_joue_c.R",
+      "paire": "FR2_sq_main_auriculaire_p3.R / FR2_sq_main_annulaire_ipp_joue_c.R",
       "cible": "main",
-      "cm": 0.9,
-      "H": 0.00562,
-      "butee_deg": 70.688,
+      "cm": 1.2574,
+      "H": 0.00786,
+      "butee_deg": 70.5,
       "combinee": null,
       "temoins": "à mesurer",
       "normale_monde": "à mesurer",
@@ -29339,7 +29699,7 @@
       "nature": "à mesurer",
       "course": "à mesurer",
       "minimum": {
-       "angle_deg": 70.688,
+       "angle_deg": 70.5,
        "au_milieu_de_course": "à mesurer"
       },
       "classe": "intrinsèque",
@@ -29349,7 +29709,7 @@
       "remplacees_par_fr3dv2_16": [],
       "partage": {
        "regle": "moitié chacune : deux coques face à face se partagent la marge à parts égales",
-       "par_coque_cm": 0.45
+       "par_coque_cm": 0.6287
       },
       "incertitude_hanche": {
        "depend_du_centre_de_hanche": false,
@@ -29360,7 +29720,7 @@
       "pose": {
        "doigts": {
         "auriculaire": {
-         "ipd": 70.688
+         "ipd": 70.5
         }
        }
       },
@@ -29375,9 +29735,9 @@
       "mouvement": "auriculaire_ipd_flexion",
       "paire": "FR2_sq_main_auriculaire_p3.R / FR2_sq_main_auriculaire_p2.R",
       "cible": "main",
-      "cm": 0.5223,
-      "H": 0.00326,
-      "butee_deg": 70.688,
+      "cm": 0.1671,
+      "H": 0.00104,
+      "butee_deg": 70.5,
       "combinee": null,
       "temoins": "à mesurer",
       "normale_monde": "à mesurer",
@@ -29385,7 +29745,7 @@
       "nature": "à mesurer",
       "course": "à mesurer",
       "minimum": {
-       "angle_deg": 70.688,
+       "angle_deg": 70.5,
        "au_milieu_de_course": "à mesurer"
       },
       "classe": "intrinsèque",
@@ -29395,7 +29755,7 @@
       "remplacees_par_fr3dv2_16": [],
       "partage": {
        "regle": "moitié chacune : deux coques face à face se partagent la marge à parts égales",
-       "par_coque_cm": 0.2611
+       "par_coque_cm": 0.0835
       },
       "incertitude_hanche": {
        "depend_du_centre_de_hanche": false,
@@ -29406,7 +29766,7 @@
       "pose": {
        "doigts": {
         "auriculaire": {
-         "ipd": 70.688
+         "ipd": 70.5
         }
        }
       },
@@ -29417,14 +29777,14 @@
      }
     },
     "auriculaire_ipp_extension": {
-     "FR2_sq_main_auriculaire_ipd_pont.R / FR2_sq_main_annulaire_ipp_axe.R": {
+     "FR2_sq_main_auriculaire_p2.R / FR2_sq_main_annulaire_ipp_axe.R": {
       "module": "B5_main",
       "cote": "R",
       "mouvement": "auriculaire_ipp_extension",
-      "paire": "FR2_sq_main_auriculaire_ipd_pont.R / FR2_sq_main_annulaire_ipp_axe.R",
+      "paire": "FR2_sq_main_auriculaire_p2.R / FR2_sq_main_annulaire_ipp_axe.R",
       "cible": "main",
-      "cm": 0.6,
-      "H": 0.00375,
+      "cm": 1.056,
+      "H": 0.0066,
       "butee_deg": 0.5,
       "combinee": null,
       "temoins": "à mesurer",
@@ -29443,7 +29803,7 @@
       "remplacees_par_fr3dv2_16": [],
       "partage": {
        "regle": "moitié chacune : deux coques face à face se partagent la marge à parts égales",
-       "par_coque_cm": 0.3
+       "par_coque_cm": 0.528
       },
       "incertitude_hanche": {
        "depend_du_centre_de_hanche": false,
@@ -29459,55 +29819,6 @@
        }
       },
       "mesures": [
-       "articulation",
-       "segment"
-      ],
-      "avant_apres": "non mesuré avant / après : la scène n'a pas de section avant_apres"
-     }
-    },
-    "auriculaire_ipp_flexion": {
-     "FR2_sq_main_auriculaire_ipp_tenon.R / FR2_sq_main_annulaire_ipp_pont.R": {
-      "module": "B5_main",
-      "cote": "R",
-      "mouvement": "auriculaire_ipp_flexion",
-      "paire": "FR2_sq_main_auriculaire_ipp_tenon.R / FR2_sq_main_annulaire_ipp_pont.R",
-      "cible": "main",
-      "cm": 0.9242,
-      "H": 0.00578,
-      "butee_deg": 100.688,
-      "combinee": null,
-      "temoins": "à mesurer",
-      "normale_monde": "à mesurer",
-      "axe_repos": "à mesurer",
-      "nature": "à mesurer",
-      "course": "à mesurer",
-      "minimum": {
-       "angle_deg": 100.688,
-       "au_milieu_de_course": "à mesurer"
-      },
-      "classe": "intrinsèque",
-      "conditions": [],
-      "provisoire": false,
-      "pieces_provisoires": [],
-      "remplacees_par_fr3dv2_16": [],
-      "partage": {
-       "regle": "moitié chacune : deux coques face à face se partagent la marge à parts égales",
-       "par_coque_cm": 0.4621
-      },
-      "incertitude_hanche": {
-       "depend_du_centre_de_hanche": false,
-       "incertitude_cm": 1.59,
-       "sous_incertitude": false
-      },
-      "source": "fr3d/articulations/mesures_b5.json",
-      "pose": {
-       "doigts": {
-        "auriculaire": {
-         "ipp": 100.688
-        }
-       }
-      },
-      "mesures": [
        "articulation"
       ],
       "avant_apres": "non mesuré avant / après : la scène n'a pas de section avant_apres"
@@ -29515,59 +29826,11 @@
      "FR2_sq_main_auriculaire_p2.R / FR2_sq_main_auriculaire_p1.R": {
       "module": "B5_main",
       "cote": "R",
-      "mouvement": "auriculaire_ipp_flexion",
+      "mouvement": "auriculaire_ipp_extension",
       "paire": "FR2_sq_main_auriculaire_p2.R / FR2_sq_main_auriculaire_p1.R",
       "cible": "main",
-      "cm": 0.3171,
-      "H": 0.00198,
-      "butee_deg": 100.688,
-      "combinee": null,
-      "temoins": "à mesurer",
-      "normale_monde": "à mesurer",
-      "axe_repos": "à mesurer",
-      "nature": "à mesurer",
-      "course": "à mesurer",
-      "minimum": {
-       "angle_deg": 100.688,
-       "au_milieu_de_course": "à mesurer"
-      },
-      "classe": "intrinsèque",
-      "conditions": [],
-      "provisoire": false,
-      "pieces_provisoires": [],
-      "remplacees_par_fr3dv2_16": [],
-      "partage": {
-       "regle": "moitié chacune : deux coques face à face se partagent la marge à parts égales",
-       "par_coque_cm": 0.1585
-      },
-      "incertitude_hanche": {
-       "depend_du_centre_de_hanche": false,
-       "incertitude_cm": 1.59,
-       "sous_incertitude": false
-      },
-      "source": "fr3d/articulations/mesures_b5.json",
-      "pose": {
-       "doigts": {
-        "auriculaire": {
-         "ipp": 100.688
-        }
-       }
-      },
-      "mesures": [
-       "segment"
-      ],
-      "avant_apres": "non mesuré avant / après : la scène n'a pas de section avant_apres"
-     }
-    },
-    "auriculaire_mcp_extension": {
-     "FR2_sq_main_auriculaire_ipd_pont.R / FR2_sq_main_annulaire_ipp_axe.R": {
-      "module": "B5_main",
-      "cote": "R",
-      "mouvement": "auriculaire_mcp_extension",
-      "paire": "FR2_sq_main_auriculaire_ipd_pont.R / FR2_sq_main_annulaire_ipp_axe.R",
-      "cible": "main",
-      "cm": 0.6,
-      "H": 0.00375,
+      "cm": 0.4922,
+      "H": 0.00308,
       "butee_deg": 0.5,
       "combinee": null,
       "temoins": "à mesurer",
@@ -29586,7 +29849,149 @@
       "remplacees_par_fr3dv2_16": [],
       "partage": {
        "regle": "moitié chacune : deux coques face à face se partagent la marge à parts égales",
-       "par_coque_cm": 0.3
+       "par_coque_cm": 0.2461
+      },
+      "incertitude_hanche": {
+       "depend_du_centre_de_hanche": false,
+       "incertitude_cm": 1.59,
+       "sous_incertitude": false
+      },
+      "source": "fr3d/articulations/mesures_b5.json",
+      "pose": {
+       "doigts": {
+        "auriculaire": {
+         "ipp": -0.5
+        }
+       }
+      },
+      "mesures": [
+       "segment"
+      ],
+      "avant_apres": "non mesuré avant / après : la scène n'a pas de section avant_apres"
+     }
+    },
+    "auriculaire_ipp_flexion": {
+     "FR2_sq_main_auriculaire_p2.R / FR2_sq_main_annulaire_p1.R": {
+      "module": "B5_main",
+      "cote": "R",
+      "mouvement": "auriculaire_ipp_flexion",
+      "paire": "FR2_sq_main_auriculaire_p2.R / FR2_sq_main_annulaire_p1.R",
+      "cible": "main",
+      "cm": 1.2328,
+      "H": 0.0077,
+      "butee_deg": 100.5,
+      "combinee": null,
+      "temoins": "à mesurer",
+      "normale_monde": "à mesurer",
+      "axe_repos": "à mesurer",
+      "nature": "à mesurer",
+      "course": "à mesurer",
+      "minimum": {
+       "angle_deg": 100.5,
+       "au_milieu_de_course": "à mesurer"
+      },
+      "classe": "intrinsèque",
+      "conditions": [],
+      "provisoire": false,
+      "pieces_provisoires": [],
+      "remplacees_par_fr3dv2_16": [],
+      "partage": {
+       "regle": "moitié chacune : deux coques face à face se partagent la marge à parts égales",
+       "par_coque_cm": 0.6164
+      },
+      "incertitude_hanche": {
+       "depend_du_centre_de_hanche": false,
+       "incertitude_cm": 1.59,
+       "sous_incertitude": false
+      },
+      "source": "fr3d/articulations/mesures_b5.json",
+      "pose": {
+       "doigts": {
+        "auriculaire": {
+         "ipp": 100.5
+        }
+       }
+      },
+      "mesures": [
+       "articulation"
+      ],
+      "avant_apres": "non mesuré avant / après : la scène n'a pas de section avant_apres"
+     },
+     "FR2_sq_main_auriculaire_p2.R / FR2_sq_main_auriculaire_p1.R": {
+      "module": "B5_main",
+      "cote": "R",
+      "mouvement": "auriculaire_ipp_flexion",
+      "paire": "FR2_sq_main_auriculaire_p2.R / FR2_sq_main_auriculaire_p1.R",
+      "cible": "main",
+      "cm": 0.03,
+      "H": 0.00019,
+      "butee_deg": 100.5,
+      "combinee": null,
+      "temoins": "à mesurer",
+      "normale_monde": "à mesurer",
+      "axe_repos": "à mesurer",
+      "nature": "à mesurer",
+      "course": "à mesurer",
+      "minimum": {
+       "angle_deg": 100.5,
+       "au_milieu_de_course": "à mesurer"
+      },
+      "classe": "intrinsèque",
+      "conditions": [],
+      "provisoire": false,
+      "pieces_provisoires": [],
+      "remplacees_par_fr3dv2_16": [],
+      "partage": {
+       "regle": "moitié chacune : deux coques face à face se partagent la marge à parts égales",
+       "par_coque_cm": 0.015
+      },
+      "incertitude_hanche": {
+       "depend_du_centre_de_hanche": false,
+       "incertitude_cm": 1.59,
+       "sous_incertitude": false
+      },
+      "source": "fr3d/articulations/mesures_b5.json",
+      "pose": {
+       "doigts": {
+        "auriculaire": {
+         "ipp": 100.5
+        }
+       }
+      },
+      "mesures": [
+       "segment"
+      ],
+      "avant_apres": "non mesuré avant / après : la scène n'a pas de section avant_apres"
+     }
+    },
+    "auriculaire_mcp_extension": {
+     "FR2_sq_main_auriculaire_p2.R / FR2_sq_main_annulaire_ipp_axe.R": {
+      "module": "B5_main",
+      "cote": "R",
+      "mouvement": "auriculaire_mcp_extension",
+      "paire": "FR2_sq_main_auriculaire_p2.R / FR2_sq_main_annulaire_ipp_axe.R",
+      "cible": "main",
+      "cm": 1.056,
+      "H": 0.0066,
+      "butee_deg": 0.5,
+      "combinee": null,
+      "temoins": "à mesurer",
+      "normale_monde": "à mesurer",
+      "axe_repos": "à mesurer",
+      "nature": "à mesurer",
+      "course": "à mesurer",
+      "minimum": {
+       "angle_deg": 0.5,
+       "au_milieu_de_course": "à mesurer"
+      },
+      "classe": "intrinsèque",
+      "conditions": [],
+      "provisoire": false,
+      "pieces_provisoires": [],
+      "remplacees_par_fr3dv2_16": [],
+      "partage": {
+       "regle": "moitié chacune : deux coques face à face se partagent la marge à parts égales",
+       "par_coque_cm": 0.528
       },
       "incertitude_hanche": {
        "depend_du_centre_de_hanche": false,
@@ -29602,7 +30007,52 @@
        }
       },
       "mesures": [
-       "articulation",
+       "articulation"
+      ],
+      "avant_apres": "non mesuré avant / après : la scène n'a pas de section avant_apres"
+     },
+     "FR2_sq_main_auriculaire_p1.R / FR2_sq_main_auriculaire_mc.R": {
+      "module": "B5_main",
+      "cote": "R",
+      "mouvement": "auriculaire_mcp_extension",
+      "paire": "FR2_sq_main_auriculaire_p1.R / FR2_sq_main_auriculaire_mc.R",
+      "cible": "main",
+      "cm": 0.7893,
+      "H": 0.00493,
+      "butee_deg": 0.5,
+      "combinee": null,
+      "temoins": "à mesurer",
+      "normale_monde": "à mesurer",
+      "axe_repos": "à mesurer",
+      "nature": "à mesurer",
+      "course": "à mesurer",
+      "minimum": {
+       "angle_deg": 0.5,
+       "au_milieu_de_course": "à mesurer"
+      },
+      "classe": "intrinsèque",
+      "conditions": [],
+      "provisoire": false,
+      "pieces_provisoires": [],
+      "remplacees_par_fr3dv2_16": [],
+      "partage": {
+       "regle": "moitié chacune : deux coques face à face se partagent la marge à parts égales",
+       "par_coque_cm": 0.3947
+      },
+      "incertitude_hanche": {
+       "depend_du_centre_de_hanche": false,
+       "incertitude_cm": 1.59,
+       "sous_incertitude": false
+      },
+      "source": "fr3d/articulations/mesures_b5.json",
+      "pose": {
+       "doigts": {
+        "auriculaire": {
+         "mcp": -0.5
+        }
+       }
+      },
+      "mesures": [
        "segment"
       ],
       "avant_apres": "non mesuré avant / après : la scène n'a pas de section avant_apres"
@@ -29615,8 +30065,8 @@
       "mouvement": "auriculaire_mcp_flexion",
       "paire": "FR2_sq_main_auriculaire_mcp_tenon.R / FR2_sq_main_annulaire_mcp_tenon.R",
       "cible": "main",
-      "cm": 1.1595,
-      "H": 0.00725,
+      "cm": 1.2485,
+      "H": 0.0078,
       "butee_deg": 90.688,
       "combinee": null,
       "temoins": "à mesurer",
@@ -29635,7 +30085,7 @@
       "remplacees_par_fr3dv2_16": [],
       "partage": {
        "regle": "moitié chacune : deux coques face à face se partagent la marge à parts égales",
-       "par_coque_cm": 0.5797
+       "par_coque_cm": 0.6242
       },
       "incertitude_hanche": {
        "depend_du_centre_de_hanche": false,
@@ -29661,8 +30111,8 @@
       "mouvement": "auriculaire_mcp_flexion",
       "paire": "FR2_sq_main_auriculaire_p1.R / FR2_sq_main_auriculaire_mc.R",
       "cible": "main",
-      "cm": 0.3466,
-      "H": 0.00217,
+      "cm": 0.2647,
+      "H": 0.00165,
       "butee_deg": 90.688,
       "combinee": null,
       "temoins": "à mesurer",
@@ -29681,7 +30131,7 @@
       "remplacees_par_fr3dv2_16": [],
       "partage": {
        "regle": "moitié chacune : deux coques face à face se partagent la marge à parts égales",
-       "par_coque_cm": 0.1733
+       "par_coque_cm": 0.1323
       },
       "incertitude_hanche": {
        "depend_du_centre_de_hanche": false,
@@ -29703,14 +30153,14 @@
      }
     },
     "index_ipd_extension": {
-     "FR2_sq_main_index_ipd_tenon.R / FR2_sq_main_majeur_ipd_axe.R": {
+     "FR2_sq_main_index_p3.R / FR2_sq_main_majeur_p2.R": {
       "module": "B5_main",
       "cote": "R",
       "mouvement": "index_ipd_extension",
-      "paire": "FR2_sq_main_index_ipd_tenon.R / FR2_sq_main_majeur_ipd_axe.R",
+      "paire": "FR2_sq_main_index_p3.R / FR2_sq_main_majeur_p2.R",
       "cible": "main",
-      "cm": 0.8989,
-      "H": 0.00562,
+      "cm": 1.28,
+      "H": 0.008,
       "butee_deg": 0.5,
       "combinee": null,
       "temoins": "à mesurer",
@@ -29729,7 +30179,7 @@
       "remplacees_par_fr3dv2_16": [],
       "partage": {
        "regle": "moitié chacune : deux coques face à face se partagent la marge à parts égales",
-       "par_coque_cm": 0.4495
+       "par_coque_cm": 0.64
       },
       "incertitude_hanche": {
        "depend_du_centre_de_hanche": false,
@@ -29755,8 +30205,8 @@
       "mouvement": "index_ipd_extension",
       "paire": "FR2_sq_main_index_p3.R / FR2_sq_main_index_p2.R",
       "cible": "main",
-      "cm": 0.9081,
-      "H": 0.00568,
+      "cm": 0.4925,
+      "H": 0.00308,
       "butee_deg": 0.5,
       "combinee": null,
       "temoins": "à mesurer",
@@ -29775,7 +30225,7 @@
       "remplacees_par_fr3dv2_16": [],
       "partage": {
        "regle": "moitié chacune : deux coques face à face se partagent la marge à parts égales",
-       "par_coque_cm": 0.4541
+       "par_coque_cm": 0.2462
       },
       "incertitude_hanche": {
        "depend_du_centre_de_hanche": false,
@@ -29797,15 +30247,15 @@
      }
     },
     "index_ipd_flexion": {
-     "FR2_sq_main_index_ipd_tenon.R / FR2_sq_main_majeur_ipd_axe.R": {
+     "FR2_sq_main_index_p3.R / FR2_sq_main_majeur_p2.R": {
       "module": "B5_main",
       "cote": "R",
       "mouvement": "index_ipd_flexion",
-      "paire": "FR2_sq_main_index_ipd_tenon.R / FR2_sq_main_majeur_ipd_axe.R",
+      "paire": "FR2_sq_main_index_p3.R / FR2_sq_main_majeur_p2.R",
       "cible": "main",
-      "cm": 0.8992,
-      "H": 0.00562,
-      "butee_deg": 70.688,
+      "cm": 1.2912,
+      "H": 0.00807,
+      "butee_deg": 70.5,
       "combinee": null,
       "temoins": "à mesurer",
       "normale_monde": "à mesurer",
@@ -29813,7 +30263,7 @@
       "nature": "à mesurer",
       "course": "à mesurer",
       "minimum": {
-       "angle_deg": 70.688,
+       "angle_deg": 70.5,
        "au_milieu_de_course": "à mesurer"
       },
       "classe": "intrinsèque",
@@ -29823,7 +30273,7 @@
       "remplacees_par_fr3dv2_16": [],
       "partage": {
        "regle": "moitié chacune : deux coques face à face se partagent la marge à parts égales",
-       "par_coque_cm": 0.4496
+       "par_coque_cm": 0.6456
       },
       "incertitude_hanche": {
        "depend_du_centre_de_hanche": false,
@@ -29834,7 +30284,7 @@
       "pose": {
        "doigts": {
         "index": {
-         "ipd": 70.688
+         "ipd": 70.5
         }
        }
       },
@@ -29849,9 +30299,9 @@
       "mouvement": "index_ipd_flexion",
       "paire": "FR2_sq_main_index_p3.R / FR2_sq_main_index_p2.R",
       "cible": "main",
-      "cm": 0.5223,
-      "H": 0.00326,
-      "butee_deg": 70.688,
+      "cm": 0.1671,
+      "H": 0.00104,
+      "butee_deg": 70.5,
       "combinee": null,
       "temoins": "à mesurer",
       "normale_monde": "à mesurer",
@@ -29859,7 +30309,7 @@
       "nature": "à mesurer",
       "course": "à mesurer",
       "minimum": {
-       "angle_deg": 70.688,
+       "angle_deg": 70.5,
        "au_milieu_de_course": "à mesurer"
       },
       "classe": "intrinsèque",
@@ -29869,7 +30319,7 @@
       "remplacees_par_fr3dv2_16": [],
       "partage": {
        "regle": "moitié chacune : deux coques face à face se partagent la marge à parts égales",
-       "par_coque_cm": 0.2611
+       "par_coque_cm": 0.0835
       },
       "incertitude_hanche": {
        "depend_du_centre_de_hanche": false,
@@ -29880,7 +30330,7 @@
       "pose": {
        "doigts": {
         "index": {
-         "ipd": 70.688
+         "ipd": 70.5
         }
        }
       },
@@ -29891,14 +30341,14 @@
      }
     },
     "index_ipp_extension": {
-     "FR2_sq_main_index_ipd_joue_c.R / FR2_sq_main_majeur_ipd_axe.R": {
+     "FR2_sq_main_index_p2.R / FR2_sq_main_majeur_ipp_axe.R": {
       "module": "B5_main",
       "cote": "R",
       "mouvement": "index_ipp_extension",
-      "paire": "FR2_sq_main_index_ipd_joue_c.R / FR2_sq_main_majeur_ipd_axe.R",
+      "paire": "FR2_sq_main_index_p2.R / FR2_sq_main_majeur_ipp_axe.R",
       "cible": "main",
-      "cm": 0.6,
-      "H": 0.00375,
+      "cm": 1.035,
+      "H": 0.00647,
       "butee_deg": 0.5,
       "combinee": null,
       "temoins": "à mesurer",
@@ -29917,7 +30367,7 @@
       "remplacees_par_fr3dv2_16": [],
       "partage": {
        "regle": "moitié chacune : deux coques face à face se partagent la marge à parts égales",
-       "par_coque_cm": 0.3
+       "par_coque_cm": 0.5175
       },
       "incertitude_hanche": {
        "depend_du_centre_de_hanche": false,
@@ -29933,7 +30383,52 @@
        }
       },
       "mesures": [
-       "articulation",
+       "articulation"
+      ],
+      "avant_apres": "non mesuré avant / après : la scène n'a pas de section avant_apres"
+     },
+     "FR2_sq_main_index_p2.R / FR2_sq_main_index_p1.R": {
+      "module": "B5_main",
+      "cote": "R",
+      "mouvement": "index_ipp_extension",
+      "paire": "FR2_sq_main_index_p2.R / FR2_sq_main_index_p1.R",
+      "cible": "main",
+      "cm": 0.6712,
+      "H": 0.00419,
+      "butee_deg": 0.5,
+      "combinee": null,
+      "temoins": "à mesurer",
+      "normale_monde": "à mesurer",
+      "axe_repos": "à mesurer",
+      "nature": "à mesurer",
+      "course": "à mesurer",
+      "minimum": {
+       "angle_deg": 0.5,
+       "au_milieu_de_course": "à mesurer"
+      },
+      "classe": "intrinsèque",
+      "conditions": [],
+      "provisoire": false,
+      "pieces_provisoires": [],
+      "remplacees_par_fr3dv2_16": [],
+      "partage": {
+       "regle": "moitié chacune : deux coques face à face se partagent la marge à parts égales",
+       "par_coque_cm": 0.3356
+      },
+      "incertitude_hanche": {
+       "depend_du_centre_de_hanche": false,
+       "incertitude_cm": 1.59,
+       "sous_incertitude": false
+      },
+      "source": "fr3d/articulations/mesures_b5.json",
+      "pose": {
+       "doigts": {
+        "index": {
+         "ipp": -0.5
+        }
+       }
+      },
+      "mesures": [
        "segment"
       ],
       "avant_apres": "non mesuré avant / après : la scène n'a pas de section avant_apres"
@@ -29946,8 +30441,8 @@
       "mouvement": "index_ipp_flexion",
       "paire": "FR2_sq_main_index_ipp_tenon.R / FR2_sq_main_majeur_ipp_axe.R",
       "cible": "main",
-      "cm": 0.85,
-      "H": 0.00531,
+      "cm": 1.042,
+      "H": 0.00651,
       "butee_deg": 100.688,
       "combinee": null,
       "temoins": "à mesurer",
@@ -29966,7 +30461,7 @@
       "remplacees_par_fr3dv2_16": [],
       "partage": {
        "regle": "moitié chacune : deux coques face à face se partagent la marge à parts égales",
-       "par_coque_cm": 0.425
+       "par_coque_cm": 0.521
       },
       "incertitude_hanche": {
        "depend_du_centre_de_hanche": false,
@@ -29992,8 +30487,8 @@
       "mouvement": "index_ipp_flexion",
       "paire": "FR2_sq_main_index_p2.R / FR2_sq_main_index_p1.R",
       "cible": "main",
-      "cm": 0.3172,
-      "H": 0.00198,
+      "cm": 0.1562,
+      "H": 0.00098,
       "butee_deg": 100.688,
       "combinee": null,
       "temoins": "à mesurer",
@@ -30012,7 +30507,7 @@
       "remplacees_par_fr3dv2_16": [],
       "partage": {
        "regle": "moitié chacune : deux coques face à face se partagent la marge à parts égales",
-       "par_coque_cm": 0.1586
+       "par_coque_cm": 0.0781
       },
       "incertitude_hanche": {
        "depend_du_centre_de_hanche": false,
@@ -30040,8 +30535,8 @@
       "mouvement": "index_mcp_extension",
       "paire": "FR2_sq_main_index_ipp_axe.R / FR2_sq_main_majeur_ipp_axe.R",
       "cible": "main",
-      "cm": 0.55,
-      "H": 0.00344,
+      "cm": 0.8215,
+      "H": 0.00513,
       "butee_deg": 0.5,
       "combinee": null,
       "temoins": "à mesurer",
@@ -30060,7 +30555,7 @@
       "remplacees_par_fr3dv2_16": [],
       "partage": {
        "regle": "moitié chacune : deux coques face à face se partagent la marge à parts égales",
-       "par_coque_cm": 0.275
+       "par_coque_cm": 0.4108
       },
       "incertitude_hanche": {
        "depend_du_centre_de_hanche": false,
@@ -30202,14 +30697,14 @@
      }
     },
     "majeur_ipd_extension": {
-     "FR2_sq_main_majeur_ipd_tenon.R / FR2_sq_main_index_ipd_axe.R": {
+     "FR2_sq_main_majeur_p3.R / FR2_sq_main_index_p3.R": {
       "module": "B5_main",
       "cote": "R",
       "mouvement": "majeur_ipd_extension",
-      "paire": "FR2_sq_main_majeur_ipd_tenon.R / FR2_sq_main_index_ipd_axe.R",
+      "paire": "FR2_sq_main_majeur_p3.R / FR2_sq_main_index_p3.R",
       "cible": "main",
-      "cm": 0.8989,
-      "H": 0.00562,
+      "cm": 1.31,
+      "H": 0.00819,
       "butee_deg": 0.5,
       "combinee": null,
       "temoins": "à mesurer",
@@ -30228,7 +30723,7 @@
       "remplacees_par_fr3dv2_16": [],
       "partage": {
        "regle": "moitié chacune : deux coques face à face se partagent la marge à parts égales",
-       "par_coque_cm": 0.4495
+       "par_coque_cm": 0.655
       },
       "incertitude_hanche": {
        "depend_du_centre_de_hanche": false,
@@ -30254,8 +30749,8 @@
       "mouvement": "majeur_ipd_extension",
       "paire": "FR2_sq_main_majeur_p3.R / FR2_sq_main_majeur_p2.R",
       "cible": "main",
-      "cm": 0.9081,
-      "H": 0.00568,
+      "cm": 0.4925,
+      "H": 0.00308,
       "butee_deg": 0.5,
       "combinee": null,
       "temoins": "à mesurer",
@@ -30274,7 +30769,7 @@
       "remplacees_par_fr3dv2_16": [],
       "partage": {
        "regle": "moitié chacune : deux coques face à face se partagent la marge à parts égales",
-       "par_coque_cm": 0.4541
+       "par_coque_cm": 0.2462
       },
       "incertitude_hanche": {
        "depend_du_centre_de_hanche": false,
@@ -30296,15 +30791,15 @@
      }
     },
     "majeur_ipd_flexion": {
-     "FR2_sq_main_majeur_ipd_tenon.R / FR2_sq_main_index_ipd_axe.R": {
+     "FR2_sq_main_majeur_p3.R / FR2_sq_main_index_p3.R": {
       "module": "B5_main",
       "cote": "R",
       "mouvement": "majeur_ipd_flexion",
-      "paire": "FR2_sq_main_majeur_ipd_tenon.R / FR2_sq_main_index_ipd_axe.R",
+      "paire": "FR2_sq_main_majeur_p3.R / FR2_sq_main_index_p3.R",
       "cible": "main",
-      "cm": 0.8992,
-      "H": 0.00562,
-      "butee_deg": 70.688,
+      "cm": 1.3209,
+      "H": 0.00826,
+      "butee_deg": 70.5,
       "combinee": null,
       "temoins": "à mesurer",
       "normale_monde": "à mesurer",
@@ -30312,7 +30807,7 @@
       "nature": "à mesurer",
       "course": "à mesurer",
       "minimum": {
-       "angle_deg": 70.688,
+       "angle_deg": 70.5,
        "au_milieu_de_course": "à mesurer"
       },
       "classe": "intrinsèque",
@@ -30322,7 +30817,7 @@
       "remplacees_par_fr3dv2_16": [],
       "partage": {
        "regle": "moitié chacune : deux coques face à face se partagent la marge à parts égales",
-       "par_coque_cm": 0.4496
+       "par_coque_cm": 0.6604
       },
       "incertitude_hanche": {
        "depend_du_centre_de_hanche": false,
@@ -30333,7 +30828,7 @@
       "pose": {
        "doigts": {
         "majeur": {
-         "ipd": 70.688
+         "ipd": 70.5
         }
        }
       },
@@ -30348,9 +30843,9 @@
       "mouvement": "majeur_ipd_flexion",
       "paire": "FR2_sq_main_majeur_p3.R / FR2_sq_main_majeur_p2.R",
       "cible": "main",
-      "cm": 0.5223,
-      "H": 0.00326,
-      "butee_deg": 70.688,
+      "cm": 0.1671,
+      "H": 0.00104,
+      "butee_deg": 70.5,
       "combinee": null,
       "temoins": "à mesurer",
       "normale_monde": "à mesurer",
@@ -30358,7 +30853,7 @@
       "nature": "à mesurer",
       "course": "à mesurer",
       "minimum": {
-       "angle_deg": 70.688,
+       "angle_deg": 70.5,
        "au_milieu_de_course": "à mesurer"
       },
       "classe": "intrinsèque",
@@ -30368,7 +30863,7 @@
       "remplacees_par_fr3dv2_16": [],
       "partage": {
        "regle": "moitié chacune : deux coques face à face se partagent la marge à parts égales",
-       "par_coque_cm": 0.2611
+       "par_coque_cm": 0.0835
       },
       "incertitude_hanche": {
        "depend_du_centre_de_hanche": false,
@@ -30379,7 +30874,7 @@
       "pose": {
        "doigts": {
         "majeur": {
-         "ipd": 70.688
+         "ipd": 70.5
         }
        }
       },
@@ -30390,14 +30885,14 @@
      }
     },
     "majeur_ipp_extension": {
-     "FR2_sq_main_majeur_ipd_axe.R / FR2_sq_main_index_ipd_joue_c.R": {
+     "FR2_sq_main_majeur_ipp_tenon.R / FR2_sq_main_index_ipp_axe.R": {
       "module": "B5_main",
       "cote": "R",
       "mouvement": "majeur_ipp_extension",
-      "paire": "FR2_sq_main_majeur_ipd_axe.R / FR2_sq_main_index_ipd_joue_c.R",
+      "paire": "FR2_sq_main_majeur_ipp_tenon.R / FR2_sq_main_index_ipp_axe.R",
       "cible": "main",
-      "cm": 0.6,
-      "H": 0.00375,
+      "cm": 1.063,
+      "H": 0.00664,
       "butee_deg": 0.5,
       "combinee": null,
       "temoins": "à mesurer",
@@ -30416,7 +30911,7 @@
       "remplacees_par_fr3dv2_16": [],
       "partage": {
        "regle": "moitié chacune : deux coques face à face se partagent la marge à parts égales",
-       "par_coque_cm": 0.3
+       "par_coque_cm": 0.5315
       },
       "incertitude_hanche": {
        "depend_du_centre_de_hanche": false,
@@ -30432,7 +30927,52 @@
        }
       },
       "mesures": [
-       "articulation",
+       "articulation"
+      ],
+      "avant_apres": "non mesuré avant / après : la scène n'a pas de section avant_apres"
+     },
+     "FR2_sq_main_majeur_p2.R / FR2_sq_main_majeur_p1.R": {
+      "module": "B5_main",
+      "cote": "R",
+      "mouvement": "majeur_ipp_extension",
+      "paire": "FR2_sq_main_majeur_p2.R / FR2_sq_main_majeur_p1.R",
+      "cible": "main",
+      "cm": 0.7349,
+      "H": 0.00459,
+      "butee_deg": 0.5,
+      "combinee": null,
+      "temoins": "à mesurer",
+      "normale_monde": "à mesurer",
+      "axe_repos": "à mesurer",
+      "nature": "à mesurer",
+      "course": "à mesurer",
+      "minimum": {
+       "angle_deg": 0.5,
+       "au_milieu_de_course": "à mesurer"
+      },
+      "classe": "intrinsèque",
+      "conditions": [],
+      "provisoire": false,
+      "pieces_provisoires": [],
+      "remplacees_par_fr3dv2_16": [],
+      "partage": {
+       "regle": "moitié chacune : deux coques face à face se partagent la marge à parts égales",
+       "par_coque_cm": 0.3674
+      },
+      "incertitude_hanche": {
+       "depend_du_centre_de_hanche": false,
+       "incertitude_cm": 1.59,
+       "sous_incertitude": false
+      },
+      "source": "fr3d/articulations/mesures_b5.json",
+      "pose": {
+       "doigts": {
+        "majeur": {
+         "ipp": -0.5
+        }
+       }
+      },
+      "mesures": [
        "segment"
       ],
       "avant_apres": "non mesuré avant / après : la scène n'a pas de section avant_apres"
@@ -30445,8 +30985,8 @@
       "mouvement": "majeur_ipp_flexion",
       "paire": "FR2_sq_main_majeur_ipp_tenon.R / FR2_sq_main_index_ipp_axe.R",
       "cible": "main",
-      "cm": 0.85,
-      "H": 0.00531,
+      "cm": 1.063,
+      "H": 0.00664,
       "butee_deg": 100.688,
       "combinee": null,
       "temoins": "à mesurer",
@@ -30465,7 +31005,7 @@
       "remplacees_par_fr3dv2_16": [],
       "partage": {
        "regle": "moitié chacune : deux coques face à face se partagent la marge à parts égales",
-       "par_coque_cm": 0.425
+       "par_coque_cm": 0.5315
       },
       "incertitude_hanche": {
        "depend_du_centre_de_hanche": false,
@@ -30491,8 +31031,8 @@
       "mouvement": "majeur_ipp_flexion",
       "paire": "FR2_sq_main_majeur_p2.R / FR2_sq_main_majeur_p1.R",
       "cible": "main",
-      "cm": 0.3172,
-      "H": 0.00198,
+      "cm": 0.1995,
+      "H": 0.00125,
       "butee_deg": 100.688,
       "combinee": null,
       "temoins": "à mesurer",
@@ -30511,7 +31051,7 @@
       "remplacees_par_fr3dv2_16": [],
       "partage": {
        "regle": "moitié chacune : deux coques face à face se partagent la marge à parts égales",
-       "par_coque_cm": 0.1586
+       "par_coque_cm": 0.0998
       },
       "incertitude_hanche": {
        "depend_du_centre_de_hanche": false,
@@ -30539,8 +31079,8 @@
       "mouvement": "majeur_mcp_extension",
       "paire": "FR2_sq_main_majeur_ipp_axe.R / FR2_sq_main_index_ipp_axe.R",
       "cible": "main",
-      "cm": 0.55,
-      "H": 0.00344,
+      "cm": 0.8216,
+      "H": 0.00513,
       "butee_deg": 0.5,
       "combinee": null,
       "temoins": "à mesurer",
@@ -30559,7 +31099,7 @@
       "remplacees_par_fr3dv2_16": [],
       "partage": {
        "regle": "moitié chacune : deux coques face à face se partagent la marge à parts égales",
-       "par_coque_cm": 0.275
+       "par_coque_cm": 0.4108
       },
       "incertitude_hanche": {
        "depend_du_centre_de_hanche": false,
@@ -30707,8 +31247,8 @@
       "mouvement": "pouce_ip_extension",
       "paire": "FR2_sq_main_pouce_ip_bec_extension.R / FR2_sq_main_pouce_mcp_joue_r.R",
       "cible": "main",
-      "cm": 2.4124,
-      "H": 0.01508,
+      "cm": 2.5088,
+      "H": 0.01568,
       "butee_deg": 0.5,
       "combinee": null,
       "temoins": "à mesurer",
@@ -30727,7 +31267,7 @@
       "remplacees_par_fr3dv2_16": [],
       "partage": {
        "regle": "moitié chacune : deux coques face à face se partagent la marge à parts égales",
-       "par_coque_cm": 1.2062
+       "par_coque_cm": 1.2544
       },
       "incertitude_hanche": {
        "depend_du_centre_de_hanche": false,
@@ -30751,8 +31291,8 @@
       "mouvement": "pouce_ip_extension",
       "paire": "FR2_sq_main_pouce_p2.R / FR2_sq_main_pouce_p1.R",
       "cible": "main",
-      "cm": 0.9078,
-      "H": 0.00567,
+      "cm": 0.744,
+      "H": 0.00465,
       "butee_deg": 0.5,
       "combinee": null,
       "temoins": "à mesurer",
@@ -30771,7 +31311,7 @@
       "remplacees_par_fr3dv2_16": [],
       "partage": {
        "regle": "moitié chacune : deux coques face à face se partagent la marge à parts égales",
-       "par_coque_cm": 0.4539
+       "par_coque_cm": 0.372
       },
       "incertitude_hanche": {
        "depend_du_centre_de_hanche": false,
@@ -30797,8 +31337,8 @@
       "mouvement": "pouce_ip_flexion",
       "paire": "FR2_sq_main_pouce_ip_bec_flexion.R / FR2_sq_main_pouce_mcp_joue_c.R",
       "cible": "main",
-      "cm": 2.4127,
-      "H": 0.01508,
+      "cm": 2.507,
+      "H": 0.01567,
       "butee_deg": 80.562,
       "combinee": null,
       "temoins": "à mesurer",
@@ -30817,7 +31357,7 @@
       "remplacees_par_fr3dv2_16": [],
       "partage": {
        "regle": "moitié chacune : deux coques face à face se partagent la marge à parts égales",
-       "par_coque_cm": 1.2064
+       "par_coque_cm": 1.2535
       },
       "incertitude_hanche": {
        "depend_du_centre_de_hanche": false,
@@ -30841,8 +31381,8 @@
       "mouvement": "pouce_ip_flexion",
       "paire": "FR2_sq_main_pouce_p2.R / FR2_sq_main_pouce_p1.R",
       "cible": "main",
-      "cm": 0.4313,
-      "H": 0.0027,
+      "cm": 0.308,
+      "H": 0.00193,
       "butee_deg": 80.562,
       "combinee": null,
       "temoins": "à mesurer",
@@ -30861,7 +31401,7 @@
       "remplacees_par_fr3dv2_16": [],
       "partage": {
        "regle": "moitié chacune : deux coques face à face se partagent la marge à parts égales",
-       "par_coque_cm": 0.2157
+       "par_coque_cm": 0.154
       },
       "incertitude_hanche": {
        "depend_du_centre_de_hanche": false,

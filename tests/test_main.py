@@ -182,8 +182,13 @@ class TestCollisions(unittest.TestCase):
         self.assertEqual(cm.interpenetrations(cm.poser(None)), [])
 
     def test_rouge_doigts_trop_serres(self):
-        """Un doigt qui traverse son voisin est vu (chapes plus larges que l'entraxe)."""
-        p = replace(B5.PARAMS, entraxe_doigts=1.0)
+        """Un doigt qui traverse son voisin est vu (chapes plus larges que l'entraxe). FR3DV2-30 § 17 : à 1,0 cm, les
+        chapes compactes des IPD (0,36 de large) ne se touchent plus ; à 0,3 cm, toutes les charnières et les phalanges
+        (rayons 0,22 à 0,28) traversent leur voisine."""
+        p = replace(B5.PARAMS, entraxe_doigts=0.3)
+        self.assertTrue(cm.interpenetrations(cm.poser(None, "L", p)))
+        # et 1,0 reste vu par les charnières qui ne sont pas compactes (MCP, IPP : chapes de 1,10)
+        p = replace(B5.PARAMS, entraxe_doigts=1.0, charnieres_compactes=())
         self.assertTrue(cm.interpenetrations(cm.poser(None, "L", p)))
 
     def test_rouge_exclusion_necessaire(self):

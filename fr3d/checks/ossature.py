@@ -33,13 +33,35 @@ DOSSIER_LIGNE_DE_BASE = f"fr3d/ligne_de_base/{LIGNE_DE_BASE}"
 # contre 5c91e7a, est désormais DANS la base : DELTAS_DECLARES_5C91E7A, contrôlé entre les deux copies) ; 5c91e7a reste
 # la ligne de base des autres artefacts (leur « avant », main de Dummy 13, s'y compare) et reste dans l'historique
 # (copies fr3d/ligne_de_base/5c91e7a/, contrôlées). Une base par artefact : `ligne_de_base(chemin)`.
-LIGNES_DE_BASE = {"fr3d/articulations/mesures_b5.json": "72ccf42"}
+LIGNES_DE_BASE = {"fr3d/articulations/mesures_b5.json": "0abc217"}
+# FR3DV2-30, jeu minimal 0,03 cm (§ 18) : 0abc217 = la scène des mains rejouée avec les retraits locaux sur la pièce
+# mobile (méplats sur P1 / P2, Parametres.retraits_phalanges ; alésage des six charnières à l'échelle) ; b79bae5 devient
+# une base HISTORIQUE (copie toujours contrôlée). Écarts b79bae5 -> 0abc217 (message de 0abc217, doc § 18.6) : aucun
+# angle de butée ; dégagements en hausse aux charnières touchées, dont le segment voisin de l'IPP de l'auriculaire en
+# flexion 0,0081 -> 0,03 cm.
+# FR3DV2-30, charnière distale compacte (§§ 16-17) : b79bae5 = la scène des mains rejouée avec la charnière compacte sur
+# les quatre IPD et l'IPP de l'auriculaire (Parametres.charnieres_compactes) ; 73a3f24 devient une base HISTORIQUE
+# (copie toujours contrôlée). Écarts 73a3f24 -> b79bae5 (message de b79bae5, doc § 17.6) : les 10 butées de flexion de
+# la famille LUES 70,688 -> 70,5° et 100,688 -> 100,5° (butées dessinées inchangées), le dégagement au segment voisin
+# en baisse à ces charnières (dont 0,0081 cm à l'IPP de l'auriculaire, point surveillé), le reste en hausse.
+# FR3DV2-30, mise à l'échelle des charnières (étapes 1 à 5) : 73a3f24 = la scène des mains rejouée sans la réduction
+# dans les axes (abandonnée, § 14.8) et avec Parametres.echelles_charnieres (IPP index / majeur / annulaire, IP du pouce,
+# MCP annulaire et auriculaire, docs/FR3DV2-30-sections-charnieres.md § 15) ; 3c04730 devient une base HISTORIQUE (copie
+# toujours contrôlée). Écarts 3c04730 -> 73a3f24 écrits dans le message de 73a3f24 : jeux en hausse seulement, aucun
+# angle de butée.
+# FR3DV2-30, point 2 : 3c04730 = la scène des mains rejouée avec la réduction dans les axes des IPP et de l'IP du pouce
+# (Parametres.reductions_axes, docs/FR3DV2-30-sections-charnieres.md § 14) ; 6ff8e2f devient une base HISTORIQUE (copie
+# toujours contrôlée). Les écarts 6ff8e2f -> 3c04730 sont écrits dans le message de 3c04730 et au § 14.5 (jeux en hausse
+# seulement, aucun angle de butée).
+# FR3DV2-30 révision 2 : 6ff8e2f = la scène des mains rejouée avec le congé des joues (Parametres.conges_joues,
+# docs/FR3DV2-30-sections-charnieres.md § 8.5) ; 72ccf42 devient une base HISTORIQUE (copie toujours contrôlée). Les
+# écarts 72ccf42 -> 6ff8e2f sont écrits dans le message de 6ff8e2f (jeux en hausse seulement).
 # FR3DV2-29 passe 2 : 72ccf42 = la scène des mains rejouée avec P1 et l'auriculaire (b1ea430 avant) (docs/FR3DV2-29-longueurs-phalanges.md § 10) : la ligne de base de mesures_b5.json passe à la scène
 # rejouée avec P1 et la correction de l'auriculaire (longueurs de B5 changées). b1ea430 reste une base HISTORIQUE :
 # sa copie est toujours contrôlée (sha256), et c'est entre 5c91e7a et b1ea430 que l'annulaire droit de la PR A est entré
 # dans la base (DELTAS_DECLARES_5C91E7A, contrôlé entre ces deux copies, plus contre la base courante).
 BASE_ANNULAIRE_5C91E7A = "b1ea430"
-BASES_HISTORIQUES = (BASE_ANNULAIRE_5C91E7A,)
+BASES_HISTORIQUES = (BASE_ANNULAIRE_5C91E7A, "72ccf42", "6ff8e2f", "3c04730", "73a3f24", "b79bae5")
 TOLERANCE_SYMETRIE_CM = 2e-4
 
 
@@ -315,7 +337,12 @@ AJOUTS_PAR_ARTEFACT = {"fr3d/articulations/mesures_a1_a4.json": ("degagement",),
                        # l'assise du talon et de l'appui de l'avant-pied (deux points du sol liés au pied) — des
                        # mesures nouvelles, aucune ancienne ne change
                        "fr3d/articulations/mesures_c4.json": ("poses/talon_*", "sol/poses/talon_*",
-                                                              "*/assise_talon_z", "*/appui_avant_z")}
+                                                              "*/assise_talon_z", "*/appui_avant_z"),
+                       # FR3DV2-30 (empreinte v3) : le jeu minimal devient un champ de Parametres (il était une constante
+                       # de module) ; la scène des mains rejouée ne change AUCUNE mesure (une seule feuille de plus,
+                       # celle-ci, comparée feuille à feuille à 0abc217 — doc § 20.2) : un champ nouveau, pas une
+                       # bascule de la ligne de base
+                       "fr3d/articulations/mesures_b5.json": ("parametres/B5/jeu_minimal_cm",)}
 # Passe du pied : le cadre de chaque caméra de scène est calculé sur l'ossature (fr3d.render.cadrage.cadre_scene) et
 # porte son bloc `cadre` (règle, points, débord des pièces provisoires) ; un champ nouveau, qui ne mesure rien.
 AJOUTS = AJOUTS + ("cameras/*/cadre",)

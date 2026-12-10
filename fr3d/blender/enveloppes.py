@@ -2044,6 +2044,8 @@ def mode_final(a):
                    "assemblage_s": round(time.time() - DEBUT, 1)},
         "erreurs": erreurs,
     }
+    # FR3DV2-30 : les paramètres de charnière de B5 avec lesquels l'ossature de la main a été posée (contrôlé au build)
+    ce.tamponner(art, ce.PRODUCTEUR_VOLUMIQUE, B5.PARAMS)
     Path(a.mesures).parent.mkdir(parents=True, exist_ok=True)
     Path(a.mesures).write_text(json.dumps(art, ensure_ascii=False, separators=(",", ":"), default=float) + "\n",
                                encoding="utf-8")
