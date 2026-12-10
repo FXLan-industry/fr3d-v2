@@ -751,15 +751,36 @@ paramètres de charnière** (`empreintes_charnieres.<script>`), et un contrôle 
 - **Un seul calcul** : `fr3d.checks.enveloppes.empreinte_charnieres(params)` ; les producteurs l'écrivent par
   `tamponner` (`fr3d/blender/enveloppes.py`, et `fr3d/blender/enveloppes_surface.py` quand il publie des segments
   surfaciques), le contrôle `controle_empreinte_charnieres` la recalcule avec la même fonction.
-- **Ce qu'elle couvre** (version 1) : `charniere` = tous les champs déclarés de `b5_main.Charniere` (`rayon_axe`,
-  `jeu_radial`, `jeu_axial`, `rayon_tenon`, `largeur_tenon`, `epaisseur_joue`, `depassement_axe`, `rayon_pont`,
-  `rayon_bec`), en cm arrondis à 1e-9 ; `conges_joues` = `Parametres.conges_joues` en dictionnaire trié
-  {charnière : rayon}, sans les rayons nuls (même joue qu'une charnière absente). Chaque composante a son SHA-256 (JSON
-  canonique), et ses valeurs sont gardées : le contrôle dit quelle composante et quel champ diffère.
-- **Ce qu'elle ne couvre pas** : les autres champs de `Parametres` (longueur de la main, rayons des phalanges, paume,
-  butées, pouce, facteurs des doigts, segments), le code qui construit les pièces, la silhouette (son propre
-  `bundle_sha256`), les autres modules.
-- **Échec attendu, rattaché à FR3DV2-30** : le fichier publié n'a pas d'empreinte. L'étape de build « FR3DV2-30 — 10 »
+- **Ce qu'elle couvre — version 2, générique** (étape 1 de la mise à l'échelle, § 15 ; la version 1 était une liste
+  écrite à la main, `Charniere` + `conges_joues`, et **`reductions_axes` n'y était pas** : un `enveloppes.json` calculé
+  sans la réduction aurait passé le contrôle). L'empreinte se construit **par introspection des champs de
+  `b5_main.Parametres`** (`fr3d.checks.enveloppes.champs_de_charniere`) : tout champ **déclaré paramètre de charnière à
+  sa définition** (`b5_main.champ_de_charniere`), et tout champ dont la valeur est une **structure** (dataclass, comme
+  `Charniere`), parcourue récursivement. Une composante par champ, nommée comme lui : une structure donne tous ses
+  champs déclarés ; une table par charnière donne un dictionnaire trié, sans les entrées qui valent le neutre déclaré
+  du champ (congé 0, échelle 1 : même charnière qu'une entrée absente) ; un scalaire, sa valeur ; flottants à 1e-9.
+  Aujourd'hui : `charniere`, `butee_flexion`, `butee_extension_deg`, `butee_pouce`, `conges_joues`,
+  `echelles_charnieres` (le facteur d'échelle, § 15), `segments`. **Un champ de charnière ajouté demain entre sans
+  toucher à l'empreinte.** Chaque composante a son SHA-256 (JSON canonique), ses valeurs sont gardées : le contrôle dit
+  quelle composante et quel champ diffère.
+- **Ce qui dit qu'un champ est un paramètre de charnière, sans la marque** : `champs_hors_empreinte` change chaque
+  champ de `Parametres`, un à un (récursivement dans les structures ; une table vide reçoit une entrée), et regarde si
+  la **forme d'une charnière dans son propre repère** change — chaque appel de `b5_main.charniere` rejoué avec `J` = 0
+  et une base fixe (`signature_charnieres`) : une longueur ou un repère ne la change pas, une cote, une butée, un congé,
+  une échelle oui. Si la forme change et que l'empreinte ne change pas, le champ est nommé. Le test
+  `test_tout_champ_de_charniere_entre_dans_l_empreinte` exige la liste vide (et aucun champ que la sonde n'a pu
+  changer).
+- **Le test mord** (preuve) : `test_le_test_mord_sur_un_champ_non_declare` — un champ factice (sous-classe de
+  `Parametres`, `jeu_factice`, qui décale les butées) **non déclaré** est nommé hors de l'empreinte ; **déclaré**, il y
+  entre et la liste est vide. `test_l_empreinte_v1_avait_le_trou` : avec l'empreinte v1, le même contrôle nomme
+  `butee_flexion`, `butee_extension_deg`, `butee_pouce`, `reductions_axes`, `segments` ; lancé tel quel avec la v1 à la
+  place de la v2, `test_tout_champ_de_charniere_entre_dans_l_empreinte` **échoue** ; avec la v2, il passe.
+  `test_structure_imbriquee_entre_d_office` : une structure imbriquée non marquée entre seule.
+- **Ce qu'elle ne couvre pas** : les champs de `Parametres` qui ne changent la forme d'aucune charnière (longueur de la
+  main, rayons des phalanges, paume, pouce, facteurs des doigts…), le code qui construit les pièces, la silhouette (son
+  propre `bundle_sha256`), les autres modules.
+- **Échec attendu, rattaché à FR3DV2-30** : le fichier publié n'a pas d'empreinte (et la forme de l'empreinte a changé,
+  version 2 : un fichier tamponné en version 1 échouerait aussi). L'étape de build « FR3DV2-30 — 10 »
   écrit l'écart en ligne et n'échoue que si le contrôle **passe** ; le test
   `tests/test_empreinte_enveloppes.py::TestArtefactPublie` est `expectedFailure`, et `build.py` compte désormais un
   succès inattendu comme un échec. À la régénération d'`enveloppes.json`, retirer les deux marqueurs.
@@ -983,4 +1004,15 @@ interpénétration** (relue sur les pièces réduites). La réduction ne fait pa
    en section ronde, les trois IPP tiendraient, pas l'IP du pouce (0,015 / 0,020).
 4. **L'IP du pouce sur `e_w`** : 0,031 cm retirés sur 0,05 demandés (inclinaison des becs, § 14.3).
 5. **L'empreinte d'`enveloppes.json`** (§ 12, autre session) ne couvre pas `Parametres.reductions_axes` : à y ajouter,
-   sinon un `enveloppes.json` calculé sans la réduction passerait le contrôle. Non touché ici (consigne).
+   sinon un `enveloppes.json` calculé sans la réduction passerait le contrôle. Non touché ici (consigne). — **Fermé**
+   par l'empreinte générique (§ 12, version 2).
+
+## 15. Une charnière à l'échelle de son doigt (décision de Pepper)
+
+**Décision** : le rabotage des axes (§ 14) ne marche pas — il bute sur le coin de joue, sur la butée des becs et sur les
+becs inclinés du pouce ; le dessin de charnière est unique alors que les doigts ne le sont pas. Donc **une charnière à
+l'échelle de son doigt, pas une charnière rognée**.
+
+**Le paramètre** : `b5_main.Parametres.echelles_charnieres` — un facteur `s` par charnière (`<doigt>_<articulation>`,
+le même à gauche et à droite ; absent = 1), lu par `Parametres.echelle_charniere(nom)`. Déclaré paramètre de charnière
+(`champ_de_charniere`, neutre 1) : il entre dans l'empreinte d'`enveloppes.json` par construction (§ 12).

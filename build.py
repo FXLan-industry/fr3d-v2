@@ -159,7 +159,8 @@ def controles_enveloppes(b: Build, rapport: dict):
     # contrôle qui PASSE qui est une erreur — il force à retirer ce marqueur à la régénération.
     lignes, err = ce.controle_empreinte_charnieres(art)
     lignes += [f"échec attendu (FR3DV2-30) : {e}" for e in err]
-    etape("FR3DV2-30 — 10. empreinte des paramètres de charnière (Charniere, conges_joues) = celle du build : échec "
+    etape("FR3DV2-30 — 10. empreinte des paramètres de charnière (tous les champs de charnière de B5, par "
+          "introspection) = celle du build : échec "
           "attendu, rattaché à FR3DV2-30 (un succès est une erreur : retirer le marqueur)",
           (lignes, [] if err else ["l'empreinte des charnières PASSE — succès inattendu d'un échec attendu (FR3DV2-30) : "
                                    "enveloppes.json régénéré ? retirer le marqueur dans build.py et "

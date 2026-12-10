@@ -109,20 +109,31 @@ ARTEFACT = "fr3d/articulations/enveloppes.json"
 # rien ne disait AVEC QUELS paramètres il avait été calculé. Chaque producteur de l'artefact y écrit l'empreinte des
 # paramètres de charnière (`tamponner`) ; le contrôle (`controle_empreinte_charnieres`) la compare à celle du build.
 #
-# Ce que l'empreinte COUVRE (version 1) :
-#   - « charniere » : TOUS les champs déclarés de `b5_main.Charniere` (dataclasses.fields, donc un champ ajouté y entre
-#     seul) : rayon_axe, jeu_radial, jeu_axial, rayon_tenon, largeur_tenon, epaisseur_joue, depassement_axe, rayon_pont,
-#     rayon_bec — valeurs en cm, arrondies à 1e-9 ; les propriétés dérivées (j0, j1, distance_pont, angle_bec) n'y sont
-#     pas : elles se recalculent de ces champs ;
-#   - « conges_joues » : `Parametres.conges_joues` comme dictionnaire {charnière : rayon (cm)} trié par nom, arrondi à
-#     1e-9, SANS les rayons nuls (un rayon nul et une charnière absente donnent la même joue, `Parametres.conge_joue`).
-# Chaque composante est hachée à part (SHA-256 du JSON canonique : clés triées, séparateurs compacts), pour que le
-# contrôle dise laquelle diffère ; les valeurs sont gardées dans le fichier pour qu'il dise aussi quel champ.
+# Ce que l'empreinte COUVRE (version 2, FR3DV2-30 étape 1 — GÉNÉRIQUE, plus de liste écrite à la main) : TOUT champ de
+# `b5_main.Parametres` qui est un paramètre de charnière, PAR CONSTRUCTION — l'introspection des champs
+# (`champs_de_charniere`) retient ceux qui sont déclarés tels à leur définition (`b5_main.champ_de_charniere`) et ceux
+# dont la valeur est une structure (dataclass, `Charniere`), parcourue récursivement. Un champ de charnière ajouté
+# demain entre dans l'empreinte sans toucher à ce fichier. Une composante par champ, nommée comme lui :
+#   - structure : {champ : valeur} de TOUS ses champs déclarés (récursif) ; les propriétés dérivées (j0, j1,
+#     distance_pont, angle_bec) n'y sont pas : elles se recalculent des champs ;
+#   - table par charnière ou par articulation (paires (nom, valeur)) : dictionnaire trié par nom, SANS les entrées qui
+#     valent le neutre déclaré du champ (congé 0, échelle 1 : une entrée neutre et une entrée absente donnent la même
+#     charnière) ;
+#   - scalaire : sa valeur. Flottants arrondis à 1e-9.
+# Aujourd'hui : charniere, butee_flexion, butee_extension_deg, butee_pouce, conges_joues, echelles_charnieres, segments
+# (et reductions_axes tant qu'il existe). Chaque composante est hachée à part (SHA-256 du JSON canonique : clés
+# triées, séparateurs compacts), pour que le contrôle dise laquelle diffère ; les valeurs sont gardées dans le fichier
+# pour qu'il dise aussi quel champ.
 #
-# Ce qu'elle NE couvre PAS : les autres champs de `Parametres` (longueur_main, rayons des phalanges, paume, butées,
-# pouce, facteurs_doigts, segments), le CODE qui construit les pièces, la silhouette (couverte par son propre
+# Ce qui dit qu'un champ EST un paramètre de charnière, indépendamment de la marque : `champs_hors_empreinte` change
+# chaque champ de `Parametres`, un à un, et regarde si la forme d'une charnière dans son propre repère change (les
+# pièces que `b5_main.charniere` construit, rejouées dans un repère fixe : `signature_charnieres`) ; si oui, l'empreinte
+# doit changer aussi. Le test `test_tout_champ_de_charniere_entre_dans_l_empreinte` exige que la liste soit vide.
+#
+# Ce qu'elle NE couvre PAS : les champs de `Parametres` qui ne changent aucune charnière (longueur_main, rayons des
+# phalanges, paume, pouce, facteurs_doigts…), le CODE qui construit les pièces, la silhouette (couverte par son propre
 # bundle_sha256), les autres modules d'articulation. Un changement là ne fait pas échouer ce contrôle.
-VERSION_EMPREINTE = 1
+VERSION_EMPREINTE = 2
 PRODUCTEUR_VOLUMIQUE = "fr3d/blender/enveloppes.py"
 PRODUCTEUR_SURFACIQUE = "fr3d/blender/enveloppes_surface.py"
 
@@ -143,18 +154,137 @@ def _sha(v) -> str:
                           .encode("ascii")).hexdigest()
 
 
+def _est_table(v) -> bool:
+    """Une table par charnière / articulation : des paires (nom, valeur)."""
+    return isinstance(v, tuple) and all(isinstance(x, tuple) and len(x) == 2 and isinstance(x[0], str) for x in v)
+
+
+def _valeur_champ(v, neutre=None):
+    import dataclasses
+    if dataclasses.is_dataclass(v) and not isinstance(v, type):
+        return {f.name: _valeur_champ(getattr(v, f.name), f.metadata.get("neutre")) for f in dataclasses.fields(v)}
+    if _est_table(v):   # une table vide est un dictionnaire vide (pas de liste : vide et « tout neutre » coïncident)
+        return {str(k): _canonique(x) for k, x in sorted(v) if neutre is None or x != neutre}
+    return _canonique(v)
+
+
+def champs_de_charniere(params) -> list[str]:
+    """Les champs de `params` qui forment l'empreinte, par introspection : déclarés paramètres de charnière
+    (`b5_main.champ_de_charniere`) ou de valeur structurée (dataclass, parcourue récursivement)."""
+    import dataclasses
+    from fr3d.articulations import b5_main as B5
+    return [f.name for f in dataclasses.fields(params)
+            if f.metadata.get(B5.CHAMP_CHARNIERE) or dataclasses.is_dataclass(getattr(params, f.name))]
+
+
 def empreinte_charnieres(params=None) -> dict:
     """L'empreinte des paramètres de charnière de B5 (`params`, par défaut `b5_main.PARAMS`) : le SEUL endroit où elle
-    se calcule — le générateur l'écrit, le contrôle la recalcule, avec cette fonction. Même valeurs -> même empreinte."""
+    se calcule — le générateur l'écrit, le contrôle la recalcule, avec cette fonction. Même valeurs -> même empreinte.
+    Construite par introspection des champs (`champs_de_charniere`), une composante par champ."""
     import dataclasses
     if params is None:
         from fr3d.articulations import b5_main as B5
         params = B5.PARAMS
-    ch = params.charniere
-    comp = {"charniere": _canonique({f.name: getattr(ch, f.name) for f in dataclasses.fields(ch)}),
-            "conges_joues": _canonique({str(k): float(r) for k, r in params.conges_joues if float(r) != 0.0})}
+    neutres = {f.name: f.metadata.get("neutre") for f in dataclasses.fields(params)}
+    comp = {n: _valeur_champ(getattr(params, n), neutres[n]) for n in champs_de_charniere(params)}
     sha = {k: _sha(v) for k, v in comp.items()}
     return {"version": VERSION_EMPREINTE, "composantes": comp, "sha256": sha, "sha256_total": _sha(sha)}
+
+
+# --- ce qu'est un paramètre de charnière, indépendamment de la marque (le contrôle de l'empreinte)
+def signature_charnieres(params) -> dict:
+    """{charnière : SHA-256 de ses pièces dans son PROPRE repère} : chaque appel de `b5_main.charniere` fait en
+    construisant la main est rejoué avec J = 0 et (a, n, k) = la base canonique, mêmes autres arguments ; les sommets
+    (arrondis à 1e-9) et les faces sont hachés. Position et orientation de la charnière n'y entrent pas : une longueur
+    de phalange ou un repère qui change ne change pas la signature ; une cote, une butée, un congé, une échelle oui."""
+    from fr3d.articulations import b5_main as B5
+    orig = B5.charniere
+    sig = {}
+
+    def espion(prefixe, J, a, n, k, *args, **kw):
+        loc = orig(prefixe, (0.0, 0.0, 0.0), (1.0, 0.0, 0.0), (0.0, 1.0, 0.0), (0.0, 0.0, 1.0), *args, **kw)
+        sig[prefixe] = _sha([[nom, os_, [[round(c, 9) + 0.0 for c in s] for s in m.sommets], [list(f) for f in m.faces]]
+                             for nom, os_, m in loc])
+        return orig(prefixe, J, a, n, k, *args, **kw)
+
+    B5.charniere = espion
+    try:
+        B5._pieces_gauche(params)
+    finally:
+        B5.charniere = orig
+    return sig
+
+
+PAS_SONDE = 0.01
+
+
+def _remplacer(obj, chemin: tuple, val):
+    import dataclasses
+    if len(chemin) == 1:
+        return dataclasses.replace(obj, **{chemin[0]: val})
+    return dataclasses.replace(obj, **{chemin[0]: _remplacer(getattr(obj, chemin[0]), chemin[1:], val)})
+
+
+def _sondes(v):
+    """Valeurs voisines de v pour sonder un champ (plusieurs candidates : la première acceptée par B5 sert)."""
+    if isinstance(v, bool):
+        return [[not v]]
+    if isinstance(v, int):
+        return [[v + 2, v - 2]]
+    if isinstance(v, float):
+        return [[v + PAS_SONDE, v - PAS_SONDE]]
+    if _est_table(v):
+        if not v:
+            # table vide aujourd'hui : on y ajoute une entrée pour une charnière (valeurs candidates)
+            return [[(("index_ipp", x),) for x in (0.9, 0.1, 0.5, 2.0)]]
+        out = []
+        for i, (k, x) in enumerate(v):
+            out.append([v[:i] + ((k, y),) + v[i + 1:] for y in _sondes(x)[0]] if isinstance(x, (int, float)) else [])
+        return out
+    if isinstance(v, tuple) and all(isinstance(x, (int, float)) for x in v):
+        return [[v[:i] + (y,) + v[i + 1:] for y in _sondes(x)[0]] for i, x in enumerate(v)]
+    return [[]]
+
+
+def _feuilles(obj, prefixe=()):
+    import dataclasses
+    for f in dataclasses.fields(obj):
+        v = getattr(obj, f.name)
+        if dataclasses.is_dataclass(v):
+            yield from _feuilles(v, prefixe + (f.name,))
+        else:
+            yield prefixe + (f.name,), v
+
+
+def champs_hors_empreinte(params=None, empreinte=None) -> tuple[list[str], list[str]]:
+    """(hors, non_sondes). Chaque champ de `params` (récursivement dans les structures) est changé, valeur par valeur ;
+    si la forme d'une charnière change (`signature_charnieres`) et que l'empreinte (`empreinte`, par défaut
+    `empreinte_charnieres`) ne change pas, le champ est un paramètre de charnière HORS de l'empreinte : `hors` le nomme
+    (chemin pointé). `non_sondes` : les champs qu'aucune valeur voisine n'a pu sonder (B5 les refuse) — dits, pas tus."""
+    if params is None:
+        from fr3d.articulations import b5_main as B5
+        params = B5.PARAMS
+    empreinte = empreinte or empreinte_charnieres
+    sig0, emp0 = signature_charnieres(params), empreinte(params)["sha256_total"]
+    hors, non_sondes = [], []
+    for chemin, v in _feuilles(params):
+        nom = ".".join(chemin)
+        for candidates in _sondes(v):
+            sonde = None
+            for c in candidates:
+                try:
+                    p2 = _remplacer(params, chemin, c)
+                    sonde = (signature_charnieres(p2), p2)
+                    break
+                except (ValueError, ZeroDivisionError, KeyError, IndexError):
+                    continue
+            if sonde is None:
+                if nom not in non_sondes:
+                    non_sondes.append(nom)
+                continue
+            if sonde[0] != sig0 and empreinte(sonde[1])["sha256_total"] == emp0 and nom not in hors:
+                hors.append(nom)
+    return hors, non_sondes
 
 
 def tamponner(art: dict, producteur: str, params=None) -> dict:
@@ -164,9 +294,10 @@ def tamponner(art: dict, producteur: str, params=None) -> dict:
 
 
 def _ecarts_composante(nom: str, enr: dict, cour: dict) -> list[str]:
-    a, b = (enr.get("composantes") or {}).get(nom), cour["composantes"][nom]
-    if not isinstance(a, dict):
-        return [f"{nom} : valeurs absentes de l'empreinte enregistrée"]
+    a, b = (enr.get("composantes") or {}).get(nom), cour["composantes"].get(nom)
+    if not isinstance(a, dict) or not isinstance(b, dict):
+        return [f"{nom} : {a!r} (fichier) ≠ {b!r} (build)"] if a is not None and b is not None else \
+            [f"{nom} : composante absente {'du build' if b is None else 'du fichier'}"]
     out = []
     for k in sorted(set(a) | set(b)):
         if a.get(k) != b.get(k):
@@ -178,13 +309,13 @@ def controle_empreinte_charnieres(art: dict, params=None) -> tuple[list[str], li
     """FR3DV2-30 : l'empreinte enregistrée par chaque producteur de l'artefact = celle des paramètres du build courant.
     Le producteur volumique est toujours exigé ; le surfacique seulement s'il a publié des segments."""
     cour = empreinte_charnieres(params)
-    lignes = [f"empreinte du build : charniere {cour['sha256']['charniere'][:12]} ; conges_joues "
-              f"{cour['sha256']['conges_joues'][:12]} ({len(cour['composantes']['conges_joues'])} congé(s) non nul(s))"]
+    lignes = ["empreinte du build (v%d) : " % cour["version"]
+              + " ; ".join(f"{k} {v[:12]}" for k, v in sorted(cour["sha256"].items()))]
     err = []
     producteurs = [PRODUCTEUR_VOLUMIQUE] + ([PRODUCTEUR_SURFACIQUE] if art.get("segments_surfaciques") else [])
     enregistrees = art.get("empreintes_charnieres") or {}
-    quoi_faire = (f"{ARTEFACT} a été calculé avec d'autres paramètres de charnière (b5_main.Parametres.charniere / "
-                  f"conges_joues) : le régénérer")
+    quoi_faire = (f"{ARTEFACT} a été calculé avec d'autres paramètres de charnière (b5_main.Parametres, champs "
+                  f"{', '.join(sorted(cour['composantes']))}) : le régénérer")
     for p in producteurs:
         enr = enregistrees.get(p)
         if not isinstance(enr, dict):
@@ -194,7 +325,8 @@ def controle_empreinte_charnieres(art: dict, params=None) -> tuple[list[str], li
         if enr.get("version") != cour["version"]:
             err.append(f"{p} : empreinte version {enr.get('version')} ≠ {cour['version']} — {quoi_faire}")
             continue
-        diff = [k for k in sorted(cour["sha256"]) if (enr.get("sha256") or {}).get(k) != cour["sha256"][k]]
+        diff = [k for k in sorted(set(cour["sha256"]) | set(enr.get("sha256") or {}))
+                if (enr.get("sha256") or {}).get(k) != cour["sha256"].get(k)]
         for k in diff:
             err.append(f"{p} : composante « {k} » différente ({'; '.join(_ecarts_composante(k, enr, cour)) or 'hash'})"
                        f" — {quoi_faire}")

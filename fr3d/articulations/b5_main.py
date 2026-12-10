@@ -122,6 +122,24 @@ class Charniere:
         return math.degrees(math.asin((self.rayon_pont + self.rayon_bec) / self.distance_pont))
 
 
+# FR3DV2-30 (étape 1, empreinte générique) : un PARAMÈTRE DE CHARNIÈRE se déclare À SA DÉFINITION, dans `Parametres`,
+# par `champ_de_charniere(...)` (marque `CHAMP_CHARNIERE` dans les métadonnées du champ) ; un champ dont la valeur est une
+# structure (dataclass, comme `Charniere`) y entre aussi, d'office et récursivement. L'empreinte d'enveloppes.json
+# (`fr3d.checks.enveloppes.empreinte_charnieres`) se construit par introspection de ces champs : il n'y a AUCUNE liste
+# de champs à tenir à jour. Ce qu'est un paramètre de charnière ne dépend pas de cette marque : c'est un champ dont le
+# changement change la forme d'une charnière dans son propre repère (les pièces que `charniere` construit) ; le test
+# `test_tout_champ_de_charniere_entre_dans_l_empreinte` le vérifie champ par champ (`champs_hors_empreinte`) et échoue
+# sur un champ non marqué. `neutre` : la valeur d'une entrée de table qui vaut une entrée absente (congé 0, échelle 1).
+CHAMP_CHARNIERE = "parametre_de_charniere"
+
+
+def champ_de_charniere(defaut=None, *, fabrique=None, neutre=None):
+    md = {CHAMP_CHARNIERE: True, "neutre": neutre}
+    if fabrique is not None:
+        return field(default_factory=fabrique, metadata=md)
+    return field(default=defaut, metadata=md)
+
+
 @dataclass(frozen=True)
 class Parametres:
     # --- protocole (§ 1) : longueur centre du poignet -> bout du majeur de la silhouette, côté gauche (côté source).
@@ -140,10 +158,11 @@ class Parametres:
     rayon_mc: float = 0.28              # métacarpiens (barres de la paume aux charnières MCP)
     # --- phalanges : rayon du corps (p1, p2, p3)
     rayons: tuple = (0.28, 0.25, 0.22)
-    charniere: Charniere = field(default_factory=Charniere)
+    charniere: Charniere = champ_de_charniere(fabrique=Charniere)
     # --- butées dessinées (cible + 0,5° : la mesure tombe dans [cible, cible + 1°]) ; extension : 0,5° (le jeu)
-    butee_flexion: tuple = (("mcp", 90.5), ("ipp", 100.5), ("ipd", 70.5))
-    butee_extension_deg: float = 0.5
+    # (paramètres de charnière : les becs sont posés à butée + angle_bec)
+    butee_flexion: tuple = champ_de_charniere((("mcp", 90.5), ("ipp", 100.5), ("ipd", 70.5)))
+    butee_extension_deg: float = champ_de_charniere(0.5)
     # --- pouce
     cmc: tuple = (2.6, -3.7, 1.0)        # centre de la CMC du pouce (u, v, w depuis W) : les deux axes y passent
     # pose de CONSTRUCTION des pièces du pouce (pose de liaison, « bind pose ») : le métacarpien à 60° de u vers −v dans
@@ -153,7 +172,7 @@ class Parametres:
     rayon_axe_cmc: float = 0.18
     rayon_manchon_cmc: float = 0.40
     longueur_manchon_cmc: float = 1.0
-    butee_pouce: tuple = (("pouce_mcp", 60.5), ("pouce_ip", 80.5))
+    butee_pouce: tuple = champ_de_charniere((("pouce_mcp", 60.5), ("pouce_ip", 80.5)))
     # --- FR3DV2-26 § 10 : CMC du pouce en selle, deux axes (flexion-extension, abduction-adduction), plus d'axe
     # d'opposition : l'opposition est leur combinaison. Position neutre (le repos) : angles du métacarpien du pouce
     # depuis u (axe du 2e métacarpien) : abduction radiale (dans le plan de la paume, vers −v) et abduction palmaire
@@ -215,10 +234,11 @@ class Parametres:
     # pas de 0,01 cm qui fait tenir la charnière des deux côtés, sinon le maximum) ; test `test_conges_retenus`.
     # Retenu (§ 8.5) : 0,20 cm (le congé maximal) sur les 13 charnières qui ne tiennent pas même au maximum ; la MCP du
     # pouce tient sans congé (0).
-    conges_joues: tuple = (("annulaire_ipd", 0.2), ("annulaire_ipp", 0.2), ("annulaire_mcp", 0.2),
-                           ("auriculaire_ipd", 0.2), ("auriculaire_ipp", 0.2), ("auriculaire_mcp", 0.2),
-                           ("index_ipd", 0.2), ("index_ipp", 0.2), ("index_mcp", 0.2),
-                           ("majeur_ipd", 0.2), ("majeur_ipp", 0.2), ("majeur_mcp", 0.2), ("pouce_ip", 0.2))
+    conges_joues: tuple = champ_de_charniere(
+        (("annulaire_ipd", 0.2), ("annulaire_ipp", 0.2), ("annulaire_mcp", 0.2),
+         ("auriculaire_ipd", 0.2), ("auriculaire_ipp", 0.2), ("auriculaire_mcp", 0.2),
+         ("index_ipd", 0.2), ("index_ipp", 0.2), ("index_mcp", 0.2),
+         ("majeur_ipd", 0.2), ("majeur_ipp", 0.2), ("majeur_mcp", 0.2), ("pouce_ip", 0.2)), neutre=0.0)
     # FR3DV2-30 § 14 (point 2, Pepper) : RÉDUCTION DANS LES AXES, UNE VALEUR PAR CHARNIÈRE (cm), la même à gauche et à
     # droite ; absente = 0 = la charnière d'avant, à l'identique.
     # - D'où vient la valeur : la « limite ronde » de la charnière (docs/FR3DV2-30-sections-charnieres.md § 8.5 : l'excès
@@ -236,8 +256,13 @@ class Parametres:
     #   le bout des becs passerait à 0,44 cm, en deçà du contact bec / pont (0,5025 cm) : la butée disparaîtrait (et la
     #   joue tomberait à 0,01 cm). Interdit (pas de butée touchée) : à la décision de Pepper (§ 14.4).
     # Test : test_reductions_retenues.
-    reductions_axes: tuple = (("annulaire_ipp", 0.09), ("index_ipp", 0.06), ("majeur_ipp", 0.04), ("pouce_ip", 0.05))
-    segments: int = 16
+    reductions_axes: tuple = champ_de_charniere((("annulaire_ipp", 0.09), ("index_ipp", 0.06), ("majeur_ipp", 0.04),
+                                                 ("pouce_ip", 0.05)), neutre=0.0)
+    # FR3DV2-30 (Pepper, mise à l'échelle homothétique) : FACTEUR D'ÉCHELLE s PAR CHARNIÈRE, le même à gauche et à
+    # droite ; absent = 1 = la charnière dessinée par `charniere`, à l'identique. Valeurs, origine et règle : étapes 3 à 5
+    # (docs/FR3DV2-30-sections-charnieres.md § 15). Paramètre de charnière : il entre dans l'empreinte par construction.
+    echelles_charnieres: tuple = champ_de_charniere((), neutre=1.0)
+    segments: int = champ_de_charniere(16)   # résolution des maillages, charnières comprises
 
     def butee(self, joint: str) -> float:
         return dict(self.butee_flexion + self.butee_pouce)[joint]
@@ -249,6 +274,10 @@ class Parametres:
     def reduction_axe(self, charniere: str) -> float:
         """FR3DV2-30 § 14 : réduction dans les axes de la charnière `<doigt>_<articulation>` (0 : aucune)."""
         return dict(self.reductions_axes).get(charniere, 0.0)
+
+    def echelle_charniere(self, charniere: str) -> float:
+        """FR3DV2-30 § 15 : facteur d'échelle de la charnière `<doigt>_<articulation>` (1 : la charnière dessinée)."""
+        return dict(self.echelles_charnieres).get(charniere, 1.0)
 
     def conge_effectif(self, charniere: str) -> float:
         """Le congé posé : le congé retenu (§ 8.5), plafonné à l'épaisseur de joue qui reste après la réduction (§ 14)."""

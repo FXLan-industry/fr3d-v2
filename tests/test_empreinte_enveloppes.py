@@ -6,7 +6,7 @@ compare à celle du build. Sur le fichier publié, il est en ÉCHEC ATTENDU (FR3
 import copy
 import json
 import unittest
-from dataclasses import replace
+from dataclasses import dataclass, field, fields, replace
 from pathlib import Path
 
 from fr3d.articulations import b5_main as B5
@@ -36,10 +36,11 @@ class TestEmpreinte(unittest.TestCase):
 
     def test_couvre_tous_les_champs_de_charniere(self):
         e = ce.empreinte_charnieres()
-        self.assertEqual(set(e["composantes"]), {"charniere", "conges_joues"})
-        self.assertEqual(set(e["composantes"]["charniere"]),
-                         {"rayon_axe", "jeu_radial", "jeu_axial", "rayon_tenon", "largeur_tenon", "epaisseur_joue",
-                          "depassement_axe", "rayon_pont", "rayon_bec"})
+        # par introspection (étape 1) : les champs déclarés et les structures, pas une liste écrite ici
+        self.assertEqual(list(e["composantes"]), ce.champs_de_charniere(B5.PARAMS))
+        self.assertTrue({"charniere", "conges_joues", "echelles_charnieres", "butee_flexion", "butee_pouce",
+                         "butee_extension_deg", "segments"} <= set(e["composantes"]))
+        self.assertEqual(set(e["composantes"]["charniere"]), {f.name for f in fields(B5.Charniere)})
         self.assertEqual(e["composantes"]["conges_joues"],
                          {k: r for k, r in sorted(B5.PARAMS.conges_joues) if r != 0.0})
 
@@ -58,6 +59,96 @@ class TestEmpreinte(unittest.TestCase):
         self.assertEqual(e["sha256"]["charniere"], base["sha256"]["charniere"])
         self.assertNotEqual(ce.empreinte_charnieres(replace(B5.PARAMS, conges_joues=()))["sha256_total"],
                             base["sha256_total"])
+
+
+def empreinte_v1(params):
+    """L'empreinte v1 (446c0a9), reproduite pour la preuve : une LISTE écrite à la main (Charniere + conges_joues)."""
+    ch = params.charniere
+    comp = {"charniere": ce._canonique({f.name: getattr(ch, f.name) for f in fields(ch)}),
+            "conges_joues": ce._canonique({str(k): float(r) for k, r in params.conges_joues if float(r) != 0.0})}
+    sha = {k: ce._sha(v) for k, v in comp.items()}
+    return {"version": 1, "composantes": comp, "sha256": sha, "sha256_total": ce._sha(sha)}
+
+
+# un champ factice qui change les charnières (il décale les butées, donc les becs) — NON déclaré, puis déclaré
+@dataclass(frozen=True)
+class ParametresChampNonDeclare(B5.Parametres):
+    jeu_factice: float = 0.0
+
+    def butee(self, joint):
+        return super().butee(joint) + self.jeu_factice
+
+
+@dataclass(frozen=True)
+class ParametresChampDeclare(B5.Parametres):
+    jeu_factice: float = B5.champ_de_charniere(0.0)
+
+    def butee(self, joint):
+        return super().butee(joint) + self.jeu_factice
+
+
+@dataclass(frozen=True)
+class _Structure:
+    cote_factice: float = 0.3
+
+
+@dataclass(frozen=True)
+class ParametresStructureNonDeclaree(B5.Parametres):
+    """Une structure imbriquée (dataclass) : elle entre d'office, récursivement, sans marque."""
+    structure_factice: _Structure = field(default_factory=_Structure)
+
+    def butee(self, joint):
+        return super().butee(joint) + self.structure_factice.cote_factice
+
+
+class TestEmpreinteGenerique(unittest.TestCase):
+    """FR3DV2-30 étape 1 : tout champ de charnière de `Parametres` entre dans l'empreinte, par construction. Ce qu'est un
+    champ de charnière est jugé SANS la marque : un champ qui change la forme d'une charnière dans son repère."""
+
+    def test_tout_champ_de_charniere_entre_dans_l_empreinte(self):
+        hors, non_sondes = ce.champs_hors_empreinte()
+        self.assertEqual(hors, [], "paramètres de charnière hors de l'empreinte : déclarer le champ avec "
+                                   "b5_main.champ_de_charniere")
+        self.assertEqual(non_sondes, [], "champs que la sonde n'a pas pu changer : la garantie ne les couvre pas")
+
+    def test_le_test_mord_sur_un_champ_non_declare(self):
+        """La preuve : un champ factice qui change les charnières, non déclaré -> nommé hors de l'empreinte ; le même
+        champ déclaré -> dans l'empreinte, rien hors."""
+        hors, _ = ce.champs_hors_empreinte(ParametresChampNonDeclare())
+        self.assertEqual(hors, ["jeu_factice"])
+        p = ParametresChampDeclare()
+        self.assertEqual(ce.champs_hors_empreinte(p)[0], [])
+        self.assertIn("jeu_factice", ce.empreinte_charnieres(p)["composantes"])
+
+    def test_structure_imbriquee_entre_d_office(self):
+        p = ParametresStructureNonDeclaree()
+        self.assertEqual(ce.empreinte_charnieres(p)["composantes"]["structure_factice"], {"cote_factice": 0.3})
+        self.assertEqual(ce.champs_hors_empreinte(p)[0], [])
+
+    def test_l_empreinte_v1_avait_le_trou(self):
+        """Sans la correction (la liste écrite à la main de la v1), le même test nomme les champs oubliés : butées,
+        résolution — et, tant qu'il existait, reductions_axes (le trou que FR3DV2-30 ferme)."""
+        hors, _ = ce.champs_hors_empreinte(empreinte=empreinte_v1)
+        self.assertTrue({"butee_flexion", "butee_pouce", "butee_extension_deg", "segments"} <= set(hors), hors)
+        if hasattr(B5.PARAMS, "reductions_axes"):
+            self.assertIn("reductions_axes", hors)
+
+    def test_facteur_d_echelle_dans_l_empreinte(self):
+        base = ce.empreinte_charnieres()
+        self.assertIn("echelles_charnieres", base["composantes"])
+        p = replace(B5.PARAMS, echelles_charnieres=tuple(sorted(dict(B5.PARAMS.echelles_charnieres,
+                                                                     index_ipp=0.5).items())))
+        self.assertNotEqual(ce.empreinte_charnieres(p)["sha256"]["echelles_charnieres"],
+                            base["sha256"]["echelles_charnieres"])
+        # une échelle 1 explicite = une charnière non mise à l'échelle : même empreinte
+        q = replace(B5.PARAMS, echelles_charnieres=B5.PARAMS.echelles_charnieres + (("pouce_mcp", 1.0),))
+        self.assertEqual(ce.empreinte_charnieres(q), base)
+
+    def test_signature_ignore_position_pas_forme(self):
+        s0 = ce.signature_charnieres(B5.PARAMS)
+        self.assertEqual(ce.signature_charnieres(replace(B5.PARAMS, longueur_main=19.0)), s0)
+        s1 = ce.signature_charnieres(replace(B5.PARAMS, charniere=replace(B5.PARAMS.charniere, rayon_axe=0.11)))
+        self.assertTrue(all(s1[k] != s0[k] for k in s0))
 
 
 class TestControleMord(unittest.TestCase):
@@ -117,9 +208,10 @@ class TestArtefactPublie(unittest.TestCase):
 
     @unittest.expectedFailure
     def test_enveloppes_json_porte_l_empreinte_du_build(self):
-        """ÉCHEC ATTENDU (FR3DV2-30) : enveloppes.json a été calculé avant l'empreinte et sans le congé des joues
-        (Parametres.conges_joues). À la régénération, ce test PASSE : retirer `expectedFailure` ici et le marqueur de
-        l'étape « FR3DV2-30 — 10 » de build.py (un succès inattendu fait échouer le build)."""
+        """ÉCHEC ATTENDU (FR3DV2-30) : enveloppes.json a été calculé avant l'empreinte (aucune empreinte, et la v2
+        générique a une autre forme), sans le congé des joues ni les échelles de charnière. À la régénération, ce test
+        PASSE : retirer `expectedFailure` ici et le marqueur de l'étape « FR3DV2-30 — 10 » de build.py (un succès
+        inattendu fait échouer le build)."""
         lignes, err = ce.controle_empreinte_charnieres(self.art)
         self.assertEqual(err, [], "FR3DV2-30 : " + " | ".join(err))
 
