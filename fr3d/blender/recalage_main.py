@@ -51,7 +51,7 @@ DDL_PLACEMENT = ("pouce_cmc_flexion", "pouce_cmc_abduction") + tuple(f"{d}_ecart
 
 def elargi(nom, lo, hi):
     """Domaine élargi de la recherche « hors butée » (§ 8.3, § 10.5)."""
-    if nom in DDL_PLACEMENT:
+    if nom in DDL_PLACEMENT or nom.endswith("_arche"):
         return lo - MARGE_ELARGI_DEG, hi + MARGE_ELARGI_DEG
     return ELARGI_FLEXION
 
@@ -76,6 +76,10 @@ def arguments():
     p.add_argument("--peau", required=True, help="préfixe de la sortie de la passe 2 (doigts.L) : .npz et .json")
     p.add_argument("--peau-main", help="préfixe de la sortie de la passe 2 (main.L), pour lecture de l'étape 1")
     p.add_argument("--sortie", required=True)
+    p.add_argument("--arche-obliquite", type=float, default=None,
+                   help="FR3DV2-27 M4, LECTURE : l'arche virtuelle (fr3d.checks.mesure_arche) de l'annulaire et de "
+                        "l'auriculaire, articulation de plus à l'étape 2, axe d'obliquité β (degrés)")
+    p.add_argument("--arche-centre", default="buchholz", help="centre de CMC de l'arche : buchholz | barre")
     p.add_argument("--sans-pronation", action="store_true",
                    help="comparaison seulement (§ 11) : CMC à deux axes, pronation couplée mise à 0")
     p.add_argument("--pronation-par-flexion", type=float,
@@ -151,8 +155,21 @@ def m4(rig):
 
 def pose_b5(angles):
     """angles : {articulation: degrés} -> {os: 4×4} (repère squelette), angles libres (§ 8.3), écartement à la MCP et
-    CMC du pouce à deux axes depuis le neutre (§ 10)."""
-    return {o: m4(r) for o, r in B5.transformations(pose_de(angles)).items()}
+    CMC du pouce à deux axes depuis le neutre (§ 10). FR3DV2-27 M4 (lecture, `ARCHE`) : l'angle `<doigt>_arche` des
+    doigts de `DOIGTS_ARCHE` pose l'arche virtuelle de `fr3d.checks.mesure_arche` sur la chaîne du doigt."""
+    T = B5.transformations(pose_de(angles))
+    if ARCHE is not None:
+        from fr3d.checks import mesure_arche as ma
+        for d in DOIGTS_ARCHE:
+            R = ma.rigide_arche(d, ARCHE["obliquite"], angles.get(f"{d}_arche", 0.0), ARCHE["centre"])
+            for ph in B5.PHALANGES:
+                T[f"{d}_{ph}"] = R.apres(T[f"{d}_{ph}"])
+    return {o: m4(r) for o, r in T.items()}
+
+
+ARCHE = None                                  # FR3DV2-27 M4 : {"obliquite", "centre"} si --arche-obliquite
+DOIGTS_ARCHE = ("annulaire", "auriculaire")
+DOMAINE_ARCHE_DEG = (0.0, 45.0)               # domaine « admissible » de lecture = la grille de M2 (pas de butée écrite)
 
 
 def pose_de(angles):
@@ -320,6 +337,10 @@ def main():
     from mathutils import Vector  # noqa: F401
     from fr3d.blender import exploration_dummy13 as ex
     a = arguments()
+    global ARCHE
+    if a.arche_obliquite is not None:
+        ARCHE = {"obliquite": a.arche_obliquite, "centre": a.arche_centre}
+        journal(f"FR3DV2-27 M4 (lecture) : arche virtuelle sur {DOIGTS_ARCHE}, {ARCHE}, domaine {DOMAINE_ARCHE_DEG}°")
     if a.sans_pronation:   # comparaison (§ 11) : la loi de couplage annulée, la CMC redevient à deux axes seuls
         B5.pronation_cmc = lambda flexion, abduction, p=None: 0.0
     kf = B5.PARAMS.pronation_par_flexion
@@ -435,6 +456,8 @@ def main():
               ("pouce", "pouce_mcp", dom["pouce_mcp"], ("pouce_p1", "pouce_p2")),
               ("pouce", "pouce_ip", dom["pouce_ip"], ("pouce_p2",))]
     for d in B5.DOIGTS:
+        if ARCHE is not None and d in DOIGTS_ARCHE:   # FR3DV2-27 M4 : l'arche, articulation de plus (lecture)
+            joints.append((d, f"{d}_arche", DOMAINE_ARCHE_DEG, tuple(f"{d}_{ph}" for ph in B5.PHALANGES)))
         joints.append((d, f"{d}_ecart", dom[f"{d}_ecart"], tuple(f"{d}_{ph}" for ph in B5.PHALANGES)))
         for j in B5.JOINTS:
             joints.append((d, f"{d}_{j}", dom[f"{d}_{j}"], B5.os_aval(B5.os_du_joint(f"{d}_{j}"))))
@@ -524,6 +547,33 @@ def main():
         Pm = zm["P"].astype(float)
         paume = {"avant": stats(sil.distance(appliquer(T_ref, Pm))), "apres_rigide": stats(sil.distance(appliquer(G @ T_ref, Pm)))}
 
+    # ---------------- FR3DV2-27 M4 (lecture) : l'arche retenue, l'axe des métacarpiens, la peau de la paume du rayon
+    lecture_arche = None
+    if ARCHE is not None:
+        from fr3d.checks import mesure_arche as ma
+        lecture_arche = {"obliquite_deg": ARCHE["obliquite"], "centre": ARCHE["centre"],
+                         "domaine_deg": list(DOMAINE_ARCHE_DEG), "doigts": {}}
+        for d in DOIGTS_ARCHE:
+            a_d = angles.get(f"{d}_arche", 0.0)
+            R0 = ma.rigide_arche(d, ARCHE["obliquite"], a_d, ARCHE["centre"])
+            du = R0.vecteur(rep["u"])
+            e = {"angle_retenu_deg": round(a_d, 2), "note": notes.get(f"{d}_arche"),
+                 # axe du métacarpien posé (base -> MCP), dans le repère de la main de B5 (u, v, w)
+                 "axe_metacarpien_uvw": {k: round(float(np.dot(du, rep[k])), 5) for k in ("u", "v", "w")},
+                 "axe_metacarpien_vers_w_deg": round(math.degrees(math.asin(max(-1.0, min(1.0, float(np.dot(du, rep["w"])))))), 3),
+                 "axe_metacarpien_vers_moins_v_deg": round(math.degrees(math.asin(max(-1.0, min(1.0, -float(np.dot(du, rep["v"])))))), 3)}
+            if a.peau_main:
+                jm = json.loads(Path(a.peau_main + ".json").read_text(encoding="utf-8"))
+                courts = [n.replace("FR2_sq_main_", "").rsplit(".", 1)[0] for n in jm["noms_pieces"]]
+                sel = np.array([c == f"{d}_mc" or c.startswith(f"{d}_mcp_") for c in courts])[zm["piece"]]
+                if sel.any():
+                    Ps = Pm[sel]
+                    e["peau_paume_du_rayon"] = {
+                        "pieces": f"{d}_mc, {d}_mcp_* (os main)",
+                        "a_0_apres_rigide": stats(sil.distance(appliquer(G @ T_ref, Ps))),
+                        "a_retenu_apres_rigide": stats(sil.distance(appliquer(G @ T_ref @ m4(R0), Ps)))}
+            lecture_arche["doigts"][d] = e
+
     # ---------------- résidu et verdict (§ 8.4)
     tab = {"avant": tableau(d_avant, doigt, ph), "apres_rigide": tableau(d_rigide, doigt, ph),
            "apres_angles": tableau(d_angles, doigt, ph)}
@@ -588,7 +638,8 @@ def main():
                                  "psi_max_sur_les_butees_deg": round(B5.pronation_max(p), 3)},
                              "couplage_B5_observe": couplage},
            "distances_cm": tab, "bout_des_doigts_apres_angles_cm": bouts, "tiers_par_os_apres_angles": tiers,
-           "paume_main_L": paume, "verdict": verdict, "duree_s": round(time.time() - DEBUT, 1)}
+           "paume_main_L": paume, **({"arche_FR3DV2_27_M4": lecture_arche} if lecture_arche else {}),
+           "verdict": verdict, "duree_s": round(time.time() - DEBUT, 1)}
     Path(a.sortie).write_text(json.dumps(art, ensure_ascii=False, indent=1, default=float) + "\n", encoding="utf-8")
     journal(f"écrit {a.sortie}")
 

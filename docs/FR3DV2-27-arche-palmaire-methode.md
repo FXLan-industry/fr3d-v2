@@ -659,3 +659,44 @@ résumé seulement (texte intégral refusé, 403), l'attribution des valeurs aux
 seconde lecture n'a pas pu l'obtenir : **aucune page ni tableau citable** ; Batmanabane & Malathi 1985, Bade et al.
 1993 — résumés seulement ; McRae 2019, Qi 2021 — morphologie des facettes de l'hamatum, pas des axes de rotation ; les
 citations secondaires (Aljasim 2025, Yang 2015, Qi 2021) — discordantes entre elles et non vérifiables à la source.
+
+### 7.4 M4 — la peau : le recalage rejoué avec l'arche comme articulation de plus (lecture)
+
+`fr3d/blender/recalage_main.py` reçoit une option de lecture `--arche-obliquite β [--arche-centre buchholz|barre]` : à
+l'étape 2, l'angle d'arche de l'annulaire et de l'auriculaire (l'arche virtuelle de `mesure_arche.py`) est cherché
+**comme les autres articulations**, juste avant leur écartement, dans un domaine « admissible » de lecture **[0 ; 45°]**
+(la grille de M2 ; il n'y a pas de butée) et un domaine élargi [−45 ; 90°] (± 45°, comme la CMC et l'écartement,
+§ 10.5 de FR3DV2-26). **Sans l'option, le script est inchangé.** Mêmes entrées que FR3DV2-26 (peau de la passe 2
+`r1_doigts_L` / `r1_main_L`, cache de FR3DV2-24, silhouette du bundle), Blender 4.5.9, ~2 min par passage. Artefacts :
+`fr3d/articulations/recalage_main_b5_m4_{temoin,beta0_buchholz,beta30_buchholz,beta60_buchholz,beta90_buchholz,beta0_barre}.json`.
+
+**Témoin.** Le même script sans arche, sur B5 d'aujourd'hui. **Aucun artefact de recalage commité n'est sur ce B5** :
+comparés feuille à feuille au témoin (les durées exclues explicitement du comparateur, § 4.1), les neuf
+`recalage_main_b5*.json` diffèrent de 491 à 502 feuilles (ils datent d'avant P1, FR3DV2-29, et des charnières de
+FR3DV2-30). Le témoin est donc la référence de M4 ; il redonne le verdict « les deux », résidu 4,331 → 4,704 → **1,716
+cm** (pouce p2), comme toutes les passes ci-dessous (l'arche ne touche ni le pouce ni le repère rigide).
+
+| passage | arche retenue annulaire / auriculaire | p95 annulaire / auriculaire (cm, tout le doigt) | points hors du corps ann. / aur. | MCP retenue ann. / aur. | axe du 5ᵉ mc. vers w / vers −v |
+|---|---|---|---|---|---|
+| témoin (sans arche) | — | 0,064 / 0,090 | 300 / 3 333 ; 298 / 3 001 | 12,5° / 9,75° | 0 / 0 |
+| β = 0°, centre Buchholz | **4,5° / 5,25°** | 0,052 / 0,045 | 278 ; 222 | 1,0° / −0,5° | 5,25° / 0,00° |
+| β = 30°, Buchholz | **5,0° / 6,5°** | 0,051 / 0,050 | 271 ; 228 | 1,25° / −0,5° | 5,63° / 0,16° |
+| β = 60°, Buchholz | **8,5° / 13,25°** | 0,052 / 0,043 | 263 ; 215 | 1,0° / −0,5° | 6,58° / 0,66° |
+| β = 90°, Buchholz (rotation axiale) | **40,5° / 1,0°** | 0,062 / 0,099 | 295 ; 304 | 6,0° / 10,0° | 0 / 0 |
+| β = 0°, centre « barre » | **8,75° / 14,25°** | 0,053 / 0,051 | 273 ; 250 | −0,5° / 1,0° | 14,25° / 0,00° |
+
+**La peau de la paume du rayon** (points de `r1_main_L` portés par `<d>_mc` et `<d>_mcp_*`, après le repère rigide) :
+au repos (a = 0), l'annulaire est tout entier dans le corps (0 / 871 dehors, moyenne −0,82 cm) ; l'auriculaire a
+**97 / 713 points dehors** (moyenne −0,40, p95 +0,16 cm). À l'arche retenue : auriculaire 0 / 713 dehors (β = 0, 30,
+60°, Buchholz), 41 (« barre »), 98 (β = 90°) ; annulaire 0 partout.
+
+- **Aucun angle d'arche retenu n'est au bord** de son domaine, ni hors de [0 ; 45°] ; aucune articulation des quatre
+  rendue hors butée.
+- **L'arche se substitue à la flexion de MCP** : avec l'arche (β 0–60°, Buchholz), la MCP retenue passe de 12,5° à
+  1,0–1,25° (annulaire) et de 9,75° à −0,5° (auriculaire), et le critère de l'étape 2 change de moins de 0,01 cm entre
+  arche et MCP (−0,433 contre −0,433 / −0,473 contre −0,473 à β = 0) : sur ces points de peau, **les deux degrés de
+  liberté sont presque confondus** (une rotation à la base du métacarpien et une flexion à la MCP déplacent le doigt
+  presque de la même façon).
+- **Limite connue du critère** (FR3DV2-26 § 9.3) : la moyenne de la distance signée récompense toute profondeur dans
+  le corps ; un angle d'arche > 0 enfonce aussi la peau de la paume du rayon (moyenne auriculaire −0,40 → −0,75 cm à
+  β = 0). Les angles retenus ne sont donc **pas** lisibles seuls comme le creusement de la paume de la silhouette.
