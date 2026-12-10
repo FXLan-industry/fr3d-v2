@@ -46,13 +46,15 @@ def triangles(maillages) -> np.ndarray:
     return np.array(out, float).reshape(-1, 3, 3)
 
 
-def segments_section(T: np.ndarray, O: np.ndarray, n: np.ndarray) -> np.ndarray:
+def segments_section(T: np.ndarray, O: np.ndarray, n: np.ndarray, indices: bool = False):
     """Section exacte des triangles T (n, 3, 3) par le plan (O, n) : segments (m, 2, 3). Un triangle qui traverse le
-    plan donne le segment entre les deux points où le plan coupe ses arêtes (interpolation linéaire, exacte)."""
+    plan donne le segment entre les deux points où le plan coupe ses arêtes (interpolation linéaire, exacte).
+    indices=True : rend aussi, pour chaque segment, l'indice de son triangle dans T (§ 6.2)."""
     d = (T - O) @ n                                    # (n, 3)
     signe = np.sign(d)
     signe[signe == 0] = 1.0                            # un sommet sur le plan compte du côté positif (pas de doublon)
     croise = ~(np.all(signe > 0, axis=1) | np.all(signe < 0, axis=1))
+    idx_croise = np.nonzero(croise)[0]
     T, d, signe = T[croise], d[croise], signe[croise]
     segs = []
     for (i, j) in ((0, 1), (1, 2), (2, 0)):
@@ -61,12 +63,14 @@ def segments_section(T: np.ndarray, O: np.ndarray, n: np.ndarray) -> np.ndarray:
         segs.append(T[:, i] + t[:, None] * (T[:, j] - T[:, i]))
     P = np.stack(segs, axis=1)                         # (m, 3, 3), une arête non coupée = nan
     ok = ~np.isnan(P[:, :, 0])
-    out = []
+    out, idx = [], []
     for k in range(len(P)):
         q = P[k][ok[k]]
         if len(q) >= 2:
             out.append(q[:2])
-    return np.array(out, float).reshape(-1, 2, 3)
+            idx.append(idx_croise[k])
+    S = np.array(out, float).reshape(-1, 2, 3)
+    return (S, np.array(idx, int)) if indices else S
 
 
 def rayons_plan(S: np.ndarray, c: np.ndarray, e1: np.ndarray, e2: np.ndarray, th: np.ndarray, rmax: float,
@@ -219,6 +223,97 @@ def exces(h: np.ndarray, s: np.ndarray, m: float) -> dict:
     return {"exces_cm": E, "rayon_cm": float(h[i, t]), "peau_cm": float(s[i, t]), "marge_cm": m, "plan": int(i),
             "direction": int(t), "theta_deg": float(t * 360.0 / N_DIRECTIONS),
             "part_en_exces": float(np.mean(e[np.isfinite(e)] > 0)), "tient": E <= 0.0}
+
+
+def exces_e(e: np.ndarray, h: np.ndarray, s: np.ndarray) -> dict:
+    """Révision 2 (§§ 6.1, 6.2) : excès quand chaque case a déjà son e(ξ, θ) (−inf = rien à respecter dans cette case :
+    pas de charnière, ou direction sans peau qui relève d'un autre terme). h et s accompagnent la case critique (s = nan
+    si le terme de la case n'est pas « rayon + marge − peau »)."""
+    if not np.isfinite(e).any():
+        raise ValueError("aucune case mesurée")
+    i, t = np.unravel_index(int(np.argmax(e)), e.shape)
+    E = float(e[i, t])
+    return {"exces_cm": E, "rayon_cm": float(h[i, t]), "peau_cm": float(s[i, t]), "plan": int(i), "direction": int(t),
+            "theta_deg": float(t * 360.0 / N_DIRECTIONS), "part_en_exces": float(np.mean(e[np.isfinite(e)] > 0)),
+            "tient": E <= 0.0}
+
+
+# ------------------------------------------------------------------------------------------------ révision 2 : outils
+def poser(ch: dict, J2: np.ndarray, a2: np.ndarray, k2: np.ndarray) -> np.ndarray:
+    """Triangles de la charnière posés sur la peau (§ 6.1) : J -> J2, a -> a2, k -> k2 (k2 rendu orthogonal à a2),
+    e_w -> k2 × a2. Rotation rigide : la charnière n'est pas déformée."""
+    a2 = a2 / np.linalg.norm(a2)
+    k2 = k2 - (k2 @ a2) * a2
+    k2 = k2 / np.linalg.norm(k2)
+    A = np.stack([ch["k"], ch["a"], ch["e_w"]])           # lignes : repère B5
+    B = np.stack([k2, a2, np.cross(k2, a2)])               # lignes : repère peau
+    R = B.T @ A
+    return (ch["triangles"] - ch["J"]) @ R.T + J2
+
+
+def _point_segments_2d(P: np.ndarray, A: np.ndarray, B: np.ndarray) -> np.ndarray:
+    """Distance de chaque point P (n, 2) au plus proche des segments [A, B] (m, 2)."""
+    D = B - A
+    L2 = np.maximum((D * D).sum(1), 1e-30)
+    t = np.clip(((P[:, None, :] - A[None]) * D[None]).sum(2) / L2[None], 0.0, 1.0)
+    Q = A[None] + t[:, :, None] * D[None]
+    return np.sqrt(((P[:, None, :] - Q) ** 2).sum(2)).min(1)
+
+
+def _croisent_2d(A1, B1, A2, B2) -> bool:
+    def orient(p, q, r):
+        return (q[..., 0] - p[..., 0]) * (r[..., 1] - p[..., 1]) - (q[..., 1] - p[..., 1]) * (r[..., 0] - p[..., 0])
+    o1 = orient(A1[:, None], B1[:, None], A2[None])
+    o2 = orient(A1[:, None], B1[:, None], B2[None])
+    o3 = orient(A2[None], B2[None], A1[:, None])
+    o4 = orient(A2[None], B2[None], B1[:, None])
+    return bool(((o1 * o2 < 0) & (o3 * o4 < 0)).any())
+
+
+def distance_sections(S1: np.ndarray, S2: np.ndarray, O: np.ndarray, e1: np.ndarray, e2: np.ndarray) -> float:
+    """§ 6.1, 2 : plus petite distance entre deux ensembles de segments d'un même plan ; 0 s'ils se croisent (les deux
+    sections s'interpénètrent) ; inf si l'un est vide. Exacte : sans croisement, le minimum entre deux segments est
+    atteint à une extrémité."""
+    if len(S1) == 0 or len(S2) == 0:
+        return math.inf
+    p = lambda S: np.stack([np.c_[(S[:, i] - O) @ e1, (S[:, i] - O) @ e2] for i in (0, 1)], axis=1)  # noqa: E731
+    Q1, Q2 = p(S1), p(S2)
+    if _croisent_2d(Q1[:, 0], Q1[:, 1], Q2[:, 0], Q2[:, 1]):
+        return 0.0
+    d1 = _point_segments_2d(Q1.reshape(-1, 2), Q2[:, 0], Q2[:, 1]).min()
+    d2 = _point_segments_2d(Q2.reshape(-1, 2), Q1[:, 0], Q1[:, 1]).min()
+    return float(min(d1, d2))
+
+
+def distance_point_section(X: np.ndarray, S: np.ndarray, O: np.ndarray, e1: np.ndarray, e2: np.ndarray) -> float:
+    """§ 6.2 : distance d'un point du plan à la plus proche des segments S du même plan."""
+    q = np.array([[(X - O) @ e1, (X - O) @ e2]])
+    A = np.c_[(S[:, 0] - O) @ e1, (S[:, 0] - O) @ e2]
+    B = np.c_[(S[:, 1] - O) @ e1, (S[:, 1] - O) @ e2]
+    return float(_point_segments_2d(q, A, B)[0])
+
+
+def premiers_impacts(S: np.ndarray, c: np.ndarray, e1: np.ndarray, e2: np.ndarray, th: np.ndarray, rmax: float):
+    """Comme `rayons_plan(premier=True)`, mais rend aussi l'indice du segment touché (−1 si aucun) : § 6.2, pour savoir
+    si la peau touchée est celle du doigt (côté libre) ou de la commissure (côté palmé)."""
+    r_out = np.full(len(th), np.nan)
+    i_out = np.full(len(th), -1, int)
+    if len(S) == 0:
+        return r_out, i_out
+    A = np.c_[(S[:, 0] - c) @ e1, (S[:, 0] - c) @ e2]
+    B = np.c_[(S[:, 1] - c) @ e1, (S[:, 1] - c) @ e2]
+    D = B - A
+    for i, t in enumerate(th):
+        u = np.array([math.cos(t), math.sin(t)])
+        det = u[0] * (-D[:, 1]) - u[1] * (-D[:, 0])
+        ok = np.abs(det) > 1e-14
+        r = np.where(ok, (A[:, 0] * (-D[:, 1]) - A[:, 1] * (-D[:, 0])) / np.where(ok, det, 1.0), np.nan)
+        s = np.where(ok, (u[0] * A[:, 1] - u[1] * A[:, 0]) / np.where(ok, det, 1.0), np.nan)
+        m = ok & (s >= -1e-12) & (s <= 1 + 1e-12) & (r > 1e-9) & (r <= rmax)
+        if m.any():
+            j = int(np.nonzero(m)[0][np.argmin(r[m])])
+            r_out[i], i_out[i] = r[j], j
+    return r_out, i_out
 
 
 def lieu(theta_deg: float) -> str:

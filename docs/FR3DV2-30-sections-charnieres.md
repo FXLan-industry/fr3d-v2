@@ -462,3 +462,58 @@ est connu. Une mesure exacte n'est demandée que si la borne est **sous m**. Con
 direction de `W_c` au centroïde des bases des quatre doigts longs, rendue orthogonale à `v_s`, `w_s` complétant le
 trièdre avec la même orientation que B5. `k` porté est projeté dans le plan de la section. Le balayage des orientations
 (§ 1.5, pas de 5°) est publié comme avant.
+
+## 7. Mesures des §§ 6.1 et 6.2 (écrites après les commits de définition `0c51cf5` et `be63a6f`)
+
+B5 sans congé (celui de `3f93800`), marge 0,21 cm. Script `fr3d/blender/sections_charnieres.py --sans-conge`
+(Blender 4.5.9, 32 s) ; artefact `sections_charnieres.json`, clé `revision2.<côté>.avant` (les clés du § 4 sont
+recalculées **à l'identique**, vérifié clé par clé). Main de peau : 21 194 triangles (G ; D 21 202), sans la cuisse ni
+l'avant-bras.
+
+### 7.1 Les MCP (§ 6.1)
+
+| MCP | côté | E peau | où | rayon / peau | plus petit jeu à la voisine | **excès E** | tient ? |
+|---|---|---:|---|---|---|---:|---|
+| index | G | **0,506** | diagonal dorsal, ξ −0,31 | 0,773 / 0,477 | majeur 1,109 | **0,506** | **non** |
+| majeur | G | −0,138 | diagonal dorsal, ξ 0,03 | 0,820 / 1,168 | annulaire **0,341**, index 1,122 | −0,131 | oui |
+| annulaire | G | −0,072 | diagonal dorsal, ξ 0,03 | 0,820 / 1,102 | majeur 0,337, auriculaire 0,802 | −0,072 | oui |
+| auriculaire | G | −0,036 | diagonal dorsal, ξ 0,03 | 0,820 / 1,066 | annulaire 0,778 | −0,036 | oui (dans le bruit) |
+| pouce | G | −0,085 | diagonal dorsal, ξ −0,01 | 0,819 / 1,115 | index : aucune section commune | −0,085 | oui |
+| index | D | **0,453** | diagonal dorsal, ξ −0,31 | 0,773 / 0,530 | majeur 1,246 | **0,453** | **non** |
+| majeur | D | −0,347 | diagonal palmaire, ξ −0,02 | 0,725 / 1,282 | annulaire **0 (interpénétration)** | **0,210** | **non** |
+| annulaire | D | −0,015 | diagonal dorsal, ξ 0,03 | 0,820 / 1,046 | majeur **0 (interpénétration)** | **0,210** | **non** |
+| auriculaire | D | **0,331** | diagonal dorsal, ξ 0,03 | 0,820 / 0,699 | annulaire 1,595 | **0,331** | **non** |
+| pouce | D | −0,212 | diagonal dorsal, ξ 0,28 | 0,778 / 1,200 | index 3,472 | −0,212 | oui |
+
+`E peau` = max (h + m − s) vers la peau dorsale / palmaire ; `jeu` = g (§ 6.1, 2), exigence g ≥ 0,21 ; jeu propre de
+B5 (MCP posées par B5) : 0,55 cm index–majeur, 0,60 cm entre les autres, 3,92 cm pouce–index (`jeu_b5_mcp_cm`).
+
+**Ce que ça dit, et l'anomalie.**
+- La paume est épaisse : **contre la peau dorsale et palmaire**, les MCP du majeur, de l'annulaire et du pouce ont de
+  la place (0,04 à 0,35 cm de réserve). Ce qui coince, c'est **le bord de la main** : l'index (bord radial, 0,45 à
+  0,51 cm) et l'auriculaire droit (bord cubital, 0,33).
+- **Les MCP posées sur la peau se rapprochent plus que dans B5** : prolongés de 2,5 à 3,7 cm vers la paume, les axes des
+  doigts de peau **convergent** ; à droite, majeur et annulaire **s'interpénètrent** (g = 0), à gauche il reste 0,34 cm
+  (B5 : 0,60).
+- **Anomalie — la définition de la station n'est pas robuste aux MCP** (sensibilité, `sensibilites_avant`) : avec la
+  deuxième lecture de l'axe du métacarpien (de `W_c` à la base du doigt), **les dix MCP tiennent** (−0,06 à −0,26 cm) ;
+  avec l'axe de la base du doigt (la définition), quatre ne tiennent pas à droite, une à gauche. **Le verdict de
+  l'index (G, D), de l'auriculaire D, du majeur D et de l'annulaire D change avec la lecture de l'axe.** La station
+  ± 0,3 cm change aussi le majeur et l'annulaire D (−0,3 : 0,12 / 0,13 ; +0,3 : 0,21). L'écart G − D de l'auriculaire
+  (0,37 cm) est six fois l'asymétrie miroir de Dummy 13 : c'est la lecture de l'axe, pas la silhouette. **Les chiffres
+  MCP sont publiés, mais leur verdict dépend d'une hypothèse (la direction du métacarpien sous la paume) que la peau ne
+  fixe pas** : à trancher par Pepper (§ 11).
+- Orientation (0 à 175°, pas de 5°, `E peau` seul) : index 0,32 à 0,51 cm et auriculaire D 0,24 à 0,34, jamais tenus ; majeur et pouce tiennent toujours ;
+  annulaire et auriculaire G basculent de −0,22 à +0,03 / +0,04 (dans le bruit).
+
+### 7.2 La commissure (§ 6.2)
+
+- **IPP de l'auriculaire** : non remesurée (borne ≥ 0,3735 G, ≥ 0,3757 D, ≥ m : **ne tient pas**).
+- **IP du pouce, mesure exacte** : **0,1988 cm (G), 0,2027 cm (D) : elle ne tient pas.** Le point critique n'est
+  **pas** dans la commissure : c'est un plan complet, au coin des joues (diagonal dorsal, ξ −0,01, rayon 0,819 / peau
+  0,830 G). Dans les 9 plans de la commissure (G ; D 8), le côté libre a au pire 0,026 cm d'excès (G ; D 0,006) et le
+  côté palmé 0,026 (G ; D −0,008) ; aucune direction ne file dans la palmure sans toucher de peau à 1,5 cm. La borne de
+  la révision 1 (≥ 0,1992 / 0,2031) était donc **presque l'excès exact** : les plans qui manquaient ne coinçaient pas.
+- Orientations (axe de B5 tourné de 0 à 175°) : 0,172 à 0,273 cm (G), 0,173 à 0,284 (D) : **aucun verdict ne change**.
+  L'axe porté de B5 fait 9,9° (G ; D 14,0°) avec l'axe de la peau à la base du pouce, et son `k` sort du plan de la
+  section de 4,5° (G ; D 0,6°) : la projection est faible.

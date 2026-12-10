@@ -212,8 +212,8 @@
      "+0.3": {
       "statut": "sans_peau_exploitable",
       "causes": {
-       "peau_incomplete": 4,
-       "ok": 28
+       "ok": 28,
+       "peau_incomplete": 4
       }
      }
     },
@@ -829,8 +829,8 @@
     "h_par_plan_et_direction": null,
     "plans_exploitables": 21,
     "causes_par_plan": {
-     "avant_commissure": 5,
      "ok": 21,
+     "avant_commissure": 5,
      "peau_incomplete": 6
     },
     "statut": "sans_peau_exploitable",
@@ -1021,8 +1021,8 @@
     "h_par_plan_et_direction": null,
     "plans_exploitables": 23,
     "causes_par_plan": {
-     "avant_commissure": 1,
      "ok": 23,
+     "avant_commissure": 1,
      "peau_incomplete": 8
     },
     "statut": "sans_peau_exploitable",
@@ -1072,7 +1072,11 @@
    }
   },
   "aretes_peau_locale_mediane_cm": 0.161,
-  "aretes_peau_locale_p95_cm": 0.2862
+  "aretes_peau_locale_p95_cm": 0.2862,
+  "aretes_main_mediane_cm": 0.2082,
+  "aretes_main_p95_cm": 0.3302,
+  "aretes_main_nombre": 31839,
+  "triangles_main": 21194
  },
  "D": {
   "W_c": [
@@ -1249,8 +1253,8 @@
      "+0.3": {
       "statut": "sans_peau_exploitable",
       "causes": {
-       "peau_incomplete": 1,
-       "ok": 31
+       "ok": 31,
+       "peau_incomplete": 1
       }
      }
     },
@@ -1721,8 +1725,8 @@
      "+0.3": {
       "statut": "sans_peau_exploitable",
       "causes": {
-       "peau_incomplete": 1,
-       "ok": 31
+       "ok": 31,
+       "peau_incomplete": 1
       }
      }
     },
@@ -1870,8 +1874,8 @@
     "h_par_plan_et_direction": null,
     "plans_exploitables": 16,
     "causes_par_plan": {
-     "avant_commissure": 12,
      "ok": 16,
+     "avant_commissure": 12,
      "peau_incomplete": 4
     },
     "statut": "sans_peau_exploitable",
@@ -2062,8 +2066,8 @@
     "h_par_plan_et_direction": null,
     "plans_exploitables": 24,
     "causes_par_plan": {
-     "peau_incomplete": 8,
-     "ok": 24
+     "ok": 24,
+     "peau_incomplete": 8
     },
     "statut": "sans_peau_exploitable",
     "cause": "peau_incomplete",
@@ -2112,9 +2116,1483 @@
    }
   },
   "aretes_peau_locale_mediane_cm": 0.1627,
-  "aretes_peau_locale_p95_cm": 0.2859
+  "aretes_peau_locale_p95_cm": 0.2859,
+  "aretes_main_mediane_cm": 0.2086,
+  "aretes_main_p95_cm": 0.3304,
+  "aretes_main_nombre": 31851,
+  "triangles_main": 21202
  },
  "anomalies_rayons": [],
+ "revision2": {
+  "marge_cm": 0.21,
+  "sections": "docs/FR3DV2-30-sections-charnieres.md §§ 6 à 8",
+  "G": {
+   "avant": {
+    "index_mcp": {
+     "statut": "mesuree",
+     "E_peau": {
+      "exces_cm": 0.5059,
+      "rayon_cm": 0.7729,
+      "peau_cm": 0.477,
+      "plan": 12,
+      "direction": 45,
+      "theta_deg": 225.0,
+      "part_en_exces": 0.4641,
+      "tient": false
+     },
+     "directions_sans_peau": 1012,
+     "directions": 2304,
+     "voisines": {
+      "majeur": {
+       "g_min_cm": 1.1094,
+       "plan": 2,
+       "exces_cm": -0.8994
+      }
+     },
+     "E_voisine_cm": -0.8994,
+     "exces_cm": 0.5059,
+     "terme": "peau",
+     "tient": false,
+     "regle": "§ 6.1 (MCP)",
+     "h_diag_max_cm": 0.8203
+    },
+    "index_ipp": {
+     "exces_cm": 0.2528,
+     "rayon_cm": 0.8203,
+     "peau_cm": 0.7775,
+     "marge_cm": 0.21,
+     "plan": 19,
+     "direction": 46,
+     "theta_deg": 230.0,
+     "part_en_exces": 0.2837,
+     "tient": false,
+     "statut": "mesuree",
+     "regle": "§ 2",
+     "h_diag_max_cm": 0.8203
+    },
+    "index_ipd": {
+     "exces_cm": 0.4331,
+     "rayon_cm": 0.815,
+     "peau_cm": 0.5919,
+     "marge_cm": 0.21,
+     "plan": 20,
+     "direction": 10,
+     "theta_deg": 50.0,
+     "part_en_exces": 0.6273,
+     "tient": false,
+     "statut": "mesuree",
+     "regle": "§ 2",
+     "h_diag_max_cm": 0.8203
+    },
+    "majeur_mcp": {
+     "statut": "mesuree",
+     "E_peau": {
+      "exces_cm": -0.1378,
+      "rayon_cm": 0.8203,
+      "peau_cm": 1.1681,
+      "plan": 19,
+      "direction": 46,
+      "theta_deg": 230.0,
+      "part_en_exces": 0.0,
+      "tient": true
+     },
+     "directions_sans_peau": 1581,
+     "directions": 2304,
+     "voisines": {
+      "index": {
+       "g_min_cm": 1.1217,
+       "plan": 1,
+       "exces_cm": -0.9117
+      },
+      "annulaire": {
+       "g_min_cm": 0.3408,
+       "plan": 0,
+       "exces_cm": -0.1308
+      }
+     },
+     "E_voisine_cm": -0.1308,
+     "exces_cm": -0.1308,
+     "terme": "voisine",
+     "tient": true,
+     "regle": "§ 6.1 (MCP)",
+     "h_diag_max_cm": 0.8203
+    },
+    "majeur_ipp": {
+     "exces_cm": 0.2051,
+     "rayon_cm": 0.8203,
+     "peau_cm": 0.8252,
+     "marge_cm": 0.21,
+     "plan": 19,
+     "direction": 62,
+     "theta_deg": 310.0,
+     "part_en_exces": 0.3619,
+     "tient": false,
+     "statut": "mesuree",
+     "regle": "§ 2",
+     "h_diag_max_cm": 0.8203
+    },
+    "majeur_ipd": {
+     "exces_cm": 0.4011,
+     "rayon_cm": 0.8203,
+     "peau_cm": 0.6292,
+     "marge_cm": 0.21,
+     "plan": 19,
+     "direction": 62,
+     "theta_deg": 310.0,
+     "part_en_exces": 0.6263,
+     "tient": false,
+     "statut": "mesuree",
+     "regle": "§ 2",
+     "h_diag_max_cm": 0.8203
+    },
+    "annulaire_mcp": {
+     "statut": "mesuree",
+     "E_peau": {
+      "exces_cm": -0.072,
+      "rayon_cm": 0.8203,
+      "peau_cm": 1.1023,
+      "plan": 19,
+      "direction": 62,
+      "theta_deg": 310.0,
+      "part_en_exces": 0.0,
+      "tient": true
+     },
+     "directions_sans_peau": 1504,
+     "directions": 2304,
+     "voisines": {
+      "majeur": {
+       "g_min_cm": 0.3365,
+       "plan": 6,
+       "exces_cm": -0.1265
+      },
+      "auriculaire": {
+       "g_min_cm": 0.8018,
+       "plan": 0,
+       "exces_cm": -0.5918
+      }
+     },
+     "E_voisine_cm": -0.1265,
+     "exces_cm": -0.072,
+     "terme": "peau",
+     "tient": true,
+     "regle": "§ 6.1 (MCP)",
+     "h_diag_max_cm": 0.8203
+    },
+    "annulaire_ipp": {
+     "exces_cm": 0.2575,
+     "rayon_cm": 0.7778,
+     "peau_cm": 0.7303,
+     "marge_cm": 0.21,
+     "plan": 24,
+     "direction": 63,
+     "theta_deg": 315.0,
+     "part_en_exces": 0.566,
+     "tient": false,
+     "statut": "mesuree",
+     "regle": "§ 2",
+     "h_diag_max_cm": 0.8203
+    },
+    "annulaire_ipd": {
+     "exces_cm": 0.476,
+     "rayon_cm": 0.8203,
+     "peau_cm": 0.5544,
+     "marge_cm": 0.21,
+     "plan": 19,
+     "direction": 62,
+     "theta_deg": 310.0,
+     "part_en_exces": 0.6515,
+     "tient": false,
+     "statut": "mesuree",
+     "regle": "§ 2",
+     "h_diag_max_cm": 0.8203
+    },
+    "auriculaire_mcp": {
+     "statut": "mesuree",
+     "E_peau": {
+      "exces_cm": -0.0361,
+      "rayon_cm": 0.8203,
+      "peau_cm": 1.0664,
+      "plan": 19,
+      "direction": 62,
+      "theta_deg": 310.0,
+      "part_en_exces": 0.0,
+      "tient": true
+     },
+     "directions_sans_peau": 1230,
+     "directions": 2304,
+     "voisines": {
+      "annulaire": {
+       "g_min_cm": 0.778,
+       "plan": 3,
+       "exces_cm": -0.568
+      }
+     },
+     "E_voisine_cm": -0.568,
+     "exces_cm": -0.0361,
+     "terme": "peau",
+     "tient": true,
+     "regle": "§ 6.1 (MCP)",
+     "h_diag_max_cm": 0.8203
+    },
+    "auriculaire_ipp": {
+     "exces_cm": 0.3735,
+     "rayon_cm": 0.8196,
+     "peau_cm": 0.6561,
+     "marge_cm": 0.21,
+     "plan": 7,
+     "direction": 26,
+     "theta_deg": 130.0,
+     "part_en_exces": 0.7265,
+     "tient": false,
+     "statut": "borne_basse",
+     "regle": "§ 6.2 : borne basse >= m suffisante, non remesurée",
+     "h_diag_max_cm": 0.8203
+    },
+    "auriculaire_ipd": {
+     "exces_cm": 0.5451,
+     "rayon_cm": 0.8203,
+     "peau_cm": 0.4853,
+     "marge_cm": 0.21,
+     "plan": 19,
+     "direction": 62,
+     "theta_deg": 310.0,
+     "part_en_exces": 0.7111,
+     "tient": false,
+     "statut": "mesuree",
+     "regle": "§ 2",
+     "h_diag_max_cm": 0.8203
+    },
+    "pouce_mcp": {
+     "statut": "mesuree",
+     "E_peau": {
+      "exces_cm": -0.0852,
+      "rayon_cm": 0.8192,
+      "peau_cm": 1.1145,
+      "plan": 18,
+      "direction": 62,
+      "theta_deg": 310.0,
+      "part_en_exces": 0.0,
+      "tient": true
+     },
+     "directions_sans_peau": 920,
+     "directions": 2304,
+     "voisines": {
+      "index": {
+       "g_min_cm": "inf",
+       "plan": 0,
+       "exces_cm": "-inf"
+      }
+     },
+     "E_voisine_cm": "-inf",
+     "exces_cm": -0.0852,
+     "terme": "peau",
+     "tient": true,
+     "regle": "§ 6.1 (MCP)",
+     "h_diag_max_cm": 0.8219
+    },
+    "pouce_ip": {
+     "exces_cm": 0.1988,
+     "rayon_cm": 0.8192,
+     "peau_cm": 0.8304,
+     "plan": 18,
+     "direction": 46,
+     "theta_deg": 230.0,
+     "part_en_exces": 0.1668,
+     "tient": false,
+     "sorte": "doigt",
+     "E_libre_cm": 0.0256,
+     "directions_libre": 403,
+     "E_palme_cm": 0.0262,
+     "directions_palme": 208,
+     "E_aucune_cm": null,
+     "directions_aucune": 0,
+     "E_doigt_cm": 0.1988,
+     "directions_doigt": 1368,
+     "plans_commissure": 9,
+     "statut": "mesuree",
+     "regle": "§ 6.2 (commissure, mesure exacte)",
+     "h_diag_max_cm": 0.8219
+    }
+   },
+   "avant_section_ronde": {
+    "index_mcp": {
+     "statut": "mesuree",
+     "E_peau": {
+      "exces_cm": 0.3703,
+      "rayon_cm": 0.55,
+      "peau_cm": 0.3897,
+      "plan": 3,
+      "direction": 41,
+      "theta_deg": 205.0,
+      "part_en_exces": 0.4557,
+      "tient": false
+     },
+     "directions_sans_peau": 1012,
+     "directions": 2304,
+     "voisines": {
+      "majeur": {
+       "g_min_cm": 1.1094,
+       "plan": 2,
+       "exces_cm": -0.8994
+      }
+     },
+     "E_voisine_cm": -0.8994,
+     "exces_cm": 0.3703,
+     "terme": "peau",
+     "tient": false,
+     "regle": "§ 6.1 (MCP)",
+     "h_diag_max_cm": 0.6
+    },
+    "index_ipp": {
+     "exces_cm": 0.0544,
+     "rayon_cm": 0.6,
+     "peau_cm": 0.7556,
+     "marge_cm": 0.21,
+     "plan": 20,
+     "direction": 44,
+     "theta_deg": 220.0,
+     "part_en_exces": 0.0667,
+     "tient": false,
+     "statut": "mesuree",
+     "regle": "§ 2",
+     "h_diag_max_cm": 0.6
+    },
+    "index_ipd": {
+     "exces_cm": 0.257,
+     "rayon_cm": 0.6187,
+     "peau_cm": 0.5717,
+     "marge_cm": 0.21,
+     "plan": 21,
+     "direction": 17,
+     "theta_deg": 85.0,
+     "part_en_exces": 0.6273,
+     "tient": false,
+     "statut": "mesuree",
+     "regle": "§ 2",
+     "h_diag_max_cm": 0.6187
+    },
+    "majeur_mcp": {
+     "statut": "mesuree",
+     "E_peau": {
+      "exces_cm": -0.311,
+      "rayon_cm": 0.6,
+      "peau_cm": 1.121,
+      "plan": 17,
+      "direction": 48,
+      "theta_deg": 240.0,
+      "part_en_exces": 0.0,
+      "tient": true
+     },
+     "directions_sans_peau": 1581,
+     "directions": 2304,
+     "voisines": {
+      "index": {
+       "g_min_cm": 1.1217,
+       "plan": 1,
+       "exces_cm": -0.9117
+      },
+      "annulaire": {
+       "g_min_cm": 0.3408,
+       "plan": 0,
+       "exces_cm": -0.1308
+      }
+     },
+     "E_voisine_cm": -0.1308,
+     "exces_cm": -0.1308,
+     "terme": "voisine",
+     "tient": true,
+     "regle": "§ 6.1 (MCP)",
+     "h_diag_max_cm": 0.6
+    },
+    "majeur_ipp": {
+     "exces_cm": 0.0368,
+     "rayon_cm": 0.6,
+     "peau_cm": 0.7732,
+     "marge_cm": 0.21,
+     "plan": 17,
+     "direction": 37,
+     "theta_deg": 185.0,
+     "part_en_exces": 0.0408,
+     "tient": false,
+     "statut": "mesuree",
+     "regle": "§ 2",
+     "h_diag_max_cm": 0.6
+    },
+    "majeur_ipd": {
+     "exces_cm": 0.2505,
+     "rayon_cm": 0.6187,
+     "peau_cm": 0.5782,
+     "marge_cm": 0.21,
+     "plan": 21,
+     "direction": 18,
+     "theta_deg": 90.0,
+     "part_en_exces": 0.6263,
+     "tient": false,
+     "statut": "mesuree",
+     "regle": "§ 2",
+     "h_diag_max_cm": 0.6187
+    },
+    "annulaire_mcp": {
+     "statut": "mesuree",
+     "E_peau": {
+      "exces_cm": -0.2256,
+      "rayon_cm": 0.6,
+      "peau_cm": 1.0356,
+      "plan": 20,
+      "direction": 60,
+      "theta_deg": 300.0,
+      "part_en_exces": 0.0,
+      "tient": true
+     },
+     "directions_sans_peau": 1504,
+     "directions": 2304,
+     "voisines": {
+      "majeur": {
+       "g_min_cm": 0.3365,
+       "plan": 6,
+       "exces_cm": -0.1265
+      },
+      "auriculaire": {
+       "g_min_cm": 0.8018,
+       "plan": 0,
+       "exces_cm": -0.5918
+      }
+     },
+     "E_voisine_cm": -0.1265,
+     "exces_cm": -0.1265,
+     "terme": "voisine",
+     "tient": true,
+     "regle": "§ 6.1 (MCP)",
+     "h_diag_max_cm": 0.6
+    },
+    "annulaire_ipp": {
+     "exces_cm": 0.089,
+     "rayon_cm": 0.6,
+     "peau_cm": 0.721,
+     "marge_cm": 0.21,
+     "plan": 20,
+     "direction": 35,
+     "theta_deg": 175.0,
+     "part_en_exces": 0.3987,
+     "tient": false,
+     "statut": "mesuree",
+     "regle": "§ 2",
+     "h_diag_max_cm": 0.6
+    },
+    "annulaire_ipd": {
+     "exces_cm": 0.3159,
+     "rayon_cm": 0.6187,
+     "peau_cm": 0.5128,
+     "marge_cm": 0.21,
+     "plan": 21,
+     "direction": 19,
+     "theta_deg": 95.0,
+     "part_en_exces": 0.6515,
+     "tient": false,
+     "statut": "mesuree",
+     "regle": "§ 2",
+     "h_diag_max_cm": 0.6187
+    },
+    "auriculaire_mcp": {
+     "statut": "mesuree",
+     "E_peau": {
+      "exces_cm": -0.2132,
+      "rayon_cm": 0.6,
+      "peau_cm": 1.0232,
+      "plan": 17,
+      "direction": 60,
+      "theta_deg": 300.0,
+      "part_en_exces": 0.0,
+      "tient": true
+     },
+     "directions_sans_peau": 1230,
+     "directions": 2304,
+     "voisines": {
+      "annulaire": {
+       "g_min_cm": 0.778,
+       "plan": 3,
+       "exces_cm": -0.568
+      }
+     },
+     "E_voisine_cm": -0.568,
+     "exces_cm": -0.2132,
+     "terme": "peau",
+     "tient": true,
+     "regle": "§ 6.1 (MCP)",
+     "h_diag_max_cm": 0.6
+    },
+    "auriculaire_ipp": {
+     "exces_cm": 0.1807,
+     "rayon_cm": 0.6,
+     "peau_cm": 0.6293,
+     "marge_cm": 0.21,
+     "plan": 9,
+     "direction": 24,
+     "theta_deg": 120.0,
+     "part_en_exces": 0.7265,
+     "tient": false,
+     "statut": "borne_basse",
+     "regle": "§ 6.2 : borne basse >= m suffisante, non remesurée",
+     "h_diag_max_cm": 0.6
+    },
+    "auriculaire_ipd": {
+     "exces_cm": 0.3641,
+     "rayon_cm": 0.6187,
+     "peau_cm": 0.4646,
+     "marge_cm": 0.21,
+     "plan": 21,
+     "direction": 24,
+     "theta_deg": 120.0,
+     "part_en_exces": 0.7101,
+     "tient": false,
+     "statut": "mesuree",
+     "regle": "§ 2",
+     "h_diag_max_cm": 0.6187
+    },
+    "pouce_mcp": {
+     "statut": "mesuree",
+     "E_peau": {
+      "exces_cm": -0.2629,
+      "rayon_cm": 0.6375,
+      "peau_cm": 1.1104,
+      "plan": 18,
+      "direction": 60,
+      "theta_deg": 300.0,
+      "part_en_exces": 0.0,
+      "tient": true
+     },
+     "directions_sans_peau": 920,
+     "directions": 2304,
+     "voisines": {
+      "index": {
+       "g_min_cm": "inf",
+       "plan": 0,
+       "exces_cm": "-inf"
+      }
+     },
+     "E_voisine_cm": "-inf",
+     "exces_cm": -0.2629,
+     "terme": "peau",
+     "tient": true,
+     "regle": "§ 6.1 (MCP)",
+     "h_diag_max_cm": 0.6375
+    },
+    "pouce_ip": {
+     "exces_cm": 0.0456,
+     "rayon_cm": 0.5888,
+     "peau_cm": 0.7533,
+     "plan": 23,
+     "direction": 18,
+     "theta_deg": 90.0,
+     "part_en_exces": 0.0045,
+     "tient": false,
+     "sorte": "doigt",
+     "E_libre_cm": -0.0447,
+     "directions_libre": 403,
+     "E_palme_cm": -0.0362,
+     "directions_palme": 208,
+     "E_aucune_cm": null,
+     "directions_aucune": 0,
+     "E_doigt_cm": 0.0456,
+     "directions_doigt": 1368,
+     "plans_commissure": 9,
+     "statut": "mesuree",
+     "regle": "§ 6.2 (commissure, mesure exacte)",
+     "h_diag_max_cm": 0.6
+    }
+   },
+   "sensibilites_avant": {
+    "pouce_mcp": {
+     "station_-0.3": {
+      "statut": "mesuree",
+      "exces_cm": -0.0969,
+      "E_voisine_cm": "-inf",
+      "terme": "peau",
+      "tient": true
+     },
+     "station_+0.3": {
+      "statut": "mesuree",
+      "exces_cm": -0.0447,
+      "E_voisine_cm": "-inf",
+      "terme": "peau",
+      "tient": true
+     },
+     "axe_poignet_base": {
+      "statut": "mesuree",
+      "exces_cm": -0.2043,
+      "E_voisine_cm": -2.5536,
+      "terme": "peau",
+      "tient": true
+     },
+     "orientations_E_peau_min_max_cm": [
+      -0.1337,
+      -0.0597
+     ]
+    },
+    "index_mcp": {
+     "station_-0.3": {
+      "statut": "mesuree",
+      "exces_cm": 0.4136,
+      "E_voisine_cm": -0.9436,
+      "terme": "peau",
+      "tient": false
+     },
+     "station_+0.3": {
+      "statut": "mesuree",
+      "exces_cm": 0.5837,
+      "E_voisine_cm": -0.8553,
+      "terme": "peau",
+      "tient": false
+     },
+     "axe_poignet_base": {
+      "statut": "mesuree",
+      "exces_cm": -0.1564,
+      "E_voisine_cm": -0.5007,
+      "terme": "peau",
+      "tient": true
+     },
+     "orientations_E_peau_min_max_cm": [
+      0.3774,
+      0.506
+     ]
+    },
+    "majeur_mcp": {
+     "station_-0.3": {
+      "statut": "mesuree",
+      "exces_cm": -0.1089,
+      "E_voisine_cm": -0.2027,
+      "terme": "peau",
+      "tient": true
+     },
+     "station_+0.3": {
+      "statut": "mesuree",
+      "exces_cm": -0.0588,
+      "E_voisine_cm": -0.0588,
+      "terme": "voisine",
+      "tient": true
+     },
+     "axe_poignet_base": {
+      "statut": "mesuree",
+      "exces_cm": -0.2605,
+      "E_voisine_cm": -0.2605,
+      "terme": "voisine",
+      "tient": true
+     },
+     "orientations_E_peau_min_max_cm": [
+      -0.2284,
+      -0.074
+     ]
+    },
+    "annulaire_mcp": {
+     "station_-0.3": {
+      "statut": "mesuree",
+      "exces_cm": -0.0572,
+      "E_voisine_cm": -0.1984,
+      "terme": "peau",
+      "tient": true
+     },
+     "station_+0.3": {
+      "statut": "mesuree",
+      "exces_cm": -0.0547,
+      "E_voisine_cm": -0.0547,
+      "terme": "voisine",
+      "tient": true
+     },
+     "axe_poignet_base": {
+      "statut": "mesuree",
+      "exces_cm": -0.2423,
+      "E_voisine_cm": -0.2423,
+      "terme": "voisine",
+      "tient": true
+     },
+     "orientations_E_peau_min_max_cm": [
+      -0.2192,
+      0.0259
+     ]
+    },
+    "auriculaire_mcp": {
+     "station_-0.3": {
+      "statut": "mesuree",
+      "exces_cm": -0.0253,
+      "E_voisine_cm": -0.6468,
+      "terme": "peau",
+      "tient": true
+     },
+     "station_+0.3": {
+      "statut": "mesuree",
+      "exces_cm": -0.0357,
+      "E_voisine_cm": -0.4898,
+      "terme": "peau",
+      "tient": true
+     },
+     "axe_poignet_base": {
+      "statut": "mesuree",
+      "exces_cm": -0.1316,
+      "E_voisine_cm": -0.5466,
+      "terme": "peau",
+      "tient": true
+     },
+     "orientations_E_peau_min_max_cm": [
+      -0.1674,
+      0.0389
+     ]
+    },
+    "pouce_ip": {
+     "orientations_exces_min_max_cm": [
+      0.1721,
+      0.2732
+     ],
+     "orientations_verdict_change": false
+    },
+    "pouce_axe_porte": {
+     "angle_a_B5_porte_vs_axe_peau_base_deg": 9.8923,
+     "angle_k_B5_porte_vs_plan_section_deg": 4.5464
+    }
+   },
+   "jeu_b5_mcp_cm": {
+    "index-majeur": 0.55,
+    "majeur-index": 0.55,
+    "majeur-annulaire": 0.6,
+    "annulaire-majeur": 0.6,
+    "annulaire-auriculaire": 0.6,
+    "auriculaire-annulaire": 0.6,
+    "pouce-index": 3.917
+   }
+  },
+  "D": {
+   "avant": {
+    "index_mcp": {
+     "statut": "mesuree",
+     "E_peau": {
+      "exces_cm": 0.4527,
+      "rayon_cm": 0.7729,
+      "peau_cm": 0.5302,
+      "plan": 12,
+      "direction": 45,
+      "theta_deg": 225.0,
+      "part_en_exces": 0.3663,
+      "tient": false
+     },
+     "directions_sans_peau": 1008,
+     "directions": 2304,
+     "voisines": {
+      "majeur": {
+       "g_min_cm": 1.2459,
+       "plan": 17,
+       "exces_cm": -1.0359
+      }
+     },
+     "E_voisine_cm": -1.0359,
+     "exces_cm": 0.4527,
+     "terme": "peau",
+     "tient": false,
+     "regle": "§ 6.1 (MCP)",
+     "h_diag_max_cm": 0.8203
+    },
+    "index_ipp": {
+     "exces_cm": 0.2589,
+     "rayon_cm": 0.8203,
+     "peau_cm": 0.7714,
+     "marge_cm": 0.21,
+     "plan": 19,
+     "direction": 46,
+     "theta_deg": 230.0,
+     "part_en_exces": 0.2812,
+     "tient": false,
+     "statut": "mesuree",
+     "regle": "§ 2",
+     "h_diag_max_cm": 0.8203
+    },
+    "index_ipd": {
+     "exces_cm": 0.4252,
+     "rayon_cm": 0.8203,
+     "peau_cm": 0.6052,
+     "marge_cm": 0.21,
+     "plan": 19,
+     "direction": 46,
+     "theta_deg": 230.0,
+     "part_en_exces": 0.6293,
+     "tient": false,
+     "statut": "mesuree",
+     "regle": "§ 2",
+     "h_diag_max_cm": 0.8203
+    },
+    "majeur_mcp": {
+     "statut": "mesuree",
+     "E_peau": {
+      "exces_cm": -0.3466,
+      "rayon_cm": 0.7249,
+      "peau_cm": 1.2816,
+      "plan": 18,
+      "direction": 12,
+      "theta_deg": 60.0,
+      "part_en_exces": 0.0,
+      "tient": true
+     },
+     "directions_sans_peau": 1515,
+     "directions": 2304,
+     "voisines": {
+      "index": {
+       "g_min_cm": 1.249,
+       "plan": 17,
+       "exces_cm": -1.039
+      },
+      "annulaire": {
+       "g_min_cm": 0.0,
+       "plan": 1,
+       "exces_cm": 0.21
+      }
+     },
+     "E_voisine_cm": 0.21,
+     "exces_cm": 0.21,
+     "terme": "voisine",
+     "tient": false,
+     "regle": "§ 6.1 (MCP)",
+     "h_diag_max_cm": 0.8203
+    },
+    "majeur_ipp": {
+     "exces_cm": 0.1936,
+     "rayon_cm": 0.8203,
+     "peau_cm": 0.8367,
+     "marge_cm": 0.21,
+     "plan": 19,
+     "direction": 46,
+     "theta_deg": 230.0,
+     "part_en_exces": 0.3519,
+     "tient": false,
+     "statut": "mesuree",
+     "regle": "§ 2",
+     "h_diag_max_cm": 0.8203
+    },
+    "majeur_ipd": {
+     "exces_cm": 0.4136,
+     "rayon_cm": 0.8203,
+     "peau_cm": 0.6168,
+     "marge_cm": 0.21,
+     "plan": 19,
+     "direction": 62,
+     "theta_deg": 310.0,
+     "part_en_exces": 0.6258,
+     "tient": false,
+     "statut": "mesuree",
+     "regle": "§ 2",
+     "h_diag_max_cm": 0.8203
+    },
+    "annulaire_mcp": {
+     "statut": "mesuree",
+     "E_peau": {
+      "exces_cm": -0.0154,
+      "rayon_cm": 0.8203,
+      "peau_cm": 1.0458,
+      "plan": 19,
+      "direction": 62,
+      "theta_deg": 310.0,
+      "part_en_exces": 0.0,
+      "tient": true
+     },
+     "directions_sans_peau": 1543,
+     "directions": 2304,
+     "voisines": {
+      "majeur": {
+       "g_min_cm": 0.0,
+       "plan": 9,
+       "exces_cm": 0.21
+      },
+      "auriculaire": {
+       "g_min_cm": 1.5894,
+       "plan": 8,
+       "exces_cm": -1.3794
+      }
+     },
+     "E_voisine_cm": 0.21,
+     "exces_cm": 0.21,
+     "terme": "voisine",
+     "tient": false,
+     "regle": "§ 6.1 (MCP)",
+     "h_diag_max_cm": 0.8203
+    },
+    "annulaire_ipp": {
+     "exces_cm": 0.2375,
+     "rayon_cm": 0.8203,
+     "peau_cm": 0.7929,
+     "marge_cm": 0.21,
+     "plan": 19,
+     "direction": 62,
+     "theta_deg": 310.0,
+     "part_en_exces": 0.5605,
+     "tient": false,
+     "statut": "mesuree",
+     "regle": "§ 2",
+     "h_diag_max_cm": 0.8203
+    },
+    "annulaire_ipd": {
+     "exces_cm": 0.4748,
+     "rayon_cm": 0.8203,
+     "peau_cm": 0.5555,
+     "marge_cm": 0.21,
+     "plan": 19,
+     "direction": 62,
+     "theta_deg": 310.0,
+     "part_en_exces": 0.6505,
+     "tient": false,
+     "statut": "mesuree",
+     "regle": "§ 2",
+     "h_diag_max_cm": 0.8203
+    },
+    "auriculaire_mcp": {
+     "statut": "mesuree",
+     "E_peau": {
+      "exces_cm": 0.3311,
+      "rayon_cm": 0.8203,
+      "peau_cm": 0.6992,
+      "plan": 19,
+      "direction": 62,
+      "theta_deg": 310.0,
+      "part_en_exces": 0.2615,
+      "tient": false
+     },
+     "directions_sans_peau": 1025,
+     "directions": 2304,
+     "voisines": {
+      "annulaire": {
+       "g_min_cm": 1.5951,
+       "plan": 17,
+       "exces_cm": -1.3851
+      }
+     },
+     "E_voisine_cm": -1.3851,
+     "exces_cm": 0.3311,
+     "terme": "peau",
+     "tient": false,
+     "regle": "§ 6.1 (MCP)",
+     "h_diag_max_cm": 0.8203
+    },
+    "auriculaire_ipp": {
+     "exces_cm": 0.3757,
+     "rayon_cm": 0.8174,
+     "peau_cm": 0.6517,
+     "marge_cm": 0.21,
+     "plan": 3,
+     "direction": 26,
+     "theta_deg": 130.0,
+     "part_en_exces": 0.747,
+     "tient": false,
+     "statut": "borne_basse",
+     "regle": "§ 6.2 : borne basse >= m suffisante, non remesurée",
+     "h_diag_max_cm": 0.8203
+    },
+    "auriculaire_ipd": {
+     "exces_cm": 0.5621,
+     "rayon_cm": 0.8196,
+     "peau_cm": 0.4675,
+     "marge_cm": 0.21,
+     "plan": 18,
+     "direction": 26,
+     "theta_deg": 130.0,
+     "part_en_exces": 0.7101,
+     "tient": false,
+     "statut": "mesuree",
+     "regle": "§ 2",
+     "h_diag_max_cm": 0.8203
+    },
+    "pouce_mcp": {
+     "statut": "mesuree",
+     "E_peau": {
+      "exces_cm": -0.2121,
+      "rayon_cm": 0.7778,
+      "peau_cm": 1.2,
+      "plan": 24,
+      "direction": 63,
+      "theta_deg": 315.0,
+      "part_en_exces": 0.0,
+      "tient": true
+     },
+     "directions_sans_peau": 1435,
+     "directions": 2304,
+     "voisines": {
+      "index": {
+       "g_min_cm": 3.4721,
+       "plan": 30,
+       "exces_cm": -3.2621
+      }
+     },
+     "E_voisine_cm": -3.2621,
+     "exces_cm": -0.2121,
+     "terme": "peau",
+     "tient": true,
+     "regle": "§ 6.1 (MCP)",
+     "h_diag_max_cm": 0.8219
+    },
+    "pouce_ip": {
+     "exces_cm": 0.2027,
+     "rayon_cm": 0.8192,
+     "peau_cm": 0.8265,
+     "plan": 18,
+     "direction": 46,
+     "theta_deg": 230.0,
+     "part_en_exces": 0.1627,
+     "tient": false,
+     "sorte": "doigt",
+     "E_libre_cm": 0.0057,
+     "directions_libre": 449,
+     "E_palme_cm": -0.0083,
+     "directions_palme": 90,
+     "E_aucune_cm": null,
+     "directions_aucune": 0,
+     "E_doigt_cm": 0.2027,
+     "directions_doigt": 1440,
+     "plans_commissure": 8,
+     "statut": "mesuree",
+     "regle": "§ 6.2 (commissure, mesure exacte)",
+     "h_diag_max_cm": 0.8219
+    }
+   },
+   "avant_section_ronde": {
+    "index_mcp": {
+     "statut": "mesuree",
+     "E_peau": {
+      "exces_cm": 0.2724,
+      "rayon_cm": 0.55,
+      "peau_cm": 0.4876,
+      "plan": 3,
+      "direction": 41,
+      "theta_deg": 205.0,
+      "part_en_exces": 0.3635,
+      "tient": false
+     },
+     "directions_sans_peau": 1008,
+     "directions": 2304,
+     "voisines": {
+      "majeur": {
+       "g_min_cm": 1.2459,
+       "plan": 17,
+       "exces_cm": -1.0359
+      }
+     },
+     "E_voisine_cm": -1.0359,
+     "exces_cm": 0.2724,
+     "terme": "peau",
+     "tient": false,
+     "regle": "§ 6.1 (MCP)",
+     "h_diag_max_cm": 0.6
+    },
+    "index_ipp": {
+     "exces_cm": 0.054,
+     "rayon_cm": 0.6,
+     "peau_cm": 0.756,
+     "marge_cm": 0.21,
+     "plan": 20,
+     "direction": 44,
+     "theta_deg": 220.0,
+     "part_en_exces": 0.0597,
+     "tient": false,
+     "statut": "mesuree",
+     "regle": "§ 2",
+     "h_diag_max_cm": 0.6
+    },
+    "index_ipd": {
+     "exces_cm": 0.2605,
+     "rayon_cm": 0.6187,
+     "peau_cm": 0.5682,
+     "marge_cm": 0.21,
+     "plan": 21,
+     "direction": 17,
+     "theta_deg": 85.0,
+     "part_en_exces": 0.6293,
+     "tient": false,
+     "statut": "mesuree",
+     "regle": "§ 2",
+     "h_diag_max_cm": 0.6187
+    },
+    "majeur_mcp": {
+     "statut": "mesuree",
+     "E_peau": {
+      "exces_cm": -0.3766,
+      "rayon_cm": 0.5421,
+      "peau_cm": 1.1286,
+      "plan": 25,
+      "direction": 17,
+      "theta_deg": 85.0,
+      "part_en_exces": 0.0,
+      "tient": true
+     },
+     "directions_sans_peau": 1515,
+     "directions": 2304,
+     "voisines": {
+      "index": {
+       "g_min_cm": 1.249,
+       "plan": 17,
+       "exces_cm": -1.039
+      },
+      "annulaire": {
+       "g_min_cm": 0.0,
+       "plan": 1,
+       "exces_cm": 0.21
+      }
+     },
+     "E_voisine_cm": 0.21,
+     "exces_cm": 0.21,
+     "terme": "voisine",
+     "tient": false,
+     "regle": "§ 6.1 (MCP)",
+     "h_diag_max_cm": 0.6
+    },
+    "majeur_ipp": {
+     "exces_cm": 0.0388,
+     "rayon_cm": 0.6,
+     "peau_cm": 0.7712,
+     "marge_cm": 0.21,
+     "plan": 17,
+     "direction": 37,
+     "theta_deg": 185.0,
+     "part_en_exces": 0.0348,
+     "tient": false,
+     "statut": "mesuree",
+     "regle": "§ 2",
+     "h_diag_max_cm": 0.6
+    },
+    "majeur_ipd": {
+     "exces_cm": 0.257,
+     "rayon_cm": 0.6187,
+     "peau_cm": 0.5717,
+     "marge_cm": 0.21,
+     "plan": 21,
+     "direction": 19,
+     "theta_deg": 95.0,
+     "part_en_exces": 0.6258,
+     "tient": false,
+     "statut": "mesuree",
+     "regle": "§ 2",
+     "h_diag_max_cm": 0.6187
+    },
+    "annulaire_mcp": {
+     "statut": "mesuree",
+     "E_peau": {
+      "exces_cm": -0.1733,
+      "rayon_cm": 0.6,
+      "peau_cm": 0.9833,
+      "plan": 20,
+      "direction": 60,
+      "theta_deg": 300.0,
+      "part_en_exces": 0.0,
+      "tient": true
+     },
+     "directions_sans_peau": 1543,
+     "directions": 2304,
+     "voisines": {
+      "majeur": {
+       "g_min_cm": 0.0,
+       "plan": 9,
+       "exces_cm": 0.21
+      },
+      "auriculaire": {
+       "g_min_cm": 1.5894,
+       "plan": 8,
+       "exces_cm": -1.3794
+      }
+     },
+     "E_voisine_cm": 0.21,
+     "exces_cm": 0.21,
+     "terme": "voisine",
+     "tient": false,
+     "regle": "§ 6.1 (MCP)",
+     "h_diag_max_cm": 0.6
+    },
+    "annulaire_ipp": {
+     "exces_cm": 0.0858,
+     "rayon_cm": 0.6,
+     "peau_cm": 0.7242,
+     "marge_cm": 0.21,
+     "plan": 20,
+     "direction": 35,
+     "theta_deg": 175.0,
+     "part_en_exces": 0.3609,
+     "tient": false,
+     "statut": "mesuree",
+     "regle": "§ 2",
+     "h_diag_max_cm": 0.6
+    },
+    "annulaire_ipd": {
+     "exces_cm": 0.3156,
+     "rayon_cm": 0.6187,
+     "peau_cm": 0.5131,
+     "marge_cm": 0.21,
+     "plan": 21,
+     "direction": 18,
+     "theta_deg": 90.0,
+     "part_en_exces": 0.6505,
+     "tient": false,
+     "statut": "mesuree",
+     "regle": "§ 2",
+     "h_diag_max_cm": 0.6187
+    },
+    "auriculaire_mcp": {
+     "statut": "mesuree",
+     "E_peau": {
+      "exces_cm": 0.1232,
+      "rayon_cm": 0.6,
+      "peau_cm": 0.6868,
+      "plan": 18,
+      "direction": 65,
+      "theta_deg": 325.0,
+      "part_en_exces": 0.2538,
+      "tient": false
+     },
+     "directions_sans_peau": 1025,
+     "directions": 2304,
+     "voisines": {
+      "annulaire": {
+       "g_min_cm": 1.5951,
+       "plan": 17,
+       "exces_cm": -1.3851
+      }
+     },
+     "E_voisine_cm": -1.3851,
+     "exces_cm": 0.1232,
+     "terme": "peau",
+     "tient": false,
+     "regle": "§ 6.1 (MCP)",
+     "h_diag_max_cm": 0.6
+    },
+    "auriculaire_ipp": {
+     "exces_cm": 0.1779,
+     "rayon_cm": 0.6,
+     "peau_cm": 0.6321,
+     "marge_cm": 0.21,
+     "plan": 4,
+     "direction": 24,
+     "theta_deg": 120.0,
+     "part_en_exces": 0.747,
+     "tient": false,
+     "statut": "borne_basse",
+     "regle": "§ 6.2 : borne basse >= m suffisante, non remesurée",
+     "h_diag_max_cm": 0.6
+    },
+    "auriculaire_ipd": {
+     "exces_cm": 0.3755,
+     "rayon_cm": 0.6187,
+     "peau_cm": 0.4532,
+     "marge_cm": 0.21,
+     "plan": 21,
+     "direction": 24,
+     "theta_deg": 120.0,
+     "part_en_exces": 0.7091,
+     "tient": false,
+     "statut": "mesuree",
+     "regle": "§ 2",
+     "h_diag_max_cm": 0.6187
+    },
+    "pouce_mcp": {
+     "statut": "mesuree",
+     "E_peau": {
+      "exces_cm": -0.2941,
+      "rayon_cm": 0.55,
+      "peau_cm": 1.0541,
+      "plan": 30,
+      "direction": 67,
+      "theta_deg": 335.0,
+      "part_en_exces": 0.0,
+      "tient": true
+     },
+     "directions_sans_peau": 1435,
+     "directions": 2304,
+     "voisines": {
+      "index": {
+       "g_min_cm": 3.4721,
+       "plan": 30,
+       "exces_cm": -3.2621
+      }
+     },
+     "E_voisine_cm": -3.2621,
+     "exces_cm": -0.2941,
+     "terme": "peau",
+     "tient": true,
+     "regle": "§ 6.1 (MCP)",
+     "h_diag_max_cm": 0.6375
+    },
+    "pouce_ip": {
+     "exces_cm": 0.0479,
+     "rayon_cm": 0.5888,
+     "peau_cm": 0.751,
+     "plan": 23,
+     "direction": 18,
+     "theta_deg": 90.0,
+     "part_en_exces": 0.0051,
+     "tient": false,
+     "sorte": "doigt",
+     "E_libre_cm": -0.0477,
+     "directions_libre": 449,
+     "E_palme_cm": -0.0385,
+     "directions_palme": 90,
+     "E_aucune_cm": null,
+     "directions_aucune": 0,
+     "E_doigt_cm": 0.0479,
+     "directions_doigt": 1440,
+     "plans_commissure": 8,
+     "statut": "mesuree",
+     "regle": "§ 6.2 (commissure, mesure exacte)",
+     "h_diag_max_cm": 0.6
+    }
+   },
+   "sensibilites_avant": {
+    "pouce_mcp": {
+     "station_-0.3": {
+      "statut": "mesuree",
+      "exces_cm": -0.0971,
+      "E_voisine_cm": -3.3491,
+      "terme": "peau",
+      "tient": true
+     },
+     "station_+0.3": {
+      "statut": "mesuree",
+      "exces_cm": -0.2544,
+      "E_voisine_cm": -3.1752,
+      "terme": "peau",
+      "tient": true
+     },
+     "axe_poignet_base": {
+      "statut": "mesuree",
+      "exces_cm": -0.2114,
+      "E_voisine_cm": -2.6574,
+      "terme": "peau",
+      "tient": true
+     },
+     "orientations_E_peau_min_max_cm": [
+      -0.4135,
+      -0.2038
+     ]
+    },
+    "index_mcp": {
+     "station_-0.3": {
+      "statut": "mesuree",
+      "exces_cm": 0.3733,
+      "E_voisine_cm": -1.06,
+      "terme": "peau",
+      "tient": false
+     },
+     "station_+0.3": {
+      "statut": "mesuree",
+      "exces_cm": 0.5028,
+      "E_voisine_cm": -1.0119,
+      "terme": "peau",
+      "tient": false
+     },
+     "axe_poignet_base": {
+      "statut": "mesuree",
+      "exces_cm": -0.1507,
+      "E_voisine_cm": -0.484,
+      "terme": "peau",
+      "tient": true
+     },
+     "orientations_E_peau_min_max_cm": [
+      0.3194,
+      0.4527
+     ]
+    },
+    "majeur_mcp": {
+     "station_-0.3": {
+      "statut": "mesuree",
+      "exces_cm": 0.1215,
+      "E_voisine_cm": 0.1215,
+      "terme": "voisine",
+      "tient": false
+     },
+     "station_+0.3": {
+      "statut": "mesuree",
+      "exces_cm": 0.21,
+      "E_voisine_cm": 0.21,
+      "terme": "voisine",
+      "tient": false
+     },
+     "axe_poignet_base": {
+      "statut": "mesuree",
+      "exces_cm": -0.2517,
+      "E_voisine_cm": -0.2517,
+      "terme": "voisine",
+      "tient": true
+     },
+     "orientations_E_peau_min_max_cm": [
+      -0.4004,
+      -0.1098
+     ]
+    },
+    "annulaire_mcp": {
+     "station_-0.3": {
+      "statut": "mesuree",
+      "exces_cm": 0.1338,
+      "E_voisine_cm": 0.1338,
+      "terme": "voisine",
+      "tient": false
+     },
+     "station_+0.3": {
+      "statut": "mesuree",
+      "exces_cm": 0.21,
+      "E_voisine_cm": 0.21,
+      "terme": "voisine",
+      "tient": false
+     },
+     "axe_poignet_base": {
+      "statut": "mesuree",
+      "exces_cm": -0.2517,
+      "E_voisine_cm": -0.2517,
+      "terme": "voisine",
+      "tient": true
+     },
+     "orientations_E_peau_min_max_cm": [
+      -0.1501,
+      0.0794
+     ]
+    },
+    "auriculaire_mcp": {
+     "station_-0.3": {
+      "statut": "mesuree",
+      "exces_cm": 0.3271,
+      "E_voisine_cm": -1.4085,
+      "terme": "peau",
+      "tient": false
+     },
+     "station_+0.3": {
+      "statut": "mesuree",
+      "exces_cm": 0.3381,
+      "E_voisine_cm": -1.3617,
+      "terme": "peau",
+      "tient": false
+     },
+     "axe_poignet_base": {
+      "statut": "mesuree",
+      "exces_cm": -0.0633,
+      "E_voisine_cm": -0.5891,
+      "terme": "peau",
+      "tient": true
+     },
+     "orientations_E_peau_min_max_cm": [
+      0.2378,
+      0.3426
+     ]
+    },
+    "pouce_ip": {
+     "orientations_exces_min_max_cm": [
+      0.1729,
+      0.2836
+     ],
+     "orientations_verdict_change": false
+    },
+    "pouce_axe_porte": {
+     "angle_a_B5_porte_vs_axe_peau_base_deg": 14.0109,
+     "angle_k_B5_porte_vs_plan_section_deg": 0.6125
+    }
+   },
+   "jeu_b5_mcp_cm": {
+    "index-majeur": 0.55,
+    "majeur-index": 0.55,
+    "majeur-annulaire": 0.6,
+    "annulaire-majeur": 0.6,
+    "annulaire-auriculaire": 0.6,
+    "auriculaire-annulaire": 0.6,
+    "pouce-index": 3.917
+   }
+  }
+ },
  "ecart_G_D": {
   "index_ipp": {
    "G_moins_D_cm": -0.0061,
@@ -2145,5 +3623,5 @@
    "au_dessus_asymetrie_miroir": false
   }
  },
- "duree_s": 10.2
+ "duree_s": 31.7
 }

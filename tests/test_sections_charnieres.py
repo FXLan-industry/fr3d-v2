@@ -33,6 +33,55 @@ class TestGeometriePlane(unittest.TestCase):
         np.testing.assert_allclose(sorted(S[0][:, 0]), [-0.5, 0.5], atol=1e-12)
 
 
+class TestOutilsRevision2(unittest.TestCase):
+    """§§ 6.1 et 6.2 : distances entre sections, pose rigide, côté de l'impact."""
+
+    def setUp(self):
+        self.O, self.e1, self.e2 = np.zeros(3), np.array([1.0, 0, 0]), np.array([0, 1.0, 0])
+
+    @staticmethod
+    def carre(cx, cy, c):
+        sq = np.array([[cx - c, cy - c, 0], [cx + c, cy - c, 0], [cx + c, cy + c, 0], [cx - c, cy + c, 0]], float)
+        return np.stack([sq, np.roll(sq, -1, axis=0)], axis=1)
+
+    def test_distance_sections(self):
+        a, b = self.carre(0, 0, 1), self.carre(3.5, 0.2, 1)
+        self.assertAlmostEqual(SC.distance_sections(a, b, self.O, self.e1, self.e2), 1.5, places=12)
+        self.assertEqual(SC.distance_sections(a, self.carre(1.5, 0, 1), self.O, self.e1, self.e2), 0.0)
+        self.assertEqual(SC.distance_sections(a, np.zeros((0, 2, 3)), self.O, self.e1, self.e2), math.inf)
+
+    def test_distance_point_section(self):
+        self.assertAlmostEqual(SC.distance_point_section(np.array([0.2, 0.5, 0]), self.carre(0, 0, 1), self.O,
+                                                         self.e1, self.e2), 0.5, places=12)
+
+    def test_premiers_impacts_indice(self):
+        S = self.carre(0, 0, 1)
+        r, j = SC.premiers_impacts(S, np.zeros(3), self.e1, self.e2, np.radians([0.0, 90.0]), 5.0)
+        np.testing.assert_allclose(r, [1.0, 1.0])
+        self.assertEqual(list(j), [1, 2])
+        r, j = SC.premiers_impacts(S, np.zeros(3), self.e1, self.e2, np.radians([0.0]), 0.5)
+        self.assertTrue(np.isnan(r[0]))
+        self.assertEqual(j[0], -1)
+
+    def test_poser_rigide(self):
+        """La pose garde les rayons de section : h de la charnière posée, lu dans le repère de pose, = h dans B5."""
+        ch = {c["nom"]: c for c in SC.toutes("L")}["index_ipp"]
+        J2, a2, k2 = np.array([1.0, 2.0, 3.0]), np.array([0.0, 0.6, 0.8]), np.array([1.0, 0.0, 0.0])
+        T2 = SC.poser(ch, J2, a2, k2)
+        ch2 = dict(ch, triangles=T2, J=J2, a=a2, k=k2, e_w=np.cross(k2, a2))
+        xi = np.array([-0.5, 0.0, 0.3])
+        np.testing.assert_allclose(np.nan_to_num(SC.rayons_charniere(ch2, xi), nan=-1),
+                                   np.nan_to_num(SC.rayons_charniere(ch, xi), nan=-1), atol=1e-9)
+
+    def test_exces_e(self):
+        e = np.array([[-np.inf, 0.1], [0.3, -0.2]])
+        x = SC.exces_e(e, np.ones((2, 2)), np.full((2, 2), np.nan))
+        self.assertAlmostEqual(x["exces_cm"], 0.3)
+        self.assertEqual((x["plan"], x["direction"]), (1, 0))
+        with self.assertRaises(ValueError):
+            SC.exces_e(np.full((1, 1), -np.inf), np.ones((1, 1)), np.ones((1, 1)))
+
+
 class TestCharniere(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
