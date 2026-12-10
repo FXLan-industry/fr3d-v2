@@ -692,11 +692,57 @@ au repos (a = 0), l'annulaire est tout entier dans le corps (0 / 871 dehors, moy
 
 - **Aucun angle d'arche retenu n'est au bord** de son domaine, ni hors de [0 ; 45°] ; aucune articulation des quatre
   rendue hors butée.
-- **L'arche se substitue à la flexion de MCP** : avec l'arche (β 0–60°, Buchholz), la MCP retenue passe de 12,5° à
-  1,0–1,25° (annulaire) et de 9,75° à −0,5° (auriculaire), et le critère de l'étape 2 change de moins de 0,01 cm entre
-  arche et MCP (−0,433 contre −0,433 / −0,473 contre −0,473 à β = 0) : sur ces points de peau, **les deux degrés de
-  liberté sont presque confondus** (une rotation à la base du métacarpien et une flexion à la MCP déplacent le doigt
-  presque de la même façon).
+- **La flexion de MCP retenue baisse quand l'arche est là** : avec l'arche (β 0–60°, Buchholz), la MCP retenue passe
+  de 12,5° à 1,0–1,25° (annulaire) et de 9,75° à −0,5° (auriculaire) ; à β = 90° (rotation axiale, qui ne fléchit pas
+  le métacarpien), elle reste à 6,0° / 10,0°.
 - **Limite connue du critère** (FR3DV2-26 § 9.3) : la moyenne de la distance signée récompense toute profondeur dans
   le corps ; un angle d'arche > 0 enfonce aussi la peau de la paume du rayon (moyenne auriculaire −0,40 → −0,75 cm à
   β = 0). Les angles retenus ne sont donc **pas** lisibles seuls comme le creusement de la paume de la silhouette.
+
+### 7.5 La MCP de l'auriculaire (§ 3) : les deux lectures, et leur verdict
+
+Script `fr3d/blender/lecture_mcp_auriculaire.py` (Blender ; réutilise tel quel le contexte de peau, `preparer_mcp` et
+`evaluer_mcp` de `fr3d/blender/sections_charnieres.py`) → `fr3d/articulations/lecture_mcp_auriculaire.json` (40,6 s).
+**L'échelle reste 0,87** (décision 7) : le verdict est celui de la charnière **actuelle** (rayon 0,65 cm), marge du
+maillage 0,21 cm, voisine annulaire posée par sa lecture `p1` (§ 13.3 de FR3DV2-30).
+
+- **(a)** axe du 5ᵉ métacarpien sur la peau de la paume : sections exactes de la peau de la main normales à l'axe
+  courant, de 0,3 cm après la commissure (`B`) à 0,3 cm avant le plan du poignet, au pas de 0,10 cm ; point extrême de
+  chaque section dans la direction φ entre +v (φ = 0) et le dos (φ = 90°) ; **φ = 45° retenu** (fixé avant les
+  chiffres), 0° et 90° publiés pour lecture ; droite des moindres carrés, 4 itérations depuis `a_B`. L'axe de P1 est
+  pris parallèle, par `B`.
+- **(b)** l'axe du métacarpien de B5 (u) porté par la pose de référence et le repère rigide du recalage, sans et avec
+  l'arche retenue par M4. **Côté gauche seulement** : le recalage n'existe que pour la main gauche.
+- **Contrôle du banc** : les lectures `base` et `poignet_base` de FR3DV2-30 rejouées par ce script redonnent la peau
+  publiée au point de l'excès (`peau_cm`) : 1,0409 / 1,1551 (G), 0,6961 (D) **identiques** ; `poignet_base` D 1,0720
+  contre 1,0678 publié — le plan de l'excès maximal a changé parce que le rayon de la charnière n'est plus le même
+  (0,87 appliqué depuis). Avec la charnière actuelle : `base` −0,170 (G, tient) / **+0,166** (D, ne tient pas) ;
+  `poignet_base` −0,295 / −0,221 (tient).
+
+| lecture | côté | excès E (cm) | tient ? | station −0,3 / +0,3 | angle avec `a_B` | angle avec (a) φ 45° | convergence (dernière itération) | résidu des points à la droite (max / moyen) |
+|---|---|---|---|---|---|---|---|---|
+| **(a) φ = 45°** | G | **+0,417** | non | +0,380 / +0,437 (non / non) | 16,2° | — | 0,0008° | 0,41 / 0,17 cm |
+| **(a) φ = 45°** | D | **+0,608** | non | +0,581 / +0,620 (non / non) | 8,9° | — | 0,001° | 0,49 / 0,20 cm |
+| (a) φ = 0° | G / D | +0,374 / +0,567 | non / non | non / non | 17,9° / 10,7° | 4,4° / 3,4° | 0,008° / 0,04° | 0,50 / 0,87 cm (max) |
+| (a) φ = 90° | G / D | +0,356 / sans peau exploitable | non / — | non / (−0,3 : +0,333) | 33,6° / 23,3° | 17,5° / 14,4° | 0,14° / 0,015° | 0,55 / 0,76 cm (max) |
+| (b) B5 sans arche (témoin) | G | +0,717 | non | non / non | 26,3° | 12,5° | — | — |
+| (b) arche β 0°, 5,25° | G | +0,809 | non | non / non | 24,6° | 8,9° | — | — |
+| (b) arche β 30°, 6,5° | G | +0,827 | non | non / non | 24,6° | 8,9° | — | — |
+| (b) arche β 60°, 13,25° | G | +0,862 | non | non / non | 24,9° | 8,9° | — | — |
+| (b) arche « barre » β 0°, 14,25° | G | +0,795 | non | non / non | 23,9° | 8,7° | — | — |
+
+(β = 90° donne l'axe du témoin : une rotation axiale ne déplace pas l'axe du métacarpien.)
+
+**Les critères du § 3.3, un par un, pour la lecture retenue (a) φ = 45° :**
+
+1. **Convergence** : oui — dernière itération 0,0008° (G), 0,001° (D) ; 99 / 102 sections.
+2. **Symétrie** : **non** — écart d'excès G − D **−0,192 cm**, au-dessus de l'asymétrie miroir 0,058 cm (les axes G et
+   D sont à 0,43° l'un de l'autre).
+3. **Stabilité ± 0,3 cm** : oui — le verdict (ne tient pas) ne change pas, des deux côtés.
+4. **Accord (a) / (b)** : même verdict à gauche (ne tient pas, toutes variantes de (b)) ; **à droite, (b) n'existe
+   pas**.
+
+**Verdict de la lecture : illisible** (critère 2 manqué ; critère 4 vérifiable à gauche seulement). Conformément au
+§ 3.4 et à la décision 7, l'échelle **reste 0,87, provisoire**, et rien n'est changé. Les chiffres disent aussi, sans
+que ce soit un verdict, que les deux lectures nouvelles placent la MCP de l'auriculaire **plus haut dans l'excès**
+(+0,36 à +0,86 cm) que les deux lectures de FR3DV2-30 (−0,30 à +0,17 cm).
