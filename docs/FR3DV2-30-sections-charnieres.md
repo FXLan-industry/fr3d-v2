@@ -1790,3 +1790,25 @@ absente → 0,03**. Aucune mesure ne bouge. La vue des dégagements (`degagement
 
 Le champ est donc **déclaré comme ajout** (`ossature.AJOUTS_PAR_ARTEFACT["fr3d/articulations/mesures_b5.json"]`), pas
 une bascule de la ligne de base : la base `0abc217` reste. `tests/test_etape8*.py` : 90 tests OK.
+
+### 20.3 `enveloppes.json` régénéré par la voie normale : contenu identique à `112041f`, à l'empreinte près
+
+La géométrie n'a pas bougé (§ 20.1) ; régénéré quand même, une fois, cache neuf, géométrie de `08aa471` :
+`python fr3d/blender/enveloppes_lancer.py --refs … --bundle … --mesures fr3d/articulations/enveloppes.json --cache <neuf>
+--processus 14` (**5 230 s** : prep 196 s ; niveaux 1 397 s, 525 tâches ; plan **42 paires retenues, niveau 3 pour 30**,
+identique ; niveau 3 1 018 s, 421 tâches ; essai de la règle d'arrêt 2 498 s, 1 030 tâches), puis
+`python -m fr3d.checks.enveloppes --vue` (vue `epaisseurs_vue.md` **identique**). Rien retouché à la main.
+
+**Comparaison explicite, valeur par valeur** (toutes les feuilles du JSON, script `comparer_enveloppes.py`, hors dépôt) :
+hors `empreintes_charnieres`, **280 987 feuilles avant, 280 987 après ; 134 différentes, et les 134 sont des durées de
+calcul** (`durees/*_s` : 5, `paires/<paire>/niveaux/<n>/duree_s` : 129). **Aucune enveloppe ne bouge** : pas un
+volume, une épaisseur, une marge de criblage, un nœud, un statut, une mesure de vérification ou de recoupement. Le
+site `doigts.L` compte toujours **7 804 sommets** (= les pièces de doigts de B5).
+
+L'empreinte, seule à changer : `fr3d/blender/enveloppes.py` v2 `73ccf4a58b93…` → **v3
+`565537738967b9aa5bff0dd15d55acc881886ecb0287eb1fe076559509900d7c`**, identique à celle du build, les 12 composantes
+(nouvelles : `jeu_minimal_cm 773a15ec53a8`, `rayons 1d3fa23c1b96`, `retraits_phalanges d4a86a379c0e` ; les neuf
+autres inchangées depuis § 19.2).
+
+`build.controles_enveloppes` seul : FR3DV2-24 1 à 8, FR3DV2-26 9, vue, scène du balayage **OK** ; « FR3DV2-30 — 10 » :
+**succès inattendu** de l'échec attendu — le marqueur est retiré au § 20.4.
