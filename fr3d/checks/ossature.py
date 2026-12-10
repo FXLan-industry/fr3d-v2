@@ -33,7 +33,12 @@ DOSSIER_LIGNE_DE_BASE = f"fr3d/ligne_de_base/{LIGNE_DE_BASE}"
 # contre 5c91e7a, est désormais DANS la base : DELTAS_DECLARES_5C91E7A, contrôlé entre les deux copies) ; 5c91e7a reste
 # la ligne de base des autres artefacts (leur « avant », main de Dummy 13, s'y compare) et reste dans l'historique
 # (copies fr3d/ligne_de_base/5c91e7a/, contrôlées). Une base par artefact : `ligne_de_base(chemin)`.
-LIGNES_DE_BASE = {"fr3d/articulations/mesures_b5.json": "3c04730"}
+LIGNES_DE_BASE = {"fr3d/articulations/mesures_b5.json": "73a3f24"}
+# FR3DV2-30, mise à l'échelle des charnières (étapes 1 à 5) : 73a3f24 = la scène des mains rejouée sans la réduction
+# dans les axes (abandonnée, § 14.8) et avec Parametres.echelles_charnieres (IPP index / majeur / annulaire, IP du pouce,
+# MCP annulaire et auriculaire, docs/FR3DV2-30-sections-charnieres.md § 15) ; 3c04730 devient une base HISTORIQUE (copie
+# toujours contrôlée). Écarts 3c04730 -> 73a3f24 écrits dans le message de 73a3f24 : jeux en hausse seulement, aucun
+# angle de butée.
 # FR3DV2-30, point 2 : 3c04730 = la scène des mains rejouée avec la réduction dans les axes des IPP et de l'IP du pouce
 # (Parametres.reductions_axes, docs/FR3DV2-30-sections-charnieres.md § 14) ; 6ff8e2f devient une base HISTORIQUE (copie
 # toujours contrôlée). Les écarts 6ff8e2f -> 3c04730 sont écrits dans le message de 3c04730 et au § 14.5 (jeux en hausse
@@ -46,7 +51,7 @@ LIGNES_DE_BASE = {"fr3d/articulations/mesures_b5.json": "3c04730"}
 # sa copie est toujours contrôlée (sha256), et c'est entre 5c91e7a et b1ea430 que l'annulaire droit de la PR A est entré
 # dans la base (DELTAS_DECLARES_5C91E7A, contrôlé entre ces deux copies, plus contre la base courante).
 BASE_ANNULAIRE_5C91E7A = "b1ea430"
-BASES_HISTORIQUES = (BASE_ANNULAIRE_5C91E7A, "72ccf42", "6ff8e2f")
+BASES_HISTORIQUES = (BASE_ANNULAIRE_5C91E7A, "72ccf42", "6ff8e2f", "3c04730")
 TOLERANCE_SYMETRIE_CM = 2e-4
 
 
