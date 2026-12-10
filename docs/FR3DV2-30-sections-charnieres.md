@@ -1182,4 +1182,39 @@ garder).
 4. **`enveloppes.json`** : à régénérer, en dernier, en session séparée (consigne) ; son contrôle d'empreinte est
    générique (§ 12) et reste en échec attendu jusque-là — retirer alors les deux marqueurs.
 5. **Les jeux serrés que l'échelle crée** (pas des critères, publiés) : P2 à 0,009 cm des joues aux IPP de l'index et
-   de l'annulaire (0,74).
+   de l'annulaire (0,74). Réponse au § 15.7 : point surveillé, accepté.
+
+### 15.7 Point surveillé : le jeu de 0,009 cm entre P2 et les joues (IPP de l'index et de l'annulaire, point 4)
+
+**Ce qu'il est.** P2 (la phalange moyenne, cylindre de rayon 0,25 cm, os distal de l'IPP) part du tenon et passe
+**entre les deux joues** de l'IPP (pièces de P1). Le jeu est la distance, le long de l'axe de flexion, entre la surface
+de P2 et la face intérieure de chaque joue (`|z| = j0`). Il ne dépend pas de l'angle : P2 tourne autour de l'axe,
+parallèle aux faces des joues.
+
+**Mesuré, pas raisonné** (distance des maillages, `fr3d.checks.distances.distance_min`, des deux côtés, les deux joues,
+`test_jeu_p2_joues_point_surveille`) :
+
+| charnière | à taille pleine (`s` = 1) | après échelle (`s` = 0,74) |
+|---|---:|---:|
+| index IPP | 0,1000 cm | **0,0090 cm** |
+| annulaire IPP | 0,1000 cm | **0,0090 cm** |
+
+(identique à gauche et à droite, à la joue `c` et à la joue `r` ; = `j0·s − 0,25` : 0,35 − 0,25 et 0,259 − 0,25.)
+**Le jeu existait à taille pleine (0,10 cm) ; l'échelle l'a réduit (× 0,09), elle ne l'a pas créé** : le rayon de P2
+ne suit pas l'homothétie (c'est une phalange, pas une pièce de la charnière), l'écart des joues la suit.
+
+**Y a-t-il un jeu minimal défini dans le projet ?** Non. Ce qui existe :
+- `fr3d.checks.main.PLANCHER_CM` = 0,001 cm : le seuil sous lequel une distance **compte comme un contact** (précision
+  float32 de Blender) — un seuil de détection, pas un jeu de conception. 0,009 cm est au-dessus (× 9) ;
+- `B5.controles_propres` : `jeu_radial` de la charnière > 2 × la flèche de corde (l'axe et son alésage sont des
+  polygones) — une règle propre à l'axe ; ici la face de la joue est plane, la flèche ne s'applique pas ;
+- les jeux de la charnière (`jeu_radial` 0,03, `jeu_axial` 0,05) sont des **cotes**, homothétiques avec elle (0,022 /
+  0,037 à 0,74, acceptés avec l'échelle), pas des minimums.
+
+**Décision : rien à changer, `s` reste 0,74.** Le jeu est inscrit ici comme **point surveillé** : il est accepté
+parce qu'il est positif à la mesure (aucun contact, ni au repos ni aux butées — les 56 butées et leurs paires bec /
+pont sont inchangées, § 15.2), au-dessus du seuil de contact, et qu'aucune règle du projet n'en fixe un minimum. Il
+ne suffirait pas si l'on imposait un jeu fonctionnel (impression, frottement de la sous-couche) : un jeu de 0,02 cm
+demanderait `s` ≥ 0,772 (index et annulaire IPP ne tiendraient plus la marge : 0,746 / 0,748 au mieux). Ce serait une
+décision de Pepper (un jeu minimal à définir), pas une conséquence de la règle actuelle. Le test le surveille : si
+une cote le fait bouger, il échoue.

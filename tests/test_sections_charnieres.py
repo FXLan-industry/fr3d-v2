@@ -361,6 +361,28 @@ class TestEchelle(unittest.TestCase):
         self.assertEqual(B5.controles_propres("L"), [])
         self.assertEqual(B5.controles_propres("R"), [])
 
+    def test_jeu_p2_joues_point_surveille(self):
+        """§ 15.7 (point 4) : le jeu entre P2 et les joues aux IPP de l'index et de l'annulaire, MESURÉ sur les pièces
+        (distance des maillages) — 0,100 cm à s = 1 (il existait), 0,009 cm à s = 0,74 (l'échelle l'a réduit), des
+        deux côtés, les deux joues. Point surveillé, accepté (aucun jeu minimal défini dans le projet) : si une
+        cote le fait bouger, ce test le dit."""
+        from fr3d.checks import distances as D
+        from fr3d.checks import main as cm
+        for d in ("index", "annulaire"):
+            nom = f"{d}_ipp"
+            self.assertEqual(B5.PARAMS.echelle_charniere(nom), 0.74)
+            for s, attendu in ((1.0, 0.100), (0.74, 0.009)):
+                e = dict(B5.PARAMS.echelles_charnieres)
+                e[nom] = s
+                p = replace(B5.PARAMS, echelles_charnieres=tuple(sorted(e.items())))
+                for cote in ("L", "R"):
+                    P = {q.nom: q.maillage for q in B5.pieces(cote, p)}
+                    p2 = P[f"FR2_sq_main_{d}_p2.{cote}"]
+                    for j in ("c", "r"):
+                        jeu = D.distance_min(p2, P[f"FR2_sq_main_{nom}_joue_{j}.{cote}"], borne=0.5)[0]
+                        self.assertAlmostEqual(jeu, attendu, delta=1e-6, msg=(nom, s, cote, j))
+                        self.assertGreater(jeu, cm.PLANCHER_CM, (nom, s, cote, j))   # pas un contact (float32)
+
     @unittest.skipIf(ART is None or "echelle" not in (ART or {}), "échelle absente de l'artefact")
     def test_echelles_retenues(self):
         """B5 porte exactement les facteurs retenus par la mesure (s retenu = règle d'arrondi appliquée au s de la
