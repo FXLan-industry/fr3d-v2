@@ -18208,5 +18208,393 @@
    }
   },
   "duree_s": 52.1
+ },
+ "jeu_minimal": {
+  "charnieres": [
+   "annulaire_ipp",
+   "annulaire_mcp",
+   "auriculaire_ipp",
+   "auriculaire_mcp",
+   "index_ipp",
+   "majeur_ipp",
+   "pouce_ip"
+  ],
+  "marge_cm": 0.21,
+  "silhouette": {
+   "objet_bundle": "GEO-body_female_realistic",
+   "niveau_multires": 2,
+   "sommets": 169362,
+   "hauteur_brute_cm": 163.9445,
+   "hauteur_mesuree_cm": 160.0,
+   "z_min_cm": 0.0,
+   "x_etendue_cm": [
+    -41.101,
+    41.101
+   ],
+   "y_etendue_cm": [
+    -25.015,
+    2.739
+   ]
+  },
+  "jeu_minimal_cm": 0.03,
+  "retraits_phalanges": [
+   [
+    "annulaire_ipp/laterale",
+    0.021
+   ],
+   [
+    "annulaire_mcp/laterale",
+    0.0055
+   ],
+   [
+    "auriculaire_ipp/palmaire",
+    0.0219
+   ],
+   [
+    "auriculaire_mcp/laterale",
+    0.0055
+   ],
+   [
+    "index_ipp/laterale",
+    0.021
+   ]
+  ],
+  "apres": {
+   "annulaire_ipp": {
+    "G": {
+     "exces_cm": -0.0064,
+     "theta_deg": 310.0,
+     "lieu": "diagonal dorsal",
+     "plan": 20,
+     "xi_cm": 0.0835,
+     "regle": "§ 2"
+    },
+    "D": {
+     "exces_cm": -0.0252,
+     "theta_deg": 310.0,
+     "lieu": "diagonal dorsal",
+     "plan": 20,
+     "xi_cm": 0.0835,
+     "regle": "§ 2"
+    }
+   },
+   "annulaire_mcp": {
+    "G": {
+     "exces_cm": -0.0045,
+     "theta_deg": null,
+     "lieu": null,
+     "plan": null,
+     "xi_cm": null,
+     "regle": "§ 6.1 / § 13 (MCP, station sur l'axe de P1 ; voisine non lisible : pire des deux lectures)"
+    },
+    "D": {
+     "exces_cm": -0.0054,
+     "theta_deg": null,
+     "lieu": null,
+     "plan": null,
+     "xi_cm": null,
+     "regle": "§ 6.1 / § 13 (MCP, station sur l'axe de P1 ; voisine non lisible : pire des deux lectures)"
+    }
+   },
+   "auriculaire_ipp": {
+    "G": {
+     "exces_cm": -0.1621,
+     "theta_deg": 95.0,
+     "lieu": "palmaire",
+     "plan": 8,
+     "xi_cm": 0.0116,
+     "regle": "§ 6.2 (commissure, mesure exacte)"
+    },
+    "D": {
+     "exces_cm": -0.1698,
+     "theta_deg": 95.0,
+     "lieu": "palmaire",
+     "plan": 8,
+     "xi_cm": 0.0116,
+     "regle": "§ 6.2 (commissure, mesure exacte)"
+    }
+   },
+   "auriculaire_mcp": {
+    "G": {
+     "exces_cm": null,
+     "statut": "non mesurable : P1 illisible sous la commissure (§ 13.3)"
+    },
+    "D": {
+     "exces_cm": null,
+     "statut": "non mesurable : P1 illisible sous la commissure (§ 13.3)"
+    }
+   },
+   "index_ipp": {
+    "G": {
+     "exces_cm": -0.0056,
+     "theta_deg": 225.0,
+     "lieu": "diagonal dorsal",
+     "plan": 20,
+     "xi_cm": 0.0835,
+     "regle": "§ 2"
+    },
+    "D": {
+     "exces_cm": -0.0051,
+     "theta_deg": 225.0,
+     "lieu": "diagonal dorsal",
+     "plan": 20,
+     "xi_cm": 0.0835,
+     "regle": "§ 2"
+    }
+   },
+   "majeur_ipp": {
+    "G": {
+     "exces_cm": -0.0061,
+     "theta_deg": 315.0,
+     "lieu": "diagonal dorsal",
+     "plan": 19,
+     "xi_cm": 0.034,
+     "regle": "§ 2"
+    },
+    "D": {
+     "exces_cm": -0.0154,
+     "theta_deg": 225.0,
+     "lieu": "diagonal dorsal",
+     "plan": 19,
+     "xi_cm": 0.034,
+     "regle": "§ 2"
+    }
+   },
+   "pouce_ip": {
+    "G": {
+     "exces_cm": -0.0042,
+     "theta_deg": 230.0,
+     "lieu": "diagonal dorsal",
+     "plan": 18,
+     "xi_cm": -0.0142,
+     "regle": "§ 6.2 (commissure, mesure exacte)"
+    },
+    "D": {
+     "exces_cm": -0.0003,
+     "theta_deg": 230.0,
+     "lieu": "diagonal dorsal",
+     "plan": 18,
+     "xi_cm": -0.0142,
+     "regle": "§ 6.2 (commissure, mesure exacte)"
+    }
+   }
+  },
+  "avant": {
+   "annulaire_ipp": {
+    "G": {
+     "exces_cm": -0.0064,
+     "theta_deg": 310.0,
+     "lieu": "diagonal dorsal",
+     "plan": 20,
+     "xi_cm": 0.0835,
+     "regle": "§ 2"
+    },
+    "D": {
+     "exces_cm": -0.0252,
+     "theta_deg": 310.0,
+     "lieu": "diagonal dorsal",
+     "plan": 20,
+     "xi_cm": 0.0835,
+     "regle": "§ 2"
+    }
+   },
+   "annulaire_mcp": {
+    "G": {
+     "exces_cm": -0.0045,
+     "theta_deg": null,
+     "lieu": null,
+     "plan": null,
+     "xi_cm": null,
+     "regle": "§ 6.1 / § 13 (MCP, station sur l'axe de P1 ; voisine non lisible : pire des deux lectures)"
+    },
+    "D": {
+     "exces_cm": -0.0054,
+     "theta_deg": null,
+     "lieu": null,
+     "plan": null,
+     "xi_cm": null,
+     "regle": "§ 6.1 / § 13 (MCP, station sur l'axe de P1 ; voisine non lisible : pire des deux lectures)"
+    }
+   },
+   "auriculaire_ipp": {
+    "G": {
+     "exces_cm": -0.1621,
+     "theta_deg": 95.0,
+     "lieu": "palmaire",
+     "plan": 8,
+     "xi_cm": 0.0116,
+     "regle": "§ 6.2 (commissure, mesure exacte)"
+    },
+    "D": {
+     "exces_cm": -0.1698,
+     "theta_deg": 95.0,
+     "lieu": "palmaire",
+     "plan": 8,
+     "xi_cm": 0.0116,
+     "regle": "§ 6.2 (commissure, mesure exacte)"
+    }
+   },
+   "auriculaire_mcp": {
+    "G": {
+     "exces_cm": null,
+     "statut": "non mesurable : P1 illisible sous la commissure (§ 13.3)"
+    },
+    "D": {
+     "exces_cm": null,
+     "statut": "non mesurable : P1 illisible sous la commissure (§ 13.3)"
+    }
+   },
+   "index_ipp": {
+    "G": {
+     "exces_cm": -0.0056,
+     "theta_deg": 225.0,
+     "lieu": "diagonal dorsal",
+     "plan": 20,
+     "xi_cm": 0.0835,
+     "regle": "§ 2"
+    },
+    "D": {
+     "exces_cm": -0.0051,
+     "theta_deg": 225.0,
+     "lieu": "diagonal dorsal",
+     "plan": 20,
+     "xi_cm": 0.0835,
+     "regle": "§ 2"
+    }
+   },
+   "majeur_ipp": {
+    "G": {
+     "exces_cm": -0.0061,
+     "theta_deg": 315.0,
+     "lieu": "diagonal dorsal",
+     "plan": 19,
+     "xi_cm": 0.034,
+     "regle": "§ 2"
+    },
+    "D": {
+     "exces_cm": -0.0154,
+     "theta_deg": 225.0,
+     "lieu": "diagonal dorsal",
+     "plan": 19,
+     "xi_cm": 0.034,
+     "regle": "§ 2"
+    }
+   },
+   "pouce_ip": {
+    "G": {
+     "exces_cm": -0.0042,
+     "theta_deg": 230.0,
+     "lieu": "diagonal dorsal",
+     "plan": 18,
+     "xi_cm": -0.0142,
+     "regle": "§ 6.2 (commissure, mesure exacte)"
+    },
+    "D": {
+     "exces_cm": -0.0003,
+     "theta_deg": 230.0,
+     "lieu": "diagonal dorsal",
+     "plan": 18,
+     "xi_cm": -0.0142,
+     "regle": "§ 6.2 (commissure, mesure exacte)"
+    }
+   }
+  },
+  "epaisseurs": {
+   "annulaire_ipp": {
+    "epaisseurs_pieces_cm": {
+     "joue": 0.148,
+     "paroi_tenon": 0.118,
+     "largeur_tenon": 0.444,
+     "axe": 0.148,
+     "pont": 0.4144,
+     "bec": 0.148
+    },
+    "epaisseur_min_cm": 0.118,
+    "piece_la_plus_mince": "paroi_tenon"
+   },
+   "annulaire_mcp": {
+    "epaisseurs_pieces_cm": {
+     "joue": 0.174,
+     "paroi_tenon": 0.144,
+     "largeur_tenon": 0.522,
+     "axe": 0.174,
+     "pont": 0.4872,
+     "bec": 0.174
+    },
+    "epaisseur_min_cm": 0.144,
+    "piece_la_plus_mince": "paroi_tenon"
+   },
+   "auriculaire_ipp": {
+    "epaisseurs_pieces_cm": {
+     "joue": 0.1,
+     "paroi_tenon": 0.12,
+     "largeur_tenon": 0.1,
+     "axe": 0.1,
+     "pont": 0.1,
+     "bec": 0.1,
+     "paroi_joue": 0.1
+    },
+    "epaisseur_min_cm": 0.1,
+    "piece_la_plus_mince": "joue"
+   },
+   "auriculaire_mcp": {
+    "epaisseurs_pieces_cm": {
+     "joue": 0.174,
+     "paroi_tenon": 0.144,
+     "largeur_tenon": 0.522,
+     "axe": 0.174,
+     "pont": 0.4872,
+     "bec": 0.174
+    },
+    "epaisseur_min_cm": 0.144,
+    "piece_la_plus_mince": "paroi_tenon"
+   },
+   "index_ipp": {
+    "epaisseurs_pieces_cm": {
+     "joue": 0.148,
+     "paroi_tenon": 0.118,
+     "largeur_tenon": 0.444,
+     "axe": 0.148,
+     "pont": 0.4144,
+     "bec": 0.148
+    },
+    "epaisseur_min_cm": 0.118,
+    "piece_la_plus_mince": "paroi_tenon"
+   },
+   "majeur_ipp": {
+    "epaisseurs_pieces_cm": {
+     "joue": 0.162,
+     "paroi_tenon": 0.132,
+     "largeur_tenon": 0.486,
+     "axe": 0.162,
+     "pont": 0.4536,
+     "bec": 0.162
+    },
+    "epaisseur_min_cm": 0.132,
+    "piece_la_plus_mince": "paroi_tenon"
+   },
+   "pouce_ip": {
+    "epaisseurs_pieces_cm": {
+     "joue": 0.164,
+     "paroi_tenon": 0.134,
+     "largeur_tenon": 0.492,
+     "axe": 0.164,
+     "pont": 0.4592,
+     "bec": 0.164
+    },
+    "epaisseur_min_cm": 0.134,
+    "piece_la_plus_mince": "paroi_tenon"
+   }
+  },
+  "identiques": {
+   "annulaire_ipp": true,
+   "annulaire_mcp": true,
+   "auriculaire_ipp": true,
+   "auriculaire_mcp": true,
+   "index_ipp": true,
+   "majeur_ipp": true,
+   "pouce_ip": true
+  },
+  "duree_s": 21.3
  }
 }

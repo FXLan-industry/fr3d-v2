@@ -323,11 +323,25 @@ class TestEchelle(unittest.TestCase):
                 SC.echelle_retenue(x)
 
     def test_homothetie_centree_sur_J(self):
-        """Toutes les pièces de chaque charnière, ramenées par 1/s autour de J, retombent sur la charnière dessinée."""
-        for n, A in self.a.items():
-            B = self.b[n]
+        """Toutes les pièces de chaque charnière, ramenées par 1/s autour de J, retombent sur la charnière dessinée —
+        l'homothétie du DESSIN (§ 15). § 18 : la règle du jeu minimal y fait UNE exception, l'alésage du tenon (jeu
+        radial gardé à 0,03, pas 0,03·s) : sans elle (JEU_MINIMAL_CM neutralisé) l'homothétie est exacte ; avec elle,
+        seuls les sommets de l'alésage diffèrent, de 0,03 − 0,03·s."""
+        jm = B5.JEU_MINIMAL_CM
+        B5.JEU_MINIMAL_CM = 0.0
+        try:
+            a = {c["nom"]: c for c in SC.toutes("L", self.p1)}
+            b = {c["nom"]: c for c in SC.toutes("L", self.ps)}
+        finally:
+            B5.JEU_MINIMAL_CM = jm
+        for n, A in a.items():
+            B = b[n]
             np.testing.assert_allclose((B["triangles"] - B["J"]) / self.S, A["triangles"] - A["J"], atol=1e-12,
                                        err_msg=n)
+            # avec la règle : seul l'alésage s'écarte de l'homothétie, et de la quantité attendue
+            ecart = np.abs(self.b[n]["triangles"] - B["triangles"]).max()
+            attendu = B5.JEU_MINIMAL_CM - 0.03 * self.S      # jeu radial dessiné 0,03 (B5 et compacte), × s
+            self.assertLessEqual(ecart, attendu + 1e-12, n)
 
     def test_ce_qui_ne_bouge_pas(self):
         """J, k (l'axe de flexion), σ_J (les longueurs), les butées et l'angle des becs."""
@@ -355,8 +369,12 @@ class TestEchelle(unittest.TestCase):
         ep = B5.epaisseurs_pieces(ch, 1.0)
         self.assertEqual(min(ep, key=ep.get), "paroi_tenon")
         self.assertAlmostEqual(min(ep.values()), 0.17, places=12)
-        self.assertGreaterEqual(min(B5.epaisseurs_pieces(ch, 0.59).values()), B5.PLANCHER_EPAISSEUR_CM)
-        self.assertLess(min(B5.epaisseurs_pieces(ch, 0.58).values()), B5.PLANCHER_EPAISSEUR_CM)
+        # § 18 : l'alésage garde le jeu minimal (0,03 cm, pas 0,03·s) — la paroi du tenon vaut 0,20·s − 0,03 et touche
+        # le plancher à s = 0,65 (0,588 avant le jeu minimal, § 15.1) ; les échelles posées (>= 0,74) restent au-dessus
+        self.assertGreaterEqual(min(B5.epaisseurs_pieces(ch, 0.66).values()), B5.PLANCHER_EPAISSEUR_CM)
+        self.assertLess(min(B5.epaisseurs_pieces(ch, 0.64).values()), B5.PLANCHER_EPAISSEUR_CM)
+        for _, s in B5.PARAMS.echelles_charnieres:
+            self.assertGreaterEqual(min(B5.epaisseurs_pieces(ch, s).values()), B5.PLANCHER_EPAISSEUR_CM)
         e = B5.controles_propres("L", replace(B5.PARAMS, echelles_charnieres=(("index_ipd", 0.58),)))
         self.assertTrue(any("sous le plancher" in x for x in e), e)
         e = B5.controles_propres("L", replace(B5.PARAMS, echelles_charnieres=(("index_ipp", 0.70),)))
@@ -367,26 +385,23 @@ class TestEchelle(unittest.TestCase):
         self.assertEqual(B5.controles_propres("R"), [])
 
     def test_jeu_p2_joues_point_surveille(self):
-        """§ 15.7 (point 4) : le jeu entre P2 et les joues aux IPP de l'index et de l'annulaire, MESURÉ sur les pièces
-        (distance des maillages) — 0,100 cm à s = 1 (il existait), 0,009 cm à s = 0,74 (l'échelle l'a réduit), des
-        deux côtés, les deux joues. Point surveillé, accepté (aucun jeu minimal défini dans le projet) : si une
-        cote le fait bouger, ce test le dit."""
+        """§ 15.7 (point 4), réglé au § 18 : le jeu entre P2 et les joues aux IPP de l'index et de l'annulaire, MESURÉ
+        sur les pièces (distance des maillages) — 0,009 cm à s = 0,74 sans retrait (l'échelle l'avait réduit), 0,030
+        avec le méplat latéral de 0,021 cm sur P2 (§ 18.4), des deux côtés, les deux joues."""
         from fr3d.checks import distances as D
         from fr3d.checks import main as cm
         for d in ("index", "annulaire"):
             nom = f"{d}_ipp"
             self.assertEqual(B5.PARAMS.echelle_charniere(nom), 0.74)
-            for s, attendu in ((1.0, 0.100), (0.74, 0.009)):
-                e = dict(B5.PARAMS.echelles_charnieres)
-                e[nom] = s
-                p = replace(B5.PARAMS, echelles_charnieres=tuple(sorted(e.items())))
+            sans = tuple(x for x in B5.PARAMS.retraits_phalanges if not x[0].startswith(f"{nom}/"))
+            for p, attendu in ((replace(B5.PARAMS, retraits_phalanges=sans), 0.009), (B5.PARAMS, 0.030)):
                 for cote in ("L", "R"):
                     P = {q.nom: q.maillage for q in B5.pieces(cote, p)}
                     p2 = P[f"FR2_sq_main_{d}_p2.{cote}"]
                     for j in ("c", "r"):
                         jeu = D.distance_min(p2, P[f"FR2_sq_main_{nom}_joue_{j}.{cote}"], borne=0.5)[0]
-                        self.assertAlmostEqual(jeu, attendu, delta=1e-6, msg=(nom, s, cote, j))
-                        self.assertGreater(jeu, cm.PLANCHER_CM, (nom, s, cote, j))   # pas un contact (float32)
+                        self.assertAlmostEqual(jeu, attendu, delta=1e-6, msg=(nom, attendu, cote, j))
+                        self.assertGreater(jeu, cm.PLANCHER_CM, (nom, cote, j))   # pas un contact (float32)
 
     @unittest.skipIf(ART is None or "echelle" not in (ART or {}), "échelle absente de l'artefact")
     def test_echelles_retenues(self):

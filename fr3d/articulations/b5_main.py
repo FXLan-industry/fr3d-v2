@@ -135,6 +135,17 @@ class Charniere:
 
 # FR3DV2-30 § 15 : garde-fou de la mise à l'échelle — aucune pièce sous cette épaisseur (cm)
 PLANCHER_EPAISSEUR_CM = 0.10
+# FR3DV2-30 § 18 (règle de Pepper) : JEU MINIMAL entre deux pièces en mouvement relatif, sur toute l'amplitude (cm) — le
+# plus petit jeu dessiné de B5 (son jeu radial) et le jeu unique de la charnière compacte. Ce n'est PAS
+# `fr3d.checks.main.PLANCHER_CM` (0,001 cm), qui est un détecteur de contact. Contrôle : `fr3d.checks.jeux`.
+JEU_MINIMAL_CM = 0.03
+
+
+def rayon_alesage(ch) -> float:
+    """§ 18 : rayon de l'alésage de la pièce mobile (tenon, lame) autour de l'axe — le jeu radial n'y descend jamais
+    sous JEU_MINIMAL_CM. Une charnière mise à l'échelle (§ 15) a un jeu radial dessiné de 0,03·s : l'alésage est
+    agrandi (retrait de matière sur la pièce mobile, à l'intérieur) ; l'axe, son rayon et les dehors ne bougent pas."""
+    return ch.rayon_axe + max(ch.jeu_radial, JEU_MINIMAL_CM)
 # ce qui, dans une charnière, est rattaché aux os en dehors des pièces : la phalange distale entre dans le tenon de
 # 0,02 cm (`_pieces_gauche`) et les becs partent à 0,05 cm sous le rayon du tenon ; homothétiques eux aussi
 ENTREE_PHALANGE_TENON_CM = 0.02
@@ -231,9 +242,10 @@ def epaisseurs_pieces(ch, s: float = 1.0) -> dict:
     """FR3DV2-30 § 15 : l'épaisseur de chaque pièce de la charnière à l'échelle s (cm) — la plus petite cote à travers
     la pièce : joue (épaisseur), paroi du tenon (rayon du tenon − alésage), largeur du tenon, diamètres de l'axe, du pont
     et des becs. Le garde-fou compare leur minimum à PLANCHER_EPAISSEUR_CM. § 16 : la charnière compacte ajoute la
-    paroi de la joue autour de l'axe (`paroi_joue`)."""
+    paroi de la joue autour de l'axe (`paroi_joue`). § 18 : la paroi du tenon est lue à l'alésage réel
+    (`rayon_alesage`, jeu radial au moins JEU_MINIMAL_CM)."""
     c = ch.a_l_echelle(s)
-    out = {"joue": c.epaisseur_joue, "paroi_tenon": c.rayon_tenon - c.rayon_axe - c.jeu_radial,
+    out = {"joue": c.epaisseur_joue, "paroi_tenon": c.rayon_tenon - rayon_alesage(c),
            "largeur_tenon": c.largeur_tenon, "axe": 2.0 * c.rayon_axe, "pont": 2.0 * c.rayon_pont,
            "bec": 2.0 * c.rayon_bec}
     if isinstance(c, CharniereCompacte):
@@ -394,6 +406,25 @@ class Parametres:
         (("annulaire_ipd", True), ("auriculaire_ipd", True), ("auriculaire_ipp", True), ("index_ipd", True),
          ("majeur_ipd", True)), neutre=False)
     segments: int = champ_de_charniere(16)   # résolution des maillages, charnières comprises
+    # FR3DV2-30 § 18 (règle de Pepper, jeu minimal 0,03 cm) : RETRAITS LOCAUX SUR LA PHALANGE DISTALE d'une charnière
+    # (la pièce mobile) — (charnière, face, profondeur en cm). Rien d'autre ne bouge : ni s, ni l'axe, ni les butées, ni
+    # les longueurs, ni les pièces de la charnière. Le retrait est un MÉPLAT : la section de la phalange est tronquée à
+    # (rayon − profondeur) sur la face dite, depuis le début de la phalange jusqu'à la portée de la pièce fixe plus le
+    # jeu minimal (`portee_retrait`), puis un chanfrein à 45° rend la section ronde.
+    # - « laterale » : les deux faces le long de l'axe de flexion (vers les joues c et r) ; profondeur = rayon −
+    #   (j0·s − 0,03), exacte (les joues sont planes) ; portée : le rayon des joues (distance_pont·s) ;
+    # - « palmaire » : la face vers n (celle que la flexion amène contre la phalange proximale) ; portée : le bord de
+    #   la phalange proximale (hypot(fin de la proximale, son rayon)) ; profondeur lue à la mesure (§ 18.3).
+    # Table de paires (« <charnière>/<face> », profondeur), au format des autres tables (l'oracle de l'empreinte la
+    # sonde comme elles ; ce n'est pas un paramètre de charnière : les pièces des charnières n'en dépendent pas).
+    # Valeurs et mesures : doc § 18 ; test `test_retraits_phalanges`.
+    retraits_phalanges: tuple = (("annulaire_ipp/laterale", 0.021), ("annulaire_mcp/laterale", 0.0055),
+                                 ("auriculaire_ipp/palmaire", 0.0219), ("auriculaire_mcp/laterale", 0.0055),
+                                 ("index_ipp/laterale", 0.021))
+
+    def retraits_lus(self) -> list[tuple[str, str, float]]:
+        """§ 18 : [(charnière, face, profondeur)] lus dans `retraits_phalanges`."""
+        return [(*k.split("/", 1), x) for k, x in self.retraits_phalanges]
 
     def butee(self, joint: str) -> float:
         return dict(self.butee_flexion + self.butee_pouce)[joint]
@@ -405,6 +436,10 @@ class Parametres:
     def echelle_charniere(self, charniere: str) -> float:
         """FR3DV2-30 § 15 : facteur d'échelle de la charnière `<doigt>_<articulation>` (1 : la charnière dessinée)."""
         return dict(self.echelles_charnieres).get(charniere, 1.0)
+
+    def retraits(self, charniere: str) -> list[tuple[str, float]]:
+        """FR3DV2-30 § 18 : [(face, profondeur)] des retraits sur la phalange distale de la charnière."""
+        return [(f, x) for n, f, x in self.retraits_lus() if n == charniere]
 
     def compacte(self, charniere: str):
         """FR3DV2-30 § 16 : la `CharniereCompacte` si la charnière `<doigt>_<articulation>` la porte, sinon None."""
@@ -753,6 +788,67 @@ def _barre(a: Vec, b: Vec, r: float, seg: int) -> Maillage:
     return oriente(cylindre(r, 0.0, norm(v), seg), v, a)
 
 
+FACES_RETRAIT = ("laterale", "palmaire")
+
+
+def portee_retrait(portee_piece_fixe: float) -> float:
+    """§ 18 : jusqu'où (distance à J le long de la phalange) le méplat s'étend — la portée de la pièce fixe (le rayon
+    des joues, le bord de la phalange proximale) plus le jeu minimal ; au-delà, la phalange est à plus de 0,03 cm
+    de la pièce fixe quel que soit l'angle, et le chanfrein peut rendre la section ronde."""
+    return portee_piece_fixe + JEU_MINIMAL_CM
+
+
+def _barre_retraits(a: Vec, b: Vec, r: float, seg: int, k: Vec, retraits: list) -> Maillage:
+    """FR3DV2-30 § 18 : barre de rayon r de a à b avec des MÉPLATS au départ. `k` : l'axe de flexion (unitaire,
+    perpendiculaire à la barre) ; n = k × d (d la direction de la barre) est la face « palmaire ». `retraits` :
+    [(face, profondeur, longueur)] — sur [0, longueur] depuis a la section est tronquée à r − profondeur (« laterale » :
+    |coordonnée sur k| ; « palmaire » : coordonnée sur n), puis un chanfrein à 45° (sur une longueur = profondeur) rend
+    la section ronde. Solide fermé, normales sortantes. Sans retrait : `_barre`."""
+    if not retraits:
+        return _barre(a, b, r, seg)
+    v = sub(b, a)
+    L = norm(v)
+    d = scale(v, 1.0 / L)
+    n = cross(k, d)
+    for f, x, lg in retraits:
+        if f not in FACES_RETRAIT:
+            raise ValueError(f"face de retrait inconnue : {f}")
+        if not 0.0 < x < r or lg + x >= L:
+            raise ValueError(f"retrait {f} {x} cm sur {lg} cm hors de la barre (rayon {r}, longueur {L:.4f})")
+    ts = sorted({0.0, L} | {lg for _, _, lg in retraits} | {lg + x for _, x, lg in retraits})
+
+    def borne(t, x, lg):
+        return r - x if t <= lg + 1e-12 else (r - x + (t - lg) if t < lg + x - 1e-12 else math.inf)
+
+    sommets = []
+    for t in ts:
+        for j in range(seg):
+            phi = 2.0 * math.pi * j / seg
+            cn, ck = r * math.cos(phi), r * math.sin(phi)
+            for f, x, lg in retraits:
+                h = borne(t, x, lg)
+                if f == "laterale":
+                    ck = max(-h, min(h, ck))
+                else:
+                    cn = min(h, cn)
+            sommets.append(add(a, add(scale(d, t), add(scale(n, cn), scale(k, ck)))))
+    na = len(ts)
+    c0, c1 = len(sommets), len(sommets) + 1
+    sommets += [a, b]
+    faces = []
+    for i in range(na - 1):
+        for j in range(seg):
+            p, q = i * seg + j, i * seg + (j + 1) % seg
+            faces += [(p, q, q + seg), (p, q + seg, p + seg)]
+    der = (na - 1) * seg
+    faces += [(c0, (j + 1) % seg, j) for j in range(seg)]
+    faces += [(c1, der + j, der + (j + 1) % seg) for j in range(seg)]
+    m = Maillage(tuple(sommets), tuple(faces))
+    if m.volume() < 0:
+        m = Maillage(m.sommets, tuple(tuple(reversed(f)) for f in m.faces))
+    return m
+
+
 def boite(centre: Vec, ex: Vec, ey: Vec, ez: Vec, dx: float, dy: float, dz: float) -> Maillage:
     """Pavé de demi-côtés (dx, dy, dz) dans le repère orthonormé direct (ex, ey, ez), normales sortantes."""
     s = tuple((x * dx, y * dy, z * dz) for x in (-1, 1) for y in (-1, 1) for z in (-1, 1))
@@ -817,7 +913,7 @@ def charniere(prefixe: str, J: Vec, a: Vec, n: Vec, k: Vec, ch: Charniere, butee
         (f"{prefixe}_joue_c", os_a, oriente(joue(ch, conge, +1, seg * 2), k, J)),
         (f"{prefixe}_joue_r", os_a, oriente(joue(ch, conge, -1, seg * 2), k, J)),
         (f"{prefixe}_pont", os_a, oriente(cylindre(ch.rayon_pont, -ch.j1, ch.j1, seg), k, pont)),
-        (f"{prefixe}_tenon", os_b, oriente(tube(ch.rayon_axe + ch.jeu_radial, ch.rayon_tenon, -ch.largeur_tenon / 2,
+        (f"{prefixe}_tenon", os_b, oriente(tube(rayon_alesage(ch), ch.rayon_tenon, -ch.largeur_tenon / 2,
                                                  ch.largeur_tenon / 2, seg * 2), k, J)),
     ]
     debut = ch.rayon_tenon - retrait
@@ -856,7 +952,7 @@ def charniere_compacte(prefixe: str, J: Vec, a: Vec, n: Vec, k: Vec, cc: Charnie
         (f"{prefixe}_joue_c", os_a, dans_repere(prisme(contour, cc.j0, cc.j1), e1, e2, k, J)),
         (f"{prefixe}_joue_r", os_a, dans_repere(prisme(contour, -cc.j1, -cc.j0), e1, e2, k, J)),
         (f"{prefixe}_pont", os_a, oriente(cylindre(cc.rayon_pont, -cc.j1, cc.j1, seg), k, pont)),
-        (f"{prefixe}_tenon", os_b, oriente(tube(cc.rayon_axe + cc.jeu_radial, cc.rayon_tenon, -cc.largeur_lame / 2,
+        (f"{prefixe}_tenon", os_b, oriente(tube(rayon_alesage(cc), cc.rayon_tenon, -cc.largeur_lame / 2,
                                                  cc.largeur_lame / 2, nj), k, J)),
     ]
     debut = cc.rayon_tenon - retrait
@@ -892,6 +988,22 @@ def _pieces_gauche(p: Parametres) -> list[tuple[str, str, Maillage]]:
             return c.rayon_tenon - c.entree_phalange
         return ch.a_l_echelle(s).rayon_tenon - ENTREE_PHALANGE_TENON_CM * s
 
+    # FR3DV2-30 § 18 : les retraits de la phalange distale de la charnière `nom` — [(face, profondeur, longueur
+    # depuis le début de la phalange)] ; r_prox : le rayon de la pièce qui précède (phalange proximale, métacarpien)
+    def retraits_de(nom, r_prox):
+        out_ = []
+        for face, x in p.retraits(nom):
+            if face == "laterale":
+                if p.compacte(nom) is not None:
+                    raise ValueError(f"retrait latéral sur {nom} : la phalange ne passe pas entre les joues (compacte)")
+                portee = ch.a_l_echelle(p.echelle_charniere(nom)).distance_pont      # le rayon des joues
+            elif face == "palmaire":
+                portee = math.hypot(dp_de(nom), r_prox)                              # le bord de la proximale
+            else:
+                raise ValueError(f"face de retrait inconnue : {face}")
+            out_.append((face, x, portee_retrait(portee) - entree_de(nom)))
+        return out_
+
     out = []
     # --- paume : plaque de debut_paume au pont MCP le plus proche (auriculaire), largeur des quatre chapes
     fin = min(u_mcp(d, p) for d in DOIGTS) - dp
@@ -913,14 +1025,15 @@ def _pieces_gauche(p: Parametres) -> list[tuple[str, str, Maillage]]:
                              compacte=p.compacte(f"{d}_{j}"))
             debut = add(c[j], scale(u, entree_de(f"{d}_{j}")))
             rr = p.rayons[i]
+            ret = retraits_de(f"{d}_{j}", p.rayon_mc if i == 0 else p.rayons[i - 1])
             if ph == "p3":
                 bout = add(c["bout"], scale(u, -rr))
-                out.append((f"{d}_{ph}", os_ph, _barre(debut, bout, rr, seg)))
+                out.append((f"{d}_{ph}", os_ph, _barre_retraits(debut, bout, rr, seg, v, ret)))
                 out.append((f"{d}_bout", os_ph, sphere(rr, seg, seg // 2).translate(bout)))
             else:
                 suivant = c[noms[i + 1]]
-                out.append((f"{d}_{ph}", os_ph, _barre(debut, add(suivant, scale(u, -dp_de(f"{d}_{noms[i + 1]}"))),
-                                                       rr, seg)))
+                out.append((f"{d}_{ph}", os_ph, _barre_retraits(
+                    debut, add(suivant, scale(u, -dp_de(f"{d}_{noms[i + 1]}"))), rr, seg, v, ret)))
             os_prec = os_ph
     # --- pouce : CMC (os pouce_mc ; pièces dans leur axe de construction, cardan = dette § 10.6), puis MCP et IP
     rp, cp = repere_pouce(p), centres_pouce(p)
@@ -942,14 +1055,16 @@ def _pieces_gauche(p: Parametres) -> list[tuple[str, str, Maillage]]:
     out += charniere("pouce_mcp", cp["pouce_mcp"], t, n, k, ch, p.butee("pouce_mcp"), p.butee_extension_deg,
                      "pouce_mc", "pouce_p1", seg, conge=p.conge_joue("pouce_mcp"),
                      echelle=p.echelle_charniere("pouce_mcp"), compacte=p.compacte("pouce_mcp"))
-    out.append(("pouce_p1", "pouce_p1", _barre(add(cp["pouce_mcp"], scale(t, entree_de("pouce_mcp"))),
-                                               add(cp["pouce_ip"], scale(t, -dp_de("pouce_ip"))), p.rayons[0], seg)))
+    out.append(("pouce_p1", "pouce_p1", _barre_retraits(add(cp["pouce_mcp"], scale(t, entree_de("pouce_mcp"))),
+                                                        add(cp["pouce_ip"], scale(t, -dp_de("pouce_ip"))), p.rayons[0],
+                                                        seg, k, retraits_de("pouce_mcp", p.rayon_mc))))
     out += charniere("pouce_ip", cp["pouce_ip"], t, n, k, ch, p.butee("pouce_ip"), p.butee_extension_deg,
                      "pouce_p1", "pouce_p2", seg, conge=p.conge_joue("pouce_ip"), echelle=p.echelle_charniere("pouce_ip"),
                      compacte=p.compacte("pouce_ip"))
     rr = p.rayons[1]
     bout = add(cp["bout"], scale(t, -rr))
-    out.append(("pouce_p2", "pouce_p2", _barre(add(cp["pouce_ip"], scale(t, entree_de("pouce_ip"))), bout, rr, seg)))
+    out.append(("pouce_p2", "pouce_p2", _barre_retraits(add(cp["pouce_ip"], scale(t, entree_de("pouce_ip"))), bout,
+                                                        rr, seg, k, retraits_de("pouce_ip", p.rayons[0]))))
     out.append(("pouce_bout", "pouce_p2", sphere(rr, seg, seg // 2).translate(bout)))
     return out
 
@@ -1104,6 +1219,24 @@ def controles_propres(cote: str, p: Parametres = PARAMS) -> list[str]:
             e.append("charnière compacte : la phalange proximale est à portée des becs")
         if 2 * cc.j1 >= p.entraxe_doigts:
             e.append(f"charnière compacte ({2 * cc.j1:.2f} cm) plus large que l'entraxe des doigts")
+    # FR3DV2-30 § 18 : retraits sur les phalanges — charnière connue, face connue, profondeur > 0, et l'épaisseur
+    # restante de la phalange au méplat (latéral : 2·(r − x) ; palmaire : 2·r − x) au-dessus du plancher
+    for k_, _ in p.retraits_phalanges:
+        if "/" not in k_:
+            e.append(f"retrait {k_!r} : clé attendue « <charnière>/<face> »")
+    for nom, face, x in (r_ for r_ in p.retraits_lus() if len(r_) == 3):
+        if nom not in connues:
+            e.append(f"retrait sur {nom} : charnière inconnue")
+            continue
+        if face not in FACES_RETRAIT:
+            e.append(f"retrait sur {nom} : face {face!r} inconnue")
+            continue
+        rr = p.rayons[{"mcp": 0, "ipp": 1, "ipd": 2, "ip": 1}[nom.rsplit("_", 1)[1]]]
+        reste = 2.0 * (rr - x) if face == "laterale" else 2.0 * rr - x
+        if not 0.0 < x < rr:
+            e.append(f"retrait {face} sur {nom} : profondeur {x} hors de ]0 ; {rr}[")
+        elif reste < PLANCHER_EPAISSEUR_CM - 1e-12:
+            e.append(f"retrait {face} sur {nom} : {reste:.4f} cm restants, sous le plancher {PLANCHER_EPAISSEUR_CM} cm")
     for j, cible in CIBLES_FLEXION.items():
         if not cible < p.butee(j) <= cible + TOLERANCE_DEPASSEMENT_DEG:
             e.append(f"butée {j} {p.butee(j)}° hors de ]{cible} ; {cible + TOLERANCE_DEPASSEMENT_DEG}]")

@@ -1185,7 +1185,8 @@ garder).
 4. **`enveloppes.json`** : à régénérer, en dernier, en session séparée (consigne) ; son contrôle d'empreinte est
    générique (§ 12) et reste en échec attendu jusque-là — retirer alors les deux marqueurs.
 5. **Les jeux serrés que l'échelle crée** (pas des critères, publiés) : P2 à 0,009 cm des joues aux IPP de l'index et
-   de l'annulaire (0,74). Réponse au § 15.7 : point surveillé, accepté.
+   de l'annulaire (0,74). Réponse au § 15.7 : point surveillé, accepté. **Réglé au § 18** (jeu minimal 0,03 cm,
+   méplat latéral de 0,021 cm sur P2).
 
 ### 15.7 Point surveillé : le jeu de 0,009 cm entre P2 et les joues (IPP de l'index et de l'annulaire, point 4)
 
@@ -1221,6 +1222,9 @@ ne suffirait pas si l'on imposait un jeu fonctionnel (impression, frottement de 
 demanderait `s` ≥ 0,772 (index et annulaire IPP ne tiendraient plus la marge : 0,746 / 0,748 au mieux). Ce serait une
 décision de Pepper (un jeu minimal à définir), pas une conséquence de la règle actuelle. Le test le surveille : si
 une cote le fait bouger, il échoue.
+
+**Suite (§ 18) : Pepper fixe le jeu minimal à 0,03 cm ; ce point n'est plus accepté, il est réglé par un méplat
+latéral de 0,021 cm sur P2 (0,009 → 0,030), `s` inchangé.**
 
 ## 16. La charnière distale compacte (décision de Pepper) — le dessin et la méthode, avant les chiffres
 
@@ -1494,3 +1498,101 @@ AssertionError: 30 paire(s) sous le jeu minimal de 0.03 cm :
 
 (Les jeux P2 / joues et P1 / joues ne dépendent pas de l'angle — la phalange tourne autour de l'axe, parallèle aux
 faces des joues ; le premier angle de la grille, −0,5°, est rapporté.)
+
+### 18.4 Les retraits locaux sur la pièce mobile (étape 2)
+
+Un seul principe pour les neuf cas : **on retire de la matière sur la pièce mobile** (la phalange distale, ou
+l'alésage de la pièce qui tourne autour de l'axe). **Ni `s`, ni l'axe de flexion, ni les butées, ni les longueurs, ni
+les dehors des charnières ne bougent** (vérifié : § 18.5).
+
+**Retraits sur les phalanges** (`Parametres.retraits_phalanges`, table de paires « `<charnière>/<face>` »,
+profondeur — au format des autres tables, que l'oracle de l'empreinte sonde ; construits par
+`b5_main._barre_retraits`) : un
+**méplat** — la section ronde de la phalange est tronquée à (rayon − profondeur) sur la face dite, depuis le début de
+la phalange jusqu'à la portée de la pièce fixe + 0,03 cm (`portee_retrait`), puis un chanfrein à 45° rend la section
+ronde. Au-delà de cette portée, la phalange est à plus de 0,03 cm de la pièce fixe quel que soit l'angle.
+
+| charnière | pièce (rayon) | face | matière retirée | méplat (distance à J) | épaisseur restante de la pièce au méplat | jeu avant → après |
+|---|---|---|---:|---|---:|---:|
+| index IPP | P2 (0,25) | **latérales** (les deux, vers joue c et joue r) | **0,021** par face | du début de P2 (0,207) à 0,496 ; chanfrein jusqu'à 0,517 | **0,458** entre faces latérales (0,50 dans le plan de flexion, inchangé) | 0,0090 → **0,0300** |
+| annulaire IPP | P2 (0,25) | latérales | **0,021** par face | idem | **0,458** | 0,0090 → **0,0300** |
+| auriculaire IPP (compacte) | P2 (0,25) | **palmaire** (celle que la flexion amène contre P1) | **0,0219** | du début de P2 (0,18) à 0,451 ; chanfrein jusqu'à 0,473 | **0,478** palmaire–dorsale (0,50 entre faces latérales, inchangé) | 0,0081 → **0,0300** (0,03004, à 100,5°) |
+| annulaire MCP | P1 (0,28) | latérales | **0,0055** par face | du début de P1 (0,244) à 0,578 ; chanfrein jusqu'à 0,584 | **0,549** | 0,0245 → **0,0300** |
+| auriculaire MCP | P1 (0,28) | latérales | **0,0055** par face | idem | **0,549** | 0,0245 → **0,0300** |
+
+Profondeurs : latérales = rayon − (`j0·s` − 0,03), **exactes** (les faces des joues sont planes) : 0,25 − (0,259 −
+0,03) = 0,021 ; 0,28 − (0,3045 − 0,03) = 0,0055. Palmaire (auriculaire IPP) : le bord de P1 n'est pas plan, la
+profondeur est **lue à la mesure** — la plus petite au pas de 0,0001 cm qui ramène le jeu à 0,03 : **0,0219 → 0,03004 ;
+0,0218 → 0,02994** (ne suffit pas) — `test_retraits_phalanges` refait les deux mesures. Le méplat palmaire est là où
+le bord de l'extrémité de P1 (à 0,421 cm de J) passe contre P2 à la butée de flexion.
+
+**Retrait dans l'alésage** (`b5_main.rayon_alesage`) : le jeu radial n'y descend plus sous 0,03 cm — l'alésage de la
+pièce mobile (tenon) est agrandi, l'axe et les dehors ne bougent pas. Ne touche que les six charnières mises à l'échelle
+(les autres ont déjà 0,03) :
+
+| charnière (`s`) | rayon de l'axe | alésage avant → après | matière retirée (rayon) | paroi du tenon avant → après |
+|---|---:|---:|---:|---:|
+| index IPP, annulaire IPP (0,74) | 0,074 | 0,0962 → 0,104 | **0,0078** | 0,1258 → **0,118** |
+| majeur IPP (0,81) | 0,081 | 0,1053 → 0,111 | **0,0057** | 0,1377 → **0,132** |
+| IP du pouce (0,82) | 0,082 | 0,1066 → 0,112 | **0,0054** | 0,1394 → **0,134** |
+| annulaire MCP, auriculaire MCP (0,87) | 0,087 | 0,1131 → 0,117 | **0,0039** | 0,1479 → **0,144** |
+
+La paroi du tenon reste la pièce la plus mince de ces charnières, **au-dessus du plancher de 0,10** partout (0,118 au
+plus bas). Conséquence pour une échelle future (aucune n'est posée sous 0,74) : la paroi vaut désormais 0,20·s − 0,03,
+le plancher est atteint à `s` = 0,65 (0,588 au § 15.1, avant le jeu minimal) — `test_plancher_et_phalange`.
+
+**Ce que ce retrait-là touche, dit en clair** : la consigne fige « les six charnières mises à l'échelle ». Leur jeu
+radial (cas 6 à 9) est pourtant sous la règle, et la règle dit que les autres cas sont dans le périmètre et se
+traitent de la même façon. Le retrait est fait **dans l'alésage seulement** : `s`, l'axe, les butées, les dehors des
+pièces (donc la marge, § 18.5) sont inchangés ; la forme du tenon change (l'empreinte des charnières d'`enveloppes.json`
+avec elle — elle est de toute façon en échec attendu jusqu'à la régénération). Il tient dans une seule fonction
+(`rayon_alesage`) : si Pepper le refuse, on la remet à `rayon_axe + jeu_radial` et le test nomme à nouveau les six.
+
+### 18.5 Remesuré après les retraits
+
+**Les jeux, par charnière touchée** (`fr3d.checks.jeux`, G = D) : tous à **0,0300** (P2 / P1 de l'auriculaire IPP :
+0,03004 à 100,5°) ; le jeu radial lu sur les pièces est **0,0300 aux quatorze axes**. Le test complet passe : **0 paire
+sous 0,03 cm** sur les deux côtés.
+
+**La marge**, remesurée contre la peau (`fr3d/blender/jeu_minimal.py`, clé `jeu_minimal` de l'artefact, 22 s ; marge du
+maillage 0,21 cm ; « avant » = B5 sans les retraits et avec l'alésage d'avant, sur la même peau) — **identique au
+chiffre près** sur chaque charnière touchée, les deux côtés :
+
+| charnière | excès avant (G / D) | **excès après (G / D)** | où |
+|---|---:|---:|---|
+| index IPP | −0,0056 / −0,0051 | **−0,0056 / −0,0051** | diagonal dorsal, ξ 0,084 |
+| annulaire IPP | −0,0064 / −0,0252 | **−0,0064 / −0,0252** | diagonal dorsal, ξ 0,084 |
+| majeur IPP | −0,0061 / −0,0154 | **−0,0061 / −0,0154** | diagonal dorsal, ξ 0,034 |
+| IP du pouce | −0,0042 / −0,0003 | **−0,0042 / −0,0003** | diagonal dorsal, ξ −0,014 (commissure, § 6.2) |
+| annulaire MCP | −0,0045 / −0,0054 | **−0,0045 / −0,0054** | § 6.1 / § 13 |
+| auriculaire IPP | −0,1621 / −0,1698 | **−0,1621 / −0,1698** | palmaire, ξ 0,012 (commissure, § 6.2) |
+| auriculaire MCP | non mesurable | non mesurable | P1 illisible sous la commissure (§ 13.3) — limite connue, inchangée |
+
+C'est attendu : la règle de mesure ne lit que les pièces de la charnière (§ 1.2), dont les dehors n'ont pas bougé ;
+les méplats sont sur les phalanges, l'alésage est intérieur. (L'IPP de l'auriculaire se lit ici à −0,1621 / −0,1698 ;
+le § 17.3 publiait −0,1571 / −0,1651, mesuré par `charniere_compacte.py` ; l'écart de 0,005 n'est pas élucidé dans
+cette passe — il ne change aucun verdict, et les deux lectures « avant » et « après » de ce paragraphe sont faites par
+le même outil, sur la même peau.)
+
+### 18.6 Butées, poing, pince, scène — à la mesure (fonctions du build, L et R, avant / après)
+
+- **Butées** (`fr3d.checks.main.mesurer_butee`, 14 charnières × flexion / extension × 2 côtés = 56 mesures) :
+  **aucune ne bouge**, et les **paires au contact** à 0,3° au-delà sont identiques (bec / pont).
+- **Poing** : identique (fin de course aux butées, `t` = 100,5°, les quatre doigts, des deux côtés).
+- **Pince** (`resoudre_pince`, × 0,9 / 1,0 / 1,1) : **identique** — face à face 86,83 / 84,64 / 82,56°, bouts à
+  0,05 cm, résidu ≤ 2·10⁻⁶ cm, marge CMC minimale 5,00°, dans les butées.
+- **Interpénétration** : aucune, au repos, aux quatre coins de la CMC et au poing, des deux côtés.
+- `controles_propres` L / R : vides (il vérifie aussi les retraits : charnière et face connues, épaisseur restante
+  au-dessus du plancher, pas de méplat latéral sur une compacte).
+- **Scène des mains rejouée** (`scene_mains.py`) : seule erreur, le contact attendu et documenté du majeur à sa butée
+  MCP. `mesures_b5.json`, `degagements.json` et sa vue régénérés : le dégagement au segment voisin de l'IPP de
+  l'auriculaire en flexion passe de **0,0081 à 0,03 cm** (G et D, P2 / P1) ; ailleurs, des dégagements en hausse aux
+  charnières touchées. La ligne de base de `mesures_b5.json` suit dans le commit suivant.
+
+### 18.7 Ce qui reste
+
+- `enveloppes.json` : à régénérer en session séparée ; son contrôle d'empreinte reste en échec attendu (la forme des
+  tenons des six charnières à l'échelle a changé, en plus du reste) — retirer alors les deux marqueurs.
+- La MCP de l'auriculaire (`s` 0,87 provisoire) : limite connue, inchangée, reprise avec FR3DV2-27.
+- La CMC du pouce n'est pas une charnière construite par `charniere` (axe + manchon, cardan, dette § 10.6) : le
+  contrôle ne la balaie pas.

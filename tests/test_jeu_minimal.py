@@ -62,6 +62,37 @@ class TestJeuMinimal(unittest.TestCase):
         # les surfaces de butée (becs contre pont) ne sont pas un jeu : elles se touchent à la butée
         self.assertFalse(any("_bec_" in a and b.endswith("_pont") for a, b in jeux))
 
+    def test_retraits_phalanges(self):
+        """§ 18.4 : chaque retrait est sur la phalange DISTALE (la pièce mobile), à la profondeur que donne sa règle —
+        latéral : rayon − (j0·s − 0,03), exacte (joues planes) ; palmaire : la plus petite profondeur au pas de
+        0,0001 cm qui ramène le jeu mesuré à 0,03 (la précédente ne suffit pas). Épaisseur restante au-dessus du
+        plancher ; rien d'autre ne bouge (centres, butées, échelles, pièces des charnières)."""
+        p = B5.PARAMS
+        self.assertEqual(B5.controles_propres("L"), [])
+        for nom, face, x in p.retraits_lus():
+            rr = p.rayons[{"mcp": 0, "ipp": 1, "ipd": 2, "ip": 1}[nom.rsplit("_", 1)[1]]]
+            reste = 2 * (rr - x) if face == "laterale" else 2 * rr - x
+            self.assertGreaterEqual(reste, B5.PLANCHER_EPAISSEUR_CM, nom)
+            if face == "laterale":
+                j0 = p.dessin(nom).a_l_echelle(p.echelle_charniere(nom)).j0
+                self.assertAlmostEqual(x, rr - (j0 - J.JEU_MINIMAL_CM), places=12, msg=nom)
+                continue
+            ch = next(c for c in J.charnieres_definies(p) if c["nom"] == nom)
+            for prof, tient in ((x, True), (round(x - 1e-4, 4), False)):
+                q = replace(p, retraits_phalanges=tuple((k, prof if k == f"{nom}/{face}" else y)
+                                                        for k, y in p.retraits_phalanges))
+                r = J.balayer(ch, "L", q)
+                d = min(v[0] for (a, b), v in r.items() if J._court(a).endswith(("_p1", "_p2", "_p3")))
+                self.assertEqual(d >= J.JEU_MINIMAL_CM - J.TOLERANCE_FLOTTANTE_CM, tient, (nom, prof, d))
+        # les pièces des charnières et les autres phalanges : identiques sans les retraits
+        sans = replace(p, retraits_phalanges=())
+        touchees = {f"FR2_sq_main_{B5.os_du_joint(n)}.L" for n, _, _ in p.retraits_lus()}
+        a = {x.nom: x.maillage.empreinte() for x in B5.pieces("L", p)}
+        b = {x.nom: x.maillage.empreinte() for x in B5.pieces("L", sans)}
+        self.assertEqual(sorted(n for n in a if a[n] != b[n]), sorted(touchees))
+        for d in B5.DOIGTS:
+            self.assertEqual(B5.centres_doigt(d, p), B5.centres_doigt(d, sans))
+
     def test_jeu_minimal_sur_toute_l_amplitude(self):
         """LA RÈGLE : toutes les charnières, les deux côtés, toute l'amplitude [−extension ; +flexion] — aucune paire
         de pièces en mouvement relatif sous 0,03 cm (seuil inclusif). Le message nomme la charnière, les deux pièces

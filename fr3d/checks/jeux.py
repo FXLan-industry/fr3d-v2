@@ -32,7 +32,7 @@ from __future__ import annotations
 
 import math
 
-JEU_MINIMAL_CM = 0.03
+from fr3d.articulations.b5_main import JEU_MINIMAL_CM  # noqa: E402  (0,03 cm, la règle est écrite dans B5)
 # le seuil est inclusif ; cette tolérance absorbe seulement l'arrondi des flottants (un jeu dessiné à 0,03 relu
 # 0,029999999999), elle n'est pas un jeu : 1e-9 cm, six ordres sous le détecteur de contact
 TOLERANCE_FLOTTANTE_CM = 1e-9

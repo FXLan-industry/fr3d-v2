@@ -213,6 +213,28 @@
         ]
       ],
       "segments": 16,
+      "retraits_phalanges": [
+        [
+          "annulaire_ipp/laterale",
+          0.021
+        ],
+        [
+          "annulaire_mcp/laterale",
+          0.0055
+        ],
+        [
+          "auriculaire_ipp/palmaire",
+          0.0219
+        ],
+        [
+          "auriculaire_mcp/laterale",
+          0.0055
+        ],
+        [
+          "index_ipp/laterale",
+          0.021
+        ]
+      ],
       "couplage": {
         "ipd_ipp": 0.7,
         "mcp_ipp": 0.9,
@@ -1780,8 +1802,8 @@
         },
         "index_ipp_flexion": {
           "butee_deg": 100.688,
-          "distance_cm": 1.0407,
-          "paire": "FR2_sq_main_index_p2.L / FR2_sq_main_majeur_ipp_axe.L",
+          "distance_cm": 1.042,
+          "paire": "FR2_sq_main_index_ipp_tenon.L / FR2_sq_main_majeur_ipp_axe.L",
           "cible": "main",
           "pose": {
             "doigts": {
@@ -1792,8 +1814,8 @@
           },
           "par_cible": {
             "main": {
-              "cm": 1.0407,
-              "paire": "FR2_sq_main_index_p2.L / FR2_sq_main_majeur_ipp_axe.L"
+              "cm": 1.042,
+              "paire": "FR2_sq_main_index_ipp_tenon.L / FR2_sq_main_majeur_ipp_axe.L"
             },
             "corps": {
               "cm": 6.3374,
@@ -1812,7 +1834,7 @@
         },
         "index_ipp_extension": {
           "butee_deg": 0.5,
-          "distance_cm": 1.014,
+          "distance_cm": 1.035,
           "paire": "FR2_sq_main_index_p2.L / FR2_sq_main_majeur_ipp_axe.L",
           "cible": "main",
           "pose": {
@@ -1824,7 +1846,7 @@
           },
           "par_cible": {
             "main": {
-              "cm": 1.014,
+              "cm": 1.035,
               "paire": "FR2_sq_main_index_p2.L / FR2_sq_main_majeur_ipp_axe.L"
             },
             "corps": {
@@ -2376,7 +2398,7 @@
               "paire": "FR2_sq_main_auriculaire_bout.L / D13_thigh.L"
             }
           },
-          "segment_cm": 0.0081,
+          "segment_cm": 0.03,
           "segment_paire": "FR2_sq_main_auriculaire_p2.L / FR2_sq_main_auriculaire_p1.L",
           "sol": {
             "z_cm": 0.55,
@@ -2670,8 +2692,8 @@
         },
         "index_ipp_flexion": {
           "butee_deg": 100.688,
-          "distance_cm": 1.0407,
-          "paire": "FR2_sq_main_index_p2.R / FR2_sq_main_majeur_ipp_axe.R",
+          "distance_cm": 1.042,
+          "paire": "FR2_sq_main_index_ipp_tenon.R / FR2_sq_main_majeur_ipp_axe.R",
           "cible": "main",
           "pose": {
             "doigts": {
@@ -2682,8 +2704,8 @@
           },
           "par_cible": {
             "main": {
-              "cm": 1.0407,
-              "paire": "FR2_sq_main_index_p2.R / FR2_sq_main_majeur_ipp_axe.R"
+              "cm": 1.042,
+              "paire": "FR2_sq_main_index_ipp_tenon.R / FR2_sq_main_majeur_ipp_axe.R"
             },
             "corps": {
               "cm": 6.3374,
@@ -2702,7 +2724,7 @@
         },
         "index_ipp_extension": {
           "butee_deg": 0.5,
-          "distance_cm": 1.014,
+          "distance_cm": 1.035,
           "paire": "FR2_sq_main_index_p2.R / FR2_sq_main_majeur_ipp_axe.R",
           "cible": "main",
           "pose": {
@@ -2714,7 +2736,7 @@
           },
           "par_cible": {
             "main": {
-              "cm": 1.014,
+              "cm": 1.035,
               "paire": "FR2_sq_main_index_p2.R / FR2_sq_main_majeur_ipp_axe.R"
             },
             "corps": {
@@ -3266,7 +3288,7 @@
               "paire": "FR2_sq_main_auriculaire_bout.R / D13_thigh.R"
             }
           },
-          "segment_cm": 0.0081,
+          "segment_cm": 0.03,
           "segment_paire": "FR2_sq_main_auriculaire_p2.R / FR2_sq_main_auriculaire_p1.R",
           "sol": {
             "z_cm": 0.55,
@@ -3673,8 +3695,8 @@
               }
             }
           },
-          "segment_cm": 0.0081,
-          "segment_H": 5e-05,
+          "segment_cm": 0.03,
+          "segment_H": 0.00019,
           "segment_paire": "FR2_sq_main_auriculaire_p2.L / FR2_sq_main_auriculaire_p1.L",
           "bras": null
         },
@@ -3752,8 +3774,8 @@
         },
         "index_ipp_extension": {
           "butee_deg": 0.5,
-          "cm": 1.014,
-          "H": 0.00634,
+          "cm": 1.035,
+          "H": 0.00647,
           "paire": "FR2_sq_main_index_p2.L / FR2_sq_main_majeur_ipp_axe.L",
           "cible": "main",
           "pose": {
@@ -3770,9 +3792,9 @@
         },
         "index_ipp_flexion": {
           "butee_deg": 100.688,
-          "cm": 1.0407,
-          "H": 0.0065,
-          "paire": "FR2_sq_main_index_p2.L / FR2_sq_main_majeur_ipp_axe.L",
+          "cm": 1.042,
+          "H": 0.00651,
+          "paire": "FR2_sq_main_index_ipp_tenon.L / FR2_sq_main_majeur_ipp_axe.L",
           "cible": "main",
           "pose": {
             "doigts": {
@@ -4171,8 +4193,8 @@
               }
             }
           },
-          "segment_cm": 0.0081,
-          "segment_H": 5e-05,
+          "segment_cm": 0.03,
+          "segment_H": 0.00019,
           "segment_paire": "FR2_sq_main_auriculaire_p2.R / FR2_sq_main_auriculaire_p1.R",
           "bras": null
         },
@@ -4250,8 +4272,8 @@
         },
         "index_ipp_extension": {
           "butee_deg": 0.5,
-          "cm": 1.014,
-          "H": 0.00634,
+          "cm": 1.035,
+          "H": 0.00647,
           "paire": "FR2_sq_main_index_p2.R / FR2_sq_main_majeur_ipp_axe.R",
           "cible": "main",
           "pose": {
@@ -4268,9 +4290,9 @@
         },
         "index_ipp_flexion": {
           "butee_deg": 100.688,
-          "cm": 1.0407,
-          "H": 0.0065,
-          "paire": "FR2_sq_main_index_p2.R / FR2_sq_main_majeur_ipp_axe.R",
+          "cm": 1.042,
+          "H": 0.00651,
+          "paire": "FR2_sq_main_index_ipp_tenon.R / FR2_sq_main_majeur_ipp_axe.R",
           "cible": "main",
           "pose": {
             "doigts": {
@@ -4683,7 +4705,7 @@
           92.82,
           159.45
         ],
-        "points": 112345,
+        "points": 112665,
         "sources": 593,
         "points_nommes": [
           "crane:corps_0"
@@ -4760,7 +4782,7 @@
           67.748,
           159.45
         ],
-        "points": 112345,
+        "points": 112665,
         "sources": 593,
         "points_nommes": [
           "crane:corps_0"
@@ -4837,7 +4859,7 @@
           82.346,
           159.45
         ],
-        "points": 112345,
+        "points": 112665,
         "sources": 593,
         "points_nommes": [
           "crane:corps_0"
@@ -4914,7 +4936,7 @@
           64.201,
           159.45
         ],
-        "points": 112345,
+        "points": 112665,
         "sources": 593,
         "points_nommes": [
           "crane:corps_0"
@@ -4991,7 +5013,7 @@
           92.82,
           159.45
         ],
-        "points": 112345,
+        "points": 112665,
         "sources": 593,
         "points_nommes": [
           "crane:corps_0"
@@ -5068,7 +5090,7 @@
           66.872,
           159.45
         ],
-        "points": 112345,
+        "points": 112665,
         "sources": 593,
         "points_nommes": [
           "crane:corps_0"
@@ -5145,7 +5167,7 @@
           41.126,
           16.296
         ],
-        "points": 21096,
+        "points": 21416,
         "sources": 129,
         "points_nommes": [
           "repere:emplacement_main_dummy13"
