@@ -354,3 +354,67 @@ excès mesuré passerait de 0,19 à 0,14 cm).
    pouce.
 6. **FR3DV2-27** (arche palmaire) reste bloqué derrière ce ticket. `enveloppes.json` sera à régénérer après la
    correction des sections (dette connue, FR3DV2-29 passe 2).
+
+## 6. Révision 2 (décisions de Pepper du 10 décembre 2026) — les définitions, écrites avant leurs mesures
+
+Pepper a tranché les cinq points du § 5 : la marge (0,21 cm, liée au maillage, § 9), le congé des joues (§ 8), la peau
+locale des MCP (§ 6.1), la règle de la commissure (§ 6.2), l'orientation du pouce (§ 10). Les définitions des §§ 6.1 et
+6.2 sont **committées chacune avant tout chiffre qu'elles produisent** ; leurs mesures sont au § 7.
+
+### 6.1 La peau locale des MCP (doigts longs et pouce)
+
+**Le problème** (§ 4.1, 1) : les cinq MCP tombent 2,5 à 3,7 cm avant la commissure, sous la paume (l'éminence thénar
+pour le pouce). La branche du doigt de peau n'y existe pas : il n'y a pas de « peau du doigt ». Ce qui entoure une MCP, ce
+sont **la peau dorsale et la peau palmaire de la main**, et, de chaque côté, **la MCP voisine** — un autre organe rigide,
+pas de la peau.
+
+**La station : l'axe du métacarpien prolongé depuis la base du doigt.**
+- Dans B5, au repos, la MCP est à 0° (extension ; pouce : `ANGLES_REPOS_POUCE`) : le métacarpien (`<doigt>_mc` ;
+  pouce : `pouce_mc`) et la première phalange sont **sur la même droite** (doigts longs : `u` ; pouce : `t`). L'axe du
+  métacarpien est donc **le prolongement de l'axe de la première phalange**, vers la paume.
+- Sur la peau, l'axe de la première phalange à la base du doigt est l'**axe local de la peau à la base de la branche**,
+  `a_B` (§ 1.5 : SVD des centroïdes de la branche à moins de 0,75 cm curvilignes de son premier centroïde `B`, orienté
+  vers le bout). **L'axe du métacarpien sur la peau est la droite `(B, a_B)`**.
+- La charnière garde sa distance au bout (§ 1.4) : `σ_J` de la MCP (p1 + p2 + p3 ; pouce p1 + p2, lues sur les pièces
+  montées). La ligne médiane de la branche a la longueur `L` (du bout à `B`) ; la MCP est au-delà, à `σ_J − L` de `B`
+  **le long de l'axe du métacarpien** : un plan `ξ` de la tranche est à la station
+  `P(ξ) = B − (σ_J − ξ − L) · a_B` (pour `σ_J − ξ > L` ; un plan qui serait encore sur la branche garde la règle du
+  § 1.5 — aucun ne l'est attendu : 2,5 cm de marge).
+- **Pourquoi cette station** : elle garde le repère commun du § 1.4 (le bout, calé par P1), elle ne demande aucun centre
+  articulaire à la silhouette (elle n'en a pas, FR3DV2-29 § 2.2) et elle ne dépend pas du poignet (± 0,5 cm). Elle
+  suppose le métacarpien dans le prolongement du doigt de peau : c'est le dessin de B5 au repos, pas une mesure
+  anatomique. **Sensibilité publiée** : la station est décalée de ± 0,3 cm (comme au § 1.4) ; et l'axe `a_B` est
+  remplacé par la direction du centre du poignet `W_c` à `B` (deuxième lecture de la direction du métacarpien, qui va
+  du poignet à la base du doigt, indépendante des centroïdes de la commissure). Un verdict qui change est signalé.
+
+**La tranche et la section de la main.**
+- **Plan** : normal à `a_B` en `P(ξ)` (perpendiculaire à l'axe du métacarpien), un par plan `ξ` de la tranche (§ 1.3,
+  inchangé). **Centre** : `P(ξ)` lui-même (l'axe prolongé) — il n'y a pas de section de doigt dont prendre le centroïde.
+- **Peau de la main** : les triangles du maillage dont les trois sommets sont **dans la main** — les sommets atteints
+  par la distance géodésique depuis l'anneau du poignet `W_c`, au-delà du plan du poignet, dans la même région que les
+  branches (`recalage_main.lignes_mediane`, FR3DV2-26 § 8.2) : paume, commissures et doigts, **sans** la cuisse ni
+  l'avant-bras. Leur section exacte par le plan est la **section complète de la main** à la station de la MCP, peau
+  dorsale et peau palmaire.
+- **Orientation** : comme au § 1.5 — doigts longs : `e_ℓ` = la radio-cubitale de la main de peau (`v` de B5) ; pouce :
+  l'axe de la charnière défini par B5 (§ 10), porté sur la peau par le repère de la main (§ 6.2).
+
+**Le dégagement, vers trois choses.**
+1. **Vers la peau dorsale et la peau palmaire** : pour chaque direction θ, `s(ξ, θ)` = la **première** intersection de
+   la demi-droite depuis `P(ξ)` avec la section de la main, à moins de 1,5 cm (§ 1.5) ; `e = h + m − s` (§ 2,
+   inchangé). Une direction **sans peau à moins de 1,5 cm** est une direction qui traverse l'intérieur de la paume (vers
+   le doigt voisin) : elle n'a pas de peau à respecter, elle relève du point 2. Une MCP est **sans peau exploitable** si
+   le secteur dorsal (θ ∈ [225° ; 315°]) **ou** le secteur palmaire (θ ∈ [45° ; 135°]) n'a aucune direction avec de la
+   peau : on ne mesure pas une MCP contre une seule face.
+2. **Vers la MCP voisine** (doigts longs : la ou les deux voisines dans l'ordre index – majeur – annulaire –
+   auriculaire ; pouce : l'index) : chaque MCP est **posée à sa station** (son `J` en `P(0)`, `a` sur `a_B`, `k` sur
+   `e_ℓ`, `e_w = k × a`) ; dans chaque plan de la tranche de la MCP mesurée, on coupe **les deux charnières posées**
+   et on prend la **plus petite distance** entre leurs deux sections (`g`, distance exacte entre segments du plan ;
+   `g ≤ 0` = elles s'interpénètrent). **Exigence : `g ≥ m`** — entre deux organes rigides, la sous-couche souple doit
+   contenir au moins un élément, comme sous la peau (§ 3.2). Excès vers la voisine : `m − g`. Le **jeu propre de B5**
+   entre deux MCP voisines (entraxe 1,75 cm, charnières posées par B5 et non par la peau) est publié à côté, pour
+   lecture.
+3. **Pas vers le métacarpien ni la paume de B5** : ils appartiennent à la même pièce rigide que la MCP (os `main`),
+   ce n'est pas un dégagement.
+
+**Excès de la MCP** : `E = max(E_peau, E_voisine)`, les deux publiés ; `E_peau = max (h + m − s)` sur les plans et les
+directions avec peau ; `E_voisine = max (m − g)` sur les plans et les voisines. Elle **tient** si `E ≤ 0`.
