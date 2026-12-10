@@ -247,5 +247,54 @@ class TestArtefact(unittest.TestCase):
                     self.assertGreater(x["peau_cm"], 0.0)
 
 
+@unittest.skipIf(ART is None or "station_mcp" not in (ART or {}), "station des MCP absente")
+class TestStationMCP(unittest.TestCase):
+    """§ 13 (point 1) : la station et l'axe des huit MCP, des deux côtés, pour chaque lecture ; mesure seule."""
+
+    LONGS = ("index", "majeur", "annulaire", "auriculaire")
+    LECTURES = ("base", "poignet_base", "p1", "p1_loin_ipp")
+
+    def test_huit_mcp_quatre_lectures(self):
+        st = ART["station_mcp"]
+        self.assertEqual(set(st["lectures"]), set(self.LECTURES))
+        for cote in ("G", "D"):
+            self.assertEqual(set(st[cote]["mcp"]), set(self.LONGS))
+            for f in self.LONGS:
+                self.assertEqual(set(st[cote]["mcp"][f]), set(self.LECTURES))
+
+    def test_p1_lisible_selon_l_etendue(self):
+        """P1 est lisible si ses plans complets couvrent au moins ETENDUE_MIN_P1_CM ; sinon la MCP le dit et n'a pas
+        de verdict dans cette lecture."""
+        st = ART["station_mcp"]
+        for cote in ("G", "D"):
+            for f in self.LONGS:
+                for lec in ("p1", "p1_loin_ipp"):
+                    info = st[cote]["axes_p1"][f"{f}/{lec}"]
+                    e = st[cote]["mcp"][f][lec]
+                    if "cause" in info:
+                        self.assertLess(info["etendue_cm"], SC.ETENDUE_MIN_P1_CM, (cote, f, lec))
+                        self.assertEqual(e["statut"], "p1_non_lisible")
+                    else:
+                        self.assertGreaterEqual(info["etendue_cm"], SC.ETENDUE_MIN_P1_CM - 1e-4, (cote, f, lec))
+                        self.assertIn("station_J", e)
+
+    def test_ecart_g_d_relu(self):
+        """L'écart G − D publié est celui des stations publiées (la peau droite est le miroir : même repère)."""
+        st = ART["station_mcp"]
+        for f in self.LONGS:
+            for lec in self.LECTURES:
+                x = st["ecart_G_D"][f][lec]
+                if x is None:
+                    continue
+                d = np.linalg.norm(np.array(st["G"]["mcp"][f][lec]["station_J"]) -
+                                   np.array(st["D"]["mcp"][f][lec]["station_J"]))
+                self.assertAlmostEqual(d, x["station_J_G_moins_D_cm"], delta=3e-4)
+
+    def test_aucune_section_ne_bouge(self):
+        """Point 1 : aucun congé ni réduction des MCP (la mesure ne touche pas B5)."""
+        for f in self.LONGS:
+            self.assertEqual(B5.PARAMS.conge_joue(f"{f}_mcp"), ART["revision2"]["selection"][f"{f}_mcp"]["conge_cm"])
+
+
 if __name__ == "__main__":
     unittest.main()

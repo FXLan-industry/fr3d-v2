@@ -8476,6 +8476,2221 @@
   },
   "b5_porte_la_selection": true
  },
+ "station_mcp": {
+  "lectures": {
+   "base": "§ 6.1 (définition) : (B, a_B), a_B = SVD des centroïdes des bandes géodésiques à 0,75 cm de la base de la branche",
+   "poignet_base": "§ 7.1 (2e lecture) : (B, W_c -> B)",
+   "p1": "§ 13 (corrigée) : axe de P1 lu sur des sections planes de la peau du doigt, de l'IPP à la base de la branche ; station depuis le bout par le plan complet le plus proximal",
+   "p1_loin_ipp": "§ 13 (variante) : idem, plans à plus de 0.5 cm de l'IPP"
+  },
+  "G": {
+   "axes_p1": {
+    "index/p1": {
+     "plans_complets": 11,
+     "sigma_cm": [
+      4.3639,
+      5.3639
+     ],
+     "etendue_cm": 1.0,
+     "residu_max_cm": 0.012,
+     "convergence_deg": [
+      7.5519,
+      0.1767,
+      0.0014,
+      0.0
+     ]
+    },
+    "index/p1_loin_ipp": {
+     "cause": "P1 non lisible sur la peau : plans complets sur moins de 0.75 cm (sous la palmure)",
+     "plans_complets": 6,
+     "etendue_cm": 0.5,
+     "sigma_ipp_cm": 4.3639,
+     "longueur_branche_cm": 5.5758
+    },
+    "majeur/p1": {
+     "plans_complets": 16,
+     "sigma_cm": [
+      5.0549,
+      6.5549
+     ],
+     "etendue_cm": 1.5,
+     "residu_max_cm": 0.0088,
+     "convergence_deg": [
+      4.3333,
+      0.4161,
+      0.0274,
+      0.0018
+     ]
+    },
+    "majeur/p1_loin_ipp": {
+     "plans_complets": 11,
+     "sigma_cm": [
+      5.5549,
+      6.5549
+     ],
+     "etendue_cm": 1.0,
+     "residu_max_cm": 0.0059,
+     "convergence_deg": [
+      3.4854,
+      0.3536,
+      0.0299,
+      0.0026
+     ]
+    },
+    "annulaire/p1": {
+     "plans_complets": 13,
+     "sigma_cm": [
+      4.9458,
+      6.1458
+     ],
+     "etendue_cm": 1.2,
+     "residu_max_cm": 0.0065,
+     "convergence_deg": [
+      7.7949,
+      0.0771,
+      0.0045,
+      0.0003
+     ]
+    },
+    "annulaire/p1_loin_ipp": {
+     "cause": "P1 non lisible sur la peau : plans complets sur moins de 0.75 cm (sous la palmure)",
+     "plans_complets": 7,
+     "etendue_cm": 0.6,
+     "sigma_ipp_cm": 4.9458,
+     "longueur_branche_cm": 6.3066
+    },
+    "auriculaire/p1": {
+     "cause": "P1 non lisible sur la peau : plans complets sur moins de 0.75 cm (sous la palmure)",
+     "plans_complets": 4,
+     "etendue_cm": 0.3,
+     "sigma_ipp_cm": 4.1169,
+     "longueur_branche_cm": 4.7808
+    },
+    "auriculaire/p1_loin_ipp": {
+     "cause": "P1 non lisible sur la peau : plans complets sur moins de 0.75 cm (sous la palmure)",
+     "plans_complets": 0,
+     "etendue_cm": 0.0,
+     "sigma_ipp_cm": 4.1169,
+     "longueur_branche_cm": 4.7808
+    }
+   },
+   "e_v_radio_cubitale": [
+    -0.0517,
+    0.978,
+    -0.2019
+   ],
+   "W_c": [
+    33.7376,
+    -11.5321,
+    82.9105
+   ],
+   "mcp": {
+    "index": {
+     "base": {
+      "station_J": [
+       37.7465,
+       -17.0977,
+       77.8295
+      ],
+      "axe": [
+       0.2781,
+       -0.5101,
+       -0.8139
+      ],
+      "angle_avec_a_B_deg": 0.0,
+      "angle_avec_poignet_base_deg": 13.1152,
+      "sigma_J_cm": 9.1825,
+      "sans_conge": {
+       "statut": "mesuree",
+       "exces_cm": 0.5059,
+       "E_voisine_cm": -0.8994,
+       "terme": "peau",
+       "tient": false,
+       "E_peau": {
+        "exces_cm": 0.5059,
+        "rayon_cm": 0.7729,
+        "peau_cm": 0.477,
+        "theta_deg": 225.0,
+        "lieu": "diagonal dorsal"
+       },
+       "voisines": {
+        "majeur": {
+         "g_min_cm": 1.1094
+        }
+       }
+      },
+      "actuel": {
+       "statut": "mesuree",
+       "exces_cm": 0.4187,
+       "E_voisine_cm": -0.8994,
+       "terme": "peau",
+       "tient": false,
+       "E_peau": {
+        "exces_cm": 0.4187,
+        "rayon_cm": 0.6069,
+        "peau_cm": 0.3982,
+        "theta_deg": 205.0,
+        "lieu": "diagonal dorsal"
+       },
+       "voisines": {
+        "majeur": {
+         "g_min_cm": 1.1094
+        }
+       }
+      }
+     },
+     "poignet_base": {
+      "station_J": [
+       37.2443,
+       -16.7134,
+       77.3015
+      ],
+      "axe": [
+       0.4173,
+       -0.6166,
+       -0.6675
+      ],
+      "angle_avec_a_B_deg": 13.1152,
+      "angle_avec_poignet_base_deg": 0.0,
+      "sigma_J_cm": 9.1825,
+      "sans_conge": {
+       "statut": "mesuree",
+       "exces_cm": -0.1564,
+       "E_voisine_cm": -0.5007,
+       "terme": "peau",
+       "tient": true,
+       "E_peau": {
+        "exces_cm": -0.1564,
+        "rayon_cm": 0.815,
+        "peau_cm": 1.1813,
+        "theta_deg": 130.0,
+        "lieu": "diagonal palmaire"
+       },
+       "voisines": {
+        "majeur": {
+         "g_min_cm": 0.7107
+        }
+       }
+      },
+      "actuel": {
+       "statut": "mesuree",
+       "exces_cm": -0.1959,
+       "E_voisine_cm": -0.5007,
+       "terme": "peau",
+       "tient": true,
+       "E_peau": {
+        "exces_cm": -0.1959,
+        "rayon_cm": 0.7071,
+        "peau_cm": 1.1131,
+        "theta_deg": 120.0,
+        "lieu": "diagonal palmaire"
+       },
+       "voisines": {
+        "majeur": {
+         "g_min_cm": 0.7107
+        }
+       }
+      }
+     },
+     "p1": {
+      "station_J": [
+       37.3876,
+       -16.961,
+       77.5937
+      ],
+      "axe": [
+       0.3873,
+       -0.5454,
+       -0.7433
+      ],
+      "angle_avec_a_B_deg": 7.723,
+      "angle_avec_poignet_base_deg": 6.2076,
+      "sigma_J_cm": 9.1825,
+      "sans_conge": {
+       "statut": "mesuree",
+       "exces_cm": 0.0739,
+       "E_voisine_cm": -0.7175,
+       "terme": "peau",
+       "tient": false,
+       "E_peau": {
+        "exces_cm": 0.0739,
+        "rayon_cm": 0.7729,
+        "peau_cm": 0.909,
+        "theta_deg": 225.0,
+        "lieu": "diagonal dorsal"
+       },
+       "voisines": {
+        "majeur": {
+         "g_min_cm": 0.9275
+        }
+       }
+      },
+      "actuel": {
+       "statut": "mesuree",
+       "exces_cm": 0.0122,
+       "E_voisine_cm": -0.7175,
+       "terme": "peau",
+       "tient": false,
+       "E_peau": {
+        "exces_cm": 0.0122,
+        "rayon_cm": 0.7291,
+        "peau_cm": 0.9269,
+        "theta_deg": 225.0,
+        "lieu": "diagonal dorsal"
+       },
+       "voisines": {
+        "majeur": {
+         "g_min_cm": 0.9275
+        }
+       }
+      },
+      "station_decalee_actuel": {
+       "-0.3": {
+        "statut": "mesuree",
+        "exces_cm": -0.0181,
+        "E_voisine_cm": -0.771,
+        "terme": "peau",
+        "tient": true,
+        "E_peau": {
+         "exces_cm": -0.0181,
+         "rayon_cm": 0.7402,
+         "peau_cm": 0.9683,
+         "theta_deg": 225.0,
+         "lieu": "diagonal dorsal"
+        },
+        "voisines": {
+         "majeur": {
+          "g_min_cm": 0.981
+         }
+        }
+       },
+       "+0.3": {
+        "statut": "mesuree",
+        "exces_cm": 0.0478,
+        "E_voisine_cm": -0.664,
+        "terme": "peau",
+        "tient": false,
+        "E_peau": {
+         "exces_cm": 0.0478,
+         "rayon_cm": 0.7402,
+         "peau_cm": 0.9024,
+         "theta_deg": 225.0,
+         "lieu": "diagonal dorsal"
+        },
+        "voisines": {
+         "majeur": {
+          "g_min_cm": 0.874
+         }
+        }
+       }
+      }
+     },
+     "p1_loin_ipp": {
+      "statut": "p1_non_lisible",
+      "cause": "P1 non lisible sur la peau : plans complets sur moins de 0.75 cm (sous la palmure)"
+     }
+    },
+    "majeur": {
+     "base": {
+      "station_J": [
+       38.0886,
+       -15.0723,
+       76.6997
+      ],
+      "axe": [
+       0.372,
+       -0.3703,
+       -0.8512
+      ],
+      "angle_avec_a_B_deg": 0.0,
+      "angle_avec_poignet_base_deg": 8.0948,
+      "sigma_J_cm": 10.0916,
+      "sans_conge": {
+       "statut": "mesuree",
+       "exces_cm": -0.1308,
+       "E_voisine_cm": -0.1308,
+       "terme": "voisine",
+       "tient": true,
+       "E_peau": {
+        "exces_cm": -0.1378,
+        "rayon_cm": 0.8203,
+        "peau_cm": 1.1681,
+        "theta_deg": 230.0,
+        "lieu": "diagonal dorsal"
+       },
+       "voisines": {
+        "index": {
+         "g_min_cm": 1.1217
+        },
+        "annulaire": {
+         "g_min_cm": 0.3408
+        }
+       }
+      },
+      "actuel": {
+       "statut": "mesuree",
+       "exces_cm": -0.1308,
+       "E_voisine_cm": -0.1308,
+       "terme": "voisine",
+       "tient": true,
+       "E_peau": {
+        "exces_cm": -0.1824,
+        "rayon_cm": 0.7473,
+        "peau_cm": 1.1397,
+        "theta_deg": 235.0,
+        "lieu": "diagonal dorsal"
+       },
+       "voisines": {
+        "index": {
+         "g_min_cm": 1.1217
+        },
+        "annulaire": {
+         "g_min_cm": 0.3408
+        }
+       }
+      }
+     },
+     "poignet_base": {
+      "station_J": [
+       37.7587,
+       -14.9522,
+       76.4684
+      ],
+      "axe": [
+       0.4828,
+       -0.4106,
+       -0.7735
+      ],
+      "angle_avec_a_B_deg": 8.0948,
+      "angle_avec_poignet_base_deg": 0.0,
+      "sigma_J_cm": 10.0916,
+      "sans_conge": {
+       "statut": "mesuree",
+       "exces_cm": -0.2605,
+       "E_voisine_cm": -0.2605,
+       "terme": "voisine",
+       "tient": true,
+       "E_peau": {
+        "exces_cm": -0.3376,
+        "rayon_cm": 0.7249,
+        "peau_cm": 1.2726,
+        "theta_deg": 60.0,
+        "lieu": "diagonal palmaire"
+       },
+       "voisines": {
+        "index": {
+         "g_min_cm": 0.6969
+        },
+        "annulaire": {
+         "g_min_cm": 0.4705
+        }
+       }
+      },
+      "actuel": {
+       "statut": "mesuree",
+       "exces_cm": -0.2605,
+       "E_voisine_cm": -0.2605,
+       "terme": "voisine",
+       "tient": true,
+       "E_peau": {
+        "exces_cm": -0.339,
+        "rayon_cm": 0.7236,
+        "peau_cm": 1.2726,
+        "theta_deg": 60.0,
+        "lieu": "diagonal palmaire"
+       },
+       "voisines": {
+        "index": {
+         "g_min_cm": 0.6969
+        },
+        "annulaire": {
+         "g_min_cm": 0.4705
+        }
+       }
+      }
+     },
+     "p1": {
+      "station_J": [
+       37.9645,
+       -15.0576,
+       76.6404
+      ],
+      "axe": [
+       0.4419,
+       -0.3868,
+       -0.8094
+      ],
+      "angle_avec_a_B_deg": 4.759,
+      "angle_avec_poignet_base_deg": 3.4045,
+      "sigma_J_cm": 10.0916,
+      "sans_conge": {
+       "statut": "mesuree",
+       "exces_cm": -0.3016,
+       "E_voisine_cm": -0.6803,
+       "terme": "peau",
+       "tient": true,
+       "E_peau": {
+        "exces_cm": -0.3016,
+        "rayon_cm": 0.8203,
+        "peau_cm": 1.332,
+        "theta_deg": 230.0,
+        "lieu": "diagonal dorsal"
+       },
+       "voisines": {
+        "index": {
+         "g_min_cm": 0.9407
+        },
+        "annulaire": {
+         "g_min_cm": 0.8903
+        }
+       }
+      },
+      "actuel": {
+       "statut": "mesuree",
+       "exces_cm": -0.3308,
+       "E_voisine_cm": -0.6803,
+       "terme": "peau",
+       "tient": true,
+       "E_peau": {
+        "exces_cm": -0.3308,
+        "rayon_cm": 0.7243,
+        "peau_cm": 1.265,
+        "theta_deg": 240.0,
+        "lieu": "diagonal dorsal"
+       },
+       "voisines": {
+        "index": {
+         "g_min_cm": 0.9407
+        },
+        "annulaire": {
+         "g_min_cm": 0.8903
+        }
+       }
+      },
+      "station_decalee_actuel": {
+       "-0.3": {
+        "statut": "mesuree",
+        "exces_cm": -0.2823,
+        "E_voisine_cm": -0.7188,
+        "terme": "peau",
+        "tient": true,
+        "E_peau": {
+         "exces_cm": -0.2823,
+         "rayon_cm": 0.7196,
+         "peau_cm": 1.2118,
+         "theta_deg": 235.0,
+         "lieu": "diagonal dorsal"
+        },
+        "voisines": {
+         "index": {
+          "g_min_cm": 0.9939
+         },
+         "annulaire": {
+          "g_min_cm": 0.9288
+         }
+        }
+       },
+       "+0.3": {
+        "statut": "mesuree",
+        "exces_cm": -0.3376,
+        "E_voisine_cm": -0.6417,
+        "terme": "peau",
+        "tient": true,
+        "E_peau": {
+         "exces_cm": -0.3376,
+         "rayon_cm": 0.7243,
+         "peau_cm": 1.2719,
+         "theta_deg": 240.0,
+         "lieu": "diagonal dorsal"
+        },
+        "voisines": {
+         "index": {
+          "g_min_cm": 0.8876
+         },
+         "annulaire": {
+          "g_min_cm": 0.8517
+         }
+        }
+       }
+      }
+     },
+     "p1_loin_ipp": {
+      "station_J": [
+       38.027,
+       -15.0472,
+       76.6659
+      ],
+      "axe": [
+       0.4263,
+       -0.3897,
+       -0.8163
+      ],
+      "angle_avec_a_B_deg": 3.8559,
+      "angle_avec_poignet_base_deg": 4.2395,
+      "sigma_J_cm": 10.0916,
+      "sans_conge": {
+       "voisine_posee_par_base": {
+        "statut": "mesuree",
+        "exces_cm": -0.0748,
+        "E_voisine_cm": -0.0748,
+        "terme": "voisine",
+        "tient": true,
+        "E_peau": {
+         "exces_cm": -0.2252,
+         "rayon_cm": 0.8203,
+         "peau_cm": 1.2556,
+         "theta_deg": 230.0,
+         "lieu": "diagonal dorsal"
+        },
+        "voisines": {
+         "index": {
+          "g_min_cm": 1.1748
+         },
+         "annulaire": {
+          "g_min_cm": 0.2848
+         }
+        }
+       },
+       "voisine_posee_par_poignet_base": {
+        "statut": "mesuree",
+        "exces_cm": -0.2252,
+        "E_voisine_cm": -0.3638,
+        "terme": "peau",
+        "tient": true,
+        "E_peau": {
+         "exces_cm": -0.2252,
+         "rayon_cm": 0.8203,
+         "peau_cm": 1.2556,
+         "theta_deg": 230.0,
+         "lieu": "diagonal dorsal"
+        },
+        "voisines": {
+         "index": {
+          "g_min_cm": 0.5738
+         },
+         "annulaire": {
+          "g_min_cm": 0.6339
+         }
+        }
+       }
+      },
+      "actuel": {
+       "voisine_posee_par_base": {
+        "statut": "mesuree",
+        "exces_cm": -0.0748,
+        "E_voisine_cm": -0.0748,
+        "terme": "voisine",
+        "tient": true,
+        "E_peau": {
+         "exces_cm": -0.2637,
+         "rayon_cm": 0.7473,
+         "peau_cm": 1.221,
+         "theta_deg": 235.0,
+         "lieu": "diagonal dorsal"
+        },
+        "voisines": {
+         "index": {
+          "g_min_cm": 1.1748
+         },
+         "annulaire": {
+          "g_min_cm": 0.2848
+         }
+        }
+       },
+       "voisine_posee_par_poignet_base": {
+        "statut": "mesuree",
+        "exces_cm": -0.2637,
+        "E_voisine_cm": -0.3638,
+        "terme": "peau",
+        "tient": true,
+        "E_peau": {
+         "exces_cm": -0.2637,
+         "rayon_cm": 0.7473,
+         "peau_cm": 1.221,
+         "theta_deg": 235.0,
+         "lieu": "diagonal dorsal"
+        },
+        "voisines": {
+         "index": {
+          "g_min_cm": 0.5738
+         },
+         "annulaire": {
+          "g_min_cm": 0.6426
+         }
+        }
+       }
+      }
+     }
+    },
+    "annulaire": {
+     "base": {
+      "station_J": [
+       37.8292,
+       -13.474,
+       76.4625
+      ],
+      "axe": [
+       0.4179,
+       -0.1385,
+       -0.8979
+      ],
+      "angle_avec_a_B_deg": 0.0,
+      "angle_avec_poignet_base_deg": 6.7726,
+      "sigma_J_cm": 9.6552,
+      "sans_conge": {
+       "statut": "mesuree",
+       "exces_cm": -0.072,
+       "E_voisine_cm": -0.1265,
+       "terme": "peau",
+       "tient": true,
+       "E_peau": {
+        "exces_cm": -0.072,
+        "rayon_cm": 0.8203,
+        "peau_cm": 1.1023,
+        "theta_deg": 310.0,
+        "lieu": "diagonal dorsal"
+       },
+       "voisines": {
+        "majeur": {
+         "g_min_cm": 0.3365
+        },
+        "auriculaire": {
+         "g_min_cm": 0.8018
+        }
+       }
+      },
+      "actuel": {
+       "statut": "mesuree",
+       "exces_cm": -0.104,
+       "E_voisine_cm": -0.1265,
+       "terme": "peau",
+       "tient": true,
+       "E_peau": {
+        "exces_cm": -0.104,
+        "rayon_cm": 0.7243,
+        "peau_cm": 1.0383,
+        "theta_deg": 300.0,
+        "lieu": "diagonal dorsal"
+       },
+       "voisines": {
+        "majeur": {
+         "g_min_cm": 0.3365
+        },
+        "auriculaire": {
+         "g_min_cm": 0.8024
+        }
+       }
+      }
+     },
+     "poignet_base": {
+      "station_J": [
+       37.586,
+       -13.2182,
+       76.2838
+      ],
+      "axe": [
+       0.4905,
+       -0.2149,
+       -0.8445
+      ],
+      "angle_avec_a_B_deg": 6.7726,
+      "angle_avec_poignet_base_deg": 0.0,
+      "sigma_J_cm": 9.6552,
+      "sans_conge": {
+       "statut": "mesuree",
+       "exces_cm": -0.2423,
+       "E_voisine_cm": -0.2423,
+       "terme": "voisine",
+       "tient": true,
+       "E_peau": {
+        "exces_cm": -0.2687,
+        "rayon_cm": 0.8203,
+        "peau_cm": 1.2991,
+        "theta_deg": 310.0,
+        "lieu": "diagonal dorsal"
+       },
+       "voisines": {
+        "majeur": {
+         "g_min_cm": 0.4523
+        },
+        "auriculaire": {
+         "g_min_cm": 0.7837
+        }
+       }
+      },
+      "actuel": {
+       "statut": "mesuree",
+       "exces_cm": -0.2423,
+       "E_voisine_cm": -0.2423,
+       "terme": "voisine",
+       "tient": true,
+       "E_peau": {
+        "exces_cm": -0.2812,
+        "rayon_cm": 0.7243,
+        "peau_cm": 1.2155,
+        "theta_deg": 300.0,
+        "lieu": "diagonal dorsal"
+       },
+       "voisines": {
+        "majeur": {
+         "g_min_cm": 0.4523
+        },
+        "auriculaire": {
+         "g_min_cm": 0.7837
+        }
+       }
+      }
+     },
+     "p1": {
+      "station_J": [
+       37.8562,
+       -12.9417,
+       76.3481
+      ],
+      "axe": [
+       0.4268,
+       -0.2701,
+       -0.863
+      ],
+      "angle_avec_a_B_deg": 7.8246,
+      "angle_avec_poignet_base_deg": 4.9438,
+      "sigma_J_cm": 9.6552,
+      "sans_conge": {
+       "voisine_posee_par_base": {
+        "statut": "mesuree",
+        "exces_cm": 0.1281,
+        "E_voisine_cm": 0.0291,
+        "terme": "peau",
+        "tient": false,
+        "E_peau": {
+         "exces_cm": 0.1281,
+         "rayon_cm": 0.8203,
+         "peau_cm": 0.9022,
+         "theta_deg": 310.0,
+         "lieu": "diagonal dorsal"
+        },
+        "voisines": {
+         "majeur": {
+          "g_min_cm": 0.8953
+         },
+         "auriculaire": {
+          "g_min_cm": 0.1809
+         }
+        }
+       },
+       "voisine_posee_par_poignet_base": {
+        "statut": "mesuree",
+        "exces_cm": 0.1281,
+        "E_voisine_cm": -0.3,
+        "terme": "peau",
+        "tient": false,
+        "E_peau": {
+         "exces_cm": 0.1281,
+         "rayon_cm": 0.8203,
+         "peau_cm": 0.9022,
+         "theta_deg": 310.0,
+         "lieu": "diagonal dorsal"
+        },
+        "voisines": {
+         "majeur": {
+          "g_min_cm": 0.8953
+         },
+         "auriculaire": {
+          "g_min_cm": 0.51
+         }
+        }
+       }
+      },
+      "actuel": {
+       "voisine_posee_par_base": {
+        "statut": "mesuree",
+        "exces_cm": 0.0895,
+        "E_voisine_cm": 0.0062,
+        "terme": "peau",
+        "tient": false,
+        "E_peau": {
+         "exces_cm": 0.0895,
+         "rayon_cm": 0.7243,
+         "peau_cm": 0.8447,
+         "theta_deg": 300.0,
+         "lieu": "diagonal dorsal"
+        },
+        "voisines": {
+         "majeur": {
+          "g_min_cm": 0.8953
+         },
+         "auriculaire": {
+          "g_min_cm": 0.2038
+         }
+        }
+       },
+       "voisine_posee_par_poignet_base": {
+        "statut": "mesuree",
+        "exces_cm": 0.0895,
+        "E_voisine_cm": -0.3229,
+        "terme": "peau",
+        "tient": false,
+        "E_peau": {
+         "exces_cm": 0.0895,
+         "rayon_cm": 0.7243,
+         "peau_cm": 0.8447,
+         "theta_deg": 300.0,
+         "lieu": "diagonal dorsal"
+        },
+        "voisines": {
+         "majeur": {
+          "g_min_cm": 0.8953
+         },
+         "auriculaire": {
+          "g_min_cm": 0.5329
+         }
+        }
+       }
+      },
+      "station_decalee_actuel": {
+       "-0.3": {
+        "voisine_posee_par_base": {
+         "statut": "mesuree",
+         "exces_cm": 0.1,
+         "E_voisine_cm": -0.1091,
+         "terme": "peau",
+         "tient": false,
+         "E_peau": {
+          "exces_cm": 0.1,
+          "rayon_cm": 0.7243,
+          "peau_cm": 0.8343,
+          "theta_deg": 300.0,
+          "lieu": "diagonal dorsal"
+         },
+         "voisines": {
+          "majeur": {
+           "g_min_cm": 0.9338
+          },
+          "auriculaire": {
+           "g_min_cm": 0.3191
+          }
+         }
+        },
+        "voisine_posee_par_poignet_base": {
+         "statut": "mesuree",
+         "exces_cm": 0.1,
+         "E_voisine_cm": -0.4177,
+         "terme": "peau",
+         "tient": false,
+         "E_peau": {
+          "exces_cm": 0.1,
+          "rayon_cm": 0.7243,
+          "peau_cm": 0.8343,
+          "theta_deg": 300.0,
+          "lieu": "diagonal dorsal"
+         },
+         "voisines": {
+          "majeur": {
+           "g_min_cm": 0.9338
+          },
+          "auriculaire": {
+           "g_min_cm": 0.6277
+          }
+         }
+        }
+       },
+       "+0.3": {
+        "voisine_posee_par_base": {
+         "statut": "sans_peau_exploitable",
+         "exces_cm": null,
+         "E_voisine_cm": null,
+         "terme": null,
+         "tient": null
+        },
+        "voisine_posee_par_poignet_base": {
+         "statut": "sans_peau_exploitable",
+         "exces_cm": null,
+         "E_voisine_cm": null,
+         "terme": null,
+         "tient": null
+        }
+       }
+      }
+     },
+     "p1_loin_ipp": {
+      "statut": "p1_non_lisible",
+      "cause": "P1 non lisible sur la peau : plans complets sur moins de 0.75 cm (sous la palmure)"
+     }
+    },
+    "auriculaire": {
+     "base": {
+      "station_J": [
+       37.1509,
+       -11.4613,
+       76.4102
+      ],
+      "axe": [
+       0.3507,
+       0.1121,
+       -0.9298
+      ],
+      "angle_avec_a_B_deg": 0.0,
+      "angle_avec_poignet_base_deg": 6.28,
+      "sigma_J_cm": 8.1555,
+      "sans_conge": {
+       "statut": "mesuree",
+       "exces_cm": -0.0361,
+       "E_voisine_cm": -0.568,
+       "terme": "peau",
+       "tient": true,
+       "E_peau": {
+        "exces_cm": -0.0361,
+        "rayon_cm": 0.8203,
+        "peau_cm": 1.0664,
+        "theta_deg": 310.0,
+        "lieu": "diagonal dorsal"
+       },
+       "voisines": {
+        "annulaire": {
+         "g_min_cm": 0.778
+        }
+       }
+      },
+      "actuel": {
+       "statut": "mesuree",
+       "exces_cm": -0.0836,
+       "E_voisine_cm": -0.568,
+       "terme": "peau",
+       "tient": true,
+       "E_peau": {
+        "exces_cm": -0.0836,
+        "rayon_cm": 0.7473,
+        "peau_cm": 1.0409,
+        "theta_deg": 305.0,
+        "lieu": "diagonal dorsal"
+       },
+       "voisines": {
+        "annulaire": {
+         "g_min_cm": 0.778
+        }
+       }
+      }
+     },
+     "poignet_base": {
+      "station_J": [
+       36.8828,
+       -11.2249,
+       76.3158
+      ],
+      "axe": [
+       0.4301,
+       0.042,
+       -0.9018
+      ],
+      "angle_avec_a_B_deg": 6.28,
+      "angle_avec_poignet_base_deg": 0.0,
+      "sigma_J_cm": 8.1555,
+      "sans_conge": {
+       "statut": "mesuree",
+       "exces_cm": -0.1316,
+       "E_voisine_cm": -0.5466,
+       "terme": "peau",
+       "tient": true,
+       "E_peau": {
+        "exces_cm": -0.1316,
+        "rayon_cm": 0.8203,
+        "peau_cm": 1.162,
+        "theta_deg": 310.0,
+        "lieu": "diagonal dorsal"
+       },
+       "voisines": {
+        "annulaire": {
+         "g_min_cm": 0.7566
+        }
+       }
+      },
+      "actuel": {
+       "statut": "mesuree",
+       "exces_cm": -0.1978,
+       "E_voisine_cm": -0.5466,
+       "terme": "peau",
+       "tient": true,
+       "E_peau": {
+        "exces_cm": -0.1978,
+        "rayon_cm": 0.7473,
+        "peau_cm": 1.1551,
+        "theta_deg": 305.0,
+        "lieu": "diagonal dorsal"
+       },
+       "voisines": {
+        "annulaire": {
+         "g_min_cm": 0.7566
+        }
+       }
+      }
+     },
+     "p1": {
+      "statut": "p1_non_lisible",
+      "cause": "P1 non lisible sur la peau : plans complets sur moins de 0.75 cm (sous la palmure)"
+     },
+     "p1_loin_ipp": {
+      "statut": "p1_non_lisible",
+      "cause": "P1 non lisible sur la peau : plans complets sur moins de 0.75 cm (sous la palmure)"
+     }
+    }
+   }
+  },
+  "D": {
+   "axes_p1": {
+    "index/p1": {
+     "plans_complets": 12,
+     "sigma_cm": [
+      4.3639,
+      5.4639
+     ],
+     "etendue_cm": 1.1,
+     "residu_max_cm": 0.0057,
+     "convergence_deg": [
+      6.5166,
+      0.1195,
+      0.0008,
+      0.0
+     ]
+    },
+    "index/p1_loin_ipp": {
+     "cause": "P1 non lisible sur la peau : plans complets sur moins de 0.75 cm (sous la palmure)",
+     "plans_complets": 7,
+     "etendue_cm": 0.6,
+     "sigma_ipp_cm": 4.3639,
+     "longueur_branche_cm": 5.7349
+    },
+    "majeur/p1": {
+     "plans_complets": 17,
+     "sigma_cm": [
+      5.0549,
+      6.6549
+     ],
+     "etendue_cm": 1.6,
+     "residu_max_cm": 0.0101,
+     "convergence_deg": [
+      3.1939,
+      0.2727,
+      0.0191,
+      0.0014
+     ]
+    },
+    "majeur/p1_loin_ipp": {
+     "plans_complets": 12,
+     "sigma_cm": [
+      5.5549,
+      6.6549
+     ],
+     "etendue_cm": 1.1,
+     "residu_max_cm": 0.0041,
+     "convergence_deg": [
+      3.7937,
+      0.3832,
+      0.0356,
+      0.0034
+     ]
+    },
+    "annulaire/p1": {
+     "plans_complets": 12,
+     "sigma_cm": [
+      4.9458,
+      6.0458
+     ],
+     "etendue_cm": 1.1,
+     "residu_max_cm": 0.0031,
+     "convergence_deg": [
+      9.6409,
+      0.0751,
+      0.0019,
+      0.0001
+     ]
+    },
+    "annulaire/p1_loin_ipp": {
+     "cause": "P1 non lisible sur la peau : plans complets sur moins de 0.75 cm (sous la palmure)",
+     "plans_complets": 7,
+     "etendue_cm": 0.6,
+     "sigma_ipp_cm": 4.9458,
+     "longueur_branche_cm": 6.2694
+    },
+    "auriculaire/p1": {
+     "cause": "P1 non lisible sur la peau : plans complets sur moins de 0.75 cm (sous la palmure)",
+     "plans_complets": 2,
+     "etendue_cm": 0.1,
+     "sigma_ipp_cm": 4.1169,
+     "longueur_branche_cm": 4.4565
+    },
+    "auriculaire/p1_loin_ipp": {
+     "cause": "P1 non lisible sur la peau : plans complets sur moins de 0.75 cm (sous la palmure)",
+     "plans_complets": 0,
+     "etendue_cm": 0.0,
+     "sigma_ipp_cm": 4.1169,
+     "longueur_branche_cm": 4.4565
+    }
+   },
+   "e_v_radio_cubitale": [
+    -0.0375,
+    0.9721,
+    -0.2314
+   ],
+   "W_c": [
+    33.7069,
+    -11.471,
+    82.9386
+   ],
+   "mcp": {
+    "index": {
+     "base": {
+      "station_J": [
+       37.7213,
+       -17.126,
+       77.6916
+      ],
+      "axe": [
+       0.292,
+       -0.506,
+       -0.8116
+      ],
+      "angle_avec_a_B_deg": 0.0,
+      "angle_avec_poignet_base_deg": 12.5814,
+      "sigma_J_cm": 9.1825,
+      "sans_conge": {
+       "statut": "mesuree",
+       "exces_cm": 0.4527,
+       "E_voisine_cm": -1.0359,
+       "terme": "peau",
+       "tient": false,
+       "E_peau": {
+        "exces_cm": 0.4527,
+        "rayon_cm": 0.7729,
+        "peau_cm": 0.5302,
+        "theta_deg": 225.0,
+        "lieu": "diagonal dorsal"
+       },
+       "voisines": {
+        "majeur": {
+         "g_min_cm": 1.2459
+        }
+       }
+      },
+      "actuel": {
+       "statut": "mesuree",
+       "exces_cm": 0.3755,
+       "E_voisine_cm": -1.0359,
+       "terme": "peau",
+       "tient": false,
+       "E_peau": {
+        "exces_cm": 0.3755,
+        "rayon_cm": 0.7168,
+        "peau_cm": 0.5513,
+        "theta_deg": 225.0,
+        "lieu": "diagonal dorsal"
+       },
+       "voisines": {
+        "majeur": {
+         "g_min_cm": 1.2459
+        }
+       }
+      }
+     },
+     "poignet_base": {
+      "station_J": [
+       37.2888,
+       -16.7497,
+       77.1994
+      ],
+      "axe": [
+       0.4174,
+       -0.6152,
+       -0.6688
+      ],
+      "angle_avec_a_B_deg": 12.5814,
+      "angle_avec_poignet_base_deg": 0.0,
+      "sigma_J_cm": 9.1825,
+      "sans_conge": {
+       "statut": "mesuree",
+       "exces_cm": -0.1507,
+       "E_voisine_cm": -0.484,
+       "terme": "peau",
+       "tient": true,
+       "E_peau": {
+        "exces_cm": -0.1507,
+        "rayon_cm": 0.7999,
+        "peau_cm": 1.1605,
+        "theta_deg": 130.0,
+        "lieu": "diagonal palmaire"
+       },
+       "voisines": {
+        "majeur": {
+         "g_min_cm": 0.694
+        }
+       }
+      },
+      "actuel": {
+       "statut": "mesuree",
+       "exces_cm": -0.1744,
+       "E_voisine_cm": -0.484,
+       "terme": "peau",
+       "tient": true,
+       "E_peau": {
+        "exces_cm": -0.1744,
+        "rayon_cm": 0.7236,
+        "peau_cm": 1.108,
+        "theta_deg": 60.0,
+        "lieu": "diagonal palmaire"
+       },
+       "voisines": {
+        "majeur": {
+         "g_min_cm": 0.694
+        }
+       }
+      }
+     },
+     "p1": {
+      "station_J": [
+       37.4434,
+       -17.0186,
+       77.5031
+      ],
+      "axe": [
+       0.3798,
+       -0.5452,
+       -0.7473
+      ],
+      "angle_avec_a_B_deg": 6.6313,
+      "angle_avec_poignet_base_deg": 6.401,
+      "sigma_J_cm": 9.1825,
+      "sans_conge": {
+       "statut": "mesuree",
+       "exces_cm": 0.1102,
+       "E_voisine_cm": -0.651,
+       "terme": "peau",
+       "tient": false,
+       "E_peau": {
+        "exces_cm": 0.1102,
+        "rayon_cm": 0.8161,
+        "peau_cm": 0.9159,
+        "theta_deg": 230.0,
+        "lieu": "diagonal dorsal"
+       },
+       "voisines": {
+        "majeur": {
+         "g_min_cm": 0.861
+        }
+       }
+      },
+      "actuel": {
+       "statut": "mesuree",
+       "exces_cm": 0.0462,
+       "E_voisine_cm": -0.651,
+       "terme": "peau",
+       "tient": false,
+       "E_peau": {
+        "exces_cm": 0.0462,
+        "rayon_cm": 0.7402,
+        "peau_cm": 0.904,
+        "theta_deg": 225.0,
+        "lieu": "diagonal dorsal"
+       },
+       "voisines": {
+        "majeur": {
+         "g_min_cm": 0.861
+        }
+       }
+      },
+      "station_decalee_actuel": {
+       "-0.3": {
+        "statut": "mesuree",
+        "exces_cm": 0.0054,
+        "E_voisine_cm": -0.7077,
+        "terme": "peau",
+        "tient": false,
+        "E_peau": {
+         "exces_cm": 0.0054,
+         "rayon_cm": 0.7402,
+         "peau_cm": 0.9448,
+         "theta_deg": 225.0,
+         "lieu": "diagonal dorsal"
+        },
+        "voisines": {
+         "majeur": {
+          "g_min_cm": 0.9177
+         }
+        }
+       },
+       "+0.3": {
+        "statut": "mesuree",
+        "exces_cm": 0.0695,
+        "E_voisine_cm": -0.5944,
+        "terme": "peau",
+        "tient": false,
+        "E_peau": {
+         "exces_cm": 0.0695,
+         "rayon_cm": 0.7499,
+         "peau_cm": 0.8904,
+         "theta_deg": 230.0,
+         "lieu": "diagonal dorsal"
+        },
+        "voisines": {
+         "majeur": {
+          "g_min_cm": 0.8044
+         }
+        }
+       }
+      }
+     },
+     "p1_loin_ipp": {
+      "statut": "p1_non_lisible",
+      "cause": "P1 non lisible sur la peau : plans complets sur moins de 0.75 cm (sous la palmure)"
+     }
+    },
+    "majeur": {
+     "base": {
+      "station_J": [
+       37.7846,
+       -15.0025,
+       76.4646
+      ],
+      "axe": [
+       0.4681,
+       -0.4089,
+       -0.7834
+      ],
+      "angle_avec_a_B_deg": 0.0,
+      "angle_avec_poignet_base_deg": 1.0281,
+      "sigma_J_cm": 10.0916,
+      "sans_conge": {
+       "statut": "mesuree",
+       "exces_cm": 0.21,
+       "E_voisine_cm": 0.21,
+       "terme": "voisine",
+       "tient": false,
+       "E_peau": {
+        "exces_cm": -0.3466,
+        "rayon_cm": 0.7249,
+        "peau_cm": 1.2816,
+        "theta_deg": 60.0,
+        "lieu": "diagonal palmaire"
+       },
+       "voisines": {
+        "index": {
+         "g_min_cm": 1.249
+        },
+        "annulaire": {
+         "g_min_cm": 0.0
+        }
+       }
+      },
+      "actuel": {
+       "statut": "mesuree",
+       "exces_cm": 0.21,
+       "E_voisine_cm": 0.21,
+       "terme": "voisine",
+       "tient": false,
+       "E_peau": {
+        "exces_cm": -0.348,
+        "rayon_cm": 0.7236,
+        "peau_cm": 1.2816,
+        "theta_deg": 60.0,
+        "lieu": "diagonal palmaire"
+       },
+       "voisines": {
+        "index": {
+         "g_min_cm": 1.249
+        },
+        "annulaire": {
+         "g_min_cm": 0.0
+        }
+       }
+      }
+     },
+     "poignet_base": {
+      "station_J": [
+       37.7504,
+       -14.9804,
+       76.432
+      ],
+      "axe": [
+       0.4799,
+       -0.4165,
+       -0.7722
+      ],
+      "angle_avec_a_B_deg": 1.0281,
+      "angle_avec_poignet_base_deg": 0.0,
+      "sigma_J_cm": 10.0916,
+      "sans_conge": {
+       "statut": "mesuree",
+       "exces_cm": -0.2517,
+       "E_voisine_cm": -0.2517,
+       "terme": "voisine",
+       "tient": true,
+       "E_peau": {
+        "exces_cm": -0.3005,
+        "rayon_cm": 0.7249,
+        "peau_cm": 1.2354,
+        "theta_deg": 60.0,
+        "lieu": "diagonal palmaire"
+       },
+       "voisines": {
+        "index": {
+         "g_min_cm": 0.6702
+        },
+        "annulaire": {
+         "g_min_cm": 0.4617
+        }
+       }
+      },
+      "actuel": {
+       "statut": "mesuree",
+       "exces_cm": -0.2517,
+       "E_voisine_cm": -0.2517,
+       "terme": "voisine",
+       "tient": true,
+       "E_peau": {
+        "exces_cm": -0.3018,
+        "rayon_cm": 0.7236,
+        "peau_cm": 1.2354,
+        "theta_deg": 60.0,
+        "lieu": "diagonal palmaire"
+       },
+       "voisines": {
+        "index": {
+         "g_min_cm": 0.6702
+        },
+        "annulaire": {
+         "g_min_cm": 0.4617
+        }
+       }
+      }
+     },
+     "p1": {
+      "station_J": [
+       37.9979,
+       -15.1309,
+       76.6445
+      ],
+      "axe": [
+       0.4325,
+       -0.3766,
+       -0.8192
+      ],
+      "angle_avec_a_B_deg": 3.4332,
+      "angle_avec_poignet_base_deg": 4.4551,
+      "sigma_J_cm": 10.0916,
+      "sans_conge": {
+       "statut": "mesuree",
+       "exces_cm": -0.2723,
+       "E_voisine_cm": -0.6546,
+       "terme": "peau",
+       "tient": true,
+       "E_peau": {
+        "exces_cm": -0.2723,
+        "rayon_cm": 0.8203,
+        "peau_cm": 1.3027,
+        "theta_deg": 230.0,
+        "lieu": "diagonal dorsal"
+       },
+       "voisines": {
+        "index": {
+         "g_min_cm": 0.8646
+        },
+        "annulaire": {
+         "g_min_cm": 0.8894
+        }
+       }
+      },
+      "actuel": {
+       "statut": "mesuree",
+       "exces_cm": -0.2957,
+       "E_voisine_cm": -0.6546,
+       "terme": "peau",
+       "tient": true,
+       "E_peau": {
+        "exces_cm": -0.2957,
+        "rayon_cm": 0.7207,
+        "peau_cm": 1.2264,
+        "theta_deg": 240.0,
+        "lieu": "diagonal dorsal"
+       },
+       "voisines": {
+        "index": {
+         "g_min_cm": 0.8646
+        },
+        "annulaire": {
+         "g_min_cm": 0.8894
+        }
+       }
+      },
+      "station_decalee_actuel": {
+       "-0.3": {
+        "statut": "mesuree",
+        "exces_cm": -0.2844,
+        "E_voisine_cm": -0.7117,
+        "terme": "peau",
+        "tient": true,
+        "E_peau": {
+         "exces_cm": -0.2844,
+         "rayon_cm": 0.7473,
+         "peau_cm": 1.2417,
+         "theta_deg": 235.0,
+         "lieu": "diagonal dorsal"
+        },
+        "voisines": {
+         "index": {
+          "g_min_cm": 0.9217
+         },
+         "annulaire": {
+          "g_min_cm": 0.9276
+         }
+        }
+       },
+       "+0.3": {
+        "statut": "mesuree",
+        "exces_cm": -0.2682,
+        "E_voisine_cm": -0.5984,
+        "terme": "peau",
+        "tient": true,
+        "E_peau": {
+         "exces_cm": -0.2682,
+         "rayon_cm": 0.7207,
+         "peau_cm": 1.1989,
+         "theta_deg": 240.0,
+         "lieu": "diagonal dorsal"
+        },
+        "voisines": {
+         "index": {
+          "g_min_cm": 0.8084
+         },
+         "annulaire": {
+          "g_min_cm": 0.8512
+         }
+        }
+       }
+      }
+     },
+     "p1_loin_ipp": {
+      "station_J": [
+       38.0599,
+       -15.122,
+       76.6701
+      ],
+      "axe": [
+       0.4168,
+       -0.3791,
+       -0.8262
+      ],
+      "angle_avec_a_B_deg": 4.1906,
+      "angle_avec_poignet_base_deg": 5.2179,
+      "sigma_J_cm": 10.0916,
+      "sans_conge": {
+       "voisine_posee_par_base": {
+        "statut": "mesuree",
+        "exces_cm": 0.0214,
+        "E_voisine_cm": 0.0214,
+        "terme": "voisine",
+        "tient": false,
+        "E_peau": {
+         "exces_cm": -0.1967,
+         "rayon_cm": 0.8203,
+         "peau_cm": 1.227,
+         "theta_deg": 230.0,
+         "lieu": "diagonal dorsal"
+        },
+        "voisines": {
+         "index": {
+          "g_min_cm": 1.0611
+         },
+         "annulaire": {
+          "g_min_cm": 0.1886
+         }
+        }
+       },
+       "voisine_posee_par_poignet_base": {
+        "statut": "mesuree",
+        "exces_cm": -0.1967,
+        "E_voisine_cm": -0.2835,
+        "terme": "peau",
+        "tient": true,
+        "E_peau": {
+         "exces_cm": -0.1967,
+         "rayon_cm": 0.8203,
+         "peau_cm": 1.227,
+         "theta_deg": 230.0,
+         "lieu": "diagonal dorsal"
+        },
+        "voisines": {
+         "index": {
+          "g_min_cm": 0.4935
+         },
+         "annulaire": {
+          "g_min_cm": 0.7073
+         }
+        }
+       }
+      },
+      "actuel": {
+       "voisine_posee_par_base": {
+        "statut": "mesuree",
+        "exces_cm": 0.0214,
+        "E_voisine_cm": 0.0214,
+        "terme": "voisine",
+        "tient": false,
+        "E_peau": {
+         "exces_cm": -0.2285,
+         "rayon_cm": 0.7207,
+         "peau_cm": 1.1592,
+         "theta_deg": 240.0,
+         "lieu": "diagonal dorsal"
+        },
+        "voisines": {
+         "index": {
+          "g_min_cm": 1.0611
+         },
+         "annulaire": {
+          "g_min_cm": 0.1886
+         }
+        }
+       },
+       "voisine_posee_par_poignet_base": {
+        "statut": "mesuree",
+        "exces_cm": -0.2285,
+        "E_voisine_cm": -0.2835,
+        "terme": "peau",
+        "tient": true,
+        "E_peau": {
+         "exces_cm": -0.2285,
+         "rayon_cm": 0.7207,
+         "peau_cm": 1.1592,
+         "theta_deg": 240.0,
+         "lieu": "diagonal dorsal"
+        },
+        "voisines": {
+         "index": {
+          "g_min_cm": 0.4935
+         },
+         "annulaire": {
+          "g_min_cm": 0.7073
+         }
+        }
+       }
+      }
+     }
+    },
+    "annulaire": {
+     "base": {
+      "station_J": [
+       37.8811,
+       -13.6236,
+       76.5761
+      ],
+      "axe": [
+       0.3918,
+       -0.1,
+       -0.9146
+      ],
+      "angle_avec_a_B_deg": 0.0,
+      "angle_avec_poignet_base_deg": 9.885,
+      "sigma_J_cm": 9.6552,
+      "sans_conge": {
+       "statut": "mesuree",
+       "exces_cm": 0.21,
+       "E_voisine_cm": 0.21,
+       "terme": "voisine",
+       "tient": false,
+       "E_peau": {
+        "exces_cm": -0.0154,
+        "rayon_cm": 0.8203,
+        "peau_cm": 1.0458,
+        "theta_deg": 310.0,
+        "lieu": "diagonal dorsal"
+       },
+       "voisines": {
+        "majeur": {
+         "g_min_cm": 0.0
+        },
+        "auriculaire": {
+         "g_min_cm": 1.5894
+        }
+       }
+      },
+      "actuel": {
+       "statut": "mesuree",
+       "exces_cm": 0.21,
+       "E_voisine_cm": 0.21,
+       "terme": "voisine",
+       "tient": false,
+       "E_peau": {
+        "exces_cm": -0.0509,
+        "rayon_cm": 0.7243,
+        "peau_cm": 0.9852,
+        "theta_deg": 300.0,
+        "lieu": "diagonal dorsal"
+       },
+       "voisines": {
+        "majeur": {
+         "g_min_cm": 0.0
+        },
+        "auriculaire": {
+         "g_min_cm": 1.591
+        }
+       }
+      }
+     },
+     "poignet_base": {
+      "station_J": [
+       37.5481,
+       -13.2106,
+       76.3333
+      ],
+      "axe": [
+       0.4902,
+       -0.222,
+       -0.8429
+      ],
+      "angle_avec_a_B_deg": 9.885,
+      "angle_avec_poignet_base_deg": 0.0,
+      "sigma_J_cm": 9.6552,
+      "sans_conge": {
+       "statut": "mesuree",
+       "exces_cm": -0.2517,
+       "E_voisine_cm": -0.2517,
+       "terme": "voisine",
+       "tient": true,
+       "E_peau": {
+        "exces_cm": -0.2646,
+        "rayon_cm": 0.8203,
+        "peau_cm": 1.295,
+        "theta_deg": 310.0,
+        "lieu": "diagonal dorsal"
+       },
+       "voisines": {
+        "majeur": {
+         "g_min_cm": 0.4617
+        },
+        "auriculaire": {
+         "g_min_cm": 0.823
+        }
+       }
+      },
+      "actuel": {
+       "statut": "mesuree",
+       "exces_cm": -0.2517,
+       "E_voisine_cm": -0.2517,
+       "terme": "voisine",
+       "tient": true,
+       "E_peau": {
+        "exces_cm": -0.2785,
+        "rayon_cm": 0.7243,
+        "peau_cm": 1.2127,
+        "theta_deg": 300.0,
+        "lieu": "diagonal dorsal"
+       },
+       "voisines": {
+        "majeur": {
+         "g_min_cm": 0.4617
+        },
+        "auriculaire": {
+         "g_min_cm": 0.823
+        }
+       }
+      }
+     },
+     "p1": {
+      "station_J": [
+       37.8286,
+       -12.9875,
+       76.4207
+      ],
+      "axe": [
+       0.4243,
+       -0.2593,
+       -0.8676
+      ],
+      "angle_avec_a_B_deg": 9.7098,
+      "angle_avec_poignet_base_deg": 4.5648,
+      "sigma_J_cm": 9.6552,
+      "sans_conge": {
+       "voisine_posee_par_base": {
+        "statut": "mesuree",
+        "exces_cm": 0.1274,
+        "E_voisine_cm": -0.6133,
+        "terme": "peau",
+        "tient": false,
+        "E_peau": {
+         "exces_cm": 0.1274,
+         "rayon_cm": 0.8203,
+         "peau_cm": 0.9029,
+         "theta_deg": 310.0,
+         "lieu": "diagonal dorsal"
+        },
+        "voisines": {
+         "majeur": {
+          "g_min_cm": 0.8994
+         },
+         "auriculaire": {
+          "g_min_cm": 0.8233
+         }
+        }
+       },
+       "voisine_posee_par_poignet_base": {
+        "statut": "mesuree",
+        "exces_cm": 0.1274,
+        "E_voisine_cm": -0.4278,
+        "terme": "peau",
+        "tient": false,
+        "E_peau": {
+         "exces_cm": 0.1274,
+         "rayon_cm": 0.8203,
+         "peau_cm": 0.9029,
+         "theta_deg": 310.0,
+         "lieu": "diagonal dorsal"
+        },
+        "voisines": {
+         "majeur": {
+          "g_min_cm": 0.8994
+         },
+         "auriculaire": {
+          "g_min_cm": 0.6378
+         }
+        }
+       }
+      },
+      "actuel": {
+       "voisine_posee_par_base": {
+        "statut": "mesuree",
+        "exces_cm": 0.0886,
+        "E_voisine_cm": -0.6133,
+        "terme": "peau",
+        "tient": false,
+        "E_peau": {
+         "exces_cm": 0.0886,
+         "rayon_cm": 0.7243,
+         "peau_cm": 0.8457,
+         "theta_deg": 300.0,
+         "lieu": "diagonal dorsal"
+        },
+        "voisines": {
+         "majeur": {
+          "g_min_cm": 0.8994
+         },
+         "auriculaire": {
+          "g_min_cm": 0.8233
+         }
+        }
+       },
+       "voisine_posee_par_poignet_base": {
+        "statut": "mesuree",
+        "exces_cm": 0.0886,
+        "E_voisine_cm": -0.4382,
+        "terme": "peau",
+        "tient": false,
+        "E_peau": {
+         "exces_cm": 0.0886,
+         "rayon_cm": 0.7243,
+         "peau_cm": 0.8457,
+         "theta_deg": 300.0,
+         "lieu": "diagonal dorsal"
+        },
+        "voisines": {
+         "majeur": {
+          "g_min_cm": 0.8994
+         },
+         "auriculaire": {
+          "g_min_cm": 0.6482
+         }
+        }
+       }
+      },
+      "station_decalee_actuel": {
+       "-0.3": {
+        "voisine_posee_par_base": {
+         "statut": "mesuree",
+         "exces_cm": 0.0882,
+         "E_voisine_cm": -0.722,
+         "terme": "peau",
+         "tient": false,
+         "E_peau": {
+          "exces_cm": 0.0882,
+          "rayon_cm": 0.7243,
+          "peau_cm": 0.8461,
+          "theta_deg": 300.0,
+          "lieu": "diagonal dorsal"
+         },
+         "voisines": {
+          "majeur": {
+           "g_min_cm": 0.9376
+          },
+          "auriculaire": {
+           "g_min_cm": 0.932
+          }
+         }
+        },
+        "voisine_posee_par_poignet_base": {
+         "statut": "mesuree",
+         "exces_cm": 0.0882,
+         "E_voisine_cm": -0.5285,
+         "terme": "peau",
+         "tient": false,
+         "E_peau": {
+          "exces_cm": 0.0882,
+          "rayon_cm": 0.7243,
+          "peau_cm": 0.8461,
+          "theta_deg": 300.0,
+          "lieu": "diagonal dorsal"
+         },
+         "voisines": {
+          "majeur": {
+           "g_min_cm": 0.9376
+          },
+          "auriculaire": {
+           "g_min_cm": 0.7385
+          }
+         }
+        }
+       },
+       "+0.3": {
+        "voisine_posee_par_base": {
+         "statut": "sans_peau_exploitable",
+         "exces_cm": null,
+         "E_voisine_cm": null,
+         "terme": null,
+         "tient": null
+        },
+        "voisine_posee_par_poignet_base": {
+         "statut": "sans_peau_exploitable",
+         "exces_cm": null,
+         "E_voisine_cm": null,
+         "terme": null,
+         "tient": null
+        }
+       }
+      }
+     },
+     "p1_loin_ipp": {
+      "statut": "p1_non_lisible",
+      "cause": "P1 non lisible sur la peau : plans complets sur moins de 0.75 cm (sous la palmure)"
+     }
+    },
+    "auriculaire": {
+     "base": {
+      "station_J": [
+       37.1301,
+       -10.915,
+       76.4877
+      ],
+      "axe": [
+       0.35,
+       -0.0276,
+       -0.9363
+      ],
+      "angle_avec_a_B_deg": 0.0,
+      "angle_avec_poignet_base_deg": 6.334,
+      "sigma_J_cm": 8.1555,
+      "sans_conge": {
+       "statut": "mesuree",
+       "exces_cm": 0.3311,
+       "E_voisine_cm": -1.3851,
+       "terme": "peau",
+       "tient": false,
+       "E_peau": {
+        "exces_cm": 0.3311,
+        "rayon_cm": 0.8203,
+        "peau_cm": 0.6992,
+        "theta_deg": 310.0,
+        "lieu": "diagonal dorsal"
+       },
+       "voisines": {
+        "annulaire": {
+         "g_min_cm": 1.5951
+        }
+       }
+      },
+      "actuel": {
+       "statut": "mesuree",
+       "exces_cm": 0.2639,
+       "E_voisine_cm": -1.3882,
+       "terme": "peau",
+       "tient": false,
+       "E_peau": {
+        "exces_cm": 0.2639,
+        "rayon_cm": 0.7499,
+        "peau_cm": 0.6961,
+        "theta_deg": 310.0,
+        "lieu": "diagonal dorsal"
+       },
+       "voisines": {
+        "annulaire": {
+         "g_min_cm": 1.5982
+        }
+       }
+      }
+     },
+     "poignet_base": {
+      "station_J": [
+       36.8367,
+       -11.1699,
+       76.3614
+      ],
+      "axe": [
+       0.4293,
+       0.0413,
+       -0.9022
+      ],
+      "angle_avec_a_B_deg": 6.334,
+      "angle_avec_poignet_base_deg": 0.0,
+      "sigma_J_cm": 8.1555,
+      "sans_conge": {
+       "statut": "mesuree",
+       "exces_cm": -0.0633,
+       "E_voisine_cm": -0.5891,
+       "terme": "peau",
+       "tient": true,
+       "E_peau": {
+        "exces_cm": -0.0633,
+        "rayon_cm": 0.8203,
+        "peau_cm": 1.0936,
+        "theta_deg": 310.0,
+        "lieu": "diagonal dorsal"
+       },
+       "voisines": {
+        "annulaire": {
+         "g_min_cm": 0.7991
+        }
+       }
+      },
+      "actuel": {
+       "statut": "mesuree",
+       "exces_cm": -0.124,
+       "E_voisine_cm": -0.5891,
+       "terme": "peau",
+       "tient": true,
+       "E_peau": {
+        "exces_cm": -0.124,
+        "rayon_cm": 0.7338,
+        "peau_cm": 1.0678,
+        "theta_deg": 315.0,
+        "lieu": "diagonal dorsal"
+       },
+       "voisines": {
+        "annulaire": {
+         "g_min_cm": 0.7991
+        }
+       }
+      }
+     },
+     "p1": {
+      "statut": "p1_non_lisible",
+      "cause": "P1 non lisible sur la peau : plans complets sur moins de 0.75 cm (sous la palmure)"
+     },
+     "p1_loin_ipp": {
+      "statut": "p1_non_lisible",
+      "cause": "P1 non lisible sur la peau : plans complets sur moins de 0.75 cm (sous la palmure)"
+     }
+    }
+   }
+  },
+  "ecart_G_D": {
+   "index": {
+    "base": {
+     "station_J_G_moins_D_cm": 0.143,
+     "dont_radio_cubital_cm": -0.0034,
+     "angle_axes_G_D_deg": 0.8381,
+     "exces_G_moins_D_sans_conge_cm": 0.0532,
+     "exces_G_moins_D_actuel_cm": 0.0432
+    },
+    "poignet_base": {
+     "station_J_G_moins_D_cm": 0.1171,
+     "dont_radio_cubital_cm": 0.0153,
+     "angle_axes_G_D_deg": 0.1121,
+     "exces_G_moins_D_sans_conge_cm": -0.0057,
+     "exces_G_moins_D_actuel_cm": -0.0215
+    },
+    "p1": {
+     "station_J_G_moins_D_cm": 0.1209,
+     "dont_radio_cubital_cm": 0.039,
+     "angle_axes_G_D_deg": 0.4836,
+     "exces_G_moins_D_sans_conge_cm": -0.0363,
+     "exces_G_moins_D_actuel_cm": -0.034
+    },
+    "p1_loin_ipp": null
+   },
+   "majeur": {
+    "base": {
+     "station_J_G_moins_D_cm": 0.3905,
+     "dont_radio_cubital_cm": -0.1326,
+     "angle_axes_G_D_deg": 7.0931,
+     "exces_G_moins_D_sans_conge_cm": -0.3408,
+     "exces_G_moins_D_actuel_cm": -0.3408
+    },
+    "poignet_base": {
+     "station_J_G_moins_D_cm": 0.0468,
+     "dont_radio_cubital_cm": 0.0192,
+     "angle_axes_G_D_deg": 0.3816,
+     "exces_G_moins_D_sans_conge_cm": -0.0088,
+     "exces_G_moins_D_actuel_cm": -0.0088
+    },
+    "p1": {
+     "station_J_G_moins_D_cm": 0.0807,
+     "dont_radio_cubital_cm": 0.0739,
+     "angle_axes_G_D_deg": 0.9739,
+     "exces_G_moins_D_sans_conge_cm": -0.0293,
+     "exces_G_moins_D_actuel_cm": -0.0351
+    },
+    "p1_loin_ipp": {
+     "station_J_G_moins_D_cm": 0.0818,
+     "dont_radio_cubital_cm": 0.0753,
+     "angle_axes_G_D_deg": 0.9901,
+     "exces_G_moins_D_sans_conge_voisine_posee_par_base_cm": -0.0962,
+     "exces_G_moins_D_sans_conge_voisine_posee_par_poignet_base_cm": -0.0285,
+     "exces_G_moins_D_actuel_voisine_posee_par_base_cm": -0.0962,
+     "exces_G_moins_D_actuel_voisine_posee_par_poignet_base_cm": -0.0352
+    }
+   },
+   "annulaire": {
+    "base": {
+     "station_J_G_moins_D_cm": 0.1949,
+     "dont_radio_cubital_cm": 0.1729,
+     "angle_axes_G_D_deg": 2.8284,
+     "exces_G_moins_D_sans_conge_cm": -0.282,
+     "exces_G_moins_D_actuel_cm": -0.314
+    },
+    "poignet_base": {
+     "station_J_G_moins_D_cm": 0.0628,
+     "dont_radio_cubital_cm": 0.0017,
+     "angle_axes_G_D_deg": 0.4186,
+     "exces_G_moins_D_sans_conge_cm": 0.0094,
+     "exces_G_moins_D_actuel_cm": 0.0094
+    },
+    "p1": {
+     "station_J_G_moins_D_cm": 0.0902,
+     "dont_radio_cubital_cm": 0.0591,
+     "angle_axes_G_D_deg": 0.6853,
+     "exces_G_moins_D_sans_conge_voisine_posee_par_base_cm": 0.0007,
+     "exces_G_moins_D_sans_conge_voisine_posee_par_poignet_base_cm": 0.0007,
+     "exces_G_moins_D_actuel_voisine_posee_par_base_cm": 0.0009,
+     "exces_G_moins_D_actuel_voisine_posee_par_poignet_base_cm": 0.0009
+    },
+    "p1_loin_ipp": null
+   },
+   "auriculaire": {
+    "base": {
+     "station_J_G_moins_D_cm": 0.5522,
+     "dont_radio_cubital_cm": -0.5169,
+     "angle_axes_G_D_deg": 8.0181,
+     "exces_G_moins_D_sans_conge_cm": -0.3672,
+     "exces_G_moins_D_actuel_cm": -0.3475
+    },
+    "poignet_base": {
+     "station_J_G_moins_D_cm": 0.0851,
+     "dont_radio_cubital_cm": -0.0458,
+     "angle_axes_G_D_deg": 0.0646,
+     "exces_G_moins_D_sans_conge_cm": -0.0683,
+     "exces_G_moins_D_actuel_cm": -0.0738
+    },
+    "p1": null,
+    "p1_loin_ipp": null
+   }
+  },
+  "asymetrie_miroir_d13_cm": 0.0579
+ },
  "ecart_G_D": {
   "index_ipp": {
    "G_moins_D_cm": -0.0061,
@@ -8506,5 +10721,5 @@
    "au_dessus_asymetrie_miroir": false
   }
  },
- "duree_s": 115.5
+ "duree_s": 149.6
 }

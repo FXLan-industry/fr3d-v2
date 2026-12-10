@@ -736,6 +736,8 @@ n'avaient pas ce contrôle (leur orientation est la radio-cubitale, § 1.5) : ri
    ni l'axe ni les butées), mais il ne fait tenir aucune d'elles ; si le dessin change dans l'axe, il sera à rechoisir.
 3. **La station des MCP** (§ 7.1, § 11.1, 3) : choisir la lecture de l'axe du métacarpien sous la paume, ou une autre
    référence (B5 posé par le recalage de la main, FR3DV2-26 § 8), avant de croire les verdicts MCP.
+   **→ § 13 (point 1)** : la cause est la lecture de `a_B` sur les bandes géodésiques de la commissure ; avec l'axe de
+   P1 lu sur des sections planes, l'écart G − D tombe sous 0,058 cm ; verdicts au § 13.5 (auriculaire non concluant).
 4. **`enveloppes.json`** n'est pas régénéré (consigne) : B5 a changé (les joues), il sera à régénérer à part, à la fin.
    **FR3DV2-27** reste bloqué derrière ce ticket.
 
@@ -763,3 +765,101 @@ paramètres de charnière** (`empreintes_charnieres.<script>`), et un contrôle 
 - **Le contrôle mord** : `TestControleMord` — un champ de `Charniere` faussé, les congés retirés (le cas réel), un hash
   altéré, une version différente, une passe surfacique périmée ou sans empreinte : chacun échoue ; l'empreinte juste
   passe.
+
+## 13. La station des MCP : d'où vient l'écart gauche / droite (point 1, mesure seule)
+
+**Constat de Pepper** (§ 7.1) : avec la définition du § 6.1, le côté gauche tient pour le majeur, l'annulaire et
+l'auriculaire, le droit non, alors que B5 est symétrique et la silhouette l'est à 0,058 cm près (§ 2). Un écart de 0,2 à
+0,4 cm entre les deux côtés vient de la mesure. **Aucune section n'a bougé pour ce point** : c'est une mesure (script
+`fr3d/blender/sections_charnieres.py`, clé `station_mcp` de l'artefact ; test `TestStationMCP`).
+
+### 13.1 Où tombe la station, et quel axe a servi
+
+Les quatre lectures publiées, par MCP et par côté (`station_mcp.<côté>.mcp.<doigt>.<lecture>` : la station de `J`,
+l'axe, l'angle avec les deux autres, le verdict avec B5 sans congé et avec B5 actuel) :
+- **`base`** — la définition du § 6.1 : la droite `(B, a_B)`, `B` = premier centroïde de la branche, `a_B` = SVD des
+  centroïdes de la branche à moins de 0,75 cm de `B` ;
+- **`poignet_base`** — l'autre lecture du § 7.1 : `(B, W_c → B)` ;
+- **`p1`** — la lecture corrigée (§ 13.3) ; **`p1_loin_ipp`** — sa variante, plans à plus de 0,5 cm de l'IPP.
+
+| MCP | `B` G − D | séparation de la branche (géodésique G / D) | `σ_J − L` G / D | `a_B` : angle G / D | `a_B` contre l'axe de P1 (G / D) | `W_c → B` contre l'axe de P1 (G / D) |
+|---|---:|---|---|---:|---|---|
+| index | 0,070 | 11,50 / 11,50 | 3,61 / 3,45 | 0,84° | 7,7° / 6,6° | 6,2° / 6,4° |
+| majeur | 0,056 | 11,50 / 11,50 | 2,98 / 2,91 | **7,09°** | 4,8° / 3,4° | 3,4° / 4,5° |
+| annulaire | 0,040 | 11,25 / 11,25 | 3,35 / 3,39 | 2,83° | 7,8° / 9,7° | 4,9° / 4,6° |
+| auriculaire | **0,272** | 10,00 / **10,25** | 3,38 / 3,70 | **8,02°** | P1 non lisible | P1 non lisible |
+
+(cm ; la peau droite est le miroir de la gauche, dans le même repère : les différences G − D se lisent directement.)
+
+### 13.2 La cause : l'axe `a_B`, lu sur les bandes géodésiques à la commissure, prolongé de 3 cm
+
+Les suspects, un par un :
+- **le sommet de base du doigt** (`B`) : symétrique à 0,04–0,07 cm pour l'index, le majeur et l'annulaire. Pour
+  l'auriculaire, 0,27 cm : la branche droite se sépare **une bande géodésique plus loin** (10,25 contre 10,00 cm ; les
+  bandes sont au pas de 0,25 cm, FR3DV2-26 § 8.2) ;
+- **le recalage de la main** : `W_c` G − D 0,074 cm ; la radio-cubitale `e_v` 1,9° entre les côtés. Trop peu pour
+  0,2 à 0,4 cm ;
+- **la ligne médiane** et **la station choisie** : c'est là. `a_B` est la droite des 3–4 centroïdes des **bandes
+  géodésiques depuis le poignet** (0,5 cm de large) des 0,75 premiers cm de la branche, c'est-à-dire à la commissure.
+  Une bande géodésique n'y est pas une section du doigt : elle est coupée par la palmure. Cet axe s'écarte de **3,4 à
+  9,7°** de l'axe de P1 lu sur la peau (§ 13.3), et **de 0,8 à 8,0° d'un côté à l'autre**. Prolongé de 2,9 à 3,7 cm sous
+  la paume (`σ_J − L`), il déplace la station de **0,14 à 0,55 cm** entre G et D (tableau 13.4) : c'est l'écart.
+
+### 13.3 La correction : l'axe de P1, lu sur des sections planes de la peau du doigt
+
+La définition ne change pas (§ 6.1 : B5 au repos, l'axe du métacarpien est le prolongement de l'axe de P1). Ce qui
+change, c'est **la lecture de l'axe de P1** sur la peau :
+- aux stations `σ` de l'IPP (`σ_J` de l'IPP de B5) à la base de la branche, au pas de 0,10 cm, **section exacte** des
+  triangles de la branche par le plan normal à l'axe courant ; on garde les **plans complets** (les 72 directions ont de
+  la peau à 1,5 cm, § 1.6) et leur **centroïde d'aire** ; droite des moindres carrés des centroïdes ; on recommence avec
+  cette droite (4 itérations depuis `a_B`) ;
+- **station** : depuis le bout (§ 1.4), par le plan complet le plus proximal (`σ_ref`, son centroïde ramené sur la
+  droite) : `P(ξ) = c_ref − (σ_J − ξ − σ_ref) · a_P1` ;
+- **P1 est lisible** si ses plans complets couvrent au moins 0,75 cm (la fenêtre de l'ancienne lecture,
+  `ETENDUE_MIN_P1_CM`) ; sinon c'est dit, et la MCP n'a pas de verdict dans cette lecture.
+
+**Ce qu'elle donne** (`station_mcp.<côté>.axes_p1`) : la peau de P1 est droite (résidu des centroïdes à la droite
+≤ 0,012 cm), la lecture converge (dernière itération ≤ 0,004°). Plans complets : index 1,0 / 1,1 cm (G / D), majeur
+1,5 / 1,6, annulaire 1,2 / 1,1. **Auriculaire : 0,3 / 0,1 cm — P1 n'est pas lisible** : la branche de peau commence
+0,66 cm (G) et 0,34 cm (D) avant l'IPP de B5, P1 est sous la palmure. (La peau des doigts est fléchie de 20 à 24° à
+l'IPP : l'axe de P2 n'est pas celui de P1, il ne peut pas le remplacer.) La variante loin de l'IPP n'est lisible que pour
+le majeur (1,0 / 1,1 cm) : son axe est à 1,0° de l'axe `p1` (G et D), et le majeur tient contre la peau (−0,26 /
+−0,23) ; son jeu aux voisines dépend alors de la lecture qui pose l'index et l'annulaire (non lisibles dans cette
+variante) : 0,28 / 0,19 cm à l'annulaire posé par `base` (D : 0,021 d'excès), 0,64 / 0,71 posé par `poignet_base`.
+
+### 13.4 L'écart G − D, avant et après
+
+| MCP | station G − D, `base` | dont radio-cubital | excès G − D, `base` | station G − D, `p1` | dont radio-cubital | excès G − D, `p1` | axes G / D, `p1` |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| index | 0,143 | −0,003 | 0,043 | 0,121 | 0,039 | **−0,034** | 0,48° |
+| majeur | **0,391** | −0,133 | **−0,341** | 0,081 | 0,074 | **−0,035** | 0,97° |
+| annulaire | 0,195 | 0,173 | **−0,314** | 0,090 | 0,059 | **0,001** | 0,69° |
+| auriculaire | **0,552** | −0,517 | **−0,348** | — | — | P1 non lisible | — |
+
+(cm ; excès avec B5 actuel, congé compris ; `station_mcp.ecart_G_D`.) **Avec la lecture corrigée, l'écart d'excès G − D
+tombe sous l'asymétrie miroir de la silhouette (0,058 cm) pour les trois MCP lisibles** ; la seconde lecture
+(`poignet_base`) est symétrique elle aussi (0,009 à 0,074 cm), mais elle suppose un métacarpien qui pointe vers le
+centre du poignet, à 3,4–6,4° de l'axe de P1 : ce n'est pas la définition.
+
+### 13.5 Le verdict des huit MCP, avec la définition corrigée
+
+Excès `E` (§ 6.1, marge 0,21), B5 actuel (congé de 0,20 cm) ; entre parenthèses, B5 sans congé (comparable au § 7.1).
+
+| MCP | G | D | tient ? | où | jeu à la voisine (G / D) | station ± 0,3 cm (G ; D) |
+|---|---:|---:|---|---|---|---|
+| index | 0,012 (0,074) | 0,046 (0,110) | **non** (G dans le bruit) | diagonal dorsal, peau | majeur 0,93 / 0,86 | −0,018 / 0,048 ; 0,005 / 0,070 — **G change** |
+| majeur | −0,331 (−0,302) | −0,296 (−0,272) | **oui** | diagonal dorsal, peau | annulaire 0,89 / 0,89 ; index 0,94 / 0,86 | −0,28 / −0,34 ; −0,28 / −0,27 |
+| annulaire | 0,090 (0,128) | 0,089 (0,127) | **non** | diagonal dorsal, peau | majeur 0,90 / 0,90 | 0,100 / sans peau ; 0,088 / sans peau |
+| auriculaire | — | — | **non concluant** : P1 non lisible | | | |
+
+- **Majeur et annulaire ne s'interpénètrent plus** : jeu 0,89–0,90 cm des deux côtés (définition : 0,34 G, 0 D).
+- **Index** : il ne tient pas, de peu (0,012 G, dans le bruit de 0,04 ; 0,046 D) — à 0,3 cm vers le bout, le gauche
+  tient. Il ne coince plus par le bord radial à 0,4–0,5 cm comme avec la définition : **0,01 à 0,05 cm**.
+- **Annulaire** : il ne tient pas, **à l'identique des deux côtés** (0,090 / 0,089) ; 0,3 cm plus profond dans la paume,
+  une face (dorsale ou palmaire) n'a plus de peau à 1,5 cm (§ 6.1 : sans peau exploitable).
+- **Auriculaire, non concluant**, avec les chiffres des deux lectures qui restent : `base` −0,084 (G) / **0,264** (D) ;
+  `poignet_base` −0,198 / −0,124. La peau ne fixe pas l'axe de son P1 (§ 13.3) ; son `B` diffère d'une bande
+  géodésique d'un côté à l'autre (§ 13.2). L'annulaire, sa voisine, est jugé avec l'auriculaire posé par chacune des
+  deux lectures : même excès (le terme est la peau, jeu à l'auriculaire 0,18–0,82 cm).
+- **Rien n'est réduit** pour les MCP, et pas l'index : ce résultat est celui qu'attendait sa réduction (décision de
+  Pepper).

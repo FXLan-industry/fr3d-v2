@@ -94,6 +94,56 @@ class Doigt:
         return O, a
 
 
+def axe_p1(doigt, sigma_ipp, a0, degagement=0.0):
+    """§ 13 (point 1) : l'axe de P1 lu sur la peau du doigt par des SECTIONS PLANES — aux stations σ de l'IPP
+    (+ degagement) à la base de la branche, au pas PAS_SECTIONS_P1_CM, section exacte des triangles de la branche par le
+    plan normal à l'axe courant, centroïde d'aire si le plan est complet (72 directions avec peau à 1,5 cm, § 1.6) ;
+    droite des moindres carrés des centroïdes ; itéré ITERATIONS_AXE_P1 fois depuis a0. Point de référence : le
+    centroïde du plan complet le plus proche de la base, ramené sur la droite, et sa distance au bout σ_ref (§ 1.4 :
+    la station se compte depuis le bout). None (avec la cause) si les plans complets couvrent moins de
+    ETENDUE_MIN_P1_CM."""
+    th = SC.thetas()
+    a, conv = a0, []
+    for _ in range(SC.ITERATIONS_AXE_P1):
+        C, sig = [], []
+        for sg in np.arange(sigma_ipp + degagement, doigt.longueur + 1e-9, SC.PAS_SECTIONS_P1_CM):
+            st = doigt.station(sg)
+            if st is None:
+                continue
+            O = st[0]
+            e1 = unit(np.cross(a, [0.0, 0.0, 1.0]))
+            e2 = np.cross(a, e1)
+            S = SC.segments_section(doigt.T, O, a)
+            if len(S) < 3:
+                continue
+            c = SC.centroide_polygone(S, O, e1, e2)
+            if np.isnan(SC.rayons_plan(S, c, e1, e2, th, SC.RAYON_MAX_PEAU_CM, premier=True)).any():
+                continue
+            C.append(c)
+            sig.append(float(sg))
+        if len(C) < 3 or max(sig) - min(sig) < SC.ETENDUE_MIN_P1_CM - 1e-9:
+            return None, {"cause": "P1 non lisible sur la peau : plans complets sur moins de "
+                                   f"{SC.ETENDUE_MIN_P1_CM} cm (sous la palmure)",
+                          "plans_complets": len(C),
+                          "etendue_cm": r4(max(sig) - min(sig)) if sig else 0.0,
+                          "sigma_ipp_cm": r4(sigma_ipp), "longueur_branche_cm": r4(doigt.longueur)}
+        C = np.array(C)
+        m = C.mean(0)
+        _, _, vt = np.linalg.svd(C - m)
+        an = unit(vt[0])
+        if an @ (doigt.ligne[-1] - doigt.ligne[0]) < 0:
+            an = -an
+        conv.append(math.degrees(math.acos(min(1.0, abs(float(an @ a))))))
+        a = an
+    sig = np.array(sig)
+    i = int(np.argmax(sig))
+    cref = m + ((C[i] - m) @ a) * a
+    res = np.linalg.norm((C - m) - np.outer((C - m) @ a, a), axis=1)
+    return {"a": a, "c_ref": cref, "sigma_ref": float(sig[i])}, {
+        "plans_complets": int(len(C)), "sigma_cm": [r4(sig.min()), r4(sig.max())], "etendue_cm": r4(sig.max() - sig.min()),
+        "residu_max_cm": r4(res.max()), "convergence_deg": [r4(x) for x in conv]}
+
+
 def axes_plan(a, e_l):
     e1 = unit(e_l - (e_l @ a) * a)
     return e1, np.cross(e1, a)
@@ -193,7 +243,8 @@ def mesurer_cote(co, tri, ds, bouts_ref, cote, p0):
     toutes_aretes = np.concatenate([d.aretes for d in doigts.values()])
     out["aretes_peau_locale_mediane_cm"] = r4(np.median(toutes_aretes))
     out["aretes_peau_locale_p95_cm"] = r4(np.percentile(toutes_aretes, 95))
-    ctx = Contexte(co, tri, doigts, W_c, a_ab, cote)
+    ctx = Contexte(co, tri, doigts, W_c, a_ab, cote,
+                   sigma_ipp={c["doigt"]: c["sigma_J"] for c in chs if c["joint"] == "ipp" and c["doigt"] != "pouce"})
     out["aretes_main_mediane_cm"] = r4(np.median(ctx.aretes_main))
     out["aretes_main_p95_cm"] = r4(np.percentile(ctx.aretes_main, 95))
     out["aretes_main_nombre"] = int(len(ctx.aretes_main))
@@ -304,7 +355,7 @@ class Contexte:
     """La peau d'un côté, lue une fois : branches, main, repère de la main (§ 6.2), triangles de la main avec l'indice
     de leur branche (−1 : paume, commissure)."""
 
-    def __init__(self, co, tri, doigts, W_c, a_ab, cote):
+    def __init__(self, co, tri, doigts, W_c, a_ab, cote, sigma_ipp=None):
         self.cote = cote
         self.doigts = doigts
         self.W_c = W_c
@@ -332,14 +383,27 @@ class Contexte:
         for f, d in doigts.items():
             _, aB = d.station(d.longueur)
             self.base_axe[f] = (d.ligne[0], aB)
+        # § 13 : l'axe de P1 lu sur des sections planes (doigts longs), et sa variante loin de l'IPP
+        self.p1, self.p1_info = {}, {}
+        for f in ("index", "majeur", "annulaire", "auriculaire"):
+            if sigma_ipp is None:
+                continue
+            for lab, dg in (("p1", 0.0), ("p1_loin_ipp", SC.DEGAGEMENT_IPP_P1_CM)):
+                x, info = axe_p1(doigts[f], sigma_ipp[f], self.base_axe[f][1], dg)
+                self.p1[(f, lab)] = x
+                self.p1_info[(f, lab)] = info
 
     def k_porte(self, ch, a_plan):
         """§ 6.2 / § 10 : l'axe de la charnière de B5 porté sur la peau par le repère de la main, projeté dans le plan."""
         return unit(axes_plan(a_plan, self.R @ ch["k"])[0])
 
 
-def station_prolongee(ctx, f, sigma, axe=None):
-    """§ 6.1 : station au-delà de la commissure, le long de l'axe du métacarpien (B, a_B)."""
+def station_prolongee(ctx, f, sigma, axe=None, lecture="base"):
+    """§ 6.1 : station au-delà de la commissure, le long de l'axe du métacarpien (B, a_B). § 13 : lecture « p1 » /
+    « p1_loin_ipp » = le long de l'axe de P1 lu sur des sections planes, depuis son point de référence (c_ref, σ_ref)."""
+    if lecture in ("p1", "p1_loin_ipp"):
+        x = ctx.p1[(f, lecture)]
+        return x["c_ref"] - (sigma - x["sigma_ref"]) * x["a"], x["a"]
     B, aB = ctx.base_axe[f]
     if axe is not None:
         aB = axe
@@ -347,21 +411,27 @@ def station_prolongee(ctx, f, sigma, axe=None):
     return B - (sigma - d.longueur) * aB, aB
 
 
-def preparer_mcp(ctx, ch, xi, dec=0.0, axe_alt=False):
-    """§ 6.1 : pour chaque plan, centre P(ξ), repère, s(θ) vers la peau de la main (nan = intérieur de la paume)."""
+LECTURES_MCP = ("base", "poignet_base", "p1", "p1_loin_ipp")   # § 13 : définition § 6.1, 2e lecture § 7.1, corrigée
+
+
+def preparer_mcp(ctx, ch, xi, dec=0.0, axe_alt=False, lecture="base"):
+    """§ 6.1 : pour chaque plan, centre P(ξ), repère, s(θ) vers la peau de la main (nan = intérieur de la paume).
+    lecture (§ 13) : « base » (la définition), « poignet_base » (= axe_alt), « p1 », « p1_loin_ipp »."""
     f = ch["doigt"]
     B, aB = ctx.base_axe[f]
+    if lecture == "poignet_base":
+        axe_alt, lecture = True, "base"
     axe = unit(B - ctx.W_c) if axe_alt else aB
     th = SC.thetas()
     plans_ = []
     for x in xi:
-        P, a = station_prolongee(ctx, f, ch["sigma_J"] - x + dec, axe)
+        P, a = station_prolongee(ctx, f, ch["sigma_J"] - x + dec, axe, lecture)
         e1 = ctx.k_porte(ch, a) if f == "pouce" else axes_plan(a, ctx.e_v)[0]
         e2 = np.cross(e1, a)
         S = SC.segments_section(ctx.T_main, P, a)
         s = SC.rayons_plan(S, P, e1, e2, th, SC.RAYON_MAX_PEAU_CM, premier=True)
         plans_.append({"O": P, "a": a, "e1": e1, "e2": e2, "s": s})
-    P0, a0 = station_prolongee(ctx, f, ch["sigma_J"] + dec, axe)
+    P0, a0 = station_prolongee(ctx, f, ch["sigma_J"] + dec, axe, lecture)
     e10 = ctx.k_porte(ch, a0) if f == "pouce" else axes_plan(a0, ctx.e_v)[0]
     return {"plans": plans_, "pose": (P0, a0, e10)}
 
@@ -402,6 +472,123 @@ def evaluer_mcp(prep, ch, h, m, voisines):
     out["exces_cm"] = max(xp["exces_cm"], Ev)
     out["terme"] = "voisine" if Ev > xp["exces_cm"] else "peau"
     out["tient"] = out["exces_cm"] <= 0.0
+    return out
+
+
+LONGS = ("index", "majeur", "annulaire", "auriculaire")
+
+
+def _angle(a, b):
+    return math.degrees(math.acos(min(1.0, abs(float(unit(a) @ unit(b))))))
+
+
+def station_mcp(rv, m):
+    """§ 13 (point 1) : la station et l'axe des huit MCP des doigts longs, des deux côtés, pour chaque lecture de l'axe
+    du métacarpien (LECTURES_MCP), et le verdict (§ 6.1) avec B5 sans congé (comparable au § 7.1) et B5 actuel. Aucune
+    section ne bouge : c'est une mesure. La voisine d'une MCP dont P1 n'est pas lisible est posée par les deux autres
+    lectures (« base », « poignet_base ») : les deux verdicts sont publiés."""
+    from fr3d.articulations import b5_main as B5
+    out = {"lectures": {"base": "§ 6.1 (définition) : (B, a_B), a_B = SVD des centroïdes des bandes géodésiques à "
+                                "0,75 cm de la base de la branche",
+                        "poignet_base": "§ 7.1 (2e lecture) : (B, W_c -> B)",
+                        "p1": "§ 13 (corrigée) : axe de P1 lu sur des sections planes de la peau du doigt, de l'IPP à "
+                              "la base de la branche ; station depuis le bout par le plan complet le plus proximal",
+                        "p1_loin_ipp": f"§ 13 (variante) : idem, plans à plus de {SC.DEGAGEMENT_IPP_P1_CM} cm de l'IPP"}}
+    P0s = {}
+    for cote, (r, chs) in rv.items():
+        ctx = r.ctx
+        cb = "L" if cote == "G" else "R"
+        geos = {"sans_conge": r.by0, "actuel": {c["nom"]: c for c in SC.toutes(cb, B5.PARAMS)}}
+        o = {"axes_p1": {f"{f}/{lab}": ctx.p1_info[(f, lab)] for (f, lab) in ctx.p1_info},
+             "e_v_radio_cubitale": [r4(x) for x in ctx.e_v], "W_c": [r4(x) for x in ctx.W_c], "mcp": {}}
+
+        def preps_pour(lec, dec=0.0):
+            pr = {}
+            for f in LONGS:
+                ch = r.by0[f"{f}_mcp"]
+                if lec in ("p1", "p1_loin_ipp") and ctx.p1[(f, lec)] is None:
+                    pr[f] = None
+                else:
+                    pr[f] = preparer_mcp(ctx, ch, SC.plans(ch), dec=dec, lecture=lec)
+            return pr
+
+        def evaluer(pr, f, by, repli=None):
+            ch = by[f"{f}_mcp"]
+            h = SC.rayons_charniere(ch, SC.plans(r.by0[f"{f}_mcp"]))
+            vs = {}
+            for v in VOISINES[f]:
+                if pr[v] is not None:
+                    vs[v] = (pr[v], by[f"{v}_mcp"])
+                elif repli is not None:
+                    vs[v] = (repli[v], by[f"{v}_mcp"])
+            x = evaluer_mcp(pr[f], ch, h, m, vs)
+            keep = {"statut": x.get("statut"), "exces_cm": x.get("exces_cm"), "E_voisine_cm": x.get("E_voisine_cm"),
+                    "terme": x.get("terme"), "tient": x.get("tient")}
+            if x.get("statut") == "mesuree":
+                keep["E_peau"] = {k: x["E_peau"][k] for k in ("exces_cm", "rayon_cm", "peau_cm", "theta_deg")}
+                keep["E_peau"]["lieu"] = SC.lieu(x["E_peau"]["theta_deg"])
+                keep["voisines"] = {k: {"g_min_cm": v["g_min_cm"]} for k, v in x["voisines"].items()}
+            return resume(keep)
+
+        repli = {lab: preps_pour(lab) for lab in ("base", "poignet_base")}
+        for lec in LECTURES_MCP:
+            pr = repli[lec] if lec in repli else preps_pour(lec)
+            sens = {d: preps_pour(lec, d) for d in (-SC.DECALAGE_STATION_CM, SC.DECALAGE_STATION_CM)} \
+                if lec == "p1" else {}
+            for f in LONGS:
+                e = o["mcp"].setdefault(f, {}).setdefault(lec, {})
+                if pr[f] is None:
+                    e.update({"statut": "p1_non_lisible", "cause": ctx.p1_info[(f, lec)]["cause"]})
+                    continue
+                P0, a0, _ = pr[f]["pose"]
+                B, aB = ctx.base_axe[f]
+                P0s[(cote, f, lec)] = (P0, a0)
+                e["station_J"] = [r4(x) for x in P0]
+                e["axe"] = [r4(x) for x in a0]
+                e["angle_avec_a_B_deg"] = r4(_angle(a0, aB))
+                e["angle_avec_poignet_base_deg"] = r4(_angle(a0, B - ctx.W_c))
+                e["sigma_J_cm"] = r4(r.by0[f"{f}_mcp"]["sigma_J"])
+                manque = [v for v in VOISINES[f] if pr[v] is None]
+                for g, by in geos.items():
+                    if manque:
+                        e[g] = {f"voisine_posee_par_{lab}": evaluer(pr, f, by, repli[lab]) for lab in repli}
+                    else:
+                        e[g] = evaluer(pr, f, by)
+                if sens:
+                    e["station_decalee_actuel"] = {}
+                    for d, prd in sens.items():
+                        if prd[f] is None:
+                            continue
+                        if any(prd[v] is None for v in VOISINES[f]):
+                            x = {f"voisine_posee_par_{lab}": evaluer(prd, f, geos["actuel"],
+                                                                      {**repli[lab]}) for lab in repli}
+                        else:
+                            x = evaluer(prd, f, geos["actuel"])
+                        e["station_decalee_actuel"][f"{d:+.1f}"] = x
+            journal(f"{cote} § 13 lecture {lec} faite")
+        out[cote] = o
+    # écart G − D (la peau droite est le miroir : même repère), par lecture
+    gd = {}
+    for f in LONGS:
+        for lec in LECTURES_MCP:
+            if (("G", f, lec) not in P0s) or (("D", f, lec) not in P0s):
+                gd.setdefault(f, {})[lec] = None
+                continue
+            (Pg, ag), (Pd, ad) = P0s[("G", f, lec)], P0s[("D", f, lec)]
+            ev = unit(np.array(out["G"]["e_v_radio_cubitale"]) + np.array(out["D"]["e_v_radio_cubitale"]))
+            x = {"station_J_G_moins_D_cm": r4(np.linalg.norm(Pg - Pd)),
+                 "dont_radio_cubital_cm": r4(float((Pg - Pd) @ ev)),
+                 "angle_axes_G_D_deg": r4(_angle(ag, ad))}
+            for g in ("sans_conge", "actuel"):
+                eg, ed = out["G"]["mcp"][f][lec][g], out["D"]["mcp"][f][lec][g]
+                paires = ({"": (eg, ed)} if "exces_cm" in eg else
+                          {f"_{k}": (eg[k], ed[k]) for k in eg if k in ed})   # voisine posée par repli
+                for suf, (u, w) in paires.items():
+                    if u.get("exces_cm") is not None and w.get("exces_cm") is not None:
+                        x[f"exces_G_moins_D_{g}{suf}_cm"] = r4(u["exces_cm"] - w["exces_cm"])
+            gd.setdefault(f, {})[lec] = x
+    out["ecart_G_D"] = gd
+    out["asymetrie_miroir_d13_cm"] = SC.ASYMETRIE_MIROIR_D13_CM
     return out
 
 
@@ -750,6 +937,7 @@ def main():
         rv[cote] = (Revision2(ctx, chs, peau), chs)
     art["anomalies_rayons"] = anomalies_rayons(chs_g)
     art["revision2"] = revision2(rv, a.sans_conge)
+    art["station_mcp"] = station_mcp(rv, art["revision2"]["marge_cm"])   # § 13 (point 1)
     # écart G − D de l'excès (marge retenue), contre l'asymétrie miroir de Dummy 13
     k = f"{SC.MARGE_PASSE1_CM:.2f}"
     gd = {}

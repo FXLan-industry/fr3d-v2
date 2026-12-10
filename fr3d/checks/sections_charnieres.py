@@ -33,6 +33,14 @@ MARGES_PASSE1_CM = (0.0, 0.10, 0.21, 0.31, 0.35)
 # information. Les doigts longs n'ont jamais eu ce seuil (orientation = la radio-cubitale, § 1.5).
 SEUIL_ORIENTATION_SECTION_DEG = {"pouce": None}
 PAS_ORIENTATION_DEG = 5.0        # § 1.5 : balayage des orientations de la charnière autour de son axe
+# § 13 (FR3DV2-30, point 1) : l'axe du métacarpien sous la paume = l'axe de P1 (B5 au repos : même droite), LU SUR LA
+# PEAU DE P1 par des sections planes (centroïdes d'aire des plans complets, droite des moindres carrés, itérée), et non
+# plus sur les centroïdes des bandes géodésiques des 0,75 premiers cm de la branche (biaisés par la commissure).
+PAS_SECTIONS_P1_CM = 0.10        # stations de P1 sur la peau, de l'IPP à la base de la branche
+ITERATIONS_AXE_P1 = 4            # plan normal à l'axe courant -> centroïdes -> nouvel axe (convergence publiée)
+# P1 est lisible si ses plans complets couvrent au moins la fenêtre de l'ancienne lecture (0,75 cm) ; sinon, dit
+ETENDUE_MIN_P1_CM = DEMI_FENETRE_AXE_CM
+DEGAGEMENT_IPP_P1_CM = 0.5       # variante publiée : plans à plus de 0,5 cm de l'IPP (la peau y plie)
 TYPES_CHARNIERE = ("axe", "joue_c", "joue_r", "pont", "tenon", "bec_flexion", "bec_extension")
 CHARNIERES = tuple((d, j) for d in B5.DOIGTS for j in B5.JOINTS) + (("pouce", "mcp"), ("pouce", "ip"))
 
