@@ -99,8 +99,8 @@ marqueurs tombent (§ 1.4).
 | auriculaire | **contrat** : `test_opposition_pouce_auriculaire_aux_trois_longueurs` (ligne 491), B5 5 bis | la cible |
 
 Le majeur n'a jamais été mesuré. Il est ajouté **pour lecture** parce que l'arche le laisse fixe (§ 2.2) : il dit si
-un trou s'ouvre entre l'index (qui passe) et l'annulaire (qui passera). En faire un contrat est un choix de Pepper
-(§ 4).
+un trou s'ouvre entre l'index (qui passe) et l'annulaire (qui passera). **Décidé (§ 4, point 3) : lecture seulement,
+pas de contrat.**
 
 **Ce qui est ajouté, pour diagnostic (hors contrat)** : le résidu publié aussi **en vecteur**, dans le repère de la
 paume (u vers les doigts, v côté cubital, w palmaire), et la liste des bornes actives de la pose rendue. C'est ce qui
@@ -124,7 +124,7 @@ dit **dans quelle direction** le bout du doigt visé doit aller (vers w, vers �
 - **Longueurs** : × 0,9 / × 1,0 / × 1,1 de `longueur_main` (`B5.avec_longueur`).
 
 **Ce qui change : l'angle d'arche dans la pose.** L'arche (§ 2.2) ajoute un degré de liberté au doigt visé. Le
-solveur doit dire comment il le pose. Trois options, **le choix est à Pepper** :
+solveur doit dire comment il le pose. Trois options ; **décidé (§ 4, point 1) : (A)** :
 
 - **(A) couplé au `t` du doigt visé** (recommandée) : l'angle d'arche est une fonction fixe de `t`, écrite comme les
   couplages existants (choix de conception, borné par sa butée) — le doigt visé « fléchit vers le pouce » en une seule
@@ -161,8 +161,8 @@ angle d'arche** qui rend chaque opposition conforme, et donc la butée qu'il fau
 sort de la butée de l'arche passerait `controle_pince_dans_butees`. Un test rouge l'exige (une pose d'arche hors
 butée fait échouer le contrôle), écrit **avant** la géométrie.
 
-**Question ouverte (Pepper)** : la marge de 5° du § 10.11 s'applique-t-elle aussi à la butée de l'arche (l'opposition
-cherchée dans un domaine d'arche réduit de 5°) ? Par analogie avec la CMC du pouce, oui ; ce document ne le décide pas.
+**Décidé (§ 4, point 2)** : la marge de 5° du § 10.11 s'applique aussi à la butée de l'arche — l'opposition est
+cherchée dans un domaine d'arche réduit de 5°, comme pour la CMC du pouce.
 
 ### 1.4 Les deux tests de `test_main.py` (lignes 482 et 491) — ce qu'ils vérifient, pourquoi ils échouent, quand ils passent
 
@@ -351,7 +351,7 @@ celui-ci ; aucun paramètre de B5 ne change) :
 1. Ce document (seul).
 2. M0 à M5, et la lecture de la MCP de l'auriculaire (§ 3), **mesures seules**, chiffres publiés dans une section
    ajoutée à ce document.
-3. Décisions de Pepper (§ 4).
+3. Décisions de Pepper (§ 4) — sept points décidés le 2026-12-11 ; axes et rapport CMC 4 / 5 après les mesures.
 4. La méthode de la géométrie retenue (axes, couplage, butées, coupe de la plaque, tests rouges de la butée d'arche et
    de l'extension de `domaines`), commitée **avant** son code.
 5. Empreinte v4 (§ 2.5, si retenue), avec sa régénération.
@@ -428,20 +428,54 @@ Aucun seuil nouveau : ce sont ceux de FR3DV2-30 § 13.
 
 ---
 
-## 4. Ce qui reste ouvert — les choix de Pepper
+## 4. Les décisions de Pepper (2026-12-11), et ce qui reste ouvert
 
-1. **Comment l'arche entre dans l'opposition** : couplée au `t` du doigt visé (A, recommandée, 4 inconnues), 5ᵉ
-   inconnue (B), ou autre (§ 1.2) ; et si couplée, le rapport.
-2. **La marge de 5° sur la butée d'arche** dans la recherche (§ 1.3).
-3. **Le majeur** : lecture seulement, ou contrat (§ 1.1).
-4. **La géométrie** : obliquité des axes CMC 4 / 5, rapport `r` entre CMC 4 et CMC 5, butées (après M2 et la source
-   M5) ; coupe de la plaque de paume (après M3).
-5. **L'empreinte v4** `ossature_main` avant la géométrie (§ 2.5, point 2).
-6. **Les enveloppes et l'arche** : `a` = 0 dans les poses d'enveloppe (dette) ou l'arche balayée ; segment des nouveaux
-   os (§ 2.5, point 4).
-7. **Le poing** sous l'option A : accepter qu'il change (et le republier), ou découpler l'arche dans le poing.
-8. **La MCP de l'auriculaire** si la lecture reste illisible : (α) provisoire documentée, ou (β) règle de conception
-   (§ 3.4).
+Les sept points ci-dessous étaient des questions ouvertes ; ils sont **décidés**. Chacun avec sa conséquence sur la
+suite du ticket. Les sections qui posaient la question (§ 1.1, § 1.2, § 1.3, § 2.5, § 3.4) se lisent désormais à la
+lumière de cette liste : là où elles disent « le choix est à Pepper », c'est ici qu'il est fait.
+
+1. **Couplage — option (A) retenue** (§ 1.2) : l'arche est **couplée à la flexion du doigt visé** ; le solveur garde
+   **4 inconnues**. Raison : c'est la logique du corps — le métacarpien cubital suit la flexion du doigt quand il va
+   vers le pouce. *Conséquences* : `test_memes_inconnues_et_meme_residu` et `test_orientation_axiale_pas_un_degre_de_liberte`
+   (`len(bornes_pince()) == 4`) restent vrais sans être touchés ; la pince n'est pas affectée ; le rapport de couplage
+   (angle d'arche en fonction de `t`) est un paramètre de conception, fixé au commit de méthode de la géométrie, après
+   les mesures. Les lectures M2 / M3 posent l'arche **à angle fixé** (grille), ce qui n'est pas le couplage : elles
+   disent quel angle il faut, le couplage dira comment on y arrive.
+2. **Marge de 5° sur la butée d'arche** (§ 1.3) : même règle que la CMC du pouce — l'opposition se cherche dans le
+   domaine d'arche **réduit de 5°**. *Conséquence* : la butée d'arche à écrire est **au moins** le plus petit angle
+   conforme de M2 + 5° ; `bornes_pince` / la recherche portent la réduction, `domaines` garde la butée anatomique.
+3. **Majeur en lecture seule, pas de contrat** (§ 1.1) : le **rayon 3 reste fixe avec l'index** — c'est la voûte de la
+   main. *Conséquence* : M1 est publié sans test ; aucune pièce du majeur ne change d'os ; la coupe de la plaque est
+   entre le rayon 3 et le rayon 4.
+4. **Axes et rapport CMC 4 / 5** : décidés **après les mesures M2 à M5**, sur **source anatomique citée** (auteur,
+   tableau ou page). Contrainte posée dès maintenant : **la CMC 5 est plus mobile que la CMC 4, jamais l'inverse**
+   (`r` ≤ 1 dans `CMC 4 = r · a`, § 2.2). *Conséquence* : aucune obliquité, aucun rapport, aucune butée n'est écrite
+   avant que le tableau M2–M5 ne soit publié ; M2 balaie l'obliquité, elle ne la choisit pas.
+5. **Empreinte v4** `ossature_main` (§ 2.5, point 2) : **validée, et déjà faite** (§ 6 : `d2ed6d1`, `599db57`,
+   `1e605ff`).
+6. **Enveloppes** (§ 2.5, points 1 et 3) : **une régénération dans chaque commit de géométrie d'arche** (la
+   régénération « sur main tel quel » est faite, § 6.3). *Conséquence* : les mesures M0–M5, qui ne touchent pas B5, ne
+   régénèrent rien. *Ce que la décision ne tranche pas* : le point 4 du § 2.5 (dans les poses d'enveloppe, `a` = 0 —
+   dette dite — ou l'arche balayée comme une articulation de plus ; segment des os nouveaux) reste à fixer avec la
+   méthode de la géométrie.
+7. **MCP de l'auriculaire** (§ 3.4) : reste **provisoire à 0,87** pendant tout le ticket ; promue en **règle de
+   conception (β) seulement à la fin**, si les poses d'arche gardent le jeu de **0,03 cm** et **aucune pièce sous
+   0,10 cm**. *Conséquence* : la lecture du § 3 est faite et publiée (étape 2) mais elle **ne change pas** `s` dans ce
+   ticket ; le test d'égalité des deux facteurs (β) s'écrit au dernier commit, si la condition tient.
+
+**Reste ouvert** (pas dans les sept) : **le poing** sous l'option (A) — accepter qu'il change (et le republier), ou
+découpler l'arche dans le poing (§ 2.3).
+
+### 4.1 Règle du comparateur : les durées n'entrent jamais dans une comparaison de contenu
+
+Toute comparaison « contenu identique » d'un artefact régénéré (`enveloppes.json`, `mesures_*.json`, …) avec sa version
+précédente **exclut explicitement** les durées de calcul (`duree_s`, `durees/*`, toute feuille `*_s` qui mesure un
+temps d'horloge) **dans le comparateur lui-même** : liste d'exclusion écrite dans le code, publiée avec son résultat
+(« n feuilles exclues : durées »), et le verdict calculé sur le reste. On ne trie pas les écarts à la main après coup.
+Origine : la régénération du § 6.3 a produit **137 écarts, tous des durées** — triés à la main ; une durée n'est pas
+un contenu (elle varie d'un passage à l'autre sans que rien ne change), et un tri à la main peut laisser passer un écart
+de contenu au milieu de cent durées. Le comparateur de la prochaine régénération (commit de géométrie) est versionné
+dans le dépôt avec cette exclusion.
 
 ## 5. Ce que ce document ne fait pas
 
