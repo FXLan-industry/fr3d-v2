@@ -1412,3 +1412,85 @@ rapproche de l'axe (P2 part à 0,18 de J au lieu de 0,28 ; P1 s'arrête à 0,31 
 leurs bords palmaires se frôlent. Positif, au-dessus du seuil de contact (0,001 cm), aucune interpénétration (poing,
 butées). Accepté pour la même raison que le § 15.7 (aucun jeu minimal dans le projet) ; à revoir si Pepper en fixe un
 — l'agrandir demanderait d'écarter P2 de l'axe (`jeu_phalange`), donc d'agrandir la lame et le pont.
+
+**Suite (§ 18) : Pepper fixe un jeu minimal ; les §§ 15.7 et 17.6 ne sont plus des points surveillés acceptés.**
+
+## 18. Le jeu minimal : 0,03 cm entre deux pièces en mouvement relatif (règle de Pepper)
+
+### 18.1 La règle
+
+- **Jeu minimal = 0,03 cm** (`fr3d.checks.jeux.JEU_MINIMAL_CM`) : le plus petit jeu
+  déjà dessiné dans B5 (son jeu radial) et le jeu unique de la charnière compacte (§ 17).
+- Il s'applique **entre deux pièces en mouvement relatif** l'une par rapport à l'autre, **sur toute l'amplitude** de
+  la charnière (de la butée d'extension à la butée de flexion), pas seulement au repos.
+- Le seuil est **inclusif** : 0,03 passe (les jeux de la compacte sont pile au seuil). Seule tolérance : l'arrondi des
+  flottants (`TOLERANCE_FLOTTANTE_CM` = 1e-9 cm).
+- **Le seuil de 0,001 cm (`fr3d.checks.main.PLANCHER_CM`) reste ce qu'il est : un détecteur de contact** (une
+  distance lue sous lui compte comme un contact, précision float32), **pas un jeu**. Les deux ne se confondent pas :
+  0,009 cm n'est pas un contact (> 0,001) et il est sous le jeu minimal (< 0,03).
+
+### 18.2 Le contrôle, écrit depuis la définition (`fr3d.checks.jeux`, `tests/test_jeu_minimal.py`)
+
+Comme l'empreinte (§ 12), aucune liste de cas :
+- **les charnières** sont celles que `b5_main.charniere` construit en montant la main (espion, comme
+  `signature_charnieres`) — une charnière ajoutée demain est balayée sans qu'on touche au contrôle
+  (`test_charnieres_lues_sur_leur_construction` en ajoute une et la voit) ;
+- **leurs pièces et leur amplitude** sont les arguments de cet appel : os proximal, os distal, butées dessinées ;
+  l'amplitude balayée est [−extension ; +flexion], grille de 5° bornes comprises, puis affinage (section dorée, 0,05°)
+  autour du minimum de chaque paire ;
+- **les paires** : une pièce portée par l'os distal ou un os qu'il porte, l'autre non — toutes les pièces de la main
+  entrent (phalanges, paume, autres doigts), pas seulement la charnière ;
+- **une seule exclusion, par construction** : les surfaces de butée de la charnière balayée (ses becs contre son
+  pont), qui se touchent à la butée — c'est la définition de la butée (`controle_butees`), pas un jeu ;
+- **la distance** est celle des maillages (`fr3d.checks.distances.distance_min`), la même que les mesures publiées
+  (§ 15.7, § 17.6) ; **à l'axe**, le jeu radial est lu sur les pièces, par les rayons de leurs sommets autour de l'axe
+  (plus petit rayon de l'alésage − plus grand rayon de l'axe) : sur l'alésage (concave), la lecture de maillage varie
+  avec la phase des deux polygones entre le jeu dessiné et ce jeu moins la flèche de corde ; la flèche reste couverte
+  par la règle de l'axe de `controles_propres` (jeu radial > 2 × flèche) ;
+- **le message** nomme la charnière, le côté, les deux pièces et l'angle (« à tout angle » pour l'axe, qui tourne
+  sur lui-même).
+
+`test_le_controle_mord` : un jeu axial de 0,02 cm (tenon / joues) est vu et nommé, et les becs / pont ne le sont pas.
+
+### 18.3 Le test sur l'état de départ (`c8734a4`), avant toute correction
+
+`python -m unittest tests.test_jeu_minimal` — 4 tests, 83 s, **1 échec** : `test_jeu_minimal_sur_toute_l_amplitude`,
+**30 paires sous 0,03 cm** (15 par côté, gauche = droite au chiffre près). **Il trouve d'autres cas que les deux
+attendus** (ils sont dans le périmètre) :
+
+| # | charnière | pièce mobile / pièce fixe | jeu (G = D) | angle | attendu ? |
+|---|---|---|---:|---:|---|
+| 1 | index IPP (`s` 0,74) | P2 / joue c, P2 / joue r | **0,0090** | toute l'amplitude (lu à −0,5°) | **oui** (§ 15.7) |
+| 2 | annulaire IPP (`s` 0,74) | P2 / joue c, P2 / joue r | **0,0090** | idem | **oui** (§ 15.7) |
+| 3 | auriculaire IPP (compacte) | P2 / P1 | **0,0081** | 100,5° (butée de flexion) | **oui** (§ 17.6) |
+| 4 | annulaire MCP (`s` 0,87) | P1 / joue c, P1 / joue r | 0,0245 | toute l'amplitude | **non** |
+| 5 | auriculaire MCP (`s` 0,87, provisoire) | P1 / joue c, P1 / joue r | 0,0245 | toute l'amplitude | **non** |
+| 6 | index IPP, annulaire IPP (0,74) | tenon / axe (jeu radial) | 0,0222 | à tout angle | **non** |
+| 7 | majeur IPP (0,81) | tenon / axe | 0,0243 | à tout angle | **non** |
+| 8 | IP du pouce (0,82) | tenon / axe | 0,0246 | à tout angle | **non** |
+| 9 | annulaire MCP, auriculaire MCP (0,87) | tenon / axe | 0,0261 | à tout angle | **non** |
+
+Les cas 4 à 9 viennent tous de l'échelle (§ 15) : l'homothétie réduit l'écart des joues (`j0·s`) et le jeu radial
+(0,03·s), pas le rayon des phalanges ni le jeu minimal. Le cas 4/5 est celui du § 15.7 à la MCP (P1, rayon 0,28,
+contre `j0·s` = 0,3045) ; le jeu radial réduit était écrit au § 15.7 (« 0,022 à 0,74, acceptés avec l'échelle ») —
+accepté tant qu'aucun jeu minimal n'existait. La compacte passe partout, à 0,0300 pile (lame / joues, phalange
+distale / joues, becs / joues et phalanges), comme Pepper l'a posé ; le tenon / pont de la compacte : 0,03006.
+
+Sortie du test (extrait ; la liste entière a la même forme) :
+
+```
+AssertionError: 30 paire(s) sous le jeu minimal de 0.03 cm :
+  index_ipp (L) : jeu 0.0090 cm < 0.03 entre index_p2 et index_ipp_joue_c, à -0.50°
+  index_ipp (L) : jeu 0.0090 cm < 0.03 entre index_p2 et index_ipp_joue_r, à -0.50°
+  annulaire_mcp (L) : jeu 0.0245 cm < 0.03 entre annulaire_p1 et annulaire_mcp_joue_c, à -0.50°
+  annulaire_ipp (L) : jeu 0.0090 cm < 0.03 entre annulaire_p2 et annulaire_ipp_joue_c, à -0.50°
+  auriculaire_mcp (L) : jeu 0.0245 cm < 0.03 entre auriculaire_p1 et auriculaire_mcp_joue_c, à -0.50°
+  auriculaire_ipp (L) : jeu 0.0081 cm < 0.03 entre auriculaire_p2 et auriculaire_p1, à 100.50°
+  index_ipp (L) : jeu radial 0.0222 cm < 0.03 entre index_ipp_tenon et index_ipp_axe, à tout angle (rotation autour de l'axe)
+  majeur_ipp (L) : jeu radial 0.0243 cm < 0.03 entre majeur_ipp_tenon et majeur_ipp_axe, à tout angle (rotation autour de l'axe)
+  pouce_ip (L) : jeu radial 0.0246 cm < 0.03 entre pouce_ip_tenon et pouce_ip_axe, à tout angle (rotation autour de l'axe)
+  … (et les mêmes, côté R)
+```
+
+(Les jeux P2 / joues et P1 / joues ne dépendent pas de l'angle — la phalange tourne autour de l'axe, parallèle aux
+faces des joues ; le premier angle de la grille, −0,5°, est rapporté.)
