@@ -106,14 +106,15 @@ class TestLigneDeBase(unittest.TestCase):
             self.assertIn(p, co.sommes_ligne_de_base(RACINE, co.ligne_de_base(p)), p)
             self.assertTrue((RACINE / co.copie_ligne_de_base(p)).is_file(), p)
 
-    def test_base_b5_6ff8e2f(self):
+    def test_base_b5_3c04730(self):
         """FR3DV2-26 : mesures_b5.json se comparait à b1ea430 ; FR3DV2-29 passe 2 (P1, auriculaire) : à 72ccf42 ;
-        FR3DV2-30 révision 2 (congé des joues) : à 6ff8e2f, b1ea430 et 72ccf42 restant des bases historiques contrôlées ;
-        les autres artefacts à 5c91e7a."""
-        self.assertEqual(co.ligne_de_base(B5), "6ff8e2f")
-        self.assertEqual(co.copie_ligne_de_base(B5), "fr3d/ligne_de_base/6ff8e2f/fr3d__articulations__mesures_b5.json")
+        FR3DV2-30 révision 2 (congé des joues) : à 6ff8e2f ; FR3DV2-30 point 2 (réduction dans les axes) : à 3c04730,
+        b1ea430, 72ccf42 et 6ff8e2f restant des bases historiques contrôlées ; les autres artefacts à 5c91e7a."""
+        self.assertEqual(co.ligne_de_base(B5), "3c04730")
+        self.assertEqual(co.copie_ligne_de_base(B5), "fr3d/ligne_de_base/3c04730/fr3d__articulations__mesures_b5.json")
         self.assertIn("b1ea430", co.BASES_HISTORIQUES)
         self.assertIn("72ccf42", co.BASES_HISTORIQUES)
+        self.assertIn("6ff8e2f", co.BASES_HISTORIQUES)
         for p in co.SCENES:
             if p != B5:
                 self.assertEqual(co.ligne_de_base(p), co.LIGNE_DE_BASE, p)
@@ -157,6 +158,16 @@ class TestLigneDeBase(unittest.TestCase):
         nd = [x[0] for x in r["non_declares"]]
         self.assertIn("repos/jeu_main_cuisse/L/apres_b5/cuisse_cm", nd)
         self.assertIn("butees/B5_main/L/auriculaire_ipd_flexion/distance_cm", nd)
+
+    def test_rouge_b5_contre_6ff8e2f(self):
+        """FR3DV2-30 point 2 : comparée à 6ff8e2f, la scène rejouée avec la réduction dans les axes a des chiffres non
+        déclarés (la raison de la bascule à 3c04730) : le jeu main–cuisse au repos et le dégagement de l'IPP de l'index."""
+        b0 = co.lire_json(RACINE / "fr3d/ligne_de_base/6ff8e2f" / B5.replace("/", "__"))
+        r = co.ecarts_ligne_de_base(b0, co.lire_json(RACINE / B5), co.AJOUTS + co.AJOUTS_PAR_ARTEFACT.get(B5, ()),
+                                    {}, co.CADRAGE)
+        nd = [x[0] for x in r["non_declares"]]
+        self.assertIn("repos/jeu_main_cuisse/L/apres_b5/cuisse_cm", nd)
+        self.assertIn("butees/B5_main/L/index_ipp_flexion/distance_cm", nd)
 
     def test_rouge_chiffre_non_declare(self):
         art = co.lire_json(RACINE / B5)
