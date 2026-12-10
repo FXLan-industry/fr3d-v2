@@ -627,3 +627,35 @@ CMC 5°.
   résidu **ne baisse pas** quand la main s'allonge (1,360 → 1,386 → 1,390), contrairement à l'annulaire et à
   l'auriculaire. Son vecteur est dominé par **w** (−1,06 à −1,14 cm), v vient après (−0,58 à −0,74 cm).
 - **Gradient de portée** (résidu à × 1,0) : index 0 → majeur 1,39 → annulaire 2,29 → auriculaire 3,15 cm.
+
+### 7.3 M5 — la source : amplitudes et axes des CMC 4 et 5, lus et cités
+
+Artefact : `fr3d/articulations/sources_cmc4_cmc5.json` (citations, protocole, tableaux recopiés, sources écartées et
+pourquoi). **Aucune butée n'est écrite** : c'est la lecture qui doit précéder.
+
+**Source retenue — une seule** : Buffi JH, Crisco JJ, Murray WM, « A method for defining carpometacarpal joint
+kinematics from three-dimensional rotations of the metacarpal bones captured in vivo using computed tomography »,
+*J Biomech* 2013 ; 46(12) : 2104–2108, doi:10.1016/j.jbiomech.2013.05.019 (PMC3788642, texte intégral, manuscrit
+d'auteur NIH ; lu deux fois, indépendamment, valeurs identiques). **In vivo, scanner, un seul sujet** (homme, 51 ans),
+7 postures statiques dont 2 prises, référence « Extended » ; rotations autour des axes principaux de chaque
+métacarpien (Fig. 2 : axe 1 = flexion-extension, axe 2 = abduction-adduction, axe 3 = pronation-supination) ;
+l'écart-type est la dispersion sur les 6 ordres de rotation (pas une variabilité entre sujets).
+
+| grandeur | CMC 4 | CMC 5 | CMC 5 / CMC 4 | source (lieu exact) |
+|---|---|---|---|---|
+| flexion-extension, étendue sur les 7 postures | **7,65° ± 0,04** | **14,67° ± 1,69** | 1,92 | Buffi 2013, **Table 1** |
+| pronation-supination, étendue | 8,44° ± 0,02 | 27,30° ± 0,50 | 3,23 | Buffi 2013, **Table 1** |
+| abduction-adduction, étendue | 3,07° ± 0,02 | 11,37° ± 1,62 | 3,70 | Buffi 2013, **Table 1** |
+| « Extended » → prise « Jar Top Grasp » : flex.-ext. / pron.-sup. / abd.-add. | 3,19 / 3,60 / 2,37° | 5,34 / 23,77 / 8,58° | — | Buffi 2013, **Table 2** |
+| angle équivalent (axe unique) | 11,64° | 31,67° | 2,72 | Buffi 2013, **Results** |
+| **orientation de l'axe** (obliquité dans le plan de la paume) | **non chiffrée** | **non chiffrée** | — | Buffi 2013, Results : « Both equivalent axes were oriented obliquely to the principal axes of the fourth and fifth metacarpals (Fig. 3) » — **Fig. 3 graphique seulement** |
+| centre (base du métacarpien) | non chiffré | non chiffré | — | aucune source lue, citable |
+
+**Ce que la source dit de la contrainte « CMC 5 plus mobile que CMC 4 »** (§ 4, point 4) : vérifiée dans **les trois
+degrés de liberté** du tableau 1 (rapports 1,92 / 3,23 / 3,70) et pour l'angle équivalent (2,72).
+
+**Sources écartées** (détail dans l'artefact) : El-Shennawy et al., *J Hand Surg Am* 2001 ; 26(6) : 1030–1035 —
+résumé seulement (texte intégral refusé, 403), l'attribution des valeurs aux articulations n'y est pas lisible, une
+seconde lecture n'a pas pu l'obtenir : **aucune page ni tableau citable** ; Batmanabane & Malathi 1985, Bade et al.
+1993 — résumés seulement ; McRae 2019, Qi 2021 — morphologie des facettes de l'hamatum, pas des axes de rotation ; les
+citations secondaires (Aljasim 2025, Yang 2015, Qi 2021) — discordantes entre elles et non vérifiables à la source.
