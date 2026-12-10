@@ -1007,6 +1007,31 @@ interpénétration** (relue sur les pièces réduites). La réduction ne fait pa
    sinon un `enveloppes.json` calculé sans la réduction passerait le contrôle. Non touché ici (consigne). — **Fermé**
    par l'empreinte générique (§ 12, version 2).
 
+### 14.8 Voie abandonnée : la réduction est retirée (décision de Pepper)
+
+**Le rabotage des axes ne marche pas**, et il est retiré de B5 (`Parametres.reductions_axes`, `reduction_axe`,
+`conge_effectif`, l'argument `reduction` de `charniere` et de `joue`, son contrôle dans `controles_propres`). Les
+commits `3c04730` et `bf5eb07` restent dans l'histoire ; ce paragraphe dit pourquoi la voie s'arrête.
+
+- **Le coin de joue, qu'il ne règle pas** : après réduction, les quatre charnières dépassent encore de 0,085 à
+  0,132 cm, **en diagonale** (θ 225–310°, quart de cercle du congé et arête intérieure des joues, § 14.5). Retirer
+  dans les axes n'enlève presque rien au coin.
+- **Le bec qui bute sur le pont** : le bec touche le pont à `distance_pont · cos(angle_bec)` = **0,5025 cm** de l'axe.
+  Raccourcir les becs de plus de 0,1275 cm **supprime la butée** : l'IPP de l'auriculaire (0,19 demandés) ne pouvait
+  pas être réduite (§ 14.4), les IPD (0,26 à 0,38) non plus (§ 14.7).
+- **La butée qui disparaîtrait** : même raison, vue de la butée — toute réduction qui l'atteint est interdite.
+- **`e_w` réduit partiellement** : sur `e_w`, les becs sont inclinés (37,6° et 137,6° depuis l'axe du doigt à l'IPP) ;
+  les raccourcir de `v` ne retire que `v · sin φ` — à l'IP du pouce, 0,031 cm sur 0,05 (§ 14.3), d'où sa limite ronde
+  qui reste positive (0,015 / 0,020).
+- **Le fond** : un seul dessin de charnière pour des doigts qui ne sont pas les mêmes. On ne rogne pas une charnière,
+  on la met **à l'échelle de son doigt** (§ 15).
+
+**Ce qui est revenu** : les quatre charnières (IPP de l'index, du majeur, de l'annulaire, IP du pouce) ont leurs cotes
+d'avant le point 2. Vérifié : les 126 pièces de B5 de chaque côté sont **identiques, sommet pour sommet**, à celles de
+`ad4da02` (le commit qui précède `3c04730`) ; le pincement est relu (§ 15.4). Les chiffres du § 14 sont gardés dans
+l'artefact (`reduction_axes`, **figés**, avec leur statut `SC.VOIE_ABANDONNEE_14`, relus par
+`test_reduction_figee_relue`) : le script ne les recalcule plus.
+
 ## 15. Une charnière à l'échelle de son doigt (décision de Pepper)
 
 **Décision** : le rabotage des axes (§ 14) ne marche pas — il bute sur le coin de joue, sur la butée des becs et sur les

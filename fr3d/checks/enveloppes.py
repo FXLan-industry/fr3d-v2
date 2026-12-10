@@ -121,7 +121,7 @@ ARTEFACT = "fr3d/articulations/enveloppes.json"
 #     charnière) ;
 #   - scalaire : sa valeur. Flottants arrondis à 1e-9.
 # Aujourd'hui : charniere, butee_flexion, butee_extension_deg, butee_pouce, conges_joues, echelles_charnieres, segments
-# (et reductions_axes tant qu'il existe). Chaque composante est hachée à part (SHA-256 du JSON canonique : clés
+# (reductions_axes en était aussi, jusqu'à son retrait, § 14.8). Chaque composante est hachée à part (SHA-256 du JSON canonique : clés
 # triées, séparateurs compacts), pour que le contrôle dise laquelle diffère ; les valeurs sont gardées dans le fichier
 # pour qu'il dise aussi quel champ.
 #

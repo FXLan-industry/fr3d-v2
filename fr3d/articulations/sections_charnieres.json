@@ -11623,7 +11623,14 @@
     "contact_bec_pont_cm": 0.5025
    }
   },
-  "b5_porte_la_selection": true
+  "b5_porte_la_selection": true,
+  "statut": "voie abandonnée (docs/FR3DV2-30-sections-charnieres.md § 14.8) : chiffres de 3c04730 FIGÉS, non recalculés — le code de la réduction est retiré de B5",
+  "pourquoi": [
+   "le coin de joue reste (0,085 à 0,132 cm après réduction, en diagonale) : la réduction ne le règle pas",
+   "le bec bute sur le pont à distance_pont · cos(angle_bec) = 0,5025 cm : au-delà de 0,1275 cm de réduction sur e_w la butée disparaîtrait (IPP de l'auriculaire : 0,19 demandés)",
+   "sur e_w, les becs inclinés ne rendent que v · sin φ (IP du pouce : 0,031 retirés sur 0,05)"
+  ],
+  "remplacee_par": "§ 15 : mise à l'échelle homothétique de la charnière (Parametres.echelles_charnieres)"
  },
  "ecart_G_D": {
   "index_ipp": {

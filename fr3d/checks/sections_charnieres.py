@@ -57,10 +57,21 @@ def marge_depuis_maillage(longueurs_aretes) -> float:
 
 
 CHARNIERES_REDUITES = ("index_ipp", "majeur_ipp", "annulaire_ipp", "auriculaire_ipp", "pouce_ip")   # § 14 (point 2)
+# § 14.8 : la réduction dans les axes est une VOIE ABANDONNÉE (décision de Pepper) ; son code est retiré de B5, ses
+# chiffres (clé `reduction_axes` de l'artefact, calculée à 3c04730) sont gardés, figés, avec ce statut. La règle
+# ci-dessous reste pour relire ces chiffres (test_reduction_figee_relue).
+VOIE_ABANDONNEE_14 = {
+    "statut": "voie abandonnée (docs/FR3DV2-30-sections-charnieres.md § 14.8) : chiffres de 3c04730 FIGÉS, "
+              "non recalculés — le code de la réduction est retiré de B5",
+    "pourquoi": ["le coin de joue reste (0,085 à 0,132 cm après réduction, en diagonale) : la réduction ne le règle pas",
+                 "le bec bute sur le pont à distance_pont · cos(angle_bec) = 0,5025 cm : au-delà de 0,1275 cm de "
+                 "réduction sur e_w la butée disparaîtrait (IPP de l'auriculaire : 0,19 demandés)",
+                 "sur e_w, les becs inclinés ne rendent que v · sin φ (IP du pouce : 0,031 retirés sur 0,05)"],
+    "remplacee_par": "§ 15 : mise à l'échelle homothétique de la charnière (Parametres.echelles_charnieres)"}
 
 
 def reduction_depuis_limite_ronde(limites_cm) -> float:
-    """§ 14 (point 2, Pepper) — LA règle de la réduction dans les axes, écrite ici seulement : la valeur retirée sur `k`
+    """§ 14 (point 2, Pepper ; VOIE ABANDONNÉE, § 14.8) — la règle de la réduction dans les axes : la valeur retirée sur `k`
     et sur `e_w` d'une charnière = sa « limite ronde » (§ 8.2 / § 8.5 : l'excès qui resterait si la section était ronde,
     c'est-à-dire ce qui dépasse DANS LES AXES), MAXIMUM DES DEUX CÔTÉS, ARRONDI AU 0,01 cm SUPÉRIEUR (gauche et droite
     restent identiques ; on retire au moins ce qui dépasse). Une limite ≤ 0 ne demande rien : 0. Appliquée par le

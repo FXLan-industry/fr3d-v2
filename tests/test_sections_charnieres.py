@@ -94,29 +94,29 @@ class TestCharniere(unittest.TestCase):
         self.assertEqual(len(self.chs), 14)
 
     def test_tranche_lue_sur_les_pieces(self):
-        """§ 1.3 : du bord du pont (−(0,63 + 0,28)) au bord des joues (+0,63 ; § 14 : 0,63 − la réduction dans les
-        axes), à la flèche des polygones près."""
+        """§ 1.3 : du bord du pont (−(0,63 + 0,28)) au bord des joues (+0,63), à la flèche des polygones près — la
+        charnière dessinée (B5 sans échelle, § 15)."""
         ch = B5.PARAMS.charniere
-        for c in self.chs.values():
+        chs = {c["nom"]: c for c in SC.toutes("L", replace(B5.PARAMS, echelles_charnieres=()))}
+        for c in chs.values():
             self.assertAlmostEqual(c["xi_min"], -(ch.distance_pont + ch.rayon_pont), delta=0.005)
-            self.assertAlmostEqual(c["xi_max"], ch.distance_pont - B5.PARAMS.reduction_axe(c["nom"]), delta=0.005)
+            self.assertAlmostEqual(c["xi_max"], ch.distance_pont, delta=0.005)
         self.assertEqual(SC.controle_tranches(list(self.chs.values())), [])
 
     def test_rayon_de_section_au_plan_de_l_axe(self):
         """§ 1.2 : au plan de l'axe, latéral = bout de l'axe (j1 + dépassement = 0,60) ; dans le plan de flexion, le
         tenon (0,30) ; en diagonale, les joues (≈ 0,78 à 45°)."""
         # la charnière du § 1.2 : sans congé (B5 de 3f93800) ; avec le congé maximal (§ 8), la diagonale tombe à 0,74
-        c = {x["nom"]: x for x in SC.toutes("L", replace(B5.PARAMS, conges_joues=(), reductions_axes=()))}["index_ipp"]
+        p = replace(B5.PARAMS, echelles_charnieres=())
+        c = {x["nom"]: x for x in SC.toutes("L", replace(p, conges_joues=()))}["index_ipp"]
         h = SC.rayons_charniere(c, np.array([0.0]))[0]
         self.assertAlmostEqual(h[0], 0.60, places=6)
         self.assertAlmostEqual(h[18], 0.30, delta=0.002)
         self.assertGreater(h[9], 0.75)
-        h = SC.rayons_charniere(self.chs["index_ipd"], np.array([0.0]))[0]     # congé, pas de réduction
-        self.assertAlmostEqual(h[0], 0.60, places=6)
-        self.assertLess(h[9], 0.75)
-        # § 14 : l'IPP de l'index, réduite dans les axes, a son bout d'axe à 0,60 − v
-        h = SC.rayons_charniere(self.chs["index_ipp"], np.array([0.0]))[0]
-        self.assertAlmostEqual(h[0], 0.60 - B5.PARAMS.reduction_axe("index_ipp"), places=6)
+        for n in ("index_ipd", "index_ipp"):     # congé ; § 14.8 : plus de réduction dans les axes (bout d'axe à 0,60)
+            h = SC.rayons_charniere({x["nom"]: x for x in SC.toutes("L", p)}[n], np.array([0.0]))[0]
+            self.assertAlmostEqual(h[0], 0.60, places=6)
+            self.assertLess(h[9], 0.75)
 
     def test_cote_droit_miroir(self):
         d = {c["nom"]: c for c in SC.toutes("R")}
@@ -138,7 +138,7 @@ class TestConge(unittest.TestCase):
 
     @classmethod
     def setUpClass(cls):
-        base = replace(B5.PARAMS, reductions_axes=())        # le congé seul (§ 8), sans la réduction du § 14
+        base = replace(B5.PARAMS, echelles_charnieres=())     # le congé seul (§ 8), sans l'échelle du § 15
         cls.p0 = replace(base, conges_joues=())
         cls.pmax = replace(base, conges_joues=tuple((SC.nom_charniere(d, j), B5.PARAMS.charniere.epaisseur_joue)
                                                     for d, j in SC.CHARNIERES))
@@ -252,14 +252,25 @@ class TestArtefact(unittest.TestCase):
                     self.assertGreater(x["peau_cm"], 0.0)
 
 
-class TestReductionAxes(unittest.TestCase):
-    """§ 14 (point 2) : la réduction dans les axes des IPP et de l'IP du pouce — la règle, ce qui bouge, ce qui ne bouge
-    pas."""
+class TestReductionAbandonnee(unittest.TestCase):
+    """§ 14.8 : la réduction dans les axes est une voie ABANDONNÉE — retirée de B5 (les quatre charnières reviennent à
+    leurs cotes d'avant 3c04730), ses chiffres gardés, figés, dans l'artefact, et la règle qui les a produits relue."""
 
-    @classmethod
-    def setUpClass(cls):
-        cls.av = {c["nom"]: c for c in SC.toutes("L", replace(B5.PARAMS, reductions_axes=()))}
-        cls.ap = {c["nom"]: c for c in SC.toutes("L")}
+    def test_retiree_de_b5(self):
+        self.assertFalse(hasattr(B5.PARAMS, "reductions_axes"))
+        self.assertFalse(hasattr(B5.PARAMS, "reduction_axe"))
+        self.assertFalse(hasattr(B5.PARAMS, "conge_effectif"))
+        self.assertNotIn("reduction", B5.charniere.__code__.co_varnames)
+        self.assertNotIn("reduction", B5.joue.__code__.co_varnames)
+
+    def test_cotes_d_avant(self):
+        """Les quatre charnières qui avaient été réduites ont la tranche et le bout d'axe de la charnière dessinée."""
+        chs = {c["nom"]: c for c in SC.toutes("L", replace(B5.PARAMS, echelles_charnieres=()))}
+        ch = B5.PARAMS.charniere
+        for n in ("index_ipp", "majeur_ipp", "annulaire_ipp", "pouce_ip"):
+            self.assertAlmostEqual(chs[n]["xi_max"], ch.distance_pont, delta=0.005, msg=n)
+            h = SC.rayons_charniere(chs[n], SC.plans(chs[n]))
+            self.assertAlmostEqual(np.nanmax(h[:, [0, 36]]), ch.j1 + ch.depassement_axe, places=6, msg=n)
 
     def test_regle(self):
         self.assertEqual(SC.reduction_depuis_limite_ronde([0.0544, 0.054]), 0.06)
@@ -269,56 +280,18 @@ class TestReductionAxes(unittest.TestCase):
         with self.assertRaises(ValueError):
             SC.reduction_depuis_limite_ronde([0.1, float("nan")])
 
-    def test_seulement_ipp_et_ip_du_pouce(self):
-        self.assertTrue(set(dict(B5.PARAMS.reductions_axes)) <= set(SC.CHARNIERES_REDUITES))
-        self.assertEqual(B5.controles_propres("L"), [])
-
-    def test_ce_qui_bouge(self):
-        """Sur k : le bout de l'axe à 0,60 − v exactement ; la tranche se termine à 0,63 − v ; le congé reste le congé
-        maximal (= l'épaisseur de joue restante)."""
-        ch = B5.PARAMS.charniere
-        for n, v in B5.PARAMS.reductions_axes:
-            xi = SC.plans(self.av[n])
-            ha, hb = SC.rayons_charniere(self.av[n], xi), SC.rayons_charniere(self.ap[n], xi)
-            self.assertAlmostEqual(np.nanmax(ha[:, [0, 36]]) - np.nanmax(hb[:, [0, 36]]), v, places=6, msg=n)
-            self.assertLess(np.nanmax(hb[:, [18, 54]]), np.nanmax(ha[:, [18, 54]]) - 1e-3, n)
-            self.assertAlmostEqual(self.ap[n]["xi_max"], ch.distance_pont - v, delta=0.005)
-            self.assertAlmostEqual(B5.PARAMS.conge_effectif(n), min(B5.PARAMS.conge_joue(n), ch.epaisseur_joue - v))
-
-    def test_ce_qui_ne_bouge_pas(self):
-        """Axe de flexion (J, k), pont (donc angle des becs, butées), tenon, longueurs : identiques ; les charnières non
-        réduites sont identiques sommet pour sommet."""
-        for n, a in self.av.items():
-            b = self.ap[n]
-            np.testing.assert_allclose(a["J"], b["J"], atol=1e-12)
-            np.testing.assert_allclose(a["k"], b["k"], atol=1e-12)
-            self.assertAlmostEqual(a["sigma_J"], b["sigma_J"], places=12)
-            self.assertAlmostEqual(a["xi_min"], b["xi_min"], places=9)
-            if B5.PARAMS.reduction_axe(n) == 0.0:
-                np.testing.assert_array_equal(a["triangles"], b["triangles"])
-        self.assertEqual(B5.PARAMS.charniere, B5.Charniere())
-        self.assertEqual(B5.PARAMS.butee_flexion, (("mcp", 90.5), ("ipp", 100.5), ("ipd", 70.5)))
-        self.assertEqual(B5.PARAMS.butee_pouce, (("pouce_mcp", 60.5), ("pouce_ip", 80.5)))
-
-    def test_reduction_nulle_identique(self):
-        ch = B5.PARAMS.charniere
-        for f in (0.0, 0.2):
-            for cote in (1, -1):
-                self.assertEqual(B5.joue(ch, f, cote, 32, 0.0).empreinte(), B5.joue(ch, f, cote, 32).empreinte())
-        with self.assertRaises(ValueError):
-            B5.joue(ch, 0.2, 1, 32, 0.06)       # congé > épaisseur restante
-        with self.assertRaises(ValueError):
-            B5.joue(ch, 0.0, 1, 32, 0.20)       # la joue disparaîtrait
-
     @unittest.skipIf(ART is None or "reduction_axes" not in (ART or {}), "réduction absente de l'artefact")
-    def test_reductions_retenues(self):
-        """B5 porte exactement les valeurs de la règle appliquée aux limites rondes de l'artefact."""
-        sel = ART["reduction_axes"]["selection"]
+    def test_reduction_figee_relue(self):
+        """Les chiffres de 3c04730 sont gardés, marqués voie abandonnée, et la règle les reproduit encore."""
+        ra = ART["reduction_axes"]
+        for k, v in SC.VOIE_ABANDONNEE_14.items():
+            self.assertEqual(ra[k], v)
+        sel = ra["selection"]
         for n, s in sel.items():
             self.assertEqual(s["reduction_cm"], SC.reduction_depuis_limite_ronde(list(s["limite_ronde_cm"].values())))
-        voulu = {n: s["reduction_cm"] for n, s in sel.items() if s["reduction_cm"] > 0 and not s.get("non_appliquee")}
-        self.assertEqual(dict(B5.PARAMS.reductions_axes), voulu)
-        self.assertTrue(ART["reduction_axes"]["b5_porte_la_selection"])
+        self.assertEqual({n: s["reduction_cm"] for n, s in sel.items() if not s.get("non_appliquee")},
+                         {"index_ipp": 0.06, "majeur_ipp": 0.04, "annulaire_ipp": 0.09, "pouce_ip": 0.05})
+        self.assertTrue(sel["auriculaire_ipp"]["non_appliquee"])
 
 
 @unittest.skipIf(ART is None or "station_mcp" not in (ART or {}), "station des MCP absente")

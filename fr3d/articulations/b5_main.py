@@ -239,25 +239,9 @@ class Parametres:
          ("auriculaire_ipd", 0.2), ("auriculaire_ipp", 0.2), ("auriculaire_mcp", 0.2),
          ("index_ipd", 0.2), ("index_ipp", 0.2), ("index_mcp", 0.2),
          ("majeur_ipd", 0.2), ("majeur_ipp", 0.2), ("majeur_mcp", 0.2), ("pouce_ip", 0.2)), neutre=0.0)
-    # FR3DV2-30 § 14 (point 2, Pepper) : RÉDUCTION DANS LES AXES, UNE VALEUR PAR CHARNIÈRE (cm), la même à gauche et à
-    # droite ; absente = 0 = la charnière d'avant, à l'identique.
-    # - D'où vient la valeur : la « limite ronde » de la charnière (docs/FR3DV2-30-sections-charnieres.md § 8.5 : l'excès
-    #   qui resterait si sa section était ronde, c'est-à-dire ce qui dépasse DANS LES AXES), lue des deux côtés dans
-    #   sections_charnieres.json, `reduction_axes.selection` (IPP de l'auriculaire : mesure exacte, § 14.1).
-    # - Règle d'arrondi (écrite une fois : fr3d.checks.sections_charnieres.reduction_depuis_limite_ronde) : MAXIMUM DES
-    #   DEUX CÔTÉS, ARRONDI AU 0,01 cm SUPÉRIEUR — gauche et droite restent identiques.
-    # - Ce qu'elle retire, de la même valeur v : sur k, la face extérieure des joues (j1 − v, épaisseur de joue − v) et
-    #   le bout de l'axe (j1 − v + depassement_axe), le pont s'arrêtant aux joues ; sur e_w, le rayon des joues et le
-    #   bout des becs (distance_pont − v). Ce qu'elle ne touche pas : l'axe de flexion (J, k), la position et le rayon du
-    #   pont (donc angle_bec et les butées), le tenon, les jeux, les longueurs, les amplitudes.
-    # - Le congé des joues de ces charnières reste le congé maximal : plafonné à la nouvelle épaisseur de joue
-    #   (`conge_effectif`, § 8.2 : le congé maximal = l'épaisseur de la joue).
-    # - IPP de l'auriculaire : NON RÉDUITE. Sa limite ronde exacte (0,1807 G / 0,1779 D) donne 0,19 cm par la règle ;
-    #   le bout des becs passerait à 0,44 cm, en deçà du contact bec / pont (0,5025 cm) : la butée disparaîtrait (et la
-    #   joue tomberait à 0,01 cm). Interdit (pas de butée touchée) : à la décision de Pepper (§ 14.4).
-    # Test : test_reductions_retenues.
-    reductions_axes: tuple = champ_de_charniere((("annulaire_ipp", 0.09), ("index_ipp", 0.06), ("majeur_ipp", 0.04),
-                                                 ("pouce_ip", 0.05)), neutre=0.0)
+    # FR3DV2-30 § 14 : la RÉDUCTION DANS LES AXES (`reductions_axes`, 3c04730) est ABANDONNÉE et retirée (§ 14.8) : elle
+    # ne règle pas le coin de joue, le bec bute sur le pont à 0,5025 cm (la butée disparaîtrait), et sur e_w les becs
+    # inclinés ne rendent qu'une partie de la réduction. Les charnières sont revenues à leurs cotes d'avant (6ff8e2f).
     # FR3DV2-30 (Pepper, mise à l'échelle homothétique) : FACTEUR D'ÉCHELLE s PAR CHARNIÈRE, le même à gauche et à
     # droite ; absent = 1 = la charnière dessinée par `charniere`, à l'identique. Valeurs, origine et règle : étapes 3 à 5
     # (docs/FR3DV2-30-sections-charnieres.md § 15). Paramètre de charnière : il entre dans l'empreinte par construction.
@@ -271,17 +255,9 @@ class Parametres:
         """FR3DV2-30 § 8 : rayon du congé des joues de la charnière `<doigt>_<articulation>` (0 : pas de congé)."""
         return dict(self.conges_joues).get(charniere, 0.0)
 
-    def reduction_axe(self, charniere: str) -> float:
-        """FR3DV2-30 § 14 : réduction dans les axes de la charnière `<doigt>_<articulation>` (0 : aucune)."""
-        return dict(self.reductions_axes).get(charniere, 0.0)
-
     def echelle_charniere(self, charniere: str) -> float:
         """FR3DV2-30 § 15 : facteur d'échelle de la charnière `<doigt>_<articulation>` (1 : la charnière dessinée)."""
         return dict(self.echelles_charnieres).get(charniere, 1.0)
-
-    def conge_effectif(self, charniere: str) -> float:
-        """Le congé posé : le congé retenu (§ 8.5), plafonné à l'épaisseur de joue qui reste après la réduction (§ 14)."""
-        return min(self.conge_joue(charniere), self.charniere.epaisseur_joue - self.reduction_axe(charniere))
 
     def butee_cmc(self, sens: str) -> float:
         return dict(self.butees_cmc)[sens]
@@ -638,23 +614,18 @@ def _polaire(e1: Vec, e2: Vec, phi_deg: float) -> Vec:
 PAS_CONGE = 8   # FR3DV2-30 § 8.1 : pas du quart de cercle du congé des joues
 
 
-def joue(ch: Charniere, conge: float, cote: int, seg: int, reduction: float = 0.0) -> Maillage:
+def joue(ch: Charniere, conge: float, cote: int, seg: int) -> Maillage:
     """Joue d'axe +Z entre |z| = j0 (face intérieure, contre le tenon) et j1 (face extérieure), côté cote = +1 / −1.
     FR3DV2-30 § 8.1 : congé de rayon `conge` sur l'arête extérieure (r = distance_pont, |z| = j1) — dans le demi-plan
     méridien, le coin est remplacé par le quart de cercle de centre (dp − conge, j1 − conge). conge = 0 : le cylindre
-    d'avant, à l'identique. conge ≤ epaisseur_joue (§ 8.2, le congé maximal).
-    FR3DV2-30 § 14 : `reduction` v retire v sur k (face extérieure j1 − v : la joue s'amincit, sa face intérieure j0 ne
-    bouge pas) et sur e_w (rayon distance_pont − v) ; le congé est alors ≤ epaisseur_joue − v. v = 0 : à l'identique."""
-    ep = ch.epaisseur_joue - reduction
-    if not 0.0 <= reduction < ch.epaisseur_joue:
-        raise ValueError(f"réduction {reduction} hors de [0 ; {ch.epaisseur_joue}[ : la joue disparaîtrait (FR3DV2-30 § 14)")
-    dp, j0, j1 = ch.distance_pont - reduction, ch.j0, ch.j1 - reduction
+    d'avant, à l'identique. conge ≤ epaisseur_joue (§ 8.2, le congé maximal)."""
+    dp, j0, j1 = ch.distance_pont, ch.j0, ch.j1
     if conge == 0.0:
         return cylindre(dp, j0, j1, seg) if cote > 0 else cylindre(dp, -j1, -j0, seg)
-    if not 0.0 < conge <= ep + 1e-12:
-        raise ValueError(f"congé de joue {conge} hors de ]0 ; {ep}] (FR3DV2-30 § 8.2, § 14)")
+    if not 0.0 < conge <= ch.epaisseur_joue + 1e-12:
+        raise ValueError(f"congé de joue {conge} hors de ]0 ; {ch.epaisseur_joue}] (FR3DV2-30 § 8.2)")
     profil = [(0.0, j0), (dp, j0)]
-    if conge < ep - 1e-12:
+    if conge < ch.epaisseur_joue - 1e-12:
         profil.append((dp, j1 - conge))
     for i in range(1, PAS_CONGE + 1):
         phi = 0.5 * math.pi * i / PAS_CONGE
@@ -667,28 +638,25 @@ def joue(ch: Charniere, conge: float, cote: int, seg: int, reduction: float = 0.
 
 def charniere(prefixe: str, J: Vec, a: Vec, n: Vec, k: Vec, ch: Charniere, butee_flexion: float,
               butee_extension: float, os_a: str, os_b: str, seg: int,
-              conge: float = 0.0, reduction: float = 0.0) -> list[tuple[str, str, Maillage]]:
+              conge: float = 0.0) -> list[tuple[str, str, Maillage]]:
     """Charnière d'axe k en J ; a = direction du segment distal au repos, n = où la flexion l'amène (rotation autour
-    de k : a -> n). Pièces femelles sur os_a, mâles sur os_b. conge : rayon du congé des joues (FR3DV2-30 § 8).
-    reduction : FR3DV2-30 § 14 — v retiré sur k (joues, axe, pont) et sur e_w (rayon des joues, bout des becs) ; le pont
-    (position, rayon) et donc l'angle des becs et les butées ne bougent pas. v = 0 : à l'identique."""
+    de k : a -> n). Pièces femelles sur os_a, mâles sur os_b. conge : rayon du congé des joues (FR3DV2-30 § 8)."""
     e1, e2 = scale(a, -1.0), scale(n, -1.0)   # la flexion tourne e1 vers e2 ; le pont est en e1
     dp = ch.distance_pont
-    j1 = ch.j1 - reduction
-    xa = j1 + ch.depassement_axe
+    xa = ch.j1 + ch.depassement_axe
     pont = add(J, scale(e1, dp))
     out = [
         (f"{prefixe}_axe", os_a, oriente(cylindre(ch.rayon_axe, -xa, xa, seg), k, J)),
-        (f"{prefixe}_joue_c", os_a, oriente(joue(ch, conge, +1, seg * 2, reduction), k, J)),
-        (f"{prefixe}_joue_r", os_a, oriente(joue(ch, conge, -1, seg * 2, reduction), k, J)),
-        (f"{prefixe}_pont", os_a, oriente(cylindre(ch.rayon_pont, -j1, j1, seg), k, pont)),
+        (f"{prefixe}_joue_c", os_a, oriente(joue(ch, conge, +1, seg * 2), k, J)),
+        (f"{prefixe}_joue_r", os_a, oriente(joue(ch, conge, -1, seg * 2), k, J)),
+        (f"{prefixe}_pont", os_a, oriente(cylindre(ch.rayon_pont, -ch.j1, ch.j1, seg), k, pont)),
         (f"{prefixe}_tenon", os_b, oriente(tube(ch.rayon_axe + ch.jeu_radial, ch.rayon_tenon, -ch.largeur_tenon / 2,
                                                  ch.largeur_tenon / 2, seg * 2), k, J)),
     ]
     debut = ch.rayon_tenon - 0.05
     for sens, phi in (("flexion", -(butee_flexion + ch.angle_bec)), ("extension", butee_extension + ch.angle_bec)):
         d = _polaire(e1, e2, phi)
-        out.append((f"{prefixe}_bec_{sens}", os_b, oriente(cylindre(ch.rayon_bec, debut, dp - reduction, seg), d, J)))
+        out.append((f"{prefixe}_bec_{sens}", os_b, oriente(cylindre(ch.rayon_bec, debut, dp, seg), d, J)))
     return out
 
 
@@ -714,7 +682,7 @@ def _pieces_gauche(p: Parametres) -> list[tuple[str, str, Maillage]]:
         for i, (j, ph) in enumerate(zip(noms, PHALANGES)):
             os_ph = f"{d}_{ph}"
             out += charniere(f"{d}_{j}", c[j], u, w, v, ch, p.butee(j), p.butee_extension_deg, os_prec, os_ph, seg,
-                             conge=p.conge_effectif(f"{d}_{j}"), reduction=p.reduction_axe(f"{d}_{j}"))
+                             conge=p.conge_joue(f"{d}_{j}"))
             debut = add(c[j], scale(u, ch.rayon_tenon - 0.02))
             rr = p.rayons[i]
             if ph == "p3":
@@ -743,13 +711,11 @@ def _pieces_gauche(p: Parametres) -> list[tuple[str, str, Maillage]]:
     out.append(("pouce_mc", "pouce_mc", _barre(add(C, scale(t, s_mc)),
                                                add(cp["pouce_mcp"], scale(t, -dp)), p.rayon_mc, seg)))
     out += charniere("pouce_mcp", cp["pouce_mcp"], t, n, k, ch, p.butee("pouce_mcp"), p.butee_extension_deg,
-                     "pouce_mc", "pouce_p1", seg, conge=p.conge_effectif("pouce_mcp"),
-                     reduction=p.reduction_axe("pouce_mcp"))
+                     "pouce_mc", "pouce_p1", seg, conge=p.conge_joue("pouce_mcp"))
     out.append(("pouce_p1", "pouce_p1", _barre(add(cp["pouce_mcp"], scale(t, ch.rayon_tenon - 0.02)),
                                                add(cp["pouce_ip"], scale(t, -dp)), p.rayons[0], seg)))
     out += charniere("pouce_ip", cp["pouce_ip"], t, n, k, ch, p.butee("pouce_ip"), p.butee_extension_deg,
-                     "pouce_p1", "pouce_p2", seg, conge=p.conge_effectif("pouce_ip"),
-                     reduction=p.reduction_axe("pouce_ip"))
+                     "pouce_p1", "pouce_p2", seg, conge=p.conge_joue("pouce_ip"))
     rr = p.rayons[1]
     bout = add(cp["bout"], scale(t, -rr))
     out.append(("pouce_p2", "pouce_p2", _barre(add(cp["pouce_ip"], scale(t, ch.rayon_tenon - 0.02)), bout, rr, seg)))
@@ -863,17 +829,6 @@ def controles_propres(cote: str, p: Parametres = PARAMS) -> list[str]:
         e.append("phalange plus large que le pont : le bec d'extension la toucherait avant le pont")
     if 2 * ch.j1 >= p.entraxe_doigts:
         e.append(f"chape ({2 * ch.j1:.2f} cm) plus large que l'entraxe des doigts ({p.entraxe_doigts} cm)")
-    # FR3DV2-30 § 14 : la réduction dans les axes laisse une joue, et des becs qui atteignent le pont à la butée (le
-    # contact bec / pont est à distance_pont · cos(angle_bec) de l'axe, le long du bec)
-    contact = ch.distance_pont * math.cos(math.radians(ch.angle_bec))
-    for nom, v in p.reductions_axes:
-        if not 0.0 <= v < ch.epaisseur_joue:
-            e.append(f"réduction {nom} {v} cm hors de [0 ; {ch.epaisseur_joue}[ (la joue disparaîtrait)")
-        if ch.distance_pont - v <= contact:
-            e.append(f"réduction {nom} {v} cm : le bec ({ch.distance_pont - v:.3f}) n'atteint plus le pont "
-                     f"(contact à {contact:.3f} cm)")
-        if nom.endswith("_mcp") or nom.endswith("_ipd"):
-            e.append(f"réduction {nom} : MCP et IPD ne sont pas réduites (FR3DV2-30, point 2)")
     for j, cible in CIBLES_FLEXION.items():
         if not cible < p.butee(j) <= cible + TOLERANCE_DEPASSEMENT_DEG:
             e.append(f"butée {j} {p.butee(j)}° hors de ]{cible} ; {cible + TOLERANCE_DEPASSEMENT_DEG}]")
