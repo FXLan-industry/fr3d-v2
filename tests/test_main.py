@@ -503,6 +503,57 @@ class TestOppositions(unittest.TestCase):
                              f"FR3DV2-27 (arche palmaire, métacarpiens 4 et 5) : pouce -> {d}, × {k}, {s}")
 
 
+class TestDomaineArche(unittest.TestCase):
+    """FR3DV2-27 § 1.3, décision 2 (§ 4), écart § 7.8 point 2 : l'angle d'arche entre dans `domaines` (butée
+    anatomique) et dans le domaine de recherche réduit de sa marge de 5° (`bornes_arche`) ; une pose d'arche hors de sa
+    butée, ou sans butée, échoue au contrôle ; la butée « il faut » de M2 sort du domaine, pas d'un + 5° à la main."""
+
+    BUTEES = {"annulaire": 29.0, "auriculaire": 37.0}
+
+    def test_domaines_porte_l_angle_d_arche(self):
+        dom = cm.domaines(B5.PARAMS, self.BUTEES)
+        self.assertEqual(dom["annulaire_arche"], (0.0, 29.0))
+        self.assertEqual(dom["auriculaire_arche"], (0.0, 37.0))
+        # sans butée d'arche, `domaines` est celui d'aujourd'hui (aucune clé d'arche)
+        self.assertEqual(cm.domaines(B5.PARAMS), {k: v for k, v in dom.items() if not k.endswith("_arche")})
+
+    def test_marge_d_arche_appliquee_par_le_domaine(self):
+        """Même règle que la CMC du pouce : la recherche dans le domaine réduit de 5° de chaque côté."""
+        self.assertEqual(cm.MARGE_BUTEES_ARCHE_DEG, cm.MARGE_BUTEES_CMC_DEG)
+        self.assertEqual(cm.MARGE_BUTEES_ARCHE_DEG, 5.0)
+        self.assertEqual(cm.bornes_arche(self.BUTEES), {"annulaire": (5.0, 24.0), "auriculaire": (5.0, 32.0)})
+
+    def test_rouge_pose_d_arche_hors_butee(self):
+        sol = {"doigt": "auriculaire", "exacte": True, "residu_cm": 1e-6, "face_a_face_deg": 80.0,
+               "t_index_deg": 40.0, "cmc_flexion_deg": 0.0, "cmc_abduction_deg": 0.0, "flexion_pouce_deg": 10.0,
+               "arche_deg": {"auriculaire": 30.0}}
+        self.assertEqual(cm.controle_pince_dans_butees(sol, B5.PARAMS, butees_arche=self.BUTEES), [])
+        e = cm.controle_pince_dans_butees(dict(sol, arche_deg={"auriculaire": 38.0}), B5.PARAMS,
+                                          butees_arche=self.BUTEES)
+        self.assertTrue(any(x.startswith("auriculaire_arche = 38.000°") and "butée haute" in x for x in e), e)
+        # une pose d'arche sans butée d'arche ne passe pas en silence
+        e = cm.controle_pince_dans_butees(sol, B5.PARAMS)
+        self.assertTrue(any("auriculaire_arche" in x and "aucune butée" in x for x in e), e)
+
+    def test_butee_requise_de_m2_vient_du_domaine(self):
+        """§ 7.6, β = 90° : il faut 29° (CMC 4) et 37° (CMC 5) — lus par `bornes_arche`, sur l'artefact de M2."""
+        from fr3d.checks import mesure_arche as MA
+        m2 = json.loads((RACINE / "fr3d/articulations/mesures_arche_m2.json").read_text(encoding="utf-8"))
+        r = MA.butees_requises(m2)
+        self.assertEqual(r["annulaire"]["buchholz"]["90"]["butee_requise_deg"], 29)
+        self.assertEqual(r["auriculaire"]["buchholz"]["90"]["butee_requise_deg"], 37)
+        self.assertIsNone(r["auriculaire"]["buchholz"]["0"]["butee_requise_deg"])
+        # chaque longueur : la plus petite butée dont le domaine RÉDUIT contient un angle conforme
+        x = r["auriculaire"]["buchholz"]["90"]["par_longueur"]
+        self.assertEqual([x[k]["butee_requise_deg"] for k in ("x0.9", "x1.0", "x1.1")], [37, 33, 29])
+        for k in ("x0.9", "x1.0", "x1.1"):
+            b = x[k]["butee_requise_deg"]
+            lo, hi = cm.bornes_arche({"auriculaire": b})["auriculaire"]
+            self.assertTrue(lo <= x[k]["plus_petit_angle_conforme_deg"] <= hi)
+            lo, hi = cm.bornes_arche({"auriculaire": b - 1})["auriculaire"]
+            self.assertFalse(any(lo <= a <= hi for a in x[k]["angles_conformes_deg"]))
+
+
 class TestReferenceOpposition(unittest.TestCase):
     """L'ancien modèle à l'opposition reste disponible (commit 21c6769) et reproduit son face à face (17,38°)."""
 
