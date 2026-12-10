@@ -604,6 +604,7 @@ def assembler(sorties, chemin_artefact):
     art = json.loads(Path(chemin_artefact).read_text(encoding="utf-8"))
     art["segments_surfaciques"] = out
     art["regle_surface"] = {k: v for k, v in RS.items()}
+    ce.tamponner(art, ce.PRODUCTEUR_SURFACIQUE)   # FR3DV2-30 : paramètres de charnière de B5 de cette passe
     Path(chemin_artefact).write_text(json.dumps(art, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     for seg, e in out.items():
         print(seg, e["statut"], e["prudence_appliquee"], e["volume_publie_cm3"], e["convergence"], len(e["poches"]),

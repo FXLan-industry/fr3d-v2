@@ -739,3 +739,27 @@ n'avaient pas ce contrôle (leur orientation est la radio-cubitale, § 1.5) : ri
 4. **`enveloppes.json`** n'est pas régénéré (consigne) : B5 a changé (les joues), il sera à régénérer à part, à la fin.
    **FR3DV2-27** reste bloqué derrière ce ticket.
 
+## 12. L'empreinte des charnières dans `enveloppes.json` (angle mort fermé)
+
+`enveloppes.json` a été calculé avec d'autres paramètres de charnière que ceux de B5 aujourd'hui (le congé des joues,
+§ 8.5), et rien ne le voyait. Chaque producteur de l'artefact y écrit maintenant, à l'écriture, l'**empreinte des
+paramètres de charnière** (`empreintes_charnieres.<script>`), et un contrôle rapide la compare à celle du build.
+
+- **Un seul calcul** : `fr3d.checks.enveloppes.empreinte_charnieres(params)` ; les producteurs l'écrivent par
+  `tamponner` (`fr3d/blender/enveloppes.py`, et `fr3d/blender/enveloppes_surface.py` quand il publie des segments
+  surfaciques), le contrôle `controle_empreinte_charnieres` la recalcule avec la même fonction.
+- **Ce qu'elle couvre** (version 1) : `charniere` = tous les champs déclarés de `b5_main.Charniere` (`rayon_axe`,
+  `jeu_radial`, `jeu_axial`, `rayon_tenon`, `largeur_tenon`, `epaisseur_joue`, `depassement_axe`, `rayon_pont`,
+  `rayon_bec`), en cm arrondis à 1e-9 ; `conges_joues` = `Parametres.conges_joues` en dictionnaire trié
+  {charnière : rayon}, sans les rayons nuls (même joue qu'une charnière absente). Chaque composante a son SHA-256 (JSON
+  canonique), et ses valeurs sont gardées : le contrôle dit quelle composante et quel champ diffère.
+- **Ce qu'elle ne couvre pas** : les autres champs de `Parametres` (longueur de la main, rayons des phalanges, paume,
+  butées, pouce, facteurs des doigts, segments), le code qui construit les pièces, la silhouette (son propre
+  `bundle_sha256`), les autres modules.
+- **Échec attendu, rattaché à FR3DV2-30** : le fichier publié n'a pas d'empreinte. L'étape de build « FR3DV2-30 — 10 »
+  écrit l'écart en ligne et n'échoue que si le contrôle **passe** ; le test
+  `tests/test_empreinte_enveloppes.py::TestArtefactPublie` est `expectedFailure`, et `build.py` compte désormais un
+  succès inattendu comme un échec. À la régénération d'`enveloppes.json`, retirer les deux marqueurs.
+- **Le contrôle mord** : `TestControleMord` — un champ de `Charniere` faussé, les congés retirés (le cas réel), un hash
+  altéré, une version différente, une passe surfacique périmée ou sans empreinte : chacun échoue ; l'empreinte juste
+  passe.

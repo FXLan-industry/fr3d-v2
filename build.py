@@ -48,6 +48,8 @@ def tests() -> list[str]:
     suite = unittest.defaultTestLoader.discover(str(RACINE / "tests"), top_level_dir=str(RACINE))
     res = unittest.TextTestRunner(verbosity=1, stream=sys.stdout).run(suite)
     out = [f"{t.id()} : échec" for t, _ in res.failures] + [f"{t.id()} : erreur" for t, _ in res.errors]
+    # un échec attendu qui passe est un échec (FR3DV2-30) : il force à retirer le marqueur
+    out += [f"{t.id()} : succès inattendu d'un échec attendu" for t in res.unexpectedSuccesses]
     if res.testsRun == 0:
         out.append("aucun test trouvé")
     return out
@@ -152,6 +154,16 @@ def controles_enveloppes(b: Build, rapport: dict):
     etape("FR3DV2-26 — 9. main.L et doigts.L : enveloppes surfaciques (statut, poches, prudence, poses de la table)",
           ce.controle_surfacique(art, json.loads((RACINE / ce.REGLE_SURFACE["artefact_arret"]).read_text(encoding="utf-8"))
                                  if (RACINE / ce.REGLE_SURFACE["artefact_arret"]).is_file() else None))
+    # FR3DV2-30 : empreinte des paramètres de charnière. ÉCHEC ATTENDU tant que enveloppes.json n'est pas régénéré
+    # (fichier d'avant l'empreinte, calculé sans le congé des joues) : chaque écart est écrit en ligne, et c'est un
+    # contrôle qui PASSE qui est une erreur — il force à retirer ce marqueur à la régénération.
+    lignes, err = ce.controle_empreinte_charnieres(art)
+    lignes += [f"échec attendu (FR3DV2-30) : {e}" for e in err]
+    etape("FR3DV2-30 — 10. empreinte des paramètres de charnière (Charniere, conges_joues) = celle du build : échec "
+          "attendu, rattaché à FR3DV2-30 (un succès est une erreur : retirer le marqueur)",
+          (lignes, [] if err else ["l'empreinte des charnières PASSE — succès inattendu d'un échec attendu (FR3DV2-30) : "
+                                   "enveloppes.json régénéré ? retirer le marqueur dans build.py et "
+                                   "tests/test_empreinte_enveloppes.py"]))
     vue =(RACINE / ce.VUE).read_text(encoding="utf-8") if (RACINE / ce.VUE).is_file() else None
     etape("FR3DV2-24 — vue de la carte des épaisseurs régénérée et identique",
           ([f"{ce.VUE} : {'identique' if vue == ce.vue_texte(art) else 'DIFFÉRENTE ou absente'}"],

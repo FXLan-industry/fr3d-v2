@@ -102,6 +102,107 @@ def prudence_admise_surface(pas: dict) -> bool:
 
 
 ARTEFACT = "fr3d/articulations/enveloppes.json"
+
+
+# ------------------------------------------------------------------------------------------------ empreinte (FR3DV2-30)
+# FR3DV2-30 : enveloppes.json dépend de la géométrie des charnières de B5 (ossature des doigts, pièces de la main), mais
+# rien ne disait AVEC QUELS paramètres il avait été calculé. Chaque producteur de l'artefact y écrit l'empreinte des
+# paramètres de charnière (`tamponner`) ; le contrôle (`controle_empreinte_charnieres`) la compare à celle du build.
+#
+# Ce que l'empreinte COUVRE (version 1) :
+#   - « charniere » : TOUS les champs déclarés de `b5_main.Charniere` (dataclasses.fields, donc un champ ajouté y entre
+#     seul) : rayon_axe, jeu_radial, jeu_axial, rayon_tenon, largeur_tenon, epaisseur_joue, depassement_axe, rayon_pont,
+#     rayon_bec — valeurs en cm, arrondies à 1e-9 ; les propriétés dérivées (j0, j1, distance_pont, angle_bec) n'y sont
+#     pas : elles se recalculent de ces champs ;
+#   - « conges_joues » : `Parametres.conges_joues` comme dictionnaire {charnière : rayon (cm)} trié par nom, arrondi à
+#     1e-9, SANS les rayons nuls (un rayon nul et une charnière absente donnent la même joue, `Parametres.conge_joue`).
+# Chaque composante est hachée à part (SHA-256 du JSON canonique : clés triées, séparateurs compacts), pour que le
+# contrôle dise laquelle diffère ; les valeurs sont gardées dans le fichier pour qu'il dise aussi quel champ.
+#
+# Ce qu'elle NE couvre PAS : les autres champs de `Parametres` (longueur_main, rayons des phalanges, paume, butées,
+# pouce, facteurs_doigts, segments), le CODE qui construit les pièces, la silhouette (couverte par son propre
+# bundle_sha256), les autres modules d'articulation. Un changement là ne fait pas échouer ce contrôle.
+VERSION_EMPREINTE = 1
+PRODUCTEUR_VOLUMIQUE = "fr3d/blender/enveloppes.py"
+PRODUCTEUR_SURFACIQUE = "fr3d/blender/enveloppes_surface.py"
+
+
+def _canonique(v):
+    if isinstance(v, float):
+        return round(v, 9)
+    if isinstance(v, dict):
+        return {str(k): _canonique(x) for k, x in sorted(v.items())}
+    if isinstance(v, (list, tuple)):
+        return [_canonique(x) for x in v]
+    return v
+
+
+def _sha(v) -> str:
+    import hashlib
+    return hashlib.sha256(json.dumps(v, sort_keys=True, separators=(",", ":"), ensure_ascii=True)
+                          .encode("ascii")).hexdigest()
+
+
+def empreinte_charnieres(params=None) -> dict:
+    """L'empreinte des paramètres de charnière de B5 (`params`, par défaut `b5_main.PARAMS`) : le SEUL endroit où elle
+    se calcule — le générateur l'écrit, le contrôle la recalcule, avec cette fonction. Même valeurs -> même empreinte."""
+    import dataclasses
+    if params is None:
+        from fr3d.articulations import b5_main as B5
+        params = B5.PARAMS
+    ch = params.charniere
+    comp = {"charniere": _canonique({f.name: getattr(ch, f.name) for f in dataclasses.fields(ch)}),
+            "conges_joues": _canonique({str(k): float(r) for k, r in params.conges_joues if float(r) != 0.0})}
+    sha = {k: _sha(v) for k, v in comp.items()}
+    return {"version": VERSION_EMPREINTE, "composantes": comp, "sha256": sha, "sha256_total": _sha(sha)}
+
+
+def tamponner(art: dict, producteur: str, params=None) -> dict:
+    """Écrit dans l'artefact l'empreinte des charnières avec laquelle `producteur` l'a calculé (à l'écriture)."""
+    art.setdefault("empreintes_charnieres", {})[producteur] = empreinte_charnieres(params)
+    return art
+
+
+def _ecarts_composante(nom: str, enr: dict, cour: dict) -> list[str]:
+    a, b = (enr.get("composantes") or {}).get(nom), cour["composantes"][nom]
+    if not isinstance(a, dict):
+        return [f"{nom} : valeurs absentes de l'empreinte enregistrée"]
+    out = []
+    for k in sorted(set(a) | set(b)):
+        if a.get(k) != b.get(k):
+            out.append(f"{nom}.{k} : {a.get(k, 'absent')} (fichier) ≠ {b.get(k, 'absent')} (build)")
+    return out
+
+
+def controle_empreinte_charnieres(art: dict, params=None) -> tuple[list[str], list[str]]:
+    """FR3DV2-30 : l'empreinte enregistrée par chaque producteur de l'artefact = celle des paramètres du build courant.
+    Le producteur volumique est toujours exigé ; le surfacique seulement s'il a publié des segments."""
+    cour = empreinte_charnieres(params)
+    lignes = [f"empreinte du build : charniere {cour['sha256']['charniere'][:12]} ; conges_joues "
+              f"{cour['sha256']['conges_joues'][:12]} ({len(cour['composantes']['conges_joues'])} congé(s) non nul(s))"]
+    err = []
+    producteurs = [PRODUCTEUR_VOLUMIQUE] + ([PRODUCTEUR_SURFACIQUE] if art.get("segments_surfaciques") else [])
+    enregistrees = art.get("empreintes_charnieres") or {}
+    quoi_faire = (f"{ARTEFACT} a été calculé avec d'autres paramètres de charnière (b5_main.Parametres.charniere / "
+                  f"conges_joues) : le régénérer")
+    for p in producteurs:
+        enr = enregistrees.get(p)
+        if not isinstance(enr, dict):
+            err.append(f"{p} : aucune empreinte des charnières dans le fichier (calculé avant FR3DV2-30, paramètres "
+                       f"inconnus) — {quoi_faire}")
+            continue
+        if enr.get("version") != cour["version"]:
+            err.append(f"{p} : empreinte version {enr.get('version')} ≠ {cour['version']} — {quoi_faire}")
+            continue
+        diff = [k for k in sorted(cour["sha256"]) if (enr.get("sha256") or {}).get(k) != cour["sha256"][k]]
+        for k in diff:
+            err.append(f"{p} : composante « {k} » différente ({'; '.join(_ecarts_composante(k, enr, cour)) or 'hash'})"
+                       f" — {quoi_faire}")
+        if not diff:
+            lignes.append(f"{p} : empreinte identique à celle du build")
+    return lignes, err
+
+
 # écart toléré entre cette cinématique (double précision) et les matrices des scènes (mathutils, simple précision :
 # ~1e-5 cm par rotation à 100 cm de l'origine, cumulé sur une chaîne)
 TOLERANCE_CINEMATIQUE_CM = 1e-3
