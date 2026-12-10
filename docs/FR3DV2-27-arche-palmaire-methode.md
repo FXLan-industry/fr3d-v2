@@ -1257,3 +1257,13 @@ M2 demande. L'auriculaire passerait à × 1,0 et × 1,1, pas à × 0,9.
   publié ; élargir l'abduction creuserait un écart déjà existant. La seule voie sourcée qui reste ouverte est une
   **répartition** différente de l'arc de flexion-extension autour du neutre (plus de flexion, moins d'extension) — mais
   Cooney ne donne pas de répartition, donc elle n'a pas de source non plus.
+
+### 12.6 Commits et tests
+
+- `3ae1faa` (§ 11, l'audit) ; `3eac799` (§ 12 : `mesure_arche combinee`, l'artefact, `TestMesureCombinee`).
+- `git diff --stat 3f15db9 HEAD -- fr3d/articulations/b5_main.py fr3d/checks/main.py fr3d/mesh` : **vide**. B5, ses
+  butées, la MCP de l'auriculaire (0,87) et les marqueurs ne changent pas.
+- `python -m unittest tests.test_main` → `Ran 66 tests in 703.111s — OK (expected failures=2)`. Les deux échecs attendus
+  sont ceux des lignes 482 et 491, inchangés. `TestMesureCombinee` (3 tests) passe.
+- `python -m unittest tests.test_empreinte_enveloppes` → `Ran 24 tests in 63.170s — OK`.
+- Pas de build complet (consigne).
