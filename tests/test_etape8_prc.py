@@ -46,7 +46,10 @@ class VueTriee(unittest.TestCase):
                != "contact"]
         self.assertEqual(cms, sorted(cms))
         self.assertEqual(sum(1 for ligne in texte.splitlines() if ligne.startswith("| ")
-                             and ligne.split("|")[1].strip().isdigit()), 326)
+                             and ligne.split("|")[1].strip().isdigit()), 338)
+        # FR3DV2-30 § 17.6 : 326 -> 338 avec la charnière compacte — aux butées voisines des cinq charnières de la
+        # famille, la pièce la plus proche (main) et celle du segment voisin ne sont plus la même paire (ce sont des
+        # phalanges, la compacte est à l'intérieur) : 12 paires de plus, des deux côtés
 
     def test_rouge_vue_perimee(self):
         """La vue n'est qu'un tri : un chiffre changé dans la table la rend différente (le build échoue)."""
