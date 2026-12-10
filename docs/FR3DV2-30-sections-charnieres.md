@@ -1178,6 +1178,9 @@ garder).
    autre dessin pour les IPD (paroi du tenon, et P3 qui traverserait les joues pour `s` < 0,63).
 2. **L'IPP de l'auriculaire** (§ 15.2) : `s` 0,57, juste sous le plancher (0,097 cm ; le plancher est à 0,588, où il
    reste 0,010 cm d'excès). Elle garde la charnière dessinée (0,316 / 0,315 d'excès).
+
+   **Suite (§§ 16 et 17) : les points 1 et 2 sont réglés par la charnière compacte** (un autre dessin, pas une
+   échelle) — les cinq charnières tiennent la marge, pièces au plancher.
 3. **L'auriculaire MCP** est **provisoire** (§ 15.4) : le facteur de l'annulaire, faute de peau lisible.
 4. **`enveloppes.json`** : à régénérer, en dernier, en session séparée (consigne) ; son contrôle d'empreinte est
    générique (§ 12) et reste en échec attendu jusque-là — retirer alors les deux marqueurs.
@@ -1298,3 +1301,114 @@ Toutes les pièces sont au plancher ; il reste les **jeux** et l'**angle du pont
   mesure de chaque charnière, inchangée — § 2 (IPD), § 6.2 exacte à la commissure (IPP de l'auriculaire), marge du
   maillage (§ 9). Chaque essai publie, par charnière et par côté, l'excès, la direction θ et le plan ξ où il est
   atteint, et les épaisseurs des pièces.
+
+## 17. La charnière compacte appliquée aux cinq charnières (écrit après le commit du dessin `37a053f`)
+
+Clé `compacte` de l'artefact (`fr3d/blender/charniere_compacte.py`, 52 s ; B5 au départ : le dessin de `charniere`
+sur les cinq, congé 0,20 ; marge du maillage 0,21 cm). Excès en cm, G / D ; θ depuis k vers e_w (palmaire 90°, dorsal
+270°) ; ξ le long du doigt depuis l'axe (négatif : vers la phalange proximale).
+
+### 17.1 Anomalies, en tête
+
+- **Aucune charnière de la famille ne déborde** avec le dessin retenu, **IPD de l'auriculaire comprise** (−0,0105 /
+  −0,0085). **Aucun invariant cassé** : axe de flexion, longueurs, butées dessinées, plancher (toutes les pièces à
+  0,10, la lame à 0,12), marge 0,21, gauche = droite.
+- **Les jeux de B5 ne suffisent pas** : avec eux (axial 0,05), aucun angle de pont ne fait tenir l'IPD de
+  l'auriculaire (au mieux **+0,0014 / +0,0035** à 35°). La règle (§ 16.4) passe au **jeu unique de 0,03 cm** (le plus
+  petit jeu dessiné de B5) : le jeu axial de la compacte (lame / joues, lame / pont) est donc 0,03 au lieu de 0,05.
+  Ce n'est pas un invariant, mais c'est un choix à connaître (il n'y a pas de jeu minimal dans le projet, § 15.7).
+- **La marge de l'IPD de l'auriculaire est mince** : 0,0085 cm du côté droit (comme l'IP du pouce, § 15.2).
+- **La charnière compacte est plus étroite que ses phalanges** (demi-largeur 0,18 contre P3 0,22 et P2 0,25) : ce
+  sont les phalanges, pas des pièces de la charnière ; la règle de mesure (§ 1.2) ne lit que les pièces de la
+  charnière, comme avant.
+
+### 17.2 La sélection (règle `SC.compacte_retenue`)
+
+| jeux | angle du pont : 0 | 5 | 10 | 15 | 20 | 25 | 30 | **35** | 40 | 45 |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| de B5 (0,03 / 0,05) — E max | +0,0395 | +0,0369 | +0,0390 | +0,0293 | +0,0317 | +0,0157 | +0,0160 | +0,0035 | +0,0316 | +0,0419 |
+| unique 0,03 — E max | +0,0186 | +0,0254 | +0,0179 | +0,0170 | +0,0096 | +0,0009 | −0,0013 | **−0,0085** | +0,0029 | +0,0212 |
+
+(E max : le pire des cinq charnières et des deux côtés ; c'est toujours l'IPD de l'auriculaire.) **Retenu : jeu unique
+0,03 cm, pont à 35°** (marge minimale 0,0085 cm ; 30° tient aussi, à 0,0013). Ce que le pont tourné fait : à 0°, le
+bec de flexion à sa position de repos est palmaire, à `distance_pont` de l'axe, là où la peau est la plus proche
+(palmaire 0,27 cm de rayon disponible à l'IPD de l'auriculaire) ; en tournant le pont vers le dos, le bec recule vers
+la phalange proximale, et c'est le pont (diagonal dorsal) qui devient la limite au-delà de 35°.
+
+### 17.3 Le dessin retenu, par charnière
+
+Cotes (cm) : axe Ø **0,10** ; lame (tenon) largeur 0,10, rayon 0,20, paroi **0,12** ; joues épaisseur **0,10**, rayon
+autour de l'axe 0,15 (paroi 0,10) ; pont Ø 0,10 à 0,28 de l'axe, tourné de 35° ; becs Ø 0,10 ; `angle_bec` 20,92° ;
+demi-largeur 0,18 (contre 0,55 pour le dessin de `charniere`) ; jeux 0,03. **Épaisseur minimale : 0,10** (axe, lame,
+joue, paroi de joue, pont, becs). Pince intacte (§ 17.5).
+
+| charnière | excès avant (G / D) | **excès compacte (G / D)** | où (θ, ξ) | épaisseur min. | Ø d'axe |
+|---|---|---|---|---:|---:|
+| index IPD | 0,366 / 0,362 | **−0,1144 / −0,1089** | palmaire 90°, ξ −0,115 | 0,10 | 0,10 |
+| majeur IPD | 0,336 / 0,347 | **−0,1103 / −0,1068** | palmaire 90°, ξ −0,115 | 0,10 | 0,10 |
+| annulaire IPD | 0,409 / 0,408 | **−0,0459 / −0,0460** | palmaire 90°, ξ −0,115 | 0,10 | 0,10 |
+| auriculaire IPD | 0,478 / 0,495 | **−0,0105 / −0,0085** | diagonal dorsal 310°, ξ −0,214 (le pont) | 0,10 | 0,10 |
+| auriculaire IPP | 0,316 / 0,315 | **−0,1571 / −0,1651** | palmaire 100°, ξ −0,016 (le bec de flexion) | 0,10 | 0,10 |
+
+(« avant » : la charnière dessinée, congé 0,20, sans échelle — l'échelle n'y avait pas été appliquée, § 15.2,
+§ 15.3.) L'IPP de l'auriculaire est mesurée exactement (règle de la commissure, § 6.2), les IPD par le § 2.
+
+### 17.4 Les variantes écartées, avec leurs chiffres
+
+**Tenon au plancher** (le dessin de `charniere`, chaque cote au plancher : axe Ø 0,10, paroi du tenon 0,10, joue 0,10,
+pont et becs Ø 0,10, axe affleurant ; la phalange distale passant entre les joues, le tenon a la largeur
+`2·(rayon de la phalange + 0,01 − jeu axial)`) :
+
+| charnière | jeux de B5 : E (G / D), θ | tenon / demi-largeur | jeu unique 0,03 : E (G / D), θ | tenon / demi-largeur |
+|---|---|---|---|---|
+| index IPD | +0,0308 / +0,0279, diag. palmaire 40° | 0,36 / 0,33 | +0,0029 / −0,0023, diag. dorsal 215° | 0,40 / 0,33 |
+| majeur IPD | +0,0016 / +0,0142, diag. dorsal 320° | 0,36 / 0,33 | −0,0236 / −0,0163 | 0,40 / 0,33 |
+| annulaire IPD | +0,0687 / +0,0676, diag. dorsal 320° | 0,36 / 0,33 | +0,0392 / +0,0384, diag. dorsal 320° | 0,40 / 0,33 |
+| **auriculaire IPD** | **+0,1510 / +0,1583**, diag. dorsal 320° | 0,36 / 0,33 | **+0,1219 / +0,1289**, diag. 320° / 140° | 0,40 / 0,33 |
+| auriculaire IPP | +0,0133 / +0,0079, diag. dorsal 215° | 0,42 / 0,36 | +0,0116 / +0,0035, diag. dorsal 215° | 0,46 / 0,36 |
+
+Épaisseur minimale 0,10 (joue), Ø d'axe 0,10. **Écartée** : la phalange distale passe entre les joues, la
+demi-largeur ne descend pas sous 0,33 ; le coin diagonal (demi-largeur × rayon des joues) reste trop grand — de
+0,12 à 0,16 cm à l'IPD de l'auriculaire. Dimensionner les épaisseurs une à une ne suffit pas : c'est la topologie
+(phalange entre les joues) qui limite.
+
+**Homothétie au plancher** (§ 15.3, `s` = 0,59, rappel) : excès 0,060 / 0,039 / 0,101 / **0,188** (IPD index / majeur
+/ annulaire / auriculaire) et 0,010 (IPP de l'auriculaire). Écartée (consigne : aucun réglage de paramètre ne les sauve).
+
+**Compacte avec les jeux de B5** : le meilleur angle (35°) laisse +0,0014 / +0,0035 à l'IPD de l'auriculaire ; les
+quatre autres tiennent. Écartée par la règle (§ 16.4), au profit du jeu unique.
+
+### 17.5 Butées, poing, pincement — à la mesure (fonctions du build, L et R)
+
+- **Butées** (`fr3d.checks.main.mesurer_butee`, 26 charnières × flexion / extension × 2 côtés = 104 mesures,
+  comparées à B5 sans la compacte) : `controle_butees` vide des deux côtés ; **la paire au contact est bec / pont
+  partout**. 94 mesures identiques ; **10 changent, toutes de la même façon** : la flexion des quatre IPD passe de
+  **70,688° à 70,5°**, celle de l'IPP de l'auriculaire de **100,688° à 100,5°** (G et D). La butée **dessinée** n'a pas
+  bougé (70,5 / 100,5°, cible + 0,5°) ; ce qui change, c'est la lecture sur des cylindres polygonaux (16 côtés) : le
+  bec et le pont plus petits, dans une autre orientation, touchent plus près de l'angle exact (dichotomie au 0,1° :
+  [70,5 ; 70,56]). Les deux lectures sont dans la tolérance [cible ; cible + 1°]. Extension : 0,5° partout, inchangée.
+- **Poing** : identique (fin de course aux butées, `t` = 100,5° pour les quatre doigts, des deux côtés) ;
+  **aucune interpénétration** au repos ni au poing.
+- **Pincement** (`resoudre_pince`, × 0,9 / 1,0 / 1,1) : **86,83 / 84,64 / 82,56°**, distance des bouts 0,05 cm,
+  résidu ≤ 2·10⁻⁶ cm, marge CMC minimale **5,00°** (abduction), dans les butées, aucune interpénétration —
+  **inchangé** (les centres des articulations et les butées ne bougent pas).
+- `controles_propres` L / R : vides.
+
+### 17.6 La scène des mains rejouée (`scene_mains.py`, `mesures_b5.json`) et les points surveillés
+
+Seule erreur de scène : le contact attendu et documenté du majeur à sa butée MCP (FR3DV2-29 passe 4),
+`controle_contacts_attendus` vide. Paramètres de l'artefact à jour. `degagements.json` et sa vue régénérés.
+Écarts à la base 73a3f24 (522 feuilles, dont 40 de paramètres) — **ce qui baisse** :
+- les **10 butées de flexion** de la famille (§ 17.5 : 70,688 -> 70,5°, 100,688 -> 100,5°), et avec elles la fin du
+  poing de l'auriculaire (100,688 -> 100,5°) ;
+- le **dégagement au segment voisin** (la phalange qui précède, `segment_cm`) aux charnières de la famille : IPD
+  flexion 0,5223 -> 0,1671, IPD extension 0,9081 -> 0,4925, IPP de l'auriculaire extension 0,756 -> 0,4922 et
+  **IPP de l'auriculaire flexion 0,3171 -> 0,0081 cm** (G et D) ;
+- le reste (dégagements à la main et au corps) est **en hausse** (ex. IPD flexion, main : 0,90 -> 1,29).
+
+**Point surveillé (comme le § 15.7) : 0,0081 cm entre P2 et P1 à la butée de flexion de l'IPP de l'auriculaire.**
+Ce sont les deux phalanges (cylindres de rayon 0,25 et 0,28), pas des pièces de la charnière : la compacte les
+rapproche de l'axe (P2 part à 0,18 de J au lieu de 0,28 ; P1 s'arrête à 0,31 au lieu de 0,63), et à 100,5° de flexion
+leurs bords palmaires se frôlent. Positif, au-dessus du seuil de contact (0,001 cm), aucune interpénétration (poing,
+butées). Accepté pour la même raison que le § 15.7 (aucun jeu minimal dans le projet) ; à revoir si Pepper en fixe un
+— l'agrandir demanderait d'écarter P2 de l'axe (`jeu_phalange`), donc d'agrandir la lame et le pont.

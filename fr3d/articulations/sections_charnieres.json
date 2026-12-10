@@ -14763,5 +14763,3450 @@
    },
    "duree_s": 41.1
   }
+ },
+ "compacte": {
+  "famille": [
+   "index_ipd",
+   "majeur_ipd",
+   "annulaire_ipd",
+   "auriculaire_ipd",
+   "auriculaire_ipp"
+  ],
+  "marge_cm": 0.21,
+  "silhouette": {
+   "objet_bundle": "GEO-body_female_realistic",
+   "niveau_multires": 2,
+   "sommets": 169362,
+   "hauteur_brute_cm": 163.9445,
+   "hauteur_mesuree_cm": 160.0,
+   "z_min_cm": 0.0,
+   "x_etendue_cm": [
+    -41.101,
+    41.101
+   ],
+   "y_etendue_cm": [
+    -25.015,
+    2.739
+   ]
+  },
+  "plancher_cm": 0.1,
+  "b5_au_depart": {
+   "echelles_charnieres": {
+    "annulaire_ipp": 0.74,
+    "annulaire_mcp": 0.87,
+    "auriculaire_mcp": 0.87,
+    "index_ipp": 0.74,
+    "majeur_ipp": 0.81,
+    "pouce_ip": 0.82
+   },
+   "charnieres_compactes": {}
+  },
+  "regle": "SC.compacte_retenue : premier jeu de SC.JEUX_COMPACTE pour lequel un angle de pont de SC.ANGLES_PONT_DEG fait tenir les cinq charnières (E ≤ 0 des deux côtés) ; l'angle à la plus grande marge minimale (à égalité le plus petit)",
+  "a_l_etat": {
+   "index_ipd": {
+    "G": {
+     "exces_cm": 0.3664,
+     "theta_deg": 50.0,
+     "lieu": "diagonal palmaire",
+     "plan": 20,
+     "xi_cm": 0.0835,
+     "rayon_cm": 0.7483,
+     "regle": "§ 2"
+    },
+    "D": {
+     "exces_cm": 0.3619,
+     "theta_deg": 55.0,
+     "lieu": "diagonal palmaire",
+     "plan": 20,
+     "xi_cm": 0.0835,
+     "rayon_cm": 0.7432,
+     "regle": "§ 2"
+    }
+   },
+   "majeur_ipd": {
+    "G": {
+     "exces_cm": 0.3361,
+     "theta_deg": 305.0,
+     "lieu": "diagonal dorsal",
+     "plan": 19,
+     "xi_cm": 0.034,
+     "rayon_cm": 0.7473,
+     "regle": "§ 2"
+    },
+    "D": {
+     "exces_cm": 0.3466,
+     "theta_deg": 305.0,
+     "lieu": "diagonal dorsal",
+     "plan": 19,
+     "xi_cm": 0.034,
+     "rayon_cm": 0.7473,
+     "regle": "§ 2"
+    }
+   },
+   "annulaire_ipd": {
+    "G": {
+     "exces_cm": 0.4091,
+     "theta_deg": 305.0,
+     "lieu": "diagonal dorsal",
+     "plan": 19,
+     "xi_cm": 0.034,
+     "rayon_cm": 0.7473,
+     "regle": "§ 2"
+    },
+    "D": {
+     "exces_cm": 0.4076,
+     "theta_deg": 305.0,
+     "lieu": "diagonal dorsal",
+     "plan": 19,
+     "xi_cm": 0.034,
+     "rayon_cm": 0.7473,
+     "regle": "§ 2"
+    }
+   },
+   "auriculaire_ipd": {
+    "G": {
+     "exces_cm": 0.4784,
+     "theta_deg": 125.0,
+     "lieu": "diagonal palmaire",
+     "plan": 19,
+     "xi_cm": 0.034,
+     "rayon_cm": 0.7453,
+     "regle": "§ 2"
+    },
+    "D": {
+     "exces_cm": 0.4953,
+     "theta_deg": 130.0,
+     "lieu": "diagonal palmaire",
+     "plan": 19,
+     "xi_cm": 0.034,
+     "rayon_cm": 0.7507,
+     "regle": "§ 2"
+    }
+   },
+   "auriculaire_ipp": {
+    "G": {
+     "exces_cm": 0.3161,
+     "theta_deg": 125.0,
+     "lieu": "diagonal palmaire",
+     "plan": 18,
+     "xi_cm": -0.0156,
+     "rayon_cm": 0.7468,
+     "regle": "§ 6.2 (commissure, mesure exacte)"
+    },
+    "D": {
+     "exces_cm": 0.3149,
+     "theta_deg": 125.0,
+     "lieu": "diagonal palmaire",
+     "plan": 19,
+     "xi_cm": 0.034,
+     "rayon_cm": 0.7453,
+     "regle": "§ 6.2 (commissure, mesure exacte)"
+    }
+   }
+  },
+  "essais": [
+   {
+    "jeux": "jeux de B5",
+    "jeux_cm": {
+     "jeu_radial": 0.03,
+     "jeu_axial": 0.05,
+     "jeu_phalange": 0.03
+    },
+    "angle_pont_deg": 0.0,
+    "exces": {
+     "index_ipd": {
+      "G": -0.0664,
+      "D": -0.0624
+     },
+     "majeur_ipd": {
+      "G": -0.0669,
+      "D": -0.0621
+     },
+     "annulaire_ipd": {
+      "G": -0.0047,
+      "D": -0.0021
+     },
+     "auriculaire_ipd": {
+      "G": 0.0395,
+      "D": 0.0273
+     },
+     "auriculaire_ipp": {
+      "G": -0.1699,
+      "D": -0.1758
+     }
+    },
+    "detail": {
+     "index_ipd": {
+      "G": {
+       "exces_cm": -0.0664,
+       "theta_deg": 85.0,
+       "lieu": "palmaire",
+       "plan": 19,
+       "xi_cm": 0.034,
+       "rayon_cm": 0.3012,
+       "regle": "§ 2"
+      },
+      "D": {
+       "exces_cm": -0.0624,
+       "theta_deg": 85.0,
+       "lieu": "palmaire",
+       "plan": 19,
+       "xi_cm": 0.034,
+       "rayon_cm": 0.3012,
+       "regle": "§ 2"
+      }
+     },
+     "majeur_ipd": {
+      "G": {
+       "exces_cm": -0.0669,
+       "theta_deg": 90.0,
+       "lieu": "palmaire",
+       "plan": 19,
+       "xi_cm": 0.034,
+       "rayon_cm": 0.3,
+       "regle": "§ 2"
+      },
+      "D": {
+       "exces_cm": -0.0621,
+       "theta_deg": 95.0,
+       "lieu": "palmaire",
+       "plan": 19,
+       "xi_cm": 0.034,
+       "rayon_cm": 0.3012,
+       "regle": "§ 2"
+      }
+     },
+     "annulaire_ipd": {
+      "G": {
+       "exces_cm": -0.0047,
+       "theta_deg": 95.0,
+       "lieu": "palmaire",
+       "plan": 19,
+       "xi_cm": 0.034,
+       "rayon_cm": 0.3012,
+       "regle": "§ 2"
+      },
+      "D": {
+       "exces_cm": -0.0021,
+       "theta_deg": 95.0,
+       "lieu": "palmaire",
+       "plan": 18,
+       "xi_cm": -0.0156,
+       "rayon_cm": 0.3011,
+       "regle": "§ 2"
+      }
+     },
+     "auriculaire_ipd": {
+      "G": {
+       "exces_cm": 0.0395,
+       "theta_deg": 95.0,
+       "lieu": "palmaire",
+       "plan": 19,
+       "xi_cm": 0.034,
+       "rayon_cm": 0.3012,
+       "regle": "§ 2"
+      },
+      "D": {
+       "exces_cm": 0.0273,
+       "theta_deg": 95.0,
+       "lieu": "palmaire",
+       "plan": 19,
+       "xi_cm": 0.034,
+       "rayon_cm": 0.3012,
+       "regle": "§ 2"
+      }
+     },
+     "auriculaire_ipp": {
+      "G": {
+       "exces_cm": -0.1699,
+       "theta_deg": 100.0,
+       "lieu": "palmaire",
+       "plan": 21,
+       "xi_cm": 0.1331,
+       "rayon_cm": 0.2686,
+       "regle": "§ 6.2 (commissure, mesure exacte)"
+      },
+      "D": {
+       "exces_cm": -0.1758,
+       "theta_deg": 100.0,
+       "lieu": "palmaire",
+       "plan": 21,
+       "xi_cm": 0.1331,
+       "rayon_cm": 0.2686,
+       "regle": "§ 6.2 (commissure, mesure exacte)"
+      }
+     }
+    },
+    "distance_pont_cm": 0.3,
+    "angle_bec_deg": 19.4712,
+    "demi_largeur_cm": 0.2,
+    "epaisseurs_pieces_cm": {
+     "joue": 0.1,
+     "paroi_tenon": 0.12,
+     "largeur_tenon": 0.1,
+     "axe": 0.1,
+     "pont": 0.1,
+     "bec": 0.1,
+     "paroi_joue": 0.1
+    },
+    "epaisseur_min_cm": 0.1,
+    "piece_la_plus_mince": "joue",
+    "diametre_axe_cm": 0.1
+   },
+   {
+    "jeux": "jeux de B5",
+    "jeux_cm": {
+     "jeu_radial": 0.03,
+     "jeu_axial": 0.05,
+     "jeu_phalange": 0.03
+    },
+    "angle_pont_deg": 5.0,
+    "exces": {
+     "index_ipd": {
+      "G": -0.0667,
+      "D": -0.0649
+     },
+     "majeur_ipd": {
+      "G": -0.0683,
+      "D": -0.0632
+     },
+     "annulaire_ipd": {
+      "G": -0.0062,
+      "D": -0.0023
+     },
+     "auriculaire_ipd": {
+      "G": 0.0369,
+      "D": 0.0255
+     },
+     "auriculaire_ipp": {
+      "G": -0.1593,
+      "D": -0.1655
+     }
+    },
+    "detail": {
+     "index_ipd": {
+      "G": {
+       "exces_cm": -0.0667,
+       "theta_deg": 85.0,
+       "lieu": "palmaire",
+       "plan": 18,
+       "xi_cm": -0.0156,
+       "rayon_cm": 0.3009,
+       "regle": "§ 2"
+      },
+      "D": {
+       "exces_cm": -0.0649,
+       "theta_deg": 95.0,
+       "lieu": "palmaire",
+       "plan": 18,
+       "xi_cm": -0.0156,
+       "rayon_cm": 0.3009,
+       "regle": "§ 2"
+      }
+     },
+     "majeur_ipd": {
+      "G": {
+       "exces_cm": -0.0683,
+       "theta_deg": 90.0,
+       "lieu": "palmaire",
+       "plan": 18,
+       "xi_cm": -0.0156,
+       "rayon_cm": 0.2998,
+       "regle": "§ 2"
+      },
+      "D": {
+       "exces_cm": -0.0632,
+       "theta_deg": 95.0,
+       "lieu": "palmaire",
+       "plan": 18,
+       "xi_cm": -0.0156,
+       "rayon_cm": 0.3009,
+       "regle": "§ 2"
+      }
+     },
+     "annulaire_ipd": {
+      "G": {
+       "exces_cm": -0.0062,
+       "theta_deg": 95.0,
+       "lieu": "palmaire",
+       "plan": 18,
+       "xi_cm": -0.0156,
+       "rayon_cm": 0.3009,
+       "regle": "§ 2"
+      },
+      "D": {
+       "exces_cm": -0.0023,
+       "theta_deg": 95.0,
+       "lieu": "palmaire",
+       "plan": 18,
+       "xi_cm": -0.0156,
+       "rayon_cm": 0.3009,
+       "regle": "§ 2"
+      }
+     },
+     "auriculaire_ipd": {
+      "G": {
+       "exces_cm": 0.0369,
+       "theta_deg": 95.0,
+       "lieu": "palmaire",
+       "plan": 18,
+       "xi_cm": -0.0156,
+       "rayon_cm": 0.3009,
+       "regle": "§ 2"
+      },
+      "D": {
+       "exces_cm": 0.0255,
+       "theta_deg": 95.0,
+       "lieu": "palmaire",
+       "plan": 18,
+       "xi_cm": -0.0156,
+       "rayon_cm": 0.3009,
+       "regle": "§ 2"
+      }
+     },
+     "auriculaire_ipp": {
+      "G": {
+       "exces_cm": -0.1593,
+       "theta_deg": 90.0,
+       "lieu": "palmaire",
+       "plan": 20,
+       "xi_cm": 0.0835,
+       "rayon_cm": 0.292,
+       "regle": "§ 6.2 (commissure, mesure exacte)"
+      },
+      "D": {
+       "exces_cm": -0.1655,
+       "theta_deg": 90.0,
+       "lieu": "palmaire",
+       "plan": 20,
+       "xi_cm": 0.0835,
+       "rayon_cm": 0.292,
+       "regle": "§ 6.2 (commissure, mesure exacte)"
+      }
+     }
+    },
+    "distance_pont_cm": 0.3,
+    "angle_bec_deg": 19.4712,
+    "demi_largeur_cm": 0.2,
+    "epaisseurs_pieces_cm": {
+     "joue": 0.1,
+     "paroi_tenon": 0.12,
+     "largeur_tenon": 0.1,
+     "axe": 0.1,
+     "pont": 0.1,
+     "bec": 0.1,
+     "paroi_joue": 0.1
+    },
+    "epaisseur_min_cm": 0.1,
+    "piece_la_plus_mince": "joue",
+    "diametre_axe_cm": 0.1
+   },
+   {
+    "jeux": "jeux de B5",
+    "jeux_cm": {
+     "jeu_radial": 0.03,
+     "jeu_axial": 0.05,
+     "jeu_phalange": 0.03
+    },
+    "angle_pont_deg": 10.0,
+    "exces": {
+     "index_ipd": {
+      "G": -0.0646,
+      "D": -0.0628
+     },
+     "majeur_ipd": {
+      "G": -0.0662,
+      "D": -0.0611
+     },
+     "annulaire_ipd": {
+      "G": -0.0041,
+      "D": -0.0002
+     },
+     "auriculaire_ipd": {
+      "G": 0.039,
+      "D": 0.0277
+     },
+     "auriculaire_ipp": {
+      "G": -0.1534,
+      "D": -0.1585
+     }
+    },
+    "detail": {
+     "index_ipd": {
+      "G": {
+       "exces_cm": -0.0646,
+       "theta_deg": 85.0,
+       "lieu": "palmaire",
+       "plan": 18,
+       "xi_cm": -0.0156,
+       "rayon_cm": 0.3031,
+       "regle": "§ 2"
+      },
+      "D": {
+       "exces_cm": -0.0628,
+       "theta_deg": 95.0,
+       "lieu": "palmaire",
+       "plan": 18,
+       "xi_cm": -0.0156,
+       "rayon_cm": 0.3031,
+       "regle": "§ 2"
+      }
+     },
+     "majeur_ipd": {
+      "G": {
+       "exces_cm": -0.0662,
+       "theta_deg": 90.0,
+       "lieu": "palmaire",
+       "plan": 18,
+       "xi_cm": -0.0156,
+       "rayon_cm": 0.3019,
+       "regle": "§ 2"
+      },
+      "D": {
+       "exces_cm": -0.0611,
+       "theta_deg": 95.0,
+       "lieu": "palmaire",
+       "plan": 18,
+       "xi_cm": -0.0156,
+       "rayon_cm": 0.3031,
+       "regle": "§ 2"
+      }
+     },
+     "annulaire_ipd": {
+      "G": {
+       "exces_cm": -0.0041,
+       "theta_deg": 95.0,
+       "lieu": "palmaire",
+       "plan": 18,
+       "xi_cm": -0.0156,
+       "rayon_cm": 0.3031,
+       "regle": "§ 2"
+      },
+      "D": {
+       "exces_cm": -0.0002,
+       "theta_deg": 95.0,
+       "lieu": "palmaire",
+       "plan": 18,
+       "xi_cm": -0.0156,
+       "rayon_cm": 0.3031,
+       "regle": "§ 2"
+      }
+     },
+     "auriculaire_ipd": {
+      "G": {
+       "exces_cm": 0.039,
+       "theta_deg": 95.0,
+       "lieu": "palmaire",
+       "plan": 18,
+       "xi_cm": -0.0156,
+       "rayon_cm": 0.3031,
+       "regle": "§ 2"
+      },
+      "D": {
+       "exces_cm": 0.0277,
+       "theta_deg": 95.0,
+       "lieu": "palmaire",
+       "plan": 18,
+       "xi_cm": -0.0156,
+       "rayon_cm": 0.3031,
+       "regle": "§ 2"
+      }
+     },
+     "auriculaire_ipp": {
+      "G": {
+       "exces_cm": -0.1534,
+       "theta_deg": 95.0,
+       "lieu": "palmaire",
+       "plan": 20,
+       "xi_cm": 0.0835,
+       "rayon_cm": 0.2899,
+       "regle": "§ 6.2 (commissure, mesure exacte)"
+      },
+      "D": {
+       "exces_cm": -0.1585,
+       "theta_deg": 95.0,
+       "lieu": "palmaire",
+       "plan": 20,
+       "xi_cm": 0.0835,
+       "rayon_cm": 0.2899,
+       "regle": "§ 6.2 (commissure, mesure exacte)"
+      }
+     }
+    },
+    "distance_pont_cm": 0.3,
+    "angle_bec_deg": 19.4712,
+    "demi_largeur_cm": 0.2,
+    "epaisseurs_pieces_cm": {
+     "joue": 0.1,
+     "paroi_tenon": 0.12,
+     "largeur_tenon": 0.1,
+     "axe": 0.1,
+     "pont": 0.1,
+     "bec": 0.1,
+     "paroi_joue": 0.1
+    },
+    "epaisseur_min_cm": 0.1,
+    "piece_la_plus_mince": "joue",
+    "diametre_axe_cm": 0.1
+   },
+   {
+    "jeux": "jeux de B5",
+    "jeux_cm": {
+     "jeu_radial": 0.03,
+     "jeu_axial": 0.05,
+     "jeu_phalange": 0.03
+    },
+    "angle_pont_deg": 15.0,
+    "exces": {
+     "index_ipd": {
+      "G": -0.0754,
+      "D": -0.0737
+     },
+     "majeur_ipd": {
+      "G": -0.0758,
+      "D": -0.0682
+     },
+     "annulaire_ipd": {
+      "G": -0.0098,
+      "D": -0.0104
+     },
+     "auriculaire_ipd": {
+      "G": 0.0293,
+      "D": 0.0172
+     },
+     "auriculaire_ipp": {
+      "G": -0.1502,
+      "D": -0.158
+     }
+    },
+    "detail": {
+     "index_ipd": {
+      "G": {
+       "exces_cm": -0.0754,
+       "theta_deg": 85.0,
+       "lieu": "palmaire",
+       "plan": 17,
+       "xi_cm": -0.0651,
+       "rayon_cm": 0.2943,
+       "regle": "§ 2"
+      },
+      "D": {
+       "exces_cm": -0.0737,
+       "theta_deg": 85.0,
+       "lieu": "palmaire",
+       "plan": 17,
+       "xi_cm": -0.0651,
+       "rayon_cm": 0.2943,
+       "regle": "§ 2"
+      }
+     },
+     "majeur_ipd": {
+      "G": {
+       "exces_cm": -0.0758,
+       "theta_deg": 90.0,
+       "lieu": "palmaire",
+       "plan": 17,
+       "xi_cm": -0.0651,
+       "rayon_cm": 0.2931,
+       "regle": "§ 2"
+      },
+      "D": {
+       "exces_cm": -0.0682,
+       "theta_deg": 95.0,
+       "lieu": "palmaire",
+       "plan": 17,
+       "xi_cm": -0.0651,
+       "rayon_cm": 0.2943,
+       "regle": "§ 2"
+      }
+     },
+     "annulaire_ipd": {
+      "G": {
+       "exces_cm": -0.0098,
+       "theta_deg": 95.0,
+       "lieu": "palmaire",
+       "plan": 17,
+       "xi_cm": -0.0651,
+       "rayon_cm": 0.2943,
+       "regle": "§ 2"
+      },
+      "D": {
+       "exces_cm": -0.0104,
+       "theta_deg": 95.0,
+       "lieu": "palmaire",
+       "plan": 17,
+       "xi_cm": -0.0651,
+       "rayon_cm": 0.2943,
+       "regle": "§ 2"
+      }
+     },
+     "auriculaire_ipd": {
+      "G": {
+       "exces_cm": 0.0293,
+       "theta_deg": 95.0,
+       "lieu": "palmaire",
+       "plan": 17,
+       "xi_cm": -0.0651,
+       "rayon_cm": 0.2943,
+       "regle": "§ 2"
+      },
+      "D": {
+       "exces_cm": 0.0172,
+       "theta_deg": 95.0,
+       "lieu": "palmaire",
+       "plan": 17,
+       "xi_cm": -0.0651,
+       "rayon_cm": 0.2943,
+       "regle": "§ 2"
+      }
+     },
+     "auriculaire_ipp": {
+      "G": {
+       "exces_cm": -0.1502,
+       "theta_deg": 90.0,
+       "lieu": "palmaire",
+       "plan": 19,
+       "xi_cm": 0.034,
+       "rayon_cm": 0.3015,
+       "regle": "§ 6.2 (commissure, mesure exacte)"
+      },
+      "D": {
+       "exces_cm": -0.158,
+       "theta_deg": 90.0,
+       "lieu": "palmaire",
+       "plan": 19,
+       "xi_cm": 0.034,
+       "rayon_cm": 0.3015,
+       "regle": "§ 6.2 (commissure, mesure exacte)"
+      }
+     }
+    },
+    "distance_pont_cm": 0.3,
+    "angle_bec_deg": 19.4712,
+    "demi_largeur_cm": 0.2,
+    "epaisseurs_pieces_cm": {
+     "joue": 0.1,
+     "paroi_tenon": 0.12,
+     "largeur_tenon": 0.1,
+     "axe": 0.1,
+     "pont": 0.1,
+     "bec": 0.1,
+     "paroi_joue": 0.1
+    },
+    "epaisseur_min_cm": 0.1,
+    "piece_la_plus_mince": "joue",
+    "diametre_axe_cm": 0.1
+   },
+   {
+    "jeux": "jeux de B5",
+    "jeux_cm": {
+     "jeu_radial": 0.03,
+     "jeu_axial": 0.05,
+     "jeu_phalange": 0.03
+    },
+    "angle_pont_deg": 20.0,
+    "exces": {
+     "index_ipd": {
+      "G": -0.073,
+      "D": -0.0713
+     },
+     "majeur_ipd": {
+      "G": -0.0734,
+      "D": -0.0657
+     },
+     "annulaire_ipd": {
+      "G": -0.0073,
+      "D": -0.008
+     },
+     "auriculaire_ipd": {
+      "G": 0.0317,
+      "D": 0.0197
+     },
+     "auriculaire_ipp": {
+      "G": -0.1443,
+      "D": -0.1514
+     }
+    },
+    "detail": {
+     "index_ipd": {
+      "G": {
+       "exces_cm": -0.073,
+       "theta_deg": 85.0,
+       "lieu": "palmaire",
+       "plan": 17,
+       "xi_cm": -0.0651,
+       "rayon_cm": 0.2967,
+       "regle": "§ 2"
+      },
+      "D": {
+       "exces_cm": -0.0713,
+       "theta_deg": 85.0,
+       "lieu": "palmaire",
+       "plan": 17,
+       "xi_cm": -0.0651,
+       "rayon_cm": 0.2967,
+       "regle": "§ 2"
+      }
+     },
+     "majeur_ipd": {
+      "G": {
+       "exces_cm": -0.0734,
+       "theta_deg": 90.0,
+       "lieu": "palmaire",
+       "plan": 17,
+       "xi_cm": -0.0651,
+       "rayon_cm": 0.2956,
+       "regle": "§ 2"
+      },
+      "D": {
+       "exces_cm": -0.0657,
+       "theta_deg": 95.0,
+       "lieu": "palmaire",
+       "plan": 17,
+       "xi_cm": -0.0651,
+       "rayon_cm": 0.2967,
+       "regle": "§ 2"
+      }
+     },
+     "annulaire_ipd": {
+      "G": {
+       "exces_cm": -0.0073,
+       "theta_deg": 95.0,
+       "lieu": "palmaire",
+       "plan": 17,
+       "xi_cm": -0.0651,
+       "rayon_cm": 0.2967,
+       "regle": "§ 2"
+      },
+      "D": {
+       "exces_cm": -0.008,
+       "theta_deg": 95.0,
+       "lieu": "palmaire",
+       "plan": 17,
+       "xi_cm": -0.0651,
+       "rayon_cm": 0.2967,
+       "regle": "§ 2"
+      }
+     },
+     "auriculaire_ipd": {
+      "G": {
+       "exces_cm": 0.0317,
+       "theta_deg": 95.0,
+       "lieu": "palmaire",
+       "plan": 17,
+       "xi_cm": -0.0651,
+       "rayon_cm": 0.2967,
+       "regle": "§ 2"
+      },
+      "D": {
+       "exces_cm": 0.0197,
+       "theta_deg": 95.0,
+       "lieu": "palmaire",
+       "plan": 17,
+       "xi_cm": -0.0651,
+       "rayon_cm": 0.2967,
+       "regle": "§ 2"
+      }
+     },
+     "auriculaire_ipp": {
+      "G": {
+       "exces_cm": -0.1443,
+       "theta_deg": 95.0,
+       "lieu": "palmaire",
+       "plan": 19,
+       "xi_cm": 0.034,
+       "rayon_cm": 0.2998,
+       "regle": "§ 6.2 (commissure, mesure exacte)"
+      },
+      "D": {
+       "exces_cm": -0.1514,
+       "theta_deg": 95.0,
+       "lieu": "palmaire",
+       "plan": 19,
+       "xi_cm": 0.034,
+       "rayon_cm": 0.2998,
+       "regle": "§ 6.2 (commissure, mesure exacte)"
+      }
+     }
+    },
+    "distance_pont_cm": 0.3,
+    "angle_bec_deg": 19.4712,
+    "demi_largeur_cm": 0.2,
+    "epaisseurs_pieces_cm": {
+     "joue": 0.1,
+     "paroi_tenon": 0.12,
+     "largeur_tenon": 0.1,
+     "axe": 0.1,
+     "pont": 0.1,
+     "bec": 0.1,
+     "paroi_joue": 0.1
+    },
+    "epaisseur_min_cm": 0.1,
+    "piece_la_plus_mince": "joue",
+    "diametre_axe_cm": 0.1
+   },
+   {
+    "jeux": "jeux de B5",
+    "jeux_cm": {
+     "jeu_radial": 0.03,
+     "jeu_axial": 0.05,
+     "jeu_phalange": 0.03
+    },
+    "angle_pont_deg": 25.0,
+    "exces": {
+     "index_ipd": {
+      "G": -0.093,
+      "D": -0.0894
+     },
+     "majeur_ipd": {
+      "G": -0.0927,
+      "D": -0.0858
+     },
+     "annulaire_ipd": {
+      "G": -0.0269,
+      "D": -0.0273
+     },
+     "auriculaire_ipd": {
+      "G": 0.0157,
+      "D": 0.006
+     },
+     "auriculaire_ipp": {
+      "G": -0.1444,
+      "D": -0.1518
+     }
+    },
+    "detail": {
+     "index_ipd": {
+      "G": {
+       "exces_cm": -0.093,
+       "theta_deg": 85.0,
+       "lieu": "palmaire",
+       "plan": 16,
+       "xi_cm": -0.1147,
+       "rayon_cm": 0.2786,
+       "regle": "§ 2"
+      },
+      "D": {
+       "exces_cm": -0.0894,
+       "theta_deg": 85.0,
+       "lieu": "palmaire",
+       "plan": 16,
+       "xi_cm": -0.1147,
+       "rayon_cm": 0.2786,
+       "regle": "§ 2"
+      }
+     },
+     "majeur_ipd": {
+      "G": {
+       "exces_cm": -0.0927,
+       "theta_deg": 90.0,
+       "lieu": "palmaire",
+       "plan": 16,
+       "xi_cm": -0.1147,
+       "rayon_cm": 0.2775,
+       "regle": "§ 2"
+      },
+      "D": {
+       "exces_cm": -0.0858,
+       "theta_deg": 95.0,
+       "lieu": "palmaire",
+       "plan": 16,
+       "xi_cm": -0.1147,
+       "rayon_cm": 0.2786,
+       "regle": "§ 2"
+      }
+     },
+     "annulaire_ipd": {
+      "G": {
+       "exces_cm": -0.0269,
+       "theta_deg": 95.0,
+       "lieu": "palmaire",
+       "plan": 16,
+       "xi_cm": -0.1147,
+       "rayon_cm": 0.2786,
+       "regle": "§ 2"
+      },
+      "D": {
+       "exces_cm": -0.0273,
+       "theta_deg": 95.0,
+       "lieu": "palmaire",
+       "plan": 16,
+       "xi_cm": -0.1147,
+       "rayon_cm": 0.2786,
+       "regle": "§ 2"
+      }
+     },
+     "auriculaire_ipd": {
+      "G": {
+       "exces_cm": 0.0157,
+       "theta_deg": 100.0,
+       "lieu": "palmaire",
+       "plan": 16,
+       "xi_cm": -0.1147,
+       "rayon_cm": 0.2755,
+       "regle": "§ 2"
+      },
+      "D": {
+       "exces_cm": 0.006,
+       "theta_deg": 100.0,
+       "lieu": "palmaire",
+       "plan": 16,
+       "xi_cm": -0.1147,
+       "rayon_cm": 0.2755,
+       "regle": "§ 2"
+      }
+     },
+     "auriculaire_ipp": {
+      "G": {
+       "exces_cm": -0.1444,
+       "theta_deg": 95.0,
+       "lieu": "palmaire",
+       "plan": 18,
+       "xi_cm": -0.0156,
+       "rayon_cm": 0.3006,
+       "regle": "§ 6.2 (commissure, mesure exacte)"
+      },
+      "D": {
+       "exces_cm": -0.1518,
+       "theta_deg": 95.0,
+       "lieu": "palmaire",
+       "plan": 19,
+       "xi_cm": 0.034,
+       "rayon_cm": 0.2993,
+       "regle": "§ 6.2 (commissure, mesure exacte)"
+      }
+     }
+    },
+    "distance_pont_cm": 0.3,
+    "angle_bec_deg": 19.4712,
+    "demi_largeur_cm": 0.2,
+    "epaisseurs_pieces_cm": {
+     "joue": 0.1,
+     "paroi_tenon": 0.12,
+     "largeur_tenon": 0.1,
+     "axe": 0.1,
+     "pont": 0.1,
+     "bec": 0.1,
+     "paroi_joue": 0.1
+    },
+    "epaisseur_min_cm": 0.1,
+    "piece_la_plus_mince": "joue",
+    "diametre_axe_cm": 0.1
+   },
+   {
+    "jeux": "jeux de B5",
+    "jeux_cm": {
+     "jeu_radial": 0.03,
+     "jeu_axial": 0.05,
+     "jeu_phalange": 0.03
+    },
+    "angle_pont_deg": 30.0,
+    "exces": {
+     "index_ipd": {
+      "G": -0.0903,
+      "D": -0.0867
+     },
+     "majeur_ipd": {
+      "G": -0.09,
+      "D": -0.0831
+     },
+     "annulaire_ipd": {
+      "G": -0.0242,
+      "D": -0.0246
+     },
+     "auriculaire_ipd": {
+      "G": 0.016,
+      "D": 0.0023
+     },
+     "auriculaire_ipp": {
+      "G": -0.1429,
+      "D": -0.1448
+     }
+    },
+    "detail": {
+     "index_ipd": {
+      "G": {
+       "exces_cm": -0.0903,
+       "theta_deg": 85.0,
+       "lieu": "palmaire",
+       "plan": 16,
+       "xi_cm": -0.1147,
+       "rayon_cm": 0.2813,
+       "regle": "§ 2"
+      },
+      "D": {
+       "exces_cm": -0.0867,
+       "theta_deg": 85.0,
+       "lieu": "palmaire",
+       "plan": 16,
+       "xi_cm": -0.1147,
+       "rayon_cm": 0.2813,
+       "regle": "§ 2"
+      }
+     },
+     "majeur_ipd": {
+      "G": {
+       "exces_cm": -0.09,
+       "theta_deg": 90.0,
+       "lieu": "palmaire",
+       "plan": 16,
+       "xi_cm": -0.1147,
+       "rayon_cm": 0.2802,
+       "regle": "§ 2"
+      },
+      "D": {
+       "exces_cm": -0.0831,
+       "theta_deg": 95.0,
+       "lieu": "palmaire",
+       "plan": 16,
+       "xi_cm": -0.1147,
+       "rayon_cm": 0.2813,
+       "regle": "§ 2"
+      }
+     },
+     "annulaire_ipd": {
+      "G": {
+       "exces_cm": -0.0242,
+       "theta_deg": 95.0,
+       "lieu": "palmaire",
+       "plan": 16,
+       "xi_cm": -0.1147,
+       "rayon_cm": 0.2813,
+       "regle": "§ 2"
+      },
+      "D": {
+       "exces_cm": -0.0246,
+       "theta_deg": 95.0,
+       "lieu": "palmaire",
+       "plan": 16,
+       "xi_cm": -0.1147,
+       "rayon_cm": 0.2813,
+       "regle": "§ 2"
+      }
+     },
+     "auriculaire_ipd": {
+      "G": {
+       "exces_cm": 0.016,
+       "theta_deg": 95.0,
+       "lieu": "palmaire",
+       "plan": 16,
+       "xi_cm": -0.1147,
+       "rayon_cm": 0.2813,
+       "regle": "§ 2"
+      },
+      "D": {
+       "exces_cm": 0.0023,
+       "theta_deg": 95.0,
+       "lieu": "palmaire",
+       "plan": 16,
+       "xi_cm": -0.1147,
+       "rayon_cm": 0.2813,
+       "regle": "§ 2"
+      }
+     },
+     "auriculaire_ipp": {
+      "G": {
+       "exces_cm": -0.1429,
+       "theta_deg": 95.0,
+       "lieu": "palmaire",
+       "plan": 19,
+       "xi_cm": 0.034,
+       "rayon_cm": 0.3012,
+       "regle": "§ 6.2 (commissure, mesure exacte)"
+      },
+      "D": {
+       "exces_cm": -0.1448,
+       "theta_deg": 225.0,
+       "lieu": "diagonal dorsal",
+       "plan": 13,
+       "xi_cm": -0.2634,
+       "rayon_cm": 0.282,
+       "regle": "§ 6.2 (commissure, mesure exacte)"
+      }
+     }
+    },
+    "distance_pont_cm": 0.3,
+    "angle_bec_deg": 19.4712,
+    "demi_largeur_cm": 0.2,
+    "epaisseurs_pieces_cm": {
+     "joue": 0.1,
+     "paroi_tenon": 0.12,
+     "largeur_tenon": 0.1,
+     "axe": 0.1,
+     "pont": 0.1,
+     "bec": 0.1,
+     "paroi_joue": 0.1
+    },
+    "epaisseur_min_cm": 0.1,
+    "piece_la_plus_mince": "joue",
+    "diametre_axe_cm": 0.1
+   },
+   {
+    "jeux": "jeux de B5",
+    "jeux_cm": {
+     "jeu_radial": 0.03,
+     "jeu_axial": 0.05,
+     "jeu_phalange": 0.03
+    },
+    "angle_pont_deg": 35.0,
+    "exces": {
+     "index_ipd": {
+      "G": -0.1159,
+      "D": -0.1145
+     },
+     "majeur_ipd": {
+      "G": -0.1195,
+      "D": -0.1126
+     },
+     "annulaire_ipd": {
+      "G": -0.0543,
+      "D": -0.0549
+     },
+     "auriculaire_ipd": {
+      "G": 0.0014,
+      "D": 0.0035
+     },
+     "auriculaire_ipp": {
+      "G": -0.1441,
+      "D": -0.1439
+     }
+    },
+    "detail": {
+     "index_ipd": {
+      "G": {
+       "exces_cm": -0.1159,
+       "theta_deg": 80.0,
+       "lieu": "palmaire",
+       "plan": 15,
+       "xi_cm": -0.1643,
+       "rayon_cm": 0.2551,
+       "regle": "§ 2"
+      },
+      "D": {
+       "exces_cm": -0.1145,
+       "theta_deg": 80.0,
+       "lieu": "palmaire",
+       "plan": 15,
+       "xi_cm": -0.1643,
+       "rayon_cm": 0.2551,
+       "regle": "§ 2"
+      }
+     },
+     "majeur_ipd": {
+      "G": {
+       "exces_cm": -0.1195,
+       "theta_deg": 90.0,
+       "lieu": "palmaire",
+       "plan": 16,
+       "xi_cm": -0.1147,
+       "rayon_cm": 0.2507,
+       "regle": "§ 2"
+      },
+      "D": {
+       "exces_cm": -0.1126,
+       "theta_deg": 100.0,
+       "lieu": "palmaire",
+       "plan": 15,
+       "xi_cm": -0.1643,
+       "rayon_cm": 0.2551,
+       "regle": "§ 2"
+      }
+     },
+     "annulaire_ipd": {
+      "G": {
+       "exces_cm": -0.0543,
+       "theta_deg": 95.0,
+       "lieu": "palmaire",
+       "plan": 15,
+       "xi_cm": -0.1643,
+       "rayon_cm": 0.2522,
+       "regle": "§ 2"
+      },
+      "D": {
+       "exces_cm": -0.0549,
+       "theta_deg": 95.0,
+       "lieu": "palmaire",
+       "plan": 15,
+       "xi_cm": -0.1643,
+       "rayon_cm": 0.2522,
+       "regle": "§ 2"
+      }
+     },
+     "auriculaire_ipd": {
+      "G": {
+       "exces_cm": 0.0014,
+       "theta_deg": 310.0,
+       "lieu": "diagonal dorsal",
+       "plan": 13,
+       "xi_cm": -0.2634,
+       "rayon_cm": 0.2853,
+       "regle": "§ 2"
+      },
+      "D": {
+       "exces_cm": 0.0035,
+       "theta_deg": 310.0,
+       "lieu": "diagonal dorsal",
+       "plan": 13,
+       "xi_cm": -0.2634,
+       "rayon_cm": 0.2853,
+       "regle": "§ 2"
+      }
+     },
+     "auriculaire_ipp": {
+      "G": {
+       "exces_cm": -0.1441,
+       "theta_deg": 95.0,
+       "lieu": "palmaire",
+       "plan": 18,
+       "xi_cm": -0.0156,
+       "rayon_cm": 0.3009,
+       "regle": "§ 6.2 (commissure, mesure exacte)"
+      },
+      "D": {
+       "exces_cm": -0.1439,
+       "theta_deg": 225.0,
+       "lieu": "diagonal dorsal",
+       "plan": 13,
+       "xi_cm": -0.2634,
+       "rayon_cm": 0.2828,
+       "regle": "§ 6.2 (commissure, mesure exacte)"
+      }
+     }
+    },
+    "distance_pont_cm": 0.3,
+    "angle_bec_deg": 19.4712,
+    "demi_largeur_cm": 0.2,
+    "epaisseurs_pieces_cm": {
+     "joue": 0.1,
+     "paroi_tenon": 0.12,
+     "largeur_tenon": 0.1,
+     "axe": 0.1,
+     "pont": 0.1,
+     "bec": 0.1,
+     "paroi_joue": 0.1
+    },
+    "epaisseur_min_cm": 0.1,
+    "piece_la_plus_mince": "joue",
+    "diametre_axe_cm": 0.1
+   },
+   {
+    "jeux": "jeux de B5",
+    "jeux_cm": {
+     "jeu_radial": 0.03,
+     "jeu_axial": 0.05,
+     "jeu_phalange": 0.03
+    },
+    "angle_pont_deg": 40.0,
+    "exces": {
+     "index_ipd": {
+      "G": -0.0938,
+      "D": -0.0968
+     },
+     "majeur_ipd": {
+      "G": -0.1105,
+      "D": -0.1079
+     },
+     "annulaire_ipd": {
+      "G": -0.044,
+      "D": -0.0449
+     },
+     "auriculaire_ipd": {
+      "G": 0.0296,
+      "D": 0.0316
+     },
+     "auriculaire_ipp": {
+      "G": -0.1386,
+      "D": -0.1271
+     }
+    },
+    "detail": {
+     "index_ipd": {
+      "G": {
+       "exces_cm": -0.0938,
+       "theta_deg": 230.0,
+       "lieu": "diagonal dorsal",
+       "plan": 14,
+       "xi_cm": -0.2138,
+       "rayon_cm": 0.3111,
+       "regle": "§ 2"
+      },
+      "D": {
+       "exces_cm": -0.0968,
+       "theta_deg": 230.0,
+       "lieu": "diagonal dorsal",
+       "plan": 14,
+       "xi_cm": -0.2138,
+       "rayon_cm": 0.3111,
+       "regle": "§ 2"
+      }
+     },
+     "majeur_ipd": {
+      "G": {
+       "exces_cm": -0.1105,
+       "theta_deg": 270.0,
+       "lieu": "dorsal",
+       "plan": 16,
+       "xi_cm": -0.1147,
+       "rayon_cm": 0.2802,
+       "regle": "§ 2"
+      },
+      "D": {
+       "exces_cm": -0.1079,
+       "theta_deg": 310.0,
+       "lieu": "diagonal dorsal",
+       "plan": 14,
+       "xi_cm": -0.2138,
+       "rayon_cm": 0.3111,
+       "regle": "§ 2"
+      }
+     },
+     "annulaire_ipd": {
+      "G": {
+       "exces_cm": -0.044,
+       "theta_deg": 310.0,
+       "lieu": "diagonal dorsal",
+       "plan": 14,
+       "xi_cm": -0.2138,
+       "rayon_cm": 0.3111,
+       "regle": "§ 2"
+      },
+      "D": {
+       "exces_cm": -0.0449,
+       "theta_deg": 310.0,
+       "lieu": "diagonal dorsal",
+       "plan": 14,
+       "xi_cm": -0.2138,
+       "rayon_cm": 0.3111,
+       "regle": "§ 2"
+      }
+     },
+     "auriculaire_ipd": {
+      "G": {
+       "exces_cm": 0.0296,
+       "theta_deg": 310.0,
+       "lieu": "diagonal dorsal",
+       "plan": 14,
+       "xi_cm": -0.2138,
+       "rayon_cm": 0.3111,
+       "regle": "§ 2"
+      },
+      "D": {
+       "exces_cm": 0.0316,
+       "theta_deg": 310.0,
+       "lieu": "diagonal dorsal",
+       "plan": 14,
+       "xi_cm": -0.2138,
+       "rayon_cm": 0.3111,
+       "regle": "§ 2"
+      }
+     },
+     "auriculaire_ipp": {
+      "G": {
+       "exces_cm": -0.1386,
+       "theta_deg": 230.0,
+       "lieu": "diagonal dorsal",
+       "plan": 14,
+       "xi_cm": -0.2138,
+       "rayon_cm": 0.3111,
+       "regle": "§ 6.2 (commissure, mesure exacte)"
+      },
+      "D": {
+       "exces_cm": -0.1271,
+       "theta_deg": 230.0,
+       "lieu": "diagonal dorsal",
+       "plan": 14,
+       "xi_cm": -0.2138,
+       "rayon_cm": 0.3111,
+       "regle": "§ 6.2 (commissure, mesure exacte)"
+      }
+     }
+    },
+    "distance_pont_cm": 0.3,
+    "angle_bec_deg": 19.4712,
+    "demi_largeur_cm": 0.2,
+    "epaisseurs_pieces_cm": {
+     "joue": 0.1,
+     "paroi_tenon": 0.12,
+     "largeur_tenon": 0.1,
+     "axe": 0.1,
+     "pont": 0.1,
+     "bec": 0.1,
+     "paroi_joue": 0.1
+    },
+    "epaisseur_min_cm": 0.1,
+    "piece_la_plus_mince": "joue",
+    "diametre_axe_cm": 0.1
+   },
+   {
+    "jeux": "jeux de B5",
+    "jeux_cm": {
+     "jeu_radial": 0.03,
+     "jeu_axial": 0.05,
+     "jeu_phalange": 0.03
+    },
+    "angle_pont_deg": 45.0,
+    "exces": {
+     "index_ipd": {
+      "G": -0.0813,
+      "D": -0.0865
+     },
+     "majeur_ipd": {
+      "G": -0.1109,
+      "D": -0.0935
+     },
+     "annulaire_ipd": {
+      "G": -0.0318,
+      "D": -0.0338
+     },
+     "auriculaire_ipd": {
+      "G": 0.0391,
+      "D": 0.0419
+     },
+     "auriculaire_ipp": {
+      "G": -0.1386,
+      "D": -0.1202
+     }
+    },
+    "detail": {
+     "index_ipd": {
+      "G": {
+       "exces_cm": -0.0813,
+       "theta_deg": 235.0,
+       "lieu": "diagonal dorsal",
+       "plan": 14,
+       "xi_cm": -0.2138,
+       "rayon_cm": 0.3196,
+       "regle": "§ 2"
+      },
+      "D": {
+       "exces_cm": -0.0865,
+       "theta_deg": 235.0,
+       "lieu": "diagonal dorsal",
+       "plan": 14,
+       "xi_cm": -0.2138,
+       "rayon_cm": 0.3196,
+       "regle": "§ 2"
+      }
+     },
+     "majeur_ipd": {
+      "G": {
+       "exces_cm": -0.1109,
+       "theta_deg": 305.0,
+       "lieu": "diagonal dorsal",
+       "plan": 14,
+       "xi_cm": -0.2138,
+       "rayon_cm": 0.3196,
+       "regle": "§ 2"
+      },
+      "D": {
+       "exces_cm": -0.0935,
+       "theta_deg": 305.0,
+       "lieu": "diagonal dorsal",
+       "plan": 14,
+       "xi_cm": -0.2138,
+       "rayon_cm": 0.3196,
+       "regle": "§ 2"
+      }
+     },
+     "annulaire_ipd": {
+      "G": {
+       "exces_cm": -0.0318,
+       "theta_deg": 305.0,
+       "lieu": "diagonal dorsal",
+       "plan": 14,
+       "xi_cm": -0.2138,
+       "rayon_cm": 0.3196,
+       "regle": "§ 2"
+      },
+      "D": {
+       "exces_cm": -0.0338,
+       "theta_deg": 305.0,
+       "lieu": "diagonal dorsal",
+       "plan": 14,
+       "xi_cm": -0.2138,
+       "rayon_cm": 0.3196,
+       "regle": "§ 2"
+      }
+     },
+     "auriculaire_ipd": {
+      "G": {
+       "exces_cm": 0.0391,
+       "theta_deg": 305.0,
+       "lieu": "diagonal dorsal",
+       "plan": 14,
+       "xi_cm": -0.2138,
+       "rayon_cm": 0.3196,
+       "regle": "§ 2"
+      },
+      "D": {
+       "exces_cm": 0.0419,
+       "theta_deg": 305.0,
+       "lieu": "diagonal dorsal",
+       "plan": 14,
+       "xi_cm": -0.2138,
+       "rayon_cm": 0.3196,
+       "regle": "§ 2"
+      }
+     },
+     "auriculaire_ipp": {
+      "G": {
+       "exces_cm": -0.1386,
+       "theta_deg": 230.0,
+       "lieu": "diagonal dorsal",
+       "plan": 14,
+       "xi_cm": -0.2138,
+       "rayon_cm": 0.3111,
+       "regle": "§ 6.2 (commissure, mesure exacte)"
+      },
+      "D": {
+       "exces_cm": -0.1202,
+       "theta_deg": 305.0,
+       "lieu": "diagonal dorsal",
+       "plan": 14,
+       "xi_cm": -0.2138,
+       "rayon_cm": 0.3196,
+       "regle": "§ 6.2 (commissure, mesure exacte)"
+      }
+     }
+    },
+    "distance_pont_cm": 0.3,
+    "angle_bec_deg": 19.4712,
+    "demi_largeur_cm": 0.2,
+    "epaisseurs_pieces_cm": {
+     "joue": 0.1,
+     "paroi_tenon": 0.12,
+     "largeur_tenon": 0.1,
+     "axe": 0.1,
+     "pont": 0.1,
+     "bec": 0.1,
+     "paroi_joue": 0.1
+    },
+    "epaisseur_min_cm": 0.1,
+    "piece_la_plus_mince": "joue",
+    "diametre_axe_cm": 0.1
+   },
+   {
+    "jeux": "jeu unique 0,03",
+    "jeux_cm": {
+     "jeu_radial": 0.03,
+     "jeu_axial": 0.03,
+     "jeu_phalange": 0.03
+    },
+    "angle_pont_deg": 0.0,
+    "exces": {
+     "index_ipd": {
+      "G": -0.0861,
+      "D": -0.0832
+     },
+     "majeur_ipd": {
+      "G": -0.0876,
+      "D": -0.0826
+     },
+     "annulaire_ipd": {
+      "G": -0.0256,
+      "D": -0.0217
+     },
+     "auriculaire_ipd": {
+      "G": 0.0186,
+      "D": 0.0064
+     },
+     "auriculaire_ipp": {
+      "G": -0.1879,
+      "D": -0.1938
+     }
+    },
+    "detail": {
+     "index_ipd": {
+      "G": {
+       "exces_cm": -0.0861,
+       "theta_deg": 85.0,
+       "lieu": "palmaire",
+       "plan": 18,
+       "xi_cm": -0.0156,
+       "rayon_cm": 0.2815,
+       "regle": "§ 2"
+      },
+      "D": {
+       "exces_cm": -0.0832,
+       "theta_deg": 85.0,
+       "lieu": "palmaire",
+       "plan": 19,
+       "xi_cm": 0.034,
+       "rayon_cm": 0.2803,
+       "regle": "§ 2"
+      }
+     },
+     "majeur_ipd": {
+      "G": {
+       "exces_cm": -0.0876,
+       "theta_deg": 90.0,
+       "lieu": "palmaire",
+       "plan": 18,
+       "xi_cm": -0.0156,
+       "rayon_cm": 0.2805,
+       "regle": "§ 2"
+      },
+      "D": {
+       "exces_cm": -0.0826,
+       "theta_deg": 95.0,
+       "lieu": "palmaire",
+       "plan": 18,
+       "xi_cm": -0.0156,
+       "rayon_cm": 0.2815,
+       "regle": "§ 2"
+      }
+     },
+     "annulaire_ipd": {
+      "G": {
+       "exces_cm": -0.0256,
+       "theta_deg": 95.0,
+       "lieu": "palmaire",
+       "plan": 19,
+       "xi_cm": 0.034,
+       "rayon_cm": 0.2803,
+       "regle": "§ 2"
+      },
+      "D": {
+       "exces_cm": -0.0217,
+       "theta_deg": 95.0,
+       "lieu": "palmaire",
+       "plan": 18,
+       "xi_cm": -0.0156,
+       "rayon_cm": 0.2815,
+       "regle": "§ 2"
+      }
+     },
+     "auriculaire_ipd": {
+      "G": {
+       "exces_cm": 0.0186,
+       "theta_deg": 95.0,
+       "lieu": "palmaire",
+       "plan": 19,
+       "xi_cm": 0.034,
+       "rayon_cm": 0.2803,
+       "regle": "§ 2"
+      },
+      "D": {
+       "exces_cm": 0.0064,
+       "theta_deg": 95.0,
+       "lieu": "palmaire",
+       "plan": 19,
+       "xi_cm": 0.034,
+       "rayon_cm": 0.2803,
+       "regle": "§ 2"
+      }
+     },
+     "auriculaire_ipp": {
+      "G": {
+       "exces_cm": -0.1879,
+       "theta_deg": 100.0,
+       "lieu": "palmaire",
+       "plan": 21,
+       "xi_cm": 0.1331,
+       "rayon_cm": 0.2506,
+       "regle": "§ 6.2 (commissure, mesure exacte)"
+      },
+      "D": {
+       "exces_cm": -0.1938,
+       "theta_deg": 100.0,
+       "lieu": "palmaire",
+       "plan": 21,
+       "xi_cm": 0.1331,
+       "rayon_cm": 0.2506,
+       "regle": "§ 6.2 (commissure, mesure exacte)"
+      }
+     }
+    },
+    "distance_pont_cm": 0.28,
+    "angle_bec_deg": 20.9248,
+    "demi_largeur_cm": 0.18,
+    "epaisseurs_pieces_cm": {
+     "joue": 0.1,
+     "paroi_tenon": 0.12,
+     "largeur_tenon": 0.1,
+     "axe": 0.1,
+     "pont": 0.1,
+     "bec": 0.1,
+     "paroi_joue": 0.1
+    },
+    "epaisseur_min_cm": 0.1,
+    "piece_la_plus_mince": "joue",
+    "diametre_axe_cm": 0.1
+   },
+   {
+    "jeux": "jeu unique 0,03",
+    "jeux_cm": {
+     "jeu_radial": 0.03,
+     "jeu_axial": 0.03,
+     "jeu_phalange": 0.03
+    },
+    "angle_pont_deg": 5.0,
+    "exces": {
+     "index_ipd": {
+      "G": -0.0843,
+      "D": -0.0852
+     },
+     "majeur_ipd": {
+      "G": -0.0885,
+      "D": -0.082
+     },
+     "annulaire_ipd": {
+      "G": -0.0265,
+      "D": -0.0226
+     },
+     "auriculaire_ipd": {
+      "G": 0.0254,
+      "D": 0.0178
+     },
+     "auriculaire_ipp": {
+      "G": -0.1766,
+      "D": -0.1818
+     }
+    },
+    "detail": {
+     "index_ipd": {
+      "G": {
+       "exces_cm": -0.0843,
+       "theta_deg": 80.0,
+       "lieu": "palmaire",
+       "plan": 18,
+       "xi_cm": -0.0156,
+       "rayon_cm": 0.2839,
+       "regle": "§ 2"
+      },
+      "D": {
+       "exces_cm": -0.0852,
+       "theta_deg": 95.0,
+       "lieu": "palmaire",
+       "plan": 18,
+       "xi_cm": -0.0156,
+       "rayon_cm": 0.2806,
+       "regle": "§ 2"
+      }
+     },
+     "majeur_ipd": {
+      "G": {
+       "exces_cm": -0.0885,
+       "theta_deg": 90.0,
+       "lieu": "palmaire",
+       "plan": 18,
+       "xi_cm": -0.0156,
+       "rayon_cm": 0.2796,
+       "regle": "§ 2"
+      },
+      "D": {
+       "exces_cm": -0.082,
+       "theta_deg": 100.0,
+       "lieu": "palmaire",
+       "plan": 18,
+       "xi_cm": -0.0156,
+       "rayon_cm": 0.2839,
+       "regle": "§ 2"
+      }
+     },
+     "annulaire_ipd": {
+      "G": {
+       "exces_cm": -0.0265,
+       "theta_deg": 95.0,
+       "lieu": "palmaire",
+       "plan": 18,
+       "xi_cm": -0.0156,
+       "rayon_cm": 0.2806,
+       "regle": "§ 2"
+      },
+      "D": {
+       "exces_cm": -0.0226,
+       "theta_deg": 95.0,
+       "lieu": "palmaire",
+       "plan": 18,
+       "xi_cm": -0.0156,
+       "rayon_cm": 0.2806,
+       "regle": "§ 2"
+      }
+     },
+     "auriculaire_ipd": {
+      "G": {
+       "exces_cm": 0.0254,
+       "theta_deg": 100.0,
+       "lieu": "palmaire",
+       "plan": 18,
+       "xi_cm": -0.0156,
+       "rayon_cm": 0.2839,
+       "regle": "§ 2"
+      },
+      "D": {
+       "exces_cm": 0.0178,
+       "theta_deg": 100.0,
+       "lieu": "palmaire",
+       "plan": 18,
+       "xi_cm": -0.0156,
+       "rayon_cm": 0.2839,
+       "regle": "§ 2"
+      }
+     },
+     "auriculaire_ipp": {
+      "G": {
+       "exces_cm": -0.1766,
+       "theta_deg": 95.0,
+       "lieu": "palmaire",
+       "plan": 20,
+       "xi_cm": 0.0835,
+       "rayon_cm": 0.2667,
+       "regle": "§ 6.2 (commissure, mesure exacte)"
+      },
+      "D": {
+       "exces_cm": -0.1818,
+       "theta_deg": 95.0,
+       "lieu": "palmaire",
+       "plan": 20,
+       "xi_cm": 0.0835,
+       "rayon_cm": 0.2667,
+       "regle": "§ 6.2 (commissure, mesure exacte)"
+      }
+     }
+    },
+    "distance_pont_cm": 0.28,
+    "angle_bec_deg": 20.9248,
+    "demi_largeur_cm": 0.18,
+    "epaisseurs_pieces_cm": {
+     "joue": 0.1,
+     "paroi_tenon": 0.12,
+     "largeur_tenon": 0.1,
+     "axe": 0.1,
+     "pont": 0.1,
+     "bec": 0.1,
+     "paroi_joue": 0.1
+    },
+    "epaisseur_min_cm": 0.1,
+    "piece_la_plus_mince": "joue",
+    "diametre_axe_cm": 0.1
+   },
+   {
+    "jeux": "jeu unique 0,03",
+    "jeux_cm": {
+     "jeu_radial": 0.03,
+     "jeu_axial": 0.03,
+     "jeu_phalange": 0.03
+    },
+    "angle_pont_deg": 10.0,
+    "exces": {
+     "index_ipd": {
+      "G": -0.0858,
+      "D": -0.084
+     },
+     "majeur_ipd": {
+      "G": -0.0873,
+      "D": -0.0822
+     },
+     "annulaire_ipd": {
+      "G": -0.0253,
+      "D": -0.0214
+     },
+     "auriculaire_ipd": {
+      "G": 0.0179,
+      "D": 0.0065
+     },
+     "auriculaire_ipp": {
+      "G": -0.1719,
+      "D": -0.1769
+     }
+    },
+    "detail": {
+     "index_ipd": {
+      "G": {
+       "exces_cm": -0.0858,
+       "theta_deg": 85.0,
+       "lieu": "palmaire",
+       "plan": 18,
+       "xi_cm": -0.0156,
+       "rayon_cm": 0.2819,
+       "regle": "§ 2"
+      },
+      "D": {
+       "exces_cm": -0.084,
+       "theta_deg": 95.0,
+       "lieu": "palmaire",
+       "plan": 18,
+       "xi_cm": -0.0156,
+       "rayon_cm": 0.2819,
+       "regle": "§ 2"
+      }
+     },
+     "majeur_ipd": {
+      "G": {
+       "exces_cm": -0.0873,
+       "theta_deg": 90.0,
+       "lieu": "palmaire",
+       "plan": 18,
+       "xi_cm": -0.0156,
+       "rayon_cm": 0.2808,
+       "regle": "§ 2"
+      },
+      "D": {
+       "exces_cm": -0.0822,
+       "theta_deg": 95.0,
+       "lieu": "palmaire",
+       "plan": 18,
+       "xi_cm": -0.0156,
+       "rayon_cm": 0.2819,
+       "regle": "§ 2"
+      }
+     },
+     "annulaire_ipd": {
+      "G": {
+       "exces_cm": -0.0253,
+       "theta_deg": 95.0,
+       "lieu": "palmaire",
+       "plan": 18,
+       "xi_cm": -0.0156,
+       "rayon_cm": 0.2819,
+       "regle": "§ 2"
+      },
+      "D": {
+       "exces_cm": -0.0214,
+       "theta_deg": 95.0,
+       "lieu": "palmaire",
+       "plan": 18,
+       "xi_cm": -0.0156,
+       "rayon_cm": 0.2819,
+       "regle": "§ 2"
+      }
+     },
+     "auriculaire_ipd": {
+      "G": {
+       "exces_cm": 0.0179,
+       "theta_deg": 95.0,
+       "lieu": "palmaire",
+       "plan": 18,
+       "xi_cm": -0.0156,
+       "rayon_cm": 0.2819,
+       "regle": "§ 2"
+      },
+      "D": {
+       "exces_cm": 0.0065,
+       "theta_deg": 95.0,
+       "lieu": "palmaire",
+       "plan": 18,
+       "xi_cm": -0.0156,
+       "rayon_cm": 0.2819,
+       "regle": "§ 2"
+      }
+     },
+     "auriculaire_ipp": {
+      "G": {
+       "exces_cm": -0.1719,
+       "theta_deg": 100.0,
+       "lieu": "palmaire",
+       "plan": 20,
+       "xi_cm": 0.0835,
+       "rayon_cm": 0.267,
+       "regle": "§ 6.2 (commissure, mesure exacte)"
+      },
+      "D": {
+       "exces_cm": -0.1769,
+       "theta_deg": 100.0,
+       "lieu": "palmaire",
+       "plan": 20,
+       "xi_cm": 0.0835,
+       "rayon_cm": 0.267,
+       "regle": "§ 6.2 (commissure, mesure exacte)"
+      }
+     }
+    },
+    "distance_pont_cm": 0.28,
+    "angle_bec_deg": 20.9248,
+    "demi_largeur_cm": 0.18,
+    "epaisseurs_pieces_cm": {
+     "joue": 0.1,
+     "paroi_tenon": 0.12,
+     "largeur_tenon": 0.1,
+     "axe": 0.1,
+     "pont": 0.1,
+     "bec": 0.1,
+     "paroi_joue": 0.1
+    },
+    "epaisseur_min_cm": 0.1,
+    "piece_la_plus_mince": "joue",
+    "diametre_axe_cm": 0.1
+   },
+   {
+    "jeux": "jeu unique 0,03",
+    "jeux_cm": {
+     "jeu_radial": 0.03,
+     "jeu_axial": 0.03,
+     "jeu_phalange": 0.03
+    },
+    "angle_pont_deg": 15.0,
+    "exces": {
+     "index_ipd": {
+      "G": -0.093,
+      "D": -0.0886
+     },
+     "majeur_ipd": {
+      "G": -0.0905,
+      "D": -0.0873
+     },
+     "annulaire_ipd": {
+      "G": -0.0299,
+      "D": -0.0259
+     },
+     "auriculaire_ipd": {
+      "G": 0.017,
+      "D": 0.0088
+     },
+     "auriculaire_ipp": {
+      "G": -0.1675,
+      "D": -0.1724
+     }
+    },
+    "detail": {
+     "index_ipd": {
+      "G": {
+       "exces_cm": -0.093,
+       "theta_deg": 90.0,
+       "lieu": "palmaire",
+       "plan": 18,
+       "xi_cm": -0.0156,
+       "rayon_cm": 0.2776,
+       "regle": "§ 2"
+      },
+      "D": {
+       "exces_cm": -0.0886,
+       "theta_deg": 90.0,
+       "lieu": "palmaire",
+       "plan": 18,
+       "xi_cm": -0.0156,
+       "rayon_cm": 0.2776,
+       "regle": "§ 2"
+      }
+     },
+     "majeur_ipd": {
+      "G": {
+       "exces_cm": -0.0905,
+       "theta_deg": 90.0,
+       "lieu": "palmaire",
+       "plan": 18,
+       "xi_cm": -0.0156,
+       "rayon_cm": 0.2776,
+       "regle": "§ 2"
+      },
+      "D": {
+       "exces_cm": -0.0873,
+       "theta_deg": 100.0,
+       "lieu": "palmaire",
+       "plan": 17,
+       "xi_cm": -0.0651,
+       "rayon_cm": 0.2765,
+       "regle": "§ 2"
+      }
+     },
+     "annulaire_ipd": {
+      "G": {
+       "exces_cm": -0.0299,
+       "theta_deg": 90.0,
+       "lieu": "palmaire",
+       "plan": 18,
+       "xi_cm": -0.0156,
+       "rayon_cm": 0.2776,
+       "regle": "§ 2"
+      },
+      "D": {
+       "exces_cm": -0.0259,
+       "theta_deg": 90.0,
+       "lieu": "palmaire",
+       "plan": 18,
+       "xi_cm": -0.0156,
+       "rayon_cm": 0.2776,
+       "regle": "§ 2"
+      }
+     },
+     "auriculaire_ipd": {
+      "G": {
+       "exces_cm": 0.017,
+       "theta_deg": 100.0,
+       "lieu": "palmaire",
+       "plan": 17,
+       "xi_cm": -0.0651,
+       "rayon_cm": 0.2765,
+       "regle": "§ 2"
+      },
+      "D": {
+       "exces_cm": 0.0088,
+       "theta_deg": 100.0,
+       "lieu": "palmaire",
+       "plan": 17,
+       "xi_cm": -0.0651,
+       "rayon_cm": 0.2765,
+       "regle": "§ 2"
+      }
+     },
+     "auriculaire_ipp": {
+      "G": {
+       "exces_cm": -0.1675,
+       "theta_deg": 100.0,
+       "lieu": "palmaire",
+       "plan": 20,
+       "xi_cm": 0.0835,
+       "rayon_cm": 0.2714,
+       "regle": "§ 6.2 (commissure, mesure exacte)"
+      },
+      "D": {
+       "exces_cm": -0.1724,
+       "theta_deg": 100.0,
+       "lieu": "palmaire",
+       "plan": 20,
+       "xi_cm": 0.0835,
+       "rayon_cm": 0.2714,
+       "regle": "§ 6.2 (commissure, mesure exacte)"
+      }
+     }
+    },
+    "distance_pont_cm": 0.28,
+    "angle_bec_deg": 20.9248,
+    "demi_largeur_cm": 0.18,
+    "epaisseurs_pieces_cm": {
+     "joue": 0.1,
+     "paroi_tenon": 0.12,
+     "largeur_tenon": 0.1,
+     "axe": 0.1,
+     "pont": 0.1,
+     "bec": 0.1,
+     "paroi_joue": 0.1
+    },
+    "epaisseur_min_cm": 0.1,
+    "piece_la_plus_mince": "joue",
+    "diametre_axe_cm": 0.1
+   },
+   {
+    "jeux": "jeu unique 0,03",
+    "jeux_cm": {
+     "jeu_radial": 0.03,
+     "jeu_axial": 0.03,
+     "jeu_phalange": 0.03
+    },
+    "angle_pont_deg": 20.0,
+    "exces": {
+     "index_ipd": {
+      "G": -0.0951,
+      "D": -0.0934
+     },
+     "majeur_ipd": {
+      "G": -0.0955,
+      "D": -0.0879
+     },
+     "annulaire_ipd": {
+      "G": -0.0295,
+      "D": -0.0301
+     },
+     "auriculaire_ipd": {
+      "G": 0.0096,
+      "D": -0.0025
+     },
+     "auriculaire_ipp": {
+      "G": -0.1642,
+      "D": -0.1713
+     }
+    },
+    "detail": {
+     "index_ipd": {
+      "G": {
+       "exces_cm": -0.0951,
+       "theta_deg": 85.0,
+       "lieu": "palmaire",
+       "plan": 17,
+       "xi_cm": -0.0651,
+       "rayon_cm": 0.2745,
+       "regle": "§ 2"
+      },
+      "D": {
+       "exces_cm": -0.0934,
+       "theta_deg": 85.0,
+       "lieu": "palmaire",
+       "plan": 17,
+       "xi_cm": -0.0651,
+       "rayon_cm": 0.2745,
+       "regle": "§ 2"
+      }
+     },
+     "majeur_ipd": {
+      "G": {
+       "exces_cm": -0.0955,
+       "theta_deg": 90.0,
+       "lieu": "palmaire",
+       "plan": 17,
+       "xi_cm": -0.0651,
+       "rayon_cm": 0.2735,
+       "regle": "§ 2"
+      },
+      "D": {
+       "exces_cm": -0.0879,
+       "theta_deg": 95.0,
+       "lieu": "palmaire",
+       "plan": 17,
+       "xi_cm": -0.0651,
+       "rayon_cm": 0.2745,
+       "regle": "§ 2"
+      }
+     },
+     "annulaire_ipd": {
+      "G": {
+       "exces_cm": -0.0295,
+       "theta_deg": 95.0,
+       "lieu": "palmaire",
+       "plan": 17,
+       "xi_cm": -0.0651,
+       "rayon_cm": 0.2745,
+       "regle": "§ 2"
+      },
+      "D": {
+       "exces_cm": -0.0301,
+       "theta_deg": 95.0,
+       "lieu": "palmaire",
+       "plan": 17,
+       "xi_cm": -0.0651,
+       "rayon_cm": 0.2745,
+       "regle": "§ 2"
+      }
+     },
+     "auriculaire_ipd": {
+      "G": {
+       "exces_cm": 0.0096,
+       "theta_deg": 95.0,
+       "lieu": "palmaire",
+       "plan": 17,
+       "xi_cm": -0.0651,
+       "rayon_cm": 0.2745,
+       "regle": "§ 2"
+      },
+      "D": {
+       "exces_cm": -0.0025,
+       "theta_deg": 95.0,
+       "lieu": "palmaire",
+       "plan": 17,
+       "xi_cm": -0.0651,
+       "rayon_cm": 0.2745,
+       "regle": "§ 2"
+      }
+     },
+     "auriculaire_ipp": {
+      "G": {
+       "exces_cm": -0.1642,
+       "theta_deg": 95.0,
+       "lieu": "palmaire",
+       "plan": 19,
+       "xi_cm": 0.034,
+       "rayon_cm": 0.2799,
+       "regle": "§ 6.2 (commissure, mesure exacte)"
+      },
+      "D": {
+       "exces_cm": -0.1713,
+       "theta_deg": 95.0,
+       "lieu": "palmaire",
+       "plan": 19,
+       "xi_cm": 0.034,
+       "rayon_cm": 0.2799,
+       "regle": "§ 6.2 (commissure, mesure exacte)"
+      }
+     }
+    },
+    "distance_pont_cm": 0.28,
+    "angle_bec_deg": 20.9248,
+    "demi_largeur_cm": 0.18,
+    "epaisseurs_pieces_cm": {
+     "joue": 0.1,
+     "paroi_tenon": 0.12,
+     "largeur_tenon": 0.1,
+     "axe": 0.1,
+     "pont": 0.1,
+     "bec": 0.1,
+     "paroi_joue": 0.1
+    },
+    "epaisseur_min_cm": 0.1,
+    "piece_la_plus_mince": "joue",
+    "diametre_axe_cm": 0.1
+   },
+   {
+    "jeux": "jeu unique 0,03",
+    "jeux_cm": {
+     "jeu_radial": 0.03,
+     "jeu_axial": 0.03,
+     "jeu_phalange": 0.03
+    },
+    "angle_pont_deg": 25.0,
+    "exces": {
+     "index_ipd": {
+      "G": -0.0982,
+      "D": -0.0943
+     },
+     "majeur_ipd": {
+      "G": -0.0947,
+      "D": -0.0904
+     },
+     "annulaire_ipd": {
+      "G": -0.0301,
+      "D": -0.0305
+     },
+     "auriculaire_ipd": {
+      "G": 0.0009,
+      "D": -0.0101
+     },
+     "auriculaire_ipp": {
+      "G": -0.1573,
+      "D": -0.1644
+     }
+    },
+    "detail": {
+     "index_ipd": {
+      "G": {
+       "exces_cm": -0.0982,
+       "theta_deg": 90.0,
+       "lieu": "palmaire",
+       "plan": 17,
+       "xi_cm": -0.0651,
+       "rayon_cm": 0.2743,
+       "regle": "§ 2"
+      },
+      "D": {
+       "exces_cm": -0.0943,
+       "theta_deg": 90.0,
+       "lieu": "palmaire",
+       "plan": 17,
+       "xi_cm": -0.0651,
+       "rayon_cm": 0.2743,
+       "regle": "§ 2"
+      }
+     },
+     "majeur_ipd": {
+      "G": {
+       "exces_cm": -0.0947,
+       "theta_deg": 90.0,
+       "lieu": "palmaire",
+       "plan": 17,
+       "xi_cm": -0.0651,
+       "rayon_cm": 0.2743,
+       "regle": "§ 2"
+      },
+      "D": {
+       "exces_cm": -0.0904,
+       "theta_deg": 90.0,
+       "lieu": "palmaire",
+       "plan": 17,
+       "xi_cm": -0.0651,
+       "rayon_cm": 0.2743,
+       "regle": "§ 2"
+      }
+     },
+     "annulaire_ipd": {
+      "G": {
+       "exces_cm": -0.0301,
+       "theta_deg": 90.0,
+       "lieu": "palmaire",
+       "plan": 17,
+       "xi_cm": -0.0651,
+       "rayon_cm": 0.2743,
+       "regle": "§ 2"
+      },
+      "D": {
+       "exces_cm": -0.0305,
+       "theta_deg": 90.0,
+       "lieu": "palmaire",
+       "plan": 17,
+       "xi_cm": -0.0651,
+       "rayon_cm": 0.2743,
+       "regle": "§ 2"
+      }
+     },
+     "auriculaire_ipd": {
+      "G": {
+       "exces_cm": 0.0009,
+       "theta_deg": 90.0,
+       "lieu": "palmaire",
+       "plan": 17,
+       "xi_cm": -0.0651,
+       "rayon_cm": 0.2743,
+       "regle": "§ 2"
+      },
+      "D": {
+       "exces_cm": -0.0101,
+       "theta_deg": 100.0,
+       "lieu": "palmaire",
+       "plan": 16,
+       "xi_cm": -0.1147,
+       "rayon_cm": 0.2594,
+       "regle": "§ 2"
+      }
+     },
+     "auriculaire_ipp": {
+      "G": {
+       "exces_cm": -0.1573,
+       "theta_deg": 100.0,
+       "lieu": "palmaire",
+       "plan": 19,
+       "xi_cm": 0.034,
+       "rayon_cm": 0.2822,
+       "regle": "§ 6.2 (commissure, mesure exacte)"
+      },
+      "D": {
+       "exces_cm": -0.1644,
+       "theta_deg": 100.0,
+       "lieu": "palmaire",
+       "plan": 19,
+       "xi_cm": 0.034,
+       "rayon_cm": 0.2822,
+       "regle": "§ 6.2 (commissure, mesure exacte)"
+      }
+     }
+    },
+    "distance_pont_cm": 0.28,
+    "angle_bec_deg": 20.9248,
+    "demi_largeur_cm": 0.18,
+    "epaisseurs_pieces_cm": {
+     "joue": 0.1,
+     "paroi_tenon": 0.12,
+     "largeur_tenon": 0.1,
+     "axe": 0.1,
+     "pont": 0.1,
+     "bec": 0.1,
+     "paroi_joue": 0.1
+    },
+    "epaisseur_min_cm": 0.1,
+    "piece_la_plus_mince": "joue",
+    "diametre_axe_cm": 0.1
+   },
+   {
+    "jeux": "jeu unique 0,03",
+    "jeux_cm": {
+     "jeu_radial": 0.03,
+     "jeu_axial": 0.03,
+     "jeu_phalange": 0.03
+    },
+    "angle_pont_deg": 30.0,
+    "exces": {
+     "index_ipd": {
+      "G": -0.1115,
+      "D": -0.1106
+     },
+     "majeur_ipd": {
+      "G": -0.1138,
+      "D": -0.1071
+     },
+     "annulaire_ipd": {
+      "G": -0.0481,
+      "D": -0.0485
+     },
+     "auriculaire_ipd": {
+      "G": -0.0013,
+      "D": -0.011
+     },
+     "auriculaire_ipp": {
+      "G": -0.1635,
+      "D": -0.1708
+     }
+    },
+    "detail": {
+     "index_ipd": {
+      "G": {
+       "exces_cm": -0.1115,
+       "theta_deg": 80.0,
+       "lieu": "palmaire",
+       "plan": 16,
+       "xi_cm": -0.1147,
+       "rayon_cm": 0.2586,
+       "regle": "§ 2"
+      },
+      "D": {
+       "exces_cm": -0.1106,
+       "theta_deg": 85.0,
+       "lieu": "palmaire",
+       "plan": 16,
+       "xi_cm": -0.1147,
+       "rayon_cm": 0.2573,
+       "regle": "§ 2"
+      }
+     },
+     "majeur_ipd": {
+      "G": {
+       "exces_cm": -0.1138,
+       "theta_deg": 90.0,
+       "lieu": "palmaire",
+       "plan": 16,
+       "xi_cm": -0.1147,
+       "rayon_cm": 0.2564,
+       "regle": "§ 2"
+      },
+      "D": {
+       "exces_cm": -0.1071,
+       "theta_deg": 95.0,
+       "lieu": "palmaire",
+       "plan": 16,
+       "xi_cm": -0.1147,
+       "rayon_cm": 0.2573,
+       "regle": "§ 2"
+      }
+     },
+     "annulaire_ipd": {
+      "G": {
+       "exces_cm": -0.0481,
+       "theta_deg": 95.0,
+       "lieu": "palmaire",
+       "plan": 16,
+       "xi_cm": -0.1147,
+       "rayon_cm": 0.2573,
+       "regle": "§ 2"
+      },
+      "D": {
+       "exces_cm": -0.0485,
+       "theta_deg": 95.0,
+       "lieu": "palmaire",
+       "plan": 16,
+       "xi_cm": -0.1147,
+       "rayon_cm": 0.2573,
+       "regle": "§ 2"
+      }
+     },
+     "auriculaire_ipd": {
+      "G": {
+       "exces_cm": -0.0013,
+       "theta_deg": 100.0,
+       "lieu": "palmaire",
+       "plan": 16,
+       "xi_cm": -0.1147,
+       "rayon_cm": 0.2586,
+       "regle": "§ 2"
+      },
+      "D": {
+       "exces_cm": -0.011,
+       "theta_deg": 100.0,
+       "lieu": "palmaire",
+       "plan": 16,
+       "xi_cm": -0.1147,
+       "rayon_cm": 0.2586,
+       "regle": "§ 2"
+      }
+     },
+     "auriculaire_ipp": {
+      "G": {
+       "exces_cm": -0.1635,
+       "theta_deg": 95.0,
+       "lieu": "palmaire",
+       "plan": 18,
+       "xi_cm": -0.0156,
+       "rayon_cm": 0.2815,
+       "regle": "§ 6.2 (commissure, mesure exacte)"
+      },
+      "D": {
+       "exces_cm": -0.1708,
+       "theta_deg": 95.0,
+       "lieu": "palmaire",
+       "plan": 19,
+       "xi_cm": 0.034,
+       "rayon_cm": 0.2803,
+       "regle": "§ 6.2 (commissure, mesure exacte)"
+      }
+     }
+    },
+    "distance_pont_cm": 0.28,
+    "angle_bec_deg": 20.9248,
+    "demi_largeur_cm": 0.18,
+    "epaisseurs_pieces_cm": {
+     "joue": 0.1,
+     "paroi_tenon": 0.12,
+     "largeur_tenon": 0.1,
+     "axe": 0.1,
+     "pont": 0.1,
+     "bec": 0.1,
+     "paroi_joue": 0.1
+    },
+    "epaisseur_min_cm": 0.1,
+    "piece_la_plus_mince": "joue",
+    "diametre_axe_cm": 0.1
+   },
+   {
+    "jeux": "jeu unique 0,03",
+    "jeux_cm": {
+     "jeu_radial": 0.03,
+     "jeu_axial": 0.03,
+     "jeu_phalange": 0.03
+    },
+    "angle_pont_deg": 35.0,
+    "exces": {
+     "index_ipd": {
+      "G": -0.1144,
+      "D": -0.1089
+     },
+     "majeur_ipd": {
+      "G": -0.1103,
+      "D": -0.1068
+     },
+     "annulaire_ipd": {
+      "G": -0.0459,
+      "D": -0.046
+     },
+     "auriculaire_ipd": {
+      "G": -0.0105,
+      "D": -0.0085
+     },
+     "auriculaire_ipp": {
+      "G": -0.1571,
+      "D": -0.1651
+     }
+    },
+    "detail": {
+     "index_ipd": {
+      "G": {
+       "exces_cm": -0.1144,
+       "theta_deg": 90.0,
+       "lieu": "palmaire",
+       "plan": 16,
+       "xi_cm": -0.1147,
+       "rayon_cm": 0.2599,
+       "regle": "§ 2"
+      },
+      "D": {
+       "exces_cm": -0.1089,
+       "theta_deg": 90.0,
+       "lieu": "palmaire",
+       "plan": 16,
+       "xi_cm": -0.1147,
+       "rayon_cm": 0.2599,
+       "regle": "§ 2"
+      }
+     },
+     "majeur_ipd": {
+      "G": {
+       "exces_cm": -0.1103,
+       "theta_deg": 90.0,
+       "lieu": "palmaire",
+       "plan": 16,
+       "xi_cm": -0.1147,
+       "rayon_cm": 0.2599,
+       "regle": "§ 2"
+      },
+      "D": {
+       "exces_cm": -0.1068,
+       "theta_deg": 90.0,
+       "lieu": "palmaire",
+       "plan": 16,
+       "xi_cm": -0.1147,
+       "rayon_cm": 0.2599,
+       "regle": "§ 2"
+      }
+     },
+     "annulaire_ipd": {
+      "G": {
+       "exces_cm": -0.0459,
+       "theta_deg": 90.0,
+       "lieu": "palmaire",
+       "plan": 16,
+       "xi_cm": -0.1147,
+       "rayon_cm": 0.2599,
+       "regle": "§ 2"
+      },
+      "D": {
+       "exces_cm": -0.046,
+       "theta_deg": 90.0,
+       "lieu": "palmaire",
+       "plan": 16,
+       "xi_cm": -0.1147,
+       "rayon_cm": 0.2599,
+       "regle": "§ 2"
+      }
+     },
+     "auriculaire_ipd": {
+      "G": {
+       "exces_cm": -0.0105,
+       "theta_deg": 310.0,
+       "lieu": "diagonal dorsal",
+       "plan": 14,
+       "xi_cm": -0.2138,
+       "rayon_cm": 0.271,
+       "regle": "§ 2"
+      },
+      "D": {
+       "exces_cm": -0.0085,
+       "theta_deg": 310.0,
+       "lieu": "diagonal dorsal",
+       "plan": 14,
+       "xi_cm": -0.2138,
+       "rayon_cm": 0.271,
+       "regle": "§ 2"
+      }
+     },
+     "auriculaire_ipp": {
+      "G": {
+       "exces_cm": -0.1571,
+       "theta_deg": 100.0,
+       "lieu": "palmaire",
+       "plan": 18,
+       "xi_cm": -0.0156,
+       "rayon_cm": 0.2839,
+       "regle": "§ 6.2 (commissure, mesure exacte)"
+      },
+      "D": {
+       "exces_cm": -0.1651,
+       "theta_deg": 100.0,
+       "lieu": "palmaire",
+       "plan": 18,
+       "xi_cm": -0.0156,
+       "rayon_cm": 0.2839,
+       "regle": "§ 6.2 (commissure, mesure exacte)"
+      }
+     }
+    },
+    "distance_pont_cm": 0.28,
+    "angle_bec_deg": 20.9248,
+    "demi_largeur_cm": 0.18,
+    "epaisseurs_pieces_cm": {
+     "joue": 0.1,
+     "paroi_tenon": 0.12,
+     "largeur_tenon": 0.1,
+     "axe": 0.1,
+     "pont": 0.1,
+     "bec": 0.1,
+     "paroi_joue": 0.1
+    },
+    "epaisseur_min_cm": 0.1,
+    "piece_la_plus_mince": "joue",
+    "diametre_axe_cm": 0.1
+   },
+   {
+    "jeux": "jeu unique 0,03",
+    "jeux_cm": {
+     "jeu_radial": 0.03,
+     "jeu_axial": 0.03,
+     "jeu_phalange": 0.03
+    },
+    "angle_pont_deg": 40.0,
+    "exces": {
+     "index_ipd": {
+      "G": -0.1203,
+      "D": -0.1247
+     },
+     "majeur_ipd": {
+      "G": -0.1342,
+      "D": -0.1309
+     },
+     "annulaire_ipd": {
+      "G": -0.0681,
+      "D": -0.0697
+     },
+     "auriculaire_ipd": {
+      "G": 0.0001,
+      "D": 0.0029
+     },
+     "auriculaire_ipp": {
+      "G": -0.1631,
+      "D": -0.1582
+     }
+    },
+    "detail": {
+     "index_ipd": {
+      "G": {
+       "exces_cm": -0.1203,
+       "theta_deg": 235.0,
+       "lieu": "diagonal dorsal",
+       "plan": 14,
+       "xi_cm": -0.2138,
+       "rayon_cm": 0.2806,
+       "regle": "§ 2"
+      },
+      "D": {
+       "exces_cm": -0.1247,
+       "theta_deg": 260.0,
+       "lieu": "dorsal",
+       "plan": 16,
+       "xi_cm": -0.1147,
+       "rayon_cm": 0.2586,
+       "regle": "§ 2"
+      }
+     },
+     "majeur_ipd": {
+      "G": {
+       "exces_cm": -0.1342,
+       "theta_deg": 280.0,
+       "lieu": "dorsal",
+       "plan": 16,
+       "xi_cm": -0.1147,
+       "rayon_cm": 0.2586,
+       "regle": "§ 2"
+      },
+      "D": {
+       "exces_cm": -0.1309,
+       "theta_deg": 280.0,
+       "lieu": "dorsal",
+       "plan": 16,
+       "xi_cm": -0.1147,
+       "rayon_cm": 0.2586,
+       "regle": "§ 2"
+      }
+     },
+     "annulaire_ipd": {
+      "G": {
+       "exces_cm": -0.0681,
+       "theta_deg": 280.0,
+       "lieu": "dorsal",
+       "plan": 16,
+       "xi_cm": -0.1147,
+       "rayon_cm": 0.2586,
+       "regle": "§ 2"
+      },
+      "D": {
+       "exces_cm": -0.0697,
+       "theta_deg": 275.0,
+       "lieu": "dorsal",
+       "plan": 16,
+       "xi_cm": -0.1147,
+       "rayon_cm": 0.2573,
+       "regle": "§ 2"
+      }
+     },
+     "auriculaire_ipd": {
+      "G": {
+       "exces_cm": 0.0001,
+       "theta_deg": 305.0,
+       "lieu": "diagonal dorsal",
+       "plan": 14,
+       "xi_cm": -0.2138,
+       "rayon_cm": 0.2806,
+       "regle": "§ 2"
+      },
+      "D": {
+       "exces_cm": 0.0029,
+       "theta_deg": 305.0,
+       "lieu": "diagonal dorsal",
+       "plan": 14,
+       "xi_cm": -0.2138,
+       "rayon_cm": 0.2806,
+       "regle": "§ 2"
+      }
+     },
+     "auriculaire_ipp": {
+      "G": {
+       "exces_cm": -0.1631,
+       "theta_deg": 95.0,
+       "lieu": "palmaire",
+       "plan": 18,
+       "xi_cm": -0.0156,
+       "rayon_cm": 0.2819,
+       "regle": "§ 6.2 (commissure, mesure exacte)"
+      },
+      "D": {
+       "exces_cm": -0.1582,
+       "theta_deg": 230.0,
+       "lieu": "diagonal dorsal",
+       "plan": 14,
+       "xi_cm": -0.2138,
+       "rayon_cm": 0.28,
+       "regle": "§ 6.2 (commissure, mesure exacte)"
+      }
+     }
+    },
+    "distance_pont_cm": 0.28,
+    "angle_bec_deg": 20.9248,
+    "demi_largeur_cm": 0.18,
+    "epaisseurs_pieces_cm": {
+     "joue": 0.1,
+     "paroi_tenon": 0.12,
+     "largeur_tenon": 0.1,
+     "axe": 0.1,
+     "pont": 0.1,
+     "bec": 0.1,
+     "paroi_joue": 0.1
+    },
+    "epaisseur_min_cm": 0.1,
+    "piece_la_plus_mince": "joue",
+    "diametre_axe_cm": 0.1
+   },
+   {
+    "jeux": "jeu unique 0,03",
+    "jeux_cm": {
+     "jeu_radial": 0.03,
+     "jeu_axial": 0.03,
+     "jeu_phalange": 0.03
+    },
+    "angle_pont_deg": 45.0,
+    "exces": {
+     "index_ipd": {
+      "G": -0.102,
+      "D": -0.1072
+     },
+     "majeur_ipd": {
+      "G": -0.1154,
+      "D": -0.1142
+     },
+     "annulaire_ipd": {
+      "G": -0.052,
+      "D": -0.0524
+     },
+     "auriculaire_ipd": {
+      "G": 0.0184,
+      "D": 0.0212
+     },
+     "auriculaire_ipp": {
+      "G": -0.1638,
+      "D": -0.1409
+     }
+    },
+    "detail": {
+     "index_ipd": {
+      "G": {
+       "exces_cm": -0.102,
+       "theta_deg": 235.0,
+       "lieu": "diagonal dorsal",
+       "plan": 14,
+       "xi_cm": -0.2138,
+       "rayon_cm": 0.2989,
+       "regle": "§ 2"
+      },
+      "D": {
+       "exces_cm": -0.1072,
+       "theta_deg": 235.0,
+       "lieu": "diagonal dorsal",
+       "plan": 14,
+       "xi_cm": -0.2138,
+       "rayon_cm": 0.2989,
+       "regle": "§ 2"
+      }
+     },
+     "majeur_ipd": {
+      "G": {
+       "exces_cm": -0.1154,
+       "theta_deg": 270.0,
+       "lieu": "dorsal",
+       "plan": 17,
+       "xi_cm": -0.0651,
+       "rayon_cm": 0.2743,
+       "regle": "§ 2"
+      },
+      "D": {
+       "exces_cm": -0.1142,
+       "theta_deg": 305.0,
+       "lieu": "diagonal dorsal",
+       "plan": 14,
+       "xi_cm": -0.2138,
+       "rayon_cm": 0.2989,
+       "regle": "§ 2"
+      }
+     },
+     "annulaire_ipd": {
+      "G": {
+       "exces_cm": -0.052,
+       "theta_deg": 270.0,
+       "lieu": "dorsal",
+       "plan": 17,
+       "xi_cm": -0.0651,
+       "rayon_cm": 0.2743,
+       "regle": "§ 2"
+      },
+      "D": {
+       "exces_cm": -0.0524,
+       "theta_deg": 270.0,
+       "lieu": "dorsal",
+       "plan": 17,
+       "xi_cm": -0.0651,
+       "rayon_cm": 0.2743,
+       "regle": "§ 2"
+      }
+     },
+     "auriculaire_ipd": {
+      "G": {
+       "exces_cm": 0.0184,
+       "theta_deg": 305.0,
+       "lieu": "diagonal dorsal",
+       "plan": 14,
+       "xi_cm": -0.2138,
+       "rayon_cm": 0.2989,
+       "regle": "§ 2"
+      },
+      "D": {
+       "exces_cm": 0.0212,
+       "theta_deg": 305.0,
+       "lieu": "diagonal dorsal",
+       "plan": 14,
+       "xi_cm": -0.2138,
+       "rayon_cm": 0.2989,
+       "regle": "§ 2"
+      }
+     },
+     "auriculaire_ipp": {
+      "G": {
+       "exces_cm": -0.1638,
+       "theta_deg": 235.0,
+       "lieu": "diagonal dorsal",
+       "plan": 14,
+       "xi_cm": -0.2138,
+       "rayon_cm": 0.2989,
+       "regle": "§ 6.2 (commissure, mesure exacte)"
+      },
+      "D": {
+       "exces_cm": -0.1409,
+       "theta_deg": 305.0,
+       "lieu": "diagonal dorsal",
+       "plan": 14,
+       "xi_cm": -0.2138,
+       "rayon_cm": 0.2989,
+       "regle": "§ 6.2 (commissure, mesure exacte)"
+      }
+     }
+    },
+    "distance_pont_cm": 0.28,
+    "angle_bec_deg": 20.9248,
+    "demi_largeur_cm": 0.18,
+    "epaisseurs_pieces_cm": {
+     "joue": 0.1,
+     "paroi_tenon": 0.12,
+     "largeur_tenon": 0.1,
+     "axe": 0.1,
+     "pont": 0.1,
+     "bec": 0.1,
+     "paroi_joue": 0.1
+    },
+    "epaisseur_min_cm": 0.1,
+    "piece_la_plus_mince": "joue",
+    "diametre_axe_cm": 0.1
+   }
+  ],
+  "selection": {
+   "jeux": "jeu unique 0,03",
+   "angle_pont_deg": 35.0,
+   "marge_min_cm": 0.0085
+  },
+  "variantes_ecartees": {
+   "tenon au plancher (jeux de B5)": {
+    "index_ipd": {
+     "G": {
+      "exces_cm": 0.0308,
+      "theta_deg": 40.0,
+      "lieu": "diagonal palmaire",
+      "plan": 19,
+      "xi_cm": 0.034,
+      "rayon_cm": 0.4308,
+      "regle": "§ 2"
+     },
+     "D": {
+      "exces_cm": 0.0279,
+      "theta_deg": 220.0,
+      "lieu": "diagonal dorsal",
+      "plan": 19,
+      "xi_cm": 0.034,
+      "rayon_cm": 0.4306,
+      "regle": "§ 2"
+     },
+     "epaisseurs_pieces_cm": {
+      "joue": 0.1,
+      "paroi_tenon": 0.1,
+      "largeur_tenon": 0.36,
+      "axe": 0.1,
+      "pont": 0.1,
+      "bec": 0.1
+     },
+     "epaisseur_min_cm": 0.1,
+     "piece_la_plus_mince": "joue",
+     "diametre_axe_cm": 0.1,
+     "largeur_tenon_cm": 0.36,
+     "demi_largeur_cm": 0.33
+    },
+    "majeur_ipd": {
+     "G": {
+      "exces_cm": 0.0016,
+      "theta_deg": 320.0,
+      "lieu": "diagonal dorsal",
+      "plan": 19,
+      "xi_cm": 0.034,
+      "rayon_cm": 0.4306,
+      "regle": "§ 2"
+     },
+     "D": {
+      "exces_cm": 0.0142,
+      "theta_deg": 320.0,
+      "lieu": "diagonal dorsal",
+      "plan": 19,
+      "xi_cm": 0.034,
+      "rayon_cm": 0.4306,
+      "regle": "§ 2"
+     },
+     "epaisseurs_pieces_cm": {
+      "joue": 0.1,
+      "paroi_tenon": 0.1,
+      "largeur_tenon": 0.36,
+      "axe": 0.1,
+      "pont": 0.1,
+      "bec": 0.1
+     },
+     "epaisseur_min_cm": 0.1,
+     "piece_la_plus_mince": "joue",
+     "diametre_axe_cm": 0.1,
+     "largeur_tenon_cm": 0.36,
+     "demi_largeur_cm": 0.33
+    },
+    "annulaire_ipd": {
+     "G": {
+      "exces_cm": 0.0687,
+      "theta_deg": 320.0,
+      "lieu": "diagonal dorsal",
+      "plan": 19,
+      "xi_cm": 0.034,
+      "rayon_cm": 0.4306,
+      "regle": "§ 2"
+     },
+     "D": {
+      "exces_cm": 0.0676,
+      "theta_deg": 320.0,
+      "lieu": "diagonal dorsal",
+      "plan": 19,
+      "xi_cm": 0.034,
+      "rayon_cm": 0.4306,
+      "regle": "§ 2"
+     },
+     "epaisseurs_pieces_cm": {
+      "joue": 0.1,
+      "paroi_tenon": 0.1,
+      "largeur_tenon": 0.36,
+      "axe": 0.1,
+      "pont": 0.1,
+      "bec": 0.1
+     },
+     "epaisseur_min_cm": 0.1,
+     "piece_la_plus_mince": "joue",
+     "diametre_axe_cm": 0.1,
+     "largeur_tenon_cm": 0.36,
+     "demi_largeur_cm": 0.33
+    },
+    "auriculaire_ipd": {
+     "G": {
+      "exces_cm": 0.151,
+      "theta_deg": 320.0,
+      "lieu": "diagonal dorsal",
+      "plan": 19,
+      "xi_cm": 0.034,
+      "rayon_cm": 0.4306,
+      "regle": "§ 2"
+     },
+     "D": {
+      "exces_cm": 0.1583,
+      "theta_deg": 320.0,
+      "lieu": "diagonal dorsal",
+      "plan": 19,
+      "xi_cm": 0.034,
+      "rayon_cm": 0.4306,
+      "regle": "§ 2"
+     },
+     "epaisseurs_pieces_cm": {
+      "joue": 0.1,
+      "paroi_tenon": 0.1,
+      "largeur_tenon": 0.36,
+      "axe": 0.1,
+      "pont": 0.1,
+      "bec": 0.1
+     },
+     "epaisseur_min_cm": 0.1,
+     "piece_la_plus_mince": "joue",
+     "diametre_axe_cm": 0.1,
+     "largeur_tenon_cm": 0.36,
+     "demi_largeur_cm": 0.33
+    },
+    "auriculaire_ipp": {
+     "G": {
+      "exces_cm": 0.0133,
+      "theta_deg": 215.0,
+      "lieu": "diagonal dorsal",
+      "plan": 17,
+      "xi_cm": -0.0651,
+      "rayon_cm": 0.4395,
+      "regle": "§ 6.2 (commissure, mesure exacte)"
+     },
+     "D": {
+      "exces_cm": 0.0079,
+      "theta_deg": 215.0,
+      "lieu": "diagonal dorsal",
+      "plan": 16,
+      "xi_cm": -0.1147,
+      "rayon_cm": 0.4395,
+      "regle": "§ 6.2 (commissure, mesure exacte)"
+     },
+     "epaisseurs_pieces_cm": {
+      "joue": 0.1,
+      "paroi_tenon": 0.1,
+      "largeur_tenon": 0.42,
+      "axe": 0.1,
+      "pont": 0.1,
+      "bec": 0.1
+     },
+     "epaisseur_min_cm": 0.1,
+     "piece_la_plus_mince": "joue",
+     "diametre_axe_cm": 0.1,
+     "largeur_tenon_cm": 0.42,
+     "demi_largeur_cm": 0.36
+    }
+   },
+   "tenon au plancher (jeu unique 0,03)": {
+    "index_ipd": {
+     "G": {
+      "exces_cm": 0.0029,
+      "theta_deg": 215.0,
+      "lieu": "diagonal dorsal",
+      "plan": 20,
+      "xi_cm": 0.0835,
+      "rayon_cm": 0.4029,
+      "regle": "§ 2"
+     },
+     "D": {
+      "exces_cm": -0.0023,
+      "theta_deg": 215.0,
+      "lieu": "diagonal dorsal",
+      "plan": 20,
+      "xi_cm": 0.0835,
+      "rayon_cm": 0.4029,
+      "regle": "§ 2"
+     },
+     "epaisseurs_pieces_cm": {
+      "joue": 0.1,
+      "paroi_tenon": 0.1,
+      "largeur_tenon": 0.4,
+      "axe": 0.1,
+      "pont": 0.1,
+      "bec": 0.1
+     },
+     "epaisseur_min_cm": 0.1,
+     "piece_la_plus_mince": "joue",
+     "diametre_axe_cm": 0.1,
+     "largeur_tenon_cm": 0.4,
+     "demi_largeur_cm": 0.33
+    },
+    "majeur_ipd": {
+     "G": {
+      "exces_cm": -0.0236,
+      "theta_deg": 325.0,
+      "lieu": "diagonal dorsal",
+      "plan": 20,
+      "xi_cm": 0.0835,
+      "rayon_cm": 0.4029,
+      "regle": "§ 2"
+     },
+     "D": {
+      "exces_cm": -0.0163,
+      "theta_deg": 325.0,
+      "lieu": "diagonal dorsal",
+      "plan": 20,
+      "xi_cm": 0.0835,
+      "rayon_cm": 0.4029,
+      "regle": "§ 2"
+     },
+     "epaisseurs_pieces_cm": {
+      "joue": 0.1,
+      "paroi_tenon": 0.1,
+      "largeur_tenon": 0.4,
+      "axe": 0.1,
+      "pont": 0.1,
+      "bec": 0.1
+     },
+     "epaisseur_min_cm": 0.1,
+     "piece_la_plus_mince": "joue",
+     "diametre_axe_cm": 0.1,
+     "largeur_tenon_cm": 0.4,
+     "demi_largeur_cm": 0.33
+    },
+    "annulaire_ipd": {
+     "G": {
+      "exces_cm": 0.0392,
+      "theta_deg": 320.0,
+      "lieu": "diagonal dorsal",
+      "plan": 18,
+      "xi_cm": -0.0156,
+      "rayon_cm": 0.402,
+      "regle": "§ 2"
+     },
+     "D": {
+      "exces_cm": 0.0384,
+      "theta_deg": 320.0,
+      "lieu": "diagonal dorsal",
+      "plan": 18,
+      "xi_cm": -0.0156,
+      "rayon_cm": 0.402,
+      "regle": "§ 2"
+     },
+     "epaisseurs_pieces_cm": {
+      "joue": 0.1,
+      "paroi_tenon": 0.1,
+      "largeur_tenon": 0.4,
+      "axe": 0.1,
+      "pont": 0.1,
+      "bec": 0.1
+     },
+     "epaisseur_min_cm": 0.1,
+     "piece_la_plus_mince": "joue",
+     "diametre_axe_cm": 0.1,
+     "largeur_tenon_cm": 0.4,
+     "demi_largeur_cm": 0.33
+    },
+    "auriculaire_ipd": {
+     "G": {
+      "exces_cm": 0.1219,
+      "theta_deg": 320.0,
+      "lieu": "diagonal dorsal",
+      "plan": 18,
+      "xi_cm": -0.0156,
+      "rayon_cm": 0.402,
+      "regle": "§ 2"
+     },
+     "D": {
+      "exces_cm": 0.1289,
+      "theta_deg": 140.0,
+      "lieu": "diagonal palmaire",
+      "plan": 18,
+      "xi_cm": -0.0156,
+      "rayon_cm": 0.4035,
+      "regle": "§ 2"
+     },
+     "epaisseurs_pieces_cm": {
+      "joue": 0.1,
+      "paroi_tenon": 0.1,
+      "largeur_tenon": 0.4,
+      "axe": 0.1,
+      "pont": 0.1,
+      "bec": 0.1
+     },
+     "epaisseur_min_cm": 0.1,
+     "piece_la_plus_mince": "joue",
+     "diametre_axe_cm": 0.1,
+     "largeur_tenon_cm": 0.4,
+     "demi_largeur_cm": 0.33
+    },
+    "auriculaire_ipp": {
+     "G": {
+      "exces_cm": 0.0116,
+      "theta_deg": 215.0,
+      "lieu": "diagonal dorsal",
+      "plan": 18,
+      "xi_cm": -0.0156,
+      "rayon_cm": 0.4395,
+      "regle": "§ 6.2 (commissure, mesure exacte)"
+     },
+     "D": {
+      "exces_cm": 0.0035,
+      "theta_deg": 215.0,
+      "lieu": "diagonal dorsal",
+      "plan": 17,
+      "xi_cm": -0.0651,
+      "rayon_cm": 0.4367,
+      "regle": "§ 6.2 (commissure, mesure exacte)"
+     },
+     "epaisseurs_pieces_cm": {
+      "joue": 0.1,
+      "paroi_tenon": 0.1,
+      "largeur_tenon": 0.46,
+      "axe": 0.1,
+      "pont": 0.1,
+      "bec": 0.1
+     },
+     "epaisseur_min_cm": 0.1,
+     "piece_la_plus_mince": "joue",
+     "diametre_axe_cm": 0.1,
+     "largeur_tenon_cm": 0.46,
+     "demi_largeur_cm": 0.36
+    }
+   }
+  },
+  "duree_s": 52.1
  }
 }

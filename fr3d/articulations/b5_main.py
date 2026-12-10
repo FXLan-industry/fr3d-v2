@@ -159,9 +159,13 @@ class CharniereCompacte:
       depuis −a vers le dos (−n) — les butées n'en dépendent pas (elles sont relatives au pont).
     Ce qui ne change pas : J, k, a, n (l'axe et le plan de flexion), les centres des articulations (les longueurs),
     les butées, les amplitudes, les noms des pièces (axe, joue_c, joue_r, pont, tenon, bec_flexion, bec_extension)."""
+    # pièces au plancher (PLANCHER_EPAISSEUR_CM) : axe, lame, joue, paroi de joue, pont, becs — Ø ou épaisseur 0,10
     rayon_axe: float = 0.05
+    # jeux et angle du pont : retenus par la mesure, règle `SC.compacte_retenue` (doc § 17) — les jeux de B5 (0,03 /
+    # 0,05) ne font tenir la famille à aucun angle (au mieux +0,0035 cm, pont à 35°) ; le jeu unique 0,03 (le plus
+    # petit jeu dessiné de B5) la fait tenir de 30 à 35° ; 35° a la plus grande marge minimale (0,0085 cm)
     jeu_radial: float = 0.03            # axe / alésage de la lame
-    jeu_axial: float = 0.05             # lame / joues (le long de l'axe) ; lame / pont (radial)
+    jeu_axial: float = 0.03             # lame / joues (le long de l'axe) ; lame / pont (radial)
     largeur_lame: float = 0.10          # le « tenon » : largeur le long de l'axe
     epaisseur_joue: float = 0.10
     paroi_joue: float = 0.10            # anneau de joue autour de l'axe : rayon_joue = rayon_axe + paroi_joue
@@ -169,7 +173,7 @@ class CharniereCompacte:
     entree_phalange: float = 0.02       # la phalange distale entre dans la lame de cette profondeur
     rayon_pont: float = 0.05
     rayon_bec: float = 0.05
-    angle_pont_deg: float = 0.0         # pont tourné de −a vers −n (le dos), autour de k
+    angle_pont_deg: float = 35.0        # pont tourné de −a vers −n (le dos), autour de k
     depassement_axe: float = 0.0
 
     @property
@@ -348,12 +352,12 @@ class Parametres:
     # la joue dans le plan de flexion). Valeurs : sections_charnieres.json, `revision2.selection` (le plus petit rayon au
     # pas de 0,01 cm qui fait tenir la charnière des deux côtés, sinon le maximum) ; test `test_conges_retenus`.
     # Retenu (§ 8.5) : 0,20 cm (le congé maximal) sur les 13 charnières qui ne tiennent pas même au maximum ; la MCP du
-    # pouce tient sans congé (0).
+    # pouce tient sans congé (0). FR3DV2-30 § 17 : les cinq charnières de la famille distale (quatre IPD, IPP de
+    # l'auriculaire) portent la charnière compacte, qui n'a pas de congé : leurs entrées sont retirées (8 restent).
     conges_joues: tuple = champ_de_charniere(
-        (("annulaire_ipd", 0.2), ("annulaire_ipp", 0.2), ("annulaire_mcp", 0.2),
-         ("auriculaire_ipd", 0.2), ("auriculaire_ipp", 0.2), ("auriculaire_mcp", 0.2),
-         ("index_ipd", 0.2), ("index_ipp", 0.2), ("index_mcp", 0.2),
-         ("majeur_ipd", 0.2), ("majeur_ipp", 0.2), ("majeur_mcp", 0.2), ("pouce_ip", 0.2)), neutre=0.0)
+        (("annulaire_ipp", 0.2), ("annulaire_mcp", 0.2), ("auriculaire_mcp", 0.2),
+         ("index_ipp", 0.2), ("index_mcp", 0.2),
+         ("majeur_ipp", 0.2), ("majeur_mcp", 0.2), ("pouce_ip", 0.2)), neutre=0.0)
     # FR3DV2-30 § 14 : la RÉDUCTION DANS LES AXES (`reductions_axes`, 3c04730) est ABANDONNÉE et retirée (§ 14.8) : elle
     # ne règle pas le coin de joue, le bec bute sur le pont à 0,5025 cm (la butée disparaîtrait), et sur e_w les becs
     # inclinés ne rendent qu'une partie de la réduction. Les charnières sont revenues à leurs cotes d'avant (6ff8e2f).
@@ -384,7 +388,11 @@ class Parametres:
     # charnière compacte n'a pas de congé de joue (refusé par `controles_propres`) ; une échelle s'y appliquerait comme
     # à l'autre dessin (homothétie centrée sur J), mais aucune n'est posée. Valeurs, choix et mesures : doc § 16.
     charniere_compacte: CharniereCompacte = champ_de_charniere(fabrique=CharniereCompacte)
-    charnieres_compactes: tuple = champ_de_charniere((), neutre=False)
+    # § 17 : la famille distale (SC.FAMILLE_COMPACTE) — les quatre IPD et l'IPP de l'auriculaire ; leurs congés de joue
+    # sont retirés de `conges_joues` (la compacte n'en a pas). Test : test_compactes_retenues.
+    charnieres_compactes: tuple = champ_de_charniere(
+        (("annulaire_ipd", True), ("auriculaire_ipd", True), ("auriculaire_ipp", True), ("index_ipd", True),
+         ("majeur_ipd", True)), neutre=False)
     segments: int = champ_de_charniere(16)   # résolution des maillages, charnières comprises
 
     def butee(self, joint: str) -> float:

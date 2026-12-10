@@ -95,9 +95,10 @@ class TestCharniere(unittest.TestCase):
 
     def test_tranche_lue_sur_les_pieces(self):
         """§ 1.3 : du bord du pont (−(0,63 + 0,28)) au bord des joues (+0,63), à la flèche des polygones près — la
-        charnière dessinée (B5 sans échelle, § 15)."""
+        charnière dessinée (B5 sans échelle, § 15, et sans la charnière compacte, § 17)."""
         ch = B5.PARAMS.charniere
-        chs = {c["nom"]: c for c in SC.toutes("L", replace(B5.PARAMS, echelles_charnieres=()))}
+        chs = {c["nom"]: c for c in SC.toutes("L", replace(B5.PARAMS, echelles_charnieres=(),
+                                                            charnieres_compactes=()))}
         for c in chs.values():
             self.assertAlmostEqual(c["xi_min"], -(ch.distance_pont + ch.rayon_pont), delta=0.005)
             self.assertAlmostEqual(c["xi_max"], ch.distance_pont, delta=0.005)
@@ -107,13 +108,14 @@ class TestCharniere(unittest.TestCase):
         """§ 1.2 : au plan de l'axe, latéral = bout de l'axe (j1 + dépassement = 0,60) ; dans le plan de flexion, le
         tenon (0,30) ; en diagonale, les joues (≈ 0,78 à 45°)."""
         # la charnière du § 1.2 : sans congé (B5 de 3f93800) ; avec le congé maximal (§ 8), la diagonale tombe à 0,74
+        # § 17 : l'IPD de l'index porte la charnière compacte (sans congé) ; le congé se lit sur l'IPP
         p = replace(B5.PARAMS, echelles_charnieres=())
         c = {x["nom"]: x for x in SC.toutes("L", replace(p, conges_joues=()))}["index_ipp"]
         h = SC.rayons_charniere(c, np.array([0.0]))[0]
         self.assertAlmostEqual(h[0], 0.60, places=6)
         self.assertAlmostEqual(h[18], 0.30, delta=0.002)
         self.assertGreater(h[9], 0.75)
-        for n in ("index_ipd", "index_ipp"):     # congé ; § 14.8 : plus de réduction dans les axes (bout d'axe à 0,60)
+        for n in ("index_ipp",):     # congé ; § 14.8 : plus de réduction dans les axes (bout d'axe à 0,60)
             h = SC.rayons_charniere({x["nom"]: x for x in SC.toutes("L", p)}[n], np.array([0.0]))[0]
             self.assertAlmostEqual(h[0], 0.60, places=6)
             self.assertLess(h[9], 0.75)
@@ -183,8 +185,11 @@ class TestConge(unittest.TestCase):
 
     @unittest.skipIf(ART is None or "selection" not in (ART or {}).get("revision2", {}), "sélection absente")
     def test_conges_retenus(self):
-        """B5 porte exactement les rayons retenus au § 8.5 (artefact, `revision2.selection`)."""
-        voulu = {n: s["conge_cm"] for n, s in ART["revision2"]["selection"].items() if s["conge_cm"] > 0}
+        """B5 porte exactement les rayons retenus au § 8.5 (artefact, `revision2.selection`) — sauf sur les charnières
+        compactes (§ 17), qui n'ont pas de congé."""
+        voulu = {n: s["conge_cm"] for n, s in ART["revision2"]["selection"].items()
+                 if s["conge_cm"] > 0 and B5.PARAMS.compacte(n) is None}
+        self.assertEqual({n for n, _ in B5.PARAMS.charnieres_compactes} & set(dict(B5.PARAMS.conges_joues)), set())
         self.assertEqual(dict(B5.PARAMS.conges_joues), voulu)
         self.assertTrue(ART["revision2"]["b5_porte_la_selection"])
 
@@ -482,6 +487,30 @@ class TestCompacte(unittest.TestCase):
         self.assertTrue(any("congé" in x for x in e), e)
         e = B5.controles_propres("L", replace(self.PC, charniere_compacte=replace(cc, paroi_joue=0.09)))
         self.assertTrue(any("sous le plancher" in x for x in e), e)
+
+    @unittest.skipIf(ART is None or "compacte" not in (ART or {}), "compacte absente de l'artefact")
+    def test_compactes_retenues(self):
+        """§ 17 : B5 porte la sélection de la mesure — la famille, les jeux et l'angle du pont retenus par la règle,
+        relue sur les essais publiés ; l'essai retenu tient des deux côtés sur les cinq charnières."""
+        res = ART["compacte"]
+        self.assertEqual(tuple(res["famille"]), SC.FAMILLE_COMPACTE)
+        sel = SC.compacte_retenue(res["essais"])
+        self.assertEqual(sel, res["selection"])
+        self.assertEqual(dict(B5.PARAMS.charnieres_compactes), {n: True for n in SC.FAMILLE_COMPACTE})
+        cc = B5.PARAMS.charniere_compacte
+        jeux = dict(SC.JEUX_COMPACTE)[sel["jeux"]]
+        self.assertEqual({k: getattr(cc, k) for k in jeux}, jeux)
+        self.assertEqual(cc.angle_pont_deg, sel["angle_pont_deg"])
+        retenu = [x for x in res["essais"] if x["jeux"] == sel["jeux"] and x["angle_pont_deg"] == sel["angle_pont_deg"]]
+        self.assertEqual(len(retenu), 1)
+        for n in SC.FAMILLE_COMPACTE:
+            for c in ("G", "D"):
+                self.assertLessEqual(retenu[0]["exces"][n][c], 0.0, (n, c))
+        self.assertAlmostEqual(retenu[0]["epaisseur_min_cm"], B5.PLANCHER_EPAISSEUR_CM, places=4)
+        # les jeux de B5 ne tiennent à aucun angle (la règle est passée au jeu unique)
+        b5 = SC.JEUX_COMPACTE[0][0]
+        self.assertTrue(all(max(v for ch in x["exces"].values() for v in ch.values()) > 0
+                            for x in res["essais"] if x["jeux"] == b5))
 
     def test_maillages_fermes_et_gauche_droite(self):
         for cote in ("L", "R"):

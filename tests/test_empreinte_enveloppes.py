@@ -147,8 +147,14 @@ class TestEmpreinteGenerique(unittest.TestCase):
     def test_signature_ignore_position_pas_forme(self):
         s0 = ce.signature_charnieres(B5.PARAMS)
         self.assertEqual(ce.signature_charnieres(replace(B5.PARAMS, longueur_main=19.0)), s0)
+        # FR3DV2-30 § 17 : les charnières compactes ont leurs propres cotes (charniere_compacte), les autres celles de
+        # `charniere` — chaque famille change avec ses cotes, et seulement avec elles
+        compactes = {n for n, v in B5.PARAMS.charnieres_compactes if v}
         s1 = ce.signature_charnieres(replace(B5.PARAMS, charniere=replace(B5.PARAMS.charniere, rayon_axe=0.11)))
-        self.assertTrue(all(s1[k] != s0[k] for k in s0))
+        self.assertTrue(all((s1[k] != s0[k]) == (k not in compactes) for k in s0))
+        s2 = ce.signature_charnieres(replace(B5.PARAMS, charniere_compacte=replace(B5.PARAMS.charniere_compacte,
+                                                                                    rayon_axe=0.06)))
+        self.assertTrue(all((s2[k] != s0[k]) == (k in compactes) for k in s0))
 
 
 class TestControleMord(unittest.TestCase):
