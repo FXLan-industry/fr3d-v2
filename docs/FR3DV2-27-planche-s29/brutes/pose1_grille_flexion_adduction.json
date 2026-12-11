@@ -1,0 +1,1142 @@
+{
+ "26.5|17.0|arc": {
+  "angle_p1_deg": 19.47,
+  "angles_deg": {
+   "cmc_abduction": -17.0,
+   "cmc_flexion": 26.5,
+   "pouce_ip": 80.5,
+   "pouce_mcp": 60.5
+  },
+  "butees_atteintes": {
+   "cmc_abduction": "min",
+   "cmc_flexion": "max",
+   "pouce_ip": "max",
+   "pouce_mcp": "max"
+  },
+  "distance_cm": 2.62,
+  "pulpe_uvw": [
+   7.498,
+   -0.114,
+   3.205
+  ]
+ },
+ "26.5|25.0|arc": {
+  "angle_p1_deg": 19.57,
+  "angles_deg": {
+   "cmc_abduction": -25.0,
+   "cmc_flexion": 26.5,
+   "pouce_ip": 80.5,
+   "pouce_mcp": 60.5
+  },
+  "butees_atteintes": {
+   "cmc_abduction": "min",
+   "cmc_flexion": "max",
+   "pouce_ip": "max",
+   "pouce_mcp": "max"
+  },
+  "distance_cm": 2.568,
+  "pulpe_uvw": [
+   7.733,
+   -0.366,
+   3.142
+  ]
+ },
+ "26.5|30.0|arc": {
+  "angle_p1_deg": 19.36,
+  "angles_deg": {
+   "cmc_abduction": -30.0,
+   "cmc_flexion": 26.5,
+   "pouce_ip": 80.5,
+   "pouce_mcp": 60.5
+  },
+  "butees_atteintes": {
+   "cmc_abduction": "min",
+   "cmc_flexion": "max",
+   "pouce_ip": "max",
+   "pouce_mcp": "max"
+  },
+  "distance_cm": 2.536,
+  "pulpe_uvw": [
+   7.873,
+   -0.522,
+   3.079
+  ]
+ },
+ "26.5|35.0|arc": {
+  "angle_p1_deg": 18.95,
+  "angles_deg": {
+   "cmc_abduction": -35.0,
+   "cmc_flexion": 26.5,
+   "pouce_ip": 80.5,
+   "pouce_mcp": 60.5
+  },
+  "butees_atteintes": {
+   "cmc_abduction": "min",
+   "cmc_flexion": "max",
+   "pouce_ip": "max",
+   "pouce_mcp": "max"
+  },
+  "distance_cm": 2.504,
+  "pulpe_uvw": [
+   8.008,
+   -0.675,
+   2.998
+  ]
+ },
+ "26.5|40.0|arc": {
+  "angle_p1_deg": 18.34,
+  "angles_deg": {
+   "cmc_abduction": -40.0,
+   "cmc_flexion": 26.5,
+   "pouce_ip": 80.5,
+   "pouce_mcp": 60.5
+  },
+  "butees_atteintes": {
+   "cmc_abduction": "min",
+   "cmc_flexion": "max",
+   "pouce_ip": "max",
+   "pouce_mcp": "max"
+  },
+  "distance_cm": 2.472,
+  "pulpe_uvw": [
+   8.136,
+   -0.824,
+   2.9
+  ]
+ },
+ "26.5|45.0|arc": {
+  "angle_p1_deg": 17.54,
+  "angles_deg": {
+   "cmc_abduction": -45.0,
+   "cmc_flexion": 26.5,
+   "pouce_ip": 80.5,
+   "pouce_mcp": 60.5
+  },
+  "butees_atteintes": {
+   "cmc_abduction": "min",
+   "cmc_flexion": "max",
+   "pouce_ip": "max",
+   "pouce_mcp": "max"
+  },
+  "distance_cm": 2.441,
+  "pulpe_uvw": [
+   8.255,
+   -0.967,
+   2.785
+  ]
+ },
+ "26.5|50.0|arc": {
+  "angle_p1_deg": 16.55,
+  "angles_deg": {
+   "cmc_abduction": -50.0,
+   "cmc_flexion": 26.5,
+   "pouce_ip": 80.5,
+   "pouce_mcp": 60.5
+  },
+  "butees_atteintes": {
+   "cmc_abduction": "min",
+   "cmc_flexion": "max",
+   "pouce_ip": "max",
+   "pouce_mcp": "max"
+  },
+  "distance_cm": 2.411,
+  "pulpe_uvw": [
+   8.366,
+   -1.104,
+   2.654
+  ]
+ },
+ "35.0|17.0|arc": {
+  "angle_p1_deg": 13.97,
+  "angles_deg": {
+   "cmc_abduction": -17.0,
+   "cmc_flexion": 35.0,
+   "pouce_ip": 80.5,
+   "pouce_mcp": 60.5
+  },
+  "butees_atteintes": {
+   "cmc_abduction": "min",
+   "cmc_flexion": "max",
+   "pouce_ip": "max",
+   "pouce_mcp": "max"
+  },
+  "distance_cm": 2.24,
+  "pulpe_uvw": [
+   7.258,
+   0.522,
+   2.721
+  ]
+ },
+ "35.0|25.0|arc": {
+  "angle_p1_deg": 14.34,
+  "angles_deg": {
+   "cmc_abduction": -25.0,
+   "cmc_flexion": 35.0,
+   "pouce_ip": 80.5,
+   "pouce_mcp": 60.5
+  },
+  "butees_atteintes": {
+   "cmc_abduction": "min",
+   "cmc_flexion": "max",
+   "pouce_ip": "max",
+   "pouce_mcp": "max"
+  },
+  "distance_cm": 2.1,
+  "pulpe_uvw": [
+   7.515,
+   0.282,
+   2.668
+  ]
+ },
+ "35.0|30.0|arc": {
+  "angle_p1_deg": 14.31,
+  "angles_deg": {
+   "cmc_abduction": -30.0,
+   "cmc_flexion": 35.0,
+   "pouce_ip": 80.5,
+   "pouce_mcp": 60.5
+  },
+  "butees_atteintes": {
+   "cmc_abduction": "min",
+   "cmc_flexion": "max",
+   "pouce_ip": "max",
+   "pouce_mcp": "max"
+  },
+  "distance_cm": 2.016,
+  "pulpe_uvw": [
+   7.668,
+   0.131,
+   2.61
+  ]
+ },
+ "35.0|35.0|arc": {
+  "angle_p1_deg": 14.08,
+  "angles_deg": {
+   "cmc_abduction": -35.0,
+   "cmc_flexion": 35.0,
+   "pouce_ip": 80.5,
+   "pouce_mcp": 60.5
+  },
+  "butees_atteintes": {
+   "cmc_abduction": "min",
+   "cmc_flexion": "max",
+   "pouce_ip": "max",
+   "pouce_mcp": "max"
+  },
+  "distance_cm": 1.935,
+  "pulpe_uvw": [
+   7.813,
+   -0.019,
+   2.534
+  ]
+ },
+ "35.0|40.0|arc": {
+  "angle_p1_deg": 13.65,
+  "angles_deg": {
+   "cmc_abduction": -40.0,
+   "cmc_flexion": 35.0,
+   "pouce_ip": 80.5,
+   "pouce_mcp": 60.5
+  },
+  "butees_atteintes": {
+   "cmc_abduction": "min",
+   "cmc_flexion": "max",
+   "pouce_ip": "max",
+   "pouce_mcp": "max"
+  },
+  "distance_cm": 1.859,
+  "pulpe_uvw": [
+   7.951,
+   -0.167,
+   2.441
+  ]
+ },
+ "35.0|45.0|arc": {
+  "angle_p1_deg": 13.04,
+  "angles_deg": {
+   "cmc_abduction": -45.0,
+   "cmc_flexion": 35.0,
+   "pouce_ip": 80.5,
+   "pouce_mcp": 60.5
+  },
+  "butees_atteintes": {
+   "cmc_abduction": "min",
+   "cmc_flexion": "max",
+   "pouce_ip": "max",
+   "pouce_mcp": "max"
+  },
+  "distance_cm": 1.788,
+  "pulpe_uvw": [
+   8.066,
+   -0.232,
+   2.345
+  ]
+ },
+ "35.0|50.0|arc": {
+  "angle_p1_deg": 12.24,
+  "angles_deg": {
+   "cmc_abduction": -50.0,
+   "cmc_flexion": 35.0,
+   "pouce_ip": 80.5,
+   "pouce_mcp": 60.5
+  },
+  "butees_atteintes": {
+   "cmc_abduction": "min",
+   "cmc_flexion": "max",
+   "pouce_ip": "max",
+   "pouce_mcp": "max"
+  },
+  "distance_cm": 1.722,
+  "pulpe_uvw": [
+   8.187,
+   -0.373,
+   2.225
+  ]
+ },
+ "40.0|17.0|arc": {
+  "angle_p1_deg": 11.22,
+  "angles_deg": {
+   "cmc_abduction": -17.0,
+   "cmc_flexion": 40.0,
+   "pouce_ip": 80.5,
+   "pouce_mcp": 57.75
+  },
+  "butees_atteintes": {
+   "cmc_abduction": "min",
+   "cmc_flexion": "max",
+   "pouce_ip": "max"
+  },
+  "distance_cm": 2.121,
+  "pulpe_uvw": [
+   7.245,
+   0.887,
+   2.458
+  ]
+ },
+ "40.0|25.0|arc": {
+  "angle_p1_deg": 11.31,
+  "angles_deg": {
+   "cmc_abduction": -25.0,
+   "cmc_flexion": 40.0,
+   "pouce_ip": 80.5,
+   "pouce_mcp": 58.08
+  },
+  "butees_atteintes": {
+   "cmc_abduction": "min",
+   "cmc_flexion": "max",
+   "pouce_ip": "max"
+  },
+  "distance_cm": 1.921,
+  "pulpe_uvw": [
+   7.492,
+   0.649,
+   2.389
+  ]
+ },
+ "40.0|30.0|arc": {
+  "angle_p1_deg": 11.16,
+  "angles_deg": {
+   "cmc_abduction": -30.0,
+   "cmc_flexion": 40.0,
+   "pouce_ip": 80.5,
+   "pouce_mcp": 58.46
+  },
+  "butees_atteintes": {
+   "cmc_abduction": "min",
+   "cmc_flexion": "max",
+   "pouce_ip": "max"
+  },
+  "distance_cm": 1.799,
+  "pulpe_uvw": [
+   7.624,
+   0.502,
+   2.323
+  ]
+ },
+ "40.0|35.0|arc": {
+  "angle_p1_deg": 10.89,
+  "angles_deg": {
+   "cmc_abduction": -35.0,
+   "cmc_flexion": 40.0,
+   "pouce_ip": 80.5,
+   "pouce_mcp": 58.94
+  },
+  "butees_atteintes": {
+   "cmc_abduction": "min",
+   "cmc_flexion": "max",
+   "pouce_ip": "max"
+  },
+  "distance_cm": 1.681,
+  "pulpe_uvw": [
+   7.739,
+   0.357,
+   2.243
+  ]
+ },
+ "40.0|40.0|arc": {
+  "angle_p1_deg": 10.52,
+  "angles_deg": {
+   "cmc_abduction": -40.0,
+   "cmc_flexion": 40.0,
+   "pouce_ip": 80.5,
+   "pouce_mcp": 59.56
+  },
+  "butees_atteintes": {
+   "cmc_abduction": "min",
+   "cmc_flexion": "max",
+   "pouce_ip": "max"
+  },
+  "distance_cm": 1.568,
+  "pulpe_uvw": [
+   7.834,
+   0.218,
+   2.151
+  ]
+ },
+ "40.0|45.0|arc": {
+  "angle_p1_deg": 10.09,
+  "angles_deg": {
+   "cmc_abduction": -45.0,
+   "cmc_flexion": 40.0,
+   "pouce_ip": 80.5,
+   "pouce_mcp": 60.25
+  },
+  "butees_atteintes": {
+   "cmc_abduction": "min",
+   "cmc_flexion": "max",
+   "pouce_ip": "max"
+  },
+  "distance_cm": 1.461,
+  "pulpe_uvw": [
+   7.914,
+   0.083,
+   2.05
+  ]
+ },
+ "40.0|50.0|arc": {
+  "angle_p1_deg": 9.45,
+  "angles_deg": {
+   "cmc_abduction": -50.0,
+   "cmc_flexion": 40.0,
+   "pouce_ip": 80.5,
+   "pouce_mcp": 60.5
+  },
+  "butees_atteintes": {
+   "cmc_abduction": "min",
+   "cmc_flexion": "max",
+   "pouce_ip": "max",
+   "pouce_mcp": "max"
+  },
+  "distance_cm": 1.362,
+  "pulpe_uvw": [
+   8.019,
+   -0.055,
+   1.935
+  ]
+ },
+ "45.0|17.0|arc": {
+  "angle_p1_deg": 9.03,
+  "angles_deg": {
+   "cmc_abduction": -17.0,
+   "cmc_flexion": 45.0,
+   "pouce_ip": 80.5,
+   "pouce_mcp": 53.03
+  },
+  "butees_atteintes": {
+   "cmc_abduction": "min",
+   "cmc_flexion": "max",
+   "pouce_ip": "max"
+  },
+  "distance_cm": 2.062,
+  "pulpe_uvw": [
+   7.344,
+   1.15,
+   2.262
+  ]
+ },
+ "45.0|25.0|arc": {
+  "angle_p1_deg": 8.59,
+  "angles_deg": {
+   "cmc_abduction": -25.0,
+   "cmc_flexion": 45.0,
+   "pouce_ip": 80.5,
+   "pouce_mcp": 53.7
+  },
+  "butees_atteintes": {
+   "cmc_abduction": "min",
+   "cmc_flexion": "max",
+   "pouce_ip": "max"
+  },
+  "distance_cm": 1.806,
+  "pulpe_uvw": [
+   7.588,
+   0.9,
+   2.157
+  ]
+ },
+ "45.0|30.0|arc": {
+  "angle_p1_deg": 8.13,
+  "angles_deg": {
+   "cmc_abduction": -30.0,
+   "cmc_flexion": 45.0,
+   "pouce_ip": 80.5,
+   "pouce_mcp": 54.36
+  },
+  "butees_atteintes": {
+   "cmc_abduction": "min",
+   "cmc_flexion": "max",
+   "pouce_ip": "max"
+  },
+  "distance_cm": 1.649,
+  "pulpe_uvw": [
+   7.708,
+   0.748,
+   2.069
+  ]
+ },
+ "45.0|35.0|arc": {
+  "angle_p1_deg": 7.61,
+  "angles_deg": {
+   "cmc_abduction": -35.0,
+   "cmc_flexion": 45.0,
+   "pouce_ip": 80.5,
+   "pouce_mcp": 55.16
+  },
+  "butees_atteintes": {
+   "cmc_abduction": "min",
+   "cmc_flexion": "max",
+   "pouce_ip": "max"
+  },
+  "distance_cm": 1.497,
+  "pulpe_uvw": [
+   7.807,
+   0.601,
+   1.97
+  ]
+ },
+ "45.0|40.0|arc": {
+  "angle_p1_deg": 7.04,
+  "angles_deg": {
+   "cmc_abduction": -40.0,
+   "cmc_flexion": 45.0,
+   "pouce_ip": 80.5,
+   "pouce_mcp": 56.09
+  },
+  "butees_atteintes": {
+   "cmc_abduction": "min",
+   "cmc_flexion": "max",
+   "pouce_ip": "max"
+  },
+  "distance_cm": 1.35,
+  "pulpe_uvw": [
+   7.884,
+   0.459,
+   1.863
+  ]
+ },
+ "45.0|45.0|arc": {
+  "angle_p1_deg": 6.46,
+  "angles_deg": {
+   "cmc_abduction": -45.0,
+   "cmc_flexion": 45.0,
+   "pouce_ip": 80.5,
+   "pouce_mcp": 57.16
+  },
+  "butees_atteintes": {
+   "cmc_abduction": "min",
+   "cmc_flexion": "max",
+   "pouce_ip": "max"
+  },
+  "distance_cm": 1.209,
+  "pulpe_uvw": [
+   7.941,
+   0.323,
+   1.75
+  ]
+ },
+ "45.0|50.0|arc": {
+  "angle_p1_deg": 5.91,
+  "angles_deg": {
+   "cmc_abduction": -50.0,
+   "cmc_flexion": 45.0,
+   "pouce_ip": 80.5,
+   "pouce_mcp": 58.31
+  },
+  "butees_atteintes": {
+   "cmc_abduction": "min",
+   "cmc_flexion": "max",
+   "pouce_ip": "max"
+  },
+  "distance_cm": 1.074,
+  "pulpe_uvw": [
+   7.992,
+   0.279,
+   1.609
+  ]
+ },
+ "50.0|17.0|arc": {
+  "angle_p1_deg": 3.41,
+  "angles_deg": {
+   "cmc_abduction": -17.0,
+   "cmc_flexion": 50.0,
+   "pouce_ip": 80.5,
+   "pouce_mcp": 60.5
+  },
+  "butees_atteintes": {
+   "cmc_abduction": "min",
+   "cmc_flexion": "max",
+   "pouce_ip": "max",
+   "pouce_mcp": "max"
+  },
+  "distance_cm": 1.8,
+  "pulpe_uvw": [
+   8.237,
+   0.143,
+   2.328
+  ]
+ },
+ "50.0|25.0|arc": {
+  "angle_p1_deg": 4.13,
+  "angles_deg": {
+   "cmc_abduction": -25.0,
+   "cmc_flexion": 50.0,
+   "pouce_ip": 80.5,
+   "pouce_mcp": 60.5
+  },
+  "butees_atteintes": {
+   "cmc_abduction": "min",
+   "cmc_flexion": "max",
+   "pouce_ip": "max",
+   "pouce_mcp": "max"
+  },
+  "distance_cm": 1.623,
+  "pulpe_uvw": [
+   8.507,
+   -0.189,
+   2.026
+  ]
+ },
+ "50.0|30.0|arc": {
+  "angle_p1_deg": 4.35,
+  "angles_deg": {
+   "cmc_abduction": -30.0,
+   "cmc_flexion": 50.0,
+   "pouce_ip": 77.97,
+   "pouce_mcp": 60.5
+  },
+  "butees_atteintes": {
+   "cmc_abduction": "min",
+   "cmc_flexion": "max",
+   "pouce_mcp": "max"
+  },
+  "distance_cm": 1.555,
+  "pulpe_uvw": [
+   8.652,
+   -0.38,
+   1.812
+  ]
+ },
+ "50.0|35.0|arc": {
+  "angle_p1_deg": 4.47,
+  "angles_deg": {
+   "cmc_abduction": -35.0,
+   "cmc_flexion": 50.0,
+   "pouce_ip": 80.5,
+   "pouce_mcp": 51.12
+  },
+  "butees_atteintes": {
+   "cmc_abduction": "min",
+   "cmc_flexion": "max",
+   "pouce_ip": "max"
+  },
+  "distance_cm": 1.389,
+  "pulpe_uvw": [
+   7.891,
+   0.904,
+   1.646
+  ]
+ },
+ "50.0|40.0|arc": {
+  "angle_p1_deg": 3.67,
+  "angles_deg": {
+   "cmc_abduction": -40.0,
+   "cmc_flexion": 50.0,
+   "pouce_ip": 80.5,
+   "pouce_mcp": 52.44
+  },
+  "butees_atteintes": {
+   "cmc_abduction": "min",
+   "cmc_flexion": "max",
+   "pouce_ip": "max"
+  },
+  "distance_cm": 1.212,
+  "pulpe_uvw": [
+   7.945,
+   0.76,
+   1.525
+  ]
+ },
+ "50.0|45.0|arc": {
+  "angle_p1_deg": 2.92,
+  "angles_deg": {
+   "cmc_abduction": -45.0,
+   "cmc_flexion": 50.0,
+   "pouce_ip": 80.5,
+   "pouce_mcp": 53.89
+  },
+  "butees_atteintes": {
+   "cmc_abduction": "min",
+   "cmc_flexion": "max",
+   "pouce_ip": "max"
+  },
+  "distance_cm": 1.041,
+  "pulpe_uvw": [
+   7.976,
+   0.623,
+   1.404
+  ]
+ },
+ "50.0|50.0|arc": {
+  "angle_p1_deg": 2.25,
+  "angles_deg": {
+   "cmc_abduction": -50.0,
+   "cmc_flexion": 50.0,
+   "pouce_ip": 80.5,
+   "pouce_mcp": 55.44
+  },
+  "butees_atteintes": {
+   "cmc_abduction": "min",
+   "cmc_flexion": "max",
+   "pouce_ip": "max"
+  },
+  "distance_cm": 0.875,
+  "pulpe_uvw": [
+   7.987,
+   0.494,
+   1.284
+  ]
+ },
+ "55.0|17.0|arc": {
+  "angle_p1_deg": -0.29,
+  "angles_deg": {
+   "cmc_abduction": -17.0,
+   "cmc_flexion": 55.0,
+   "pouce_ip": 80.5,
+   "pouce_mcp": 60.5
+  },
+  "butees_atteintes": {
+   "cmc_abduction": "min",
+   "cmc_flexion": "max",
+   "pouce_ip": "max",
+   "pouce_mcp": "max"
+  },
+  "distance_cm": 1.543,
+  "pulpe_uvw": [
+   8.028,
+   0.549,
+   2.016
+  ]
+ },
+ "55.0|25.0|arc": {
+  "angle_p1_deg": 0.52,
+  "angles_deg": {
+   "cmc_abduction": -25.0,
+   "cmc_flexion": 55.0,
+   "pouce_ip": 80.5,
+   "pouce_mcp": 60.5
+  },
+  "butees_atteintes": {
+   "cmc_abduction": "min",
+   "cmc_flexion": "max",
+   "pouce_ip": "max",
+   "pouce_mcp": "max"
+  },
+  "distance_cm": 1.283,
+  "pulpe_uvw": [
+   8.313,
+   0.212,
+   1.735
+  ]
+ },
+ "55.0|30.0|arc": {
+  "angle_p1_deg": 0.8,
+  "angles_deg": {
+   "cmc_abduction": -30.0,
+   "cmc_flexion": 55.0,
+   "pouce_ip": 80.5,
+   "pouce_mcp": 60.5
+  },
+  "butees_atteintes": {
+   "cmc_abduction": "min",
+   "cmc_flexion": "max",
+   "pouce_ip": "max",
+   "pouce_mcp": "max"
+  },
+  "distance_cm": 1.173,
+  "pulpe_uvw": [
+   8.465,
+   0.003,
+   1.534
+  ]
+ },
+ "55.0|35.0|arc": {
+  "angle_p1_deg": 0.9,
+  "angles_deg": {
+   "cmc_abduction": -35.0,
+   "cmc_flexion": 55.0,
+   "pouce_ip": 80.5,
+   "pouce_mcp": 60.5
+  },
+  "butees_atteintes": {
+   "cmc_abduction": "min",
+   "cmc_flexion": "max",
+   "pouce_ip": "max",
+   "pouce_mcp": "max"
+  },
+  "distance_cm": 1.121,
+  "pulpe_uvw": [
+   8.595,
+   -0.202,
+   1.315
+  ]
+ },
+ "55.0|40.0|arc": {
+  "angle_p1_deg": 0.89,
+  "angles_deg": {
+   "cmc_abduction": -37.47,
+   "cmc_flexion": 55.0,
+   "pouce_ip": 65.82,
+   "pouce_mcp": 60.5
+  },
+  "butees_atteintes": {
+   "cmc_flexion": "max",
+   "pouce_mcp": "max"
+  },
+  "distance_cm": 1.117,
+  "pulpe_uvw": [
+   8.611,
+   -0.286,
+   1.259
+  ]
+ },
+ "55.0|45.0|arc": {
+  "angle_p1_deg": 0.22,
+  "angles_deg": {
+   "cmc_abduction": -45.0,
+   "cmc_flexion": 53.88,
+   "pouce_ip": 80.5,
+   "pouce_mcp": 51.0
+  },
+  "butees_atteintes": {
+   "cmc_abduction": "min",
+   "pouce_ip": "max"
+  },
+  "distance_cm": 1.0,
+  "pulpe_uvw": [
+   7.995,
+   0.775,
+   1.185
+  ]
+ },
+ "55.0|50.0|arc": {
+  "angle_p1_deg": -0.56,
+  "angles_deg": {
+   "cmc_abduction": -50.0,
+   "cmc_flexion": 53.85,
+   "pouce_ip": 80.5,
+   "pouce_mcp": 52.93
+  },
+  "butees_atteintes": {
+   "cmc_abduction": "min",
+   "pouce_ip": "max"
+  },
+  "distance_cm": 0.822,
+  "pulpe_uvw": [
+   7.984,
+   0.641,
+   1.061
+  ]
+ },
+ "60.0|17.0|arc": {
+  "angle_p1_deg": -4.05,
+  "angles_deg": {
+   "cmc_abduction": -17.0,
+   "cmc_flexion": 60.0,
+   "pouce_ip": 80.5,
+   "pouce_mcp": 60.5
+  },
+  "butees_atteintes": {
+   "cmc_abduction": "min",
+   "cmc_flexion": "max",
+   "pouce_ip": "max",
+   "pouce_mcp": "max"
+  },
+  "distance_cm": 1.419,
+  "pulpe_uvw": [
+   7.795,
+   0.921,
+   1.679
+  ]
+ },
+ "60.0|25.0|arc": {
+  "angle_p1_deg": -3.17,
+  "angles_deg": {
+   "cmc_abduction": -25.0,
+   "cmc_flexion": 60.0,
+   "pouce_ip": 80.5,
+   "pouce_mcp": 60.5
+  },
+  "butees_atteintes": {
+   "cmc_abduction": "min",
+   "cmc_flexion": "max",
+   "pouce_ip": "max",
+   "pouce_mcp": "max"
+  },
+  "distance_cm": 1.061,
+  "pulpe_uvw": [
+   8.097,
+   0.581,
+   1.419
+  ]
+ },
+ "60.0|30.0|arc": {
+  "angle_p1_deg": -2.83,
+  "angles_deg": {
+   "cmc_abduction": -30.0,
+   "cmc_flexion": 60.0,
+   "pouce_ip": 80.5,
+   "pouce_mcp": 60.5
+  },
+  "butees_atteintes": {
+   "cmc_abduction": "min",
+   "cmc_flexion": "max",
+   "pouce_ip": "max",
+   "pouce_mcp": "max"
+  },
+  "distance_cm": 0.882,
+  "pulpe_uvw": [
+   8.207,
+   0.31,
+   1.291
+  ]
+ },
+ "60.0|35.0|arc": {
+  "angle_p1_deg": -2.67,
+  "angles_deg": {
+   "cmc_abduction": -35.0,
+   "cmc_flexion": 60.0,
+   "pouce_ip": 80.5,
+   "pouce_mcp": 60.5
+  },
+  "butees_atteintes": {
+   "cmc_abduction": "min",
+   "cmc_flexion": "max",
+   "pouce_ip": "max",
+   "pouce_mcp": "max"
+  },
+  "distance_cm": 0.774,
+  "pulpe_uvw": [
+   8.349,
+   0.097,
+   1.087
+  ]
+ },
+ "60.0|40.0|arc": {
+  "angle_p1_deg": -2.65,
+  "angles_deg": {
+   "cmc_abduction": -37.86,
+   "cmc_flexion": 60.0,
+   "pouce_ip": 77.84,
+   "pouce_mcp": 60.5
+  },
+  "butees_atteintes": {
+   "cmc_flexion": "max",
+   "pouce_mcp": "max"
+  },
+  "distance_cm": 0.757,
+  "pulpe_uvw": [
+   8.42,
+   -0.01,
+   0.962
+  ]
+ },
+ "60.0|45.0|arc": {
+  "angle_p1_deg": -2.65,
+  "angles_deg": {
+   "cmc_abduction": -37.85,
+   "cmc_flexion": 60.0,
+   "pouce_ip": 77.97,
+   "pouce_mcp": 60.5
+  },
+  "butees_atteintes": {
+   "cmc_flexion": "max",
+   "pouce_mcp": "max"
+  },
+  "distance_cm": 0.757,
+  "pulpe_uvw": [
+   8.419,
+   -0.01,
+   0.962
+  ]
+ },
+ "60.0|50.0|arc": {
+  "angle_p1_deg": -2.65,
+  "angles_deg": {
+   "cmc_abduction": -37.86,
+   "cmc_flexion": 60.0,
+   "pouce_ip": 77.97,
+   "pouce_mcp": 60.5
+  },
+  "butees_atteintes": {
+   "cmc_flexion": "max",
+   "pouce_mcp": "max"
+  },
+  "distance_cm": 0.757,
+  "pulpe_uvw": [
+   8.42,
+   -0.01,
+   0.962
+  ]
+ },
+ "65.0|17.0|arc": {
+  "angle_p1_deg": -5.0,
+  "angles_deg": {
+   "cmc_abduction": -17.0,
+   "cmc_flexion": 61.24,
+   "pouce_ip": 80.5,
+   "pouce_mcp": 60.5
+  },
+  "butees_atteintes": {
+   "cmc_abduction": "min",
+   "pouce_ip": "max",
+   "pouce_mcp": "max"
+  },
+  "distance_cm": 1.413,
+  "pulpe_uvw": [
+   7.734,
+   1.007,
+   1.591
+  ]
+ },
+ "65.0|25.0|arc": {
+  "angle_p1_deg": -5.76,
+  "angles_deg": {
+   "cmc_abduction": -25.0,
+   "cmc_flexion": 63.46,
+   "pouce_ip": 80.5,
+   "pouce_mcp": 60.5
+  },
+  "butees_atteintes": {
+   "cmc_abduction": "min",
+   "pouce_ip": "max",
+   "pouce_mcp": "max"
+  },
+  "distance_cm": 1.007,
+  "pulpe_uvw": [
+   7.884,
+   0.76,
+   1.249
+  ]
+ },
+ "65.0|30.0|arc": {
+  "angle_p1_deg": -6.11,
+  "angles_deg": {
+   "cmc_abduction": -30.0,
+   "cmc_flexion": 64.43,
+   "pouce_ip": 80.5,
+   "pouce_mcp": 60.5
+  },
+  "butees_atteintes": {
+   "cmc_abduction": "min",
+   "pouce_ip": "max",
+   "pouce_mcp": "max"
+  },
+  "distance_cm": 0.774,
+  "pulpe_uvw": [
+   8.011,
+   0.606,
+   1.008
+  ]
+ },
+ "65.0|35.0|arc": {
+  "angle_p1_deg": -6.32,
+  "angles_deg": {
+   "cmc_abduction": -35.0,
+   "cmc_flexion": 65.0,
+   "pouce_ip": 80.5,
+   "pouce_mcp": 60.5
+  },
+  "butees_atteintes": {
+   "cmc_abduction": "min",
+   "cmc_flexion": "max",
+   "pouce_ip": "max",
+   "pouce_mcp": "max"
+  },
+  "distance_cm": 0.591,
+  "pulpe_uvw": [
+   8.104,
+   0.396,
+   0.867
+  ]
+ },
+ "65.0|40.0|arc": {
+  "angle_p1_deg": -6.26,
+  "angles_deg": {
+   "cmc_abduction": -39.67,
+   "cmc_flexion": 65.0,
+   "pouce_ip": 80.5,
+   "pouce_mcp": 60.5
+  },
+  "butees_atteintes": {
+   "cmc_flexion": "max",
+   "pouce_ip": "max",
+   "pouce_mcp": "max"
+  },
+  "distance_cm": 0.516,
+  "pulpe_uvw": [
+   8.229,
+   0.19,
+   0.675
+  ]
+ },
+ "65.0|45.0|arc": {
+  "angle_p1_deg": -6.26,
+  "angles_deg": {
+   "cmc_abduction": -39.67,
+   "cmc_flexion": 65.0,
+   "pouce_ip": 80.5,
+   "pouce_mcp": 60.5
+  },
+  "butees_atteintes": {
+   "cmc_flexion": "max",
+   "pouce_ip": "max",
+   "pouce_mcp": "max"
+  },
+  "distance_cm": 0.516,
+  "pulpe_uvw": [
+   8.229,
+   0.19,
+   0.676
+  ]
+ },
+ "65.0|50.0|arc": {
+  "angle_p1_deg": -6.26,
+  "angles_deg": {
+   "cmc_abduction": -39.66,
+   "cmc_flexion": 65.0,
+   "pouce_ip": 80.5,
+   "pouce_mcp": 60.5
+  },
+  "butees_atteintes": {
+   "cmc_flexion": "max",
+   "pouce_ip": "max",
+   "pouce_mcp": "max"
+  },
+  "distance_cm": 0.516,
+  "pulpe_uvw": [
+   8.229,
+   0.19,
+   0.676
+  ]
+ }
+}

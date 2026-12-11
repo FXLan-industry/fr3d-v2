@@ -3896,3 +3896,142 @@ Ce qui était périmé, par artefact, et pourquoi (aucune géométrie, aucune bu
   (oppositions pouce / annulaire et pouce / auriculaire comprises). Poing : `test_poing_sans_croisement_annulaire_auriculaire`
   vert, section `poing` de `mesures_b5.json` inchangée ; éventail `K_RETENU_DEG` = 31°, `tests/test_eventail.py` vert hors
   son échec attendu.
+
+## 29. La position de la CMC 1, le jalon « pouce collé », puis la flexion-adduction qui couche le pouce
+
+**Cadre** (Pepper) : sur `8813e86` (§ 28.7 : 758 réussis, 0 échec, 12 échecs attendus). Inchangés : abduction CMC 1 43°
+(arc 60°), k = 31°, MC1 48 / 39, pivot mobile, seuils (0,21 / 0,03 / 0,10 / 0,08 cm, H2, 0,87), inclinaison de colonne
+0,667 cm (provisoire, FR3DV2-16). Acquis gardés : MC5 os de B5, abduction CMC 5 4,12°, recouvrement 1,331 cm, pose 2
+0,0038 cm, poing vert, pince de référence 70,25° face à face.
+
+**Anomalie, en tête** : **dans B5, l'adduction maximale de la CMC 1 (−17°) ne colle pas le pouce à l'index** : la pulpe
+reste à **4,39 cm** du pli de la MCP de l'index (2,75 cm trop radiale, 3,35 cm au-dessus de la paume) ; il faut
+**flexion 67° / adduction −48°** (contre 26,5 / −17) pour l'y amener, MCP et IP tendues. Tony fait ce geste sans effort.
+Le même manque (flexion et adduction de la CMC) que la pose 1 (§ 28.5) : le jalon « pouce collé » le montre sans
+MCP ni IP.
+
+### 29.1 La position de la CMC 1 dans B5, la photo, la littérature
+
+`python -m fr3d.checks.cmc1_position_s29 docs/FR3DV2-27-planche-s29/brutes/cmc1_position_s29.json` (lecture seule).
+
+- **B5** : centre de la CMC du pouce `Parametres.cmc` = (u, v, w) = **(2,6 ; −3,7 ; 1,0) cm** depuis W ; W est le pli du
+  poignet (hypothèse de FR3DV2-4 étape 7), u l'axe de l'avant-bras (au repos, celui de la main). **2,60 cm du pli du
+  poignet le long de l'axe de l'avant-bras**, soit 0,143 longueur de main. (Pour mémoire : les bases de MC2-MC5 sont à
+  u = 1,31 cm.)
+- **Littérature (ouverte, page citée)** : Cao Y, Yang X, Lim Z, Jung H, Park D, You H, *A Linkage Representation of the
+  Human Hand Skeletal System Using CT Hand Scan Images*, Appl. Sci. 2021 ; 11(13) : 5857, doi:10.3390/app11135857.
+  p. 4, § 2.3 : « The wrist joint center was estimated as the intersection of the distal wrist crease and the centerline
+  of the third metacarpal » ; p. 7, § 3 : « The y-coordinates were modeled as a linear function of hand length: y = C ×
+  HL » ; **tableau 3 (p. 7), CMC du pouce : C = 0,110 ± 0,003 (R² 0,990 ; IC 95 % [0,104 ; 0,116])**, 15 mains
+  d'hommes au scanner ; tableau 5 (p. 7), sujet de validation (HL 189 mm) : y mesuré 21,0 mm. Même repère que B5
+  (origine au pli distal du poignet, y vers la MCP du majeur) ; contrôle du repère : MCP du majeur 0,458 HL chez Cao,
+  0,445 dans B5. Pour la main de Tony (18,1831 cm) : **2,00 cm** (IC 1,89-2,11).
+  Cité aussi (qualitatif, sans chiffre) : handsurgeryresource.net, *Surface anatomy* — le pli distal du poignet est
+  « typically located over the proximal carpal row, waist of the scaphoid » ; Buchholz, Armstrong, Goldstein 1992
+  (Ergonomics 35(3) : 261-273) publie un modèle de la position axiale de la CMC du pouce depuis le pli distal du
+  poignet (résumé PubMed 1572336), **texte non ouvert** : coefficients non lus.
+- **Photo** (pouce collé, paume face à l'objectif ; repères dans `cmc1_position_s29.PHOTO`) : la CMC n'est **pas
+  visible** sur une vue palmaire ; la photo ne la place pas. Elle donne la longueur de main (pli du poignet -> bout du
+  majeur, 1 172 px) et celle de l'index (bout -> pli digital, 410 px) qui servent d'échelle au jalon (§ 29.2).
+- **Écart : la base de B5 est 0,60 cm trop haute** (distale) : 2,60 contre 2,00 cm (0,143 contre 0,110 HL ; hors de
+  l'IC de Cao de 0,49 cm).
+
+### 29.2 Le jalon « pouce collé »
+
+Adduction maximale de la CMC, MCP et IP en extension : la pulpe atteint-elle le pli de la MCP de l'index ?
+
+- **Tony** (photo) : pulpe (centre du coussinet, 35 % de bout -> pli IP) à **0,585 HL** du pli du poignet, pli de la
+  base de l'index à **0,6015 HL** : la pulpe est **0,0167 HL = 0,048 longueur d'index en dessous du pli** (0,30 cm à
+  18,18 cm), à la précision de lecture (±10 px = ±0,009 HL) : **oui, au pli**. Bout du pouce à 0,6485 HL.
+- **B5** (cm, même échelle : pli à u = 10,94 cm, bord radial de P1 de l'index) : CMC à −17° (sa butée), flexion libre
+  dans ses butées, MCP = IP = 0 : la meilleure est **flexion 26,5° (butée) / −17° : pulpe à 4,39 cm du pli**, en (10,30 ;
+  −5,66 ; 3,35) — à 0,64 cm sous le pli en u, mais **2,75 cm trop radiale et 3,35 cm au-dessus de la paume**. Flexion
+  0 : 6,36 cm. **Sans butée** : 0,32 cm à **flexion 67,4° / adduction −48,4°**, P1 −8°.
+- **Écart Tony / B5 : 0,30 cm contre 4,39 cm.** Ce n'est pas la position de la base (u) ni la longueur qui manquent
+  ici : en u B5 arrive presque au pli ; c'est la **direction** — la CMC de B5 ne rabat pas MC1 le long de l'index.
+
+### 29.3 Les deux chiffres, côte à côte
+
+| | B5 | référence | écart |
+|---|---|---|---|
+| **position de la base** (u depuis le pli du poignet) | 2,60 cm (0,143 HL) | 2,00 cm (Cao 2021, 0,110 HL) | **+0,60 cm** |
+| **longueur des segments** (CMC -> bout du pouce) | 11,00 cm (Buchholz 0,251 + 0,196 + 0,158 HL) | 9,98 cm (Cao 2021 tableau 2, p. 6 : 0,233 + 0,179 + 0,137 HL) | **+1,02 cm (+10,2 %)** |
+| rapport P1+P2 pouce / P2+P3 index | 1,475 | 1,235 (Tony, § 24, photo) | **+19,4 %** |
+
+Les deux vont dans le même sens (le pouce de B5 va trop loin distalement : base +0,60, longueur +1,02 cm) ; ni l'un ni
+l'autre n'explique le jalon (§ 29.2 : il manque de la flexion-adduction, pas du u).
+
+### 29.4 L'abaissement de la CMC 1 (base trop haute de 0,60 cm > 0,3) : calculé, NON appliqué
+
+Calcul sur un worktree jetable (`8813e86`, seule la ligne `cmc: tuple = (2.6, …)` -> `(2.0, −3.7, 1.0)`, jamais
+commitée) : `python fr3d/checks/pose1_s29_quatre.py <sortie.json> <racine>` (pose 1, pose 2, recouvrement au réglage
+MC5 retenu, poing ; les fonctions de `mesure_construction_s27`). Artefacts : `brutes/quatre_base_8813e86.json`,
+`brutes/quatre_cmc_abaissee_2_0.json`.
+
+| | avant (u = 2,60) | après, en mémoire (u = 2,00) |
+|---|---|---|
+| **pose 1** | 2,620 cm, P1 +19,47° | **2,731 cm** (pire), P1 +19,47° |
+| **pose 2** | 0,0038 cm, P1 55,28° (photo 54,5°), CMC 26,5 / 43, MCP 2,0, IP 52,2 ; pénétration max 0,0766 cm (`annulaire_ipd_joue_r / pouce_p2`), 6 paires | 0,0020 cm mais **P1 37,75°**, CMC 17,7 / 43, MCP 30, IP 23,1 ; **pénétration max 0,2158 cm** (`annulaire_ipd_bec_extension / pouce_bout`), 13 paires |
+| **recouvrement pouce / auriculaire** | 1,331 cm (88 / 88), aucune pénétration | 1,401 cm (88 / 88), aucune pénétration |
+| **poing** | 0 paire / 7 021, croisement 0 cm | 0 paire / 7 021, croisement 0 cm |
+
+**Non appliqué** : la pose 2 ne tient pas « sans rien de visible » — le contact reste, mais P1 passe de 55,3° (l'angle
+de la photo) à 37,8° et la plus grande pénétration triple (0,077 -> 0,216 cm). La pose 1 s'éloigne de 0,11 cm. Le
+recouvrement (+0,07) et le poing tiendraient.
+
+### 29.5 La flexion-adduction de la CMC 1 qui couche le pouce : la plus petite combinaison, cherchée — pas trouvée
+
+**Test rouge d'abord** : `tests/test_pose1_s29.py::test_pose1_pulpe_aux_tetes_p1_parallele` (distance < 0,3 cm et
+|P1| ≤ 5° ; « ±5° » est un choix de cette session, à trancher). Sur `8813e86` : **échoue, 2,620 cm, P1 +19,47°**
+(`python -m pytest tests/test_pose1_s29.py` : `AssertionError … pulpe à 2.620 cm …, P1 à +19.47°`). Laissé en
+**échec attendu** (marqueur `echec_attendu`, raison écrite) ; `test_pose1_etat_mesure` fige l'état 2,620 / 19,47.
+
+**Recherche en mémoire** (`python fr3d/checks/pose1_s29_grille.py <sortie> <racine> arc [etendue]`, butées dans le
+domaine de recherche seulement ; MCP 60,5 et IP 80,5 inchangées). Artefacts : `brutes/pose1_grille_flexion_adduction.json`
+(8 × 7), `brutes/pose1_grille_etendue.json` (6 × 6). Distance (cm) / P1 (°), lignes = butée de flexion F, colonnes =
+butée d'adduction A :
+
+| F / A | 17 | 25 | 35 | 45 | 50 | 60 |
+|---|---|---|---|---|---|---|
+| 26,5 | 2,620 / 19,5 | 2,568 | 2,504 | 2,441 | 2,411 | — |
+| 40 | 2,121 / 11,2 | 1,921 | 1,681 | 1,461 | 1,362 | — |
+| 50 | 1,800 / 3,4 | 1,623 | 1,389 | 1,041 | 0,875 / 2,3 | — |
+| 55 | 1,543 / −0,3 | 1,283 | 1,121 | 1,000 | 0,822 / −0,6 | — |
+| 60 | 1,419 / −4,1 | 1,061 | 0,774 | 0,757 | 0,757 | **0,486 / −1,5** |
+| 65 | 1,413 / −5,0 | 1,007 | 0,591 | 0,516 | 0,516 | 0,486 |
+| 70-90 | — | — | 0,586 | 0,487 / −8,0 | 0,487 | 0,486 |
+
+(La recherche par motifs a des minimums locaux — 60 / 45 et 60 / 50 rendent 0,757, 60 / 60 rend 0,486 — chiffres
+trouvés, pas une borne prouvée, comme au § 28.5.)
+
+- **Aucune combinaison flexion + adduction n'amène la pose 1 sous 0,3 cm** : la distance **plafonne à 0,486 cm**
+  (F ≥ 60°, A ≥ 45-60°), P1 entre −1,5 et −8°. Au plafond, la **pulpe est posée sur la paume** (w 0,57-0,85 cm pour
+  0,60) mais **trop distale de 0,17 à 0,41 cm** (u 7,92-8,17 pour 7,755), **IP à sa butée 80,5°** (et MCP 57-60,5) :
+  ce qui reste n'est plus de la flexion-adduction, c'est **la longueur du pouce et la hauteur de sa base**
+  (§ 29.3 : +1,02 cm et +0,60 cm), ou l'IP (109° au contact sans butée, § 28.5).
+- **Le partage** : sans effet sur la pose 1 (elle n'utilise que le côté flexion) ; il ne change que l'extension
+  disponible (53 − F), qu'aucun garde-fou n'utilise.
+- **Garde-fous à la combinaison du plafond (F 60 / E 26,5 / A 60, en mémoire)**, `python fr3d/checks/pose1_s29_garde.py`,
+  artefact `brutes/garde_F60_E26.5_A60.json` :
+  - **recouvrement pouce / auriculaire : 1,331 -> 0,09 cm — ACQUIS PERDU.** Le pouce va plus loin (0,004 cm de la
+    base de l'auriculaire au lieu de 0,546), mais la meilleure pose vers la base devient CMC 48,4 / −4,2 (au lieu de
+    26,5 / 43) et ne croise presque plus l'auriculaire ;
+  - pose 2 : 0,0088 cm (contre 0,0038), P1 55,5°, pénétration max 0,157 cm (`annulaire_p3 / pouce_p2`, contre 0,077) ;
+  - poing : vert (0 / 7 021).
+  **Arrêt** (consigne : un acquis tombe -> on s'arrête, sans chercher une autre combinaison). **Rien n'est appliqué** :
+  les butées de la CMC restent 26,5 / 26,5 / 43 / 17 ; aucune source « mesure photo Tony » n'est écrite dans le code.
+
+### 29.6 Le volume P1 contre la charnière MCP de l'index : il apparaît
+
+À la pose du plafond (CMC 53,6 / −60, MCP 57,0, IP 80,5) : **`index_mcp_joue_c / pouce_p1` 0,271 cm**,
+`index_mcp_pont / pouce_p1` 0,268, `index_mcp_tenon / pouce_p1` 0,262, `index_mcp_joue_r / pouce_p1` 0,261,
+`index_p1 / pouce_p1` 0,261, `index_mcp_bec_flexion / pouce_p1` 0,253, `index_mcp_axe / pouce_p1` 0,201 ; puis
+`majeur_p1 / pouce_ip_joue_c` 0,199, `majeur_p1 / pouce_p2` 0,097, `majeur_mcp_joue_c / pouce_p2` 0,062 cm. La
+recherche ne pénalise pas les volumes : ce plafond de 0,486 cm est **obtenu à travers** la charnière MCP de l'index
+(0,27 cm). Correction minimale **non calculée** : la combinaison n'est pas retenue (arrêt du § 29.5) ; ni butée ni
+compensation.
+
+### 29.7 La planche — renvoyée
+
+Rien n'a été appliqué à B5 : l'« après » est l'« avant » (`8813e86`, planche du § 28.6 inchangée). La planche n'est
+pas refaite.
