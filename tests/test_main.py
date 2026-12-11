@@ -404,6 +404,32 @@ class TestNeutreCMC(unittest.TestCase):
         # l'Envelope 2015, repère du trapèze, n'en publie pas)
         self.assertIsNone(p.butee_rotation_axiale_deg)
 
+    def test_partage_abduction_27_15_sans_loi(self):
+        """FR3DV2-27 § 17.1 : le partage de l'arc d'abduction-adduction (42°, Cooney 1981) est 27 / 15°, et sa
+        justification ne passe plus par la loi de couplage (retirée au § 16.3). Le réglage d'avant tenait sur A₀ = 22°,
+        mesuré AVEC la loi ψ = 0,5·φ + 0,5·α et les axes de Hollister (`mesures_arc_27_18.json`) ; ici la règle du § 10.10
+        de FR3DV2-26 est rejouée sur B5 tel qu'il est (axes de Crisco, aucune loi, H2 = 0° — HYPOTHÈSE),
+        `mesures_partage_abduction.json`. Ce que le test exige :
+        - butées 27 / 15°, arc 42° ;
+        - l'artefact est mesuré SANS loi, sur les axes de B5 ;
+        - à H2 = 0°, la pince en face aux trois longueurs tient avec la marge de 5° : A₀ + 5 ≤ 27 (la pince au bord du
+          domaine réduit, abduction 22°, est en face aux trois longueurs) ; adduction 15 ≥ 7,5°.
+        La règle donne A₀ = 20° (25 / 17° si on prenait la plus petite butée) : 27° garde 2° de plus que le minimum —
+        écart rapporté (§ 17.1), pas caché. Sensibilité H2 (±30°) : dans l'artefact, non exigée ici."""
+        p = B5.PARAMS
+        self.assertEqual((p.butee_cmc("abduction"), p.butee_cmc("adduction")), (27.0, 15.0))
+        m = json.loads((RACINE / "fr3d/articulations/mesures_partage_abduction.json").read_text(encoding="utf-8"))
+        self.assertIsNone(m["loi_de_couplage"])
+        self.assertEqual(m["parametres"]["axe_crisco_fe"], json.loads(json.dumps(list(p.axe_crisco_fe))))
+        self.assertEqual(m["parametres"]["axe_crisco_aa"], json.loads(json.dumps(list(p.axe_crisco_aa))))
+        self.assertEqual(m["parametres"]["arc_deg"], p.butee_cmc("abduction") + p.butee_cmc("adduction"))
+        r = m["regle"]["+0"]
+        self.assertIsNotNone(r["a0_deg"], "aucune pince en face sans loi à H2 = 0°")
+        self.assertLessEqual(r["a0_deg"] + m["parametres"]["marge_partage_deg"], p.butee_cmc("abduction"), r)
+        g = m["grille"]["+0"][f"{p.butee_cmc('abduction') - cm.MARGE_BUTEES_CMC_DEG:g}"]
+        self.assertTrue(all(g[f"x{k}"]["en_face"] for k in (0.9, 1.0, 1.1)), g)
+        self.assertGreaterEqual(p.butee_cmc("adduction"), m["parametres"]["adduction_min_deg"])
+
     @unittest.skipUnless(shutil.which("git") and shutil.which("tar"), "git / tar absents")
     def test_signe_de_crisco_par_le_cote(self):
         """HISTORIQUE (§ 11.5, § 11.6) : avec le neutre mesuré, les axes obliques de Hollister et l'orientation axiale
