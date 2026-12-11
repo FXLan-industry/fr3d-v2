@@ -24,6 +24,28 @@ ART = json.loads(CHEMIN.read_text(encoding="utf-8")) if CHEMIN.is_file() else No
 # compare à 5° − 0,01 (4,99°) — un choix contre l'arrondi flottant, pas un relâchement.
 TOLERANCE_MARGE_DEG = 0.01
 
+# FR3DV2-27 § 17.2 : ce que le test de pince contrôle, et d'où vient chaque borne. Une grandeur n'entre ici que si sa
+# butée a une source ; la rotation axiale totale du 1ᵉʳ métacarpien N'Y EST PAS : pas de source (§ 16.2).
+BUTEES_SOURCEES_PINCE = {
+    "pouce_cmc_flexion": "Cooney et al. 1981, JBJS Am 63(9) : 1371-1381, arc de flexion-extension 53°",
+    "pouce_cmc_abduction": "Cooney et al. 1981, JBJS Am 63(9) : 1371-1381, arc d'abduction-adduction 42°",
+}
+ROTATION_AXIALE_PAS_DE_SOURCE = ("rotation totale du 1er métacarpien (repère du trapèze) : mesurée, rapportée, SANS "
+                                 "BORNE — pas de source (Envelope 2015, doi:10.1115/1.4031117, ne publie ni maximum ni "
+                                 "arc ; l'arc de 17° de Cooney 1981 est mesuré contre le 3e métacarpien)")
+
+
+def echec_attendu(raison: str):
+    """`unittest.expectedFailure` qui PORTE SA RAISON dans le marqueur (`__echec_attendu__`), lisible par les tests et
+    par le rapport — FR3DV2-27 § 17.2."""
+    if not raison.strip():
+        raise ValueError("un échec attendu sans raison n'est pas un marqueur")
+
+    def deco(f):
+        f.__echec_attendu__ = raison
+        return unittest.expectedFailure(f)
+    return deco
+
 
 class TestProtocole(unittest.TestCase):
     def test_tolerance_de_la_methode(self):
@@ -233,19 +255,63 @@ class TestPoingPince(unittest.TestCase):
         self.assertFalse(s["ok"], s)
 
     def test_pince_dans_les_butees(self):
-        """FR3DV2-27 § 16.5 : avec les axes de Crisco (§ 16.3), la pince est exacte, en face, et chaque angle de la pose
-        rendue est dans son domaine — flexion et abduction de CMC (Cooney 1981), MCP / IP du pouce, index. La rotation
-        axiale (conjointe, repère du trapèze, 12,4-12,7°) est LUE et rapportée, SANS butée : pas de source (§ 16.2,
-        l'Envelope 2015 ne publie pas de borne ; l'arc de 17° de Cooney est mesuré contre le 3ᵉ métacarpien). Marqueur
-        « échec attendu » retiré au § 16.5 : il échouait sur ψ contre ±8,5°, borne quittée."""
+        """FR3DV2-27 § 17.2 : la pince est contrôlée sur ce qui est SOURCÉ, et dit ce qui ne l'est pas.
+
+        CONTRÔLÉ (sourcé, `BUTEES_SOURCEES_PINCE`) : les butées de FLEXION-EXTENSION et d'ABDUCTION-ADDUCTION de la CMC
+        (arcs de Cooney et al. 1981) — chaque angle de la pince rendue est dans son domaine, ET le contrôle mord : le même
+        angle porté 1° au-delà de chacune des quatre butées est signalé par `controle_pince_dans_butees`. Avec eux, le
+        reste du contrat (pince exacte, MCP / IP du pouce, index, sans interpénétration).
+
+        MESURÉ, RAPPORTÉ, SANS BORNE : la rotation totale du 1ᵉʳ métacarpien (repère du trapèze, conjointe aux axes de
+        Crisco 2015). PAS DE SOURCE (§ 16.2 : l'Envelope 2015 ne publie ni maximum ni arc ; l'arc de 17° de Cooney est
+        mesuré contre le 3ᵉ métacarpien). Sa valeur est écrite dans le rapport de test (stderr) à chaque longueur ; le
+        test vérifie qu'elle est mesurée (nombre fini), et qu'aucune borne ne lui est attribuée en douce.
+
+        Le test ne peut pas passer en ne vérifiant rien : si une grandeur sourcée n'a pas de domaine fini, ou si le
+        contrôle ne signale pas l'angle porté au-delà de sa butée, il échoue."""
         for k in (0.9, 1.0, 1.1):
             p = B5.avec_longueur(B5.PARAMS.longueur_main * k)
-            self.assertIsNone(p.butee_rotation_axiale_deg)
             s = cm.resoudre_pince("L", p)
+            self.assertTrue(s["exacte"], (k, s))
+            dom = cm.domaines(p)
+            ang = cm.angles_de_pose(cm.pose_pince(s), p)
+            # 1. ce qui est sourcé : chaque grandeur a un domaine fini, l'angle y est, et le contrôle mord au-delà
+            controlees = [q for q in BUTEES_SOURCEES_PINCE
+                          if q in dom and all(math.isfinite(b) for b in dom[q]) and dom[q][0] < dom[q][1]]
+            self.assertEqual(controlees, list(BUTEES_SOURCEES_PINCE),
+                             f"x{k} : contrôle sans grandeur sourcée — le test ne vérifierait rien")
+            cle_sol = {"pouce_cmc_flexion": "cmc_flexion_deg", "pouce_cmc_abduction": "cmc_abduction_deg"}
+            for q in controlees:
+                lo, hi = dom[q]
+                self.assertTrue(lo <= ang[q] <= hi, f"x{k} : {q} = {ang[q]:.3f}° hors de [{lo} ; {hi}]° "
+                                                    f"({BUTEES_SOURCEES_PINCE[q]})")
+                for hors in (hi + 1.0, lo - 1.0):
+                    e = cm.controle_pince_dans_butees(dict(s, **{cle_sol[q]: hors}), p)
+                    self.assertTrue(any(x.startswith(q) for x in e),
+                                    f"x{k} : {q} = {hors}° non signalé — le contrôle ne mord pas ({e})")
+            # 2. le reste du contrat : tous les angles bornés de la pose dans leurs butées, sans interpénétration
             self.assertEqual(cm.controle_pince_dans_butees(s, p), [], (k, s))
             self.assertEqual(cm.interpenetrations(cm.poser(cm.pose_pince(s), "L", p)), [], k)
-            rax = cm.angles_de_pose(cm.pose_pince(s), p)["pouce_cmc_rotation_axiale"]
-            self.assertTrue(12.0 < rax < 13.0, (k, rax))
+            # 3. ce qui n'est PAS sourcé : la rotation totale du 1er métacarpien — pas de source, donc pas de borne
+            rax = ang["pouce_cmc_rotation_axiale"]
+            self.assertTrue(math.isfinite(rax), f"x{k} : rotation axiale non mesurée ({rax})")
+            self.assertIsNone(p.butee_rotation_axiale_deg, ROTATION_AXIALE_PAS_DE_SOURCE)
+            self.assertNotIn("pouce_cmc_rotation_axiale", dom, ROTATION_AXIALE_PAS_DE_SOURCE)
+            self.assertNotIn("pouce_cmc_rotation_axiale", BUTEES_SOURCEES_PINCE, ROTATION_AXIALE_PAS_DE_SOURCE)
+            print(f"\n[test_pince_dans_les_butees] x{k} : rotation totale du 1er métacarpien = {rax:.3f}° "
+                  f"(repère du trapèze, > 0 = interne) — sans borne : pas de source ; contrôlé (sourcé) : "
+                  f"CMC flexion {ang['pouce_cmc_flexion']:.3f}° dans {dom['pouce_cmc_flexion']}, "
+                  f"abduction {ang['pouce_cmc_abduction']:.3f}° dans {dom['pouce_cmc_abduction']}",
+                  file=sys.stderr)
+
+    def test_rouge_pince_sans_grandeur_sourcee(self):
+        """§ 17.2 : le test de pince ne passe pas en ne vérifiant rien. Domaine de CMC vidé de ses bornes (infinies) :
+        la grandeur n'est plus contrôlée, la liste des grandeurs sourcées effectivement contrôlées ne couvre plus
+        `BUTEES_SOURCEES_PINCE` — c'est le cas que le test refuse."""
+        dom = dict(cm.domaines(), pouce_cmc_abduction=(-math.inf, math.inf))
+        controlees = [q for q in BUTEES_SOURCEES_PINCE
+                      if q in dom and all(math.isfinite(b) for b in dom[q]) and dom[q][0] < dom[q][1]]
+        self.assertNotEqual(controlees, list(BUTEES_SOURCEES_PINCE))
 
 
 class TestPronation(unittest.TestCase):
@@ -268,7 +334,7 @@ class TestPronation(unittest.TestCase):
         self.assertLess(B5.rotation_axiale_cmc(-10.0, 0.0), 0.0)
         self.assertLess(B5.rotation_axiale_cmc(0.0, -10.0), 0.0)
 
-    @unittest.expectedFailure
+    @echec_attendu("borne de rotation sans source")
     def test_borne_atteinte_dans_les_butees(self):
         """Le maximum de |rotation axiale| sur le domaine admissible de la CMC tient dans la borne publiée.
 
@@ -283,6 +349,12 @@ class TestPronation(unittest.TestCase):
                 for i in range(int((f1 - f0) / 0.5) + 1) for j in range(int((a1 - a0) / 0.5) + 1))
         self.assertIsNotNone(B5.PARAMS.butee_rotation_axiale_deg, f"max {m:.2f}° : pas de borne publiée")
         self.assertLessEqual(m, B5.PARAMS.butee_rotation_axiale_deg + 1e-9)
+
+    def test_raison_dans_le_marqueur(self):
+        """§ 17.2 : l'échec attendu porte sa raison DANS le marqueur, et il est bien un échec attendu."""
+        f = TestPronation.test_borne_atteinte_dans_les_butees
+        self.assertEqual(getattr(f, "__echec_attendu__", None), "borne de rotation sans source")
+        self.assertTrue(getattr(f, "__unittest_expecting_failure__", False))
 
     def test_pas_un_degre_de_liberte(self):
         """Aucune pose ne choisit la rotation axiale : la donner lève une erreur ; le solveur a 4 inconnues."""
