@@ -2078,3 +2078,73 @@ corrigée au `3b69805`.
    axes de Crisco ?
 4. **L'empreinte v4 ne voit pas les axes de la CMC** : cohérent (les enveloppes ne posent pas la CMC) ; si une
    enveloppe future balaie le pouce, il faudra une composante « cinématique » dans l'empreinte.
+
+## 17. Le partage de l'abduction sans la loi, le test de pince réécrit, la planche des trois oppositions
+
+### 17.0 Anomalie en tête
+
+**Le réglage actuel était déjà 27 / 15** (`butees_cmc`, depuis le § 13.2) : un test qui « fixe 27 / 15 » ne pouvait pas
+échouer sur les butées. Ce qui n'allait pas était sa **justification** : A₀ = 22° avait été mesuré avec la loi
+ψ = 0,5·φ + 0,5·α et les axes de Hollister. **La règle refaite sans loi, sur les axes de Crisco (H2 = 0°, hypothèse),
+donne A₀ = 20°** : la règle stricte (A = A₀ + 5) donnerait **25 / 17**, pas 27 / 15. Le partage 27 / 15 est gardé
+(consigne ; le changer déplacerait la pose de pince, donc `mesures_b5.json`, hors du périmètre) : il **satisfait** la règle
+(A₀ + 5 = 25 ≤ 27, adduction 15 ≥ 7,5) sans en être le minimum — 2° d'abduction de plus que le minimum. **À trancher par Pepper.**
+
+### 17.1 Le partage 27 / 15 sans la loi : rouge, puis vert
+
+`python -m fr3d.checks.mesure_partage_abduction --processus 14` -> `mesures_partage_abduction.json` (135 résolutions,
+243,6 s ; grille 16-30°, solveur sans marge, trois longueurs, trois torsions du trapèze). Pince en face = exacte ET face à
+face < 90° aux trois longueurs.
+
+| torsion du trapèze | A₀ | règle stricte (A₀ + 5 / 42 − A) |
+|---|---|---|
+| **−30°** | aucune (pince perdue de 16 à 30°, résidu 0,30-1,16 cm) | impossible |
+| **0° (H2, hypothèse)** | **20°** (19° : 90,46° à × 0,9) | **25 / 17** |
+| **+30°** | 16° (bas de la grille) | 21 / 21 |
+
+- **Rouge** (`6942c4b`) : `test_partage_abduction_27_15_sans_loi` — `FileNotFoundError` (aucune mesure du partage sans
+  loi), `1 failed`.
+- **Vert** (`bf04db2`) : la mesure ; le test exige 27 / 15, arc 42, artefact sans loi sur les axes de B5, A₀ + 5 ≤ 27,
+  la pince à 22° (bord du domaine réduit) en face aux trois longueurs, adduction ≥ 7,5 — `1 passed`.
+- **Écart au réglage actuel : 0°** sur les butées (27 / 15 avant et après), **aucune pose ne bouge**. Écart à la règle
+  stricte : abduction +2°, adduction −2° (25 / 17 -> 27 / 15) ; si on appliquait 25 / 17, la pince descendrait de
+  α = 22° à 20° (face à face 86,97 / 84,88 / 82,95° -> 89,25 / 87,20 / 85,30°) et `mesures_b5.json` serait à refaire.
+- Traces de la loi : aucune dans le code actif (`test_plus_de_loi_de_couplage`) ; le commentaire de `butees_cmc` ne
+  justifie plus 27° par A₀ = 22 (loi). Restent, marqués historiques, les scripts de mesure de la loi (main() refuse) et
+  `test_signe_de_crisco_par_le_cote` (rejoué sur `6a06645`).
+
+### 17.2 Le test de pince : ce qui est sourcé, ce qui ne l'est pas (`889a3c5`)
+
+`test_pince_dans_les_butees` :
+- **contrôle** les butées **sourcées** (`BUTEES_SOURCEES_PINCE`) : flexion-extension et abduction-adduction de la CMC
+  (Cooney 1981) — l'angle de la pince dans son domaine, ET le contrôle doit **mordre** : chaque angle porté 1° au-delà de
+  chacune des quatre butées est signalé ; plus le reste du contrat (exacte, MCP / IP, index, sans interpénétration) ;
+- **mesure et rapporte** la rotation totale du 1ᵉʳ métacarpien (stderr, à chaque longueur : 12,693 / 12,543 / 12,389°),
+  **sans borne — « pas de source »** écrit dans le test (`ROTATION_AXIALE_PAS_DE_SOURCE`) ; l'ancienne fourchette
+  12-13° (non sourcée) est retirée ;
+- **ne peut pas passer en ne vérifiant rien** : si une grandeur sourcée n'a plus de domaine fini, il échoue
+  (`test_rouge_pince_sans_grandeur_sourcee`).
+
+`test_borne_atteinte_dans_les_butees` reste en échec attendu, marqueur `@echec_attendu("borne de rotation sans source")`
+(la raison est dans le marqueur, `test_raison_dans_le_marqueur`).
+
+### 17.3 La planche des trois oppositions
+
+`docs/FR3DV2-27-planche-oppositions/planche_trois_oppositions.png` (brutes et JSON dans `brutes/`) — voir le `LISEZMOI.md`
+du dossier. H2 = 0° (hypothèse), arche engagée sur les rayons 4 et 5 (3,44° / 22,30°), × 1,0 : **index : touche ;
+annulaire : 1,32 cm ; auriculaire : touche.** Sensibilité ±30° (−30 / +30) : index 0,89 cm / touche ; annulaire 2,40 /
+1,38 cm ; auriculaire 0,83 / 0,41 cm.
+
+**Ce qui n'a pas pu suivre son os** (rien n'est touché, décision à Pepper) : la **paume** est un bloc rigide unique de
+B5 (`FR2_sq_main_paume`, 8 sommets) — la faire suivre MC4 / MC5 demande de la découper ou de la déformer ; l'**éminence
+thénar n'existe pas** dans B5. Constat de la vue en bout de doigts : l'arche β = 90° est une rotation axiale de chaque
+métacarpien, **les têtes ne descendent pas vers la paume, il n'y a pas de creux** à voir.
+
+### 17.4 Ce que Pepper doit trancher
+
+1. **27 / 15 ou 25 / 17** : la règle sans loi donne A₀ = 20° ; garder 27 (2° au-dessus du minimum, aucune pose ne bouge)
+   ou appliquer 25 / 17 (pince à α = 20°, `mesures_b5.json` à refaire) ?
+2. **La paume** : la découper par rayon (CMC 4 / 5) ou garder un bloc rigide ? Et **ajouter une éminence thénar** portée
+   par le 1ᵉʳ métacarpien ? Les deux touchent la géométrie de B5.
+3. **L'arche β = 90°** ne creuse pas la paume ; une arche qui creuse demande un autre axe (β < 90°), sans source à ce
+   jour.
