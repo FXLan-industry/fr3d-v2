@@ -1654,3 +1654,241 @@ Cooney est **atteignable** par l'obliquité seule ; la direction, elle, doit ven
   marqués ici. Plus aucun échec non marqué (§ 13.5 : 2 failed).
 - Non touchés : `b5_main.py` (loi, borne, axes, butées), enveloppes, `mesures_b5.json`, tests 482 / 491. Pas de build
   complet.
+
+---
+
+## 15. Les axes de Crisco 2015 dans le repère de la main, et la loi de couplage remplacée
+
+*Cadre (Pepper, 2026-12-11) : la référence des axes devient le groupe de Crisco (Crisco 2015 *JHSA*, Halilaj 2013,
+Envelope 2015), trois sources en libre accès, lues le 2026-12-11 sur PMC. Une hypothèse de pose du trapèze, si elle est
+nécessaire, est la plus simple et marquée « hypothèse ».*
+
+### 15.0 Anomalies, en tête
+
+1. **Le signe de l'abduction n'est pas faux.** La source dit **flexion ET abduction -> rotation interne**, extension et
+   adduction -> externe : Envelope 2015 (*J Biomech Eng* 137(10) : 101002, PMC4574857), Results : « The ele of the
+   flexion (90 deg) and abduction (180 deg) screw axes were both positive, indicating that the screw axes were directed
+   proximally and coupled with internal rotation » ; « The ele of both extension (−90 deg) and adduction (0 deg) was
+   negative ». Crisco 2015 *JHSA* le dit aussi, Discussion : « the first metacarpal rotated externally with
+   **adduction** ». Le « 42° of Ab-Ad range of motion was associated with approximately 18° of external rotation »
+   (Results), lu au § 14.3 comme « abduction -> externe », est la course **de l'abduction vers l'adduction** (l'axe
+   moyen est orienté pour l'adduction : azimut −4° de +X, et +X = adduction dans l'Envelope). **La lecture du § 14.3 et
+   du § 14.6 point 3 était fausse** : la loi d'avant avait le bon sens pour les deux, et un module sans source (0,5).
+   **Aucun test rouge ne peut fixer un « signe corrigé » de l'abduction sans contredire la source.** Le test rouge
+   (§ 15.3) fixe le sens publié (interne pour les deux) et la quantité publiée : il est rouge par la quantité.
+2. **La conversion repose sur une hypothèse de pose du trapèze (H1-H4, § 15.2).** Aucune des trois sources ne place
+   le repère du trapèze par rapport au 2ᵉ métacarpien ou à la paume. Halilaj 2013 dit « clinical neutral position »,
+   sans angle ; l'Envelope décrit une attelle et une plaque « angled at 30 deg to the dorsum of the hand », sans angle
+   du trapèze. La torsion autour de l'axe du métacarpien (H2) est la plus incertaine : ±30° de torsion placent l'axe FE
+   entre 45 et 71° de −w (§ 15.2, sensibilité).
+3. **Avec les axes de Crisco, la rotation axiale est bien au-delà de la borne de ±8,5°.** Aux poses d'opposition
+   (φ 21,5°, α 22°), elle vaut 18,2° de rotation interne dans le repère de Halilaj et 35,2° dans la lecture de Cardan du
+   § 14.3. La loi publiée (θ sin ele), avec les axes du code, en met 17,0° à la même pose. La borne ±8,5° (l'arc de
+   17° de Cooney 1981, partagé symétriquement sans source, § 13.3) ne contient **aucune** des neuf poses, quelle que
+   soit la variante. Cooney mesure par rapport au **3ᵉ métacarpien**, Crisco par rapport au **trapèze** : ce ne sont
+   pas les mêmes quantités, et rien ne dit que l'arc de 17° borne le couplage de Crisco.
+
+### 15.1 Les axes publiés (Crisco et al. 2015 *JHSA*)
+
+Crisco JJ, Halilaj E, Moore DC, Patel T, Weiss AP, Ladd AL, *J Hand Surg Am* 2015 ; 40(2) : 289-296,
+doi:10.1016/j.jhsa.2014.10.062, PMC4306611 (manuscrit auteur). **Le papier n'a pas de tableau** : les valeurs sont dans
+les Results et la légende de la figure 3 ; les pages du manuscrit PMC ne sont pas numérotées. 44 sujets ; mouvements
+calculés entre positions extrêmes.
+
+| grandeur | valeur telle qu'écrite | où |
+|---|---|---|
+| repère | « the positive x-axis was volar, the positive y-axis was proximal, and the positive z-axis was radial » ; « the inflection point of the saddle-shaped surface defined the origin » ; « The X-Z plane was referred to as the trapezial articular plane » | Methods, *Imaging and Image Processing* ; légende fig. 2 |
+| azimut, élévation | « the azimuth angle within the X-Z plane (0° azimuth aligned with the positive x-axis) and the elevation angle out of the X-Z plane » | légende fig. 2 |
+| **FE, orientation** | « oriented 63° (SD: 13°, CI: 4°) radial to the dorsal (-X) coordinate axis and elevated a mean of 21° (SD: 13°, CI: 34°) in the proximal direction from the trapezial articular plane (X-Z) » | Results |
+| **FE, position** | « located in the distal trapezium, intersecting the dorsal volar (X-Y) plane 3.1 mm (SD: 1.9 mm, CI: 0.6 mm) proximal and 2.1 mm (SD: 1.6 mm, CI: 0.5 mm) dorsal to the origin » | Results ; légende fig. 3 |
+| **AA, orientation** | « oriented a mean of 4° (SD: 11°, CI: 3°) from the volar (X) coordinate axis in the ulnar direction, and … elevated a mean of 25° (SD: 14°, CI: 4.°) from the trapezial articular plane in a distal direction » | Results |
+| **AA, position** | « located in the proximal MC1, intersecting the radial-ulnar (Y-Z) plane 9.2 mm (SD: 2.0 mm, CI: 0.6 mm) distal and 0.6 mm (SD: 1.5 mm, CI: 0.4 mm) ulnar from the origin » | Results ; légende fig. 3 |
+| angle entre les axes | « 124° (SD: 19°, CI: 6°) » | Results ; légende fig. 4 |
+| distance entre les axes | « 9.2 mm (SD: 2.5 mm, CI: 0.7 mm) » | Results |
+| couplage | « the 45° of Ex-Fl range of motion was associated with approximately 16° of internal rotation » ; « the 42° of Ab-Ad range of motion was associated with approximately 18° of external rotation » | Results |
+
+(« CI: 34° » pour l'élévation FE, tel qu'écrit, plus grand que son SD : probablement une coquille de la source.)
+
+Azimut dans la convention de l'Envelope (Methods : flexion, adduction, extension, abduction « directed along the Z
+(azi = 90 deg), X (azi = 0), −Z (azi = −90 deg), and –X (azi = 180 deg) axes », règle de la main droite) : **FE = 180
+− 63 = 117°**, élévation **+21°** — l'Envelope donne pour « neutral-to-flexion » un azimut moyen de « 117 deg (31
+deg) », le même chiffre ; **AA = −4°**, élévation **−25°**, axe orienté pour l'**adduction**.
+
+### 15.2 La conversion trapèze -> main, et le tableau
+
+**Chaîne** : (azimut, élévation) -> direction dans le repère du trapèze (X volaire, Y proximal, Z radial ; Halilaj
+2013 § 2.2 : Z = direction principale cubito-radiale, Y = Z × k « distal-to-proximal », X = Y × Z « dorsal-to-volar »,
+origine au point de selle) -> repère du trapèze posé dans B5 (hypothèses ci-dessous) -> (u ; v ; w). Positions : mm
+dans le repère du trapèze -> cm dans la main. `python -m fr3d.checks.axes_crisco` -> `fr3d/articulations/axes_crisco.json`.
+
+**Pose du trapèze dans B5 — hypothèses** (aucune source ne la donne) :
+
+- **H1 (hypothèse)** : au neutre de B5, le repère du trapèze coïncide avec celui du 1ᵉʳ métacarpien — c'est la
+  **définition** du neutre chez Halilaj 2013 (§ 2.3 : « the position where the axes of the two segment coordinate
+  systems are aligned ») — et **Y (proximal) = −t_neutre**, l'opposé de l'axe propre du métacarpien au neutre mesuré de
+  B5 (37,6° / 23,8°, FR3DV2-26 § 10.8). Ce qui est supposé : le neutre de B5 est celui de Halilaj, et l'axe Y du repère
+  articulaire est l'axe long du métacarpien.
+- **H2 (hypothèse)** : la torsion autour de Y. **Z (« radial » du trapèze) est dans le plan (t_neutre, w), du côté
+  +w** : chez Crisco l'abduction (autour de −X) amène le métacarpien vers +Z, celle de B5 vers +w (palmaire) ; X
+  (« volaire ») est alors du côté où la flexion amène le métacarpien (+v). C'est la plus simple qui garde les noms des
+  mouvements de B5, et c'est celle qui pèse le plus (sensibilité ci-dessous).
+- **H3 (hypothèse)** : l'origine du repère du trapèze (point de selle) est C, le centre de la CMC de B5.
+- **H4 (hypothèse)** : les positions en mm valent à × 1,0 (main de 18,18 cm) et suivent l'échelle de la main (Crisco
+  normalise par la racine cubique du volume du trapèze, sans donner la taille de référence).
+- B5 est une main **gauche**, les sujets de Crisco ont été imagés sur la main dominante. Les directions sont posées par
+  l'anatomie (volaire, proximal, radial) : le repère posé est indirect dans B5 (`repere_trapeze_main_droite` = faux),
+  et le signe de chaque axe est choisi pour que +φ soit la flexion et +α l'abduction de B5.
+
+Repère du trapèze posé (u ; v ; w) : **X = (0,610 ; 0,792 ; 0)**, **Y = (−0,725 ; 0,558 ; −0,404)**, **Z = (−0,320 ;
+0,246 ; 0,915)**.
+
+| axe | publié (Crisco 2015 *JHSA*, Results) | **direction (u ; v ; w)**, signée B5 | position | angle avec le 2ᵉ métacarpien | **écart avec −w** (FE du code) | **écart avec l'axe à 10°** (AA du code) |
+|---|---|---|---|---|---|---|
+| **flexion-extension** | azi 117°, ele +21° ; 3,1 mm proximal, 2,1 mm dorsal | **(0,784 ; −0,069 ; −0,617)** ; 38,1° hors du plan de la paume | depuis le trapèze (C) : (−0,353 ; +0,007 ; −0,125) cm ; au 2ᵉ métacarpien (points les plus proches) : **1,15 cm radial, 0,13 cm palmaire** | **38,3°** | **51,9°** | 71,9° |
+| **abduction-adduction** | azi −4°, ele −25° ; 9,2 mm distal, 0,6 mm cubital | **(0,878 ; 0,465 ; 0,113)** ; 6,5° hors du plan de la paume | depuis le trapèze (C) : (+0,686 ; −0,528 ; +0,316) cm ; au 2ᵉ métacarpien : **0,39 cm radial, 1,61 cm palmaire** | **28,6°** | 83,5° | **24,5°** |
+
+Entre les axes : droites moyennes à **125,96°** (Crisco publie la moyenne des angles, **124° ± 19°** ; l'écart de 2°
+est celui entre l'angle des moyennes et la moyenne des angles) ; distance **1,006 cm** à × 1,0 (0,905 / 1,107 cm à
+× 0,9 / × 1,1) contre **9,2 mm** publiés. Les directions ne dépendent pas de la longueur.
+
+**Ce que dit le tableau** : notre FE (−w) est à **52° de l'axe de Crisco**, incliné vers le distal (composante u de
+0,78) — le sens que la sensibilité du § 14.6 donnait pour produire de la pronation. Notre AA (à 10° de la paume) est à
+**24,5°** de celui de Crisco, qui est presque dans le plan de la paume (6,5°) et plus proche de l'axe du 2ᵉ métacarpien
+(28,6° contre 53,1°).
+
+**Sensibilité à H2** (torsion ajoutée autour de Y ; pour situer, pas un choix) :
+
+| torsion | FE : écart avec −w | FE : angle avec le 2ᵉ MC | AA : écart avec l'axe à 10° | AA : angle avec le 2ᵉ MC |
+|---|---|---|---|---|
+| −30° | 44,9° | 58,1° | 46,5° | 22,1° |
+| −15° | 46,3° | 47,9° | 34,2° | 22,6° |
+| **0 (H2)** | **51,9°** | **38,3°** | **24,5°** | **28,6°** |
+| +15° | 60,7° | 30,4° | 21,1° | 37,5° |
+| +30° | 71,3° | 25,8° | 26,5° | 47,4° |
+
+Dans ±30° de torsion, **FE reste à 45-71° de −w** : l'ordre de grandeur de l'écart ne dépend pas de l'hypothèse, le
+chiffre en dépend.
+
+**Ce qui rendrait la pose du trapèze sûre** : une mesure, dans un même examen, du repère du trapèze de Halilaj **et**
+du 2ᵉ métacarpien (ou du 3ᵉ, la référence de Cooney 1981). Par exemple les scanners du groupe de Crisco (sujets imagés
+« in a clinical neutral position », Halilaj 2013 § 2.1), ou le texte intégral de Cooney 1981 avec la séquence de ses
+angles 48° / 38° / 80° (trapèze par rapport au 3ᵉ métacarpien ; résumé seulement, texte en 402). Pas cherché plus loin
+ici.
+
+### 15.3 La loi de couplage remplacée par le couplage publié
+
+**Ce qui était faux dans la loi** : le **module** (0,5° de pronation par degré, sans source), pas le sens. Le sens de la
+loi d'avant (flexion et abduction -> pronation) est celui de la source (§ 15.0, point 1).
+
+**Ce qui la remplace** : ψ = kf · φ + ka · α avec
+
+| coefficient | valeur | sens | source du sens | source de la quantité |
+|---|---|---|---|---|
+| kf (flexion) | **sin 21° = 0,35837** | flexion -> **interne** ; extension -> externe | Crisco 2015 *JHSA*, Discussion : « as the first metacarpal moved from extension to flexion it also rotated internally » ; Envelope 2015, Results (citation § 15.0) | élévation de l'axe FE, 21° (Crisco 2015 *JHSA*, Results) × la règle de l'Envelope, Discussion : « The amount of internal–external rotations varies with θ and can be computed as the product of θ and sin(ele) » |
+| ka (abduction) | **sin 25° = 0,42262** | abduction -> **interne** ; adduction -> externe | **Envelope 2015 (Halilaj co-autrice), Results** : « The ele of the flexion (90 deg) and abduction (180 deg) screw axes were both positive, … coupled with internal rotation » ; Crisco 2015 *JHSA*, Discussion : « rotated externally with adduction » | élévation de l'axe AA, 25° (Crisco 2015 *JHSA*, Results), même règle |
+
+Contrôle de cohérence : 45° × sin 21° = 16,1° et 42° × sin 25° = 17,7° — les « approximately 16° » et « 18° » de
+Crisco 2015 *JHSA* (Results). Rotation interne = pronation du code (ψ > 0 : pulpe vers les doigts) : étalonné dans
+`axes_crisco.rotation_interne_jcs` (une rotation pure de +10° autour de t_neutre se lit +10,000° de rotation interne
+dans le repère de Halilaj).
+
+**Le rouge d'abord** — `tests/test_axes_crisco.py`, `TestCouplagePublie`, sur la loi 0,5 / 0,5 (`b26589b`) :
+
+```
+E       AssertionError: 5.0 != 3.5836794954530027 within 9 places   test_flexion_rotation_interne_publiee
+E       AssertionError: 5.0 != 4.226182617406994 within 9 places    test_abduction_rotation_interne_publiee
+2 failed, 3 passed in 0.07s
+```
+
+Les assertions de **sens** (flexion > 0, extension < 0, abduction > 0, adduction < 0) passaient déjà : le rouge est
+celui de la quantité. **Un test rouge sur le sens de l'abduction n'a pas été écrit** : il contredirait la source.
+**Vert** après `349e0ce` (`b5_main.Parametres.pronation_par_flexion = sin 21°`, `pronation_par_abduction = sin 25°`) :
+`tests/test_axes_crisco.py tests/test_axes_cmc_pouce.py` -> `12 passed`.
+
+Les mêmes sens sortent des **axes de Crisco seuls** (posés dans B5, loi coupée, lus dans le repère de Halilaj) : flexion
+20° -> **+8,27°** (interne), extension 20° -> −5,81°, abduction 20° -> **+8,51°** (interne), adduction 15° -> −6,17°
+(`test_axes_convertis_donnent_le_sens_publie`) ; 20 sin 21° = 7,17° et 20 sin 25° = 8,45° (swing-twist : 7,23° et
+8,52°).
+
+**Double compte évité** : avec les axes de Crisco, la loi est **coupée** — le couplage publié est porté par l'élévation
+des axes eux-mêmes (c'est ce que mesure « θ sin(ele) »). La loi sin 21° / sin 25° est celle de **B5 tel quel**, dont
+les axes (FE = −w) n'en produisent presque pas (−1,02° de Cardan, § 14.3).
+
+### 15.4 Les neuf poses, avec les axes publiés et le couplage publié
+
+`python -m fr3d.checks.mesure_axes_publies --processus 8` -> `fr3d/articulations/mesures_axes_publies.json`
+(`b5_au_commit` = `758a0cb`). Solveur du code tel quel (marge CMC 5° : abduction cherchée jusqu'à 22°, flexion
+jusqu'à 21,5°). Arche : β = 90°, borne haute du domaine (Buffi 2013, marge comprise) : CMC 4 3,44°, CMC 5 22,30°.
+
+- **A** = axes de Crisco (H1-H4), loi coupée (le couplage est dans les axes) ;
+- **B** = B5 tel quel : axes du code, couplage publié en loi (sin 21° / sin 25°).
+
+Rotation axiale : **interne (Halilaj)** = l'angle Y de la séquence ZYX de Halilaj 2013 (§ 2.3), repères alignés au
+neutre (H1-H2), > 0 interne ; **Cardan (§ 14.3)** = la lecture contre les axes orthogonaux de la paume, plus ψ.
+
+**La pince (index)** — exacte aux trois longueurs dans les deux variantes :
+
+| variante | × | CMC φ / α | marge à la butée d'abduction (27°) | **face à face** (marge à 90°) | rotation interne (Halilaj) | Cardan + ψ | dans ±8,5° ? |
+|---|---|---|---|---|---|---|---|
+| A (axes de Crisco) | 0,9 | 8,786 / 22,0 | 5,0° | **86,97°** (3,03°) | **+12,69°** | +20,67° | non (contrôle du code : vide, il ne lit que ψ = 0) |
+| A | 1,0 | 8,413 / 22,0 | 5,0° | **84,88°** (5,12°) | **+12,54°** | +20,27° | non |
+| A | 1,1 | 8,028 / 22,0 | 5,0° | **82,95°** (7,05°) | **+12,39°** | +19,85° | non |
+| B (B5, loi publiée) | 0,9 | 12,205 / 22,0 | 5,0° | **84,89°** (5,11°) | +8,62° | ψ 13,67 (Cardan −1,02 + ψ = 12,65°) | **non : ψ 13,67° > 8,5°** |
+| B | 1,0 | 11,288 / 22,0 | 5,0° | **82,48°** (7,52°) | +8,69° | ψ 13,34 (12,33°) | non : 13,34° |
+| B | 1,1 | 10,358 / 22,0 | 5,0° | **80,23°** (9,77°) | +8,76° | ψ 13,01 (11,99°) | non : 13,01° |
+
+**Les oppositions (annulaire, auriculaire), sans et avec arche** :
+
+| doigt | × | **A sans arche** : résidu (cm) / face | **A avec arche** : résidu / face | **B avec arche** : résidu / face | rotation interne (Halilaj) A avec arche ; B (A sans arche : +18,19° partout) | DDL qui bloque |
+|---|---|---|---|---|---|---|
+| annulaire | 0,9 | **1,771** / 85,0° | **1,445** / 84,1° | **1,878** / 86,0° | +18,19° ; +7,98° | flexion CMC 21,5° puis abduction 22° (les trois variantes) |
+| annulaire | 1,0 | **1,630** / 84,7° | **1,324** / 84,4° | **1,736** / 85,7° | idem | idem |
+| annulaire | 1,1 | **1,523** / 84,5° | **1,291** / 84,5° | **1,592** / 85,1° | idem | idem |
+| auriculaire | 0,9 | **2,606** / 81,2° | **0,320** / 63,9° | **0,896** / 66,4° | +18,19° ; +7,98° | flexion 21,5°, abduction 22° |
+| auriculaire | 1,0 | **2,292** / 83,0° | **exacte** (1e-6) / 65,6° (φ 19,08°) | **0,411** / 68,0° | +17,09° ; +7,98° | A : aucun ; B : flexion 21,5°, abduction 22° |
+| auriculaire | 1,1 | **2,001** / 84,3° | **exacte** / 65,6° (φ 14,00°) | **exacte** / 68,2° (φ 20,28°) | +14,86° ; +8,06° | aucun |
+
+« B sans arche » n'est pas recalculé ici : avec l'ancienne loi, § 13.2 (2,21-3,42 cm).
+
+**Lecture** :
+- **Avec les axes de Crisco, les oppositions sont en face** (81-85° sans arche, 64-85° avec), là où les axes du code
+  sans loi les mettaient de côté (98-117°, § 14.4) : l'obliquité publiée fournit la pronation qui manquait.
+- **Annulaire** : 1,29 à 1,77 cm restent dans toutes les variantes, bloqué par la **flexion de CMC (21,5° = 26,5 − 5)**
+  puis l'abduction (22° = 27 − 5) ; le manque est en −v et −w (position). Les axes de Crisco gagnent 0,1 à 0,4 cm sur B.
+- **Auriculaire** : exact à × 1,0 et × 1,1 avec arche et axes de Crisco (0,32 cm à × 0,9) ; avec B5 tel quel et arche,
+  0,90 / 0,41 cm / exact.
+- **Rotation conjointe** : avec les axes de Crisco, **12,4 à 12,7° interne** à la pince et **14,9 à 18,2°** aux
+  oppositions (Halilaj) ; avec B5 et la loi publiée, **8,0 à 8,8°** dans la même lecture, mais ψ = 13,0 à 17,0° dans la
+  convention du code. **Toutes les poses sont hors de ±8,5°**, dans les deux variantes et les deux lectures, sauf la
+  lecture « Halilaj » de B, à 0,1-0,3° de la borne pour la pince — ce n'est pas la quantité que la borne contrôle (ψ).
+- **Le contrôle des butées du code ne voit pas la rotation des axes** : `controle_pince_dans_butees` lit ψ (la loi) ;
+  avec les axes de Crisco et la loi coupée, il est vide alors que la rotation est de 12-18°. Si les axes de Crisco
+  entrent dans B5, ce contrôle devra lire la rotation de la pose, pas la loi (dette, signalée).
+
+### 15.5 Le sort des deux tests « échec attendu »
+
+**Ni l'un ni l'autre n'est mérité vert** : ils restent marqués, raison à jour dans leur docstring.
+
+| test | DDL bloquant | borne | valeur | écart |
+|---|---|---|---|---|
+| `test_pince_dans_les_butees` | pronation couplée (pas un DDL du solveur) | ±8,5° (Cooney 1981, arc 17°, partage symétrique sans source) | ψ = 13,67 / 13,34 / 13,01° (× 0,9 / 1,0 / 1,1) | **5,17 / 4,84 / 4,51°** |
+| `test_borne_atteinte_dans_les_butees` | pronation couplée, au coin (flexion 26,5°, abduction 27°) | 8,5° | 20,91° (`B5.pronation_max()`) | **12,41°** |
+
+Avant (loi 0,5 / 0,5) : 18,8-19,3° et 26,75°. Le couplage publié rapproche, il ne fait pas entrer.
+
+### 15.6 Ce que Pepper doit trancher
+
+1. **Le signe de l'abduction** : la source dit interne (Envelope 2015, Results ; Crisco 2015 *JHSA*, Discussion). Le
+   brief demandait de le corriger : **il n'a pas été changé**. Confirmer la lecture du § 15.0.
+2. **La borne ±8,5° contre le couplage de Crisco** : Cooney (arc de 17°, contre le 3ᵉ métacarpien) et Crisco (16° +
+   18° de couplage, contre le trapèze) ne mesurent pas la même chose ; aucune des neuf poses n'entre dans ±8,5° avec
+   le couplage publié. Garder la borne (et les deux tests en échec attendu), ou la remplacer par l'enveloppe de
+   l'Envelope 2015 (rotation = θ sin(ele), ele de −30° à +45° selon la direction ; pics lus sur le texte, la moyenne
+   de l'harmonique n'est pas publiée) ?
+3. **Les axes de Crisco dans B5** (variante A) : la pince est en face (83-87°) avec 12,4-12,7° de rotation interne,
+   l'auriculaire est exact avec arche à × 1,0 et × 1,1. Mais ils reposent sur **H1-H4**, H2 surtout (±30° de torsion
+   = FE entre 45 et 71° de −w). Les installer (et changer de pose, donc `mesures_b5.json`, les enveloppes et le
+   contrôle des butées), ou chercher d'abord la pose du trapèze (§ 15.2, « ce qui la rendrait sûre ») ?
+4. **`mesures_b5.json` n'est pas régénéré** alors que la pince de B5 change (φ 16,12 -> 11,29° à × 1,0) : il est
+   produit par `build.py` (build complet, hors consigne) et il était déjà en retard (il porte encore
+   `butee_pronation_deg` 27 et la loi 0,5). Dette, signalée.

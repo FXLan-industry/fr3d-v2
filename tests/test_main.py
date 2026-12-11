@@ -234,9 +234,10 @@ class TestPoingPince(unittest.TestCase):
 
     @unittest.expectedFailure
     def test_pince_dans_les_butees(self):
-        """ÉCHEC ATTENDU — loi de couplage sans source, remplacée par les axes publiés (FR3DV2-27 § 14, Pepper
-        2026-12-11). La pince sort de la borne de pronation sourcée (Cooney 1981, ±8,5°) : ψ = 0,5 φ + 0,5 α = 18,8 à
-        19,3° (§ 13.5). Ni la loi ni la borne ne sont touchées ; le marqueur ne se retire que par la règle du § 14.5."""
+        """ÉCHEC ATTENDU — FR3DV2-27 § 15.5 : avec le couplage publié (ψ = sin 21° φ + sin 25° α, Crisco 2015), la pince
+        est exacte et en face mais sa pronation sort de la borne ±8,5° (arc de Cooney 1981, partage symétrique sans
+        source, § 13.3) : ψ = 13,67 / 13,34 / 13,01° à × 0,9 / 1,0 / 1,1, écart 5,17 / 4,84 / 4,51°. Bloquant : la
+        pronation couplée (pas un DDL) contre la borne de 8,5°. Ni la borne ni ce test ne sont touchés."""
         for k in (0.9, 1.0, 1.1):
             p = B5.avec_longueur(B5.PARAMS.longueur_main * k)
             s = cm.resoudre_pince("L", p)
@@ -267,9 +268,9 @@ class TestPronation(unittest.TestCase):
     def test_borne_atteinte_dans_les_butees(self):
         """Le maximum de |pronation| sur le domaine admissible de la CMC est la borne publiée (§ 10.7).
 
-        ÉCHEC ATTENDU — loi de couplage sans source, remplacée par les axes publiés (FR3DV2-27 § 14, Pepper
-        2026-12-11). La loi atteint 26,75° sur le domaine de la CMC, la borne sourcée est 8,5° (§ 13.5). Ni la loi ni la
-        borne ne sont touchées ; le marqueur ne se retire que par la règle du § 14.5."""
+        ÉCHEC ATTENDU — FR3DV2-27 § 15.5 : le couplage publié (sin 21°, sin 25°, Crisco 2015) atteint 20,91° au coin
+        (flexion 26,5°, abduction 27°) ; la borne est 8,5° (Cooney 1981, partage symétrique sans source) : écart
+        12,41°. Ni la borne ni ce test ne sont touchés."""
         bp = B5.bornes_pouce()
         m = max(abs(B5.pronation_cmc(f, a)) for f in bp["cmc_flexion"] for a in bp["cmc_abduction"])
         self.assertAlmostEqual(m, B5.pronation_max(), places=9)
