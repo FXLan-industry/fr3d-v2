@@ -3860,3 +3860,39 @@ pose 1 2,62 cm, pénétrations restantes avec leur paire (geste auriculaire : au
       --dossier docs/FR3DV2-27-planche-s28/brutes --echantillons 32
     python fr3d/blender/legendes_construction_s28.py docs/FR3DV2-27-planche-construction-s27/brutes \
       docs/FR3DV2-27-planche-s28/brutes docs/FR3DV2-27-planche-s28/planche_s28.png
+
+### 28.7 Les artefacts de scène périmés, rejoués (session `599be3`)
+
+Ce qui était périmé, par artefact, et pourquoi (aucune géométrie, aucune butée, aucune longueur, aucun seuil modifié) :
+
+| artefact | périmé par | rejoué par | ce qui change |
+|---|---|---|---|
+| `mesures_b5.json` | `b6c5aeb` (abduction CMC 43°), `c4d68b8` (paume en trois zones), `c46c06b` (MC5 os de B5) : scène non rejouée depuis `a8803ad` | `scene_mains.py` (sortie 1 = contact documenté du majeur, inchangé) | 135 feuilles (`c3d76d1`) — exclusions 15 -> 16 ; paramètres ; pince du solveur (abduction CMC 20 -> 38°, flexion CMC 11,236 -> −7,159°, face à face 87,20 -> 70,25°) ; pièces de paume dans la comparaison, cadres ; nom de la paume dans une paire du poignet ; cible « main » de la flexion MCP de l'annulaire 1,1945 -> 1,0167 cm (la joue de la MCP 5, sur `auriculaire_mc`, n'est plus exclue). Aucun angle de butée, aucun dégagement |
+| `mesures_a1_a4.json` | `c46c06b` (os du témoin `auriculaire_mcp_joue_c`) **et `c4d68b8`** (paume en trois zones : la scène n'avait pas été rejouée depuis `f3d4349`) | `scene_colonne_cou.py` (sortie 0, `erreurs: []`) | `bc235ef` : 16 distances (10 hausses, 6 baisses), aucune au contact — inclinaison bras / jambes **0,9153 -> 0,667 cm** (paire `paume_thenar / D13_thigh`), extension 4,9453 -> 5,1487, rotation 4,8517 -> 4,8886, extension + rotation gauche 3,3554 -> 3,4357 (os du témoin -> `auriculaire_mc`) |
+| `mesures_b2_b4.json` | idem | `scene_epaule_poignet.py` (sortie 0, `erreurs: []`) | `677b15c` : section `degagement` seule (épaule, poignet, repos, B3 dans la scène inchangés) ; 44 distances (32 hausses, 12 baisses), plus petite 5,0276 cm ; B4 flexion + inclinaison cubitale / avant-bras 10,844 -> 10,3285 ; os des témoins B4 L / R flexion -> `auriculaire_mc` |
+| `degagements.json` (+ vue) | ses sources ci-dessus, et le registre (`c46c06b`) | `python -m fr3d.checks.degagement --ecrire` | `c382197` : 338 entrées, conditionnelles 140 -> 142 ; seules erreurs du contrôle = les deux contacts documentés du majeur |
+
+- **Correction du § 28.4 bis, point 2** : ces artefacts n'enregistraient pas « qu'un nom d'os changé (aucune géométrie) ».
+  `mesures_a1_a4.json` et `mesures_b2_b4.json` ignoraient aussi la paume en trois zones du § 27.2 (`c4d68b8`), et
+  `mesures_b5.json` l'abduction de CMC 43° (§ 27.1) et cette même paume. Les distances qui bougent viennent de la
+  géométrie déjà publiée par ces commits ; aucune n'a été modifiée ici.
+- **Ligne de base de `mesures_b5.json`** : `a8803ad` -> **`c3d76d1`** (`45492a3`), `a8803ad` devient historique ;
+  `test_rouge_b5_contre_a8803ad` borne les 135 feuilles (aucun angle de butée, aucun dégagement, aucune `distance_cm`).
+  Les deux autres artefacts restent comparés à `5c91e7a` : leurs écarts sont déclarés par leur table `avant_apres`.
+- **4ᵉ échec, `test_toute_scene_qui_monte_b5_est_couverte`** (préexistant) : `planche_oppositions_arche` ne peut pas
+  entrer dans `SCENES` (elle pose le pouce EN OPPOSITION, `test_chaque_scene_monte_le_pouce_au_repos` y exigerait le
+  repos). Exclusion nommée `HORS_REPOS`, raison écrite, tenue par `test_exclusions_hors_repos_tenues` (module qui monte
+  vraiment B5, absent de `SCENES`, rendu seul : pas de `--mesures`, écritures sous `--dossier` seulement) — `3c400ef`.
+  Le test de la pose de repos reste vert.
+- **Rien d'autre n'a bougé** (`python -m fr3d.checks.mesure_construction_s27 <sortie> --processus 3 --planche
+  "14.67|27.3|4.12,0.0|0.0|0.0"`, comparé feuille à feuille à `docs/FR3DV2-27-planche-s28/brutes/mesures_s28_apres.json` :
+  59 feuilles, seules `commit` et `duree_s` diffèrent) : recouvrement pouce / auriculaire **1,331 cm, 88 / 88**, aucune
+  pénétration ; pose 2 0,0038 cm ; pose 1 2,62 cm. Pince du solveur (`cm.resoudre_pince`) : abduction CMC 38°, flexion
+  CMC −7,159°, face à face 70,25°, exacte — celle que l'artefact porte désormais.
+- **Suite complète** (`python -m pytest tests -v`, état final `c382197` + doc) : **0 failed, 758 passed, 1 skipped,
+  12 xfailed** (771 tests = 769 + `test_exclusions_hors_repos_tenues` + `test_rouge_b5_contre_a8803ad`), **1 161,95 s**.
+  Avant : 4 failed (`test_exclusions_dans_le_json`, `test_table_a_jour`, `test_table_conforme`,
+  `test_toute_scene_qui_monte_b5_est_couverte`), tous verts. Les 12 échecs attendus sont ceux du § 28.4, inchangés
+  (oppositions pouce / annulaire et pouce / auriculaire comprises). Poing : `test_poing_sans_croisement_annulaire_auriculaire`
+  vert, section `poing` de `mesures_b5.json` inchangée ; éventail `K_RETENU_DEG` = 31°, `tests/test_eventail.py` vert hors
+  son échec attendu.
