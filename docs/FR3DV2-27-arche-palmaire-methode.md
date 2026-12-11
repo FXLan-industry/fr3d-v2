@@ -3170,3 +3170,322 @@ d'atteinte, gain par butée, modèle § 24. Aucune étiquette sur le modèle.
   tests/test_checks.py tests/test_pouce_enroule.py tests/test_eventail.py tests/test_pivot_mobile.py` : **73 passed,
   4 xfailed, 1 failed** — l'échec est `test_toute_scene_qui_monte_b5_est_couverte` sur `planche_oppositions_arche`,
   **antérieur** (depuis 58e84cd), sans rapport avec ce paragraphe. Aucun test modifié ni ajouté.
+
+---
+
+## 26. La deuxième pose cible, la cible corrigée, la circumduction du pouce, l'arche transversale — lecture seule
+
+**Cadre** (Tony, suite de la même session) : lecture seule ; aucune longueur, butée, seuil ni test modifié ; les
+pénétrations se rapportent. Outil : `python -m fr3d.checks.mesure_kapandji10_suite` (596 s + `--reste`) ->
+`fr3d/articulations/mesures_kapandji10_suite.json`. **Tout ce qui touche à l'arche est un CALCUL DE CIBLE en mémoire,
+pas une modification du modèle.** Seul changement dans `b5_main.py` : un **commentaire** qui écrit l'hypothèse
+HYP-PARTAGE-FE (§ 26.5), valeur inchangée.
+
+**Ce que le § 25 ne conclut PAS** : les ≈ 66° de flexion de CMC du § 25 mesuraient le pouce **plus le creusement
+manquant** (cible sous l'auriculaire, paume rigide). Aucune conclusion sur la butée de flexion de la CMC avant le
+calcul du creusement (§ 26.9) — elle vient en § 26.10.
+
+**Anomalie, en tête** : **le cône du pouce de B5 n'est pas trop étroit — il est plus LARGE que celui de Tony** (demi-
+angles 17,2° / 30,7° contre ≈ 12,8°) : **il n'y a pas de déficit d'ouverture, il y a un déficit d'ORIENTATION et de
+PAUME.** Deux constats le chiffrent : (1) la pose de profil (pouce / annulaire) bute d'abord sur l'**abduction de la
+CMC** (25°), pas sur la flexion, et la libérer de 18° donne le contact avec **P1 à 55°**, l'angle même de la photo ;
+(2) vers l'auriculaire, **la paume rigide** est le premier frein : le creusement aux amplitudes de Buffi 2013 (dont
+l'abduction de la CMC 5, que `arche_flexion` n'a pas) fait passer le manque de **2,52 à 0,85 cm**, rapproche les
+bases de **1,06 cm** (7,59 -> 6,53) et fait apparaître le recouvrement (**0,00 -> 0,60 cm** sur les 88 poses) — mais
+**aucune arche de la grille (jusqu'à 3× Buffi) ne donne seule le contact** : il reste **0,22 cm** au mieux, et le
+dernier pas est **articulaire**.
+
+### 26.1 La cible corrigée de la pose 1 (Tony a relu sa photo)
+
+**Cible** : la face palmaire **au niveau des têtes du majeur et de l'annulaire** — milieu des deux centres de MCP,
+w = face palmaire de la plaque : (u, v, w) = **(7,755 ; 0,000 ; 0,600) cm**. Kapandji 10 reste la cote clinique citée
+(§ 25.3) ; la comparaison se fait avec cette cible.
+
+- **Les grandeurs du § 25 restent valables** (pulpe -> base palmaire de MC5 2,523 cm, P1 +10,9°) ; **l'écart change** :
+  la même pose (26,5 / 25 ; 60,5 ; 71,75°) est à **2,988 cm** de la cible corrigée.
+- **Pose la plus proche de la cible corrigée** (grille 6⁴ + motifs depuis 6 départs, butées actuelles) : **CMC 26,5° /
+  −17,0° (adduction en butée) ; MCP 60,5° ; IP 80,5°** — **les quatre butées atteintes** — **il manque 2,62 cm**,
+  **P1 / plan palmaire +19,5°** (cible 0°). Aucune pénétration.
+- Butées relâchées seules (+20°) : flexion de CMC **2,06 cm** (le seul gain notable, 0,57 cm ; P1 8,4°), adduction
+  2,49, MCP 2,54, IP 2,53. Sans aucune butée (en mémoire) : contact à **CMC 58,6° / −48,9°, MCP 40,5°, IP 109°, P1
+  −4,8°** — il faudrait **32° de flexion et 32° d'adduction au-delà des butées**.
+
+### 26.2 La pose A — pulpe du pouce contre pulpe de l'annulaire (photo de profil)
+
+**Photo** (`8d11304e…`, 946 × 2048 px, un panneau ; repères dans `PHOTO_A`, ±10 px ; non commitée) :
+
+- **plan palmaire** vu par la tranche : sa trace = le bord palmaire du majeur tendu, (415, 300) -> (400, 850) px ;
+- **annulaire** : P1 de (400, 945) à (850, 915) -> **84,6°** du plan palmaire (MCP ≈ 90° : confirmé) ;
+- **axe du pouce** -> plan palmaire : **54,5°** (centre de la MCP du pouce (560, 1200) -> pulpe (880, 985)) ;
+  **47,8°** (base du pouce sur la paume (420, 1380) -> pulpe). **Estimation de Tony : 45°** -> **écart +2,8 à +9,5°**
+  selon le point de départ ; c'est le choix des points qui domine (pointage ±3°). Angles **projetés** (profil).
+
+**B5** (annulaire MCP 90°, dans sa butée 90,5°, IPP / IPD 0 ; pouce dans ses butées ; distance pulpe -> pulpe = les
+sommets les plus proches des pièces distales ; grille 9⁴ = 6 561 poses + motifs) : **pose la plus proche CMC 26,5° /
+25,0° (les deux en butée) ; MCP 18,4° ; IP 54,8°** — **il manque 1,39 cm** ; **P1 / plan palmaire 40,5°** (corde MCP ->
+bout 24,4°). **Aucun volume** : seule paire, paume / manchon 0,024 cm (dette tolérée).
+
+**Ce qui bloque, preuve par butée relâchée seule** : **l'abduction de la CMC (25°) en premier** — +10° : 0,53 cm ;
+**+18° : contact** (CMC 26,5 / **43°**, MCP 2,4°, IP 58,8°, **P1 55,0°**) ; la flexion de CMC relâchée ne gagne que
+0,20 cm (plafond à 36°) ; MCP, IP, adduction, extension : 0. Sans aucune butée : contact à abduction 45°, **P1 55,3°**
+— **l'angle mesuré sur la photo (54,5°)**. Les pénétrations au contact sans butée sont celles du contact lui-même
+(`annulaire_p2` / `pouce_p2` 0,196 cm, joues d'IPD de l'annulaire jusqu'à 0,216 cm) : pulpe contre pulpe.
+
+**Comparaison des deux poses** : **la pose 1 est la plus exigeante** — 2,62 cm, **quatre** butées atteintes, et il
+faudrait ~32° au-delà **de deux** butées (flexion et adduction de CMC) ; la pose A manque 1,39 cm, **une seule** butée
+la bloque (abduction de CMC) et +18° suffisent. Elles tirent la CMC dans **deux directions opposées** : la pose 1
+couche le pouce (flexion + adduction : vers la paume), la pose A l'écarte (abduction palmaire). Les +18° d'abduction
+de la pose A dépassent la butée de 25° ; l'arc publié d'abduction-adduction est 42° (Cooney 1981), que B5 partage 25 /
+17 (partage calibré sur la pince, sans source, § 11) : 43° d'abduction depuis le neutre dépasse **l'arc entier**.
+
+### 26.3 B1 — la CMC du pouce de B5 : deux degrés de liberté, circumduction continue (lu dans le code)
+
+- **Deux degrés de liberté, indépendants.** `fr3d/articulations/b5_main.py`, `rigide_cmc(flexion, abduction, p)` :
+  `rot(P_fe, fe, flexion) ∘ rot(P_aa, aa, abduction)` — **flexion-extension** autour de l'axe FE de Crisco 2015, fixe
+  dans le trapèze, et **abduction-adduction** autour de l'axe AA porté par le métacarpien (`axes_cmc`,
+  `Parametres.axe_crisco_fe` / `axe_crisco_aa`, poses H1-H4). Butées : `Parametres.butees_cmc` = flexion 26,5 /
+  extension 26,5 / abduction 25 / adduction 17° ; domaine = `B5.bornes_pouce` -> `cm.domaines`
+  (`pouce_cmc_flexion`, `pouce_cmc_abduction`), **un rectangle** en (φ, α), sans contrainte croisée.
+- **Pas de loi de couplage.** La loi ψ = 0,5 φ + 0,5 α de FR3DV2-26 a été **retirée** au § 16.3 (« PLUS DE LOI DE
+  COUPLAGE ») : la rotation axiale du 1ᵉʳ métacarpien n'est **ni un degré de liberté ni une loi**, c'est la rotation
+  **conjointe** produite par les deux axes obliques (lue par `rotation_axiale_trapeze`) ;
+  `Parametres.butee_rotation_axiale_deg = None` (pas de source, pas de butée). `transformations` refuse une clé
+  `pronation` ou `opposition`.
+- **Circumduction continue : oui.** Toute paire (φ, α) du rectangle est une pose : n'importe quelle direction
+  intermédiaire entre les deux axes est atteinte, et le bord du rectangle se parcourt continûment (c'est le cône du
+  § 26.4, mesuré sur 160 points du bord). **Degré de liberté manquant** : aucun pour la circumduction ; ce qui n'existe
+  pas, c'est une **rotation axiale indépendante** (pronation volontaire du 1ᵉʳ métacarpien) — anatomiquement conjointe,
+  donc cohérente avec Cooney / Crisco, et **sans source qui en ferait un degré de liberté**.
+
+### 26.4 B2 — le cône de la pulpe du pouce, mesuré
+
+Pouce **tendu** (MCP = IP = 0), CMC balayée sur **tout** son domaine — les 160 points du bord du rectangle (φ, α) ;
+vecteur C -> pulpe (`bout`). Pas de loi de couplage à appliquer (§ 26.3).
+
+| grandeur | pulpe (MC1 + P1 + P2) | tête de MC1 (MC1 seul) |
+|---|---|---|
+| **bras de levier** C -> point (neutre ; min-max sur le bord) | **11,00 cm** (10,89-11,11) | 4,56 cm (4,46-4,67) |
+| **contour décrit** : largeurs le long des axes principaux | **6,82 × 13,06 cm** | 2,44 × 5,26 cm |
+| diamètre maximal (corde la plus longue) | 13,32 cm | 5,41 cm |
+| **ouverture totale** (axes principaux) | 34,5° × 61,5° | 30,0° × 60,0° |
+| **demi-angles** = atan(demi-largeur / bras) | **17,2° / 30,7°** | — |
+| angles extrêmes depuis le neutre, le long des axes : flexion / extension / abduction / adduction | **25,4 / 25,2 / 20,8 / 14,1°** | 26,4 / 25,9 / 18,2 / 12,3° |
+| forme | **quadrilatère arrondi, allongé** (image du rectangle 53° × 42° par deux axes obliques) ; neutre décentré (12,4° à 42,0° du bord) — ni cercle ni arc partiel | idem |
+
+**La cible de Tony, calculée de la même façon** (estimation à vue d'œil, à traiter comme approximative) : cercle de
+**≈ 5 cm** de diamètre décrit par **le bout du pouce**, bras = MC1 + P1 + P2 de B5 = 11,00 cm -> **demi-angle ≈
+atan(2,5 / 11,0) = 12,8°**. **Ne pas confondre** le cercle (≈ 5 cm, une trajectoire) et le bras de levier (11 cm, une
+longueur) : le cercle ne mesure pas la longueur du pouce.
+
+**Écart** : B5 **17,2° / 30,7°** contre Tony **≈ 12,8°** -> **le cône de B5 est PLUS OUVERT de 4,4 à 17,9°**. **Sur le
+fond** : à longueurs égales, un cône plus étroit dans B5 aurait été un déficit angulaire, pas une question de
+longueur — **ce n'est pas le cas** : **B5 n'a pas de déficit d'ouverture de circumduction**. (Si le cercle de Tony
+était celui de la tête de MC1 — « le premier métacarpe comme une phalange proximale » —, B5 décrit 2,44 × 5,26 cm :
+comparable, pas plus étroit.) Ce qui manque est ailleurs : **où le cône pointe** (le neutre de MC1 et les axes) et
+**la paume** (§ 26.9).
+
+**Références de l'amplitude de la CMC déjà dans B5** : Cooney et al. 1981 (*JBJS Am* 63(9) : 1371-1381, PMID 7320028,
+résumé) — arcs 53° flexion-extension / 42° abduction-adduction / 17° rotation axiale, utilisés pour `butees_cmc`
+(53 = 26,5 + 26,5 ; 42 = 25 + 17) ; Crisco et al. 2015 (*J Hand Surg Am* 40(2) : 289-296, PMC4306611, Results « Bone
+Kinematics ») — **axes** de la CMC (`axe_crisco_fe`, `axe_crisco_aa`) et arc 45° extension-flexion / 42° abduction-
+adduction. **Ce qui manque pour la circumduction** : aucune source ouverte ne publie le **contour** de circumduction
+(l'enveloppe complète, pas deux arcs) os à os ; Crisco, Patel, Halilaj, Moore 2015 (*J Biomech Eng*, PMC4574857) en
+parle (« envelope ») mais ne donne en degrés que θ de 1,5 à 77° toutes directions confondues ; Serra López et al.
+2021 (PMC8991865, tableau 2) mesure une circumduction **au bout du pouce** (extension 58,4°, flexion 39,9°), pas à la
+CMC.
+
+
+### 26.5 Le partage 26,5 / 26,5 de la flexion de la CMC : cherché, pas trouvé -> HYPOTHÈSE EXPLICITE
+
+Cherché : une mesure de la flexion ET de l'extension de la trapézo-métacarpienne **séparées, depuis un neutre**, os à os.
+**Aucune n'a été ouverte.** Ce qui existe :
+
+- Crisco et al. 2015, *J Hand Surg Am* 40(2) : 289-296, PMC4306611, texte intégral, Results « Bone Kinematics » :
+  « The mean extension-flexion range of motion was 45° (SD: 15°, CI: 5°) » — un **arc**, positions maximales
+  seulement, neutre non défini ;
+- Halilaj et al. 2013 (PMC3594374, § 2.3) : définit le neutre (« the axes of the two segment coordinate systems are
+  aligned ») sans cinématique ; Halilaj et al. 2014 (PMC3940759) : neutre en attelle « approximately 0° of
+  flexion/extension », tableau 2 = variations chargé / non chargé seulement ; Halilaj et al. 2015 (PMC4492811) :
+  positions où les ligaments sont les plus longs (ex. « 8.5 ± 8.1° of flexion » au pot), pas des maxima ;
+- **Serra López et al. 2021**, *J Hand Surg Glob Online* 3(4) : 190-194, PMC8991865, texte intégral, tableau 2 —
+  **la plus proche** : témoins, extension max **58,4°** (± 9,1), flexion max **39,9°** (± 8,7), le neutre fixant
+  « 0° of abduction and 0° of extension » ; **mais** capteur électromagnétique **au bout du pouce** pendant la
+  circumduction, pas un angle os-à-os (« motion at the thumb CMC is not directly measured », les auteurs) ;
+- Gehrmann et al. 2010 (PMID 20807622, résumé) : arcs seulement (59 ± 10°).
+
+**Décision appliquée (consigne)** : le partage 26,5 / 26,5 est **assumé comme hypothèse explicite HYP-PARTAGE-FE**,
+écrite dans le code (`b5_main.Parametres.butees_cmc`, commentaire seul, valeur inchangée) et ici. Si Serra López
+devait servir un jour, il pencherait vers **plus d'extension que de flexion** (58 / 40) — l'inverse de ce que le geste
+demande.
+
+
+### 26.6 C bis — la planche
+
+`docs/FR3DV2-27-planche-kapandji10-suite/planche_kapandji10_suite.png` (LISEZMOI à côté ; 4 rendus, aucune vue
+refusée) : **pose 1 obtenue** (pouce couché, cible corrigée) et **pose 2 obtenue** (pouce / annulaire), B5 commité,
+butées actuelles, de face et de trois-quarts, main entière, poignet, avant-bras, barre de 2 cm, cible entourée ; **les
+deux cibles photographiées en vignettes** — des **schémas** tracés depuis les repères mesurés, **aucune photo de Tony
+n'est commitée** (dépôt public). Marge grise : angles P1 (B5 et photo), distances résiduelles, volume qui bloque, cône
+(B5 et Tony, demi-angles), gain de l'arche (bases avant / après, recouvrement).
+
+### 26.7 D1 — l'arche transversale dans le code : les deux niveaux
+
+**Niveau articulaire (degré de liberté).** **B5 n'a pas de degré de liberté de CMC 4 / CMC 5** : `b5_main.py` n'a ni
+os de métacarpien 4 / 5 ni angle d'arche (`transformations` ne connaît que les doigts, le pouce et l'os `main` fixe).
+L'arche existe **seulement comme pose de mesure** dans `fr3d/checks/arche_flexion.py` (commit `306772b`, installée
+dans le processus par `arche_flexion.installer`) : flexion de la CMC autour de +v par le centre de CMC de Buchholz
+(`centre_cmc`), et pour le 5ᵉ une rotation autour de son grand axe (−u), appliquée avant la flexion (`rigide_rayon`).
+Amplitudes : `BUTEES_SOURCE_DEG` = **CMC 4 flexion 7,65°, rotation 0** ; **CMC 5 flexion 14,67°, rotation 27,30°**
+(Buffi 2013, tableau 1) ; engagées à −5° (`engagee`) ; `HYPOTHESE_FLEXION_DEG` (CMC 4 10-15°, CMC 5 20-30°) sans
+source. `cm.domaines(butees_arche=…)` sait porter un domaine d'arche (`<d>_arche`), mais B5 ne l'appelle pas.
+
+**Niveau volume.** **La paume de B5 est UNE pièce rigide** : `paume`, os `main`, une boîte de 8 sommets
+(u 2,7-6,04 ; v −3,18 à +3,17 ; w ±0,6 cm), partagée par tous les rayons ; le centre de la CMC du pouce
+(C = 2,6 ; −3,7 ; 1,0) et la plaque sont sur le même os fixe. Dans B5, **la largeur base du pouce -> base de
+l'auriculaire ne peut pas varier** : 7,59 cm, constante. Dans la pose de mesure, l'arche déplace la barre `<d>_mc` et
+les femelles de la MCP, **pas la plaque** : les barres MC4 / MC5 et le pont de la MCP 5 **traversent la plaque**
+(§ 18.3, § 24 : `auriculaire_mc / paume`, `auriculaire_mcp_pont / paume`…). **La cause est donc double et
+hiérarchisée** : le degré de liberté manque dans B5 (il n'existe qu'en mesure), ET même en mesure, **c'est le volume
+unique de la paume qui l'empêche** — précisément ce que le découpage en trois zones
+(`wip-fr3dv2-27-paume-trois-zones`) doit lever.
+
+### 26.8 D2 — les références
+
+| CMC | source | ce qu'elle mesure | flexion-extension | rotation (pronation-supination) | autre |
+|---|---|---|---|---|---|
+| **CMC 4** | Buffi JH, Crisco JJ, Murray WM, *J Biomech* 2013 ; 46(12) : 2104-2108, PMC3788642, **texte intégral, tableau 1** | in vivo, scanner, **1 sujet**, 7 postures, angles depuis la « Extended Posture » | **7,65°** | **8,44°** | abduction-adduction 3,07° |
+| **CMC 5** | idem | idem | **14,67°** | **27,30°** | abduction-adduction 11,37° ; erreur de segmentation de l'axe PS 6,17 ± 3,06° |
+| CMC 4 / CMC 5 | El-Shennawy et al., *J Hand Surg Am* 2001 ; 26(6) : 1030-1035, PMID 11721246, **résumé** | **cadavres** | 4ᵉ : 7 à 20° ; 5ᵉ : **27°** | 4ᵉ : 5 à 27° ; 5ᵉ : **22°** | — |
+| CMC 5 | McRae et al., *Cureus* 2019, PMC6975243, Discussion (citations **secondaires**) | — | « most commonly quoted as being 10-15 degrees » ; « may be as much as 35 degrees » (sans référence) | 10-15° après flexion complète | non retenu comme source |
+
+**Buffi suffit-il ?** **Non, partiellement** : B5 (`BUTEES_SOURCE_DEG`) prend la flexion des deux CMC et la rotation
+du 5ᵉ, mais **met à 0 la rotation du 4ᵉ (Buffi : 8,44°)** et **ignore l'abduction-adduction du 5ᵉ (11,37°)** — un
+glissement du 5ᵉ vers l'annulaire qui rapproche aussi la base de l'auriculaire du pouce. Et Buffi, c'est **un sujet** ;
+le cadavre d'El-Shennawy donne près du double en flexion du 5ᵉ (27°).
+
+**Largeur de paume, main à plat contre arche creusée : aucune mesure publiée en cm n'a été trouvée.** Sangole & Levin
+(2008-2009, résumés) donnent des **pourcentages** de variation d'arche pendant la saisie (sphérique 47,4 %,
+cylindrique 63,7 %), pas de largeur ; Gabra et al. 2012 (PMC3594106) mesure l'arche **carpienne** (22,6 ± 2,7 mm),
+pas la paume. **Le 1 cm de Tony est donc une estimation du propriétaire de la main** — une donnée recevable, **pas une
+source**, et **probablement un minimum sous-estimé** : le calcul ci-dessous **n'est pas borné à 1 cm**.
+
+**D0 — constat, tel quel** : **avec la main sans creusement, Tony ne touche ni la base de l'auriculaire ni aucune autre
+partie de l'auriculaire avec le pouce. Le creusement est donc obligatoire pour ce geste.** Le recouvrement à 0,00 cm
+sur les 88 poses (§ 24.3) est **cohérent avec une paume rigide** : ce **n'est pas un défaut des réglages du pouce**, et
+**aucune poursuite du réglage du pouce ne le fera apparaître**.
+
+### 26.9 D3 — le creusement, calculé (CALCUL DE CIBLE, en mémoire ; rien n'est modifié)
+
+**Modèle de mesure** : B5 commité ; l'arche de `arche_flexion` (flexion f de la CMC autour de +v, rotation r du 5ᵉ
+autour de son grand axe) **plus, en mémoire seulement, l'abduction-adduction de la CMC 5** (`deviation` d, rotation
+autour de +w par le centre de CMC, tête vers le pouce) que `arche_flexion` n'a pas et que Buffi donne (11,37°). Pour
+chaque arche : la meilleure pose du pouce vers la base palmaire de l'auriculaire (centre de MCP 5 emporté + face
+palmaire), **le pouce dans ses butées actuelles**. Grille : f5 ∈ {0, 10, 14,67, 20, 25, 30, 35, 45}, r5 ∈ {0 ; 27,3},
+d5 ∈ {0 ; 11,37 ; 20 ; 30}, × 4 hypothèses de départ de MC1 (256 arches) ; f4 (CMC 4) à part. Contact = ≤ 0,05 cm.
+
+**Décomposition aux amplitudes de Buffi 2013** (B5 commité) :
+
+| étape | pouce -> base de l'auriculaire | gain | bases pouce -> auriculaire |
+|---|---|---|---|
+| sans arche (paume rigide) | **2,523 cm** | — | **7,589 cm** |
+| + MC4 seul (flexion 7,65°) | 2,523 | **0** (la cible est sur MC5) | 7,589 |
+| + MC5 flexion 14,67° | 1,363 | **1,160** | 7,44 |
+| + MC5 rotation 27,30° | 1,256 | 0,107 | 7,44 |
+| + MC5 abduction 11,37° (absente d'`arche_flexion`) | **0,854** | **0,402** | **6,531 (−1,06 cm)** |
+| **reste à Buffi complet** | **0,854 cm** | | |
+
+**Part de MC5 : 1,67 cm sur 2,52 (66 %)** — dont la flexion 1,16, l'abduction 0,40, la rotation 0,11. **Part de MC4 :
+0** pour ce contact (et **négative** pour la pose A, ci-dessous). **Reste : 0,85 cm (34 %).** Le rapprochement des
+bases, **1,06 cm**, vient **presque entièrement de l'abduction de la CMC 5** : la flexion et la rotation seules ne
+rapprochent les bases que de 0,15-0,25 cm (7,59 -> 7,35 au mieux) — **le centimètre de Tony ne s'obtient pas sans ce
+degré de liberté**.
+
+**Arche minimale au contact : aucune dans la grille.** La plus proche : **CMC 5 flexion 25°, rotation 27,3°, abduction
+11,37° (1,70 × Buffi)** -> **0,22 cm**, bases 6,52 cm. Au-delà, plus de flexion **éloigne** la cible (la tête de MC5
+passe sous la pulpe : 0,81 cm à 30°, 1,87 cm à 45° sans abduction). Le dernier pas est donc **articulaire, côté
+pouce** (§ 26.10).
+
+**À l'arche de Buffi complète** (MC5 14,67 / 27,3 / 11,37° ; MC4 7,65°) :
+
+- **recouvrement de l'auriculaire** (§ 22.4, pouce de la meilleure pose, auriculaire MCP 90°, IPP 0-100 × IPD 0-70,
+  88 poses) : **0,601 cm sur les 88 poses** (0,00 sans arche) ; à l'arche la plus proche (f5 25°) : 0,08 cm (le pouce
+  passe plus loin) ;
+- **pose A** (pouce / annulaire) : **2,665 cm** — **plus loin** que sans arche (1,39 cm) : la flexion de la CMC 4
+  descend la base de l'annulaire vers la paume, son bout (MCP 90°) part avec elle. Le creusement qui sert
+  l'auriculaire **dessert** le contact pouce / annulaire de la photo de profil ;
+- **volumes** : les barres MC4 / MC5 et le pont de la MCP 5 sont, **dès le repos**, logés **dans** la plaque unique
+  (en mesure, sur leurs os virtuels : `annulaire_mc / paume` 0,300, `auriculaire_mc / paume` 0,300,
+  `auriculaire_mcp_pont / paume` 0,160 cm) — c'est la plaque d'un seul bloc ; à Buffi, la barre MC5 sort de la plaque
+  (0) mais **`annulaire_mc / paume` reste à 0,287 cm** et **les deux rayons se touchent**
+  (`annulaire_mcp_pont / auriculaire_mcp_joue_r` 0,079 cm) : **le volume qui empêche l'arche est la plaque rigide**,
+  et la MCP 4 contre la MCP 5.
+
+**L'hypothèse de départ de MC1, combinée** (même grille d'arche ; « écarté » = MC1 48 / 39° osseux ; « tourné » =
+orientation axiale 19,1 + 15° ; les deux) :
+
+| MC1 | sans arche | MC5 à Buffi (14,67 / 27,3 / 11,37°) | arche la plus proche de la grille | apporte |
+|---|---|---|---|---|
+| **commité** (37,6 / 23,8°, 19,1°) | 2,523 | **0,854** | 0,220 (f5 25 / r5 27,3 / d5 11,37) | — |
+| écarté (48 / 39°) | 2,570 | 0,919 | 0,638 (f5 20 / r5 0 / d5 20) | **rien** (−0,05 à −0,07 cm) |
+| tourné (+15°) | **2,188** | **0,836** | 0,789 (f5 14,67 / r5 0 / d5 20) | **+0,34 cm sans arche, +0,02 à Buffi** |
+| les deux | 2,911 | 1,619 | 1,467 | **pire** (−0,39 à −0,77 cm) |
+
+**Chacune** : « tourné » aide seule (0,34 cm sans arche) mais son apport **disparaît une fois l'arche installée**
+(0,84 contre 0,85 cm) ; « écarté » n'aide pas ; **les deux ensemble font pire** que chacune. **Ce que la somme
+laisse** : **0,84 à 0,85 cm à l'arche de Buffi, 0,22 cm au mieux** — aucune combinaison de la grille ne donne le
+contact. **L'hypothèse de MC1 ne comble pas le reste.**
+
+### 26.10 Ce qui reste après le creusement — la conclusion sur la butée de flexion de la CMC, maintenant
+
+À l'arche de Buffi complète (MC5 14,67 / 27,3 / 11,37° ; MC4 7,65°), chaque butée du pouce relâchée seule, par pas de
+2°, jusqu'au contact (en mémoire ; `reste_a_buffi`) :
+
+| cible | butée relâchée | résultat |
+|---|---|---|
+| base de l'auriculaire (départ 0,854 cm) | **flexion de CMC** | **0,091 cm** à **+21,4° -> CMC 47,9°** (adduction −12,6°, MCP 60,5°, IP 80,5°), **P1 / plan palmaire 4,4°** (à plat) ; au-delà, plus de gain |
+| | abduction de CMC | contact à +50° (75°, P1 1°) — hors de toute amplitude |
+| | MCP | 0,40 cm à +36° (96,5°) |
+| | IP, adduction | 0,85 cm (rien) |
+| pulpe de l'annulaire, pose A (départ 2,665 cm) | **abduction de CMC** | contact à **+32° -> 57°** (P1 61°) |
+| | flexion de CMC, MCP, IP, adduction | 2,50 à 2,67 cm (rien) |
+
+**La conclusion sur la butée de flexion**, une fois le creusement calculé : **sans arche, il fallait ≈ 66°** (§ 25) ;
+**avec l'arche de Buffi, ≈ 48°** suffisent à poser la pulpe sous l'auriculaire **à plat** (0,09 cm, P1 4,4°). La
+différence (≈ 18°) **était le creusement manquant**. 48° depuis le neutre **reste au-delà de la butée de 26,5°**, mais
+**en deçà de l'arc publié de 53°** (Cooney 1981) : il tiendrait dans l'arc **si le partage** penchait vers la flexion
+(≈ 48 / 5) — or ce partage est **sans source** (HYP-PARTAGE-FE, § 26.5), et la seule mesure séparée ouverte (Serra
+López 2021, au bout du pouce) penche dans l'**autre** sens (flexion 39,9 < extension 58,4). **Le découpage en trois
+zones ne suffit pas à lui seul** : il lève le volume (la plaque) et ouvre le degré de liberté de la CMC 5 — ce qui
+vaut 1,67 cm sur 2,52 — **mais il reste ≈ 0,85 cm qui ne se comblent qu'en dépassant une butée du pouce** (flexion de
+CMC à ≈ 48°), ou en dépassant Buffi (1,7 × : 0,22 cm, toujours pas de contact).
+
+### 26.11 Ce que Pepper doit trancher
+
+1. **La flexion de la CMC du pouce** : 26,5° (hypothèse HYP-PARTAGE-FE) ou un partage plus fléchi de l'arc de 53°
+   (≈ 48 / 5 donne le pouce couché avec l'arche de Buffi) — sans source de répartition. Faut-il aller chercher une
+   mesure os-à-os séparée (Kuczynski 1974, Hollister 1992, Luker 2014 n'ont pas été ouverts) avant de décider ?
+2. **L'abduction de la CMC** : la pose de profil (pouce / annulaire) demande 43° depuis le neutre (25° aujourd'hui,
+   partage 25 / 17 calibré sur la pince) ; avec l'arche, 57°. Les deux poses tirent la CMC dans des directions
+   opposées : un partage qui sert l'une ne sert pas forcément l'autre.
+3. **L'abduction-adduction de la CMC 5** (Buffi 11,37°), **absente d'`arche_flexion`** : c'est elle qui donne le
+   centimètre de Tony (1,06 cm) et 0,40 cm de contact. À ajouter au découpage en trois zones ? Et la rotation de la
+   CMC 4 (Buffi 8,44°), mise à 0 dans B5 ?
+4. **La CMC 4 dessert la pose A** (1,39 -> 2,67 cm quand elle fléchit) : le creusement doit-il être porté **par la
+   seule CMC 5** pour ce geste, ou la pose A demande-t-elle un autre mouvement de l'annulaire ?
+5. **Buffi = un sujet** ; El-Shennawy (cadavres) donne 27° de flexion à la CMC 5 (près du double). Quelle source fixe
+   l'amplitude du creusement ?
+6. **Le cône** : B5 n'a pas de déficit d'ouverture (17-31° contre ≈ 13° estimés par Tony) — l'hypothèse « pouce trop
+   peu écarté / pas assez tourné » ne comble pas le reste (§ 26.9) : on la laisse de côté ?
+
+### 26.12 Commandes, tests
+
+- `python -m fr3d.checks.mesure_kapandji10_suite` (596 s, 8 processus, lancé sur `129246d`) puis
+  `python -m fr3d.checks.mesure_kapandji10_suite --reste` ;
+- planche : `C:/dev/blender/blender-4.5.9-windows-x64/blender.exe -b --factory-startup --python-exit-code 1 --python
+  fr3d/blender/planche_kapandji10_suite.py -- --dossier docs/FR3DV2-27-planche-kapandji10-suite/brutes --echantillons
+  32` puis `python fr3d/blender/legendes_kapandji10_suite.py docs/FR3DV2-27-planche-kapandji10-suite/brutes
+  docs/FR3DV2-27-planche-kapandji10-suite/planche_kapandji10_suite.png` ;
+- `python -m pytest -q tests/test_projet.py tests/test_planches_etiquettes.py tests/test_pose_repos_pouce.py
+  tests/test_checks.py tests/test_pouce_enroule.py tests/test_eventail.py tests/test_pivot_mobile.py
+  tests/test_arche_flexion.py tests/test_axes_crisco.py` : **86 passed, 4 xfailed, 1 failed** — l'échec est le même,
+  antérieur (`test_toute_scene_qui_monte_b5_est_couverte` sur `planche_oppositions_arche`, depuis 58e84cd).

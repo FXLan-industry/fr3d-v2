@@ -97,7 +97,7 @@ def main():
                  "base": fa["base_pouce_sur_paume_px"]},
                 [("paume_h", "paume_b", (120, 120, 120), 6), ("ann_mcp", "ann_bout", (30, 95, 215), 10),
                  ("base", "pulpe", (240, 120, 30), 10), ("mcp_pouce", "pulpe", (240, 170, 90), 4)],
-                (620, 760), "Cible 2 (photo de profil) — schéma",
+                (620, 960), "Cible 2 (photo de profil) — schéma",
                 [f"annulaire P1 / paume {fr(la['annulaire_p1_vs_plan_palmaire_deg'], 1)}° (MCP ≈ 90°)",
                  f"pouce / plan palmaire : {fr(la['pouce_base_pulpe_vs_plan_palmaire_deg'], 1)}° (base -> pulpe)",
                  f"à {fr(la['pouce_mcp_pulpe_vs_plan_palmaire_deg'], 1)}° (MCP -> pulpe) ; Tony : 45°",

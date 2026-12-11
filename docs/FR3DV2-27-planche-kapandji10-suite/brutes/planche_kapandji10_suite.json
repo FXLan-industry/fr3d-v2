@@ -1,0 +1,109 @@
+{
+ "ticket": "FR3DV2-27",
+ "section": "docs/FR3DV2-27-arche-palmaire-methode.md § 26.6",
+ "script": "fr3d/blender/planche_kapandji10_suite.py",
+ "blender": "4.5.9 LTS",
+ "nature": "rendu seul ; B5 non modifiée ; poses lues dans mesures_kapandji10_suite.json",
+ "px_par_cm": 40.0,
+ "echantillons": 32,
+ "commit_artefact": "129246db0535e3c7bd5f10355aef010f3cd63157",
+ "images": {
+  "pose1_face": {
+   "rendu": true,
+   "fichier": "pose1_face.png",
+   "etat": "pose1",
+   "vue": "face",
+   "resolution": [
+    408,
+    1342
+   ],
+   "cible_px": [
+    249.2,
+    449.0
+   ],
+   "angles_deg": [
+    26.5,
+    -17.0,
+    60.5,
+    80.5
+   ],
+   "distance_cm": 2.62,
+   "angle_p1_deg": 19.47,
+   "ecart_relecture_cm": 0.000157,
+   "duree_s": 2.4
+  },
+  "pose1_trois_quarts": {
+   "rendu": true,
+   "fichier": "pose1_trois_quarts.png",
+   "etat": "pose1",
+   "vue": "trois_quarts",
+   "resolution": [
+    477,
+    1342
+   ],
+   "cible_px": [
+    161.6,
+    449.0
+   ],
+   "angles_deg": [
+    26.5,
+    -17.0,
+    60.5,
+    80.5
+   ],
+   "distance_cm": 2.62,
+   "angle_p1_deg": 19.47,
+   "ecart_relecture_cm": 0.000157,
+   "duree_s": 2.6
+  },
+  "pose2_face": {
+   "rendu": true,
+   "fichier": "pose2_face.png",
+   "etat": "pose2",
+   "vue": "face",
+   "resolution": [
+    408,
+    1342
+   ],
+   "cible_px": [
+    284.2,
+    462.5
+   ],
+   "angles_deg": [
+    26.5,
+    25.0,
+    18.44,
+    54.81
+   ],
+   "distance_cm": 1.39,
+   "angle_p1_deg": 40.47,
+   "ecart_relecture_cm": 0.000298,
+   "duree_s": 2.3
+  },
+  "pose2_trois_quarts": {
+   "rendu": true,
+   "fichier": "pose2_trois_quarts.png",
+   "etat": "pose2",
+   "vue": "trois_quarts",
+   "resolution": [
+    477,
+    1342
+   ],
+   "cible_px": [
+    442.5,
+    462.5
+   ],
+   "angles_deg": [
+    26.5,
+    25.0,
+    18.44,
+    54.81
+   ],
+   "distance_cm": 1.39,
+   "angle_p1_deg": 40.47,
+   "ecart_relecture_cm": 0.000298,
+   "duree_s": 2.6
+  }
+ },
+ "duree_totale_s": 10.3
+}
