@@ -2455,3 +2455,45 @@ ROUGE (`729027d`, `main.py` d'origine) puis VERT : chiffres et commandes au § 2
 - **Le déficit de 0,2 cm au bord proximal** (`test_base_du_pouce_dans_le_contour`, 0,203 / 0,192 / 0,182 cm) **reste
   ROUGE et honnête** : il se relira sur **le contour de la zone thénar après le découpage**, **sans toucher à C ni à la
   plaque**. Écrit à côté du test (`tests/test_pivot_mobile.py`) : personne ne « corrige » le chiffre en attendant.
+
+### 21.3 Étape 3 — la suite complète, jusqu'à la dernière ligne
+
+- **Délai par test** : `pytest-timeout` n'est pas installé (Python 3.12 de la machine ; ni `xdist`, ni `httpx`).
+  `tests/conftest.py` : un minuteur injecte `DelaiDepasse` dans le fil principal (`PyThreadState_SetAsyncExc`) ; le
+  test coupé ÉCHOUE avec son nom et la suite CONTINUE. `FR3D_DELAI_TEST` (s, défaut 1800, 0 = sans) ; s'efface si
+  `pytest-timeout` est présent. La CI (`build.py --sans-blender`, unittest) ne lit pas ce fichier : rien n'y change.
+  Contrôlé sur un test jetable (`while True`, délai 2 s) : coupé à 2,04 s, le test suivant passe.
+- **Le « 40ᵉ test qui bloque »** : `tests/test_colonne_cou.py::TestPlusieursSegments::test_colonne_et_cou_repartis`
+  (41ᵉ dans l'ordre de collecte, index 40). **151 s**, le plus long de la suite ; il **ne bloque pas**, il calcule :
+  `colonne.butees_par_rotule` balaie la butée de chaque rotule × chaque mouvement de A1 et A4 par collisions en Python
+  pur (mis en cache au premier appel : c'est lui qui paie). Ni attente réseau, ni verrou, ni boucle sans fin ; **pas
+  `httpx`** (aucun test de ce dépôt ne l'importe ; FRDY-248 n'est pas concerné). Les « 15 min » de la session 20 ne
+  sont pas reproduits (151 s ici, même machine) ; leur cause n'est pas établie (la commande exacte de ce lancement
+  n'est pas dans l'archive) — une charge concurrente sur la machine est l'hypothèse la plus simple, non vérifiée.
+- **Suite de base allée au bout** (`13a8a92` + le test rouge collecté avant, sans délai ;
+  `python -m pytest tests -v --durations=0 -o faulthandler_timeout=180`) : **1 failed, 741 passed, 1 skipped,
+  5 xfailed en 1 218 s (20 min 17 s)**. Le seul échec est le rouge connu du § 20.6
+  (`test_pose_repos_pouce::TestCouvertureDesScenes::test_toute_scene_qui_monte_b5_est_couverte`). Plus longs : colonne
+  151 s, `test_pince_dans_les_butees` 135 s, `test_marge_lue_sur_la_pince_retenue` 134 s, `test_pince_survit_aux_longueurs`
+  132 s, `test_jeu_minimal_sur_toute_l_amplitude` 92 s.
+- **Suite finale allée au bout** (`749435e`, délai par test actif, même commande) : **1 failed, 743 passed, 1 skipped,
+  5 xfailed en 1 398 s (23 min 18 s)** ; aucun test coupé par le délai ; seul échec : le même rouge connu du § 20.6.
+  Les deux tests de plus sont ceux du § 21.1 ; `test_main_pouce_mc_dans_le_coeur` coûte **175 s** (il résout la pince
+  et les oppositions aux trois longueurs) : c'est désormais le plus long de la suite.
+
+### 21.4 Rouge, vert, commandes
+
+- **Rouge** (`729027d`, test seul sur le `main.py` d'origine, worktree détaché) :
+  `python -m pytest tests/test_main.py::TestCollisions::test_main_pouce_mc_dans_le_coeur` → **1 failed** :
+  7 traversées `paume` / `pouce_cmc_manchon` non vues par `cm.interpenetrations`, de 0,024 cm (coin CMC +26,5 / +25)
+  à **0,037 cm (opposition auriculaire × 1,1)** — le maximum et sa pose sont dans le message.
+- **Vert** (`e8facf0`) : `tests/test_main.py::TestCollisions` → 5 passed (puis 6 avec
+  `test_rouge_seuil_du_manchon_mord` : seuil abaissé à 0,01 → la ligne sort avec « 0.024 cm > 0.01 cm »).
+  `TestPoingPince` + `tests/test_pivot_mobile.py` → 15 passed, 2 xfailed (le contour et le manchon du pivot mobile,
+  échecs attendus inchangés).
+- Ce qui reste à trancher : (1) le maximum du pivot mobile (0,083 cm à la pince × 1,1) dépasse de 0,003 cm le haut de
+  la plage tolérée de 0,08 cm — on laisse l'échec attendu, ou on lit la plage comme « 0,03 à 0,08 au cœur » (ce qui
+  est fait ici) ? (2) La liste `exclusions` de `mesures_b5.json` garde la paire d'os `main` / `pouce_mc` : à remplacer
+  par la règle par pièce au moment de la régénération unique (et le contrôle Blender de `scene_mains.py`, qui lit
+  `cm.exclusions` directement, à aligner à ce moment-là). (3) Le coût de 175 s du nouveau test, si la CI (60 min,
+  suite à 1 519 s sur le runner) devient juste.
