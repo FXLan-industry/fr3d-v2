@@ -98,6 +98,9 @@ def jeu(nom: str, k_retenu: float | None) -> list:
         coins = [(a + i * sa, b + j * sb) for i in (-1, 1) for j in (-1, 1)] + [(a + i * sa, b) for i in (-1, 1)] + \
                 [(a, b + j * sb) for j in (-1, 1)]
         return [(k_retenu, mc1, d, 1.0) for mc1 in coins for d in DOIGTS]
+    if nom == "retenu":   # § 24.2 : le k retenu et ses bornes de sensibilité (± écart entre sujets), MC1 osseux, × 1,0
+        return [(k, E.MC1_OSSEUX_DEG, d, 1.0) for k in (k_retenu, round(k_retenu - E.K_ECART_SUJETS_DEG, 2),
+                                                       round(k_retenu + E.K_ECART_SUJETS_DEG, 2)) for d in DOIGTS]
     if nom == "longueurs":
         return [(k, mc1, d, x) for k, mc1 in ((0.0, E.MC1_ACTUEL_DEG), (k_retenu, E.MC1_OSSEUX_DEG))
                 for x in (0.9, 1.1) for d in DOIGTS]

@@ -46,8 +46,8 @@ MC1_SUJETS_EXCLUS = ("22985", "28528")  # pouce non tenu en neutre (asymétrie R
 MC1_SANS_EXCLUS = {"sujets": ("13586", "14931", "33508", "39870"),
                    "ecartement_A": (44.8, 57.7, 50.3, 48.8), "elevation_A": (43.6, 37.4, 44.6, 42.1)}
 
-# LE MODÈLE RETENU (§ 23.2-23.3) : k et MC1 au repos. Avant la mesure (ae07ddd) : le modèle actuel (0, 37,6 / 23,8).
-# § 23.2 : k = 10° — le plus grand recouvrement de l'auriculaire (0,26 cm, LU À MCP 60°, le seul angle replié où il est
+# LE MODÈLE RETENU : k et MC1 au repos. Avant la mesure (ae07ddd) : le modèle actuel (0, 37,6 / 23,8). Retenu du § 23
+# jusqu'à dd315a6, remplacé au § 24.2 (K_AVANT_DEG ci-dessous) — § 23.2 : k = 10° — le plus grand recouvrement de l'auriculaire (0,26 cm, LU À MCP 60°, le seul angle replié où il est
 # > 0) avec la pince et l'opposition vers l'auriculaire exactes, aucun angle hors butées (balayage 0-15° au pas de 1°,
 # `mesures_eventail.json`) ; à k = 11° l'auriculaire ne touche plus (0,052 cm). À MCP 90° (référence du § 22.4) le
 # recouvrement est nul pour tout k de 0 à 45° : critère NON atteint, à trancher (§ 23.7). Hors de la plage mesurée
@@ -61,7 +61,7 @@ K_AVANT_DEG = 10.0            # le k retenu au § 23.2 (dd315a6), colonne « ava
 # près de la ligne carpo-métacarpienne (≈ 1 largeur de paume sous les MCP), les doigts plus loin (1,3-1,65). Prix :
 # l'opposition vers l'auriculaire n'est plus exacte au-delà de k 10° (balayage du § 23, rapporté au § 24.4).
 K_PHOTO_DEG = (27.45, 30.51)  # estimateurs 1 et 2 de `eventail_photo` (relus par le test)
-K_RETENU_DEG = 10.0
+K_RETENU_DEG = 31.0
 STATUT_K_RETENU = "hypothèse (HYP-ÉVENTAIL-2 : photo de Tony + estimateur B du jeu, § 24.2)"
 MC1_RETENU_DEG = MC1_OSSEUX_DEG
 

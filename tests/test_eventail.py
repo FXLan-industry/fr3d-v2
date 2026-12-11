@@ -49,10 +49,12 @@ class TestEventail(unittest.TestCase):
     # § 23.2 : ROUGE à ae07ddd (k 0, MC1 37,6 / 23,8 : recouvrement 0,0 cm, superposé 0,0). Avec le modèle retenu (k 10°,
     # MC1 48 / 39°), le recouvrement à la MCP de RÉFÉRENCE (90°, § 22.4) reste 0 cm, et il est 0 pour tout k de 0 à 45°
     # et pour les deux MC1 : le seul recouvrement > 0 est à MCP 60° (0,26 cm à k 10°). La définition (MCP 90°, IPP et
-    # IPD droites) n'est PAS changée pour faire passer le test : à trancher par Pepper (§ 23.7).
+    # IPD droites) n'est PAS changée pour faire passer le test : à trancher par Pepper (§ 23.7). § 24.3 : au k retenu
+    # (31°), nul aussi à MCP 60° et sur toute la plage IPP 0-100° × IPD 0-70° (auriculaire enroulé) ; l'opposition
+    # vers l'auriculaire n'est plus exacte (1,20 cm).
     @echec_attendu("recouvrement nul à la MCP de référence (90°) pour tout k de 0 à 45° et les deux MC1 (auriculaire "
                    "replié à la MCP = poteau palmaire, bout à w ≈ 8,3 cm) ; > 0 seulement à MCP 60° : 0,26 cm à k 10° "
-                   "— § 23.2, définition du § 22.4 gardée")
+                   "— § 23.2, définition du § 22.4 gardée ; à k 31° (§ 24) nul sur toute la plage IPP × IPD")
     def test_recouvrement_auriculaire_positif(self):
         k, p = E.modele_retenu()
         E.installer(k, ME.amplitude_figee(1.0), A.configurations()[ME.ARCHE])
