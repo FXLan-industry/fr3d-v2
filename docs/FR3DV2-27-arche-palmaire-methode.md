@@ -2654,3 +2654,168 @@ est devenu `60cba28`. **Aucune conclusion sur l'annulaire.**
 3. **Le maximum manchon / plaque à 0,089 cm** (pince) : il reste au-dessus de la tolérance de 0,08 cm ; l'échec attendu
    reste, conformément à la note du § 21.4.
 4. **L'auriculaire à × 0,9 ne touche pas** (0,250 cm) avec le pivot aligné ; il touche à × 1,0 et × 1,1.
+
+## 23. L'éventail k, MC1 au repos réorienté, la planche à deux modèles
+
+Décisions de Pepper appliquées telles quelles : une seule variable k, pivot sur la colonne de MC3 ; k balayé de 0 à 45°,
+41° central (± 3,7°), 34,4° borne basse ; MC1 au repos à 48° / 39° (± 7° / ± 9°) ; point de convergence NON implanté.
+Code : `fr3d/checks/eventail.py` (installé dans le processus, comme l'arche et le pivot : B5 n'est pas modifiée),
+mesure : `python -m fr3d.checks.mesure_eventail --jeu balayage|fin|coins|longueurs [--k 10]` ->
+`fr3d/articulations/mesures_eventail.json`. Statut de l'éventail : **« hypothèse calée sur Moore et Crisco 2007,
+moignons proximaux »** (HYP-ÉVENTAIL-1). Aucune butée, aucun seuil, aucune marge, aucun jeu touché ; ni `C`, ni la
+plaque, ni la MCP de l'auriculaire (0,87), ni les tests 482 / 491.
+
+### 23.0 Anomalies, en tête
+
+1. **L'éventail autour d'un pivot commun à la base de MC3 ÉLOIGNE les doigts 4-5 du pouce.** Le pivot (base de MC3 de
+   Buchholz) est à u = 1,31 cm, EN AMONT de la plaque de paume (début 2,7 cm). Une rotation rigide de chaque rayon
+   autour de ce point déplace les têtes : à k = 41°, MCP de l'index −2,27 cm en v (vers le pouce) et −1,04 en u, MCP de
+   l'auriculaire +1,66 cm en v et −1,57 en u ; la largeur aux MCP passe de 5,25 à 9,18 cm, et les barres de l'index et de
+   l'auriculaire SORTENT de la plaque. Les résidus annulaire et auriculaire montent de façon MONOTONE avec k (tableau
+   § 23.2). **Aucune valeur de la plage mesurée (34,4-44,7°) ne garde l'auriculaire** : 1,44 à 2,19 cm (MC1 48 / 39).
+   Le jeu de Brown mesure des segments PROXIMAUX convergents (têtes à peu près fixes, bases qui se rapprochent) ; un
+   éventail qui garde les têtes (pivot à la MCP) ne serait pas celui décidé. À trancher (§ 23.7).
+2. **Le recouvrement à la MCP de référence (90°, § 22.4) est nul pour TOUT k de 0 à 45° et pour les deux MC1.** Le
+   seul recouvrement > 0 est à **MCP 60°** (pas à 55 ni à 65°), avec MC1 48 / 39°, à × 1,0 seulement (0 à × 0,9 et
+   × 1,1), et à deux coins de sensibilité MC1 sur huit. Le k retenu (10°) l'est donc sur une lecture à MCP 60°, pas
+   sur la référence ; le test du recouvrement reste en échec, sa définition n'a pas bougé.
+3. **48° / 39° ne sont pas les moyennes SANS les sujets exclus.** 48,1 ± 6,9° / 39,1 ± 8,7° sont les moyennes à SIX
+   sujets (22985 et 28528 compris, estimateur A, `synthese_6sujets.json`). Sans eux (13586, 14931, 33508, 39870) :
+   **50,4 ± 5,4° / 41,9 ± 3,2°** (estimateur B : 51,7 ± 14,5° / 46,2 ± 1,6°). Appliqué tel que décidé (48 / 39), noté ;
+   les quatre-sujets tombent dans la boîte de sensibilité ± 7 / ± 9.
+4. **L'écartement mesuré de MC1 est pris par rapport à MC2, pas à MC3.** Le passage décidé (x, y, palmaire) ->
+   (u, −v, w) met 48° depuis u (= MC3). Avec l'éventail, MC2 est lui-même à +k/2 de u : lu par rapport à MC2 comme dans
+   le jeu, MC1 serait à 48 + k/2 de u (53° à k = 10). Non appliqué ; à trancher.
+5. **« 41 + 3,7 » vaut 44,7°, pas 45,1°** (légende demandée « 34,4° / 45,1° ») : la borne haute rejouée est 44,7° ;
+   45° est aussi dans le balayage.
+6. **Pince « par le côté » avec le MC1 actuel dès k = 10°** : face à face 90,5° à 107,7° (k 10 à 45, MC1 37,6 / 23,8),
+   au-delà du seuil de 90° du build — la position reste exacte. Avec MC1 48 / 39 : 66 à 92,7° (> 90 dès 44,7°).
+   Au coin MC1 41 / 48° (k 10) : 94,8°.
+
+### 23.1 Étape 1 — le test rouge (`tests/test_eventail.py`)
+
+Générique : il installe LE MODÈLE RETENU du code (`eventail.modele_retenu()`), lit les axes des métacarpiens sur la
+géométrie posée (`axes_metacarpiens` : barre début -> MCP emportée par p1) et résout l'opposition vers l'auriculaire
+pour lire le recouvrement (`pivot_mobile.recouvrement_auriculaire`, × 1,0). **Rouge à `ae07ddd`** (k 0, MC1 37,6 /
+23,8) : axes lus **0,000°** (index, annulaire, auriculaire) ; recouvrement **0,0 cm, superposé 0,0 cm** (opposition
+exacte, résidu 1·10⁻⁶ cm) ; artefact absent.
+
+**Après** (`f443710`, k 10°, MC1 48 / 39°) : `test_eventail_non_nul` **vert** (index +5,0°, annulaire −2,5°,
+auriculaire −5,0° lus) ; `test_modele_retenu_ne_casse_rien` **vert** (pince exacte, 0 angle hors butées, butées
+25 / 17 et 26,5 / 26,5 inchangées) ; `test_recouvrement_auriculaire_positif` **toujours rouge** — recouvrement 0,0 cm
+à MCP 90° — marqué `echec_attendu` avec ses chiffres (vérifié : il échoue sur l'assertion du recouvrement).
+
+### 23.2 Étape 2 — le balayage de k, la valeur retenue
+
+Arche engagée, pivot mobile engagé à l'amplitude du modèle ACTUEL (1,112 / 1,116 / 1,120 cm, figée : le pivot n'est
+pas retouché), marge CMC 5°, × 1,0. Écart pouce / doigt en cm (« exacte » = < 1·10⁻³) ; recouvrement de l'auriculaire
+replié (cm) à MCP 90° (référence) et 60° ; angles hors butées.
+
+| k (°) | MC1 37,6 / 23,8 : pince (face) | annulaire | auriculaire | MC1 48 / 39 : pince (face) | annulaire | auriculaire | recouvr. MCP 90 / 60 (48 / 39) |
+|---|---|---|---|---|---|---|---|
+| 0 | exacte (86,3°) | 1,259 | exacte | exacte (66,0°) | 0,742 | exacte | 0 / 0,06 |
+| 5 | exacte (88,3°) | 1,392 | 0,227 | exacte (68,7°) | 0,823 | exacte | 0 / 0,15 |
+| 10 | exacte (90,5°) | 1,532 | 0,442 | exacte (71,3°) | 0,925 | exacte | **0 / 0,26** |
+| 15 | exacte (92,8°) | 1,622 | 0,679 | exacte (73,8°) | 1,100 | 0,339 | 0 / 0 |
+| 20 | exacte (95,1°) | 1,731 | 0,940 | exacte (76,3°) | 1,249 | 0,568 | 0 / 0 |
+| 30 | exacte (99,9°) | 1,924 | 1,477 | exacte (81,0°) | 1,475 | 1,136 | 0 / 0 |
+| **34,4** (borne basse) | exacte (102,1°) | 2,031 | 1,722 | exacte (83,4°) | 1,562 | 1,439 | 0 / 0 |
+| **41** (central) | exacte (105,5°) | 2,199 | 2,113 | exacte (89,2°) | 1,731 | 1,901 | 0 / 0 |
+| **44,7** (borne haute) | exacte (107,5°) | 2,296 | 2,323 | exacte (92,4°) | 1,845 | 2,190 | 0 / 0 |
+| 45 | exacte (107,7°) | 2,304 | 2,343 | exacte (92,7°) | 1,854 | 2,214 | 0 / 0 |
+
+Avec le MC1 actuel, le recouvrement est 0 à toutes les MCP balayées (45 à 90°) pour tout k. Pas de 1° de 0 à 15°
+(MC1 48 / 39) : recouvrement à MCP 60° = 0,06 / 0,08 / 0,09 / 0,11 / 0,13 / 0,15 / 0,17 / 0,19 / 0,21 / 0,23 / **0,26**
+(k 0 à 10), puis 0,23 / 0,18 / 0,14 / 0,09 / 0 (k 11 à 15) ; l'auriculaire ne touche plus dès k = 11° (0,052 cm). La
+variante « replié en entier » (MCP 90 / IPP 100 / IPD 70, lecture seulement) : 0 partout.
+
+**Valeur retenue : k = 10°**, parce que c'est le plus grand recouvrement de l'auriculaire replié sous le pouce
+(0,26 cm, lu à MCP 60°) avec la pince et l'opposition vers l'auriculaire exactes et aucun angle hors butées — au-delà,
+l'auriculaire ne touche plus. **Hors de la plage mesurée** (34,4-44,7°), et pas sur la référence MCP 90° (anomalies 1
+et 2). `eventail.K_RETENU_DEG`, `MC1_RETENU_DEG`.
+
+**Sensibilité aux bornes** (MC1 48 / 39°) — 34,4° : annulaire 1,562, auriculaire 1,439, pince exacte (83,4°) ;
+44,7° : annulaire 1,845, auriculaire 2,190, pince exacte (92,4°, par le côté) ; recouvrement 0 / 0 aux deux.
+
+**Longueurs** (k 10°, MC1 48 / 39°, × 0,9 / × 1,1) : pince exacte (71,5° / 71,9°), annulaire 1,072 / 0,814,
+auriculaire 0,445 / exacte, recouvrement MCP 60° **0 / 0** (modèle actuel : annulaire 1,301 / 1,350, auriculaire
+0,250 / exacte).
+
+### 23.3 Étape 3 — MC1 au repos sur la mesure osseuse
+
+B5 : 37,6° d'écartement, 23,8° d'élévation (neutre cutané, FR3DV2-26 § 10.8). Appliqué : **48° / 39°**
+(`Parametres.pouce_neutre_radial_deg` / `pouce_neutre_palmaire_deg` passés par `eventail.parametres_mc1`, pas écrits
+dans B5) — **écart appliqué +10,4° d'écartement, +15,2° d'élévation**. Passage (x, y, palmaire) -> (u, −v, w).
+**Sujets 22985 et 28528 exclus** (pouce non tenu en neutre : 22985 élévation 22° ; 28528 asymétrie R/L de 24-33°) —
+les chiffres 48 / 39 et ± 7 / ± 9 sont pourtant ceux à six sujets (anomalie 3 : sans eux 50,4 ± 5,4° / 41,9 ± 3,2°).
+L'orientation axiale de MC1 (19,1°, estimée sur la pulpe cutanée) et les hypothèses H1-H4 du trapèze ne sont pas
+touchées : les axes de Crisco suivent t_neutre (H1). Pivot mobile inchangé (translation du repère entier, +0,2 cm w,
+plafond à 21,5°).
+
+MC1 seul (k 0) : annulaire 1,259 -> **0,742 cm**, auriculaire exacte, pince exacte (face 86,3 -> 66,0°).
+
+**Sensibilité ± 7° / ± 9°, k = 10°** (écart pouce / doigt en cm ; recouvrement MCP 60°) :
+
+| écartement / élévation | pince (face) | annulaire | auriculaire | recouvr. MCP 90 / 60 |
+|---|---|---|---|---|
+| 41 / 30 | exacte (80,8°) | 1,144 | 0,228 | 0 / 0 |
+| 41 / 39 | exacte (79,5°) | 0,312 | exacte | 0 / 0 |
+| 41 / 48 | exacte (94,8°, par le côté) | exacte | exacte | 0 / 0 |
+| 48 / 30 | exacte (77,5°) | 1,771 | 0,843 | 0 / 0 |
+| **48 / 39** (retenu) | exacte (71,3°) | 0,925 | exacte | 0 / **0,26** |
+| 48 / 48 | exacte (84,3°) | 0,010 | exacte | 0 / 0 |
+| 55 / 30 | exacte (74,8°) | 2,392 | 1,563 | 0 / 0 |
+| 55 / 39 | exacte (64,7°) | 1,562 | 0,727 | 0 / 0 |
+| 55 / 48 | exacte (74,3°) | 0,847 | exacte | 0 / 0,04 |
+
+L'élévation domine le résidu de l'annulaire. **Aucune conclusion sur l'annulaire** (consigne).
+
+### 23.4 Étape 4 — les pénétrations, rapportées, jamais corrigées
+
+Pénétration en cm, × 1,0, pose par pose (pince / annulaire / auriculaire). L'index tourné passe sur l'os virtuel
+`index_mc_arche` (comme les rayons 4-5) : 6 672 paires contrôlées au lieu de 6 512, d'où les paires `index_mc` /
+`paume` NOUVELLES. Aucune tolérance, marge, jeu ni seuil n'a bougé ; le découpage de la paume les traitera.
+
+| paire | actuel (k 0, 37,6 / 23,8) | MC1 seul (k 0, 48 / 39) | **retenu (k 10, 48 / 39)** | k 41, 48 / 39 (information) |
+|---|---|---|---|---|
+| `annulaire_mc` / `paume` | 0,308 ×3 | 0,308 ×3 | **0,396 ×3** | 0,595 ×3 |
+| `auriculaire_mc` / `paume` | 0,131 ×3 | 0,131 ×3 | 0,131 ×3 | — (barre sortie de la plaque) |
+| `auriculaire_mcp_pont` / `paume` | 0,123 ×3 | 0,123 ×3 | **0,196 ×3** | — |
+| `auriculaire_mcp_joue_r` / `paume` | — | — | **0,147 ×3 (nouvelle)** | — |
+| `index_mc` / `paume` | — (même os) | — | **0,445 ×3 (nouvelle)** | — (barre sortie de la plaque) |
+| `paume` / `pouce_cmc_manchon` | 0,089 / 0,033 / 0,035 | — / 0,000* / 0,041 | **— / 0,000* / 0,001** | — / 0,000* / 0,000* |
+
+\* contact détecté, profondeur < 0,0005 cm. Le manchon / plaque (tolérance 0,08 cm) BAISSE avec MC1 48 / 39 : max
+0,041 cm (k 0), 0,001 cm (k 10), contre 0,089 aujourd'hui. Les pénétrations des barres sur la plaque augmentent (jusqu'à
+0,445 cm) : la plaque rigide ne suit pas l'éventail.
+
+### 23.5 Étape 5 — la planche à deux modèles
+
+`docs/FR3DV2-27-planche-eventail/planche_eventail.png` (LISEZMOI à côté ; `planche_eventail.py --k 10`, 20 rendus ;
+`legendes_eventail.py`) : deux colonnes, **modèle actuel** (éventail 0, MC1 37,6 / 23,8°) et **modèle avec éventail**
+(k 10°, MC1 48 / 39°) ; lignes : les trois oppositions, puis **la pose des photos** (auriculaire replié sous le pouce) à
+MCP 90° et à MCP 60° ; de face et de trois-quarts ; main entière, poignet B4, début d'avant-bras ; barre de 2 cm ; base
+du pouce entourée sur chaque image ; étiquettes dans la marge grise. Légende : k retenu et sa raison, écart MC1
+(+10,4 / +15,2°), recouvrement des deux colonnes (MCP 90° : 0 / 0 ; MCP 60° : 0 / 0,26 cm), sensibilités (k 34,4 /
+44,7° ; MC1 ± 7 / ± 9°). Poses relues avant rendu (résidu relu ≤ 2·10⁻⁴ cm), aucune refusée.
+
+### 23.6 Commandes, tests
+
+- `python -m fr3d.checks.mesure_eventail --processus 14 --jeu balayage` (146 s), `--jeu fin` (89 s), `--jeu coins --k
+  10` (91 s), `--jeu longueurs --k 10` (42 s). `commits` dans l'artefact : `balayage` lancé sur `b3340c9` + l'arbre de
+  `ae07ddd` non encore commité, les trois autres sur `ae07ddd` + l'arbre devenu `f443710`.
+- `python -m pytest tests/test_eventail.py tests/test_pivot_mobile.py tests/test_pivot_aligne.py
+  tests/test_arche_flexion.py -q` : **16 passed, 3 xfailed** (le recouvrement, le contour, le manchon).
+
+### 23.7 Ce que Pepper doit trancher
+
+1. **Le pivot de l'éventail** : à la base de MC3 (décidé), il écarte les têtes (anomalie 1) et ne garde l'auriculaire
+   que jusqu'à 10°. Garder ce pivot et k = 10° (hors mesure), ou faire tourner chaque métacarpien autour de SA tête
+   (têtes de la silhouette fixes, bases convergentes — ce que décrit le jeu de Brown) et rebalayer 34,4-44,7° ?
+2. **Le critère du recouvrement** : nul à la MCP 90° de référence pour tout k ; > 0 seulement à MCP 60°, à × 1,0, et
+   à 2 coins MC1 sur 8 — une lecture fragile. Changer la pose de référence (MCP 60° ? replié en entier : 0 aussi), ou
+   la pose du POUCE (celle de l'opposition n'est pas celle des photos) ?
+3. **MC1 : 48 / 39 (six sujets) ou 50,4 / 41,9 (quatre sujets, exclusion appliquée)** ; et l'écartement compté depuis
+   MC3 (appliqué) ou depuis MC2 éventé (48 + k/2) ?
+4. **La pince par le côté** (face > 90°) avec le MC1 actuel dès k = 10° et au coin 41 / 48° : signe que MC1 et k ne
+   sont pas indépendants.
