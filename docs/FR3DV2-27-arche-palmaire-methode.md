@@ -2819,3 +2819,167 @@ du pouce entourée sur chaque image ; étiquettes dans la marge grise. Légende 
    MC3 (appliqué) ou depuis MC2 éventé (48 + k/2) ?
 4. **La pince par le côté** (face > 90°) avec le MC1 actuel dès k = 10° et au coin 41 / 48° : signe que MC1 et k ne
    sont pas indépendants.
+
+## 24. La longueur du pouce, l'éventail mesuré sur la photo, l'auriculaire enroulé, la planche avant / après
+
+Tête de branche au départ : `dd315a6`. Commits : `ca05975` (rouge), `3053e61` (vert), `4078bbf` (artefact),
+`b58b9eb` (planche). Rien n'est modifié dans B5 (longueurs, butées, marge 0,21, jeu 0,03, plancher 0,10, seuil 0,08,
+MCP de l'auriculaire, H2) ; pas de build, pas d'enveloppes, pas de découpage de la paume.
+Artefact : `fr3d/articulations/mesures_pouce_enroule.json` (`python -m fr3d.checks.mesure_pouce_enroule`, 61,8 s).
+
+### 24.0 Anomalie, en tête
+
+**Le pouce de B5 n'est pas trop court : il est trop LONG par rapport à l'index.** P1 + P2 du pouce = **6,437 cm**,
+P2 + P3 de l'index = **4,364 cm**, rapport **1,475** contre **1,235** chez Tony (5,25 / 4,25), soit **+19,4 %** ; la
+différence pouce − index vaut 2,07 cm dans B5 contre ~1 cm chez Tony. L'index de B5 est dans la fourchette de Tony
+(4-4,5 cm) ; c'est le pouce qui dépasse (5-5,5 cm chez Tony). Les pièces rendues ont bien ces longueurs (pouce : pièces
+de p1 et p2 de −0,56 à 6,43 cm depuis la MCP, bout à 6,437 ; index : de −0,42 à 4,36 cm depuis l'IPP). Même projetées
+dans la vue de face des planches, le pouce reste plus long (5,07-5,73 cm contre 2,81-4,36 cm pour l'index). **L'inverse
+que Tony voit sur les planches n'est pas reproduit par les chiffres** : il faut savoir sur quelle image et quel segment
+il le lit (hypothèse non vérifiée : dans la pince vue de face, P1 et P2 se replient et la MCP du pouce est hors de la
+plaque de paume, son métacarpien de 4,56 cm est visible et se lit comme une partie du doigt).
+
+### 24.1 Étape 1 — les longueurs
+
+| | B5 | Tony | écart |
+|---|---|---|---|
+| pouce P1 + P2 | 3,564 + 2,873 = **6,437 cm** | 5 à 5,5 cm | +1,19 cm sur 5,25 |
+| index P2 + P3 | 2,600 + 1,764 = **4,364 cm** | 4 à 4,5 cm | +0,11 cm sur 4,25 |
+| rapport | **1,475** | 1,235 | **+19,4 %** |
+
+Source en place : `b5_main.SEGMENTS_BUCHHOLZ` (Buchholz, Armstrong & Goldstein 1992, Ergonomics 35(3):261-273,
+coefficients de longueur centre à centre, phalange distale jusqu'au bout du doigt : pouce 0,196 / 0,158, index 0,143 /
+0,097) × `Parametres.longueur_main` = 18,1831 cm (`longueur_main_p1.json`) ; facteur du doigt entier 1 pour le pouce
+et l'index. Le rapport 1,475 est celui de Buchholz lui-même (indépendant de la longueur de main).
+
+**Correction : aucune.** La consigne autorise un allongement si le pouce est trop court ; il est trop long. Le
+raccourcir serait l'inverse de ce que Tony décrit voir — à trancher (§ 24.7). Test : `test_rapport_pouce_index_tony`
+(± 5 % sur 1,235), **échec attendu** marqué avec sa raison ; `test_longueurs_inchangees` vérifie que rien n'a bougé.
+Ce qu'un raccourcissement déplacerait (non fait) : le bout du pouce de ~1,2 cm vers la base, donc la pince (aujourd'hui
+exacte) et les oppositions annulaire / auriculaire seraient à résoudre de nouveau.
+
+### 24.2 Étape 2 — l'éventail sur la photo, confronté au jeu
+
+Montage découpé sur ses bandes grises (panneaux de ~478 × 1032 px, `eventail_photo.PANNEAUX`) ; mesure sur le panneau 1
+(main droite ouverte, paume face caméra, doigts écartés activement), pixels du panneau d'origine, repères relevés sur un
+quadrillage de 10 px agrandi × 3. **Unité : la largeur de paume aux têtes MCP** (bord radial de la MCP de l'index ->
+bord cubital de la MCP de l'auriculaire, au pli palmaire distal) = 203,2 px. Les photos ne sont pas versées au dépôt
+(public) ; seuls les relevés le sont (`fr3d/checks/eventail_photo.py`).
+
+| | estimateur 1 : ligne médiane (milieux de 3 coupes transversales sur P1-P3) | estimateur 2 : pulpe -> milieu de la base (entre commissures) |
+|---|---|---|
+| index / majeur | 13,4° | 11,0° |
+| majeur / annulaire | 12,1° | 11,8° |
+| annulaire / auriculaire | 2,0° | 7,7° |
+| **écart 2-5** | **27,45°** | **30,51°** |
+| convergence (moindres carrés des 4 axes), sous la ligne MCP | 1,41 largeur de paume | 1,28 |
+| convergence index / auriculaire | 1,65 | 1,32 |
+| proportions de k (index / annulaire / auriculaire) | 0,49 / −0,44 / −0,51 | 0,36 / −0,39 / −0,64 |
+
+Sur la photo, les axes des doigts convergent **au poignet** (1,3-1,65 largeur de paume sous les MCP ; le pli du poignet
+est à ~1,1), pas au coude. Le jeu (Moore et Crisco 2007, méthode A) donne **41 ± 3,7°** ; la méthode B (diaphyse) 34,4°.
+
+**Explication de l'écart (géométrie, pas contournement).** Deux droites écartées de s à la ligne MCP et qui se
+rejoignent à une distance D sous cette ligne font un angle 2·atan(s / 2D). Avec s ≈ 0,74-0,81 largeur de paume (photo ;
+B5 : 5,25 / 6,35 = 0,83) : D = 1,3-1,65 donne 27-31° (les doigts de la photo) ; 41° demande D ≈ 1,0, la ligne
+carpo-métacarpienne — c'est là que convergent les moignons proximaux de 2-4 cm du jeu, parce que les bases des
+métacarpiens se serrent sur la carpe ; la diaphyse (B, 34,4°) converge un peu plus loin. Un point au coude (D ≈ 4-5)
+donnerait ~10°. Le même éventail donne donc mécaniquement un angle plus faible quand on le mesure plus loin de la carpe.
+Dans B5, les rayons sont décalés (entraxe 1,75 cm) et tournent autour de la base de MC3 : à k = 31° les axes 2 et 5 se
+rejoignent à ~16,6 cm sous la ligne MCP (2,6 largeurs de paume de B5) ; à k = 10°, à ~37 cm (le coude).
+
+**Retenu (hypothèse HYP-ÉVENTAIL-2) : k = 31°** (`eventail.K_RETENU_DEG` ; l'ancien 10° gardé en `K_AVANT_DEG`) : 31 ±
+3,7° (27,3-34,7°) couvre les deux estimateurs de la photo **et** l'estimateur B du jeu (34,4°, la corde de la diaphyse,
+ce que représente la barre droite `<d>_mc` de B5) ; A (41°) est expliqué ci-dessus. Test
+`test_eventail_photo_et_k_retenu` (rouge à 10°, vert à 31°). Réserves : la photo montre des doigts **activement
+écartés** (abduction MCP comprise) ; l'annulaire et l'auriculaire y sont presque parallèles (2,0° / 7,7°) alors que B5
+met k/4 entre eux.
+
+Sensibilité (× 1,0, MC1 48 / 39°) — écart pouce / doigt :
+
+| k | index | annulaire | auriculaire |
+|---|---|---|---|
+| 10° (avant) | touche | 0,925 cm | touche |
+| 27,3° | touche | 1,385 cm | 0,976 cm |
+| **31°** | touche | 1,509 cm | **1,202 cm** |
+| 34,7° | touche | 1,572 cm | 1,461 cm |
+
+**Prix : l'opposition vers l'auriculaire n'est plus exacte dès k > 10°** (déjà vu au balayage du § 23) ; à 31° il
+manque 1,20 cm. Aucun angle hors butées.
+
+### 24.3 Étape 3 — l'auriculaire enroulé, le poing, le recouvrement
+
+Poing (panneaux 2 à 4) : index, majeur, annulaire repliés en entier (90 / 100 / 70), pouce au repos ; l'auriculaire à
+sa MCP seule (90 / 0 / 0) ou enroulé (90 / 100 / 70, butées AMA en place). Croisement annulaire / auriculaire (cm) :
+
+| | MCP seule | enroulé |
+|---|---|---|
+| avant, k 10° | **0,149** (annulaire_p2 / auriculaire_p2) ; 0,047 (annulaire_p2 / joue de l'IPP) | **0,051** (annulaire_p2 / auriculaire_p2) ; 0,047 ; 0,000 (annulaire_p3 / auriculaire_p2) |
+| après, k 31° (et 27,3 / 34,7°) | 0 | **0** |
+
+Test `test_poing_sans_croisement_annulaire_auriculaire` (modèle retenu, auriculaire enroulé, 0 cm sans tolérance) :
+**rouge** à `ca05975` (0,0509 cm), **vert** à `3053e61`. **L'enroulement seul ne suffit pas** (0,149 -> 0,051 cm à
+k 10°) ; c'est l'éventail qui écarte les rayons 4 et 5 et supprime le croisement.
+
+Recouvrement de l'auriculaire (longueur du pouce au-dessus de l'auriculaire, `recouvrement_auriculaire`) sur la plage
+**IPP 0-100° × IPD 0-70°** (pas de 10°, 88 poses), MCP 90°, pouce de l'opposition vers l'auriculaire : **0,00 cm sur
+les 88 poses, avant comme après** (superposé : 0 aussi) ; min = max = 0. Aux bornes 27,3 / 34,7° : 0 partout. Le pouce
+de la pose d'opposition ne passe jamais au-dessus de l'auriculaire, quel que soit son enroulement (au § 23, seul
+MCP 60° / IPP 0 donnait 0,26 cm, à k 10°).
+
+### 24.4 Étape 4 — les oppositions et les pénétrations, sans correction
+
+Écart pouce / doigt (cm ; « touche » = résidu ≤ 10⁻⁶) :
+
+| | × 0,9 | × 1,0 | × 1,1 |
+|---|---|---|---|
+| avant — index / annulaire / auriculaire | touche / 1,072 / 0,445 | touche / 0,925 / touche | touche / 0,814 / touche |
+| après — index / annulaire / auriculaire | touche / 1,593 / 1,664 | touche / 1,509 / 1,202 | touche / 1,408 / 0,854 |
+
+Recouvrement (× 1,0, MCP 90°, et sur toute la plage IPP × IPD) : 0 avant, 0 après.
+
+Pénétrations en cm, paire par paire (× 1,0) — aucune entre doigts dans les oppositions ; toutes contre la plaque de
+paume (le découpage de la paume les traitera) :
+
+| paire | avant : index | avant : annul. | avant : auric. | avant : photos (MCP) | après : index | après : annul. | après : auric. | après : photos (enroulé) |
+|---|---|---|---|---|---|---|---|---|
+| annulaire_mc / paume | 0,396 | 0,396 | 0,396 | 0,396 | **0,593** | 0,593 | 0,593 | 0,593 |
+| index_mc / paume | 0,445 | 0,445 | 0,445 | 0,445 | — | — | — | — |
+| auriculaire_mc / paume | 0,131 | 0,131 | 0,131 | 0,131 | — | — | — | — |
+| auriculaire_mcp_joue_r / paume | 0,147 | 0,147 | 0,147 | 0,147 | — | — | — | — |
+| auriculaire_mcp_pont / paume | 0,196 | 0,196 | 0,196 | 0,196 | — | — | — | — |
+| paume / pouce_cmc_manchon | — | 0,000 | 0,0009 | 0,0009 | — | 0,000 | 0,000 | 0,000 |
+
+× 0,9 : avant 0,396 / 0,446 / 0,221 / 0,183 / 0,279 (mêmes paires, même ordre), après annulaire_mc 0,595 +
+auriculaire_mcp_pont 0,050. × 1,1 : avant 0,397 / 0,402 / 0,041 / 0,112 / 0,106 + manchon 0,020-0,049 ; après
+annulaire_mc 0,597 + manchon 0,020. Aux bornes : 27,3° annulaire_mc 0,561 + auriculaire_mcp_pont 0,003 ; 34,7°
+annulaire_mc 0,595. Poing : § 24.3. Détail par pose dans l'artefact (`resultats.<modèle>.x<l>.<doigt>.interpenetrations`,
+`pose_photos`, `poing`).
+
+### 24.5 Étape 5 — la planche
+
+`docs/FR3DV2-27-planche-pouce-enroule/planche_pouce_enroule.png` (LISEZMOI à côté ; 16 rendus, 37 s ; écart de
+relecture max 6,3·10⁻⁵ cm, aucune vue refusée) : **avant** (k 10°, auriculaire replié à la MCP) / **après** (k 31°,
+auriculaire enroulé), trois oppositions + la pose des photos, de face et de trois-quarts, main entière, poignet,
+avant-bras, barre de 2 cm, base du pouce entourée, **P1 + P2 du pouce et son rapport à P2 + P3 de l'index dans la
+marge de chaque ligne** ; étiquettes dans la marge grise. Le pouce n'est pas rallongé (§ 24.1) : il est identique dans
+les deux colonnes.
+
+### 24.6 Commandes, tests
+
+- `python -m fr3d.checks.mesure_pouce_enroule --processus 9` (61,8 s, lancé sur `3053e61`) ;
+  `python -m fr3d.checks.mesure_eventail --processus 9 --jeu retenu` (27,6 s) ; `python -m fr3d.checks.eventail_photo`.
+- `python -m pytest tests/test_pouce_enroule.py tests/test_eventail.py tests/test_pivot_mobile.py
+  tests/test_pivot_aligne.py tests/test_arche_flexion.py -q` : **19 passed, 4 xfailed** (le rapport du pouce, le
+  recouvrement, le contour, le manchon).
+
+### 24.7 Ce que Pepper doit trancher
+
+1. **Le pouce** : Buchholz donne 1,475 ; Tony mesure 1,235 sur sa main. Raccourcir P1 + P2 du pouce (~1,2 cm à main
+   égale, sur un rapport publié calé sur Tony) — l'inverse de ce que Tony dit voir sur les planches — ou garder
+   Buchholz ? Et sur quelle image, quel segment, Tony lit-il un pouce plus court ?
+2. **k = 31° casse l'opposition vers l'auriculaire** (1,20 cm). Garder 31° (photo + jeu) et chercher l'opposition
+   ailleurs (MC1, pivot de l'éventail sur la tête de chaque métacarpien, découpage de la paume), ou revenir à 10° ?
+3. **Le recouvrement** est nul sur toute la plage IPP × IPD, avant et après : la pose du pouce (celle de l'opposition)
+   n'est pas celle des photos. Faut-il une pose du pouce « des photos » distincte de l'opposition ?
+4. **Les proportions de k** : la photo met l'annulaire presque avec l'auriculaire (−0,39 à −0,44 k), B5 à −0,25 k.
