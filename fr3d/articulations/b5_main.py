@@ -323,11 +323,11 @@ class Parametres:
     # (FR3DV2-27 § 13.2). Répartition : PAS DE SOURCE (§ 13.3), calibrée sur la pince par la règle de FR3DV2-26 § 10.10
     # (A = A0 + 5°, A0 = la plus petite butée où la pince sans marge est en face aux trois longueurs ; adduction = 42 − A
     # ≥ 7,5°). FR3DV2-27 § 17.1 : la règle REFAITE SANS LOI DE COUPLAGE, sur les axes de Crisco ci-dessous (H2 = 0°,
-    # hypothèse) — `fr3d.checks.mesure_partage_abduction` : A0 = 20° (la plus petite butée), donc 27° garde 7° au-dessus
-    # de A0 (la règle stricte donnerait 25 / 17°) ; sensibilité H2 : +30° -> A0 16°, −30° -> aucune pince jusqu'à 30°.
-    # Partage retenu : 27 / 15° (test `test_partage_abduction_27_15_sans_loi`). L'ancien A0 = 22° (mesuré avec la loi
-    # ψ = 0,5·φ + 0,5·α et les axes de Hollister, FR3DV2-26 § 10.12) n'est plus une justification.
-    butees_cmc: tuple = (("flexion", 26.5), ("extension", 26.5), ("abduction", 27.0), ("adduction", 15.0))
+    # hypothèse) — `fr3d.checks.mesure_partage_abduction` : A0 = 20° ; sensibilité H2 : +30° -> A0 16°, −30° -> aucune
+    # pince jusqu'à 30°. FR3DV2-27 § 18.1 : la règle STRICTE est appliquée — A = A0 + 5 = 25°, adduction 42 − 25 = 17°
+    # (test `test_partage_abduction_25_17_regle_stricte_sans_loi`). L'ancien 27 / 15° venait de A0 = 22° mesuré avec la
+    # loi ψ = 0,5·φ + 0,5·α et les axes de Hollister (FR3DV2-26 § 10.12) : n'est plus une justification.
+    butees_cmc: tuple = (("flexion", 26.5), ("extension", 26.5), ("abduction", 25.0), ("adduction", 17.0))
     # FR3DV2-27 § 16.3 : PLUS DE LOI DE COUPLAGE. La rotation axiale du 1ᵉʳ métacarpien n'est ni un degré de liberté ni
     # une loi : c'est la rotation CONJOINTE produite par les deux axes publiés de Crisco 2015 (ci-dessous), dont
     # l'élévation hors du plan articulaire du trapèze porte le couplage publié — flexion ET abduction -> rotation

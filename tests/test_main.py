@@ -724,22 +724,24 @@ class TestMesureCombinee(unittest.TestCase):
         self.assertAlmostEqual(hi, 3.44, places=9)
 
     def test_residu_restant_au_maximum_legitime(self):
-        """FR3DV2-27 § 16.6 (axes de Crisco dans B5) : annulaire non atteint aux trois longueurs (1,29-1,44 cm), bloqué
-        par les bornes hautes de flexion et d'abduction de CMC du domaine réduit ; auriculaire exact à × 1,0 et × 1,1,
-        0,32 cm à × 0,9. La rotation axiale conjointe n'est sur aucune borne (pas de borne : § 16.2)."""
+        """FR3DV2-27 § 16.6 (axes de Crisco dans B5), § 18.1 (25 / 17) : annulaire non atteint aux trois longueurs
+        (1,48-1,57 cm ; 1,29-1,44 cm à 27 / 15), bloqué par la borne haute d'abduction de CMC du domaine réduit (20°) aux
+        trois longueurs, et par celle de flexion à × 0,9 et × 1,0 ; auriculaire exact à × 1,0 et × 1,1, 0,45 cm à × 0,9
+        (0,32 à 27 / 15). La rotation axiale conjointe n'est sur aucune borne (pas de borne : § 16.2)."""
         for k in ("x0.9", "x1.0", "x1.1"):
             s = self.m["resultats"]["annulaire"][k]["maximum_legitime_marge_5"]
             self.assertFalse(s["exacte"])
-            self.assertTrue(1.2 < s["residu_cm"] < 1.5, (k, s["residu_cm"]))
+            self.assertTrue(1.4 < s["residu_cm"] < 1.6, (k, s["residu_cm"]))
             b = s["bornes_pouce"]
-            self.assertEqual((b["cmc_flexion"]["sur_borne"], b["cmc_flexion"]["bloque"]), ("haute", True))
+            if k != "x1.1":
+                self.assertEqual((b["cmc_flexion"]["sur_borne"], b["cmc_flexion"]["bloque"]), ("haute", True))
             self.assertEqual((b["cmc_abduction"]["sur_borne"], b["cmc_abduction"]["bloque"]), ("haute", True))
             self.assertFalse(b["cmc_rotation_axiale"]["bloque"])
             self.assertIsNone(b["cmc_rotation_axiale"]["domaine_deg"])
         au = self.m["resultats"]["auriculaire"]
         self.assertTrue(au["x1.0"]["maximum_legitime_marge_5"]["exacte"])
         self.assertTrue(au["x1.1"]["maximum_legitime_marge_5"]["exacte"])
-        self.assertAlmostEqual(au["x0.9"]["maximum_legitime_marge_5"]["residu_cm"], 0.32, delta=0.01)
+        self.assertAlmostEqual(au["x0.9"]["maximum_legitime_marge_5"]["residu_cm"], 0.45, delta=0.01)
 
     def test_b5_inchange(self):
         """§ 13.4 : la mesure est refaite sur les butées du § 13.2 (arcs de Cooney 1981) ; § 16.6 : axes de Crisco."""
