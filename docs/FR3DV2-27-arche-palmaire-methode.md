@@ -1388,3 +1388,60 @@ pronation / supination autour d'elle.
 | flexion-extension | 53° (Cooney) | ±26,5° (symétrique) | **pas de source** — inchangée |
 | abduction-adduction | 42° (Cooney, § 13.2) | 27° / 15° (27 = A₀ + 5, calibré sur la pince ; 15 = le reste) | **pas de source** — règle inchangée |
 | pronation-supination | 17° (Cooney, § 13.2) | ±8,5° (symétrique, le domaine du code est symétrique) | **pas de source** |
+
+### 13.4 La mesure combinée refaite (après § 13.1 à § 13.3 seulement)
+
+`python -m fr3d.checks.mesure_arche combinee --processus 12` -> `fr3d/articulations/mesures_arche_combinee.json`
+(49 s, au commit `2d98864`) : même script, même solveur, β = 90°, arche à la source **marge comprise** — domaine de
+recherche CMC 4 **(0 ; 3,44)**, CMC 5 **(0 ; 22,30)** (§ 13.1 ; la borne haute, l'angle posé, n'a pas changé) ; pouce :
+butées du § 13.2 (abduction [−10 ; +22]° de recherche au lieu de [−13 ; +22]°, pronation ±8,5°).
+
+| doigt (CMC) | × | arche | **résidu restant** (cm) | § 12.3 | vecteur (u ; v ; w) cm | face à face | **DDL qui bloque** (borne, pente cm/°) |
+|---|---|---|---|---|---|---|---|
+| annulaire (CMC 4) | 0,9 | 3,44° | **2,052** | 2,050 | (+0,03 ; −1,61 ; −1,27) | 81,7° | **flexion de CMC, borne haute 21,5°** (−0,066) ; puis abduction, borne haute 22° (−0,033) |
+| annulaire (CMC 4) | 1,0 | 3,44° | **1,935** | 1,948 | (+0,08 ; −1,40 ; −1,33) | 81,5° | **flexion de CMC, 21,5°** (−0,067) ; puis abduction, 22° (−0,044) |
+| annulaire (CMC 4) | 1,1 | 3,44° | **1,842** | 1,847 | (+0,12 ; −1,20 ; −1,39) | 81,3° | **flexion de CMC, 21,5°** (−0,064) ; puis abduction, 22° (−0,057) |
+| auriculaire (CMC 5) | 0,9 | 22,30° | **1,031** | 1,032 | (+0,02 ; −0,92 ; −0,46) | 61,3° | **flexion de CMC, 21,5°** (−0,071) ; puis abduction, 22° (−0,015) |
+| auriculaire (CMC 5) | 1,0 | 22,30° | **0,594** | 0,595 | (+0,10 ; −0,56 ; −0,17) | 64,1° | **flexion de CMC, 21,5°** (−0,098) ; puis abduction, 22° (−0,020) |
+| auriculaire (CMC 5) | 1,1 | 22,30° | **0,163** | 0,163 | (+0,09 ; −0,12 ; −0,06) | 65,5° | **flexion de CMC, 21,5°** (−0,092) ; puis abduction, 22° (−0,047) |
+
+- **Annulaire : 1,84 à 2,05 cm restent**, bloqué d'abord par la **flexion de CMC sur sa borne haute de recherche
+  (21,5° = 26,5 − 5)**, ensuite par l'abduction (22° = 27 − 5). Le manque est en **−v et −w** (position) ; le face à
+  face (81°) est tenu.
+- **Auriculaire : rien n'a régressé** (écarts ≤ 0,013 cm, venus des départs du solveur, § 13.2) : 0,16 à 1,03 cm, mêmes
+  bornes bloquantes.
+- **Pronation** : ψ = 21,75° dans les six cas, **13,25° au-delà** de la borne sourcée ±8,5° ; elle n'est pas une
+  inconnue, donc pas un bloquant au sens de `lecture_kkt` — mais la pose est hors butée.
+- Lecture secondaire (arche à la butée source, sans marge) : annulaire 1,546 / 1,409 / 1,306 cm ; auriculaire 0,515 cm
+  à × 0,9, **exacte** à × 1,0 et × 1,1 (face 59,1° / 58,4°) — **mais ces deux poses exactes ont ψ = 21,57° et 18,49°,
+  hors de ±8,5°** : elles ne passent plus le contrôle des butées (`manquements_hors_interpenetration`).
+- Interpénétration, à part : inchangée (la plaque `paume` seule).
+
+Pas de conclusion sur l'annulaire ici (consigne) : le chiffre est publié.
+
+### 13.5 Ce que la pronation sourcée casse dans les tests (constaté, pas absorbé)
+
+`python -m pytest -q tests/test_main.py` au commit `2d98864` -> **`2 failed, 67 passed, 2 xfailed in 584.94s`**. Les
+deux échecs attendus (lignes 482 et 491) restent en échec attendu ; **deux échecs nouveaux**, tous deux la pronation :
+
+- `TestPoingPince.test_pince_dans_les_butees` (ligne 239) : `['pouce_cmc_pronation = 19.332° hors de [-8.5 ; 8.5]°
+  (butée haute)'] != []` à × 0,9 — **la pince n'est plus dans ses butées**. (L'assertion d'interpénétration qui suit,
+  ligne 240, n'est plus atteinte ; la pose étant identique au millième, elle n'a pas de raison de changer.)
+- `TestPronation.test_borne_atteinte_dans_les_butees` (ligne 267) : `26.75 not less than or equal to 8.500000001` —
+  **la loi de couplage sort de sa borne** sur le domaine de la CMC.
+
+**Non modifiés, volontairement** : ni la loi (kf, ka), ni la borne, ni ces deux tests, ni aucun marqueur. Ils
+montrent l'incompatibilité : avec les coefficients actuels (non sourcés), ψ = 17° est atteint dès φ + α = 34°, et la
+pince elle-même demande φ + α ≈ 37-39°. Même effet attendu au build : `build.py` (B5 5) signale `pronation max 26.75° >
+borne 8.5°` (non lancé : consigne « pas de build complet »).
+
+### 13.6 Commits et tests
+
+- `e9c20ca` (§ 13.1) ; `2d98864` (§ 13.2-13.3, `mesure_butees_source`) ; le commit de ce paragraphe (§ 13.4-13.6,
+  `mesures_arche_combinee.json` refait).
+- `python -m pytest -q tests/test_main.py` -> `2 failed, 67 passed, 2 xfailed` (§ 13.5) ; après la mesure combinée
+  refaite, `-k "TestMesureCombinee or TestDomaineArche or TestButeesPouceCooney or test_partage or test_marge_lue"` ->
+  `14 passed`.
+- `python -m pytest -q tests/test_empreinte_enveloppes.py` -> `24 passed in 63.19s`.
+- Non touchés : géométrie d'arche, enveloppes, `mesures_b5.json`, MCP de l'auriculaire (0,87), pince, marge 0,21 cm,
+  jeu 0,03 cm, plancher 0,10 cm, marqueurs 482 / 491. Pas de build complet.

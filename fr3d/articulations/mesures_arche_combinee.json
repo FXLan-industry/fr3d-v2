@@ -3,7 +3,7 @@
  "mesure": "combinee",
  "section": "docs/FR3DV2-27-arche-palmaire-methode.md § 7",
  "nature": "mesure seule : B5, ses paramètres, ses butées et ses marqueurs ne sont pas modifiés",
- "b5_au_commit": "3ae1faa564268cea1d325a334619a765bdf309a9",
+ "b5_au_commit": "2d98864dc9cedfc10688acaeb3cac771668b0d27",
  "commande": "python -m fr3d.checks.mesure_arche combinee --processus N",
  "parametres": {
   "longueur_main_cm": 18.1831,
@@ -22,7 +22,7 @@
    "flexion": 26.5,
    "extension": 26.5,
    "abduction": 27.0,
-   "adduction": 18.0
+   "adduction": 15.0
   },
   "kf_ka": [
    0.5,
@@ -39,11 +39,11 @@
  "marge_arche_deg": 5.0,
  "domaine_de_recherche_arche_deg": {
   "annulaire": [
-   5.0,
+   0.0,
    3.4399999999999995
   ],
   "auriculaire": [
-   5.0,
+   0.0,
    22.3
   ]
  },
@@ -51,30 +51,30 @@
  "resultats": {
   "annulaire": {
    "x0.9": {
-    "lecture_a_la_butee_source_sans_marge": {
+    "maximum_legitime_marge_5": {
      "ok": false,
      "exacte": false,
-     "residu_cm": 1.557888,
+     "residu_cm": 2.052067,
      "doigt": "annulaire",
-     "t_index_deg": 47.577,
+     "t_index_deg": 48.132,
      "cmc_flexion_deg": 21.5,
      "cmc_abduction_deg": 22.0,
-     "flexion_pouce_deg": 33.973,
+     "flexion_pouce_deg": 36.648,
      "angles_index_deg": {
-      "mcp": 42.82,
-      "ipp": 47.58,
-      "ipd": 33.3
+      "mcp": 43.32,
+      "ipp": 48.13,
+      "ipd": 33.69
      },
      "angles_pouce_deg": {
-      "pouce_mcp": 33.97,
-      "pouce_ip": 45.3
+      "pouce_mcp": 36.65,
+      "pouce_ip": 48.86
      },
-     "distance_bouts_cm": 0.9322,
-     "face_a_face_deg": 79.95,
+     "distance_bouts_cm": 1.3926,
+     "face_a_face_deg": 81.68,
      "residu_vecteur_uvw_cm": {
-      "u": 0.0855,
-      "v": -1.2108,
-      "w": -0.9765
+      "u": 0.0257,
+      "v": -1.6111,
+      "w": -1.2707
      },
      "bornes_actives": [
       "cmc_flexion = 21.5° (borne haute 21.5°)",
@@ -90,7 +90,7 @@
        21.5
       ],
       "cmc_abduction": [
-       -13.0,
+       -10.0,
        22.0
       ],
       "flexion_pouce": [
@@ -102,16 +102,16 @@
       "flexion": 5.0,
       "extension": 48.0,
       "abduction": 5.0,
-      "adduction": 40.0
+      "adduction": 37.0
      },
      "bornes_pouce": {
       "t_doigt": {
-       "valeur_deg": 47.577,
+       "valeur_deg": 48.132,
        "bornes_recherche_deg": [
         0.0,
         100.5
        ],
-       "d_residu_cm_par_deg": 0.00993,
+       "d_residu_cm_par_deg": -0.00157,
        "sur_borne": null,
        "bloque": false
       },
@@ -121,27 +121,27 @@
         -21.5,
         21.5
        ],
-       "d_residu_cm_par_deg": -0.06875,
+       "d_residu_cm_par_deg": -0.06621,
        "sur_borne": "haute",
        "bloque": true
       },
       "cmc_abduction": {
        "valeur_deg": 22.0,
        "bornes_recherche_deg": [
-        -13.0,
+        -10.0,
         22.0
        ],
-       "d_residu_cm_par_deg": -0.0391,
+       "d_residu_cm_par_deg": -0.03273,
        "sur_borne": "haute",
        "bloque": true
       },
       "flexion_pouce": {
-       "valeur_deg": 33.973,
+       "valeur_deg": 36.648,
        "bornes_recherche_deg": [
         0.0,
         60.375
        ],
-       "d_residu_cm_par_deg": -0.02178,
+       "d_residu_cm_par_deg": -0.01038,
        "sur_borne": null,
        "bloque": false
       },
@@ -149,19 +149,19 @@
        "valeur_deg": 21.75,
        "nature": "couplée (loi ψ = kf·φ + ka·α), pas une inconnue",
        "domaine_deg": [
-        -27.0,
-        27.0
+        -8.5,
+        8.5
        ],
-       "marge_a_la_butee_deg": 5.25,
+       "marge_a_la_butee_deg": -13.25,
        "sur_borne": null,
        "bloque": false
       }
      },
      "manquements_hors_interpenetration": [
-      "non atteinte (résidu 1.557888 cm)"
+      "non atteinte (résidu 2.052067 cm)"
      ],
      "arche_deg": {
-      "annulaire": 8.44
+      "annulaire": 3.44
      },
      "interpenetrations_a_part": {
       "toutes": [
@@ -171,32 +171,32 @@
        "FR2_sq_main_annulaire_mc.L / FR2_sq_main_paume.L"
       ]
      },
-     "duree_s": 7.5
+     "duree_s": 8.2
     },
-    "maximum_legitime_marge_5": {
+    "lecture_a_la_butee_source_sans_marge": {
      "ok": false,
      "exacte": false,
-     "residu_cm": 2.050457,
+     "residu_cm": 1.546283,
      "doigt": "annulaire",
-     "t_index_deg": 47.929,
+     "t_index_deg": 47.431,
      "cmc_flexion_deg": 21.5,
      "cmc_abduction_deg": 22.0,
-     "flexion_pouce_deg": 36.998,
+     "flexion_pouce_deg": 34.675,
      "angles_index_deg": {
-      "mcp": 43.14,
-      "ipp": 47.93,
-      "ipd": 33.55
+      "mcp": 42.69,
+      "ipp": 47.43,
+      "ipd": 33.2
      },
      "angles_pouce_deg": {
-      "pouce_mcp": 37.0,
-      "pouce_ip": 49.33
+      "pouce_mcp": 34.68,
+      "pouce_ip": 46.23
      },
-     "distance_bouts_cm": 1.3921,
-     "face_a_face_deg": 81.66,
+     "distance_bouts_cm": 0.9124,
+     "face_a_face_deg": 79.61,
      "residu_vecteur_uvw_cm": {
-      "u": -0.0415,
-      "v": -1.5827,
-      "w": -1.303
+      "u": 0.0095,
+      "v": -1.1471,
+      "w": -1.0368
      },
      "bornes_actives": [
       "cmc_flexion = 21.5° (borne haute 21.5°)",
@@ -212,7 +212,7 @@
        21.5
       ],
       "cmc_abduction": [
-       -13.0,
+       -10.0,
        22.0
       ],
       "flexion_pouce": [
@@ -224,16 +224,16 @@
       "flexion": 5.0,
       "extension": 48.0,
       "abduction": 5.0,
-      "adduction": 40.0
+      "adduction": 37.0
      },
      "bornes_pouce": {
       "t_doigt": {
-       "valeur_deg": 47.929,
+       "valeur_deg": 47.431,
        "bornes_recherche_deg": [
         0.0,
         100.5
        ],
-       "d_residu_cm_par_deg": -0.00778,
+       "d_residu_cm_par_deg": -0.0,
        "sur_borne": null,
        "bloque": false
       },
@@ -243,27 +243,27 @@
         -21.5,
         21.5
        ],
-       "d_residu_cm_par_deg": -0.06356,
+       "d_residu_cm_par_deg": -0.06256,
        "sur_borne": "haute",
        "bloque": true
       },
       "cmc_abduction": {
        "valeur_deg": 22.0,
        "bornes_recherche_deg": [
-        -13.0,
+        -10.0,
         22.0
        ],
-       "d_residu_cm_par_deg": -0.03158,
+       "d_residu_cm_par_deg": -0.03797,
        "sur_borne": "haute",
        "bloque": true
       },
       "flexion_pouce": {
-       "valeur_deg": 36.998,
+       "valeur_deg": 34.675,
        "bornes_recherche_deg": [
         0.0,
         60.375
        ],
-       "d_residu_cm_par_deg": -0.00428,
+       "d_residu_cm_par_deg": -0.00914,
        "sur_borne": null,
        "bloque": false
       },
@@ -271,19 +271,19 @@
        "valeur_deg": 21.75,
        "nature": "couplée (loi ψ = kf·φ + ka·α), pas une inconnue",
        "domaine_deg": [
-        -27.0,
-        27.0
+        -8.5,
+        8.5
        ],
-       "marge_a_la_butee_deg": 5.25,
+       "marge_a_la_butee_deg": -13.25,
        "sur_borne": null,
        "bloque": false
       }
      },
      "manquements_hors_interpenetration": [
-      "non atteinte (résidu 2.050457 cm)"
+      "non atteinte (résidu 1.546283 cm)"
      ],
      "arche_deg": {
-      "annulaire": 3.44
+      "annulaire": 8.44
      },
      "interpenetrations_a_part": {
       "toutes": [
@@ -300,27 +300,27 @@
     "maximum_legitime_marge_5": {
      "ok": false,
      "exacte": false,
-     "residu_cm": 1.948364,
+     "residu_cm": 1.935492,
      "doigt": "annulaire",
-     "t_index_deg": 49.285,
+     "t_index_deg": 49.147,
      "cmc_flexion_deg": 21.5,
      "cmc_abduction_deg": 22.0,
-     "flexion_pouce_deg": 34.312,
+     "flexion_pouce_deg": 35.151,
      "angles_index_deg": {
-      "mcp": 44.36,
-      "ipp": 49.28,
-      "ipd": 34.5
+      "mcp": 44.23,
+      "ipp": 49.15,
+      "ipd": 34.4
      },
      "angles_pouce_deg": {
-      "pouce_mcp": 34.31,
-      "pouce_ip": 45.75
+      "pouce_mcp": 35.15,
+      "pouce_ip": 46.87
      },
-     "distance_bouts_cm": 1.2639,
-     "face_a_face_deg": 81.77,
+     "distance_bouts_cm": 1.2446,
+     "face_a_face_deg": 81.52,
      "residu_vecteur_uvw_cm": {
-      "u": 0.1725,
-      "v": -1.4829,
-      "w": -1.2519
+      "u": 0.0794,
+      "v": -1.3994,
+      "w": -1.3348
      },
      "bornes_actives": [
       "cmc_flexion = 21.5° (borne haute 21.5°)",
@@ -336,7 +336,7 @@
        21.5
       ],
       "cmc_abduction": [
-       -13.0,
+       -10.0,
        22.0
       ],
       "flexion_pouce": [
@@ -348,16 +348,16 @@
       "flexion": 5.0,
       "extension": 48.0,
       "abduction": 5.0,
-      "adduction": 40.0
+      "adduction": 37.0
      },
      "bornes_pouce": {
       "t_doigt": {
-       "valeur_deg": 49.285,
+       "valeur_deg": 49.147,
        "bornes_recherche_deg": [
         0.0,
         100.5
        ],
-       "d_residu_cm_par_deg": 0.01073,
+       "d_residu_cm_par_deg": -0.00036,
        "sur_borne": null,
        "bloque": false
       },
@@ -367,27 +367,27 @@
         -21.5,
         21.5
        ],
-       "d_residu_cm_par_deg": -0.07402,
+       "d_residu_cm_par_deg": -0.06657,
        "sur_borne": "haute",
        "bloque": true
       },
       "cmc_abduction": {
        "valeur_deg": 22.0,
        "bornes_recherche_deg": [
-        -13.0,
+        -10.0,
         22.0
        ],
-       "d_residu_cm_par_deg": -0.0456,
+       "d_residu_cm_par_deg": -0.04431,
        "sur_borne": "haute",
        "bloque": true
       },
       "flexion_pouce": {
-       "valeur_deg": 34.312,
+       "valeur_deg": 35.151,
        "bornes_recherche_deg": [
         0.0,
         60.375
        ],
-       "d_residu_cm_par_deg": -0.02201,
+       "d_residu_cm_par_deg": -0.00688,
        "sur_borne": null,
        "bloque": false
       },
@@ -395,16 +395,16 @@
        "valeur_deg": 21.75,
        "nature": "couplée (loi ψ = kf·φ + ka·α), pas une inconnue",
        "domaine_deg": [
-        -27.0,
-        27.0
+        -8.5,
+        8.5
        ],
-       "marge_a_la_butee_deg": 5.25,
+       "marge_a_la_butee_deg": -13.25,
        "sur_borne": null,
        "bloque": false
       }
      },
      "manquements_hors_interpenetration": [
-      "non atteinte (résidu 1.948364 cm)"
+      "non atteinte (résidu 1.935492 cm)"
      ],
      "arche_deg": {
       "annulaire": 3.44
@@ -417,32 +417,32 @@
        "FR2_sq_main_annulaire_mc.L / FR2_sq_main_paume.L"
       ]
      },
-     "duree_s": 8.0
+     "duree_s": 8.9
     },
     "lecture_a_la_butee_source_sans_marge": {
      "ok": false,
      "exacte": false,
-     "residu_cm": 1.412323,
+     "residu_cm": 1.408987,
      "doigt": "annulaire",
-     "t_index_deg": 48.557,
+     "t_index_deg": 48.401,
      "cmc_flexion_deg": 21.5,
      "cmc_abduction_deg": 22.0,
-     "flexion_pouce_deg": 32.676,
+     "flexion_pouce_deg": 33.122,
      "angles_index_deg": {
-      "mcp": 43.7,
-      "ipp": 48.56,
-      "ipd": 33.99
+      "mcp": 43.56,
+      "ipp": 48.4,
+      "ipd": 33.88
      },
      "angles_pouce_deg": {
-      "pouce_mcp": 32.68,
-      "pouce_ip": 43.57
+      "pouce_mcp": 33.12,
+      "pouce_ip": 44.16
      },
-     "distance_bouts_cm": 0.7348,
-     "face_a_face_deg": 79.78,
+     "distance_bouts_cm": 0.7291,
+     "face_a_face_deg": 79.67,
      "residu_vecteur_uvw_cm": {
-      "u": 0.1179,
-      "v": -0.954,
-      "w": -1.0347
+      "u": 0.0511,
+      "v": -0.906,
+      "w": -1.0779
      },
      "bornes_actives": [
       "cmc_flexion = 21.5° (borne haute 21.5°)",
@@ -458,7 +458,7 @@
        21.5
       ],
       "cmc_abduction": [
-       -13.0,
+       -10.0,
        22.0
       ],
       "flexion_pouce": [
@@ -470,16 +470,16 @@
       "flexion": 5.0,
       "extension": 48.0,
       "abduction": 5.0,
-      "adduction": 40.0
+      "adduction": 37.0
      },
      "bornes_pouce": {
       "t_doigt": {
-       "valeur_deg": 48.557,
+       "valeur_deg": 48.401,
        "bornes_recherche_deg": [
         0.0,
         100.5
        ],
-       "d_residu_cm_par_deg": 0.01276,
+       "d_residu_cm_par_deg": 0.0022,
        "sur_borne": null,
        "bloque": false
       },
@@ -489,27 +489,27 @@
         -21.5,
         21.5
        ],
-       "d_residu_cm_par_deg": -0.06302,
+       "d_residu_cm_par_deg": -0.05723,
        "sur_borne": "haute",
        "bloque": true
       },
       "cmc_abduction": {
        "valeur_deg": 22.0,
        "bornes_recherche_deg": [
-        -13.0,
+        -10.0,
         22.0
        ],
-       "d_residu_cm_par_deg": -0.05401,
+       "d_residu_cm_par_deg": -0.05239,
        "sur_borne": "haute",
        "bloque": true
       },
       "flexion_pouce": {
-       "valeur_deg": 32.676,
+       "valeur_deg": 33.122,
        "bornes_recherche_deg": [
         0.0,
         60.375
        ],
-       "d_residu_cm_par_deg": -0.01056,
+       "d_residu_cm_par_deg": 0.00087,
        "sur_borne": null,
        "bloque": false
       },
@@ -517,16 +517,16 @@
        "valeur_deg": 21.75,
        "nature": "couplée (loi ψ = kf·φ + ka·α), pas une inconnue",
        "domaine_deg": [
-        -27.0,
-        27.0
+        -8.5,
+        8.5
        ],
-       "marge_a_la_butee_deg": 5.25,
+       "marge_a_la_butee_deg": -13.25,
        "sur_borne": null,
        "bloque": false
       }
      },
      "manquements_hors_interpenetration": [
-      "non atteinte (résidu 1.412323 cm)"
+      "non atteinte (résidu 1.408987 cm)"
      ],
      "arche_deg": {
       "annulaire": 8.44
@@ -539,34 +539,34 @@
        "FR2_sq_main_annulaire_mc.L / FR2_sq_main_paume.L"
       ]
      },
-     "duree_s": 8.5
+     "duree_s": 9.7
     }
    },
    "x1.1": {
     "maximum_legitime_marge_5": {
      "ok": false,
      "exacte": false,
-     "residu_cm": 1.847337,
+     "residu_cm": 1.841977,
      "doigt": "annulaire",
-     "t_index_deg": 50.117,
+     "t_index_deg": 49.954,
      "cmc_flexion_deg": 21.5,
      "cmc_abduction_deg": 22.0,
-     "flexion_pouce_deg": 33.292,
+     "flexion_pouce_deg": 33.882,
      "angles_index_deg": {
-      "mcp": 45.11,
-      "ipp": 50.12,
-      "ipd": 35.08
+      "mcp": 44.96,
+      "ipp": 49.95,
+      "ipd": 34.97
      },
      "angles_pouce_deg": {
-      "pouce_mcp": 33.29,
-      "pouce_ip": 44.39
+      "pouce_mcp": 33.88,
+      "pouce_ip": 45.18
      },
-     "distance_bouts_cm": 1.1278,
-     "face_a_face_deg": 81.3,
+     "distance_bouts_cm": 1.1208,
+     "face_a_face_deg": 81.25,
      "residu_vecteur_uvw_cm": {
-      "u": 0.2109,
-      "v": -1.2702,
-      "w": -1.3247
+      "u": 0.124,
+      "v": -1.202,
+      "w": -1.3902
      },
      "bornes_actives": [
       "cmc_flexion = 21.5° (borne haute 21.5°)",
@@ -582,7 +582,7 @@
        21.5
       ],
       "cmc_abduction": [
-       -13.0,
+       -10.0,
        22.0
       ],
       "flexion_pouce": [
@@ -594,16 +594,16 @@
       "flexion": 5.0,
       "extension": 48.0,
       "abduction": 5.0,
-      "adduction": 40.0
+      "adduction": 37.0
      },
      "bornes_pouce": {
       "t_doigt": {
-       "valeur_deg": 50.117,
+       "valeur_deg": 49.954,
        "bornes_recherche_deg": [
         0.0,
         100.5
        ],
-       "d_residu_cm_par_deg": 0.01238,
+       "d_residu_cm_par_deg": 0.00067,
        "sur_borne": null,
        "bloque": false
       },
@@ -613,27 +613,27 @@
         -21.5,
         21.5
        ],
-       "d_residu_cm_par_deg": -0.07102,
+       "d_residu_cm_par_deg": -0.06394,
        "sur_borne": "haute",
        "bloque": true
       },
       "cmc_abduction": {
        "valeur_deg": 22.0,
        "bornes_recherche_deg": [
-        -13.0,
+        -10.0,
         22.0
        ],
-       "d_residu_cm_par_deg": -0.05887,
+       "d_residu_cm_par_deg": -0.05718,
        "sur_borne": "haute",
        "bloque": true
       },
       "flexion_pouce": {
-       "valeur_deg": 33.292,
+       "valeur_deg": 33.882,
        "bornes_recherche_deg": [
         0.0,
         60.375
        ],
-       "d_residu_cm_par_deg": -0.01427,
+       "d_residu_cm_par_deg": -0.00022,
        "sur_borne": null,
        "bloque": false
       },
@@ -641,16 +641,16 @@
        "valeur_deg": 21.75,
        "nature": "couplée (loi ψ = kf·φ + ka·α), pas une inconnue",
        "domaine_deg": [
-        -27.0,
-        27.0
+        -8.5,
+        8.5
        ],
-       "marge_a_la_butee_deg": 5.25,
+       "marge_a_la_butee_deg": -13.25,
        "sur_borne": null,
        "bloque": false
       }
      },
      "manquements_hors_interpenetration": [
-      "non atteinte (résidu 1.847337 cm)"
+      "non atteinte (résidu 1.841977 cm)"
      ],
      "arche_deg": {
       "annulaire": 3.44
@@ -663,32 +663,32 @@
        "FR2_sq_main_annulaire_mc.L / FR2_sq_main_paume.L"
       ]
      },
-     "duree_s": 11.7
+     "duree_s": 11.5
     },
     "lecture_a_la_butee_source_sans_marge": {
      "ok": false,
      "exacte": false,
-     "residu_cm": 1.348387,
+     "residu_cm": 1.306071,
      "doigt": "annulaire",
-     "t_index_deg": 49.912,
+     "t_index_deg": 49.462,
      "cmc_flexion_deg": 21.5,
      "cmc_abduction_deg": 22.0,
-     "flexion_pouce_deg": 30.124,
+     "flexion_pouce_deg": 31.186,
      "angles_index_deg": {
-      "mcp": 44.92,
-      "ipp": 49.91,
-      "ipd": 34.94
+      "mcp": 44.52,
+      "ipp": 49.46,
+      "ipd": 34.62
      },
      "angles_pouce_deg": {
-      "pouce_mcp": 30.12,
-      "pouce_ip": 40.17
+      "pouce_mcp": 31.19,
+      "pouce_ip": 41.58
      },
-     "distance_bouts_cm": 0.6257,
-     "face_a_face_deg": 79.62,
+     "distance_bouts_cm": 0.5773,
+     "face_a_face_deg": 79.61,
      "residu_vecteur_uvw_cm": {
-      "u": 0.3877,
-      "v": -0.8962,
-      "w": -0.9299
+      "u": 0.2011,
+      "v": -0.7586,
+      "w": -1.044
      },
      "bornes_actives": [
       "cmc_flexion = 21.5° (borne haute 21.5°)",
@@ -704,7 +704,7 @@
        21.5
       ],
       "cmc_abduction": [
-       -13.0,
+       -10.0,
        22.0
       ],
       "flexion_pouce": [
@@ -716,16 +716,16 @@
       "flexion": 5.0,
       "extension": 48.0,
       "abduction": 5.0,
-      "adduction": 40.0
+      "adduction": 37.0
      },
      "bornes_pouce": {
       "t_doigt": {
-       "valeur_deg": 49.912,
+       "valeur_deg": 49.462,
        "bornes_recherche_deg": [
         0.0,
         100.5
        ],
-       "d_residu_cm_par_deg": 0.05925,
+       "d_residu_cm_par_deg": 0.02578,
        "sur_borne": null,
        "bloque": false
       },
@@ -735,27 +735,27 @@
         -21.5,
         21.5
        ],
-       "d_residu_cm_par_deg": -0.07347,
+       "d_residu_cm_par_deg": -0.05687,
        "sur_borne": "haute",
        "bloque": true
       },
       "cmc_abduction": {
        "valeur_deg": 22.0,
        "bornes_recherche_deg": [
-        -13.0,
+        -10.0,
         22.0
        ],
-       "d_residu_cm_par_deg": -0.07632,
+       "d_residu_cm_par_deg": -0.07229,
        "sur_borne": "haute",
        "bloque": true
       },
       "flexion_pouce": {
-       "valeur_deg": 30.124,
+       "valeur_deg": 31.186,
        "bornes_recherche_deg": [
         0.0,
         60.375
        ],
-       "d_residu_cm_par_deg": -0.03874,
+       "d_residu_cm_par_deg": -0.00412,
        "sur_borne": null,
        "bloque": false
       },
@@ -763,16 +763,16 @@
        "valeur_deg": 21.75,
        "nature": "couplée (loi ψ = kf·φ + ka·α), pas une inconnue",
        "domaine_deg": [
-        -27.0,
-        27.0
+        -8.5,
+        8.5
        ],
-       "marge_a_la_butee_deg": 5.25,
+       "marge_a_la_butee_deg": -13.25,
        "sur_borne": null,
        "bloque": false
       }
      },
      "manquements_hors_interpenetration": [
-      "non atteinte (résidu 1.348387 cm)"
+      "non atteinte (résidu 1.306071 cm)"
      ],
      "arche_deg": {
       "annulaire": 8.44
@@ -785,7 +785,7 @@
        "FR2_sq_main_annulaire_mc.L / FR2_sq_main_paume.L"
       ]
      },
-     "duree_s": 12.9
+     "duree_s": 14.0
     }
    }
   },
@@ -794,27 +794,27 @@
     "maximum_legitime_marge_5": {
      "ok": false,
      "exacte": false,
-     "residu_cm": 1.03198,
+     "residu_cm": 1.030838,
      "doigt": "auriculaire",
-     "t_index_deg": 45.856,
+     "t_index_deg": 45.933,
      "cmc_flexion_deg": 21.5,
      "cmc_abduction_deg": 22.0,
-     "flexion_pouce_deg": 44.734,
+     "flexion_pouce_deg": 45.076,
      "angles_index_deg": {
-      "mcp": 41.27,
-      "ipp": 45.86,
-      "ipd": 32.1
+      "mcp": 41.34,
+      "ipp": 45.93,
+      "ipd": 32.15
      },
      "angles_pouce_deg": {
-      "pouce_mcp": 44.73,
-      "pouce_ip": 59.64
+      "pouce_mcp": 45.08,
+      "pouce_ip": 60.1
      },
-     "distance_bouts_cm": 0.6631,
-     "face_a_face_deg": 61.48,
+     "distance_bouts_cm": 0.6509,
+     "face_a_face_deg": 61.32,
      "residu_vecteur_uvw_cm": {
-      "u": 0.0291,
-      "v": -0.9383,
-      "w": -0.4286
+      "u": 0.0151,
+      "v": -0.9221,
+      "w": -0.4606
      },
      "bornes_actives": [
       "cmc_flexion = 21.5° (borne haute 21.5°)",
@@ -830,7 +830,7 @@
        21.5
       ],
       "cmc_abduction": [
-       -13.0,
+       -10.0,
        22.0
       ],
       "flexion_pouce": [
@@ -842,16 +842,16 @@
       "flexion": 5.0,
       "extension": 48.0,
       "abduction": 5.0,
-      "adduction": 40.0
+      "adduction": 37.0
      },
      "bornes_pouce": {
       "t_doigt": {
-       "valeur_deg": 45.856,
+       "valeur_deg": 45.933,
        "bornes_recherche_deg": [
         0.0,
         100.5
        ],
-       "d_residu_cm_par_deg": 0.0053,
+       "d_residu_cm_par_deg": 0.00291,
        "sur_borne": null,
        "bloque": false
       },
@@ -861,27 +861,27 @@
         -21.5,
         21.5
        ],
-       "d_residu_cm_par_deg": -0.07406,
+       "d_residu_cm_par_deg": -0.07109,
        "sur_borne": "haute",
        "bloque": true
       },
       "cmc_abduction": {
        "valeur_deg": 22.0,
        "bornes_recherche_deg": [
-        -13.0,
+        -10.0,
         22.0
        ],
-       "d_residu_cm_par_deg": -0.01475,
+       "d_residu_cm_par_deg": -0.0152,
        "sur_borne": "haute",
        "bloque": true
       },
       "flexion_pouce": {
-       "valeur_deg": 44.734,
+       "valeur_deg": 45.076,
        "bornes_recherche_deg": [
         0.0,
         60.375
        ],
-       "d_residu_cm_par_deg": -0.00727,
+       "d_residu_cm_par_deg": -0.00122,
        "sur_borne": null,
        "bloque": false
       },
@@ -889,16 +889,16 @@
        "valeur_deg": 21.75,
        "nature": "couplée (loi ψ = kf·φ + ka·α), pas une inconnue",
        "domaine_deg": [
-        -27.0,
-        27.0
+        -8.5,
+        8.5
        ],
-       "marge_a_la_butee_deg": 5.25,
+       "marge_a_la_butee_deg": -13.25,
        "sur_borne": null,
        "bloque": false
       }
      },
      "manquements_hors_interpenetration": [
-      "non atteinte (résidu 1.03198 cm)"
+      "non atteinte (résidu 1.030838 cm)"
      ],
      "arche_deg": {
       "auriculaire": 22.3
@@ -913,32 +913,32 @@
        "FR2_sq_main_auriculaire_mcp_pont.L / FR2_sq_main_paume.L"
       ]
      },
-     "duree_s": 10.5
+     "duree_s": 10.4
     },
     "lecture_a_la_butee_source_sans_marge": {
      "ok": false,
      "exacte": false,
-     "residu_cm": 0.517837,
+     "residu_cm": 0.514569,
      "doigt": "auriculaire",
-     "t_index_deg": 46.156,
+     "t_index_deg": 46.165,
      "cmc_flexion_deg": 21.5,
      "cmc_abduction_deg": 22.0,
-     "flexion_pouce_deg": 44.184,
+     "flexion_pouce_deg": 44.281,
      "angles_index_deg": {
-      "mcp": 41.54,
+      "mcp": 41.55,
       "ipp": 46.16,
-      "ipd": 32.31
+      "ipd": 32.32
      },
      "angles_pouce_deg": {
-      "pouce_mcp": 44.18,
-      "pouce_ip": 58.91
+      "pouce_mcp": 44.28,
+      "pouce_ip": 59.04
      },
-     "distance_bouts_cm": 0.2691,
-     "face_a_face_deg": 57.65,
+     "distance_bouts_cm": 0.2628,
+     "face_a_face_deg": 57.6,
      "residu_vecteur_uvw_cm": {
-      "u": 0.1287,
-      "v": -0.4776,
-      "w": -0.1531
+      "u": 0.1225,
+      "v": -0.4728,
+      "w": -0.1621
      },
      "bornes_actives": [
       "cmc_flexion = 21.5° (borne haute 21.5°)",
@@ -954,7 +954,7 @@
        21.5
       ],
       "cmc_abduction": [
-       -13.0,
+       -10.0,
        22.0
       ],
       "flexion_pouce": [
@@ -966,16 +966,16 @@
       "flexion": 5.0,
       "extension": 48.0,
       "abduction": 5.0,
-      "adduction": 40.0
+      "adduction": 37.0
      },
      "bornes_pouce": {
       "t_doigt": {
-       "valeur_deg": 46.156,
+       "valeur_deg": 46.165,
        "bornes_recherche_deg": [
         0.0,
         100.5
        ],
-       "d_residu_cm_par_deg": 0.04516,
+       "d_residu_cm_par_deg": 0.04327,
        "sur_borne": null,
        "bloque": false
       },
@@ -985,27 +985,27 @@
         -21.5,
         21.5
        ],
-       "d_residu_cm_par_deg": -0.08373,
+       "d_residu_cm_par_deg": -0.08253,
        "sur_borne": "haute",
        "bloque": true
       },
       "cmc_abduction": {
        "valeur_deg": 22.0,
        "bornes_recherche_deg": [
-        -13.0,
+        -10.0,
         22.0
        ],
-       "d_residu_cm_par_deg": -0.01762,
+       "d_residu_cm_par_deg": -0.01792,
        "sur_borne": "haute",
        "bloque": true
       },
       "flexion_pouce": {
-       "valeur_deg": 44.184,
+       "valeur_deg": 44.281,
        "bornes_recherche_deg": [
         0.0,
         60.375
        ],
-       "d_residu_cm_par_deg": -0.03904,
+       "d_residu_cm_par_deg": -0.03584,
        "sur_borne": null,
        "bloque": false
       },
@@ -1013,16 +1013,16 @@
        "valeur_deg": 21.75,
        "nature": "couplée (loi ψ = kf·φ + ka·α), pas une inconnue",
        "domaine_deg": [
-        -27.0,
-        27.0
+        -8.5,
+        8.5
        ],
-       "marge_a_la_butee_deg": 5.25,
+       "marge_a_la_butee_deg": -13.25,
        "sur_borne": null,
        "bloque": false
       }
      },
      "manquements_hors_interpenetration": [
-      "non atteinte (résidu 0.517837 cm)"
+      "non atteinte (résidu 0.514569 cm)"
      ],
      "arche_deg": {
       "auriculaire": 27.3
@@ -1037,34 +1037,34 @@
        "FR2_sq_main_auriculaire_mcp_pont.L / FR2_sq_main_paume.L"
       ]
      },
-     "duree_s": 19.1
+     "duree_s": 18.5
     }
    },
    "x1.0": {
     "maximum_legitime_marge_5": {
      "ok": false,
      "exacte": false,
-     "residu_cm": 0.594778,
+     "residu_cm": 0.594469,
      "doigt": "auriculaire",
-     "t_index_deg": 45.96,
+     "t_index_deg": 45.993,
      "cmc_flexion_deg": 21.5,
      "cmc_abduction_deg": 22.0,
-     "flexion_pouce_deg": 40.886,
+     "flexion_pouce_deg": 40.912,
      "angles_index_deg": {
-      "mcp": 41.36,
-      "ipp": 45.96,
-      "ipd": 32.17
+      "mcp": 41.39,
+      "ipp": 45.99,
+      "ipd": 32.2
      },
      "angles_pouce_deg": {
-      "pouce_mcp": 40.89,
-      "pouce_ip": 54.51
+      "pouce_mcp": 40.91,
+      "pouce_ip": 54.55
      },
-     "distance_bouts_cm": 0.3239,
-     "face_a_face_deg": 64.12,
+     "distance_bouts_cm": 0.3202,
+     "face_a_face_deg": 64.1,
      "residu_vecteur_uvw_cm": {
-      "u": 0.0935,
-      "v": -0.5633,
-      "w": -0.1666
+      "u": 0.098,
+      "v": -0.5614,
+      "w": -0.1693
      },
      "bornes_actives": [
       "cmc_flexion = 21.5° (borne haute 21.5°)",
@@ -1080,7 +1080,7 @@
        21.5
       ],
       "cmc_abduction": [
-       -13.0,
+       -10.0,
        22.0
       ],
       "flexion_pouce": [
@@ -1092,16 +1092,16 @@
       "flexion": 5.0,
       "extension": 48.0,
       "abduction": 5.0,
-      "adduction": 40.0
+      "adduction": 37.0
      },
      "bornes_pouce": {
       "t_doigt": {
-       "valeur_deg": 45.96,
+       "valeur_deg": 45.993,
        "bornes_recherche_deg": [
         0.0,
         100.5
        ],
-       "d_residu_cm_par_deg": 0.03139,
+       "d_residu_cm_par_deg": 0.03295,
        "sur_borne": null,
        "bloque": false
       },
@@ -1111,27 +1111,27 @@
         -21.5,
         21.5
        ],
-       "d_residu_cm_par_deg": -0.09873,
+       "d_residu_cm_par_deg": -0.09839,
        "sur_borne": "haute",
        "bloque": true
       },
       "cmc_abduction": {
        "valeur_deg": 22.0,
        "bornes_recherche_deg": [
-        -13.0,
+        -10.0,
         22.0
        ],
-       "d_residu_cm_par_deg": -0.01921,
+       "d_residu_cm_par_deg": -0.01973,
        "sur_borne": "haute",
        "bloque": true
       },
       "flexion_pouce": {
-       "valeur_deg": 40.886,
+       "valeur_deg": 40.912,
        "bornes_recherche_deg": [
         0.0,
         60.375
        ],
-       "d_residu_cm_par_deg": -0.05255,
+       "d_residu_cm_par_deg": -0.05239,
        "sur_borne": null,
        "bloque": false
       },
@@ -1139,16 +1139,16 @@
        "valeur_deg": 21.75,
        "nature": "couplée (loi ψ = kf·φ + ka·α), pas une inconnue",
        "domaine_deg": [
-        -27.0,
-        27.0
+        -8.5,
+        8.5
        ],
-       "marge_a_la_butee_deg": 5.25,
+       "marge_a_la_butee_deg": -13.25,
        "sur_borne": null,
        "bloque": false
       }
      },
      "manquements_hors_interpenetration": [
-      "non atteinte (résidu 0.594778 cm)"
+      "non atteinte (résidu 0.594469 cm)"
      ],
      "arche_deg": {
       "auriculaire": 22.3
@@ -1163,7 +1163,7 @@
        "FR2_sq_main_auriculaire_mcp_pont.L / FR2_sq_main_paume.L"
       ]
      },
-     "duree_s": 18.9
+     "duree_s": 19.2
     },
     "lecture_a_la_butee_source_sans_marge": {
      "ok": true,
@@ -1203,7 +1203,7 @@
        21.5
       ],
       "cmc_abduction": [
-       -13.0,
+       -10.0,
        22.0
       ],
       "flexion_pouce": [
@@ -1215,7 +1215,7 @@
       "flexion": 5.36,
       "extension": 47.64,
       "abduction": 5.0,
-      "adduction": 40.0
+      "adduction": 37.0
      },
      "bornes_pouce": {
       "t_doigt": {
@@ -1241,7 +1241,7 @@
       "cmc_abduction": {
        "valeur_deg": 22.0,
        "bornes_recherche_deg": [
-        -13.0,
+        -10.0,
         22.0
        ],
        "d_residu_cm_par_deg": 0.04988,
@@ -1262,15 +1262,17 @@
        "valeur_deg": 21.57,
        "nature": "couplée (loi ψ = kf·φ + ka·α), pas une inconnue",
        "domaine_deg": [
-        -27.0,
-        27.0
+        -8.5,
+        8.5
        ],
-       "marge_a_la_butee_deg": 5.43,
+       "marge_a_la_butee_deg": -13.07,
        "sur_borne": null,
        "bloque": false
       }
      },
-     "manquements_hors_interpenetration": [],
+     "manquements_hors_interpenetration": [
+      "pouce_cmc_pronation = 21.570° hors de [-8.5 ; 8.5]° (butée haute)"
+     ],
      "arche_deg": {
       "auriculaire": 27.3
      },
@@ -1284,34 +1286,34 @@
        "FR2_sq_main_auriculaire_mcp_pont.L / FR2_sq_main_paume.L"
       ]
      },
-     "duree_s": 47.0
+     "duree_s": 48.6
     }
    },
    "x1.1": {
     "maximum_legitime_marge_5": {
      "ok": false,
      "exacte": false,
-     "residu_cm": 0.162784,
+     "residu_cm": 0.162854,
      "doigt": "auriculaire",
-     "t_index_deg": 46.36,
+     "t_index_deg": 46.364,
      "cmc_flexion_deg": 21.5,
      "cmc_abduction_deg": 22.0,
-     "flexion_pouce_deg": 39.083,
+     "flexion_pouce_deg": 39.087,
      "angles_index_deg": {
-      "mcp": 41.72,
+      "mcp": 41.73,
       "ipp": 46.36,
       "ipd": 32.45
      },
      "angles_pouce_deg": {
-      "pouce_mcp": 39.08,
-      "pouce_ip": 52.11
+      "pouce_mcp": 39.09,
+      "pouce_ip": 52.12
      },
-     "distance_bouts_cm": 0.0235,
-     "face_a_face_deg": 65.46,
+     "distance_bouts_cm": 0.0228,
+     "face_a_face_deg": 65.45,
      "residu_vecteur_uvw_cm": {
-      "u": 0.0904,
-      "v": -0.1228,
-      "w": -0.0571
+      "u": 0.0909,
+      "v": -0.1224,
+      "w": -0.0575
      },
      "bornes_actives": [
       "cmc_flexion = 21.5° (borne haute 21.5°)",
@@ -1327,7 +1329,7 @@
        21.5
       ],
       "cmc_abduction": [
-       -13.0,
+       -10.0,
        22.0
       ],
       "flexion_pouce": [
@@ -1339,16 +1341,16 @@
       "flexion": 5.0,
       "extension": 48.0,
       "abduction": 5.0,
-      "adduction": 40.0
+      "adduction": 37.0
      },
      "bornes_pouce": {
       "t_doigt": {
-       "valeur_deg": 46.36,
+       "valeur_deg": 46.364,
        "bornes_recherche_deg": [
         0.0,
         100.5
        ],
-       "d_residu_cm_par_deg": 0.12238,
+       "d_residu_cm_par_deg": 0.12295,
        "sur_borne": null,
        "bloque": false
       },
@@ -1358,27 +1360,27 @@
         -21.5,
         21.5
        ],
-       "d_residu_cm_par_deg": -0.09287,
+       "d_residu_cm_par_deg": -0.09247,
        "sur_borne": "haute",
        "bloque": true
       },
       "cmc_abduction": {
        "valeur_deg": 22.0,
        "bornes_recherche_deg": [
-        -13.0,
+        -10.0,
         22.0
        ],
-       "d_residu_cm_par_deg": -0.04721,
+       "d_residu_cm_par_deg": -0.04746,
        "sur_borne": "haute",
        "bloque": true
       },
       "flexion_pouce": {
-       "valeur_deg": 39.083,
+       "valeur_deg": 39.087,
        "bornes_recherche_deg": [
         0.0,
         60.375
        ],
-       "d_residu_cm_par_deg": -0.07797,
+       "d_residu_cm_par_deg": -0.07766,
        "sur_borne": null,
        "bloque": false
       },
@@ -1386,16 +1388,16 @@
        "valeur_deg": 21.75,
        "nature": "couplée (loi ψ = kf·φ + ka·α), pas une inconnue",
        "domaine_deg": [
-        -27.0,
-        27.0
+        -8.5,
+        8.5
        ],
-       "marge_a_la_butee_deg": 5.25,
+       "marge_a_la_butee_deg": -13.25,
        "sur_borne": null,
        "bloque": false
       }
      },
      "manquements_hors_interpenetration": [
-      "non atteinte (résidu 0.162784 cm)"
+      "non atteinte (résidu 0.162854 cm)"
      ],
      "arche_deg": {
       "auriculaire": 22.3
@@ -1410,7 +1412,7 @@
        "FR2_sq_main_auriculaire_mcp_pont.L / FR2_sq_main_paume.L"
       ]
      },
-     "duree_s": 23.2
+     "duree_s": 23.1
     },
     "lecture_a_la_butee_source_sans_marge": {
      "ok": true,
@@ -1450,7 +1452,7 @@
        21.5
       ],
       "cmc_abduction": [
-       -13.0,
+       -10.0,
        22.0
       ],
       "flexion_pouce": [
@@ -1462,7 +1464,7 @@
       "flexion": 11.517,
       "extension": 41.483,
       "abduction": 5.0,
-      "adduction": 40.0
+      "adduction": 37.0
      },
      "bornes_pouce": {
       "t_doigt": {
@@ -1488,7 +1490,7 @@
       "cmc_abduction": {
        "valeur_deg": 22.0,
        "bornes_recherche_deg": [
-        -13.0,
+        -10.0,
         22.0
        ],
        "d_residu_cm_par_deg": -0.01925,
@@ -1509,15 +1511,17 @@
        "valeur_deg": 18.4915,
        "nature": "couplée (loi ψ = kf·φ + ka·α), pas une inconnue",
        "domaine_deg": [
-        -27.0,
-        27.0
+        -8.5,
+        8.5
        ],
-       "marge_a_la_butee_deg": 8.5085,
+       "marge_a_la_butee_deg": -9.9915,
        "sur_borne": null,
        "bloque": false
       }
      },
-     "manquements_hors_interpenetration": [],
+     "manquements_hors_interpenetration": [
+      "pouce_cmc_pronation = 18.492° hors de [-8.5 ; 8.5]° (butée haute)"
+     ],
      "arche_deg": {
       "auriculaire": 27.3
      },
@@ -1531,10 +1535,10 @@
        "FR2_sq_main_auriculaire_mcp_pont.L / FR2_sq_main_paume.L"
       ]
      },
-     "duree_s": 24.2
+     "duree_s": 23.5
     }
    }
   }
  },
- "duree_s": 47.3
+ "duree_s": 48.9
 }
