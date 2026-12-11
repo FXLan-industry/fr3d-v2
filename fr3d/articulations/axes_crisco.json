@@ -1,0 +1,408 @@
+{
+ "ticket": "FR3DV2-27",
+ "section": "docs/FR3DV2-27-arche-palmaire-methode.md § 15",
+ "commande": "python -m fr3d.checks.axes_crisco",
+ "hypotheses": [
+  "H1 Y_TPM = -t_neutre (neutre de Halilaj : repères alignés)",
+  "H2 Z_TPM dans le plan (t_neutre, w), côté +w",
+  "H3 origine = C",
+  "H4 positions en mm à x1,0, à l'échelle de la main"
+ ],
+ "longueurs": {
+  "x0.9": {
+   "repere_trapeze_uvw": {
+    "X": [
+     0.610145,
+     0.79229,
+     -0.0
+    ],
+    "Y": [
+     -0.724913,
+     0.558258,
+     -0.403545
+    ],
+    "Z": [
+     -0.319725,
+     0.246221,
+     0.91496
+    ]
+   },
+   "repere_trapeze_main_droite": false,
+   "fe": {
+    "publie": {
+     "azimut_deg": 117.0,
+     "elevation_deg": 21.0,
+     "point_mm": {
+      "X": -2.1,
+      "Y": 3.1,
+      "Z": 0.0
+     },
+     "texte": "63° radial to the dorsal (-X) axis ; elevated 21° proximal ; X-Y plane 3.1 mm proximal, 2.1 mm dorsal"
+    },
+    "direction_uvw": [
+     0.7843,
+     -0.0691,
+     -0.6165
+    ],
+    "direction_dans_le_trapeze_XYZ": [
+     0.4238,
+     -0.3584,
+     -0.8318
+    ],
+    "point_uvw_cm": [
+     2.282432,
+     -3.693989,
+     0.887411
+    ],
+    "point_depuis_le_trapeze_O_uvw_cm": [
+     -0.317568,
+     0.006011,
+     -0.112589
+    ],
+    "angle_avec_2e_metacarpien_deg": 38.34,
+    "angle_droite_avec_2e_metacarpien_deg": 38.34,
+    "ecart_au_2e_mc_cm": {
+     "u": 0.0,
+     "v (radial < 0)": -1.1539,
+     "w (palmaire > 0)": 0.1293,
+     "distance": 1.1612
+    },
+    "ecart_droite_avec_moins_w_deg": 51.94,
+    "ecart_droite_avec_axe_aa_du_code_deg": 71.92,
+    "ecart_avec_l_axe_du_code_correspondant_deg": 51.94,
+    "inclinaison_hors_plan_paume_deg": 38.06
+   },
+   "aa": {
+    "publie": {
+     "azimut_deg": -4.0,
+     "elevation_deg": -25.0,
+     "point_mm": {
+      "X": 0.0,
+      "Y": -9.2,
+      "Z": -0.6
+     },
+     "texte": "4° from volar (X) in the ulnar direction ; elevated 25° distal ; Y-Z plane 9.2 mm distal, 0.6 mm ulnar ; axe orienté pour l'adduction (Envelope : azi 0 = adduction)"
+    },
+    "direction_uvw": [
+     0.8782,
+     0.4648,
+     0.1127
+    ],
+    "direction_dans_le_trapeze_XYZ": [
+     0.9041,
+     -0.4226,
+     -0.0632
+    ],
+    "point_uvw_cm": [
+     3.217493,
+     -4.175534,
+     1.284728
+    ],
+    "point_depuis_le_trapeze_O_uvw_cm": [
+     0.617493,
+     -0.475534,
+     0.284728
+    ],
+    "angle_avec_2e_metacarpien_deg": 28.57,
+    "angle_droite_avec_2e_metacarpien_deg": 28.57,
+    "ecart_au_2e_mc_cm": {
+     "u": 0.0,
+     "v (radial < 0)": -0.3803,
+     "w (palmaire > 0)": 1.5685,
+     "distance": 1.6139
+    },
+    "ecart_droite_avec_moins_w_deg": 83.53,
+    "ecart_droite_avec_axe_aa_du_code_deg": 24.5,
+    "ecart_avec_l_axe_du_code_correspondant_deg": 24.5,
+    "inclinaison_hors_plan_paume_deg": 6.47
+   },
+   "entre_axes": {
+    "angle_fe_aa_signes_b5_deg": 54.04,
+    "angle_entre_les_droites_publiees_orientees_deg": 125.96,
+    "publie_moyenne_des_angles_deg": 124.0,
+    "distance_entre_droites_cm": 0.9054,
+    "publie_distance_mm": 9.2
+   }
+  },
+  "x1.0": {
+   "repere_trapeze_uvw": {
+    "X": [
+     0.610145,
+     0.79229,
+     -0.0
+    ],
+    "Y": [
+     -0.724913,
+     0.558258,
+     -0.403545
+    ],
+    "Z": [
+     -0.319725,
+     0.246221,
+     0.91496
+    ]
+   },
+   "repere_trapeze_main_droite": false,
+   "fe": {
+    "publie": {
+     "azimut_deg": 117.0,
+     "elevation_deg": 21.0,
+     "point_mm": {
+      "X": -2.1,
+      "Y": 3.1,
+      "Z": 0.0
+     },
+     "texte": "63° radial to the dorsal (-X) axis ; elevated 21° proximal ; X-Y plane 3.1 mm proximal, 2.1 mm dorsal"
+    },
+    "direction_uvw": [
+     0.7843,
+     -0.0691,
+     -0.6165
+    ],
+    "direction_dans_le_trapeze_XYZ": [
+     0.4238,
+     -0.3584,
+     -0.8318
+    ],
+    "point_uvw_cm": [
+     2.247146,
+     -3.693321,
+     0.874901
+    ],
+    "point_depuis_le_trapeze_O_uvw_cm": [
+     -0.352854,
+     0.006679,
+     -0.125099
+    ],
+    "angle_avec_2e_metacarpien_deg": 38.34,
+    "angle_droite_avec_2e_metacarpien_deg": 38.34,
+    "ecart_au_2e_mc_cm": {
+     "u": -0.0,
+     "v (radial < 0)": -1.1519,
+     "w (palmaire > 0)": 0.1291,
+     "distance": 1.1591
+    },
+    "ecart_droite_avec_moins_w_deg": 51.94,
+    "ecart_droite_avec_axe_aa_du_code_deg": 71.92,
+    "ecart_avec_l_axe_du_code_correspondant_deg": 51.94,
+    "inclinaison_hors_plan_paume_deg": 38.06
+   },
+   "aa": {
+    "publie": {
+     "azimut_deg": -4.0,
+     "elevation_deg": -25.0,
+     "point_mm": {
+      "X": 0.0,
+      "Y": -9.2,
+      "Z": -0.6
+     },
+     "texte": "4° from volar (X) in the ulnar direction ; elevated 25° distal ; Y-Z plane 9.2 mm distal, 0.6 mm ulnar ; axe orienté pour l'adduction (Envelope : azi 0 = adduction)"
+    },
+    "direction_uvw": [
+     0.8782,
+     0.4648,
+     0.1127
+    ],
+    "direction_dans_le_trapeze_XYZ": [
+     0.9041,
+     -0.4226,
+     -0.0632
+    ],
+    "point_uvw_cm": [
+     3.286104,
+     -4.228371,
+     1.316364
+    ],
+    "point_depuis_le_trapeze_O_uvw_cm": [
+     0.686104,
+     -0.528371,
+     0.316364
+    ],
+    "angle_avec_2e_metacarpien_deg": 28.57,
+    "angle_droite_avec_2e_metacarpien_deg": 28.57,
+    "ecart_au_2e_mc_cm": {
+     "u": -0.0,
+     "v (radial < 0)": -0.3905,
+     "w (palmaire > 0)": 1.6104,
+     "distance": 1.6571
+    },
+    "ecart_droite_avec_moins_w_deg": 83.53,
+    "ecart_droite_avec_axe_aa_du_code_deg": 24.5,
+    "ecart_avec_l_axe_du_code_correspondant_deg": 24.5,
+    "inclinaison_hors_plan_paume_deg": 6.47
+   },
+   "entre_axes": {
+    "angle_fe_aa_signes_b5_deg": 54.04,
+    "angle_entre_les_droites_publiees_orientees_deg": 125.96,
+    "publie_moyenne_des_angles_deg": 124.0,
+    "distance_entre_droites_cm": 1.006,
+    "publie_distance_mm": 9.2
+   }
+  },
+  "x1.1": {
+   "repere_trapeze_uvw": {
+    "X": [
+     0.610145,
+     0.79229,
+     -0.0
+    ],
+    "Y": [
+     -0.724913,
+     0.558258,
+     -0.403545
+    ],
+    "Z": [
+     -0.319725,
+     0.246221,
+     0.91496
+    ]
+   },
+   "repere_trapeze_main_droite": false,
+   "fe": {
+    "publie": {
+     "azimut_deg": 117.0,
+     "elevation_deg": 21.0,
+     "point_mm": {
+      "X": -2.1,
+      "Y": 3.1,
+      "Z": 0.0
+     },
+     "texte": "63° radial to the dorsal (-X) axis ; elevated 21° proximal ; X-Y plane 3.1 mm proximal, 2.1 mm dorsal"
+    },
+    "direction_uvw": [
+     0.7843,
+     -0.0691,
+     -0.6165
+    ],
+    "direction_dans_le_trapeze_XYZ": [
+     0.4238,
+     -0.3584,
+     -0.8318
+    ],
+    "point_uvw_cm": [
+     2.211861,
+     -3.692653,
+     0.862391
+    ],
+    "point_depuis_le_trapeze_O_uvw_cm": [
+     -0.388139,
+     0.007347,
+     -0.137609
+    ],
+    "angle_avec_2e_metacarpien_deg": 38.34,
+    "angle_droite_avec_2e_metacarpien_deg": 38.34,
+    "ecart_au_2e_mc_cm": {
+     "u": 0.0,
+     "v (radial < 0)": -1.1498,
+     "w (palmaire > 0)": 0.1288,
+     "distance": 1.157
+    },
+    "ecart_droite_avec_moins_w_deg": 51.94,
+    "ecart_droite_avec_axe_aa_du_code_deg": 71.92,
+    "ecart_avec_l_axe_du_code_correspondant_deg": 51.94,
+    "inclinaison_hors_plan_paume_deg": 38.06
+   },
+   "aa": {
+    "publie": {
+     "azimut_deg": -4.0,
+     "elevation_deg": -25.0,
+     "point_mm": {
+      "X": 0.0,
+      "Y": -9.2,
+      "Z": -0.6
+     },
+     "texte": "4° from volar (X) in the ulnar direction ; elevated 25° distal ; Y-Z plane 9.2 mm distal, 0.6 mm ulnar ; axe orienté pour l'adduction (Envelope : azi 0 = adduction)"
+    },
+    "direction_uvw": [
+     0.8782,
+     0.4648,
+     0.1127
+    ],
+    "direction_dans_le_trapeze_XYZ": [
+     0.9041,
+     -0.4226,
+     -0.0632
+    ],
+    "point_uvw_cm": [
+     3.354714,
+     -4.281208,
+     1.348001
+    ],
+    "point_depuis_le_trapeze_O_uvw_cm": [
+     0.754714,
+     -0.581208,
+     0.348001
+    ],
+    "angle_avec_2e_metacarpien_deg": 28.57,
+    "angle_droite_avec_2e_metacarpien_deg": 28.57,
+    "ecart_au_2e_mc_cm": {
+     "u": -0.0,
+     "v (radial < 0)": -0.4007,
+     "w (palmaire > 0)": 1.6524,
+     "distance": 1.7003
+    },
+    "ecart_droite_avec_moins_w_deg": 83.53,
+    "ecart_droite_avec_axe_aa_du_code_deg": 24.5,
+    "ecart_avec_l_axe_du_code_correspondant_deg": 24.5,
+    "inclinaison_hors_plan_paume_deg": 6.47
+   },
+   "entre_axes": {
+    "angle_fe_aa_signes_b5_deg": 54.04,
+    "angle_entre_les_droites_publiees_orientees_deg": 125.96,
+    "publie_moyenne_des_angles_deg": 124.0,
+    "distance_entre_droites_cm": 1.1066,
+    "publie_distance_mm": 9.2
+   }
+  }
+ },
+ "sensibilite_torsion_H2": {
+  "-30": {
+   "fe": {
+    "ecart_moins_w_deg": 44.9,
+    "angle_2e_mc_deg": 58.13,
+    "ecart_axe_code_deg": 44.9
+   },
+   "aa": {
+    "ecart_moins_w_deg": 72.95,
+    "angle_2e_mc_deg": 22.05,
+    "ecart_axe_code_deg": 46.45
+   }
+  },
+  "-15": {
+   "fe": {
+    "ecart_moins_w_deg": 46.3,
+    "angle_2e_mc_deg": 47.92,
+    "ecart_axe_code_deg": 46.3
+   },
+   "aa": {
+    "ecart_moins_w_deg": 84.29,
+    "angle_2e_mc_deg": 22.55,
+    "ecart_axe_code_deg": 34.24
+   }
+  },
+  "+15": {
+   "fe": {
+    "ecart_moins_w_deg": 60.65,
+    "angle_2e_mc_deg": 30.37,
+    "ecart_axe_code_deg": 60.65
+   },
+   "aa": {
+    "ecart_moins_w_deg": 70.81,
+    "angle_2e_mc_deg": 37.45,
+    "ecart_axe_code_deg": 21.06
+   }
+  },
+  "+30": {
+   "fe": {
+    "ecart_moins_w_deg": 71.3,
+    "angle_2e_mc_deg": 25.83,
+    "ecart_axe_code_deg": 71.3
+   },
+   "aa": {
+    "ecart_moins_w_deg": 57.72,
+    "angle_2e_mc_deg": 47.44,
+    "ecart_axe_code_deg": 26.5
+   }
+  }
+ }
+}
