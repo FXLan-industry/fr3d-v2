@@ -72,9 +72,15 @@ def distance_axe_mc2(q: tuple, p: B5.Parametres = B5.PARAMS) -> float:
 def pose_plafond(p: B5.Parametres = B5.PARAMS) -> dict:
     """La pose de CMC où le solveur pose les oppositions vers l'annulaire (et l'auriculaire) à pivot fixe : le coin du
     domaine réduit de la marge, φ = `phi_plafond` (21,5°), α = butée d'abduction − marge (20°) — lu dans
-    `mesures_pivot_mobile.json`, vérifié par `test_pivot_aligne::test_amplitude_lue_sur_l_annulaire_a_pivot_fixe`."""
-    return {"pouce": {"cmc_flexion": phi_plafond(p),
-                      "cmc_abduction": p.butee_cmc("abduction") - cm.MARGE_BUTEES_CMC_DEG}}
+    `mesures_pivot_mobile.json`, vérifié par `test_pivot_aligne::test_amplitude_lue_sur_l_annulaire_a_pivot_fixe`.
+    FR3DV2-27 § 27.1 : la butée d'abduction passe de 25 à 43° (décision de Pepper) ; le pivot mobile, lui, NE BOUGE PAS
+    (consigne) — α reste FIGÉ à la valeur de son calage (`ABDUCTION_CALAGE_PIVOT_DEG` = 25 − 5 = 20°), il ne suit plus
+    la butée."""
+    return {"pouce": {"cmc_flexion": phi_plafond(p), "cmc_abduction": ABDUCTION_CALAGE_PIVOT_DEG}}
+
+
+# FR3DV2-27 § 27.1 : α de la pose de calage du pivot mobile (§ 22.1), figé quand la butée d'abduction a quitté 25°.
+ABDUCTION_CALAGE_PIVOT_DEG = 20.0
 
 
 def base_pivot_fixe(pose: dict | None, p: B5.Parametres = B5.PARAMS) -> tuple:

@@ -331,7 +331,14 @@ class Parametres:
     # pince jusqu'à 30°. FR3DV2-27 § 18.1 : la règle STRICTE est appliquée — A = A0 + 5 = 25°, adduction 42 − 25 = 17°
     # (test `test_partage_abduction_25_17_regle_stricte_sans_loi`). L'ancien 27 / 15° venait de A0 = 22° mesuré avec la
     # loi ψ = 0,5·φ + 0,5·α et les axes de Hollister (FR3DV2-26 § 10.12) : n'est plus une justification.
-    butees_cmc: tuple = (("flexion", 26.5), ("extension", 26.5), ("abduction", 25.0), ("adduction", 17.0))
+    # FR3DV2-27 § 27.1 (DÉCISION DE PEPPER, construction) : ABDUCTION 43° depuis le neutre (était 25°). Origine du
+    # chiffre : la pose 2 du § 26.2 (pulpe du pouce contre la pulpe de l'annulaire, photo de profil) touche à +18° sur
+    # la butée de 25° — 43° est la valeur qui donne ce contact dans B5 (P1 à 55°, l'angle de la photo). ATTENTION :
+    # Cooney 1981 ne publie PAS 43° depuis un neutre ; il publie un ARC de 42° d'abduction-adduction. Avec l'adduction
+    # inchangée (17°), l'arc de B5 vaut 43 + 17 = 60° (> 42° de Cooney). La règle A0 + 5 du § 18.1 (25°) n'est plus
+    # appliquée. Adduction, flexion, extension : inchangées.
+    # HYP-PARTAGE-FE (rappel) : le partage 26,5 / 26,5 de la flexion-extension reste une HYPOTHÈSE NON SOURCÉE.
+    butees_cmc: tuple = (("flexion", 26.5), ("extension", 26.5), ("abduction", 43.0), ("adduction", 17.0))
     # FR3DV2-27 § 16.3 : PLUS DE LOI DE COUPLAGE. La rotation axiale du 1ᵉʳ métacarpien n'est ni un degré de liberté ni
     # une loi : c'est la rotation CONJOINTE produite par les deux axes publiés de Crisco 2015 (ci-dessous), dont
     # l'élévation hors du plan articulaire du trapèze porte le couplage publié — flexion ET abduction -> rotation
