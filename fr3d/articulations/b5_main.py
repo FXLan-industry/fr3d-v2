@@ -318,6 +318,10 @@ class Parametres:
     pouce_neutre_palmaire_deg: float = 23.8
     # butées de la CMC depuis la position neutre (degrés). Flexion-extension : arc de Cooney et al. 1981 (53°), partagé
     # également (§ 10.8) ; répartition : PAS DE SOURCE (FR3DV2-27 § 13.3).
+    # HYPOTHÈSE EXPLICITE HYP-PARTAGE-FE (FR3DV2-27 § 26.5) : flexion 26,5° / extension 26,5° depuis le neutre. Cherchée
+    # sans succès (aucune mesure os-à-os de la flexion et de l'extension SÉPARÉES depuis un neutre n'a été ouverte) ; la
+    # plus proche, Serra López et al. 2021 (J Hand Surg Glob Online 3(4):190-194, PMC8991865, tableau 2 : extension
+    # max 58,4°, flexion max 39,9°, capteur au bout du pouce, pas l'os) n'est pas une mesure de la CMC. Valeur inchangée.
     # Abduction-adduction : ARC de Cooney WP, Lucca MJ, Chao EYS, Linscheid RL, J Bone Joint Surg Am 1981 ; 63(9) :
     # 1371-1381, doi:10.2106/00004623-198163090-00002, PMID 7320028, résumé : « 42 degrees of abduction-adduction »
     # (FR3DV2-27 § 13.2). Répartition : PAS DE SOURCE (§ 13.3), calibrée sur la pince par la règle de FR3DV2-26 § 10.10
