@@ -39,6 +39,10 @@ class TestPivotMobile(unittest.TestCase):
     # § 20.3 : la base doit être à AU MOINS 0,2 cm DANS le contour en opposition vers un doigt cubital (MARGE_CM) ; le
     # contour est celui de la plaque RIGIDE de B5, pas la forme de paume à venir (découpage en trois zones). Rien n'est
     # déplacé (ni C, ni la plaque) pour gagner : le test reste rouge, avec son déficit.
+    # § 21.2 — NE PAS « CORRIGER » CE CHIFFRE EN ATTENDANT : le déficit de ~0,2 cm au bord proximal reste ROUGE et
+    # honnête. Il se relira sur le contour de la ZONE THÉNAR après le découpage de la paume en trois zones
+    # (`wip-fr3dv2-27-paume-trois-zones`), SANS toucher à C (`Parametres.cmc`) ni à la plaque (`debut_paume` 2,7).
+    # Ni la marge (MARGE_CM), ni C, ni la plaque ne bougent pour le faire passer.
     @echec_attendu("contour = plaque RIGIDE de B5 (pas la forme de paume du découpage à venir) : la base du pouce est "
                    "sur son bord PROXIMAL (u 2,697 / 2,708 / 2,718 contre debut_paume 2,7 ; C à u = 2,6), la "
                    "translation (v, w) ne change pas u -> déficit sur la marge de 0,2 cm : 0,203 / 0,192 / 0,182 cm "
@@ -110,6 +114,10 @@ class TestPivotMobile(unittest.TestCase):
     # § 20.1, ROUGE (525f215, repère de CMC sur l'os main) : paume / manchon 0,235 cm, axe / manchon 0,173, axe /
     # pouce_mc 0,234, bras / pouce_mc 0,269. § 20.2 (repère entier translaté : axe et bras sur `pouce_cmc_repere`, qui
     # partage l'axe avec pouce_mc) : il reste paume / manchon, la plaque RIGIDE traversée par le manchon.
+    # § 21 : la même paire est contrôlée dans le CŒUR de B5 (`cm.interpenetrations`, tolérance 0,08 cm écrite dans
+    # `cm.SEUIL_MANCHON_PLAQUE_CM` et `test_main::TestCollisions`) ; ici, couche du pivot mobile, le maximum dépasse
+    # le seuil (0,083 cm à la pince × 1,1, 0,126 cm à +5 mm) : l'échec attendu reste. CONDITION DE SORTIE : après le
+    # découpage en trois zones, la traversée doit être NULLE, et ce test passer (le marqueur est alors retiré).
     @echec_attendu("le manchon de CMC traverse la plaque de paume RIGIDE de B5 (paume / pouce_cmc_manchon) : 0,031 / "
                    "0,033 / 0,037 cm à pivot fixe (annulaire, auriculaire), pivot mobile jusqu'à 0,083 cm (pince x1.1), "
                    "0,126 cm à +5 mm (pince x1.1) ; la forme de paume (découpage en trois zones) vient après — § 20.1")

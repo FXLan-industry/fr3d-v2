@@ -224,6 +224,47 @@ def exclusions(cote: str = "L") -> list[list[str]]:
     return sorted(out)
 
 
+# FR3DV2-27 § 21 : la paire d'os main / pouce_mc est CONTRÔLÉE ici, comme les autres paires, pièce à pièce. Elle reste
+# dans `exclusions()` (os qui partagent un axe : la liste écrite dans mesures_b5.json, que seule la régénération unique
+# rafraîchit), mais `interpenetrations` ne la saute plus en bloc : seules les PIÈCES DE L'ARTICULATION CMC portées par
+# l'os main — l'axe et le bras de CMC (`PIECES_CMC_SUR_MAIN`) — sont exclues contre l'os pouce_mc, exactement comme le
+# repère de CMC l'est dans `pivot_mobile.exclusions` (repère / pouce_mc : ils partagent l'axe). Leurs contacts mesurés
+# (FR3DV2-27 § 21 : axe / manchon 0,12 à 0,17 cm, axe / barre du 1ᵉʳ métacarpien 0,058 cm dès le repos et jusqu'à
+# 0,255 cm, bras / barre jusqu'à 0,268 cm aux coins de la CMC) sont le CARDAN (pièces dans leur axe de construction,
+# axes de Crisco hors de C) : dette § 10.6, hors de ce contrôle, chiffrés dans la doc. Toute AUTRE pièce de l'os main
+# (la plaque de paume, les métacarpiens et charnières des doigts) est contrôlée contre toute pièce de pouce_mc.
+PAIRE_CONTROLEE_PAR_PIECE = ("main", "pouce_mc")
+PIECES_CMC_SUR_MAIN = ("pouce_cmc_axe", "pouce_cmc_bras")
+
+# FR3DV2-27 § 21 : DETTE CONNUE, TOLÉRÉE ET BORNÉE. Le manchon de CMC traverse la plaque de paume RIGIDE de B5
+# (`paume` / `pouce_cmc_manchon`) : chiffres par pose dans docs/FR3DV2-27-arche-palmaire-methode.md § 21. Toléré
+# jusqu'à SEUIL_MANCHON_PLAQUE_CM (0,08 cm, le haut de la plage 0,03 – 0,08 cm mesurée), en attendant la paume en trois
+# zones (découpage parqué sur `wip-fr3dv2-27-paume-trois-zones`) ; au-delà : erreur, avec la pénétration en cm.
+# CONDITION DE SORTIE : après le découpage, cette traversée doit être NULLE — la tolérance est alors retirée (ici et
+# dans `test_main::TestCollisions`), et `test_main_pouce_mc_dans_le_coeur` doit rester vert sans elle.
+SEUIL_MANCHON_PLAQUE_CM = 0.08
+PAIRE_TOLEREE = ("paume", "pouce_cmc_manchon")
+
+
+def nom_brut(nom: str) -> str:
+    """'FR2_sq_main_pouce_cmc_manchon.L' -> 'pouce_cmc_manchon'."""
+    return nom.split("_sq_main_")[1][:-2] if "_sq_main_" in nom else nom
+
+
+def _par_piece(oa: str, ob: str, cote: str) -> bool:
+    return tuple(sorted((oa, ob))) == tuple(sorted(nom_os(o, cote) for o in PAIRE_CONTROLEE_PAR_PIECE))
+
+
+def _paire_brute(na: str, nb: str) -> tuple:
+    return tuple(sorted((nom_brut(na), nom_brut(nb))))
+
+
+def _piece_cmc(na: str, oa: str, nb: str, ob: str, cote: str) -> bool:
+    """Une des deux pièces est l'axe ou le bras de CMC (os main) — l'autre est alors sur pouce_mc."""
+    m = nom_os("main", cote)
+    return any(o == m and nom_brut(n) in PIECES_CMC_SUR_MAIN for n, o in ((na, oa), (nb, ob)))
+
+
 def poser(pose: dict | None, cote: str = "L", p: B5.Parametres = B5.PARAMS, pieces=None) -> list:
     """Pièces de la main posées : [(nom, os, maillage)]."""
     T = B5.transformations(pose, p, cote)
@@ -236,19 +277,35 @@ def poser(pose: dict | None, cote: str = "L", p: B5.Parametres = B5.PARAMS, piec
 
 def interpenetrations(posees: list, cote: str = "L", filtre=None) -> list[str]:
     """Paires de pièces d'os différents, non exclus, qui s'intersectent (triées). `filtre(nom_a, nom_b)` : True =
-    contrôler la paire."""
+    contrôler la paire. La paire d'os main / pouce_mc est contrôlée PIÈCE À PIÈCE (FR3DV2-27 § 21) : seuls l'axe et le
+    bras de CMC sont exclus (contre pouce_mc) ; la plaque contre le manchon est tolérée jusqu'à SEUIL_MANCHON_PLAQUE_CM
+    (dette écrite), au-delà elle sort avec sa pénétration en cm."""
+    from fr3d.checks.collisions import profondeur
     excl = {tuple(sorted(x)) for x in exclusions(cote)}
+    toleree = tuple(sorted(PAIRE_TOLEREE))
     boites = [(n, o, m, m.boite()) for n, o, m in posees]
     out = []
     for i, (na, oa, ma, ba) in enumerate(boites):
         for nb, ob, mb, bb in boites[i + 1:]:
-            if oa == ob or tuple(sorted((oa, ob))) in excl:
+            if oa == ob:
+                continue
+            par_piece = _par_piece(oa, ob, cote)
+            if tuple(sorted((oa, ob))) in excl and not par_piece:
+                continue
+            if par_piece and _piece_cmc(na, oa, nb, ob, cote):
                 continue
             if any(ba[1][k] < bb[0][k] or bb[1][k] < ba[0][k] for k in range(3)):
                 continue
             if filtre is not None and not filtre(na, nb):
                 continue
             if collision(ma, mb):
+                if par_piece and _paire_brute(na, nb) == toleree:
+                    c = profondeur(ma, mb)
+                    if c <= SEUIL_MANCHON_PLAQUE_CM:
+                        continue
+                    out.append(f"{min(na, nb)} / {max(na, nb)} : {c:.3f} cm > {SEUIL_MANCHON_PLAQUE_CM} cm tolérés "
+                               "(dette manchon / plaque, FR3DV2-27 § 21)")
+                    continue
                 out.append(f"{min(na, nb)} / {max(na, nb)}")
     return sorted(out)
 

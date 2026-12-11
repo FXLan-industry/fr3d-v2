@@ -276,6 +276,20 @@ class TestCollisions(unittest.TestCase):
         self.assertEqual([t for (a, b), t in zip(sorted(pire), tableau) if (a, b) != self.PAIRE_TOLEREE], [], tableau)
         self.assertLessEqual(pire.get(self.PAIRE_TOLEREE, (0.0,))[0], self.SEUIL_MANCHON_PLAQUE_CM, tableau)
 
+    def test_rouge_seuil_du_manchon_mord(self):
+        """FR3DV2-27 § 21 : la tolérance est bornée, pas une exclusion déguisée. Au coin CMC +26,5 / +25 le manchon est à
+        0,024 cm dans la plaque : sous un seuil abaissé à 0,01 cm, le contrôle du cœur sort la ligne, avec ses cm."""
+        posees = cm.poser({"pouce": {"cmc_flexion": 26.5, "cmc_abduction": 25.0}})
+        self.assertEqual(cm.interpenetrations(posees), [])
+        seuil = cm.SEUIL_MANCHON_PLAQUE_CM
+        cm.SEUIL_MANCHON_PLAQUE_CM = 0.01
+        try:
+            x = cm.interpenetrations(posees)
+        finally:
+            cm.SEUIL_MANCHON_PLAQUE_CM = seuil
+        self.assertEqual(len(x), 1, x)
+        self.assertIn("FR2_sq_main_paume.L / FR2_sq_main_pouce_cmc_manchon.L : 0.024 cm > 0.01 cm", x[0])
+
     def test_rouge_exclusion_necessaire(self):
         """Au-delà de sa butée, une charnière se pénètre elle-même : c'est la paire exclue, mesurée comme butée."""
         posees = {n: m for n, _, m in cm.poser({"doigts": {"majeur": {"ipp": 108.0}}})}

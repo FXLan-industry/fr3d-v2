@@ -2393,3 +2393,65 @@ l'annulaire** : publié, Tony regarde.
    de C) ; et la coulisse du repère (bras qui glisse dans la plaque) : quelle mécanique ?
 4. **Le bord proximal** (§ 19.5, point 1) : déficit ~0,2 cm sur la marge, à relire sur la vraie forme de paume.
 5. **La paire `main` / `pouce_mc` dans `cm.exclusions`** (B5, build) : à ouvrir au moment de la régénération unique.
+   → traité au § 21 (contrôle du cœur, pièce à pièce, sans régénération).
+
+## 21. La paire `main` / `pouce_mc` dans le cœur de B5, les deux dettes, la suite complète
+
+Consigne (Tony / Pepper, 2026-12-11, session 21). Paume RIGIDE (découpage parqué sur `wip-fr3dv2-27-paume-trois-zones`,
+`e89bd2b`), pas de build, pas d'enveloppes, pas de régénération ; C, la plaque, la marge 0,21, le jeu 0,03, le plancher
+0,10, les butées 25 / 17, la MCP de l'auriculaire (0,87), les tests 482 / 491 : non touchés.
+
+### 21.0 Anomalies, en tête
+
+1. **Le trou du garde-fou était dans le cœur, pas dans la couche FR3DV2-27** : `cm.interpenetrations` (build « B5 4 /
+   5 / 6 », `test_main`, `mesure_pince_*`) sautait la paire d'os `main` / `pouce_mc` EN BLOC ; seul `pivot_mobile`
+   (§ 20.1) la regardait, de loin, sur ses propres poses.
+2. **Au cœur, la paire touche aussi par les pièces de l'articulation**, pas seulement par la plaque : axe de CMC /
+   barre du 1ᵉʳ métacarpien **0,058 cm dès le REPOS**, jusqu'à 0,255 cm (coin CMC +26,5 / −17) ; bras de CMC / barre
+   jusqu'à 0,268 cm (coin +26,5 / +25) ; axe / manchon 0,12 à 0,17 cm partout. Ce sont les pièces qui restent dans leur
+   axe de construction (cardan, dette FR3DV2-26 § 10.6) ; elles sont exclues **par pièce**, écrites et chiffrées (§ 21.1).
+3. **Le SHA de la consigne (`ff6677`) n'existe pas** dans le dépôt : la tête de `fr3dv2-27-arche-palmaire` était
+   `13a8a92` (§ 20.4-20.6) ; c'est d'elle qu'on part.
+4. **Ce qu'on appelait « le 40ᵉ test qui bloque »** : voir § 21.3.
+
+### 21.1 Étape 1 — la paire dans le contrôle du cœur, rouge puis vert
+
+`fr3d/checks/main.py` : la paire d'os reste dans `exclusions()` (os qui partagent un axe ; c'est la liste écrite dans
+`mesures_b5.json` et comparée par le build « B5 7 » — elle ne change qu'à la régénération unique), mais
+`interpenetrations` ne la saute plus : elle la contrôle **pièce à pièce**, au même niveau que les autres paires.
+Exclues : `PIECES_CMC_SUR_MAIN` = (`pouce_cmc_axe`, `pouce_cmc_bras`) contre l'os `pouce_mc` (l'articulation elle-même,
+comme le repère dans `pivot_mobile.exclusions`). Tolérée : `paume` / `pouce_cmc_manchon` jusqu'à
+`SEUIL_MANCHON_PLAQUE_CM` = **0,08 cm** ; au-delà, la ligne sort avec sa pénétration en cm. Tout le reste de l'os `main`
+est contrôlé contre tout `pouce_mc`.
+
+Test : `tests/test_main.py::TestCollisions::test_main_pouce_mc_dans_le_coeur` — poses du cœur (repos, poing, quatre coins
+de la CMC, pince et oppositions annulaire / auriculaire × 0,9 / 1,0 / 1,1), toutes les paires de pièces des deux os
+mesurées indépendamment (`collisions.profondeur`) ; chaque traversée doit être vue par `cm.interpenetrations`, sauf la
+tolérance écrite (le seuil est écrit dans le test, dans sa docstring et dans `cm` ; les deux doivent être égaux).
+
+**Pénétration `paume` / `pouce_cmc_manchon` au cœur (pivot fixe, sans arche), cm** — la seule paire hors articulation :
+
+| pose | × 0,9 | × 1,0 | × 1,1 |
+|---|---|---|---|
+| opposition annulaire | 0,031 | 0,033 | **0,037** |
+| opposition auriculaire | 0,031 | 0,033 | **0,037** |
+| coin CMC +26,5 / +25 | 0,024 (× 1,0) | | |
+| repos, poing, pince, trois autres coins | 0 | 0 | 0 |
+
+ROUGE (`729027d`, `main.py` d'origine) puis VERT : chiffres et commandes au § 21.4.
+
+### 21.2 Étape 2 — les deux dettes, et le déficit annoté
+
+- **Manchon / plaque de paume : 0,03 à 0,08 cm TOLÉRÉS**, dette connue, en attendant la paume en trois zones.
+  Chiffres par pose : au cœur, le tableau ci-dessus (max 0,037 cm) ; couche du pivot mobile, tableau du § 20.4
+  (pivot mobile : pince 0,057 / 0,071 / **0,083**, annulaire 0,009 / 0,033 / 0,057, auriculaire 0,009 / 0,033 / 0,074 ;
+  +5 mm jusqu'à 0,126). Le test du pivot mobile (`test_manchon_de_cmc_controle`) reste en échec attendu : son maximum
+  (0,083) passe le seuil de 0,003 cm. **CONDITION DE SORTIE : après le découpage, cette traversée doit être NULLE** ;
+  on retire alors la tolérance (`cm.SEUIL_MANCHON_PLAQUE_CM`, `PAIRE_TOLEREE`, et le seuil du test), et le test du cœur
+  doit rester vert sans elle ; l'échec attendu du pivot mobile doit passer (marqueur retiré).
+- **Écart du cardan : 0,24 à 0,46 cm** entre le centre du manchon et les axes de Crisco → **dette FR3DV2-26 § 10.6**
+  (mise à jour là-bas avec les contacts mesurés au § 21.0, point 2). **Non traité ici. Pour le bras glissant, on garde
+  la translation du repère entier (§ 20.2) : aucune nouvelle mécanique.**
+- **Le déficit de 0,2 cm au bord proximal** (`test_base_du_pouce_dans_le_contour`, 0,203 / 0,192 / 0,182 cm) **reste
+  ROUGE et honnête** : il se relira sur **le contour de la zone thénar après le découpage**, **sans toucher à C ni à la
+  plaque**. Écrit à côté du test (`tests/test_pivot_mobile.py`) : personne ne « corrige » le chiffre en attendant.
