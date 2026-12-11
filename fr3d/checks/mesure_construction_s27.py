@@ -12,7 +12,7 @@ via `mesure_kapandji10_suite`) et sur l'arbre d'après — il ne lit que ce qui 
 - balayage du domaine du pouce (B5 seul, pivot mobile seul, modèle § 24 ; × 0,9 / 1,0 / 1,1) : pénétration max de
   chaque paire qui touche une pièce de paume ou le manchon de CMC.
 
-    python -m fr3d.checks.mesure_construction_s27 <sortie.json> [--processus N]
+    python -m fr3d.checks.mesure_construction_s27 <sortie.json> [--processus N] [--planche "f5|r5|d5,..."]
 """
 from __future__ import annotations
 
@@ -37,7 +37,8 @@ from fr3d.checks import pivot_mobile as PM
 from fr3d.checks.collisions import profondeur
 
 RACINE = Path(__file__).resolve().parents[2]
-BUFFI_MC5 = (14.67, 27.30, 11.37)
+BUFFI_MC5 = (14.67, 27.30, 11.37)   # étendues de Buffi 2013 (l'abduction 11,37 : ÉCARTÉE au § 28.3, pénétration)
+RETENU_MC5 = (14.67, 27.30, 4.12)   # § 28.3 : le réglage retenu, abduction limitée au contact (B5.butees_cmc5)
 F5 = (0.0, 7.335, 14.67)
 R5 = (0.0, 13.65, 27.30)
 D5 = (0.0, 5.685, 11.37)
@@ -149,9 +150,13 @@ def main():
     n = int(a[a.index("--processus") + 1]) if "--processus" in a else 8
     t0 = time.time()
     sha = subprocess.run(["git", "rev-parse", "HEAD"], cwd=RACINE, capture_output=True, text=True).stdout.strip()
-    taches = [("pose1",), ("pose2",), ("poing",)] + [("s24", d) for d in ("index", "annulaire", "auriculaire")]
-    taches += [("arche", x) for x in itertools.product(F5, R5, D5)]
-    taches += [("balayage", (m, k)) for m in ("commite", "pm", "s24") for k in (0.9, 1.0, 1.1)]
+    if "--planche" in a:   # FR3DV2-27 § 28.6 : ce que lit la planche seulement (poses 1 et 2, arches données)
+        arches = [tuple(float(y) for y in x.split("|")) for x in a[a.index("--planche") + 1].split(",")]
+        taches = [("pose1",), ("pose2",)] + [("arche", x) for x in arches]
+    else:
+        taches = [("pose1",), ("pose2",), ("poing",)] + [("s24", d) for d in ("index", "annulaire", "auriculaire")]
+        taches += [("arche", x) for x in itertools.product(F5, R5, D5)]
+        taches += [("balayage", (m, k)) for m in ("commite", "pm", "s24") for k in (0.9, 1.0, 1.1)]
     out = {"commit": sha, "butees_cmc": dict(B5.PARAMS.butees_cmc), "resultats": {}}
     with Pool(n, maxtasksperchild=2) as pool:
         for k, r in pool.imap_unordered(lancer, taches):

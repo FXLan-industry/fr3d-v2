@@ -81,8 +81,7 @@ def _transformations_arche(pose=None, p: B5.Parametres = B5.PARAMS, cote: str = 
         R = rigide_arche(_ARCHE["doigt"], _ARCHE["beta"], _ARCHE["a"], _ARCHE["centre"], p)
         if cote == "R":
             R = R.miroir()
-        for ph in B5.PHALANGES:
-            k = f"{_ARCHE['doigt']}_{ph}"
+        for k in B5.os_du_rayon(_ARCHE["doigt"]):   # FR3DV2-27 § 28.2 : l'os de MC5 compris
             out[k] = R.apres(out[k])
     return out
 
@@ -256,7 +255,7 @@ def interpenetrations_arche(posees, doigt) -> list[str]:
 
 def _mobiles(posees, doigt):
     os_v = f"{doigt}_mc_arche"
-    ch = {nom_os(f"{doigt}_{ph}", "L") for ph in B5.PHALANGES} | {os_v}
+    ch = {nom_os(x, "L") for x in B5.os_du_rayon(doigt)} | {os_v}
     return {n for n, o, _ in posees if o in ch}
 
 

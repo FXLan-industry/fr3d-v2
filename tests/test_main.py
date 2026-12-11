@@ -198,7 +198,9 @@ class TestCollisions(unittest.TestCase):
         ex = cm.exclusions("L")
         self.assertIn(["FR2_os_majeur_p1.L", "FR2_os_majeur_p2.L"], ex)
         self.assertIn(["FR2_os_main.L", "FR2_os_pouce_mc.L"], ex)
-        self.assertEqual(len(ex), 4 * 3 + 3)
+        # FR3DV2-27 § 28.2 : + (auriculaire_mc, auriculaire_p1), l'axe de la MCP de l'auriculaire (MC5 os de B5)
+        self.assertIn(["FR2_os_auriculaire_mc.L", "FR2_os_auriculaire_p1.L"], ex)
+        self.assertEqual(len(ex), 4 * 3 + 3 + 1)
 
     def test_repos_sans_interpenetration(self):
         self.assertEqual(cm.interpenetrations(cm.poser(None)), [])
@@ -471,8 +473,8 @@ class TestNeutreCMC(unittest.TestCase):
         m = neutre_cmc.mesurer()
         self.assertGreater(abs(15.0 - m["radial_deg"]), 20.0)
 
-    @echec_attendu("FR3DV2-27 § 27.1 : abduction CMC 43° (décision de Pepper, pose 2) + adduction 17° = arc 60°, hors "
-                   "de 40-45° (Cooney 1981 : arc 42°)")
+    @echec_attendu("FR3DV2-27 § 28.1 : abduction CMC 43°, source « mesure photo Tony, arc publié 42° (Cooney 1981) "
+                   "dépassé » ; adduction 17° non réduite (la pose 1 en a besoin) : arc 60°, hors de 40-45°")
     def test_partage_des_arcs_autour_du_neutre(self):
         """Flexion-extension : arc de Cooney partagé également (§ 10.8). Abduction-adduction (§ 10.10) : 45° au plus,
         plus d'amplitude du côté de l'abduction palmaire, adduction ≥ 7,5° (recalage −2,5° + 5° de marge)."""
@@ -487,8 +489,9 @@ class TestNeutreCMC(unittest.TestCase):
         # l'Envelope 2015, repère du trapèze, n'en publie pas)
         self.assertIsNone(p.butee_rotation_axiale_deg)
 
-    @echec_attendu("FR3DV2-27 § 27.1 : la règle A0 + 5 (25°) n'est plus appliquée — abduction CMC 43° par décision de "
-                   "Pepper (pose 2) ; l'artefact mesures_partage_abduction.json donne toujours A0 = 20 / 25 / 17")
+    @echec_attendu("FR3DV2-27 § 28.1 : la règle A0 + 5 (25°) n'est plus appliquée — abduction CMC 43°, source « mesure "
+                   "photo Tony, arc publié 42° (Cooney 1981) dépassé » ; l'artefact mesures_partage_abduction.json donne "
+                   "toujours A0 = 20 / 25 / 17")
     def test_partage_abduction_25_17_regle_stricte_sans_loi(self):
         """FR3DV2-27 § 18.1 : le partage de l'arc d'abduction-adduction (42°, Cooney 1981) est celui de la RÈGLE STRICTE
         du § 10.10 de FR3DV2-26 rejouée SANS loi de couplage sur les axes de Crisco (H2 = 0° — HYPOTHÈSE),
@@ -828,8 +831,8 @@ class TestMesureCombinee(unittest.TestCase):
         self.assertTrue(au["x1.1"]["maximum_legitime_marge_5"]["exacte"])
         self.assertAlmostEqual(au["x0.9"]["maximum_legitime_marge_5"]["residu_cm"], 0.45, delta=0.01)
 
-    @echec_attendu("FR3DV2-27 § 27.1 : l'artefact du § 13.4 est mesuré sur l'abduction 25° ; B5 porte 43° (Pepper) — "
-                   "artefact historique, non rejoué")
+    @echec_attendu("FR3DV2-27 § 28.1 : l'artefact du § 13.4 est mesuré sur l'abduction 25° ; B5 porte 43°, source « mesure "
+                   "photo Tony, arc publié 42° (Cooney 1981) dépassé » — artefact historique, non rejoué")
     def test_b5_inchange(self):
         """§ 13.4 : la mesure est refaite sur les butées du § 13.2 (arcs de Cooney 1981) ; § 16.6 : axes de Crisco."""
         self.assertEqual(dict(B5.PARAMS.butees_cmc),
@@ -844,8 +847,8 @@ class TestButeesPouceCooney(unittest.TestCase):
     Joint Surg Am 1981 ; 63(9) : 1371-1381, doi:10.2106/00004623-198163090-00002, PMID 7320028 (résumé) : 53° de
     flexion-extension, 42° d'abduction-adduction, 17° de rotation axiale. Un test par valeur ramenée."""
 
-    @echec_attendu("FR3DV2-27 § 27.1 : abduction 43° (décision de Pepper, valeur de la pose 2, PAS de Cooney) + "
-                   "adduction 17° = 60° contre l'arc de 42° de Cooney 1981")
+    @echec_attendu("FR3DV2-27 § 28.1 : abduction 43°, source « mesure photo Tony, arc publié 42° (Cooney 1981) "
+                   "dépassé » (PAS une valeur de Cooney) ; adduction 17° non réduite : arc 60° contre 42°")
     def test_arc_d_abduction_adduction_de_cooney(self):
         p = B5.PARAMS
         self.assertEqual(p.butee_cmc("abduction") + p.butee_cmc("adduction"), 42.0)

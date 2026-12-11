@@ -17,8 +17,11 @@ Buffi ; jamais engagée, seulement mesurée à ses deux bornes (sensibilité).
 
 La zone cubitale de la paume (§ 18.3) suit le rayon : les pièces de l'os `main` du rayon `<d>` (barre `<d>_mc`,
 femelles de la MCP `<d>_mcp_*`, bande de paume `paume_<d>`) sont emportées par la même transformation et rangées sur un
-os virtuel `<d>_mc_arche`. L'arche reste une pose de ce module (comme celle du § 12) : B5 n'a pas d'os de métacarpien
-4 / 5, ni de degré de liberté d'arche.
+os virtuel `<d>_mc_arche`. L'arche reste une pose de ce module (comme celle du § 12) pour MC4.
+FR3DV2-27 § 28.2 : MC5 EST un os de B5 (`auriculaire_mc`, pose `{"cmc5": {...}}`, butées `Parametres.butees_cmc5`) ;
+ses pièces (barre, femelles de la MCP, bande `paume_auriculaire`) sont sur cet os, et l'arche installée ici emporte
+l'os entier (`B5.os_du_rayon`) — même transformation que la pose `cmc5` de B5 (test
+`test_l_os_porte_la_meme_transformation_que_l_arche`).
 """
 from __future__ import annotations
 
@@ -80,7 +83,12 @@ def rigides(arche: dict | None, p: B5.Parametres = B5.PARAMS, cote: str = "L") -
 # amplitudes de Buffi 2013 (tableau 1, étendues, 1 sujet) déjà utilisées dans le modèle (§ 18.2 : flexion 14,67°,
 # rotation 27,30° ; § 26.9 : abduction-adduction 11,37°). Domaine : [0 ; étendue] depuis la main à plat. MC4 RESTE FIXE
 # (sa flexion 7,65° ET sa rotation 8,44° de Buffi ne sont pas ouvertes : il dessert la pose 2, § 26.9).
-DOMAINE_MC5_DEG = {"flexion": (0.0, 14.67), "rotation": (0.0, 27.30), "deviation": (0.0, 11.37)}
+# FR3DV2-27 § 28.2 : le domaine est celui des BUTÉES DE L'OS `auriculaire_mc` de B5 (`Parametres.butees_cmc5`) ;
+# l'abduction n'y est plus l'étendue de Buffi (11,37°) mais la valeur maximale sans pénétration (§ 28.3).
+ETENDUE_ABDUCTION_CMC5_BUFFI_DEG = 11.37
+DOMAINE_MC5_DEG = {"flexion": (0.0, B5.PARAMS.butee_cmc5("flexion")),
+                   "rotation": (0.0, B5.PARAMS.butee_cmc5("rotation")),
+                   "deviation": (0.0, B5.PARAMS.butee_cmc5("abduction"))}
 
 
 def arche_mc5(flexion: float, rotation: float, deviation: float) -> dict:
@@ -99,8 +107,8 @@ _ARCHE: dict = {}
 def _transformations(pose=None, p: B5.Parametres = B5.PARAMS, cote: str = "L") -> dict:
     out = _ORIGINAL(pose, p, cote)
     for d, R in rigides(_ARCHE, p, cote).items():
-        for ph in B5.PHALANGES:
-            out[f"{d}_{ph}"] = R.apres(out[f"{d}_{ph}"])
+        for o in B5.os_du_rayon(d):   # § 28.2 : l'os de MC5 compris
+            out[o] = R.apres(out[o])
     return out
 
 
@@ -176,8 +184,10 @@ def jeux_paume(posees: list, cote: str = "L", borne: float = 0.3) -> dict:
     contre arête plus courte peut échapper — l'interpénétration, elle, est contrôlée exactement à part."""
     from fr3d.checks.distances import distance_min
     ex = exclusions(cote)
+    mc_os = tuple(nom_os(f"{d}_mc", c) for d in B5.OS_MC_MOBILES for c in ("L", "R"))
     neuf = [(n, o, m, m.boite()) for n, o, m in posees if "_sq_main_paume" in n or o.endswith(("_mc_arche.L",
-                                                                                                  "_mc_arche.R"))]
+                                                                                                  "_mc_arche.R"))
+            or o in mc_os]
     tous = [(n, o, m, m.boite()) for n, o, m in posees]
     out = {}
     for na, oa, ma, ba in neuf:
@@ -204,7 +214,8 @@ def poing(arche: dict | None, p: B5.Parametres = B5.PARAMS, cote: str = "L") -> 
     `cm.poing`), emportées ou non par l'arche. Le pouce au repos."""
     pose = {"doigts": {}}
     out = {}
-    main_os = {nom_os("main", cote)} | {nom_os(f"{d}_mc_arche", cote) for d in RAYONS}
+    main_os = ({nom_os("main", cote)} | {nom_os(f"{d}_mc_arche", cote) for d in RAYONS}
+               | {nom_os(f"{d}_mc", cote) for d in B5.OS_MC_MOBILES})
     for d in B5.DOIGTS:
         chaine = {nom_os(f"{d}_{ph}", cote) for ph in B5.PHALANGES}
         p1 = nom_os(f"{d}_p1", cote)

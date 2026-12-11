@@ -102,8 +102,8 @@ def _transformations(pose=None, p: B5.Parametres = B5.PARAMS, cote: str = "L") -
         for d in B5.DOIGTS:
             if PROPORTIONS[d]:
                 F = rigide_rayon(d, _K[0], p, cote)
-                for ph in B5.PHALANGES:
-                    out[f"{d}_{ph}"] = F.apres(out[f"{d}_{ph}"])
+                for o in B5.os_du_rayon(d):   # FR3DV2-27 § 28.2 : l'os de MC5 compris
+                    out[o] = F.apres(out[o])
     return out
 
 
@@ -176,7 +176,7 @@ def pieces_posees(pose: dict | None, arche: dict | None, p: B5.Parametres = B5.P
             out.append((nom, nom_os(f"{d}_mc_arche", cote), rigide_rayon(d, k, p, cote).maillage(m)))
             continue
         d = next((d for d in B5.DOIGTS if PROPORTIONS[d]
-                  and o in tuple(nom_os(f"{d}_{ph}", cote) for ph in B5.PHALANGES)), None)
+                  and o in tuple(nom_os(x, cote) for x in B5.os_du_rayon(d))), None)
         out.append((nom, o, m) if d is None else (nom, o, rigide_rayon(d, k, p, cote).maillage(m)))
     return out
 

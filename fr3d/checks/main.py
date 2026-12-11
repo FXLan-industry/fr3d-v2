@@ -217,8 +217,13 @@ def exclusions(cote: str = "L") -> list[list[str]]:
     """Paires d'os qui partagent un axe : exclues du contrôle d'interpénétration (écrites dans le JSON)."""
     out = []
     for d in B5.DOIGTS:
+        # FR3DV2-27 § 28.2 : MC5 os de B5 — l'axe de la MCP est partagé par `auriculaire_mc` et la p1 ; la paire
+        # main / auriculaire_mc n'a AUCUNE pièce d'articulation commune (la CMC 5 n'est pas matérialisée) : contrôlée
+        # (c'est elle qui voit la bande de MC5 contre celle de MC4). main / auriculaire_p1 reste exclue comme avant.
         chaine = ["main"] + [f"{d}_{ph}" for ph in B5.PHALANGES]
         out += [[nom_os(a, cote), nom_os(b, cote)] for a, b in zip(chaine, chaine[1:])]
+        if d in B5.OS_MC_MOBILES:
+            out.append([nom_os(f"{d}_mc", cote), nom_os(f"{d}_p1", cote)])
     chaine = ["main"] + list(B5.POUCE_OS)
     out += [[nom_os(a, cote), nom_os(b, cote)] for a, b in zip(chaine, chaine[1:])]
     return sorted(out)
@@ -427,8 +432,9 @@ def poing(cote: str = "L", p: B5.Parametres = B5.PARAMS, butees: dict | None = N
             # le reste de la main posé au repos (le pouce au neutre, FR3DV2-26 § 10)
             fix = [(x.nom, T[x.os.split("_os_")[1][:-2]].maillage(x.maillage)) for x in pieces if x.os not in doigt]
             mob1 = [(x.nom, T[x.os.split("_os_")[1][:-2]].maillage(x.maillage)) for x in pieces if x.os == p1]
+            porteurs = {nom_os("main", cote), nom_os(B5.os_porteur_mcp(d), cote)}   # § 28.2 : MC5
             fix1 = [(x.nom, T[x.os.split("_os_")[1][:-2]].maillage(x.maillage)) for x in pieces
-                    if x.os not in doigt and x.os != nom_os("main", cote)]
+                    if x.os not in doigt and x.os not in porteurs]
             return _contact(fix, mob) + _contact(fix1, mob1)
         tm = t_max_couplage(p, None if butees is None else {j: butees[f"{d}_{j}_flexion"] for j in B5.JOINTS})
         tc = _recherche(lambda t: bool(etat(t)), tm, 2.0, 0.05)

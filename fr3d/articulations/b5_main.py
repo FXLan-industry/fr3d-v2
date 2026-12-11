@@ -351,8 +351,26 @@ class Parametres:
     # Cooney 1981 ne publie PAS 43° depuis un neutre ; il publie un ARC de 42° d'abduction-adduction. Avec l'adduction
     # inchangée (17°), l'arc de B5 vaut 43 + 17 = 60° (> 42° de Cooney). La règle A0 + 5 du § 18.1 (25°) n'est plus
     # appliquée. Adduction, flexion, extension : inchangées.
+    # FR3DV2-27 § 28.1 — SOURCE DE L'ABDUCTION 43° (écrite telle que décidée) :
+    #   « mesure photo Tony, arc publié 42° (Cooney 1981) dépassé »
+    # Ce n'est pas une valeur de Cooney. L'adduction (17°) n'est PAS réduite : la pose 1 en a besoin. Arc de B5 : 60°.
     # HYP-PARTAGE-FE (rappel) : le partage 26,5 / 26,5 de la flexion-extension reste une HYPOTHÈSE NON SOURCÉE.
     butees_cmc: tuple = (("flexion", 26.5), ("extension", 26.5), ("abduction", 43.0), ("adduction", 17.0))
+    SOURCE_ABDUCTION_CMC = "mesure photo Tony, arc publié 42° (Cooney 1981) dépassé"
+    # FR3DV2-27 § 28.2 : MC5 EST UN OS DE B5 (`auriculaire_mc`, parent `main`, porte la p1 de l'auriculaire) — trois
+    # degrés de liberté à sa CMC, par le centre de CMC (base du métacarpien, `centre_cmc_rayon`) : flexion (autour de +v,
+    # tête vers la paume), rotation axiale (autour de −u, face palmaire vers le pouce), abduction (autour de +w, tête vers
+    # le pouce), composées dans cet ordre (`rigide_cmc_rayon`). Butées depuis la main à plat (degrés) :
+    # - flexion 14,67 et rotation 27,30 : Buffi JH, Crisco JJ, Murray WM, J Biomech 2013 ; 46(12) : 2104-2108, tableau 1
+    #   (étendues, 7 postures, 1 sujet) ;
+    # - abduction : Buffi publie une étendue de 11,37° ; dans B5 elle est LIMITÉE AU CONTACT — la valeur maximale sans
+    #   pénétration (bande de paume de MC5 contre celle de MC4, fixe), flexion et rotation à leurs butées, mesurée
+    #   (`fr3d.checks.limite_abduction_cmc5`, § 28.3). Pas une préférence de réglage ; pas zéro. Mesure (dichotomie
+    #   0,001°, toutes les paires d'os) : dernier angle propre 4,1277°, premier contact 4,1284° (`paume_annulaire /
+    #   paume_auriculaire`, la première et la seule paire qui touche jusqu'à 11,37°) ; retenu 4,12° (arrondi au
+    #   centième inférieur). Au-delà : 0,0141 cm à 5,7°, 0,0225 à 6°, 0,1064 à 8°, 0,3138 cm à 11,37°.
+    # MC4 reste fixe (pas d'os, flexion 7,65 et rotation 8,44 de Buffi non ouvertes).
+    butees_cmc5: tuple = (("flexion", 14.67), ("rotation", 27.30), ("abduction", 4.12))
     # FR3DV2-27 § 16.3 : PLUS DE LOI DE COUPLAGE. La rotation axiale du 1ᵉʳ métacarpien n'est ni un degré de liberté ni
     # une loi : c'est la rotation CONJOINTE produite par les deux axes publiés de Crisco 2015 (ci-dessous), dont
     # l'élévation hors du plan articulaire du trapèze porte le couplage publié — flexion ET abduction -> rotation
@@ -519,6 +537,9 @@ class Parametres:
     def butee_cmc(self, sens: str) -> float:
         return dict(self.butees_cmc)[sens]
 
+    def butee_cmc5(self, sens: str) -> float:
+        return dict(self.butees_cmc5)[sens]
+
     def butee_ecartement(self, doigt: str) -> float:
         return dict(self.butees_ecartement)[doigt]
 
@@ -574,6 +595,37 @@ def centres_doigt(doigt: str, p: Parametres = PARAMS) -> dict:
     u0, v0 = u_mcp(doigt, p), v_doigt(doigt, p)
     return {"mcp": local((u0, v0, 0.0)), "ipp": local((u0 + L[1], v0, 0.0)), "ipd": local((u0 + L[1] + L[2], v0, 0.0)),
             "bout": local((u0 + L[1] + L[2] + L[3], v0, 0.0))}
+
+
+# FR3DV2-27 § 28.2 : les rayons dont le MÉTACARPIEN est un os de B5 (mobile à sa CMC). Seul MC5 ; MC4 reste fixe.
+OS_MC_MOBILES = ("auriculaire",)
+SENS_CMC5 = ("flexion", "rotation", "abduction")
+
+
+def os_du_rayon(doigt: str) -> tuple[str, ...]:
+    """Les os de B5 du rayon, du proximal au distal : `<d>_mc` (s'il est mobile), puis les trois phalanges."""
+    return ((f"{doigt}_mc",) if doigt in OS_MC_MOBILES else ()) + tuple(f"{doigt}_{ph}" for ph in PHALANGES)
+
+
+def os_porteur_mcp(doigt: str) -> str:
+    """L'os qui porte les femelles de la MCP du doigt (et que la p1 partage par l'axe) : `<d>_mc` ou `main`."""
+    return f"{doigt}_mc" if doigt in OS_MC_MOBILES else "main"
+
+
+def centre_cmc_rayon(doigt: str, p: Parametres = PARAMS) -> Vec:
+    """Centre de CMC (Buchholz) : base du métacarpien (u = u_mcp − L_mc, v = v_doigt, w = 0)."""
+    return local((u_mcp(doigt, p) - p.longueurs(doigt)[0], v_doigt(doigt, p), 0.0))
+
+
+def rigide_cmc_rayon(doigt: str, flexion: float, rotation: float, abduction: float,
+                     p: Parametres = PARAMS) -> "Rigide":
+    """Le métacarpien à sa CMC (§ 28.2) : rotation axiale (autour de −u), puis flexion (autour de +v), puis abduction
+    (autour de +w, > 0 : la tête part vers −v, le pouce), toutes par le centre de CMC. Identique à l'arche de
+    `fr3d.checks.arche_flexion.rigide_rayon` (flexion, rotation, deviation)."""
+    r = repere()
+    C = centre_cmc_rayon(doigt, p)
+    R = rot(C, r["v"], flexion).apres(rot(C, direction((-1.0, 0.0, 0.0)), rotation))
+    return rot(C, r["w"], abduction).apres(R) if abduction else R
 
 
 # Axe des PIÈCES de la CMC (cylindre, manchon, bras) dans la pose de construction : c'était l'axe de l'opposition.
@@ -842,7 +894,9 @@ def transformations(pose: dict | None, p: Parametres = PARAMS, cote: str = "L") 
 
     pose : {"doigts": {doigt: t_ipp} | ou {doigt: {"mcp": a, "ipp": b, "ipd": c, "ecart": e}} (angles libres),
             "pouce": {"cmc_flexion": φ, "cmc_abduction": α, "flexion": β}
-                     ou {"cmc_flexion": φ, "cmc_abduction": α, "pouce_mcp": a, "pouce_ip": b}}.
+                     ou {"cmc_flexion": φ, "cmc_abduction": α, "pouce_mcp": a, "pouce_ip": b},
+            "cmc5": {"flexion": f, "rotation": r, "abduction": d}} (FR3DV2-27 § 28.2, os `auriculaire_mc`, 0 par
+    défaut ; les butées `butees_cmc5` bornent la recherche, pas cette fonction).
     `ecart` : écartement à la MCP (abduction > 0, `sens_ecartement`), appliqué avant la flexion (axe fixe dans la
     paume, la flexion tourne autour de l'axe v emporté). Pouce : angles de CMC depuis la position NEUTRE ; la pose
     vide met le pouce au neutre (le repos), pas dans la pose de construction des pièces (§ 10).
@@ -856,11 +910,19 @@ def transformations(pose: dict | None, p: Parametres = PARAMS, cote: str = "L") 
     r = repere()
     k = r["v"]
     out = {"main": Rigide()}
+    c5 = {s: 0.0 for s in SENS_CMC5}
+    c5.update(pose.get("cmc5") or {})
+    if set(c5) != set(SENS_CMC5):
+        raise ValueError(f"CMC 5 : {sorted(c5)} (attendu {SENS_CMC5})")
     for d in DOIGTS:
         x = (pose.get("doigts") or {}).get(d, 0.0)
         ang = x if isinstance(x, dict) else angles_doigt(x)
         c = centres_doigt(d, p)
-        T = rot(c["mcp"], axe_ecartement(d), ang.get("ecart", 0.0))
+        T = Rigide()
+        if d in OS_MC_MOBILES:   # § 28.2 : le métacarpien, os de B5 ; la chaîne du doigt le suit
+            T = rigide_cmc_rayon(d, c5["flexion"], c5["rotation"], c5["abduction"], p)
+            out[f"{d}_mc"] = T
+        T = T.apres(rot(c["mcp"], axe_ecartement(d), ang.get("ecart", 0.0)))
         for j, ph in zip(JOINTS, PHALANGES):
             T = T.apres(rot(c[j], k, ang.get(j, 0.0)))
             out[f"{d}_{ph}"] = T
@@ -875,6 +937,11 @@ def transformations(pose: dict | None, p: Parametres = PARAMS, cote: str = "L") 
     if cote == "R":
         out = {n: T.miroir() for n, T in out.items()}
     return out
+
+
+# FR3DV2-27 § 28.3 : la fonction d'ORIGINE, que les modules d'installation (arche, pivot, éventail) ne remplacent pas
+# (ils remplacent l'attribut `transformations` du module) — pour une mesure de B5 seule.
+transformations_b5 = transformations
 
 
 def transformations_repos(p: Parametres = PARAMS, cote: str = "L") -> dict:
@@ -1164,12 +1231,16 @@ def _pieces_gauche(p: Parametres) -> list[tuple[str, str, Maillage]]:
     out.append(("paume", "main", dans_repere(prisme(contour, -h, h), u, v, scale(w, -1.0), r["W"])))
     for nom, a0, a1 in (("paume_annulaire", v34 + g, v45 - g), ("paume_auriculaire", v45 + g, demi_v)):
         centre = local(((p.debut_paume + fin) / 2, (a0 + a1) / 2, 0.0))
-        out.append((nom, "main", boite(centre, u, v, scale(w, -1.0), (fin - p.debut_paume) / 2, (a1 - a0) / 2, h)))
+        # § 28.2 : la bande de l'auriculaire est portée par l'os de MC5 (elle suit son métacarpien)
+        out.append((nom, os_porteur_mcp(nom.split("_", 1)[1]),
+                    boite(centre, u, v, scale(w, -1.0), (fin - p.debut_paume) / 2, (a1 - a0) / 2, h)))
     for d in DOIGTS:
         c = centres_doigt(d, p)
         mc_debut = local((fin - 0.3, v_doigt(d, p), 0.0))
-        out.append((f"{d}_mc", "main", _barre(mc_debut, add(c["mcp"], scale(u, -dp_de(f"{d}_mcp"))), p.rayon_mc, seg)))
-        os_prec = "main"
+        # § 28.2 : barre du métacarpien et femelles de la MCP sur l'os du métacarpien s'il est mobile (MC5), sinon main
+        os_prec = os_porteur_mcp(d)
+        out.append((f"{d}_mc", os_prec, _barre(mc_debut, add(c["mcp"], scale(u, -dp_de(f"{d}_mcp"))), p.rayon_mc,
+                                               seg)))
         noms = ("mcp", "ipp", "ipd")
         for i, (j, ph) in enumerate(zip(noms, PHALANGES)):
             os_ph = f"{d}_{ph}"
@@ -1255,7 +1326,9 @@ def os_du_module(cote: str, p: Parametres = PARAMS) -> dict[str, tuple[Vec, Vec,
     out = {}
     for d in DOIGTS:
         c = centres_doigt(d, p)
-        out[f"{d}_p1"] = (c["mcp"], c["ipp"], "main")
+        if d in OS_MC_MOBILES:   # § 28.2 : l'os du métacarpien, de son centre de CMC à la MCP
+            out[f"{d}_mc"] = (centre_cmc_rayon(d, p), c["mcp"], "main")
+        out[f"{d}_p1"] = (c["mcp"], c["ipp"], os_porteur_mcp(d))
         out[f"{d}_p2"] = (c["ipp"], c["ipd"], f"{d}_p1")
         out[f"{d}_p3"] = (c["ipd"], c["bout"], f"{d}_p2")
     cp = centres_pouce(p)
@@ -1273,6 +1346,8 @@ def os_aval(os_: str) -> tuple[str, ...]:
     if os_.startswith("pouce"):
         return POUCE_OS[POUCE_OS.index(os_):]
     d, ph = os_.rsplit("_", 1)
+    if ph == "mc":
+        return os_du_rayon(d)
     return tuple(f"{d}_{x}" for x in PHALANGES[PHALANGES.index(ph):])
 
 
