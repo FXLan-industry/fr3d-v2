@@ -4035,3 +4035,33 @@ compensation.
 
 Rien n'a été appliqué à B5 : l'« après » est l'« avant » (`8813e86`, planche du § 28.6 inchangée). La planche n'est
 pas refaite.
+
+### 29.8 Ce que Pepper doit trancher
+
+1. **La base de la CMC 1 : 2,60 cm (B5) contre 2,00 cm (Cao 2021).** L'abaisser seule casse la pose 2 (P1 55,3 ->
+   37,8°, pénétration 0,077 -> 0,216 cm) : la pose 2 avait été calée (abduction 43°) sur la base actuelle. Faut-il
+   corriger la base ET recaler la pose 2 ensemble, ou garder 2,60 ?
+2. **La longueur du pouce** (+1,02 cm contre Cao, +19,4 % contre la photo de Tony au § 24) : c'est elle, avec la
+   base, qui laisse la pulpe trop distale au plafond de la pose 1 (0,17-0,41 cm).
+3. **Le jalon « pouce collé »** demande flexion 67° / adduction −48° depuis le neutre de B5 (37,6 / 23,8°), alors que
+   Tony le fait sans effort : soit les butées, soit le **neutre de MC1** et les axes de Crisco (H1-H4) posés dans la
+   main ne rendent pas ce geste. Lequel ouvrir (ticket à part) ?
+4. **Le recouvrement pouce / auriculaire comme garde-fou** : il dépend de la meilleure pose trouvée vers la base de
+   l'auriculaire ; dès que la CMC s'ouvre, cette pose change (1,331 -> 0,09 cm alors que le pouce s'approche de la
+   base, 0,546 -> 0,004 cm). Garder l'indicateur tel quel, ou le figer sur une pose ?
+5. **« P1 proche du parallèle »** : ±5° retenu dans le test (choix de session, non sourcé).
+6. **IP du pouce** : la pose 1 sans butée demande 109° (butée 80,5°) — hors du périmètre (flexion / adduction CMC).
+
+### 29.9 La suite complète
+
+`python -m pytest tests -q -rfEx -p no:cacheprovider` sur `1fdbde6` (+ ce texte) : **0 failed, 759 passed, 1 skipped,
+13 xfailed** (773 tests, 1 205,45 s) — **vert global**. 759 = 758 + `test_pose1_etat_mesure` ; 13 échecs attendus =
+les 12 du § 28.7, inchangés — les quatre de Cooney (`test_arc_d_abduction_adduction_de_cooney`,
+`test_partage_des_arcs_autour_du_neutre`, `test_partage_abduction_25_17_regle_stricte_sans_loi`, `test_b5_inchange` :
+abduction 43° « mesure photo Tony, arc publié 42° (Cooney 1981) dépassé »), **les 482 / 491 toujours là**
+(`test_opposition_pouce_annulaire_aux_trois_longueurs`, `test_opposition_pouce_auriculaire_aux_trois_longueurs`),
+`test_recouvrement_auriculaire_positif` (éventail), `test_borne_atteinte_dans_les_butees` (pronation),
+`test_base_du_pouce_dans_le_contour`, `test_manchon_de_cmc_controle`, `test_seul_le_bord_proximal_retient_la_base`
+(pivot mobile), `test_rapport_pouce_index_tony` (pouce enroulé) — plus le nouveau,
+`test_pose1_pulpe_aux_tetes_p1_parallele` (§ 29.5). Poing : `test_poing_sans_croisement_annulaire_auriculaire` vert.
+Aucune régénération (ni enveloppes ni artefacts de scène) : B5 n'a pas changé.
