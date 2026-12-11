@@ -14,6 +14,7 @@ from fr3d.articulations import b5_main as B5
 from fr3d.checks import arche_flexion as A
 from fr3d.checks import mesure_pivot_mobile as MP
 from fr3d.checks import pivot_mobile as PM
+from fr3d.conventions import nom_os
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from test_main import echec_attendu  # noqa: E402  (le marqueur du § 17.2, une seule définition)
@@ -90,6 +91,37 @@ class TestPivotMobile(unittest.TestCase):
                     self.assertEqual(dist <= 0.0, attendu_dedans, f"{conf} {d} x{k} : {dist:.4f} cm")
                     n += 1
         self.assertGreaterEqual(n, 12)
+
+    def test_manchon_de_cmc_controle(self):
+        """§ 20.1 : la paire d'os main / pouce_mc entre dans le contrôle d'interpénétration. Générique : toutes les
+        poses de l'artefact (chaque configuration du pivot, chaque opposition, chaque longueur) et les poses ouvertes
+        (butées de B5), toutes les paires de pièces des deux os ; le défaut est écrit avec sa pénétration en cm et la
+        pose où elle est maximale."""
+        couple = (nom_os("main", "L"), nom_os("pouce_mc", "L"))
+        self.assertNotIn(tuple(sorted(couple)), PM.exclusions())
+        m = json.loads(ARTEFACT.read_text(encoding="utf-8"))
+        arche = A.configurations()[MP.ARCHE]
+        pire, n = {}, 0
+        for conf in m["oppositions"]:
+            for k in MP.LONGUEURS:
+                p = MP._p(k)
+                poses = {f"opposition {d}": MP.pose_de({**x[f"x{k}"], "doigt": d})
+                         for d, x in m["oppositions"][conf].items()}
+                poses.update({f"ouverte {nom}": pose for nom, pose in MP.poses_ouvertes(p).items()})
+                for nom, pose in poses.items():
+                    PM.installer(PM.configurations(p)[conf], arche)
+                    try:
+                        P = [x for x in PM.pieces_posees(pose, arche, p)
+                             if x[1] in couple]
+                    finally:
+                        PM.desinstaller()
+                    paires, n_ctl = PM.interpenetrations(P)
+                    n += n_ctl
+                    for x in paires:
+                        if x["penetration_cm"] >= pire.get(x["paire"], (-1.0,))[0]:
+                            pire[x["paire"]] = (x["penetration_cm"], f"{conf} {nom} x{k}")
+        self.assertGreater(n, 0)
+        self.assertEqual([f"{q} : {c:.3f} cm ({pose})" for q, (c, pose) in sorted(pire.items())], [])
 
     def test_degre_continu_et_nul_ouvert(self):
         p = B5.PARAMS

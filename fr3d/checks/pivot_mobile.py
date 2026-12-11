@@ -29,6 +29,8 @@ from __future__ import annotations
 
 from fr3d.articulations import b5_main as B5
 from fr3d.checks import arche_flexion as A
+from fr3d.checks.collisions import collision, profondeur
+from fr3d.conventions import nom_os
 from fr3d.mesh.maillage import dot, scale, sub
 
 STATUT = "HYPOTHÈSE (pas de source lue : déplacement du centre de la trapézo-métacarpienne en cm)"
@@ -96,6 +98,40 @@ def desinstaller():
     A._ORIGINAL = _B5
     A.installer(None)
     B5.transformations = _B5
+
+
+# --------------------------------------------------------------------- interpénétrations, avec la paire main / pouce_mc
+def pieces_posees(pose: dict | None, arche: dict | None, p: B5.Parametres = B5.PARAMS, cote: str = "L") -> list:
+    """[(nom, os, maillage)] de la main posée, arche et pivot tels qu'installés (`arche_flexion.pieces_posees`)."""
+    return A.pieces_posees(pose, arche, p, cote)
+
+
+def exclusions(cote: str = "L") -> set:
+    """Celles de `arche_flexion.exclusions`, SAUF la paire main / pouce_mc : le manchon de CMC (os `pouce_mc`) traverse
+    la plaque de paume (os `main`), et cette paire n'était pas contrôlée (§ 19.0, point 2)."""
+    return A.exclusions(cote) - {tuple(sorted((nom_os("main", cote), nom_os("pouce_mc", cote))))}
+
+
+def interpenetrations(posees: list, cote: str = "L") -> tuple[list[dict], int]:
+    """Paires de pièces d'os différents, non exclus, qui s'intersectent, avec leur PÉNÉTRATION en cm
+    (`collisions.profondeur`), triées ; et le nombre de paires contrôlées. Balaye toutes les paires de pièces."""
+    ex = exclusions(cote)
+    boites = [(n, o, m, m.boite()) for n, o, m in posees]
+    out, n_ctl = [], 0
+    for i, (na, oa, ma, ba) in enumerate(boites):
+        for nb, ob, mb, bb in boites[i + 1:]:
+            if oa == ob:
+                continue
+            if tuple(sorted((oa, ob))) in ex and not (A.est_thenar(na) or A.est_thenar(nb)):
+                continue
+            n_ctl += 1
+            if any(ba[1][k] < bb[0][k] or bb[1][k] < ba[0][k] for k in range(3)):
+                continue
+            if collision(ma, mb):
+                (a, oa_), (b, ob_) = sorted(((na, oa), (nb, ob)))
+                out.append({"paire": f"{a} / {b}", "os": f"{oa_} / {ob_}",
+                            "penetration_cm": round(profondeur(ma, mb), 4)})
+    return sorted(out, key=lambda x: x["paire"]), n_ctl
 
 
 # ------------------------------------------------------------------------------------------- lecture : base et contour

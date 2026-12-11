@@ -110,6 +110,73 @@ def _point_representatif(m: Maillage) -> Vec:
     return min(m.sommets)
 
 
+def distance_triangle(p: Vec, a: Vec, b: Vec, c: Vec) -> float:
+    """Distance du point p au triangle (a, b, c) (Ericson, Real-Time Collision Detection § 5.1.5)."""
+    ab, ac, ap = sub(b, a), sub(c, a), sub(p, a)
+    d1, d2 = dot(ab, ap), dot(ac, ap)
+    if d1 <= 0.0 and d2 <= 0.0:
+        return norm(ap)
+    bp = sub(p, b)
+    d3, d4 = dot(ab, bp), dot(ac, bp)
+    if d3 >= 0.0 and d4 <= d3:
+        return norm(bp)
+    vc = d1 * d4 - d3 * d2
+    if vc <= 0.0 and d1 >= 0.0 and d3 <= 0.0:
+        t = d1 / (d1 - d3)
+        return norm(sub(ap, tuple(t * x for x in ab)))
+    cp = sub(p, c)
+    d5, d6 = dot(ab, cp), dot(ac, cp)
+    if d6 >= 0.0 and d5 <= d6:
+        return norm(cp)
+    vb = d5 * d2 - d1 * d6
+    if vb <= 0.0 and d2 >= 0.0 and d6 <= 0.0:
+        t = d2 / (d2 - d6)
+        return norm(sub(ap, tuple(t * x for x in ac)))
+    va = d3 * d6 - d5 * d4
+    if va <= 0.0 and (d4 - d3) >= 0.0 and (d5 - d6) >= 0.0:
+        t = (d4 - d3) / ((d4 - d3) + (d5 - d6))
+        bc = sub(c, b)
+        return norm(sub(bp, tuple(t * x for x in bc)))
+    den = 1.0 / (va + vb + vc)
+    v, w = vb * den, vc * den
+    q = tuple(a[k] + ab[k] * v + ac[k] * w for k in range(3))
+    return norm(sub(p, q))
+
+
+def _echantillons(m: Maillage, zone, par_arete: int) -> list:
+    """Sommets de m dans la zone, et `par_arete` - 1 points intérieurs de chaque arête qui touche la zone."""
+    S = m.sommets
+    out = [q for q in S if all(zone[0][k] <= q[k] <= zone[1][k] for k in range(3))]
+    for i, j in m.aretes():
+        bb = _boite((S[i], S[j]))
+        if not _chevauche(bb, zone):
+            continue
+        for s in range(1, par_arete):
+            t = s / par_arete
+            q = tuple(S[i][k] + t * (S[j][k] - S[i][k]) for k in range(3))
+            if all(zone[0][k] <= q[k] <= zone[1][k] for k in range(3)):
+                out.append(q)
+    return out
+
+
+def profondeur(a: Maillage, b: Maillage, par_arete: int = 4) -> float:
+    """Pénétration (cm) de deux solides fermés : la plus grande distance, à la surface de l'autre, d'un point de l'un
+    qui est DANS l'autre (nombre d'enroulement > 0,5). Points lus : les sommets et `par_arete` - 1 points par arête
+    (une lecture SUR LE MAILLAGE : un croisement qui ne loge aucun de ces points dans l'autre solide donne 0 — la
+    collision, elle, est vue par `collision`). 0 si les boîtes ne se chevauchent pas."""
+    ba, bb = a.boite(), b.boite()
+    if not _chevauche(ba, bb):
+        return 0.0
+    zone = (tuple(max(ba[0][k], bb[0][k]) for k in range(3)), tuple(min(ba[1][k], bb[1][k]) for k in range(3)))
+    best = 0.0
+    for m, autre in ((a, b), (b, a)):
+        tris = autre.triangles()
+        for q in _echantillons(m, zone, par_arete):
+            if enroulement(q, autre) > 0.5:
+                best = max(best, min(distance_triangle(q, *t) for t in tris))
+    return best
+
+
 def collision(a: Maillage, b: Maillage) -> bool:
     ba, bb = a.boite(), b.boite()
     if not _chevauche(ba, bb):
