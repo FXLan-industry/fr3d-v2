@@ -273,8 +273,8 @@ class TestPronation(unittest.TestCase):
         """Le maximum de |rotation axiale| sur le domaine admissible de la CMC tient dans la borne publiée.
 
         ÉCHEC ATTENDU — FR3DV2-27 § 16.5 : DDL bloquant = la rotation axiale conjointe des axes de Crisco (pas un DDL du
-        solveur), lue dans le repère du trapèze : son maximum sur le domaine de la CMC (grille de 0,5°) est 23,0° au
-        coin flexion 26,5° / abduction 27° ; BORNE : PAS DE SOURCE (§ 16.2 — l'Envelope 2015 ne publie ni maximum ni
+        solveur), lue dans le repère du trapèze : son maximum sur le domaine de la CMC (grille de 0,5°) est 22,50° au
+        coin flexion 26,5° / abduction 27° (−12,68° au coin extension / adduction) ; BORNE : PAS DE SOURCE (§ 16.2 — l'Envelope 2015 ne publie ni maximum ni
         arc de rotation interne-externe ; l'arc de 17° de Cooney 1981 est mesuré contre le 3ᵉ métacarpien, pas le
         trapèze). Le test échoue faute de borne, il ne passe pas faute de borne."""
         bp = B5.bornes_pouce()

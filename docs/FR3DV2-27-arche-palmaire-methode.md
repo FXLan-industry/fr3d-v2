@@ -1907,3 +1907,171 @@ Avant (loi 0,5 / 0,5) : 18,8-19,3° et 26,75°. Le couplage publié rapproche, i
   `36 passed in 62.09s` (l'empreinte des enveloppes ne voit pas la loi).
 - Non touchés : axes et butées de B5, borne de pronation, enveloppes, `mesures_b5.json` (dette, § 15.6 point 4), tests
   482 / 491, MCP de l'auriculaire (0,87), marge 0,21 cm, jeu 0,03 cm, plancher 0,10 cm. Pas de build complet.
+
+---
+
+## 16. Les axes publiés dans B5, le contrôle de la rotation totale, la borne, la régénération
+
+*Cadre (Pepper, 2026-12-11) : signe confirmé — rotation interne couplée à la flexion ET à l'abduction, élévation
+positive pour les deux axes (Crisco 2015, Envelope 2015). Les axes de Crisco entrent dans B5 sous H1-H4 ; la loi de
+couplage disparaît ; la borne de rotation vient de l'Envelope, dans le repère du trapèze, ou « pas de source ».*
+
+### 16.0 Anomalies, en tête
+
+1. **H2 vacille.** À −30° de vrillage du trapèze (FE à 44,9° de −w), **la pince est perdue** aux trois longueurs
+   (0,738 / 0,893 / 0,907 cm ; abduction de CMC sur sa borne, et à × 1,1 la flexion sur sa borne basse) ; à +30° (FE à
+   71,3° de −w) elle tient, plus en face (72-75°). L'annulaire et l'auriculaire s'aggravent dans les deux sens (§ 16.4).
+   Les chiffres « pince exacte, annulaire 1,29-1,44 cm, auriculaire exact à × 1,0 / × 1,1 » sont ceux de **H2
+   exactement** ; ils ne sont pas robustes à l'incertitude de la pose du trapèze.
+2. **L'empreinte v4 ne voit pas les axes de la CMC, et c'est cohérent.** L'empreinte de `enveloppes.json` est
+   **identique** après l'installation (`31775cb83dd011a69d4e0d3b51ecad7b3775bfccbdfd38cfc6921d0e576b42db`, 13 composantes
+   inchangées, `ossature_main 7f6a97b5ca1b`) : les enveloppes ne balaient aucun degré de liberté de B5 (la main y est un
+   site rigide posé par le poignet ; DDL lus dans les artefacts A1-A4, B2-B4, C) et la géométrie au repos ne change pas
+   (rigide de CMC à (0, 0) = identité, quels que soient les axes). Le brief attendait un changement d'empreinte : il n'y
+   en a pas, donc **pas de régénération** selon la règle v4 (§ 16.6).
+3. **Le sens de la torsion compte plus que l'écart à −w.** C'est à −30°, où l'axe FE est le plus proche de l'ancien
+   axe du code (−w), que la pince est perdue : l'axe AA y passe à 46,5° de l'ancien et sous le plan de la paume
+   (w = −0,29). La décision « axes publiés » porte sur deux axes et un repère, pas sur l'axe FE seul.
+4. **La butée d'abduction 27° (A0 = 22°) avait été calibrée avec la loi** (§ 10.12, retirée) ; avec les axes de Crisco
+   la pince est toujours à l'abduction 22° (bord du domaine réduit). Non refait (dette, § 16.8).
+
+### 16.1 L'angle mort du contrôle : le rouge, puis le vert
+
+`controle_pince_dans_butees` lisait la pronation par la loi (`B5.pronation_cmc`), jamais sur la pose : avec les axes de
+Crisco et la loi coupée, ψ = 0 et le contrôle était **vide** alors que la rotation axiale totale est de 12 à 18°.
+
+**Rouge** (`4eee395`, `tests/test_axes_crisco.py::TestAngleMortDuControle`, poses de `mesures_axes_publies.json` à
+`758a0cb`, axes de Crisco posés dans B5, loi coupée, borne ±8,5°) :
+
+| pose | ψ (loi) | **rotation totale (repère du trapèze)** | contrôle |
+|---|---|---|---|
+| index × 0,9 | 0,000° | **12,693°** | `[]` |
+| index × 1,0 | 0,000° | **12,543°** | `[]` |
+| index × 1,1 | 0,000° | **12,389°** | `[]` |
+| auriculaire × 1,0 (arche) | 0,000° | **17,093°** | `[]` |
+| auriculaire × 1,1 (arche) | 0,000° | **14,862°** | `[]` |
+| annulaire × 1,0 (arche) | 0,000° | **18,194°** | `[]` |
+
+`AssertionError: [] == [] : index x0.9 : rotation totale 12.69° invisible au contrôle` — `1 failed`.
+
+**Vert** (`6a06645`) : `angles_de_pose` lit la rotation axiale **totale** sur le rigide de la CMC (axes, et loi tant
+qu'il y en avait une), dans le repère articulaire de Halilaj 2013 (séquence ZYX, Y flottant = interne-externe) ; les six
+poses sont signalées (`pouce_cmc_pronation = 12.693° hors de [-8.5 ; 8.5]°`, …) — `1 passed`. Depuis le § 16.3 la
+lecture est `B5.rotation_axiale_cmc`, la clé `pouce_cmc_rotation_axiale` ; le test garde une borne **d'essai** de 8,5°
+posée dans le test (pas dans B5) pour exercer le contrôle, et un second test vérifie qu'avec la borne de B5 (None) rien
+n'est signalé.
+
+### 16.2 La borne de rotation : l'Envelope 2015 — **pas de source**
+
+Crisco JJ, Patel T, Halilaj E, Moore DC, « The Envelope of Physiological Motion of the First Carpometacarpal Joint »,
+*J Biomech Eng* 2015 ; 137(10) : 101002, **doi:10.1115/1.4031117**, PMC4574857 (lu le 2026-12-11). Ce qu'il publie, dans
+le repère du trapèze :
+
+| grandeur | valeur telle qu'écrite | où |
+|---|---|---|
+| θ (rotation autour de l'axe hélicoïdal) | « MC1 rotation (θ) ranged from 1.5 deg to 77 deg (Fig. 4) » | Results ; fig. 4 |
+| ele (élévation de l'axe) | « The peak negative fitted ele was approximately −30 deg … azi angle of −45 deg » ; « the peak positive fitted value was approximately 45 deg, which occurred at an azi angle of 130 deg » | Results ; fig. 5 |
+| ele, harmonique | amplitude 36,566°, déphasage −2,347 rad (RMSE 14,5°) | tableau 1 ; Abstract |
+| rotation interne-externe | « can be computed as the product of θ and sin(ele) » | Discussion |
+
+**Aucun maximum, aucun arc, aucune moyenne ± écart-type de rotation interne-externe n'est publié**, ni en tableau ni en
+figure. Le produit des pics (77° × sin 45° ≈ 54°) n'est pas un chiffre du papier : les pics de θ et de ele ne sont pas
+donnés à la même pose. **Pas de source : pas de butée** — `Parametres.butee_rotation_axiale_deg = None`, `domaines` ne
+porte plus de clé de rotation, le contrôle lit et rapporte la rotation sans la borner.
+
+**Cooney 1981** (« 17 degrees of axial rotation », résumé ; doi:10.2106/00004623-198163090-00002) **reste cité**, avec sa
+note : l'arc est mesuré par rapport au **3ᵉ métacarpien** ; soustraire ±8,5° d'une rotation exprimée par rapport au
+**trapèze** n'a pas de sens. Il n'est plus une butée (`butee_pronation_deg` retiré).
+
+### 16.3 Les axes de Crisco dans B5, sous H1-H4 ; la loi retirée
+
+`B5.axes_cmc` **porte les axes de Crisco 2015** (doi:10.1016/j.jhsa.2014.10.062, Results) : paramètres
+`axe_crisco_fe = (117°, +21°, (−2,1 ; 3,1 ; 0) mm)`, `axe_crisco_aa = (−4°, −25°, (0 ; −9,2 ; −0,6) mm)` (azimut,
+élévation, point dans le repère du trapèze) ; `B5.repere_trapeze` pose le repère du trapèze ; `B5.rotation_axiale_trapeze`
+lit la rotation interne. Directions (u ; v ; w) : FE (0,784 ; −0,069 ; −0,617), AA (0,878 ; 0,465 ; 0,113) — celles du
+§ 15.2. Les axes de Hollister (B5 de FR3DV2-26 § 10.9 à FR3DV2-27 § 15) restent en `B5.axes_cmc_hollister`, marqués
+**historique**, pour les lectures comparatives (`axes_cmc_pouce`, `axes_crisco`). La pince de B5 à × 1,0 est celle de la
+variante A du § 15.4 à l'identique (φ 8,413°, α 22,0°, face 84,88°, rotation interne 12,543°).
+
+**Les hypothèses, écrites dans `Parametres` (commentaires « H… (hypothèse) ») et ici, avec ce qui les remplacerait** :
+
+| | hypothèse | ce qui la remplacerait |
+|---|---|---|
+| **H1** (hypothèse) | au neutre, le repère du trapèze coïncide avec celui du 1ᵉʳ métacarpien (neutre de Halilaj 2013) et Y_TPM = −t_neutre | une mesure du repère du trapèze et de l'axe du 1ᵉʳ métacarpien au neutre clinique, dans un même examen (scanners du groupe de Crisco) |
+| **H2** (hypothèse) | Z_TPM dans le plan (t_neutre, w), côté +w ; `trapeze_torsion_deg = 0` | la pose du trapèze par rapport à la paume (2ᵉ ou 3ᵉ métacarpien) — **ticket à part** ; si une source la donne, H2 est remplacée |
+| **H3** (hypothèse) | l'origine du repère du trapèze (point de selle) = C (`cmc`) | la position du point de selle par rapport à la base du 1ᵉʳ métacarpien |
+| **H4** (hypothèse) | positions en mm valables pour une main de `longueur_main_axes_crisco` = 18,1831 cm, à l'échelle de la main | la taille de référence de la normalisation de Crisco (racine cubique du volume du trapèze) |
+
+Test : `test_hypotheses_ecrites` (chaque « # H… (hypothèse) » du code est suivi de « Remplacée par »).
+
+**La loi disparaît du code** : plus de `pronation_par_flexion`, `pronation_par_abduction`, `pronation_cmc`,
+`pronation_max`, `butee_pronation_deg` (`test_plus_de_loi_de_couplage`) ; `rigide_cmc` = abduction autour de AA puis
+flexion autour de FE, sans rotation propre ; la rotation axiale est conjointe aux axes. Les scripts de mesure de la loi
+(`mesure_oppositions`, `mesure_pince_neutre`, `mesure_pince_hollister`, `mesure_pince_pronation`, `mesure_arc_27_18`,
+`mesure_butees_source`, `mesure_crisco_marge`) restent pour l'historique ; leur `main()` refuse de tourner (rejouer au
+`6a06645`) ; `recalage_main` refuse ses options de la loi. `test_signe_de_crisco_par_le_cote` (historique, épinglé sur
+la loi 0,5 / 0,5) est rejoué sur le code de `6a06645` (comme `test_opposition_21c6769`). Le verrou du signe
+(`controle_trajectoire_opposition`) compare désormais les axes publiés aux mêmes axes **sans élévation**
+(`cm.sans_couplage`) et **à élévations contraires** (`cm.couplage_contraire`).
+
+### 16.4 Sensibilité au vrillage du trapèze (H2) : ±30°
+
+`python -m fr3d.checks.mesure_axes_publies --processus 8` -> `mesures_axes_publies.json` (`b5_au_commit` = `0717394`,
+94 s). Arche : β = 90° à la borne haute du domaine de recherche (Buffi 2013, marge comprise). Résidu en cm (« exacte » =
+1e-6), face à face entre parenthèses pour la pince.
+
+| torsion | axe FE / −w | **pince** × 0,9 / 1,0 / 1,1 | **annulaire avec arche** | **auriculaire avec arche** | annulaire sans arche | auriculaire sans arche |
+|---|---|---|---|---|---|---|
+| **−30°** | 44,9° | **0,738 (93,4°) / 0,893 (87,2°) / 0,907 (96,7°) — perdue** | 2,467 / 2,400 / 2,712 | 1,063 / 0,830 / 0,644 | 2,478 / 2,390 / 3,074 | 3,132 / 2,886 / 2,720 |
+| **0 (H2)** | 51,9° | exacte (86,97°) / exacte (84,88°) / exacte (82,95°) | **1,445 / 1,324 / 1,291** | **0,320 / exacte / exacte** | 1,771 / 1,630 / 1,523 | 2,606 / 2,292 / 2,001 |
+| **+30°** | 71,3° | exacte (75,19°) / exacte (73,74°) / exacte (72,43°) | 1,653 / 1,378 / 1,141 | 0,977 / 0,411 / exacte | 2,011 / 1,768 / 1,545 | 3,348 / 2,993 / 2,661 |
+
+À −30°, plusieurs poses sont sur des bornes inhabituelles (t du doigt à 100,5°, flexion du pouce à 60,4°, face à face
+> 90°) : le solveur y trouve un pouce qui passe par le côté. Rotation interne à la pince : 12,39-12,69° (H2), 12,61-13,21°
+(+30°), 1,35-9,64° (−30°). **Verdict : H2 vacille** — dans ±30°, la pince tient d'un côté et tombe de l'autre, et
+l'auriculaire n'est plus exact qu'à × 1,1 (+30°).
+
+### 16.5 Le sort des deux tests « échec attendu »
+
+| test | sort | raison |
+|---|---|---|
+| `test_pince_dans_les_butees` | **vert, marqueur retiré** (`8c2b700`) | pince exacte, en face, chaque angle dans son domaine (CMC de Cooney, MCP / IP, index), sans interpénétration, aux trois longueurs ; la rotation axiale (12,4-12,7°) est lue et vérifiée entre 12 et 13°, **sans butée** (pas de source). Il échouait sur ψ contre ±8,5° : borne quittée faute de source, pas affaiblie — **à confirmer par Pepper** (§ 16.8 point 2) |
+| `test_borne_atteinte_dans_les_butees` | **reste marqué** | DDL bloquant : la rotation axiale conjointe des axes de Crisco, max **22,50°** au coin flexion 26,5° / abduction 27° (−12,68° au coin extension / adduction) ; **borne : pas de source** (Envelope 2015, § 16.2) |
+
+Lignes 482 / 491 (oppositions annulaire / auriculaire) : inchangées, toujours en échec attendu.
+
+### 16.6 La régénération
+
+- **`mesures_b5.json`** : scène des mains rejouée (`blender … scene_mains.py`, sortie 1 = le contact documenté du majeur
+  à sa butée MCP contre la cuisse, L et R, inchangé), commit `15adb47`. Feuille à feuille contre l'artefact d'avant (=
+  base `0abc217` + `jeu_minimal_cm`) : 2 786 -> 2 796 feuilles, **41 différentes, toutes dans `parametres/B5` et la
+  pince** : les champs des axes et la borne None, la loi retirée, `butees_cmc` adduction 18 -> 15 (le § 13.2, en retard
+  dans l'artefact) ; pince L et R : flexion de CMC **16,123 -> 8,413°**, flexion du pouce 27,01 -> 25,363°, index
+  50,756 -> 50,984°, face à face 84,64 -> 84,88°. **Aucune butée, aucun dégagement, aucun contact, aucun jeu ne
+  bouge.** Ligne de base de `mesures_b5.json` -> **`15adb47`**, `0abc217` historique (copie contrôlée) ;
+  `test_rouge_b5_contre_0abc217` épingle que seuls paramètres et pince bougent (`bdf70a1`).
+- **`mesures_arche_combinee.json`** (`python -m fr3d.checks.mesure_arche combinee`) : annulaire **1,445 / 1,324 /
+  1,291 cm** (flexion et abduction de CMC sur les bornes hautes du domaine réduit), auriculaire **0,320 cm / exacte /
+  exacte** ; à la butée source sans marge : annulaire 1,034 / 0,987 / 0,893 cm, auriculaire exact aux trois.
+- **`enveloppes.json`** : **pas régénéré.** Règle v4 : l'empreinte du build est identique à celle de l'artefact
+  (`controle_empreinte_charnieres` : « empreinte identique à celle du build ») — § 16.0 point 2. Rien n'a bougé, et rien
+  ne pouvait bouger : aucune pose des enveloppes n'implique la CMC du pouce hors de son neutre. Régénérer coûterait
+  ~5 200 s pour un contenu identique (§ 6.3 ; FR3DV2-30 § 20.3). La sonde de l'empreinte (`champs_hors_empreinte`) a été
+  étendue aux champs None et aux n-uplets imbriqués (les nouveaux champs) : aucun n'est un paramètre de charnière.
+
+### 16.7 Build
+
+Voir le compte rendu de session et le commentaire du ticket (le build complet est lancé en dernier, s'il reste au moins
+40 minutes).
+
+### 16.8 Ce que Pepper doit trancher
+
+1. **H2 vacille** (§ 16.4) : garder les axes de Crisco sous H2 en attendant le ticket « pose du trapèze », ou revenir
+   aux axes de Hollister tant que la pose du trapèze n'est pas sourcée ?
+2. **`test_pince_dans_les_butees` est vert parce qu'il n'y a plus de borne de rotation** (pas de source dans
+   l'Envelope). Accepter « pas de borne » comme état stable, ou chercher une autre source de borne dans le repère du
+   trapèze ?
+3. **La butée d'abduction 27° (A0 = 22°)** a été calibrée avec la loi retirée : refaire la règle de partage avec les
+   axes de Crisco ?
+4. **L'empreinte v4 ne voit pas les axes de la CMC** : cohérent (les enveloppes ne posent pas la CMC) ; si une
+   enveloppe future balaie le pouce, il faudra une composante « cinématique » dans l'empreinte.
