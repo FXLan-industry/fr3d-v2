@@ -404,28 +404,25 @@ class TestNeutreCMC(unittest.TestCase):
         # l'Envelope 2015, repère du trapèze, n'en publie pas)
         self.assertIsNone(p.butee_rotation_axiale_deg)
 
-    def test_partage_abduction_27_15_sans_loi(self):
-        """FR3DV2-27 § 17.1 : le partage de l'arc d'abduction-adduction (42°, Cooney 1981) est 27 / 15°, et sa
-        justification ne passe plus par la loi de couplage (retirée au § 16.3). Le réglage d'avant tenait sur A₀ = 22°,
-        mesuré AVEC la loi ψ = 0,5·φ + 0,5·α et les axes de Hollister (`mesures_arc_27_18.json`) ; ici la règle du § 10.10
-        de FR3DV2-26 est rejouée sur B5 tel qu'il est (axes de Crisco, aucune loi, H2 = 0° — HYPOTHÈSE),
-        `mesures_partage_abduction.json`. Ce que le test exige :
-        - butées 27 / 15°, arc 42° ;
+    def test_partage_abduction_25_17_regle_stricte_sans_loi(self):
+        """FR3DV2-27 § 18.1 : le partage de l'arc d'abduction-adduction (42°, Cooney 1981) est celui de la RÈGLE STRICTE
+        du § 10.10 de FR3DV2-26 rejouée SANS loi de couplage sur les axes de Crisco (H2 = 0° — HYPOTHÈSE),
+        `mesures_partage_abduction.json` : A₀ = 20° (la plus petite butée où la pince sans marge est en face aux trois
+        longueurs), donc A = A₀ + 5 = 25° et adduction = 42 − 25 = 17°. Le 27 / 15 d'avant venait d'un réglage fait AVEC
+        la loi (A₀ = 22°) ; § 17.1 l'avait gardé « au-dessus du minimum » — § 18.1 applique la règle. Ce que le test exige :
+        - butées = (A₀ + 5, 42 − A₀ − 5) lues dans l'artefact, et l'artefact donne 25 / 17 ;
         - l'artefact est mesuré SANS loi, sur les axes de B5 ;
-        - à H2 = 0°, la pince en face aux trois longueurs tient avec la marge de 5° : A₀ + 5 ≤ 27 (la pince au bord du
-          domaine réduit, abduction 22°, est en face aux trois longueurs) ; adduction 15 ≥ 7,5°.
-        La règle donne A₀ = 20° (25 / 17° si on prenait la plus petite butée) : 27° garde 2° de plus que le minimum —
-        écart rapporté (§ 17.1), pas caché. Sensibilité H2 (±30°) : dans l'artefact, non exigée ici."""
+        - la pince au bord du domaine réduit (abduction A − 5 = A₀ = 20°) est en face aux trois longueurs ;
+        - adduction ≥ 7,5°."""
         p = B5.PARAMS
-        self.assertEqual((p.butee_cmc("abduction"), p.butee_cmc("adduction")), (27.0, 15.0))
         m = json.loads((RACINE / "fr3d/articulations/mesures_partage_abduction.json").read_text(encoding="utf-8"))
+        r = m["regle"]["+0"]
+        self.assertEqual((r["a0_deg"], r["abduction_deg"], r["adduction_deg"]), (20.0, 25.0, 17.0), r)
+        self.assertEqual((p.butee_cmc("abduction"), p.butee_cmc("adduction")), (r["abduction_deg"], r["adduction_deg"]))
         self.assertIsNone(m["loi_de_couplage"])
         self.assertEqual(m["parametres"]["axe_crisco_fe"], json.loads(json.dumps(list(p.axe_crisco_fe))))
         self.assertEqual(m["parametres"]["axe_crisco_aa"], json.loads(json.dumps(list(p.axe_crisco_aa))))
         self.assertEqual(m["parametres"]["arc_deg"], p.butee_cmc("abduction") + p.butee_cmc("adduction"))
-        r = m["regle"]["+0"]
-        self.assertIsNotNone(r["a0_deg"], "aucune pince en face sans loi à H2 = 0°")
-        self.assertLessEqual(r["a0_deg"] + m["parametres"]["marge_partage_deg"], p.butee_cmc("abduction"), r)
         g = m["grille"]["+0"][f"{p.butee_cmc('abduction') - cm.MARGE_BUTEES_CMC_DEG:g}"]
         self.assertTrue(all(g[f"x{k}"]["en_face"] for k in (0.9, 1.0, 1.1)), g)
         self.assertGreaterEqual(p.butee_cmc("adduction"), m["parametres"]["adduction_min_deg"])
@@ -494,9 +491,10 @@ class TestSigneDeCrisco(unittest.TestCase):
     def test_marge_lue_sur_la_pince_retenue(self):
         """§ 10.11, critère 1 : la pince retenue garde au moins `MARGE_BUTEES_CMC_DEG` sur chacune des quatre butées
         anatomiques de la CMC, aux trois longueurs, et les butées anatomiques sont celles du partage du § 10.12
-        (27 / 18°, ±26,5° ; le partage 24 / 21° du signe inversé n'est plus à reprendre)."""
-        self.assertEqual(dict(B5.PARAMS.butees_cmc),   # FR3DV2-27 § 13.2 : arc 42° (Cooney), adduction 42 − 27 = 15°
-                         {"flexion": 26.5, "extension": 26.5, "abduction": 27.0, "adduction": 15.0})
+        (27 / 18°, ±26,5° ; le partage 24 / 21° du signe inversé n'est plus à reprendre) ; FR3DV2-27 § 18.1 : 25 / 17°
+        (règle stricte sans loi)."""
+        self.assertEqual(dict(B5.PARAMS.butees_cmc),   # § 18.1 : arc 42° (Cooney), A₀ + 5 = 25, 42 − 25 = 17°
+                         {"flexion": 26.5, "extension": 26.5, "abduction": 25.0, "adduction": 17.0})
         for k in (0.9, 1.0, 1.1):
             p = B5.avec_longueur(B5.PARAMS.longueur_main * k)
             s = cm.resoudre_pince("L", p)
@@ -746,7 +744,7 @@ class TestMesureCombinee(unittest.TestCase):
     def test_b5_inchange(self):
         """§ 13.4 : la mesure est refaite sur les butées du § 13.2 (arcs de Cooney 1981) ; § 16.6 : axes de Crisco."""
         self.assertEqual(dict(B5.PARAMS.butees_cmc),
-                         {"flexion": 26.5, "extension": 26.5, "abduction": 27.0, "adduction": 15.0})
+                         {"flexion": 26.5, "extension": 26.5, "abduction": 25.0, "adduction": 17.0})
         self.assertIsNone(B5.PARAMS.butee_rotation_axiale_deg)
         self.assertEqual(self.m["parametres"]["butees_cmc_deg"], dict(B5.PARAMS.butees_cmc))
         self.assertEqual(self.m["parametres"]["axes_cmc"]["crisco_fe"][:2], [117.0, 21.0])
