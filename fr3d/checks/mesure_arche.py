@@ -333,11 +333,15 @@ def lecture_kkt(s: dict, p: B5.Parametres, pas: float = 1e-3) -> dict:
             e["sur_borne"] = "basse"
             e["bloque"] = (not s["exacte"]) and g > 0   # descendre sous la borne basse baisserait le résidu
         out[nom] = e
-    psi = B5.pronation_cmc(x[1], x[2], p)
-    out["cmc_pronation"] = {"valeur_deg": round(psi, 4), "nature": "couplée (loi ψ = kf·φ + ka·α), pas une inconnue",
-                            "domaine_deg": [-p.butee_pronation_deg, p.butee_pronation_deg],
-                            "marge_a_la_butee_deg": round(p.butee_pronation_deg - abs(psi), 4),
-                            "sur_borne": None, "bloque": False}
+    # FR3DV2-27 § 16 : la rotation axiale conjointe des axes de Crisco, lue dans le repère du trapèze ; pas de butée
+    # (pas de source, § 16.2) tant que `butee_rotation_axiale_deg` est None
+    rot_ax = B5.rotation_axiale_cmc(x[1], x[2], p)
+    b = p.butee_rotation_axiale_deg
+    out["cmc_rotation_axiale"] = {"valeur_deg": round(rot_ax, 4),
+                                  "nature": "conjointe aux axes de Crisco 2015 (repère du trapèze), pas une inconnue",
+                                  "domaine_deg": None if b is None else [-b, b],
+                                  "marge_a_la_butee_deg": None if b is None else round(b - abs(rot_ax), 4),
+                                  "sur_borne": None, "bloque": False}
     return out
 
 
@@ -399,8 +403,10 @@ def entete(mesure: str) -> dict:
             "parametres": {"longueur_main_cm": p.longueur_main, "facteurs_doigts": dict(p.facteurs_doigts),
                            "longueurs": list(LONGUEURS), "marge_cmc_deg": cm.MARGE_BUTEES_CMC_DEG,
                            "face_a_face_max_deg": cm.FACE_A_FACE_MAX_DEG, "ecart_bouts_cm": cm.ECART_PINCE_CM,
-                           "butees_cmc_deg": dict(p.butees_cmc), "kf_ka": [p.pronation_par_flexion,
-                                                                            p.pronation_par_abduction]}}
+                           "butees_cmc_deg": dict(p.butees_cmc),
+                           "axes_cmc": {"crisco_fe": list(p.axe_crisco_fe), "crisco_aa": list(p.axe_crisco_aa),
+                                        "trapeze_torsion_deg": p.trapeze_torsion_deg},
+                           "butee_rotation_axiale_deg": p.butee_rotation_axiale_deg}}
 
 
 def main():

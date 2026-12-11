@@ -87,8 +87,9 @@ def lire_axe(nom: str, P, d, p: B5.Parametres = B5.PARAMS) -> dict:
     }
 
 
-def axes(p: B5.Parametres = B5.PARAMS) -> dict:
-    a = B5.axes_cmc(p)
+def axes(p: B5.Parametres = B5.PARAMS, axes_fn=None) -> dict:
+    """Les axes `axes_fn(p)` (défaut : ceux de B5, `B5.axes_cmc`) lus dans la main."""
+    a = (axes_fn or B5.axes_cmc)(p)
     out = {"fe": lire_axe("flexion-extension (fixe, trapèze)", a["P_fe"], a["fe"], p),
            "aa": lire_axe("abduction-adduction (au neutre, base du métacarpien)", a["P_aa"], a["aa"], p),
            "pronation": lire_axe("pronation (axe propre du métacarpien au neutre)", a["C"], a["t_neutre"], p)}
@@ -106,16 +107,17 @@ def axes(p: B5.Parametres = B5.PARAMS) -> dict:
 
 def rotation_conjointe(phi: float, alpha: float, p: B5.Parametres = B5.PARAMS, R=None) -> dict:
     """Rotation axiale du 1ᵉʳ métacarpien produite par les axes de `p` seuls (loi coupée) à (φ, α) : voir l'en-tête.
-    `R` : la rotation de CMC déjà calculée avec d'autres axes (`mesure_axes_publies`) ; la relecture se fait toujours
-    avec les axes du repère de la paume de B5 (`B5.axes_cmc` doit être celui de B5 pendant l'appel)."""
-    a = B5.axes_cmc(p)
-    t_n = a["t_neutre"]
+    `R` : la rotation de CMC déjà calculée avec d'autres axes (`mesure_axes_publies`) ; sans `R`, celle des axes de
+    Hollister (`B5.axes_cmc_hollister`, les axes de B5 jusqu'à FR3DV2-27 § 15). La relecture se fait toujours avec les
+    axes du repère de la paume (Hollister ramenés orthogonaux et concourants)."""
+    t_n = B5.t_neutre(p)
     if R is None:
-        R = B5.rigide_cmc(phi, alpha, p, pronation=False)
+        R = B5.rigide_cmc(phi, alpha, p, B5.axes_cmc_hollister(p))
     d = unit(R.vecteur(t_n))
     po = repere_orthogonal(p)
-    phi0, alpha0 = B5.cmc_lue(d, po, depart=(phi, alpha))
-    R0 = B5.rigide_cmc(phi0, alpha0, po, pronation=False)
+    ao = B5.axes_cmc_hollister(po)
+    phi0, alpha0 = B5.cmc_lue(d, po, depart=(phi, alpha), axes=ao)
+    R0 = B5.rigide_cmc(phi0, alpha0, po, ao)
     reste = R0.inverse().apres(R)
     gamma = B5._angle_signe(reste.R, t_n)
     # swing-twist : torsion autour de t_n de la rotation R (vectorielle) — quaternion projeté sur t_n
@@ -126,14 +128,13 @@ def rotation_conjointe(phi: float, alpha: float, p: B5.Parametres = B5.PARAMS, R
     tw = 2.0 * math.degrees(math.atan2(dot(qv, t_n), qw))
     return {"phi_deg": phi, "alpha_deg": alpha, "cardan_deg": round(gamma, 3), "swing_twist_deg": round(tw, 3),
             "relu_axes_paume_deg": [round(phi0, 3), round(alpha0, 3)],
-            "loi_du_code_psi_deg": round(B5.pronation_cmc(phi, alpha, p), 3),
             "direction_residuelle": round(norm(sub(unit(R0.vecteur(t_n)), d)), 9)}
 
 
 def sensibilite_inclinaison_fe(poses=((16.1, 22.0), (21.5, 22.0)), angles=(15.0, 30.0, 45.0)) -> dict:
     """POUR SITUER, pas un choix (§ 14.6) : la conjointe (Cardan) quand l'axe FE est incliné de −w de θ vers ±u, ±v
     (l'AA gardé tel que `B5.axes_cmc` le construit). Aucun axe de B5 n'est déplacé : l'échange est local à l'appel."""
-    orig = B5.axes_cmc
+    orig = B5.axes_cmc_hollister
     r = B5.repere()
     out = {}
     for nom, d in (("+u", r["u"]), ("-u", scale(r["u"], -1.0)), ("+v", r["v"]), ("-v", scale(r["v"], -1.0))):
@@ -146,11 +147,7 @@ def sensibilite_inclinaison_fe(poses=((16.1, 22.0), (21.5, 22.0)), angles=(15.0,
                 return a
             vals = []
             for phi, alpha in poses:
-                B5.axes_cmc = axes_inclines
-                try:
-                    R = B5.rigide_cmc(phi, alpha, B5.PARAMS, pronation=False)
-                finally:
-                    B5.axes_cmc = orig
+                R = B5.rigide_cmc(phi, alpha, B5.PARAMS, axes_inclines())
                 vals.append(rotation_conjointe(phi, alpha, B5.PARAMS, R=R)["cardan_deg"])
             out[f"{nom} {th:g}"] = vals
     return out

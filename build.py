@@ -677,10 +677,10 @@ def controles_main(b: Build, rapport: dict):
         s = cm.resoudre_pince("L", p)
         inter = cm.interpenetrations(cm.poser(cm.pose_pince(s), "L", p))
         dans = cm.controle_pince_dans_butees(s, p)
-        psi = B5.pronation_cmc(s["cmc_flexion_deg"], s["cmc_abduction_deg"], p)
+        rax = B5.rotation_axiale_cmc(s["cmc_flexion_deg"], s["cmc_abduction_deg"], p)
         lignes.append(f"longueur × {k} : résidu {s['residu_cm']} cm ; index t {s['t_index_deg']}° ; pouce CMC flexion "
-                      f"{s['cmc_flexion_deg']}° / abduction {s['cmc_abduction_deg']}° (depuis le neutre), pronation "
-                      f"couplée {psi:.2f}°, flexion {s['flexion_pouce_deg']}° ; bouts à {s['distance_bouts_cm']} cm, "
+                      f"{s['cmc_flexion_deg']}° / abduction {s['cmc_abduction_deg']}° (depuis le neutre), rotation "
+                      f"axiale conjointe {rax:.2f}° (repère du trapèze), flexion {s['flexion_pouce_deg']}° ; bouts à {s['distance_bouts_cm']} cm, "
                       f"face à face {s['face_a_face_deg']}° ; dans les butées : {'oui' if not dans else dans} ; "
                       f"interpénétrations {inter or 'aucune'}")
         if not s["exacte"]:
@@ -692,12 +692,10 @@ def controles_main(b: Build, rapport: dict):
             err.append(f"× {k} : bouts en contact dur")
         err += [f"× {k} : {x}" for x in inter]
     lignes.append("pince pulpe contre pulpe : impossible sous ce couplage (IPD tendue exigée) — dette FR3DV2-16")
-    lignes.append(f"pronation couplée (§ 10.7) : ψ = {B5.PARAMS.pronation_par_flexion} × flexion + "
-                  f"{B5.PARAMS.pronation_par_abduction} × abduction, max {B5.pronation_max():.2f}° sur les butées "
-                  f"(borne {B5.PARAMS.butee_pronation_deg}°)")
-    if B5.pronation_max() > B5.PARAMS.butee_pronation_deg + 1e-9:
-        err.append(f"pronation max {B5.pronation_max():.2f}° > borne {B5.PARAMS.butee_pronation_deg}°")
-    etape("B5 5. pince pouce–index bout à bout, résolue dans les butées (CMC à deux axes + pronation couplée), qui "
+    b = B5.PARAMS.butee_rotation_axiale_deg
+    lignes.append("CMC : axes de Crisco 2015 (FR3DV2-27 § 16.3, hypothèses H1-H4), plus de loi de couplage ; rotation "
+                  "axiale conjointe, butée " + ("PAS DE SOURCE (§ 16.2) : aucune" if b is None else f"±{b}°"))
+    etape("B5 5. pince pouce–index bout à bout, résolue dans les butées (CMC à deux axes de Crisco), qui "
           "survit à ± 10 % de longueur", lignes, err)
 
     # --- 5 bis. oppositions pouce -> annulaire / auriculaire (FR3DV2-26 § 10.10), rapportées à part de la pince.

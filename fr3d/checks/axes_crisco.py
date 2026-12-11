@@ -1,5 +1,7 @@
 """FR3DV2-27 § 15 : les axes hélicoïdaux de Crisco et al. 2015 (CMC du pouce in vivo), convertis du repère du trapèze
-de Halilaj et al. 2013 dans le repère de la main de B5. LECTURE SEULE : B5 n'est pas modifié.
+de Halilaj et al. 2013 dans le repère de la main de B5. Depuis FR3DV2-27 § 16.3, B5 PORTE ces axes (`B5.axes_cmc`,
+`B5.repere_trapeze`, paramètres `axe_crisco_fe` / `axe_crisco_aa` / `trapeze_torsion_deg` / `longueur_main_axes_crisco`) :
+ce module les tabule et les compare aux axes de Hollister (`B5.axes_cmc_hollister`, les axes d'avant).
 
     python -m fr3d.checks.axes_crisco            # tableau des axes -> stdout (JSON) et fr3d/articulations/axes_crisco.json
 
@@ -43,11 +45,12 @@ from __future__ import annotations
 import json
 import math
 import sys
+from dataclasses import replace
 from pathlib import Path
 
 from fr3d.articulations import b5_main as B5
 from fr3d.checks import axes_cmc_pouce as AX
-from fr3d.mesh.maillage import add, appliquer, cross, dot, rotation, scale, sub, unit
+from fr3d.mesh.maillage import cross, dot, sub, unit
 
 RACINE = Path(__file__).resolve().parents[2]
 SORTIE = RACINE / "fr3d/articulations/axes_crisco.json"
@@ -64,74 +67,29 @@ CRISCO_DISTANCE_ENTRE_AXES_MM = 9.2      # moyennes ; « 9.2 mm (SD: 2.5 mm, CI:
 
 
 def repere_trapeze(p: B5.Parametres = B5.PARAMS, torsion_deg: float = 0.0) -> dict:
-    """Le repère du trapèze de Halilaj 2013 posé dans B5 par les hypothèses H1-H3 (en-tête). `torsion_deg` : POUR
-    SITUER, une torsion de plus autour de Y (l'incertitude de H2) ; 0 = H2."""
-    r = B5.repere()
-    t_n = B5.t_neutre(p)
-    Y = scale(t_n, -1.0)
-    Z = unit(sub(r["w"], scale(t_n, dot(r["w"], t_n))))
-    if torsion_deg:
-        Z = unit(appliquer(rotation(Y, torsion_deg), Z))
-    X = unit(cross(Y, Z))
-    if dot(X, r["v"]) < 0.0:
-        X = scale(X, -1.0)
-    return {"O": B5.local(p.cmc), "X": X, "Y": Y, "Z": Z,
-            "main_droite": dot(cross(X, Y), Z) > 0.0}
+    """Le repère du trapèze posé dans B5 (`B5.repere_trapeze`, H1-H3) ; `torsion_deg` : POUR SITUER, une torsion de
+    plus autour de Y (l'incertitude de H2), ajoutée à `p.trapeze_torsion_deg`."""
+    return B5.repere_trapeze(replace(p, trapeze_torsion_deg=p.trapeze_torsion_deg + torsion_deg))
 
 
 def droite(axe: dict, T: dict) -> tuple:
-    """Direction (unitaire, repère squelette) et point de la droite publiée, dans le repère du trapèze `T`."""
-    az, el = math.radians(axe["azimut_deg"]), math.radians(axe["elevation_deg"])
-    d = unit(add(scale(T["X"], math.cos(el) * math.cos(az)),
-                 add(scale(T["Z"], math.cos(el) * math.sin(az)), scale(T["Y"], math.sin(el)))))
-    return d, T
-
-
-def _sens(d, P, cible, p: B5.Parametres) -> tuple:
-    """Signe de l'axe tel qu'une rotation positive (convention de B5) amène le métacarpien vers `cible`."""
-    t_n = B5.t_neutre(p)
-    m = appliquer(rotation(d, 1.0), t_n)
-    return (d, P) if dot(sub(m, t_n), cible) > 0.0 else (scale(d, -1.0), P)
+    """Direction (unitaire, repère squelette) de la droite publiée `axe` ({azimut_deg, elevation_deg}) dans `T`."""
+    return B5.droite_crisco((axe["azimut_deg"], axe["elevation_deg"]), T), T
 
 
 def axes_b5(p: B5.Parametres = B5.PARAMS, torsion_deg: float = 0.0) -> dict:
-    """Les axes de Crisco 2015 au format de `B5.axes_cmc` (mêmes clés), signés pour B5 : +φ = flexion, +α = abduction."""
-    T = repere_trapeze(p, torsion_deg)
-    ech = 0.1 * p.longueur_main / B5.PARAMS.longueur_main        # mm -> cm, H4
-    out = dict(_AXES_B5(p))      # C, t_neutre : ceux de B5 ; fe, aa, leurs points et n : remplacés
-    pts = {}
-    for nom, ax, cible in (("fe", CRISCO_FE, T["X"]), ("aa", CRISCO_AA, T["Z"])):
-        d, _ = droite(ax, T)
-        q = ax["point_mm"]
-        P = add(T["O"], add(scale(T["X"], q["X"] * ech), add(scale(T["Y"], q["Y"] * ech), scale(T["Z"], q["Z"] * ech))))
-        pts[nom] = _sens(d, P, cible, p)
-    out["fe"], out["P_fe"] = pts["fe"]
-    out["aa"], out["P_aa"] = pts["aa"]
-    out["n"] = unit(cross(out["fe"], out["aa"]))
-    return out
+    """Les axes de Crisco 2015 tels que B5 les porte depuis FR3DV2-27 § 16.3 (`B5.axes_cmc`), avec `torsion_deg` de
+    plus autour de Y (sensibilité à H2)."""
+    return B5.axes_cmc(replace(p, trapeze_torsion_deg=p.trapeze_torsion_deg + torsion_deg))
 
 
-_AXES_B5 = B5.axes_cmc          # les axes du code, gardés (le module de mesure échange B5.axes_cmc dans son processus)
+# les axes de B5 jusqu'à FR3DV2-27 § 15 (Hollister), pour les colonnes « axe du code » de la comparaison
+_AXES_B5 = B5.axes_cmc_hollister
 
 
 def rotation_interne_jcs(R, p: B5.Parametres = B5.PARAMS) -> dict:
-    """La rotation du 1ᵉʳ métacarpien (Rigide `R`, depuis le neutre) lue dans le repère articulaire de Halilaj 2013 :
-    séquence ZYX (« ZTPM-Y-XMC1 », § 2.3), Z = flexion-extension (trapèze), Y flottant = rotation interne-externe,
-    X = abduction-adduction (métacarpien), repères alignés au neutre (H1-H2). Signe : > 0 = rotation INTERNE, étalonné
-    sur la pronation du code (rotation autour de t_neutre, > 0 : pulpe vers les doigts), car le repère posé dans une
-    main gauche est indirect. Retourne les trois angles en degrés."""
-    T = repere_trapeze(p)
-    B = [T["X"], T["Y"], T["Z"]]
-
-    def lire(Rm):
-        M = [[dot(B[i], appliquer(Rm, B[j])) for j in range(3)] for i in range(3)]
-        b = math.degrees(math.asin(max(-1.0, min(1.0, -M[2][0]))))
-        a = math.degrees(math.atan2(M[1][0], M[0][0]))
-        c = math.degrees(math.atan2(M[2][1], M[2][2]))
-        return a, b, c
-    s = 1.0 if lire(rotation(B5.t_neutre(p), 10.0))[1] > 0.0 else -1.0
-    a, b, c = lire(R.R)
-    return {"z_flexion_deg": round(a, 3), "rotation_interne_deg": round(s * b, 3), "x_abduction_deg": round(c, 3)}
+    """`B5.rotation_axiale_trapeze` (repère articulaire de Halilaj 2013, > 0 = interne)."""
+    return B5.rotation_axiale_trapeze(R, p)
 
 
 def _angle_droites(a, b) -> float:

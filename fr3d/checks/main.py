@@ -529,8 +529,8 @@ def resoudre_pince(cote: str = "L", p: B5.Parametres = B5.PARAMS, departs=None, 
     """Gauss-Newton amorti, pas de norme minimale, sur (t de l'index, flexion et abduction de CMC, flexion du pouce) :
     4 inconnues, 3 équations ; plusieurs départs ; chaque itéré est ramené dans les bornes (butées) ; la meilleure
     pince exacte est ensuite descendue le long de la famille des pinces exactes vers le face à face le plus petit
-    (`_affiner_face`). La pronation du pouce n'est PAS une inconnue : elle suit la loi de couplage de la CMC
-    (`B5.pronation_cmc`, § 10.7). `ok` = exacte (résidu < 1e-3 cm) ET bout à bout (face à face < 90°) ; `exacte` =
+    (`_affiner_face`). La rotation axiale du pouce n'est PAS une inconnue : elle est conjointe aux deux axes de
+    la CMC (Crisco 2015, FR3DV2-27 § 16.3). `ok` = exacte (résidu < 1e-3 cm) ET bout à bout (face à face < 90°) ; `exacte` =
     la position seule. La pince n'est PAS la pose de repos du pouce (§ 10) : c'est une pose atteinte depuis le neutre ;
     `controle_pince_dans_butees` le vérifie sur la pose rendue. `doigt` : le doigt opposé au pouce ; l'index par défaut
     (la pince), l'annulaire et l'auriculaire pour les oppositions (§ 10.10, `resoudre_opposition`) — même solveur, même
@@ -608,13 +608,6 @@ def pose_poing(res_poing: dict) -> dict:
 
 
 # --------------------------------------------------------------------------------------------- 5 bis. pince dans les butées
-def rotation_axiale_totale(flexion: float, abduction: float, p: B5.Parametres = B5.PARAMS) -> float:
-    """Rotation axiale totale (degrés, > 0 = interne = pronation du code) du 1ᵉʳ métacarpien à (flexion, abduction) de
-    CMC depuis le neutre : le rigide complet de la CMC (axes ET loi) lu dans le repère du trapèze (FR3DV2-27 § 16.1)."""
-    from fr3d.checks import axes_crisco as CR
-    return float(CR.rotation_interne_jcs(B5.rigide_cmc(flexion, abduction, p), p)["rotation_interne_deg"])
-
-
 def angles_de_pose(pose: dict, p: B5.Parametres = B5.PARAMS) -> dict:
     """Tous les angles articulaires d'une pose de B5, explicites (couplages déroulés) : {articulation: degrés}."""
     out = {}
@@ -628,10 +621,10 @@ def angles_de_pose(pose: dict, p: B5.Parametres = B5.PARAMS) -> dict:
     a = B5.angles_pouce(pp["flexion"]) if "flexion" in pp else {j: pp.get(j, 0.0) for j in ("pouce_mcp", "pouce_ip")}
     fe, aa = float(pp.get("cmc_flexion", 0.0)), float(pp.get("cmc_abduction", 0.0))
     out.update({"pouce_cmc_flexion": fe, "pouce_cmc_abduction": aa,
-                # FR3DV2-27 § 16.1 : la rotation axiale TOTALE du 1ᵉʳ métacarpien (ψ de la loi + la rotation conjointe
-                # produite par les axes), lue sur le rigide de la CMC dans le repère du trapèze (repère articulaire de
-                # Halilaj 2013, > 0 = interne). Avant : ψ seul — angle mort de 12,4-18,2° avec les axes de Crisco.
-                "pouce_cmc_pronation": rotation_axiale_totale(fe, aa, p),
+                # FR3DV2-27 § 16.1 : la rotation axiale TOTALE du 1ᵉʳ métacarpien (la rotation conjointe produite par
+                # les axes ; ψ de la loi tant qu'il y en avait une), lue sur le rigide de la CMC dans le repère du
+                # trapèze (repère articulaire de Halilaj 2013, > 0 = interne). Avant : ψ seul — angle mort de 12,4-18,2°.
+                "pouce_cmc_rotation_axiale": B5.rotation_axiale_cmc(fe, aa, p),
                 "pouce_mcp": float(a["pouce_mcp"]), "pouce_ip": float(a["pouce_ip"])})
     # FR3DV2-27 § 1.3 : l'angle d'arche (CMC 4 / CMC 5) du rayon <d>, quand la pose en porte un
     for d, x in (pose.get("arche") or {}).items():
@@ -659,8 +652,11 @@ def domaines(p: B5.Parametres = B5.PARAMS, butees_arche: dict | None = None) -> 
         out[f"{d}_ecart"] = (-e, e)
     bp = B5.bornes_pouce(p)
     out.update({"pouce_cmc_flexion": bp["cmc_flexion"], "pouce_cmc_abduction": bp["cmc_abduction"],
-                "pouce_cmc_pronation": (-p.butee_pronation_deg, p.butee_pronation_deg),
                 "pouce_mcp": (ext, p.butee("pouce_mcp")), "pouce_ip": (ext, p.butee("pouce_ip"))})
+    # FR3DV2-27 § 16.2 : butée de rotation axiale (repère du trapèze) seulement si une source la donne ; None = pas de
+    # source, pas de butée (la rotation est lue et rapportée, `angles_de_pose`, sans domaine)
+    if p.butee_rotation_axiale_deg is not None:
+        out["pouce_cmc_rotation_axiale"] = (-p.butee_rotation_axiale_deg, p.butee_rotation_axiale_deg)
     for d, b in (butees_arche or {}).items():
         out[f"{d}_arche"] = (0.0, float(b))
     return out
@@ -696,6 +692,8 @@ def controle_pince_dans_butees(sol: dict, p: B5.Parametres = B5.PARAMS, tol_deg:
     dom = domaines(p, butees_arche)
     for k, a in sorted(angles_de_pose(pose_pince(sol), p).items()):
         if k not in dom:
+            if k == "pouce_cmc_rotation_axiale":      # § 16.2 : pas de source, pas de butée
+                continue
             e.append(f"{k} = {a:.3f}° : aucune butée d'arche dans domaines")
             continue
         lo, hi = dom[k]
@@ -715,33 +713,48 @@ def marges_cmc(sol: dict, p: B5.Parametres = B5.PARAMS) -> dict:
 PAS_TRAJECTOIRE = 10    # § 10.11 : points de la trajectoire d'opposition (neutre -> pince), bornes comprises
 
 
+def sans_couplage(p: B5.Parametres = B5.PARAMS) -> B5.Parametres:
+    """Les axes de Crisco ramenés dans le plan articulaire du trapèze (élévations nulles) : aucune rotation conjointe."""
+    from dataclasses import replace
+    fe, aa = p.axe_crisco_fe, p.axe_crisco_aa
+    return replace(p, axe_crisco_fe=(fe[0], 0.0, fe[2]), axe_crisco_aa=(aa[0], 0.0, aa[2]))
+
+
+def couplage_contraire(p: B5.Parametres = B5.PARAMS) -> B5.Parametres:
+    """Les élévations des deux axes de Crisco changées de signe : le couplage contraire à la source (flexion et
+    abduction -> rotation externe)."""
+    from dataclasses import replace
+    fe, aa = p.axe_crisco_fe, p.axe_crisco_aa
+    return replace(p, axe_crisco_fe=(fe[0], -fe[1], fe[2]), axe_crisco_aa=(aa[0], -aa[1], aa[2]))
+
+
 def trajectoire_opposition(sol: dict, p: B5.Parametres = B5.PARAMS, cote: str = "L", n: int = PAS_TRAJECTOIRE) -> list:
     """FR3DV2-26 § 10.11 : la trajectoire d'opposition, du pouce au neutre (CMC 0 / 0, pouce droit) à la pince `sol`,
     les trois angles du pouce (flexion et abduction de CMC, flexion du pouce) menés ensemble, linéairement ; le doigt
-    opposé tenu à sa flexion de pince (la cible ne bouge pas). Pour chaque point : la pronation de la loi (ψ), le face à
-    face de la pulpe du pouce vers le doigt (même métrique que la pince, `_face`) avec la loi, puis — même pose, même
-    orientation axiale — sans pronation (k_f = k_a = 0) et avec le signe contraire de k_f (k_f -> −k_f)."""
+    opposé tenu à sa flexion de pince (la cible ne bouge pas). FR3DV2-27 § 16.3 (plus de loi) : pour chaque point, la
+    rotation axiale conjointe (`B5.rotation_axiale_cmc`, repère du trapèze), le face à face de la pulpe du pouce vers
+    le doigt (même métrique que la pince, `_face`) avec les axes publiés, puis — mêmes angles — avec les axes sans
+    élévation (`sans_couplage`) et avec les élévations contraires (`couplage_contraire`). Clés gardées
+    (`pronation_deg` = la rotation axiale interne)."""
     d = sol.get("doigt", "index")
-    from dataclasses import replace
-    p0 = replace(p, pronation_par_flexion=0.0, pronation_par_abduction=0.0)
-    pc = replace(p, pronation_par_flexion=-p.pronation_par_flexion)
+    p0, pc = sans_couplage(p), couplage_contraire(p)
     out = []
     for i in range(n + 1):
         s = i / n
         x = (sol["t_index_deg"], s * sol["cmc_flexion_deg"], s * sol["cmc_abduction_deg"], s * sol["flexion_pouce_deg"])
-        out.append({"s": round(s, 4), "pronation_deg": B5.pronation_cmc(x[1], x[2], p),
+        out.append({"s": round(s, 4), "pronation_deg": B5.rotation_axiale_cmc(x[1], x[2], p),
                     "face_a_face_deg": _face(x, cote, p, d), "face_sans_pronation_deg": _face(x, cote, p0, d),
                     "face_signe_contraire_deg": _face(x, cote, pc, d)})
     return out
 
 
 def controle_trajectoire_opposition(traj: list) -> list[str]:
-    """Verrou du signe de la loi (§ 10.11, Pepper), trois affirmations MESURÉES sur la trajectoire d'opposition, d'un
-    point au suivant (s > 0) :
-    1. la pronation CROÎT (strictement) ;
-    2. le face à face S'AMÉLIORE par la pronation : le gain (face sans pronation − face avec la loi) est positif et croît
-       strictement — la pulpe se tourne de plus en plus vers le doigt ;
-    3. la loi tourne la pulpe vers le doigt MIEUX que le signe contraire de k_f (face avec la loi < face avec −k_f).
+    """Verrou du signe du couplage (§ 10.11, Pepper ; FR3DV2-27 § 16.3 : porté par les élévations des axes), trois
+    affirmations MESURÉES sur la trajectoire d'opposition, d'un point au suivant (s > 0) :
+    1. la rotation axiale interne CROÎT (strictement) ;
+    2. le face à face S'AMÉLIORE par le couplage : le gain (face sans élévation − face avec les axes publiés) est
+       positif et croît strictement — la pulpe se tourne de plus en plus vers le doigt ;
+    3. les axes publiés tournent la pulpe vers le doigt MIEUX que les élévations contraires.
     Liste vide = conforme ; sinon chaque manquement avec ses chiffres."""
     e = []
     for a, b in zip(traj, traj[1:]):
@@ -754,8 +767,8 @@ def controle_trajectoire_opposition(traj: list) -> list[str]:
             e.append(f"le face à face ne s'améliore pas par la pronation de s = {a['s']} à {b['s']} : gain {ga:.3f} -> "
                      f"{gb:.3f}°")
         if not b["face_a_face_deg"] < b["face_signe_contraire_deg"]:
-            e.append(f"à s = {b['s']}, le signe contraire tourne mieux la pulpe : {b['face_a_face_deg']:.3f}° (loi) ≥ "
-                     f"{b['face_signe_contraire_deg']:.3f}° (−k_f)")
+            e.append(f"à s = {b['s']}, le signe contraire tourne mieux la pulpe : {b['face_a_face_deg']:.3f}° (axes) ≥ "
+                     f"{b['face_signe_contraire_deg']:.3f}° (élévations contraires)")
     return e
 
 
