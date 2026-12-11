@@ -2260,3 +2260,136 @@ Résidus en cm (× 0,9 / × 1,0 / × 1,1), arche engagée ; « exacte » = pince
    Faut-il une composante w (« un peu vers la paume ») ?
 3. **Le manchon de CMC dans la plaque** et **le manchon qui quitte son axe** : la paire `main` / `pouce_mc` doit-elle
    entrer dans le contrôle (au moins pour la plaque) ? Quelle mécanique pour un centre qui glisse ?
+
+## 20. Le manchon, la translation du repère complet, la planche à deux pivots
+
+Consigne (Tony, 2026-12-11, session 20). Paume RIGIDE (le découpage reste sur `wip-fr3dv2-27-paume-trois-zones`), arche
+engagée du § 18.2, H2 = 0°, butées 25 / 17, marges et jeux inchangés. Pas de build, `enveloppes.json` non touché.
+Mesure : `python -m fr3d.checks.mesure_pivot_mobile --processus 12` -> `mesures_pivot_mobile.json` (36 résolutions +
+36 poses ouvertes, 94 s ; le champ `b5_au_commit` vaut `525f215` : la mesure a tourné sur le code non commité qui est
+devenu le commit suivant, § 20.2).
+
+### 20.0 Anomalies, en tête
+
+1. **Les axes de Crisco ne passent pas par C** : même à pivot FIXE, le centre du manchon (C emporté par `pouce_mc`)
+   s'écarte du centre de son axe de 0,24 à 0,46 cm selon la pose (0,265 cm à l'annulaire × 1,0 ; 0,42 cm en pose ouverte
+   aux butées). C'est le cardan (dette § 10.6), pas le pivot : la translation du repère complet ramène l'écart DU PIVOT
+   à zéro (§ 20.2), pas cet écart-là.
+2. **Le manchon de CMC traverse la plaque rigide dès le pivot fixe** (0,031 / 0,033 / 0,037 cm à l'annulaire et à
+   l'auriculaire) ; le pivot mobile le fait traverser aussi à la pince (jusqu'à 0,083 cm, 0,126 cm à +5 mm).
+3. **La composante w est lue « vers la paume » = +w (palmaire)**, le sens du « légèrement en avant du plan de la
+   paume » du § 19 ; le sens −w enfoncerait la base dans la plaque (w 0,96 -> 0,56 contre la face palmaire à 0,6).
+   À confirmer (§ 20.6).
+4. **Le contrôle du manchon vit dans la couche FR3DV2-27** (`pivot_mobile.exclusions`) : `cm.exclusions` (B5, build,
+   `mesures_b5.json`) exclut toujours la paire `main` / `pouce_mc` ; l'y changer, c'est régénérer les artefacts du build.
+
+### 20.1 Étape 1 — la paire `main` / `pouce_mc` entre dans le contrôle, rouge d'abord
+
+`pivot_mobile.interpenetrations` balaie toutes les paires de pièces d'os différents non exclus, avec la PÉNÉTRATION en
+cm (`collisions.profondeur` : plus grande distance à la surface de l'autre solide d'un sommet, ou d'un point d'arête,
+qui est dedans). `pivot_mobile.exclusions` = celles du § 18.2 moins `main` / `pouce_mc`. Test générique
+`test_manchon_de_cmc_controle` : toutes les poses de l'artefact (4 configurations × 3 oppositions × 3 longueurs) et les
+poses ouvertes, toutes les paires de pièces des deux os.
+
+ROUGE (`525f215`, axe et bras de CMC encore sur l'os `main`), maximum par paire et la pose où il est atteint :
+
+| paire | pénétration | pose |
+|---|---|---|
+| `paume` / `pouce_cmc_manchon` | **0,235 cm** | +5 mm, opposition annulaire × 1,1 |
+| `pouce_cmc_axe` / `pouce_cmc_manchon` | 0,173 cm | pivot mobile, pince × 1,0 |
+| `pouce_cmc_axe` / `pouce_mc` | 0,234 cm | −5 mm, pince × 1,0 |
+| `pouce_cmc_bras` / `pouce_mc` | 0,269 cm | +5 mm, pince × 1,0 |
+
+(Ces chiffres sont ceux de l'ancienne loi, § 19.2.) Après le § 20.2 il reste **`paume` / `pouce_cmc_manchon`** : le test
+est marqué `echec_attendu` avec la raison et les chiffres (plaque rigide ; forme de paume à venir).
+
+### 20.2 Étape 2 — la translation déplace TOUT le repère de la CMC (HYPOTHÈSE)
+
+- **Pas de source** : les déplacements publiés repérés portent sur le centre de CONTACT, pas sur le centre de rotation —
+  pas cités.
+- **Loi** : s(φ) = min(1, max(0, φ / 21,5°)), **21,5° = butée de flexion − marge CMC** (le bord du domaine du solveur,
+  où sont les oppositions vers l'annulaire et l'auriculaire) ; **plafond** de 21,5° à la butée (26,5°) ; 0 en
+  extension et au neutre. Translation = **s · (1,0 cm le long de +v + 0,2 cm le long de +w)** ; norme au plafond
+  1,020 cm. Aucune butée ajoutée ni déplacée, aucun degré de liberté.
+- **Ce qui bouge ensemble** : l'origine et les deux axes de Crisco (la translation est appliquée après les rotations de
+  CMC aux trois os du pouce : rotation autour des axes translatés) ET l'axe matériel + le bras de CMC, passés sur l'os
+  virtuel `pouce_cmc_repere` (exclusions : repère / `pouce_mc` partagent l'axe ; repère / `main` : le bras glisse dans
+  la plaque, la coulisse reste une dette).
+- **L'écart du manchon à son axe** (centre du manchon − centre de l'axe, cm ; × 1,0) :
+
+| pose | pivot fixe | axe laissé sur `main` (§ 19) | repère entier translaté (§ 20) |
+|---|---|---|---|
+| opposition annulaire / auriculaire (φ 21,5°) | 0,265 | **0,966** | **0,265** |
+| pince (φ 7,46°) | 0,278 | 0,328 | 0,278 |
+| poses ouvertes | 0,336 / 0,420 | idem | idem (s = 0) |
+
+  À toutes les poses de l'artefact (4 configurations × 3 longueurs, oppositions et poses ouvertes) l'écart « repère »
+  est celui du pivot fixe à 1e-9 près (`test_repere_entier_translate`) : **la part due au pivot (0,70 cm à l'annulaire,
+  jusqu'à 1,20 cm à +5 mm) a disparu** ; il reste le cardan (§ 20.0, point 1).
+- **Résidus** (cm, × 0,9 / × 1,0 / × 1,1) :
+
+| pivot | index (pince) | annulaire | auriculaire |
+|---|---|---|---|
+| fixe (= `306772b`) | exacte | 2,134 / 2,063 / 2,093 | 1,176 / 0,926 / 0,620 |
+| **mobile 1,0 cm + 0,2 w (hypothèse)** | exacte | **1,389 / 1,341 / 1,391** | 0,361 / 0,077 / exacte |
+| −5 mm (0,5 cm) | exacte | 1,668 / 1,630 / 1,629 | 0,667 / 0,413 / 0,133 |
+| +5 mm (1,5 cm) | exacte | 1,016 / 1,098 / 1,152 | exacte |
+
+  Part du pivot à l'annulaire : **0,745 / 0,722 / 0,702 cm** (−5 mm : 0,466 / 0,433 / 0,464 ; +5 mm : 1,118 / 0,966 /
+  0,941). La pince reste exacte et demande moins de flexion de CMC (φ 11,24° -> 7,46° à × 1,0). Annulaire au coin du
+  domaine (φ = 21,5°, α = 20°). Face à face de l'annulaire 95,3 / 93,2 / 91,7°.
+
+### 20.3 Étape 3 — le test du contour, avec la marge de 0,2 cm
+
+Ni C ni la plaque ne sont déplacés. `test_base_du_pouce_dans_le_contour` exige la base à **au moins 0,2 cm dans le
+contour** en opposition vers un doigt cubital : **ROUGE**, `echec_attendu` (contour = plaque RIGIDE, pas la forme de
+paume à venir). Base de l'annulaire : u 2,697 / 2,708 / 2,718 contre le bord proximal à 2,7 -> à −0,003 / +0,008 /
++0,018 cm dans le contour, **déficit 0,203 / 0,192 / 0,182 cm** (auriculaire × 1,1 : 0,183). Le bord radial n'est plus
+en cause (v −2,74, 0,43 cm en dedans). `test_seul_le_bord_proximal_retient_la_base` (vert) : base ramenée à u minimal +
+0,2 -> à 0,2 cm dedans avec le pivot engagé, pas avec le pivot fixe. **Poses ouvertes** : `test_pose_ouverte_base_au_bord`
+(vert, séparé pour rester vu) : base inchangée (écart nul) et hors du contour, 0,68 à 0,75 cm, comme aujourd'hui.
+
+### 20.4 Étape 4 — interpénétrations de la main entière, refaites
+
+Toutes les paires de pièces de la main (B5, 6 512 paires contrôlées par pose), manchon inclus, arche engagée.
+Pénétration en cm (× 0,9 / × 1,0 / × 1,1) ; mêmes valeurs aux trois oppositions pour les trois premières lignes (elles
+ne dépendent que de l'arche) :
+
+| paire en défaut | pivot fixe | pivot mobile | −5 mm | +5 mm |
+|---|---|---|---|---|
+| `annulaire_mc` / `paume` (os `annulaire_mc_arche` / `main`) | 0,309 / 0,309 / 0,308 | idem | idem | idem |
+| `auriculaire_mc` / `paume` | 0,221 / 0,131 / 0,041 | idem | idem | idem |
+| `auriculaire_mcp_pont` / `paume` | 0,157 / 0,124 / 0,071 | idem | idem | idem |
+| `paume` / `pouce_cmc_manchon`, pince | — | 0,057 / 0,071 / 0,083 | 0,014 / 0,032 / 0,046 | 0,080 / 0,104 / 0,126 |
+| `paume` / `pouce_cmc_manchon`, annulaire | 0,031 / 0,033 / 0,037 | 0,009 / 0,033 / 0,057 | 0,009 / 0,031 / 0,053 | 0,009 / 0,033 / 0,057 |
+| `paume` / `pouce_cmc_manchon`, auriculaire | 0,031 / 0,033 / 0,037 | 0,009 / 0,033 / 0,074 | 0,009 / 0,031 / 0,053 | 0,010 / 0,054 / 0,083 |
+
+Poses ouvertes (neutre, butées, coin du domaine) : les trois paires d'arche seules, pas de manchon. Les paires
+axe / manchon, axe / `pouce_mc`, bras / `pouce_mc` du rouge du § 20.1 sont celles du repère et du 1ᵉʳ métacarpien qui
+partagent l'axe (exclues, comme l'était `main` / `pouce_mc`).
+
+### 20.5 Étape 5 — la planche pour Tony
+
+`docs/FR3DV2-27-planche-pivot-mobile/planche_pivot_fixe_mobile.png` (LISEZMOI à côté) : pivot fixe / pivot mobile, trois
+oppositions, de face et de trois-quarts, main entière avec poignet et début d'avant-bras, barre de 2 cm, base du pouce
+entourée sur les douze images, étiquettes dans la marge grise ; légende : résidus de l'annulaire dans les deux colonnes
+et sensibilité ± 5 mm, lus dans l'artefact. Poses relues (base à ≤ 4,8·10⁻⁵ cm de l'artefact). **Aucune conclusion sur
+l'annulaire** : publié, Tony regarde.
+
+### 20.6 Étape 6 et ce que Pepper doit trancher
+
+- `test_pose_repos_pouce::test_toute_scene_qui_monte_b5_est_couverte` : **laissé rouge**, ce n'est pas une déclaration
+  oubliée. Il échoue sur `pieces == {"scene_epaule_poignet"}` (`planche_oppositions_arche` appelle `B5.pieces(` ; seul
+  `scene_epaule_poignet` y a droit), et l'ajouter à `SCENES` ferait échouer `test_chaque_scene_monte_le_pouce_au_repos`
+  (cette planche pose le pouce en opposition, pas au repos). La nouvelle planche passe par `pivot_mobile.pieces_posees`
+  (module de contrôle) et n'ajoute pas de cas — même situation de fond : une planche d'oppositions n'entre pas dans le
+  modèle de ce test (il faudrait une liste des scènes « pouce posé » à part).
+
+À trancher :
+1. **Le sens de la composante w** (+w palmaire retenu, § 20.0 point 3) et son chiffre (0,2 cm).
+2. **Le manchon dans la plaque rigide** : 0,03 cm à pivot fixe, jusqu'à 0,08 cm (0,13 à +5 mm) avec le pivot mobile —
+   accepté jusqu'à la paume en trois zones, ou à corriger avant ?
+3. **Le cardan** : le centre du manchon s'écarte de son axe de 0,24 à 0,46 cm même à pivot fixe (axes de Crisco hors
+   de C) ; et la coulisse du repère (bras qui glisse dans la plaque) : quelle mécanique ?
+4. **Le bord proximal** (§ 19.5, point 1) : déficit ~0,2 cm sur la marge, à relire sur la vraie forme de paume.
+5. **La paire `main` / `pouce_mc` dans `cm.exclusions`** (B5, build) : à ouvrir au moment de la régénération unique.
