@@ -54,6 +54,9 @@ def domaine_reduit(p: B5.Parametres, marge: float) -> B5.Parametres:
 
 
 def main():
+    raise SystemExit("HISTORIQUE (FR3DV2-27 § 16.3) : mesure de la loi de couplage ψ = kf·φ + ka·α, retirée de B5 "
+                     "au 0717394 (axes de Crisco 2015) ; rejouer sur le code de 6a06645 "
+                     "(git worktree add <dossier> 6a06645)")
     sys.stdout.reconfigure(encoding="utf-8")
     P = B5.PARAMS
     neutre = neutre_cmc.mesurer()

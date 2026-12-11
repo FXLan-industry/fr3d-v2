@@ -327,6 +327,9 @@ class Parametres:
     # résumé : « 42 degrees of abduction-adduction ». La règle de partage n'est pas touchée : abduction 27° (A0 + 5°,
     # calibrée sur la pince), adduction = l'arc moins 27 = 15°. Répartition : PAS DE SOURCE (§ 13.3). Flexion-extension :
     # l'arc de Cooney (53°), sa répartition symétrique : PAS DE SOURCE (§ 13.3).
+    # FR3DV2-27 § 16.3 : A0 = 22° (donc l'abduction 27°) avait été calibré avec la loi de couplage (retirée) et les axes
+    # de Hollister ; avec les axes de Crisco la pince est toujours sur l'abduction 22° (bord du domaine réduit). La règle
+    # de partage n'est pas refaite ici : dette, doc § 16.8.
     butees_cmc: tuple = (("flexion", 26.5), ("extension", 26.5), ("abduction", 27.0), ("adduction", 15.0))
     # FR3DV2-27 § 16.3 : PLUS DE LOI DE COUPLAGE. La rotation axiale du 1ᵉʳ métacarpien n'est ni un degré de liberté ni
     # une loi : c'est la rotation CONJOINTE produite par les deux axes publiés de Crisco 2015 (ci-dessous), dont

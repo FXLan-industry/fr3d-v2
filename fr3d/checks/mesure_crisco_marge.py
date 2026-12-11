@@ -33,7 +33,8 @@ def mesurer(p: B5.Parametres, doigt: str = "index", trajectoire: bool = False, m
     kw = {} if marge is None else {"marge_cmc_deg": marge}
     s = cm.resoudre_opposition(doigt, "L", p, **kw) if doigt != "index" else cm.resoudre_pince("L", p, **kw)
     s["duree_s"] = round(time.time() - t0, 1)
-    s["pronation_deg"] = round(B5.pronation_cmc(s["cmc_flexion_deg"], s["cmc_abduction_deg"], p), 3)
+    # FR3DV2-27 § 16.3 : plus de loi ; la rotation axiale conjointe des axes de Crisco (repère du trapèze)
+    s["rotation_axiale_deg"] = round(B5.rotation_axiale_cmc(s["cmc_flexion_deg"], s["cmc_abduction_deg"], p), 3)
     s["marges_cmc_deg"] = cm.marges_cmc(s, p)
     s["marge_min_cmc_deg"] = min(s["marges_cmc_deg"].values())
     s["controle"] = cm.controle_opposition(s, p)
@@ -78,6 +79,9 @@ def ranger(out: dict, cle: tuple, val):
 
 
 def main():
+    raise SystemExit("HISTORIQUE (FR3DV2-27 § 16.3) : mesure de la loi de couplage ψ = kf·φ + ka·α, retirée de B5 "
+                     "au 0717394 (axes de Crisco 2015) ; rejouer sur le code de 6a06645 "
+                     "(git worktree add <dossier> 6a06645)")
     sys.stdout.reconfigure(encoding="utf-8")
     n = int(sys.argv[sys.argv.index("--processus") + 1]) if "--processus" in sys.argv else 8
     P = B5.PARAMS

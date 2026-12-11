@@ -341,14 +341,10 @@ def main():
     if a.arche_obliquite is not None:
         ARCHE = {"obliquite": a.arche_obliquite, "centre": a.arche_centre}
         journal(f"FR3DV2-27 M4 (lecture) : arche virtuelle sur {DOIGTS_ARCHE}, {ARCHE}, domaine {DOMAINE_ARCHE_DEG}°")
-    if a.sans_pronation:   # comparaison (§ 11) : la loi de couplage annulée, la CMC redevient à deux axes seuls
-        B5.pronation_cmc = lambda flexion, abduction, p=None: 0.0
-    kf = B5.PARAMS.pronation_par_flexion
-    if a.pronation_par_flexion is not None and not a.sans_pronation:   # § 10.8 : l'essai des deux signes
-        kf = a.pronation_par_flexion
-        B5.pronation_cmc = lambda flexion, abduction, p=None: kf * flexion + B5.PARAMS.pronation_par_abduction * abduction
-    journal(f"pronation couplée : {'ANNULÉE (comparaison)' if a.sans_pronation else f'kf = {kf}, ka = {B5.PARAMS.pronation_par_abduction}'}"
-            f" ; neutre de la CMC {B5.PARAMS.pouce_neutre_radial_deg}° radial / {B5.PARAMS.pouce_neutre_palmaire_deg}° palmaire")
+    if a.sans_pronation or a.pronation_par_flexion is not None:
+        raise SystemExit("--sans-pronation / --pronation-par-flexion : HISTORIQUE, la loi de couplage a quitté B5 "
+                         "(FR3DV2-27 § 16.3) ; rejouer sur le code de 6a06645")
+
     sc = ex.scene_vide()
     s_obj, _, s_info = ex.silhouette(sc, Path(a.bundle), 2)
     me = s_obj.data
@@ -626,16 +622,15 @@ def main():
                              "articulations": notes,
                              "bougees_plus_de_0_5_deg_depuis_avant": {k: round(v, 2) for k, v in bouges.items()},
                              "angles_hors_des_butees_de_B5": hors,
-                             # § 10.7 : la pronation n'est pas ajustée, elle suit la CMC (loi de couplage)
-                             "pronation_couplee": {
-                                 "annulee_pour_comparaison": bool(a.sans_pronation),
-                                 "loi": "psi = kf * cmc_flexion + ka * cmc_abduction",
-                                 "kf": kf, "ka": p.pronation_par_abduction,
+                             # FR3DV2-27 § 16.3 : la rotation axiale n'est pas ajustée, elle est conjointe
+                             # aux axes de Crisco 2015 (plus de loi)
+                             "rotation_axiale_cmc": {
+                                 "axes": {"crisco_fe": list(p.axe_crisco_fe), "crisco_aa": list(p.axe_crisco_aa),
+                                          "trapeze_torsion_deg": p.trapeze_torsion_deg},
                                  "neutre_cmc_deg": {"radial": p.pouce_neutre_radial_deg,
                                                     "palmaire": p.pouce_neutre_palmaire_deg},
-                                 "psi_retenue_deg": round(B5.pronation_cmc(angles.get("pouce_cmc_flexion", 0.0),
-                                                                           angles.get("pouce_cmc_abduction", 0.0), p), 3),
-                                 "psi_max_sur_les_butees_deg": round(B5.pronation_max(p), 3)},
+                                 "retenue_deg": round(B5.rotation_axiale_cmc(angles.get("pouce_cmc_flexion", 0.0),
+                                                                        angles.get("pouce_cmc_abduction", 0.0), p), 3)},
                              "couplage_B5_observe": couplage},
            "distances_cm": tab, "bout_des_doigts_apres_angles_cm": bouts, "tiers_par_os_apres_angles": tiers,
            "paume_main_L": paume, **({"arche_FR3DV2_27_M4": lecture_arche} if lecture_arche else {}),

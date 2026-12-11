@@ -48,6 +48,9 @@ def opposition():
 
 
 def main():
+    raise SystemExit("HISTORIQUE (FR3DV2-27 § 16.3) : mesure de la loi de couplage ψ = kf·φ + ka·α, retirée de B5 "
+                     "au 0717394 (axes de Crisco 2015) ; rejouer sur le code de 6a06645 "
+                     "(git worktree add <dossier> 6a06645)")
     P = B5.PARAMS
     p0 = replace(P, pronation_par_flexion=0.0, pronation_par_abduction=0.0)
     rouge = replace(P, butee_pouce=(("pouce_mcp", 2.0), ("pouce_ip", 2.0)))
