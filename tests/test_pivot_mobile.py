@@ -12,6 +12,7 @@ from pathlib import Path
 
 from fr3d.articulations import b5_main as B5
 from fr3d.checks import arche_flexion as A
+from fr3d.checks import main as cm
 from fr3d.checks import mesure_pivot_mobile as MP
 from fr3d.checks import pivot_mobile as PM
 from fr3d.conventions import nom_os
@@ -21,6 +22,7 @@ from test_main import echec_attendu  # noqa: E402  (le marqueur du § 17.2, une 
 
 RACINE = Path(__file__).resolve().parents[1]
 ARTEFACT = RACINE / "fr3d/articulations/mesures_pivot_mobile.json"
+MARGE_CM = 0.2      # § 20.3 : la base à au moins 0,2 cm dans le contour en opposition (consigne, d'ici la vraie paume)
 
 
 def _base(amplitude, pose, p):
@@ -33,18 +35,19 @@ def _base(amplitude, pose, p):
 
 class TestPivotMobile(unittest.TestCase):
 
-    # § 19.3 : ROUGE à 306772b + pivot fixe (base hors du contour de 0,562 / 0,566 / 0,570 cm, par le bord RADIAL) ;
-    # avec le pivot mobile, la base passe le bord radial (v −3,74 -> −2,87, 0,31 cm en dedans) mais reste SUR le bord
-    # PROXIMAL de la plaque : u de la base 2,697 / 2,708 / 2,718 contre u = 2,7 (`debut_paume`, recul pour le poignet) ->
-    # dehors de 0,003 cm à × 0,9, dedans de 0,008 / 0,018 cm à × 1,0 / × 1,1. La translation (le long de +v) ne change
-    # pas u : le verdict tient au bord proximal, pas au pivot. Rien n'est déplacé (ni C, ni la plaque) : à Pepper.
-    @echec_attendu("base du pouce SUR le bord proximal de la plaque (u 2,697 < 2,7 à × 0,9, dehors de 0,003 cm) : "
-                   "C (u = 2,6) est sous debut_paume (2,7) ; le pivot mobile (le long de +v) ne change pas u — § 19.3")
+    # § 19.3 : ROUGE à 306772b + pivot fixe (base hors du contour de 0,562 / 0,566 / 0,570 cm, par le bord RADIAL).
+    # § 20.3 : la base doit être à AU MOINS 0,2 cm DANS le contour en opposition vers un doigt cubital (MARGE_CM) ; le
+    # contour est celui de la plaque RIGIDE de B5, pas la forme de paume à venir (découpage en trois zones). Rien n'est
+    # déplacé (ni C, ni la plaque) pour gagner : le test reste rouge, avec son déficit.
+    @echec_attendu("contour = plaque RIGIDE de B5 (pas la forme de paume du découpage à venir) : la base du pouce est "
+                   "sur son bord PROXIMAL (u 2,697 / 2,708 / 2,718 contre debut_paume 2,7 ; C à u = 2,6), la "
+                   "translation (v, w) ne change pas u -> déficit sur la marge de 0,2 cm : 0,203 / 0,192 / 0,182 cm "
+                   "(x0.9 / x1.0 / x1.1) — § 20.3")
     def test_base_du_pouce_dans_le_contour(self):
         m = json.loads(ARTEFACT.read_text(encoding="utf-8"))
         conf = PM.AMPLITUDE_ENGAGEE
         self.assertIn(conf, m["oppositions"], "l'artefact n'a pas la configuration engagée du code")
-        hors, n_opp, n_ouv = [], 0, 0
+        hors, n_opp = [], 0
         for k in MP.LONGUEURS:
             p = MP._p(k)
             amp = PM.configurations(p)[conf]
@@ -55,8 +58,21 @@ class TestPivotMobile(unittest.TestCase):
                 n_opp += 1
                 pose = MP.pose_de({**x[f"x{k}"], "doigt": d})
                 dist = PM.distance_signee(_base(amp, pose, p)[:2], c)
-                if dist > 0.0:
-                    hors.append(f"opposition {d} x{k} : base hors du contour de {dist:.3f} cm")
+                if dist > -MARGE_CM:
+                    hors.append(f"opposition {d} x{k} : base à {-dist:+.3f} cm dans le contour, déficit "
+                                f"{dist + MARGE_CM:.3f} cm sur la marge de {MARGE_CM} cm")
+        self.assertGreaterEqual(n_opp, 6)
+        self.assertEqual(hors, [])
+
+    def test_pose_ouverte_base_au_bord(self):
+        """§ 20.3 : en pose ouverte (flexion de CMC < 0, poses lues des butées de B5), la base reste où elle est
+        aujourd'hui (pivot fixe, écart nul) et au bord : pas dans le contour. Séparé de l'échec attendu ci-dessus, pour
+        rester VU."""
+        hors, n_ouv = [], 0
+        for k in MP.LONGUEURS:
+            p = MP._p(k)
+            amp = PM.configurations(p)[PM.AMPLITUDE_ENGAGEE]
+            c = PM.contour_paume(p)
             for nom, pose in MP.poses_ouvertes(p).items():
                 if PM.flexion_de(pose) >= 0.0:
                     continue
@@ -67,15 +83,14 @@ class TestPivotMobile(unittest.TestCase):
                     hors.append(f"pose ouverte {nom} x{k} : la base a bougé de {ecart:.3f} cm")
                 if PM.distance_signee(b[:2], c) < 0.0:
                     hors.append(f"pose ouverte {nom} x{k} : base DANS le contour (plus au bord)")
-        self.assertGreaterEqual(n_opp, 6)
         self.assertGreaterEqual(n_ouv, 6)
         self.assertEqual(hors, [])
 
     def test_seul_le_bord_proximal_retient_la_base(self):
         """L'échec attendu ci-dessus a la raison qu'il porte, et aucune autre : pour chaque opposition vers un doigt
-        cubital, la base ramenée sur le bord proximal du contour (u porté au u minimal du contour s'il est en deçà) est
-        DANS le contour avec le pivot engagé — et ne l'était pas avec le pivot fixe (le rouge du § 19.3 tient au bord
-        radial)."""
+        cubital, la base ramenée à la marge du bord proximal (u porté au u minimal du contour + 0,2 s'il est en deçà) est
+        à 0,2 cm DANS le contour avec le pivot engagé — et ne l'était pas avec le pivot fixe (le rouge du § 19.3 tient
+        au bord radial)."""
         m = json.loads(ARTEFACT.read_text(encoding="utf-8"))
         n = 0
         for conf, attendu_dedans in ((PM.AMPLITUDE_ENGAGEE, True), ("pivot_fixe", False)):
@@ -87,11 +102,17 @@ class TestPivotMobile(unittest.TestCase):
                     if B5.v_doigt(d, p) <= B5.v_doigt("majeur", p):
                         continue
                     b = _base(PM.configurations(p)[conf], MP.pose_de({**x[f"x{k}"], "doigt": d}), p)
-                    dist = PM.distance_signee((max(b[0], u_min), b[1]), c)
-                    self.assertEqual(dist <= 0.0, attendu_dedans, f"{conf} {d} x{k} : {dist:.4f} cm")
+                    dist = PM.distance_signee((max(b[0], u_min + MARGE_CM), b[1]), c)
+                    self.assertEqual(dist <= -MARGE_CM + 1e-9, attendu_dedans, f"{conf} {d} x{k} : {dist:.4f} cm")
                     n += 1
         self.assertGreaterEqual(n, 12)
 
+    # § 20.1, ROUGE (525f215, repère de CMC sur l'os main) : paume / manchon 0,235 cm, axe / manchon 0,173, axe /
+    # pouce_mc 0,234, bras / pouce_mc 0,269. § 20.2 (repère entier translaté : axe et bras sur `pouce_cmc_repere`, qui
+    # partage l'axe avec pouce_mc) : il reste paume / manchon, la plaque RIGIDE traversée par le manchon.
+    @echec_attendu("le manchon de CMC traverse la plaque de paume RIGIDE de B5 (paume / pouce_cmc_manchon) : 0,031 / "
+                   "0,033 / 0,037 cm à pivot fixe (annulaire, auriculaire), pivot mobile jusqu'à 0,083 cm (pince x1.1), "
+                   "0,126 cm à +5 mm (pince x1.1) ; la forme de paume (découpage en trois zones) vient après — § 20.1")
     def test_manchon_de_cmc_controle(self):
         """§ 20.1 : la paire d'os main / pouce_mc entre dans le contrôle d'interpénétration. Générique : toutes les
         poses de l'artefact (chaque configuration du pivot, chaque opposition, chaque longueur) et les poses ouvertes
@@ -124,16 +145,23 @@ class TestPivotMobile(unittest.TestCase):
         self.assertEqual([f"{q} : {c:.3f} cm ({pose})" for q, (c, pose) in sorted(pire.items())], [])
 
     def test_degre_continu_et_nul_ouvert(self):
+        """§ 20.2 : 0 ouvert et au neutre, 1 au plafond φ = butée de flexion − marge (21,5°), plafond jusqu'à la butée,
+        linéaire et continu entre les deux."""
         p = B5.PARAMS
-        fl = p.butee_cmc("flexion")
+        fl, pl = p.butee_cmc("flexion"), PM.phi_plafond(p)
+        self.assertAlmostEqual(pl, fl - cm.MARGE_BUTEES_CMC_DEG, places=12)
+        self.assertAlmostEqual(pl, 21.5, places=12)
         self.assertEqual(PM.degre_opposition(-p.butee_cmc("extension"), p), 0.0)
         self.assertEqual(PM.degre_opposition(0.0, p), 0.0)
+        self.assertEqual(PM.degre_opposition(pl, p), 1.0)
         self.assertEqual(PM.degre_opposition(fl, p), 1.0)
+        self.assertAlmostEqual(PM.degre_opposition(pl / 2, p), 0.5, places=12)
         xs = [-30.0 + 0.01 * i for i in range(6001)]
         s = [PM.degre_opposition(x, p) for x in xs]
-        self.assertLess(max(abs(b - a) for a, b in zip(s, s[1:])), 0.01 / fl + 1e-12)   # pas de saut
+        self.assertLess(max(abs(b - a) for a, b in zip(s, s[1:])), 0.01 / pl + 1e-12)   # pas de saut
 
     def test_translation_ne_depend_que_de_la_flexion(self):
+        """Même flexion, même translation de la base : s · (A le long de +v, 0,2 le long de +w), rien en u."""
         p = B5.PARAMS
         a = PM.amplitude_engagee(p)
         pose1 = {"pouce": {"cmc_flexion": 15.0, "cmc_abduction": 20.0}}
@@ -142,7 +170,40 @@ class TestPivotMobile(unittest.TestCase):
         b2 = [x - y for x, y in zip(_base(a, pose2, p), _base(0.0, pose2, p))]
         for x, y in zip(b1, b2):
             self.assertAlmostEqual(x, y, places=9)
-        self.assertAlmostEqual(b1[1], a * 15.0 / p.butee_cmc("flexion"), places=9)
+        s = 15.0 / PM.phi_plafond(p)
+        self.assertAlmostEqual(b1[0], 0.0, places=9)
+        self.assertAlmostEqual(b1[1], a * s, places=9)
+        self.assertAlmostEqual(b1[2], PM.COMPOSANTE_W_CM * s, places=9)
+
+    def test_repere_entier_translate(self):
+        """§ 20.2 : la translation emporte le repère ENTIER de la CMC — origine et axes de Crisco (les os du pouce) ET
+        l'axe matériel + le bras (os virtuel `pouce_cmc_repere`). Générique, toutes les poses de l'artefact et les poses
+        ouvertes : l'écart centre du manchon / centre de l'axe est celui du pivot fixe (rien n'est dû au pivot) ; avec
+        l'axe laissé sur l'os `main` (§ 19), il ne l'était pas aux oppositions (l'écart de 0,87 cm)."""
+        m = json.loads(ARTEFACT.read_text(encoding="utf-8"))
+        arche = A.configurations()[MP.ARCHE]
+        n, ecart_19 = 0, 0.0
+        for conf in m["oppositions"]:
+            for k in MP.LONGUEURS:
+                p = MP._p(k)
+                poses = [MP.pose_de({**x[f"x{k}"], "doigt": d}) for d, x in m["oppositions"][conf].items()]
+                poses += list(MP.poses_ouvertes(p).values())
+                PM.installer(PM.configurations(p)[conf], arche)
+                try:
+                    for pose in poses:
+                        fixe = PM.ecart_manchon_axe(pose, p, "pivot_fixe")
+                        self.assertAlmostEqual(PM.ecart_manchon_axe(pose, p, "repere"), fixe, places=9)
+                        ecart_19 = max(ecart_19, PM.ecart_manchon_axe(pose, p, "axe_sur_main") - fixe)
+                        D = PM.rigide_repere(pose, p)
+                        for nom, o, mm in PM.pieces_posees(pose, arche, p):
+                            if "pouce_cmc_axe" in nom or "pouce_cmc_bras" in nom:
+                                self.assertEqual(o, nom_os(PM.REPERE_CMC, "L"))
+                        self.assertEqual(D.t, PM.translation(PM.flexion_de(pose), PM.configurations(p)[conf], p))
+                        n += 1
+                finally:
+                    PM.desinstaller()
+        self.assertGreaterEqual(n, 4 * 3 * 6)
+        self.assertGreater(ecart_19, 0.8)          # l'écart du § 19 existait (axe sur main), il a disparu
 
     def test_repos_et_butees_inchanges(self):
         """Le repos ne bouge pas (degré 0 au neutre) ; aucune butée n'est ajoutée ni déplacée ; désinstallé, B5 est
@@ -162,7 +223,8 @@ class TestPivotMobile(unittest.TestCase):
 
     def test_amplitude_hypothese(self):
         self.assertIn("HYPOTHÈSE", PM.STATUT)
-        self.assertAlmostEqual(PM.amplitude_engagee(), B5.v_doigt("index") - B5.PARAMS.cmc[1], places=12)
+        self.assertEqual(PM.amplitude_engagee(), 1.0)
+        self.assertEqual(PM.COMPOSANTE_W_CM, 0.2)
         c = PM.configurations()
         self.assertAlmostEqual(c["pivot_plus_5mm"] - c["pivot_mobile"], 0.5, places=12)
         self.assertAlmostEqual(c["pivot_mobile"] - c["pivot_moins_5mm"], 0.5, places=12)

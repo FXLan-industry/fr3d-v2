@@ -57,7 +57,9 @@ def lecture(pose, p, contour) -> dict:
     b = PM.base_mc1(pose, p)
     return {"cmc_flexion_deg": PM.flexion_de(pose), "degre_opposition": round(PM.degre_opposition(PM.flexion_de(pose), p), 6),
             "base_uvw_cm": [round(c, 4) for c in b], "pivot_uvw_cm": [round(c, 4) for c in PM.pivot(pose, p)],
-            "distance_contour_cm": round(PM.distance_signee(b[:2], contour), 4)}
+            "distance_contour_cm": round(PM.distance_signee(b[:2], contour), 4),
+            "ecart_manchon_axe_cm": {m: round(PM.ecart_manchon_axe(pose, p, m), 4)
+                                     for m in ("repere", "axe_sur_main", "pivot_fixe")}}
 
 
 def tache(arg):
@@ -74,7 +76,7 @@ def tache(arg):
                                "cmc_abduction_deg", "flexion_pouce_deg")}
         r.update(bornes_actives=d["bornes_actives"], residu_vecteur_uvw_cm=d["residu_vecteur_uvw_cm"],
                  base=lecture(pose_de(s), p, PM.contour_paume(p)))
-        paires, n = A.interpenetrations(A.pieces_posees(pose_de(s), arche, p))
+        paires, n = PM.interpenetrations(PM.pieces_posees(pose_de(s), arche, p))
         r.update(interpenetrations=paires, paires_controlees=n, duree_s=round(time.time() - t0, 1))
     finally:
         PM.desinstaller()
@@ -86,7 +88,10 @@ def ouvertes(conf: str, k: float) -> dict:
     PM.installer(PM.configurations(p)[conf], A.configurations()[ARCHE])
     try:
         c = PM.contour_paume(p)
-        return {n: lecture(pose, p, c) for n, pose in poses_ouvertes(p).items()}
+        out = {n: lecture(pose, p, c) for n, pose in poses_ouvertes(p).items()}
+        for n, pose in poses_ouvertes(p).items():
+            out[n]["interpenetrations"] = PM.interpenetrations(PM.pieces_posees(pose, A.configurations()[ARCHE], p))[0]
+        return out
     finally:
         PM.desinstaller()
 
@@ -115,9 +120,14 @@ def main():
            "nature": "mesure : B5 n'est pas modifié (pivot et arche installés dans le processus) ; paume rigide",
            "pivot": {"statut": PM.STATUT, "direction_uvw": list(PM.DIRECTION_UVW),
                      "amplitudes_cm": {c: round(a, 6) for c, a in PM.configurations().items() if c in confs},
+                     "composante_w_cm": PM.COMPOSANTE_W_CM, "direction_w_uvw": list(PM.DIRECTION_W_UVW),
                      "configuration_engagee": PM.AMPLITUDE_ENGAGEE,
-                     "degre_opposition": "min(1, max(0, cmc_flexion / butee de flexion))",
-                     "butee_flexion_deg": B5.PARAMS.butee_cmc("flexion")},
+                     "degre_opposition": "min(1, max(0, cmc_flexion / phi_plafond))",
+                     "phi_plafond_deg": PM.phi_plafond(), "butee_flexion_deg": B5.PARAMS.butee_cmc("flexion"),
+                     "translation": "s * (A * v + composante_w * w), A = 0 : pivot fixe",
+                     "repere_translate": "origine, axes de Crisco (os du pouce) et axe + bras de CMC (os virtuel "
+                                         f"{PM.REPERE_CMC})",
+                     "exclusions_os": sorted(" / ".join(e) for e in PM.exclusions())},
            "arche": {"configuration": ARCHE, "angles_deg": A.configurations()[ARCHE]},
            "contour_paume_uv_cm": [[round(c, 4) for c in q] for q in PM.contour_paume()],
            "parametres": {"butees_cmc_deg": dict(B5.PARAMS.butees_cmc), "marge_cmc_deg": cm.MARGE_BUTEES_CMC_DEG,

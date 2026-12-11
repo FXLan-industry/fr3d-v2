@@ -10,18 +10,18 @@ Ce module :
 - LIT la trajectoire de la base du 1ᵉʳ métacarpien (le point C de `Parametres.cmc`, emporté par l'os `pouce_mc`) et le
   CONTOUR DE LA PAUME sur la vue de la paume (projection sur le plan (u, v) des pièces `paume*` de l'os `main`,
   enveloppe convexe) — distance signée de la base au contour (< 0 : dedans) ;
-- porte la TRANSLATION DU CENTRE de la CMC pilotée par le degré d'opposition, HYPOTHÈSE (aucune source lue ne donne le
-  déplacement du centre de rotation instantané de la trapézo-métacarpienne en millimètres) :
-    * degré d'opposition s(φ) = min(1, max(0, φ / butée de flexion)) : 0 pour toute pose en extension (pouce ouvert) et
-      au neutre (le repos ne bouge pas), 1 à la butée anatomique de flexion de la CMC (opposition complète), linéaire
-      entre les deux (continu, pas de saut) ; il ne dépend que de la flexion de CMC — deux oppositions à la même flexion
-      ont la même translation ;
-    * translation = s · A · (+v) : vers l'intérieur de la paume (côté cubital), dans le plan de la paume. A (engagée) =
-      v de l'index − v de C = 1,075 cm : à l'opposition complète, le centre est dans l'alignement du 2ᵉ métacarpien.
-      Pas de composante w : les axes de Crisco abaissent déjà la base de 1,0 à ~0,76 cm (lu, § 19.1), soit ~0,16 cm
-      devant la face palmaire de la plaque (w = 0,6) — « légèrement en avant du plan de la paume » ;
-    * elle s'applique aux trois os du pouce (`pouce_mc`, `pouce_p1`, `pouce_p2`) : tout ce que porte le 1ᵉʳ
-      métacarpien (manchon de CMC, barre ; l'éminence thénar si elle existait — B5 n'en a pas) est emporté.
+- porte la TRANSLATION DU REPÈRE de la CMC pilotée par le degré d'opposition, HYPOTHÈSE (aucune source lue ne donne le
+  déplacement du centre de ROTATION de la trapézo-métacarpienne ; les chiffres repérés portent sur le centre de
+  CONTACT, ils ne sont pas cités) — § 20.2, qui remplace la loi du § 19.2 :
+    * degré d'opposition s(φ) = min(1, max(0, φ / φ_plafond)), φ_plafond = butée de flexion − marge CMC = 21,5° : 0
+      pour toute pose en extension (pouce ouvert) et au neutre (le repos ne bouge pas), 1 à 21,5° (là où sont les
+      oppositions vers l'annulaire et l'auriculaire), PLAFOND de 21,5° à la butée de flexion (le glissement démarre tôt
+      et ne continue pas au-delà) ; linéaire et continu ; il ne dépend que de la flexion de CMC ;
+    * translation = s · (A · v + 0,2 · w) : A = 1 cm vers l'intérieur de la paume (côté cubital, +v), 0,2 cm vers la
+      paume (+w, palmaire) ;
+    * elle emporte le REPÈRE ENTIER : l'origine et les deux axes de Crisco (appliquée après les rotations de CMC aux
+      trois os du pouce : rotation autour des axes translatés) ET l'axe matériel + le bras de CMC (os virtuel
+      `pouce_cmc_repere`) : le manchon reste sur son axe comme à pivot fixe.
   Ce n'est PAS un degré de liberté : aucune butée n'est ajoutée ni déplacée ; la translation est une fonction de φ.
 - est INSTALLÉ dans le processus seulement (comme l'arche, `arche_flexion`) : B5 n'est pas modifié.
 """
@@ -29,22 +29,35 @@ from __future__ import annotations
 
 from fr3d.articulations import b5_main as B5
 from fr3d.checks import arche_flexion as A
+from fr3d.checks import main as cm
 from fr3d.checks.collisions import collision, profondeur
 from fr3d.conventions import nom_os
-from fr3d.mesh.maillage import dot, scale, sub
+from fr3d.mesh.maillage import add, dot, norm, scale, sub
 
-STATUT = "HYPOTHÈSE (pas de source lue : déplacement du centre de la trapézo-métacarpienne en cm)"
+STATUT = ("HYPOTHÈSE (pas de source lue : déplacement du centre de ROTATION de la trapézo-métacarpienne en cm ; les "
+          "chiffres repérés portent sur le centre de CONTACT, pas cités)")
 DIRECTION_UVW = (0.0, 1.0, 0.0)          # +v : vers l'intérieur de la paume (côté cubital), dans le plan de la paume
-SENSIBILITE_CM = 0.5                     # ±5 mm sur la position finale (consigne)
+DIRECTION_W_UVW = (0.0, 0.0, 1.0)        # +w : palmaire (« vers la paume », en avant du plan de la paume)
+AMPLITUDE_CM = 1.0                       # § 20.2 : 1 cm le long de +v, atteint au plafond (consigne Tony, hypothèse)
+COMPOSANTE_W_CM = 0.2                    # § 20.2 : ~0,2 cm vers la paume (+w), au plafond (consigne, hypothèse)
+SENSIBILITE_CM = 0.5                     # ±5 mm sur l'amplitude (consigne)
+REPERE_CMC = "pouce_cmc_repere"          # os VIRTUEL : le repère de la CMC (axe et bras), translaté avec le centre
 
 
 def amplitude_engagee(p: B5.Parametres = B5.PARAMS) -> float:
-    """A (cm) : de C à l'alignement du 2ᵉ métacarpien, le long de +v (v de l'index − v de C)."""
-    return B5.v_doigt("index", p) - p.cmc[1]
+    """A (cm) le long de +v au plafond : 1 cm (§ 20.2 ; au § 19 : v de l'index − v de C = 1,075 à la butée)."""
+    return AMPLITUDE_CM
+
+
+def phi_plafond(p: B5.Parametres = B5.PARAMS) -> float:
+    """φ (°) où la translation atteint son amplitude : le bord du domaine du solveur (butée de flexion − marge CMC,
+    21,5°) — là où sont les oppositions vers l'annulaire et l'auriculaire. Au-delà, jusqu'à la butée : plafond."""
+    return p.butee_cmc("flexion") - cm.MARGE_BUTEES_CMC_DEG
 
 
 def configurations(p: B5.Parametres = B5.PARAMS) -> dict:
-    """Amplitude A (cm) de chaque configuration mesurée : pivot fixe (aujourd'hui), engagée, ±5 mm."""
+    """Amplitude A (cm, le long de +v) de chaque configuration mesurée : pivot fixe (= 306772b), engagée, ±5 mm. La
+    composante w (`COMPOSANTE_W_CM`) accompagne toute amplitude non nulle."""
     a = amplitude_engagee(p)
     return {"pivot_fixe": 0.0, "pivot_mobile": a, "pivot_moins_5mm": a - SENSIBILITE_CM,
             "pivot_plus_5mm": a + SENSIBILITE_CM}
@@ -59,13 +72,25 @@ def flexion_de(pose: dict | None) -> float:
 
 
 def degre_opposition(flexion: float, p: B5.Parametres = B5.PARAMS) -> float:
-    """s(φ) ∈ [0, 1] : 0 en extension et au neutre, 1 à la butée de flexion de CMC, linéaire entre les deux."""
-    return min(1.0, max(0.0, flexion / p.butee_cmc("flexion")))
+    """s(φ) ∈ [0, 1] : 0 en extension et au neutre, 1 au plafond φ = `phi_plafond` (21,5°) et au-delà jusqu'à la
+    butée de flexion, linéaire entre 0 et le plafond (continu, pas de saut)."""
+    return min(1.0, max(0.0, flexion / phi_plafond(p)))
 
 
 def translation(flexion: float, amplitude: float, p: B5.Parametres = B5.PARAMS) -> tuple:
-    """Vecteur (repère squelette, côté gauche) de la translation du centre de CMC à la flexion `flexion`."""
-    return scale(B5.direction(DIRECTION_UVW), degre_opposition(flexion, p) * amplitude)
+    """Vecteur (repère squelette, côté gauche) de la translation du repère de CMC à la flexion `flexion` :
+    s(φ) · (A · v + 0,2 · w) ; nulle si A = 0 (pivot fixe)."""
+    if not amplitude:
+        return (0.0, 0.0, 0.0)
+    s = degre_opposition(flexion, p)
+    return add(scale(B5.direction(DIRECTION_UVW), s * amplitude), scale(B5.direction(DIRECTION_W_UVW),
+                                                                          s * COMPOSANTE_W_CM))
+
+
+def rigide_repere(pose: dict | None, p: B5.Parametres = B5.PARAMS, cote: str = "L") -> B5.Rigide:
+    """La translation du repère de CMC dans la pose, avec l'amplitude installée (identité si pivot fixe)."""
+    D = B5.Rigide(t=translation(flexion_de(pose), _AMPLITUDE[0], p))
+    return D.miroir() if cote == "R" else D
 
 
 _B5 = A._ORIGINAL           # B5.transformations d'origine (l'arche s'installe par-dessus, `A._transformations`)
@@ -74,11 +99,8 @@ _AMPLITUDE: list = [0.0]
 
 def _transformations(pose=None, p: B5.Parametres = B5.PARAMS, cote: str = "L") -> dict:
     out = _B5(pose, p, cote)
-    a = _AMPLITUDE[0]
-    if a:
-        D = B5.Rigide(t=translation(flexion_de(pose), a, p))
-        if cote == "R":
-            D = D.miroir()
+    if _AMPLITUDE[0]:
+        D = rigide_repere(pose, p, cote)
         for o in B5.POUCE_OS:
             out[o] = D.apres(out[o])
     return out
@@ -101,15 +123,47 @@ def desinstaller():
 
 
 # --------------------------------------------------------------------- interpénétrations, avec la paire main / pouce_mc
+def du_repere(brut: str) -> bool:
+    """Une pièce de l'os `main` qui matérialise le repère de la CMC : son axe et son bras (`pouce_cmc_*`)."""
+    return brut.startswith("pouce_cmc_")
+
+
 def pieces_posees(pose: dict | None, arche: dict | None, p: B5.Parametres = B5.PARAMS, cote: str = "L") -> list:
-    """[(nom, os, maillage)] de la main posée, arche et pivot tels qu'installés (`arche_flexion.pieces_posees`)."""
-    return A.pieces_posees(pose, arche, p, cote)
+    """[(nom, os, maillage)] de la main posée, arche et pivot tels qu'installés (`arche_flexion.pieces_posees`) ; § 20.2 :
+    l'axe et le bras de CMC passent sur l'os virtuel `pouce_cmc_repere`, translatés avec le centre (le REPÈRE ENTIER
+    bouge : origine, deux axes de Crisco — ceux de `B5.transformations`, translatés avec les os du pouce — et l'axe
+    matériel que le manchon entoure). Pivot fixe : translation nulle, mêmes maillages qu'avant."""
+    D = rigide_repere(pose, p, cote)
+    out = []
+    for nom, o, m in A.pieces_posees(pose, arche, p, cote):
+        brut = nom.split("_sq_main_")[1][:-2] if "_sq_main_" in nom else nom
+        if o == nom_os("main", cote) and du_repere(brut):
+            out.append((nom, nom_os(REPERE_CMC, cote), D.maillage(m)))
+        else:
+            out.append((nom, o, m))
+    return out
 
 
 def exclusions(cote: str = "L") -> set:
-    """Celles de `arche_flexion.exclusions`, SAUF la paire main / pouce_mc : le manchon de CMC (os `pouce_mc`) traverse
-    la plaque de paume (os `main`), et cette paire n'était pas contrôlée (§ 19.0, point 2)."""
-    return A.exclusions(cote) - {tuple(sorted((nom_os("main", cote), nom_os("pouce_mc", cote))))}
+    """Celles de `arche_flexion.exclusions`, SAUF la paire main / pouce_mc (§ 20.1 : le manchon de CMC traverse la
+    plaque de paume, et cette paire n'était pas contrôlée) ; PLUS les deux paires du repère de CMC : (repère, pouce_mc)
+    partagent l'axe de la CMC (le manchon autour de l'axe : la paire main / pouce_mc d'avant, cardan = dette § 10.6) ;
+    (repère, main) : le bras est fixé dans la plaque, il y glisse avec le centre (la coulisse = dette, § 19.0)."""
+    m, mc, r = nom_os("main", cote), nom_os("pouce_mc", cote), nom_os(REPERE_CMC, cote)
+    return (A.exclusions(cote) - {tuple(sorted((m, mc)))}) | {tuple(sorted((r, mc))), tuple(sorted((r, m)))}
+
+
+def ecart_manchon_axe(pose: dict | None, p: B5.Parametres = B5.PARAMS, mode: str = "repere") -> float:
+    """Distance (cm) entre le centre du manchon (C emporté par `pouce_mc`) et le centre de l'axe qu'il entoure.
+    `repere` : l'axe emporté par le repère de CMC (§ 20.2) ; `axe_sur_main` : l'axe sur l'os `main` (§ 19) ;
+    `pivot_fixe` : sans translation (306772b). Les axes de Crisco ne passent pas par C : même à pivot fixe, le centre du
+    manchon s'écarte du centre de l'axe (cardan, dette § 10.6) — la part DUE AU PIVOT est l'écart à `pivot_fixe`."""
+    C = B5.local(p.cmc)
+    if mode == "pivot_fixe":
+        return norm(sub(_B5(pose, p, "L")["pouce_mc"].point(C), C))
+    a = B5.transformations(pose, p, "L")["pouce_mc"].point(C)
+    b = rigide_repere(pose, p).point(C) if mode == "repere" else C
+    return norm(sub(a, b))
 
 
 def interpenetrations(posees: list, cote: str = "L") -> tuple[list[dict], int]:
