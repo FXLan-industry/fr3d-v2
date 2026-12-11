@@ -16,6 +16,7 @@ from fr3d.checks import main as cm
 from fr3d.checks import mesure_pivot_mobile as MP
 from fr3d.checks import pivot_mobile as PM
 from fr3d.conventions import nom_os
+from fr3d.mesh.maillage import add
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from test_main import echec_attendu  # noqa: E402  (le marqueur du § 17.2, une seule définition)
@@ -118,9 +119,12 @@ class TestPivotMobile(unittest.TestCase):
     # `cm.SEUIL_MANCHON_PLAQUE_CM` et `test_main::TestCollisions`) ; ici, couche du pivot mobile, le maximum dépasse
     # le seuil (0,083 cm à la pince × 1,1, 0,126 cm à +5 mm) : l'échec attendu reste. CONDITION DE SORTIE : après le
     # découpage en trois zones, la traversée doit être NULLE, et ce test passer (le marqueur est alors retiré).
+    # § 22.5 : avec le pivot aligné sur l'index (1,116 cm), le maximum passe à 0,089 cm (pince × 1,0 et × 1,1), 0,128 cm
+    # à +5 mm ; aucune paire nouvelle. Rapporté, PAS corrigé (le découpage de la paume les traitera) ; tolérance intacte.
     @echec_attendu("le manchon de CMC traverse la plaque de paume RIGIDE de B5 (paume / pouce_cmc_manchon) : 0,031 / "
-                   "0,033 / 0,037 cm à pivot fixe (annulaire, auriculaire), pivot mobile jusqu'à 0,083 cm (pince x1.1), "
-                   "0,126 cm à +5 mm (pince x1.1) ; la forme de paume (découpage en trois zones) vient après — § 20.1")
+                   "0,033 / 0,037 cm à pivot fixe (annulaire, auriculaire), pivot à 1 cm jusqu'à 0,083 cm (pince x1.1), "
+                   "pivot aligné sur l'index jusqu'à 0,089 cm (pince x1.0 / x1.1), 0,128 cm à +5 mm (pince x1.1) ; la "
+                   "forme de paume (découpage en trois zones) vient après — § 20.1, § 22.5")
     def test_manchon_de_cmc_controle(self):
         """§ 20.1 : la paire d'os main / pouce_mc entre dans le contrôle d'interpénétration. Générique : toutes les
         poses de l'artefact (chaque configuration du pivot, chaque opposition, chaque longueur) et les poses ouvertes
@@ -183,6 +187,28 @@ class TestPivotMobile(unittest.TestCase):
         self.assertAlmostEqual(b1[1], a * s, places=9)
         self.assertAlmostEqual(b1[2], PM.COMPOSANTE_W_CM * s, places=9)
 
+    def test_composante_w_par_dessus_la_paume(self):
+        """§ 22.2 : la base passe PAR-DESSUS la paume, pas au travers. La composante w de la translation est ≥ 0
+        (palmaire) à toute flexion de CMC ; à chaque opposition de l'artefact (configuration engagée), la base est montée
+        de s·0,2 cm par rapport au pivot fixe et reste du côté palmaire de la plaque (w > demi-épaisseur)."""
+        p = B5.PARAMS
+        a = PM.amplitude_engagee(p)
+        for i in range(-30, 31):
+            self.assertGreaterEqual(PM.uvw(add(B5.local((0, 0, 0)), PM.translation(float(i), a, p)))[2], -1e-12)
+        m = json.loads(ARTEFACT.read_text(encoding="utf-8"))
+        n = 0
+        for k in MP.LONGUEURS:
+            p = MP._p(k)
+            amp = PM.configurations(p)[PM.AMPLITUDE_ENGAGEE]
+            for d, x in m["oppositions"][PM.AMPLITUDE_ENGAGEE].items():
+                pose = MP.pose_de({**x[f"x{k}"], "doigt": d})
+                b, b0 = _base(amp, pose, p), _base(0.0, pose, p)
+                s = PM.degre_opposition(PM.flexion_de(pose), p)
+                self.assertAlmostEqual(b[2] - b0[2], s * PM.COMPOSANTE_W_CM, places=9)
+                self.assertGreater(b[2], p.epaisseur_paume / 2, f"{d} x{k} : base à w = {b[2]:.3f}")
+                n += 1
+        self.assertGreaterEqual(n, 9)
+
     def test_repere_entier_translate(self):
         """§ 20.2 : la translation emporte le repère ENTIER de la CMC — origine et axes de Crisco (les os du pouce) ET
         l'axe matériel + le bras (os virtuel `pouce_cmc_repere`). Générique, toutes les poses de l'artefact et les poses
@@ -230,8 +256,12 @@ class TestPivotMobile(unittest.TestCase):
         self.assertIs(B5.transformations, PM._B5)
 
     def test_amplitude_hypothese(self):
+        """§ 22.1 : l'amplitude engagée est la distance de C (opposition vers l'annulaire, pivot fixe) à l'axe du 2ᵉ
+        métacarpien — hypothèse (consigne Tony, alignement index) ; le 1 cm du § 20.2 reste une configuration mesurée."""
         self.assertIn("HYPOTHÈSE", PM.STATUT)
-        self.assertEqual(PM.amplitude_engagee(), 1.0)
+        self.assertEqual(PM.amplitude_engagee(), PM.amplitude_alignee())
+        self.assertAlmostEqual(PM.amplitude_engagee(), 1.116, places=3)
+        self.assertEqual(PM.configurations()["pivot_1cm"], 1.0)
         self.assertEqual(PM.COMPOSANTE_W_CM, 0.2)
         c = PM.configurations()
         self.assertAlmostEqual(c["pivot_plus_5mm"] - c["pivot_mobile"], 0.5, places=12)

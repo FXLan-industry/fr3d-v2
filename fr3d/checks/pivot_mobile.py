@@ -17,8 +17,10 @@ Ce module :
       pour toute pose en extension (pouce ouvert) et au neutre (le repos ne bouge pas), 1 à 21,5° (là où sont les
       oppositions vers l'annulaire et l'auriculaire), PLAFOND de 21,5° à la butée de flexion (le glissement démarre tôt
       et ne continue pas au-delà) ; linéaire et continu ; il ne dépend que de la flexion de CMC ;
-    * translation = s · (A · v + 0,2 · w) : A = 1 cm vers l'intérieur de la paume (côté cubital, +v), 0,2 cm vers la
-      paume (+w, palmaire) ;
+    * translation = s · (A · v + 0,2 · w) : A vers l'intérieur de la paume (côté cubital, +v), 0,2 cm vers la
+      paume (+w, palmaire : une SORTIE côté face palmaire, jamais une entrée dans la plaque). § 22.1 : A = la distance
+      de C (opposition vers l'annulaire, pivot fixe) à l'axe du 2ᵉ métacarpien, 1,116 cm à × 1,0 — hypothèse (consigne
+      Tony, alignement index) ; le 1 cm du § 20.2 reste mesuré comme configuration `pivot_1cm` ;
     * elle emporte le REPÈRE ENTIER : l'origine et les deux axes de Crisco (appliquée après les rotations de CMC aux
       trois os du pouce : rotation autour des axes translatés) ET l'axe matériel + le bras de CMC (os virtuel
       `pouce_cmc_repere`) : le manchon reste sur son axe comme à pivot fixe.
@@ -96,7 +98,7 @@ def amplitude_engagee(p: B5.Parametres = B5.PARAMS) -> float:
     """A (cm) le long de +v au plafond. § 22.1 : la distance de C (opposition vers l'annulaire, pivot fixe) à l'axe du
     2ᵉ métacarpien (`amplitude_alignee`, 1,116 cm à × 1,0) ; remplace le 1 cm du § 20.2 (`AMPLITUDE_CM`, gardé comme
     configuration de comparaison `pivot_1cm`)."""
-    return AMPLITUDE_CM
+    return amplitude_alignee(p)
 
 
 def phi_plafond(p: B5.Parametres = B5.PARAMS) -> float:
@@ -110,7 +112,7 @@ def configurations(p: B5.Parametres = B5.PARAMS) -> dict:
     comparaison), engagée = alignée sur l'index (§ 22.1), ±5 mm autour de l'engagée. La composante w
     (`COMPOSANTE_W_CM`) accompagne toute amplitude non nulle."""
     a = amplitude_engagee(p)
-    return {"pivot_fixe": 0.0, "pivot_mobile": a, "pivot_moins_5mm": a - SENSIBILITE_CM,
+    return {"pivot_fixe": 0.0, "pivot_1cm": AMPLITUDE_CM, "pivot_mobile": a, "pivot_moins_5mm": a - SENSIBILITE_CM,
             "pivot_plus_5mm": a + SENSIBILITE_CM}
 
 
@@ -237,6 +239,65 @@ def interpenetrations(posees: list, cote: str = "L") -> tuple[list[dict], int]:
                 out.append({"paire": f"{a} / {b}", "os": f"{oa_} / {ob_}",
                             "penetration_cm": round(profondeur(ma, mb), 4)})
     return sorted(out, key=lambda x: x["paire"]), n_ctl
+
+
+# ------------------------------------------------------------------- § 22.4 : recouvrement de l'auriculaire replié
+MCP_AURICULAIRE_REPLIE_DEG = B5.CIBLES_FLEXION["mcp"]   # « replié à sa MCP » : la MCP à sa cible de flexion (90°)
+PAS_RECOUVREMENT_CM = 0.01
+
+
+def _seg_2d(q, a, b):
+    """(distance dans le plan (u, v), paramètre t ∈ [0, 1]) du point q au segment [a, b] projeté."""
+    ab = (b[0] - a[0], b[1] - a[1])
+    l2 = ab[0] ** 2 + ab[1] ** 2
+    t = 0.0 if l2 == 0 else max(0.0, min(1.0, ((q[0] - a[0]) * ab[0] + (q[1] - a[1]) * ab[1]) / l2))
+    return ((q[0] - a[0] - t * ab[0]) ** 2 + (q[1] - a[1] - t * ab[1]) ** 2) ** 0.5, t
+
+
+def pose_photos(pose: dict | None, mcp_deg: float = MCP_AURICULAIRE_REPLIE_DEG) -> dict:
+    """La pose de référence des photos de Tony : le pouce de `pose` (l'opposition vers l'auriculaire), l'auriculaire
+    REPLIÉ À SA MCP (`mcp_deg`, IPP et IPD droites), les autres doigts tendus."""
+    return {"pouce": dict((pose or {}).get("pouce") or {}),
+            "doigts": {"auriculaire": {"mcp": float(mcp_deg), "ipp": 0.0, "ipd": 0.0}}}
+
+
+def recouvrement_auriculaire(pose: dict | None, p: B5.Parametres = B5.PARAMS,
+                             mcp_deg: float = MCP_AURICULAIRE_REPLIE_DEG) -> dict:
+    """§ 22.4 — INDICATEUR DE FORME, pas un critère : la longueur (cm) du pouce qui passe AU-DESSUS de l'auriculaire
+    replié à sa MCP (`pose_photos`), avec ce qui est installé (pivot, arche).
+
+    Mesure : l'axe du pouce = la ligne brisée C -> MCP -> IP -> bout (centres de B5 emportés par `pouce_mc`, `pouce_p1`,
+    `pouce_p2`), échantillonnée tous les `PAS_RECOUVREMENT_CM` ; l'auriculaire = la ligne brisée MCP -> IPP -> IPD ->
+    bout de ses phalanges, avec leur rayon (`Parametres.rayons`). Vu de la paume (projection le long de w), un point du
+    pouce est SUPERPOSÉ au doigt s'il tombe dans son empreinte (distance dans (u, v) à l'axe d'une phalange ≤ son
+    rayon) ; il est AU-DESSUS s'il est en plus du côté palmaire (w du pouce > w du point de l'axe du doigt en
+    dessous). `recouvrement_cm` = la longueur au-dessus ; `superpose_cm` = la longueur superposée, dessus ou pas."""
+    T = B5.transformations(pose_photos(pose, mcp_deg), p, "L")
+    cp, cd = B5.centres_pouce(p), B5.centres_doigt("auriculaire", p)
+    pouce = [uvw(T["pouce_mc"].point(B5.local(p.cmc))), uvw(T["pouce_mc"].point(cp["pouce_mcp"])),
+             uvw(T["pouce_p1"].point(cp["pouce_ip"])), uvw(T["pouce_p2"].point(cp["bout"]))]
+    doigt = [uvw(T["auriculaire_p1"].point(cd["mcp"])), uvw(T["auriculaire_p1"].point(cd["ipp"])),
+             uvw(T["auriculaire_p2"].point(cd["ipd"])), uvw(T["auriculaire_p3"].point(cd["bout"]))]
+    rayons = list(p.rayons)
+    dessus = superpose = 0.0
+    ecart_w = []
+    for a, b in zip(pouce, pouce[1:]):
+        L = norm(sub(b, a))
+        n = max(1, int(round(L / PAS_RECOUVREMENT_CM)))
+        for i in range(n):
+            q = add(a, scale(sub(b, a), (i + 0.5) / n))
+            for j, (f0, f1) in enumerate(zip(doigt, doigt[1:])):
+                d, t = _seg_2d(q, f0, f1)
+                if d <= rayons[j]:
+                    superpose += L / n
+                    wf = f0[2] + t * (f1[2] - f0[2])
+                    ecart_w.append(q[2] - wf)
+                    if q[2] > wf:
+                        dessus += L / n
+                    break
+    return {"mcp_auriculaire_deg": mcp_deg, "recouvrement_cm": round(dessus, 3), "superpose_cm": round(superpose, 3),
+            "longueur_pouce_cm": round(sum(norm(sub(b, a)) for a, b in zip(pouce, pouce[1:])), 3),
+            "ecart_w_cm": [round(min(ecart_w), 3), round(max(ecart_w), 3)] if ecart_w else None}
 
 
 # ------------------------------------------------------------------------------------------- lecture : base et contour

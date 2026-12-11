@@ -32,6 +32,7 @@ SORTIE = RACINE / "fr3d/articulations/mesures_pivot_mobile.json"
 LONGUEURS = (0.9, 1.0, 1.1)
 DOIGTS = ("index", "annulaire", "auriculaire")
 ARCHE = "engagee"
+MCP_BALAYAGE = (30.0, 45.0, 60.0, 75.0, 90.0)   # § 22.4 : MCP de l'auriculaire replié (référence : 90°, la cible)
 
 
 def _p(k: float) -> B5.Parametres:
@@ -58,6 +59,7 @@ def lecture(pose, p, contour) -> dict:
     return {"cmc_flexion_deg": PM.flexion_de(pose), "degre_opposition": round(PM.degre_opposition(PM.flexion_de(pose), p), 6),
             "base_uvw_cm": [round(c, 4) for c in b], "pivot_uvw_cm": [round(c, 4) for c in PM.pivot(pose, p)],
             "distance_contour_cm": round(PM.distance_signee(b[:2], contour), 4),
+            "distance_axe_mc2_cm": round(PM.distance_axe_mc2(b, p), 4),
             "ecart_manchon_axe_cm": {m: round(PM.ecart_manchon_axe(pose, p, m), 4)
                                      for m in ("repere", "axe_sur_main", "pivot_fixe")}}
 
@@ -76,8 +78,14 @@ def tache(arg):
                                "cmc_abduction_deg", "flexion_pouce_deg")}
         r.update(bornes_actives=d["bornes_actives"], residu_vecteur_uvw_cm=d["residu_vecteur_uvw_cm"],
                  base=lecture(pose_de(s), p, PM.contour_paume(p)))
+        if doigt == "auriculaire":      # § 22.4 : pose des photos (auriculaire replié à sa MCP), indicateur sans cible
+            # AVANT `pieces_posees` : celle-ci réinstalle l'arche et laisse B5.transformations sans le pivot
+            r["recouvrement_auriculaire"] = {f"mcp_{a:g}": PM.recouvrement_auriculaire(pose_de(s), p, a)
+                                             for a in MCP_BALAYAGE}
+            r["recouvrement_auriculaire"]["reference"] = f"mcp_{PM.MCP_AURICULAIRE_REPLIE_DEG:g}"
         paires, n = PM.interpenetrations(PM.pieces_posees(pose_de(s), arche, p))
-        r.update(interpenetrations=paires, paires_controlees=n, duree_s=round(time.time() - t0, 1))
+        r.update(interpenetrations=paires, paires_controlees=n)
+        r["duree_s"] = round(time.time() - t0, 1)
     finally:
         PM.desinstaller()
     return (conf, doigt, f"x{k}"), r
@@ -120,6 +128,9 @@ def main():
            "nature": "mesure : B5 n'est pas modifié (pivot et arche installés dans le processus) ; paume rigide",
            "pivot": {"statut": PM.STATUT, "direction_uvw": list(PM.DIRECTION_UVW),
                      "amplitudes_cm": {c: round(a, 6) for c, a in PM.configurations().items() if c in confs},
+                     "amplitudes_par_longueur_cm": {f"x{k}": {c: round(a, 6) for c, a in
+                                                              PM.configurations(_p(k)).items() if c in confs}
+                                                    for k in LONGUEURS},
                      "composante_w_cm": PM.COMPOSANTE_W_CM, "direction_w_uvw": list(PM.DIRECTION_W_UVW),
                      "configuration_engagee": PM.AMPLITUDE_ENGAGEE,
                      "degre_opposition": "min(1, max(0, cmc_flexion / phi_plafond))",
@@ -127,7 +138,13 @@ def main():
                      "translation": "s * (A * v + composante_w * w), A = 0 : pivot fixe",
                      "repere_translate": "origine, axes de Crisco (os du pouce) et axe + bras de CMC (os virtuel "
                                          f"{PM.REPERE_CMC})",
-                     "exclusions_os": sorted(" / ".join(e) for e in PM.exclusions())},
+                     "exclusions_os": sorted(" / ".join(e) for e in PM.exclusions()),
+                     "alignement": {"statut": PM.STATUT_ALIGNEMENT,
+                                    "amplitude_alignee_cm": {f"x{k}": round(PM.amplitude_alignee(_p(k)), 4)
+                                                             for k in LONGUEURS},
+                                    "axe_mc2_uv": {f"x{k}": [[round(c, 4) for c in x] for x in PM.axe_mc2(_p(k))]
+                                                   for k in LONGUEURS},
+                                    "pose_plafond": PM.pose_plafond()}},
            "arche": {"configuration": ARCHE, "angles_deg": A.configurations()[ARCHE]},
            "contour_paume_uv_cm": [[round(c, 4) for c in q] for q in PM.contour_paume()],
            "parametres": {"butees_cmc_deg": dict(B5.PARAMS.butees_cmc), "marge_cmc_deg": cm.MARGE_BUTEES_CMC_DEG,
