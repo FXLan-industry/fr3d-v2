@@ -692,9 +692,10 @@ def controles_main(b: Build, rapport: dict):
             err.append(f"× {k} : bouts en contact dur")
         err += [f"× {k} : {x}" for x in inter]
     lignes.append("pince pulpe contre pulpe : impossible sous ce couplage (IPD tendue exigée) — dette FR3DV2-16")
-    b = B5.PARAMS.butee_rotation_axiale_deg
+    borne_rot = B5.PARAMS.butee_rotation_axiale_deg
     lignes.append("CMC : axes de Crisco 2015 (FR3DV2-27 § 16.3, hypothèses H1-H4), plus de loi de couplage ; rotation "
-                  "axiale conjointe, butée " + ("PAS DE SOURCE (§ 16.2) : aucune" if b is None else f"±{b}°"))
+                  "axiale conjointe, butée " + ("PAS DE SOURCE (§ 16.2) : aucune" if borne_rot is None
+                                                else f"±{borne_rot}°"))
     etape("B5 5. pince pouce–index bout à bout, résolue dans les butées (CMC à deux axes de Crisco), qui "
           "survit à ± 10 % de longueur", lignes, err)
 
