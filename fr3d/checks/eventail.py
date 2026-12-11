@@ -46,9 +46,14 @@ MC1_SUJETS_EXCLUS = ("22985", "28528")  # pouce non tenu en neutre (asymétrie R
 MC1_SANS_EXCLUS = {"sujets": ("13586", "14931", "33508", "39870"),
                    "ecartement_A": (44.8, 57.7, 50.3, 48.8), "elevation_A": (43.6, 37.4, 44.6, 42.1)}
 
-# LE MODÈLE RETENU (§ 23.2-23.3) : k et MC1 au repos. Avant la mesure : le modèle actuel (éventail nul, MC1 cutané).
-K_RETENU_DEG = 0.0
-MC1_RETENU_DEG = MC1_ACTUEL_DEG
+# LE MODÈLE RETENU (§ 23.2-23.3) : k et MC1 au repos. Avant la mesure (ae07ddd) : le modèle actuel (0, 37,6 / 23,8).
+# § 23.2 : k = 10° — le plus grand recouvrement de l'auriculaire (0,26 cm, LU À MCP 60°, le seul angle replié où il est
+# > 0) avec la pince et l'opposition vers l'auriculaire exactes, aucun angle hors butées (balayage 0-15° au pas de 1°,
+# `mesures_eventail.json`) ; à k = 11° l'auriculaire ne touche plus (0,052 cm). À MCP 90° (référence du § 22.4) le
+# recouvrement est nul pour tout k de 0 à 45° : critère NON atteint, à trancher (§ 23.7). Hors de la plage mesurée
+# (34,4-44,7°) : l'éventail autour de la base de MC3 écarte la tête de MC5 de 1,66 cm à 41°.
+K_RETENU_DEG = 10.0
+MC1_RETENU_DEG = MC1_OSSEUX_DEG
 
 
 def modele_retenu(p: B5.Parametres = B5.PARAMS) -> tuple:

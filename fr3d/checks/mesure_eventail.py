@@ -7,7 +7,7 @@ butées (`cm.controle_pince_dans_butees`, butées inchangées) ; pour l'auricula
 (`pivot_mobile.recouvrement_auriculaire`, auriculaire replié à sa MCP) ; les interpénétrations en cm, paire par paire
 (`eventail.pieces_posees` / `interpenetrations`), rapportées sans correction.
 
-    python -m fr3d.checks.mesure_eventail [--processus N] [--jeu balayage|coins|longueurs] [--sortie chemin]
+    python -m fr3d.checks.mesure_eventail [--processus N] [--jeu balayage|fin|coins|longueurs] [--k K] [--sortie chemin]
 """
 from __future__ import annotations
 
@@ -29,7 +29,7 @@ RACINE = Path(__file__).resolve().parents[2]
 SORTIE = RACINE / "fr3d/articulations/mesures_eventail.json"
 DOIGTS = ("index", "annulaire", "auriculaire")
 ARCHE = "engagee"
-MCP_BALAYAGE = (45.0, 60.0, 75.0, 90.0)
+MCP_BALAYAGE = (45.0, 50.0, 55.0, 60.0, 65.0, 70.0, 75.0, 80.0, 90.0)
 
 
 def _p(longueur: float, mc1: tuple) -> B5.Parametres:
@@ -46,6 +46,17 @@ def pose_de(s: dict) -> dict:
     return {"doigts": {s["doigt"]: s["t_index_deg"]},
             "pouce": {"cmc_flexion": s["cmc_flexion_deg"], "cmc_abduction": s["cmc_abduction_deg"],
                       "flexion": s["flexion_pouce_deg"]}}
+
+
+REPLIE_ENTIER = (B5.CIBLES_FLEXION["mcp"], B5.CIBLES_FLEXION["ipp"], B5.CIBLES_FLEXION["ipd"])   # 90 / 100 / 70
+
+
+def recouvrements(s: dict, p: B5.Parametres) -> dict:
+    """Le recouvrement du § 22.4 (auriculaire replié à sa MCP, `mcp_<a>`) et la VARIANTE « replié en entier »
+    (MCP / IPP / IPD à leurs cibles de flexion, `replie_entier`) — la variante est une lecture, pas le critère."""
+    out = {f"mcp_{a:g}": PM.recouvrement_auriculaire(pose_de(s), p, a) for a in MCP_BALAYAGE}
+    out["replie_entier"] = PM.recouvrement_auriculaire(pose_de(s), p, *REPLIE_ENTIER)
+    return out
 
 
 def cle(k: float, mc1: tuple, longueur: float) -> str:
@@ -66,8 +77,7 @@ def tache(arg):
         r.update(bornes_actives=d["bornes_actives"], residu_vecteur_uvw_cm=d["residu_vecteur_uvw_cm"],
                  hors_butees=[x for x in cm.controle_pince_dans_butees(s, p) if "non atteinte" not in x])
         if doigt == "auriculaire":   # AVANT pieces_posees (piège du § 22 : l'arche y est réinstallée)
-            r["recouvrement_auriculaire"] = {f"mcp_{a:g}": PM.recouvrement_auriculaire(pose_de(s), p, a)
-                                             for a in MCP_BALAYAGE}
+            r["recouvrement_auriculaire"] = recouvrements(s, p)
         r["axes_vs_mc3_deg"] = {x: y["angle_vs_mc3_deg"] for x, y in E.axes_metacarpiens(p).items()}
         paires, n = E.interpenetrations(E.pieces_posees(pose_de(s), arche, p))
         r.update(interpenetrations=paires, paires_controlees=n, duree_s=round(time.time() - t0, 1))
@@ -80,6 +90,8 @@ def jeu(nom: str, k_retenu: float | None) -> list:
     if nom == "balayage":
         return [(k, mc1, d, 1.0) for mc1 in (E.MC1_ACTUEL_DEG, E.MC1_OSSEUX_DEG) for k in E.K_BALAYAGE_DEG
                 for d in DOIGTS]
+    if nom == "fin":
+        return [(float(k), E.MC1_OSSEUX_DEG, d, 1.0) for k in range(0, 16) for d in DOIGTS]
     if nom == "coins":
         a, b = E.MC1_OSSEUX_DEG
         sa, sb = E.MC1_SENSIBILITE_DEG

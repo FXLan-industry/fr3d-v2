@@ -254,15 +254,18 @@ def _seg_2d(q, a, b):
     return ((q[0] - a[0] - t * ab[0]) ** 2 + (q[1] - a[1] - t * ab[1]) ** 2) ** 0.5, t
 
 
-def pose_photos(pose: dict | None, mcp_deg: float = MCP_AURICULAIRE_REPLIE_DEG) -> dict:
+def pose_photos(pose: dict | None, mcp_deg: float = MCP_AURICULAIRE_REPLIE_DEG, ipp_deg: float = 0.0,
+                ipd_deg: float = 0.0) -> dict:
     """La pose de référence des photos de Tony : le pouce de `pose` (l'opposition vers l'auriculaire), l'auriculaire
-    REPLIÉ À SA MCP (`mcp_deg`, IPP et IPD droites), les autres doigts tendus."""
+    REPLIÉ À SA MCP (`mcp_deg`, IPP et IPD droites par défaut ; § 23 : `ipp_deg` / `ipd_deg` pour la variante
+    « replié en entier », lecture seulement), les autres doigts tendus."""
     return {"pouce": dict((pose or {}).get("pouce") or {}),
-            "doigts": {"auriculaire": {"mcp": float(mcp_deg), "ipp": 0.0, "ipd": 0.0}}}
+            "doigts": {"auriculaire": {"mcp": float(mcp_deg), "ipp": float(ipp_deg), "ipd": float(ipd_deg)}}}
 
 
 def recouvrement_auriculaire(pose: dict | None, p: B5.Parametres = B5.PARAMS,
-                             mcp_deg: float = MCP_AURICULAIRE_REPLIE_DEG) -> dict:
+                             mcp_deg: float = MCP_AURICULAIRE_REPLIE_DEG, ipp_deg: float = 0.0,
+                             ipd_deg: float = 0.0) -> dict:
     """§ 22.4 — INDICATEUR DE FORME, pas un critère : la longueur (cm) du pouce qui passe AU-DESSUS de l'auriculaire
     replié à sa MCP (`pose_photos`), avec ce qui est installé (pivot, arche).
 
@@ -272,7 +275,7 @@ def recouvrement_auriculaire(pose: dict | None, p: B5.Parametres = B5.PARAMS,
     pouce est SUPERPOSÉ au doigt s'il tombe dans son empreinte (distance dans (u, v) à l'axe d'une phalange ≤ son
     rayon) ; il est AU-DESSUS s'il est en plus du côté palmaire (w du pouce > w du point de l'axe du doigt en
     dessous). `recouvrement_cm` = la longueur au-dessus ; `superpose_cm` = la longueur superposée, dessus ou pas."""
-    T = B5.transformations(pose_photos(pose, mcp_deg), p, "L")
+    T = B5.transformations(pose_photos(pose, mcp_deg, ipp_deg, ipd_deg), p, "L")
     cp, cd = B5.centres_pouce(p), B5.centres_doigt("auriculaire", p)
     pouce = [uvw(T["pouce_mc"].point(B5.local(p.cmc))), uvw(T["pouce_mc"].point(cp["pouce_mcp"])),
              uvw(T["pouce_p1"].point(cp["pouce_ip"])), uvw(T["pouce_p2"].point(cp["bout"]))]
@@ -295,7 +298,8 @@ def recouvrement_auriculaire(pose: dict | None, p: B5.Parametres = B5.PARAMS,
                     if q[2] > wf:
                         dessus += L / n
                     break
-    return {"mcp_auriculaire_deg": mcp_deg, "recouvrement_cm": round(dessus, 3), "superpose_cm": round(superpose, 3),
+    return {"mcp_auriculaire_deg": mcp_deg, **({"ipp_ipd_deg": [ipp_deg, ipd_deg]} if ipp_deg or ipd_deg else {}),
+            "recouvrement_cm": round(dessus, 3), "superpose_cm": round(superpose, 3),
             "longueur_pouce_cm": round(sum(norm(sub(b, a)) for a, b in zip(pouce, pouce[1:])), 3),
             "ecart_w_cm": [round(min(ecart_w), 3), round(max(ecart_w), 3)] if ecart_w else None}
 

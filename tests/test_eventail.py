@@ -12,6 +12,7 @@ Deux affirmations (§ 23.1) :
 Plus : le modèle retenu ne casse rien (pince exacte, aucun angle hors butées, butées inchangées) — lu dans l'artefact
 `mesures_eventail.json` à la clé du modèle retenu."""
 import json
+import sys
 import unittest
 from pathlib import Path
 
@@ -21,6 +22,9 @@ from fr3d.checks import eventail as E
 from fr3d.checks import main as cm
 from fr3d.checks import mesure_eventail as ME
 from fr3d.checks import pivot_mobile as PM
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from test_main import echec_attendu  # noqa: E402  (le marqueur du § 17.2, une seule définition)
 
 RACINE = Path(__file__).resolve().parents[1]
 ARTEFACT = RACINE / "fr3d/articulations/mesures_eventail.json"
@@ -42,6 +46,13 @@ class TestEventail(unittest.TestCase):
                 for d, s in sens.items() if not s * lu[d] > ANGLE_MIN_DEG]
         self.assertFalse(faux, f"éventail nul ou de mauvais sens (k = {k}°) : {faux} ; axes lus : {lu}")
 
+    # § 23.2 : ROUGE à ae07ddd (k 0, MC1 37,6 / 23,8 : recouvrement 0,0 cm, superposé 0,0). Avec le modèle retenu (k 10°,
+    # MC1 48 / 39°), le recouvrement à la MCP de RÉFÉRENCE (90°, § 22.4) reste 0 cm, et il est 0 pour tout k de 0 à 45°
+    # et pour les deux MC1 : le seul recouvrement > 0 est à MCP 60° (0,26 cm à k 10°). La définition (MCP 90°, IPP et
+    # IPD droites) n'est PAS changée pour faire passer le test : à trancher par Pepper (§ 23.7).
+    @echec_attendu("recouvrement nul à la MCP de référence (90°) pour tout k de 0 à 45° et les deux MC1 (auriculaire "
+                   "replié à la MCP = poteau palmaire, bout à w ≈ 8,3 cm) ; > 0 seulement à MCP 60° : 0,26 cm à k 10° "
+                   "— § 23.2, définition du § 22.4 gardée")
     def test_recouvrement_auriculaire_positif(self):
         k, p = E.modele_retenu()
         E.installer(k, ME.amplitude_figee(1.0), A.configurations()[ME.ARCHE])
