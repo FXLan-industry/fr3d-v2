@@ -287,7 +287,21 @@ class Parametres:
     # plus proche redevient celle de B4 et les jeux du poignet ne changent pas.
     debut_paume: float = 2.7
     epaisseur_paume: float = 1.2        # le long de w
-    entraxe_doigts: float = 1.75        # le long de v ; index en −1,5 entraxe, auriculaire en +1,5
+    # FR3DV2-27 § 18.3 (repris de e89bd2b au § 27.2) : la paume en trois zones. Pli entre zones (le long de u, au
+    # milieu des entraxes 3 | 4 et 4 | 5). Éminence thénar : barre sur le 1ᵉʳ métacarpien, côté palmaire.
+    # PAS DE SOURCE pour ces cotes : ossature (consigne), pas anatomie.
+    pli_paume_cm: float = 0.3
+    rayon_thenar_cm: float = 0.35
+    thenar_debut_mc: float = 0.25
+    thenar_fraction_mc: float = 0.5
+    # FR3DV2-27 § 27.2 : la zone centrale est DÉCOUPÉE au coin radial-proximal (chanfrein u'/a + v'/b = 1 depuis le coin
+    # (debut_paume, −demi-largeur)) pour que le manchon de la CMC du pouce ne la touche plus, sur tout le domaine du pouce
+    # (abduction 43°), B5 seul, pivot mobile et modèle du § 24, aux trois longueurs. Chanfrein minimal mesuré
+    # (sommets du manchon dans la tranche de la plaque, grille 13 × 16) : a = 1,32, b = 1,39 cm ; retenu avec une marge
+    # d'échantillonnage de ~0,1 cm. Ossature, pas de source.
+    chanfrein_paume_u_cm: float = 1.45
+    chanfrein_paume_v_cm: float = 1.50
+    entraxe_doigts: float = 1.75       # le long de v ; index en −1,5 entraxe, auriculaire en +1,5
     rayon_mc: float = 0.28              # métacarpiens (barres de la paume aux charnières MCP)
     # --- phalanges : rayon du corps (p1, p2, p3). Paramètre de charnière depuis les méplats (§ 18, FR3DV2-30 empreinte) :
     # le rayon de la phalange porte le méplat (section tronquée à rayon − profondeur) et celui de la phalange
@@ -1131,13 +1145,26 @@ def _pieces_gauche(p: Parametres) -> list[tuple[str, str, Maillage]]:
         return out_
 
     out = []
-    # --- paume : plaque de debut_paume au pont MCP le plus proche (auriculaire), largeur des quatre chapes
+    # --- paume : plaque de debut_paume au pont MCP le plus proche (auriculaire), largeur des quatre chapes.
+    # FR3DV2-27 § 18.3 / § 27.2 : TROIS zones (plus de bloc rigide unique), séparées par un pli de `pli_paume_cm` le
+    # long de u : `paume` (zone centrale, rayons 2 et 3, fixe ; coin radial-proximal chanfreiné pour le manchon de la
+    # CMC du pouce, `chanfrein_paume_*`), `paume_annulaire` et `paume_auriculaire` (une bande par rayon : chacune suit
+    # son métacarpien quand l'arche le déplace, `fr3d.checks.arche_flexion`), et l'éminence thénar (`paume_thenar`,
+    # ci-dessous, portée par le 1ᵉʳ métacarpien). Les plis sont au milieu des entraxes 3 | 4 et 4 | 5.
     fin = min(u_mcp(d, p) for d in DOIGTS) - dp
     demi_v = 1.5 * p.entraxe_doigts + ch.j1
-    centre = local(((p.debut_paume + fin) / 2, 0.0, 0.0))
-    # (u, v, w) est indirect (u x v = -w) : le repère direct est (u, v, -w)
-    out.append(("paume", "main", boite(centre, u, v, scale(w, -1.0), (fin - p.debut_paume) / 2, demi_v,
-                                       p.epaisseur_paume / 2)))
+    g = p.pli_paume_cm / 2
+    v34 = (v_doigt("majeur", p) + v_doigt("annulaire", p)) / 2
+    v45 = (v_doigt("annulaire", p) + v_doigt("auriculaire", p)) / 2
+    h = p.epaisseur_paume / 2
+    ca, cb = p.chanfrein_paume_u_cm, p.chanfrein_paume_v_cm
+    u0, v0, v1 = p.debut_paume, -demi_v, v34 - g
+    # (u, v, w) est indirect (u x v = -w) : le repère direct est (u, v, -w) ; prisme en (u, v), épaisseur le long de w
+    contour = [(u0 + ca, v0), (fin, v0), (fin, v1), (u0, v1), (u0, v0 + cb)]
+    out.append(("paume", "main", dans_repere(prisme(contour, -h, h), u, v, scale(w, -1.0), r["W"])))
+    for nom, a0, a1 in (("paume_annulaire", v34 + g, v45 - g), ("paume_auriculaire", v45 + g, demi_v)):
+        centre = local(((p.debut_paume + fin) / 2, (a0 + a1) / 2, 0.0))
+        out.append((nom, "main", boite(centre, u, v, scale(w, -1.0), (fin - p.debut_paume) / 2, (a1 - a0) / 2, h)))
     for d in DOIGTS:
         c = centres_doigt(d, p)
         mc_debut = local((fin - 0.3, v_doigt(d, p), 0.0))
@@ -1165,12 +1192,14 @@ def _pieces_gauche(p: Parametres) -> list[tuple[str, str, Maillage]]:
     rp, cp = repere_pouce(p), centres_pouce(p)
     C, a, t, n, k = rp["C"], rp["a"], rp["t"], rp["n"], rp["k"]
     lm = p.longueur_manchon_cmc
+    # le bras relie le bout de l'axe à la paume (il entre dans la plaque). FR3DV2-27 § 27.2 : la plaque est chanfreinée
+    # au coin radial-proximal — le bras va jusqu'au chanfrein et y entre de 0,3 cm (avant : v = −3,0, dans le coin ôté)
+    ub = dot(sub(add(C, scale(a, lm / 2 + 0.65)), r["W"]), u)
+    vb = max(-3.0, -demi_v + p.chanfrein_paume_v_cm * max(0.0, 1.0 - (ub - p.debut_paume) / p.chanfrein_paume_u_cm)
+             + 0.3)
     out += [
         ("pouce_cmc_axe", "main", oriente(cylindre(p.rayon_axe_cmc, -lm / 2 - 0.15, lm / 2 + 0.85, seg), a, C)),
-        # le bras relie le bout de l'axe à la paume (il entre dans la plaque)
-        ("pouce_cmc_bras", "main", _barre(add(C, scale(a, lm / 2 + 0.65)),
-                                          local((dot(sub(add(C, scale(a, lm / 2 + 0.65)), r["W"]), u), -3.0, 0.0)),
-                                          0.2, seg)),
+        ("pouce_cmc_bras", "main", _barre(add(C, scale(a, lm / 2 + 0.65)), local((ub, vb, 0.0)), 0.2, seg)),
         ("pouce_cmc_manchon", "pouce_mc", oriente(tube(p.rayon_axe_cmc + ch.jeu_radial, p.rayon_manchon_cmc,
                                                        -lm / 2, lm / 2, seg * 2), a, C)),
     ]
@@ -1178,6 +1207,16 @@ def _pieces_gauche(p: Parametres) -> list[tuple[str, str, Maillage]]:
     s_mc = (p.rayon_axe_cmc + ch.jeu_radial + p.rayon_mc + 0.05) / math.sin(math.radians(p.angle_pouce_repos_deg))
     out.append(("pouce_mc", "pouce_mc", _barre(add(C, scale(t, s_mc)),
                                                add(cp["pouce_mcp"], scale(t, -dp_de("pouce_mcp"))), p.rayon_mc, seg)))
+    # FR3DV2-27 § 18.3 (repris au § 27.2) : éminence thénar, portée par le 1ᵉʳ métacarpien (os pouce_mc, le suit dans
+    # toute la CMC) — une barre parallèle au métacarpien, du côté palmaire (+w ramené perpendiculaire à t), séparée de
+    # lui par le jeu minimal : ossature seulement. De `thenar_debut_mc` à `thenar_debut_mc` + `thenar_fraction_mc` du
+    # métacarpien ; rayon `rayon_thenar_cm`.
+    lmc = norm(sub(add(cp["pouce_mcp"], scale(t, -dp_de("pouce_mcp"))), add(C, scale(t, s_mc))))
+    o = unit(sub(w, scale(t, dot(w, t))))
+    off = scale(o, p.rayon_mc + p.jeu_minimal_cm + p.rayon_thenar_cm)
+    a0 = add(add(C, scale(t, s_mc + p.thenar_debut_mc * lmc)), off)
+    out.append(("paume_thenar", "pouce_mc", _barre(a0, add(a0, scale(t, p.thenar_fraction_mc * lmc)),
+                                                   p.rayon_thenar_cm, seg)))
     out += charniere("pouce_mcp", cp["pouce_mcp"], t, n, k, ch, p.butee("pouce_mcp"), p.butee_extension_deg,
                      "pouce_mc", "pouce_p1", seg, conge=p.conge_joue("pouce_mcp"),
                      echelle=p.echelle_charniere("pouce_mcp"), compacte=p.compacte("pouce_mcp"),

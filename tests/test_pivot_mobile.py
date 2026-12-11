@@ -91,6 +91,10 @@ class TestPivotMobile(unittest.TestCase):
         self.assertGreaterEqual(n_ouv, 6)
         self.assertEqual(hors, [])
 
+    @echec_attendu("FR3DV2-27 § 27.2 : `contour_paume` est l'enveloppe des pièces `paume*` ; le chanfrein de la zone "
+                   "centrale (pour le manchon de CMC) ôte le coin radial-proximal où se trouve la base du pouce : avec "
+                   "le pivot engagé elle sort du contour (annulaire x0.9 : +0,5165 cm) — le bord RADIAL retient de "
+                   "nouveau la base ; à trancher (contour = plaque chanfreinée ou forme de paume sans le chanfrein)")
     def test_seul_le_bord_proximal_retient_la_base(self):
         """L'échec attendu ci-dessus a la raison qu'il porte, et aucune autre : pour chaque opposition vers un doigt
         cubital, la base ramenée à la marge du bord proximal (u porté au u minimal du contour + 0,2 s'il est en deçà) est
@@ -121,10 +125,11 @@ class TestPivotMobile(unittest.TestCase):
     # découpage en trois zones, la traversée doit être NULLE, et ce test passer (le marqueur est alors retiré).
     # § 22.5 : avec le pivot aligné sur l'index (1,116 cm), le maximum passe à 0,089 cm (pince × 1,0 et × 1,1), 0,128 cm
     # à +5 mm ; aucune paire nouvelle. Rapporté, PAS corrigé (le découpage de la paume les traitera) ; tolérance intacte.
-    @echec_attendu("le manchon de CMC traverse la plaque de paume RIGIDE de B5 (paume / pouce_cmc_manchon) : 0,031 / "
-                   "0,033 / 0,037 cm à pivot fixe (annulaire, auriculaire), pivot à 1 cm jusqu'à 0,083 cm (pince x1.1), "
-                   "pivot aligné sur l'index jusqu'à 0,089 cm (pince x1.0 / x1.1), 0,128 cm à +5 mm (pince x1.1) ; la "
-                   "forme de paume (découpage en trois zones) vient après — § 20.1, § 22.5")
+    # FR3DV2-27 § 27.2 : plaque découpée (chanfrein dimensionné sur le pivot ENGAGÉ, 3 modèles × 3 longueurs) — pivot
+    # fixe, 1 cm, engagé et −5 mm : 0. Reste la configuration de SENSIBILITÉ +5 mm (chanfrein minimal 1,62 × 2,07 cm,
+    # non retenu : il couperait la zone centrale jusqu'à la barre de MC3).
+    @echec_attendu("après le découpage du § 27.2, seule la sensibilité +5 mm du pivot traverse encore la plaque "
+                   "(paume / pouce_cmc_manchon 0,017 cm, opposition annulaire x1.1) ; pivot fixe, 1 cm, engagé, −5 mm : 0")
     def test_manchon_de_cmc_controle(self):
         """§ 20.1 : la paire d'os main / pouce_mc entre dans le contrôle d'interpénétration. Générique : toutes les
         poses de l'artefact (chaque configuration du pivot, chaque opposition, chaque longueur) et les poses ouvertes

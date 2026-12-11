@@ -227,9 +227,17 @@ def os_porteur_change(pieces, i):
 
 
 def plan_de_coupe():
-    """Le plan de coupe de la plaque de paume (méthode § 2.2) : entre le rayon 3 et le rayon 4, normal à v."""
+    """Le plan de coupe de la plaque de paume (méthode § 2.2) : normal à v. Jusqu'au § 18.3 : entre le rayon 3 et le
+    rayon 4 ; la paume y est désormais coupée (zone centrale / bande de l'annulaire, `pli_paume_cm`), aucune pièce n'y
+    est plus traversée — le plan passe donc entre le rayon 2 et le rayon 3, dans la zone centrale `paume`.
+    FR3DV2-27 § 27.2 : la zone centrale est chanfreinée au coin radial-proximal ; le bout du chanfrein (v = −demi-largeur
+    + `chanfrein_paume_v_cm`) passe au-delà du milieu des rayons 2 | 3 (deux sommets se confondaient une fois ramenés sur
+    le plan). Le plan est au milieu du bout du chanfrein et du bord radial de la chape de la MCP du majeur (v_majeur −
+    j1) — toujours entre les rayons 2 et 3, ne traverse que la plaque."""
+    p = B5.PARAMS
     v = B5.repere()["v"]
-    milieu = (B5.v_doigt("majeur", B5.PARAMS) + B5.v_doigt("annulaire", B5.PARAMS)) / 2
+    bout_chanfrein = -(1.5 * p.entraxe_doigts + p.charniere.j1) + p.chanfrein_paume_v_cm
+    milieu = (bout_chanfrein + B5.v_doigt("majeur", p) - p.charniere.j1) / 2
     return v, milieu
 
 

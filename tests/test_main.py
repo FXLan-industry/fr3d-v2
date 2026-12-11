@@ -278,8 +278,12 @@ class TestCollisions(unittest.TestCase):
 
     def test_rouge_seuil_du_manchon_mord(self):
         """FR3DV2-27 § 21 : la tolérance est bornée, pas une exclusion déguisée. Au coin CMC +26,5 / +25 le manchon est à
-        0,024 cm dans la plaque : sous un seuil abaissé à 0,01 cm, le contrôle du cœur sort la ligne, avec ses cm."""
-        posees = cm.poser({"pouce": {"cmc_flexion": 26.5, "cmc_abduction": 25.0}})
+        0,024 cm dans la plaque : sous un seuil abaissé à 0,01 cm, le contrôle du cœur sort la ligne, avec ses cm.
+        FR3DV2-27 § 27.2 : la plaque est chanfreinée et le manchon n'y entre plus (0 sur tout le domaine) ; la preuve que
+        le seuil mord est faite sur la plaque d'AVANT le découpage (chanfrein ≈ 0, 10⁻³ cm), le seuil intact."""
+        p = replace(B5.PARAMS, chanfrein_paume_u_cm=1e-3, chanfrein_paume_v_cm=1e-3)
+        self.assertEqual(cm.interpenetrations(cm.poser({"pouce": {"cmc_flexion": 26.5, "cmc_abduction": 25.0}})), [])
+        posees = cm.poser({"pouce": {"cmc_flexion": 26.5, "cmc_abduction": 25.0}}, "L", p)
         self.assertEqual(cm.interpenetrations(posees), [])
         seuil = cm.SEUIL_MANCHON_PLAQUE_CM
         cm.SEUIL_MANCHON_PLAQUE_CM = 0.01

@@ -55,19 +55,41 @@ def centre_cmc(doigt: str, p: B5.Parametres = B5.PARAMS) -> tuple:
     return B5.local((B5.u_mcp(doigt, p) - p.longueurs(doigt)[0], B5.v_doigt(doigt, p), 0.0))
 
 
-def rigide_rayon(doigt: str, flexion: float, rotation: float, p: B5.Parametres = B5.PARAMS) -> B5.Rigide:
+def rigide_rayon(doigt: str, flexion: float, rotation: float, p: B5.Parametres = B5.PARAMS,
+                 deviation: float = 0.0) -> B5.Rigide:
+    """Flexion (autour de +v) ∘ rotation axiale (autour de −u), par le centre de CMC ; puis, FR3DV2-27 § 27.2,
+    l'ABDUCTION-ADDUCTION de la CMC (`deviation`, autour de +w par le même centre ; > 0 : la tête part vers −v, le
+    pouce — même convention que `B5.axe_ecartement` d'un doigt radial), appliquée en dernier (comme la mesure en
+    mémoire du § 26.9, `mesure_kapandji10_suite._rigides`). `deviation` = 0 : l'arche du § 18.2 à l'identique."""
     r = B5.repere()
     C = centre_cmc(doigt, p)
     axial = B5.rot(C, B5.direction((-1.0, 0.0, 0.0)), rotation)
-    return B5.rot(C, r["v"], flexion).apres(axial)
+    R = B5.rot(C, r["v"], flexion).apres(axial)
+    return B5.rot(C, r["w"], deviation).apres(R) if deviation else R
 
 
 def rigides(arche: dict | None, p: B5.Parametres = B5.PARAMS, cote: str = "L") -> dict:
     out = {}
     for d, x in (arche or {}).items():
-        R = rigide_rayon(d, x.get("flexion", 0.0), x.get("rotation", 0.0), p)
+        R = rigide_rayon(d, x.get("flexion", 0.0), x.get("rotation", 0.0), p, x.get("deviation", 0.0))
         out[d] = R.miroir() if cote == "R" else R
     return out
+
+
+# FR3DV2-27 § 27.2 (décisions de Pepper) : le RAYON DE MC5 est mobile à sa CMC — flexion, rotation et abduction aux
+# amplitudes de Buffi 2013 (tableau 1, étendues, 1 sujet) déjà utilisées dans le modèle (§ 18.2 : flexion 14,67°,
+# rotation 27,30° ; § 26.9 : abduction-adduction 11,37°). Domaine : [0 ; étendue] depuis la main à plat. MC4 RESTE FIXE
+# (sa flexion 7,65° ET sa rotation 8,44° de Buffi ne sont pas ouvertes : il dessert la pose 2, § 26.9).
+DOMAINE_MC5_DEG = {"flexion": (0.0, 14.67), "rotation": (0.0, 27.30), "deviation": (0.0, 11.37)}
+
+
+def arche_mc5(flexion: float, rotation: float, deviation: float) -> dict:
+    """L'arche de construction du § 27.2 : MC5 seul (MC4 fixe, absent du dict). Refuse un angle hors du domaine."""
+    x = {"flexion": float(flexion), "rotation": float(rotation), "deviation": float(deviation)}
+    for k, (lo, hi) in DOMAINE_MC5_DEG.items():
+        if not lo - 1e-9 <= x[k] <= hi + 1e-9:
+            raise ValueError(f"CMC 5 {k} {x[k]}° hors de [{lo} ; {hi}] (Buffi 2013)")
+    return {"auriculaire": x}
 
 
 _ORIGINAL = B5.transformations
@@ -145,6 +167,64 @@ def interpenetrations(posees: list, cote: str = "L") -> tuple[list[str], int]:
             if cm.collision(ma, mb):
                 out.append(f"{min(na, nb)} / {max(na, nb)}")
     return sorted(out), n_ctl
+
+
+def jeux_paume(posees: list, cote: str = "L", borne: float = 0.3) -> dict:
+    """Jeu (cm) entre les pièces de paume (trois zones, thénar) et les pièces emportées par l'arche d'une part, toute
+    pièce d'un AUTRE os (contrôlée par `interpenetrations`) d'autre part, quand il est sous `borne` : {paire: jeu}.
+    Distance sommets -> surface dans les deux sens (`distances.distance_min`) : sur deux boîtes, une distance arête
+    contre arête plus courte peut échapper — l'interpénétration, elle, est contrôlée exactement à part."""
+    from fr3d.checks.distances import distance_min
+    ex = exclusions(cote)
+    neuf = [(n, o, m, m.boite()) for n, o, m in posees if "_sq_main_paume" in n or o.endswith(("_mc_arche.L",
+                                                                                                  "_mc_arche.R"))]
+    tous = [(n, o, m, m.boite()) for n, o, m in posees]
+    out = {}
+    for na, oa, ma, ba in neuf:
+        for nb, ob, mb, bb in tous:
+            if oa == ob or na == nb or (tuple(sorted((oa, ob))) in ex and not (est_thenar(na) or est_thenar(nb))):
+                continue
+            if any(ba[1][k] + borne < bb[0][k] or bb[1][k] + borne < ba[0][k] for k in range(3)):
+                continue
+            cle = f"{min(na, nb)} / {max(na, nb)}"
+            if cle in out:
+                continue
+            d = distance_min(ma, mb, borne)[0]
+            if d < borne:
+                out[cle] = round(d, 4)
+    return dict(sorted(out.items(), key=lambda kv: kv[1]))
+
+
+def poing(arche: dict | None, p: B5.Parametres = B5.PARAMS, cote: str = "L") -> dict:
+    """Le poing de repos AVEC l'arche (§ 18.3) : `cm.poing` ferme chaque doigt seul, les autres au repos — posé ensuite
+    avec l'arche, le 5ᵉ (rotation conjointe vers le pouce) passe sous l'annulaire fermé. Ici les doigts se ferment
+    dans l'ordre (index -> auriculaire), chacun jusqu'au premier contact avec la paume (ses trois zones, posées avec
+    l'arche) ou un doigt DÉJÀ fermé, plafonné par les butées (`cm.t_max_couplage`) — même balayage que `cm.poing`
+    (pas 2°, précision 0,05°) ; la p1 ne se contrôle pas contre les pièces de l'os `main` (axe MCP partagé, comme
+    `cm.poing`), emportées ou non par l'arche. Le pouce au repos."""
+    pose = {"doigts": {}}
+    out = {}
+    main_os = {nom_os("main", cote)} | {nom_os(f"{d}_mc_arche", cote) for d in RAYONS}
+    for d in B5.DOIGTS:
+        chaine = {nom_os(f"{d}_{ph}", cote) for ph in B5.PHALANGES}
+        p1 = nom_os(f"{d}_p1", cote)
+
+        def etat(t, d=d, chaine=chaine, p1=p1):
+            x = pieces_posees({"doigts": {**pose["doigts"], d: t}}, arche, p, cote)
+            mob = [(n, m) for n, o, m in x if o in chaine and o != p1]
+            fix = [(n, m) for n, o, m in x if o not in chaine]
+            mob1 = [(n, m) for n, o, m in x if o == p1]
+            fix1 = [(n, m) for n, o, m in x if o not in chaine and o not in main_os]
+            return cm._contact(fix, mob) + cm._contact(fix1, mob1)
+        tm = cm.t_max_couplage(p)
+        tc = cm._recherche(lambda t: bool(etat(t)), tm, 2.0, 0.05)
+        fin = tm if tc is None else min(tc, tm)
+        pose["doigts"][d] = round(fin, 3)
+        out[d] = {"t_contact_deg": tc, "t_butees_deg": round(tm, 3), "t_fin_deg": round(fin, 3),
+                  "arret": "butées" if tc is None or tc >= tm else f"contact : {', '.join(etat(tc + 0.1))}"}
+    return {"pose": {"doigts": dict(pose["doigts"]), "pouce": {"cmc_flexion": 0.0, "cmc_abduction": 0.0,
+                                                               "flexion": 0.0}},
+            "doigts": out}
 
 
 def controle_signes(p: B5.Parametres = B5.PARAMS) -> dict:
