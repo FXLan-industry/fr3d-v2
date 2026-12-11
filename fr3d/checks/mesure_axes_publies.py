@@ -2,7 +2,11 @@
 (index) dans le cas 1 pour la règle de décision du § 14.5. LECTURE SEULE : B5 n'est pas modifié ; les axes et l'arche
 sont posés dans CE processus seulement (comme `mesure_arche.installer_arche`).
 
-    python -m fr3d.checks.mesure_axes_publies [--processus N]
+    python -m fr3d.checks.mesure_axes_publies [--processus N] [--axes-du-code]
+
+`AXES_PUBLIES` est vide (§ 14.2 : l'orientation des axes de Hollister dans la main n'a pas de source lisible) : sans
+option, seul le cas 2 est calculé. `--axes-du-code` : LECTURE DE CONTRÔLE, les cas 1 et 3 avec les axes DU CODE (loi
+coupée) à la place des axes publiés -> `mesures_axes_du_code_loi_coupee.json` ; ce ne sont pas les axes publiés.
 
 Cas :
 1. `axes_publies_seuls` : les axes de la CMC remplacés par les axes publiés (`AXES_PUBLIES`, voir le doc § 14.2), loi
@@ -50,7 +54,7 @@ def _axes_publies(p: B5.Parametres = B5.PARAMS) -> dict:
 
 
 def installer_axes(publies: bool):
-    B5.axes_cmc = _axes_publies if publies else _AXES_ORIGINAL
+    B5.axes_cmc = _axes_publies if publies and isinstance(AXES_PUBLIES, dict) else _AXES_ORIGINAL
 
 
 def parametres(cas: str, k: float) -> B5.Parametres:
@@ -61,7 +65,8 @@ def parametres(cas: str, k: float) -> B5.Parametres:
 
 
 def tache(arg):
-    cas, doigt, k = arg
+    global AXES_PUBLIES
+    cas, doigt, k, AXES_PUBLIES = arg     # les processus du Pool réimportent le module : la variante passe par l'argument
     t0 = time.time()
     p = parametres(cas, k)
     installer_axes(cas in ("axes_publies_seuls", "les_deux"))
@@ -92,10 +97,12 @@ def tache(arg):
     return (cas, doigt, f"x{k}"), s
 
 
-def taches() -> list:
-    T = [(c, d, k) for c in CAS for d in cm.DOIGTS_OPPOSITION for k in LONGUEURS]
-    T += [("axes_publies_seuls", "index", k) for k in LONGUEURS]
-    if AXES_PUBLIES is None:
+def taches(axes) -> list:
+    """`axes` : AXES_PUBLIES (dict), « code » (les axes de B5, loi coupée : lecture de contrôle) ou None (pas de
+    source : seul le cas 2 est calculable)."""
+    T = [(c, d, k, axes) for c in CAS for d in cm.DOIGTS_OPPOSITION for k in LONGUEURS]
+    T += [(c, "index", k, axes) for c in ("axes_publies_seuls",) for k in LONGUEURS]
+    if axes is None:
         T = [t for t in T if t[0] == "arche_seule"]
     return T
 
@@ -108,15 +115,18 @@ def main():
     out = {"ticket": "FR3DV2-27", "section": "docs/FR3DV2-27-arche-palmaire-methode.md § 14.4",
            "commande": "python -m fr3d.checks.mesure_axes_publies --processus N", "b5_au_commit": sha,
            "axes_publies_uvw": AXES_PUBLIES, "axes_code": AX.axes(B5.PARAMS), "resultats": {}}
+    axes = "code" if "--axes-du-code" in sys.argv else AXES_PUBLIES
+    sortie = SORTIE.with_name("mesures_axes_du_code_loi_coupee.json") if axes == "code" else SORTIE
+    out["variante_axes"] = axes
     with Pool(n) as pool:
-        for (c, d, k), s in pool.imap_unordered(tache, taches()):
+        for (c, d, k), s in pool.imap_unordered(tache, taches(axes)):
             out["resultats"].setdefault(c, {}).setdefault(d, {})[k] = s
             bl = [f"{nm} {e['sur_borne']} {e['valeur_deg']}" for nm, e in s["bornes_pouce"].items() if e.get("bloque")]
             print(c, d, k, s["residu_cm"], s["face_a_face_deg"], s["cmc_flexion_deg"], s["cmc_abduction_deg"], bl,
                   s["rotation_axiale"], flush=True)
     out["duree_s"] = round(time.time() - t0, 1)
-    SORTIE.write_text(json.dumps(out, ensure_ascii=False, indent=1, sort_keys=True) + "\n", encoding="utf-8")
-    print(f"écrit {SORTIE} ({out['duree_s']} s)")
+    sortie.write_text(json.dumps(out, ensure_ascii=False, indent=1, sort_keys=True) + "\n", encoding="utf-8")
+    print(f"écrit {sortie} ({out['duree_s']} s)")
 
 
 if __name__ == "__main__":

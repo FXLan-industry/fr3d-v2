@@ -130,8 +130,37 @@ def rotation_conjointe(phi: float, alpha: float, p: B5.Parametres = B5.PARAMS, R
             "direction_residuelle": round(norm(sub(unit(R0.vecteur(t_n)), d)), 9)}
 
 
+def sensibilite_inclinaison_fe(poses=((16.1, 22.0), (21.5, 22.0)), angles=(15.0, 30.0, 45.0)) -> dict:
+    """POUR SITUER, pas un choix (§ 14.6) : la conjointe (Cardan) quand l'axe FE est incliné de −w de θ vers ±u, ±v
+    (l'AA gardé tel que `B5.axes_cmc` le construit). Aucun axe de B5 n'est déplacé : l'échange est local à l'appel."""
+    orig = B5.axes_cmc
+    r = B5.repere()
+    out = {}
+    for nom, d in (("+u", r["u"]), ("-u", scale(r["u"], -1.0)), ("+v", r["v"]), ("-v", scale(r["v"], -1.0))):
+        for th in angles:
+            fe = unit(add(scale(r["w"], -math.cos(math.radians(th))), scale(d, math.sin(math.radians(th)))))
+
+            def axes_inclines(p=B5.PARAMS, fe=fe):
+                a = dict(orig(p))
+                a["fe"] = fe
+                return a
+            vals = []
+            for phi, alpha in poses:
+                B5.axes_cmc = axes_inclines
+                try:
+                    R = B5.rigide_cmc(phi, alpha, B5.PARAMS, pronation=False)
+                finally:
+                    B5.axes_cmc = orig
+                vals.append(rotation_conjointe(phi, alpha, B5.PARAMS, R=R)["cardan_deg"])
+            out[f"{nom} {th:g}"] = vals
+    return out
+
+
 def main():
     sys.stdout.reconfigure(encoding="utf-8")
+    if "--sensibilite" in sys.argv:
+        print(json.dumps(sensibilite_inclinaison_fe(), ensure_ascii=False, indent=1))
+        return
     out = {"axes": {f"x{k}": axes(B5.avec_longueur(B5.PARAMS.longueur_main * k)) for k in LONGUEURS}}
     print(json.dumps(out, ensure_ascii=False, indent=1))
 

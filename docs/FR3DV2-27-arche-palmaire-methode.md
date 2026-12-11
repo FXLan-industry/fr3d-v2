@@ -1486,3 +1486,161 @@ FE est la normale à la paume ; AA est l'axe « radio-cubital » de la paume tou
 métacarpien. Ils **ne sont pas orthogonaux entre eux** (100°) et **ne se coupent pas** (1,09 cm) — ce qui vient de
 Santos — mais **leur orientation dans la main n'est lue nulle part**. Conséquence mesurée au § 14.3 : ils ne produisent
 presque **aucune rotation conjointe** (−1,0° au plus, et dans le sens de la supination).
+
+### 14.2 La comparaison à la source
+
+**Ce qui a été lu** (pages ouvertes le 2026-12-11, citations vérifiées une seconde fois sur la page) :
+
+- **Hollister A, Buford WL, Myers LM, Giurintano DJ, Novick A, « The axes of rotation of the thumb carpometacarpal
+  joint », *J Orthop Res* 1992 ; 10(3) : 454-460, doi:10.1002/jor.1100100319, PMID 1569508 — résumé seulement**
+  (Europe PMC) : « The flexion-extension axis is located in the trapezium and the abduction-adduction axis is in the
+  first metacarpal. These axes are fixed, are not perpendicular to each other or to the bones, and do not intersect. »
+  **Aucun angle dans le résumé.** Texte intégral : Wiley 403. Santos & Valero-Cuevas 2006 (tableaux I et II, lus au
+  § 10.9 de FR3DV2-26) donne des **projections 2-D** de Hollister (FE β = 13,6 ± 16,5° ; AA α = 83,6 ± 14,2°, β = 78,3
+  ± 12,9°) dont **la ligne et la vue de référence ne sont pas lisibles** ; Giurintano 1995 : 404.
+- **Crisco JJ et al., *J Hand Surg Am* 2015 ; 40(2) : 289-296, doi:10.1016/j.jhsa.2014.10.062, PMC4306611 — texte lu**,
+  Discussion : « Hollister et al. reported an angle of 73 (or 107°) ± 8 ° between the axes ». Ses propres axes in vivo
+  (pas ceux de Hollister), repère **du trapèze** (« the positive x-axis was volar, the positive y-axis was proximal,
+  and the positive z-axis was radial ») : FE « oriented 63° (SD: 13°, CI: 4°) radial to the dorsal (-X) coordinate axis
+  and elevated a mean of 21° … in the proximal direction » ; AA « oriented a mean of 4° (SD: 11°, CI: 3°) from the
+  volar (X) coordinate axis in the ulnar direction, and … elevated a mean of 25° … from the trapezial articular plane in
+  a distal direction » ; angle entre les axes 124° (SD 19°).
+- **Cooney et al. 1981** (*J Bone Joint Surg Am* 63(9) : 1371-1381, doi:10.2106/00004623-198163090-00002, PMID
+  7320028 — résumé seulement) : « the reference axes of the trapezium were aligned at median angles of 48 degrees of
+  flexion, 38 degrees of abduction, and 80 degrees of pronation » par rapport au 3ᵉ métacarpien. **La séquence des
+  angles n'est pas dans le résumé** (texte intégral : 402).
+
+**Ce qui manque pour placer un axe publié dans le repère de la main** : Hollister donne ses axes par rapport au trapèze
+et au 1ᵉʳ métacarpien, dans des vues non lisibles ; Crisco par rapport au trapèze ; le passage trapèze -> main
+(Cooney 48 / 38 / 80°) n'a pas de séquence lisible. **Aucune des trois directions ne peut être écrite en (u ; v ; w)
+sans inventer une convention.** Elle n'est donc pas écrite.
+
+| axe | code (repère de la main) | valeur publiée | référence exacte | écart (code − source), sens |
+|---|---|---|---|---|
+| **flexion-extension** : direction | −w (normale à la paume) ; 90° du 2ᵉ métacarpien | **pas de source** dans le repère de la main. Hollister : « not perpendicular … to the bones », sans angle lisible ; Crisco (pas Hollister) : 63° radial à −X, 21° proximal, repère du trapèze | Hollister 1992, résumé ; Crisco 2015 *JHSA*, Results | **non chiffrable** (pas de passage trapèze -> main) |
+| **abduction-adduction** : direction | (0,601 ; 0,780 ; 0,174) ; 53,1° du 2ᵉ métacarpien | **pas de source** dans le repère de la main. Crisco (pas Hollister) : 4° cubital de +X, 25° distal, repère du trapèze | idem | **non chiffrable** |
+| angle entre FE et AA | **100°** (80° entre les droites) | **73° (ou 107°) ± 8°** | Hollister 1992, lu chez Crisco 2015 *JHSA*, Discussion | **+7° / −27°** selon l'orientation (100 − 107 = −7° : le code est 7° plus près de l'orthogonal que Hollister ; entre droites 80 contre 73 : +7°). Le −80° de Santos (tableau II) est une reconstruction, pas Hollister |
+| distance entre les axes | 1,09 cm (× 1,0 ; 0,238 L_mc) | **pas de source lue chez Hollister** ; Santos 2006 tableau II : ≈ 1,26 cm pour L_mc 5,29 cm (reconstruction de Santos) | Santos & Valero-Cuevas 2006 | 0 en relatif (mis à l'échelle) |
+| **pronation** : axe | axe propre du métacarpien (t_neutre) | axe propre du 1ᵉʳ métacarpien (rotation axiale de Cooney) — **arc 17°** | Cooney 1981, résumé | axe : même définition ; arc : la loi en atteint 26,75° (§ 13.2) |
+
+### 14.3 La rotation conjointe des neuf poses, et les 17° de Cooney
+
+**Les axes de Hollister 1992 seuls : pas de source** — ils ne peuvent pas être posés dans la main (§ 14.2). Ce qui est
+mesuré, faute de mieux : **les axes du code seuls** (torsion et décalage de Santos/Hollister, FE posé sur −w), loi de
+couplage coupée. Lecture : `fr3d.checks.axes_cmc_pouce.rotation_conjointe` — la pose est relue avec les axes du repère
+de la paume (FR3DV2-26 § 10.8, orthogonaux et concourants) qui amènent le métacarpien sur la même direction ; le reste
+est une rotation autour de l'axe propre du métacarpien, signée comme la pronation du code (> 0 : pulpe vers les
+doigts). Dans le modèle orthogonal, cette lecture redonne exactement ψ : **c'est la quantité que la loi remplace**.
+Colonne « swing-twist » : la torsion d'une décomposition « balancement minimal puis torsion », sans repère de
+référence (pour information : elle vaut déjà −9 à −13° pour des axes orthogonaux, effet de Codman, pas une obliquité).
+
+| pose | × | CMC φ / α (§ 13.2) | **conjointe des axes du code** (Cardan) | swing-twist (axes du code) | swing-twist (axes orthogonaux) | ψ de la loi |
+|---|---|---|---|---|---|---|
+| pince (index) | 0,9 | 16,664 / 22,0 | **−1,02°** | −8,10° | −9,73° | 19,33° |
+| pince (index) | 1,0 | 16,123 / 22,0 | **−1,02°** | −7,78° | −9,42° | 19,06° |
+| pince (index) | 1,1 | 15,523 / 22,0 | **−1,02°** | −7,43° | −9,06° | 18,76° |
+| annulaire | 0,9 / 1,0 / 1,1 | 21,5 / 22,0 | **−1,02°** | −10,93° | −12,60° | 21,75° |
+| auriculaire | 0,9 / 1,0 / 1,1 | 21,5 / 22,0 | **−1,02°** | −10,93° | −12,60° | 21,75° |
+
+Sans la loi, les poses sont re-résolues (§ 14.4) : pince φ = −0,34 / −2,08 / −3,67°, α = 22° -> conjointe **−1,02°** ;
+oppositions −1,02° (cas 1), −0,16 à −1,02° (cas 3). **Elle ne dépend que de α** (FE est l'axe de Cardan lui-même) :
+−0,18° à α = 10°, −1,02° à α = 22°.
+
+**Comparaison aux 17° de Cooney : l'ordre de grandeur ne tombe pas.** Les axes du code produisent **−1°** (6 % de
+l'arc, et dans le sens de la supination), là où la loi met +19 à +22°. L'ordre de grandeur publié d'une rotation
+conjointe existe, mais pas chez Hollister : **Crisco 2015 *JHSA*** (Results) — « the 45° of Ex-Fl range of motion was
+associated with approximately 16° of internal rotation » et « the 42° of Ab-Ad range of motion was associated with
+approximately 18° of external rotation » ; c'est le même ordre que les 17° de Cooney, et **le signe est opposé entre
+flexion et abduction** (la loi du code les met tous deux en pronation). « Internal rotation » n'est pas défini comme
+pronation dans la page : l'identification n'est pas écrite ici.
+
+**Comment Cooney mesure ses 17°** (résumé, seule partie lisible) : radiographies biplanes, marqueurs métalliques en T,
+porte-cassette spécial ; in vivo, les mouvements sont « determined as motions of the first metacarpal with reference
+to the third metacarpal » — **repère : le 3ᵉ métacarpien**, pas le trapèze ; « average total motions » : **un arc
+total**. **Rotation propre ou rotation conjointe : pas de source** (le résumé ne le dit pas ; la séquence d'angles non
+plus ; texte intégral 402). Pour situer (pas une réponse) : Cheema et al. 2006 (*J Hand Surg Am* 31(1) : 76-79,
+PMID 16443108, résumé), rotation du 1ᵉʳ métacarpien mesurée au scanner contre une ligne des 2ᵉ et 3ᵉ métacarpiens :
+repos 74 ± 10°, opposition à l'index 100 ± 7°, à l'auriculaire 110 ± 7° — 26 à 36° depuis le repos, deux fois l'arc de
+Cooney : ce qui laisse penser que les 17° ne sont pas la rotation totale dans le repère de la main, sans le prouver.
+
+### 14.4 Les trois cas, sur les deux oppositions
+
+`python -m fr3d.checks.mesure_axes_publies --processus 6` (cas 2 ; le cas 1 et le cas 3 exigent des axes publiés,
+`AXES_PUBLIES` est vide : **pas de source**, rien n'est inventé) -> `fr3d/articulations/mesures_axes_publies.json`.
+Lecture de contrôle à la place des cas 1 et 3 : `--axes-du-code` (les axes **du code**, loi coupée) ->
+`fr3d/articulations/mesures_axes_du_code_loi_coupee.json` (49 s). Solveur du code tel quel (marge CMC 5°), lecture des
+bornes `mesure_arche.lecture_kkt`. Arche : β = 90°, borne haute du domaine (Buffi 2013, marge comprise) : CMC 4
+3,44°, CMC 5 22,30°.
+
+| cas | doigt | × | **résidu** (cm) | face à face | DDL du pouce qui bloque (borne, pente cm/°) | rotation axiale (axes + loi) |
+|---|---|---|---|---|---|---|
+| **1. axes publiés seuls** | annulaire, auriculaire | — | **pas de source** (axes non plaçables dans la main, § 14.2) | — | — | — |
+| 1′. axes **du code**, loi coupée, sans arche | annulaire | 0,9 | **1,557** | 103,3° | flexion CMC haute 21,5° (−0,078) ; abduction haute 22° (−0,042) | −1,02° |
+| | annulaire | 1,0 | **1,254** | 102,0° | flexion 21,5° (−0,090) ; abduction 22° (−0,053) | −1,02° |
+| | annulaire | 1,1 | **0,969** | 100,6° | flexion 21,5° (−0,101) ; abduction 22° (−0,065) | −1,02° |
+| | auriculaire | 0,9 | **3,079** | 104,2° | flexion 21,5° (−0,071) ; abduction 22° (−0,018) | −1,02° |
+| | auriculaire | 1,0 | **2,705** | 106,4° | flexion 21,5° (−0,081) ; abduction 22° (−0,023) | −1,02° |
+| | auriculaire | 1,1 | **2,343** | 116,8° | flexion 21,5° (−0,071) ; abduction 22° (−0,022) | −1,02° |
+| **2. arche seule** (axes et loi actuels) | annulaire (CMC 4, 3,44°) | 0,9 | **2,052** | 81,7° | flexion 21,5° (−0,066) ; abduction 22° (−0,033) | +20,73° (**hors ±8,5**) |
+| | annulaire | 1,0 | **1,935** | 81,5° | flexion 21,5° (−0,067) ; abduction 22° (−0,044) | +20,73° (hors) |
+| | annulaire | 1,1 | **1,842** | 81,3° | flexion 21,5° (−0,064) ; abduction 22° (−0,057) | +20,73° (hors) |
+| | auriculaire (CMC 5, 22,30°) | 0,9 | **1,031** | 61,3° | flexion 21,5° (−0,071) ; abduction 22° (−0,015) | +20,73° (hors) |
+| | auriculaire | 1,0 | **0,594** | 64,1° | flexion 21,5° (−0,098) ; abduction 22° (−0,020) | +20,73° (hors) |
+| | auriculaire | 1,1 | **0,163** | 65,5° | flexion 21,5° (−0,092) ; abduction 22° (−0,047) | +20,73° (hors) |
+| **3. les deux** | annulaire, auriculaire | — | **pas de source** (cas 1) | — | — | — |
+| 3′. axes du code, loi coupée, avec arche | annulaire (3,44°) | 0,9 | **1,206** | 100,8° | flexion 21,5° (−0,078) ; abduction 22° (−0,045) | −1,02° |
+| | annulaire | 1,0 | **0,885** | 99,6° | flexion 21,5° (−0,086) ; abduction 22° (−0,055) | −1,02° |
+| | annulaire | 1,1 | **0,592** | 98,4° | flexion 21,5° (−0,092) ; abduction 22° (−0,072) | −1,02° |
+| | auriculaire (22,30°) | 0,9 | **0,876** | 91,6° | flexion 21,5° (−0,074) seule (abduction 16,2°, libre) | −0,51° |
+| | auriculaire | 1,0 | **0,298** | 95,2° | flexion 21,5° (−0,074) seule (abduction 17,9°) | −0,63° |
+| | auriculaire | 1,1 | **0,000 (exacte)** | 88,4° | aucun (φ 21,08°, α 9,57°) | −0,16° |
+
+Le cas 2 reproduit le § 13.4 au millième (même banc). La « rotation axiale » est la conjointe des axes (−1,02°) plus ψ.
+Lecture : couper la loi **rapproche** le pouce de la cible en position (annulaire 0,97-1,56 cm contre 2,21-2,39 cm sans
+arche au § 13.2) mais le met **de côté** (face à face 98-117°, au-delà de 90°) : sans pronation, la pulpe ne se tourne
+pas vers l'annulaire ni l'auriculaire. Le DDL qui bloque reste **la flexion de CMC sur sa borne haute de recherche
+(21,5° = 26,5 − 5)**, puis l'abduction (22° = 27 − 5).
+
+### 14.5 La règle de décision
+
+**La pince (index), lecture de contrôle (axes du code, loi coupée)** : exacte aux trois longueurs (résidu 1e-6 cm),
+face à face **81,8 / 79,3 / 77,1°**, CMC φ = −0,34 / −2,08 / −3,67°, α = 22,0° (marge 5,00° à l'abduction), rotation
+conjointe **−1,02°** (dans ±8,5°), `controle_pince_dans_butees` vide. Elle tient **parce que l'orientation axiale
+estimée du métacarpien (19,1°, lue sur la pulpe du maillage, FR3DV2-26 § 10.9) tourne déjà la pulpe vers l'index** —
+pas parce que les axes produisent une pronation (ils n'en produisent pas : −1°).
+
+**Application de la règle : la condition n'est pas remplie, et je ne décide pas.** La règle demande « la pince tient
+avec **les axes publiés** » : les axes publiés **ne peuvent pas être posés** dans la main (§ 14.2 : orientation de FE et
+de AA par rapport à la main = pas de source ; seul l'angle entre eux, 73 / 107 ± 8°, est lu). Les axes du code ne sont
+pas les axes publiés (FE = la normale à la paume, posée). Donc :
+
+- **la loi reste** (non touchée), **la borne reste** (8,5°) ;
+- **les deux tests restent rouges, marqués « échec attendu »** — « loi de couplage sans source, remplacée par les axes
+  publiés » (`test_pince_dans_les_butees`, `test_borne_atteinte_dans_les_butees`) ; ils n'étaient pas marqués au
+  § 13.5 (2 failed), ils le sont maintenant (2 xfailed) ;
+- on ne revient pas à la loi.
+
+**L'écart et le DDL qui bloque** : pour la pince, **rien ne bloque** une fois la loi coupée (lecture de contrôle) ;
+l'écart à la règle est **de source**, pas de mesure — l'orientation des axes de Hollister dans la main. Pour les
+oppositions : 0,59 à 3,08 cm (cas 1′ / 3′), bloquées par la **flexion de CMC, borne haute 21,5°**, et toutes de côté
+(face 88-117°) sauf l'auriculaire × 1,1 avec arche.
+
+### 14.6 Ce que Pepper doit trancher
+
+1. **Les axes du code ne sont pas ceux de Hollister dans la main** (FE = −w, posé). Aucune source lisible ne donne
+   leur orientation dans la main ; la seule orientation publiée lisible est celle de **Crisco 2015** (repère du
+   trapèze), qui demanderait un passage trapèze -> main (Cooney 48 / 38 / 80°, séquence non lisible). Chercher le texte
+   de Hollister 1992 (ou de Cooney 1981) par un autre accès, ou accepter Crisco 2015 comme source des axes ?
+2. **La pince tient sans la loi, avec les axes du code** (lecture de contrôle, § 14.5) : grâce à l'orientation axiale
+   estimée (19,1°, mesurée sur le maillage, pas publiée). Est-ce suffisant pour retirer la loi, alors que la règle
+   exigeait des axes publiés ?
+3. **Le signe de la loi contre Crisco 2015** : flexion -> « internal rotation » (≈ 16° pour 45°), abduction -> « external
+   rotation » (≈ 18° pour 42°) ; la loi met les deux en pronation. Pas de changement ici (on ne revient pas à la loi) —
+   signalé seulement.
+4. **Les oppositions sans la loi sont de côté** (98-117°) : la pronation qui manque pour elles n'est fournie ni par les
+   axes du code, ni par l'orientation axiale constante.
+
+Sensibilité, pour situer (pas un choix : aucun axe n'est déplacé) : incliner FE de −w de 30 à 45° vers le distal (+u)
+donnerait +9 à +20° de conjointe (φ / α = 16,1 / 22° et 21,5 / 22° ;
+`python -m fr3d.checks.axes_cmc_pouce --sensibilite`, même lecture Cardan, AA gardé tel que le code le construit) — l'ordre de grandeur de
+Cooney est **atteignable** par l'obliquité seule ; la direction, elle, doit venir de la source.
