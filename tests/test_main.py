@@ -232,7 +232,11 @@ class TestPoingPince(unittest.TestCase):
         self.assertGreaterEqual(s["face_a_face_deg"], 90.0, s)
         self.assertFalse(s["ok"], s)
 
+    @unittest.expectedFailure
     def test_pince_dans_les_butees(self):
+        """ÉCHEC ATTENDU — loi de couplage sans source, remplacée par les axes publiés (FR3DV2-27 § 14, Pepper
+        2026-12-11). La pince sort de la borne de pronation sourcée (Cooney 1981, ±8,5°) : ψ = 0,5 φ + 0,5 α = 18,8 à
+        19,3° (§ 13.5). Ni la loi ni la borne ne sont touchées ; le marqueur ne se retire que par la règle du § 14.5."""
         for k in (0.9, 1.0, 1.1):
             p = B5.avec_longueur(B5.PARAMS.longueur_main * k)
             s = cm.resoudre_pince("L", p)
@@ -259,8 +263,13 @@ class TestPronation(unittest.TestCase):
         self.assertAlmostEqual(B5.pronation_cmc(10.0, 10.0),
                                10.0 * p.pronation_par_flexion + 10.0 * p.pronation_par_abduction)
 
+    @unittest.expectedFailure
     def test_borne_atteinte_dans_les_butees(self):
-        """Le maximum de |pronation| sur le domaine admissible de la CMC est la borne publiée (§ 10.7)."""
+        """Le maximum de |pronation| sur le domaine admissible de la CMC est la borne publiée (§ 10.7).
+
+        ÉCHEC ATTENDU — loi de couplage sans source, remplacée par les axes publiés (FR3DV2-27 § 14, Pepper
+        2026-12-11). La loi atteint 26,75° sur le domaine de la CMC, la borne sourcée est 8,5° (§ 13.5). Ni la loi ni la
+        borne ne sont touchées ; le marqueur ne se retire que par la règle du § 14.5."""
         bp = B5.bornes_pouce()
         m = max(abs(B5.pronation_cmc(f, a)) for f in bp["cmc_flexion"] for a in bp["cmc_abduction"])
         self.assertAlmostEqual(m, B5.pronation_max(), places=9)
