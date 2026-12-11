@@ -106,15 +106,16 @@ class TestLigneDeBase(unittest.TestCase):
             self.assertIn(p, co.sommes_ligne_de_base(RACINE, co.ligne_de_base(p)), p)
             self.assertTrue((RACINE / co.copie_ligne_de_base(p)).is_file(), p)
 
-    def test_base_b5_0abc217(self):
+    def test_base_b5_15adb47(self):
         """FR3DV2-26 : mesures_b5.json se comparait à b1ea430 ; FR3DV2-29 passe 2 (P1, auriculaire) : à 72ccf42 ;
         FR3DV2-30 révision 2 (congé des joues) : à 6ff8e2f ; FR3DV2-30 point 2 (réduction dans les axes) : à 3c04730 ;
         FR3DV2-30 mise à l'échelle des charnières : à 73a3f24 ; FR3DV2-30 charnière distale compacte : à b79bae5 ;
-        FR3DV2-30 jeu minimal (§ 18) : à 0abc217, b1ea430, 72ccf42, 6ff8e2f, 3c04730, 73a3f24 et b79bae5 restant des
-        bases historiques contrôlées ; les autres artefacts à 5c91e7a."""
-        self.assertEqual(co.ligne_de_base(B5), "0abc217")
-        self.assertEqual(co.copie_ligne_de_base(B5), "fr3d/ligne_de_base/0abc217/fr3d__articulations__mesures_b5.json")
-        for h in ("b1ea430", "72ccf42", "6ff8e2f", "3c04730", "73a3f24", "b79bae5"):
+        FR3DV2-30 jeu minimal (§ 18) : à 0abc217 ; FR3DV2-27 § 16.6 (axes de Crisco) : à 15adb47, b1ea430, 72ccf42,
+        6ff8e2f, 3c04730, 73a3f24, b79bae5 et 0abc217 restant des bases historiques contrôlées ; les autres artefacts à
+        5c91e7a."""
+        self.assertEqual(co.ligne_de_base(B5), "15adb47")
+        self.assertEqual(co.copie_ligne_de_base(B5), "fr3d/ligne_de_base/15adb47/fr3d__articulations__mesures_b5.json")
+        for h in ("b1ea430", "72ccf42", "6ff8e2f", "3c04730", "73a3f24", "b79bae5", "0abc217"):
             self.assertIn(h, co.BASES_HISTORIQUES)
         for p in co.SCENES:
             if p != B5:
@@ -207,14 +208,27 @@ class TestLigneDeBase(unittest.TestCase):
         déclarés (la raison de la bascule à 0abc217) : le dégagement P2 / P1 de l'IPP de l'auriculaire en flexion
         (0,0081 -> 0,03, des deux côtés) — et AUCUN angle de butée."""
         b0 = co.lire_json(RACINE / "fr3d/ligne_de_base/b79bae5" / B5.replace("/", "__"))
-        r = co.ecarts_ligne_de_base(b0, co.lire_json(RACINE / B5), co.AJOUTS + co.AJOUTS_PAR_ARTEFACT.get(B5, ()),
-                                    {}, co.CADRAGE)
+        # comparée à la copie 0abc217 (la scène de cette bascule) : les axes de Crisco (15adb47) ont changé la pince depuis
+        b1 = co.lire_json(RACINE / "fr3d/ligne_de_base/0abc217" / B5.replace("/", "__"))
+        r = co.ecarts_ligne_de_base(b0, b1, co.AJOUTS + co.AJOUTS_PAR_ARTEFACT.get(B5, ()), {}, co.CADRAGE)
         nd = {x[0]: x[1:] for x in r["non_declares"]}
         for c in "LR":
             a, b = nd[f"butees/B5_main/{c}/auriculaire_ipp_flexion/segment_cm"]
             self.assertAlmostEqual(a, 0.0081, places=4)
             self.assertAlmostEqual(b, 0.03, places=4)
         self.assertEqual([k for k in nd if k.endswith("butee_deg")], [])
+
+    def test_rouge_b5_contre_0abc217(self):
+        """FR3DV2-27 § 16.6 (axes de Crisco) : comparée à 0abc217, la scène rejouée a des chiffres non déclarés (la
+        raison de la bascule à 15adb47) : les paramètres de B5 et la pose de pince SEULEMENT — aucune butée, aucun
+        dégagement, aucun jeu ; la flexion de CMC de la pince 16,123 -> 8,413°."""
+        b0 = co.lire_json(RACINE / "fr3d/ligne_de_base/0abc217" / B5.replace("/", "__"))
+        r = co.ecarts_ligne_de_base(b0, co.lire_json(RACINE / B5), co.AJOUTS + co.AJOUTS_PAR_ARTEFACT.get(B5, ()),
+                                    {}, co.CADRAGE)
+        nd = {x[0]: x[1:] for x in r["non_declares"]}
+        self.assertTrue(nd)
+        self.assertEqual([k for k in nd if not k.startswith(("parametres/B5/", "pince/", "poses/pince/"))], [])
+        self.assertEqual(nd["pince/L/cmc_flexion_deg"], (16.123, 8.413))
 
     def test_rouge_chiffre_non_declare(self):
         art = co.lire_json(RACINE / B5)

@@ -33,7 +33,11 @@ DOSSIER_LIGNE_DE_BASE = f"fr3d/ligne_de_base/{LIGNE_DE_BASE}"
 # contre 5c91e7a, est désormais DANS la base : DELTAS_DECLARES_5C91E7A, contrôlé entre les deux copies) ; 5c91e7a reste
 # la ligne de base des autres artefacts (leur « avant », main de Dummy 13, s'y compare) et reste dans l'historique
 # (copies fr3d/ligne_de_base/5c91e7a/, contrôlées). Une base par artefact : `ligne_de_base(chemin)`.
-LIGNES_DE_BASE = {"fr3d/articulations/mesures_b5.json": "0abc217"}
+LIGNES_DE_BASE = {"fr3d/articulations/mesures_b5.json": "15adb47"}
+# FR3DV2-27 § 16.6 (axes de Crisco dans B5, plus de loi de couplage) : 15adb47 = la scène des mains rejouée sur les axes
+# de Crisco 2015 ; 0abc217 devient une base HISTORIQUE (copie toujours contrôlée). Écarts 0abc217 -> 15adb47 (message de
+# 15adb47, doc § 16.6) : les paramètres de B5 (axes, borne, loi retirée, adduction 18 -> 15) et la pose de pince
+# (flexion de CMC 16,123 -> 8,413°, face à face 84,64 -> 84,88°) ; aucune butée, aucun dégagement, aucun jeu.
 # FR3DV2-30, jeu minimal 0,03 cm (§ 18) : 0abc217 = la scène des mains rejouée avec les retraits locaux sur la pièce
 # mobile (méplats sur P1 / P2, Parametres.retraits_phalanges ; alésage des six charnières à l'échelle) ; b79bae5 devient
 # une base HISTORIQUE (copie toujours contrôlée). Écarts b79bae5 -> 0abc217 (message de 0abc217, doc § 18.6) : aucun
@@ -61,7 +65,7 @@ LIGNES_DE_BASE = {"fr3d/articulations/mesures_b5.json": "0abc217"}
 # sa copie est toujours contrôlée (sha256), et c'est entre 5c91e7a et b1ea430 que l'annulaire droit de la PR A est entré
 # dans la base (DELTAS_DECLARES_5C91E7A, contrôlé entre ces deux copies, plus contre la base courante).
 BASE_ANNULAIRE_5C91E7A = "b1ea430"
-BASES_HISTORIQUES = (BASE_ANNULAIRE_5C91E7A, "72ccf42", "6ff8e2f", "3c04730", "73a3f24", "b79bae5")
+BASES_HISTORIQUES = (BASE_ANNULAIRE_5C91E7A, "72ccf42", "6ff8e2f", "3c04730", "73a3f24", "b79bae5", "0abc217")
 TOLERANCE_SYMETRIE_CM = 2e-4
 
 
