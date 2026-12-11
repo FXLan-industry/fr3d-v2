@@ -608,6 +608,13 @@ def pose_poing(res_poing: dict) -> dict:
 
 
 # --------------------------------------------------------------------------------------------- 5 bis. pince dans les butées
+def rotation_axiale_totale(flexion: float, abduction: float, p: B5.Parametres = B5.PARAMS) -> float:
+    """Rotation axiale totale (degrés, > 0 = interne = pronation du code) du 1ᵉʳ métacarpien à (flexion, abduction) de
+    CMC depuis le neutre : le rigide complet de la CMC (axes ET loi) lu dans le repère du trapèze (FR3DV2-27 § 16.1)."""
+    from fr3d.checks import axes_crisco as CR
+    return float(CR.rotation_interne_jcs(B5.rigide_cmc(flexion, abduction, p), p)["rotation_interne_deg"])
+
+
 def angles_de_pose(pose: dict, p: B5.Parametres = B5.PARAMS) -> dict:
     """Tous les angles articulaires d'une pose de B5, explicites (couplages déroulés) : {articulation: degrés}."""
     out = {}
@@ -621,8 +628,10 @@ def angles_de_pose(pose: dict, p: B5.Parametres = B5.PARAMS) -> dict:
     a = B5.angles_pouce(pp["flexion"]) if "flexion" in pp else {j: pp.get(j, 0.0) for j in ("pouce_mcp", "pouce_ip")}
     fe, aa = float(pp.get("cmc_flexion", 0.0)), float(pp.get("cmc_abduction", 0.0))
     out.update({"pouce_cmc_flexion": fe, "pouce_cmc_abduction": aa,
-                # § 10.7 : la pronation n'est pas lue de la pose (elle n'y est pas), elle est recalculée par la loi
-                "pouce_cmc_pronation": float(B5.pronation_cmc(fe, aa, p)),
+                # FR3DV2-27 § 16.1 : la rotation axiale TOTALE du 1ᵉʳ métacarpien (ψ de la loi + la rotation conjointe
+                # produite par les axes), lue sur le rigide de la CMC dans le repère du trapèze (repère articulaire de
+                # Halilaj 2013, > 0 = interne). Avant : ψ seul — angle mort de 12,4-18,2° avec les axes de Crisco.
+                "pouce_cmc_pronation": rotation_axiale_totale(fe, aa, p),
                 "pouce_mcp": float(a["pouce_mcp"]), "pouce_ip": float(a["pouce_ip"])})
     # FR3DV2-27 § 1.3 : l'angle d'arche (CMC 4 / CMC 5) du rayon <d>, quand la pose en porte un
     for d, x in (pose.get("arche") or {}).items():
