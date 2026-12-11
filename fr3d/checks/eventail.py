@@ -52,7 +52,17 @@ MC1_SANS_EXCLUS = {"sujets": ("13586", "14931", "33508", "39870"),
 # `mesures_eventail.json`) ; à k = 11° l'auriculaire ne touche plus (0,052 cm). À MCP 90° (référence du § 22.4) le
 # recouvrement est nul pour tout k de 0 à 45° : critère NON atteint, à trancher (§ 23.7). Hors de la plage mesurée
 # (34,4-44,7°) : l'éventail autour de la base de MC3 écarte la tête de MC5 de 1,66 cm à 41°.
+K_AVANT_DEG = 10.0            # le k retenu au § 23.2 (dd315a6), colonne « avant » de la planche du § 24.5
+# § 24.2 (HYP-ÉVENTAIL-2, « hypothèse ») : k = 31° — la valeur qui concorde avec la photo de Tony ET le jeu : l'écart
+# 2-5 des AXES DES DOIGTS sur la photo (panneau 1, `eventail_photo`) vaut 27,5° (ligne médiane) / 30,5° (pulpe -> base) ;
+# 31° ± K_ECART_SUJETS_DEG (27,3 / 34,7°) couvre les deux estimateurs photo ET l'estimateur B du jeu (34,4°, diaphyse,
+# la corde base -> tête que représente la barre droite `<d>_mc` de B5). L'estimateur A (41°, moignons proximaux de 2-4
+# cm) est plus ouvert par géométrie : les bases des métacarpiens se serrent sur la carpe, leurs moignons convergent
+# près de la ligne carpo-métacarpienne (≈ 1 largeur de paume sous les MCP), les doigts plus loin (1,3-1,65). Prix :
+# l'opposition vers l'auriculaire n'est plus exacte au-delà de k 10° (balayage du § 23, rapporté au § 24.4).
+K_PHOTO_DEG = (27.45, 30.51)  # estimateurs 1 et 2 de `eventail_photo` (relus par le test)
 K_RETENU_DEG = 10.0
+STATUT_K_RETENU = "hypothèse (HYP-ÉVENTAIL-2 : photo de Tony + estimateur B du jeu, § 24.2)"
 MC1_RETENU_DEG = MC1_OSSEUX_DEG
 
 
