@@ -333,8 +333,18 @@ class Parametres:
     # SIGNE DE CRISCO, kf > 0 — le pouce prone pendant l'opposition, en même temps qu'il fléchit et se met en abduction
     # palmaire (ka > 0). Le signe inversé (kf = −0,5, `c9bd35b` à `49ad259`) est quitté ; verrou :
     # `test_trajectoire_d_opposition_signe_de_crisco`.
-    pronation_par_flexion: float = 0.5
-    pronation_par_abduction: float = 0.5
+    # FR3DV2-27 § 15.3 : la loi 0,5 / 0,5 (sans source) est REMPLACÉE par le couplage publié. Sens : flexion et
+    # abduction -> rotation interne (= pronation du code), extension et adduction -> externe — Crisco et al., J Biomech
+    # Eng 2015 ; 137(10) : 101002 (« Envelope », PMC4574857), Results : « The ele of the flexion (90 deg) and abduction
+    # (180 deg) screw axes were both positive, … coupled with internal rotation » ; Crisco et al., J Hand Surg Am 2015 ;
+    # 40(2) : 289-296 (PMC4306611), Discussion : « from extension to flexion it also rotated internally », « rotated
+    # externally with adduction ». LE SIGNE DE L'ABDUCTION N'EST PAS CHANGÉ : la source le donne interne, comme la loi
+    # d'avant. Quantité : « the product of θ and sin(ele) » (Envelope, Discussion), élévations des axes moyens de
+    # Crisco 2015 JHSA (Results) : FE 21°, AA 25° -> kf = sin 21° = 0,3584, ka = sin 25° = 0,4226 (16,1° pour l'arc FE
+    # de 45° et 17,7° pour l'arc AA de 42° de Crisco : ses « approximately 16° » et « 18° »). Tests :
+    # tests/test_axes_crisco.py (`TestCouplagePublie`).
+    pronation_par_flexion: float = math.sin(math.radians(21.0))
+    pronation_par_abduction: float = math.sin(math.radians(25.0))
     # borne de la pronation : max de la loi sur les butées de la CMC, arrondi au degré supérieur (règle du § 10.7) ;
     # § 10.10 : 0,5 × 26,5 + 0,5 × 24 = 25,25° au coin (extension 26,5°, abduction 24°) -> 26° (24° avant le partage) ;
     # § 10.11, signe de Crisco : même maximum, au coin (flexion 26,5°, abduction 24°) -> 26°, inchangé ;
