@@ -330,9 +330,10 @@ class TestNeutreCMC(unittest.TestCase):
         estimée, le signe de Crisco donnait à × 0,9 une pince exacte mais pas en face (90,03°), le chiffre qui avait fait
         garder le signe inversé. Épinglé sur ce modèle-là : arc d'abduction ±21°, solveur sans marge (pince cherchée
         jusque sur les butées). Depuis le § 10.11, le signe de Crisco est celui du code (décision de Pepper).
-        FR3DV2-29 passe 2 : épinglé aussi sur la longueur de main de ce modèle-là (17,2333, avant P1)."""
+        FR3DV2-29 passe 2 : épinglé aussi sur la longueur de main de ce modèle-là (17,2333, avant P1). FR3DV2-27 § 15.3 :
+        épinglé aussi sur la loi de ce modèle-là (ka = 0,5 ; B5 porte désormais sin 25°)."""
         p = replace(B5.PARAMS, longueur_main=17.2333, facteurs_doigts=(),
-                    pronation_par_flexion=0.5, butee_pronation_deg=24.0,
+                    pronation_par_flexion=0.5, pronation_par_abduction=0.5, butee_pronation_deg=24.0,
                     butees_cmc=(("flexion", 26.5), ("extension", 26.5), ("abduction", 21.0), ("adduction", 21.0)))
         p = B5.avec_longueur(p.longueur_main * 0.9, p)
         s = cm.resoudre_pince("L", p, marge_cmc_deg=0.0)
