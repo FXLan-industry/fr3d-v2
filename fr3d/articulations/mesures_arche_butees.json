@@ -3,7 +3,7 @@
  "mesure": "butees",
  "section": "docs/FR3DV2-27-arche-palmaire-methode.md § 7",
  "nature": "mesure seule : B5, ses paramètres, ses butées et ses marqueurs ne sont pas modifiés",
- "b5_au_commit": "aba77179b44285f889da515c10ea63fdcf7113e9",
+ "b5_au_commit": "4c2d5d2a3ef2136a5fcfeea343fdb9454fabcfab",
  "commande": "python -m fr3d.checks.mesure_arche butees",
  "parametres": {
   "longueur_main_cm": 18.1831,

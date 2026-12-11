@@ -518,10 +518,28 @@ class TestDomaineArche(unittest.TestCase):
         self.assertEqual(cm.domaines(B5.PARAMS), {k: v for k, v in dom.items() if not k.endswith("_arche")})
 
     def test_marge_d_arche_appliquee_par_le_domaine(self):
-        """Même règle que la CMC du pouce : la recherche dans le domaine réduit de 5° de chaque côté."""
+        """La marge de la CMC du pouce (5°), retirée du côté de la butée seulement (§ 13.1 : le côté zéro reste à 0)."""
         self.assertEqual(cm.MARGE_BUTEES_ARCHE_DEG, cm.MARGE_BUTEES_CMC_DEG)
         self.assertEqual(cm.MARGE_BUTEES_ARCHE_DEG, 5.0)
-        self.assertEqual(cm.bornes_arche(self.BUTEES), {"annulaire": (5.0, 24.0), "auriculaire": (5.0, 32.0)})
+        self.assertEqual(cm.bornes_arche(self.BUTEES), {"annulaire": (0.0, 24.0), "auriculaire": (0.0, 32.0)})
+
+    def test_marge_du_seul_cote_de_la_butee(self):
+        """FR3DV2-27 § 13.1 : la marge protège la butée qu'on approche, pas le côté zéro (la position de repos, sans
+        butée à protéger). Générique : un rayon quelconque, les butées sources des deux CMC (8,44° et 27,30°)."""
+        self.assertEqual(cm.bornes_arche({"rayon": 8.44})["rayon"], (0.0, 8.44 - cm.MARGE_BUTEES_ARCHE_DEG))
+        self.assertEqual(cm.bornes_arche({"rayon": 27.30})["rayon"], (0.0, 27.30 - cm.MARGE_BUTEES_ARCHE_DEG))
+        for b in (8.44, 27.30, cm.MARGE_BUTEES_ARCHE_DEG):
+            lo, hi = cm.bornes_arche({"rayon": b})["rayon"]
+            self.assertEqual(lo, 0.0)
+            self.assertLessEqual(lo, hi, b)
+        self.assertAlmostEqual(cm.bornes_arche({"rayon": 8.44})["rayon"][1], 3.44, places=9)
+        self.assertAlmostEqual(cm.bornes_arche({"rayon": 27.30})["rayon"][1], 22.30, places=9)
+
+    def test_rouge_butee_sous_la_marge_refusee(self):
+        """Une butée sous la marge n'a aucun angle de recherche : `bornes_arche` le dit (ValueError), il ne rend pas un
+        domaine inversé en silence."""
+        with self.assertRaises(ValueError):
+            cm.bornes_arche({"rayon": cm.MARGE_BUTEES_ARCHE_DEG - 1.0})
 
     def test_rouge_pose_d_arche_hors_butee(self):
         sol = {"doigt": "auriculaire", "exacte": True, "residu_cm": 1e-6, "face_a_face_deg": 80.0,
@@ -569,9 +587,10 @@ class TestMesureCombinee(unittest.TestCase):
             hi = cm.bornes_arche({d: b})[d][1]
             for k in ("x0.9", "x1.0", "x1.1"):
                 self.assertAlmostEqual(self.m["resultats"][d][k]["maximum_legitime_marge_5"]["arche_deg"][d], hi, 6)
-        # CMC 4 : la marge de 5° de chaque côté vide le domaine de recherche (5 > 3,44) — constaté, pas corrigé
+        # CMC 4 : jusqu'au § 12, la marge des deux côtés vidait le domaine (5 > 3,44) ; § 13.1, côté butée seulement
         lo, hi = cm.bornes_arche({"annulaire": 8.44})["annulaire"]
-        self.assertGreater(lo, hi)
+        self.assertEqual(lo, 0.0)
+        self.assertAlmostEqual(hi, 3.44, places=9)
 
     def test_residu_restant_au_maximum_legitime(self):
         """Aucune des six oppositions n'est atteinte ; le pouce est sur les bornes hautes de flexion et d'abduction de

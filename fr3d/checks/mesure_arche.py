@@ -187,8 +187,9 @@ def tache_m2(arg):
 def butee_requise(doigt: str, angles_conformes: list) -> int | None:
     """La plus petite butée d'arche (grille de 1°) dont le domaine de RECHERCHE (`cm.bornes_arche`, réduit de la marge
     de la décision 2) contient un angle conforme de la série. La marge vient du domaine, pas d'un + 5° à la main.
-    None : aucun angle conforme jusqu'à ARCHE_MAX_DEG."""
-    for b in range(0, ARCHE_MAX_DEG + int(math.ceil(cm.MARGE_BUTEES_ARCHE_DEG)) + 1):
+    None : aucun angle conforme jusqu'à ARCHE_MAX_DEG. § 13.1 : une butée sous la marge n'a pas de domaine de
+    recherche (`cm.bornes_arche` lève ValueError) — la grille commence à la marge."""
+    for b in range(int(math.ceil(cm.MARGE_BUTEES_ARCHE_DEG)), ARCHE_MAX_DEG + int(math.ceil(cm.MARGE_BUTEES_ARCHE_DEG)) + 1):
         lo, hi = cm.bornes_arche({doigt: float(b)})[doigt]
         if any(lo <= a <= hi for a in angles_conformes):
             return b

@@ -1267,3 +1267,37 @@ M2 demande. L'auriculaire passerait à × 1,0 et × 1,1, pas à × 0,9.
   sont ceux des lignes 482 et 491, inchangés. `TestMesureCombinee` (3 tests) passe.
 - `python -m unittest tests.test_empreinte_enveloppes` → `Ran 24 tests in 63.170s — OK`.
 - Pas de build complet (consigne).
+
+---
+
+## 13. Correctifs : le domaine d'arche, les butées du pouce ramenées à la source, la répartition, la mesure refaite
+
+### 13.1 Le domaine d'arche de la CMC 4 n'est plus vide
+
+**Le défaut** (§ 12.2) : `bornes_arche` retirait la marge de 5° **des deux côtés** du domaine d'arche (0 ; butée). La
+marge protège **la butée qu'on approche** ; le côté zéro est la main au repos (métacarpien sans arche), il n'a **pas de
+butée à protéger**. Toute butée < 10° donnait un domaine inversé.
+
+**Rouge** (`tests/test_main.py`, `TestDomaineArche.test_marge_du_seul_cote_de_la_butee`, générique : un rayon nommé
+`"rayon"`, aucun doigt) avant le correctif :
+
+```
+>       self.assertEqual(cm.bornes_arche({"rayon": 8.44})["rayon"], (0.0, 8.44 - cm.MARGE_BUTEES_ARCHE_DEG))
+E       AssertionError: Tuples differ: (5.0, 3.4399999999999995) != (0.0, 3.4399999999999995)
+```
+
+La borne réelle avant correction : **(5,0 ; 3,44)** — borne basse au-dessus de la borne haute.
+`test_rouge_butee_sous_la_marge_refusee` : `AssertionError: ValueError not raised` (une butée de 4° rendait (5 ; −1)
+en silence).
+
+**Correctif** (`fr3d/checks/main.py`, `bornes_arche`) : la marge n'est retirée **que du côté de la butée** ; le côté
+zéro reste à 0. **Vert** : CMC 4 (8,44°) → **(0 ; 3,44)** ; CMC 5 (27,30°) → **(0 ; 22,30)**, aucun domaine négatif ;
+butée = marge (5°) → (0 ; 0), un seul angle, pas inversé. **Butée sous la marge** (< 5°) : le code **lève
+`ValueError`** (« butée d'arche … sous la marge de 5° : domaine de recherche vide ») au lieu de rendre un domaine
+inversé. `mesure_arche.butee_requise` commence donc sa grille à la marge (5°) ; l'artefact
+`mesures_arche_butees.json` régénéré est **identique** (seul `b5_au_commit` change) : 29° / 37° à β = 90°, inchangé.
+
+Tests mis à jour en conséquence (ils épinglaient le défaut) : `test_marge_d_arche_appliquee_par_le_domaine` attend
+(0 ; 24) et (0 ; 32) ; `TestMesureCombinee.test_angles_poses_viennent_du_domaine_borne_a_la_source` attend (0 ; 3,44)
+au lieu de « borne basse > borne haute ». **La borne haute ne change pas** : les angles posés de la mesure combinée
+(3,44° et 22,30°) restent les mêmes.

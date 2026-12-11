@@ -660,9 +660,18 @@ def domaines(p: B5.Parametres = B5.PARAMS, butees_arche: dict | None = None) -> 
 def bornes_arche(butees_arche: dict, marge_deg: float = MARGE_BUTEES_ARCHE_DEG,
                  p: B5.Parametres = B5.PARAMS) -> dict:
     """Domaine de RECHERCHE de l'angle d'arche de chaque rayon ({doigt: (bas, haut)}) : son domaine de `domaines`
-    réduit de `marge_deg` de chaque côté — la règle de `bornes_pince` pour la CMC du pouce (décision 2)."""
+    réduit de `marge_deg` du SEUL côté de la butée (décision 2). FR3DV2-27 § 13.1 : la marge protège la butée qu'on
+    approche ; le côté zéro est la main au repos (métacarpien sans arche), il n'a pas de butée à protéger et reste à 0
+    — jusqu'au § 12, la marge était retirée des deux côtés et vidait le domaine d'une butée < 10° (CMC 4 : (5 ; 3,44)).
+    Une butée sous la marge ne laisse aucun angle de recherche : ValueError, jamais un domaine inversé."""
     dom = domaines(p, butees_arche)
-    return {d: (dom[f"{d}_arche"][0] + marge_deg, dom[f"{d}_arche"][1] - marge_deg) for d in butees_arche}
+    out = {}
+    for d in butees_arche:
+        lo, hi = dom[f"{d}_arche"]
+        if hi - marge_deg < lo:
+            raise ValueError(f"butée d'arche de {d} ({hi}°) sous la marge de {marge_deg}° : domaine de recherche vide")
+        out[d] = (lo, hi - marge_deg)
+    return out
 
 
 def controle_pince_dans_butees(sol: dict, p: B5.Parametres = B5.PARAMS, tol_deg: float = 1e-6,
