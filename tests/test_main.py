@@ -213,6 +213,69 @@ class TestCollisions(unittest.TestCase):
         p = replace(B5.PARAMS, entraxe_doigts=1.0, charnieres_compactes=())
         self.assertTrue(cm.interpenetrations(cm.poser(None, "L", p)))
 
+    # FR3DV2-27 § 21 — le seuil toléré est écrit ICI (et dans cm.SEUIL_MANCHON_PLAQUE_CM ; les deux doivent être égaux).
+    SEUIL_MANCHON_PLAQUE_CM = 0.08
+    PAIRE_TOLEREE = ("paume", "pouce_cmc_manchon")
+    PIECES_CMC_SUR_MAIN = ("pouce_cmc_axe", "pouce_cmc_bras")   # l'articulation elle-même (cardan, dette § 10.6)
+
+    def test_main_pouce_mc_dans_le_coeur(self):
+        """FR3DV2-27 § 21 : la paire d'os main / pouce_mc est contrôlée PAR LE CONTRÔLE DU CŒUR (`cm.interpenetrations`),
+        comme les autres paires, aux poses du cœur de B5 (repos, poing, quatre coins de la CMC, pince et oppositions
+        annulaire / auriculaire aux trois longueurs). Toutes les paires de pièces des deux os sont mesurées
+        indépendamment (`collisions.profondeur`, cm), sauf l'axe et le bras de CMC (os main) contre pouce_mc :
+        l'articulation elle-même, comme le repère de CMC dans `pivot_mobile.exclusions` ; leurs contacts sont le
+        cardan, dette § 10.6, chiffrés dans la doc § 21. Chaque traversée mesurée doit être VUE par le contrôle du
+        cœur, sauf :
+
+        TOLÉRANCE EXPLICITE — `paume` / `pouce_cmc_manchon` jusqu'à 0,08 cm (SEUIL_MANCHON_PLAQUE_CM, écrit ci-dessus
+        et dans `cm`) : le manchon traverse la plaque de paume RIGIDE (0,03 à 0,08 cm mesurés, FR3DV2-27 § 20.4 / § 21),
+        en attendant la paume en trois zones. Au-delà du seuil, la traversée est une erreur du cœur.
+        QUAND LE TEST CESSE DE TOLÉRER : après le découpage de la paume, cette traversée doit être NULLE ; on retire
+        alors la tolérance (ici et dans `cm`) et ce test doit rester vert sans elle.
+
+        Le message d'échec porte, pour chaque paire, la pénétration maximale en cm et la pose où elle est atteinte."""
+        bp = B5.bornes_pouce()
+        poses = [("repos", None, B5.PARAMS), ("poing", cm.pose_poing(cm.poing("L")), B5.PARAMS)]
+        poses += [(f"coin CMC {fe:+g}/{aa:+g}", {"pouce": {"cmc_flexion": fe, "cmc_abduction": aa}}, B5.PARAMS)
+                  for fe in bp["cmc_flexion"] for aa in bp["cmc_abduction"]]
+        for k in (0.9, 1.0, 1.1):
+            p = B5.avec_longueur(B5.PARAMS.longueur_main * k)
+            poses.append((f"pince x{k}", cm.pose_pince(cm.resoudre_pince("L", p)), p))
+            poses += [(f"opposition {d} x{k}", cm.pose_pince(cm.resoudre_opposition(d, "L", p)), p)
+                      for d in cm.DOIGTS_OPPOSITION]
+        from fr3d.checks.collisions import profondeur
+        brut = lambda n: n.split("_sq_main_")[1][:-2]  # noqa: E731
+        seuil_code = getattr(cm, "SEUIL_MANCHON_PLAQUE_CM", None)
+        pire, non_vues, n = {}, [], 0
+        for nom, pose, p in poses:
+            posees = cm.poser(pose, "L", p)
+            vues = {x.split(" : ")[0] for x in cm.interpenetrations(posees)}
+            A = [(x, m) for x, o, m in posees if o == "FR2_os_main.L"]
+            Bm = [(x, m) for x, o, m in posees if o == "FR2_os_pouce_mc.L"]
+            for na, ma in A:
+                for nb, mb in Bm:
+                    if brut(na) in self.PIECES_CMC_SUR_MAIN:
+                        continue
+                    paire = tuple(sorted((brut(na), brut(nb))))
+                    n += 1
+                    if not collision(ma, mb):
+                        continue
+                    c = profondeur(ma, mb)
+                    if c >= pire.get(paire, (-1.0,))[0]:
+                        pire[paire] = (c, nom)
+                    toleree = (paire == self.PAIRE_TOLEREE and seuil_code == self.SEUIL_MANCHON_PLAQUE_CM
+                               and c <= self.SEUIL_MANCHON_PLAQUE_CM)
+                    if not toleree and f"{min(na, nb)} / {max(na, nb)}" not in vues:
+                        non_vues.append(f"{paire[0]} / {paire[1]} : {c:.3f} cm ({nom}) — non vue par cm.interpenetrations")
+        tableau = [f"{a} / {b} : max {c:.3f} cm ({pose})" for (a, b), (c, pose) in sorted(pire.items())]
+        self.assertGreater(n, 0)
+        self.assertEqual(non_vues, [], tableau)
+        self.assertEqual(seuil_code, self.SEUIL_MANCHON_PLAQUE_CM, tableau)
+        self.assertEqual(getattr(cm, "PIECES_CMC_SUR_MAIN", None), self.PIECES_CMC_SUR_MAIN)
+        # le comportement voulu : rien d'autre que la dette tolérée, et la dette sous son seuil
+        self.assertEqual([t for (a, b), t in zip(sorted(pire), tableau) if (a, b) != self.PAIRE_TOLEREE], [], tableau)
+        self.assertLessEqual(pire.get(self.PAIRE_TOLEREE, (0.0,))[0], self.SEUIL_MANCHON_PLAQUE_CM, tableau)
+
     def test_rouge_exclusion_necessaire(self):
         """Au-delà de sa butée, une charnière se pénètre elle-même : c'est la paire exclue, mesurée comme butée."""
         posees = {n: m for n, _, m in cm.poser({"doigts": {"majeur": {"ipp": 108.0}}})}
