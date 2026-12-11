@@ -2148,3 +2148,115 @@ métacarpien, **les têtes ne descendent pas vers la paume, il n'y a pas de creu
    par le 1ᵉʳ métacarpien ? Les deux touchent la géométrie de B5.
 3. **L'arche β = 90°** ne creuse pas la paume ; une arche qui creuse demande un autre axe (β < 90°), sans source à ce
    jour.
+
+## 19. Le pivot du pouce bouge pendant l'opposition (paume rigide)
+
+Consigne (2026-12-11) : pouce ouvert, le pivot est où il est aujourd'hui (bord extérieur de la paume) ; en opposition vers
+l'annulaire et l'auriculaire, il a glissé d'environ 1 cm vers l'intérieur, par-dessus la paume, dans l'alignement de la
+base du 2ᵉ métacarpien ; continu entre les deux. Paume RIGIDE (le découpage en trois zones reste sur
+`wip-fr3dv2-27-paume-trois-zones`), arche engagée du § 18.2 (ligne de base `306772b`), H2 = 0°, butées, marges et jeux
+inchangés. Code : `fr3d.checks.pivot_mobile` (installé dans le processus, B5 non modifié), mesure
+`python -m fr3d.checks.mesure_pivot_mobile --processus 12` -> `mesures_pivot_mobile.json` (36 résolutions, 105 s).
+
+### 19.0 Anomalies, en tête
+
+1. **La base du pouce est sur le bord PROXIMAL de la plaque de paume, pas seulement hors du bord radial.** C est à
+   u = 2,6, la plaque commence à u = 2,7 (`debut_paume`, reculée pour le poignet) ; en opposition la base est à
+   u = 2,697 / 2,708 / 2,718 (× 0,9 / 1,0 / 1,1). Le pivot mobile (le long de +v) fait passer le bord radial
+   (0,566 cm dehors -> 0,31 cm dedans) mais **ne change pas u** : le test du contour reste rouge à × 0,9 de **0,003 cm**,
+   vert de 0,008 / 0,018 cm à × 1,0 / 1,1. Le verdict « dans le contour » tient donc au bord proximal, à 0,01 cm près,
+   pas au pivot. Rien n'est déplacé (ni C ni la plaque) : le test est marqué `echec_attendu` avec cette raison.
+2. **Le manchon de la CMC (`pouce_cmc_manchon`, os `pouce_mc`) traverse la plaque de paume** — déjà avec le pivot fixe
+   en opposition vers l'annulaire, et aussi dans la pince dès que le pivot bouge (aux 4 configurations, × 3 longueurs).
+   La paire `main` / `pouce_mc` est exclue du contrôle d'interpénétration (elle partage l'axe de la CMC) : **aucun
+   contrôle ne le voyait**. Lu par un script ponctuel (`cm.collision` pièce par pièce), pas corrigé.
+3. **Le pivot mobile sépare le manchon de son axe** : l'axe et le bras de CMC sont sur l'os `main` (fixes), le manchon
+   suit le 1ᵉʳ métacarpien translaté (jusqu'à 0,87 cm en opposition). La réalisation mécanique d'un centre qui glisse
+   (coulisse) est une dette de plus sur celle du cardan (§ 10.6).
+4. **B5 n'a pas d'éminence thénar** : la translation s'applique aux trois os du pouce, tout ce que porte le 1ᵉʳ
+   métacarpien suit ; une éminence portée par `pouce_mc` suivrait d'elle-même — il n'y en a pas à faire suivre.
+
+### 19.1 Étape 1 — les axes de Crisco glissent-ils déjà ? Peu : 0,13 à 0,16 cm sur ~1 cm
+
+Base du 1ᵉʳ métacarpien = C (`Parametres.cmc`) emporté par l'os `pouce_mc`, (u, v, w) en cm dans le repère de la paume
+(+v = vers l'intérieur, côté cubital ; +w = palmaire) ; pivot fixe, × 1,0. Distance au contour : > 0 dehors.
+
+| pose | (φ, α) CMC | base (u, v, w) | distance au contour |
+|---|---|---|---|
+| neutre (repos) | (0, 0) | (2,600, −3,700, 1,000) | 0,534 |
+| ouverte, butées (extension + abduction) | (−26,5, 25) | (2,672, −3,905, 0,641) | 0,731 |
+| ouverte, coin du domaine du solveur | (−21,5, 20) | (2,661, −3,869, 0,716) | 0,696 |
+| opposition index (pince) | (11,24, 20) | (2,702, −3,776, 0,758) | 0,601 |
+| opposition annulaire | (21,5, 20) | (2,708, −3,741, 0,762) | **0,566** |
+| opposition auriculaire | (21,5, 20) | (2,708, −3,741, 0,762) | 0,566 |
+
+Déplacement de la base, pose ouverte (butées) -> opposition : index (+0,029, +0,129, +0,117) ; annulaire et auriculaire
+(+0,035, **+0,164**, +0,121), norme 0,206 cm. Depuis le coin du domaine : (+0,047, +0,128, +0,045). **Ce que les axes
+de Crisco produisent déjà : 0,13 à 0,16 cm vers l'intérieur**, soit 13 à 16 % du centimètre demandé ; depuis le neutre,
+la base part même un peu vers l'extérieur (v −3,700 -> −3,741). Elle descend vers la paume (w 1,0 -> 0,76) : c'est la
+part « légèrement en avant du plan de la paume » (face palmaire de la plaque à w = 0,6). **Ce qui manque : ~0,85 cm le
+long de +v** — d'où l'étape 2. Aux trois longueurs, mêmes chiffres à ±0,01 cm (les positions des axes suivent l'échelle,
+H4).
+
+### 19.2 Étape 2 — la translation du centre, HYPOTHÈSE
+
+- **Pas de source** : aucune source lue ne donne en cm le déplacement du centre de rotation de la trapézo-métacarpienne
+  pendant l'opposition (les déplacements publiés repérés en recherche sont ceux du centre de CONTACT, quelques mm, non lus
+  en entier ; pas cités comme source).
+- Degré d'opposition **s(φ) = min(1, max(0, φ / 26,5°))** (butée anatomique de flexion de CMC) : 0 pour toute pose en
+  extension et au neutre (le repos ne bouge pas), 1 à la butée de flexion, linéaire, continu. Il ne dépend que de φ :
+  deux oppositions à la même flexion ont la même translation (annulaire et auriculaire sont toutes deux à φ = 21,5°,
+  bord du domaine réduit, s = 0,811).
+- Translation = **s · 1,075 cm le long de +v** (1,075 = v de l'index − v de C : à l'opposition complète le centre est
+  dans l'alignement du 2ᵉ métacarpien). Aux oppositions annulaire / auriculaire : **0,872 cm** ; à la pince : 0,34 cm.
+  Pas de composante w (les axes de Crisco abaissent déjà la base de 0,24 cm, § 19.1) ni u (la base du 2ᵉ métacarpien de
+  Buchholz est à u = 1,31, hors de la plaque).
+- Appliquée aux os `pouce_mc`, `pouce_p1`, `pouce_p2` ; **aucune butée ajoutée ni déplacée** (pas de degré de liberté).
+- Sensibilité ±5 mm sur la position finale : amplitudes 0,575 et 1,575 cm (§ 19.4).
+
+### 19.3 Étape 3 — le test du contour : rouge, puis ce qu'il reste
+
+Contour = enveloppe convexe dans le plan (u, v) des pièces `paume*` de l'os `main` (la plaque : u 2,7 – 6,043,
+v ±3,175). Test générique `test_base_du_pouce_dans_le_contour` : les oppositions vers un doigt cubital (v > v du majeur)
+lues dans l'artefact doivent avoir la base dedans ; les poses ouvertes (φ < 0, lues des butées) doivent avoir la base
+inchangée (pivot fixe) et pas dedans.
+
+- **Rouge** (`e02abf6`, pivot fixe) : `opposition annulaire x0.9 / x1.0 / x1.1 : base hors du contour de 0.562 /
+  0.566 / 0.570 cm` (idem auriculaire) — par le bord radial (v −3,741 contre −3,175). `1 failed, 4 passed`.
+- **Avec le pivot mobile** : base à v = −2,869 (0,31 cm en dedans du bord radial) ; poses ouvertes inchangées
+  (écart 0) et au bord (0,70 / 0,73 cm dehors, comme aujourd'hui). **Mais** bord proximal : × 0,9 dehors de 0,003 cm
+  (§ 19.0, point 1) -> `echec_attendu` avec sa raison ; `test_seul_le_bord_proximal_retient_la_base` (vert) vérifie
+  que c'est la seule raison : base ramenée au u minimal du contour = dedans avec le pivot engagé, dehors avec le pivot
+  fixe.
+
+### 19.4 Étape 4 — les trois oppositions avec le pivot mobile, paume rigide
+
+Résidus en cm (× 0,9 / × 1,0 / × 1,1), arche engagée ; « exacte » = pince en position (< 1e-3 cm).
+
+| pivot | index (face à face, °) | annulaire | auriculaire |
+|---|---|---|---|
+| fixe (= `306772b`) | exacte (89,25 / 87,20 / 85,30) | 2,134 / 2,063 / 2,093 | 1,176 / 0,926 / 0,620 |
+| **mobile 1,075 (hypothèse)** | exacte (89,16 / 87,07 / 85,15) | **1,583 / 1,585 / 1,524** | 0,550 / 0,321 / 0,100 |
+| −5 mm (0,575) | exacte (89,19 / 87,12 / 85,21) | 1,808 / 1,804 / 1,776 | 0,829 / 0,552 / 0,362 |
+| +5 mm (1,575) | exacte (89,14 / 87,04 / 85,11) | 1,396 / 1,320 / 1,401 | 0,315 / 0,074 / exacte |
+
+- **Part du pivot dans l'écart à l'annulaire : 0,55 / 0,48 / 0,57 cm** (2,13 / 2,06 / 2,09 -> 1,58 / 1,59 / 1,52) ; aux
+  bornes ±5 mm : 0,33 / 0,26 / 0,32 cm et 0,74 / 0,74 / 0,69 cm. Auriculaire : 0,63 / 0,61 / 0,52 cm.
+- Annulaire et auriculaire restent au coin du domaine (φ = 21,5°, α = 20°) ; résidu de l'annulaire en vecteur (× 1,0) :
+  (−0,43, −1,12, −1,03) cm. Face à face de l'annulaire 96,7 / 97,6 / 94,9°.
+- La pince reste exacte et en face à toutes les configurations ; elle demande moins de flexion de CMC
+  (φ 11,24° -> 8,56° à × 1,0).
+- Interpénétrations contrôlées : les 3 mêmes paires qu'au § 18.2 (barres MC4 / MC5 et pont MCP5 contre la plaque), à
+  toutes les poses ; aucune nouvelle. Hors contrôle : le manchon de CMC (§ 19.0, point 2).
+- **Aucune conclusion sur l'annulaire** : publié pour lecture.
+
+### 19.5 Ce que Pepper doit trancher
+
+1. **Le bord proximal** : la base du pouce (C, u = 2,6) est sous le début de la plaque (2,7). Avancer C, reculer la
+   plaque côté radial, ou lire le contour sur une autre forme de paume (découpage du WIP, peau) ? Tant que rien ne bouge,
+   « dans le contour » se joue à 0,01 cm.
+2. **L'amplitude et la loi** (hypothèse) : 1,075 cm à la butée de flexion (0,87 cm aux oppositions, qui sont au bord du
+   domaine réduit, φ = 21,5°), linéaire en φ seul. Faut-il viser ~1 cm à φ = 21,5° (amplitude 1,325 cm à la butée) ?
+   Faut-il une composante w (« un peu vers la paume ») ?
+3. **Le manchon de CMC dans la plaque** et **le manchon qui quitte son axe** : la paire `main` / `pouce_mc` doit-elle
+   entrer dans le contrôle (au moins pour la plaque) ? Quelle mécanique pour un centre qui glisse ?
