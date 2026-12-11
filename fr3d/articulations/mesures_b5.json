@@ -82,12 +82,30 @@
         ],
         [
           "adduction",
-          18.0
+          15.0
         ]
       ],
-      "pronation_par_flexion": 0.5,
-      "pronation_par_abduction": 0.5,
-      "butee_pronation_deg": 27.0,
+      "butee_rotation_axiale_deg": null,
+      "axe_crisco_fe": [
+        117.0,
+        21.0,
+        [
+          -2.1,
+          3.1,
+          0.0
+        ]
+      ],
+      "axe_crisco_aa": [
+        -4.0,
+        -25.0,
+        [
+          0.0,
+          -9.2,
+          -0.6
+        ]
+      ],
+      "trapeze_torsion_deg": 0.0,
+      "longueur_main_axes_crisco": 18.1831,
       "cmc_torsion_deg": -100.0,
       "cmc_decalage_rel": 0.238,
       "cmc_aa_depuis_base_rel": 0.125,
@@ -1559,42 +1577,42 @@
       "exacte": true,
       "residu_cm": 1e-06,
       "doigt": "index",
-      "t_index_deg": 50.756,
-      "cmc_flexion_deg": 16.123,
+      "t_index_deg": 50.984,
+      "cmc_flexion_deg": 8.413,
       "cmc_abduction_deg": 22.0,
-      "flexion_pouce_deg": 27.01,
+      "flexion_pouce_deg": 25.363,
       "angles_index_deg": {
-        "mcp": 45.68,
-        "ipp": 50.76,
-        "ipd": 35.53
+        "mcp": 45.89,
+        "ipp": 50.98,
+        "ipd": 35.69
       },
       "angles_pouce_deg": {
-        "pouce_mcp": 27.01,
-        "pouce_ip": 36.01
+        "pouce_mcp": 25.36,
+        "pouce_ip": 33.82
       },
       "distance_bouts_cm": 0.05,
-      "face_a_face_deg": 84.64
+      "face_a_face_deg": 84.88
     },
     "R": {
       "ok": true,
       "exacte": true,
       "residu_cm": 1e-06,
       "doigt": "index",
-      "t_index_deg": 50.756,
-      "cmc_flexion_deg": 16.123,
+      "t_index_deg": 50.984,
+      "cmc_flexion_deg": 8.413,
       "cmc_abduction_deg": 22.0,
-      "flexion_pouce_deg": 27.01,
+      "flexion_pouce_deg": 25.363,
       "angles_index_deg": {
-        "mcp": 45.68,
-        "ipp": 50.76,
-        "ipd": 35.53
+        "mcp": 45.89,
+        "ipp": 50.98,
+        "ipd": 35.69
       },
       "angles_pouce_deg": {
-        "pouce_mcp": 27.01,
-        "pouce_ip": 36.01
+        "pouce_mcp": 25.36,
+        "pouce_ip": 33.82
       },
       "distance_bouts_cm": 0.05,
-      "face_a_face_deg": 84.64
+      "face_a_face_deg": 84.88
     }
   },
   "poses": {
@@ -1688,22 +1706,22 @@
       "mains": {
         "L": {
           "doigts": {
-            "index": 50.756
+            "index": 50.984
           },
           "pouce": {
-            "cmc_flexion": 16.123,
+            "cmc_flexion": 8.413,
             "cmc_abduction": 22.0,
-            "flexion": 27.01
+            "flexion": 25.363
           }
         },
         "R": {
           "doigts": {
-            "index": 50.756
+            "index": 50.984
           },
           "pouce": {
-            "cmc_flexion": 16.123,
+            "cmc_flexion": 8.413,
             "cmc_abduction": 22.0,
-            "flexion": 27.01
+            "flexion": 25.363
           }
         }
       },
