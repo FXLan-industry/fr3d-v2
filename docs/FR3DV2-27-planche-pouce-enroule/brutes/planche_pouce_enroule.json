@@ -1,0 +1,515 @@
+{
+ "ticket": "FR3DV2-27",
+ "section": "docs/FR3DV2-27-arche-palmaire-methode.md § 24.5",
+ "script": "fr3d/blender/planche_pouce_enroule.py",
+ "blender": "4.5.9 LTS",
+ "nature": "rendu seul ; B5 non modifiée ; poses lues dans mesures_pouce_enroule.json",
+ "px_par_cm": 40.0,
+ "echantillons": 32,
+ "commit_artefact": "3053e61bc2d0f45ea93fd2eeda2087bcb0b261f1",
+ "cadres": {
+  "face": {
+   "centre": [
+    -7.369515374302864,
+    -69.5393807888031
+   ],
+   "taille_cm": [
+    15.540063565969469,
+    33.551532840728754
+   ]
+  },
+  "trois_quarts": {
+   "centre": [
+    -31.5973037481308,
+    -69.5393807888031
+   ],
+   "taille_cm": [
+    13.882201051712034,
+    33.551532840728754
+   ]
+  }
+ },
+ "images": {
+  "avant_index_face": {
+   "rendu": true,
+   "fichier": "avant_index_face.png",
+   "modele": "avant",
+   "cas": "index",
+   "vue": "face",
+   "k_deg": 10.0,
+   "resolution": [
+    622,
+    1342
+   ],
+   "base_pouce_px": [
+    185.0,
+    651.5
+   ],
+   "residu_cm": 1e-06,
+   "exacte": true,
+   "face_a_face_deg": 71.26,
+   "cmc_deg": [
+    -10.586,
+    20.0
+   ],
+   "recouvrement": null,
+   "auriculaire": null,
+   "ecart_relecture_cm": 6.3e-05,
+   "duree_s": 2.5
+  },
+  "avant_index_trois_quarts": {
+   "rendu": true,
+   "fichier": "avant_index_trois_quarts.png",
+   "modele": "avant",
+   "cas": "index",
+   "vue": "trois_quarts",
+   "k_deg": 10.0,
+   "resolution": [
+    555,
+    1342
+   ],
+   "base_pouce_px": [
+    144.0,
+    651.5
+   ],
+   "residu_cm": 1e-06,
+   "exacte": true,
+   "face_a_face_deg": 71.26,
+   "cmc_deg": [
+    -10.586,
+    20.0
+   ],
+   "recouvrement": null,
+   "auriculaire": null,
+   "ecart_relecture_cm": 6.3e-05,
+   "duree_s": 2.1
+  },
+  "avant_annulaire_face": {
+   "rendu": true,
+   "fichier": "avant_annulaire_face.png",
+   "modele": "avant",
+   "cas": "annulaire",
+   "vue": "face",
+   "k_deg": 10.0,
+   "resolution": [
+    622,
+    1342
+   ],
+   "base_pouce_px": [
+    233.6,
+    649.7
+   ],
+   "residu_cm": 0.925312,
+   "exacte": false,
+   "face_a_face_deg": 79.61,
+   "cmc_deg": [
+    21.5,
+    20.0
+   ],
+   "recouvrement": null,
+   "auriculaire": null,
+   "ecart_relecture_cm": 2.71e-05,
+   "duree_s": 2.3
+  },
+  "avant_annulaire_trois_quarts": {
+   "rendu": true,
+   "fichier": "avant_annulaire_trois_quarts.png",
+   "modele": "avant",
+   "cas": "annulaire",
+   "vue": "trois_quarts",
+   "k_deg": 10.0,
+   "resolution": [
+    555,
+    1342
+   ],
+   "base_pouce_px": [
+    184.5,
+    649.7
+   ],
+   "residu_cm": 0.925312,
+   "exacte": false,
+   "face_a_face_deg": 79.61,
+   "cmc_deg": [
+    21.5,
+    20.0
+   ],
+   "recouvrement": null,
+   "auriculaire": null,
+   "ecart_relecture_cm": 2.71e-05,
+   "duree_s": 2.2
+  },
+  "avant_auriculaire_face": {
+   "rendu": true,
+   "fichier": "avant_auriculaire_face.png",
+   "modele": "avant",
+   "cas": "auriculaire",
+   "vue": "face",
+   "k_deg": 10.0,
+   "resolution": [
+    622,
+    1342
+   ],
+   "base_pouce_px": [
+    233.3,
+    649.7
+   ],
+   "residu_cm": 1e-06,
+   "exacte": true,
+   "face_a_face_deg": 67.23,
+   "cmc_deg": [
+    21.347,
+    20.0
+   ],
+   "recouvrement": null,
+   "auriculaire": null,
+   "ecart_relecture_cm": 5.95e-05,
+   "duree_s": 2.3
+  },
+  "avant_auriculaire_trois_quarts": {
+   "rendu": true,
+   "fichier": "avant_auriculaire_trois_quarts.png",
+   "modele": "avant",
+   "cas": "auriculaire",
+   "vue": "trois_quarts",
+   "k_deg": 10.0,
+   "resolution": [
+    555,
+    1342
+   ],
+   "base_pouce_px": [
+    184.2,
+    649.7
+   ],
+   "residu_cm": 1e-06,
+   "exacte": true,
+   "face_a_face_deg": 67.23,
+   "cmc_deg": [
+    21.347,
+    20.0
+   ],
+   "recouvrement": null,
+   "auriculaire": null,
+   "ecart_relecture_cm": 5.95e-05,
+   "duree_s": 2.2
+  },
+  "avant_photos_face": {
+   "rendu": true,
+   "fichier": "avant_photos_face.png",
+   "modele": "avant",
+   "cas": "photos",
+   "vue": "face",
+   "k_deg": 10.0,
+   "resolution": [
+    622,
+    1342
+   ],
+   "base_pouce_px": [
+    233.3,
+    649.7
+   ],
+   "residu_cm": 1e-06,
+   "exacte": true,
+   "face_a_face_deg": 67.23,
+   "cmc_deg": [
+    21.347,
+    20.0
+   ],
+   "recouvrement": {
+    "mcp_auriculaire_deg": 90.0,
+    "recouvrement_cm": 0.0,
+    "superpose_cm": 0.0,
+    "longueur_pouce_cm": 11.001,
+    "ecart_w_cm": null
+   },
+   "auriculaire": {
+    "ipd": 0.0,
+    "ipp": 0.0,
+    "mcp": 90.0
+   },
+   "ecart_relecture_cm": 5.95e-05,
+   "duree_s": 2.3
+  },
+  "avant_photos_trois_quarts": {
+   "rendu": true,
+   "fichier": "avant_photos_trois_quarts.png",
+   "modele": "avant",
+   "cas": "photos",
+   "vue": "trois_quarts",
+   "k_deg": 10.0,
+   "resolution": [
+    555,
+    1342
+   ],
+   "base_pouce_px": [
+    184.2,
+    649.7
+   ],
+   "residu_cm": 1e-06,
+   "exacte": true,
+   "face_a_face_deg": 67.23,
+   "cmc_deg": [
+    21.347,
+    20.0
+   ],
+   "recouvrement": {
+    "mcp_auriculaire_deg": 90.0,
+    "recouvrement_cm": 0.0,
+    "superpose_cm": 0.0,
+    "longueur_pouce_cm": 11.001,
+    "ecart_w_cm": null
+   },
+   "auriculaire": {
+    "ipd": 0.0,
+    "ipp": 0.0,
+    "mcp": 90.0
+   },
+   "ecart_relecture_cm": 5.95e-05,
+   "duree_s": 2.1
+  },
+  "apres_index_face": {
+   "rendu": true,
+   "fichier": "apres_index_face.png",
+   "modele": "apres",
+   "cas": "index",
+   "vue": "face",
+   "k_deg": 31.0,
+   "resolution": [
+    622,
+    1342
+   ],
+   "base_pouce_px": [
+    184.0,
+    652.1
+   ],
+   "residu_cm": 0.0,
+   "exacte": true,
+   "face_a_face_deg": 81.47,
+   "cmc_deg": [
+    -20.477,
+    20.0
+   ],
+   "recouvrement": null,
+   "auriculaire": null,
+   "ecart_relecture_cm": 1.4e-05,
+   "duree_s": 2.3
+  },
+  "apres_index_trois_quarts": {
+   "rendu": true,
+   "fichier": "apres_index_trois_quarts.png",
+   "modele": "apres",
+   "cas": "index",
+   "vue": "trois_quarts",
+   "k_deg": 31.0,
+   "resolution": [
+    555,
+    1342
+   ],
+   "base_pouce_px": [
+    142.9,
+    652.1
+   ],
+   "residu_cm": 0.0,
+   "exacte": true,
+   "face_a_face_deg": 81.47,
+   "cmc_deg": [
+    -20.477,
+    20.0
+   ],
+   "recouvrement": null,
+   "auriculaire": null,
+   "ecart_relecture_cm": 1.4e-05,
+   "duree_s": 2.2
+  },
+  "apres_annulaire_face": {
+   "rendu": true,
+   "fichier": "apres_annulaire_face.png",
+   "modele": "apres",
+   "cas": "annulaire",
+   "vue": "face",
+   "k_deg": 31.0,
+   "resolution": [
+    622,
+    1342
+   ],
+   "base_pouce_px": [
+    233.6,
+    649.7
+   ],
+   "residu_cm": 1.508828,
+   "exacte": false,
+   "face_a_face_deg": 76.66,
+   "cmc_deg": [
+    21.5,
+    20.0
+   ],
+   "recouvrement": null,
+   "auriculaire": null,
+   "ecart_relecture_cm": 1.9e-05,
+   "duree_s": 2.3
+  },
+  "apres_annulaire_trois_quarts": {
+   "rendu": true,
+   "fichier": "apres_annulaire_trois_quarts.png",
+   "modele": "apres",
+   "cas": "annulaire",
+   "vue": "trois_quarts",
+   "k_deg": 31.0,
+   "resolution": [
+    555,
+    1342
+   ],
+   "base_pouce_px": [
+    184.5,
+    649.7
+   ],
+   "residu_cm": 1.508828,
+   "exacte": false,
+   "face_a_face_deg": 76.66,
+   "cmc_deg": [
+    21.5,
+    20.0
+   ],
+   "recouvrement": null,
+   "auriculaire": null,
+   "ecart_relecture_cm": 1.9e-05,
+   "duree_s": 2.2
+  },
+  "apres_auriculaire_face": {
+   "rendu": true,
+   "fichier": "apres_auriculaire_face.png",
+   "modele": "apres",
+   "cas": "auriculaire",
+   "vue": "face",
+   "k_deg": 31.0,
+   "resolution": [
+    622,
+    1342
+   ],
+   "base_pouce_px": [
+    233.6,
+    649.7
+   ],
+   "residu_cm": 1.201549,
+   "exacte": false,
+   "face_a_face_deg": 60.73,
+   "cmc_deg": [
+    21.5,
+    20.0
+   ],
+   "recouvrement": null,
+   "auriculaire": null,
+   "ecart_relecture_cm": 9.4e-06,
+   "duree_s": 2.3
+  },
+  "apres_auriculaire_trois_quarts": {
+   "rendu": true,
+   "fichier": "apres_auriculaire_trois_quarts.png",
+   "modele": "apres",
+   "cas": "auriculaire",
+   "vue": "trois_quarts",
+   "k_deg": 31.0,
+   "resolution": [
+    555,
+    1342
+   ],
+   "base_pouce_px": [
+    184.5,
+    649.7
+   ],
+   "residu_cm": 1.201549,
+   "exacte": false,
+   "face_a_face_deg": 60.73,
+   "cmc_deg": [
+    21.5,
+    20.0
+   ],
+   "recouvrement": null,
+   "auriculaire": null,
+   "ecart_relecture_cm": 9.4e-06,
+   "duree_s": 2.2
+  },
+  "apres_photos_face": {
+   "rendu": true,
+   "fichier": "apres_photos_face.png",
+   "modele": "apres",
+   "cas": "photos",
+   "vue": "face",
+   "k_deg": 31.0,
+   "resolution": [
+    622,
+    1342
+   ],
+   "base_pouce_px": [
+    233.6,
+    649.7
+   ],
+   "residu_cm": 1.201549,
+   "exacte": false,
+   "face_a_face_deg": 60.73,
+   "cmc_deg": [
+    21.5,
+    20.0
+   ],
+   "recouvrement": {
+    "mcp_auriculaire_deg": 90.0,
+    "ipp_ipd_deg": [
+     100.0,
+     70.0
+    ],
+    "recouvrement_cm": 0.0,
+    "superpose_cm": 0.0,
+    "longueur_pouce_cm": 11.001,
+    "ecart_w_cm": null
+   },
+   "auriculaire": {
+    "ipd": 70.0,
+    "ipp": 100.0,
+    "mcp": 90.0
+   },
+   "ecart_relecture_cm": 9.4e-06,
+   "duree_s": 2.3
+  },
+  "apres_photos_trois_quarts": {
+   "rendu": true,
+   "fichier": "apres_photos_trois_quarts.png",
+   "modele": "apres",
+   "cas": "photos",
+   "vue": "trois_quarts",
+   "k_deg": 31.0,
+   "resolution": [
+    555,
+    1342
+   ],
+   "base_pouce_px": [
+    184.5,
+    649.7
+   ],
+   "residu_cm": 1.201549,
+   "exacte": false,
+   "face_a_face_deg": 60.73,
+   "cmc_deg": [
+    21.5,
+    20.0
+   ],
+   "recouvrement": {
+    "mcp_auriculaire_deg": 90.0,
+    "ipp_ipd_deg": [
+     100.0,
+     70.0
+    ],
+    "recouvrement_cm": 0.0,
+    "superpose_cm": 0.0,
+    "longueur_pouce_cm": 11.001,
+    "ecart_w_cm": null
+   },
+   "auriculaire": {
+    "ipd": 70.0,
+    "ipp": 100.0,
+    "mcp": 90.0
+   },
+   "ecart_relecture_cm": 9.4e-06,
+   "duree_s": 2.2
+  }
+ },
+ "duree_totale_s": 37.3
+}
