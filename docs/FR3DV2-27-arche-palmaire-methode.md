@@ -1891,4 +1891,19 @@ Avant (loi 0,5 / 0,5) : 18,8-19,3° et 26,75°. Le couplage publié rapproche, i
    contrôle des butées), ou chercher d'abord la pose du trapèze (§ 15.2, « ce qui la rendrait sûre ») ?
 4. **`mesures_b5.json` n'est pas régénéré** alors que la pince de B5 change (φ 16,12 -> 11,29° à × 1,0) : il est
    produit par `build.py` (build complet, hors consigne) et il était déjà en retard (il porte encore
-   `butee_pronation_deg` 27 et la loi 0,5). Dette, signalée.
+   `butee_pronation_deg` 27 et la loi 0,5). Dette, signalée. Même chose pour `mesures_arche_combinee.json` (§ 13.4,
+   calculé avec la loi 0,5) : ses tests lisent l'artefact et passent, mais le cas B du § 15.4 le remplace pour B5.
+
+### 15.7 Commits et tests
+
+- `b26589b` (§ 15.1-15.2, `axes_crisco`, `axes_crisco.json`) ; `349e0ce` (§ 15.3, la loi publiée, `test_axes_crisco`) ;
+  `758a0cb` (§ 15.4, `mesure_axes_publies` sur les axes de Crisco) ; `03d25a9` (doc, artefact, raisons des deux
+  marqueurs) ; `3d0f167` (`test_signe_de_crisco_par_le_cote` épinglé sur ka = 0,5) ; le commit de ce paragraphe.
+- `python -m pytest -q tests/test_main.py` (lancé au `349e0ce`, avant `3d0f167`) -> `1 failed, 66 passed, 4 xfailed in
+  513.01s` : l'échec est `test_signe_de_crisco_par_le_cote` — test historique qui épinglait kf = 0,5 mais héritait ka
+  de B5 (sin 25°, face 89,21° au lieu de ≥ 90°) ; épinglé sur ka = 0,5, la loi de son modèle (`3d0f167`), il passe
+  seul (`1 passed in 59.50s`). Les 4 échecs attendus : lignes 482 / 491 (inchangés) et les deux du § 15.5.
+- `python -m pytest -q tests/test_axes_crisco.py tests/test_axes_cmc_pouce.py tests/test_empreinte_enveloppes.py` ->
+  `36 passed in 62.09s` (l'empreinte des enveloppes ne voit pas la loi).
+- Non touchés : axes et butées de B5, borne de pronation, enveloppes, `mesures_b5.json` (dette, § 15.6 point 4), tests
+  482 / 491, MCP de l'auriculaire (0,87), marge 0,21 cm, jeu 0,03 cm, plancher 0,10 cm. Pas de build complet.
