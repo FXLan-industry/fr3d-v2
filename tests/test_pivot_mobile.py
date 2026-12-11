@@ -6,6 +6,7 @@ l'artefact (configuration engagée du code) et les poses ouvertes de la mesure (
 doigt cubital (v du doigt > v du majeur) a la base DANS le contour ; une pose ouverte (flexion de CMC < 0) a la base à sa
 place d'aujourd'hui (pivot fixe) et au bord, pas dedans."""
 import json
+import sys
 import unittest
 from pathlib import Path
 
@@ -13,6 +14,9 @@ from fr3d.articulations import b5_main as B5
 from fr3d.checks import arche_flexion as A
 from fr3d.checks import mesure_pivot_mobile as MP
 from fr3d.checks import pivot_mobile as PM
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from test_main import echec_attendu  # noqa: E402  (le marqueur du § 17.2, une seule définition)
 
 RACINE = Path(__file__).resolve().parents[1]
 ARTEFACT = RACINE / "fr3d/articulations/mesures_pivot_mobile.json"
@@ -28,6 +32,13 @@ def _base(amplitude, pose, p):
 
 class TestPivotMobile(unittest.TestCase):
 
+    # § 19.3 : ROUGE à 306772b + pivot fixe (base hors du contour de 0,562 / 0,566 / 0,570 cm, par le bord RADIAL) ;
+    # avec le pivot mobile, la base passe le bord radial (v −3,74 -> −2,87, 0,31 cm en dedans) mais reste SUR le bord
+    # PROXIMAL de la plaque : u de la base 2,697 / 2,708 / 2,718 contre u = 2,7 (`debut_paume`, recul pour le poignet) ->
+    # dehors de 0,003 cm à × 0,9, dedans de 0,008 / 0,018 cm à × 1,0 / × 1,1. La translation (le long de +v) ne change
+    # pas u : le verdict tient au bord proximal, pas au pivot. Rien n'est déplacé (ni C, ni la plaque) : à Pepper.
+    @echec_attendu("base du pouce SUR le bord proximal de la plaque (u 2,697 < 2,7 à × 0,9, dehors de 0,003 cm) : "
+                   "C (u = 2,6) est sous debut_paume (2,7) ; le pivot mobile (le long de +v) ne change pas u — § 19.3")
     def test_base_du_pouce_dans_le_contour(self):
         m = json.loads(ARTEFACT.read_text(encoding="utf-8"))
         conf = PM.AMPLITUDE_ENGAGEE
@@ -58,6 +69,27 @@ class TestPivotMobile(unittest.TestCase):
         self.assertGreaterEqual(n_opp, 6)
         self.assertGreaterEqual(n_ouv, 6)
         self.assertEqual(hors, [])
+
+    def test_seul_le_bord_proximal_retient_la_base(self):
+        """L'échec attendu ci-dessus a la raison qu'il porte, et aucune autre : pour chaque opposition vers un doigt
+        cubital, la base ramenée sur le bord proximal du contour (u porté au u minimal du contour s'il est en deçà) est
+        DANS le contour avec le pivot engagé — et ne l'était pas avec le pivot fixe (le rouge du § 19.3 tient au bord
+        radial)."""
+        m = json.loads(ARTEFACT.read_text(encoding="utf-8"))
+        n = 0
+        for conf, attendu_dedans in ((PM.AMPLITUDE_ENGAGEE, True), ("pivot_fixe", False)):
+            for k in MP.LONGUEURS:
+                p = MP._p(k)
+                c = PM.contour_paume(p)
+                u_min = min(q[0] for q in c)
+                for d, x in m["oppositions"][conf].items():
+                    if B5.v_doigt(d, p) <= B5.v_doigt("majeur", p):
+                        continue
+                    b = _base(PM.configurations(p)[conf], MP.pose_de({**x[f"x{k}"], "doigt": d}), p)
+                    dist = PM.distance_signee((max(b[0], u_min), b[1]), c)
+                    self.assertEqual(dist <= 0.0, attendu_dedans, f"{conf} {d} x{k} : {dist:.4f} cm")
+                    n += 1
+        self.assertGreaterEqual(n, 12)
 
     def test_degre_continu_et_nul_ouvert(self):
         p = B5.PARAMS

@@ -48,7 +48,7 @@ def configurations(p: B5.Parametres = B5.PARAMS) -> dict:
             "pivot_plus_5mm": a + SENSIBILITE_CM}
 
 
-AMPLITUDE_ENGAGEE = "pivot_fixe"   # § 19.2 : la configuration engagée (lue par le test du contour)
+AMPLITUDE_ENGAGEE = "pivot_mobile"   # § 19.2 : la configuration engagée (lue par le test du contour)
 
 
 def flexion_de(pose: dict | None) -> float:
