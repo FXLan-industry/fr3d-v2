@@ -4,8 +4,10 @@ sont posés dans CE processus seulement (comme `mesure_arche.installer_arche`).
 
     python -m fr3d.checks.mesure_axes_publies [--processus N] [--axes-du-code]
 
-`AXES_PUBLIES` est vide (§ 14.2 : l'orientation des axes de Hollister dans la main n'a pas de source lisible) : sans
-option, seul le cas 2 est calculé. `--axes-du-code` : LECTURE DE CONTRÔLE, les cas 1 et 3 avec les axes DU CODE (loi
+FR3DV2-27 § 15 : `AXES_PUBLIES` = « crisco » — les axes de Crisco et al. 2015 (JHSA), convertis dans la main par le
+repère du trapèze de Halilaj 2013 sous les hypothèses H1-H4 (`fr3d.checks.axes_crisco`). Avec les axes publiés, la loi
+est COUPÉE : le couplage publié est porté par l'élévation des axes eux-mêmes (Envelope 2015 : θ sin(ele)) ; l'ajouter
+le compterait deux fois. Le cas 2 (« arche seule ») est B5 tel quel : axes du code, couplage publié en loi (§ 15.3). `--axes-du-code` : LECTURE DE CONTRÔLE, les cas 1 et 3 avec les axes DU CODE (loi
 coupée) à la place des axes publiés -> `mesures_axes_du_code_loi_coupee.json` ; ce ne sont pas les axes publiés.
 
 Cas :
@@ -30,6 +32,7 @@ from pathlib import Path
 
 from fr3d.articulations import b5_main as B5
 from fr3d.checks import axes_cmc_pouce as AX
+from fr3d.checks import axes_crisco as CR
 from fr3d.checks import main as cm
 from fr3d.checks import mesure_arche as ma
 
@@ -40,12 +43,14 @@ CAS = ("axes_publies_seuls", "arche_seule", "les_deux")
 
 # Axes publiés, dans le repère de la main (u, v, w), main gauche : remplis au § 14.2 depuis la source ; None = pas de
 # source, le cas 1 n'est pas calculable et n'est pas inventé.
-AXES_PUBLIES: dict | None = None
+AXES_PUBLIES: str | dict | None = "crisco"
 
 _AXES_ORIGINAL = B5.axes_cmc
 
 
 def _axes_publies(p: B5.Parametres = B5.PARAMS) -> dict:
+    if AXES_PUBLIES == "crisco":
+        return CR.axes_b5(p)
     a = dict(_AXES_ORIGINAL(p))
     fe = B5.direction(AXES_PUBLIES["fe"])
     aa = B5.direction(AXES_PUBLIES["aa"])
@@ -54,7 +59,7 @@ def _axes_publies(p: B5.Parametres = B5.PARAMS) -> dict:
 
 
 def installer_axes(publies: bool):
-    B5.axes_cmc = _axes_publies if publies and isinstance(AXES_PUBLIES, dict) else _AXES_ORIGINAL
+    B5.axes_cmc = _axes_publies if publies and (isinstance(AXES_PUBLIES, dict) or AXES_PUBLIES == "crisco")         else _AXES_ORIGINAL
 
 
 def parametres(cas: str, k: float) -> B5.Parametres:
@@ -81,6 +86,7 @@ def tache(arg):
     s["bornes_pouce"] = ma.lecture_kkt(s, p)
     s["arche_posee_deg"] = round(a, 4)
     R = B5.rigide_cmc(s["cmc_flexion_deg"], s["cmc_abduction_deg"], p, pronation=False)   # axes du cas
+    Rt = B5.rigide_cmc(s["cmc_flexion_deg"], s["cmc_abduction_deg"], p, pronation=True)   # axes du cas + loi du cas
     installer_axes(False)
     conj = AX.rotation_conjointe(s["cmc_flexion_deg"], s["cmc_abduction_deg"], p, R=R)
     installer_axes(cas in ("axes_publies_seuls", "les_deux"))
@@ -89,7 +95,9 @@ def tache(arg):
     s["rotation_axiale"] = {"conjointe_des_axes_deg": conj["cardan_deg"], "swing_twist_deg": conj["swing_twist_deg"],
                             "loi_psi_deg": round(psi, 4), "totale_deg": round(conj["cardan_deg"] + psi, 4),
                             "borne_deg": p.butee_pronation_deg,
-                            "marge_deg": round(p.butee_pronation_deg - abs(conj["cardan_deg"] + psi), 4)}
+                            "marge_deg": round(p.butee_pronation_deg - abs(conj["cardan_deg"] + psi), 4),
+                            # § 15 : la même pose lue dans le repère articulaire de Halilaj 2013 (H1-H2), axes + loi
+                            "repere_halilaj": CR.rotation_interne_jcs(Rt, p)}
     s["controle_dans_butees"] = [e for e in cm.controle_pince_dans_butees(s, p) if not e.startswith("pince non")]
     installer_axes(False)
     ma.installer_arche(None)
@@ -101,7 +109,7 @@ def taches(axes) -> list:
     """`axes` : AXES_PUBLIES (dict), « code » (les axes de B5, loi coupée : lecture de contrôle) ou None (pas de
     source : seul le cas 2 est calculable)."""
     T = [(c, d, k, axes) for c in CAS for d in cm.DOIGTS_OPPOSITION for k in LONGUEURS]
-    T += [(c, "index", k, axes) for c in ("axes_publies_seuls",) for k in LONGUEURS]
+    T += [(c, "index", k, axes) for c in ("axes_publies_seuls", "arche_seule") for k in LONGUEURS]
     if axes is None:
         T = [t for t in T if t[0] == "arche_seule"]
     return T
@@ -114,7 +122,9 @@ def main():
     sha = subprocess.run(["git", "rev-parse", "HEAD"], cwd=RACINE, capture_output=True, text=True).stdout.strip()
     out = {"ticket": "FR3DV2-27", "section": "docs/FR3DV2-27-arche-palmaire-methode.md § 14.4",
            "commande": "python -m fr3d.checks.mesure_axes_publies --processus N", "b5_au_commit": sha,
-           "axes_publies_uvw": AXES_PUBLIES, "axes_code": AX.axes(B5.PARAMS), "resultats": {}}
+           "axes_publies_uvw": AXES_PUBLIES, "axes_code": AX.axes(B5.PARAMS), "resultats": {},
+           "axes_crisco": CR.tableau(B5.PARAMS), "loi_b5": {"kf": B5.PARAMS.pronation_par_flexion,
+                                                             "ka": B5.PARAMS.pronation_par_abduction}}
     axes = "code" if "--axes-du-code" in sys.argv else AXES_PUBLIES
     sortie = SORTIE.with_name("mesures_axes_du_code_loi_coupee.json") if axes == "code" else SORTIE
     out["variante_axes"] = axes

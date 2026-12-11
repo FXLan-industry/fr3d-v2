@@ -53,11 +53,14 @@ class TestArtefacts(unittest.TestCase):
             self.assertLessEqual(abs(s["rotation_axiale"]["totale_deg"]), 8.5)
         self.assertEqual(d["variante_axes"], "code")
 
-    def test_cas_1_et_3_sans_source(self):
-        """§ 14.4 : les axes publiés ne sont pas posés (pas de source) ; l'artefact n'a que le cas 2."""
+    def test_cas_1_et_3_axes_de_crisco(self):
+        """§ 15.4 (remplace le § 14.4 « pas de source ») : les axes publiés sont ceux de Crisco 2015, posés sous les
+        hypothèses H1-H4 ; les trois cas sont calculés, la pince aussi avec la loi de B5 (cas 2)."""
         d = json.loads((RACINE / "fr3d/articulations/mesures_axes_publies.json").read_text(encoding="utf-8"))
-        self.assertIsNone(d["axes_publies_uvw"])
-        self.assertEqual(set(d["resultats"]), {"arche_seule"})
+        self.assertEqual(d["axes_publies_uvw"], "crisco")
+        self.assertEqual(set(d["resultats"]), {"axes_publies_seuls", "arche_seule", "les_deux"})
+        for k in ("x0.9", "x1.0", "x1.1"):
+            self.assertTrue(d["resultats"]["axes_publies_seuls"]["index"][k]["ok"], k)
 
 
 if __name__ == "__main__":
