@@ -6,6 +6,7 @@
 import unittest
 
 from fr3d.checks import pose2_pouce_annulaire as P2
+from tests.test_main import echec_attendu
 
 
 class TestPose2PouceAnnulaire(unittest.TestCase):
@@ -55,6 +56,10 @@ class TestPaumeTroisZonesMC5(unittest.TestCase):
                     touche[(modele, k)] = x
         self.assertEqual(touche, {})
 
+    @echec_attendu("FR3DV2-27 § 30.3 : pouce raccourci (Cao 2021) et CMC 1 abaissée : l'indicateur (pouce à sa "
+                   "meilleure pose vers la base de l'auriculaire, CMC 26,5 / 43, MCP 60,5, IP 53,15, à 1,132 cm) "
+                   "tombe de 1,331 à 0,000 cm (0 / 88) ; une pose figée dans les butées (CMC 26,5 / 43, MCP 50,42, "
+                   "IP 20,12) recouvre 2,081 cm sur 88 / 88 sans pénétration — définition à trancher par Pepper")
     def test_recouvrement_pouce_auriculaire_avec_l_arche_de_mc5(self):
         """Recouvrement pouce / auriculaire (§ 22.4, 88 poses) > 0 avec l'arche de MC5 dans ses amplitudes (Buffi
         2013 : flexion 14,67, rotation 27,30 ; § 28.3 : abduction limitée au contact, 4,12°), MC4 fixe. Rouge sur

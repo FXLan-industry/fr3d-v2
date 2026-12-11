@@ -63,7 +63,8 @@ def longueurs(p: B5.Parametres = B5.PARAMS) -> dict:
             "difference_b5_cm": round(pouce - index, 3), "difference_tony_cm": round(5.25 - 4.25, 3),
             "longueur_main_cm": p.longueur_main,
             "source": "b5_main.SEGMENTS_BUCHHOLZ (Buchholz, Armstrong & Goldstein 1992, Ergonomics 35(3):261-273, "
-                      "coefficients de longueur, centre à centre, phalange distale jusqu'au bout du doigt) × "
+                      "coefficients de longueur, centre à centre, phalange distale jusqu'au bout du doigt ; ligne du "
+                      "pouce : Cao 2021 tableau 2 depuis FR3DV2-27 § 30, « Cao 2021 + mesure photo Tony, pouce collé ») × "
                       "Parametres.longueur_main (18,1831 cm, longueur_main_p1.json) ; facteur du doigt entier = 1 "
                       "pour le pouce et l'index (seul l'auriculaire a 1,078172)",
             "rapport_buchholz": round((B5.SEGMENTS_BUCHHOLZ["pouce"][1] + B5.SEGMENTS_BUCHHOLZ["pouce"][2])

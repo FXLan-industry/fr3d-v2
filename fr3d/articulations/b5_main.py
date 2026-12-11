@@ -82,8 +82,19 @@ ANGLES_REPOS_POUCE = {"cmc_flexion": 0.0, "cmc_abduction": 0.0, "pouce_mcp": 0.0
 # Longueurs des segments en fraction de la longueur de la main (centre à centre ; p3 jusqu'au bout du doigt) :
 # Buchholz, Armstrong & Goldstein 1992, Ergonomics 35(3):261-273, tableau des coefficients de longueur.
 # (métacarpien, p1, p2, p3) ; pouce : (métacarpien, p1, p2)
+# FR3DV2-27 § 30 (décision de Tony : la proportion du pouce est corrigée) : la LIGNE DU POUCE n'est plus celle de
+# Buchholz (0,251 / 0,196 / 0,158, CMC -> bout 11,00 cm, rapport P1+P2 / P2+P3 de l'index 1,475) mais celle de
+# Cao Y, Yang X, Lim Z, Jung H, Park D, You H, Appl. Sci. 2021 ; 11(13) : 5857, doi:10.3390/app11135857, tableau 2
+# (longueurs centre à centre, A × HL, 15 mains d'hommes au scanner) : métacarpien 0,233 ± 0,002, phalange proximale
+# 0,179 ± 0,002, phalange distale 0,137 ± 0,002 — CMC -> bout 9,98 cm (−1,02 cm). Répartition du raccourcissement
+# = celle de Cao, segment par segment (MC1 −0,018 HL = −0,327 cm, P1 −0,017 HL = −0,309 cm, P2 −0,021 HL =
+# −0,382 cm) : ni uniforme ni au hasard. SOURCE : « Cao 2021 + mesure photo Tony, pouce collé ». Le nom du
+# dictionnaire est gardé (lu par `longueurs_phalanges.proposition` et ses tests) ; les quatre doigts restent Buchholz.
+SEGMENTS_POUCE_BUCHHOLZ_1992 = (0.251, 0.196, 0.158)   # historique (voie abandonnée, § 30)
+SEGMENTS_POUCE_CAO_2021 = (0.233, 0.179, 0.137)
+SOURCE_PROPORTION_POUCE = "Cao 2021 + mesure photo Tony, pouce collé"
 SEGMENTS_BUCHHOLZ = {
-    "pouce": (0.251, 0.196, 0.158),
+    "pouce": SEGMENTS_POUCE_CAO_2021,
     "index": (0.374, 0.265, 0.143, 0.097),
     "majeur": (0.373, 0.277, 0.170, 0.108),
     "annulaire": (0.336, 0.259, 0.165, 0.107),
@@ -313,7 +324,10 @@ class Parametres:
     butee_flexion: tuple = champ_de_charniere((("mcp", 90.5), ("ipp", 100.5), ("ipd", 70.5)))
     butee_extension_deg: float = champ_de_charniere(0.5)
     # --- pouce
-    cmc: tuple = (2.6, -3.7, 1.0)        # centre de la CMC du pouce (u, v, w depuis W) : les deux axes y passent
+    # centre de la CMC du pouce (u, v, w depuis W) : les deux axes y passent. FR3DV2-27 § 30 : u ABAISSÉ de 0,60 cm
+    # (2,6 -> 2,0) = 0,110 × longueur de main (18,1831 cm) depuis le pli du poignet, Cao 2021 tableau 3 (C = 0,110 ±
+    # 0,003, IC 95 % 0,104-0,116 -> 1,89-2,11 cm). SOURCE : « Cao 2021 + mesure photo Tony, pouce collé ». v, w inchangés.
+    cmc: tuple = (2.0, -3.7, 1.0)
     # pose de CONSTRUCTION des pièces du pouce (pose de liaison, « bind pose ») : le métacarpien à 60° de u vers −v dans
     # le plan de la paume. Ce N'EST PLUS le repos (FR3DV2-26, § 10) : le repos est la position neutre ci-dessous.
     angle_pouce_repos_deg: float = 60.0  # (nom gardé : pièces inchangées) angle de construction du métacarpien

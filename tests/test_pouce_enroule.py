@@ -28,8 +28,10 @@ TOLERANCE_RAPPORT = 0.05   # ± 5 % sur le rapport de Tony (ses chiffres sont do
 
 class TestPouceEnroule(unittest.TestCase):
 
-    @echec_attendu("B5 : pouce P1 + P2 = 6,437 cm, index P2 + P3 = 4,364 cm, rapport 1,475 contre 1,235 chez Tony "
-                   "(+19,4 %) — pouce trop LONG (Buchholz 1992), pas trop court : non corrigé, § 24.1")
+    @echec_attendu("FR3DV2-27 § 30 : pouce raccourci aux longueurs de Cao 2021 (tableau 2) : P1 + P2 = 5,746 cm, "
+                   "index P2 + P3 = 4,364 cm (Buchholz), rapport 1,317 contre 1,235 chez Tony (+6,6 %, tolérance 5 %) ; "
+                   "était 1,475 (Buchholz). Cao 2021 donne lui-même 1,333 (pouce 0,316 / index 0,128 + 0,109 HL) : "
+                   "1,235 est la mesure de Tony, pas une valeur de Cao — à trancher (§ 30.2)")
     def test_rapport_pouce_index_tony(self):
         L = MP.longueurs()
         self.assertLessEqual(abs(L["rapport_b5"] / MP.RAPPORT_TONY - 1.0), TOLERANCE_RAPPORT,
@@ -37,8 +39,10 @@ class TestPouceEnroule(unittest.TestCase):
                              f"{L['index_p2_p3_cm']} cm) contre {MP.RAPPORT_TONY:.3f} (Tony 5,25 / 4,25)")
 
     def test_longueurs_inchangees(self):
-        """Aucune longueur de phalange touchée au § 24 (Buchholz × longueur_main)."""
-        self.assertEqual(B5.SEGMENTS_BUCHHOLZ["pouce"], (0.251, 0.196, 0.158))
+        """Aucune longueur de phalange touchée au § 24 (Buchholz × longueur_main). FR3DV2-27 § 30 : la ligne du POUCE
+        est celle de Cao 2021 tableau 2 (décision de Tony) ; l'ancienne (Buchholz) est gardée pour l'historique."""
+        self.assertEqual(B5.SEGMENTS_BUCHHOLZ["pouce"], (0.233, 0.179, 0.137))
+        self.assertEqual(B5.SEGMENTS_POUCE_BUCHHOLZ_1992, (0.251, 0.196, 0.158))
         self.assertEqual(B5.SEGMENTS_BUCHHOLZ["index"], (0.374, 0.265, 0.143, 0.097))
 
     def test_eventail_photo_et_k_retenu(self):

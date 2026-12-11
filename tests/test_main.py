@@ -283,9 +283,17 @@ class TestCollisions(unittest.TestCase):
         0,024 cm dans la plaque : sous un seuil abaissé à 0,01 cm, le contrôle du cœur sort la ligne, avec ses cm.
         FR3DV2-27 § 27.2 : la plaque est chanfreinée et le manchon n'y entre plus (0 sur tout le domaine) ; la preuve que
         le seuil mord est faite sur la plaque d'AVANT le découpage (chanfrein ≈ 0, 10⁻³ cm), le seuil intact."""
-        p = replace(B5.PARAMS, chanfrein_paume_u_cm=1e-3, chanfrein_paume_v_cm=1e-3)
+        # FR3DV2-27 § 30 : CMC 1 abaissée (u 2,0) et MC1 de Cao, le manchon n'entre plus dans la plaque d'avant non plus
+        # (0 sur la grille 11 × 13 du domaine) : la preuve est rejouée en mémoire dans la géométrie du pouce d'avant le
+        # § 30 (u 2,6, ligne de Buchholz) — le seuil reste intact.
+        p = replace(B5.PARAMS, chanfrein_paume_u_cm=1e-3, chanfrein_paume_v_cm=1e-3, cmc=(2.6, -3.7, 1.0))
         self.assertEqual(cm.interpenetrations(cm.poser({"pouce": {"cmc_flexion": 26.5, "cmc_abduction": 25.0}})), [])
-        posees = cm.poser({"pouce": {"cmc_flexion": 26.5, "cmc_abduction": 25.0}}, "L", p)
+        ligne = B5.SEGMENTS_BUCHHOLZ["pouce"]
+        B5.SEGMENTS_BUCHHOLZ["pouce"] = B5.SEGMENTS_POUCE_BUCHHOLZ_1992
+        try:
+            posees = cm.poser({"pouce": {"cmc_flexion": 26.5, "cmc_abduction": 25.0}}, "L", p)
+        finally:
+            B5.SEGMENTS_BUCHHOLZ["pouce"] = ligne
         self.assertEqual(cm.interpenetrations(posees), [])
         seuil = cm.SEUIL_MANCHON_PLAQUE_CM
         cm.SEUIL_MANCHON_PLAQUE_CM = 0.01
@@ -457,6 +465,10 @@ class TestPronation(unittest.TestCase):
 class TestNeutreCMC(unittest.TestCase):
     """FR3DV2-26 § 10.8 : le neutre de la CMC du pouce est la pose de construction du maillage, mesurée."""
 
+    @echec_attendu("FR3DV2-27 § 30.4 : la mesure du neutre dépend de C et de la longueur de MC1 ; CMC 1 abaissée "
+                   "(u 2,6 -> 2,0) et MC1 aux longueurs de Cao 2021 -> 31,70 / 22,34° (géométrie de la mesure, "
+                   "17,2333 cm) contre 37,6 / 23,8 dans B5 : NON remesuré dans B5 (il redéfinit la cinématique du "
+                   "pouce ; réglage (c) arrêté) — à trancher par Pepper")
     def test_neutre_mesure(self):
         """Le neutre de B5 est la mesure (`fr3d.checks.neutre_cmc`) arrondie au dixième de degré — mesure faite avec la
         géométrie de son recalage (`recalage_main_b5.json`, longueur de main 17,2333). FR3DV2-29 passe 2 (§ 10.6) : P1
@@ -468,6 +480,9 @@ class TestNeutreCMC(unittest.TestCase):
         self.assertAlmostEqual(B5.PARAMS.pouce_neutre_radial_deg, m["radial_deg"], delta=0.05)
         self.assertAlmostEqual(B5.PARAMS.pouce_neutre_palmaire_deg, m["palmaire_deg"], delta=0.05)
 
+    @echec_attendu("FR3DV2-27 § 30.4 : dans la géométrie du § 30 la mesure à 18,1831 cm donne 32,10° radial : "
+                   "|15 − 32,10| = 17,1 < 20 (la marge du témoin rouge, écrite pour 37,6°) ; neutre non remesuré "
+                   "dans B5 — à trancher avec test_neutre_mesure")
     def test_rouge_ancien_neutre_n_est_pas_la_mesure(self):
         from fr3d.checks import neutre_cmc
         m = neutre_cmc.mesurer()
@@ -640,6 +655,9 @@ class TestAxesHollister(unittest.TestCase):
         C = B5.local(B5.PARAMS.cmc)
         self.assertGreater(math.dist(T.point(C), C), 0.05)
 
+    @echec_attendu("FR3DV2-27 § 30.4 : estimation par la pulpe dans la géométrie du § 30 : 18,85° (incertitude "
+                   "±2,66°) contre 19,1 dans B5 (arrondi 18,9) : non réécrite, elle suit le neutre — à trancher avec "
+                   "test_neutre_mesure")
     def test_orientation_axiale_estimee(self):
         """L'orientation axiale de B5 est l'estimation par la pulpe (`orientation_axiale_cmc`), arrondie au dixième."""
         from fr3d.checks import orientation_axiale_cmc

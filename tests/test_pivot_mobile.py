@@ -128,8 +128,10 @@ class TestPivotMobile(unittest.TestCase):
     # FR3DV2-27 § 27.2 : plaque découpée (chanfrein dimensionné sur le pivot ENGAGÉ, 3 modèles × 3 longueurs) — pivot
     # fixe, 1 cm, engagé et −5 mm : 0. Reste la configuration de SENSIBILITÉ +5 mm (chanfrein minimal 1,62 × 2,07 cm,
     # non retenu : il couperait la zone centrale jusqu'à la barre de MC3).
-    @echec_attendu("après le découpage du § 27.2, seule la sensibilité +5 mm du pivot traverse encore la plaque "
-                   "(paume / pouce_cmc_manchon 0,017 cm, opposition annulaire x1.1) ; pivot fixe, 1 cm, engagé, −5 mm : 0")
+    # FR3DV2-27 § 30 : CMC 1 abaissée (u 2,6 -> 2,0) et MC1 raccourci (Cao 2021) : la sensibilité +5 mm ne traverse
+    # plus la plaque — 0 sur toutes les poses de l'artefact (poses de l'artefact, calculées sur l'ancienne géométrie)
+    # et les poses ouvertes. Condition de sortie atteinte : marqueur retiré (était « seule la sensibilité +5 mm du
+    # pivot traverse encore la plaque (paume / pouce_cmc_manchon 0,017 cm, opposition annulaire x1.1) »).
     def test_manchon_de_cmc_controle(self):
         """§ 20.1 : la paire d'os main / pouce_mc entre dans le contrôle d'interpénétration. Générique : toutes les
         poses de l'artefact (chaque configuration du pivot, chaque opposition, chaque longueur) et les poses ouvertes
