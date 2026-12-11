@@ -2061,8 +2061,11 @@ Lignes 482 / 491 (oppositions annulaire / auriculaire) : inchangées, toujours e
 
 ### 16.7 Build
 
-Voir le compte rendu de session et le commentaire du ticket (le build complet est lancé en dernier, s'il reste au moins
-40 minutes).
+`python build.py` au `3b69805` (Blender 4.5.9) : **SUCCÈS en 1 839,4 s, 0 erreur** — tests : `Ran 732 tests …
+OK (skipped=1, expected failures=3)` (les deux oppositions 482 / 491 et `test_borne_atteinte_dans_les_butees`) ; « B5 5.
+pince … (CMC à deux axes de Crisco) » OK ; « B5 5 bis » oppositions : échec attendu, inchangé. Un premier build (au
+`abfe94d`) s'était arrêté sur une `AttributeError` de `build.py` (la borne nommée `b` masquait l'objet `Build`),
+corrigée au `3b69805`.
 
 ### 16.8 Ce que Pepper doit trancher
 
