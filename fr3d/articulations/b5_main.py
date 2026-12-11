@@ -317,19 +317,16 @@ class Parametres:
     pouce_neutre_radial_deg: float = 37.6
     pouce_neutre_palmaire_deg: float = 23.8
     # butées de la CMC depuis la position neutre (degrés). Flexion-extension : arc de Cooney et al. 1981 (53°), partagé
-    # également (§ 10.8). Abduction-adduction (§ 10.10, § 11.7) : arc de 45° (borne haute de la plage de Pepper,
-    # 40–45° ; Cooney 42°), partagé par la règle du § 10.10 appliquée avec la loi du code, SIGNE DE CRISCO (§ 10.12) —
-    # abduction palmaire A0 + 5° = 27° (A0 = 22°, la plus petite butée où la pince est en face aux trois longueurs),
-    # adduction 45 − 27 = 18°. NE PAS REPRENDRE 24 / 21° : ce partage (A0 = 19°) avait été calculé avec le signe inversé
-    # (kf = −0,5) et ne vaut pas pour la loi de Crisco (§ 11.8 : aucune pince à 5° de marge).
-    # FR3DV2-27 § 13.2 : l'ARC d'abduction-adduction ramené à la source, 45 -> 42° — Cooney WP, Lucca MJ, Chao EYS,
-    # Linscheid RL, J Bone Joint Surg Am 1981 ; 63(9) : 1371-1381, doi:10.2106/00004623-198163090-00002, PMID 7320028,
-    # résumé : « 42 degrees of abduction-adduction ». La règle de partage n'est pas touchée : abduction 27° (A0 + 5°,
-    # calibrée sur la pince), adduction = l'arc moins 27 = 15°. Répartition : PAS DE SOURCE (§ 13.3). Flexion-extension :
-    # l'arc de Cooney (53°), sa répartition symétrique : PAS DE SOURCE (§ 13.3).
-    # FR3DV2-27 § 16.3 : A0 = 22° (donc l'abduction 27°) avait été calibré avec la loi de couplage (retirée) et les axes
-    # de Hollister ; avec les axes de Crisco la pince est toujours sur l'abduction 22° (bord du domaine réduit). La règle
-    # de partage n'est pas refaite ici : dette, doc § 16.8.
+    # également (§ 10.8) ; répartition : PAS DE SOURCE (FR3DV2-27 § 13.3).
+    # Abduction-adduction : ARC de Cooney WP, Lucca MJ, Chao EYS, Linscheid RL, J Bone Joint Surg Am 1981 ; 63(9) :
+    # 1371-1381, doi:10.2106/00004623-198163090-00002, PMID 7320028, résumé : « 42 degrees of abduction-adduction »
+    # (FR3DV2-27 § 13.2). Répartition : PAS DE SOURCE (§ 13.3), calibrée sur la pince par la règle de FR3DV2-26 § 10.10
+    # (A = A0 + 5°, A0 = la plus petite butée où la pince sans marge est en face aux trois longueurs ; adduction = 42 − A
+    # ≥ 7,5°). FR3DV2-27 § 17.1 : la règle REFAITE SANS LOI DE COUPLAGE, sur les axes de Crisco ci-dessous (H2 = 0°,
+    # hypothèse) — `fr3d.checks.mesure_partage_abduction` : A0 = 20° (la plus petite butée), donc 27° garde 7° au-dessus
+    # de A0 (la règle stricte donnerait 25 / 17°) ; sensibilité H2 : +30° -> A0 16°, −30° -> aucune pince jusqu'à 30°.
+    # Partage retenu : 27 / 15° (test `test_partage_abduction_27_15_sans_loi`). L'ancien A0 = 22° (mesuré avec la loi
+    # ψ = 0,5·φ + 0,5·α et les axes de Hollister, FR3DV2-26 § 10.12) n'est plus une justification.
     butees_cmc: tuple = (("flexion", 26.5), ("extension", 26.5), ("abduction", 27.0), ("adduction", 15.0))
     # FR3DV2-27 § 16.3 : PLUS DE LOI DE COUPLAGE. La rotation axiale du 1ᵉʳ métacarpien n'est ni un degré de liberté ni
     # une loi : c'est la rotation CONJOINTE produite par les deux axes publiés de Crisco 2015 (ci-dessous), dont
