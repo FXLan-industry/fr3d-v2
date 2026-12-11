@@ -1445,3 +1445,44 @@ borne 8.5°` (non lancé : consigne « pas de build complet »).
 - `python -m pytest -q tests/test_empreinte_enveloppes.py` -> `24 passed in 63.19s`.
 - Non touchés : géométrie d'arche, enveloppes, `mesures_b5.json`, MCP de l'auriculaire (0,87), pince, marge 0,21 cm,
   jeu 0,03 cm, plancher 0,10 cm, marqueurs 482 / 491. Pas de build complet.
+
+---
+
+## 14. Les axes de la CMC du pouce : ceux du code, ceux de Hollister, et la loi de couplage
+
+*Cadre (Pepper, 2026-12-11) : la loi de couplage ψ = 0,5 φ + 0,5 α est **inventée** ; l'arc de 17° (Cooney 1981) est
+**publié** et reste. Sur une vraie trapézo-métacarpienne, la pronation pendant l'opposition vient en grande partie de
+l'obliquité des axes de flexion et d'abduction. Ni la loi ni la borne ne sont touchées ici ; les deux tests qui la
+voient (`test_pince_dans_les_butees`, `test_borne_atteinte_dans_les_butees`) restent rouges, marqués « échec
+attendu », sauf si la règle du § 14.5 les fait passer au vert.*
+
+### 14.1 Les trois axes du code, dans le repère de la main
+
+**Anomalie, en tête : l'axe de flexion-extension du code EST l'axe du repère de la paume** — `fe = −w`, la normale à
+la paume, exactement (`fe_egal_moins_w` = vrai). L'axe d'abduction-adduction n'est oblique que de 10° : il est
+construit à partir de `fe` (tourné de −100° au lieu de −90° autour de la normale commune), donc dans le plan
+perpendiculaire à cette normale, qui est elle-même **dans le plan de la paume**. Ce ne sont **pas** des axes obliques
+lus dans la source : c'est le couple orthogonal du § 10.8 de FR3DV2-26, dont seule la torsion relative (80° entre les
+deux droites) et le décalage (1,03 cm) viennent de Santos & Valero-Cuevas 2006 (lecture de Hollister). L'orientation
+de l'axe FE dans la main était déjà notée **dette** (FR3DV2-26 § 10.9, tableau « Les deux axes retenus » : « β = 13,6 ±
+16,5° de Hollister (lu chez Santos) non utilisé, sa ligne de référence n'est pas lisible »).
+
+Lecture : `python -m fr3d.checks.axes_cmc_pouce` (nouveau, lecture seule). Repère de la main gauche de B5 : u vers le
+bout des doigts, v côté cubital (radial = −v), w palmaire. **Axe du 2ᵉ métacarpien** : la barre `index_mc`, le long
+de u, en v = −2,625 cm, w = 0. Valeurs à × 1,0 (les directions ne dépendent pas de la longueur ; les positions la
+suivent, × 0,9 et × 1,1 dans la sortie).
+
+| axe | direction (u ; v ; w) | angle avec le 2ᵉ métacarpien | position relative au 2ᵉ métacarpien | construction dans le code |
+|---|---|---|---|---|
+| **flexion-extension** (fixe, « dans le trapèze ») | **(0 ; 0 ; −1)** | **90,0°** (perpendiculaire) ; 0° avec la normale à la paume | passe par P_fe = (2,15 ; −3,36 ; 1,23) cm : **0,73 cm radial**, parallèle à w (l'axe traverse la paume du dos vers la face palmaire) | `axes_cmc` : `fe = −w`, **posé**, sans source (dette FR3DV2-26 § 10.9) ; P_fe = P_aa − 0,238 L_mc · n |
+| **abduction-adduction** (au neutre, « dans la base du métacarpien ») | **(0,601 ; 0,780 ; 0,174)** | **53,1°** ; inclinée de **10,0°** hors du plan de la paume (vers +w) ; sa projection dans la paume pointe distal-cubital (52,4° de u vers +v) | passe par P_aa = (3,01 ; −4,02 ; 1,23) cm : **1,39 cm radial, 1,23 cm palmaire** | `aa = R(n, −100°) fe`, n = composante de t_neutre ⟂ fe (dans le plan de la paume, (0,792 ; −0,610 ; 0)) ; −100° = Santos 2006 tableau II (≈ −80°, converti, FR3DV2-26 § 10.9) ; P_aa sur l'axe du métacarpien à 0,125 L_mc de C |
+| **pronation** (axe propre du métacarpien au neutre) | **(0,725 ; −0,558 ; 0,404)** | **43,5°** ; 23,8° hors du plan de la paume (abduction palmaire du neutre), 37,6° de u vers −v dans la paume (abduction radiale du neutre) | passe par C = (2,6 ; −3,7 ; 1,0) cm : **1,08 cm radial, 1,00 cm palmaire** | `t_neutre` : le neutre mesuré sur la silhouette (37,6° / 23,8°, FR3DV2-26 § 10.8) ; la loi `pronation_cmc` tourne autour de cet axe par C |
+
+Entre les axes : FE / AA **100°** (80° entre les droites) ; AA / métacarpien **86,0°** ; FE / métacarpien **66,2°** ;
+distance entre les droites FE et AA **1,09 cm** (0,98 / 1,19 cm à × 0,9 / × 1,1).
+
+**Réponse à la question centrale.** Les axes du code sont **ceux du repère de la paume**, à 10° près pour l'AA :
+FE est la normale à la paume ; AA est l'axe « radio-cubital » de la paume tourné de 10° autour de la projection du
+métacarpien. Ils **ne sont pas orthogonaux entre eux** (100°) et **ne se coupent pas** (1,09 cm) — ce qui vient de
+Santos — mais **leur orientation dans la main n'est lue nulle part**. Conséquence mesurée au § 14.3 : ils ne produisent
+presque **aucune rotation conjointe** (−1,0° au plus, et dans le sens de la supination).
