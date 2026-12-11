@@ -2983,3 +2983,190 @@ les deux colonnes.
 3. **Le recouvrement** est nul sur toute la plage IPP × IPD, avant et après : la pose du pouce (celle de l'opposition)
    n'est pas celle des photos. Faut-il une pose du pouce « des photos » distincte de l'opposition ?
 4. **Les proportions de k** : la photo met l'annulaire presque avec l'auriculaire (−0,39 à −0,44 k), B5 à −0,25 k.
+
+---
+
+## 25. Le pouce couché en travers de la paume (Kapandji 10) — en lecture seule
+
+**Cadre** (Tony, 2026-12-11) : ce n'est **pas** une question de longueur (le pouce de B5 est déjà plutôt trop long,
+§ 24.1 : on n'y touche pas), c'est une question d'**amplitude**. Le pouce de Tony se couche **à plat en travers de la
+paume** : **P1 parallèle au plan palmaire**, **la pulpe sous la base de l'auriculaire** — un **Kapandji 10**.
+**LECTURE SEULE** : aucune butée, aucune longueur, aucun seuil, aucune pièce de B5 n'est modifié ; les butées
+« relâchées » et la plaque « retirée » ne le sont que dans le processus de mesure. Les pénétrations sont rapportées,
+pas corrigées. Outil : `python -m fr3d.checks.mesure_kapandji10` -> `fr3d/articulations/mesures_kapandji10.json`.
+
+**Anomalie, en tête** : **dans ses butées, B5 ne couche pas le pouce : il manque 2,52 cm, et ce ne sont pas les
+volumes.** La pulpe reste **2,27 cm au-dessus** de la face palmaire (aucune pièce ne la touche ; la plus proche, hors
+CMC, à 2,45 cm) : la pose s'arrête sur **trois butées articulaires** — **la flexion de la CMC (26,5°), atteinte la
+première**, puis la MCP (60,5°), puis l'abduction de la CMC (25°). Pour que la pulpe touche, il faut porter la flexion
+de la CMC à **≈ 66° depuis le neutre de B5** (adduction à sa butée −17°, MCP 47°, IP 76°) : **plus que l'arc total
+flexion-extension publié** (53° chez Cooney 1981, 45° chez Crisco 2015). Le blocage est **articulaire**, mais ce qu'il
+faudrait dépasse les sources : la cause est probablement **dans la géométrie** (neutre de MC1, axes, cible) **autant
+que dans la butée** (§ 25.5).
+
+### 25.1 Point 1 — B5 permet-il ce geste ? (butées actuelles, aucune changée)
+
+**Cible.** La face palmaire de la main **à la base de l'auriculaire** : le centre de la MCP de l'auriculaire (emporté
+par sa phalange au repos, éventail compris s'il est installé), décalé à la face palmaire de la plaque (w + 0,6 cm) —
+(u, v, w) depuis W = **(6,673 ; 2,625 ; 0,600) cm** dans B5 commité. Le pli palmaire distal est cutané, B5 n'a pas de
+peau : la cible est son équivalent sous la tête de MC5. **Pulpe** : le sommet le plus proche de la cible parmi les
+pièces `pouce_p2` et `pouce_bout`. **Angle P1 / plan palmaire** : asin(e · w), e = direction centre MCP -> centre IP
+de P1 posé ; > 0 = P1 relevé côté palmaire.
+
+**Ce que donne la photo** (`82c3784c…`, deux panneaux découpés aux bandes grises x 956-965 / y 0-59 ; repères lus à
+l'œil sur grille de 50 / 100 px, ±15 px ; la photo n'est **pas** commitée — dépôt public —, les repères sont dans
+`PHOTO` du module) :
+
+- **panneau 2 (face)** : largeur de paume aux têtes MC2-MC5 **632 px** ; le bout du pouce est à **0,11 largeur de
+  paume** de l'axe de l'auriculaire à sa base, **0,14** de son bord radial : la pulpe est **sous la base de
+  l'auriculaire** ; le pli palmaire distal est caché par le pouce, qui traverse toute la paume ;
+- **panneau 1 (profil)** : la vue est **dorso-radiale**, P1 y traverse la paume **presque dans la ligne de visée** :
+  **son angle hors du plan palmaire ne se mesure pas sur ce panneau**. Il y est **compatible avec 0°** (le pouce
+  affleure le contour de la paume, aucun jour entre P1 et la paume). **Cible retenue : 0°**, sur la parole de Tony
+  (« P1 parallèle au plan palmaire »), pas sur une mesure.
+
+**Balayage.** Les quatre angles du pouce **dans leurs butées actuelles** — CMC flexion [−26,5 ; +26,5]°, CMC abduction
+[−17 ; +25]°, MCP [−0,5 ; +60,5]°, IP [−0,5 ; +80,5]° — sur une **grille de 13 valeurs par angle, 28 561 poses** (pas
+4,42 / 3,5 / 5,08 / 6,75°) ; **critère : distance minimale pulpe -> cible** ; puis recherche par motifs (pas ÷ 2, six
+fois) depuis les 8 meilleures (toutes convergent sur la même pose). Grille, dix meilleures et raffinées :
+`modeles.<m>.balayage`.
+
+| modèle | pose la plus proche (CMC flexion / abduction ; MCP ; IP) | distance pulpe -> cible | écart (u, v, w) cm | angle P1 / plan palmaire | butées atteintes |
+|---|---|---|---|---|---|
+| **B5 commité** (MC1 37,6 / 23,8°) | **26,5° / 25,0° ; 60,5° ; 71,75°** | **2,523 cm** | −0,32 ; −1,05 ; **+2,27** | **+10,9°** (cible 0°) | CMC flexion, CMC abduction, MCP |
+| § 24 installé (k 31°, MC1 48 / 39°, arche engagée, pivot mobile, thénar) | 26,5° / 25,0° ; 60,5° ; 75,23° | 2,475 cm | +1,14 ; −1,64 ; +1,46 | +7,5° | les mêmes trois |
+
+Au repos : 11,63 cm, P1 à 23,8° (commité) ; 13,26 cm, 39,0° (§ 24). **L'écart à la cible est la distance** (la cible
+est le contact). **Aucune pose dans les butées ne met P1 à plat près de la cible** : sous |angle P1| ≤ 10°, la
+meilleure pose de la grille est à **10,2 cm** (commité) ; ≤ 5° : 11,4 cm. La pulpe s'approche le plus de l'auriculaire
+**pouce relevé** (+10,9°).
+
+### 25.2 Point 2 — qu'est-ce qui bloque ?
+
+**Dans la pose la plus proche, aucun volume.** Paires pénétrantes qui touchent un os du pouce (règles de
+`cm.interpenetrations`, **sans** la tolérance) : **une seule, paume / pouce_cmc_manchon 0,024 cm** (0,025 cm au § 24)
+— la dette tolérée jusqu'à 0,08 cm (§ 21), qui n'arrête pas le pouce. **Paume / plaque** sous la pulpe : **2,27 cm** de
+jour. Pièce fixe la plus proche du pouce, hors CMC : **2,45 cm** (`auriculaire_mcp_joue_r` / `pouce_bout`, sommet à
+sommet). **Éminence thénar** (modèle § 24, le seul qui la porte) : **0 cm**, jamais touchée. **Axe / bras de CMC** :
+exclus contre `pouce_mc` (cardan, dette § 10.6).
+
+**Ordre d'atteinte des butées** (descente gloutonne au pas de 1° depuis le repos, butées actives) :
+
+| ordre | butée (B5 commité) | au pas | distance alors | modèle § 24 |
+|---|---|---|---|---|
+| **1** | **CMC flexion 26,5°** | 27 | 9,14 cm | 1ʳᵉ aussi (pas 27, 9,92 cm) |
+| 2 | MCP 60,5° | 88 | 5,58 cm | 3ᵉ (pas 113) |
+| 3 | CMC abduction 25° | 149 | 3,31 cm | 2ᵉ (pas 112) |
+| — | IP 80,5° | jamais (71,75°) | — | jamais (75°) |
+
+**La preuve — chaque butée relâchée seule** (en mémoire ; recherche par motifs depuis la pose la plus proche ; B5
+commité ; gain = distance gagnée) :
+
+| butée relâchée | +10° | +20° | +40° |
+|---|---|---|---|
+| **CMC flexion** (26,5°) | **0,80 cm** (P1 3,4°) | 1,22 cm | **2,52 cm : la pulpe touche** (0,003 cm, P1 −3,2°) |
+| MCP (60,5°) | 0,45 cm | 0,78 cm | 1,06 cm (P1 −20°) |
+| CMC abduction (25°) | 0,34 cm | 0,67 cm | 1,24 cm |
+| IP (80,5°) | 0 | 0 | 0 |
+| CMC adduction (−17°) | 0 | 0 | 0 |
+
+**La flexion de la CMC est la seule butée qui, relâchée seule, amène la pulpe au contact** ; aucune pénétration
+bloquante en chemin. Toutes les butées relâchées du même δ : 1,76 cm à +5°, 1,40 à +10°, 0,84 à +30° — la flexion de
+CMC seule fait mieux que tout relâcher. Modèle § 24 : +10° de flexion de CMC gagne 1,04 cm, MCP 0,51, abduction 0,48.
+
+**La flexion de la CMC poussée** (26,5 -> 66,5°, pas de 2°, pose re-cherchée à chaque pas) — **le premier volume
+atteint** :
+
+- **B5 commité** : plaque / manchon de CMC dépasse **pour la première fois** la tolérance à **50,5°** (**0,089 cm** >
+  0,08), puis redescend (0,050 à 54,5°) ; **la pulpe touche à 66,3°** (CMC abduction −17°, sa butée d'adduction ; MCP
+  47,2° ; IP 76,3° ; P1 **−3,9°** ; manchon / plaque 0,068 cm, toléré). **Aucune autre paire** sur tout le trajet ;
+- **modèle § 24** : plaque / manchon dépasse la tolérance dès **34,5°** (**0,083 cm**), 0,096 à 36,5°, **0,206 cm**
+  à 53,5° ; la distance plafonne à **0,72 cm** (abduction 25° et IP 80,5° de nouveau en butée) ;
+- **plaque retirée** (mêmes poses, pièce `paume` ôtée) : **aucune pénétration à aucun pas**, dans les deux modèles.
+  **Le premier volume atteint est la plaque de paume rigide contre le manchon de CMC** — la dette du § 21, dont le
+  découpage de la paume (hors de cette session) est la sortie.
+
+**Dans l'ordre** : (1) **butée de flexion de la CMC, 26,5°** — premier obstacle ; preuve : relâchée seule elle suffit ;
+(2) MCP 60,5° et abduction CMC 25° — secondaires ; (3) au-delà de la butée, **plaque / manchon de CMC** (0,089 cm à
+50,5° commité ; 0,083 cm à 34,5° au § 24) ; (4) **paume sous la pulpe, éminence thénar : jamais atteintes**.
+
+### 25.3 Point 3 — les amplitudes du pouce, sourcées
+
+Tout ce qui est cité a été **ouvert** ; « résumé » = seul le résumé a été lu (texte intégral fermé ou introuvable ;
+Europe PMC en 503, résumés lus par NCBI E-utilities). Les résumés n'ont pas de page : la référence est la notice ;
+pour les textes intégraux HTML (PMC), la **section** (pas de pagination disponible).
+
+| articulation | source | ce qu'elle mesure | valeur | B5 | écart |
+|---|---|---|---|---|---|
+| **CMC, flexion** | Cooney WP, Lucca MJ, Chao EY, Linscheid RL, *JBJS Am* 1981 ; 63(9) : 1371-1381, PMID 7320028 — **résumé** | **in vivo**, main dominante de 9 hommes et 10 femmes, marqueurs et radiographies biplanes ; MC1 **par rapport au 3ᵉ métacarpien** ; **arc total** ; aucun zéro défini ; actif / passif non dit | **53°** d'arc flexion-extension | 53° d'arc = +26,5 / −26,5° depuis le neutre mesuré | **0° sur l'arc** ; répartition 26,5 / 26,5 **sans source** (§ 11) |
+| CMC, flexion | Crisco JJ, Halilaj E, Moore DC, Patel T, Weiss AP, Ladd AL, *J Hand Surg Am* 2015 ; 40(2) : 289-296, PMC4306611 — **texte intégral**, Results, « Bone Kinematics » | **in vivo**, scanner de 44 sujets en positions **maximales**, MC1 **par rapport au trapèze** ; arc extension -> flexion ; neutre non défini | **45°** d'arc (« the 45° of Ex-Fl range of motion ») | 53° | **+8°** sur l'arc |
+| CMC, flexion | Crisco JJ, Patel T, Halilaj E, Moore DC, *J Biomech Eng* 2015 ; 137(10) : 101002, PMC4574857 — texte intégral, Results § 1, fig. 4 | in vivo, neutre (attelle) + quatre maxima actifs | **pas de flexion en degrés** (θ de 1,5 à 77°, toutes directions) | — | ne se compare pas |
+| **MCP, flexion** | Barakat MJ, Field J, Taylor J, *Hand (N Y)* 2013 ; 8(2) : 179-182, PMC3653006 — **texte intégral**, Results, « The Metacarpophalangeal Joint » | in vivo, 100 adultes, pouce droit, goniomètre, 2 examinateurs ; actif / passif non dit | **60 ± 5,5°** (43-70°) | **60,5°** | **+0,5°** |
+| MCP, flexion | Jenkins M et al., *J Hand Surg Br* 1998 ; 23(6) : 796-797, PMID 9888685 — **résumé** | in vivo, 119 sujets (238 pouces), **flexion active**, goniomètre Greenleaf | **59°** (moyenne) | 60,5° | +1,5° |
+| **IP, flexion** | Barakat 2013 — texte intégral, Results, « The Interphalangeal Joint » | idem | **88 ± 2,3°** (80-90°) | **80,5°** | **−7,5°** |
+| IP, flexion | Jenkins 1998 — résumé | idem (actif) | **67°** | 80,5° | +13,5° |
+
+Aucune source ouverte ne donne la flexion de la CMC **seule, depuis un neutre** : seulement des **arcs** (53°, 45°),
+avec deux références différentes (3ᵉ métacarpien, trapèze). Les normes AAOS (CMC 15°, MCP 0-50°, IP 0-80°) **n'ont pas
+été ouvertes** : non citées.
+
+**Kapandji 10** — Kapandji A., *Ann Chir Main* 1986 ; 5(1) : 67-73, PMID 3963909 — **résumé anglais seul** : le pouce
+descend « proximally along the volar aspect of the little finger … 9 on the proximal crease of the little finger …
+**10 when it reaches the distal volar crease of the hand** » ; « the method proposed here **does not require the
+measuring of angles** » ; « valid only if the first stages are possible ». **Définition** : stade 10 = **la pulpe du
+pouce sur le pli palmaire distal**, au-delà du pli de base de l'auriculaire (stade 9). **Traduction en position
+articulaire : aucune source ouverte ne la donne.** Kapandji est une **cote cutanée** (un point de contact), pas une
+position articulaire : un 10 ne se convertit pas en degrés de CMC / MCP / IP sans convention — l'article dit lui-même
+qu'il ne mesure pas d'angle. Les plus proches : Kuroiwa et al., *J Hand Surg Eur* 2019 ; 44(7) : 728-733, PMID 31033377
+(résumé : orientation de **MC1** au gyroscope à chaque stade, « ceiling effect » vers le stade 6, **pas d'angles
+articulaires par stade**) ; Kurumadani et al., *J Hand Surg Eur* 2022 ; 47(5) : 495-500, PMID 35001677 (résumé :
+capture de mouvement pendant le test, **aucun angle chiffré**).
+
+**Écart aux butées de B5, valeur par valeur** : **MCP** à la source (60,5 vs 59-60°) ; **IP** dans la fourchette
+(80,5 vs 67-88°) et **jamais en butée** dans ce geste ; **CMC** à l'arc de Cooney (53°), 8° au-dessus de Crisco (45°),
+répartition sans source. Or **le geste demande ≈ 66° de flexion de CMC depuis le neutre de B5** (§ 25.2) — **plus que
+l'arc total de l'une et l'autre source**. Le blocage est articulaire dans B5, mais **il ne se lève pas en rendant la
+butée conforme à une source** : aucune ne donne 66°.
+
+### 25.4 Point 4 — la planche
+
+`docs/FR3DV2-27-planche-kapandji10/planche_kapandji10.png` (4 rendus, 8,1 s ; écart de relecture max 3,3·10⁻⁴ cm,
+aucune vue refusée ; rapport `brutes/planche_kapandji10.json`) : **deux états côte à côte**, B5 commité, main gauche
+× 1,0, **de face et de trois-quarts**, main entière avec poignet B4 et début d'avant-bras, **barre de 2 cm** sous chaque
+vue, cible entourée :
+
+- **gauche — la pose la plus proche dans les butées** (26,5 / 25 ; 60,5 ; 71,75°) : **il manque 2,52 cm**, **P1 / plan
+  palmaire +10,9°** ;
+- **droite — la cible des photos portée sur B5** : pulpe sous la base de l'auriculaire, obtenue en **relâchant en
+  mémoire la seule butée de flexion de la CMC** (66,3 / −17 ; 47,2 ; 76,3° ; pulpe à 0,008 cm ; P1 −3,9°) — **pas une
+  pose permise par B5**.
+
+Marge grise : distance manquante, angle P1, ce qui bloque (flexion de CMC, puis plaque / manchon au-delà), ordre
+d'atteinte, gain par butée, modèle § 24. Aucune étiquette sur le modèle.
+
+### 25.5 Ce que Pepper doit trancher
+
+1. **Le geste demande ≈ 66° de flexion de CMC depuis le neutre de B5**, plus que l'arc total publié (53° Cooney, 45°
+   Crisco). Avant toute butée : le **neutre de MC1** (37,6 / 23,8° mesuré sur la silhouette ; 48 / 39° osseux au § 23)
+   et les **axes de Crisco** (H1-H4, hypothèses) placent-ils MC1 trop « relevé » au départ, ce qui consomme l'arc ? Le
+   modèle § 24 (MC1 48 / 39°) ne fait pas mieux (2,48 cm).
+2. **La répartition 26,5 / 26,5** de l'arc flexion-extension n'a pas de source (§ 11). Un partage plus fléchi (40 / 13,
+   même arc de 53°) gagnerait ~1 cm (1,52 cm à 40,5°) sans atteindre la cible. À décider avec une source qui donne la
+   flexion **depuis le neutre** (aucune ouverte).
+3. **La cible** : le pli palmaire distal est **cutané** et B5 n'a pas de peau. Garder la tête de MC5 + face de plaque
+   (fait ici), ou y ajouter une épaisseur de parties molles palmaires (pas de source chiffrée ici) ?
+4. **Au-delà de la butée, le premier volume est la plaque contre le manchon de CMC** (0,089 cm à 50,5° ; 0,083 cm à
+   34,5° au § 24) : si la flexion de CMC est élargie, le découpage de la paume doit en tenir compte.
+5. Aucune conclusion sur l'annulaire (hors consigne).
+
+### 25.6 Commandes, tests
+
+- `python -m fr3d.checks.mesure_kapandji10` (99,9 s, 8 processus ; lancé sur `9efeca2`) ;
+- planche : `C:/dev/blender/blender-4.5.9-windows-x64/blender.exe -b --factory-startup --python-exit-code 1 --python
+  fr3d/blender/planche_kapandji10.py -- --dossier docs/FR3DV2-27-planche-kapandji10/brutes --echantillons 32`, puis
+  `python fr3d/blender/legendes_kapandji10.py docs/FR3DV2-27-planche-kapandji10/brutes
+  docs/FR3DV2-27-planche-kapandji10/planche_kapandji10.png` ;
+- `python -m pytest -q tests/test_projet.py tests/test_planches_etiquettes.py tests/test_pose_repos_pouce.py
+  tests/test_checks.py tests/test_pouce_enroule.py tests/test_eventail.py tests/test_pivot_mobile.py` : **73 passed,
+  4 xfailed, 1 failed** — l'échec est `test_toute_scene_qui_monte_b5_est_couverte` sur `planche_oppositions_arche`,
+  **antérieur** (depuis 58e84cd), sans rapport avec ce paragraphe. Aucun test modifié ni ajouté.

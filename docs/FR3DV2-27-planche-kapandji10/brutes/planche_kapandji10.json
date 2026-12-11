@@ -1,0 +1,125 @@
+{
+ "ticket": "FR3DV2-27",
+ "section": "docs/FR3DV2-27-arche-palmaire-methode.md § 25.4",
+ "script": "fr3d/blender/planche_kapandji10.py",
+ "blender": "4.5.9 LTS",
+ "nature": "rendu seul ; B5 non modifiée ; poses lues dans mesures_kapandji10.json",
+ "px_par_cm": 40.0,
+ "echantillons": 32,
+ "commit_artefact": "9efeca2837c306b4c3d4555922fcce4488caea1b",
+ "images": {
+  "proche_face": {
+   "rendu": true,
+   "fichier": "proche_face.png",
+   "etat": "proche",
+   "vue": "face",
+   "resolution": [
+    367,
+    1342
+   ],
+   "cible_px": [
+    313.2,
+    492.3
+   ],
+   "base_pouce_px": [
+    57.3,
+    649.3
+   ],
+   "angles_deg": [
+    26.5,
+    25.0,
+    60.5,
+    71.75
+   ],
+   "distance_cm": 2.523,
+   "angle_p1_deg": 10.93,
+   "ecart_relecture_cm": 9.6e-05,
+   "duree_s": 1.9
+  },
+  "proche_trois_quarts": {
+   "rendu": true,
+   "fichier": "proche_trois_quarts.png",
+   "etat": "proche",
+   "vue": "trois_quarts",
+   "resolution": [
+    331,
+    1342
+   ],
+   "cible_px": [
+    235.9,
+    492.3
+   ],
+   "base_pouce_px": [
+    58.5,
+    649.3
+   ],
+   "angles_deg": [
+    26.5,
+    25.0,
+    60.5,
+    71.75
+   ],
+   "distance_cm": 2.523,
+   "angle_p1_deg": 10.93,
+   "ecart_relecture_cm": 9.6e-05,
+   "duree_s": 1.9
+  },
+  "cible_face": {
+   "rendu": true,
+   "fichier": "cible_face.png",
+   "etat": "cible",
+   "vue": "face",
+   "resolution": [
+    367,
+    1342
+   ],
+   "cible_px": [
+    313.2,
+    492.3
+   ],
+   "base_pouce_px": [
+    78.2,
+    663.7
+   ],
+   "angles_deg": [
+    66.31,
+    -17.0,
+    47.19,
+    76.25
+   ],
+   "distance_cm": 0.008,
+   "angle_p1_deg": -3.9,
+   "ecart_relecture_cm": 0.000325,
+   "duree_s": 2.0
+  },
+  "cible_trois_quarts": {
+   "rendu": true,
+   "fichier": "cible_trois_quarts.png",
+   "etat": "cible",
+   "vue": "trois_quarts",
+   "resolution": [
+    331,
+    1342
+   ],
+   "cible_px": [
+    235.9,
+    492.3
+   ],
+   "base_pouce_px": [
+    80.6,
+    663.7
+   ],
+   "angles_deg": [
+    66.31,
+    -17.0,
+    47.19,
+    76.25
+   ],
+   "distance_cm": 0.008,
+   "angle_p1_deg": -3.9,
+   "ecart_relecture_cm": 0.000325,
+   "duree_s": 2.0
+  }
+ },
+ "duree_totale_s": 8.1
+}
