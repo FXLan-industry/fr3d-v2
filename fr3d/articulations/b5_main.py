@@ -287,6 +287,14 @@ class Parametres:
     # plus proche redevient celle de B4 et les jeux du poignet ne changent pas.
     debut_paume: float = 2.7
     epaisseur_paume: float = 1.2        # le long de w
+    # FR3DV2-27 § 18.3 : la paume en trois zones. Pli entre zones (le long de u, au milieu des entraxes 3 | 4 et 4 | 5) :
+    # assez large pour la rotation conjointe du 5ᵉ (la bande du 5 tourne sur son grand axe) avec le jeu minimal ;
+    # chiffré au § 18.3 (jeu mesuré aux poses). Éminence thénar : barre sur le 1ᵉʳ métacarpien, côté palmaire.
+    # PAS DE SOURCE pour ces trois cotes : ossature (consigne), pas anatomie.
+    pli_paume_cm: float = 0.3
+    rayon_thenar_cm: float = 0.35
+    thenar_debut_mc: float = 0.25
+    thenar_fraction_mc: float = 0.5
     entraxe_doigts: float = 1.75        # le long de v ; index en −1,5 entraxe, auriculaire en +1,5
     rayon_mc: float = 0.28              # métacarpiens (barres de la paume aux charnières MCP)
     # --- phalanges : rayon du corps (p1, p2, p3). Paramètre de charnière depuis les méplats (§ 18, FR3DV2-30 empreinte) :
@@ -1120,12 +1128,21 @@ def _pieces_gauche(p: Parametres) -> list[tuple[str, str, Maillage]]:
         return out_
 
     out = []
-    # --- paume : plaque de debut_paume au pont MCP le plus proche (auriculaire), largeur des quatre chapes
+    # --- paume : plaque de debut_paume au pont MCP le plus proche (auriculaire), largeur des quatre chapes.
+    # FR3DV2-27 § 18.3 : TROIS zones (plus de bloc rigide unique), séparées par un pli de `pli_paume_cm` le long de u :
+    # `paume` (zone centrale, rayons 2 et 3, fixe), `paume_annulaire` et `paume_auriculaire` (zone cubitale, une bande
+    # par rayon : chacune suit son métacarpien dans l'arche, `fr3d.checks.arche_flexion`), et l'éminence thénar
+    # (`paume_thenar`, ci-dessous, portée par le 1ᵉʳ métacarpien). Les plis sont au milieu des entraxes 3 | 4 et 4 | 5.
     fin = min(u_mcp(d, p) for d in DOIGTS) - dp
     demi_v = 1.5 * p.entraxe_doigts + ch.j1
-    centre = local(((p.debut_paume + fin) / 2, 0.0, 0.0))
+    g = p.pli_paume_cm / 2
+    v34 = (v_doigt("majeur", p) + v_doigt("annulaire", p)) / 2
+    v45 = (v_doigt("annulaire", p) + v_doigt("auriculaire", p)) / 2
     # (u, v, w) est indirect (u x v = -w) : le repère direct est (u, v, -w)
-    out.append(("paume", "main", boite(centre, u, v, scale(w, -1.0), (fin - p.debut_paume) / 2, demi_v,
+    for nom, v0, v1 in (("paume", -demi_v, v34 - g), ("paume_annulaire", v34 + g, v45 - g),
+                        ("paume_auriculaire", v45 + g, demi_v)):
+        centre = local(((p.debut_paume + fin) / 2, (v0 + v1) / 2, 0.0))
+        out.append((nom, "main", boite(centre, u, v, scale(w, -1.0), (fin - p.debut_paume) / 2, (v1 - v0) / 2,
                                        p.epaisseur_paume / 2)))
     for d in DOIGTS:
         c = centres_doigt(d, p)
@@ -1167,6 +1184,17 @@ def _pieces_gauche(p: Parametres) -> list[tuple[str, str, Maillage]]:
     s_mc = (p.rayon_axe_cmc + ch.jeu_radial + p.rayon_mc + 0.05) / math.sin(math.radians(p.angle_pouce_repos_deg))
     out.append(("pouce_mc", "pouce_mc", _barre(add(C, scale(t, s_mc)),
                                                add(cp["pouce_mcp"], scale(t, -dp_de("pouce_mcp"))), p.rayon_mc, seg)))
+    # FR3DV2-27 § 18.3 : éminence thénar, portée par le 1ᵉʳ métacarpien (os pouce_mc, le suit dans toute la CMC) —
+    # une barre parallèle au métacarpien, du côté palmaire (+w ramené perpendiculaire à t), séparée de lui par le jeu
+    # minimal : ossature seulement (pas de forme esthétique). De `thenar_debut_mc` à `thenar_debut_mc` +
+    # `thenar_fraction_mc` du métacarpien (au-delà de l'axe de la CMC, qu'elle croisait à la base : § 18.3) ; rayon
+    # `rayon_thenar_cm`.
+    lmc = norm(sub(add(cp["pouce_mcp"], scale(t, -dp_de("pouce_mcp"))), add(C, scale(t, s_mc))))
+    o = unit(sub(w, scale(t, dot(w, t))))
+    off = scale(o, p.rayon_mc + p.jeu_minimal_cm + p.rayon_thenar_cm)
+    a0 = add(add(C, scale(t, s_mc + p.thenar_debut_mc * lmc)), off)
+    out.append(("paume_thenar", "pouce_mc", _barre(a0, add(a0, scale(t, p.thenar_fraction_mc * lmc)),
+                                                   p.rayon_thenar_cm, seg)))
     out += charniere("pouce_mcp", cp["pouce_mcp"], t, n, k, ch, p.butee("pouce_mcp"), p.butee_extension_deg,
                      "pouce_mc", "pouce_p1", seg, conge=p.conge_joue("pouce_mcp"),
                      echelle=p.echelle_charniere("pouce_mcp"), compacte=p.compacte("pouce_mcp"),

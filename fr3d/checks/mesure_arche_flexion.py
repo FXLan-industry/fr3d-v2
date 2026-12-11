@@ -41,7 +41,7 @@ def pose_de(s: dict) -> dict:
 
 def tache_opposition(arg):
     conf, doigt, k = arg
-    arche = A.configurations()[conf]
+    arche = {} if conf == "sans_arche" else A.configurations()[conf]
     p = _p(k)
     t0 = time.time()
     A.installer(arche)
@@ -50,25 +50,61 @@ def tache_opposition(arg):
         d = MA.diagnostic(s, p)
     finally:
         A.installer(None)
-    paires, n = A.interpenetrations(A.pieces_posees(pose_de(s), arche, p))
+    posees = A.pieces_posees(pose_de(s), arche, p)
+    paires, n = A.interpenetrations(posees)
     r = {c: s[c] for c in ("exacte", "residu_cm", "face_a_face_deg", "t_index_deg", "cmc_flexion_deg",
                            "cmc_abduction_deg", "flexion_pouce_deg")}
     r.update(bornes_actives=d["bornes_actives"], residu_vecteur_uvw_cm=d["residu_vecteur_uvw_cm"],
-             interpenetrations=paires, paires_controlees=n, duree_s=round(time.time() - t0, 1))
+             interpenetrations=paires, paires_controlees=n, jeux_paume_cm=A.jeux_paume(posees),
+             duree_s=round(time.time() - t0, 1))
     return (conf, doigt, f"x{k}"), r
 
 
+def tache_h2(arg):
+    """Sensibilité au vrillage du trapèze (H2 = 0° est une HYPOTHÈSE) : ±30°, arche engagée, × 1,0."""
+    from dataclasses import replace
+    torsion, doigt = arg
+    p = replace(_p(1.0), trapeze_torsion_deg=torsion)
+    A.installer(A.configurations()["engagee"])
+    try:
+        s = cm.resoudre_opposition(doigt, "L", p)
+    finally:
+        A.installer(None)
+    return (f"{torsion:+g}", doigt), {c: s[c] for c in ("exacte", "residu_cm", "face_a_face_deg", "cmc_flexion_deg",
+                                                         "cmc_abduction_deg")}
+
+
 def tache_poing(arg):
-    """Le poing de repos (`cm.poing`, sans arche : fins de course des doigts contre la paume et les voisins), posé avec
-    l'arche : interpénétrations."""
+    """Le poing de repos, aux trois longueurs. `sans_arche` : `cm.poing` (chaque doigt seul, les autres au repos).
+    Avec une arche : (a) la pose de `cm.poing` posée avec l'arche (ce que donnait la main sans arche, telle quelle) ;
+    (b) `arche_flexion.poing` (les doigts se ferment dans l'ordre, l'arche engagée). Interpénétrations et jeux."""
     conf, k = arg
     p = _p(k)
     t0 = time.time()
-    pose = cm.pose_poing(cm.poing("L", p))
+    base = cm.pose_poing(cm.poing("L", p))
     arche = None if conf == "sans_arche" else A.configurations()[conf]
-    paires, n = A.interpenetrations(A.pieces_posees(pose, arche, p))
-    return (conf, f"x{k}"), {"pose": pose, "interpenetrations": paires, "paires_controlees": n,
-                              "duree_s": round(time.time() - t0, 1)}
+    x = A.pieces_posees(base, arche, p)
+    paires, n = A.interpenetrations(x)
+    r = {"pose_cm_poing": base, "interpenetrations": paires, "paires_controlees": n}
+    if arche is None:
+        r["jeux_paume_cm"] = A.jeux_paume(x)
+    else:
+        pa = A.poing(arche, p)
+        y = A.pieces_posees(pa["pose"], arche, p)
+        q, m = A.interpenetrations(y)
+        r["poing_arche"] = {**pa, "interpenetrations": q, "paires_controlees": m, "jeux_paume_cm": A.jeux_paume(y)}
+    r["duree_s"] = round(time.time() - t0, 1)
+    return (conf, f"x{k}"), r
+
+
+def tache_repos(arg):
+    """La main au repos (pose vide), l'arche posée : interpénétrations et jeux."""
+    conf, k = arg
+    p = _p(k)
+    arche = None if conf == "sans_arche" else A.configurations()[conf]
+    x = A.pieces_posees(None, arche, p)
+    paires, n = A.interpenetrations(x)
+    return (conf, f"x{k}"), {"interpenetrations": paires, "paires_controlees": n, "jeux_paume_cm": A.jeux_paume(x)}
 
 
 def main():
@@ -88,7 +124,7 @@ def main():
                           "face_a_face_max_deg": cm.FACE_A_FACE_MAX_DEG, "longueurs": list(LONGUEURS),
                           "trapeze_torsion_deg": B5.PARAMS.trapeze_torsion_deg},
            "oppositions": {}, "poing_de_repos": {}}
-    T1 = [(c, d, k) for c in confs for d in DOIGTS for k in LONGUEURS]
+    T1 = [(c, d, k) for c in ("sans_arche", *confs) for d in DOIGTS for k in LONGUEURS]
     T2 = [(c, k) for c in ("sans_arche", *confs) for k in LONGUEURS]
     with Pool(n) as pool:
         for (c, d, k), r in pool.imap_unordered(tache_opposition, T1):
@@ -97,7 +133,14 @@ def main():
                   len(r["interpenetrations"]), flush=True)
         for (c, k), r in pool.imap_unordered(tache_poing, T2):
             out["poing_de_repos"].setdefault(c, {})[k] = r
-            print("poing", c, k, r["interpenetrations"], flush=True)
+            print("poing", c, k, r["interpenetrations"], (r.get("poing_arche") or {}).get("interpenetrations"),
+                  flush=True)
+        for (t, d), r in pool.imap_unordered(tache_h2, [(t, d) for t in (-30.0, 30.0) for d in DOIGTS]):
+            out.setdefault("sensibilite_h2_engagee_x1.0", {}).setdefault(t, {})[d] = r
+            print("h2", t, d, r["residu_cm"], flush=True)
+        for (c, k), r in pool.imap_unordered(tache_repos, T2):
+            out.setdefault("repos", {}).setdefault(c, {})[k] = r
+            print("repos", c, k, r["interpenetrations"], flush=True)
     out["duree_s"] = round(time.time() - t0, 1)
     SORTIE.write_text(json.dumps(out, ensure_ascii=False, indent=1, sort_keys=True) + "\n", encoding="utf-8")
     print(f"écrit {SORTIE} ({out['duree_s']} s)")

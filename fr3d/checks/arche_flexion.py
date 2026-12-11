@@ -147,6 +147,64 @@ def interpenetrations(posees: list, cote: str = "L") -> tuple[list[str], int]:
     return sorted(out), n_ctl
 
 
+def jeux_paume(posees: list, cote: str = "L", borne: float = 0.3) -> dict:
+    """Jeu (cm) entre les pièces de paume (trois zones, thénar) et les pièces emportées par l'arche d'une part, toute
+    pièce d'un AUTRE os (contrôlée par `interpenetrations`) d'autre part, quand il est sous `borne` : {paire: jeu}.
+    Distance sommets -> surface dans les deux sens (`distances.distance_min`) : sur deux boîtes, une distance arête
+    contre arête plus courte peut échapper — l'interpénétration, elle, est contrôlée exactement à part."""
+    from fr3d.checks.distances import distance_min
+    ex = exclusions(cote)
+    neuf = [(n, o, m, m.boite()) for n, o, m in posees if "_sq_main_paume" in n or o.endswith(("_mc_arche.L",
+                                                                                                  "_mc_arche.R"))]
+    tous = [(n, o, m, m.boite()) for n, o, m in posees]
+    out = {}
+    for na, oa, ma, ba in neuf:
+        for nb, ob, mb, bb in tous:
+            if oa == ob or na == nb or (tuple(sorted((oa, ob))) in ex and not (est_thenar(na) or est_thenar(nb))):
+                continue
+            if any(ba[1][k] + borne < bb[0][k] or bb[1][k] + borne < ba[0][k] for k in range(3)):
+                continue
+            cle = f"{min(na, nb)} / {max(na, nb)}"
+            if cle in out:
+                continue
+            d = distance_min(ma, mb, borne)[0]
+            if d < borne:
+                out[cle] = round(d, 4)
+    return dict(sorted(out.items(), key=lambda kv: kv[1]))
+
+
+def poing(arche: dict | None, p: B5.Parametres = B5.PARAMS, cote: str = "L") -> dict:
+    """Le poing de repos AVEC l'arche (§ 18.3) : `cm.poing` ferme chaque doigt seul, les autres au repos — posé ensuite
+    avec l'arche, le 5ᵉ (rotation conjointe vers le pouce) passe sous l'annulaire fermé. Ici les doigts se ferment
+    dans l'ordre (index -> auriculaire), chacun jusqu'au premier contact avec la paume (ses trois zones, posées avec
+    l'arche) ou un doigt DÉJÀ fermé, plafonné par les butées (`cm.t_max_couplage`) — même balayage que `cm.poing`
+    (pas 2°, précision 0,05°) ; la p1 ne se contrôle pas contre les pièces de l'os `main` (axe MCP partagé, comme
+    `cm.poing`), emportées ou non par l'arche. Le pouce au repos."""
+    pose = {"doigts": {}}
+    out = {}
+    main_os = {nom_os("main", cote)} | {nom_os(f"{d}_mc_arche", cote) for d in RAYONS}
+    for d in B5.DOIGTS:
+        chaine = {nom_os(f"{d}_{ph}", cote) for ph in B5.PHALANGES}
+        p1 = nom_os(f"{d}_p1", cote)
+
+        def etat(t, d=d, chaine=chaine, p1=p1):
+            x = pieces_posees({"doigts": {**pose["doigts"], d: t}}, arche, p, cote)
+            mob = [(n, m) for n, o, m in x if o in chaine and o != p1]
+            fix = [(n, m) for n, o, m in x if o not in chaine]
+            mob1 = [(n, m) for n, o, m in x if o == p1]
+            fix1 = [(n, m) for n, o, m in x if o not in chaine and o not in main_os]
+            return cm._contact(fix, mob) + cm._contact(fix1, mob1)
+        tm = cm.t_max_couplage(p)
+        tc = cm._recherche(lambda t: bool(etat(t)), tm, 2.0, 0.05)
+        fin = tm if tc is None else min(tc, tm)
+        pose["doigts"][d] = round(fin, 3)
+        out[d] = {"t_contact_deg": tc, "t_butees_deg": round(tm, 3), "t_fin_deg": round(fin, 3),
+                  "arret": "butées" if tc is None or tc >= tm else f"contact : {', '.join(etat(tc + 0.1))}"}
+    return {"pose": {"doigts": dict(pose["doigts"]), "pouce": {"cmc_flexion": 0.0, "cmc_abduction": 0.0,
+                                                               "flexion": 0.0}},
+            "doigts": out}
+
+
 def controle_signes(p: B5.Parametres = B5.PARAMS) -> dict:
     """Déplacement (u, v, w) de deux points du rayon 5 : la tête (MCP) sous la flexion seule (w > 0 : vers la paume) ;
     le point palmaire de la tête (MCP + 0,5·w) sous la rotation seule (v < 0 : vers le pouce)."""

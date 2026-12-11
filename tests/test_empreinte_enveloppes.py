@@ -227,9 +227,11 @@ def os_porteur_change(pieces, i):
 
 
 def plan_de_coupe():
-    """Le plan de coupe de la plaque de paume (méthode § 2.2) : entre le rayon 3 et le rayon 4, normal à v."""
+    """Le plan de coupe de la plaque de paume (méthode § 2.2) : normal à v. Jusqu'au § 18.3 : entre le rayon 3 et le
+    rayon 4 ; la paume y est désormais coupée (zone centrale / bande de l'annulaire, `pli_paume_cm`), aucune pièce n'y
+    est plus traversée — le plan passe donc entre le rayon 2 et le rayon 3, dans la zone centrale `paume`."""
     v = B5.repere()["v"]
-    milieu = (B5.v_doigt("majeur", B5.PARAMS) + B5.v_doigt("annulaire", B5.PARAMS)) / 2
+    milieu = (B5.v_doigt("index", B5.PARAMS) + B5.v_doigt("majeur", B5.PARAMS)) / 2
     return v, milieu
 
 

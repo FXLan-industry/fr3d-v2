@@ -1,0 +1,269 @@
+{
+ "ticket": "FR3DV2-27",
+ "section": "docs/FR3DV2-27-arche-palmaire-methode.md § 18.4",
+ "script": "fr3d/blender/planche_arche_flexion.py",
+ "blender": "4.5.9 LTS",
+ "nature": "rendu seul ; B5 non modifiée ; poses lues dans mesures_arche_flexion.json",
+ "h2_trapeze_torsion_deg": 0.0,
+ "h2": "hypothèse",
+ "facteur_longueur": 1.0,
+ "px_par_cm": 83.11,
+ "echantillons": 64,
+ "b5_au_commit_artefact": "306772b406474b90991192467cd487a992d4384b",
+ "arche": {
+  "annulaire": {
+   "flexion": 2.6500000000000004,
+   "rotation": 0.0
+  },
+  "auriculaire": {
+   "flexion": 9.67,
+   "rotation": 22.3
+  }
+ },
+ "oppositions": {
+  "index": {
+   "x": [
+    50.011,
+    11.236,
+    20.0,
+    23.066
+   ],
+   "pose": {
+    "doigts": {
+     "index": 50.011
+    },
+    "pouce": {
+     "cmc_flexion": 11.236,
+     "cmc_abduction": 20.0,
+     "flexion": 23.066
+    }
+   },
+   "residu_artefact_cm": 1e-06,
+   "residu_relu_cm": 0.000101,
+   "ecart_relecture_cm": 0.0001,
+   "exacte": true,
+   "face_a_face_deg": 87.2,
+   "interpenetrations_artefact": [],
+   "pouce": [
+    15.005549295409637,
+    -9.242418843939127,
+    67.98377253872724
+   ],
+   "cible": [
+    15.005544662475586,
+    -9.242429733276367,
+    67.9836654663086
+   ],
+   "refus": null
+  },
+  "annulaire": {
+   "x": [
+    46.062,
+    21.5,
+    20.0,
+    25.575
+   ],
+   "pose": {
+    "doigts": {
+     "annulaire": 46.062
+    },
+    "pouce": {
+     "cmc_flexion": 21.5,
+     "cmc_abduction": 20.0,
+     "flexion": 25.575
+    }
+   },
+   "residu_artefact_cm": 2.063304,
+   "residu_relu_cm": 2.063305,
+   "ecart_relecture_cm": 1e-06,
+   "exacte": false,
+   "face_a_face_deg": 88.51,
+   "interpenetrations_artefact": [],
+   "pouce": [
+    15.513925508090438,
+    -7.176595920371355,
+    68.41383872903384
+   ],
+   "cible": [
+    14.059245109558105,
+    -5.742429733276367,
+    68.12349700927734
+   ],
+   "refus": null
+  },
+  "auriculaire": {
+   "x": [
+    35.069,
+    21.5,
+    20.0,
+    25.192
+   ],
+   "pose": {
+    "doigts": {
+     "auriculaire": 35.069
+    },
+    "pouce": {
+     "cmc_flexion": 21.5,
+     "cmc_abduction": 20.0,
+     "flexion": 25.192
+    }
+   },
+   "residu_artefact_cm": 0.925908,
+   "residu_relu_cm": 0.925924,
+   "ecart_relecture_cm": 1.6e-05,
+   "exacte": false,
+   "face_a_face_deg": 82.81,
+   "interpenetrations_artefact": [],
+   "pouce": [
+    15.485016157463015,
+    -7.2209446384732345,
+    68.3813180432762
+   ],
+   "cible": [
+    15.142132759094238,
+    -6.399016380310059,
+    68.12793731689453
+   ],
+   "refus": null
+  }
+ },
+ "sensibilite_h2": {
+  "+30": {
+   "annulaire": {
+    "cmc_abduction_deg": 20.0,
+    "cmc_flexion_deg": 21.5,
+    "exacte": false,
+    "face_a_face_deg": 73.16,
+    "residu_cm": 2.111083
+   },
+   "auriculaire": {
+    "cmc_abduction_deg": 20.0,
+    "cmc_flexion_deg": 21.5,
+    "exacte": false,
+    "face_a_face_deg": 58.42,
+    "residu_cm": 0.998308
+   },
+   "index": {
+    "cmc_abduction_deg": 20.0,
+    "cmc_flexion_deg": 10.326,
+    "exacte": true,
+    "face_a_face_deg": 75.17,
+    "residu_cm": 1e-06
+   }
+  },
+  "-30": {
+   "annulaire": {
+    "cmc_abduction_deg": 20.0,
+    "cmc_flexion_deg": 21.5,
+    "exacte": false,
+    "face_a_face_deg": 120.25,
+    "residu_cm": 2.570063
+   },
+   "auriculaire": {
+    "cmc_abduction_deg": 20.0,
+    "cmc_flexion_deg": 6.927,
+    "exacte": false,
+    "face_a_face_deg": 86.85,
+    "residu_cm": 2.350017
+   },
+   "index": {
+    "cmc_abduction_deg": 20.0,
+    "cmc_flexion_deg": -21.5,
+    "exacte": false,
+    "face_a_face_deg": 96.29,
+    "residu_cm": 0.962587
+   }
+  }
+ },
+ "suit_son_os": [
+  "doigts et pouce (B5.transformations)",
+  "rayons 4 et 5 : barre, femelles MCP, bande de paume, chaîne du doigt (arche)",
+  "éminence thénar : 1er métacarpien",
+  "poignet B4 et début d'avant-bras, au repos"
+ ],
+ "cadres": {
+  "paume": {
+   "centre": [
+    -7.718593120574951,
+    -69.5393807888031
+   ],
+   "taille_cm": [
+    10.525404548645021,
+    33.551532840728754
+   ]
+  },
+  "bout": {
+   "centre": [
+    7.718593120574951,
+    -36.49072551727295
+   ],
+   "taille_cm": [
+    10.525404548645021,
+    11.7193790435791
+   ]
+  }
+ },
+ "images": {
+  "opposition_index_paume": {
+   "rendu": true,
+   "fichier": "opposition_index_paume.png",
+   "vue": "paume",
+   "resolution": [
+    875,
+    2788
+   ],
+   "duree_s": 24.9
+  },
+  "opposition_index_bout": {
+   "rendu": true,
+   "fichier": "opposition_index_bout.png",
+   "vue": "bout",
+   "resolution": [
+    875,
+    974
+   ],
+   "duree_s": 11.1
+  },
+  "opposition_annulaire_paume": {
+   "rendu": true,
+   "fichier": "opposition_annulaire_paume.png",
+   "vue": "paume",
+   "resolution": [
+    875,
+    2788
+   ],
+   "duree_s": 21.6
+  },
+  "opposition_annulaire_bout": {
+   "rendu": true,
+   "fichier": "opposition_annulaire_bout.png",
+   "vue": "bout",
+   "resolution": [
+    875,
+    974
+   ],
+   "duree_s": 8.7
+  },
+  "opposition_auriculaire_paume": {
+   "rendu": true,
+   "fichier": "opposition_auriculaire_paume.png",
+   "vue": "paume",
+   "resolution": [
+    875,
+    2788
+   ],
+   "duree_s": 24.8
+  },
+  "opposition_auriculaire_bout": {
+   "rendu": true,
+   "fichier": "opposition_auriculaire_bout.png",
+   "vue": "bout",
+   "resolution": [
+    875,
+    974
+   ],
+   "duree_s": 10.3
+  }
+ },
+ "duree_totale_s": 102.3
+}
