@@ -12,6 +12,12 @@
       "longueur_main": 18.1831,
       "debut_paume": 2.7,
       "epaisseur_paume": 1.2,
+      "pli_paume_cm": 0.3,
+      "rayon_thenar_cm": 0.35,
+      "thenar_debut_mc": 0.25,
+      "thenar_fraction_mc": 0.5,
+      "chanfrein_paume_u_cm": 1.45,
+      "chanfrein_paume_v_cm": 1.5,
       "entraxe_doigts": 1.75,
       "rayon_mc": 0.28,
       "rayons": [
@@ -78,11 +84,25 @@
         ],
         [
           "abduction",
-          25.0
+          43.0
         ],
         [
           "adduction",
           17.0
+        ]
+      ],
+      "butees_cmc5": [
+        [
+          "flexion",
+          14.67
+        ],
+        [
+          "rotation",
+          27.3
+        ],
+        [
+          "abduction",
+          4.12
         ]
       ],
       "butee_rotation_axiale_deg": null,
@@ -512,6 +532,10 @@
         "FR2_os_annulaire_p3.L"
       ],
       [
+        "FR2_os_auriculaire_mc.L",
+        "FR2_os_auriculaire_p1.L"
+      ],
+      [
         "FR2_os_auriculaire_p1.L",
         "FR2_os_auriculaire_p2.L"
       ],
@@ -572,6 +596,10 @@
       [
         "FR2_os_annulaire_p2.R",
         "FR2_os_annulaire_p3.R"
+      ],
+      [
+        "FR2_os_auriculaire_mc.R",
+        "FR2_os_auriculaire_p1.R"
       ],
       [
         "FR2_os_auriculaire_p1.R",
@@ -1191,7 +1219,7 @@
           "paires_les_plus_proches": {
             "main_avant_bras": "FR2_sq_poignet_col_main.L / FR2_sq_poignet_joue_cubitale.L",
             "poignet_corps": "FR2_sq_coude_tenon.L / D13_chest",
-            "main_corps": "FR2_sq_main_paume.L / FR2_sq_hanche_butee_flexion.L"
+            "main_corps": "FR2_sq_main_paume_auriculaire.L / FR2_sq_hanche_butee_flexion.L"
           },
           "poignet_corps_par_cible": {
             "torse": {
@@ -1361,7 +1389,7 @@
           "paires_les_plus_proches": {
             "main_avant_bras": "FR2_sq_poignet_col_main.R / FR2_sq_poignet_joue_cubitale.R",
             "poignet_corps": "FR2_sq_coude_tenon.R / D13_chest",
-            "main_corps": "FR2_sq_main_paume.R / FR2_sq_hanche_butee_flexion.R"
+            "main_corps": "FR2_sq_main_paume_auriculaire.R / FR2_sq_hanche_butee_flexion.R"
           },
           "poignet_corps_par_cible": {
             "torse": {
@@ -1577,42 +1605,42 @@
       "exacte": true,
       "residu_cm": 1e-06,
       "doigt": "index",
-      "t_index_deg": 50.011,
-      "cmc_flexion_deg": 11.236,
-      "cmc_abduction_deg": 20.0,
-      "flexion_pouce_deg": 23.066,
+      "t_index_deg": 56.47,
+      "cmc_flexion_deg": -7.159,
+      "cmc_abduction_deg": 38.0,
+      "flexion_pouce_deg": 35.521,
       "angles_index_deg": {
-        "mcp": 45.01,
-        "ipp": 50.01,
-        "ipd": 35.01
+        "mcp": 50.82,
+        "ipp": 56.47,
+        "ipd": 39.53
       },
       "angles_pouce_deg": {
-        "pouce_mcp": 23.07,
-        "pouce_ip": 30.75
+        "pouce_mcp": 35.52,
+        "pouce_ip": 47.36
       },
       "distance_bouts_cm": 0.05,
-      "face_a_face_deg": 87.2
+      "face_a_face_deg": 70.25
     },
     "R": {
       "ok": true,
       "exacte": true,
       "residu_cm": 1e-06,
       "doigt": "index",
-      "t_index_deg": 50.011,
-      "cmc_flexion_deg": 11.236,
-      "cmc_abduction_deg": 20.0,
-      "flexion_pouce_deg": 23.066,
+      "t_index_deg": 56.47,
+      "cmc_flexion_deg": -7.159,
+      "cmc_abduction_deg": 38.0,
+      "flexion_pouce_deg": 35.521,
       "angles_index_deg": {
-        "mcp": 45.01,
-        "ipp": 50.01,
-        "ipd": 35.01
+        "mcp": 50.82,
+        "ipp": 56.47,
+        "ipd": 39.53
       },
       "angles_pouce_deg": {
-        "pouce_mcp": 23.07,
-        "pouce_ip": 30.75
+        "pouce_mcp": 35.52,
+        "pouce_ip": 47.36
       },
       "distance_bouts_cm": 0.05,
-      "face_a_face_deg": 87.2
+      "face_a_face_deg": 70.25
     }
   },
   "poses": {
@@ -1706,22 +1734,22 @@
       "mains": {
         "L": {
           "doigts": {
-            "index": 50.011
+            "index": 56.47
           },
           "pouce": {
-            "cmc_flexion": 11.236,
-            "cmc_abduction": 20.0,
-            "flexion": 23.066
+            "cmc_flexion": -7.159,
+            "cmc_abduction": 38.0,
+            "flexion": 35.521
           }
         },
         "R": {
           "doigts": {
-            "index": 50.011
+            "index": 56.47
           },
           "pouce": {
-            "cmc_flexion": 11.236,
-            "cmc_abduction": 20.0,
-            "flexion": 23.066
+            "cmc_flexion": -7.159,
+            "cmc_abduction": 38.0,
+            "flexion": 35.521
           }
         }
       },
@@ -2153,8 +2181,8 @@
           },
           "par_cible": {
             "main": {
-              "cm": 1.1945,
-              "paire": "FR2_sq_main_annulaire_mcp_tenon.L / FR2_sq_main_majeur_mcp_tenon.L"
+              "cm": 1.0167,
+              "paire": "FR2_sq_main_annulaire_mcp_tenon.L / FR2_sq_main_auriculaire_mcp_joue_r.L"
             },
             "corps": {
               "cm": 0.123,
@@ -3043,8 +3071,8 @@
           },
           "par_cible": {
             "main": {
-              "cm": 1.1945,
-              "paire": "FR2_sq_main_annulaire_mcp_tenon.R / FR2_sq_main_majeur_mcp_tenon.R"
+              "cm": 1.0167,
+              "paire": "FR2_sq_main_annulaire_mcp_tenon.R / FR2_sq_main_auriculaire_mcp_joue_r.R"
             },
             "corps": {
               "cm": 0.123,
@@ -4659,6 +4687,9 @@
         "FR2_sq_main_majeur_p2.L~comparaison_b5",
         "FR2_sq_main_majeur_p3.L~comparaison_b5",
         "FR2_sq_main_paume.L~comparaison_b5",
+        "FR2_sq_main_paume_annulaire.L~comparaison_b5",
+        "FR2_sq_main_paume_auriculaire.L~comparaison_b5",
+        "FR2_sq_main_paume_thenar.L~comparaison_b5",
         "FR2_sq_main_pouce_bout.L~comparaison_b5",
         "FR2_sq_main_pouce_cmc_axe.L~comparaison_b5",
         "FR2_sq_main_pouce_cmc_bras.L~comparaison_b5",
@@ -4724,8 +4755,8 @@
           92.82,
           159.45
         ],
-        "points": 112665,
-        "sources": 593,
+        "points": 112769,
+        "sources": 599,
         "points_nommes": [
           "crane:corps_0"
         ],
@@ -4801,8 +4832,8 @@
           67.748,
           159.45
         ],
-        "points": 112665,
-        "sources": 593,
+        "points": 112769,
+        "sources": 599,
         "points_nommes": [
           "crane:corps_0"
         ],
@@ -4878,8 +4909,8 @@
           82.346,
           159.45
         ],
-        "points": 112665,
-        "sources": 593,
+        "points": 112769,
+        "sources": 599,
         "points_nommes": [
           "crane:corps_0"
         ],
@@ -4955,8 +4986,8 @@
           64.201,
           159.45
         ],
-        "points": 112665,
-        "sources": 593,
+        "points": 112769,
+        "sources": 599,
         "points_nommes": [
           "crane:corps_0"
         ],
@@ -5032,8 +5063,8 @@
           92.82,
           159.45
         ],
-        "points": 112665,
-        "sources": 593,
+        "points": 112769,
+        "sources": 599,
         "points_nommes": [
           "crane:corps_0"
         ],
@@ -5109,8 +5140,8 @@
           66.872,
           159.45
         ],
-        "points": 112665,
-        "sources": 593,
+        "points": 112769,
+        "sources": 599,
         "points_nommes": [
           "crane:corps_0"
         ],
@@ -5186,8 +5217,8 @@
           41.126,
           16.296
         ],
-        "points": 21416,
-        "sources": 129,
+        "points": 21520,
+        "sources": 132,
         "points_nommes": [
           "repere:emplacement_main_dummy13"
         ],
