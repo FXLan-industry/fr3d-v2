@@ -1,0 +1,3514 @@
+{
+ "commit": "3053e61bc2d0f45ea93fd2eeda2087bcb0b261f1",
+ "duree_s": 61.8,
+ "eventail": {
+  "k_avant_deg": 10.0,
+  "k_jeu_deg": {
+   "A": 41.0,
+   "B": 34.4,
+   "ecart_sujets": 3.7
+  },
+  "k_photo_deg": [
+   27.45,
+   30.51
+  ],
+  "k_retenu_deg": 31.0,
+  "mc1_deg": [
+   48.0,
+   39.0
+  ],
+  "modeles": {
+   "apres": 31.0,
+   "apres_bas": 27.3,
+   "apres_haut": 34.7,
+   "avant": 10.0
+  },
+  "statut": "hypothèse (HYP-ÉVENTAIL-2 : photo de Tony + estimateur B du jeu, § 24.2)"
+ },
+ "longueurs": {
+  "difference_b5_cm": 2.073,
+  "difference_tony_cm": 1.0,
+  "ecart_rapport_pct": 19.4,
+  "index_p2_cm": 2.6002,
+  "index_p2_p3_cm": 4.3639,
+  "index_p3_cm": 1.7638,
+  "longueur_main_cm": 18.1831,
+  "pouce_p1_cm": 3.5639,
+  "pouce_p1_p2_cm": 6.4368,
+  "pouce_p2_cm": 2.8729,
+  "rapport_b5": 1.475,
+  "rapport_buchholz": 1.475,
+  "rapport_tony": 1.2353,
+  "source": "b5_main.SEGMENTS_BUCHHOLZ (Buchholz, Armstrong & Goldstein 1992, Ergonomics 35(3):261-273, coefficients de longueur, centre à centre, phalange distale jusqu'au bout du doigt) × Parametres.longueur_main (18,1831 cm, longueur_main_p1.json) ; facteur du doigt entier = 1 pour le pouce et l'index (seul l'auriculaire a 1,078172)"
+ },
+ "nature": "mesure : B5 n'est pas modifié (éventail, MC1, pivot et arche installés dans le processus) ; aucune butée, aucun seuil, aucune longueur touchés ; pénétrations rapportées sans correction",
+ "photo": {
+  "estimateur_1_ligne_mediane": {
+   "angles_image_deg": {
+    "annulaire": 16.46,
+    "auriculaire": 18.42,
+    "index": -9.03,
+    "majeur": 4.4
+   },
+   "angles_vs_majeur_deg": {
+    "annulaire": -12.06,
+    "auriculaire": -14.02,
+    "index": 13.43,
+    "majeur": -0.0
+   },
+   "convergence_globale_sous_ligne_mcp_largeurs_paume": 1.41,
+   "convergence_index_auriculaire_sous_ligne_mcp_largeurs_paume": 1.65,
+   "ecart_2_5_deg": 27.45,
+   "ecart_axes_2_5_a_la_ligne_mcp_largeurs_paume": 0.81,
+   "paires": {
+    "annulaire/auriculaire": {
+     "angle_deg": 1.96,
+     "convergence_sous_ligne_mcp_largeurs_paume": 9.31
+    },
+    "index/majeur": {
+     "angle_deg": 13.43,
+     "convergence_sous_ligne_mcp_largeurs_paume": 0.95
+    },
+    "majeur/annulaire": {
+     "angle_deg": 12.06,
+     "convergence_sous_ligne_mcp_largeurs_paume": 1.07
+    }
+   },
+   "proportions_de_k": {
+    "annulaire": -0.439,
+    "auriculaire": -0.511,
+    "index": 0.489,
+    "majeur": -0.0
+   }
+  },
+  "estimateur_2_pulpe_base": {
+   "angles_image_deg": {
+    "annulaire": 16.54,
+    "auriculaire": 24.25,
+    "index": -6.26,
+    "majeur": 4.76
+   },
+   "angles_vs_majeur_deg": {
+    "annulaire": -11.78,
+    "auriculaire": -19.48,
+    "index": 11.02,
+    "majeur": -0.0
+   },
+   "convergence_globale_sous_ligne_mcp_largeurs_paume": 1.28,
+   "convergence_index_auriculaire_sous_ligne_mcp_largeurs_paume": 1.32,
+   "ecart_2_5_deg": 30.51,
+   "ecart_axes_2_5_a_la_ligne_mcp_largeurs_paume": 0.737,
+   "paires": {
+    "annulaire/auriculaire": {
+     "angle_deg": 7.71,
+     "convergence_sous_ligne_mcp_largeurs_paume": 1.82
+    },
+    "index/majeur": {
+     "angle_deg": 11.02,
+     "convergence_sous_ligne_mcp_largeurs_paume": 1.16
+    },
+    "majeur/annulaire": {
+     "angle_deg": 11.78,
+     "convergence_sous_ligne_mcp_largeurs_paume": 1.1
+    }
+   },
+   "proportions_de_k": {
+    "annulaire": -0.386,
+    "auriculaire": -0.639,
+    "index": 0.361,
+    "majeur": -0.0
+   }
+  },
+  "largeur_paume_mcp_px": 203.2,
+  "montage": "C:\\ProgramData\\Friday\\images\\c5\\c5837a14d7dc910ce12d83ca87b8d901ab2a7025c7d9b749dd46c8c5085dd149.jpg",
+  "panneaux_px": {
+   "1": [
+    6,
+    49,
+    485,
+    1081
+   ],
+   "2": [
+    491,
+    49,
+    968,
+    1081
+   ],
+   "3": [
+    975,
+    49,
+    1452,
+    1081
+   ],
+   "4": [
+    6,
+    1133,
+    485,
+    2160
+   ],
+   "5": [
+    491,
+    1133,
+    968,
+    2160
+   ],
+   "6": [
+    975,
+    1133,
+    1452,
+    2160
+   ]
+  },
+  "source": "montage de six photos de Tony, panneau 1 (main droite ouverte, paume face caméra, doigts écartés activement) ; pixels du panneau d'origine",
+  "unite": "largeur de paume aux têtes MCP (bord radial MCP2 -> bord cubital MCP5), même photo"
+ },
+ "resultats": {
+  "apres": {
+   "x0.9": {
+    "annulaire": {
+     "axes_vs_mc3_deg": {
+      "annulaire": -7.75,
+      "auriculaire": -15.5,
+      "index": 15.5,
+      "majeur": -0.0
+     },
+     "bornes_actives": [
+      "cmc_flexion = 21.5° (borne haute 21.5°)",
+      "cmc_abduction = 20° (borne haute 20°)"
+     ],
+     "cmc_abduction_deg": 20.0,
+     "cmc_flexion_deg": 21.5,
+     "duree_s": 9.4,
+     "exacte": false,
+     "face_a_face_deg": 75.35,
+     "flexion_pouce_deg": 29.259,
+     "hors_butees": [],
+     "interpenetrations": [
+      {
+       "paire": "annulaire_mc / paume",
+       "penetration_cm": 0.5949
+      },
+      {
+       "paire": "auriculaire_mcp_pont / paume",
+       "penetration_cm": 0.0499
+      }
+     ],
+     "longueurs_projetees": {
+      "index_p2_p3_3d_cm": 3.928,
+      "index_p2_p3_projete_face_cm": 3.928,
+      "pouce_p1_p2_3d_cm": 5.793,
+      "pouce_p1_p2_projete_face_cm": 5.032
+     },
+     "paires_controlees": 6672,
+     "residu_cm": 1.592611,
+     "residu_vecteur_uvw_cm": {
+      "u": 0.0025,
+      "v": -1.3793,
+      "w": -0.7961
+     },
+     "t_index_deg": 46.331
+    },
+    "auriculaire": {
+     "axes_vs_mc3_deg": {
+      "annulaire": -7.75,
+      "auriculaire": -15.5,
+      "index": 15.5,
+      "majeur": -0.0
+     },
+     "bornes_actives": [
+      "cmc_flexion = 21.5° (borne haute 21.5°)",
+      "cmc_abduction = 20° (borne haute 20°)"
+     ],
+     "cmc_abduction_deg": 20.0,
+     "cmc_flexion_deg": 21.5,
+     "duree_s": 9.1,
+     "exacte": false,
+     "face_a_face_deg": 61.12,
+     "flexion_pouce_deg": 35.172,
+     "hors_butees": [],
+     "interpenetrations": [
+      {
+       "paire": "annulaire_mc / paume",
+       "penetration_cm": 0.5949
+      },
+      {
+       "paire": "auriculaire_mcp_pont / paume",
+       "penetration_cm": 0.0499
+      }
+     ],
+     "longueurs_projetees": {
+      "index_p2_p3_3d_cm": 3.928,
+      "index_p2_p3_projete_face_cm": 3.928,
+      "pouce_p1_p2_3d_cm": 5.793,
+      "pouce_p1_p2_projete_face_cm": 5.201
+     },
+     "paires_controlees": 6672,
+     "pose_photos": {
+      "auriculaire": {
+       "ipd": 70.0,
+       "ipp": 100.0,
+       "mcp": 90.0
+      },
+      "paires": [
+       {
+        "paire": "annulaire_mc / paume",
+        "penetration_cm": 0.5949
+       },
+       {
+        "paire": "auriculaire_mcp_pont / paume",
+        "penetration_cm": 0.0499
+       }
+      ],
+      "paires_controlees": 6672
+     },
+     "recouvrement_auriculaire": {
+      "mcp_45": {
+       "ecart_w_cm": null,
+       "longueur_pouce_cm": 9.901,
+       "mcp_auriculaire_deg": 45.0,
+       "recouvrement_cm": 0.0,
+       "superpose_cm": 0.0
+      },
+      "mcp_50": {
+       "ecart_w_cm": null,
+       "longueur_pouce_cm": 9.901,
+       "mcp_auriculaire_deg": 50.0,
+       "recouvrement_cm": 0.0,
+       "superpose_cm": 0.0
+      },
+      "mcp_55": {
+       "ecart_w_cm": null,
+       "longueur_pouce_cm": 9.901,
+       "mcp_auriculaire_deg": 55.0,
+       "recouvrement_cm": 0.0,
+       "superpose_cm": 0.0
+      },
+      "mcp_60": {
+       "ecart_w_cm": null,
+       "longueur_pouce_cm": 9.901,
+       "mcp_auriculaire_deg": 60.0,
+       "recouvrement_cm": 0.0,
+       "superpose_cm": 0.0
+      },
+      "mcp_65": {
+       "ecart_w_cm": null,
+       "longueur_pouce_cm": 9.901,
+       "mcp_auriculaire_deg": 65.0,
+       "recouvrement_cm": 0.0,
+       "superpose_cm": 0.0
+      },
+      "mcp_70": {
+       "ecart_w_cm": null,
+       "longueur_pouce_cm": 9.901,
+       "mcp_auriculaire_deg": 70.0,
+       "recouvrement_cm": 0.0,
+       "superpose_cm": 0.0
+      },
+      "mcp_75": {
+       "ecart_w_cm": null,
+       "longueur_pouce_cm": 9.901,
+       "mcp_auriculaire_deg": 75.0,
+       "recouvrement_cm": 0.0,
+       "superpose_cm": 0.0
+      },
+      "mcp_80": {
+       "ecart_w_cm": null,
+       "longueur_pouce_cm": 9.901,
+       "mcp_auriculaire_deg": 80.0,
+       "recouvrement_cm": 0.0,
+       "superpose_cm": 0.0
+      },
+      "mcp_90": {
+       "ecart_w_cm": null,
+       "longueur_pouce_cm": 9.901,
+       "mcp_auriculaire_deg": 90.0,
+       "recouvrement_cm": 0.0,
+       "superpose_cm": 0.0
+      },
+      "replie_entier": {
+       "ecart_w_cm": null,
+       "ipp_ipd_deg": [
+        100.0,
+        70.0
+       ],
+       "longueur_pouce_cm": 9.901,
+       "mcp_auriculaire_deg": 90.0,
+       "recouvrement_cm": 0.0,
+       "superpose_cm": 0.0
+      }
+     },
+     "residu_cm": 1.663852,
+     "residu_vecteur_uvw_cm": {
+      "u": -0.1626,
+      "v": -1.5578,
+      "w": -0.5614
+     },
+     "t_index_deg": 35.318
+    },
+    "index": {
+     "axes_vs_mc3_deg": {
+      "annulaire": -7.75,
+      "auriculaire": -15.5,
+      "index": 15.5,
+      "majeur": -0.0
+     },
+     "bornes_actives": [
+      "cmc_abduction = 20° (borne haute 20°)"
+     ],
+     "cmc_abduction_deg": 20.0,
+     "cmc_flexion_deg": -19.363,
+     "duree_s": 15.2,
+     "exacte": true,
+     "face_a_face_deg": 82.08,
+     "flexion_pouce_deg": 48.641,
+     "hors_butees": [],
+     "interpenetrations": [
+      {
+       "paire": "annulaire_mc / paume",
+       "penetration_cm": 0.5949
+      },
+      {
+       "paire": "auriculaire_mcp_pont / paume",
+       "penetration_cm": 0.0499
+      }
+     ],
+     "longueurs_projetees": {
+      "index_p2_p3_3d_cm": 3.928,
+      "index_p2_p3_projete_face_cm": 2.273,
+      "pouce_p1_p2_3d_cm": 5.793,
+      "pouce_p1_p2_projete_face_cm": 4.553
+     },
+     "paires_controlees": 6672,
+     "residu_cm": 1e-06,
+     "residu_vecteur_uvw_cm": {
+      "u": 0.0001,
+      "v": -0.0001,
+      "w": 0.0001
+     },
+     "t_index_deg": 58.748
+    }
+   },
+   "x1": {
+    "annulaire": {
+     "axes_vs_mc3_deg": {
+      "annulaire": -7.75,
+      "auriculaire": -15.5,
+      "index": 15.5,
+      "majeur": -0.0
+     },
+     "bornes_actives": [
+      "cmc_flexion = 21.5° (borne haute 21.5°)",
+      "cmc_abduction = 20° (borne haute 20°)"
+     ],
+     "cmc_abduction_deg": 20.0,
+     "cmc_flexion_deg": 21.5,
+     "duree_s": 13.7,
+     "exacte": false,
+     "face_a_face_deg": 76.66,
+     "flexion_pouce_deg": 25.775,
+     "hors_butees": [],
+     "interpenetrations": [
+      {
+       "paire": "annulaire_mc / paume",
+       "penetration_cm": 0.5928
+      },
+      {
+       "paire": "paume / pouce_cmc_manchon",
+       "penetration_cm": 0.0
+      }
+     ],
+     "longueurs_projetees": {
+      "index_p2_p3_3d_cm": 4.364,
+      "index_p2_p3_projete_face_cm": 4.364,
+      "pouce_p1_p2_3d_cm": 6.437,
+      "pouce_p1_p2_projete_face_cm": 5.418
+     },
+     "paires_controlees": 6672,
+     "residu_cm": 1.508828,
+     "residu_vecteur_uvw_cm": {
+      "u": 0.2149,
+      "v": -1.3983,
+      "w": -0.5245
+     },
+     "t_index_deg": 48.191
+    },
+    "auriculaire": {
+     "axes_vs_mc3_deg": {
+      "annulaire": -7.75,
+      "auriculaire": -15.5,
+      "index": 15.5,
+      "majeur": -0.0
+     },
+     "bornes_actives": [
+      "cmc_flexion = 21.5° (borne haute 21.5°)",
+      "cmc_abduction = 20° (borne haute 20°)"
+     ],
+     "cmc_abduction_deg": 20.0,
+     "cmc_flexion_deg": 21.5,
+     "duree_s": 10.0,
+     "exacte": false,
+     "face_a_face_deg": 60.73,
+     "flexion_pouce_deg": 33.04,
+     "hors_butees": [],
+     "interpenetrations": [
+      {
+       "paire": "annulaire_mc / paume",
+       "penetration_cm": 0.5928
+      },
+      {
+       "paire": "paume / pouce_cmc_manchon",
+       "penetration_cm": 0.0
+      }
+     ],
+     "longueurs_projetees": {
+      "index_p2_p3_3d_cm": 4.364,
+      "index_p2_p3_projete_face_cm": 4.364,
+      "pouce_p1_p2_3d_cm": 6.437,
+      "pouce_p1_p2_projete_face_cm": 5.727
+     },
+     "paires_controlees": 6672,
+     "pose_photos": {
+      "auriculaire": {
+       "ipd": 70.0,
+       "ipp": 100.0,
+       "mcp": 90.0
+      },
+      "paires": [
+       {
+        "paire": "annulaire_mc / paume",
+        "penetration_cm": 0.5928
+       },
+       {
+        "paire": "paume / pouce_cmc_manchon",
+        "penetration_cm": 0.0
+       }
+      ],
+      "paires_controlees": 6672
+     },
+     "recouvrement_auriculaire": {
+      "mcp_45": {
+       "ecart_w_cm": null,
+       "longueur_pouce_cm": 11.001,
+       "mcp_auriculaire_deg": 45.0,
+       "recouvrement_cm": 0.0,
+       "superpose_cm": 0.0
+      },
+      "mcp_50": {
+       "ecart_w_cm": null,
+       "longueur_pouce_cm": 11.001,
+       "mcp_auriculaire_deg": 50.0,
+       "recouvrement_cm": 0.0,
+       "superpose_cm": 0.0
+      },
+      "mcp_55": {
+       "ecart_w_cm": null,
+       "longueur_pouce_cm": 11.001,
+       "mcp_auriculaire_deg": 55.0,
+       "recouvrement_cm": 0.0,
+       "superpose_cm": 0.0
+      },
+      "mcp_60": {
+       "ecart_w_cm": null,
+       "longueur_pouce_cm": 11.001,
+       "mcp_auriculaire_deg": 60.0,
+       "recouvrement_cm": 0.0,
+       "superpose_cm": 0.0
+      },
+      "mcp_65": {
+       "ecart_w_cm": null,
+       "longueur_pouce_cm": 11.001,
+       "mcp_auriculaire_deg": 65.0,
+       "recouvrement_cm": 0.0,
+       "superpose_cm": 0.0
+      },
+      "mcp_70": {
+       "ecart_w_cm": null,
+       "longueur_pouce_cm": 11.001,
+       "mcp_auriculaire_deg": 70.0,
+       "recouvrement_cm": 0.0,
+       "superpose_cm": 0.0
+      },
+      "mcp_75": {
+       "ecart_w_cm": null,
+       "longueur_pouce_cm": 11.001,
+       "mcp_auriculaire_deg": 75.0,
+       "recouvrement_cm": 0.0,
+       "superpose_cm": 0.0
+      },
+      "mcp_80": {
+       "ecart_w_cm": null,
+       "longueur_pouce_cm": 11.001,
+       "mcp_auriculaire_deg": 80.0,
+       "recouvrement_cm": 0.0,
+       "superpose_cm": 0.0
+      },
+      "mcp_90": {
+       "ecart_w_cm": null,
+       "longueur_pouce_cm": 11.001,
+       "mcp_auriculaire_deg": 90.0,
+       "recouvrement_cm": 0.0,
+       "superpose_cm": 0.0
+      },
+      "replie_entier": {
+       "ecart_w_cm": null,
+       "ipp_ipd_deg": [
+        100.0,
+        70.0
+       ],
+       "longueur_pouce_cm": 11.001,
+       "mcp_auriculaire_deg": 90.0,
+       "recouvrement_cm": 0.0,
+       "superpose_cm": 0.0
+      }
+     },
+     "recouvrement_plage": {
+      "ipd_plage_deg": [
+       0.0,
+       10.0,
+       20.0,
+       30.0,
+       40.0,
+       50.0,
+       60.0,
+       70.0
+      ],
+      "ipp_plage_deg": [
+       0.0,
+       10.0,
+       20.0,
+       30.0,
+       40.0,
+       50.0,
+       60.0,
+       70.0,
+       80.0,
+       90.0,
+       100.0
+      ],
+      "max": {
+       "pose": "ipp90_ipd70",
+       "recouvrement_cm": 0.0
+      },
+      "mcp_deg": 90.0,
+      "min": {
+       "pose": "ipp0_ipd0",
+       "recouvrement_cm": 0.0
+      },
+      "poses_au_max": [
+       "ipp0_ipd0",
+       "ipp0_ipd10",
+       "ipp0_ipd20",
+       "ipp0_ipd30",
+       "ipp0_ipd40",
+       "ipp0_ipd50",
+       "ipp0_ipd60",
+       "ipp0_ipd70",
+       "ipp100_ipd0",
+       "ipp100_ipd10",
+       "ipp100_ipd20",
+       "ipp100_ipd30",
+       "ipp100_ipd40",
+       "ipp100_ipd50",
+       "ipp100_ipd60",
+       "ipp100_ipd70",
+       "ipp10_ipd0",
+       "ipp10_ipd10",
+       "ipp10_ipd20",
+       "ipp10_ipd30",
+       "ipp10_ipd40",
+       "ipp10_ipd50",
+       "ipp10_ipd60",
+       "ipp10_ipd70",
+       "ipp20_ipd0",
+       "ipp20_ipd10",
+       "ipp20_ipd20",
+       "ipp20_ipd30",
+       "ipp20_ipd40",
+       "ipp20_ipd50",
+       "ipp20_ipd60",
+       "ipp20_ipd70",
+       "ipp30_ipd0",
+       "ipp30_ipd10",
+       "ipp30_ipd20",
+       "ipp30_ipd30",
+       "ipp30_ipd40",
+       "ipp30_ipd50",
+       "ipp30_ipd60",
+       "ipp30_ipd70",
+       "ipp40_ipd0",
+       "ipp40_ipd10",
+       "ipp40_ipd20",
+       "ipp40_ipd30",
+       "ipp40_ipd40",
+       "ipp40_ipd50",
+       "ipp40_ipd60",
+       "ipp40_ipd70",
+       "ipp50_ipd0",
+       "ipp50_ipd10",
+       "ipp50_ipd20",
+       "ipp50_ipd30",
+       "ipp50_ipd40",
+       "ipp50_ipd50",
+       "ipp50_ipd60",
+       "ipp50_ipd70",
+       "ipp60_ipd0",
+       "ipp60_ipd10",
+       "ipp60_ipd20",
+       "ipp60_ipd30",
+       "ipp60_ipd40",
+       "ipp60_ipd50",
+       "ipp60_ipd60",
+       "ipp60_ipd70",
+       "ipp70_ipd0",
+       "ipp70_ipd10",
+       "ipp70_ipd20",
+       "ipp70_ipd30",
+       "ipp70_ipd40",
+       "ipp70_ipd50",
+       "ipp70_ipd60",
+       "ipp70_ipd70",
+       "ipp80_ipd0",
+       "ipp80_ipd10",
+       "ipp80_ipd20",
+       "ipp80_ipd30",
+       "ipp80_ipd40",
+       "ipp80_ipd50",
+       "ipp80_ipd60",
+       "ipp80_ipd70",
+       "ipp90_ipd0",
+       "ipp90_ipd10",
+       "ipp90_ipd20",
+       "ipp90_ipd30",
+       "ipp90_ipd40",
+       "ipp90_ipd50",
+       "ipp90_ipd60",
+       "ipp90_ipd70"
+      ],
+      "recouvrement_cm": {
+       "ipp0_ipd0": 0.0,
+       "ipp0_ipd10": 0.0,
+       "ipp0_ipd20": 0.0,
+       "ipp0_ipd30": 0.0,
+       "ipp0_ipd40": 0.0,
+       "ipp0_ipd50": 0.0,
+       "ipp0_ipd60": 0.0,
+       "ipp0_ipd70": 0.0,
+       "ipp100_ipd0": 0.0,
+       "ipp100_ipd10": 0.0,
+       "ipp100_ipd20": 0.0,
+       "ipp100_ipd30": 0.0,
+       "ipp100_ipd40": 0.0,
+       "ipp100_ipd50": 0.0,
+       "ipp100_ipd60": 0.0,
+       "ipp100_ipd70": 0.0,
+       "ipp10_ipd0": 0.0,
+       "ipp10_ipd10": 0.0,
+       "ipp10_ipd20": 0.0,
+       "ipp10_ipd30": 0.0,
+       "ipp10_ipd40": 0.0,
+       "ipp10_ipd50": 0.0,
+       "ipp10_ipd60": 0.0,
+       "ipp10_ipd70": 0.0,
+       "ipp20_ipd0": 0.0,
+       "ipp20_ipd10": 0.0,
+       "ipp20_ipd20": 0.0,
+       "ipp20_ipd30": 0.0,
+       "ipp20_ipd40": 0.0,
+       "ipp20_ipd50": 0.0,
+       "ipp20_ipd60": 0.0,
+       "ipp20_ipd70": 0.0,
+       "ipp30_ipd0": 0.0,
+       "ipp30_ipd10": 0.0,
+       "ipp30_ipd20": 0.0,
+       "ipp30_ipd30": 0.0,
+       "ipp30_ipd40": 0.0,
+       "ipp30_ipd50": 0.0,
+       "ipp30_ipd60": 0.0,
+       "ipp30_ipd70": 0.0,
+       "ipp40_ipd0": 0.0,
+       "ipp40_ipd10": 0.0,
+       "ipp40_ipd20": 0.0,
+       "ipp40_ipd30": 0.0,
+       "ipp40_ipd40": 0.0,
+       "ipp40_ipd50": 0.0,
+       "ipp40_ipd60": 0.0,
+       "ipp40_ipd70": 0.0,
+       "ipp50_ipd0": 0.0,
+       "ipp50_ipd10": 0.0,
+       "ipp50_ipd20": 0.0,
+       "ipp50_ipd30": 0.0,
+       "ipp50_ipd40": 0.0,
+       "ipp50_ipd50": 0.0,
+       "ipp50_ipd60": 0.0,
+       "ipp50_ipd70": 0.0,
+       "ipp60_ipd0": 0.0,
+       "ipp60_ipd10": 0.0,
+       "ipp60_ipd20": 0.0,
+       "ipp60_ipd30": 0.0,
+       "ipp60_ipd40": 0.0,
+       "ipp60_ipd50": 0.0,
+       "ipp60_ipd60": 0.0,
+       "ipp60_ipd70": 0.0,
+       "ipp70_ipd0": 0.0,
+       "ipp70_ipd10": 0.0,
+       "ipp70_ipd20": 0.0,
+       "ipp70_ipd30": 0.0,
+       "ipp70_ipd40": 0.0,
+       "ipp70_ipd50": 0.0,
+       "ipp70_ipd60": 0.0,
+       "ipp70_ipd70": 0.0,
+       "ipp80_ipd0": 0.0,
+       "ipp80_ipd10": 0.0,
+       "ipp80_ipd20": 0.0,
+       "ipp80_ipd30": 0.0,
+       "ipp80_ipd40": 0.0,
+       "ipp80_ipd50": 0.0,
+       "ipp80_ipd60": 0.0,
+       "ipp80_ipd70": 0.0,
+       "ipp90_ipd0": 0.0,
+       "ipp90_ipd10": 0.0,
+       "ipp90_ipd20": 0.0,
+       "ipp90_ipd30": 0.0,
+       "ipp90_ipd40": 0.0,
+       "ipp90_ipd50": 0.0,
+       "ipp90_ipd60": 0.0,
+       "ipp90_ipd70": 0.0
+      },
+      "superpose_cm": {
+       "ipp0_ipd0": 0.0,
+       "ipp0_ipd10": 0.0,
+       "ipp0_ipd20": 0.0,
+       "ipp0_ipd30": 0.0,
+       "ipp0_ipd40": 0.0,
+       "ipp0_ipd50": 0.0,
+       "ipp0_ipd60": 0.0,
+       "ipp0_ipd70": 0.0,
+       "ipp100_ipd0": 0.0,
+       "ipp100_ipd10": 0.0,
+       "ipp100_ipd20": 0.0,
+       "ipp100_ipd30": 0.0,
+       "ipp100_ipd40": 0.0,
+       "ipp100_ipd50": 0.0,
+       "ipp100_ipd60": 0.0,
+       "ipp100_ipd70": 0.0,
+       "ipp10_ipd0": 0.0,
+       "ipp10_ipd10": 0.0,
+       "ipp10_ipd20": 0.0,
+       "ipp10_ipd30": 0.0,
+       "ipp10_ipd40": 0.0,
+       "ipp10_ipd50": 0.0,
+       "ipp10_ipd60": 0.0,
+       "ipp10_ipd70": 0.0,
+       "ipp20_ipd0": 0.0,
+       "ipp20_ipd10": 0.0,
+       "ipp20_ipd20": 0.0,
+       "ipp20_ipd30": 0.0,
+       "ipp20_ipd40": 0.0,
+       "ipp20_ipd50": 0.0,
+       "ipp20_ipd60": 0.0,
+       "ipp20_ipd70": 0.0,
+       "ipp30_ipd0": 0.0,
+       "ipp30_ipd10": 0.0,
+       "ipp30_ipd20": 0.0,
+       "ipp30_ipd30": 0.0,
+       "ipp30_ipd40": 0.0,
+       "ipp30_ipd50": 0.0,
+       "ipp30_ipd60": 0.0,
+       "ipp30_ipd70": 0.0,
+       "ipp40_ipd0": 0.0,
+       "ipp40_ipd10": 0.0,
+       "ipp40_ipd20": 0.0,
+       "ipp40_ipd30": 0.0,
+       "ipp40_ipd40": 0.0,
+       "ipp40_ipd50": 0.0,
+       "ipp40_ipd60": 0.0,
+       "ipp40_ipd70": 0.0,
+       "ipp50_ipd0": 0.0,
+       "ipp50_ipd10": 0.0,
+       "ipp50_ipd20": 0.0,
+       "ipp50_ipd30": 0.0,
+       "ipp50_ipd40": 0.0,
+       "ipp50_ipd50": 0.0,
+       "ipp50_ipd60": 0.0,
+       "ipp50_ipd70": 0.0,
+       "ipp60_ipd0": 0.0,
+       "ipp60_ipd10": 0.0,
+       "ipp60_ipd20": 0.0,
+       "ipp60_ipd30": 0.0,
+       "ipp60_ipd40": 0.0,
+       "ipp60_ipd50": 0.0,
+       "ipp60_ipd60": 0.0,
+       "ipp60_ipd70": 0.0,
+       "ipp70_ipd0": 0.0,
+       "ipp70_ipd10": 0.0,
+       "ipp70_ipd20": 0.0,
+       "ipp70_ipd30": 0.0,
+       "ipp70_ipd40": 0.0,
+       "ipp70_ipd50": 0.0,
+       "ipp70_ipd60": 0.0,
+       "ipp70_ipd70": 0.0,
+       "ipp80_ipd0": 0.0,
+       "ipp80_ipd10": 0.0,
+       "ipp80_ipd20": 0.0,
+       "ipp80_ipd30": 0.0,
+       "ipp80_ipd40": 0.0,
+       "ipp80_ipd50": 0.0,
+       "ipp80_ipd60": 0.0,
+       "ipp80_ipd70": 0.0,
+       "ipp90_ipd0": 0.0,
+       "ipp90_ipd10": 0.0,
+       "ipp90_ipd20": 0.0,
+       "ipp90_ipd30": 0.0,
+       "ipp90_ipd40": 0.0,
+       "ipp90_ipd50": 0.0,
+       "ipp90_ipd60": 0.0,
+       "ipp90_ipd70": 0.0
+      }
+     },
+     "residu_cm": 1.201549,
+     "residu_vecteur_uvw_cm": {
+      "u": 0.0548,
+      "v": -1.0784,
+      "w": -0.5271
+     },
+     "t_index_deg": 37.97
+    },
+    "index": {
+     "axes_vs_mc3_deg": {
+      "annulaire": -7.75,
+      "auriculaire": -15.5,
+      "index": 15.5,
+      "majeur": -0.0
+     },
+     "bornes_actives": [
+      "cmc_abduction = 20° (borne haute 20°)"
+     ],
+     "cmc_abduction_deg": 20.0,
+     "cmc_flexion_deg": -20.477,
+     "duree_s": 15.4,
+     "exacte": true,
+     "face_a_face_deg": 81.47,
+     "flexion_pouce_deg": 49.809,
+     "hors_butees": [],
+     "interpenetrations": [
+      {
+       "paire": "annulaire_mc / paume",
+       "penetration_cm": 0.5928
+      }
+     ],
+     "longueurs_projetees": {
+      "index_p2_p3_3d_cm": 4.364,
+      "index_p2_p3_projete_face_cm": 2.813,
+      "pouce_p1_p2_3d_cm": 6.437,
+      "pouce_p1_p2_projete_face_cm": 5.065
+     },
+     "paires_controlees": 6672,
+     "poing": {
+      "entier": {
+       "croisement_annulaire_auriculaire_cm": 0.0,
+       "paires": [
+        {
+         "paire": "annulaire_mc / paume",
+         "penetration_cm": 0.5928
+        }
+       ],
+       "paires_controlees": 6672
+      },
+      "mcp_seule": {
+       "croisement_annulaire_auriculaire_cm": 0.0,
+       "paires": [
+        {
+         "paire": "annulaire_mc / paume",
+         "penetration_cm": 0.5928
+        }
+       ],
+       "paires_controlees": 6672
+      }
+     },
+     "residu_cm": 0.0,
+     "residu_vecteur_uvw_cm": {
+      "u": -0.0,
+      "v": -0.0,
+      "w": 0.0
+     },
+     "t_index_deg": 61.329
+    }
+   },
+   "x1.1": {
+    "annulaire": {
+     "axes_vs_mc3_deg": {
+      "annulaire": -7.75,
+      "auriculaire": -15.5,
+      "index": 15.5,
+      "majeur": -0.0
+     },
+     "bornes_actives": [
+      "cmc_flexion = 21.5° (borne haute 21.5°)",
+      "cmc_abduction = 20° (borne haute 20°)"
+     ],
+     "cmc_abduction_deg": 20.0,
+     "cmc_flexion_deg": 21.5,
+     "duree_s": 14.8,
+     "exacte": false,
+     "face_a_face_deg": 78.42,
+     "flexion_pouce_deg": 25.527,
+     "hors_butees": [],
+     "interpenetrations": [
+      {
+       "paire": "annulaire_mc / paume",
+       "penetration_cm": 0.5968
+      },
+      {
+       "paire": "paume / pouce_cmc_manchon",
+       "penetration_cm": 0.0197
+      }
+     ],
+     "longueurs_projetees": {
+      "index_p2_p3_3d_cm": 4.8,
+      "index_p2_p3_projete_face_cm": 4.8,
+      "pouce_p1_p2_3d_cm": 7.08,
+      "pouce_p1_p2_projete_face_cm": 5.945
+     },
+     "paires_controlees": 6672,
+     "residu_cm": 1.407741,
+     "residu_vecteur_uvw_cm": {
+      "u": -0.2397,
+      "v": -1.2277,
+      "w": -0.6458
+     },
+     "t_index_deg": 47.422
+    },
+    "auriculaire": {
+     "axes_vs_mc3_deg": {
+      "annulaire": -7.75,
+      "auriculaire": -15.5,
+      "index": 15.5,
+      "majeur": -0.0
+     },
+     "bornes_actives": [
+      "cmc_flexion = 21.5° (borne haute 21.5°)",
+      "cmc_abduction = 20° (borne haute 20°)"
+     ],
+     "cmc_abduction_deg": 20.0,
+     "cmc_flexion_deg": 21.5,
+     "duree_s": 12.1,
+     "exacte": false,
+     "face_a_face_deg": 63.88,
+     "flexion_pouce_deg": 30.246,
+     "hors_butees": [],
+     "interpenetrations": [
+      {
+       "paire": "annulaire_mc / paume",
+       "penetration_cm": 0.5968
+      },
+      {
+       "paire": "paume / pouce_cmc_manchon",
+       "penetration_cm": 0.0197
+      }
+     ],
+     "longueurs_projetees": {
+      "index_p2_p3_3d_cm": 4.8,
+      "index_p2_p3_projete_face_cm": 4.8,
+      "pouce_p1_p2_3d_cm": 7.08,
+      "pouce_p1_p2_projete_face_cm": 6.196
+     },
+     "paires_controlees": 6672,
+     "pose_photos": {
+      "auriculaire": {
+       "ipd": 70.0,
+       "ipp": 100.0,
+       "mcp": 90.0
+      },
+      "paires": [
+       {
+        "paire": "annulaire_mc / paume",
+        "penetration_cm": 0.5968
+       },
+       {
+        "paire": "paume / pouce_cmc_manchon",
+        "penetration_cm": 0.0197
+       }
+      ],
+      "paires_controlees": 6672
+     },
+     "recouvrement_auriculaire": {
+      "mcp_45": {
+       "ecart_w_cm": null,
+       "longueur_pouce_cm": 12.101,
+       "mcp_auriculaire_deg": 45.0,
+       "recouvrement_cm": 0.0,
+       "superpose_cm": 0.0
+      },
+      "mcp_50": {
+       "ecart_w_cm": null,
+       "longueur_pouce_cm": 12.101,
+       "mcp_auriculaire_deg": 50.0,
+       "recouvrement_cm": 0.0,
+       "superpose_cm": 0.0
+      },
+      "mcp_55": {
+       "ecart_w_cm": null,
+       "longueur_pouce_cm": 12.101,
+       "mcp_auriculaire_deg": 55.0,
+       "recouvrement_cm": 0.0,
+       "superpose_cm": 0.0
+      },
+      "mcp_60": {
+       "ecart_w_cm": null,
+       "longueur_pouce_cm": 12.101,
+       "mcp_auriculaire_deg": 60.0,
+       "recouvrement_cm": 0.0,
+       "superpose_cm": 0.0
+      },
+      "mcp_65": {
+       "ecart_w_cm": null,
+       "longueur_pouce_cm": 12.101,
+       "mcp_auriculaire_deg": 65.0,
+       "recouvrement_cm": 0.0,
+       "superpose_cm": 0.0
+      },
+      "mcp_70": {
+       "ecart_w_cm": null,
+       "longueur_pouce_cm": 12.101,
+       "mcp_auriculaire_deg": 70.0,
+       "recouvrement_cm": 0.0,
+       "superpose_cm": 0.0
+      },
+      "mcp_75": {
+       "ecart_w_cm": null,
+       "longueur_pouce_cm": 12.101,
+       "mcp_auriculaire_deg": 75.0,
+       "recouvrement_cm": 0.0,
+       "superpose_cm": 0.0
+      },
+      "mcp_80": {
+       "ecart_w_cm": null,
+       "longueur_pouce_cm": 12.101,
+       "mcp_auriculaire_deg": 80.0,
+       "recouvrement_cm": 0.0,
+       "superpose_cm": 0.0
+      },
+      "mcp_90": {
+       "ecart_w_cm": null,
+       "longueur_pouce_cm": 12.101,
+       "mcp_auriculaire_deg": 90.0,
+       "recouvrement_cm": 0.0,
+       "superpose_cm": 0.0
+      },
+      "replie_entier": {
+       "ecart_w_cm": null,
+       "ipp_ipd_deg": [
+        100.0,
+        70.0
+       ],
+       "longueur_pouce_cm": 12.101,
+       "mcp_auriculaire_deg": 90.0,
+       "recouvrement_cm": 0.0,
+       "superpose_cm": 0.0
+      }
+     },
+     "residu_cm": 0.854148,
+     "residu_vecteur_uvw_cm": {
+      "u": 0.1419,
+      "v": -0.7892,
+      "w": -0.2941
+     },
+     "t_index_deg": 39.381
+    },
+    "index": {
+     "axes_vs_mc3_deg": {
+      "annulaire": -7.75,
+      "auriculaire": -15.5,
+      "index": 15.5,
+      "majeur": -0.0
+     },
+     "bornes_actives": [
+      "cmc_flexion = -21.5° (borne basse -21.5°)"
+     ],
+     "cmc_abduction_deg": 19.7,
+     "cmc_flexion_deg": -21.5,
+     "duree_s": 28.4,
+     "exacte": true,
+     "face_a_face_deg": 81.74,
+     "flexion_pouce_deg": 51.199,
+     "hors_butees": [],
+     "interpenetrations": [
+      {
+       "paire": "annulaire_mc / paume",
+       "penetration_cm": 0.5968
+      }
+     ],
+     "longueurs_projetees": {
+      "index_p2_p3_3d_cm": 4.8,
+      "index_p2_p3_projete_face_cm": 3.357,
+      "pouce_p1_p2_3d_cm": 7.08,
+      "pouce_p1_p2_projete_face_cm": 5.584
+     },
+     "paires_controlees": 6672,
+     "residu_cm": 1e-06,
+     "residu_vecteur_uvw_cm": {
+      "u": -0.0,
+      "v": -0.0,
+      "w": 0.0
+     },
+     "t_index_deg": 63.732
+    }
+   }
+  },
+  "apres_bas": {
+   "x1": {
+    "annulaire": {
+     "axes_vs_mc3_deg": {
+      "annulaire": -6.825,
+      "auriculaire": -13.65,
+      "index": 13.65,
+      "majeur": -0.0
+     },
+     "bornes_actives": [
+      "cmc_flexion = 21.5° (borne haute 21.5°)",
+      "cmc_abduction = 20° (borne haute 20°)"
+     ],
+     "cmc_abduction_deg": 20.0,
+     "cmc_flexion_deg": 21.5,
+     "duree_s": 13.0,
+     "exacte": false,
+     "face_a_face_deg": 77.04,
+     "flexion_pouce_deg": 25.908,
+     "hors_butees": [],
+     "interpenetrations": [
+      {
+       "paire": "annulaire_mc / paume",
+       "penetration_cm": 0.5614
+      },
+      {
+       "paire": "auriculaire_mcp_pont / paume",
+       "penetration_cm": 0.003
+      },
+      {
+       "paire": "paume / pouce_cmc_manchon",
+       "penetration_cm": 0.0
+      }
+     ],
+     "longueurs_projetees": {
+      "index_p2_p3_3d_cm": 4.364,
+      "index_p2_p3_projete_face_cm": 4.364,
+      "pouce_p1_p2_3d_cm": 6.437,
+      "pouce_p1_p2_projete_face_cm": 5.426
+     },
+     "paires_controlees": 6672,
+     "residu_cm": 1.385496,
+     "residu_vecteur_uvw_cm": {
+      "u": 0.1501,
+      "v": -1.2661,
+      "w": -0.5424
+     },
+     "t_index_deg": 48.114
+    },
+    "auriculaire": {
+     "axes_vs_mc3_deg": {
+      "annulaire": -6.825,
+      "auriculaire": -13.65,
+      "index": 13.65,
+      "majeur": -0.0
+     },
+     "bornes_actives": [
+      "cmc_flexion = 21.5° (borne haute 21.5°)",
+      "cmc_abduction = 20° (borne haute 20°)"
+     ],
+     "cmc_abduction_deg": 20.0,
+     "cmc_flexion_deg": 21.5,
+     "duree_s": 10.8,
+     "exacte": false,
+     "face_a_face_deg": 61.18,
+     "flexion_pouce_deg": 32.566,
+     "hors_butees": [],
+     "interpenetrations": [
+      {
+       "paire": "annulaire_mc / paume",
+       "penetration_cm": 0.5614
+      },
+      {
+       "paire": "auriculaire_mcp_pont / paume",
+       "penetration_cm": 0.003
+      },
+      {
+       "paire": "paume / pouce_cmc_manchon",
+       "penetration_cm": 0.0
+      }
+     ],
+     "longueurs_projetees": {
+      "index_p2_p3_3d_cm": 4.364,
+      "index_p2_p3_projete_face_cm": 4.364,
+      "pouce_p1_p2_3d_cm": 6.437,
+      "pouce_p1_p2_projete_face_cm": 5.713
+     },
+     "paires_controlees": 6672,
+     "pose_photos": {
+      "auriculaire": {
+       "ipd": 70.0,
+       "ipp": 100.0,
+       "mcp": 90.0
+      },
+      "paires": [
+       {
+        "paire": "annulaire_mc / paume",
+        "penetration_cm": 0.5614
+       },
+       {
+        "paire": "auriculaire_mcp_pont / paume",
+        "penetration_cm": 0.003
+       },
+       {
+        "paire": "paume / pouce_cmc_manchon",
+        "penetration_cm": 0.0
+       }
+      ],
+      "paires_controlees": 6672
+     },
+     "recouvrement_auriculaire": {
+      "mcp_45": {
+       "ecart_w_cm": null,
+       "longueur_pouce_cm": 11.001,
+       "mcp_auriculaire_deg": 45.0,
+       "recouvrement_cm": 0.0,
+       "superpose_cm": 0.0
+      },
+      "mcp_50": {
+       "ecart_w_cm": null,
+       "longueur_pouce_cm": 11.001,
+       "mcp_auriculaire_deg": 50.0,
+       "recouvrement_cm": 0.0,
+       "superpose_cm": 0.0
+      },
+      "mcp_55": {
+       "ecart_w_cm": null,
+       "longueur_pouce_cm": 11.001,
+       "mcp_auriculaire_deg": 55.0,
+       "recouvrement_cm": 0.0,
+       "superpose_cm": 0.0
+      },
+      "mcp_60": {
+       "ecart_w_cm": null,
+       "longueur_pouce_cm": 11.001,
+       "mcp_auriculaire_deg": 60.0,
+       "recouvrement_cm": 0.0,
+       "superpose_cm": 0.0
+      },
+      "mcp_65": {
+       "ecart_w_cm": null,
+       "longueur_pouce_cm": 11.001,
+       "mcp_auriculaire_deg": 65.0,
+       "recouvrement_cm": 0.0,
+       "superpose_cm": 0.0
+      },
+      "mcp_70": {
+       "ecart_w_cm": null,
+       "longueur_pouce_cm": 11.001,
+       "mcp_auriculaire_deg": 70.0,
+       "recouvrement_cm": 0.0,
+       "superpose_cm": 0.0
+      },
+      "mcp_75": {
+       "ecart_w_cm": null,
+       "longueur_pouce_cm": 11.001,
+       "mcp_auriculaire_deg": 75.0,
+       "recouvrement_cm": 0.0,
+       "superpose_cm": 0.0
+      },
+      "mcp_80": {
+       "ecart_w_cm": null,
+       "longueur_pouce_cm": 11.001,
+       "mcp_auriculaire_deg": 80.0,
+       "recouvrement_cm": 0.0,
+       "superpose_cm": 0.0
+      },
+      "mcp_90": {
+       "ecart_w_cm": null,
+       "longueur_pouce_cm": 11.001,
+       "mcp_auriculaire_deg": 90.0,
+       "recouvrement_cm": 0.0,
+       "superpose_cm": 0.0
+      },
+      "replie_entier": {
+       "ecart_w_cm": null,
+       "ipp_ipd_deg": [
+        100.0,
+        70.0
+       ],
+       "longueur_pouce_cm": 11.001,
+       "mcp_auriculaire_deg": 90.0,
+       "recouvrement_cm": 0.0,
+       "superpose_cm": 0.0
+      }
+     },
+     "recouvrement_plage": {
+      "ipd_plage_deg": [
+       0.0,
+       10.0,
+       20.0,
+       30.0,
+       40.0,
+       50.0,
+       60.0,
+       70.0
+      ],
+      "ipp_plage_deg": [
+       0.0,
+       10.0,
+       20.0,
+       30.0,
+       40.0,
+       50.0,
+       60.0,
+       70.0,
+       80.0,
+       90.0,
+       100.0
+      ],
+      "max": {
+       "pose": "ipp90_ipd70",
+       "recouvrement_cm": 0.0
+      },
+      "mcp_deg": 90.0,
+      "min": {
+       "pose": "ipp0_ipd0",
+       "recouvrement_cm": 0.0
+      },
+      "poses_au_max": [
+       "ipp0_ipd0",
+       "ipp0_ipd10",
+       "ipp0_ipd20",
+       "ipp0_ipd30",
+       "ipp0_ipd40",
+       "ipp0_ipd50",
+       "ipp0_ipd60",
+       "ipp0_ipd70",
+       "ipp100_ipd0",
+       "ipp100_ipd10",
+       "ipp100_ipd20",
+       "ipp100_ipd30",
+       "ipp100_ipd40",
+       "ipp100_ipd50",
+       "ipp100_ipd60",
+       "ipp100_ipd70",
+       "ipp10_ipd0",
+       "ipp10_ipd10",
+       "ipp10_ipd20",
+       "ipp10_ipd30",
+       "ipp10_ipd40",
+       "ipp10_ipd50",
+       "ipp10_ipd60",
+       "ipp10_ipd70",
+       "ipp20_ipd0",
+       "ipp20_ipd10",
+       "ipp20_ipd20",
+       "ipp20_ipd30",
+       "ipp20_ipd40",
+       "ipp20_ipd50",
+       "ipp20_ipd60",
+       "ipp20_ipd70",
+       "ipp30_ipd0",
+       "ipp30_ipd10",
+       "ipp30_ipd20",
+       "ipp30_ipd30",
+       "ipp30_ipd40",
+       "ipp30_ipd50",
+       "ipp30_ipd60",
+       "ipp30_ipd70",
+       "ipp40_ipd0",
+       "ipp40_ipd10",
+       "ipp40_ipd20",
+       "ipp40_ipd30",
+       "ipp40_ipd40",
+       "ipp40_ipd50",
+       "ipp40_ipd60",
+       "ipp40_ipd70",
+       "ipp50_ipd0",
+       "ipp50_ipd10",
+       "ipp50_ipd20",
+       "ipp50_ipd30",
+       "ipp50_ipd40",
+       "ipp50_ipd50",
+       "ipp50_ipd60",
+       "ipp50_ipd70",
+       "ipp60_ipd0",
+       "ipp60_ipd10",
+       "ipp60_ipd20",
+       "ipp60_ipd30",
+       "ipp60_ipd40",
+       "ipp60_ipd50",
+       "ipp60_ipd60",
+       "ipp60_ipd70",
+       "ipp70_ipd0",
+       "ipp70_ipd10",
+       "ipp70_ipd20",
+       "ipp70_ipd30",
+       "ipp70_ipd40",
+       "ipp70_ipd50",
+       "ipp70_ipd60",
+       "ipp70_ipd70",
+       "ipp80_ipd0",
+       "ipp80_ipd10",
+       "ipp80_ipd20",
+       "ipp80_ipd30",
+       "ipp80_ipd40",
+       "ipp80_ipd50",
+       "ipp80_ipd60",
+       "ipp80_ipd70",
+       "ipp90_ipd0",
+       "ipp90_ipd10",
+       "ipp90_ipd20",
+       "ipp90_ipd30",
+       "ipp90_ipd40",
+       "ipp90_ipd50",
+       "ipp90_ipd60",
+       "ipp90_ipd70"
+      ],
+      "recouvrement_cm": {
+       "ipp0_ipd0": 0.0,
+       "ipp0_ipd10": 0.0,
+       "ipp0_ipd20": 0.0,
+       "ipp0_ipd30": 0.0,
+       "ipp0_ipd40": 0.0,
+       "ipp0_ipd50": 0.0,
+       "ipp0_ipd60": 0.0,
+       "ipp0_ipd70": 0.0,
+       "ipp100_ipd0": 0.0,
+       "ipp100_ipd10": 0.0,
+       "ipp100_ipd20": 0.0,
+       "ipp100_ipd30": 0.0,
+       "ipp100_ipd40": 0.0,
+       "ipp100_ipd50": 0.0,
+       "ipp100_ipd60": 0.0,
+       "ipp100_ipd70": 0.0,
+       "ipp10_ipd0": 0.0,
+       "ipp10_ipd10": 0.0,
+       "ipp10_ipd20": 0.0,
+       "ipp10_ipd30": 0.0,
+       "ipp10_ipd40": 0.0,
+       "ipp10_ipd50": 0.0,
+       "ipp10_ipd60": 0.0,
+       "ipp10_ipd70": 0.0,
+       "ipp20_ipd0": 0.0,
+       "ipp20_ipd10": 0.0,
+       "ipp20_ipd20": 0.0,
+       "ipp20_ipd30": 0.0,
+       "ipp20_ipd40": 0.0,
+       "ipp20_ipd50": 0.0,
+       "ipp20_ipd60": 0.0,
+       "ipp20_ipd70": 0.0,
+       "ipp30_ipd0": 0.0,
+       "ipp30_ipd10": 0.0,
+       "ipp30_ipd20": 0.0,
+       "ipp30_ipd30": 0.0,
+       "ipp30_ipd40": 0.0,
+       "ipp30_ipd50": 0.0,
+       "ipp30_ipd60": 0.0,
+       "ipp30_ipd70": 0.0,
+       "ipp40_ipd0": 0.0,
+       "ipp40_ipd10": 0.0,
+       "ipp40_ipd20": 0.0,
+       "ipp40_ipd30": 0.0,
+       "ipp40_ipd40": 0.0,
+       "ipp40_ipd50": 0.0,
+       "ipp40_ipd60": 0.0,
+       "ipp40_ipd70": 0.0,
+       "ipp50_ipd0": 0.0,
+       "ipp50_ipd10": 0.0,
+       "ipp50_ipd20": 0.0,
+       "ipp50_ipd30": 0.0,
+       "ipp50_ipd40": 0.0,
+       "ipp50_ipd50": 0.0,
+       "ipp50_ipd60": 0.0,
+       "ipp50_ipd70": 0.0,
+       "ipp60_ipd0": 0.0,
+       "ipp60_ipd10": 0.0,
+       "ipp60_ipd20": 0.0,
+       "ipp60_ipd30": 0.0,
+       "ipp60_ipd40": 0.0,
+       "ipp60_ipd50": 0.0,
+       "ipp60_ipd60": 0.0,
+       "ipp60_ipd70": 0.0,
+       "ipp70_ipd0": 0.0,
+       "ipp70_ipd10": 0.0,
+       "ipp70_ipd20": 0.0,
+       "ipp70_ipd30": 0.0,
+       "ipp70_ipd40": 0.0,
+       "ipp70_ipd50": 0.0,
+       "ipp70_ipd60": 0.0,
+       "ipp70_ipd70": 0.0,
+       "ipp80_ipd0": 0.0,
+       "ipp80_ipd10": 0.0,
+       "ipp80_ipd20": 0.0,
+       "ipp80_ipd30": 0.0,
+       "ipp80_ipd40": 0.0,
+       "ipp80_ipd50": 0.0,
+       "ipp80_ipd60": 0.0,
+       "ipp80_ipd70": 0.0,
+       "ipp90_ipd0": 0.0,
+       "ipp90_ipd10": 0.0,
+       "ipp90_ipd20": 0.0,
+       "ipp90_ipd30": 0.0,
+       "ipp90_ipd40": 0.0,
+       "ipp90_ipd50": 0.0,
+       "ipp90_ipd60": 0.0,
+       "ipp90_ipd70": 0.0
+      },
+      "superpose_cm": {
+       "ipp0_ipd0": 0.0,
+       "ipp0_ipd10": 0.0,
+       "ipp0_ipd20": 0.0,
+       "ipp0_ipd30": 0.0,
+       "ipp0_ipd40": 0.0,
+       "ipp0_ipd50": 0.0,
+       "ipp0_ipd60": 0.0,
+       "ipp0_ipd70": 0.0,
+       "ipp100_ipd0": 0.0,
+       "ipp100_ipd10": 0.0,
+       "ipp100_ipd20": 0.0,
+       "ipp100_ipd30": 0.0,
+       "ipp100_ipd40": 0.0,
+       "ipp100_ipd50": 0.0,
+       "ipp100_ipd60": 0.0,
+       "ipp100_ipd70": 0.0,
+       "ipp10_ipd0": 0.0,
+       "ipp10_ipd10": 0.0,
+       "ipp10_ipd20": 0.0,
+       "ipp10_ipd30": 0.0,
+       "ipp10_ipd40": 0.0,
+       "ipp10_ipd50": 0.0,
+       "ipp10_ipd60": 0.0,
+       "ipp10_ipd70": 0.0,
+       "ipp20_ipd0": 0.0,
+       "ipp20_ipd10": 0.0,
+       "ipp20_ipd20": 0.0,
+       "ipp20_ipd30": 0.0,
+       "ipp20_ipd40": 0.0,
+       "ipp20_ipd50": 0.0,
+       "ipp20_ipd60": 0.0,
+       "ipp20_ipd70": 0.0,
+       "ipp30_ipd0": 0.0,
+       "ipp30_ipd10": 0.0,
+       "ipp30_ipd20": 0.0,
+       "ipp30_ipd30": 0.0,
+       "ipp30_ipd40": 0.0,
+       "ipp30_ipd50": 0.0,
+       "ipp30_ipd60": 0.0,
+       "ipp30_ipd70": 0.0,
+       "ipp40_ipd0": 0.0,
+       "ipp40_ipd10": 0.0,
+       "ipp40_ipd20": 0.0,
+       "ipp40_ipd30": 0.0,
+       "ipp40_ipd40": 0.0,
+       "ipp40_ipd50": 0.0,
+       "ipp40_ipd60": 0.0,
+       "ipp40_ipd70": 0.0,
+       "ipp50_ipd0": 0.0,
+       "ipp50_ipd10": 0.0,
+       "ipp50_ipd20": 0.0,
+       "ipp50_ipd30": 0.0,
+       "ipp50_ipd40": 0.0,
+       "ipp50_ipd50": 0.0,
+       "ipp50_ipd60": 0.0,
+       "ipp50_ipd70": 0.0,
+       "ipp60_ipd0": 0.0,
+       "ipp60_ipd10": 0.0,
+       "ipp60_ipd20": 0.0,
+       "ipp60_ipd30": 0.0,
+       "ipp60_ipd40": 0.0,
+       "ipp60_ipd50": 0.0,
+       "ipp60_ipd60": 0.0,
+       "ipp60_ipd70": 0.0,
+       "ipp70_ipd0": 0.0,
+       "ipp70_ipd10": 0.0,
+       "ipp70_ipd20": 0.0,
+       "ipp70_ipd30": 0.0,
+       "ipp70_ipd40": 0.0,
+       "ipp70_ipd50": 0.0,
+       "ipp70_ipd60": 0.0,
+       "ipp70_ipd70": 0.0,
+       "ipp80_ipd0": 0.0,
+       "ipp80_ipd10": 0.0,
+       "ipp80_ipd20": 0.0,
+       "ipp80_ipd30": 0.0,
+       "ipp80_ipd40": 0.0,
+       "ipp80_ipd50": 0.0,
+       "ipp80_ipd60": 0.0,
+       "ipp80_ipd70": 0.0,
+       "ipp90_ipd0": 0.0,
+       "ipp90_ipd10": 0.0,
+       "ipp90_ipd20": 0.0,
+       "ipp90_ipd30": 0.0,
+       "ipp90_ipd40": 0.0,
+       "ipp90_ipd50": 0.0,
+       "ipp90_ipd60": 0.0,
+       "ipp90_ipd70": 0.0
+      }
+     },
+     "residu_cm": 0.976201,
+     "residu_vecteur_uvw_cm": {
+      "u": 0.0297,
+      "v": -0.8553,
+      "w": -0.4696
+     },
+     "t_index_deg": 38.223
+    },
+    "index": {
+     "axes_vs_mc3_deg": {
+      "annulaire": -6.825,
+      "auriculaire": -13.65,
+      "index": 13.65,
+      "majeur": -0.0
+     },
+     "bornes_actives": [
+      "cmc_abduction = 20° (borne haute 20°)"
+     ],
+     "cmc_abduction_deg": 20.0,
+     "cmc_flexion_deg": -18.872,
+     "duree_s": 15.6,
+     "exacte": true,
+     "face_a_face_deg": 79.74,
+     "flexion_pouce_deg": 49.739,
+     "hors_butees": [],
+     "interpenetrations": [
+      {
+       "paire": "annulaire_mc / paume",
+       "penetration_cm": 0.5614
+      },
+      {
+       "paire": "auriculaire_mcp_pont / paume",
+       "penetration_cm": 0.003
+      }
+     ],
+     "longueurs_projetees": {
+      "index_p2_p3_3d_cm": 4.364,
+      "index_p2_p3_projete_face_cm": 2.84,
+      "pouce_p1_p2_3d_cm": 6.437,
+      "pouce_p1_p2_projete_face_cm": 5.102
+     },
+     "paires_controlees": 6672,
+     "poing": {
+      "entier": {
+       "croisement_annulaire_auriculaire_cm": 0.0,
+       "paires": [
+        {
+         "paire": "annulaire_mc / paume",
+         "penetration_cm": 0.5614
+        },
+        {
+         "paire": "auriculaire_mcp_pont / paume",
+         "penetration_cm": 0.003
+        }
+       ],
+       "paires_controlees": 6672
+      },
+      "mcp_seule": {
+       "croisement_annulaire_auriculaire_cm": 0.0,
+       "paires": [
+        {
+         "paire": "annulaire_mc / paume",
+         "penetration_cm": 0.5614
+        },
+        {
+         "paire": "auriculaire_mcp_pont / paume",
+         "penetration_cm": 0.003
+        }
+       ],
+       "paires_controlees": 6672
+      }
+     },
+     "residu_cm": 0.0,
+     "residu_vecteur_uvw_cm": {
+      "u": -0.0001,
+      "v": -0.0,
+      "w": -0.0
+     },
+     "t_index_deg": 61.593
+    }
+   }
+  },
+  "apres_haut": {
+   "x1": {
+    "annulaire": {
+     "axes_vs_mc3_deg": {
+      "annulaire": -8.675,
+      "auriculaire": -17.35,
+      "index": 17.35,
+      "majeur": -0.0
+     },
+     "bornes_actives": [
+      "cmc_flexion = 21.5° (borne haute 21.5°)",
+      "cmc_abduction = 20° (borne haute 20°)"
+     ],
+     "cmc_abduction_deg": 20.0,
+     "cmc_flexion_deg": 21.5,
+     "duree_s": 10.0,
+     "exacte": false,
+     "face_a_face_deg": 75.35,
+     "flexion_pouce_deg": 27.059,
+     "hors_butees": [],
+     "interpenetrations": [
+      {
+       "paire": "annulaire_mc / paume",
+       "penetration_cm": 0.5952
+      },
+      {
+       "paire": "paume / pouce_cmc_manchon",
+       "penetration_cm": 0.0
+      }
+     ],
+     "longueurs_projetees": {
+      "index_p2_p3_3d_cm": 4.364,
+      "index_p2_p3_projete_face_cm": 4.364,
+      "pouce_p1_p2_3d_cm": 6.437,
+      "pouce_p1_p2_projete_face_cm": 5.487
+     },
+     "paires_controlees": 6672,
+     "residu_cm": 1.571776,
+     "residu_vecteur_uvw_cm": {
+      "u": 0.1355,
+      "v": -1.4048,
+      "w": -0.6918
+     },
+     "t_index_deg": 47.784
+    },
+    "auriculaire": {
+     "axes_vs_mc3_deg": {
+      "annulaire": -8.675,
+      "auriculaire": -17.35,
+      "index": 17.35,
+      "majeur": -0.0
+     },
+     "bornes_actives": [
+      "cmc_flexion = 21.5° (borne haute 21.5°)",
+      "cmc_abduction = 20° (borne haute 20°)"
+     ],
+     "cmc_abduction_deg": 20.0,
+     "cmc_flexion_deg": 21.5,
+     "duree_s": 9.8,
+     "exacte": false,
+     "face_a_face_deg": 62.23,
+     "flexion_pouce_deg": 32.908,
+     "hors_butees": [],
+     "interpenetrations": [
+      {
+       "paire": "annulaire_mc / paume",
+       "penetration_cm": 0.5952
+      },
+      {
+       "paire": "paume / pouce_cmc_manchon",
+       "penetration_cm": 0.0
+      }
+     ],
+     "longueurs_projetees": {
+      "index_p2_p3_3d_cm": 4.364,
+      "index_p2_p3_projete_face_cm": 4.364,
+      "pouce_p1_p2_3d_cm": 6.437,
+      "pouce_p1_p2_projete_face_cm": 5.723
+     },
+     "paires_controlees": 6672,
+     "pose_photos": {
+      "auriculaire": {
+       "ipd": 70.0,
+       "ipp": 100.0,
+       "mcp": 90.0
+      },
+      "paires": [
+       {
+        "paire": "annulaire_mc / paume",
+        "penetration_cm": 0.5952
+       },
+       {
+        "paire": "paume / pouce_cmc_manchon",
+        "penetration_cm": 0.0
+       }
+      ],
+      "paires_controlees": 6672
+     },
+     "recouvrement_auriculaire": {
+      "mcp_45": {
+       "ecart_w_cm": null,
+       "longueur_pouce_cm": 11.001,
+       "mcp_auriculaire_deg": 45.0,
+       "recouvrement_cm": 0.0,
+       "superpose_cm": 0.0
+      },
+      "mcp_50": {
+       "ecart_w_cm": null,
+       "longueur_pouce_cm": 11.001,
+       "mcp_auriculaire_deg": 50.0,
+       "recouvrement_cm": 0.0,
+       "superpose_cm": 0.0
+      },
+      "mcp_55": {
+       "ecart_w_cm": null,
+       "longueur_pouce_cm": 11.001,
+       "mcp_auriculaire_deg": 55.0,
+       "recouvrement_cm": 0.0,
+       "superpose_cm": 0.0
+      },
+      "mcp_60": {
+       "ecart_w_cm": null,
+       "longueur_pouce_cm": 11.001,
+       "mcp_auriculaire_deg": 60.0,
+       "recouvrement_cm": 0.0,
+       "superpose_cm": 0.0
+      },
+      "mcp_65": {
+       "ecart_w_cm": null,
+       "longueur_pouce_cm": 11.001,
+       "mcp_auriculaire_deg": 65.0,
+       "recouvrement_cm": 0.0,
+       "superpose_cm": 0.0
+      },
+      "mcp_70": {
+       "ecart_w_cm": null,
+       "longueur_pouce_cm": 11.001,
+       "mcp_auriculaire_deg": 70.0,
+       "recouvrement_cm": 0.0,
+       "superpose_cm": 0.0
+      },
+      "mcp_75": {
+       "ecart_w_cm": null,
+       "longueur_pouce_cm": 11.001,
+       "mcp_auriculaire_deg": 75.0,
+       "recouvrement_cm": 0.0,
+       "superpose_cm": 0.0
+      },
+      "mcp_80": {
+       "ecart_w_cm": null,
+       "longueur_pouce_cm": 11.001,
+       "mcp_auriculaire_deg": 80.0,
+       "recouvrement_cm": 0.0,
+       "superpose_cm": 0.0
+      },
+      "mcp_90": {
+       "ecart_w_cm": null,
+       "longueur_pouce_cm": 11.001,
+       "mcp_auriculaire_deg": 90.0,
+       "recouvrement_cm": 0.0,
+       "superpose_cm": 0.0
+      },
+      "replie_entier": {
+       "ecart_w_cm": null,
+       "ipp_ipd_deg": [
+        100.0,
+        70.0
+       ],
+       "longueur_pouce_cm": 11.001,
+       "mcp_auriculaire_deg": 90.0,
+       "recouvrement_cm": 0.0,
+       "superpose_cm": 0.0
+      }
+     },
+     "recouvrement_plage": {
+      "ipd_plage_deg": [
+       0.0,
+       10.0,
+       20.0,
+       30.0,
+       40.0,
+       50.0,
+       60.0,
+       70.0
+      ],
+      "ipp_plage_deg": [
+       0.0,
+       10.0,
+       20.0,
+       30.0,
+       40.0,
+       50.0,
+       60.0,
+       70.0,
+       80.0,
+       90.0,
+       100.0
+      ],
+      "max": {
+       "pose": "ipp90_ipd70",
+       "recouvrement_cm": 0.0
+      },
+      "mcp_deg": 90.0,
+      "min": {
+       "pose": "ipp0_ipd0",
+       "recouvrement_cm": 0.0
+      },
+      "poses_au_max": [
+       "ipp0_ipd0",
+       "ipp0_ipd10",
+       "ipp0_ipd20",
+       "ipp0_ipd30",
+       "ipp0_ipd40",
+       "ipp0_ipd50",
+       "ipp0_ipd60",
+       "ipp0_ipd70",
+       "ipp100_ipd0",
+       "ipp100_ipd10",
+       "ipp100_ipd20",
+       "ipp100_ipd30",
+       "ipp100_ipd40",
+       "ipp100_ipd50",
+       "ipp100_ipd60",
+       "ipp100_ipd70",
+       "ipp10_ipd0",
+       "ipp10_ipd10",
+       "ipp10_ipd20",
+       "ipp10_ipd30",
+       "ipp10_ipd40",
+       "ipp10_ipd50",
+       "ipp10_ipd60",
+       "ipp10_ipd70",
+       "ipp20_ipd0",
+       "ipp20_ipd10",
+       "ipp20_ipd20",
+       "ipp20_ipd30",
+       "ipp20_ipd40",
+       "ipp20_ipd50",
+       "ipp20_ipd60",
+       "ipp20_ipd70",
+       "ipp30_ipd0",
+       "ipp30_ipd10",
+       "ipp30_ipd20",
+       "ipp30_ipd30",
+       "ipp30_ipd40",
+       "ipp30_ipd50",
+       "ipp30_ipd60",
+       "ipp30_ipd70",
+       "ipp40_ipd0",
+       "ipp40_ipd10",
+       "ipp40_ipd20",
+       "ipp40_ipd30",
+       "ipp40_ipd40",
+       "ipp40_ipd50",
+       "ipp40_ipd60",
+       "ipp40_ipd70",
+       "ipp50_ipd0",
+       "ipp50_ipd10",
+       "ipp50_ipd20",
+       "ipp50_ipd30",
+       "ipp50_ipd40",
+       "ipp50_ipd50",
+       "ipp50_ipd60",
+       "ipp50_ipd70",
+       "ipp60_ipd0",
+       "ipp60_ipd10",
+       "ipp60_ipd20",
+       "ipp60_ipd30",
+       "ipp60_ipd40",
+       "ipp60_ipd50",
+       "ipp60_ipd60",
+       "ipp60_ipd70",
+       "ipp70_ipd0",
+       "ipp70_ipd10",
+       "ipp70_ipd20",
+       "ipp70_ipd30",
+       "ipp70_ipd40",
+       "ipp70_ipd50",
+       "ipp70_ipd60",
+       "ipp70_ipd70",
+       "ipp80_ipd0",
+       "ipp80_ipd10",
+       "ipp80_ipd20",
+       "ipp80_ipd30",
+       "ipp80_ipd40",
+       "ipp80_ipd50",
+       "ipp80_ipd60",
+       "ipp80_ipd70",
+       "ipp90_ipd0",
+       "ipp90_ipd10",
+       "ipp90_ipd20",
+       "ipp90_ipd30",
+       "ipp90_ipd40",
+       "ipp90_ipd50",
+       "ipp90_ipd60",
+       "ipp90_ipd70"
+      ],
+      "recouvrement_cm": {
+       "ipp0_ipd0": 0.0,
+       "ipp0_ipd10": 0.0,
+       "ipp0_ipd20": 0.0,
+       "ipp0_ipd30": 0.0,
+       "ipp0_ipd40": 0.0,
+       "ipp0_ipd50": 0.0,
+       "ipp0_ipd60": 0.0,
+       "ipp0_ipd70": 0.0,
+       "ipp100_ipd0": 0.0,
+       "ipp100_ipd10": 0.0,
+       "ipp100_ipd20": 0.0,
+       "ipp100_ipd30": 0.0,
+       "ipp100_ipd40": 0.0,
+       "ipp100_ipd50": 0.0,
+       "ipp100_ipd60": 0.0,
+       "ipp100_ipd70": 0.0,
+       "ipp10_ipd0": 0.0,
+       "ipp10_ipd10": 0.0,
+       "ipp10_ipd20": 0.0,
+       "ipp10_ipd30": 0.0,
+       "ipp10_ipd40": 0.0,
+       "ipp10_ipd50": 0.0,
+       "ipp10_ipd60": 0.0,
+       "ipp10_ipd70": 0.0,
+       "ipp20_ipd0": 0.0,
+       "ipp20_ipd10": 0.0,
+       "ipp20_ipd20": 0.0,
+       "ipp20_ipd30": 0.0,
+       "ipp20_ipd40": 0.0,
+       "ipp20_ipd50": 0.0,
+       "ipp20_ipd60": 0.0,
+       "ipp20_ipd70": 0.0,
+       "ipp30_ipd0": 0.0,
+       "ipp30_ipd10": 0.0,
+       "ipp30_ipd20": 0.0,
+       "ipp30_ipd30": 0.0,
+       "ipp30_ipd40": 0.0,
+       "ipp30_ipd50": 0.0,
+       "ipp30_ipd60": 0.0,
+       "ipp30_ipd70": 0.0,
+       "ipp40_ipd0": 0.0,
+       "ipp40_ipd10": 0.0,
+       "ipp40_ipd20": 0.0,
+       "ipp40_ipd30": 0.0,
+       "ipp40_ipd40": 0.0,
+       "ipp40_ipd50": 0.0,
+       "ipp40_ipd60": 0.0,
+       "ipp40_ipd70": 0.0,
+       "ipp50_ipd0": 0.0,
+       "ipp50_ipd10": 0.0,
+       "ipp50_ipd20": 0.0,
+       "ipp50_ipd30": 0.0,
+       "ipp50_ipd40": 0.0,
+       "ipp50_ipd50": 0.0,
+       "ipp50_ipd60": 0.0,
+       "ipp50_ipd70": 0.0,
+       "ipp60_ipd0": 0.0,
+       "ipp60_ipd10": 0.0,
+       "ipp60_ipd20": 0.0,
+       "ipp60_ipd30": 0.0,
+       "ipp60_ipd40": 0.0,
+       "ipp60_ipd50": 0.0,
+       "ipp60_ipd60": 0.0,
+       "ipp60_ipd70": 0.0,
+       "ipp70_ipd0": 0.0,
+       "ipp70_ipd10": 0.0,
+       "ipp70_ipd20": 0.0,
+       "ipp70_ipd30": 0.0,
+       "ipp70_ipd40": 0.0,
+       "ipp70_ipd50": 0.0,
+       "ipp70_ipd60": 0.0,
+       "ipp70_ipd70": 0.0,
+       "ipp80_ipd0": 0.0,
+       "ipp80_ipd10": 0.0,
+       "ipp80_ipd20": 0.0,
+       "ipp80_ipd30": 0.0,
+       "ipp80_ipd40": 0.0,
+       "ipp80_ipd50": 0.0,
+       "ipp80_ipd60": 0.0,
+       "ipp80_ipd70": 0.0,
+       "ipp90_ipd0": 0.0,
+       "ipp90_ipd10": 0.0,
+       "ipp90_ipd20": 0.0,
+       "ipp90_ipd30": 0.0,
+       "ipp90_ipd40": 0.0,
+       "ipp90_ipd50": 0.0,
+       "ipp90_ipd60": 0.0,
+       "ipp90_ipd70": 0.0
+      },
+      "superpose_cm": {
+       "ipp0_ipd0": 0.0,
+       "ipp0_ipd10": 0.0,
+       "ipp0_ipd20": 0.0,
+       "ipp0_ipd30": 0.0,
+       "ipp0_ipd40": 0.0,
+       "ipp0_ipd50": 0.0,
+       "ipp0_ipd60": 0.0,
+       "ipp0_ipd70": 0.0,
+       "ipp100_ipd0": 0.0,
+       "ipp100_ipd10": 0.0,
+       "ipp100_ipd20": 0.0,
+       "ipp100_ipd30": 0.0,
+       "ipp100_ipd40": 0.0,
+       "ipp100_ipd50": 0.0,
+       "ipp100_ipd60": 0.0,
+       "ipp100_ipd70": 0.0,
+       "ipp10_ipd0": 0.0,
+       "ipp10_ipd10": 0.0,
+       "ipp10_ipd20": 0.0,
+       "ipp10_ipd30": 0.0,
+       "ipp10_ipd40": 0.0,
+       "ipp10_ipd50": 0.0,
+       "ipp10_ipd60": 0.0,
+       "ipp10_ipd70": 0.0,
+       "ipp20_ipd0": 0.0,
+       "ipp20_ipd10": 0.0,
+       "ipp20_ipd20": 0.0,
+       "ipp20_ipd30": 0.0,
+       "ipp20_ipd40": 0.0,
+       "ipp20_ipd50": 0.0,
+       "ipp20_ipd60": 0.0,
+       "ipp20_ipd70": 0.0,
+       "ipp30_ipd0": 0.0,
+       "ipp30_ipd10": 0.0,
+       "ipp30_ipd20": 0.0,
+       "ipp30_ipd30": 0.0,
+       "ipp30_ipd40": 0.0,
+       "ipp30_ipd50": 0.0,
+       "ipp30_ipd60": 0.0,
+       "ipp30_ipd70": 0.0,
+       "ipp40_ipd0": 0.0,
+       "ipp40_ipd10": 0.0,
+       "ipp40_ipd20": 0.0,
+       "ipp40_ipd30": 0.0,
+       "ipp40_ipd40": 0.0,
+       "ipp40_ipd50": 0.0,
+       "ipp40_ipd60": 0.0,
+       "ipp40_ipd70": 0.0,
+       "ipp50_ipd0": 0.0,
+       "ipp50_ipd10": 0.0,
+       "ipp50_ipd20": 0.0,
+       "ipp50_ipd30": 0.0,
+       "ipp50_ipd40": 0.0,
+       "ipp50_ipd50": 0.0,
+       "ipp50_ipd60": 0.0,
+       "ipp50_ipd70": 0.0,
+       "ipp60_ipd0": 0.0,
+       "ipp60_ipd10": 0.0,
+       "ipp60_ipd20": 0.0,
+       "ipp60_ipd30": 0.0,
+       "ipp60_ipd40": 0.0,
+       "ipp60_ipd50": 0.0,
+       "ipp60_ipd60": 0.0,
+       "ipp60_ipd70": 0.0,
+       "ipp70_ipd0": 0.0,
+       "ipp70_ipd10": 0.0,
+       "ipp70_ipd20": 0.0,
+       "ipp70_ipd30": 0.0,
+       "ipp70_ipd40": 0.0,
+       "ipp70_ipd50": 0.0,
+       "ipp70_ipd60": 0.0,
+       "ipp70_ipd70": 0.0,
+       "ipp80_ipd0": 0.0,
+       "ipp80_ipd10": 0.0,
+       "ipp80_ipd20": 0.0,
+       "ipp80_ipd30": 0.0,
+       "ipp80_ipd40": 0.0,
+       "ipp80_ipd50": 0.0,
+       "ipp80_ipd60": 0.0,
+       "ipp80_ipd70": 0.0,
+       "ipp90_ipd0": 0.0,
+       "ipp90_ipd10": 0.0,
+       "ipp90_ipd20": 0.0,
+       "ipp90_ipd30": 0.0,
+       "ipp90_ipd40": 0.0,
+       "ipp90_ipd50": 0.0,
+       "ipp90_ipd60": 0.0,
+       "ipp90_ipd70": 0.0
+      }
+     },
+     "residu_cm": 1.461324,
+     "residu_vecteur_uvw_cm": {
+      "u": 0.0543,
+      "v": -1.3735,
+      "w": -0.4961
+     },
+     "t_index_deg": 37.399
+    },
+    "index": {
+     "axes_vs_mc3_deg": {
+      "annulaire": -8.675,
+      "auriculaire": -17.35,
+      "index": 17.35,
+      "majeur": -0.0
+     },
+     "bornes_actives": [
+      "cmc_flexion = -21.5° (borne basse -21.5°)"
+     ],
+     "cmc_abduction_deg": 19.149,
+     "cmc_flexion_deg": -21.5,
+     "duree_s": 30.2,
+     "exacte": true,
+     "face_a_face_deg": 83.7,
+     "flexion_pouce_deg": 49.494,
+     "hors_butees": [],
+     "interpenetrations": [
+      {
+       "paire": "annulaire_mc / paume",
+       "penetration_cm": 0.5952
+      }
+     ],
+     "longueurs_projetees": {
+      "index_p2_p3_3d_cm": 4.364,
+      "index_p2_p3_projete_face_cm": 2.754,
+      "pouce_p1_p2_3d_cm": 6.437,
+      "pouce_p1_p2_projete_face_cm": 5.028
+     },
+     "paires_controlees": 6672,
+     "poing": {
+      "entier": {
+       "croisement_annulaire_auriculaire_cm": 0.0,
+       "paires": [
+        {
+         "paire": "annulaire_mc / paume",
+         "penetration_cm": 0.5952
+        }
+       ],
+       "paires_controlees": 6672
+      },
+      "mcp_seule": {
+       "croisement_annulaire_auriculaire_cm": 0.0,
+       "paires": [
+        {
+         "paire": "annulaire_mc / paume",
+         "penetration_cm": 0.5952
+        }
+       ],
+       "paires_controlees": 6672
+      }
+     },
+     "residu_cm": 1e-06,
+     "residu_vecteur_uvw_cm": {
+      "u": 0.0,
+      "v": -0.0,
+      "w": 0.0
+     },
+     "t_index_deg": 60.778
+    }
+   }
+  },
+  "avant": {
+   "x0.9": {
+    "annulaire": {
+     "axes_vs_mc3_deg": {
+      "annulaire": -2.5,
+      "auriculaire": -5.0,
+      "index": 5.0,
+      "majeur": -0.0
+     },
+     "bornes_actives": [
+      "cmc_flexion = 21.5° (borne haute 21.5°)",
+      "cmc_abduction = 20° (borne haute 20°)"
+     ],
+     "cmc_abduction_deg": 20.0,
+     "cmc_flexion_deg": 21.5,
+     "duree_s": 13.1,
+     "exacte": false,
+     "face_a_face_deg": 79.52,
+     "flexion_pouce_deg": 26.165,
+     "hors_butees": [],
+     "interpenetrations": [
+      {
+       "paire": "annulaire_mc / paume",
+       "penetration_cm": 0.3964
+      },
+      {
+       "paire": "auriculaire_mc / paume",
+       "penetration_cm": 0.2213
+      },
+      {
+       "paire": "auriculaire_mcp_joue_r / paume",
+       "penetration_cm": 0.1834
+      },
+      {
+       "paire": "auriculaire_mcp_pont / paume",
+       "penetration_cm": 0.2789
+      },
+      {
+       "paire": "index_mc / paume",
+       "penetration_cm": 0.4461
+      }
+     ],
+     "longueurs_projetees": {
+      "index_p2_p3_3d_cm": 3.928,
+      "index_p2_p3_projete_face_cm": 3.928,
+      "pouce_p1_p2_3d_cm": 5.793,
+      "pouce_p1_p2_projete_face_cm": 4.896
+     },
+     "paires_controlees": 6672,
+     "residu_cm": 1.072393,
+     "residu_vecteur_uvw_cm": {
+      "u": 0.1339,
+      "v": -0.9715,
+      "w": -0.434
+     },
+     "t_index_deg": 47.613
+    },
+    "auriculaire": {
+     "axes_vs_mc3_deg": {
+      "annulaire": -2.5,
+      "auriculaire": -5.0,
+      "index": 5.0,
+      "majeur": -0.0
+     },
+     "bornes_actives": [
+      "cmc_flexion = 21.5° (borne haute 21.5°)",
+      "cmc_abduction = 20° (borne haute 20°)"
+     ],
+     "cmc_abduction_deg": 20.0,
+     "cmc_flexion_deg": 21.5,
+     "duree_s": 13.6,
+     "exacte": false,
+     "face_a_face_deg": 66.29,
+     "flexion_pouce_deg": 30.509,
+     "hors_butees": [],
+     "interpenetrations": [
+      {
+       "paire": "annulaire_mc / paume",
+       "penetration_cm": 0.3964
+      },
+      {
+       "paire": "auriculaire_mc / paume",
+       "penetration_cm": 0.2213
+      },
+      {
+       "paire": "auriculaire_mcp_joue_r / paume",
+       "penetration_cm": 0.1834
+      },
+      {
+       "paire": "auriculaire_mcp_pont / paume",
+       "penetration_cm": 0.2789
+      },
+      {
+       "paire": "index_mc / paume",
+       "penetration_cm": 0.4461
+      }
+     ],
+     "longueurs_projetees": {
+      "index_p2_p3_3d_cm": 3.928,
+      "index_p2_p3_projete_face_cm": 3.928,
+      "pouce_p1_p2_3d_cm": 5.793,
+      "pouce_p1_p2_projete_face_cm": 5.078
+     },
+     "paires_controlees": 6672,
+     "pose_photos": {
+      "auriculaire": {
+       "ipd": 0.0,
+       "ipp": 0.0,
+       "mcp": 90.0
+      },
+      "paires": [
+       {
+        "paire": "annulaire_mc / paume",
+        "penetration_cm": 0.3964
+       },
+       {
+        "paire": "auriculaire_mc / paume",
+        "penetration_cm": 0.2213
+       },
+       {
+        "paire": "auriculaire_mcp_joue_r / paume",
+        "penetration_cm": 0.1834
+       },
+       {
+        "paire": "auriculaire_mcp_pont / paume",
+        "penetration_cm": 0.2789
+       },
+       {
+        "paire": "index_mc / paume",
+        "penetration_cm": 0.4461
+       }
+      ],
+      "paires_controlees": 6672
+     },
+     "recouvrement_auriculaire": {
+      "mcp_45": {
+       "ecart_w_cm": null,
+       "longueur_pouce_cm": 9.901,
+       "mcp_auriculaire_deg": 45.0,
+       "recouvrement_cm": 0.0,
+       "superpose_cm": 0.0
+      },
+      "mcp_50": {
+       "ecart_w_cm": null,
+       "longueur_pouce_cm": 9.901,
+       "mcp_auriculaire_deg": 50.0,
+       "recouvrement_cm": 0.0,
+       "superpose_cm": 0.0
+      },
+      "mcp_55": {
+       "ecart_w_cm": null,
+       "longueur_pouce_cm": 9.901,
+       "mcp_auriculaire_deg": 55.0,
+       "recouvrement_cm": 0.0,
+       "superpose_cm": 0.0
+      },
+      "mcp_60": {
+       "ecart_w_cm": [
+        -0.466,
+        -0.444
+       ],
+       "longueur_pouce_cm": 9.901,
+       "mcp_auriculaire_deg": 60.0,
+       "recouvrement_cm": 0.0,
+       "superpose_cm": 0.1
+      },
+      "mcp_65": {
+       "ecart_w_cm": null,
+       "longueur_pouce_cm": 9.901,
+       "mcp_auriculaire_deg": 65.0,
+       "recouvrement_cm": 0.0,
+       "superpose_cm": 0.0
+      },
+      "mcp_70": {
+       "ecart_w_cm": null,
+       "longueur_pouce_cm": 9.901,
+       "mcp_auriculaire_deg": 70.0,
+       "recouvrement_cm": 0.0,
+       "superpose_cm": 0.0
+      },
+      "mcp_75": {
+       "ecart_w_cm": null,
+       "longueur_pouce_cm": 9.901,
+       "mcp_auriculaire_deg": 75.0,
+       "recouvrement_cm": 0.0,
+       "superpose_cm": 0.0
+      },
+      "mcp_80": {
+       "ecart_w_cm": null,
+       "longueur_pouce_cm": 9.901,
+       "mcp_auriculaire_deg": 80.0,
+       "recouvrement_cm": 0.0,
+       "superpose_cm": 0.0
+      },
+      "mcp_90": {
+       "ecart_w_cm": null,
+       "longueur_pouce_cm": 9.901,
+       "mcp_auriculaire_deg": 90.0,
+       "recouvrement_cm": 0.0,
+       "superpose_cm": 0.0
+      },
+      "replie_entier": {
+       "ecart_w_cm": null,
+       "ipp_ipd_deg": [
+        100.0,
+        70.0
+       ],
+       "longueur_pouce_cm": 9.901,
+       "mcp_auriculaire_deg": 90.0,
+       "recouvrement_cm": 0.0,
+       "superpose_cm": 0.0
+      }
+     },
+     "residu_cm": 0.445049,
+     "residu_vecteur_uvw_cm": {
+      "u": -0.0346,
+      "v": -0.4372,
+      "w": -0.0759
+     },
+     "t_index_deg": 37.621
+    },
+    "index": {
+     "axes_vs_mc3_deg": {
+      "annulaire": -2.5,
+      "auriculaire": -5.0,
+      "index": 5.0,
+      "majeur": -0.0
+     },
+     "bornes_actives": [
+      "cmc_abduction = 20° (borne haute 20°)"
+     ],
+     "cmc_abduction_deg": 20.0,
+     "cmc_flexion_deg": -8.843,
+     "duree_s": 19.7,
+     "exacte": true,
+     "face_a_face_deg": 71.54,
+     "flexion_pouce_deg": 46.461,
+     "hors_butees": [],
+     "interpenetrations": [
+      {
+       "paire": "annulaire_mc / paume",
+       "penetration_cm": 0.3964
+      },
+      {
+       "paire": "auriculaire_mc / paume",
+       "penetration_cm": 0.2213
+      },
+      {
+       "paire": "auriculaire_mcp_joue_r / paume",
+       "penetration_cm": 0.1834
+      },
+      {
+       "paire": "auriculaire_mcp_pont / paume",
+       "penetration_cm": 0.2789
+      },
+      {
+       "paire": "index_mc / paume",
+       "penetration_cm": 0.4461
+      }
+     ],
+     "longueurs_projetees": {
+      "index_p2_p3_3d_cm": 3.928,
+      "index_p2_p3_projete_face_cm": 2.346,
+      "pouce_p1_p2_3d_cm": 5.793,
+      "pouce_p1_p2_projete_face_cm": 4.742
+     },
+     "paires_controlees": 6672,
+     "residu_cm": 0.0,
+     "residu_vecteur_uvw_cm": {
+      "u": -0.0001,
+      "v": -0.0,
+      "w": -0.0
+     },
+     "t_index_deg": 59.443
+    }
+   },
+   "x1": {
+    "annulaire": {
+     "axes_vs_mc3_deg": {
+      "annulaire": -2.5,
+      "auriculaire": -5.0,
+      "index": 5.0,
+      "majeur": -0.0
+     },
+     "bornes_actives": [
+      "cmc_flexion = 21.5° (borne haute 21.5°)",
+      "cmc_abduction = 20° (borne haute 20°)"
+     ],
+     "cmc_abduction_deg": 20.0,
+     "cmc_flexion_deg": 21.5,
+     "duree_s": 15.8,
+     "exacte": false,
+     "face_a_face_deg": 79.61,
+     "flexion_pouce_deg": 24.361,
+     "hors_butees": [],
+     "interpenetrations": [
+      {
+       "paire": "annulaire_mc / paume",
+       "penetration_cm": 0.396
+      },
+      {
+       "paire": "auriculaire_mc / paume",
+       "penetration_cm": 0.1312
+      },
+      {
+       "paire": "auriculaire_mcp_joue_r / paume",
+       "penetration_cm": 0.1473
+      },
+      {
+       "paire": "auriculaire_mcp_pont / paume",
+       "penetration_cm": 0.1957
+      },
+      {
+       "paire": "index_mc / paume",
+       "penetration_cm": 0.445
+      },
+      {
+       "paire": "paume / pouce_cmc_manchon",
+       "penetration_cm": 0.0
+      }
+     ],
+     "longueurs_projetees": {
+      "index_p2_p3_3d_cm": 4.364,
+      "index_p2_p3_projete_face_cm": 4.364,
+      "pouce_p1_p2_3d_cm": 6.437,
+      "pouce_p1_p2_projete_face_cm": 5.336
+     },
+     "paires_controlees": 6672,
+     "residu_cm": 0.925312,
+     "residu_vecteur_uvw_cm": {
+      "u": 0.1647,
+      "v": -0.8454,
+      "w": -0.3382
+     },
+     "t_index_deg": 48.815
+    },
+    "auriculaire": {
+     "axes_vs_mc3_deg": {
+      "annulaire": -2.5,
+      "auriculaire": -5.0,
+      "index": 5.0,
+      "majeur": -0.0
+     },
+     "bornes_actives": [
+      "cmc_abduction = 20° (borne haute 20°)"
+     ],
+     "cmc_abduction_deg": 20.0,
+     "cmc_flexion_deg": 21.347,
+     "duree_s": 33.4,
+     "exacte": true,
+     "face_a_face_deg": 67.23,
+     "flexion_pouce_deg": 28.949,
+     "hors_butees": [],
+     "interpenetrations": [
+      {
+       "paire": "annulaire_mc / paume",
+       "penetration_cm": 0.396
+      },
+      {
+       "paire": "auriculaire_mc / paume",
+       "penetration_cm": 0.1312
+      },
+      {
+       "paire": "auriculaire_mcp_joue_r / paume",
+       "penetration_cm": 0.1473
+      },
+      {
+       "paire": "auriculaire_mcp_pont / paume",
+       "penetration_cm": 0.1957
+      },
+      {
+       "paire": "index_mc / paume",
+       "penetration_cm": 0.445
+      },
+      {
+       "paire": "paume / pouce_cmc_manchon",
+       "penetration_cm": 0.0009
+      }
+     ],
+     "longueurs_projetees": {
+      "index_p2_p3_3d_cm": 4.364,
+      "index_p2_p3_projete_face_cm": 4.364,
+      "pouce_p1_p2_3d_cm": 6.437,
+      "pouce_p1_p2_projete_face_cm": 5.573
+     },
+     "paires_controlees": 6672,
+     "pose_photos": {
+      "auriculaire": {
+       "ipd": 0.0,
+       "ipp": 0.0,
+       "mcp": 90.0
+      },
+      "paires": [
+       {
+        "paire": "annulaire_mc / paume",
+        "penetration_cm": 0.396
+       },
+       {
+        "paire": "auriculaire_mc / paume",
+        "penetration_cm": 0.1312
+       },
+       {
+        "paire": "auriculaire_mcp_joue_r / paume",
+        "penetration_cm": 0.1473
+       },
+       {
+        "paire": "auriculaire_mcp_pont / paume",
+        "penetration_cm": 0.1957
+       },
+       {
+        "paire": "index_mc / paume",
+        "penetration_cm": 0.445
+       },
+       {
+        "paire": "paume / pouce_cmc_manchon",
+        "penetration_cm": 0.0009
+       }
+      ],
+      "paires_controlees": 6672
+     },
+     "recouvrement_auriculaire": {
+      "mcp_45": {
+       "ecart_w_cm": null,
+       "longueur_pouce_cm": 11.001,
+       "mcp_auriculaire_deg": 45.0,
+       "recouvrement_cm": 0.0,
+       "superpose_cm": 0.0
+      },
+      "mcp_50": {
+       "ecart_w_cm": null,
+       "longueur_pouce_cm": 11.001,
+       "mcp_auriculaire_deg": 50.0,
+       "recouvrement_cm": 0.0,
+       "superpose_cm": 0.0
+      },
+      "mcp_55": {
+       "ecart_w_cm": null,
+       "longueur_pouce_cm": 11.001,
+       "mcp_auriculaire_deg": 55.0,
+       "recouvrement_cm": 0.0,
+       "superpose_cm": 0.0
+      },
+      "mcp_60": {
+       "ecart_w_cm": [
+        0.365,
+        0.429
+       ],
+       "longueur_pouce_cm": 11.001,
+       "mcp_auriculaire_deg": 60.0,
+       "recouvrement_cm": 0.26,
+       "superpose_cm": 0.26
+      },
+      "mcp_65": {
+       "ecart_w_cm": [
+        -0.761,
+        -0.509
+       ],
+       "longueur_pouce_cm": 11.001,
+       "mcp_auriculaire_deg": 65.0,
+       "recouvrement_cm": 0.0,
+       "superpose_cm": 0.45
+      },
+      "mcp_70": {
+       "ecart_w_cm": null,
+       "longueur_pouce_cm": 11.001,
+       "mcp_auriculaire_deg": 70.0,
+       "recouvrement_cm": 0.0,
+       "superpose_cm": 0.0
+      },
+      "mcp_75": {
+       "ecart_w_cm": null,
+       "longueur_pouce_cm": 11.001,
+       "mcp_auriculaire_deg": 75.0,
+       "recouvrement_cm": 0.0,
+       "superpose_cm": 0.0
+      },
+      "mcp_80": {
+       "ecart_w_cm": null,
+       "longueur_pouce_cm": 11.001,
+       "mcp_auriculaire_deg": 80.0,
+       "recouvrement_cm": 0.0,
+       "superpose_cm": 0.0
+      },
+      "mcp_90": {
+       "ecart_w_cm": null,
+       "longueur_pouce_cm": 11.001,
+       "mcp_auriculaire_deg": 90.0,
+       "recouvrement_cm": 0.0,
+       "superpose_cm": 0.0
+      },
+      "replie_entier": {
+       "ecart_w_cm": null,
+       "ipp_ipd_deg": [
+        100.0,
+        70.0
+       ],
+       "longueur_pouce_cm": 11.001,
+       "mcp_auriculaire_deg": 90.0,
+       "recouvrement_cm": 0.0,
+       "superpose_cm": 0.0
+      }
+     },
+     "recouvrement_plage": {
+      "ipd_plage_deg": [
+       0.0,
+       10.0,
+       20.0,
+       30.0,
+       40.0,
+       50.0,
+       60.0,
+       70.0
+      ],
+      "ipp_plage_deg": [
+       0.0,
+       10.0,
+       20.0,
+       30.0,
+       40.0,
+       50.0,
+       60.0,
+       70.0,
+       80.0,
+       90.0,
+       100.0
+      ],
+      "max": {
+       "pose": "ipp90_ipd70",
+       "recouvrement_cm": 0.0
+      },
+      "mcp_deg": 90.0,
+      "min": {
+       "pose": "ipp0_ipd0",
+       "recouvrement_cm": 0.0
+      },
+      "poses_au_max": [
+       "ipp0_ipd0",
+       "ipp0_ipd10",
+       "ipp0_ipd20",
+       "ipp0_ipd30",
+       "ipp0_ipd40",
+       "ipp0_ipd50",
+       "ipp0_ipd60",
+       "ipp0_ipd70",
+       "ipp100_ipd0",
+       "ipp100_ipd10",
+       "ipp100_ipd20",
+       "ipp100_ipd30",
+       "ipp100_ipd40",
+       "ipp100_ipd50",
+       "ipp100_ipd60",
+       "ipp100_ipd70",
+       "ipp10_ipd0",
+       "ipp10_ipd10",
+       "ipp10_ipd20",
+       "ipp10_ipd30",
+       "ipp10_ipd40",
+       "ipp10_ipd50",
+       "ipp10_ipd60",
+       "ipp10_ipd70",
+       "ipp20_ipd0",
+       "ipp20_ipd10",
+       "ipp20_ipd20",
+       "ipp20_ipd30",
+       "ipp20_ipd40",
+       "ipp20_ipd50",
+       "ipp20_ipd60",
+       "ipp20_ipd70",
+       "ipp30_ipd0",
+       "ipp30_ipd10",
+       "ipp30_ipd20",
+       "ipp30_ipd30",
+       "ipp30_ipd40",
+       "ipp30_ipd50",
+       "ipp30_ipd60",
+       "ipp30_ipd70",
+       "ipp40_ipd0",
+       "ipp40_ipd10",
+       "ipp40_ipd20",
+       "ipp40_ipd30",
+       "ipp40_ipd40",
+       "ipp40_ipd50",
+       "ipp40_ipd60",
+       "ipp40_ipd70",
+       "ipp50_ipd0",
+       "ipp50_ipd10",
+       "ipp50_ipd20",
+       "ipp50_ipd30",
+       "ipp50_ipd40",
+       "ipp50_ipd50",
+       "ipp50_ipd60",
+       "ipp50_ipd70",
+       "ipp60_ipd0",
+       "ipp60_ipd10",
+       "ipp60_ipd20",
+       "ipp60_ipd30",
+       "ipp60_ipd40",
+       "ipp60_ipd50",
+       "ipp60_ipd60",
+       "ipp60_ipd70",
+       "ipp70_ipd0",
+       "ipp70_ipd10",
+       "ipp70_ipd20",
+       "ipp70_ipd30",
+       "ipp70_ipd40",
+       "ipp70_ipd50",
+       "ipp70_ipd60",
+       "ipp70_ipd70",
+       "ipp80_ipd0",
+       "ipp80_ipd10",
+       "ipp80_ipd20",
+       "ipp80_ipd30",
+       "ipp80_ipd40",
+       "ipp80_ipd50",
+       "ipp80_ipd60",
+       "ipp80_ipd70",
+       "ipp90_ipd0",
+       "ipp90_ipd10",
+       "ipp90_ipd20",
+       "ipp90_ipd30",
+       "ipp90_ipd40",
+       "ipp90_ipd50",
+       "ipp90_ipd60",
+       "ipp90_ipd70"
+      ],
+      "recouvrement_cm": {
+       "ipp0_ipd0": 0.0,
+       "ipp0_ipd10": 0.0,
+       "ipp0_ipd20": 0.0,
+       "ipp0_ipd30": 0.0,
+       "ipp0_ipd40": 0.0,
+       "ipp0_ipd50": 0.0,
+       "ipp0_ipd60": 0.0,
+       "ipp0_ipd70": 0.0,
+       "ipp100_ipd0": 0.0,
+       "ipp100_ipd10": 0.0,
+       "ipp100_ipd20": 0.0,
+       "ipp100_ipd30": 0.0,
+       "ipp100_ipd40": 0.0,
+       "ipp100_ipd50": 0.0,
+       "ipp100_ipd60": 0.0,
+       "ipp100_ipd70": 0.0,
+       "ipp10_ipd0": 0.0,
+       "ipp10_ipd10": 0.0,
+       "ipp10_ipd20": 0.0,
+       "ipp10_ipd30": 0.0,
+       "ipp10_ipd40": 0.0,
+       "ipp10_ipd50": 0.0,
+       "ipp10_ipd60": 0.0,
+       "ipp10_ipd70": 0.0,
+       "ipp20_ipd0": 0.0,
+       "ipp20_ipd10": 0.0,
+       "ipp20_ipd20": 0.0,
+       "ipp20_ipd30": 0.0,
+       "ipp20_ipd40": 0.0,
+       "ipp20_ipd50": 0.0,
+       "ipp20_ipd60": 0.0,
+       "ipp20_ipd70": 0.0,
+       "ipp30_ipd0": 0.0,
+       "ipp30_ipd10": 0.0,
+       "ipp30_ipd20": 0.0,
+       "ipp30_ipd30": 0.0,
+       "ipp30_ipd40": 0.0,
+       "ipp30_ipd50": 0.0,
+       "ipp30_ipd60": 0.0,
+       "ipp30_ipd70": 0.0,
+       "ipp40_ipd0": 0.0,
+       "ipp40_ipd10": 0.0,
+       "ipp40_ipd20": 0.0,
+       "ipp40_ipd30": 0.0,
+       "ipp40_ipd40": 0.0,
+       "ipp40_ipd50": 0.0,
+       "ipp40_ipd60": 0.0,
+       "ipp40_ipd70": 0.0,
+       "ipp50_ipd0": 0.0,
+       "ipp50_ipd10": 0.0,
+       "ipp50_ipd20": 0.0,
+       "ipp50_ipd30": 0.0,
+       "ipp50_ipd40": 0.0,
+       "ipp50_ipd50": 0.0,
+       "ipp50_ipd60": 0.0,
+       "ipp50_ipd70": 0.0,
+       "ipp60_ipd0": 0.0,
+       "ipp60_ipd10": 0.0,
+       "ipp60_ipd20": 0.0,
+       "ipp60_ipd30": 0.0,
+       "ipp60_ipd40": 0.0,
+       "ipp60_ipd50": 0.0,
+       "ipp60_ipd60": 0.0,
+       "ipp60_ipd70": 0.0,
+       "ipp70_ipd0": 0.0,
+       "ipp70_ipd10": 0.0,
+       "ipp70_ipd20": 0.0,
+       "ipp70_ipd30": 0.0,
+       "ipp70_ipd40": 0.0,
+       "ipp70_ipd50": 0.0,
+       "ipp70_ipd60": 0.0,
+       "ipp70_ipd70": 0.0,
+       "ipp80_ipd0": 0.0,
+       "ipp80_ipd10": 0.0,
+       "ipp80_ipd20": 0.0,
+       "ipp80_ipd30": 0.0,
+       "ipp80_ipd40": 0.0,
+       "ipp80_ipd50": 0.0,
+       "ipp80_ipd60": 0.0,
+       "ipp80_ipd70": 0.0,
+       "ipp90_ipd0": 0.0,
+       "ipp90_ipd10": 0.0,
+       "ipp90_ipd20": 0.0,
+       "ipp90_ipd30": 0.0,
+       "ipp90_ipd40": 0.0,
+       "ipp90_ipd50": 0.0,
+       "ipp90_ipd60": 0.0,
+       "ipp90_ipd70": 0.0
+      },
+      "superpose_cm": {
+       "ipp0_ipd0": 0.0,
+       "ipp0_ipd10": 0.0,
+       "ipp0_ipd20": 0.0,
+       "ipp0_ipd30": 0.0,
+       "ipp0_ipd40": 0.0,
+       "ipp0_ipd50": 0.0,
+       "ipp0_ipd60": 0.0,
+       "ipp0_ipd70": 0.0,
+       "ipp100_ipd0": 0.0,
+       "ipp100_ipd10": 0.0,
+       "ipp100_ipd20": 0.0,
+       "ipp100_ipd30": 0.0,
+       "ipp100_ipd40": 0.0,
+       "ipp100_ipd50": 0.0,
+       "ipp100_ipd60": 0.0,
+       "ipp100_ipd70": 0.0,
+       "ipp10_ipd0": 0.0,
+       "ipp10_ipd10": 0.0,
+       "ipp10_ipd20": 0.0,
+       "ipp10_ipd30": 0.0,
+       "ipp10_ipd40": 0.0,
+       "ipp10_ipd50": 0.0,
+       "ipp10_ipd60": 0.0,
+       "ipp10_ipd70": 0.0,
+       "ipp20_ipd0": 0.0,
+       "ipp20_ipd10": 0.0,
+       "ipp20_ipd20": 0.0,
+       "ipp20_ipd30": 0.0,
+       "ipp20_ipd40": 0.0,
+       "ipp20_ipd50": 0.0,
+       "ipp20_ipd60": 0.0,
+       "ipp20_ipd70": 0.0,
+       "ipp30_ipd0": 0.0,
+       "ipp30_ipd10": 0.0,
+       "ipp30_ipd20": 0.0,
+       "ipp30_ipd30": 0.0,
+       "ipp30_ipd40": 0.0,
+       "ipp30_ipd50": 0.0,
+       "ipp30_ipd60": 0.0,
+       "ipp30_ipd70": 0.0,
+       "ipp40_ipd0": 0.0,
+       "ipp40_ipd10": 0.0,
+       "ipp40_ipd20": 0.0,
+       "ipp40_ipd30": 0.0,
+       "ipp40_ipd40": 0.0,
+       "ipp40_ipd50": 0.0,
+       "ipp40_ipd60": 0.0,
+       "ipp40_ipd70": 0.0,
+       "ipp50_ipd0": 0.0,
+       "ipp50_ipd10": 0.0,
+       "ipp50_ipd20": 0.0,
+       "ipp50_ipd30": 0.0,
+       "ipp50_ipd40": 0.0,
+       "ipp50_ipd50": 0.0,
+       "ipp50_ipd60": 0.0,
+       "ipp50_ipd70": 0.0,
+       "ipp60_ipd0": 0.0,
+       "ipp60_ipd10": 0.0,
+       "ipp60_ipd20": 0.0,
+       "ipp60_ipd30": 0.0,
+       "ipp60_ipd40": 0.0,
+       "ipp60_ipd50": 0.0,
+       "ipp60_ipd60": 0.0,
+       "ipp60_ipd70": 0.0,
+       "ipp70_ipd0": 0.0,
+       "ipp70_ipd10": 0.0,
+       "ipp70_ipd20": 0.0,
+       "ipp70_ipd30": 0.0,
+       "ipp70_ipd40": 0.0,
+       "ipp70_ipd50": 0.0,
+       "ipp70_ipd60": 0.0,
+       "ipp70_ipd70": 0.0,
+       "ipp80_ipd0": 0.0,
+       "ipp80_ipd10": 0.0,
+       "ipp80_ipd20": 0.0,
+       "ipp80_ipd30": 0.0,
+       "ipp80_ipd40": 0.0,
+       "ipp80_ipd50": 0.0,
+       "ipp80_ipd60": 0.0,
+       "ipp80_ipd70": 0.0,
+       "ipp90_ipd0": 0.0,
+       "ipp90_ipd10": 0.0,
+       "ipp90_ipd20": 0.0,
+       "ipp90_ipd30": 0.0,
+       "ipp90_ipd40": 0.0,
+       "ipp90_ipd50": 0.0,
+       "ipp90_ipd60": 0.0,
+       "ipp90_ipd70": 0.0
+      }
+     },
+     "residu_cm": 1e-06,
+     "residu_vecteur_uvw_cm": {
+      "u": -0.0,
+      "v": -0.0,
+      "w": -0.0
+     },
+     "t_index_deg": 39.081
+    },
+    "index": {
+     "axes_vs_mc3_deg": {
+      "annulaire": -2.5,
+      "auriculaire": -5.0,
+      "index": 5.0,
+      "majeur": -0.0
+     },
+     "bornes_actives": [
+      "cmc_abduction = 20° (borne haute 20°)"
+     ],
+     "cmc_abduction_deg": 20.0,
+     "cmc_flexion_deg": -10.586,
+     "duree_s": 20.3,
+     "exacte": true,
+     "face_a_face_deg": 71.26,
+     "flexion_pouce_deg": 47.946,
+     "hors_butees": [],
+     "interpenetrations": [
+      {
+       "paire": "annulaire_mc / paume",
+       "penetration_cm": 0.396
+      },
+      {
+       "paire": "auriculaire_mc / paume",
+       "penetration_cm": 0.1312
+      },
+      {
+       "paire": "auriculaire_mcp_joue_r / paume",
+       "penetration_cm": 0.1473
+      },
+      {
+       "paire": "auriculaire_mcp_pont / paume",
+       "penetration_cm": 0.1957
+      },
+      {
+       "paire": "index_mc / paume",
+       "penetration_cm": 0.445
+      }
+     ],
+     "longueurs_projetees": {
+      "index_p2_p3_3d_cm": 4.364,
+      "index_p2_p3_projete_face_cm": 2.88,
+      "pouce_p1_p2_3d_cm": 6.437,
+      "pouce_p1_p2_projete_face_cm": 5.262
+     },
+     "paires_controlees": 6672,
+     "poing": {
+      "entier": {
+       "croisement_annulaire_auriculaire_cm": 0.0509,
+       "paires": [
+        {
+         "paire": "annulaire_mc / paume",
+         "penetration_cm": 0.396
+        },
+        {
+         "paire": "annulaire_p2 / auriculaire_ipp_joue_r",
+         "penetration_cm": 0.0467
+        },
+        {
+         "paire": "annulaire_p2 / auriculaire_p2",
+         "penetration_cm": 0.0509
+        },
+        {
+         "paire": "annulaire_p3 / auriculaire_p2",
+         "penetration_cm": 0.0
+        },
+        {
+         "paire": "auriculaire_mc / paume",
+         "penetration_cm": 0.1312
+        },
+        {
+         "paire": "auriculaire_mcp_joue_r / paume",
+         "penetration_cm": 0.1473
+        },
+        {
+         "paire": "auriculaire_mcp_pont / paume",
+         "penetration_cm": 0.1957
+        },
+        {
+         "paire": "index_mc / paume",
+         "penetration_cm": 0.445
+        }
+       ],
+       "paires_controlees": 6672
+      },
+      "mcp_seule": {
+       "croisement_annulaire_auriculaire_cm": 0.1489,
+       "paires": [
+        {
+         "paire": "annulaire_mc / paume",
+         "penetration_cm": 0.396
+        },
+        {
+         "paire": "annulaire_p2 / auriculaire_ipp_joue_r",
+         "penetration_cm": 0.0467
+        },
+        {
+         "paire": "annulaire_p2 / auriculaire_p2",
+         "penetration_cm": 0.1489
+        },
+        {
+         "paire": "auriculaire_mc / paume",
+         "penetration_cm": 0.1312
+        },
+        {
+         "paire": "auriculaire_mcp_joue_r / paume",
+         "penetration_cm": 0.1473
+        },
+        {
+         "paire": "auriculaire_mcp_pont / paume",
+         "penetration_cm": 0.1957
+        },
+        {
+         "paire": "index_mc / paume",
+         "penetration_cm": 0.445
+        }
+       ],
+       "paires_controlees": 6672
+      }
+     },
+     "residu_cm": 1e-06,
+     "residu_vecteur_uvw_cm": {
+      "u": 0.0,
+      "v": 0.0,
+      "w": -0.0
+     },
+     "t_index_deg": 61.975
+    }
+   },
+   "x1.1": {
+    "annulaire": {
+     "axes_vs_mc3_deg": {
+      "annulaire": -2.5,
+      "auriculaire": -5.0,
+      "index": 5.0,
+      "majeur": -0.0
+     },
+     "bornes_actives": [
+      "cmc_flexion = 21.5° (borne haute 21.5°)",
+      "cmc_abduction = 20° (borne haute 20°)"
+     ],
+     "cmc_abduction_deg": 20.0,
+     "cmc_flexion_deg": 21.5,
+     "duree_s": 15.9,
+     "exacte": false,
+     "face_a_face_deg": 82.18,
+     "flexion_pouce_deg": 22.947,
+     "hors_butees": [],
+     "interpenetrations": [
+      {
+       "paire": "annulaire_mc / paume",
+       "penetration_cm": 0.397
+      },
+      {
+       "paire": "auriculaire_mc / paume",
+       "penetration_cm": 0.0411
+      },
+      {
+       "paire": "auriculaire_mcp_joue_r / paume",
+       "penetration_cm": 0.1119
+      },
+      {
+       "paire": "auriculaire_mcp_pont / paume",
+       "penetration_cm": 0.1056
+      },
+      {
+       "paire": "index_mc / paume",
+       "penetration_cm": 0.4024
+      },
+      {
+       "paire": "paume / pouce_cmc_manchon",
+       "penetration_cm": 0.0197
+      }
+     ],
+     "longueurs_projetees": {
+      "index_p2_p3_3d_cm": 4.8,
+      "index_p2_p3_projete_face_cm": 4.8,
+      "pouce_p1_p2_3d_cm": 7.08,
+      "pouce_p1_p2_projete_face_cm": 5.771
+     },
+     "paires_controlees": 6672,
+     "residu_cm": 0.813815,
+     "residu_vecteur_uvw_cm": {
+      "u": -0.1861,
+      "v": -0.7392,
+      "w": -0.2852
+     },
+     "t_index_deg": 48.343
+    },
+    "auriculaire": {
+     "axes_vs_mc3_deg": {
+      "annulaire": -2.5,
+      "auriculaire": -5.0,
+      "index": 5.0,
+      "majeur": -0.0
+     },
+     "bornes_actives": [
+      "cmc_abduction = 20° (borne haute 20°)"
+     ],
+     "cmc_abduction_deg": 20.0,
+     "cmc_flexion_deg": 17.966,
+     "duree_s": 28.1,
+     "exacte": true,
+     "face_a_face_deg": 65.14,
+     "flexion_pouce_deg": 30.154,
+     "hors_butees": [],
+     "interpenetrations": [
+      {
+       "paire": "annulaire_mc / paume",
+       "penetration_cm": 0.397
+      },
+      {
+       "paire": "auriculaire_mc / paume",
+       "penetration_cm": 0.0411
+      },
+      {
+       "paire": "auriculaire_mcp_joue_r / paume",
+       "penetration_cm": 0.1119
+      },
+      {
+       "paire": "auriculaire_mcp_pont / paume",
+       "penetration_cm": 0.1056
+      },
+      {
+       "paire": "index_mc / paume",
+       "penetration_cm": 0.4024
+      },
+      {
+       "paire": "paume / pouce_cmc_manchon",
+       "penetration_cm": 0.0493
+      }
+     ],
+     "longueurs_projetees": {
+      "index_p2_p3_3d_cm": 4.8,
+      "index_p2_p3_projete_face_cm": 4.8,
+      "pouce_p1_p2_3d_cm": 7.08,
+      "pouce_p1_p2_projete_face_cm": 6.059
+     },
+     "paires_controlees": 6672,
+     "pose_photos": {
+      "auriculaire": {
+       "ipd": 0.0,
+       "ipp": 0.0,
+       "mcp": 90.0
+      },
+      "paires": [
+       {
+        "paire": "annulaire_mc / paume",
+        "penetration_cm": 0.397
+       },
+       {
+        "paire": "auriculaire_mc / paume",
+        "penetration_cm": 0.0411
+       },
+       {
+        "paire": "auriculaire_mcp_joue_r / paume",
+        "penetration_cm": 0.1119
+       },
+       {
+        "paire": "auriculaire_mcp_pont / paume",
+        "penetration_cm": 0.1056
+       },
+       {
+        "paire": "index_mc / paume",
+        "penetration_cm": 0.4024
+       },
+       {
+        "paire": "paume / pouce_cmc_manchon",
+        "penetration_cm": 0.0493
+       }
+      ],
+      "paires_controlees": 6672
+     },
+     "recouvrement_auriculaire": {
+      "mcp_45": {
+       "ecart_w_cm": null,
+       "longueur_pouce_cm": 12.101,
+       "mcp_auriculaire_deg": 45.0,
+       "recouvrement_cm": 0.0,
+       "superpose_cm": 0.0
+      },
+      "mcp_50": {
+       "ecart_w_cm": null,
+       "longueur_pouce_cm": 12.101,
+       "mcp_auriculaire_deg": 50.0,
+       "recouvrement_cm": 0.0,
+       "superpose_cm": 0.0
+      },
+      "mcp_55": {
+       "ecart_w_cm": null,
+       "longueur_pouce_cm": 12.101,
+       "mcp_auriculaire_deg": 55.0,
+       "recouvrement_cm": 0.0,
+       "superpose_cm": 0.0
+      },
+      "mcp_60": {
+       "ecart_w_cm": null,
+       "longueur_pouce_cm": 12.101,
+       "mcp_auriculaire_deg": 60.0,
+       "recouvrement_cm": 0.0,
+       "superpose_cm": 0.0
+      },
+      "mcp_65": {
+       "ecart_w_cm": [
+        -0.225,
+        0.035
+       ],
+       "longueur_pouce_cm": 12.101,
+       "mcp_auriculaire_deg": 65.0,
+       "recouvrement_cm": 0.07,
+       "superpose_cm": 0.46
+      },
+      "mcp_70": {
+       "ecart_w_cm": [
+        -1.05,
+        -1.017
+       ],
+       "longueur_pouce_cm": 12.101,
+       "mcp_auriculaire_deg": 70.0,
+       "recouvrement_cm": 0.0,
+       "superpose_cm": 0.23
+      },
+      "mcp_75": {
+       "ecart_w_cm": null,
+       "longueur_pouce_cm": 12.101,
+       "mcp_auriculaire_deg": 75.0,
+       "recouvrement_cm": 0.0,
+       "superpose_cm": 0.0
+      },
+      "mcp_80": {
+       "ecart_w_cm": null,
+       "longueur_pouce_cm": 12.101,
+       "mcp_auriculaire_deg": 80.0,
+       "recouvrement_cm": 0.0,
+       "superpose_cm": 0.0
+      },
+      "mcp_90": {
+       "ecart_w_cm": null,
+       "longueur_pouce_cm": 12.101,
+       "mcp_auriculaire_deg": 90.0,
+       "recouvrement_cm": 0.0,
+       "superpose_cm": 0.0
+      },
+      "replie_entier": {
+       "ecart_w_cm": null,
+       "ipp_ipd_deg": [
+        100.0,
+        70.0
+       ],
+       "longueur_pouce_cm": 12.101,
+       "mcp_auriculaire_deg": 90.0,
+       "recouvrement_cm": 0.0,
+       "superpose_cm": 0.0
+      }
+     },
+     "residu_cm": 1e-06,
+     "residu_vecteur_uvw_cm": {
+      "u": 0.0,
+      "v": 0.0001,
+      "w": 0.0
+     },
+     "t_index_deg": 40.745
+    },
+    "index": {
+     "axes_vs_mc3_deg": {
+      "annulaire": -2.5,
+      "auriculaire": -5.0,
+      "index": 5.0,
+      "majeur": -0.0
+     },
+     "bornes_actives": [
+      "cmc_abduction = 20° (borne haute 20°)"
+     ],
+     "cmc_abduction_deg": 20.0,
+     "cmc_flexion_deg": -12.318,
+     "duree_s": 20.2,
+     "exacte": true,
+     "face_a_face_deg": 71.9,
+     "flexion_pouce_deg": 49.71,
+     "hors_butees": [],
+     "interpenetrations": [
+      {
+       "paire": "annulaire_mc / paume",
+       "penetration_cm": 0.397
+      },
+      {
+       "paire": "auriculaire_mc / paume",
+       "penetration_cm": 0.0411
+      },
+      {
+       "paire": "auriculaire_mcp_joue_r / paume",
+       "penetration_cm": 0.1119
+      },
+      {
+       "paire": "auriculaire_mcp_pont / paume",
+       "penetration_cm": 0.1056
+      },
+      {
+       "paire": "index_mc / paume",
+       "penetration_cm": 0.4024
+      }
+     ],
+     "longueurs_projetees": {
+      "index_p2_p3_3d_cm": 4.8,
+      "index_p2_p3_projete_face_cm": 3.428,
+      "pouce_p1_p2_3d_cm": 7.08,
+      "pouce_p1_p2_projete_face_cm": 5.786
+     },
+     "paires_controlees": 6672,
+     "residu_cm": 1e-06,
+     "residu_vecteur_uvw_cm": {
+      "u": 0.0001,
+      "v": 0.0,
+      "w": 0.0001
+     },
+     "t_index_deg": 64.439
+    }
+   }
+  }
+ },
+ "section": "docs/FR3DV2-27-arche-palmaire-methode.md § 24",
+ "ticket": "FR3DV2-27"
+}
