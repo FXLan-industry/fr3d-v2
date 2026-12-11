@@ -3173,7 +3173,11 @@ d'atteinte, gain par butée, modèle § 24. Aucune étiquette sur le modèle.
 
 ---
 
-## 26. La deuxième pose cible, la cible corrigée, la circumduction du pouce, l'arche transversale — lecture seule
+## 26. La deuxième pose cible, la cible corrigée, la circumduction du pouce, l'arche transversale — geste atteignable avec l'arche de MC5, calculé, pas encore construit (lecture seule)
+
+> **Correction du titre (§ 27, Tony)** : « geste obtenu » était trop fort. Tout ce qui touche à l'arche dans ce § 26
+> est un **calcul en mémoire** ; le recouvrement de **0,60 cm** n'a jamais été un résultat du modèle commité. La
+> construction est au § 27.
 
 **Cadre** (Tony, suite de la même session) : lecture seule ; aucune longueur, butée, seuil ni test modifié ; les
 pénétrations se rapportent. Outil : `python -m fr3d.checks.mesure_kapandji10_suite` (596 s + `--reste`) ->
@@ -3489,3 +3493,187 @@ CMC à ≈ 48°), ou en dépassant Buffi (1,7 × : 0,22 cm, toujours pas de cont
   tests/test_checks.py tests/test_pouce_enroule.py tests/test_eventail.py tests/test_pivot_mobile.py
   tests/test_arche_flexion.py tests/test_axes_crisco.py` : **86 passed, 4 xfailed, 1 failed** — l'échec est le même,
   antérieur (`test_toute_scene_qui_monte_b5_est_couverte` sur `planche_oppositions_arche`, depuis 58e84cd).
+
+---
+
+## 27. Construction : abduction de CMC du pouce à 43°, paume en trois zones, MC5 mobile
+
+**Cadre** (décisions de Pepper, Tony : « on construit ») : (1) abduction de CMC du pouce à 43° ; (2) paume en trois
+zones reprise de `e89bd2b`, rayon de MC5 mobile à sa CMC aux amplitudes de Buffi 2013, plaque découpée pour le manchon
+de CMC ; (3) MC4 fixe, rotation de 8,44° comprise ; (4) partage 26,5 / 26,5 de la flexion de CMC inchangé — **HYPOTHÈSE
+NON SOURCÉE (HYP-PARTAGE-FE)**. Garde-fous : poing vert, k = 31°, MC1 48 / 39°, pivot mobile, +w 0,2 cm, marges, seuils
+et planchers inchangés. Mesures : `python -m fr3d.checks.mesure_construction_s27 <sortie.json>` lancé **sur deux
+arbres** (avant = `fdaf1cd`, worktree détaché, les nouveaux scripts copiés ; après = la tête) — même code de mesure.
+
+**Anomalie, en tête** : **43° n'est pas une valeur de Cooney 1981.** Cooney (JBJS Am 63(9) : 1371-1381, PMID
+7320028) publie un **ARC** de 42° d'abduction-adduction, pas 43° depuis un neutre. 43° est la valeur qui, dans B5,
+donne le contact de la pose 2 (§ 26.2 : 25 + 18). L'adduction restant à 17°, **l'arc de B5 vaut 60°** (> 42°). Appliqué
+tel que décidé, écrit tel quel dans le code (`Parametres.butees_cmc`) ; les tests qui vérifiaient l'arc de Cooney et la
+règle A0 + 5 du § 18.1 sont passés en échec attendu **avec cette raison** (`test_arc_d_abduction_adduction_de_cooney`,
+`test_partage_des_arcs_autour_du_neutre`, `test_partage_abduction_25_17_regle_stricte_sans_loi`, `test_b5_inchange`).
+
+### 27.1 L'abduction à 43° (rouge, puis vert)
+
+- **Rouge** (`tests/test_construction_s27.py::test_pose2_contact_dans_les_butees`, `fr3d.checks.pose2_pouce_annulaire` :
+  annulaire MCP 90°, IPP / IPD 0, pouce dans ses butées, grille 7⁴ + motifs ; contact ≤ 0,05 cm) sur `fdaf1cd` :
+  **1,3897 cm**, CMC 26,5 / 25,0° (deux butées), MCP 18,40°, IP 54,87°, P1 / plan palmaire 40,5°.
+- **Vert** (`b6c5aeb`) : **0,0038 cm**, **CMC 26,5° / 43,0°, MCP 2,04°, IP 52,23°**, P1 55,3° (photo : 54,5°).
+  « Contact » = sommets les plus proches à 0,004 cm : **les pulpes se recouvrent** — `annulaire_ipd_joue_r / pouce_p2`
+  0,077, `annulaire_p3 / pouce_p2` 0,074, `annulaire_p3 / pouce_bout` 0,067, `annulaire_ipd_tenon / pouce_p2` 0,066,
+  `annulaire_ipd_tenon / pouce_bout` 0,050, `annulaire_ipd_joue_r / pouce_bout` 0,002 cm (pulpe contre pulpe, aucune
+  autre paire).
+- **Ce que la butée plus large déplace** :
+  - balayage du pouce (B5 seul, CMC {−26,5 ; 0 ; 26,5} × abduction {−17 ; 0 ; 25 ; 34 ; 43} × MCP / IP {0 ; max},
+    `fr3d.checks.balayage_abduction_cmc`) : seule paire, avant comme après, `paume / pouce_cmc_manchon` 0,0243 cm (coin
+    26,5 / 25) ; **aucune pénétration aux abductions 34° et 43°** ;
+  - balayage complet du domaine (grille 9 × 13, avant le découpage) : dans le modèle du § 24, la plaque / manchon
+    monte de 0,090 à **0,110 cm** (CMC 13,25 / 43°) — c'est ce que la découpe du § 27.2 supprime ;
+  - **la pince bouge** (le solveur va au bord du domaine réduit, 43 − 5 = 38°) : × 1,0 abduction 20 -> **38°**, flexion
+    11,24 -> −7,16°, face à face 87,2 -> 70,3°, exacte ; marge 5,00° (`test_marge_lue_sur_la_pince_retenue` vert) ;
+  - **oppositions** (B5 seul, × 1,0) : annulaire 1,774 -> **0,464 cm**, auriculaire 2,396 -> **1,442 cm** ; dans le
+    modèle du § 24 : annulaire 1,509 -> **exacte**, auriculaire 1,202 -> **exacte** ;
+  - **le pivot mobile ne bouge pas** : son amplitude était lue sur l'opposition vers l'annulaire au coin (21,5° ;
+    butée d'abduction − 5) et aurait suivi la butée (1,116 -> 1,294 cm) ; la pose de calage est **figée à α = 20°**
+    (`pivot_mobile.ABDUCTION_CALAGE_PIVOT_DEG`) : 1,116 cm, `test_amplitude_hypothese` vert.
+
+### 27.2 La paume en trois zones, MC5 mobile, la plaque découpée
+
+- **Reprise de `e89bd2b`** (`wip-fr3dv2-27-paume-trois-zones`) sur la tête, pas de merge : le code de `b5_main`
+  réappliqué à la main (la tête avait bougé : 27 commits), `arche_flexion` (`jeux_paume`, `poing`) et
+  `test_empreinte_enveloppes` (plan de coupe entre les rayons 2 et 3) par `git apply` du diff du commit ; **artefacts,
+  planche et tests du WIP non repris** (ils lisaient un `mesures_arche_flexion.json` du WIP, « rien ne se traverse
+  n'est pas encore prouvé »). Zones : `paume` (centrale, fixe, MC2 / MC3), `paume_annulaire`, `paume_auriculaire`
+  (os `main`, emportées par leur rayon dans `arche_flexion.pieces_posees`), `paume_thenar` (os `pouce_mc`), pli 0,3 cm.
+- **MC5 mobile à sa CMC** : `arche_flexion.rigide_rayon(..., deviation)` porte maintenant l'abduction-adduction de la
+  CMC (autour de +w, tête vers le pouce), en plus de la flexion et de la rotation ; `DOMAINE_MC5_DEG` = **flexion
+  0-14,67°, rotation 0-27,30°, abduction 0-11,37°** (Buffi 2013, tableau 1, un sujet) ; `arche_mc5()` refuse un angle
+  hors domaine. **Le degré de liberté vit dans `arche_flexion`** (comme l'arche du § 18.2) : B5 n'a toujours pas d'os de
+  métacarpien 5 (voir § 27.6).
+- **MC4 fixe, vérifié dans le code** : `arche_mc5()` ne contient que `auriculaire` ; aucune flexion ni rotation de MC4
+  n'est ouverte (`test_mc4_fixe_mc5_mobile_aux_amplitudes_de_buffi`). **Réserve** : la configuration `engagee` du § 18.2,
+  que le modèle du § 24 installe, fléchit toujours la CMC 4 de 2,65° (non touchée : le § 24 ne bouge pas).
+- **Plaque découpée** : la zone centrale est un prisme (u, v) dont le coin radial-proximal est chanfreiné
+  (`chanfrein_paume_u_cm` 1,45, `chanfrein_paume_v_cm` 1,50 ; minimum mesuré 1,32 × 1,39 cm sur les sommets du manchon
+  dans la tranche de la plaque, 3 modèles × 3 longueurs, grille 13 × 16) ; le bras de CMC (`pouce_cmc_bras`) est
+  prolongé jusqu'au chanfrein (0,3 cm dedans). **`paume / pouce_cmc_manchon` : 0 sur tout le domaine** (grille 9 × 13,
+  B5 seul, pivot mobile seul, modèle du § 24, × 0,9 / 1,0 / 1,1) ; avant : 0,057 / 0,066 / 0,078 (B5), 0,090 / 0,118 /
+  0,147 (pivot mobile), 0,092 / 0,090 / 0,093 cm (§ 24) — `test_manchon_de_cmc_ne_touche_plus_la_plaque`.
+
+### 27.3 Le recouvrement pouce / auriculaire, avec l'arche de MC5
+
+Pouce à sa meilleure pose vers la base de l'auriculaire (`mesure_kapandji10_suite.Main`, grille 6⁴ + motifs), puis
+recouvrement du § 22.4 (auriculaire MCP 90°, IPP 0-100 × IPD 0-70, 88 poses). Grille de CMC 5 : flexion {0 ; 7,3 ;
+14,67} × rotation {0 ; 13,65 ; 27,3} × abduction {0 ; 5,7 ; 11,37}, MC4 fixe.
+
+| CMC 5 (flexion / rotation / abduction) | avant (fdaf1cd, arche en mémoire) | après | min-max, poses > 0 | bases pouce -> auric. | pénétrations (après) |
+|---|---|---|---|---|---|
+| 0 / 0 / 0 (sans arche) | 0,00 | **0,00** | 0 / 88 | 7,589 | aucune |
+| **14,67 / 27,3 / 11,37 (Buffi)** | 0,601 (MC4 7,65 compris, § 26) / 0,601 | **1,291** | 1,291-1,291, 88 / 88 | **6,531 (−1,06)** | **`paume_annulaire / paume_auriculaire` 0,314** |
+| 14,67 / 27,3 / 5,69 | 0,37 | 1,301 | 88 / 88 | 6,992 | `paume_annulaire / paume_auriculaire` 0,014 |
+| **14,67 / 27,3 / 0** | 0,08 | **1,441** | 88 / 88 | 7,438 | **aucune** |
+| 7,34 / 27,3 / 0 | 0,80 | 1,802 | 1,762-1,802, 88 / 88 | 7,506 | aucune |
+| 0 / 27,3 / 0 | 1,15 | 0,941 | 72 / 88 | 7,589 | aucune |
+| 0 / 13,65 / 5,69 (½ Buffi) | 0,00 | 0,280 | 48 / 88 | 7,137 | bandes 0,188 ; doigts 4 / 5 ≤ 0,036 |
+
+- **Test** `test_recouvrement_pouce_auriculaire_avec_l_arche_de_mc5` (Buffi complet) : **1,291 cm** (rouge sur
+  `fdaf1cd` : `arche_mc5` n'existe pas ; sans arche 0,00 cm sur les 88 poses).
+- **Comparé au creusement minimal du § 26.9** : l'arche la plus proche du contact y était à **1,70 × Buffi** (f5 25°) ;
+  tout ce qui est ici est **dans 1 × Buffi** — on reste dedans. **C'est la rotation de la CMC 5 (27,3°) qui fait le
+  recouvrement** (sans elle : 0 partout, sauf ½ Buffi combiné) ; **l'abduction de la CMC 5 fait le centimètre de Tony**
+  (bases −1,06 cm) **mais elle pousse la bande de MC5 dans celle de MC4, fixe** (0,31 cm à 11,37°, 0,01 cm à 5,7°).
+- Le pouce va moins loin de la base de l'auriculaire grâce aux 43° : 2,523 -> 1,921 cm sans arche ; 0,854 -> 0,527 cm
+  à Buffi.
+
+### 27.4 Les mesures, avant / après
+
+| | avant (`fdaf1cd`) | après |
+|---|---|---|
+| **pose 1** (pouce couché, têtes majeur / annulaire) | 2,62 cm, CMC 26,5 / −17, MCP 60,5, IP 80,5 (4 butées) | **2,62 cm, inchangée** (même pose : l'abduction ne sert pas la pose 1) |
+| **pose 2** (pulpe / pulpe annulaire) | 1,3897 cm | **0,0038 cm** (pulpes 0,077 cm l'une dans l'autre) |
+| recouvrement pouce / auriculaire, 88 poses | 0,00 (min = max) | **1,291 cm (min = max) à Buffi** ; 1,441 à 14,67 / 27,3 / 0 |
+
+**Pénétrations, en cm** (avant -> après ; « § 24 » = éventail k 31, MC1 48 / 39, arche engagée, pivot mobile) :
+
+| paire | avant | après |
+|---|---|---|
+| **`annulaire_mc / paume`** (§ 24, oppositions et poing) | **0,593** | **0** (la barre de MC4 n'est plus dans la zone centrale ; `paume_annulaire` suit son rayon) |
+| `paume / pouce_cmc_manchon` (domaine entier) | 0,066 (B5) ; 0,118 (pivot mobile) ; 0,090 (§ 24) — × 1,0 | **0** |
+| `main / pouce_mc` (éminence thénar comprise) | — | **0** (balayage du domaine, oppositions § 24, gestes) |
+| **nouvelle** : `paume_annulaire / paume_auriculaire` | — | **0,314** à l'arche de Buffi (abduction CMC 5 11,37°) ; 0 sans abduction de CMC 5 |
+| `paume / pouce_cmc_bras` (pivot mobile, § 24 ; le bras est ancré dans la plaque, os virtuel du repère de CMC) | 0,561 | 0,598 (bras prolongé jusqu'au chanfrein) |
+| `pouce_cmc_axe / pouce_cmc_manchon` (dette du cardan, § 10.6 / § 20) | 0,175 | 0,175 (inchangée) |
+| pose 2 : pulpe du pouce / pulpe de l'annulaire | — | 0,077 (contact) |
+
+**Le poing reste vert** (§ 24, auriculaire enroulé 90 / 100 / 70) : croisement annulaire / auriculaire **0 cm** avant
+et après ; paires : `annulaire_mc / paume` 0,593 avant, **aucune** après (7 021 paires contrôlées).
+`test_poing_sans_croisement_annulaire_auriculaire` vert.
+
+### 27.5 La planche
+
+`docs/FR3DV2-27-planche-construction-s27/planche_construction_s27.png` (12 rendus, aucune vue refusée, écart de
+relecture ≤ 2,6·10⁻⁴ cm) : **avant** (B5 de `fdaf1cd`) / **après** (la tête), pose 1, pose 2 et geste pouce sur
+auriculaire (arche de MC5 à Buffi), de face et de trois-quarts, main entière, poignet, avant-bras, barre de 2 cm, cible
+entourée. Marge grise : distances avant / après, recouvrement, angles de CMC 5, pénétrations restantes avec leur paire.
+Chaque état est rendu **par la B5 de son propre arbre** (le script tourne une fois par worktree) :
+
+    blender -b --factory-startup --python-exit-code 1 --python <arbre>/fr3d/blender/planche_construction_s27.py -- \
+      --mesures <mesures_<état>.json> --etat avant|apres --arche "0.0|0.0|0.0" | "14.67|27.3|11.37" \
+      --dossier docs/FR3DV2-27-planche-construction-s27/brutes --echantillons 32
+    python fr3d/blender/legendes_construction_s27.py docs/FR3DV2-27-planche-construction-s27/brutes \
+      mesures_avant.json mesures_apres.json "14.67|27.3|11.37" docs/FR3DV2-27-planche-construction-s27/planche_construction_s27.png
+
+Les deux JSON de mesure sont copiés dans `brutes/` (`mesures_construction_s27_avant.json`, `..._apres.json`).
+
+### 27.6 Ce que Pepper doit trancher
+
+1. **43° n'est pas Cooney** (arc 42°) : l'arc de B5 vaut 60°. Garder 43° comme valeur de geste (pose 2), ou réduire
+   l'adduction pour revenir à un arc publié (ce qui change la pince et l'opposition vers l'auriculaire) ?
+2. **L'abduction de la CMC 5 pousse la bande de MC5 dans celle de MC4 fixe** (`paume_annulaire / paume_auriculaire`
+   0,314 cm à 11,37° ; 0,014 cm à 5,7°). Elle donne le centimètre de Tony (bases −1,06 cm) mais **pas** le recouvrement
+   (1,441 cm sans elle, aucune pénétration). Options : MC5 sans abduction ; abduction ≤ ~5,7° ; pli plus large côté
+   4 | 5 ; ou ouvrir MC4 (refusé pour l'instant : il dessert la pose 2).
+3. **La pince et les oppositions ont bougé** avec l'abduction (pince à 38° d'abduction, face à face 70°) — à valider
+   comme nouvelle pince de référence.
+4. **MC5 mobile vit dans `arche_flexion`**, pas dans un os de B5 : en faire un vrai os (`auriculaire_mc`, enveloppes,
+   rig Blender) est le pas suivant de la construction.
+5. **Pose 1 inchangée à 2,62 cm** : le reste est la flexion de CMC (HYP-PARTAGE-FE, § 26.10).
+6. **Partage 26,5 / 26,5** : toujours une hypothèse non sourcée.
+
+### 27.7 Commandes, tests
+
+- `python -m fr3d.checks.pose2_pouce_annulaire` ; `python -m fr3d.checks.balayage_abduction_cmc` ;
+  `python -m fr3d.checks.mesure_construction_s27 <sortie.json> --processus 6` (≈ 150 s par arbre).
+- Rouges prouvés sur `fdaf1cd` (worktree détaché, nouveaux scripts et tests copiés) :
+  `python -m pytest tests/test_construction_s27.py` -> **5 failed** (pose 2 à 1,3897 cm ; manchon / plaque touchés ;
+  `DOMAINE_MC5_DEG`, `arche_mc5` absents ; une seule zone de paume).
+
+### 27.8 La suite complète, et ce que le découpage a fait tomber
+
+- **Ligne de base** (`fdaf1cd`, worktree détaché, `python -m pytest tests -q -rfEx`) : **1 failed, 752 passed,
+  1 skipped, 7 xfailed** (1 419 s) — l'échec est l'ancien `test_toute_scene_qui_monte_b5_est_couverte`
+  (`planche_oppositions_arche`, depuis 58e84cd).
+- **Après l'étape 1** (sous-ensemble lourd : `test_main`, `test_etape8*`, `test_enveloppes*`, `test_empreinte_enveloppes`,
+  `test_pivot_*`, `test_eventail`) : **304 passed, 10 xfailed, 0 failed** — `enveloppes.json` n'a PAS eu à être régénéré
+  pour l'abduction (l'empreinte ne porte pas les butées de CMC).
+- **Après l'étape 2, premier passage** (`58e61aa`) : **6 failed, 748 passed, 1 skipped, 11 xfailed** (1 136 s). Les
+  cinq nouveaux échecs, et leur traitement :
+  1. `test_enveloppes_json_porte_l_empreinte_du_build` : la composante `ossature_main` a changé (3 pièces ajoutées :
+     `paume_annulaire`, `paume_auriculaire`, `paume_thenar` ; géométrie changée : `paume`, `pouce_cmc_bras`) -> **le
+     contrôle échoue : `enveloppes.json` est régénéré, dans le même commit que la cause** (`enveloppes_lancer.py`,
+     15 processus) ;
+  2-3. `test_chaque_cas_mord_pour_la_bonne_raison`, `test_la_plaque_de_paume_coupee_change_l_empreinte` : le plan de
+     coupe du test (milieu des rayons 2 | 3, v = −1,75) passait derrière le bout du chanfrein (v = −1,675) : deux
+     sommets confondus une fois ramenés sur le plan (« maillage dégénéré »). Le plan passe maintenant au milieu du bout
+     du chanfrein et du bord de la chape de la MCP du majeur (v ≈ −1,55) — toujours entre les rayons 2 et 3, ne
+     traverse que la plaque ;
+  4. `test_rouge_seuil_du_manchon_mord` : la preuve que le seuil manchon / plaque (0,08 cm, **inchangé**) mord
+     reposait sur la traversée de 0,024 cm, qui n'existe plus ; elle est faite sur la plaque d'avant le découpage
+     (chanfrein 10⁻³ cm) — même ligne, « 0.024 cm > 0.01 cm » ;
+  5. `test_seul_le_bord_proximal_retient_la_base` : `contour_paume` = enveloppe des pièces `paume*` ; le chanfrein ôte
+     le coin radial-proximal où se trouve la base du pouce, qui sort du contour avec le pivot engagé (annulaire × 0,9 :
+     +0,5165 cm). **Passé en échec attendu avec cette raison** — à trancher (contour = plaque chanfreinée, ou forme de
+     paume sans le chanfrein).
+  - `test_manchon_de_cmc_controle` (échec attendu depuis le § 20.1) : il reste **une** traversée, **0,017 cm** dans la
+    configuration de **sensibilité +5 mm** du pivot (opposition annulaire × 1,1) ; pivot fixe, 1 cm, engagé, −5 mm : 0.
+    Le chanfrein qui couvrirait aussi +5 mm (minimum 1,62 × 2,07 cm) n'est pas retenu : il couperait la zone centrale
+    jusqu'à la chape du majeur. La raison du marqueur est mise à jour.

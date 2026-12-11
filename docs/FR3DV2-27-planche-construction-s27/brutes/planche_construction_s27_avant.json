@@ -1,0 +1,143 @@
+{
+ "etat": "avant",
+ "arche": "0.0|0.0|0.0",
+ "mesures": "mesures_avant.json",
+ "blender": "4.5.9 LTS",
+ "px_par_cm": 40.0,
+ "echantillons": 32,
+ "images": {
+  "avant_pose1_face": {
+   "rendu": true,
+   "fichier": "avant_pose1_face.png",
+   "geste": "pose1",
+   "vue": "face",
+   "resolution": [
+    408,
+    1342
+   ],
+   "cible_px": [
+    249.2,
+    449.0
+   ],
+   "angles_deg": [
+    26.5,
+    -17.0,
+    60.5,
+    80.5
+   ],
+   "distance_cm": 2.62,
+   "ecart_relecture_cm": 0.000157
+  },
+  "avant_pose1_trois_quarts": {
+   "rendu": true,
+   "fichier": "avant_pose1_trois_quarts.png",
+   "geste": "pose1",
+   "vue": "trois_quarts",
+   "resolution": [
+    484,
+    1342
+   ],
+   "cible_px": [
+    161.6,
+    449.0
+   ],
+   "angles_deg": [
+    26.5,
+    -17.0,
+    60.5,
+    80.5
+   ],
+   "distance_cm": 2.62,
+   "ecart_relecture_cm": 0.000157
+  },
+  "avant_pose2_face": {
+   "rendu": true,
+   "fichier": "avant_pose2_face.png",
+   "geste": "pose2",
+   "vue": "face",
+   "resolution": [
+    408,
+    1342
+   ],
+   "cible_px": [
+    284.2,
+    462.5
+   ],
+   "angles_deg": [
+    26.5,
+    25.0,
+    18.404,
+    54.871
+   ],
+   "distance_cm": 1.3897,
+   "ecart_relecture_cm": 1e-06
+  },
+  "avant_pose2_trois_quarts": {
+   "rendu": true,
+   "fichier": "avant_pose2_trois_quarts.png",
+   "geste": "pose2",
+   "vue": "trois_quarts",
+   "resolution": [
+    484,
+    1342
+   ],
+   "cible_px": [
+    442.4,
+    462.5
+   ],
+   "angles_deg": [
+    26.5,
+    25.0,
+    18.404,
+    54.871
+   ],
+   "distance_cm": 1.3897,
+   "ecart_relecture_cm": 1e-06
+  },
+  "avant_auriculaire_face": {
+   "rendu": true,
+   "fichier": "avant_auriculaire_face.png",
+   "geste": "auriculaire",
+   "vue": "face",
+   "resolution": [
+    408,
+    1342
+   ],
+   "cible_px": [
+    354.2,
+    492.3
+   ],
+   "angles_deg": [
+    26.5,
+    25.0,
+    60.5,
+    71.75
+   ],
+   "distance_cm": 2.523,
+   "ecart_relecture_cm": 9.6e-05
+  },
+  "avant_auriculaire_trois_quarts": {
+   "rendu": true,
+   "fichier": "avant_auriculaire_trois_quarts.png",
+   "geste": "auriculaire",
+   "vue": "trois_quarts",
+   "resolution": [
+    484,
+    1342
+   ],
+   "cible_px": [
+    235.8,
+    492.3
+   ],
+   "angles_deg": [
+    26.5,
+    25.0,
+    60.5,
+    71.75
+   ],
+   "distance_cm": 2.523,
+   "ecart_relecture_cm": 9.6e-05
+  }
+ },
+ "duree_totale_s": 21.9
+}
