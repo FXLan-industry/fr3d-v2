@@ -1301,3 +1301,90 @@ Tests mis à jour en conséquence (ils épinglaient le défaut) : `test_marge_d_
 (0 ; 24) et (0 ; 32) ; `TestMesureCombinee.test_angles_poses_viennent_du_domaine_borne_a_la_source` attend (0 ; 3,44)
 au lieu de « borne basse > borne haute ». **La borne haute ne change pas** : les angles posés de la mesure combinée
 (3,44° et 22,30°) restent les mêmes.
+
+### 13.2 Pronation et abduction ramenées à Cooney 1981
+
+**Référence** (les deux valeurs) : Cooney WP, Lucca MJ, Chao EYS, Linscheid RL, « The kinesiology of the thumb
+trapeziometacarpal joint », *J Bone Joint Surg Am* 1981 ; 63(9) : 1371-1381, doi:10.2106/00004623-198163090-00002,
+PMID 7320028, résumé : « 53 degrees of flexion-extension, 42 degrees of abduction-adduction, and 17 degrees of axial
+rotation (pronation-supination) ».
+
+| valeur | avant | après | ce qui change dans `b5_main.Parametres` |
+|---|---|---|---|
+| arc d'abduction-adduction | 45° (27 / 18) | **42°** (27 / 15) | `butees_cmc` « adduction » 18 -> **15** ; abduction 27 inchangée (la règle de partage n'est pas touchée : 27 = A₀ + 5, l'adduction = l'arc − 27) |
+| arc de pronation | 54° (±27) | **17°** (±8,5) | `butee_pronation_deg` 27 -> **8,5** (domaine symétrique de `domaines`, répartition sans source, § 13.3) |
+
+**Tests rouges, un par valeur** (`TestButeesPouceCooney`) — sortie sur les valeurs d'avant (b5_main.py remis à
+`e9c20ca` le temps du rouge) :
+
+```
+E       AssertionError: 45.0 != 42.0      test_arc_d_abduction_adduction_de_cooney
+E       AssertionError: 54.0 != 17.0      test_arc_de_pronation_de_cooney
+2 failed, 1 passed                         (test_arc_de_flexion_extension_de_cooney : 53°, verrou, déjà vert)
+```
+
+Verts sur les valeurs sourcées. Tests qui épinglaient les anciennes valeurs, mis à jour : `test_marge_lue_sur_la_pince_retenue`
+(27 / 15), `test_partage_des_arcs_autour_du_neutre` (la règle « borne = max de la loi arrondi » du § 10.7 est
+remplacée par l'arc de Cooney), `TestMesureCombinee.test_b5_inchange` (27 / 15, 8,5).
+
+**Le coût, mesuré** : `python -m fr3d.checks.mesure_butees_source --processus 12` ->
+`fr3d/articulations/mesures_butees_source.json` (68 s). Pince (index) et oppositions sans arche, trois longueurs,
+solveur du code tel quel, « avant » (27 / 18, ±27) et « après » (B5.PARAMS) :
+
+| pose | × | résidu avant -> après (cm) | CMC flexion / abduction | ψ (loi) | marge à la borne de ψ avant -> après | butées actives (domaine réduit) |
+|---|---|---|---|---|---|---|
+| pince (index) | 0,9 | 1e-6 -> 1e-6 | 16,664 / 22,0 (identiques) | **19,33°** | 7,67 -> **−10,83°** | abduction haute 22 (inchangé) |
+| pince (index) | 1,0 | 1e-6 -> 1e-6 | 16,123 / 22,0 (identiques) | **19,06°** | 7,94 -> **−10,56°** | idem |
+| pince (index) | 1,1 | 2e-6 -> 2e-6 | 15,523 / 22,0 (identiques) | **18,76°** | 8,24 -> **−10,26°** | idem |
+| annulaire | 0,9 | 2,3937 -> 2,3945 | 21,5 / 22,0 | **21,75°** | 5,25 -> **−13,25°** | flexion haute 21,5, abduction haute 22 (inchangé) |
+| annulaire | 1,0 | 2,2928 -> 2,2932 | 21,5 / 22,0 | **21,75°** | 5,25 -> **−13,25°** | idem |
+| annulaire | 1,1 | 2,2227 -> 2,2103 | 21,5 / 22,0 | **21,75°** | 5,25 -> **−13,25°** | idem |
+| auriculaire | 0,9 | 3,4169 -> 3,4158 | 21,5 / 22,0 | **21,75°** | 5,25 -> **−13,25°** | idem |
+| auriculaire | 1,0 | 3,1521 -> 3,1543 | 21,5 / 22,0 | **21,75°** | 5,25 -> **−13,25°** | idem |
+| auriculaire | 1,1 | 2,8953 -> 2,8973 | 21,5 / 22,0 | **21,75°** | 5,25 -> **−13,25°** | idem |
+
+- **Abduction 42°** : **coût nul**. La pince est identique au millième (face 86,83 / 84,64 / 82,56°, marges CMC
+  inchangées, 5,00° sur l'abduction) ; aucune pose n'approche l'adduction (marge 40 -> 37°). Les oppositions bougent de
+  −0,012 à +0,002 cm : la borne basse d'abduction de recherche passe de −13 à −10°, ce qui déplace les **départs** du
+  solveur (milieux des bornes) ; les CMC restent sur les mêmes bornes hautes. Aucune butée active nouvelle.
+- **Pronation 17° : la pose ne bouge pas** (la pronation n'est pas une inconnue du solveur : ψ suit la loi), **mais
+  les neuf poses sont hors de la butée sourcée**, de 10,3 à 13,3°. **ANOMALIE** : le coût n'est pas nul. La loi de
+  couplage (ψ = 0,5 φ + 0,5 α, coefficients **sans source**, FR3DV2-26 § 10.7 / § 10.11) atteint 26,75° sur le domaine
+  de la CMC et **18,8 à 21,8° aux poses** ; l'arc publié est 17° au total. « Jamais sur sa butée » était vrai à ±27°
+  (marge 5,25 à 8,24°), plus à ±8,5°. Le contrôle `controle_pince_dans_butees` signale désormais
+  `pouce_cmc_pronation = 19.332° hors de [-8.5 ; 8.5]° (butée haute)` **pour la pince elle-même**. Rien n'est absorbé :
+  ni la loi, ni la borne, ni les tests qui le voient ne sont modifiés (§ 13.5).
+
+### 13.3 La répartition des arcs autour du neutre : pas de source
+
+**Cherché** : la position neutre du trapézo-métacarpien, ou la répartition flexion / extension, abduction / adduction,
+pronation / supination autour d'elle.
+
+- **Cooney et al. 1981** (*J Bone Joint Surg Am* 63(9) : 1371-1381, doi:10.2106/00004623-198163090-00002, PMID
+  7320028) : **résumé lu** (Europe PMC). Il ne donne que les arcs totaux (53°, 42°, 17°). Les angles « 48° de flexion,
+  38° d'abduction, 80° de pronation » sont l'**alignement des axes du trapèze par rapport au 3ᵉ métacarpien** (10
+  cadavres), pas un point de départ des courses — la page ISB (isbweb.org/standards/wrist.html) l'appelle « neutral
+  position », au sens du repère, pas de la course. Le texte intégral (et sa table des six positions fonctionnelles :
+  repos, flexion, extension, abduction, pince, prise) **n'a pas pu être lu** : JBJS répond 402 (paywall), Semantic
+  Scholar 403, la copie universitaire citée (uvic.ca) 404. **Si une répartition existe chez Cooney, elle est dans cette
+  table, non lue.**
+- **Halilaj et al. 2013** (*J Biomech* 46(5) : 1031-1034, PMC3594374) et **Wu et al. 2005** (recommandation ISB,
+  *J Biomech* 38 : 981-992) : le neutre est **défini** comme la posture où les deux repères coïncident ; Halilaj ne
+  reprend que les totaux de Cooney.
+- **Crisco et al. 2015** (*J Hand Surg Am* 40(2) : 289-296, PMC4306611, texte lu) : arcs totaux seulement
+  (flexion-extension 45°, abduction-adduction 42°), aucune position neutre. **Crisco et al. 2015** « Envelope »
+  (*J Biomech Eng* 137(10) : 101002, PMC4574857, texte lu) : neutre standardisé par attelle, **sans angles**.
+- **Goto, Cooney et al. 2014** (*Clin Orthop Relat Res* 472(4) : 1106-1113, PMC3940763) : incréments mesurés depuis la
+  pince clé, pas des butées.
+- **White et al. 2018** (*J Hand Ther* 31(3) : 390-397, doi:10.1016/j.jht.2017.02.011, résumé) : goniométrie passive,
+  « 21.7 ± 6.8 degrees of flexion, 19.5 ± 5.7 degrees of extension » — **zéro non défini dans le résumé**, arc total
+  41° (≠ 53° de Cooney), pas d'adduction ni de rotation. **Pas retenu** : on ne peut pas reporter sa répartition sur le
+  neutre mesuré de B5 sans savoir d'où il compte.
+
+**Réponse : pas de source**, pour les trois répartitions. Rien n'est déplacé :
+
+| degré de liberté | arc (source) | répartition dans le code | statut de la répartition |
+|---|---|---|---|
+| flexion-extension | 53° (Cooney) | ±26,5° (symétrique) | **pas de source** — inchangée |
+| abduction-adduction | 42° (Cooney, § 13.2) | 27° / 15° (27 = A₀ + 5, calibré sur la pince ; 15 = le reste) | **pas de source** — règle inchangée |
+| pronation-supination | 17° (Cooney, § 13.2) | ±8,5° (symétrique, le domaine du code est symétrique) | **pas de source** |

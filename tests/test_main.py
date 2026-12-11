@@ -312,8 +312,8 @@ class TestNeutreCMC(unittest.TestCase):
         self.assertTrue(40.0 <= arc <= 45.0, arc)
         self.assertGreater(p.butee_cmc("abduction"), p.butee_cmc("adduction"))
         self.assertGreaterEqual(p.butee_cmc("adduction"), 7.5)
-        # la borne de pronation est le maximum de la loi sur les butées, arrondi au degré supérieur (§ 10.7)
-        self.assertEqual(p.butee_pronation_deg, math.ceil(B5.pronation_max() - 1e-9))
+        # FR3DV2-27 § 13.2 : la borne de pronation est l'arc de Cooney 1981 (17°), plus le max de la loi (§ 10.7, quitté)
+        self.assertEqual(2 * p.butee_pronation_deg, 17.0)
 
     def test_signe_de_crisco_par_le_cote(self):
         """HISTORIQUE (§ 11.5, § 11.6) : avec le neutre mesuré, les axes obliques de Hollister et l'orientation axiale
@@ -364,8 +364,8 @@ class TestSigneDeCrisco(unittest.TestCase):
         """§ 10.11, critère 1 : la pince retenue garde au moins `MARGE_BUTEES_CMC_DEG` sur chacune des quatre butées
         anatomiques de la CMC, aux trois longueurs, et les butées anatomiques sont celles du partage du § 10.12
         (27 / 18°, ±26,5° ; le partage 24 / 21° du signe inversé n'est plus à reprendre)."""
-        self.assertEqual(dict(B5.PARAMS.butees_cmc),
-                         {"flexion": 26.5, "extension": 26.5, "abduction": 27.0, "adduction": 18.0})
+        self.assertEqual(dict(B5.PARAMS.butees_cmc),   # FR3DV2-27 § 13.2 : arc 42° (Cooney), adduction 42 − 27 = 15°
+                         {"flexion": 26.5, "extension": 26.5, "abduction": 27.0, "adduction": 15.0})
         for k in (0.9, 1.0, 1.1):
             p = B5.avec_longueur(B5.PARAMS.longueur_main * k)
             s = cm.resoudre_pince("L", p)
@@ -606,10 +606,31 @@ class TestMesureCombinee(unittest.TestCase):
                 self.assertFalse(b["cmc_pronation"]["bloque"])
 
     def test_b5_inchange(self):
+        """§ 13.4 : la mesure est refaite sur les butées du § 13.2 (arcs de Cooney 1981)."""
         self.assertEqual(dict(B5.PARAMS.butees_cmc),
-                         {"flexion": 26.5, "extension": 26.5, "abduction": 27.0, "adduction": 18.0})
-        self.assertEqual(B5.PARAMS.butee_pronation_deg, 27.0)
+                         {"flexion": 26.5, "extension": 26.5, "abduction": 27.0, "adduction": 15.0})
+        self.assertEqual(B5.PARAMS.butee_pronation_deg, 8.5)
         self.assertEqual(self.m["parametres"]["butees_cmc_deg"], dict(B5.PARAMS.butees_cmc))
+
+
+class TestButeesPouceCooney(unittest.TestCase):
+    """FR3DV2-27 § 13.2 : les arcs de la CMC du pouce sont ceux de Cooney WP, Lucca MJ, Chao EYS, Linscheid RL, J Bone
+    Joint Surg Am 1981 ; 63(9) : 1371-1381, doi:10.2106/00004623-198163090-00002, PMID 7320028 (résumé) : 53° de
+    flexion-extension, 42° d'abduction-adduction, 17° de rotation axiale. Un test par valeur ramenée."""
+
+    def test_arc_d_abduction_adduction_de_cooney(self):
+        p = B5.PARAMS
+        self.assertEqual(p.butee_cmc("abduction") + p.butee_cmc("adduction"), 42.0)
+
+    def test_arc_de_pronation_de_cooney(self):
+        self.assertEqual(2 * B5.PARAMS.butee_pronation_deg, 17.0)
+        dom = cm.domaines()["pouce_cmc_pronation"]
+        self.assertEqual(dom[1] - dom[0], 17.0)
+
+    def test_arc_de_flexion_extension_de_cooney(self):
+        """Inchangé (déjà à la source) : verrou."""
+        p = B5.PARAMS
+        self.assertEqual(p.butee_cmc("flexion") + p.butee_cmc("extension"), 53.0)
 
 
 class TestReferenceOpposition(unittest.TestCase):

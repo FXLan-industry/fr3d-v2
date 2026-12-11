@@ -322,7 +322,12 @@ class Parametres:
     # abduction palmaire A0 + 5° = 27° (A0 = 22°, la plus petite butée où la pince est en face aux trois longueurs),
     # adduction 45 − 27 = 18°. NE PAS REPRENDRE 24 / 21° : ce partage (A0 = 19°) avait été calculé avec le signe inversé
     # (kf = −0,5) et ne vaut pas pour la loi de Crisco (§ 11.8 : aucune pince à 5° de marge).
-    butees_cmc: tuple = (("flexion", 26.5), ("extension", 26.5), ("abduction", 27.0), ("adduction", 18.0))
+    # FR3DV2-27 § 13.2 : l'ARC d'abduction-adduction ramené à la source, 45 -> 42° — Cooney WP, Lucca MJ, Chao EYS,
+    # Linscheid RL, J Bone Joint Surg Am 1981 ; 63(9) : 1371-1381, doi:10.2106/00004623-198163090-00002, PMID 7320028,
+    # résumé : « 42 degrees of abduction-adduction ». La règle de partage n'est pas touchée : abduction 27° (A0 + 5°,
+    # calibrée sur la pince), adduction = l'arc moins 27 = 15°. Répartition : PAS DE SOURCE (§ 13.3). Flexion-extension :
+    # l'arc de Cooney (53°), sa répartition symétrique : PAS DE SOURCE (§ 13.3).
+    butees_cmc: tuple = (("flexion", 26.5), ("extension", 26.5), ("abduction", 27.0), ("adduction", 15.0))
     # pronation du métacarpien (rotation axiale propre), COUPLÉE, pas un degré de liberté (§ 10.7) :
     # ψ = kf · flexion + ka · abduction, nulle au neutre ; ψ > 0 tourne la pulpe vers les doigts. § 10.11 (Pepper) :
     # SIGNE DE CRISCO, kf > 0 — le pouce prone pendant l'opposition, en même temps qu'il fléchit et se met en abduction
@@ -335,7 +340,11 @@ class Parametres:
     # § 10.11, signe de Crisco : même maximum, au coin (flexion 26,5°, abduction 24°) -> 26°, inchangé ;
     # § 10.12, partage 27 / 18° : 0,5 × 26,5 + 0,5 × 27 = 26,75° au coin (flexion 26,5°, abduction 27°) -> 27°
     # — PAS une valeur de la littérature (dette, § 10.7)
-    butee_pronation_deg: float = 27.0
+    # FR3DV2-27 § 13.2 : la borne ramenée à la source — arc de rotation axiale de Cooney et al. 1981 (même référence que
+    # `butees_cmc`, résumé : « 17 degrees of axial rotation (pronation-supination) »), domaine ±8,5° = 17°. Répartition
+    # symétrique autour du neutre : PAS DE SOURCE (la structure du domaine est symétrique ; § 13.3). La règle « max de
+    # la loi arrondi » est quittée : la loi (kf = ka = 0,5, non sourcée) atteint 26,75° et DÉPASSE cette borne (§ 13.2).
+    butee_pronation_deg: float = 8.5
     # --- FR3DV2-26 § 10.9 : les deux axes de la CMC OBLIQUES et DÉCALÉS (non concourants), d'après Hollister et al.
     # 1992 relu dans Santos & Valero-Cuevas 2006 (le texte de Hollister n'a pas pu être lu : source secondaire).
     # torsion de Denavit-Hartenberg de l'axe FE (dans le trapèze) à l'axe AA (dans la base du métacarpien), autour de
