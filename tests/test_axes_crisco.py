@@ -63,5 +63,43 @@ class TestAxesCrisco(unittest.TestCase):
         self.assertAlmostEqual(CR.rotation_interne_jcs(R)["rotation_interne_deg"], 10.0, places=6)
 
 
+class TestAngleMortDuControle(unittest.TestCase):
+    """FR3DV2-27 § 16.1 : `controle_pince_dans_butees` doit contrôler la rotation axiale TOTALE du 1ᵉʳ métacarpien
+    (ψ de la loi + la rotation conjointe produite par les axes), lue dans le repère du trapèze (repère articulaire de
+    Halilaj 2013), pas ψ seul. Poses : celles de `mesures_axes_publies.json` (`758a0cb`), axes de Crisco posés dans
+    B5, loi coupée (ψ = 0) — la rotation est entièrement conjointe, 12,4 à 18,2° interne."""
+
+    # (doigt, x, t_doigt, φ CMC, α CMC, flexion du pouce) — mesures_axes_publies.json, cas `axes_publies_seuls` /
+    # `les_deux`
+    POSES = (("index", 0.9, 49.708, 8.786, 22.0, 25.917), ("index", 1.0, 50.984, 8.413, 22.0, 25.363),
+             ("index", 1.1, 52.079, 8.028, 22.0, 25.025), ("auriculaire", 1.0, 44.712, 19.08, 22.0, 33.991),
+             ("auriculaire", 1.1, 45.893, 14.002, 22.0, 35.91), ("annulaire", 1.0, 48.809, 21.5, 22.0, 24.22))
+
+    def test_rotation_totale_controlee(self):
+        from dataclasses import replace
+        from fr3d.checks import main as cm
+        orig = B5.axes_cmc
+        lus = []
+        try:
+            B5.axes_cmc = CR.axes_b5
+            for d, k, t, f, a, fl in self.POSES:
+                p = replace(B5.avec_longueur(B5.PARAMS.longueur_main * k), pronation_par_flexion=0.0,
+                            pronation_par_abduction=0.0)
+                sol = {"exacte": True, "doigt": d, "t_index_deg": t, "cmc_flexion_deg": f, "cmc_abduction_deg": a,
+                       "flexion_pouce_deg": fl}
+                totale = CR.rotation_interne_jcs(B5.rigide_cmc(f, a, p), p)["rotation_interne_deg"]
+                psi = B5.pronation_cmc(f, a, p)
+                e = [x for x in cm.controle_pince_dans_butees(sol, p) if "pronation" in x or "rotation" in x]
+                lus.append((d, k, psi, totale, e))
+        finally:
+            B5.axes_cmc = orig
+        for d, k, psi, totale, e in lus:
+            print(f"{d} x{k} : psi {psi:.3f} deg, rotation totale (trapeze) {totale:.3f} deg, controle {e}")
+        for d, k, psi, totale, e in lus:
+            self.assertEqual(psi, 0.0)
+            self.assertGreater(totale, 12.0)
+            self.assertNotEqual(e, [], f"{d} x{k} : rotation totale {totale:.2f}° invisible au contrôle")
+
+
 if __name__ == "__main__":
     unittest.main()
