@@ -301,6 +301,16 @@ def _sondes(v):
         return out
     if isinstance(v, tuple) and all(isinstance(x, (int, float)) for x in v):
         return [[v[:i] + (y,) + v[i + 1:] for y in _sondes(x)[0]] for i, x in enumerate(v)]
+    # FR3DV2-27 § 16.3 : un champ optionnel absent (None : « pas de source ») est sondé par une valeur ; un n-uplet de
+    # nombres et de n-uplets de nombres (axes de Crisco : azimut, élévation, point) l'est feuille par feuille
+    if v is None:
+        return [[1.0, 10.0]]
+    if isinstance(v, tuple) and all(isinstance(x, (int, float, tuple)) for x in v):
+        out = []
+        for i, x in enumerate(v):
+            for cand in _sondes(x):
+                out.append([v[:i] + (y,) + v[i + 1:] for y in cand])
+        return out
     return [[]]
 
 

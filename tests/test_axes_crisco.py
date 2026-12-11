@@ -1,5 +1,5 @@
-"""FR3DV2-27 § 15 : axes de Crisco 2015 convertis dans la main (fr3d.checks.axes_crisco) et couplage publié de la CMC
-du pouce (B5.pronation_cmc).
+"""FR3DV2-27 § 15-16 : les axes de Crisco 2015 dans B5 (`B5.axes_cmc`, depuis le § 16.3), le couplage publié qu'ils
+portent (plus de loi), le contrôle des butées sur la rotation axiale totale, et les hypothèses H1-H4.
 
 Sens du couplage, sources (doc § 15.3) :
 - flexion -> rotation INTERNE : Crisco 2015 JHSA (PMC4306611), Discussion, « as the first metacarpal moved from
@@ -9,29 +9,32 @@ Sens du couplage, sources (doc § 15.3) :
   abduction (180 deg) screw axes were both positive, indicating that the screw axes were directed proximally and
   coupled with internal rotation » / « The ele of both extension (−90 deg) and adduction (0 deg) was negative » ;
   Crisco 2015 JHSA, Discussion, « the first metacarpal rotated externally with adduction ».
-Quantité : Envelope 2015, Discussion, « can be computed as the product of θ and sin(ele) » ; élévations des axes moyens,
-Crisco 2015 JHSA, Results : FE 21° (proximal), AA 25° (distal pour l'axe de l'adduction).
-Rotation interne = pronation du code (ψ > 0 : pulpe vers les doigts) — étalonnée dans `rotation_interne_jcs`.
+Rotation interne = sens de la pulpe vers les doigts — étalonnée dans `B5.rotation_axiale_trapeze`.
 """
-import math
+import inspect
 import unittest
+from dataclasses import replace
 
 from fr3d.articulations import b5_main as B5
 from fr3d.checks import axes_crisco as CR
+from fr3d.checks import main as cm
 
 
 class TestCouplagePublie(unittest.TestCase):
-    """Le rouge d'abord : la loi 0,5 / 0,5 (sans source) échoue sur la quantité ; le sens est celui de la source."""
+    """§ 16.3 : le couplage est porté par l'élévation des axes publiés — sens publié pour les quatre directions."""
 
     def test_flexion_rotation_interne_publiee(self):
-        self.assertGreater(B5.pronation_cmc(10.0, 0.0), 0.0)
-        self.assertLess(B5.pronation_cmc(-10.0, 0.0), 0.0)                       # extension -> externe
-        self.assertAlmostEqual(B5.pronation_cmc(10.0, 0.0), 10.0 * math.sin(math.radians(21.0)), places=9)
+        self.assertGreater(B5.rotation_axiale_cmc(20.0, 0.0), 0.0)
+        self.assertLess(B5.rotation_axiale_cmc(-20.0, 0.0), 0.0)                    # extension -> externe
 
     def test_abduction_rotation_interne_publiee(self):
-        self.assertGreater(B5.pronation_cmc(0.0, 10.0), 0.0)
-        self.assertLess(B5.pronation_cmc(0.0, -10.0), 0.0)                       # adduction -> externe
-        self.assertAlmostEqual(B5.pronation_cmc(0.0, 10.0), 10.0 * math.sin(math.radians(25.0)), places=9)
+        self.assertGreater(B5.rotation_axiale_cmc(0.0, 20.0), 0.0)
+        self.assertLess(B5.rotation_axiale_cmc(0.0, -15.0), 0.0)                    # adduction -> externe
+
+    def test_elevations_publiees(self):
+        """Crisco 2015 JHSA, Results : FE azimut 117° (« 63° radial to −X »), +21° ; AA −4°, −25° ; positions en mm."""
+        self.assertEqual(B5.PARAMS.axe_crisco_fe, (117.0, 21.0, (-2.1, 3.1, 0.0)))
+        self.assertEqual(B5.PARAMS.axe_crisco_aa, (-4.0, -25.0, (0.0, -9.2, -0.6)))
 
 
 class TestAxesCrisco(unittest.TestCase):
@@ -40,65 +43,68 @@ class TestAxesCrisco(unittest.TestCase):
         e = CR.tableau()["entre_axes"]
         self.assertAlmostEqual(e["angle_entre_les_droites_publiees_orientees_deg"], 125.96, places=2)
 
-    def test_axes_convertis_donnent_le_sens_publie(self):
-        """Les axes de Crisco posés dans B5 (H1-H4), lus dans le repère articulaire de Halilaj : flexion et abduction
-        -> interne, extension et adduction -> externe ; ordre de grandeur θ sin(ele)."""
-        orig = B5.axes_cmc
-        lu = {}
-        try:
-            for f, a in ((20.0, 0.0), (-20.0, 0.0), (0.0, 20.0), (0.0, -15.0)):
-                B5.axes_cmc = CR.axes_b5
-                R = B5.rigide_cmc(f, a, B5.PARAMS, pronation=False)
-                B5.axes_cmc = orig
-                lu[(f, a)] = CR.rotation_interne_jcs(R)["rotation_interne_deg"]
-        finally:
-            B5.axes_cmc = orig
-        self.assertGreater(lu[(20.0, 0.0)], 0.0)
-        self.assertLess(lu[(-20.0, 0.0)], 0.0)
-        self.assertGreater(lu[(0.0, 20.0)], 0.0)
-        self.assertLess(lu[(0.0, -15.0)], 0.0)
+    def test_b5_porte_les_axes_de_crisco(self):
+        """§ 16.3 : `B5.axes_cmc` = les axes de Crisco sous H1-H4 (FE à 51,9° de −w, AA à 24,5° de l'axe AA de
+        Hollister) ; plus `fe = −w`."""
+        t = CR.tableau()
+        self.assertAlmostEqual(t["fe"]["ecart_droite_avec_moins_w_deg"], 51.94, places=2)
+        self.assertAlmostEqual(t["aa"]["ecart_avec_l_axe_du_code_correspondant_deg"], 24.5, delta=0.1)
+        a = B5.axes_cmc()
+        self.assertGreater(abs(a["fe"][2] + 1.0), 0.1)
+
+    def test_torsion_du_trapeze_parametre(self):
+        """H2 : `trapeze_torsion_deg` tourne le repère du trapèze autour de Y ; ±30° -> FE à 44,9° / 71,3° de −w."""
+        self.assertAlmostEqual(CR.tableau(B5.PARAMS, -30.0)["fe"]["ecart_droite_avec_moins_w_deg"], 44.9, delta=0.05)
+        self.assertAlmostEqual(CR.tableau(B5.PARAMS, 30.0)["fe"]["ecart_droite_avec_moins_w_deg"], 71.3, delta=0.05)
+        p = replace(B5.PARAMS, trapeze_torsion_deg=30.0)
+        self.assertNotEqual(B5.axes_cmc(p)["fe"], B5.axes_cmc()["fe"])
 
     def test_etalonnage_rotation_interne(self):
         R = B5.rot(B5.local(B5.PARAMS.cmc), B5.t_neutre(), 10.0)
-        self.assertAlmostEqual(CR.rotation_interne_jcs(R)["rotation_interne_deg"], 10.0, places=6)
+        self.assertAlmostEqual(B5.rotation_axiale_trapeze(R)["rotation_interne_deg"], 10.0, places=6)
+
+    def test_hypotheses_ecrites(self):
+        """Chaque hypothèse de pose du trapèze est écrite dans le code, marquée « hypothèse », avec ce qui la
+        remplacerait."""
+        src = inspect.getsource(B5)
+        for h in ("H1", "H2", "H3", "H4"):
+            i = src.index(f"# {h} (hypothèse)")
+            self.assertIn("Remplacée par", src[i:i + 600], h)
 
 
 class TestAngleMortDuControle(unittest.TestCase):
-    """FR3DV2-27 § 16.1 : `controle_pince_dans_butees` doit contrôler la rotation axiale TOTALE du 1ᵉʳ métacarpien
-    (ψ de la loi + la rotation conjointe produite par les axes), lue dans le repère du trapèze (repère articulaire de
-    Halilaj 2013), pas ψ seul. Poses : celles de `mesures_axes_publies.json` (`758a0cb`), axes de Crisco posés dans
-    B5, loi coupée (ψ = 0) — la rotation est entièrement conjointe, 12,4 à 18,2° interne."""
+    """FR3DV2-27 § 16.1 : `controle_pince_dans_butees` contrôle la rotation axiale TOTALE du 1ᵉʳ métacarpien (la
+    rotation conjointe des axes, et ψ tant qu'il y avait une loi), lue dans le repère du trapèze (repère articulaire de
+    Halilaj 2013), pas ψ seul. Rouge au `4eee395` (ψ = 0, contrôle vide), vert au `6a06645`. Depuis le § 16.2 B5 n'a
+    plus de borne (pas de source) : le contrôle est exercé ici avec une borne D'ESSAI de 8,5° (l'ancienne), posée
+    dans le test, pas dans B5."""
 
-    # (doigt, x, t_doigt, φ CMC, α CMC, flexion du pouce) — mesures_axes_publies.json, cas `axes_publies_seuls` /
-    # `les_deux`
+    # (doigt, x, t_doigt, φ CMC, α CMC, flexion du pouce) — mesures_axes_publies.json (`758a0cb`, cas
+    # `axes_publies_seuls` / `les_deux`) : rotation totale 12,4 à 18,2°
     POSES = (("index", 0.9, 49.708, 8.786, 22.0, 25.917), ("index", 1.0, 50.984, 8.413, 22.0, 25.363),
              ("index", 1.1, 52.079, 8.028, 22.0, 25.025), ("auriculaire", 1.0, 44.712, 19.08, 22.0, 33.991),
              ("auriculaire", 1.1, 45.893, 14.002, 22.0, 35.91), ("annulaire", 1.0, 48.809, 21.5, 22.0, 24.22))
 
-    def test_rotation_totale_controlee(self):
-        from dataclasses import replace
-        from fr3d.checks import main as cm
-        orig = B5.axes_cmc
+    def _lire(self, borne):
         lus = []
-        try:
-            B5.axes_cmc = CR.axes_b5
-            for d, k, t, f, a, fl in self.POSES:
-                p = replace(B5.avec_longueur(B5.PARAMS.longueur_main * k), pronation_par_flexion=0.0,
-                            pronation_par_abduction=0.0)
-                sol = {"exacte": True, "doigt": d, "t_index_deg": t, "cmc_flexion_deg": f, "cmc_abduction_deg": a,
-                       "flexion_pouce_deg": fl}
-                totale = CR.rotation_interne_jcs(B5.rigide_cmc(f, a, p), p)["rotation_interne_deg"]
-                psi = B5.pronation_cmc(f, a, p)
-                e = [x for x in cm.controle_pince_dans_butees(sol, p) if "pronation" in x or "rotation" in x]
-                lus.append((d, k, psi, totale, e))
-        finally:
-            B5.axes_cmc = orig
-        for d, k, psi, totale, e in lus:
-            print(f"{d} x{k} : psi {psi:.3f} deg, rotation totale (trapeze) {totale:.3f} deg, controle {e}")
-        for d, k, psi, totale, e in lus:
-            self.assertEqual(psi, 0.0)
+        for d, k, t, f, a, fl in self.POSES:
+            p = replace(B5.avec_longueur(B5.PARAMS.longueur_main * k), butee_rotation_axiale_deg=borne)
+            sol = {"exacte": True, "doigt": d, "t_index_deg": t, "cmc_flexion_deg": f, "cmc_abduction_deg": a,
+                   "flexion_pouce_deg": fl}
+            totale = B5.rotation_axiale_cmc(f, a, p)
+            e = [x for x in cm.controle_pince_dans_butees(sol, p) if "rotation_axiale" in x]
+            lus.append((d, k, totale, e))
+        return lus
+
+    def test_rotation_totale_controlee(self):
+        for d, k, totale, e in self._lire(8.5):
             self.assertGreater(totale, 12.0)
             self.assertNotEqual(e, [], f"{d} x{k} : rotation totale {totale:.2f}° invisible au contrôle")
+
+    def test_sans_source_pas_de_butee(self):
+        """§ 16.2 : `butee_rotation_axiale_deg` = None (pas de source) -> aucune butée de rotation, rien à signaler."""
+        for d, k, totale, e in self._lire(None):
+            self.assertEqual(e, [], (d, k))
 
 
 if __name__ == "__main__":

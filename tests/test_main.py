@@ -223,74 +223,80 @@ class TestPoingPince(unittest.TestCase):
         self.assertFalse(cm.resoudre_pince("L", p)["ok"])
 
     def test_rouge_pince_par_le_cote_sans_pronation(self):
-        """FR3DV2-26 § 10.7, § 11.6 : sans aucune rotation axiale du métacarpien (ni pronation couplée, ni orientation
-        axiale), la pince exacte touche par le côté (107,8°). (Avec l'orientation axiale estimée seule, elle est en face,
-        81,98° : § 11.6.)"""
-        p = replace(B5.PARAMS, pronation_par_flexion=0.0, pronation_par_abduction=0.0, pouce_orientation_axiale_deg=0.0)
+        """FR3DV2-26 § 10.7, § 11.6 : sans aucune rotation axiale du métacarpien (ni couplage, ni orientation axiale),
+        la pince exacte touche par le côté. FR3DV2-27 § 16.3 : « sans couplage » = les axes de Crisco ramenés dans le plan
+        articulaire du trapèze (élévations nulles, `cm.sans_couplage`)."""
+        p = cm.sans_couplage(replace(B5.PARAMS, pouce_orientation_axiale_deg=0.0))
         s = cm.resoudre_pince("L", p)
         self.assertTrue(s["exacte"], s)
         self.assertGreaterEqual(s["face_a_face_deg"], 90.0, s)
         self.assertFalse(s["ok"], s)
 
-    @unittest.expectedFailure
     def test_pince_dans_les_butees(self):
-        """ÉCHEC ATTENDU — FR3DV2-27 § 15.5 : avec le couplage publié (ψ = sin 21° φ + sin 25° α, Crisco 2015), la pince
-        est exacte et en face mais sa pronation sort de la borne ±8,5° (arc de Cooney 1981, partage symétrique sans
-        source, § 13.3) : ψ = 13,67 / 13,34 / 13,01° à × 0,9 / 1,0 / 1,1, écart 5,17 / 4,84 / 4,51°. Bloquant : la
-        pronation couplée (pas un DDL) contre la borne de 8,5°. Ni la borne ni ce test ne sont touchés."""
+        """FR3DV2-27 § 16.5 : avec les axes de Crisco (§ 16.3), la pince est exacte, en face, et chaque angle de la pose
+        rendue est dans son domaine — flexion et abduction de CMC (Cooney 1981), MCP / IP du pouce, index. La rotation
+        axiale (conjointe, repère du trapèze, 12,4-12,7°) est LUE et rapportée, SANS butée : pas de source (§ 16.2,
+        l'Envelope 2015 ne publie pas de borne ; l'arc de 17° de Cooney est mesuré contre le 3ᵉ métacarpien). Marqueur
+        « échec attendu » retiré au § 16.5 : il échouait sur ψ contre ±8,5°, borne quittée."""
         for k in (0.9, 1.0, 1.1):
             p = B5.avec_longueur(B5.PARAMS.longueur_main * k)
+            self.assertIsNone(p.butee_rotation_axiale_deg)
             s = cm.resoudre_pince("L", p)
             self.assertEqual(cm.controle_pince_dans_butees(s, p), [], (k, s))
             self.assertEqual(cm.interpenetrations(cm.poser(cm.pose_pince(s), "L", p)), [], k)
+            rax = cm.angles_de_pose(cm.pose_pince(s), p)["pouce_cmc_rotation_axiale"]
+            self.assertTrue(12.0 < rax < 13.0, (k, rax))
 
 
 class TestPronation(unittest.TestCase):
-    """FR3DV2-26 § 10.7 : la pronation du pouce est une loi de couplage de la CMC, pas un degré de liberté."""
+    """FR3DV2-27 § 16.3 : la rotation axiale du pouce n'est ni un degré de liberté ni une loi — elle est conjointe aux
+    deux axes de Crisco 2015 (leur élévation hors du plan du trapèze) et lue dans le repère du trapèze."""
 
     def test_nulle_au_neutre(self):
-        self.assertEqual(B5.pronation_cmc(0.0, 0.0), 0.0)
+        self.assertEqual(B5.rotation_axiale_cmc(0.0, 0.0), 0.0)
         T = B5.transformations(None)["pouce_mc"]
-        p0 = replace(B5.PARAMS, pronation_par_flexion=0.0, pronation_par_abduction=0.0)
-        T0 = B5.transformations(None, p0)["pouce_mc"]
+        T0 = B5.passage_construction_neutre()
         for i in range(3):
             for j in range(3):
                 self.assertAlmostEqual(T.R[i][j], T0.R[i][j], places=12)
 
     def test_fonction_des_deux_axes(self):
-        p = B5.PARAMS
-        self.assertNotEqual(B5.pronation_cmc(10.0, 0.0), 0.0)
-        self.assertNotEqual(B5.pronation_cmc(0.0, 10.0), 0.0)
-        self.assertAlmostEqual(B5.pronation_cmc(10.0, 10.0),
-                               10.0 * p.pronation_par_flexion + 10.0 * p.pronation_par_abduction)
+        """Sens publié (Envelope 2015, Results ; Crisco 2015 JHSA, Discussion) : flexion ET abduction -> interne,
+        extension et adduction -> externe."""
+        self.assertGreater(B5.rotation_axiale_cmc(10.0, 0.0), 0.0)
+        self.assertGreater(B5.rotation_axiale_cmc(0.0, 10.0), 0.0)
+        self.assertLess(B5.rotation_axiale_cmc(-10.0, 0.0), 0.0)
+        self.assertLess(B5.rotation_axiale_cmc(0.0, -10.0), 0.0)
 
     @unittest.expectedFailure
     def test_borne_atteinte_dans_les_butees(self):
-        """Le maximum de |pronation| sur le domaine admissible de la CMC est la borne publiée (§ 10.7).
+        """Le maximum de |rotation axiale| sur le domaine admissible de la CMC tient dans la borne publiée.
 
-        ÉCHEC ATTENDU — FR3DV2-27 § 15.5 : le couplage publié (sin 21°, sin 25°, Crisco 2015) atteint 20,91° au coin
-        (flexion 26,5°, abduction 27°) ; la borne est 8,5° (Cooney 1981, partage symétrique sans source) : écart
-        12,41°. Ni la borne ni ce test ne sont touchés."""
+        ÉCHEC ATTENDU — FR3DV2-27 § 16.5 : DDL bloquant = la rotation axiale conjointe des axes de Crisco (pas un DDL du
+        solveur), lue dans le repère du trapèze : son maximum sur le domaine de la CMC (grille de 0,5°) est 23,0° au
+        coin flexion 26,5° / abduction 27° ; BORNE : PAS DE SOURCE (§ 16.2 — l'Envelope 2015 ne publie ni maximum ni
+        arc de rotation interne-externe ; l'arc de 17° de Cooney 1981 est mesuré contre le 3ᵉ métacarpien, pas le
+        trapèze). Le test échoue faute de borne, il ne passe pas faute de borne."""
         bp = B5.bornes_pouce()
-        m = max(abs(B5.pronation_cmc(f, a)) for f in bp["cmc_flexion"] for a in bp["cmc_abduction"])
-        self.assertAlmostEqual(m, B5.pronation_max(), places=9)
-        self.assertLessEqual(m, B5.PARAMS.butee_pronation_deg + 1e-9)
+        (f0, f1), (a0, a1) = bp["cmc_flexion"], bp["cmc_abduction"]
+        m = max(abs(B5.rotation_axiale_cmc(f0 + 0.5 * i, a0 + 0.5 * j))
+                for i in range(int((f1 - f0) / 0.5) + 1) for j in range(int((a1 - a0) / 0.5) + 1))
+        self.assertIsNotNone(B5.PARAMS.butee_rotation_axiale_deg, f"max {m:.2f}° : pas de borne publiée")
+        self.assertLessEqual(m, B5.PARAMS.butee_rotation_axiale_deg + 1e-9)
 
     def test_pas_un_degre_de_liberte(self):
-        """Aucune pose ne choisit la pronation : la donner lève une erreur ; le solveur a 4 inconnues."""
+        """Aucune pose ne choisit la rotation axiale : la donner lève une erreur ; le solveur a 4 inconnues."""
         with self.assertRaises(ValueError):
             B5.transformations({"pouce": {"cmc_flexion": 0.0, "cmc_abduction": 0.0, "pronation": 10.0}})
         self.assertEqual(len(cm.bornes_pince()), 4)
         self.assertNotIn("pouce_pronation", {m.nom for m in B5.MOUVEMENTS})
 
-    def test_le_bout_du_pouce_droit_ne_depend_pas_de_la_pronation(self):
-        """Pouce droit (MCP = IP = 0) : son bout est sur l'axe propre du métacarpien, la pronation ne le déplace pas
-        (pourquoi elle ne change pas le résidu de test_rouge_pouce_sans_flexion, § 11)."""
-        pose = {"pouce": {"cmc_flexion": 12.0, "cmc_abduction": -7.0, "flexion": 0.0}}
-        p0 = replace(B5.PARAMS, pronation_par_flexion=0.0, pronation_par_abduction=0.0)
-        a, b = cm.bouts(pose)["pouce"], cm.bouts(pose, "L", p0)["pouce"]
-        for i in range(3):
-            self.assertAlmostEqual(a[i], b[i], places=9)
+    def test_plus_de_loi_de_couplage(self):
+        """§ 16.3 : aucune trace de la loi ψ = kf · φ + ka · α (ni coefficients, ni fonction, ni borne de Cooney)."""
+        for nom in ("pronation_par_flexion", "pronation_par_abduction", "butee_pronation_deg"):
+            self.assertFalse(hasattr(B5.PARAMS, nom), nom)
+        for nom in ("pronation_cmc", "pronation_max"):
+            self.assertFalse(hasattr(B5, nom), nom)
 
 
 class TestNeutreCMC(unittest.TestCase):
@@ -322,23 +328,38 @@ class TestNeutreCMC(unittest.TestCase):
         self.assertTrue(40.0 <= arc <= 45.0, arc)
         self.assertGreater(p.butee_cmc("abduction"), p.butee_cmc("adduction"))
         self.assertGreaterEqual(p.butee_cmc("adduction"), 7.5)
-        # FR3DV2-27 § 13.2 : la borne de pronation est l'arc de Cooney 1981 (17°), plus le max de la loi (§ 10.7, quitté)
-        self.assertEqual(2 * p.butee_pronation_deg, 17.0)
+        # FR3DV2-27 § 16.2 : plus de borne de rotation axiale (l'arc de Cooney, contre le 3ᵉ métacarpien, est quitté ;
+        # l'Envelope 2015, repère du trapèze, n'en publie pas)
+        self.assertIsNone(p.butee_rotation_axiale_deg)
 
+    @unittest.skipUnless(shutil.which("git") and shutil.which("tar"), "git / tar absents")
     def test_signe_de_crisco_par_le_cote(self):
         """HISTORIQUE (§ 11.5, § 11.6) : avec le neutre mesuré, les axes obliques de Hollister et l'orientation axiale
         estimée, le signe de Crisco donnait à × 0,9 une pince exacte mais pas en face (90,03°), le chiffre qui avait fait
-        garder le signe inversé. Épinglé sur ce modèle-là : arc d'abduction ±21°, solveur sans marge (pince cherchée
-        jusque sur les butées). Depuis le § 10.11, le signe de Crisco est celui du code (décision de Pepper).
-        FR3DV2-29 passe 2 : épinglé aussi sur la longueur de main de ce modèle-là (17,2333, avant P1). FR3DV2-27 § 15.3 :
-        épinglé aussi sur la loi de ce modèle-là (ka = 0,5 ; B5 porte désormais sin 25°)."""
-        p = replace(B5.PARAMS, longueur_main=17.2333, facteurs_doigts=(),
-                    pronation_par_flexion=0.5, pronation_par_abduction=0.5, butee_pronation_deg=24.0,
-                    butees_cmc=(("flexion", 26.5), ("extension", 26.5), ("abduction", 21.0), ("adduction", 21.0)))
-        p = B5.avec_longueur(p.longueur_main * 0.9, p)
-        s = cm.resoudre_pince("L", p, marge_cmc_deg=0.0)
-        self.assertTrue(s["exacte"], s)
-        self.assertGreaterEqual(s["face_a_face_deg"], 90.0, s)
+        garder le signe inversé. Épinglé sur ce modèle-là : arc d'abduction ±21°, solveur sans marge, longueur 17,2333,
+        loi kf = ka = 0,5. FR3DV2-27 § 16.3 : la loi et les axes de Hollister ont quitté B5 — le modèle est rejoué sur le
+        code de `6a06645` (dernier commit qui les porte), comme `test_opposition_21c6769`."""
+        code = ("from dataclasses import replace\n"
+                "from fr3d.articulations import b5_main as B5\n"
+                "from fr3d.checks import main as cm\n"
+                "p = replace(B5.PARAMS, longueur_main=17.2333, facteurs_doigts=(), pronation_par_flexion=0.5, "
+                "pronation_par_abduction=0.5, butee_pronation_deg=24.0, butees_cmc=(('flexion', 26.5), "
+                "('extension', 26.5), ('abduction', 21.0), ('adduction', 21.0)))\n"
+                "p = B5.avec_longueur(p.longueur_main * 0.9, p)\n"
+                "s = cm.resoudre_pince('L', p, marge_cmc_deg=0.0)\n"
+                "print(s['exacte'], s['face_a_face_deg'])\n")
+        with tempfile.TemporaryDirectory() as d:
+            arch = Path(d) / "a.tar"
+            r = subprocess.run(["git", "-C", str(RACINE), "archive", "-o", str(arch), "6a06645", "fr3d"],
+                               capture_output=True)
+            if r.returncode:
+                self.skipTest("commit 6a06645 absent")
+            subprocess.run(["tar", "-xf", arch.name], cwd=d, check=True)
+            r = subprocess.run([sys.executable, "-c", code], cwd=d, capture_output=True, text=True)
+        self.assertEqual(r.returncode, 0, r.stderr[-2000:])
+        exacte, face = r.stdout.split()[-2:]
+        self.assertEqual(exacte, "True", r.stdout)
+        self.assertGreaterEqual(float(face), 90.0, r.stdout)
 
 
 class TestSigneDeCrisco(unittest.TestCase):
@@ -347,29 +368,30 @@ class TestSigneDeCrisco(unittest.TestCase):
 
     def test_trajectoire_d_opposition_signe_de_crisco(self):
         """Du neutre à la pince retenue (× 1,0) : la pronation croît, la pronation améliore le face à face de plus en plus,
-        et mieux que le signe contraire (`controle_trajectoire_opposition`)."""
-        self.assertGreater(B5.PARAMS.pronation_par_flexion, 0.0)
-        self.assertGreater(B5.PARAMS.pronation_par_abduction, 0.0)
+        et mieux que le signe contraire (`controle_trajectoire_opposition`). FR3DV2-27 § 16.3 : le signe est celui des
+        élévations publiées (FE +21° proximale, AA −25° distale pour l'axe de l'adduction : Crisco 2015 JHSA)."""
+        self.assertEqual(B5.PARAMS.axe_crisco_fe[:2], (117.0, 21.0))
+        self.assertEqual(B5.PARAMS.axe_crisco_aa[:2], (-4.0, -25.0))
         s = cm.resoudre_pince("L")
         traj = cm.trajectoire_opposition(s)
         self.assertEqual(len(traj), cm.PAS_TRAJECTOIRE + 1)
         self.assertEqual(cm.controle_trajectoire_opposition(traj), [], traj)
 
     def test_rouge_signe_contraire_a_la_litterature(self):
-        """Le verrou échoue si la loi reprend le signe inversé (k_f = −0,5) : sur sa propre trajectoire d'opposition, le
-        signe de Crisco tourne mieux la pulpe vers l'index."""
-        p = replace(B5.PARAMS, pronation_par_flexion=-0.5)
+        """Le verrou échoue si le couplage prend le signe contraire (élévations des deux axes changées de signe,
+        `cm.couplage_contraire`) : sur sa propre trajectoire d'opposition, le signe publié tourne mieux la pulpe."""
+        p = cm.couplage_contraire(B5.PARAMS)
         s = cm.resoudre_pince("L", p)
         e = cm.controle_trajectoire_opposition(cm.trajectoire_opposition(s, p))
         self.assertTrue(any("signe contraire tourne mieux" in x for x in e), e)
 
     def test_rouge_trajectoire_sans_pronation(self):
-        """Sans loi (k_f = k_a = 0), la pronation ne croît pas et n'améliore rien : le verrou échoue."""
-        p = replace(B5.PARAMS, pronation_par_flexion=0.0, pronation_par_abduction=0.0)
+        """Sans couplage (axes dans le plan du trapèze, `cm.sans_couplage`), le verrou échoue."""
+        p = cm.sans_couplage(B5.PARAMS)
         traj = cm.trajectoire_opposition({"t_index_deg": 50.0, "cmc_flexion_deg": 10.0, "cmc_abduction_deg": 15.0,
                                           "flexion_pouce_deg": 30.0}, p)
         e = cm.controle_trajectoire_opposition(traj)
-        self.assertTrue(any("pronation non croissante" in x for x in e), e)
+        self.assertTrue(e, traj)
 
     def test_marge_lue_sur_la_pince_retenue(self):
         """§ 10.11, critère 1 : la pince retenue garde au moins `MARGE_BUTEES_CMC_DEG` sur chacune des quatre butées
@@ -398,8 +420,9 @@ class TestAxesHollister(unittest.TestCase):
     et orientation axiale du métacarpien estimée par la pulpe."""
 
     def test_axes_obliques_et_non_concourants(self):
+        """HISTORIQUE depuis FR3DV2-27 § 16.3 : `axes_cmc_hollister` (les axes de B5 jusqu'au § 15)."""
         p = B5.PARAMS
-        a = B5.axes_cmc(p)
+        a = B5.axes_cmc_hollister(p)
         ang = math.degrees(math.acos(sum(a["fe"][k] * a["aa"][k] for k in range(3))))
         self.assertAlmostEqual(ang, -p.cmc_torsion_deg, places=9)
         self.assertNotAlmostEqual(ang, 90.0, delta=5.0)
@@ -417,10 +440,11 @@ class TestAxesHollister(unittest.TestCase):
         fe, aa = scale(r["w"], -1.0), unit(cross(t_n, r["w"]))
 
         def ancien(f, a_):
-            return B5.rot(C, fe, f).apres(B5.rot(C, aa, a_)).apres(B5.rot(C, t_n, B5.pronation_cmc(f, a_, p)))
+            return B5.rot(C, fe, f).apres(B5.rot(C, aa, a_))
         anc = ancien(12.0, -7.0).apres(B5.rot(C, fe, B5.cmc_de_construction(p)[0]).apres(
             B5.rot(C, aa, B5.cmc_de_construction(p)[1])).inverse())
-        T = B5.transformations({"pouce": {"cmc_flexion": 12.0, "cmc_abduction": -7.0}}, p)["pouce_mc"]
+        # HISTORIQUE (§ 16.3) : les axes de Hollister ramenés au § 10.8, sans loi
+        T = B5.rigide_cmc(12.0, -7.0, p, B5.axes_cmc_hollister(p)).apres(B5.passage_construction_neutre(p))
         for i in range(3):
             for j in range(3):
                 self.assertAlmostEqual(T.R[i][j], anc.R[i][j], places=12)
@@ -440,7 +464,7 @@ class TestAxesHollister(unittest.TestCase):
         self.assertLess(e["incertitude_lecture_deg"], 5.0)
 
     def test_orientation_axiale_pas_un_degre_de_liberte(self):
-        """Un terme constant de la loi de couplage : aucune pose ne la donne, le solveur garde 4 inconnues."""
+        """Une constante de la pose neutre : aucune pose ne la donne, le solveur garde 4 inconnues."""
         self.assertEqual(len(cm.bornes_pince()), 4)
         self.assertNotIn("pouce_orientation_axiale", {m.nom for m in B5.MOUVEMENTS})
 
@@ -604,24 +628,30 @@ class TestMesureCombinee(unittest.TestCase):
         self.assertAlmostEqual(hi, 3.44, places=9)
 
     def test_residu_restant_au_maximum_legitime(self):
-        """Aucune des six oppositions n'est atteinte ; le pouce est sur les bornes hautes de flexion et d'abduction de
-        CMC du domaine réduit, et ce sont elles qui bloquent ; la pronation couplée n'est sur aucune borne."""
-        for d in ("annulaire", "auriculaire"):
-            for k in ("x0.9", "x1.0", "x1.1"):
-                s = self.m["resultats"][d][k]["maximum_legitime_marge_5"]
-                self.assertFalse(s["exacte"])
-                self.assertGreater(s["residu_cm"], 0.1)
-                b = s["bornes_pouce"]
-                self.assertEqual((b["cmc_flexion"]["sur_borne"], b["cmc_flexion"]["bloque"]), ("haute", True))
-                self.assertEqual((b["cmc_abduction"]["sur_borne"], b["cmc_abduction"]["bloque"]), ("haute", True))
-                self.assertFalse(b["cmc_pronation"]["bloque"])
+        """FR3DV2-27 § 16.6 (axes de Crisco dans B5) : annulaire non atteint aux trois longueurs (1,29-1,44 cm), bloqué
+        par les bornes hautes de flexion et d'abduction de CMC du domaine réduit ; auriculaire exact à × 1,0 et × 1,1,
+        0,32 cm à × 0,9. La rotation axiale conjointe n'est sur aucune borne (pas de borne : § 16.2)."""
+        for k in ("x0.9", "x1.0", "x1.1"):
+            s = self.m["resultats"]["annulaire"][k]["maximum_legitime_marge_5"]
+            self.assertFalse(s["exacte"])
+            self.assertTrue(1.2 < s["residu_cm"] < 1.5, (k, s["residu_cm"]))
+            b = s["bornes_pouce"]
+            self.assertEqual((b["cmc_flexion"]["sur_borne"], b["cmc_flexion"]["bloque"]), ("haute", True))
+            self.assertEqual((b["cmc_abduction"]["sur_borne"], b["cmc_abduction"]["bloque"]), ("haute", True))
+            self.assertFalse(b["cmc_rotation_axiale"]["bloque"])
+            self.assertIsNone(b["cmc_rotation_axiale"]["domaine_deg"])
+        au = self.m["resultats"]["auriculaire"]
+        self.assertTrue(au["x1.0"]["maximum_legitime_marge_5"]["exacte"])
+        self.assertTrue(au["x1.1"]["maximum_legitime_marge_5"]["exacte"])
+        self.assertAlmostEqual(au["x0.9"]["maximum_legitime_marge_5"]["residu_cm"], 0.32, delta=0.01)
 
     def test_b5_inchange(self):
-        """§ 13.4 : la mesure est refaite sur les butées du § 13.2 (arcs de Cooney 1981)."""
+        """§ 13.4 : la mesure est refaite sur les butées du § 13.2 (arcs de Cooney 1981) ; § 16.6 : axes de Crisco."""
         self.assertEqual(dict(B5.PARAMS.butees_cmc),
                          {"flexion": 26.5, "extension": 26.5, "abduction": 27.0, "adduction": 15.0})
-        self.assertEqual(B5.PARAMS.butee_pronation_deg, 8.5)
+        self.assertIsNone(B5.PARAMS.butee_rotation_axiale_deg)
         self.assertEqual(self.m["parametres"]["butees_cmc_deg"], dict(B5.PARAMS.butees_cmc))
+        self.assertEqual(self.m["parametres"]["axes_cmc"]["crisco_fe"][:2], [117.0, 21.0])
 
 
 class TestButeesPouceCooney(unittest.TestCase):
@@ -634,9 +664,11 @@ class TestButeesPouceCooney(unittest.TestCase):
         self.assertEqual(p.butee_cmc("abduction") + p.butee_cmc("adduction"), 42.0)
 
     def test_arc_de_pronation_de_cooney(self):
-        self.assertEqual(2 * B5.PARAMS.butee_pronation_deg, 17.0)
-        dom = cm.domaines()["pouce_cmc_pronation"]
-        self.assertEqual(dom[1] - dom[0], 17.0)
+        """FR3DV2-27 § 16.2 : l'arc de 17° de Cooney (rotation axiale par rapport au 3ᵉ métacarpien) n'est plus une
+        butée — la rotation est lue dans le repère du trapèze, et l'Envelope 2015 n'y publie pas de borne."""
+        self.assertIsNone(B5.PARAMS.butee_rotation_axiale_deg)
+        self.assertNotIn("pouce_cmc_rotation_axiale", cm.domaines())
+        self.assertNotIn("pouce_cmc_pronation", cm.domaines())
 
     def test_arc_de_flexion_extension_de_cooney(self):
         """Inchangé (déjà à la source) : verrou."""
