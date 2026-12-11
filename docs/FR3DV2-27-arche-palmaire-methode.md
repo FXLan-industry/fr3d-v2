@@ -2497,3 +2497,160 @@ ROUGE (`729027d`, `main.py` d'origine) puis VERT : chiffres et commandes au § 2
   par la règle par pièce au moment de la régénération unique (et le contrôle Blender de `scene_mains.py`, qui lit
   `cm.exclusions` directement, à aligner à ce moment-là). (3) Le coût de 175 s du nouveau test, si la CI (60 min,
   suite à 1 519 s sur le runner) devient juste.
+
+## 22. Le pivot va jusqu'à l'axe de l'index ; le recouvrement de l'auriculaire
+
+Consigne (Tony, 2026-12-11, session 22) : le glissement va dans le bon sens mais pas assez loin ; le pivot doit arriver
+sur la ligne de l'axe du 2ᵉ métacarpien ; et en opposition vers l'auriculaire il faut un RECOUVREMENT (l'auriculaire
+replié glisse sous presque toute la longueur du pouce), pas un simple contact. Paume RIGIDE (découpage parqué sur
+`wip-fr3dv2-27-paume-trois-zones`), pas de build, pas d'enveloppes, pas de régénération unique ; C, la plaque, la marge
+0,21, le jeu 0,03, le plancher 0,10, les butées 25 / 17, la MCP de l'auriculaire (0,87), les tests 482 / 491, H2 = 0° :
+non touchés. Départ : tête réelle `193471a` (§ 21.3-21.4). Mesure :
+`python -m fr3d.checks.mesure_pivot_mobile --processus 15` -> `mesures_pivot_mobile.json` (5 configurations × 3
+oppositions × 3 longueurs + poses ouvertes).
+
+### 22.0 Anomalies, en tête
+
+1. **Dans B5, l'axe du 2ᵉ métacarpien est la colonne de l'index (v = −2,625, parallèle à u) et le pivot à 1 cm en
+   était déjà à 0,12 cm** : C en opposition vers l'annulaire est à 0,112 / 0,116 / 0,121 cm de la droite (× 0,9 / 1,0 /
+   1,1), pas « loin ». La distance mesurée C ↔ axe (1,116 cm à × 1,0) ne dépasse le 1 cm que de **0,116 cm** : la
+   nouvelle amplitude déplace la base de 1,2 mm de plus, ce qui ne se voit presque pas sur la planche. Ce que Tony voit
+   « nettement à gauche » n'est donc pas la base par rapport à l'axe MC2 de B5 (la base est au coin proximal-radial de la
+   plaque, u = 2,71 contre 2,7, et le 1ᵉʳ métacarpien part vers la gauche) — voir la planche du § 22.6, où l'axe est
+   tracé. **Si l'axe visé est l'axe anatomique du 2ᵉ métacarpien** (oblique, vers le carpe), il n'existe pas dans B5
+   (métacarpiens parallèles à u) : c'est à trancher (§ 22.7).
+2. **Le « 0,872 cm de course » de la consigne date du § 19** (ancienne loi, s = 0,811 à φ = 21,5°). Depuis le § 20.2,
+   la base va jusqu'au bout de son 1 cm aux oppositions vers l'annulaire et l'auriculaire (s = 1 à φ = 21,5°).
+3. **Le recouvrement est NUL dans toutes les configurations** (§ 22.4) : dans B5, l'auriculaire replié à sa MCP est un
+   poteau qui monte jusqu'à w ≈ 8 cm, le pouce opposé passe à w 4 à 7 cm, et là où les deux se superposent (MCP à 60°)
+   le pouce est SOUS le doigt, pas dessus.
+4. **Piège de mesure (corrigé dans la mesure, pas dans le code de contrôle)** : `arche_flexion.pieces_posees` réinstalle
+   l'arche puis la DÉSINSTALLE (`installer(None)`) ; tout ce qui est lu après elle dans le même processus est lu SANS
+   l'arche (le pivot reste). Le recouvrement est donc calculé avant les interpénétrations dans
+   `mesure_pivot_mobile.tache`. Les lectures existantes du pouce ne sont pas touchées (l'arche ne porte que les rayons
+   4-5).
+
+### 22.1 Étape 1 — la distance qui devient l'amplitude, HYPOTHÈSE (consigne Tony, alignement index)
+
+- **Axe du 2ᵉ métacarpien** (`pivot_mobile.axe_mc2`) : LU dans B5, la barre `index_mc` de l'os `main` (de `fin − 0,3`
+  au centre de la MCP de l'index), prolongée : la droite v = −2,625 (= −1,5 entraxe), w = 0, parallèle à u
+  (`test_axe_mc2_lu_dans_b5` : tous les sommets de la barre à ≤ son rayon de la droite).
+- **C en opposition vers l'annulaire, pivot fixe** : le solveur la pose au coin du domaine (φ = 21,5°, α = 20°) aux trois
+  longueurs (`pose_plafond`, vérifié dans l'artefact par `test_amplitude_lue_sur_l_annulaire_a_pivot_fixe`) ; C =
+  (2,708, −3,741, 0,762) à × 1,0.
+- **Distance dans le plan de la paume, C ↔ axe MC2 = amplitude** (`amplitude_alignee`, la course le long de +v qui
+  amène C sur la droite) : **1,112 / 1,116 / 1,120 cm** (× 0,9 / 1,0 / 1,1), soit **+0,112 / +0,116 / +0,120 cm**
+  sur le 1 cm du § 20.2. Statut : **« hypothèse (consigne Tony, alignement index) »** (`STATUT_ALIGNEMENT`).
+- **Sensibilité ±5 mm** sur l'amplitude : 0,612 / 0,616 / 0,620 cm et 1,612 / 1,616 / 1,620 cm. Résidus (cm,
+  × 0,9 / 1,0 / 1,1) :
+
+| pivot | amplitude (× 1,0) | index (pince) | annulaire | auriculaire |
+|---|---|---|---|---|
+| fixe (= `306772b`) | 0 | exacte | 2,134 / 2,063 / 2,093 | 1,176 / 0,926 / 0,620 |
+| 1 cm (§ 20.2) | 1,000 | exacte | 1,389 / 1,341 / 1,391 | 0,361 / 0,077 / exacte |
+| **aligné sur l'index** | **1,116** | exacte | **1,301 / 1,259 / 1,350** | **0,250 / exacte / exacte** |
+| aligné −5 mm | 0,616 | exacte | 1,593 / 1,627 / 1,553 | 0,606 / 0,333 / 0,064 |
+| aligné +5 mm | 1,616 | exacte | 0,946 / 1,025 / 1,073 | exacte / exacte / exacte |
+
+  La pince reste exacte et en face (face à face 88,3 / 86,3 / 84,4°), avec moins de flexion de CMC (φ 7,13 / 7,26 /
+  7,33°). Annulaire au coin du domaine (φ = 21,5°, α = 20°), face à face 95,5 / 93,4 / 89,5°. Auriculaire : touche à
+  × 1,0 (φ = 21,30°) et × 1,1 (φ = 19,14°), il manque 0,250 cm à × 0,9. **Aucune conclusion sur l'annulaire.**
+
+### 22.2 Étape 2 — la loi ne change pas
+
+s(φ) = min(1, max(0, φ / 21,5°)) (démarre tôt, plafond à l'opposition vers l'annulaire), translation
+s · (A · v + 0,2 · w), repère ENTIER (origine, axes de Crisco, axe + bras + manchon) — seul A change (1,0 -> 1,116 cm à
+× 1,0). Aucune butée ajoutée ni déplacée, aucune articulation libre. **Par-dessus la paume** :
+`test_composante_w_par_dessus_la_paume` (vert) — la composante w de la translation est ≥ 0 (palmaire) à toute flexion
+de −30 à +30° ; à chaque opposition de l'artefact la base est montée de exactement s · 0,2 cm par rapport au pivot fixe
+et reste au-dessus de la face palmaire de la plaque (w 0,94 à 0,99 contre 0,6). Le manchon, lui, entame la plaque (§ 22.5)
+— c'est la plaque rigide, pas la composante w.
+
+### 22.3 Étape 3 — le test de l'alignement, rouge puis vert
+
+`tests/test_pivot_aligne.py::test_c_sur_l_axe_du_2e_metacarpien` (générique : oppositions vers un doigt cubital lues
+dans l'artefact, C calculé par le code, axe lu dans B5 ; tolérance 0,2 cm, `TOLERANCE_AXE_CM`).
+
+- **Distance hors axe avant** (cm, × 0,9 / 1,0 / 1,1) — pivot fixe : annulaire et auriculaire **1,112 / 1,116 / 1,120** ;
+  pivot à 1 cm : annulaire 0,112 / 0,116 / 0,121, auriculaire 0,112 / 0,116 / **0,209**.
+- **ROUGE** (`2083e96`, pivot engagé à 1 cm) : `opposition auriculaire x1.1 : C à 0.209 cm de l'axe du 2e métacarpien
+  (tolérance 0.2 cm)` — 1 failed, 2 passed. (L'auriculaire × 1,1 touche avant le plafond, φ = 19,74°, s = 0,92 : la base
+  n'a pas fini sa course.)
+- **VERT** (pivot aligné) : annulaire **0,000 / 0,000 / 0,000**, auriculaire **0,000 / 0,011 / 0,132** (× 1,1 touche à
+  φ = 19,14°, s = 0,89). Aux bornes ±5 mm : 0,500 partout, sauf l'auriculaire à +5 mm (0,442 / 0,282 / 0,146 : il touche
+  avant le plafond).
+
+### 22.4 Étape 4 — le recouvrement de l'auriculaire, mesuré, sans cible
+
+**Critère** (`pivot_mobile.recouvrement_auriculaire`, indicateur de forme, pas un critère de réussite) : la longueur
+(cm) de l'axe du pouce (ligne brisée C -> MCP -> IP -> bout, centres de B5 emportés par les os du pouce, échantillonnée
+tous les 0,01 cm) qui passe AU-DESSUS de l'auriculaire replié : vu de la paume (projection le long de w), le point
+tombe dans l'empreinte du doigt (distance dans (u, v) à l'axe d'une phalange ≤ son rayon) ET il est du côté palmaire
+(w du pouce > w de l'axe du doigt en dessous). **Pose de référence = celle des photos** (`pose_photos`) : le pouce de
+l'opposition vers l'auriculaire (artefact, chaque configuration), l'auriculaire **replié à sa MCP** (90°, la cible de
+flexion ; IPP et IPD droites), les autres doigts tendus, pivot et arche installés. Balayage de la MCP à 30 / 45 / 60 /
+75° pour la forme.
+
+Rapporté à côté des distances (cm, × 0,9 / 1,0 / 1,1 ; « superposé » = vu de la paume, dessus ou dessous) :
+
+| pivot | résidu annulaire | résidu auriculaire | pince (face à face, °) | **recouvrement, MCP 90° (réf.)** | superposé, MCP 60° (pouce − doigt en w) |
+|---|---|---|---|---|---|
+| fixe | 2,134 / 2,063 / 2,093 | 1,176 / 0,926 / 0,620 | 89,2 / 87,2 / 85,3 | **0 / 0 / 0** | 0 / 0 / 0,09 (−0,95) |
+| 1 cm | 1,389 / 1,341 / 1,391 | 0,361 / 0,077 / exacte | 88,2 / 86,3 / 84,4 | **0 / 0 / 0** | 0 / 0,39 / 0,47 (−0,82 à −0,60) |
+| aligné | 1,301 / 1,259 / 1,350 | 0,250 / exacte / exacte | 88,3 / 86,3 / 84,4 | **0 / 0 / 0** | 0 / 0,43 / 0,47 (−0,84 à −0,60) |
+| aligné −5 mm | 1,593 / 1,627 / 1,553 | 0,606 / 0,333 / 0,064 | 88,2 / 86,2 / 84,4 | 0 / 0 / 0 | 0 / 0,09 / 0,48 |
+| aligné +5 mm | 0,946 / 1,025 / 1,073 | exacte | 88,3 / 86,3 / 84,5 | 0 / 0 / 0 | 0 / 0,43 / 0,48 |
+
+**Le recouvrement est nul partout, à toutes les MCP balayées (30 à 90°).** À 90° (référence), l'auriculaire replié est
+un poteau palmaire de ~7,4 cm (bout à w ≈ 8,3 cm, × 1,0) ; le pouce opposé passe à w 4 à 7 cm à côté, sans se
+superposer. La seule superposition est à MCP 60° (0,4 à 0,5 cm) — et le pouce y est **sous** le doigt (0,6 à 0,95 cm plus
+près de la paume), l'inverse des photos. Le pivot aligné ne change pas ce tableau (au plus +0,04 cm de superposition
+à 60°). Indicateur de forme, aucune cible : il dit que la géométrie de B5 ne produit pas le geste des photos.
+
+### 22.5 Étape 5 — les pénétrations, rapportées, pas corrigées
+
+Toutes les paires de pièces de la main (6 512 paires contrôlées par pose), arche engagée, pénétration en cm
+(× 0,9 / × 1,0 / × 1,1). **Aucune paire nouvelle.** Aucune marge, aucun jeu, aucun seuil n'a bougé ; c'est le découpage
+de la paume qui les traitera.
+
+| paire en défaut | pose | fixe | 1 cm (avant) | **aligné (après)** | −5 mm | +5 mm |
+|---|---|---|---|---|---|---|
+| `annulaire_mc` / `paume` | toutes | 0,309 / 0,308 / 0,308 | idem | idem | idem | idem |
+| `auriculaire_mc` / `paume` | toutes | 0,221 / 0,131 / 0,041 | idem | idem | idem | idem |
+| `auriculaire_mcp_pont` / `paume` | toutes | 0,157 / 0,123 / 0,071 | idem | idem | idem | idem |
+| `paume` / `pouce_cmc_manchon` | pince | — | 0,057 / 0,071 / 0,083 | **0,073 / 0,089 / 0,089** | 0,018 / 0,039 / 0,057 | 0,088 / 0,105 / 0,128 |
+| `paume` / `pouce_cmc_manchon` | annulaire | 0,031 / 0,033 / 0,037 | 0,009 / 0,033 / 0,057 | **0,009 / 0,033 / 0,057** | 0,016 / 0,041 / 0,066 | 0,009 / 0,033 / 0,057 |
+| `paume` / `pouce_cmc_manchon` | auriculaire | 0,031 / 0,033 / 0,037 | 0,009 / 0,033 / 0,073 | **0,009 / 0,035 / 0,079** | 0,016 / 0,041 / 0,066 | 0,016 / 0,059 / 0,084 |
+
+Poses ouvertes (neutre, butées, coin du domaine) : les trois paires d'arche seules, mêmes valeurs, pas de manchon.
+Le maximum manchon / plaque passe de 0,083 à **0,089 cm** (pince × 1,0 et × 1,1) : `test_manchon_de_cmc_controle` reste
+en **échec attendu, tel quel** (raison mise à jour avec les chiffres ; la tolérance de 0,08 cm n'a pas bougé). Au cœur
+de B5 (pivot fixe, `test_main_pouce_mc_dans_le_coeur`), rien ne change (max 0,037 cm).
+
+### 22.6 Étape 6 — la planche à trois colonnes
+
+`docs/FR3DV2-27-planche-pivot-aligne/planche_pivot_aligne.png` (LISEZMOI à côté ; rendu
+`planche_pivot_mobile.py --configs pivot_fixe,pivot_1cm,pivot_mobile`, 18 images en 38,9 s ; légendes
+`legendes_pivot_aligne.py`) : **trois colonnes** (pivot fixe, pivot à 1 cm, pivot aligné sur l'index), les trois
+oppositions, de face et de trois-quarts, main entière avec poignet B4 et début d'avant-bras, barre de 2 cm, base du
+pouce entourée sur les dix-huit images (même cercle), **axe du 2ᵉ métacarpien en trait fin sur les vues de face**
+(droite de `axe_mc2` projetée par la caméra du rendu), étiquettes dans la marge grise. Légende (tout lu dans l'artefact) :
+amplitude retenue et sensibilité ±5 mm, résidus de l'annulaire et de l'auriculaire dans les trois colonnes, distance de
+C à l'axe, recouvrement en cm. Poses relues : base à ≤ 4,8·10⁻⁵ cm de l'artefact. Sur la planche, le trait de l'axe
+passe sur la colonne de l'index ; le cercle de la base est dessus dès la colonne 1 cm (0,12 cm) et exactement dessus
+dans la colonne alignée. L'artefact porte `b5_au_commit` = `2083e96` : la mesure a tourné sur le code non commité qui
+est devenu `60cba28`. **Aucune conclusion sur l'annulaire.**
+
+### 22.7 Ce que Pepper doit trancher
+
+1. **Quel axe du 2ᵉ métacarpien ?** Celui de B5 (colonne de l'index, parallèle à u) est déjà atteint à 0,12 cm près
+   par le pivot à 1 cm ; l'amplitude alignée n'ajoute que 1,2 mm. Si Tony vise l'axe ANATOMIQUE (oblique, base du MC2
+   plus proche du carpe et du trapèze), il faut d'abord le définir dans B5 (aujourd'hui les métacarpiens sont
+   parallèles), et l'amplitude serait autre.
+2. **Le recouvrement est nul** : la géométrie de B5 (auriculaire replié à sa MCP = poteau palmaire de ~7 cm ; pouce
+   opposé haut au-dessus de la paume) ne produit pas le geste des photos. Faut-il une autre pose de référence
+   (auriculaire replié en entier, MCP + IPP + IPD), une autre définition (le long du pouce, distance au doigt < seuil),
+   ou est-ce le signe qu'il manque un degré de forme (arche plus creuse, MCP de l'auriculaire qui converge) ?
+3. **Le maximum manchon / plaque à 0,089 cm** (pince) : il reste au-dessus de la tolérance de 0,08 cm ; l'échec attendu
+   reste, conformément à la note du § 21.4.
+4. **L'auriculaire à × 0,9 ne touche pas** (0,250 cm) avec le pivot aligné ; il touche à × 1,0 et × 1,1.

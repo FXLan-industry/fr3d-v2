@@ -56,6 +56,9 @@ def arguments():
     a = argparse.ArgumentParser()
     a.add_argument("--dossier", required=True)
     a.add_argument("--echantillons", type=int, default=32)
+    # § 22.6 : les colonnes (configurations de `pivot_mobile.configurations`) ; défaut : la planche du § 20.5
+    a.add_argument("--configs", default=",".join(CONFIGS))
+    a.add_argument("--rapport", default="planche_pivot_mobile.json")
     return a.parse_args(argv)
 
 
@@ -101,11 +104,11 @@ def classe(nom: str, os_: str, vise: str) -> str:
     return "paume_rigide" if "_main_paume" in nom else "main"
 
 
-def lire(p) -> dict:
+def lire(p, configs=CONFIGS) -> dict:
     m = json.loads(MP.SORTIE.read_text(encoding="utf-8"))
     arche = A.configurations()[MP.ARCHE]
     out = {}
-    for conf in CONFIGS:
+    for conf in configs:
         amp = PM.configurations(p)[conf]
         for d in DOIGTS:
             s = m["oppositions"][conf][d][f"x{FACTEUR}"]
@@ -221,8 +224,13 @@ def main():
     mats = {k: materiau(f"MAT_{k}", c) for k, c in COULEURS.items()}
     p = B5.avec_longueur(B5.PARAMS.longueur_main * FACTEUR)
     assert p == B5.PARAMS
-    lu = lire(p)
+    configs = tuple(a.configs.split(","))
+    lu = lire(p, configs)
     ancre = V(B5.repere()["W"])
+    # § 22.6 : l'axe du 2ᵉ métacarpien (droite de `pivot_mobile.axe_mc2`, plan de la paume w = 0), deux points loin
+    # l'un de l'autre, projetés dans les vues de face par la même caméra : le trait fin est tracé par les légendes
+    (u0, v0), (du, dv) = PM.axe_mc2(p)
+    axe_monde = [V(B5.local((u0 + t * du, v0 + t * dv, 0.0))) for t in (-40.0, 10.0)]
     pts = [V(q) for o in lu["poses"].values() for _, _, m in o["posees"] for q in m.sommets]
     cadres = {v_: cadre(pts, *vue(v_)[:2]) for v_ in VUES}
     rapport = {"ticket": "FR3DV2-27", "section": "docs/FR3DV2-27-arche-palmaire-methode.md § 20.5",
@@ -231,7 +239,7 @@ def main():
                "facteur_longueur": FACTEUR, "px_par_cm": PX_PAR_CM, "echantillons": a.echantillons,
                "trois_quarts_deg": TROIS_QUARTS_DEG, "b5_au_commit_artefact": lu["b5_au_commit_artefact"],
                "amplitudes_cm": lu["amplitudes_cm"], "composante_w_cm": lu["composante_w_cm"],
-               "phi_plafond_deg": lu["phi_plafond_deg"],
+               "phi_plafond_deg": lu["phi_plafond_deg"], "configs": list(configs),
                "cadres": {k: {"centre": list(c), "taille_cm": list(t)} for k, (c, t) in cadres.items()},
                "images": {}}
     for (conf, d), o in lu["poses"].items():
@@ -250,16 +258,18 @@ def main():
             rapport["images"][nom] = {"rendu": True, "fichier": f.name, "config": conf, "doigt": d, "vue": v_,
                                       "resolution": [w_px, h_px],
                                       "base_pouce_px": [round(q.x * w_px, 1), round((1.0 - q.y) * h_px, 1)],
+                                      "axe_mc2_px": [[round(z.x * w_px, 1), round((1.0 - z.y) * h_px, 1)]
+                                                     for z in (world_to_camera_view(sc, cam, x) for x in axe_monde)],
                                       "residu_cm": o["residu_cm"], "exacte": o["exacte"],
                                       "face_a_face_deg": o["face_a_face_deg"], "cmc_deg": o["angles"],
                                       "ecart_relecture_base_cm": o["ecart_relecture_base_cm"],
                                       "duree_s": round(time.time() - ti, 1)}
             rapport["duree_totale_s"] = round(time.time() - t0, 1)
-            (dossier / "planche_pivot_mobile.json").write_text(json.dumps(rapport, indent=1, ensure_ascii=False),
+            (dossier / a.rapport).write_text(json.dumps(rapport, indent=1, ensure_ascii=False),
                                                                encoding="utf-8")
             print(f"[planche] {f.name} écrit ({rapport['images'][nom]['duree_s']} s)", flush=True)
     rapport["duree_totale_s"] = round(time.time() - t0, 1)
-    (dossier / "planche_pivot_mobile.json").write_text(json.dumps(rapport, indent=1, ensure_ascii=False),
+    (dossier / a.rapport).write_text(json.dumps(rapport, indent=1, ensure_ascii=False),
                                                        encoding="utf-8")
 
 
