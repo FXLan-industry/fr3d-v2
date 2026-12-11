@@ -44,8 +44,58 @@ SENSIBILITE_CM = 0.5                     # ±5 mm sur l'amplitude (consigne)
 REPERE_CMC = "pouce_cmc_repere"          # os VIRTUEL : le repère de la CMC (axe et bras), translaté avec le centre
 
 
+STATUT_ALIGNEMENT = "hypothèse (consigne Tony, alignement index)"   # § 22.1 : l'amplitude = distance de C à l'axe MC2
+
+
+def axe_mc2(p: B5.Parametres = B5.PARAMS) -> tuple:
+    """L'axe du 2ᵉ métacarpien dans le plan de la paume, ((u, v) d'un point, (du, dv) unitaire), LU dans la géométrie
+    de B5 : la barre `index_mc` (os `main`) va de son début (`fin − 0,3`, sur la ligne de l'index) au centre de la MCP
+    de l'index ; ses deux bouts sont sur la ligne v = `v_doigt("index")`, w = 0. On prend le centre de la MCP et la
+    direction début -> MCP (la droite du métacarpien prolongée vers le carpe)."""
+    m = uvw(B5.centres_doigt("index", p)["mcp"])
+    fin = min(B5.u_mcp(d, p) for d in B5.DOIGTS)
+    a = uvw(B5.local((fin - 0.3, B5.v_doigt("index", p), 0.0)))
+    d = (m[0] - a[0], m[1] - a[1])
+    n = (d[0] ** 2 + d[1] ** 2) ** 0.5
+    return (m[0], m[1]), (d[0] / n, d[1] / n)
+
+
+def distance_axe_mc2(q: tuple, p: B5.Parametres = B5.PARAMS) -> float:
+    """Distance (cm), dans le plan de la paume (u, v), du point `q` (u, v[, w]) à la droite de l'axe du 2ᵉ
+    métacarpien (`axe_mc2`) : la longueur de la perpendiculaire, w ignoré (vue de la paume)."""
+    (u0, v0), (du, dv) = axe_mc2(p)
+    return abs((q[0] - u0) * dv - (q[1] - v0) * du)
+
+
+def pose_plafond(p: B5.Parametres = B5.PARAMS) -> dict:
+    """La pose de CMC où le solveur pose les oppositions vers l'annulaire (et l'auriculaire) à pivot fixe : le coin du
+    domaine réduit de la marge, φ = `phi_plafond` (21,5°), α = butée d'abduction − marge (20°) — lu dans
+    `mesures_pivot_mobile.json`, vérifié par `test_pivot_aligne::test_amplitude_lue_sur_l_annulaire_a_pivot_fixe`."""
+    return {"pouce": {"cmc_flexion": phi_plafond(p),
+                      "cmc_abduction": p.butee_cmc("abduction") - cm.MARGE_BUTEES_CMC_DEG}}
+
+
+def base_pivot_fixe(pose: dict | None, p: B5.Parametres = B5.PARAMS) -> tuple:
+    """(u, v, w) de C emporté par `pouce_mc`, PIVOT FIXE (B5 d'origine, quoi qu'il soit installé)."""
+    return uvw(_B5(pose, p, "L")["pouce_mc"].point(B5.local(p.cmc)))
+
+
+def amplitude_alignee(p: B5.Parametres = B5.PARAMS, pose: dict | None = None) -> float:
+    """§ 22.1, HYPOTHÈSE (consigne Tony, alignement index) : la course A (cm) le long de +v qui amène C (emporté par
+    `pouce_mc`, pivot fixe, à la pose `pose` — par défaut l'opposition vers l'annulaire, `pose_plafond`) SUR la droite
+    de l'axe du 2ᵉ métacarpien, dans le plan de la paume. Résout b + A·v̂ ∈ droite ; si l'axe est parallèle à u (le cas
+    de B5), A = la distance de C à l'axe."""
+    b = base_pivot_fixe(pose if pose is not None else pose_plafond(p), p)
+    (u0, v0), (du, dv) = axe_mc2(p)
+    ev = (DIRECTION_UVW[0], DIRECTION_UVW[1])
+    croix = ev[0] * dv - ev[1] * du
+    return -((b[0] - u0) * dv - (b[1] - v0) * du) / croix
+
+
 def amplitude_engagee(p: B5.Parametres = B5.PARAMS) -> float:
-    """A (cm) le long de +v au plafond : 1 cm (§ 20.2 ; au § 19 : v de l'index − v de C = 1,075 à la butée)."""
+    """A (cm) le long de +v au plafond. § 22.1 : la distance de C (opposition vers l'annulaire, pivot fixe) à l'axe du
+    2ᵉ métacarpien (`amplitude_alignee`, 1,116 cm à × 1,0) ; remplace le 1 cm du § 20.2 (`AMPLITUDE_CM`, gardé comme
+    configuration de comparaison `pivot_1cm`)."""
     return AMPLITUDE_CM
 
 
@@ -56,8 +106,9 @@ def phi_plafond(p: B5.Parametres = B5.PARAMS) -> float:
 
 
 def configurations(p: B5.Parametres = B5.PARAMS) -> dict:
-    """Amplitude A (cm, le long de +v) de chaque configuration mesurée : pivot fixe (= 306772b), engagée, ±5 mm. La
-    composante w (`COMPOSANTE_W_CM`) accompagne toute amplitude non nulle."""
+    """Amplitude A (cm, le long de +v) de chaque configuration mesurée : pivot fixe (= 306772b), 1 cm (§ 20.2, pour
+    comparaison), engagée = alignée sur l'index (§ 22.1), ±5 mm autour de l'engagée. La composante w
+    (`COMPOSANTE_W_CM`) accompagne toute amplitude non nulle."""
     a = amplitude_engagee(p)
     return {"pivot_fixe": 0.0, "pivot_mobile": a, "pivot_moins_5mm": a - SENSIBILITE_CM,
             "pivot_plus_5mm": a + SENSIBILITE_CM}
