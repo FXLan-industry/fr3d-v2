@@ -33,7 +33,12 @@ DOSSIER_LIGNE_DE_BASE = f"fr3d/ligne_de_base/{LIGNE_DE_BASE}"
 # contre 5c91e7a, est désormais DANS la base : DELTAS_DECLARES_5C91E7A, contrôlé entre les deux copies) ; 5c91e7a reste
 # la ligne de base des autres artefacts (leur « avant », main de Dummy 13, s'y compare) et reste dans l'historique
 # (copies fr3d/ligne_de_base/5c91e7a/, contrôlées). Une base par artefact : `ligne_de_base(chemin)`.
-LIGNES_DE_BASE = {"fr3d/articulations/mesures_b5.json": "15adb47"}
+LIGNES_DE_BASE = {"fr3d/articulations/mesures_b5.json": "a8803ad"}
+# FR3DV2-27 § 18.1 (partage 25 / 17°, règle stricte sans loi) : a8803ad = la scène des mains rejouée avec l'abduction de
+# CMC 25° et l'adduction 17° ; 15adb47 devient une base HISTORIQUE (copie toujours contrôlée). Écarts 15adb47 -> a8803ad
+# (message de a8803ad, doc § 18.1) : 30 feuilles, les butées de CMC du pouce (paramètres) et la pose de pince (abduction
+# de CMC 22 -> 20°, flexion de CMC 8,413 -> 11,236°, face à face 84,88 -> 87,20°) ; aucune butée de charnière, aucun
+# dégagement, aucun contact, aucun jeu.
 # FR3DV2-27 § 16.6 (axes de Crisco dans B5, plus de loi de couplage) : 15adb47 = la scène des mains rejouée sur les axes
 # de Crisco 2015 ; 0abc217 devient une base HISTORIQUE (copie toujours contrôlée). Écarts 0abc217 -> 15adb47 (message de
 # 15adb47, doc § 16.6) : les paramètres de B5 (axes, borne, loi retirée, adduction 18 -> 15) et la pose de pince
@@ -65,7 +70,8 @@ LIGNES_DE_BASE = {"fr3d/articulations/mesures_b5.json": "15adb47"}
 # sa copie est toujours contrôlée (sha256), et c'est entre 5c91e7a et b1ea430 que l'annulaire droit de la PR A est entré
 # dans la base (DELTAS_DECLARES_5C91E7A, contrôlé entre ces deux copies, plus contre la base courante).
 BASE_ANNULAIRE_5C91E7A = "b1ea430"
-BASES_HISTORIQUES = (BASE_ANNULAIRE_5C91E7A, "72ccf42", "6ff8e2f", "3c04730", "73a3f24", "b79bae5", "0abc217")
+BASES_HISTORIQUES = (BASE_ANNULAIRE_5C91E7A, "72ccf42", "6ff8e2f", "3c04730", "73a3f24", "b79bae5", "0abc217",
+                     "15adb47")
 TOLERANCE_SYMETRIE_CM = 2e-4
 
 
