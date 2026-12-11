@@ -1644,3 +1644,13 @@ Sensibilité, pour situer (pas un choix : aucun axe n'est déplacé) : incliner 
 donnerait +9 à +20° de conjointe (φ / α = 16,1 / 22° et 21,5 / 22° ;
 `python -m fr3d.checks.axes_cmc_pouce --sensibilite`, même lecture Cardan, AA gardé tel que le code le construit) — l'ordre de grandeur de
 Cooney est **atteignable** par l'obliquité seule ; la direction, elle, doit venir de la source.
+
+### 14.7 Commits et tests
+
+- `ba0d181` (§ 14.1, `axes_cmc_pouce`) ; `96dd327` (les deux marqueurs « échec attendu ») ; `642bd6b` (§ 14.2-14.6,
+  `mesure_axes_publies`, les deux artefacts, `tests/test_axes_cmc_pouce.py`) ; le commit de ce paragraphe.
+- `python -m pytest -q tests/test_main.py tests/test_empreinte_enveloppes.py tests/test_axes_cmc_pouce.py` ->
+  **`98 passed, 4 xfailed in 649.81s`** : les 4 échecs attendus sont les lignes 482 / 491 (inchangés) et les deux
+  marqués ici. Plus aucun échec non marqué (§ 13.5 : 2 failed).
+- Non touchés : `b5_main.py` (loi, borne, axes, butées), enveloppes, `mesures_b5.json`, tests 482 / 491. Pas de build
+  complet.
