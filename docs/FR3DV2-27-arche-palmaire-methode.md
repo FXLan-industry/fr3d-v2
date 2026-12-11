@@ -3505,6 +3505,7 @@ NON SOURCÉE (HYP-PARTAGE-FE)**. Garde-fous : poing vert, k = 31°, MC1 48 / 39�
 et planchers inchangés. Mesures : `python -m fr3d.checks.mesure_construction_s27 <sortie.json>` lancé **sur deux
 arbres** (avant = `fdaf1cd`, worktree détaché, les nouveaux scripts copiés ; après = la tête) — même code de mesure.
 
+(§ 28.1 : la source de 43° est désormais écrite « mesure photo Tony, arc publié 42° (Cooney 1981) dépassé ».)
 **Anomalie, en tête** : **43° n'est pas une valeur de Cooney 1981.** Cooney (JBJS Am 63(9) : 1371-1381, PMID
 7320028) publie un **ARC** de 42° d'abduction-adduction, pas 43° depuis un neutre. 43° est la valeur qui, dans B5,
 donne le contact de la pose 2 (§ 26.2 : 25 + 18). L'adduction restant à 17°, **l'arc de B5 vaut 60°** (> 42°). Appliqué
@@ -3677,3 +3678,185 @@ Les deux JSON de mesure sont copiés dans `brutes/` (`mesures_construction_s27_a
     configuration de **sensibilité +5 mm** du pivot (opposition annulaire × 1,1) ; pivot fixe, 1 cm, engagé, −5 mm : 0.
     Le chanfrein qui couvrirait aussi +5 mm (minimum 1,62 × 2,07 cm) n'est pas retenu : il couperait la zone centrale
     jusqu'à la chape du majeur. La raison du marqueur est mise à jour.
+
+## 28. CMC 5 limitée au contact, MC5 os de B5, source de 43° réécrite, pose 1 en lecture seule, planche corrigée
+
+**Cadre** (Pepper) : sur `02b26ef` (pouce croise l'auriculaire, pose 2 0,0038 cm, P1 55,3° contre 54,5° photo).
+Inchangés : abduction CMC 1 43° et adduction 17° (arc 60°), partage 26,5 / 26,5, MC4 fixe (rotation 8,44° comprise),
+k = 31°, MC1 48 / 39, pivot mobile, seuils (0,21 / 0,03 / 0,10 / 0,08 cm, H2, 0,87), aucun tissu mou.
+
+**Anomalie, en tête** : **la limite sans pénétration de l'abduction de la CMC 5 vaut 4,128°, pas ~5,7°.** À 5,7° les
+bandes de paume 4 | 5 se pénètrent déjà de **0,0141 cm** (le § 27.3 donnait 0,014 cm à 5,69° : « ~5,7° » était la
+ligne du tableau, pas une limite). Valeur retenue : **4,12°**.
+
+### 28.1 La source de l'abduction 43° (CMC 1), réécrite
+
+Écrite telle que décidée, à l'endroit où la butée est définie (`b5_main.Parametres.butees_cmc`, commentaire, et
+`Parametres.SOURCE_ABDUCTION_CMC`) et ici :
+
+> **« mesure photo Tony, arc publié 42° (Cooney 1981) dépassé »**
+
+Ce n'est pas une valeur de Cooney (§ 27, anomalie). L'adduction n'est **pas** réduite (la pose 1 en a besoin : elle est
+à sa butée d'adduction −17°, § 28.5). Les quatre tests de Cooney restent en **échec attendu**, avec cette raison écrite
+dans le marqueur : `test_arc_d_abduction_adduction_de_cooney`, `test_partage_des_arcs_autour_du_neutre`,
+`test_partage_abduction_25_17_regle_stricte_sans_loi`, `test_b5_inchange` (`tests/test_main.py`).
+
+### 28.2 MC5 devient un os de B5
+
+- **Os `auriculaire_mc`** (parent `main`), de son centre de CMC (base du métacarpien de Buchholz, `centre_cmc_rayon`)
+  à la MCP ; **la p1 de l'auriculaire en dépend** (`os_du_module`). Pièces portées : la barre `auriculaire_mc` (rayon
+  `rayon_mc` 0,28 cm, inchangée), les femelles de la MCP (`auriculaire_mcp_axe`, `_joue_c`, `_joue_r`, `_pont`) et la
+  bande `paume_auriculaire`. Pose : `{"cmc5": {"flexion", "rotation", "abduction"}}` (`rigide_cmc_rayon` : rotation
+  axiale autour de −u, puis flexion autour de +v, puis abduction autour de +w, par le centre de CMC) — **la même
+  transformation** que l'arche de `arche_flexion` (test `test_l_os_porte_la_meme_transformation_que_l_arche`, 10⁻¹²).
+- **Butées** (`Parametres.butees_cmc5`) : flexion **14,67°**, rotation **27,30°** (Buffi 2013, tableau 1), abduction
+  **4,12°** (§ 28.3). `arche_flexion.DOMAINE_MC5_DEG` lit ces butées ; `arche_mc5(14,67, 27,30, 11,37)` est refusé.
+- **Contrôle** : `cm.exclusions` ajoute (`auriculaire_mc`, `auriculaire_p1`) — l'axe de la MCP. La paire
+  `main` / `auriculaire_mc` n'est **pas** exclue (aucune pièce d'articulation commune : la CMC 5 n'est pas
+  matérialisée) : c'est elle qui voit `paume_annulaire / paume_auriculaire`. `main` / `auriculaire_p1` reste exclue comme
+  avant. `cm.poing` exclut, pour la p1, l'os porteur de sa MCP (`os_porteur_mcp`) en plus de `main`. Les enveloppes
+  d'installation (`arche_flexion`, `eventail`, `mesure_arche`) tournent le rayon ENTIER (`B5.os_du_rayon`).
+- **MC4 reste fixe** : pas d'os `annulaire_mc`, `annulaire_p1` portée par `main`. Partage 26,5 / 26,5 inchangé.
+- **Ce que ça change pour les autres rayons** : rien au repos (aucune pièce ne bouge, seul l'os porteur de 6 pièces
+  change) ; **aucune pénétration** au repos ni au réglage retenu. Le geste pouce / auriculaire à abduction 0 redonne
+  exactement le § 27.3 (recouvrement **1,441 cm**, bases 7,438 cm) : l'os et l'arche « en mémoire » coïncident.
+- **Coques / enveloppes** : `ossature_main` change (os porteur de 6 pièces : `auriculaire_mc`, `auriculaire_mcp_axe`,
+  `_joue_c`, `_joue_r`, `_pont`, `paume_auriculaire` : `main` -> `auriculaire_mc`) -> **le contrôle de l'empreinte
+  échoue** -> **`enveloppes.json` est régénéré dans le même commit** (`enveloppes_lancer.py`, 14 processus, worktree
+  figé au code du commit) — § 28.4.
+
+### 28.3 L'abduction de la CMC 5 limitée au contact
+
+`python -m fr3d.checks.limite_abduction_cmc5 <sortie.json>` : B5 posée (main au repos), CMC 5 flexion 14,67° et
+rotation 27,30° (butées), l'abduction seule varie ; **toutes les paires d'os** contrôlées (`cm.interpenetrations`,
+exclusions de B5, seuils intacts) ; dichotomie au 0,001°. Artefact : `docs/FR3DV2-27-planche-s28/brutes/limite_abduction_cmc5.json`.
+
+| abduction CMC 5 | paire qui touche | pénétration (cm) |
+|---|---|---|
+| 0 ; **4,12 (retenu)** ; 4,1277 | aucune | 0 |
+| **4,1284 (premier contact)** | **`paume_annulaire / paume_auriculaire`** | 0,0000 |
+| 5,7 | idem (seule paire) | 0,0141 |
+| 6 / 7 / 8 / 9 / 10 | idem (seule paire) | 0,0225 / 0,0571 / 0,1064 / 0,1677 / 0,2292 |
+| 11,37 (Buffi, **écartée**) | idem (seule paire) | 0,3138 |
+
+- **Première paire** : la bande de paume de MC5 contre celle de MC4 (fixe) ; c'est la **seule** paire jusqu'à 11,37°.
+- **Réglage retenu : 14,67 / 27,30 / 4,12°.** Geste pouce / auriculaire (§ 22.4, 88 poses) : recouvrement **1,331 cm**
+  (88 / 88, min = max), **aucune pénétration**, bases pouce -> auriculaire **7,117 cm** (7,589 sans arche) ; pouce à
+  0,546 cm de la base de l'auriculaire (CMC 26,5 / 43, MCP 60,5, IP 69,6). Pour mémoire : 1,441 cm à abduction 0 ;
+  1,291 cm à 11,37 (écartée).
+- Tests : `TestMC5OsDeB5::test_limite_abduction_cmc5_au_contact`, `test_mc4_fixe_mc5_mobile_aux_amplitudes_de_buffi`,
+  `test_recouvrement_pouce_auriculaire_avec_l_arche_de_mc5` (réglage retenu).
+
+### 28.4 La suite complète
+
+- **Premier passage** (MC5 os, avant `enveloppes.json` régénéré ; `python -m pytest tests -q -rfEx`) : **7 failed, 749
+  passed, 1 skipped, 12 xfailed** (769 tests, 2 374 s). Les sept, et leur traitement :
+  1. `test_enveloppes_json_porte_l_empreinte_du_build` : `ossature_main` (6 pièces changent d'os) -> **`enveloppes.json`
+     régénéré** (même commit) ;
+  2. `TestMC5OsDeB5::test_limite_abduction_cmc5_au_contact` : 0,1593 cm à 4,12° dans la suite, {} seul — un test
+     précédent laisse `B5.transformations` remplacée (arche installée) ; la limite se mesure désormais sur la fonction
+     d'origine (`B5.transformations_b5`), indépendante de l'ordre des tests ;
+  3. `test_exclusions_ecrites` : 15 -> **16** exclusions (+ `auriculaire_mc` / `auriculaire_p1`) — le test compte la
+     nouvelle paire et la nomme ;
+  4. `TestArtefact::test_exclusions_dans_le_json` : `mesures_b5.json` (artefact de la scène des mains) porte encore 15
+     exclusions — **NON régénéré** (rejouer `scene_mains`) ;
+  5-6. `TestDegagement::test_table_a_jour`, `test_table_conforme` : `degagements.json` et ses sources
+     (`mesures_a1_a4.json`, `mesures_b2_b4.json`) enregistrent l'os porteur des témoins au moment de la scène :
+     `auriculaire_mcp_joue_c` y est sur `main`, le code dit `auriculaire_mc` (3 lignes : A1 lombaire extension+rotation
+     gauche contre `D13_thigh.L` ; B4 poignet L / R flexion contre `hanche_coque_haut`) — **NON régénérés** (rejouer
+     `scene_colonne_cou`, `scene_epaule_poignet`, `scene_mains`, puis `python -m fr3d.checks.degagement --ecrire`) ;
+  7. `test_toute_scene_qui_monte_b5_est_couverte` (`planche_oppositions_arche`) : **préexistant** (ligne de base
+     `fdaf1cd`, § 27.8), non lié.
+- **Deuxième passage** (corrections 2 et 3, `enveloppes.json` pas encore copié) : **5 failed, 751 passed, 1 skipped,
+  12 xfailed** (769 tests, 1 930 s) — l'empreinte (1), les trois artefacts de scène (4, 5, 6), le préexistant (7).
+  Puis `enveloppes.json` régénéré (`enveloppes_lancer.py`, 14 processus, **5 368 s**) et la vue
+  (`python -m fr3d.checks.enveloppes --vue`, une ligne de `epaisseurs_vue.md` change) :
+  `tests/test_empreinte_enveloppes.py tests/test_enveloppes.py tests/test_construction_s27.py` -> **118 passed**.
+  **État final : 4 échecs, tous nommés** — 3 artefacts de scène non rejoués (4, 5, 6) et le préexistant (7). Pas de
+  vert global.
+- **Échecs attendus (12 xfailed), nommés** : les quatre de Cooney (abduction 43°, « mesure photo Tony, arc publié 42°
+  (Cooney 1981) dépassé ») — `test_arc_d_abduction_adduction_de_cooney`, `test_partage_des_arcs_autour_du_neutre`,
+  `test_partage_abduction_25_17_regle_stricte_sans_loi`, `test_b5_inchange` ; **les 482 / 491 sont toujours là** —
+  `test_opposition_pouce_annulaire_aux_trois_longueurs`, `test_opposition_pouce_auriculaire_aux_trois_longueurs` ;
+  et `test_recouvrement_auriculaire_positif` (éventail), `test_borne_atteinte_dans_les_butees` (pronation),
+  `test_base_du_pouce_dans_le_contour`, `test_manchon_de_cmc_controle`, `test_seul_le_bord_proximal_retient_la_base`
+  (pivot mobile), `test_rapport_pouce_index_tony` (pouce enroulé) — marqueurs inchangés (sauf la raison des quatre de
+  Cooney).
+- **Poing** (modèle du § 24 : éventail k = 31°, MC1 48 / 39, auriculaire enroulé 90 / 100 / 70) : **0 paire en
+  pénétration sur 7 021 contrôlées, croisement annulaire / auriculaire 0 cm** (`mesure_construction_s27.t_poing`) —
+  vert ; `test_poing_sans_croisement_annulaire_auriculaire` vert. **Éventail : k = 31°** (`eventail.K_RETENU_DEG`),
+  `tests/test_eventail.py` vert (hors son échec attendu).
+
+### 28.4 bis Ce que Pepper doit trancher
+
+1. **Abduction CMC 5 à 4,12°, pas 5,7°** (la mesure contredit l'estimation) — valider 4,12°.
+2. **Artefacts de scène** (`mesures_b5.json`, `mesures_a1_a4.json`, `mesures_b2_b4.json`, puis `degagements.json`) :
+   les rejouer (`scene_mains`, `scene_colonne_cou`, `scene_epaule_poignet` : 1 010 s et 1 135 s publiées pour les deux
+   dernières, `scene_mains` non chiffrée ici, puis `python -m fr3d.checks.degagement --ecrire`) dans une session dédiée — ils n'enregistrent qu'un nom
+   d'os changé (aucune géométrie), mais ce sont eux que le build relit.
+3. **Pose 1** : la première butée est la flexion de CMC, adossée au partage 26,5 / 26,5 NON SOURCÉ — décider s'il
+   faut chercher une source du partage, ou ouvrir la flexion (et de combien) dans un ticket à part.
+4. Le contour de paume et le chanfrein (§ 27.8, `test_seul_le_bord_proximal_retient_la_base`) restent à trancher.
+
+### 28.5 La pose 1, en lecture seule (aucune correction)
+
+`python -m fr3d.checks.pose1_lecture_s28 <sortie.json> --processus 3` (butées relâchées et partages **en mémoire**,
+dans le domaine de recherche seulement ; B5 inchangée). Artefacts : `docs/FR3DV2-27-planche-s28/brutes/pose1_lecture_s28.json`,
+`pose1_partage_s28.json`. Cible (§ 26.1, relecture de la photo par Tony) : pulpe au niveau des têtes du majeur et de
+l'annulaire, (u, v, w) = (7,755 ; 0 ; 0,600) cm, P1 parallèle au plan palmaire (0°).
+
+- **Base** : **2,62 cm**, CMC 26,5 / −17,0°, MCP 60,5°, IP 80,5° — **les quatre butées atteintes**, **aucune
+  pénétration**. Pulpe en (7,498 ; −0,114 ; **3,205**) : l'écart est presque tout **en w** (2,6 cm au-dessus de la face
+  palmaire) — le pouce croise la paume mais reste **levé** ; **P1 à +19,5°** du plan palmaire (cible 0°).
+- **Ce qui bloque en premier : une BUTÉE, la flexion de la CMC (26,5°)**, pas un volume. Chaque butée relâchée seule de
+  +5° : flexion CMC −0,246 cm ; MCP −0,067 ; IP −0,049 ; adduction −0,032. Flexion relâchée seule : 2,374 (+5), 2,196
+  (+10), 2,055 (+20), 2,053 (+40 : la recherche s'arrête à 47,7°) — **il manque ~21° de flexion de CMC** pour épuiser
+  ce gain ; puis bloquent l'adduction (−17°) et l'IP (80,5°). Aucune pénétration à aucune de ces poses.
+- **Sans aucune butée** (en mémoire) : contact (0,0 cm) à CMC **58,6° / −48,9°**, MCP 40,5°, IP 109°, P1 −4,8° — soit
+  **+32° de flexion, +32° d'adduction, +28,5° d'IP** au-delà des butées — et **alors un volume** :
+  `index_mcp_bec_flexion / pouce_p1` **0,164 cm**, `index_mcp_joue_r / pouce_p1` 0,135, `index_mcp_joue_c / pouce_p1`
+  0,124, `majeur_p1 / pouce_ip_joue_c` 0,122 cm : la **charnière MCP de l'index** contre la P1 du pouce.
+- **Le partage 26,5 / 26,5 y joue — oui, au premier ordre.** Même mesure, arc FE de 53° partagé autrement, en mémoire
+  (recherche bornée au domaine) :
+
+| flexion / extension CMC | distance (cm) | écart vs 26,5 / 26,5 | P1 | butées atteintes |
+|---|---|---|---|---|
+| 16,5 / 36,5 | 2,843 | +0,22 | 11,6° | les 4 (abduction +43) |
+| 21,5 / 31,5 | 2,833 | +0,21 | 9,8° | abduction +43, MCP, IP |
+| **26,5 / 26,5** | **2,620** | 0 | 19,5° | les 4 |
+| 30 / 23 | 2,441 | **−0,18** | 17,3° | les 4 |
+| 35 / 18 | 2,240 | −0,38 | 14,0° | les 4 |
+| 40 / 13 | 2,121 | −0,50 | 11,2° | flexion, adduction, IP |
+| 45 / 8 | 2,062 | −0,56 | 9,0° | flexion, adduction, IP |
+| 53 / 0 | 1,633 | −0,99 | 1,2° | les 4 |
+
+  Même tout l'arc en flexion (53 / 0), **il manque encore 1,63 cm** : le partage seul ne fait pas la pose 1. (Écart
+  non monotone 45 -> 53 : la recherche par motifs a des minimums locaux, § 25 ; chiffres trouvés, pas une borne
+  prouvée. Anomalie corrigée en route : `Main.meilleure` évalue ses départs fixes à flexion 26,5° sans les ramener dans
+  le domaine — avec la flexion bornée à 16,5 / 21,5° elle rendait 2,62 cm hors domaine ; `meilleure_bornee` les y ramène.)
+- **Comparé aux photos de Tony au pouce couché** (cible telle que Tony l'a relue, § 26.1 ; les photos elles-mêmes
+  n'ont pas été rouvertes dans cette session) : sur la photo la pulpe est posée au niveau des têtes du majeur et de
+  l'annulaire et P1 est parallèle au plan palmaire ; dans B5 la pulpe arrive au-dessus de la bonne zone en (u, v)
+  (écart 0,26 cm en u, 0,11 en v) mais **2,6 cm trop haut en w**, P1 relevé de 19,5°.
+- **Ce qui manque (non corrigé)** : de la **flexion de CMC** (≈ +21° pour le gain qu'elle donne seule, +32° pour le
+  contact), puis de l'**adduction** (+32°) et de l'**IP** (+28,5°) ; ensuite la **place sous la MCP de l'index**
+  (0,16 cm). Le partage 26,5 / 26,5 (non sourcé) en est la première pièce : ~0,04-0,05 cm par degré pris à l'extension
+  jusqu'à ~40°.
+
+### 28.6 La planche corrigée
+
+`docs/FR3DV2-27-planche-s28/planche_s28.png` (4 531 × 3 764) : **avant** = l'après du § 27.5 (`02b26ef`, rendus
+repris ; geste auriculaire à la variante **11,37° étiquetée ÉCARTÉE**, 0,314 cm de pénétration) ; **après** = le
+réglage retenu (14,67 / 27,30 / 4,12°, MC5 os de B5). Pose 1, pose 2 et geste pouce sur auriculaire, de face et de
+trois-quarts, main entière, poignet B4 et avant-bras, barre de 2 cm, cible entourée. Étiquettes **dans la marge grise
+seulement** : recouvrement 1,29 (écartée) -> **1,33 cm**, pose 2 **0,0038 cm**, **P1 55,3° modèle contre 54,5° photo**,
+pose 1 2,62 cm, pénétrations restantes avec leur paire (geste auriculaire : aucune ; pose 2 : pulpe contre pulpe,
+`annulaire_ipd_joue_r / pouce_p2` 0,077 cm…). Relecture avant rendu ≤ 1,6·10⁻⁴ cm, aucune vue refusée.
+
+    python -m fr3d.checks.mesure_construction_s27 docs/FR3DV2-27-planche-s28/brutes/mesures_s28_apres.json \
+      --processus 3 --planche "14.67|27.3|4.12,0.0|0.0|0.0"
+    blender -b --factory-startup --python-exit-code 1 --python fr3d/blender/planche_construction_s28.py -- \
+      --mesures docs/FR3DV2-27-planche-s28/brutes/mesures_s28_apres.json --etat apres --arche "14.67|27.3|4.12" \
+      --dossier docs/FR3DV2-27-planche-s28/brutes --echantillons 32
+    python fr3d/blender/legendes_construction_s28.py docs/FR3DV2-27-planche-construction-s27/brutes \
+      docs/FR3DV2-27-planche-s28/brutes docs/FR3DV2-27-planche-s28/planche_s28.png

@@ -1,0 +1,247 @@
+{
+ "16.5": {
+  "angles_deg": {
+   "cmc_flexion": 16.5,
+   "cmc_abduction": 43.0,
+   "pouce_mcp": 60.5,
+   "pouce_ip": 80.5
+  },
+  "distance_cm": 2.843,
+  "angle_p1_deg": 11.58,
+  "pulpe_uvw": [
+   6.29,
+   0.862,
+   2.879
+  ],
+  "cible_uvw": [
+   7.755,
+   0.0,
+   0.6
+  ],
+  "penetrations": [],
+  "butees_atteintes": {
+   "cmc_flexion": "max",
+   "cmc_abduction": "max",
+   "pouce_mcp": "max",
+   "pouce_ip": "max"
+  },
+  "flexion_extension_deg": [
+   16.5,
+   36.5
+  ]
+ },
+ "21.5": {
+  "angles_deg": {
+   "cmc_flexion": 18.93,
+   "cmc_abduction": 43.0,
+   "pouce_mcp": 60.5,
+   "pouce_ip": 80.5
+  },
+  "distance_cm": 2.833,
+  "angle_p1_deg": 9.8,
+  "pulpe_uvw": [
+   6.174,
+   1.031,
+   2.712
+  ],
+  "cible_uvw": [
+   7.755,
+   0.0,
+   0.6
+  ],
+  "penetrations": [],
+  "butees_atteintes": {
+   "cmc_abduction": "max",
+   "pouce_mcp": "max",
+   "pouce_ip": "max"
+  },
+  "flexion_extension_deg": [
+   21.5,
+   31.5
+  ]
+ },
+ "26.5": {
+  "angles_deg": {
+   "cmc_flexion": 26.5,
+   "cmc_abduction": -17.0,
+   "pouce_mcp": 60.5,
+   "pouce_ip": 80.5
+  },
+  "distance_cm": 2.62,
+  "angle_p1_deg": 19.47,
+  "pulpe_uvw": [
+   7.498,
+   -0.114,
+   3.205
+  ],
+  "cible_uvw": [
+   7.755,
+   0.0,
+   0.6
+  ],
+  "penetrations": [],
+  "butees_atteintes": {
+   "cmc_flexion": "max",
+   "cmc_abduction": "min",
+   "pouce_mcp": "max",
+   "pouce_ip": "max"
+  },
+  "flexion_extension_deg": [
+   26.5,
+   26.5
+  ]
+ },
+ "30.0": {
+  "angles_deg": {
+   "cmc_flexion": 30.0,
+   "cmc_abduction": -17.0,
+   "pouce_mcp": 60.5,
+   "pouce_ip": 80.5
+  },
+  "distance_cm": 2.441,
+  "angle_p1_deg": 17.25,
+  "pulpe_uvw": [
+   7.369,
+   0.129,
+   3.007
+  ],
+  "cible_uvw": [
+   7.755,
+   0.0,
+   0.6
+  ],
+  "penetrations": [],
+  "butees_atteintes": {
+   "cmc_flexion": "max",
+   "cmc_abduction": "min",
+   "pouce_mcp": "max",
+   "pouce_ip": "max"
+  },
+  "flexion_extension_deg": [
+   30.0,
+   23.0
+  ]
+ },
+ "35.0": {
+  "angles_deg": {
+   "cmc_flexion": 35.0,
+   "cmc_abduction": -17.0,
+   "pouce_mcp": 60.5,
+   "pouce_ip": 80.5
+  },
+  "distance_cm": 2.24,
+  "angle_p1_deg": 13.97,
+  "pulpe_uvw": [
+   7.258,
+   0.522,
+   2.721
+  ],
+  "cible_uvw": [
+   7.755,
+   0.0,
+   0.6
+  ],
+  "penetrations": [],
+  "butees_atteintes": {
+   "cmc_flexion": "max",
+   "cmc_abduction": "min",
+   "pouce_mcp": "max",
+   "pouce_ip": "max"
+  },
+  "flexion_extension_deg": [
+   35.0,
+   18.0
+  ]
+ },
+ "40.0": {
+  "angles_deg": {
+   "cmc_flexion": 40.0,
+   "cmc_abduction": -17.0,
+   "pouce_mcp": 57.74,
+   "pouce_ip": 80.5
+  },
+  "distance_cm": 2.121,
+  "angle_p1_deg": 11.22,
+  "pulpe_uvw": [
+   7.246,
+   0.887,
+   2.458
+  ],
+  "cible_uvw": [
+   7.755,
+   0.0,
+   0.6
+  ],
+  "penetrations": [],
+  "butees_atteintes": {
+   "cmc_flexion": "max",
+   "cmc_abduction": "min",
+   "pouce_ip": "max"
+  },
+  "flexion_extension_deg": [
+   40.0,
+   13.0
+  ]
+ },
+ "45.0": {
+  "angles_deg": {
+   "cmc_flexion": 45.0,
+   "cmc_abduction": -17.0,
+   "pouce_mcp": 53.03,
+   "pouce_ip": 80.5
+  },
+  "distance_cm": 2.062,
+  "angle_p1_deg": 9.03,
+  "pulpe_uvw": [
+   7.344,
+   1.15,
+   2.262
+  ],
+  "cible_uvw": [
+   7.755,
+   0.0,
+   0.6
+  ],
+  "penetrations": [],
+  "butees_atteintes": {
+   "cmc_flexion": "max",
+   "cmc_abduction": "min",
+   "pouce_ip": "max"
+  },
+  "flexion_extension_deg": [
+   45.0,
+   8.0
+  ]
+ },
+ "53.0": {
+  "angles_deg": {
+   "cmc_flexion": 53.0,
+   "cmc_abduction": -17.0,
+   "pouce_mcp": 60.5,
+   "pouce_ip": 80.5
+  },
+  "distance_cm": 1.633,
+  "angle_p1_deg": 1.2,
+  "pulpe_uvw": [
+   8.114,
+   0.391,
+   2.144
+  ],
+  "cible_uvw": [
+   7.755,
+   0.0,
+   0.6
+  ],
+  "penetrations": [],
+  "butees_atteintes": {
+   "cmc_flexion": "max",
+   "cmc_abduction": "min",
+   "pouce_mcp": "max",
+   "pouce_ip": "max"
+  },
+  "flexion_extension_deg": [
+   53.0,
+   0.0
+  ]
+ }
+}
