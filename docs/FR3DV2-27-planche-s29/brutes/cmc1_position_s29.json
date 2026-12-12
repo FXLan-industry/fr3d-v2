@@ -1,0 +1,76 @@
+{
+ "photo": {
+  "longueur_main_px": 1172,
+  "longueur_index_px": 410.1,
+  "pli_index_hl": 0.6015,
+  "pulpe_pouce_hl": 0.5849,
+  "bout_pouce_hl": 0.6485,
+  "ecart_pulpe_pli_hl": -0.0167,
+  "ecart_pulpe_pli_index": -0.0477
+ },
+ "cmc": {
+  "b5_u_cm": 2.6,
+  "b5_uvw_cm": [
+   2.6,
+   -3.7,
+   1.0
+  ],
+  "b5_u_hl": 0.143,
+  "cao_2021_u_cm": 2.0,
+  "cao_2021_ic95_cm": [
+   1.891,
+   2.109
+  ],
+  "ecart_b5_moins_cao_cm": 0.6,
+  "controle_repere_mcp_majeur": {
+   "b5_hl": 0.445,
+   "cao_2021_hl": 0.458
+  },
+  "bases_mc2_mc5_u_cm": 1.309
+ },
+ "longueurs": {
+  "b5_cmc_bout_cm": 11.001,
+  "b5_segments_cm": [
+   4.564,
+   3.564,
+   2.873
+  ],
+  "cao_2021_cmc_bout_cm": 9.983,
+  "cao_2021_source": "tableau 2, p. 6 : métacarpien 0,233, phalange proximale 0,179, distale 0,137 × HL",
+  "rapport_p1p2_pouce_p2p3_index_b5": 1.475,
+  "rapport_tony_photo_mesure_s24": 1.235
+ },
+ "jalon": {
+  "tony_pulpe_moins_pli_cm": -0.304,
+  "pli_index_u_cm": 10.937,
+  "b5": {
+   "pli_uvw_cm": [
+    10.937,
+    -2.905,
+    0.0
+   ],
+   "dans_les_butees": {
+    "cmc_flexion": 26.5,
+    "cmc_abduction": -17.0,
+    "distance_cm": 4.386,
+    "pulpe_uvw": [
+     10.299,
+     -5.66,
+     3.354
+    ],
+    "angle_p1_deg": 16.37
+   },
+   "sans_butees": {
+    "cmc_flexion": 67.42,
+    "cmc_abduction": -48.43,
+    "distance_cm": 0.322,
+    "pulpe_uvw": [
+     10.621,
+     -2.925,
+     0.06
+    ],
+    "angle_p1_deg": -8.0
+   }
+  }
+ }
+}

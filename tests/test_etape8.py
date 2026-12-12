@@ -106,15 +106,19 @@ class TestLigneDeBase(unittest.TestCase):
             self.assertIn(p, co.sommes_ligne_de_base(RACINE, co.ligne_de_base(p)), p)
             self.assertTrue((RACINE / co.copie_ligne_de_base(p)).is_file(), p)
 
-    def test_base_b5_0abc217(self):
+    def test_base_b5_35fc4fd(self):
         """FR3DV2-26 : mesures_b5.json se comparait à b1ea430 ; FR3DV2-29 passe 2 (P1, auriculaire) : à 72ccf42 ;
         FR3DV2-30 révision 2 (congé des joues) : à 6ff8e2f ; FR3DV2-30 point 2 (réduction dans les axes) : à 3c04730 ;
         FR3DV2-30 mise à l'échelle des charnières : à 73a3f24 ; FR3DV2-30 charnière distale compacte : à b79bae5 ;
-        FR3DV2-30 jeu minimal (§ 18) : à 0abc217, b1ea430, 72ccf42, 6ff8e2f, 3c04730, 73a3f24 et b79bae5 restant des
-        bases historiques contrôlées ; les autres artefacts à 5c91e7a."""
-        self.assertEqual(co.ligne_de_base(B5), "0abc217")
-        self.assertEqual(co.copie_ligne_de_base(B5), "fr3d/ligne_de_base/0abc217/fr3d__articulations__mesures_b5.json")
-        for h in ("b1ea430", "72ccf42", "6ff8e2f", "3c04730", "73a3f24", "b79bae5"):
+        FR3DV2-30 jeu minimal (§ 18) : à 0abc217 ; FR3DV2-27 § 16.6 (axes de Crisco) : à 15adb47 ; FR3DV2-27 § 18.1
+        (partage 25 / 17°) : à a8803ad ; FR3DV2-27 § 28.7 (artefacts périmés : abduction 43°, paume en trois zones, MC5
+        os de B5) : à c3d76d1 ; FR3DV2-27 clôture (CI : paramètres de B5 de la clôture) : à 35fc4fd, b1ea430, 72ccf42,
+        6ff8e2f, 3c04730, 73a3f24, b79bae5, 0abc217, 15adb47, a8803ad et c3d76d1 restant des bases historiques
+        contrôlées ; les autres artefacts à 5c91e7a."""
+        self.assertEqual(co.ligne_de_base(B5), "35fc4fd")
+        self.assertEqual(co.copie_ligne_de_base(B5), "fr3d/ligne_de_base/35fc4fd/fr3d__articulations__mesures_b5.json")
+        for h in ("b1ea430", "72ccf42", "6ff8e2f", "3c04730", "73a3f24", "b79bae5", "0abc217", "15adb47", "a8803ad",
+                  "c3d76d1"):
             self.assertIn(h, co.BASES_HISTORIQUES)
         for p in co.SCENES:
             if p != B5:
@@ -207,14 +211,90 @@ class TestLigneDeBase(unittest.TestCase):
         déclarés (la raison de la bascule à 0abc217) : le dégagement P2 / P1 de l'IPP de l'auriculaire en flexion
         (0,0081 -> 0,03, des deux côtés) — et AUCUN angle de butée."""
         b0 = co.lire_json(RACINE / "fr3d/ligne_de_base/b79bae5" / B5.replace("/", "__"))
-        r = co.ecarts_ligne_de_base(b0, co.lire_json(RACINE / B5), co.AJOUTS + co.AJOUTS_PAR_ARTEFACT.get(B5, ()),
-                                    {}, co.CADRAGE)
+        # comparée à la copie 0abc217 (la scène de cette bascule) : les axes de Crisco (15adb47) ont changé la pince depuis
+        b1 = co.lire_json(RACINE / "fr3d/ligne_de_base/0abc217" / B5.replace("/", "__"))
+        r = co.ecarts_ligne_de_base(b0, b1, co.AJOUTS + co.AJOUTS_PAR_ARTEFACT.get(B5, ()), {}, co.CADRAGE)
         nd = {x[0]: x[1:] for x in r["non_declares"]}
         for c in "LR":
             a, b = nd[f"butees/B5_main/{c}/auriculaire_ipp_flexion/segment_cm"]
             self.assertAlmostEqual(a, 0.0081, places=4)
             self.assertAlmostEqual(b, 0.03, places=4)
         self.assertEqual([k for k in nd if k.endswith("butee_deg")], [])
+
+    def test_rouge_b5_contre_0abc217(self):
+        """FR3DV2-27 § 16.6 (axes de Crisco) : comparée à 0abc217, la scène rejouée a des chiffres non déclarés (la
+        raison de la bascule à 15adb47) : les paramètres de B5 et la pose de pince SEULEMENT — aucune butée, aucun
+        dégagement, aucun jeu ; la flexion de CMC de la pince 16,123 -> 8,413°."""
+        b0 = co.lire_json(RACINE / "fr3d/ligne_de_base/0abc217" / B5.replace("/", "__"))
+        # comparée à la copie 15adb47 (la scène de cette bascule) : le partage 25 / 17 (a8803ad) a changé la pince depuis
+        b1 = co.lire_json(RACINE / "fr3d/ligne_de_base/15adb47" / B5.replace("/", "__"))
+        r = co.ecarts_ligne_de_base(b0, b1, co.AJOUTS + co.AJOUTS_PAR_ARTEFACT.get(B5, ()), {}, co.CADRAGE)
+        nd = {x[0]: x[1:] for x in r["non_declares"]}
+        self.assertTrue(nd)
+        self.assertEqual([k for k in nd if not k.startswith(("parametres/B5/", "pince/", "poses/pince/"))], [])
+        self.assertEqual(nd["pince/L/cmc_flexion_deg"], (16.123, 8.413))
+
+    def test_rouge_b5_contre_15adb47(self):
+        """FR3DV2-27 § 18.1 (partage 25 / 17°) : comparée à 15adb47, la scène rejouée a des chiffres non déclarés (la
+        raison de la bascule à a8803ad) : les butées de CMC du pouce et la pose de pince SEULEMENT — aucune butée de
+        charnière, aucun dégagement, aucun jeu ; l'abduction de CMC de la pince 22 -> 20°."""
+        b0 = co.lire_json(RACINE / "fr3d/ligne_de_base/15adb47" / B5.replace("/", "__"))
+        # comparée à la copie a8803ad (la scène de cette bascule) : § 28.7 (c3d76d1) a changé la pince et d'autres
+        # feuilles depuis, qui n'appartiennent pas à cette bascule-ci
+        b1 = co.lire_json(RACINE / "fr3d/ligne_de_base/a8803ad" / B5.replace("/", "__"))
+        r = co.ecarts_ligne_de_base(b0, b1, co.AJOUTS + co.AJOUTS_PAR_ARTEFACT.get(B5, ()), {}, co.CADRAGE)
+        nd = {x[0]: x[1:] for x in r["non_declares"]}
+        self.assertEqual([k for k in nd if not k.startswith(("parametres/B5/butees_cmc", "pince/", "poses/pince/"))],
+                         [])
+        self.assertEqual(nd["pince/L/cmc_abduction_deg"], (22.0, 20.0))
+        self.assertEqual(nd["pince/R/cmc_abduction_deg"], (22.0, 20.0))
+
+    def test_rouge_b5_contre_a8803ad(self):
+        """FR3DV2-27 § 28.7 (artefacts périmés) : comparée à a8803ad, la scène rejouée a des chiffres non déclarés (la
+        raison de la bascule à c3d76d1), chacun avec sa cause — paramètres de B5 (b6c5aeb, c4d68b8, c46c06b), exclusions
+        15 -> 16 (c46c06b), pince du solveur (b6c5aeb), pièces de paume nouvelles dans la comparaison, les cadres et le
+        nom d'une paire du poignet (c4d68b8), et UNE mesure : la cible « main » de la flexion MCP de l'annulaire,
+        1,1945 -> 1,0167 cm (c46c06b : la joue de la MCP 5 sur auriculaire_mc n'est plus exclue). AUCUN angle de butée,
+        aucun dégagement, aucune autre distance."""
+        b0 = co.lire_json(RACINE / "fr3d/ligne_de_base/a8803ad" / B5.replace("/", "__"))
+        # comparée à la copie c3d76d1 (la scène de cette bascule) : la clôture (35fc4fd) a changé la pince, le pouce et
+        # des jeux depuis, qui n'appartiennent pas à cette bascule-ci
+        b1 = co.lire_json(RACINE / "fr3d/ligne_de_base/c3d76d1" / B5.replace("/", "__"))
+        r = co.ecarts_ligne_de_base(b0, b1, co.AJOUTS + co.AJOUTS_PAR_ARTEFACT.get(B5, ()), {}, co.CADRAGE)
+        nd = {x[0]: x[1:] for x in r["non_declares"]}
+        attendus = ("parametres/B5/", "exclusions/", "pince/", "poses/pince/", "comparaison/b5/objets/",
+                    "cameras/", "poignet_b4/apres_b5/L/inclinaison_cubitale/paires_les_plus_proches/main_corps",
+                    "poignet_b4/apres_b5/R/inclinaison_cubitale/paires_les_plus_proches/main_corps",
+                    "butees/B5_main/L/annulaire_mcp_flexion/par_cible/main/",
+                    "butees/B5_main/R/annulaire_mcp_flexion/par_cible/main/")
+        self.assertEqual([k for k in nd if not k.startswith(attendus)], [])
+        self.assertEqual([k for k in nd if k.startswith(("degagement/", "butees_modules_deg/", "repos/", "poing/"))
+                          or k.endswith(("butee_deg", "distance_cm"))], [])
+        for c in "LR":
+            self.assertEqual(nd[f"butees/B5_main/{c}/annulaire_mcp_flexion/par_cible/main/cm"], (1.1945, 1.0167))
+            self.assertEqual(nd[f"pince/{c}/cmc_abduction_deg"], (20.0, 38.0))
+        self.assertEqual(len(nd), 135)
+
+    def test_rouge_b5_contre_c3d76d1(self):
+        """FR3DV2-27 clôture (CI « build-sans-blender ») : comparée à c3d76d1, la scène rejouée a des chiffres non
+        déclarés (la raison de la bascule à 35fc4fd), tous causés par les 6 paramètres de B5 changés : les paramètres,
+        la pince, les dégagements MCP / IP du pouce (butees/ et degagement/), deux caméras, le poignet B4 en flexion
+        (main / corps 14,9758 -> 15,4153 cm) et le jeu main–cuisse au repos (5,1487 -> 5,1991 cm). AUCUN angle de
+        butée, aucun dégagement d'un doigt long."""
+        b0 = co.lire_json(RACINE / "fr3d/ligne_de_base/c3d76d1" / B5.replace("/", "__"))
+        r = co.ecarts_ligne_de_base(b0, co.lire_json(RACINE / B5), co.AJOUTS + co.AJOUTS_PAR_ARTEFACT.get(B5, ()),
+                                    {}, co.CADRAGE)
+        nd = {x[0]: x[1:] for x in r["non_declares"]}
+        pouce = tuple(f"{s}/B5_main/{c}/pouce_{j}_" for s in ("butees", "degagement") for c in "LR" for j in ("mcp", "ip"))
+        attendus = ("parametres/B5/", "pince/", "poses/pince/", "cameras/") + pouce + tuple(
+            f"{x}/{c}/" for c in "LR" for x in ("poignet_b4/apres_b5", "repos/jeu_main_cuisse"))
+        self.assertEqual([k for k in nd if not k.startswith(attendus)], [])
+        self.assertEqual([k for k in nd if k.endswith("butee_deg")], [])
+        self.assertEqual(len([k for k in nd if k.startswith("parametres/B5/")]), 6)
+        for c in "LR":
+            self.assertEqual(nd[f"poignet_b4/apres_b5/{c}/flexion/distances_cm/main_corps"], (14.9758, 15.4153))
+            self.assertEqual(nd[f"repos/jeu_main_cuisse/{c}/apres_b5/cuisse_cm"], (5.1487, 5.1991))
+        self.assertEqual(len(nd), 90)
 
     def test_rouge_chiffre_non_declare(self):
         art = co.lire_json(RACINE / B5)

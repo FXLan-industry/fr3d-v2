@@ -1,0 +1,333 @@
+{
+ "ticket": "FR3DV2-27",
+ "section": "docs/FR3DV2-27-arche-palmaire-methode.md § 20.5",
+ "script": "fr3d/blender/planche_pivot_mobile.py",
+ "blender": "4.5.9 LTS",
+ "nature": "rendu seul ; B5 non modifiée ; poses lues dans mesures_pivot_mobile.json",
+ "facteur_longueur": 1.0,
+ "px_par_cm": 40.0,
+ "echantillons": 32,
+ "trois_quarts_deg": 45.0,
+ "b5_au_commit_artefact": "525f2159b0bc577868a7faaff03dbcf774821e6c",
+ "amplitudes_cm": {
+  "pivot_fixe": 0.0,
+  "pivot_mobile": 1.0,
+  "pivot_moins_5mm": 0.5,
+  "pivot_plus_5mm": 1.5
+ },
+ "composante_w_cm": 0.2,
+ "phi_plafond_deg": 21.5,
+ "cadres": {
+  "face": {
+   "centre": [
+    -7.788201689720154,
+    -69.5393807888031
+   ],
+   "taille_cm": [
+    10.386187410354616,
+    33.551532840728754
+   ]
+  },
+  "trois_quarts": {
+   "centre": [
+    -30.884518027305603,
+    -69.5393807888031
+   ],
+   "taille_cm": [
+    10.920431947708128,
+    33.551532840728754
+   ]
+  }
+ },
+ "images": {
+  "pivot_fixe_index_face": {
+   "rendu": true,
+   "fichier": "pivot_fixe_index_face.png",
+   "config": "pivot_fixe",
+   "doigt": "index",
+   "vue": "face",
+   "resolution": [
+    415,
+    1342
+   ],
+   "base_pouce_px": [
+    103.3,
+    651.1
+   ],
+   "residu_cm": 1e-06,
+   "exacte": true,
+   "face_a_face_deg": 87.2,
+   "cmc_deg": [
+    11.236,
+    20.0
+   ],
+   "ecart_relecture_base_cm": 4.8e-05,
+   "duree_s": 1.9
+  },
+  "pivot_fixe_index_trois_quarts": {
+   "rendu": true,
+   "fichier": "pivot_fixe_index_trois_quarts.png",
+   "config": "pivot_fixe",
+   "doigt": "index",
+   "vue": "trois_quarts",
+   "resolution": [
+    437,
+    1342
+   ],
+   "base_pouce_px": [
+    59.4,
+    651.1
+   ],
+   "residu_cm": 1e-06,
+   "exacte": true,
+   "face_a_face_deg": 87.2,
+   "cmc_deg": [
+    11.236,
+    20.0
+   ],
+   "ecart_relecture_base_cm": 4.8e-05,
+   "duree_s": 2.2
+  },
+  "pivot_fixe_annulaire_face": {
+   "rendu": true,
+   "fichier": "pivot_fixe_annulaire_face.png",
+   "config": "pivot_fixe",
+   "doigt": "annulaire",
+   "vue": "face",
+   "resolution": [
+    415,
+    1342
+   ],
+   "base_pouce_px": [
+    104.7,
+    650.9
+   ],
+   "residu_cm": 2.063304,
+   "exacte": false,
+   "face_a_face_deg": 88.51,
+   "cmc_deg": [
+    21.5,
+    20.0
+   ],
+   "ecart_relecture_base_cm": 4e-05,
+   "duree_s": 2.2
+  },
+  "pivot_fixe_annulaire_trois_quarts": {
+   "rendu": true,
+   "fichier": "pivot_fixe_annulaire_trois_quarts.png",
+   "config": "pivot_fixe",
+   "doigt": "annulaire",
+   "vue": "trois_quarts",
+   "resolution": [
+    437,
+    1342
+   ],
+   "base_pouce_px": [
+    60.5,
+    650.9
+   ],
+   "residu_cm": 2.063304,
+   "exacte": false,
+   "face_a_face_deg": 88.51,
+   "cmc_deg": [
+    21.5,
+    20.0
+   ],
+   "ecart_relecture_base_cm": 4e-05,
+   "duree_s": 2.8
+  },
+  "pivot_fixe_auriculaire_face": {
+   "rendu": true,
+   "fichier": "pivot_fixe_auriculaire_face.png",
+   "config": "pivot_fixe",
+   "doigt": "auriculaire",
+   "vue": "face",
+   "resolution": [
+    415,
+    1342
+   ],
+   "base_pouce_px": [
+    104.7,
+    650.9
+   ],
+   "residu_cm": 0.925908,
+   "exacte": false,
+   "face_a_face_deg": 82.81,
+   "cmc_deg": [
+    21.5,
+    20.0
+   ],
+   "ecart_relecture_base_cm": 4e-05,
+   "duree_s": 2.1
+  },
+  "pivot_fixe_auriculaire_trois_quarts": {
+   "rendu": true,
+   "fichier": "pivot_fixe_auriculaire_trois_quarts.png",
+   "config": "pivot_fixe",
+   "doigt": "auriculaire",
+   "vue": "trois_quarts",
+   "resolution": [
+    437,
+    1342
+   ],
+   "base_pouce_px": [
+    60.5,
+    650.9
+   ],
+   "residu_cm": 0.925908,
+   "exacte": false,
+   "face_a_face_deg": 82.81,
+   "cmc_deg": [
+    21.5,
+    20.0
+   ],
+   "ecart_relecture_base_cm": 4e-05,
+   "duree_s": 2.1
+  },
+  "pivot_mobile_index_face": {
+   "rendu": true,
+   "fichier": "pivot_mobile_index_face.png",
+   "config": "pivot_mobile",
+   "doigt": "index",
+   "vue": "face",
+   "resolution": [
+    415,
+    1342
+   ],
+   "base_pouce_px": [
+    116.7,
+    651.3
+   ],
+   "residu_cm": 1e-06,
+   "exacte": true,
+   "face_a_face_deg": 86.26,
+   "cmc_deg": [
+    7.463,
+    20.0
+   ],
+   "ecart_relecture_base_cm": 1.1e-05,
+   "duree_s": 2.0
+  },
+  "pivot_mobile_index_trois_quarts": {
+   "rendu": true,
+   "fichier": "pivot_mobile_index_trois_quarts.png",
+   "config": "pivot_mobile",
+   "doigt": "index",
+   "vue": "trois_quarts",
+   "resolution": [
+    437,
+    1342
+   ],
+   "base_pouce_px": [
+    70.7,
+    651.3
+   ],
+   "residu_cm": 1e-06,
+   "exacte": true,
+   "face_a_face_deg": 86.26,
+   "cmc_deg": [
+    7.463,
+    20.0
+   ],
+   "ecart_relecture_base_cm": 1.1e-05,
+   "duree_s": 2.1
+  },
+  "pivot_mobile_annulaire_face": {
+   "rendu": true,
+   "fichier": "pivot_mobile_annulaire_face.png",
+   "config": "pivot_mobile",
+   "doigt": "annulaire",
+   "vue": "face",
+   "resolution": [
+    415,
+    1342
+   ],
+   "base_pouce_px": [
+    144.7,
+    650.9
+   ],
+   "residu_cm": 1.341398,
+   "exacte": false,
+   "face_a_face_deg": 93.22,
+   "cmc_deg": [
+    21.5,
+    20.0
+   ],
+   "ecart_relecture_base_cm": 4e-05,
+   "duree_s": 2.0
+  },
+  "pivot_mobile_annulaire_trois_quarts": {
+   "rendu": true,
+   "fichier": "pivot_mobile_annulaire_trois_quarts.png",
+   "config": "pivot_mobile",
+   "doigt": "annulaire",
+   "vue": "trois_quarts",
+   "resolution": [
+    437,
+    1342
+   ],
+   "base_pouce_px": [
+    94.4,
+    650.9
+   ],
+   "residu_cm": 1.341398,
+   "exacte": false,
+   "face_a_face_deg": 93.22,
+   "cmc_deg": [
+    21.5,
+    20.0
+   ],
+   "ecart_relecture_base_cm": 4e-05,
+   "duree_s": 2.2
+  },
+  "pivot_mobile_auriculaire_face": {
+   "rendu": true,
+   "fichier": "pivot_mobile_auriculaire_face.png",
+   "config": "pivot_mobile",
+   "doigt": "auriculaire",
+   "vue": "face",
+   "resolution": [
+    415,
+    1342
+   ],
+   "base_pouce_px": [
+    144.7,
+    650.9
+   ],
+   "residu_cm": 0.077029,
+   "exacte": false,
+   "face_a_face_deg": 85.7,
+   "cmc_deg": [
+    21.5,
+    20.0
+   ],
+   "ecart_relecture_base_cm": 4e-05,
+   "duree_s": 2.1
+  },
+  "pivot_mobile_auriculaire_trois_quarts": {
+   "rendu": true,
+   "fichier": "pivot_mobile_auriculaire_trois_quarts.png",
+   "config": "pivot_mobile",
+   "doigt": "auriculaire",
+   "vue": "trois_quarts",
+   "resolution": [
+    437,
+    1342
+   ],
+   "base_pouce_px": [
+    94.4,
+    650.9
+   ],
+   "residu_cm": 0.077029,
+   "exacte": false,
+   "face_a_face_deg": 85.7,
+   "cmc_deg": [
+    21.5,
+    20.0
+   ],
+   "ecart_relecture_base_cm": 4e-05,
+   "duree_s": 1.9
+  }
+ },
+ "duree_totale_s": 26.4
+}

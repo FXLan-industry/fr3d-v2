@@ -1,0 +1,163 @@
+{
+ "26.5": {
+  "butee_flexion": 26.5,
+  "butee_extension": 26.5,
+  "angles_deg": {
+   "cmc_flexion": 26.5,
+   "cmc_abduction": -17.0,
+   "pouce_mcp": -0.5,
+   "pouce_ip": 68.097
+  },
+  "distance_cm": 3.6067,
+  "angle_p1_deg": 14.86,
+  "pulpe_uvw": [
+   10.173,
+   -3.019,
+   3.523
+  ],
+  "pli_uvw": [
+   10.937,
+   -2.905,
+   0.0
+  ],
+  "penetrations": []
+ },
+ "30.0": {
+  "butee_flexion": 30.0,
+  "butee_extension": 23.0,
+  "angles_deg": {
+   "cmc_flexion": 30.0,
+   "cmc_abduction": -17.0,
+   "pouce_mcp": 17.002,
+   "pouce_ip": -0.5
+  },
+  "distance_cm": 3.5732,
+  "angle_p1_deg": 17.53,
+  "pulpe_uvw": [
+   9.286,
+   -3.448,
+   3.122
+  ],
+  "pli_uvw": [
+   10.937,
+   -2.905,
+   0.0
+  ],
+  "penetrations": []
+ },
+ "35.0": {
+  "butee_flexion": 35.0,
+  "butee_extension": 18.0,
+  "angles_deg": {
+   "cmc_flexion": 35.0,
+   "cmc_abduction": -17.0,
+   "pouce_mcp": 10.806,
+   "pouce_ip": -0.5
+  },
+  "distance_cm": 3.5026,
+  "angle_p1_deg": 16.72,
+  "pulpe_uvw": [
+   9.323,
+   -3.245,
+   3.09
+  ],
+  "pli_uvw": [
+   10.937,
+   -2.905,
+   0.0
+  ],
+  "penetrations": []
+ },
+ "40.0": {
+  "butee_flexion": 40.0,
+  "butee_extension": 13.0,
+  "angles_deg": {
+   "cmc_flexion": 40.0,
+   "cmc_abduction": -17.0,
+   "pouce_mcp": 4.552,
+   "pouce_ip": -0.5
+  },
+  "distance_cm": 3.4568,
+  "angle_p1_deg": 16.28,
+  "pulpe_uvw": [
+   9.331,
+   -3.05,
+   3.058
+  ],
+  "pli_uvw": [
+   10.937,
+   -2.905,
+   0.0
+  ],
+  "penetrations": []
+ },
+ "45.0": {
+  "butee_flexion": 45.0,
+  "butee_extension": 8.0,
+  "angles_deg": {
+   "cmc_flexion": 44.834,
+   "cmc_abduction": -17.0,
+   "pouce_mcp": -0.5,
+   "pouce_ip": -0.5
+  },
+  "distance_cm": 3.4373,
+  "angle_p1_deg": 16.19,
+  "pulpe_uvw": [
+   9.308,
+   -2.805,
+   3.025
+  ],
+  "pli_uvw": [
+   10.937,
+   -2.905,
+   0.0
+  ],
+  "penetrations": []
+ },
+ "50.0": {
+  "butee_flexion": 50.0,
+  "butee_extension": 3.0,
+  "angles_deg": {
+   "cmc_flexion": 44.866,
+   "cmc_abduction": -17.0,
+   "pouce_mcp": -0.5,
+   "pouce_ip": -0.5
+  },
+  "distance_cm": 3.4373,
+  "angle_p1_deg": 16.19,
+  "pulpe_uvw": [
+   9.308,
+   -2.802,
+   3.025
+  ],
+  "pli_uvw": [
+   10.937,
+   -2.905,
+   0.0
+  ],
+  "penetrations": []
+ },
+ "53.0": {
+  "butee_flexion": 53.0,
+  "butee_extension": 0.0,
+  "angles_deg": {
+   "cmc_flexion": 44.884,
+   "cmc_abduction": -17.0,
+   "pouce_mcp": -0.5,
+   "pouce_ip": -0.5
+  },
+  "distance_cm": 3.4373,
+  "angle_p1_deg": 16.19,
+  "pulpe_uvw": [
+   9.307,
+   -2.8,
+   3.025
+  ],
+  "pli_uvw": [
+   10.937,
+   -2.905,
+   0.0
+  ],
+  "penetrations": []
+ }
+}

@@ -1,0 +1,42 @@
+{
+ "distance_max_0.05": {
+  "angles": [
+   26.5,
+   38.0,
+   19.83,
+   6.25
+  ],
+  "distance_cm": 0.0243,
+  "angle_p1_deg": 40.46
+ },
+ "distance_max_0.1": {
+  "angles": [
+   26.5,
+   38.0,
+   14.75,
+   19.75
+  ],
+  "distance_cm": 0.0647,
+  "angle_p1_deg": 44.4
+ },
+ "distance_max_0.2": {
+  "angles": [
+   26.5,
+   38.0,
+   9.67,
+   33.25
+  ],
+  "distance_cm": 0.1713,
+  "angle_p1_deg": 48.15
+ },
+ "distance_max_99.0": {
+  "angles": [
+   8.83,
+   43.0,
+   -0.5,
+   -0.5
+  ],
+  "distance_cm": 4.2997,
+  "angle_p1_deg": 60.39
+ }
+}

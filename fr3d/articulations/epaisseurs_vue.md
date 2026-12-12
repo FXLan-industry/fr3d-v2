@@ -8,11 +8,11 @@ Générée depuis `fr3d/articulations/enveloppes.json` par `python -m fr3d.check
 | bassin | convergé (niveau 3) ; prudence : aucune | 0.175 | 668 | 2.33 / 5.80 | **0.00** à t = 0.2, gauche (avant_bras.L) | **0.00** à t = -0.2, gauche (radius.L) | D13_forearm.L, D13_hips |
 | bras.L | convergé (niveau 3) ; prudence : aucune | 0.175 | 506 | 1.20 / 4.15 | **-1.76** à t = 0.5, avant-médial (ossature hors silhouette) | **-1.76** à t = 0.5, avant-médial (ossature hors silhouette) | D13_upper_arm.L |
 | cou | convergé (niveau 2) ; prudence : aucune | 0.175 | 58 | 0.57 / 4.75 | **0.20** à t = 0.7, gauche-arrière (tete) | **0.00** à t = 0.0, avant (thorax) | D13_chest, D13_clavicle.L, D13_clavicle.R, D13_head |
-| cuisse.L | non convergé (niveau 4) ; prudence : poches retirées + retraits hors balayage | 0.175 | 696 | 0.03 / 5.55 | **0.00** à t = 0.2, avant (carpe.L) | **0.00** à t = 0.0, avant (avant_bras.L) | D13_forearm.L, D13_thigh.L |
+| cuisse.L | non convergé (niveau 4) ; prudence : poches retirées + retraits hors balayage | 0.175 | 709 | 0.00 / 5.55 | **0.00** à t = 0.2, avant (carpe.L) | **0.00** à t = 0.0, avant (avant_bras.L) | D13_forearm.L, D13_thigh.L |
 | main.L | reporté : échantillonnage de surface de la main et des doigts : passe à part | — | — | — | — | — | — |
 | pied.L | convergé (niveau 2) ; prudence : aucune | 0.175 | 205 | 0.50 / 1.70 | **0.20** à t = 0.7, bas-arrière (silhouette) | **0.00** à t = 0.9, médial (orteils.L) | non |
 | tete | convergé (niveau 2) ; prudence : retraits hors balayage | 0.175 | 1478 | 3.33 / 8.55 | **1.40** à t = 0.3, gauche-arrière (pose de la table hors balayage (règle prudente)) | **-1.79** à t = -0.1, avant (ossature hors silhouette) | D13_head |
-| thorax | convergé (niveau 3) ; prudence : retraits hors balayage | 0.175 | 4529 | 1.50 / 4.40 | **-0.15** à t = 0.3, arrière (ossature hors silhouette) | **-0.15** à t = 0.3, arrière (ossature hors silhouette) | D13_chest, D13_clavicle.L, D13_clavicle.R |
+| thorax | convergé (niveau 3) ; prudence : retraits hors balayage | 0.175 | 4536 | 1.50 / 4.40 | **-0.15** à t = 0.3, arrière (ossature hors silhouette) | **-0.15** à t = 0.3, arrière (ossature hors silhouette) | D13_chest, D13_clavicle.L, D13_clavicle.R |
 | tibia.L | convergé (niveau 3) ; prudence : aucune | 0.175 | 839 | 1.55 / 5.10 | **-2.48** à t = 0.7, médial-avant (ossature hors silhouette) | **-2.48** à t = 0.7, médial-avant (ossature hors silhouette) | D13_shin.L |
 
 ## avant_bras.L
@@ -114,11 +114,11 @@ axe : [9.4535, -9.7, 81.1368] -> [9.4535, -7.2641, 42.004] ; longueur 39.209 cm
 | 0.0 | 0.00 | 0.00 | · | · | · | · | · | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 |
 | 0.1 | 0.15 | 0.25 | 0.30 | 0.40 | 0.30 | 0.05 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.15 | 0.10 | 0.05 | 0.05 |
 | 0.2 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 |
-| 0.3 | 0.00 | 0.00 | 0.35 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.35 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 |
-| 0.4 | 0.05 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.20 |
-| 0.5 | 0.45 | 0.35 | 0.10 | 0.25 | 0.20 | 0.30 | 0.30 | 0.45 | 0.75 | 0.15 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.25 |
-| 0.6 | 0.65 | 0.55 | 0.00 | 0.70 | 0.70 | 0.80 | 0.60 | 0.75 | 0.65 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.20 |
-| 0.7 | 1.75 | 2.10 | 2.15 | 1.80 | 1.60 | 1.80 | 1.40 | 0.85 | 0.75 | 0.85 | 0.70 | 0.65 | 0.45 | 0.55 | 2.05 | 2.10 |
+| 0.3 | 0.00 | 0.00 | 0.50 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.10 | 0.00 | 0.00 | 0.50 | 0.95 | 0.00 |
+| 0.4 | 0.30 | 0.20 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.15 |
+| 0.5 | 0.45 | 0.40 | 0.45 | 0.40 | 0.15 | 0.30 | 0.20 | 0.00 | 0.70 | 0.15 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.25 |
+| 0.6 | 0.65 | 0.55 | 0.00 | 0.00 | 0.00 | 0.65 | 0.65 | 0.00 | 0.60 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.20 |
+| 0.7 | 1.85 | 2.30 | 2.20 | 1.75 | 1.50 | 1.65 | 1.40 | 0.85 | 0.75 | 0.85 | 0.70 | 0.65 | 0.45 | 0.55 | 2.05 | 2.10 |
 | 0.8 | 5.55 | 5.20 | 4.65 | 4.40 | 4.75 | 4.05 | 2.40 | 1.65 | 1.45 | 1.65 | 1.65 | 1.25 | 1.10 | 1.35 | 1.70 | 2.95 |
 | 0.9 | 0.50 | 0.50 | 3.85 | 2.65 | 3.05 | 3.70 | 0.80 | 0.15 | 0.05 | 0.15 | 0.80 | 2.20 | 2.15 | 2.40 | 3.30 | 0.50 |
 | 1.0 | 0.00 | 0.00 | 1.25 | 1.40 | 1.90 | 2.30 | 2.20 | 0.00 | 0.00 | 0.00 | 2.45 | 2.25 | 1.90 | 1.70 | 1.75 | 0.00 |

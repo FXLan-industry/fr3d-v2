@@ -1,0 +1,225 @@
+{
+ "racine_sha": "5e1d2f4",
+ "pose1": {
+  "angles": [
+   26.5,
+   -17.0,
+   34.765625,
+   80.49999999999999
+  ],
+  "distance_cm": 3.7145,
+  "angle_p1_deg": 21.03,
+  "pose": {
+   "pouce": {
+    "cmc_flexion": 26.5,
+    "cmc_abduction": -17.0,
+    "pouce_mcp": 34.765625,
+    "pouce_ip": 80.49999999999999
+   },
+   "doigts": {}
+  },
+  "cible_monde": [
+   22.578142252119704,
+   -9.522429837518466,
+   69.0025560516521
+  ],
+  "centres": {
+   "C": [
+    19.25763947802545,
+    -10.079565019884676,
+    76.81766492920443
+   ],
+   "MCP": [
+    19.09985844668526,
+    -11.353420781203589,
+    72.43792633151855
+   ],
+   "IP": [
+    18.675778042129853,
+    -10.240931873773235,
+    69.07878669959636
+   ],
+   "bout": [
+    18.30539571905515,
+    -7.431695061892029,
+    69.55284482393692
+   ]
+  },
+  "penetrations": []
+ },
+ "pose2": {
+  "angles": [
+   26.5,
+   43.0,
+   2.042,
+   52.234
+  ],
+  "distance_cm": 0.0038,
+  "angle_p1_deg": 55.28,
+  "pose": {
+   "pouce": {
+    "cmc_flexion": 26.5,
+    "cmc_abduction": 43.0,
+    "pouce_mcp": 2.042,
+    "pouce_ip": 52.234
+   },
+   "doigts": {
+    "annulaire": {
+     "mcp": 90.0,
+     "ipp": 0.0,
+     "ipd": 0.0
+    }
+   }
+  },
+  "cible_monde": [
+   12.341273349432221,
+   -5.742429837518465,
+   69.90214191230254
+  ],
+  "centres": {
+   "C": [
+    19.893101915576096,
+    -10.571481385711323,
+    76.59390298180152
+   ],
+   "MCP": [
+    16.761883411721513,
+    -9.289202149657783,
+    73.53107027653337
+   ],
+   "IP": [
+    14.371112250209293,
+    -8.173169804692023,
+    71.13524476458439
+   ],
+   "bout": [
+    14.189482762861445,
+    -5.58298233325155,
+    69.90574680694208
+   ]
+  },
+  "penetrations": [
+   {
+    "paire": "annulaire_ipd_joue_r / pouce_p2",
+    "penetration_cm": 0.0766
+   },
+   {
+    "paire": "annulaire_p3 / pouce_p2",
+    "penetration_cm": 0.0739
+   },
+   {
+    "paire": "annulaire_p3 / pouce_bout",
+    "penetration_cm": 0.067
+   },
+   {
+    "paire": "annulaire_ipd_tenon / pouce_p2",
+    "penetration_cm": 0.0663
+   },
+   {
+    "paire": "annulaire_ipd_tenon / pouce_bout",
+    "penetration_cm": 0.0504
+   },
+   {
+    "paire": "annulaire_ipd_joue_r / pouce_bout",
+    "penetration_cm": 0.0022
+   }
+  ],
+  "p1_vise_deg": null
+ },
+ "poing": {
+  "angles": null,
+  "pose": {
+   "doigts": {
+    "index": {
+     "mcp": 90.0,
+     "ipp": 100.0,
+     "ipd": 70.0
+    },
+    "majeur": {
+     "mcp": 90.0,
+     "ipp": 100.0,
+     "ipd": 70.0
+    },
+    "annulaire": {
+     "mcp": 90.0,
+     "ipp": 100.0,
+     "ipd": 70.0
+    },
+    "auriculaire": {
+     "mcp": 90.0,
+     "ipp": 100.0,
+     "ipd": 70.0
+    }
+   }
+  },
+  "cible_monde": [
+   21.841632503505636,
+   -7.492429837518465,
+   71.7512478537496
+  ],
+  "centres": {
+   "C": [
+    19.454407196826498,
+    -10.317429837518468,
+    76.79679068223406
+   ],
+   "MCP": [
+    18.53169574295986,
+    -12.86529694662017,
+    73.12436773466706
+   ],
+   "IP": [
+    17.811172057868784,
+    -14.85486648201433,
+    70.25665897879801
+   ],
+   "bout": [
+    17.230341740295366,
+    -16.458703148301453,
+    67.94493457355662
+   ]
+  },
+  "croisement_annulaire_auriculaire_cm": 0.0,
+  "paires_controlees": 7021,
+  "k_deg": 31.0
+ },
+ "libelles": {
+  "rapport_pouce_index": 1.475,
+  "pouce_p1_p2_cm": 6.4368,
+  "base_cmc_u_cm": 2.6,
+  "segments_pouce_cm": [
+   4.564,
+   3.564,
+   2.873
+  ],
+  "neutre_deg": [
+   37.6,
+   23.8
+  ],
+  "orientation_axiale_deg": 19.1,
+  "butees_cmc": {
+   "flexion": 26.5,
+   "extension": 26.5,
+   "abduction": 43.0,
+   "adduction": 17.0
+  },
+  "recouvrement": {
+   "definition": "meilleure pose vers la base",
+   "pose": {
+    "cmc_flexion": 26.5,
+    "cmc_abduction": 43.0,
+    "pouce_mcp": 60.5,
+    "pouce_ip": 69.62
+   },
+   "max_cm": 1.331,
+   "min_cm": 1.331,
+   "n_poses_positives": 88,
+   "pose_max": "ipp0_ipd0",
+   "penetrations": []
+  },
+  "pince": {
+   "ok": true,
+   "face_a_face_deg": 70.25
+  }
+ }
+}

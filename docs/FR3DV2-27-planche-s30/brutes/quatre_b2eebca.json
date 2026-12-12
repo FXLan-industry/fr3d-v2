@@ -1,0 +1,74 @@
+{
+ "butees_cmc": {
+  "abduction": 43.0,
+  "adduction": 17.0,
+  "extension": 26.5,
+  "flexion": 26.5
+ },
+ "cmc": [
+  2.0,
+  -3.7,
+  1.0
+ ],
+ "duree_s": 19.5,
+ "resultats": {
+  "arche|14.67|27.3|4.12": {
+   "distance_bases_cm": 7.461,
+   "penetrations": [],
+   "pouce_vers_base_auriculaire": {
+    "angle_p1_deg": 4.16,
+    "angles_deg": {
+     "cmc_abduction": 43.0,
+     "cmc_flexion": 26.5,
+     "pouce_ip": 53.15,
+     "pouce_mcp": 60.5
+    },
+    "distance_cm": 1.132
+   },
+   "recouvrement_88": {
+    "max_cm": 0.0,
+    "min_cm": 0.0,
+    "n_poses_positives": 0,
+    "pose_max": "ipp0_ipd0"
+   }
+  },
+  "poing": {
+   "croisement_annulaire_auriculaire_cm": 0.0,
+   "paires": [],
+   "paires_controlees": 7021
+  },
+  "pose1": {
+   "angle_p1_deg": 19.47,
+   "angles_deg": {
+    "cmc_abduction": -17.0,
+    "cmc_flexion": 26.5,
+    "pouce_ip": 74.93,
+    "pouce_mcp": 60.5
+   },
+   "distance_cm": 2.714,
+   "penetrations": []
+  },
+  "pose2": {
+   "angle_p1_deg": 40.88,
+   "angles_deg": {
+    "cmc_abduction": 43.0,
+    "cmc_flexion": 26.5,
+    "pouce_ip": 9.73,
+    "pouce_mcp": 19.833
+   },
+   "butees_atteintes": [
+    "cmc_flexion",
+    "cmc_abduction"
+   ],
+   "butees_cmc_deg": {
+    "abduction": 43.0,
+    "adduction": 17.0,
+    "extension": 26.5,
+    "flexion": 26.5
+   },
+   "contact": true,
+   "distance_cm": 0.0118,
+   "penetrations": []
+  }
+ }
+}

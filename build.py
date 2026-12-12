@@ -154,10 +154,11 @@ def controles_enveloppes(b: Build, rapport: dict):
     etape("FR3DV2-26 — 9. main.L et doigts.L : enveloppes surfaciques (statut, poches, prudence, poses de la table)",
           ce.controle_surfacique(art, json.loads((RACINE / ce.REGLE_SURFACE["artefact_arret"]).read_text(encoding="utf-8"))
                                  if (RACINE / ce.REGLE_SURFACE["artefact_arret"]).is_file() else None))
-    # FR3DV2-30 : empreinte des paramètres de charnière (v3 : charnières, méplats des phalanges, jeu minimal). Contrôle
-    # ordinaire depuis la régénération sur 08aa471 (doc § 20.3-20.4) : un écart est une erreur — régénérer.
+    # FR3DV2-30 : empreinte des paramètres de charnière (v3 : charnières, méplats des phalanges, jeu minimal ; v4,
+    # FR3DV2-27 : les pièces de B5 au repos — liste, os porteur, géométrie). Contrôle ordinaire depuis la régénération
+    # sur 599db57 (méthode FR3DV2-27 § 6.3) : un écart est une erreur — régénérer.
     etape("FR3DV2-30 — 10. empreinte des paramètres de charnière (tous les champs de charnière de B5, par "
-          "introspection) = celle du build", ce.controle_empreinte_charnieres(art))
+          "introspection, et ses pièces au repos) = celle du build", ce.controle_empreinte_charnieres(art))
     vue =(RACINE / ce.VUE).read_text(encoding="utf-8") if (RACINE / ce.VUE).is_file() else None
     etape("FR3DV2-24 — vue de la carte des épaisseurs régénérée et identique",
           ([f"{ce.VUE} : {'identique' if vue == ce.vue_texte(art) else 'DIFFÉRENTE ou absente'}"],
@@ -676,10 +677,10 @@ def controles_main(b: Build, rapport: dict):
         s = cm.resoudre_pince("L", p)
         inter = cm.interpenetrations(cm.poser(cm.pose_pince(s), "L", p))
         dans = cm.controle_pince_dans_butees(s, p)
-        psi = B5.pronation_cmc(s["cmc_flexion_deg"], s["cmc_abduction_deg"], p)
+        rax = B5.rotation_axiale_cmc(s["cmc_flexion_deg"], s["cmc_abduction_deg"], p)
         lignes.append(f"longueur × {k} : résidu {s['residu_cm']} cm ; index t {s['t_index_deg']}° ; pouce CMC flexion "
-                      f"{s['cmc_flexion_deg']}° / abduction {s['cmc_abduction_deg']}° (depuis le neutre), pronation "
-                      f"couplée {psi:.2f}°, flexion {s['flexion_pouce_deg']}° ; bouts à {s['distance_bouts_cm']} cm, "
+                      f"{s['cmc_flexion_deg']}° / abduction {s['cmc_abduction_deg']}° (depuis le neutre), rotation "
+                      f"axiale conjointe {rax:.2f}° (repère du trapèze), flexion {s['flexion_pouce_deg']}° ; bouts à {s['distance_bouts_cm']} cm, "
                       f"face à face {s['face_a_face_deg']}° ; dans les butées : {'oui' if not dans else dans} ; "
                       f"interpénétrations {inter or 'aucune'}")
         if not s["exacte"]:
@@ -691,32 +692,35 @@ def controles_main(b: Build, rapport: dict):
             err.append(f"× {k} : bouts en contact dur")
         err += [f"× {k} : {x}" for x in inter]
     lignes.append("pince pulpe contre pulpe : impossible sous ce couplage (IPD tendue exigée) — dette FR3DV2-16")
-    lignes.append(f"pronation couplée (§ 10.7) : ψ = {B5.PARAMS.pronation_par_flexion} × flexion + "
-                  f"{B5.PARAMS.pronation_par_abduction} × abduction, max {B5.pronation_max():.2f}° sur les butées "
-                  f"(borne {B5.PARAMS.butee_pronation_deg}°)")
-    if B5.pronation_max() > B5.PARAMS.butee_pronation_deg + 1e-9:
-        err.append(f"pronation max {B5.pronation_max():.2f}° > borne {B5.PARAMS.butee_pronation_deg}°")
-    etape("B5 5. pince pouce–index bout à bout, résolue dans les butées (CMC à deux axes + pronation couplée), qui "
+    borne_rot = B5.PARAMS.butee_rotation_axiale_deg
+    lignes.append("CMC : axes de Crisco 2015 (FR3DV2-27 § 16.3, hypothèses H1-H4), plus de loi de couplage ; rotation "
+                  "axiale conjointe, butée " + ("PAS DE SOURCE (§ 16.2) : aucune" if borne_rot is None
+                                                else f"±{borne_rot}°"))
+    etape("B5 5. pince pouce–index bout à bout, résolue dans les butées (CMC à deux axes de Crisco), qui "
           "survit à ± 10 % de longueur", lignes, err)
 
     # --- 5 bis. oppositions pouce -> annulaire / auriculaire (FR3DV2-26 § 10.10), rapportées à part de la pince.
-    # § 10.11 (Pepper) : ÉCHEC ATTENDU, rattaché à FR3DV2-27 (arche palmaire, mobilité des métacarpiens 4 et 5). Chaque
-    # manquement est écrit en ligne ; une opposition qui PASSE est une erreur (succès inattendu : à signaler).
+    # § 10.11 (Pepper) : rattaché à FR3DV2-27 (arche palmaire, mobilité des métacarpiens 4 et 5). L'issue de chaque cas
+    # est écrite dans cm.OPPOSITIONS_ATTEINTES (échec attendu ou atteinte exigée) ; chaque manquement est écrit en
+    # ligne ; un échec attendu qui PASSE et une atteinte exigée qui échoue sont tous deux des erreurs.
     lignes, err = [], []
     for d in cm.DOIGTS_OPPOSITION:
-        for k in (1.0, 0.9, 1.1):
+        for k in cm.LONGUEURS_OPPOSITION:
             p = B5.avec_longueur(B5.PARAMS.longueur_main * k)
             s = cm.resoudre_opposition(d, "L", p)
             manque = cm.controle_opposition(s, p)
+            statut = ("atteinte exigée" if cm.OPPOSITIONS_ATTEINTES.get((d, k)) else "échec attendu") + " (FR3DV2-27)"
             lignes.append(f"pouce -> {d}, × {k} : résidu {s['residu_cm']} cm ; t {s['t_index_deg']}° ; CMC flexion "
                           f"{s['cmc_flexion_deg']}° / abduction {s['cmc_abduction_deg']}° ; flexion du pouce "
-                          f"{s['flexion_pouce_deg']}° ; face à face {s['face_a_face_deg']}° ; échec attendu "
-                          f"(FR3DV2-27) : {'; '.join(manque) or 'AUCUN MANQUEMENT'}")
-            if not manque:
-                err.append(f"× {k} : pouce -> {d} PASSE — succès inattendu d'un échec attendu (FR3DV2-27) : à signaler")
-    etape("B5 5 bis. oppositions pouce -> annulaire et pouce -> auriculaire, pulpe à pulpe (face à face < 90°) : échec "
-          "attendu, rattaché à FR3DV2-27 « Arche palmaire et mobilité des métacarpiens 4 et 5 » (un succès est une "
-          "erreur)", lignes, err)
+                          f"{s['flexion_pouce_deg']}° ; face à face {s['face_a_face_deg']}° ; {statut} : "
+                          f"{'; '.join(manque) or 'AUCUN MANQUEMENT'}")
+            e = cm.ecart_opposition_attendue(d, k, manque)
+            if e:
+                err.append(e)
+    etape("B5 5 bis. oppositions pouce -> annulaire et pouce -> auriculaire, pulpe à pulpe (face à face < 90°) : cas "
+          "attendus en échec, et cas exigés atteints (cm.OPPOSITIONS_ATTEINTES ; FR3DV2-27 « Arche palmaire et "
+          "mobilité des métacarpiens 4 et 5 » ; un échec attendu qui passe ou un cas exigé qui échoue est une erreur)",
+          lignes, err)
 
     # --- 6. interpénétration (binaire) : repos (pouce au neutre) et CMC du pouce aux quatre coins de ses butées
     lignes, err = [f"exclusions ({len(cm.exclusions('L'))} paires d'os qui partagent un axe), écrites dans "

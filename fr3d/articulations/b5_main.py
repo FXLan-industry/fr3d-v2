@@ -75,15 +75,26 @@ RAPPORT_MCP_IPP = 0.90               # CHOIX DE CONCEPTION, pas un couplage anat
 RAPPORT_IP_MCP_POUCE = 80.0 / 60.0   # CHOIX DE CONCEPTION : les deux butées du pouce arrivent ensemble
 # FR3DV2-26 : angles du pouce dans la POSE DE REPOS (degrés), SOURCE UNIQUE, lue par `transformations` (valeurs par
 # défaut de la pose vide), par `transformations_repos` et par le test qui vérifie chaque scène qui monte la main
-# (tests/test_pose_repos_pouce.py). CMC au neutre mesuré (§ 10.8) : flexion et abduction nulles, donc pronation couplée
-# nulle (§ 10.7) ; MCP et IP en extension (0°). Ce n'est PAS la pose de construction des pièces (§ 10).
+# (tests/test_pose_repos_pouce.py). CMC au neutre mesuré (§ 10.8) : flexion et abduction nulles, donc rotation axiale
+# conjointe nulle (FR3DV2-27 § 16.3) ; MCP et IP en extension (0°). Ce n'est PAS la pose de construction des pièces (§ 10).
 ANGLES_REPOS_POUCE = {"cmc_flexion": 0.0, "cmc_abduction": 0.0, "pouce_mcp": 0.0, "pouce_ip": 0.0}
 
 # Longueurs des segments en fraction de la longueur de la main (centre à centre ; p3 jusqu'au bout du doigt) :
 # Buchholz, Armstrong & Goldstein 1992, Ergonomics 35(3):261-273, tableau des coefficients de longueur.
 # (métacarpien, p1, p2, p3) ; pouce : (métacarpien, p1, p2)
+# FR3DV2-27 § 30 (décision de Tony : la proportion du pouce est corrigée) : la LIGNE DU POUCE n'est plus celle de
+# Buchholz (0,251 / 0,196 / 0,158, CMC -> bout 11,00 cm, rapport P1+P2 / P2+P3 de l'index 1,475) mais celle de
+# Cao Y, Yang X, Lim Z, Jung H, Park D, You H, Appl. Sci. 2021 ; 11(13) : 5857, doi:10.3390/app11135857, tableau 2
+# (longueurs centre à centre, A × HL, 15 mains d'hommes au scanner) : métacarpien 0,233 ± 0,002, phalange proximale
+# 0,179 ± 0,002, phalange distale 0,137 ± 0,002 — CMC -> bout 9,98 cm (−1,02 cm). Répartition du raccourcissement
+# = celle de Cao, segment par segment (MC1 −0,018 HL = −0,327 cm, P1 −0,017 HL = −0,309 cm, P2 −0,021 HL =
+# −0,382 cm) : ni uniforme ni au hasard. SOURCE : « Cao 2021 + mesure photo Tony, pouce collé ». Le nom du
+# dictionnaire est gardé (lu par `longueurs_phalanges.proposition` et ses tests) ; les quatre doigts restent Buchholz.
+SEGMENTS_POUCE_BUCHHOLZ_1992 = (0.251, 0.196, 0.158)   # historique (voie abandonnée, § 30)
+SEGMENTS_POUCE_CAO_2021 = (0.233, 0.179, 0.137)
+SOURCE_PROPORTION_POUCE = "Cao 2021 + mesure photo Tony, pouce collé"
 SEGMENTS_BUCHHOLZ = {
-    "pouce": (0.251, 0.196, 0.158),
+    "pouce": SEGMENTS_POUCE_CAO_2021,
     "index": (0.374, 0.265, 0.143, 0.097),
     "majeur": (0.373, 0.277, 0.170, 0.108),
     "annulaire": (0.336, 0.259, 0.165, 0.107),
@@ -287,7 +298,21 @@ class Parametres:
     # plus proche redevient celle de B4 et les jeux du poignet ne changent pas.
     debut_paume: float = 2.7
     epaisseur_paume: float = 1.2        # le long de w
-    entraxe_doigts: float = 1.75        # le long de v ; index en −1,5 entraxe, auriculaire en +1,5
+    # FR3DV2-27 § 18.3 (repris de e89bd2b au § 27.2) : la paume en trois zones. Pli entre zones (le long de u, au
+    # milieu des entraxes 3 | 4 et 4 | 5). Éminence thénar : barre sur le 1ᵉʳ métacarpien, côté palmaire.
+    # PAS DE SOURCE pour ces cotes : ossature (consigne), pas anatomie.
+    pli_paume_cm: float = 0.3
+    rayon_thenar_cm: float = 0.35
+    thenar_debut_mc: float = 0.25
+    thenar_fraction_mc: float = 0.5
+    # FR3DV2-27 § 27.2 : la zone centrale est DÉCOUPÉE au coin radial-proximal (chanfrein u'/a + v'/b = 1 depuis le coin
+    # (debut_paume, −demi-largeur)) pour que le manchon de la CMC du pouce ne la touche plus, sur tout le domaine du pouce
+    # (abduction 43°), B5 seul, pivot mobile et modèle du § 24, aux trois longueurs. Chanfrein minimal mesuré
+    # (sommets du manchon dans la tranche de la plaque, grille 13 × 16) : a = 1,32, b = 1,39 cm ; retenu avec une marge
+    # d'échantillonnage de ~0,1 cm. Ossature, pas de source.
+    chanfrein_paume_u_cm: float = 1.45
+    chanfrein_paume_v_cm: float = 1.50
+    entraxe_doigts: float = 1.75       # le long de v ; index en −1,5 entraxe, auriculaire en +1,5
     rayon_mc: float = 0.28              # métacarpiens (barres de la paume aux charnières MCP)
     # --- phalanges : rayon du corps (p1, p2, p3). Paramètre de charnière depuis les méplats (§ 18, FR3DV2-30 empreinte) :
     # le rayon de la phalange porte le méplat (section tronquée à rayon − profondeur) et celui de la phalange
@@ -299,7 +324,14 @@ class Parametres:
     butee_flexion: tuple = champ_de_charniere((("mcp", 90.5), ("ipp", 100.5), ("ipd", 70.5)))
     butee_extension_deg: float = champ_de_charniere(0.5)
     # --- pouce
-    cmc: tuple = (2.6, -3.7, 1.0)        # centre de la CMC du pouce (u, v, w depuis W) : les deux axes y passent
+    # centre de la CMC du pouce (u, v, w depuis W) : les deux axes y passent. FR3DV2-27 § 30 : u ABAISSÉ de 0,60 cm
+    # (2,6 -> 2,0) = 0,110 × longueur de main (18,1831 cm) depuis le pli du poignet, Cao 2021 tableau 3 (C = 0,110 ±
+    # 0,003, IC 95 % 0,104-0,116 -> 1,89-2,11 cm). SOURCE : « Cao 2021 + mesure photo Tony, pouce collé ». v, w inchangés.
+    # FR3DV2-27 § 34 (clôture) — « mesure photo Tony, gabarit index de l'autre main » (l'index posé de la CMC 1 à la
+    # MCP 2) : sur les centres articulaires, dist(C, MCP 2) = 6,284 cm contre index MCP 2 -> pointe 9,183 cm, rapport
+    # 0,684 (hors ±10 %). Le recul unique vers 1,0 (−2,955 cm le long de u : C à u = −0,955, derrière le pli du poignet)
+    # fait tomber le recouvrement pouce / auriculaire à 0 / 88 : REJETÉ, C inchangé. Constat documenté, pas une cible.
+    cmc: tuple = (2.0, -3.7, 1.0)
     # pose de CONSTRUCTION des pièces du pouce (pose de liaison, « bind pose ») : le métacarpien à 60° de u vers −v dans
     # le plan de la paume. Ce N'EST PLUS le repos (FR3DV2-26, § 10) : le repos est la position neutre ci-dessous.
     angle_pouce_repos_deg: float = 60.0  # (nom gardé : pièces inchangées) angle de construction du métacarpien
@@ -314,29 +346,99 @@ class Parametres:
     # (vers +w). FR3DV2-26 § 10.8 : MESURÉE dans le maillage de la silhouette (sa pose de construction),
     # `fr3d.checks.neutre_cmc.mesurer` → 37,65° / 23,79°, arrondie au dixième (test `test_neutre_mesure`). Remplace
     # (15°, 30°), un choix de conception non sourcé.
-    pouce_neutre_radial_deg: float = 37.6
-    pouce_neutre_palmaire_deg: float = 23.8
+    # FR3DV2-27 § 31.1 (décision de Pepper) : REMESURÉ dans la géométrie du § 30 (C abaissé à u = 2,0, MC1 de Cao
+    # 2021) — la mesure dépend de C et de la longueur de MC1 : 31,70° / 22,34° (géométrie de la mesure, 17,2333 cm),
+    # arrondie au dixième. Était 37,6 / 23,8 (géométrie d'avant le § 30, voie abandonnée).
+    pouce_neutre_radial_deg: float = 31.7
+    pouce_neutre_palmaire_deg: float = 22.3
     # butées de la CMC depuis la position neutre (degrés). Flexion-extension : arc de Cooney et al. 1981 (53°), partagé
-    # également (§ 10.8). Abduction-adduction (§ 10.10, § 11.7) : arc de 45° (borne haute de la plage de Pepper,
-    # 40–45° ; Cooney 42°), partagé par la règle du § 10.10 appliquée avec la loi du code, SIGNE DE CRISCO (§ 10.12) —
-    # abduction palmaire A0 + 5° = 27° (A0 = 22°, la plus petite butée où la pince est en face aux trois longueurs),
-    # adduction 45 − 27 = 18°. NE PAS REPRENDRE 24 / 21° : ce partage (A0 = 19°) avait été calculé avec le signe inversé
-    # (kf = −0,5) et ne vaut pas pour la loi de Crisco (§ 11.8 : aucune pince à 5° de marge).
-    butees_cmc: tuple = (("flexion", 26.5), ("extension", 26.5), ("abduction", 27.0), ("adduction", 18.0))
-    # pronation du métacarpien (rotation axiale propre), COUPLÉE, pas un degré de liberté (§ 10.7) :
-    # ψ = kf · flexion + ka · abduction, nulle au neutre ; ψ > 0 tourne la pulpe vers les doigts. § 10.11 (Pepper) :
-    # SIGNE DE CRISCO, kf > 0 — le pouce prone pendant l'opposition, en même temps qu'il fléchit et se met en abduction
-    # palmaire (ka > 0). Le signe inversé (kf = −0,5, `c9bd35b` à `49ad259`) est quitté ; verrou :
-    # `test_trajectoire_d_opposition_signe_de_crisco`.
-    pronation_par_flexion: float = 0.5
-    pronation_par_abduction: float = 0.5
-    # borne de la pronation : max de la loi sur les butées de la CMC, arrondi au degré supérieur (règle du § 10.7) ;
-    # § 10.10 : 0,5 × 26,5 + 0,5 × 24 = 25,25° au coin (extension 26,5°, abduction 24°) -> 26° (24° avant le partage) ;
-    # § 10.11, signe de Crisco : même maximum, au coin (flexion 26,5°, abduction 24°) -> 26°, inchangé ;
-    # § 10.12, partage 27 / 18° : 0,5 × 26,5 + 0,5 × 27 = 26,75° au coin (flexion 26,5°, abduction 27°) -> 27°
-    # — PAS une valeur de la littérature (dette, § 10.7)
-    butee_pronation_deg: float = 27.0
-    # --- FR3DV2-26 § 10.9 : les deux axes de la CMC OBLIQUES et DÉCALÉS (non concourants), d'après Hollister et al.
+    # également (§ 10.8) ; répartition : PAS DE SOURCE (FR3DV2-27 § 13.3).
+    # HYPOTHÈSE EXPLICITE HYP-PARTAGE-FE (FR3DV2-27 § 26.5) : flexion 26,5° / extension 26,5° depuis le neutre. Cherchée
+    # sans succès (aucune mesure os-à-os de la flexion et de l'extension SÉPARÉES depuis un neutre n'a été ouverte) ; la
+    # plus proche, Serra López et al. 2021 (J Hand Surg Glob Online 3(4):190-194, PMC8991865, tableau 2 : extension
+    # max 58,4°, flexion max 39,9°, capteur au bout du pouce, pas l'os) n'est pas une mesure de la CMC. Valeur inchangée.
+    # Abduction-adduction : ARC de Cooney WP, Lucca MJ, Chao EYS, Linscheid RL, J Bone Joint Surg Am 1981 ; 63(9) :
+    # 1371-1381, doi:10.2106/00004623-198163090-00002, PMID 7320028, résumé : « 42 degrees of abduction-adduction »
+    # (FR3DV2-27 § 13.2). Répartition : PAS DE SOURCE (§ 13.3), calibrée sur la pince par la règle de FR3DV2-26 § 10.10
+    # (A = A0 + 5°, A0 = la plus petite butée où la pince sans marge est en face aux trois longueurs ; adduction = 42 − A
+    # ≥ 7,5°). FR3DV2-27 § 17.1 : la règle REFAITE SANS LOI DE COUPLAGE, sur les axes de Crisco ci-dessous (H2 = 0°,
+    # hypothèse) — `fr3d.checks.mesure_partage_abduction` : A0 = 20° ; sensibilité H2 : +30° -> A0 16°, −30° -> aucune
+    # pince jusqu'à 30°. FR3DV2-27 § 18.1 : la règle STRICTE est appliquée — A = A0 + 5 = 25°, adduction 42 − 25 = 17°
+    # (test `test_partage_abduction_25_17_regle_stricte_sans_loi`, retiré au § 34.4 : règle abandonnée). L'ancien 27 / 15° venait de A0 = 22° mesuré avec la
+    # loi ψ = 0,5·φ + 0,5·α et les axes de Hollister (FR3DV2-26 § 10.12) : n'est plus une justification.
+    # FR3DV2-27 § 27.1 (DÉCISION DE PEPPER, construction) : ABDUCTION 43° depuis le neutre (était 25°). Origine du
+    # chiffre : la pose 2 du § 26.2 (pulpe du pouce contre la pulpe de l'annulaire, photo de profil) touche à +18° sur
+    # la butée de 25° — 43° est la valeur qui donne ce contact dans B5 (P1 à 55°, l'angle de la photo). ATTENTION :
+    # Cooney 1981 ne publie PAS 43° depuis un neutre ; il publie un ARC de 42° d'abduction-adduction. Avec l'adduction
+    # inchangée (17°), l'arc de B5 vaut 43 + 17 = 60° (> 42° de Cooney). La règle A0 + 5 du § 18.1 (25°) n'est plus
+    # appliquée. Adduction, flexion, extension : inchangées.
+    # FR3DV2-27 § 28.1 — SOURCE DE L'ABDUCTION 43° (écrite telle que décidée) :
+    #   « mesure photo Tony, arc publié 42° (Cooney 1981) dépassé »
+    # Ce n'est pas une valeur de Cooney. L'adduction (17°) n'est PAS réduite : la pose 1 en a besoin. Arc de B5 : 60°.
+    # HYP-PARTAGE-FE (rappel, historique) : le partage 26,5 / 26,5 était une HYPOTHÈSE NON SOURCÉE — remplacé au § 32.1.
+    # FR3DV2-27 § 32.1 (DÉCISION DE PEPPER) : partage flexion / extension 35 / 18 PARTOUT (était 26,5 / 26,5), arc de
+    # Cooney (53°) inchangé. Motif donné par Pepper (consigne, paraphrasée) : la flexion l'emporte nettement sur
+    # l'extension (anatomie). NB : la consigne dit « MCP du pouce » ; le 35 / 18 chiffré au § 31.4 est celui de la CMC 1.
+    # SOURCE DE LA RÉPARTITION : décision de Pepper (aucune mesure os-à-os publiée de la répartition, cf. ci-dessus).
+    # FR3DV2-27 § 34 (clôture) — VALEURS RETENUES : flexion / extension 35 / 18, abduction 43° / adduction 17° (arc 60°),
+    # pose 1 = LIMITE CONNUE (3,503 cm, à revoir avec les coques). Voie abandonnée : paliers d'adduction (arc 65-75°,
+    # branche `fr3dv2-27-explo-adduction`, non fusionnée) — ≈ 90° d'arc nécessaires sous 0,3 cm, non tenable.
+    butees_cmc: tuple = (("flexion", 35.0), ("extension", 18.0), ("abduction", 43.0), ("adduction", 17.0))
+    SOURCE_PARTAGE_FE_CMC = "décision de Pepper (FR3DV2-27 § 32), 35 / 18, arc de Cooney 1981 (53°) inchangé"
+    SOURCE_ABDUCTION_CMC = "mesure photo Tony, arc publié 42° (Cooney 1981) dépassé"
+    # FR3DV2-27 § 28.2 : MC5 EST UN OS DE B5 (`auriculaire_mc`, parent `main`, porte la p1 de l'auriculaire) — trois
+    # degrés de liberté à sa CMC, par le centre de CMC (base du métacarpien, `centre_cmc_rayon`) : flexion (autour de +v,
+    # tête vers la paume), rotation axiale (autour de −u, face palmaire vers le pouce), abduction (autour de +w, tête vers
+    # le pouce), composées dans cet ordre (`rigide_cmc_rayon`). Butées depuis la main à plat (degrés) :
+    # - flexion 14,67 et rotation 27,30 : Buffi JH, Crisco JJ, Murray WM, J Biomech 2013 ; 46(12) : 2104-2108, tableau 1
+    #   (étendues, 7 postures, 1 sujet) ;
+    # - abduction : Buffi publie une étendue de 11,37° ; dans B5 elle est LIMITÉE AU CONTACT — la valeur maximale sans
+    #   pénétration (bande de paume de MC5 contre celle de MC4, fixe), flexion et rotation à leurs butées, mesurée
+    #   (`fr3d.checks.limite_abduction_cmc5`, § 28.3). Pas une préférence de réglage ; pas zéro. Mesure (dichotomie
+    #   0,001°, toutes les paires d'os) : dernier angle propre 4,1277°, premier contact 4,1284° (`paume_annulaire /
+    #   paume_auriculaire`, la première et la seule paire qui touche jusqu'à 11,37°) ; retenu 4,12° (arrondi au
+    #   centième inférieur). Au-delà : 0,0141 cm à 5,7°, 0,0225 à 6°, 0,1064 à 8°, 0,3138 cm à 11,37°.
+    # MC4 reste fixe (pas d'os, flexion 7,65 et rotation 8,44 de Buffi non ouvertes).
+    butees_cmc5: tuple = (("flexion", 14.67), ("rotation", 27.30), ("abduction", 4.12))
+    # FR3DV2-27 § 16.3 : PLUS DE LOI DE COUPLAGE. La rotation axiale du 1ᵉʳ métacarpien n'est ni un degré de liberté ni
+    # une loi : c'est la rotation CONJOINTE produite par les deux axes publiés de Crisco 2015 (ci-dessous), dont
+    # l'élévation hors du plan articulaire du trapèze porte le couplage publié — flexion ET abduction -> rotation
+    # interne, extension et adduction -> externe (Envelope : « A positive ele angle … indicates coupling with internal
+    # rotation » ; « can be computed as the product of θ and sin(ele) »). Elle est LUE sur la pose
+    # (`rotation_axiale_trapeze`), dans le repère du trapèze.
+    # Borne de la rotation axiale, dans le repère du trapèze : PAS DE SOURCE (§ 16.2) — l'Envelope 2015 (Crisco JJ,
+    # Patel T, Halilaj E, Moore DC, J Biomech Eng 2015 ; 137(10) : 101002, doi:10.1115/1.4031117, PMC4574857) ne publie
+    # ni maximum ni arc de rotation interne-externe : seulement θ (« ranged from 1.5 deg to 77 deg », Results, fig. 4)
+    # et ele (pics « approximately −30 deg » et « 45 deg », Results, fig. 5 ; tableau 1 : harmonique d'amplitude
+    # 36,566°). None = aucune butée de rotation axiale. L'arc de 17° de Cooney et al. 1981 (« 17 degrees of axial
+    # rotation », résumé) est mesuré par rapport au 3ᵉ MÉTACARPIEN : il ne borne pas une rotation lue par rapport au
+    # trapèze ; il reste cité (doc § 13.2, § 16.2), il n'est plus une butée.
+    butee_rotation_axiale_deg: float | None = None
+    # --- FR3DV2-27 § 16.3 : les axes de la CMC du pouce sont ceux de Crisco JJ, Halilaj E, Moore DC, Patel T, Weiss AP,
+    # Ladd AL, J Hand Surg Am 2015 ; 40(2) : 289-296, doi:10.1016/j.jhsa.2014.10.062, PMC4306611, Results (moyennes),
+    # dans le repère du trapèze de Halilaj 2013 (X volaire, Y proximal, Z radial ; azimut depuis +X vers +Z, élévation
+    # hors du plan X-Z). FE : « 63° … radial to the dorsal (-X) » -> azimut 117°, « elevated … 21° … proximal » ; point
+    # « 3.1 mm … proximal and 2.1 mm … dorsal ». AA : « 4° from the volar (X) … in the ulnar direction » -> azimut −4°,
+    # « elevated … 25° … distal » -> −25° ; point « 9.2 mm … distal and 0.6 mm … ulnar ». Positions en mm (X, Y, Z).
+    axe_crisco_fe: tuple = (117.0, 21.0, (-2.1, 3.1, 0.0))
+    axe_crisco_aa: tuple = (-4.0, -25.0, (0.0, -9.2, -0.6))
+    # Pose du repère du trapèze dans la main — HYPOTHÈSES (aucune source ne la donne ; doc § 15.2, § 16.3) :
+    # H1 (hypothèse) : au neutre, le repère du trapèze coïncide avec celui du 1ᵉʳ métacarpien (neutre de Halilaj 2013,
+    #   « the axes of the two segment coordinate systems are aligned ») et Y_TPM = −t_neutre.
+    #   Remplacée par : une mesure du repère du trapèze et de l'axe du 1ᵉʳ métacarpien au neutre clinique dans un même
+    #   examen (scanners du groupe de Crisco).
+    # H2 (hypothèse) : Z_TPM (radial) dans le plan (t_neutre, w), côté +w ; `trapeze_torsion_deg` = torsion de plus
+    #   autour de Y, 0 = H2 (sensibilité ±30° : FE entre 45 et 71° de −w, § 16.4).
+    #   Remplacée par : la pose du trapèze par rapport à la paume (2ᵉ ou 3ᵉ métacarpien) — ticket à part.
+    # H3 (hypothèse) : l'origine du repère du trapèze (point de selle) est C (`cmc`).
+    #   Remplacée par : la position du point de selle par rapport à la base du 1ᵉʳ métacarpien de B5.
+    # H4 (hypothèse) : les positions en mm valent pour une main de `longueur_main_axes_crisco` cm et suivent l'échelle
+    #   de la main (Crisco normalise par la racine cubique du volume du trapèze sans donner la taille de référence).
+    #   Remplacée par : la taille de référence de la normalisation de Crisco 2015.
+    trapeze_torsion_deg: float = 0.0
+    longueur_main_axes_crisco: float = 18.1831
+    # --- FR3DV2-26 § 10.9 (HISTORIQUE depuis FR3DV2-27 § 16.3 : `axes_cmc_hollister`, plus les axes de B5) : les deux
+    # axes de la CMC OBLIQUES et DÉCALÉS (non concourants), d'après Hollister et al.
     # 1992 relu dans Santos & Valero-Cuevas 2006 (le texte de Hollister n'a pas pu être lu : source secondaire).
     # torsion de Denavit-Hartenberg de l'axe FE (dans le trapèze) à l'axe AA (dans la base du métacarpien), autour de
     # leur normale commune orientée vers le distal, dans la convention de B5 (main gauche, abduction > 0) : −100°, soit
@@ -348,11 +450,13 @@ class Parametres:
     cmc_decalage_rel: float = 0.238
     # position de l'axe AA le long du métacarpien depuis sa base (C) : l/L = 0,125 (Hollister 1992, Santos tableau I)
     cmc_aa_depuis_base_rel: float = 0.125
-    # orientation axiale du métacarpien au neutre (rotation autour de son axe propre, même sens que la pronation),
-    # ESTIMÉE par la pulpe du pouce de la silhouette (§ 10.9, `fr3d.checks.orientation_axiale_cmc`) : un terme constant
-    # de la loi de couplage, pas un degré de liberté. 0 = l'orientation implicite du § 10.8. Estimation 19,06° (incertitude
-    # de lecture ±2,5°), arrondie au dixième (test `test_orientation_axiale_estimee`).
-    pouce_orientation_axiale_deg: float = 19.1
+    # orientation axiale du métacarpien au neutre (rotation autour de son axe propre, > 0 = interne), ESTIMÉE par la
+    # pulpe du pouce de la silhouette (§ 10.9, `fr3d.checks.orientation_axiale_cmc`) : une constante de la pose neutre
+    # (passage construction -> neutre), pas un degré de liberté ni une loi. 0 = l'orientation implicite du § 10.8. Estimation 19,06° (incertitude
+    # de lecture ±2,5°), arrondie au dixième (test `test_orientation_axiale_estimee`). FR3DV2-27 § 31.1 : réestimée
+    # dans la géométrie du § 30 AVEC le neutre remesuré : 21,05° (±2,66) -> 21,0 (était 19,1 ; 18,85 avec l'ancien
+    # neutre, § 30.4 — l'estimation dépend du neutre, pas d'elle-même).
+    pouce_orientation_axiale_deg: float = 21.0
     # écartement des doigts à la MCP (abduction / adduction de part et d'autre de l'axe du majeur), butées ± (Pepper)
     butees_ecartement: tuple = (("index", 20.0), ("majeur", 10.0), ("annulaire", 15.0), ("auriculaire", 20.0))
     # FR3DV2-29 passe 2, § 9.5 : correction AU NIVEAU DU DOIGT ENTIER du déficit résiduel après P1 (> 0,10 cm) : un
@@ -464,6 +568,9 @@ class Parametres:
     def butee_cmc(self, sens: str) -> float:
         return dict(self.butees_cmc)[sens]
 
+    def butee_cmc5(self, sens: str) -> float:
+        return dict(self.butees_cmc5)[sens]
+
     def butee_ecartement(self, doigt: str) -> float:
         return dict(self.butees_ecartement)[doigt]
 
@@ -521,6 +628,37 @@ def centres_doigt(doigt: str, p: Parametres = PARAMS) -> dict:
             "bout": local((u0 + L[1] + L[2] + L[3], v0, 0.0))}
 
 
+# FR3DV2-27 § 28.2 : les rayons dont le MÉTACARPIEN est un os de B5 (mobile à sa CMC). Seul MC5 ; MC4 reste fixe.
+OS_MC_MOBILES = ("auriculaire",)
+SENS_CMC5 = ("flexion", "rotation", "abduction")
+
+
+def os_du_rayon(doigt: str) -> tuple[str, ...]:
+    """Les os de B5 du rayon, du proximal au distal : `<d>_mc` (s'il est mobile), puis les trois phalanges."""
+    return ((f"{doigt}_mc",) if doigt in OS_MC_MOBILES else ()) + tuple(f"{doigt}_{ph}" for ph in PHALANGES)
+
+
+def os_porteur_mcp(doigt: str) -> str:
+    """L'os qui porte les femelles de la MCP du doigt (et que la p1 partage par l'axe) : `<d>_mc` ou `main`."""
+    return f"{doigt}_mc" if doigt in OS_MC_MOBILES else "main"
+
+
+def centre_cmc_rayon(doigt: str, p: Parametres = PARAMS) -> Vec:
+    """Centre de CMC (Buchholz) : base du métacarpien (u = u_mcp − L_mc, v = v_doigt, w = 0)."""
+    return local((u_mcp(doigt, p) - p.longueurs(doigt)[0], v_doigt(doigt, p), 0.0))
+
+
+def rigide_cmc_rayon(doigt: str, flexion: float, rotation: float, abduction: float,
+                     p: Parametres = PARAMS) -> "Rigide":
+    """Le métacarpien à sa CMC (§ 28.2) : rotation axiale (autour de −u), puis flexion (autour de +v), puis abduction
+    (autour de +w, > 0 : la tête part vers −v, le pouce), toutes par le centre de CMC. Identique à l'arche de
+    `fr3d.checks.arche_flexion.rigide_rayon` (flexion, rotation, deviation)."""
+    r = repere()
+    C = centre_cmc_rayon(doigt, p)
+    R = rot(C, r["v"], flexion).apres(rot(C, direction((-1.0, 0.0, 0.0)), rotation))
+    return rot(C, r["w"], abduction).apres(R) if abduction else R
+
+
 # Axe des PIÈCES de la CMC (cylindre, manchon, bras) dans la pose de construction : c'était l'axe de l'opposition.
 # FR3DV2-26 § 10 : ce n'est plus un degré de liberté (la CMC est en selle, deux axes) ; la géométrie des pièces est
 # gardée telle quelle — sa réalisation mécanique en cardan est une dette (§ 10.6).
@@ -544,8 +682,76 @@ def t_neutre(p: Parametres = PARAMS) -> Vec:
     return direction((math.cos(pp) * math.cos(rr), -math.cos(pp) * math.sin(rr), math.sin(pp)))
 
 
+def repere_trapeze(p: Parametres = PARAMS) -> dict:
+    """Le repère du trapèze de Halilaj 2013 (X volaire, Y proximal, Z radial, origine au point de selle) posé dans la
+    main par les HYPOTHÈSES H1-H3 (`Parametres`, doc § 16.3) ; `p.trapeze_torsion_deg` tourne Z autour de Y (0 = H2).
+    Le repère posé est indirect dans B5, main gauche (`main_droite` = faux)."""
+    r = repere()
+    t_n = t_neutre(p)
+    Y = scale(t_n, -1.0)                                                   # H1
+    Z = unit(sub(r["w"], scale(t_n, dot(r["w"], t_n))))                    # H2
+    if p.trapeze_torsion_deg:
+        Z = unit(appliquer(rotation(Y, p.trapeze_torsion_deg), Z))
+    X = unit(cross(Y, Z))
+    if dot(X, r["v"]) < 0.0:
+        X = scale(X, -1.0)
+    return {"O": local(p.cmc), "X": X, "Y": Y, "Z": Z, "main_droite": dot(cross(X, Y), Z) > 0.0}   # H3 : O = C
+
+
+def droite_crisco(axe: tuple, T: dict) -> Vec:
+    """Direction unitaire (repère squelette) d'un axe publié (azimut, élévation, …) dans le repère du trapèze `T`."""
+    az, el = math.radians(axe[0]), math.radians(axe[1])
+    return unit(add(scale(T["X"], math.cos(el) * math.cos(az)),
+                    add(scale(T["Z"], math.cos(el) * math.sin(az)), scale(T["Y"], math.sin(el)))))
+
+
 def axes_cmc(p: Parametres = PARAMS) -> dict:
-    """CMC du pouce en selle (FR3DV2-26 § 10, § 10.9) : axes et métacarpien en position NEUTRE.
+    """CMC du pouce en selle : les axes de Crisco 2015 (FR3DV2-27 § 16.3) posés dans la main sous H1-H4, et le
+    métacarpien en position NEUTRE. Mêmes clés que les axes d'avant (`axes_cmc_hollister`) :
+    - `C`, `t_neutre` : centre de la base du métacarpien, direction du métacarpien au neutre ;
+    - `fe`, `P_fe` : axe de flexion-extension (dans le trapèze, fixe), signé pour que la flexion > 0 amène le
+      métacarpien vers X_TPM (volaire, +v) ;
+    - `aa`, `P_aa` : axe d'abduction-adduction au neutre (porté par le métacarpien), signé pour que l'abduction > 0
+      l'amène vers Z_TPM (+w : abduction palmaire) ;
+    - `n` : fe × aa normé. Positions : mm du repère du trapèze -> cm, à l'échelle de la main (H4)."""
+    T = repere_trapeze(p)
+    t_n = t_neutre(p)
+    ech = 0.1 * p.longueur_main / p.longueur_main_axes_crisco
+    out = {"C": local(p.cmc), "t_neutre": t_n}
+    for nom, ax, cible in (("fe", p.axe_crisco_fe, T["X"]), ("aa", p.axe_crisco_aa, T["Z"])):
+        d = droite_crisco(ax, T)
+        q = ax[2]
+        P = add(T["O"], add(scale(T["X"], q[0] * ech), add(scale(T["Y"], q[1] * ech), scale(T["Z"], q[2] * ech))))
+        if dot(sub(appliquer(rotation(d, 1.0), t_n), t_n), cible) < 0.0:
+            d = scale(d, -1.0)
+        out[nom], out[f"P_{nom}"] = d, P
+    out["n"] = unit(cross(out["fe"], out["aa"]))
+    return out
+
+
+def rotation_axiale_trapeze(R: Rigide, p: Parametres = PARAMS) -> dict:
+    """La rotation du 1ᵉʳ métacarpien (Rigide `R`, depuis le neutre) lue dans le repère articulaire de Halilaj 2013 :
+    séquence ZYX, Z = flexion-extension (trapèze), Y flottant = rotation interne-externe, X = abduction-adduction,
+    repères alignés au neutre (H1-H2). > 0 = rotation INTERNE (pulpe vers les doigts), étalonné sur une rotation pure
+    autour de t_neutre (le repère posé dans une main gauche est indirect). Degrés."""
+    T = repere_trapeze(p)
+    B = [T["X"], T["Y"], T["Z"]]
+
+    def lire(Rm):
+        M = [[dot(B[i], appliquer(Rm, B[j])) for j in range(3)] for i in range(3)]
+        b = math.degrees(math.asin(max(-1.0, min(1.0, -M[2][0]))))
+        a = math.degrees(math.atan2(M[1][0], M[0][0]))
+        c = math.degrees(math.atan2(M[2][1], M[2][2]))
+        return a, b, c
+    s = 1.0 if lire(rotation(t_neutre(p), 10.0))[1] > 0.0 else -1.0
+    a, b, c = lire(R.R)
+    return {"z_flexion_deg": round(a, 3), "rotation_interne_deg": round(s * b, 3), "x_abduction_deg": round(c, 3)}
+
+
+def axes_cmc_hollister(p: Parametres = PARAMS) -> dict:
+    """HISTORIQUE (axes de B5 de FR3DV2-26 § 10.9 à FR3DV2-27 § 15 ; remplacés par `axes_cmc`, Crisco 2015, au
+    § 16.3) — gardé pour les lectures comparatives (`fr3d.checks.axes_crisco`, `axes_cmc_pouce`).
+    CMC du pouce en selle (FR3DV2-26 § 10, § 10.9) : axes et métacarpien en position NEUTRE.
 
     - `C` : centre de la base du métacarpien (`Parametres.cmc`) ; `t_neutre` : direction du métacarpien au neutre ;
     - `fe`, `P_fe` : axe de flexion-extension, fixe dans la paume (dans le trapèze), direction −w (normale à la paume) :
@@ -570,19 +776,19 @@ def axes_cmc(p: Parametres = PARAMS) -> dict:
     return {"C": C, "t_neutre": t_n, "fe": fe, "aa": aa, "n": n, "P_fe": P_fe, "P_aa": P_aa}
 
 
-def pronation_cmc(flexion: float, abduction: float, p: Parametres = PARAMS) -> float:
-    """Pronation du métacarpien du pouce (degrés), LOI DE COUPLAGE de la CMC (FR3DV2-26 § 10.7) : une fonction de la
-    flexion et de l'abduction, nulle au neutre. Ce n'est pas un degré de liberté : aucune pose ne la donne."""
-    return p.pronation_par_flexion * flexion + p.pronation_par_abduction * abduction
+def rigide_cmc(flexion: float, abduction: float, p: Parametres = PARAMS, axes: dict | None = None) -> Rigide:
+    """Pouce NEUTRE -> pouce à (flexion, abduction) de CMC : abduction autour de l'axe AA porté par le métacarpien (par
+    P_aa), puis flexion-extension autour de l'axe FE fixe (par P_fe). Axes obliques et décalés (Crisco 2015, § 16.3) :
+    la base du métacarpien se déplace, et la rotation axiale (conjointe) suit de l'élévation des axes — aucune loi.
+    `axes` : POUR LECTURE, d'autres axes au format de `axes_cmc` (ex. `axes_cmc_hollister`) ; None = ceux de B5."""
+    a = axes if axes is not None else axes_cmc(p)
+    return rot(a["P_fe"], a["fe"], flexion).apres(rot(a["P_aa"], a["aa"], abduction))
 
 
-def rigide_cmc(flexion: float, abduction: float, p: Parametres = PARAMS, pronation: bool = True) -> Rigide:
-    """Pouce NEUTRE -> pouce à (flexion, abduction) de CMC (§ 10.9) : pronation couplée autour de l'axe propre du
-    métacarpien (`pronation_cmc`, par C), puis abduction autour de l'axe AA porté par le métacarpien (par P_aa), puis
-    flexion-extension autour de l'axe FE fixe (par P_fe). Axes obliques et décalés : la base du métacarpien se déplace."""
-    a = axes_cmc(p)
-    T = rot(a["P_fe"], a["fe"], flexion).apres(rot(a["P_aa"], a["aa"], abduction))
-    return T.apres(rot(a["C"], a["t_neutre"], pronation_cmc(flexion, abduction, p))) if pronation else T
+def rotation_axiale_cmc(flexion: float, abduction: float, p: Parametres = PARAMS) -> float:
+    """Rotation axiale TOTALE du 1ᵉʳ métacarpien à (flexion, abduction) de CMC, lue dans le repère du trapèze
+    (`rotation_axiale_trapeze`), degrés, > 0 = interne."""
+    return float(rotation_axiale_trapeze(rigide_cmc(flexion, abduction, p), p)["rotation_interne_deg"])
 
 
 def cmc_de_construction(p: Parametres = PARAMS) -> tuple:
@@ -619,17 +825,18 @@ def cmc_de_construction_lue(p: Parametres = PARAMS, iterations: int = 50) -> tup
     return cmc_lue(direction((math.cos(b), -math.sin(b), 0.0)), p, iterations, cmc_de_construction(p))
 
 
-def cmc_lue(cible: Vec, p: Parametres = PARAMS, iterations: int = 50, depart: tuple = (0.0, 0.0)) -> tuple:
+def cmc_lue(cible: Vec, p: Parametres = PARAMS, iterations: int = 50, depart: tuple = (0.0, 0.0),
+            axes: dict | None = None) -> tuple:
     """POUR LECTURE : les angles (flexion, abduction) de CMC, depuis le neutre, qui amènent la DIRECTION du métacarpien
     de t_neutre sur `cible` (repère squelette, côté gauche). Newton à deux inconnues sur les deux composantes
     transverses, depuis `depart`. `cible` doit être unitaire."""
-    a = axes_cmc(p)
+    a = axes if axes is not None else axes_cmc(p)
     e1 = unit(cross(cible, a["fe"]))
     e2 = unit(cross(cible, e1))
     x = list(depart)
 
     def f(y):
-        d = rigide_cmc(y[0], y[1], p, pronation=False).vecteur(a["t_neutre"])
+        d = rigide_cmc(y[0], y[1], p, a).vecteur(a["t_neutre"])
         return (dot(d, e1), dot(d, e2))
     for _ in range(iterations):
         f0 = f(x)
@@ -718,7 +925,9 @@ def transformations(pose: dict | None, p: Parametres = PARAMS, cote: str = "L") 
 
     pose : {"doigts": {doigt: t_ipp} | ou {doigt: {"mcp": a, "ipp": b, "ipd": c, "ecart": e}} (angles libres),
             "pouce": {"cmc_flexion": φ, "cmc_abduction": α, "flexion": β}
-                     ou {"cmc_flexion": φ, "cmc_abduction": α, "pouce_mcp": a, "pouce_ip": b}}.
+                     ou {"cmc_flexion": φ, "cmc_abduction": α, "pouce_mcp": a, "pouce_ip": b},
+            "cmc5": {"flexion": f, "rotation": r, "abduction": d}} (FR3DV2-27 § 28.2, os `auriculaire_mc`, 0 par
+    défaut ; les butées `butees_cmc5` bornent la recherche, pas cette fonction).
     `ecart` : écartement à la MCP (abduction > 0, `sens_ecartement`), appliqué avant la flexion (axe fixe dans la
     paume, la flexion tourne autour de l'axe v emporté). Pouce : angles de CMC depuis la position NEUTRE ; la pose
     vide met le pouce au neutre (le repos), pas dans la pose de construction des pièces (§ 10).
@@ -727,15 +936,24 @@ def transformations(pose: dict | None, p: Parametres = PARAMS, cote: str = "L") 
     if "opposition" in (pose.get("pouce") or {}):
         raise ValueError("B5 n'a plus d'axe d'opposition (FR3DV2-26 § 10) : cmc_flexion + cmc_abduction")
     if "pronation" in (pose.get("pouce") or {}):
-        raise ValueError("la pronation du pouce n'est pas un degré de liberté : elle suit la CMC (FR3DV2-26 § 10.7)")
+        raise ValueError("la rotation axiale du pouce n'est pas un degré de liberté : elle suit les axes de la CMC "
+                         "(FR3DV2-27 § 16.3)")
     r = repere()
     k = r["v"]
     out = {"main": Rigide()}
+    c5 = {s: 0.0 for s in SENS_CMC5}
+    c5.update(pose.get("cmc5") or {})
+    if set(c5) != set(SENS_CMC5):
+        raise ValueError(f"CMC 5 : {sorted(c5)} (attendu {SENS_CMC5})")
     for d in DOIGTS:
         x = (pose.get("doigts") or {}).get(d, 0.0)
         ang = x if isinstance(x, dict) else angles_doigt(x)
         c = centres_doigt(d, p)
-        T = rot(c["mcp"], axe_ecartement(d), ang.get("ecart", 0.0))
+        T = Rigide()
+        if d in OS_MC_MOBILES:   # § 28.2 : le métacarpien, os de B5 ; la chaîne du doigt le suit
+            T = rigide_cmc_rayon(d, c5["flexion"], c5["rotation"], c5["abduction"], p)
+            out[f"{d}_mc"] = T
+        T = T.apres(rot(c["mcp"], axe_ecartement(d), ang.get("ecart", 0.0)))
         for j, ph in zip(JOINTS, PHALANGES):
             T = T.apres(rot(c[j], k, ang.get(j, 0.0)))
             out[f"{d}_{ph}"] = T
@@ -750,6 +968,11 @@ def transformations(pose: dict | None, p: Parametres = PARAMS, cote: str = "L") 
     if cote == "R":
         out = {n: T.miroir() for n, T in out.items()}
     return out
+
+
+# FR3DV2-27 § 28.3 : la fonction d'ORIGINE, que les modules d'installation (arche, pivot, éventail) ne remplacent pas
+# (ils remplacent l'attribut `transformations` du module) — pour une mesure de B5 seule.
+transformations_b5 = transformations
 
 
 def transformations_repos(p: Parametres = PARAMS, cote: str = "L") -> dict:
@@ -779,7 +1002,7 @@ def angles_pouce_lus(T: dict, p: Parametres = PARAMS, cote: str = "L") -> dict:
     - `cmc_flexion`, `cmc_abduction` : les angles de CMC qui amènent t_neutre sur la direction montée du métacarpien
       (`cmc_lue`) ;
     - `cmc_rotation_axiale` : ce qui reste de la transformation du métacarpien une fois ces deux angles retirés
-      (angle de rigide_pouce(φ, α)⁻¹ ∘ T_mc autour du métacarpien) — l'orientation axiale / pronation hors loi ;
+      (angle de rigide_pouce(φ, α)⁻¹ ∘ T_mc autour du métacarpien) — l'orientation axiale hors CMC ;
     - `pouce_mcp`, `pouce_ip` : la flexion de p1 sur le métacarpien et de p2 sur p1, autour de l'axe k du pouce.
     Côté droit : les transformations sont ramenées au côté gauche par le miroir (involution)."""
     if cote == "R":
@@ -1020,18 +1243,35 @@ def _pieces_gauche(p: Parametres) -> list[tuple[str, str, Maillage]]:
         return out_
 
     out = []
-    # --- paume : plaque de debut_paume au pont MCP le plus proche (auriculaire), largeur des quatre chapes
+    # --- paume : plaque de debut_paume au pont MCP le plus proche (auriculaire), largeur des quatre chapes.
+    # FR3DV2-27 § 18.3 / § 27.2 : TROIS zones (plus de bloc rigide unique), séparées par un pli de `pli_paume_cm` le
+    # long de u : `paume` (zone centrale, rayons 2 et 3, fixe ; coin radial-proximal chanfreiné pour le manchon de la
+    # CMC du pouce, `chanfrein_paume_*`), `paume_annulaire` et `paume_auriculaire` (une bande par rayon : chacune suit
+    # son métacarpien quand l'arche le déplace, `fr3d.checks.arche_flexion`), et l'éminence thénar (`paume_thenar`,
+    # ci-dessous, portée par le 1ᵉʳ métacarpien). Les plis sont au milieu des entraxes 3 | 4 et 4 | 5.
     fin = min(u_mcp(d, p) for d in DOIGTS) - dp
     demi_v = 1.5 * p.entraxe_doigts + ch.j1
-    centre = local(((p.debut_paume + fin) / 2, 0.0, 0.0))
-    # (u, v, w) est indirect (u x v = -w) : le repère direct est (u, v, -w)
-    out.append(("paume", "main", boite(centre, u, v, scale(w, -1.0), (fin - p.debut_paume) / 2, demi_v,
-                                       p.epaisseur_paume / 2)))
+    g = p.pli_paume_cm / 2
+    v34 = (v_doigt("majeur", p) + v_doigt("annulaire", p)) / 2
+    v45 = (v_doigt("annulaire", p) + v_doigt("auriculaire", p)) / 2
+    h = p.epaisseur_paume / 2
+    ca, cb = p.chanfrein_paume_u_cm, p.chanfrein_paume_v_cm
+    u0, v0, v1 = p.debut_paume, -demi_v, v34 - g
+    # (u, v, w) est indirect (u x v = -w) : le repère direct est (u, v, -w) ; prisme en (u, v), épaisseur le long de w
+    contour = [(u0 + ca, v0), (fin, v0), (fin, v1), (u0, v1), (u0, v0 + cb)]
+    out.append(("paume", "main", dans_repere(prisme(contour, -h, h), u, v, scale(w, -1.0), r["W"])))
+    for nom, a0, a1 in (("paume_annulaire", v34 + g, v45 - g), ("paume_auriculaire", v45 + g, demi_v)):
+        centre = local(((p.debut_paume + fin) / 2, (a0 + a1) / 2, 0.0))
+        # § 28.2 : la bande de l'auriculaire est portée par l'os de MC5 (elle suit son métacarpien)
+        out.append((nom, os_porteur_mcp(nom.split("_", 1)[1]),
+                    boite(centre, u, v, scale(w, -1.0), (fin - p.debut_paume) / 2, (a1 - a0) / 2, h)))
     for d in DOIGTS:
         c = centres_doigt(d, p)
         mc_debut = local((fin - 0.3, v_doigt(d, p), 0.0))
-        out.append((f"{d}_mc", "main", _barre(mc_debut, add(c["mcp"], scale(u, -dp_de(f"{d}_mcp"))), p.rayon_mc, seg)))
-        os_prec = "main"
+        # § 28.2 : barre du métacarpien et femelles de la MCP sur l'os du métacarpien s'il est mobile (MC5), sinon main
+        os_prec = os_porteur_mcp(d)
+        out.append((f"{d}_mc", os_prec, _barre(mc_debut, add(c["mcp"], scale(u, -dp_de(f"{d}_mcp"))), p.rayon_mc,
+                                               seg)))
         noms = ("mcp", "ipp", "ipd")
         for i, (j, ph) in enumerate(zip(noms, PHALANGES)):
             os_ph = f"{d}_{ph}"
@@ -1054,12 +1294,14 @@ def _pieces_gauche(p: Parametres) -> list[tuple[str, str, Maillage]]:
     rp, cp = repere_pouce(p), centres_pouce(p)
     C, a, t, n, k = rp["C"], rp["a"], rp["t"], rp["n"], rp["k"]
     lm = p.longueur_manchon_cmc
+    # le bras relie le bout de l'axe à la paume (il entre dans la plaque). FR3DV2-27 § 27.2 : la plaque est chanfreinée
+    # au coin radial-proximal — le bras va jusqu'au chanfrein et y entre de 0,3 cm (avant : v = −3,0, dans le coin ôté)
+    ub = dot(sub(add(C, scale(a, lm / 2 + 0.65)), r["W"]), u)
+    vb = max(-3.0, -demi_v + p.chanfrein_paume_v_cm * max(0.0, 1.0 - (ub - p.debut_paume) / p.chanfrein_paume_u_cm)
+             + 0.3)
     out += [
         ("pouce_cmc_axe", "main", oriente(cylindre(p.rayon_axe_cmc, -lm / 2 - 0.15, lm / 2 + 0.85, seg), a, C)),
-        # le bras relie le bout de l'axe à la paume (il entre dans la plaque)
-        ("pouce_cmc_bras", "main", _barre(add(C, scale(a, lm / 2 + 0.65)),
-                                          local((dot(sub(add(C, scale(a, lm / 2 + 0.65)), r["W"]), u), -3.0, 0.0)),
-                                          0.2, seg)),
+        ("pouce_cmc_bras", "main", _barre(add(C, scale(a, lm / 2 + 0.65)), local((ub, vb, 0.0)), 0.2, seg)),
         ("pouce_cmc_manchon", "pouce_mc", oriente(tube(p.rayon_axe_cmc + ch.jeu_radial, p.rayon_manchon_cmc,
                                                        -lm / 2, lm / 2, seg * 2), a, C)),
     ]
@@ -1067,6 +1309,16 @@ def _pieces_gauche(p: Parametres) -> list[tuple[str, str, Maillage]]:
     s_mc = (p.rayon_axe_cmc + ch.jeu_radial + p.rayon_mc + 0.05) / math.sin(math.radians(p.angle_pouce_repos_deg))
     out.append(("pouce_mc", "pouce_mc", _barre(add(C, scale(t, s_mc)),
                                                add(cp["pouce_mcp"], scale(t, -dp_de("pouce_mcp"))), p.rayon_mc, seg)))
+    # FR3DV2-27 § 18.3 (repris au § 27.2) : éminence thénar, portée par le 1ᵉʳ métacarpien (os pouce_mc, le suit dans
+    # toute la CMC) — une barre parallèle au métacarpien, du côté palmaire (+w ramené perpendiculaire à t), séparée de
+    # lui par le jeu minimal : ossature seulement. De `thenar_debut_mc` à `thenar_debut_mc` + `thenar_fraction_mc` du
+    # métacarpien ; rayon `rayon_thenar_cm`.
+    lmc = norm(sub(add(cp["pouce_mcp"], scale(t, -dp_de("pouce_mcp"))), add(C, scale(t, s_mc))))
+    o = unit(sub(w, scale(t, dot(w, t))))
+    off = scale(o, p.rayon_mc + p.jeu_minimal_cm + p.rayon_thenar_cm)
+    a0 = add(add(C, scale(t, s_mc + p.thenar_debut_mc * lmc)), off)
+    out.append(("paume_thenar", "pouce_mc", _barre(a0, add(a0, scale(t, p.thenar_fraction_mc * lmc)),
+                                                   p.rayon_thenar_cm, seg)))
     out += charniere("pouce_mcp", cp["pouce_mcp"], t, n, k, ch, p.butee("pouce_mcp"), p.butee_extension_deg,
                      "pouce_mc", "pouce_p1", seg, conge=p.conge_joue("pouce_mcp"),
                      echelle=p.echelle_charniere("pouce_mcp"), compacte=p.compacte("pouce_mcp"),
@@ -1105,7 +1357,9 @@ def os_du_module(cote: str, p: Parametres = PARAMS) -> dict[str, tuple[Vec, Vec,
     out = {}
     for d in DOIGTS:
         c = centres_doigt(d, p)
-        out[f"{d}_p1"] = (c["mcp"], c["ipp"], "main")
+        if d in OS_MC_MOBILES:   # § 28.2 : l'os du métacarpien, de son centre de CMC à la MCP
+            out[f"{d}_mc"] = (centre_cmc_rayon(d, p), c["mcp"], "main")
+        out[f"{d}_p1"] = (c["mcp"], c["ipp"], os_porteur_mcp(d))
         out[f"{d}_p2"] = (c["ipp"], c["ipd"], f"{d}_p1")
         out[f"{d}_p3"] = (c["ipd"], c["bout"], f"{d}_p2")
     cp = centres_pouce(p)
@@ -1123,6 +1377,8 @@ def os_aval(os_: str) -> tuple[str, ...]:
     if os_.startswith("pouce"):
         return POUCE_OS[POUCE_OS.index(os_):]
     d, ph = os_.rsplit("_", 1)
+    if ph == "mc":
+        return os_du_rayon(d)
     return tuple(f"{d}_{x}" for x in PHALANGES[PHALANGES.index(ph):])
 
 
@@ -1156,13 +1412,6 @@ def bornes_pouce(p: Parametres = PARAMS) -> dict:
     """Domaines admissibles des deux angles de CMC (depuis le neutre)."""
     return {"cmc_flexion": (-p.butee_cmc("extension"), p.butee_cmc("flexion")),
             "cmc_abduction": (-p.butee_cmc("adduction"), p.butee_cmc("abduction"))}
-
-
-def pronation_max(p: Parametres = PARAMS) -> float:
-    """Plus grande |pronation| de la loi sur le domaine admissible de la CMC : la loi est linéaire, son extremum est à
-    un coin du rectangle des butées (§ 10.7)."""
-    bp = bornes_pouce(p)
-    return max(abs(pronation_cmc(f, a, p)) for f in bp["cmc_flexion"] for a in bp["cmc_abduction"])
 
 
 MOUVEMENTS = mouvements()

@@ -54,6 +54,15 @@ SCENES = {
     # FR3DV2-29 passe 3 : l'abduction d'épaule qui dégage le majeur monte B5 par la même voie
     "abduction_degagement_majeur": "scene_mains.elements_b5 + matrices_mains (pose vide)",
 }
+# Modules qui montent B5 HORS de la pose de repos, À DESSEIN : exclus nommément, chacun avec sa raison. Ils ne peuvent pas
+# entrer dans SCENES (le premier test y exigerait le pouce au repos, ce qu'ils contredisent par construction). Un module
+# n'y entre que s'il est un rendu seul : aucune mesure, aucun artefact lu par le build ou les tests.
+HORS_REPOS = {
+    # FR3DV2-27 § 17.3 : planche des trois oppositions. Le pouce y est posé en opposition (poses lues dans
+    # mesures_axes_publies.json, posées par mesure_arche._ORIGINAL sur B5.pieces) : c'est l'objet même de la planche.
+    "planche_oppositions_arche": "rendu seul des oppositions pouce -> index / annulaire / auriculaire (pouce posé, "
+                                 "pas au repos)",
+}
 ANGLES = tuple(B5.ANGLES_REPOS_POUCE) + ("cmc_rotation_axiale",)
 ATTENDU = {**B5.ANGLES_REPOS_POUCE, "cmc_rotation_axiale": 0.0}
 
@@ -151,7 +160,7 @@ class TestCouvertureDesScenes(unittest.TestCase):
     def test_toute_scene_qui_monte_b5_est_couverte(self):
         """Aucune scène ne monte B5 hors de ce test : un module de fr3d/blender qui appelle elements_b5, B5.pieces ou
         un constructeur avec main=<autre chose que « dummy13 »> doit être dans SCENES ; B5.pieces n'est pris que par
-        scene_epaule_poignet.pieces_b5."""
+        scene_epaule_poignet.pieces_b5. Seule dérogation : les rendus seuls de HORS_REPOS, nommés avec leur raison."""
         monte, pieces = set(), set()
         for f in sorted((RACINE / "fr3d/blender").glob("*.py")):
             src = f.read_text(encoding="utf-8")
@@ -159,9 +168,25 @@ class TestCouvertureDesScenes(unittest.TestCase):
                 pieces.add(f.stem)
             if re.search(r"elements_b5\(|B5\.pieces\(|\belements\([^)]*\bmain\s*=\s*(?!\"dummy13\")", src):
                 monte.add(f.stem)
-        self.assertEqual(pieces, {"scene_epaule_poignet"})
-        self.assertEqual(monte - set(SCENES), set(), "scène qui monte B5 sans être vérifiée")
+        self.assertEqual(pieces - set(HORS_REPOS), {"scene_epaule_poignet"})
+        self.assertEqual(monte - set(SCENES) - set(HORS_REPOS), set(), "scène qui monte B5 sans être vérifiée")
         self.assertEqual(set(SCENES) - monte, set(), "SCENES cite un module qui ne monte pas B5")
+
+    def test_exclusions_hors_repos_tenues(self):
+        """Une exclusion de HORS_REPOS n'est pas une porte ouverte : elle a sa raison écrite, elle cite un module qui
+        monte vraiment B5 (sinon elle est périmée), elle n'est pas aussi dans SCENES, et le module est un rendu seul :
+        pas d'option --mesures (celle des scènes qui écrivent un artefact versionné), et toute écriture va dans le
+        dossier de sortie passé en argument (--dossier), jamais sous fr3d/."""
+        for n, raison in HORS_REPOS.items():
+            with self.subTest(n):
+                self.assertTrue(raison.strip())
+                src = (RACINE / "fr3d/blender" / f"{n}.py").read_text(encoding="utf-8")
+                self.assertRegex(src, r"elements_b5\(|B5\.pieces\(")
+                self.assertNotIn(n, SCENES)
+                self.assertNotIn("--mesures", src)
+                ecritures = re.findall(r"\(([^()]*)\)\.write_text\(", src)
+                self.assertTrue(ecritures)
+                self.assertTrue(all(e.strip().startswith("dossier /") for e in ecritures), ecritures)
 
 
 if __name__ == "__main__":

@@ -1,0 +1,102 @@
+{
+ "butees_cmc": {
+  "flexion": 35.0,
+  "extension": 18.0,
+  "abduction": 43.0,
+  "adduction": 17.0
+ },
+ "cmc_uvw_cm": [
+  -0.9547,
+  -3.7,
+  1.0
+ ],
+ "segments_pouce_cm": [
+  4.2367,
+  3.2548,
+  2.4911
+ ],
+ "segments_pouce_hl": [
+  0.233,
+  0.179,
+  0.137
+ ],
+ "duree_s": {
+  "pose1": 12.3,
+  "poing": 0.1,
+  "eventail": 0.0,
+  "pince": 15.0,
+  "recouvrement": 1.1,
+  "pose2": 59.1
+ },
+ "pose1": {
+  "distance_cm": 4.5073,
+  "angle_p1_deg": 16.56,
+  "angles_deg": {
+   "cmc_flexion": 35.0,
+   "cmc_abduction": -17.0,
+   "pouce_mcp": 7.506,
+   "pouce_ip": 1.272
+  },
+  "pulpe_uvw": [
+   8.384,
+   -3.32,
+   3.691
+  ],
+  "pli_uvw": [
+   10.937,
+   -2.905,
+   0.0
+  ],
+  "penetrations": []
+ },
+ "poing": {
+  "k_deg": 31.0,
+  "paires_penetrantes": 0,
+  "paires_controlees": 7021,
+  "croisement_annulaire_auriculaire_cm": 0.0,
+  "paires": []
+ },
+ "eventail": {
+  "k_retenu_deg": 31.0,
+  "k_photo_deg": [
+   27.45,
+   30.51
+  ]
+ },
+ "pince": {
+  "ok": true,
+  "exacte": true,
+  "face_a_face_deg": 43.05,
+  "residu_cm": 1e-06
+ },
+ "recouvrement": {
+  "pose": {
+   "cmc_flexion": 26.5,
+   "cmc_abduction": 43.0,
+   "pouce_mcp": 50.42,
+   "pouce_ip": 20.12
+  },
+  "min_cm": 0.0,
+  "max_cm": 0.51,
+  "n_au_moins_1cm": 0,
+  "n_poses": 88,
+  "pose_min": "ipp0_ipd0",
+  "penetrations": []
+ },
+ "pose2": {
+  "distance_cm": 1.6039,
+  "angle_p1_deg": 33.84,
+  "ecart_p1_deg": -20.66,
+  "contact": false,
+  "angles_deg": {
+   "cmc_flexion": 35.0,
+   "cmc_abduction": 17.102,
+   "pouce_mcp": 17.639,
+   "pouce_ip": 1.557
+  },
+  "butees_atteintes": [
+   "cmc_flexion"
+  ],
+  "penetrations": []
+ }
+}

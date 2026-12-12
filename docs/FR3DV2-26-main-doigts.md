@@ -782,6 +782,13 @@ référence « avant » ; la décision qui en sort est au § 10.7, les chiffres 
   plus coaxial à l'axe dès que la CMC bouge ; la paire paume / pouce_mc étant exclue du contrôle d'interpénétration (elles
   partagent l'articulation), ce désalignement n'est pas vu. **Leur réalisation mécanique en cardan (deux axes) reste une
   dette.**
+  *Mise à jour FR3DV2-27 § 21 (2026-12-11)* : la paire `main` / `pouce_mc` est désormais contrôlée par le cœur de B5
+  (`cm.interpenetrations`), pièce à pièce ; seules l'axe et le bras de CMC restent exclus contre `pouce_mc` — c'est
+  cette dette-ci, chiffrée : le centre du manchon s'écarte de son axe de **0,24 à 0,46 cm** selon la pose, même à pivot
+  fixe (axes de Crisco hors de C, FR3DV2-27 § 20.0) ; contacts mesurés aux poses du cœur : axe / manchon 0,12 à 0,17 cm,
+  axe / barre du 1ᵉʳ métacarpien **0,058 cm dès le repos** et jusqu'à 0,255 cm (coin CMC +26,5 / −17), bras / barre
+  jusqu'à 0,268 cm (coin +26,5 / +25). **Non traitée** : le pivot mobile garde la translation du repère entier (FR3DV2-27
+  § 20.2), **aucune nouvelle mécanique**.
 - **L'écartement n'a pas de pièce** : les chapes MCP (joues, tenon) sont dessinées pour la flexion seule ; les butées
   d'écartement sont des domaines, pas des contacts bec / pont mesurés.
 - **La position neutre** (15°, 30°) est un choix de conception, pas une mesure sourcée.

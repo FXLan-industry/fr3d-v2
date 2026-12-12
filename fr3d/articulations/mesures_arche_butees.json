@@ -1,0 +1,1648 @@
+{
+ "ticket": "FR3DV2-27",
+ "mesure": "butees",
+ "section": "docs/FR3DV2-27-arche-palmaire-methode.md § 7",
+ "nature": "mesure seule : B5, ses paramètres, ses butées et ses marqueurs ne sont pas modifiés",
+ "b5_au_commit": "4c2d5d2a3ef2136a5fcfeea343fdb9454fabcfab",
+ "commande": "python -m fr3d.checks.mesure_arche butees",
+ "parametres": {
+  "longueur_main_cm": 18.1831,
+  "facteurs_doigts": {
+   "auriculaire": 1.078172
+  },
+  "longueurs": [
+   0.9,
+   1.0,
+   1.1
+  ],
+  "marge_cmc_deg": 5.0,
+  "face_a_face_max_deg": 90.0,
+  "ecart_bouts_cm": 0.05,
+  "butees_cmc_deg": {
+   "flexion": 26.5,
+   "extension": 26.5,
+   "abduction": 27.0,
+   "adduction": 18.0
+  },
+  "kf_ka": [
+   0.5,
+   0.5
+  ]
+ },
+ "source_m2": "6e69e0cbc53a238ceb0efea18c663b9a71934329",
+ "marge_arche_deg": 5.0,
+ "regle": "butée requise = la plus petite butée (pas de 1°) dont le domaine de recherche cm.bornes_arche (domaines réduit de la marge, de chaque côté) contient un angle conforme ; aux trois longueurs = la plus grande des trois",
+ "butees_requises": {
+  "annulaire": {
+   "buchholz": {
+    "-10": {
+     "par_longueur": {
+      "x0.9": {
+       "plus_petit_angle_conforme_deg": null,
+       "angles_conformes_deg": [],
+       "butee_requise_deg": null
+      },
+      "x1.0": {
+       "plus_petit_angle_conforme_deg": null,
+       "angles_conformes_deg": [],
+       "butee_requise_deg": null
+      },
+      "x1.1": {
+       "plus_petit_angle_conforme_deg": null,
+       "angles_conformes_deg": [],
+       "butee_requise_deg": null
+      }
+     },
+     "butee_requise_deg": null
+    },
+    "0": {
+     "par_longueur": {
+      "x0.9": {
+       "plus_petit_angle_conforme_deg": null,
+       "angles_conformes_deg": [],
+       "butee_requise_deg": null
+      },
+      "x1.0": {
+       "plus_petit_angle_conforme_deg": null,
+       "angles_conformes_deg": [],
+       "butee_requise_deg": null
+      },
+      "x1.1": {
+       "plus_petit_angle_conforme_deg": null,
+       "angles_conformes_deg": [],
+       "butee_requise_deg": null
+      }
+     },
+     "butee_requise_deg": null
+    },
+    "10": {
+     "par_longueur": {
+      "x0.9": {
+       "plus_petit_angle_conforme_deg": null,
+       "angles_conformes_deg": [],
+       "butee_requise_deg": null
+      },
+      "x1.0": {
+       "plus_petit_angle_conforme_deg": null,
+       "angles_conformes_deg": [],
+       "butee_requise_deg": null
+      },
+      "x1.1": {
+       "plus_petit_angle_conforme_deg": null,
+       "angles_conformes_deg": [],
+       "butee_requise_deg": null
+      }
+     },
+     "butee_requise_deg": null
+    },
+    "20": {
+     "par_longueur": {
+      "x0.9": {
+       "plus_petit_angle_conforme_deg": null,
+       "angles_conformes_deg": [],
+       "butee_requise_deg": null
+      },
+      "x1.0": {
+       "plus_petit_angle_conforme_deg": null,
+       "angles_conformes_deg": [],
+       "butee_requise_deg": null
+      },
+      "x1.1": {
+       "plus_petit_angle_conforme_deg": null,
+       "angles_conformes_deg": [],
+       "butee_requise_deg": null
+      }
+     },
+     "butee_requise_deg": null
+    },
+    "30": {
+     "par_longueur": {
+      "x0.9": {
+       "plus_petit_angle_conforme_deg": null,
+       "angles_conformes_deg": [],
+       "butee_requise_deg": null
+      },
+      "x1.0": {
+       "plus_petit_angle_conforme_deg": null,
+       "angles_conformes_deg": [],
+       "butee_requise_deg": null
+      },
+      "x1.1": {
+       "plus_petit_angle_conforme_deg": null,
+       "angles_conformes_deg": [],
+       "butee_requise_deg": null
+      }
+     },
+     "butee_requise_deg": null
+    },
+    "40": {
+     "par_longueur": {
+      "x0.9": {
+       "plus_petit_angle_conforme_deg": null,
+       "angles_conformes_deg": [],
+       "butee_requise_deg": null
+      },
+      "x1.0": {
+       "plus_petit_angle_conforme_deg": null,
+       "angles_conformes_deg": [],
+       "butee_requise_deg": null
+      },
+      "x1.1": {
+       "plus_petit_angle_conforme_deg": null,
+       "angles_conformes_deg": [],
+       "butee_requise_deg": null
+      }
+     },
+     "butee_requise_deg": null
+    },
+    "50": {
+     "par_longueur": {
+      "x0.9": {
+       "plus_petit_angle_conforme_deg": null,
+       "angles_conformes_deg": [],
+       "butee_requise_deg": null
+      },
+      "x1.0": {
+       "plus_petit_angle_conforme_deg": null,
+       "angles_conformes_deg": [],
+       "butee_requise_deg": null
+      },
+      "x1.1": {
+       "plus_petit_angle_conforme_deg": null,
+       "angles_conformes_deg": [],
+       "butee_requise_deg": null
+      }
+     },
+     "butee_requise_deg": null
+    },
+    "60": {
+     "par_longueur": {
+      "x0.9": {
+       "plus_petit_angle_conforme_deg": null,
+       "angles_conformes_deg": [],
+       "butee_requise_deg": null
+      },
+      "x1.0": {
+       "plus_petit_angle_conforme_deg": null,
+       "angles_conformes_deg": [],
+       "butee_requise_deg": null
+      },
+      "x1.1": {
+       "plus_petit_angle_conforme_deg": null,
+       "angles_conformes_deg": [],
+       "butee_requise_deg": null
+      }
+     },
+     "butee_requise_deg": null
+    },
+    "70": {
+     "par_longueur": {
+      "x0.9": {
+       "plus_petit_angle_conforme_deg": 40,
+       "angles_conformes_deg": [
+        40,
+        41,
+        42,
+        43,
+        44,
+        45
+       ],
+       "butee_requise_deg": 45
+      },
+      "x1.0": {
+       "plus_petit_angle_conforme_deg": 40,
+       "angles_conformes_deg": [
+        40,
+        41,
+        42,
+        43,
+        44,
+        45
+       ],
+       "butee_requise_deg": 45
+      },
+      "x1.1": {
+       "plus_petit_angle_conforme_deg": 40,
+       "angles_conformes_deg": [
+        40,
+        41,
+        42,
+        43,
+        44,
+        45
+       ],
+       "butee_requise_deg": 45
+      }
+     },
+     "butee_requise_deg": 45
+    },
+    "80": {
+     "par_longueur": {
+      "x0.9": {
+       "plus_petit_angle_conforme_deg": 28,
+       "angles_conformes_deg": [
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45
+       ],
+       "butee_requise_deg": 33
+      },
+      "x1.0": {
+       "plus_petit_angle_conforme_deg": 27,
+       "angles_conformes_deg": [
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45
+       ],
+       "butee_requise_deg": 32
+      },
+      "x1.1": {
+       "plus_petit_angle_conforme_deg": 26,
+       "angles_conformes_deg": [
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45
+       ],
+       "butee_requise_deg": 31
+      }
+     },
+     "butee_requise_deg": 33
+    },
+    "90": {
+     "par_longueur": {
+      "x0.9": {
+       "plus_petit_angle_conforme_deg": 24,
+       "angles_conformes_deg": [
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45
+       ],
+       "butee_requise_deg": 29
+      },
+      "x1.0": {
+       "plus_petit_angle_conforme_deg": 22,
+       "angles_conformes_deg": [
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45
+       ],
+       "butee_requise_deg": 27
+      },
+      "x1.1": {
+       "plus_petit_angle_conforme_deg": 20,
+       "angles_conformes_deg": [
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45
+       ],
+       "butee_requise_deg": 25
+      }
+     },
+     "butee_requise_deg": 29
+    }
+   },
+   "barre": {
+    "-10": {
+     "par_longueur": {
+      "x0.9": {
+       "plus_petit_angle_conforme_deg": null,
+       "angles_conformes_deg": [],
+       "butee_requise_deg": null
+      },
+      "x1.0": {
+       "plus_petit_angle_conforme_deg": null,
+       "angles_conformes_deg": [],
+       "butee_requise_deg": null
+      },
+      "x1.1": {
+       "plus_petit_angle_conforme_deg": null,
+       "angles_conformes_deg": [],
+       "butee_requise_deg": null
+      }
+     },
+     "butee_requise_deg": null
+    },
+    "0": {
+     "par_longueur": {
+      "x0.9": {
+       "plus_petit_angle_conforme_deg": null,
+       "angles_conformes_deg": [],
+       "butee_requise_deg": null
+      },
+      "x1.0": {
+       "plus_petit_angle_conforme_deg": null,
+       "angles_conformes_deg": [],
+       "butee_requise_deg": null
+      },
+      "x1.1": {
+       "plus_petit_angle_conforme_deg": null,
+       "angles_conformes_deg": [],
+       "butee_requise_deg": null
+      }
+     },
+     "butee_requise_deg": null
+    },
+    "10": {
+     "par_longueur": {
+      "x0.9": {
+       "plus_petit_angle_conforme_deg": null,
+       "angles_conformes_deg": [],
+       "butee_requise_deg": null
+      },
+      "x1.0": {
+       "plus_petit_angle_conforme_deg": null,
+       "angles_conformes_deg": [],
+       "butee_requise_deg": null
+      },
+      "x1.1": {
+       "plus_petit_angle_conforme_deg": null,
+       "angles_conformes_deg": [],
+       "butee_requise_deg": null
+      }
+     },
+     "butee_requise_deg": null
+    },
+    "20": {
+     "par_longueur": {
+      "x0.9": {
+       "plus_petit_angle_conforme_deg": null,
+       "angles_conformes_deg": [],
+       "butee_requise_deg": null
+      },
+      "x1.0": {
+       "plus_petit_angle_conforme_deg": null,
+       "angles_conformes_deg": [],
+       "butee_requise_deg": null
+      },
+      "x1.1": {
+       "plus_petit_angle_conforme_deg": null,
+       "angles_conformes_deg": [],
+       "butee_requise_deg": null
+      }
+     },
+     "butee_requise_deg": null
+    },
+    "30": {
+     "par_longueur": {
+      "x0.9": {
+       "plus_petit_angle_conforme_deg": null,
+       "angles_conformes_deg": [],
+       "butee_requise_deg": null
+      },
+      "x1.0": {
+       "plus_petit_angle_conforme_deg": null,
+       "angles_conformes_deg": [],
+       "butee_requise_deg": null
+      },
+      "x1.1": {
+       "plus_petit_angle_conforme_deg": null,
+       "angles_conformes_deg": [],
+       "butee_requise_deg": null
+      }
+     },
+     "butee_requise_deg": null
+    },
+    "40": {
+     "par_longueur": {
+      "x0.9": {
+       "plus_petit_angle_conforme_deg": null,
+       "angles_conformes_deg": [],
+       "butee_requise_deg": null
+      },
+      "x1.0": {
+       "plus_petit_angle_conforme_deg": null,
+       "angles_conformes_deg": [],
+       "butee_requise_deg": null
+      },
+      "x1.1": {
+       "plus_petit_angle_conforme_deg": null,
+       "angles_conformes_deg": [],
+       "butee_requise_deg": null
+      }
+     },
+     "butee_requise_deg": null
+    },
+    "50": {
+     "par_longueur": {
+      "x0.9": {
+       "plus_petit_angle_conforme_deg": null,
+       "angles_conformes_deg": [],
+       "butee_requise_deg": null
+      },
+      "x1.0": {
+       "plus_petit_angle_conforme_deg": null,
+       "angles_conformes_deg": [],
+       "butee_requise_deg": null
+      },
+      "x1.1": {
+       "plus_petit_angle_conforme_deg": null,
+       "angles_conformes_deg": [],
+       "butee_requise_deg": null
+      }
+     },
+     "butee_requise_deg": null
+    },
+    "60": {
+     "par_longueur": {
+      "x0.9": {
+       "plus_petit_angle_conforme_deg": 37,
+       "angles_conformes_deg": [
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45
+       ],
+       "butee_requise_deg": 42
+      },
+      "x1.0": {
+       "plus_petit_angle_conforme_deg": 37,
+       "angles_conformes_deg": [
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45
+       ],
+       "butee_requise_deg": 42
+      },
+      "x1.1": {
+       "plus_petit_angle_conforme_deg": 36,
+       "angles_conformes_deg": [
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45
+       ],
+       "butee_requise_deg": 41
+      }
+     },
+     "butee_requise_deg": 42
+    },
+    "70": {
+     "par_longueur": {
+      "x0.9": {
+       "plus_petit_angle_conforme_deg": 30,
+       "angles_conformes_deg": [
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45
+       ],
+       "butee_requise_deg": 35
+      },
+      "x1.0": {
+       "plus_petit_angle_conforme_deg": 28,
+       "angles_conformes_deg": [
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45
+       ],
+       "butee_requise_deg": 33
+      },
+      "x1.1": {
+       "plus_petit_angle_conforme_deg": 27,
+       "angles_conformes_deg": [
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45
+       ],
+       "butee_requise_deg": 32
+      }
+     },
+     "butee_requise_deg": 35
+    },
+    "80": {
+     "par_longueur": {
+      "x0.9": {
+       "plus_petit_angle_conforme_deg": 26,
+       "angles_conformes_deg": [
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45
+       ],
+       "butee_requise_deg": 31
+      },
+      "x1.0": {
+       "plus_petit_angle_conforme_deg": 24,
+       "angles_conformes_deg": [
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45
+       ],
+       "butee_requise_deg": 29
+      },
+      "x1.1": {
+       "plus_petit_angle_conforme_deg": 23,
+       "angles_conformes_deg": [
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45
+       ],
+       "butee_requise_deg": 28
+      }
+     },
+     "butee_requise_deg": 31
+    },
+    "90": {
+     "par_longueur": {
+      "x0.9": {
+       "plus_petit_angle_conforme_deg": 24,
+       "angles_conformes_deg": [
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45
+       ],
+       "butee_requise_deg": 29
+      },
+      "x1.0": {
+       "plus_petit_angle_conforme_deg": 22,
+       "angles_conformes_deg": [
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45
+       ],
+       "butee_requise_deg": 27
+      },
+      "x1.1": {
+       "plus_petit_angle_conforme_deg": 20,
+       "angles_conformes_deg": [
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45
+       ],
+       "butee_requise_deg": 25
+      }
+     },
+     "butee_requise_deg": 29
+    }
+   }
+  },
+  "auriculaire": {
+   "buchholz": {
+    "-10": {
+     "par_longueur": {
+      "x0.9": {
+       "plus_petit_angle_conforme_deg": null,
+       "angles_conformes_deg": [],
+       "butee_requise_deg": null
+      },
+      "x1.0": {
+       "plus_petit_angle_conforme_deg": null,
+       "angles_conformes_deg": [],
+       "butee_requise_deg": null
+      },
+      "x1.1": {
+       "plus_petit_angle_conforme_deg": null,
+       "angles_conformes_deg": [],
+       "butee_requise_deg": null
+      }
+     },
+     "butee_requise_deg": null
+    },
+    "0": {
+     "par_longueur": {
+      "x0.9": {
+       "plus_petit_angle_conforme_deg": null,
+       "angles_conformes_deg": [],
+       "butee_requise_deg": null
+      },
+      "x1.0": {
+       "plus_petit_angle_conforme_deg": null,
+       "angles_conformes_deg": [],
+       "butee_requise_deg": null
+      },
+      "x1.1": {
+       "plus_petit_angle_conforme_deg": null,
+       "angles_conformes_deg": [],
+       "butee_requise_deg": null
+      }
+     },
+     "butee_requise_deg": null
+    },
+    "10": {
+     "par_longueur": {
+      "x0.9": {
+       "plus_petit_angle_conforme_deg": null,
+       "angles_conformes_deg": [],
+       "butee_requise_deg": null
+      },
+      "x1.0": {
+       "plus_petit_angle_conforme_deg": null,
+       "angles_conformes_deg": [],
+       "butee_requise_deg": null
+      },
+      "x1.1": {
+       "plus_petit_angle_conforme_deg": null,
+       "angles_conformes_deg": [],
+       "butee_requise_deg": null
+      }
+     },
+     "butee_requise_deg": null
+    },
+    "20": {
+     "par_longueur": {
+      "x0.9": {
+       "plus_petit_angle_conforme_deg": null,
+       "angles_conformes_deg": [],
+       "butee_requise_deg": null
+      },
+      "x1.0": {
+       "plus_petit_angle_conforme_deg": null,
+       "angles_conformes_deg": [],
+       "butee_requise_deg": null
+      },
+      "x1.1": {
+       "plus_petit_angle_conforme_deg": null,
+       "angles_conformes_deg": [],
+       "butee_requise_deg": null
+      }
+     },
+     "butee_requise_deg": null
+    },
+    "30": {
+     "par_longueur": {
+      "x0.9": {
+       "plus_petit_angle_conforme_deg": null,
+       "angles_conformes_deg": [],
+       "butee_requise_deg": null
+      },
+      "x1.0": {
+       "plus_petit_angle_conforme_deg": null,
+       "angles_conformes_deg": [],
+       "butee_requise_deg": null
+      },
+      "x1.1": {
+       "plus_petit_angle_conforme_deg": null,
+       "angles_conformes_deg": [],
+       "butee_requise_deg": null
+      }
+     },
+     "butee_requise_deg": null
+    },
+    "40": {
+     "par_longueur": {
+      "x0.9": {
+       "plus_petit_angle_conforme_deg": null,
+       "angles_conformes_deg": [],
+       "butee_requise_deg": null
+      },
+      "x1.0": {
+       "plus_petit_angle_conforme_deg": null,
+       "angles_conformes_deg": [],
+       "butee_requise_deg": null
+      },
+      "x1.1": {
+       "plus_petit_angle_conforme_deg": null,
+       "angles_conformes_deg": [],
+       "butee_requise_deg": null
+      }
+     },
+     "butee_requise_deg": null
+    },
+    "50": {
+     "par_longueur": {
+      "x0.9": {
+       "plus_petit_angle_conforme_deg": null,
+       "angles_conformes_deg": [],
+       "butee_requise_deg": null
+      },
+      "x1.0": {
+       "plus_petit_angle_conforme_deg": null,
+       "angles_conformes_deg": [],
+       "butee_requise_deg": null
+      },
+      "x1.1": {
+       "plus_petit_angle_conforme_deg": null,
+       "angles_conformes_deg": [],
+       "butee_requise_deg": null
+      }
+     },
+     "butee_requise_deg": null
+    },
+    "60": {
+     "par_longueur": {
+      "x0.9": {
+       "plus_petit_angle_conforme_deg": null,
+       "angles_conformes_deg": [],
+       "butee_requise_deg": null
+      },
+      "x1.0": {
+       "plus_petit_angle_conforme_deg": null,
+       "angles_conformes_deg": [],
+       "butee_requise_deg": null
+      },
+      "x1.1": {
+       "plus_petit_angle_conforme_deg": null,
+       "angles_conformes_deg": [],
+       "butee_requise_deg": null
+      }
+     },
+     "butee_requise_deg": null
+    },
+    "70": {
+     "par_longueur": {
+      "x0.9": {
+       "plus_petit_angle_conforme_deg": 41,
+       "angles_conformes_deg": [
+        41,
+        42,
+        43,
+        44,
+        45
+       ],
+       "butee_requise_deg": 46
+      },
+      "x1.0": {
+       "plus_petit_angle_conforme_deg": 36,
+       "angles_conformes_deg": [
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45
+       ],
+       "butee_requise_deg": 41
+      },
+      "x1.1": {
+       "plus_petit_angle_conforme_deg": 33,
+       "angles_conformes_deg": [
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45
+       ],
+       "butee_requise_deg": 38
+      }
+     },
+     "butee_requise_deg": 46
+    },
+    "80": {
+     "par_longueur": {
+      "x0.9": {
+       "plus_petit_angle_conforme_deg": 35,
+       "angles_conformes_deg": [
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45
+       ],
+       "butee_requise_deg": 40
+      },
+      "x1.0": {
+       "plus_petit_angle_conforme_deg": 30,
+       "angles_conformes_deg": [
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45
+       ],
+       "butee_requise_deg": 35
+      },
+      "x1.1": {
+       "plus_petit_angle_conforme_deg": 27,
+       "angles_conformes_deg": [
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45
+       ],
+       "butee_requise_deg": 32
+      }
+     },
+     "butee_requise_deg": 40
+    },
+    "90": {
+     "par_longueur": {
+      "x0.9": {
+       "plus_petit_angle_conforme_deg": 32,
+       "angles_conformes_deg": [
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45
+       ],
+       "butee_requise_deg": 37
+      },
+      "x1.0": {
+       "plus_petit_angle_conforme_deg": 28,
+       "angles_conformes_deg": [
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45
+       ],
+       "butee_requise_deg": 33
+      },
+      "x1.1": {
+       "plus_petit_angle_conforme_deg": 24,
+       "angles_conformes_deg": [
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45
+       ],
+       "butee_requise_deg": 29
+      }
+     },
+     "butee_requise_deg": 37
+    }
+   },
+   "barre": {
+    "-10": {
+     "par_longueur": {
+      "x0.9": {
+       "plus_petit_angle_conforme_deg": null,
+       "angles_conformes_deg": [],
+       "butee_requise_deg": null
+      },
+      "x1.0": {
+       "plus_petit_angle_conforme_deg": null,
+       "angles_conformes_deg": [],
+       "butee_requise_deg": null
+      },
+      "x1.1": {
+       "plus_petit_angle_conforme_deg": null,
+       "angles_conformes_deg": [],
+       "butee_requise_deg": null
+      }
+     },
+     "butee_requise_deg": null
+    },
+    "0": {
+     "par_longueur": {
+      "x0.9": {
+       "plus_petit_angle_conforme_deg": null,
+       "angles_conformes_deg": [],
+       "butee_requise_deg": null
+      },
+      "x1.0": {
+       "plus_petit_angle_conforme_deg": null,
+       "angles_conformes_deg": [],
+       "butee_requise_deg": null
+      },
+      "x1.1": {
+       "plus_petit_angle_conforme_deg": null,
+       "angles_conformes_deg": [],
+       "butee_requise_deg": null
+      }
+     },
+     "butee_requise_deg": null
+    },
+    "10": {
+     "par_longueur": {
+      "x0.9": {
+       "plus_petit_angle_conforme_deg": null,
+       "angles_conformes_deg": [],
+       "butee_requise_deg": null
+      },
+      "x1.0": {
+       "plus_petit_angle_conforme_deg": null,
+       "angles_conformes_deg": [],
+       "butee_requise_deg": null
+      },
+      "x1.1": {
+       "plus_petit_angle_conforme_deg": null,
+       "angles_conformes_deg": [],
+       "butee_requise_deg": null
+      }
+     },
+     "butee_requise_deg": null
+    },
+    "20": {
+     "par_longueur": {
+      "x0.9": {
+       "plus_petit_angle_conforme_deg": null,
+       "angles_conformes_deg": [],
+       "butee_requise_deg": null
+      },
+      "x1.0": {
+       "plus_petit_angle_conforme_deg": null,
+       "angles_conformes_deg": [],
+       "butee_requise_deg": null
+      },
+      "x1.1": {
+       "plus_petit_angle_conforme_deg": null,
+       "angles_conformes_deg": [],
+       "butee_requise_deg": null
+      }
+     },
+     "butee_requise_deg": null
+    },
+    "30": {
+     "par_longueur": {
+      "x0.9": {
+       "plus_petit_angle_conforme_deg": null,
+       "angles_conformes_deg": [],
+       "butee_requise_deg": null
+      },
+      "x1.0": {
+       "plus_petit_angle_conforme_deg": null,
+       "angles_conformes_deg": [],
+       "butee_requise_deg": null
+      },
+      "x1.1": {
+       "plus_petit_angle_conforme_deg": null,
+       "angles_conformes_deg": [],
+       "butee_requise_deg": null
+      }
+     },
+     "butee_requise_deg": null
+    },
+    "40": {
+     "par_longueur": {
+      "x0.9": {
+       "plus_petit_angle_conforme_deg": null,
+       "angles_conformes_deg": [],
+       "butee_requise_deg": null
+      },
+      "x1.0": {
+       "plus_petit_angle_conforme_deg": null,
+       "angles_conformes_deg": [],
+       "butee_requise_deg": null
+      },
+      "x1.1": {
+       "plus_petit_angle_conforme_deg": null,
+       "angles_conformes_deg": [],
+       "butee_requise_deg": null
+      }
+     },
+     "butee_requise_deg": null
+    },
+    "50": {
+     "par_longueur": {
+      "x0.9": {
+       "plus_petit_angle_conforme_deg": null,
+       "angles_conformes_deg": [],
+       "butee_requise_deg": null
+      },
+      "x1.0": {
+       "plus_petit_angle_conforme_deg": 45,
+       "angles_conformes_deg": [
+        45
+       ],
+       "butee_requise_deg": 50
+      },
+      "x1.1": {
+       "plus_petit_angle_conforme_deg": 40,
+       "angles_conformes_deg": [
+        40,
+        41,
+        42,
+        43,
+        44,
+        45
+       ],
+       "butee_requise_deg": 45
+      }
+     },
+     "butee_requise_deg": null
+    },
+    "60": {
+     "par_longueur": {
+      "x0.9": {
+       "plus_petit_angle_conforme_deg": 42,
+       "angles_conformes_deg": [
+        42,
+        43,
+        44,
+        45
+       ],
+       "butee_requise_deg": 47
+      },
+      "x1.0": {
+       "plus_petit_angle_conforme_deg": 36,
+       "angles_conformes_deg": [
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45
+       ],
+       "butee_requise_deg": 41
+      },
+      "x1.1": {
+       "plus_petit_angle_conforme_deg": 32,
+       "angles_conformes_deg": [
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45
+       ],
+       "butee_requise_deg": 37
+      }
+     },
+     "butee_requise_deg": 47
+    },
+    "70": {
+     "par_longueur": {
+      "x0.9": {
+       "plus_petit_angle_conforme_deg": 36,
+       "angles_conformes_deg": [
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45
+       ],
+       "butee_requise_deg": 41
+      },
+      "x1.0": {
+       "plus_petit_angle_conforme_deg": 31,
+       "angles_conformes_deg": [
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45
+       ],
+       "butee_requise_deg": 36
+      },
+      "x1.1": {
+       "plus_petit_angle_conforme_deg": 28,
+       "angles_conformes_deg": [
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45
+       ],
+       "butee_requise_deg": 33
+      }
+     },
+     "butee_requise_deg": 41
+    },
+    "80": {
+     "par_longueur": {
+      "x0.9": {
+       "plus_petit_angle_conforme_deg": 34,
+       "angles_conformes_deg": [
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45
+       ],
+       "butee_requise_deg": 39
+      },
+      "x1.0": {
+       "plus_petit_angle_conforme_deg": 29,
+       "angles_conformes_deg": [
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45
+       ],
+       "butee_requise_deg": 34
+      },
+      "x1.1": {
+       "plus_petit_angle_conforme_deg": 25,
+       "angles_conformes_deg": [
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45
+       ],
+       "butee_requise_deg": 30
+      }
+     },
+     "butee_requise_deg": 39
+    },
+    "90": {
+     "par_longueur": {
+      "x0.9": {
+       "plus_petit_angle_conforme_deg": 32,
+       "angles_conformes_deg": [
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45
+       ],
+       "butee_requise_deg": 37
+      },
+      "x1.0": {
+       "plus_petit_angle_conforme_deg": 28,
+       "angles_conformes_deg": [
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45
+       ],
+       "butee_requise_deg": 33
+      },
+      "x1.1": {
+       "plus_petit_angle_conforme_deg": 24,
+       "angles_conformes_deg": [
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45
+       ],
+       "butee_requise_deg": 29
+      }
+     },
+     "butee_requise_deg": 37
+    }
+   }
+  }
+ }
+}

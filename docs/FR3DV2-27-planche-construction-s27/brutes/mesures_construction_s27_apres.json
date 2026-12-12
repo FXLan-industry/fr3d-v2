@@ -1,0 +1,1224 @@
+{
+ "butees_cmc": {
+  "abduction": 43.0,
+  "adduction": 17.0,
+  "extension": 26.5,
+  "flexion": 26.5
+ },
+ "commit": "b6c5aeb3053547fdb5c33af431238a7bd6d5aa41",
+ "duree_s": 152.9,
+ "resultats": {
+  "arche|0.0|0.0|0.0": {
+   "distance_bases_cm": 7.589,
+   "penetrations": [],
+   "pouce_vers_base_auriculaire": {
+    "angle_p1_deg": 4.16,
+    "angles_deg": {
+     "cmc_abduction": 43.0,
+     "cmc_flexion": 26.5,
+     "pouce_ip": 67.21,
+     "pouce_mcp": 60.5
+    },
+    "distance_cm": 1.921
+   },
+   "recouvrement_88": {
+    "max_cm": 0.0,
+    "min_cm": 0.0,
+    "n_poses_positives": 0,
+    "pose_max": "ipp0_ipd0"
+   }
+  },
+  "arche|0.0|0.0|11.37": {
+   "distance_bases_cm": 6.67,
+   "penetrations": [
+    {
+     "paire": "auriculaire_mcp_pont / paume_annulaire",
+     "penetration_cm": 0.3437
+    },
+    {
+     "paire": "annulaire_p1 / auriculaire_ipp_joue_c",
+     "penetration_cm": 0.269
+    },
+    {
+     "paire": "annulaire_p1 / auriculaire_p1",
+     "penetration_cm": 0.2681
+    },
+    {
+     "paire": "annulaire_p1 / auriculaire_ipp_axe",
+     "penetration_cm": 0.2661
+    },
+    {
+     "paire": "annulaire_p1 / auriculaire_ipp_tenon",
+     "penetration_cm": 0.2589
+    },
+    {
+     "paire": "annulaire_p1 / auriculaire_p2",
+     "penetration_cm": 0.2583
+    },
+    {
+     "paire": "annulaire_ipp_axe / auriculaire_p2",
+     "penetration_cm": 0.2408
+    },
+    {
+     "paire": "annulaire_ipp_joue_r / auriculaire_p2",
+     "penetration_cm": 0.2394
+    },
+    {
+     "paire": "paume_annulaire / paume_auriculaire",
+     "penetration_cm": 0.2358
+    },
+    {
+     "paire": "annulaire_mcp_pont / auriculaire_mcp_joue_r",
+     "penetration_cm": 0.2319
+    },
+    {
+     "paire": "annulaire_ipp_pont / auriculaire_p2",
+     "penetration_cm": 0.211
+    },
+    {
+     "paire": "annulaire_p1 / auriculaire_ipp_joue_r",
+     "penetration_cm": 0.1665
+    },
+    {
+     "paire": "auriculaire_mc / paume_annulaire",
+     "penetration_cm": 0.1614
+    },
+    {
+     "paire": "annulaire_p1 / auriculaire_ipp_bec_extension",
+     "penetration_cm": 0.1609
+    },
+    {
+     "paire": "annulaire_p1 / auriculaire_ipp_pont",
+     "penetration_cm": 0.1602
+    },
+    {
+     "paire": "annulaire_p1 / auriculaire_ipp_bec_flexion",
+     "penetration_cm": 0.1187
+    },
+    {
+     "paire": "annulaire_mc / auriculaire_mcp_axe",
+     "penetration_cm": 0.1133
+    },
+    {
+     "paire": "annulaire_mc / auriculaire_mcp_joue_r",
+     "penetration_cm": 0.1061
+    },
+    {
+     "paire": "annulaire_mc / paume_auriculaire",
+     "penetration_cm": 0.0972
+    },
+    {
+     "paire": "annulaire_ipp_tenon / auriculaire_p2",
+     "penetration_cm": 0.0915
+    },
+    {
+     "paire": "auriculaire_mcp_joue_r / paume_annulaire",
+     "penetration_cm": 0.0749
+    },
+    {
+     "paire": "annulaire_mcp_tenon / auriculaire_p1",
+     "penetration_cm": 0.0736
+    },
+    {
+     "paire": "annulaire_ipp_joue_r / auriculaire_ipd_joue_c",
+     "penetration_cm": 0.0731
+    },
+    {
+     "paire": "annulaire_p2 / auriculaire_p2",
+     "penetration_cm": 0.0161
+    },
+    {
+     "paire": "annulaire_mcp_joue_c / auriculaire_mcp_joue_r",
+     "penetration_cm": 0.016
+    },
+    {
+     "paire": "annulaire_ipp_joue_r / auriculaire_ipd_pont",
+     "penetration_cm": 0.0107
+    }
+   ],
+   "pouce_vers_base_auriculaire": {
+    "angle_p1_deg": 4.16,
+    "angles_deg": {
+     "cmc_abduction": 43.0,
+     "cmc_flexion": 26.5,
+     "pouce_ip": 79.99,
+     "pouce_mcp": 60.5
+    },
+    "distance_cm": 1.738
+   },
+   "recouvrement_88": {
+    "max_cm": 0.0,
+    "min_cm": 0.0,
+    "n_poses_positives": 0,
+    "pose_max": "ipp0_ipd0"
+   }
+  },
+  "arche|0.0|0.0|5.685": {
+   "distance_bases_cm": 7.137,
+   "penetrations": [
+    {
+     "paire": "paume_annulaire / paume_auriculaire",
+     "penetration_cm": 0.0951
+    },
+    {
+     "paire": "annulaire_p2 / auriculaire_bout",
+     "penetration_cm": 0.0357
+    },
+    {
+     "paire": "annulaire_p2 / auriculaire_p3",
+     "penetration_cm": 0.0357
+    },
+    {
+     "paire": "annulaire_ipp_axe / auriculaire_p2",
+     "penetration_cm": 0.0283
+    },
+    {
+     "paire": "annulaire_ipp_joue_c / auriculaire_p2",
+     "penetration_cm": 0.0154
+    }
+   ],
+   "pouce_vers_base_auriculaire": {
+    "angle_p1_deg": 4.16,
+    "angles_deg": {
+     "cmc_abduction": 43.0,
+     "cmc_flexion": 26.5,
+     "pouce_ip": 73.14,
+     "pouce_mcp": 60.5
+    },
+    "distance_cm": 1.808
+   },
+   "recouvrement_88": {
+    "max_cm": 0.0,
+    "min_cm": 0.0,
+    "n_poses_positives": 0,
+    "pose_max": "ipp0_ipd0"
+   }
+  },
+  "arche|0.0|13.65|0.0": {
+   "distance_bases_cm": 7.589,
+   "penetrations": [],
+   "pouce_vers_base_auriculaire": {
+    "angle_p1_deg": 4.16,
+    "angles_deg": {
+     "cmc_abduction": 43.0,
+     "cmc_flexion": 26.5,
+     "pouce_ip": 68.73,
+     "pouce_mcp": 60.5
+    },
+    "distance_cm": 1.902
+   },
+   "recouvrement_88": {
+    "max_cm": 0.0,
+    "min_cm": 0.0,
+    "n_poses_positives": 0,
+    "pose_max": "ipp0_ipd0"
+   }
+  },
+  "arche|0.0|13.65|11.37": {
+   "distance_bases_cm": 6.67,
+   "penetrations": [
+    {
+     "paire": "auriculaire_mcp_pont / paume_annulaire",
+     "penetration_cm": 0.34
+    },
+    {
+     "paire": "annulaire_p1 / auriculaire_ipp_joue_c",
+     "penetration_cm": 0.2716
+    },
+    {
+     "paire": "annulaire_p1 / auriculaire_ipp_axe",
+     "penetration_cm": 0.2658
+    },
+    {
+     "paire": "annulaire_p1 / auriculaire_p1",
+     "penetration_cm": 0.2631
+    },
+    {
+     "paire": "annulaire_p1 / auriculaire_ipp_tenon",
+     "penetration_cm": 0.2611
+    },
+    {
+     "paire": "annulaire_p1 / auriculaire_p2",
+     "penetration_cm": 0.2486
+    },
+    {
+     "paire": "paume_annulaire / paume_auriculaire",
+     "penetration_cm": 0.2458
+    },
+    {
+     "paire": "annulaire_ipp_axe / auriculaire_p2",
+     "penetration_cm": 0.2408
+    },
+    {
+     "paire": "annulaire_ipp_joue_r / auriculaire_p2",
+     "penetration_cm": 0.2394
+    },
+    {
+     "paire": "annulaire_mcp_pont / auriculaire_mcp_joue_r",
+     "penetration_cm": 0.2331
+    },
+    {
+     "paire": "annulaire_ipp_pont / auriculaire_p2",
+     "penetration_cm": 0.2115
+    },
+    {
+     "paire": "annulaire_p1 / auriculaire_ipp_bec_extension",
+     "penetration_cm": 0.1778
+    },
+    {
+     "paire": "annulaire_p1 / auriculaire_ipp_pont",
+     "penetration_cm": 0.1738
+    },
+    {
+     "paire": "annulaire_p1 / auriculaire_ipp_joue_r",
+     "penetration_cm": 0.165
+    },
+    {
+     "paire": "auriculaire_mc / paume_annulaire",
+     "penetration_cm": 0.1608
+    },
+    {
+     "paire": "annulaire_mc / auriculaire_mcp_joue_r",
+     "penetration_cm": 0.1178
+    },
+    {
+     "paire": "annulaire_mc / auriculaire_mcp_axe",
+     "penetration_cm": 0.0989
+    },
+    {
+     "paire": "annulaire_mc / paume_auriculaire",
+     "penetration_cm": 0.0972
+    },
+    {
+     "paire": "annulaire_p1 / auriculaire_ipp_bec_flexion",
+     "penetration_cm": 0.0964
+    },
+    {
+     "paire": "annulaire_ipp_tenon / auriculaire_p2",
+     "penetration_cm": 0.09
+    },
+    {
+     "paire": "annulaire_ipp_joue_r / auriculaire_ipd_joue_c",
+     "penetration_cm": 0.0732
+    },
+    {
+     "paire": "auriculaire_mcp_joue_r / paume_annulaire",
+     "penetration_cm": 0.0729
+    },
+    {
+     "paire": "annulaire_mcp_tenon / auriculaire_p1",
+     "penetration_cm": 0.0717
+    },
+    {
+     "paire": "annulaire_mcp_joue_c / auriculaire_mcp_joue_r",
+     "penetration_cm": 0.0536
+    },
+    {
+     "paire": "annulaire_ipp_joue_r / auriculaire_ipd_pont",
+     "penetration_cm": 0.0286
+    },
+    {
+     "paire": "annulaire_p2 / auriculaire_p2",
+     "penetration_cm": 0.0128
+    },
+    {
+     "paire": "annulaire_mc / auriculaire_mcp_pont",
+     "penetration_cm": 0.0027
+    }
+   ],
+   "pouce_vers_base_auriculaire": {
+    "angle_p1_deg": 4.16,
+    "angles_deg": {
+     "cmc_abduction": 43.0,
+     "cmc_flexion": 26.5,
+     "pouce_ip": 80.5,
+     "pouce_mcp": 60.5
+    },
+    "distance_cm": 1.743
+   },
+   "recouvrement_88": {
+    "max_cm": 1.171,
+    "min_cm": 1.011,
+    "n_poses_positives": 88,
+    "pose_max": "ipp100_ipd0"
+   }
+  },
+  "arche|0.0|13.65|5.685": {
+   "distance_bases_cm": 7.137,
+   "penetrations": [
+    {
+     "paire": "paume_annulaire / paume_auriculaire",
+     "penetration_cm": 0.188
+    },
+    {
+     "paire": "annulaire_p2 / auriculaire_p3",
+     "penetration_cm": 0.0298
+    },
+    {
+     "paire": "annulaire_p2 / auriculaire_bout",
+     "penetration_cm": 0.0281
+    },
+    {
+     "paire": "annulaire_ipp_axe / auriculaire_p2",
+     "penetration_cm": 0.0254
+    },
+    {
+     "paire": "annulaire_ipp_joue_c / auriculaire_p2",
+     "penetration_cm": 0.0134
+    }
+   ],
+   "pouce_vers_base_auriculaire": {
+    "angle_p1_deg": 4.16,
+    "angles_deg": {
+     "cmc_abduction": 43.0,
+     "cmc_flexion": 26.5,
+     "pouce_ip": 74.93,
+     "pouce_mcp": 60.5
+    },
+    "distance_cm": 1.801
+   },
+   "recouvrement_88": {
+    "max_cm": 0.28,
+    "min_cm": 0.0,
+    "n_poses_positives": 48,
+    "pose_max": "ipp100_ipd0"
+   }
+  },
+  "arche|0.0|27.3|0.0": {
+   "distance_bases_cm": 7.589,
+   "penetrations": [],
+   "pouce_vers_base_auriculaire": {
+    "angle_p1_deg": 4.16,
+    "angles_deg": {
+     "cmc_abduction": 43.0,
+     "cmc_flexion": 26.5,
+     "pouce_ip": 70.48,
+     "pouce_mcp": 60.5
+    },
+    "distance_cm": 1.92
+   },
+   "recouvrement_88": {
+    "max_cm": 0.941,
+    "min_cm": 0.0,
+    "n_poses_positives": 72,
+    "pose_max": "ipp30_ipd0"
+   }
+  },
+  "arche|0.0|27.3|11.37": {
+   "distance_bases_cm": 6.67,
+   "penetrations": [
+    {
+     "paire": "paume_annulaire / paume_auriculaire",
+     "penetration_cm": 0.3994
+    },
+    {
+     "paire": "auriculaire_mcp_pont / paume_annulaire",
+     "penetration_cm": 0.3252
+    },
+    {
+     "paire": "annulaire_p1 / auriculaire_ipp_axe",
+     "penetration_cm": 0.2717
+    },
+    {
+     "paire": "annulaire_p1 / auriculaire_ipp_tenon",
+     "penetration_cm": 0.2657
+    },
+    {
+     "paire": "annulaire_p1 / auriculaire_ipp_joue_c",
+     "penetration_cm": 0.263
+    },
+    {
+     "paire": "annulaire_p1 / auriculaire_p2",
+     "penetration_cm": 0.2547
+    },
+    {
+     "paire": "annulaire_p1 / auriculaire_p1",
+     "penetration_cm": 0.2505
+    },
+    {
+     "paire": "annulaire_ipp_axe / auriculaire_p2",
+     "penetration_cm": 0.2408
+    },
+    {
+     "paire": "annulaire_ipp_joue_r / auriculaire_p2",
+     "penetration_cm": 0.2395
+    },
+    {
+     "paire": "annulaire_mcp_pont / auriculaire_mcp_joue_r",
+     "penetration_cm": 0.2353
+    },
+    {
+     "paire": "annulaire_ipp_pont / auriculaire_p2",
+     "penetration_cm": 0.2112
+    },
+    {
+     "paire": "annulaire_p1 / auriculaire_ipp_bec_extension",
+     "penetration_cm": 0.198
+    },
+    {
+     "paire": "annulaire_p1 / auriculaire_ipp_pont",
+     "penetration_cm": 0.1857
+    },
+    {
+     "paire": "annulaire_mc / auriculaire_mcp_joue_r",
+     "penetration_cm": 0.17
+    },
+    {
+     "paire": "annulaire_p1 / auriculaire_ipp_joue_r",
+     "penetration_cm": 0.169
+    },
+    {
+     "paire": "auriculaire_mc / paume_annulaire",
+     "penetration_cm": 0.1612
+    },
+    {
+     "paire": "annulaire_mc / paume_auriculaire",
+     "penetration_cm": 0.0972
+    },
+    {
+     "paire": "annulaire_ipp_tenon / auriculaire_p2",
+     "penetration_cm": 0.0909
+    },
+    {
+     "paire": "annulaire_p1 / auriculaire_ipp_bec_flexion",
+     "penetration_cm": 0.0799
+    },
+    {
+     "paire": "annulaire_mcp_joue_c / auriculaire_mcp_joue_r",
+     "penetration_cm": 0.0741
+    },
+    {
+     "paire": "annulaire_mcp_tenon / auriculaire_p1",
+     "penetration_cm": 0.0727
+    },
+    {
+     "paire": "annulaire_ipp_joue_r / auriculaire_ipd_joue_c",
+     "penetration_cm": 0.0724
+    },
+    {
+     "paire": "auriculaire_mcp_joue_r / paume_annulaire",
+     "penetration_cm": 0.0705
+    },
+    {
+     "paire": "annulaire_ipp_joue_r / auriculaire_ipd_pont",
+     "penetration_cm": 0.0332
+    },
+    {
+     "paire": "annulaire_mc / auriculaire_mcp_axe",
+     "penetration_cm": 0.0206
+    },
+    {
+     "paire": "annulaire_p2 / auriculaire_p2",
+     "penetration_cm": 0.0141
+    },
+    {
+     "paire": "annulaire_mc / auriculaire_mcp_pont",
+     "penetration_cm": 0.01
+    }
+   ],
+   "pouce_vers_base_auriculaire": {
+    "angle_p1_deg": 4.16,
+    "angles_deg": {
+     "cmc_abduction": 43.0,
+     "cmc_flexion": 26.5,
+     "pouce_ip": 80.5,
+     "pouce_mcp": 60.5
+    },
+    "distance_cm": 1.79
+   },
+   "recouvrement_88": {
+    "max_cm": 2.282,
+    "min_cm": 1.892,
+    "n_poses_positives": 88,
+    "pose_max": "ipp20_ipd0"
+   }
+  },
+  "arche|0.0|27.3|5.685": {
+   "distance_bases_cm": 7.137,
+   "penetrations": [
+    {
+     "paire": "paume_annulaire / paume_auriculaire",
+     "penetration_cm": 0.2761
+    },
+    {
+     "paire": "annulaire_p2 / auriculaire_bout",
+     "penetration_cm": 0.0331
+    },
+    {
+     "paire": "annulaire_p2 / auriculaire_p3",
+     "penetration_cm": 0.032
+    },
+    {
+     "paire": "annulaire_ipp_axe / auriculaire_p2",
+     "penetration_cm": 0.0276
+    },
+    {
+     "paire": "annulaire_ipp_joue_c / auriculaire_p2",
+     "penetration_cm": 0.0146
+    }
+   ],
+   "pouce_vers_base_auriculaire": {
+    "angle_p1_deg": 4.16,
+    "angles_deg": {
+     "cmc_abduction": 43.0,
+     "cmc_flexion": 26.5,
+     "pouce_ip": 76.83,
+     "pouce_mcp": 60.5
+    },
+    "distance_cm": 1.829
+   },
+   "recouvrement_88": {
+    "max_cm": 1.552,
+    "min_cm": 0.911,
+    "n_poses_positives": 88,
+    "pose_max": "ipp30_ipd0"
+   }
+  },
+  "arche|14.67|0.0|0.0": {
+   "distance_bases_cm": 7.438,
+   "penetrations": [],
+   "pouce_vers_base_auriculaire": {
+    "angle_p1_deg": 4.16,
+    "angles_deg": {
+     "cmc_abduction": 43.0,
+     "cmc_flexion": 26.5,
+     "pouce_ip": 60.36,
+     "pouce_mcp": 60.5
+    },
+    "distance_cm": 0.627
+   },
+   "recouvrement_88": {
+    "max_cm": 0.0,
+    "min_cm": 0.0,
+    "n_poses_positives": 0,
+    "pose_max": "ipp0_ipd0"
+   }
+  },
+  "arche|14.67|0.0|11.37": {
+   "distance_bases_cm": 6.531,
+   "penetrations": [
+    {
+     "paire": "paume_annulaire / paume_auriculaire",
+     "penetration_cm": 0.3239
+    }
+   ],
+   "pouce_vers_base_auriculaire": {
+    "angle_p1_deg": 4.16,
+    "angles_deg": {
+     "cmc_abduction": 43.0,
+     "cmc_flexion": 26.5,
+     "pouce_ip": 77.19,
+     "pouce_mcp": 60.5
+    },
+    "distance_cm": 0.465
+   },
+   "recouvrement_88": {
+    "max_cm": 0.0,
+    "min_cm": 0.0,
+    "n_poses_positives": 0,
+    "pose_max": "ipp0_ipd0"
+   }
+  },
+  "arche|14.67|0.0|5.685": {
+   "distance_bases_cm": 6.992,
+   "penetrations": [
+    {
+     "paire": "paume_annulaire / paume_auriculaire",
+     "penetration_cm": 0.0912
+    }
+   ],
+   "pouce_vers_base_auriculaire": {
+    "angle_p1_deg": 4.16,
+    "angles_deg": {
+     "cmc_abduction": 43.0,
+     "cmc_flexion": 26.5,
+     "pouce_ip": 67.19,
+     "pouce_mcp": 60.5
+    },
+    "distance_cm": 0.494
+   },
+   "recouvrement_88": {
+    "max_cm": 0.0,
+    "min_cm": 0.0,
+    "n_poses_positives": 0,
+    "pose_max": "ipp0_ipd0"
+   }
+  },
+  "arche|14.67|13.65|0.0": {
+   "distance_bases_cm": 7.438,
+   "penetrations": [],
+   "pouce_vers_base_auriculaire": {
+    "angle_p1_deg": 4.16,
+    "angles_deg": {
+     "cmc_abduction": 43.0,
+     "cmc_flexion": 26.5,
+     "pouce_ip": 62.15,
+     "pouce_mcp": 60.5
+    },
+    "distance_cm": 0.595
+   },
+   "recouvrement_88": {
+    "max_cm": 0.0,
+    "min_cm": 0.0,
+    "n_poses_positives": 0,
+    "pose_max": "ipp0_ipd0"
+   }
+  },
+  "arche|14.67|13.65|11.37": {
+   "distance_bases_cm": 6.531,
+   "penetrations": [
+    {
+     "paire": "paume_annulaire / paume_auriculaire",
+     "penetration_cm": 0.308
+    }
+   ],
+   "pouce_vers_base_auriculaire": {
+    "angle_p1_deg": 4.35,
+    "angles_deg": {
+     "cmc_abduction": 43.0,
+     "cmc_flexion": 26.25,
+     "pouce_ip": 79.85,
+     "pouce_mcp": 60.5
+    },
+    "distance_cm": 0.481
+   },
+   "recouvrement_88": {
+    "max_cm": 0.701,
+    "min_cm": 0.701,
+    "n_poses_positives": 88,
+    "pose_max": "ipp0_ipd0"
+   }
+  },
+  "arche|14.67|13.65|5.685": {
+   "distance_bases_cm": 6.992,
+   "penetrations": [
+    {
+     "paire": "paume_annulaire / paume_auriculaire",
+     "penetration_cm": 0.0082
+    }
+   ],
+   "pouce_vers_base_auriculaire": {
+    "angle_p1_deg": 4.16,
+    "angles_deg": {
+     "cmc_abduction": 43.0,
+     "cmc_flexion": 26.5,
+     "pouce_ip": 69.47,
+     "pouce_mcp": 60.5
+    },
+    "distance_cm": 0.497
+   },
+   "recouvrement_88": {
+    "max_cm": 0.04,
+    "min_cm": 0.04,
+    "n_poses_positives": 88,
+    "pose_max": "ipp0_ipd0"
+   }
+  },
+  "arche|14.67|27.3|0.0": {
+   "distance_bases_cm": 7.438,
+   "penetrations": [],
+   "pouce_vers_base_auriculaire": {
+    "angle_p1_deg": 4.16,
+    "angles_deg": {
+     "cmc_abduction": 43.0,
+     "cmc_flexion": 26.5,
+     "pouce_ip": 64.17,
+     "pouce_mcp": 60.5
+    },
+    "distance_cm": 0.608
+   },
+   "recouvrement_88": {
+    "max_cm": 1.441,
+    "min_cm": 1.441,
+    "n_poses_positives": 88,
+    "pose_max": "ipp0_ipd0"
+   }
+  },
+  "arche|14.67|27.3|11.37": {
+   "distance_bases_cm": 6.531,
+   "penetrations": [
+    {
+     "paire": "paume_annulaire / paume_auriculaire",
+     "penetration_cm": 0.3138
+    }
+   ],
+   "pouce_vers_base_auriculaire": {
+    "angle_p1_deg": 4.72,
+    "angles_deg": {
+     "cmc_abduction": 43.0,
+     "cmc_flexion": 25.75,
+     "pouce_ip": 80.5,
+     "pouce_mcp": 60.5
+    },
+    "distance_cm": 0.527
+   },
+   "recouvrement_88": {
+    "max_cm": 1.291,
+    "min_cm": 1.291,
+    "n_poses_positives": 88,
+    "pose_max": "ipp0_ipd0"
+   }
+  },
+  "arche|14.67|27.3|5.685": {
+   "distance_bases_cm": 6.992,
+   "penetrations": [
+    {
+     "paire": "paume_annulaire / paume_auriculaire",
+     "penetration_cm": 0.0139
+    }
+   ],
+   "pouce_vers_base_auriculaire": {
+    "angle_p1_deg": 4.16,
+    "angles_deg": {
+     "cmc_abduction": 43.0,
+     "cmc_flexion": 26.5,
+     "pouce_ip": 71.51,
+     "pouce_mcp": 60.5
+    },
+    "distance_cm": 0.534
+   },
+   "recouvrement_88": {
+    "max_cm": 1.301,
+    "min_cm": 1.301,
+    "n_poses_positives": 88,
+    "pose_max": "ipp0_ipd0"
+   }
+  },
+  "arche|7.335|0.0|0.0": {
+   "distance_bases_cm": 7.506,
+   "penetrations": [],
+   "pouce_vers_base_auriculaire": {
+    "angle_p1_deg": 4.16,
+    "angles_deg": {
+     "cmc_abduction": 43.0,
+     "cmc_flexion": 26.5,
+     "pouce_ip": 63.9,
+     "pouce_mcp": 60.5
+    },
+    "distance_cm": 1.274
+   },
+   "recouvrement_88": {
+    "max_cm": 0.0,
+    "min_cm": 0.0,
+    "n_poses_positives": 0,
+    "pose_max": "ipp0_ipd0"
+   }
+  },
+  "arche|7.335|0.0|11.37": {
+   "distance_bases_cm": 6.583,
+   "penetrations": [
+    {
+     "paire": "paume_annulaire / paume_auriculaire",
+     "penetration_cm": 0.4886
+    },
+    {
+     "paire": "auriculaire_mcp_pont / paume_annulaire",
+     "penetration_cm": 0.2146
+    },
+    {
+     "paire": "auriculaire_mc / paume_annulaire",
+     "penetration_cm": 0.117
+    },
+    {
+     "paire": "annulaire_mc / paume_auriculaire",
+     "penetration_cm": 0.1138
+    },
+    {
+     "paire": "auriculaire_mcp_joue_r / paume_annulaire",
+     "penetration_cm": 0.0866
+    }
+   ],
+   "pouce_vers_base_auriculaire": {
+    "angle_p1_deg": 4.16,
+    "angles_deg": {
+     "cmc_abduction": 43.0,
+     "cmc_flexion": 26.5,
+     "pouce_ip": 77.95,
+     "pouce_mcp": 60.5
+    },
+    "distance_cm": 1.097
+   },
+   "recouvrement_88": {
+    "max_cm": 0.0,
+    "min_cm": 0.0,
+    "n_poses_positives": 0,
+    "pose_max": "ipp0_ipd0"
+   }
+  },
+  "arche|7.335|0.0|5.685": {
+   "distance_bases_cm": 7.053,
+   "penetrations": [
+    {
+     "paire": "paume_annulaire / paume_auriculaire",
+     "penetration_cm": 0.0955
+    }
+   ],
+   "pouce_vers_base_auriculaire": {
+    "angle_p1_deg": 4.16,
+    "angles_deg": {
+     "cmc_abduction": 43.0,
+     "cmc_flexion": 26.5,
+     "pouce_ip": 70.25,
+     "pouce_mcp": 60.5
+    },
+    "distance_cm": 1.155
+   },
+   "recouvrement_88": {
+    "max_cm": 0.0,
+    "min_cm": 0.0,
+    "n_poses_positives": 0,
+    "pose_max": "ipp0_ipd0"
+   }
+  },
+  "arche|7.335|13.65|0.0": {
+   "distance_bases_cm": 7.506,
+   "penetrations": [],
+   "pouce_vers_base_auriculaire": {
+    "angle_p1_deg": 4.16,
+    "angles_deg": {
+     "cmc_abduction": 43.0,
+     "cmc_flexion": 26.5,
+     "pouce_ip": 65.55,
+     "pouce_mcp": 60.5
+    },
+    "distance_cm": 1.252
+   },
+   "recouvrement_88": {
+    "max_cm": 0.0,
+    "min_cm": 0.0,
+    "n_poses_positives": 0,
+    "pose_max": "ipp0_ipd0"
+   }
+  },
+  "arche|7.335|13.65|11.37": {
+   "distance_bases_cm": 6.583,
+   "penetrations": [
+    {
+     "paire": "paume_annulaire / paume_auriculaire",
+     "penetration_cm": 0.4651
+    },
+    {
+     "paire": "auriculaire_mcp_pont / paume_annulaire",
+     "penetration_cm": 0.2718
+    },
+    {
+     "paire": "auriculaire_mc / paume_annulaire",
+     "penetration_cm": 0.1238
+    },
+    {
+     "paire": "auriculaire_mcp_joue_r / paume_annulaire",
+     "penetration_cm": 0.0957
+    },
+    {
+     "paire": "annulaire_mcp_pont / auriculaire_mcp_joue_r",
+     "penetration_cm": 0.052
+    },
+    {
+     "paire": "annulaire_mc / paume_auriculaire",
+     "penetration_cm": 0.0389
+    }
+   ],
+   "pouce_vers_base_auriculaire": {
+    "angle_p1_deg": 4.16,
+    "angles_deg": {
+     "cmc_abduction": 43.0,
+     "cmc_flexion": 26.5,
+     "pouce_ip": 80.25,
+     "pouce_mcp": 60.5
+    },
+    "distance_cm": 1.105
+   },
+   "recouvrement_88": {
+    "max_cm": 1.291,
+    "min_cm": 1.291,
+    "n_poses_positives": 88,
+    "pose_max": "ipp0_ipd0"
+   }
+  },
+  "arche|7.335|13.65|5.685": {
+   "distance_bases_cm": 7.053,
+   "penetrations": [
+    {
+     "paire": "paume_annulaire / paume_auriculaire",
+     "penetration_cm": 0.1296
+    }
+   ],
+   "pouce_vers_base_auriculaire": {
+    "angle_p1_deg": 4.16,
+    "angles_deg": {
+     "cmc_abduction": 43.0,
+     "cmc_flexion": 26.5,
+     "pouce_ip": 72.27,
+     "pouce_mcp": 60.5
+    },
+    "distance_cm": 1.15
+   },
+   "recouvrement_88": {
+    "max_cm": 0.0,
+    "min_cm": 0.0,
+    "n_poses_positives": 0,
+    "pose_max": "ipp0_ipd0"
+   }
+  },
+  "arche|7.335|27.3|0.0": {
+   "distance_bases_cm": 7.506,
+   "penetrations": [],
+   "pouce_vers_base_auriculaire": {
+    "angle_p1_deg": 4.16,
+    "angles_deg": {
+     "cmc_abduction": 43.0,
+     "cmc_flexion": 26.5,
+     "pouce_ip": 67.34,
+     "pouce_mcp": 60.5
+    },
+    "distance_cm": 1.269
+   },
+   "recouvrement_88": {
+    "max_cm": 1.802,
+    "min_cm": 1.762,
+    "n_poses_positives": 88,
+    "pose_max": "ipp0_ipd0"
+   }
+  },
+  "arche|7.335|27.3|11.37": {
+   "distance_bases_cm": 6.583,
+   "penetrations": [
+    {
+     "paire": "paume_annulaire / paume_auriculaire",
+     "penetration_cm": 0.4193
+    },
+    {
+     "paire": "auriculaire_mcp_pont / paume_annulaire",
+     "penetration_cm": 0.2677
+    },
+    {
+     "paire": "auriculaire_mc / paume_annulaire",
+     "penetration_cm": 0.1265
+    },
+    {
+     "paire": "auriculaire_mcp_joue_r / paume_annulaire",
+     "penetration_cm": 0.0931
+    },
+    {
+     "paire": "annulaire_mcp_pont / auriculaire_mcp_joue_r",
+     "penetration_cm": 0.0778
+    }
+   ],
+   "pouce_vers_base_auriculaire": {
+    "angle_p1_deg": 4.16,
+    "angles_deg": {
+     "cmc_abduction": 43.0,
+     "cmc_flexion": 26.5,
+     "pouce_ip": 80.5,
+     "pouce_mcp": 60.5
+    },
+    "distance_cm": 1.148
+   },
+   "recouvrement_88": {
+    "max_cm": 1.872,
+    "min_cm": 1.872,
+    "n_poses_positives": 88,
+    "pose_max": "ipp0_ipd0"
+   }
+  },
+  "arche|7.335|27.3|5.685": {
+   "distance_bases_cm": 7.053,
+   "penetrations": [
+    {
+     "paire": "paume_annulaire / paume_auriculaire",
+     "penetration_cm": 0.2016
+    }
+   ],
+   "pouce_vers_base_auriculaire": {
+    "angle_p1_deg": 4.16,
+    "angles_deg": {
+     "cmc_abduction": 43.0,
+     "cmc_flexion": 26.5,
+     "pouce_ip": 74.42,
+     "pouce_mcp": 60.5
+    },
+    "distance_cm": 1.182
+   },
+   "recouvrement_88": {
+    "max_cm": 2.142,
+    "min_cm": 2.082,
+    "n_poses_positives": 88,
+    "pose_max": "ipp0_ipd0"
+   }
+  },
+  "balayage|commite|0.9": {
+   "pouce_cmc_axe / pouce_cmc_manchon": {
+    "cmc_abduction": 28.0,
+    "cmc_flexion": -13.25,
+    "penetration_cm": 0.175
+   }
+  },
+  "balayage|commite|1.0": {
+   "pouce_cmc_axe / pouce_cmc_manchon": {
+    "cmc_abduction": -12.0,
+    "cmc_flexion": 0.0,
+    "penetration_cm": 0.1742
+   }
+  },
+  "balayage|commite|1.1": {
+   "pouce_cmc_axe / pouce_cmc_manchon": {
+    "cmc_abduction": 13.0,
+    "cmc_flexion": -13.25,
+    "penetration_cm": 0.1752
+   }
+  },
+  "balayage|pm|0.9": {
+   "paume / pouce_cmc_bras": {
+    "cmc_abduction": -17.0,
+    "cmc_flexion": 13.25,
+    "penetration_cm": 0.5976
+   },
+   "pouce_cmc_axe / pouce_cmc_manchon": {
+    "cmc_abduction": 28.0,
+    "cmc_flexion": -13.25,
+    "penetration_cm": 0.175
+   }
+  },
+  "balayage|pm|1.0": {
+   "paume / pouce_cmc_bras": {
+    "cmc_abduction": -17.0,
+    "cmc_flexion": 13.25,
+    "penetration_cm": 0.5976
+   },
+   "pouce_cmc_axe / pouce_cmc_manchon": {
+    "cmc_abduction": -12.0,
+    "cmc_flexion": 0.0,
+    "penetration_cm": 0.1742
+   }
+  },
+  "balayage|pm|1.1": {
+   "paume / pouce_cmc_bras": {
+    "cmc_abduction": -17.0,
+    "cmc_flexion": 13.25,
+    "penetration_cm": 0.5976
+   },
+   "pouce_cmc_axe / pouce_cmc_manchon": {
+    "cmc_abduction": 13.0,
+    "cmc_flexion": -13.25,
+    "penetration_cm": 0.1752
+   }
+  },
+  "balayage|s24|0.9": {
+   "paume / pouce_cmc_bras": {
+    "cmc_abduction": -17.0,
+    "cmc_flexion": 13.25,
+    "penetration_cm": 0.5976
+   },
+   "pouce_cmc_axe / pouce_cmc_manchon": {
+    "cmc_abduction": 33.0,
+    "cmc_flexion": 19.88,
+    "penetration_cm": 0.1754
+   }
+  },
+  "balayage|s24|1.0": {
+   "paume / pouce_cmc_bras": {
+    "cmc_abduction": -17.0,
+    "cmc_flexion": 13.25,
+    "penetration_cm": 0.5976
+   },
+   "pouce_cmc_axe / pouce_cmc_manchon": {
+    "cmc_abduction": -7.0,
+    "cmc_flexion": -6.62,
+    "penetration_cm": 0.1747
+   }
+  },
+  "balayage|s24|1.1": {
+   "paume / pouce_cmc_bras": {
+    "cmc_abduction": -17.0,
+    "cmc_flexion": 13.25,
+    "penetration_cm": 0.5976
+   },
+   "pouce_cmc_axe / pouce_cmc_manchon": {
+    "cmc_abduction": -12.0,
+    "cmc_flexion": -26.5,
+    "penetration_cm": 0.176
+   }
+  },
+  "poing": {
+   "croisement_annulaire_auriculaire_cm": 0.0,
+   "paires": [],
+   "paires_controlees": 7021
+  },
+  "pose1": {
+   "angle_p1_deg": 19.47,
+   "angles_deg": {
+    "cmc_abduction": -17.0,
+    "cmc_flexion": 26.5,
+    "pouce_ip": 80.5,
+    "pouce_mcp": 60.5
+   },
+   "distance_cm": 2.62,
+   "penetrations": []
+  },
+  "pose2": {
+   "angle_p1_deg": 55.28,
+   "angles_deg": {
+    "cmc_abduction": 43.0,
+    "cmc_flexion": 26.5,
+    "pouce_ip": 52.234,
+    "pouce_mcp": 2.042
+   },
+   "butees_atteintes": [
+    "cmc_flexion",
+    "cmc_abduction"
+   ],
+   "butees_cmc_deg": {
+    "abduction": 43.0,
+    "adduction": 17.0,
+    "extension": 26.5,
+    "flexion": 26.5
+   },
+   "contact": true,
+   "distance_cm": 0.0038,
+   "penetrations": [
+    {
+     "paire": "annulaire_ipd_joue_r / pouce_p2",
+     "penetration_cm": 0.0766
+    },
+    {
+     "paire": "annulaire_p3 / pouce_p2",
+     "penetration_cm": 0.0739
+    },
+    {
+     "paire": "annulaire_p3 / pouce_bout",
+     "penetration_cm": 0.067
+    },
+    {
+     "paire": "annulaire_ipd_tenon / pouce_p2",
+     "penetration_cm": 0.0663
+    },
+    {
+     "paire": "annulaire_ipd_tenon / pouce_bout",
+     "penetration_cm": 0.0504
+    },
+    {
+     "paire": "annulaire_ipd_joue_r / pouce_bout",
+     "penetration_cm": 0.0022
+    }
+   ]
+  },
+  "s24|annulaire": {
+   "cmc_abduction_deg": 38.0,
+   "exacte": true,
+   "penetrations": [],
+   "residu_cm": 1e-06
+  },
+  "s24|auriculaire": {
+   "cmc_abduction_deg": 38.0,
+   "exacte": true,
+   "penetrations": [],
+   "residu_cm": 1e-06
+  },
+  "s24|index": {
+   "cmc_abduction_deg": 21.659,
+   "exacte": true,
+   "penetrations": [],
+   "residu_cm": 1e-06
+  }
+ }
+}

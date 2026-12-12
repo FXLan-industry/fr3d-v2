@@ -33,7 +33,28 @@ DOSSIER_LIGNE_DE_BASE = f"fr3d/ligne_de_base/{LIGNE_DE_BASE}"
 # contre 5c91e7a, est désormais DANS la base : DELTAS_DECLARES_5C91E7A, contrôlé entre les deux copies) ; 5c91e7a reste
 # la ligne de base des autres artefacts (leur « avant », main de Dummy 13, s'y compare) et reste dans l'historique
 # (copies fr3d/ligne_de_base/5c91e7a/, contrôlées). Une base par artefact : `ligne_de_base(chemin)`.
-LIGNES_DE_BASE = {"fr3d/articulations/mesures_b5.json": "0abc217"}
+LIGNES_DE_BASE = {"fr3d/articulations/mesures_b5.json": "35fc4fd"}
+# FR3DV2-27, CI « build-sans-blender » (clôture) : 35fc4fd = la scène des mains rejouée avec les paramètres de B5 de la
+# clôture (butées de CMC 35 / 18, cmc[0] 2,6 -> 2,0, neutre du pouce 37,6 / 23,8 -> 31,7 / 22,3°, orientation axiale
+# 19,1 -> 21,0°) ; c3d76d1 devient une base HISTORIQUE (copie toujours contrôlée). Écarts c3d76d1 -> 35fc4fd (message
+# de 35fc4fd) : 90 feuilles — les 6 paramètres, la pince, les dégagements MCP / IP du pouce, deux caméras, le poignet B4
+# en flexion (main / corps 14,9758 -> 15,4153 cm) et le jeu main–cuisse au repos (5,1487 -> 5,1991 cm) ; aucun angle de
+# butée, aucun dégagement des doigts longs, contacts attendus inchangés.
+# FR3DV2-27 § 28.7 (artefacts périmés) : c3d76d1 = la scène des mains rejouée après b6c5aeb (abduction de CMC 43°),
+# c4d68b8 (paume en trois zones) et c46c06b (MC5 os de B5) ; a8803ad devient une base HISTORIQUE (copie toujours
+# contrôlée). Écarts a8803ad -> c3d76d1 (message de c3d76d1) : 135 feuilles — paramètres de B5, exclusions (15 -> 16),
+# pince (celle du solveur, abduction de CMC 20 -> 38°), objets et cadres des pièces de paume nouvelles, nom de la paume
+# dans une paire du poignet, et la cible « main » de la flexion MCP de l'annulaire (1,1945 -> 1,0167 cm : la joue de la
+# MCP 5, désormais sur auriculaire_mc, n'est plus exclue) ; aucun angle de butée, aucun dégagement, aucun contact.
+# FR3DV2-27 § 18.1 (partage 25 / 17°, règle stricte sans loi) : a8803ad = la scène des mains rejouée avec l'abduction de
+# CMC 25° et l'adduction 17° ; 15adb47 devient une base HISTORIQUE (copie toujours contrôlée). Écarts 15adb47 -> a8803ad
+# (message de a8803ad, doc § 18.1) : 30 feuilles, les butées de CMC du pouce (paramètres) et la pose de pince (abduction
+# de CMC 22 -> 20°, flexion de CMC 8,413 -> 11,236°, face à face 84,88 -> 87,20°) ; aucune butée de charnière, aucun
+# dégagement, aucun contact, aucun jeu.
+# FR3DV2-27 § 16.6 (axes de Crisco dans B5, plus de loi de couplage) : 15adb47 = la scène des mains rejouée sur les axes
+# de Crisco 2015 ; 0abc217 devient une base HISTORIQUE (copie toujours contrôlée). Écarts 0abc217 -> 15adb47 (message de
+# 15adb47, doc § 16.6) : les paramètres de B5 (axes, borne, loi retirée, adduction 18 -> 15) et la pose de pince
+# (flexion de CMC 16,123 -> 8,413°, face à face 84,64 -> 84,88°) ; aucune butée, aucun dégagement, aucun jeu.
 # FR3DV2-30, jeu minimal 0,03 cm (§ 18) : 0abc217 = la scène des mains rejouée avec les retraits locaux sur la pièce
 # mobile (méplats sur P1 / P2, Parametres.retraits_phalanges ; alésage des six charnières à l'échelle) ; b79bae5 devient
 # une base HISTORIQUE (copie toujours contrôlée). Écarts b79bae5 -> 0abc217 (message de 0abc217, doc § 18.6) : aucun
@@ -61,7 +82,8 @@ LIGNES_DE_BASE = {"fr3d/articulations/mesures_b5.json": "0abc217"}
 # sa copie est toujours contrôlée (sha256), et c'est entre 5c91e7a et b1ea430 que l'annulaire droit de la PR A est entré
 # dans la base (DELTAS_DECLARES_5C91E7A, contrôlé entre ces deux copies, plus contre la base courante).
 BASE_ANNULAIRE_5C91E7A = "b1ea430"
-BASES_HISTORIQUES = (BASE_ANNULAIRE_5C91E7A, "72ccf42", "6ff8e2f", "3c04730", "73a3f24", "b79bae5")
+BASES_HISTORIQUES = (BASE_ANNULAIRE_5C91E7A, "72ccf42", "6ff8e2f", "3c04730", "73a3f24", "b79bae5", "0abc217",
+                     "15adb47", "a8803ad", "c3d76d1")
 TOLERANCE_SYMETRIE_CM = 2e-4
 
 

@@ -1,0 +1,2539 @@
+{
+ "commit": "9efeca2837c306b4c3d4555922fcce4488caea1b",
+ "duree_s": 99.9,
+ "modeles": {
+  "commite": {
+   "balayage": {
+    "critere": "distance minimale pulpe -> cible (cm), départage : rien",
+    "dix_meilleures": [
+     {
+      "angle_p1_deg": 10.93,
+      "angles_deg": {
+       "cmc_abduction": 25.0,
+       "cmc_flexion": 26.5,
+       "pouce_ip": 73.75,
+       "pouce_mcp": 60.5
+      },
+      "distance_cm": 2.526
+     },
+     {
+      "angle_p1_deg": 10.93,
+      "angles_deg": {
+       "cmc_abduction": 25.0,
+       "cmc_flexion": 26.5,
+       "pouce_ip": 67.0,
+       "pouce_mcp": 60.5
+      },
+      "distance_cm": 2.542
+     },
+     {
+      "angle_p1_deg": 10.93,
+      "angles_deg": {
+       "cmc_abduction": 25.0,
+       "cmc_flexion": 26.5,
+       "pouce_ip": 80.5,
+       "pouce_mcp": 60.5
+      },
+      "distance_cm": 2.57
+     },
+     {
+      "angle_p1_deg": 10.93,
+      "angles_deg": {
+       "cmc_abduction": 25.0,
+       "cmc_flexion": 26.5,
+       "pouce_ip": 60.25,
+       "pouce_mcp": 60.5
+      },
+      "distance_cm": 2.624
+     },
+     {
+      "angle_p1_deg": 12.08,
+      "angles_deg": {
+       "cmc_abduction": 21.5,
+       "cmc_flexion": 26.5,
+       "pouce_ip": 73.75,
+       "pouce_mcp": 60.5
+      },
+      "distance_cm": 2.641
+     },
+     {
+      "angle_p1_deg": 12.08,
+      "angles_deg": {
+       "cmc_abduction": 21.5,
+       "cmc_flexion": 26.5,
+       "pouce_ip": 67.0,
+       "pouce_mcp": 60.5
+      },
+      "distance_cm": 2.665
+     },
+     {
+      "angle_p1_deg": 12.08,
+      "angles_deg": {
+       "cmc_abduction": 21.5,
+       "cmc_flexion": 26.5,
+       "pouce_ip": 80.5,
+       "pouce_mcp": 60.5
+      },
+      "distance_cm": 2.678
+     },
+     {
+      "angle_p1_deg": 12.08,
+      "angles_deg": {
+       "cmc_abduction": 21.5,
+       "cmc_flexion": 26.5,
+       "pouce_ip": 60.25,
+       "pouce_mcp": 60.5
+      },
+      "distance_cm": 2.752
+     },
+     {
+      "angle_p1_deg": 13.16,
+      "angles_deg": {
+       "cmc_abduction": 18.0,
+       "cmc_flexion": 26.5,
+       "pouce_ip": 73.75,
+       "pouce_mcp": 60.5
+      },
+      "distance_cm": 2.756
+     },
+     {
+      "angle_p1_deg": 10.93,
+      "angles_deg": {
+       "cmc_abduction": 25.0,
+       "cmc_flexion": 26.5,
+       "pouce_ip": 53.5,
+       "pouce_mcp": 60.5
+      },
+      "distance_cm": 2.76
+     }
+    ],
+    "grille": {
+     "cmc_abduction": [
+      -17.0,
+      -13.5,
+      -10.0,
+      -6.5,
+      -3.0,
+      0.5,
+      4.0,
+      7.5,
+      11.0,
+      14.5,
+      18.0,
+      21.5,
+      25.0
+     ],
+     "cmc_flexion": [
+      -26.5,
+      -22.083,
+      -17.667,
+      -13.25,
+      -8.833,
+      -4.417,
+      0.0,
+      4.417,
+      8.833,
+      13.25,
+      17.667,
+      22.083,
+      26.5
+     ],
+     "pouce_ip": [
+      -0.5,
+      6.25,
+      13.0,
+      19.75,
+      26.5,
+      33.25,
+      40.0,
+      46.75,
+      53.5,
+      60.25,
+      67.0,
+      73.75,
+      80.5
+     ],
+     "pouce_mcp": [
+      -0.5,
+      4.583,
+      9.667,
+      14.75,
+      19.833,
+      24.917,
+      30.0,
+      35.083,
+      40.167,
+      45.25,
+      50.333,
+      55.417,
+      60.5
+     ]
+    },
+    "meilleure_sous_angle_p1": {
+     "abs_p1_le_10": {
+      "angle_p1_deg": 9.95,
+      "angles_deg": {
+       "cmc_abduction": -17.0,
+       "cmc_flexion": 4.42,
+       "pouce_ip": 80.5,
+       "pouce_mcp": -0.5
+      },
+      "distance_cm": 10.225
+     },
+     "abs_p1_le_15": {
+      "angle_p1_deg": 10.93,
+      "angles_deg": {
+       "cmc_abduction": 25.0,
+       "cmc_flexion": 26.5,
+       "pouce_ip": 73.75,
+       "pouce_mcp": 60.5
+      },
+      "distance_cm": 2.526
+     },
+     "abs_p1_le_5": {
+      "angle_p1_deg": 4.03,
+      "angles_deg": {
+       "cmc_abduction": -17.0,
+       "cmc_flexion": -8.83,
+       "pouce_ip": 80.5,
+       "pouce_mcp": -0.5
+      },
+      "distance_cm": 11.395
+     }
+    },
+    "n_poses": 28561,
+    "raffinees": [
+     {
+      "angle_p1_deg": 10.93,
+      "angles_deg": {
+       "cmc_abduction": 25.0,
+       "cmc_flexion": 26.5,
+       "pouce_ip": 71.75,
+       "pouce_mcp": 60.5
+      },
+      "distance_cm": 2.523
+     },
+     {
+      "angle_p1_deg": 10.93,
+      "angles_deg": {
+       "cmc_abduction": 25.0,
+       "cmc_flexion": 26.5,
+       "pouce_ip": 71.75,
+       "pouce_mcp": 60.5
+      },
+      "distance_cm": 2.523
+     },
+     {
+      "angle_p1_deg": 10.93,
+      "angles_deg": {
+       "cmc_abduction": 25.0,
+       "cmc_flexion": 26.5,
+       "pouce_ip": 71.75,
+       "pouce_mcp": 60.5
+      },
+      "distance_cm": 2.523
+     },
+     {
+      "angle_p1_deg": 10.93,
+      "angles_deg": {
+       "cmc_abduction": 25.0,
+       "cmc_flexion": 26.5,
+       "pouce_ip": 71.75,
+       "pouce_mcp": 60.5
+      },
+      "distance_cm": 2.523
+     },
+     {
+      "angle_p1_deg": 10.93,
+      "angles_deg": {
+       "cmc_abduction": 25.0,
+       "cmc_flexion": 26.5,
+       "pouce_ip": 71.75,
+       "pouce_mcp": 60.5
+      },
+      "distance_cm": 2.523
+     },
+     {
+      "angle_p1_deg": 10.93,
+      "angles_deg": {
+       "cmc_abduction": 25.0,
+       "cmc_flexion": 26.5,
+       "pouce_ip": 71.75,
+       "pouce_mcp": 60.5
+      },
+      "distance_cm": 2.523
+     },
+     {
+      "angle_p1_deg": 10.93,
+      "angles_deg": {
+       "cmc_abduction": 25.0,
+       "cmc_flexion": 26.5,
+       "pouce_ip": 71.75,
+       "pouce_mcp": 60.5
+      },
+      "distance_cm": 2.523
+     },
+     {
+      "angle_p1_deg": 10.93,
+      "angles_deg": {
+       "cmc_abduction": 25.0,
+       "cmc_flexion": 26.5,
+       "pouce_ip": 71.75,
+       "pouce_mcp": 60.5
+      },
+      "distance_cm": 2.523
+     }
+    ]
+   },
+   "butee_relachee_seule": {
+    "cmc_abduction_max+10": {
+     "angle_p1_deg": 7.33,
+     "angles_deg": {
+      "cmc_abduction": 35.0,
+      "cmc_flexion": 26.5,
+      "pouce_ip": 69.25,
+      "pouce_mcp": 60.5
+     },
+     "bloquantes": [],
+     "distance_cm": 2.186,
+     "gain_cm": 0.336,
+     "penetrations": []
+    },
+    "cmc_abduction_max+20": {
+     "angle_p1_deg": 3.33,
+     "angles_deg": {
+      "cmc_abduction": 45.0,
+      "cmc_flexion": 26.5,
+      "pouce_ip": 66.68,
+      "pouce_mcp": 60.5
+     },
+     "bloquantes": [],
+     "distance_cm": 1.856,
+     "gain_cm": 0.667,
+     "penetrations": []
+    },
+    "cmc_abduction_max+40": {
+     "angle_p1_deg": -5.39,
+     "angles_deg": {
+      "cmc_abduction": 65.0,
+      "cmc_flexion": 26.5,
+      "pouce_ip": 61.06,
+      "pouce_mcp": 60.5
+     },
+     "bloquantes": [],
+     "distance_cm": 1.287,
+     "gain_cm": 1.236,
+     "penetrations": []
+    },
+    "cmc_abduction_min+10": {
+     "angle_p1_deg": 10.93,
+     "angles_deg": {
+      "cmc_abduction": 25.0,
+      "cmc_flexion": 26.5,
+      "pouce_ip": 71.75,
+      "pouce_mcp": 60.5
+     },
+     "bloquantes": [],
+     "distance_cm": 2.523,
+     "gain_cm": 0.0,
+     "penetrations": [
+      {
+       "paire": "paume / pouce_cmc_manchon",
+       "penetration_cm": 0.0243
+      }
+     ]
+    },
+    "cmc_abduction_min+20": {
+     "angle_p1_deg": 10.93,
+     "angles_deg": {
+      "cmc_abduction": 25.0,
+      "cmc_flexion": 26.5,
+      "pouce_ip": 71.75,
+      "pouce_mcp": 60.5
+     },
+     "bloquantes": [],
+     "distance_cm": 2.523,
+     "gain_cm": 0.0,
+     "penetrations": [
+      {
+       "paire": "paume / pouce_cmc_manchon",
+       "penetration_cm": 0.0243
+      }
+     ]
+    },
+    "cmc_abduction_min+40": {
+     "angle_p1_deg": 10.93,
+     "angles_deg": {
+      "cmc_abduction": 25.0,
+      "cmc_flexion": 26.5,
+      "pouce_ip": 71.75,
+      "pouce_mcp": 60.5
+     },
+     "bloquantes": [],
+     "distance_cm": 2.523,
+     "gain_cm": 0.0,
+     "penetrations": [
+      {
+       "paire": "paume / pouce_cmc_manchon",
+       "penetration_cm": 0.0243
+      }
+     ]
+    },
+    "cmc_flexion_max+10": {
+     "angle_p1_deg": 3.43,
+     "angles_deg": {
+      "cmc_abduction": 25.0,
+      "cmc_flexion": 36.5,
+      "pouce_ip": 66.43,
+      "pouce_mcp": 60.5
+     },
+     "bloquantes": [],
+     "distance_cm": 1.723,
+     "gain_cm": 0.8,
+     "penetrations": [
+      {
+       "paire": "paume / pouce_cmc_manchon",
+       "penetration_cm": 0.0213
+      }
+     ]
+    },
+    "cmc_flexion_max+20": {
+     "angle_p1_deg": 1.09,
+     "angles_deg": {
+      "cmc_abduction": 8.0,
+      "cmc_flexion": 46.5,
+      "pouce_ip": 65.25,
+      "pouce_mcp": 60.5
+     },
+     "bloquantes": [],
+     "distance_cm": 1.302,
+     "gain_cm": 1.221,
+     "penetrations": [
+      {
+       "paire": "paume / pouce_cmc_manchon",
+       "penetration_cm": 0.057
+      }
+     ]
+    },
+    "cmc_flexion_max+40": {
+     "angle_p1_deg": -3.15,
+     "angles_deg": {
+      "cmc_abduction": -16.31,
+      "cmc_flexion": 66.5,
+      "pouce_ip": 79.62,
+      "pouce_mcp": 45.0
+     },
+     "bloquantes": [],
+     "distance_cm": 0.003,
+     "gain_cm": 2.52,
+     "penetrations": [
+      {
+       "paire": "paume / pouce_cmc_manchon",
+       "penetration_cm": 0.072
+      }
+     ]
+    },
+    "pouce_ip_max+10": {
+     "angle_p1_deg": 10.93,
+     "angles_deg": {
+      "cmc_abduction": 25.0,
+      "cmc_flexion": 26.5,
+      "pouce_ip": 71.75,
+      "pouce_mcp": 60.5
+     },
+     "bloquantes": [],
+     "distance_cm": 2.523,
+     "gain_cm": 0.0,
+     "penetrations": [
+      {
+       "paire": "paume / pouce_cmc_manchon",
+       "penetration_cm": 0.0243
+      }
+     ]
+    },
+    "pouce_ip_max+20": {
+     "angle_p1_deg": 10.93,
+     "angles_deg": {
+      "cmc_abduction": 25.0,
+      "cmc_flexion": 26.5,
+      "pouce_ip": 71.75,
+      "pouce_mcp": 60.5
+     },
+     "bloquantes": [],
+     "distance_cm": 2.523,
+     "gain_cm": 0.0,
+     "penetrations": [
+      {
+       "paire": "paume / pouce_cmc_manchon",
+       "penetration_cm": 0.0243
+      }
+     ]
+    },
+    "pouce_ip_max+40": {
+     "angle_p1_deg": 10.93,
+     "angles_deg": {
+      "cmc_abduction": 25.0,
+      "cmc_flexion": 26.5,
+      "pouce_ip": 71.75,
+      "pouce_mcp": 60.5
+     },
+     "bloquantes": [],
+     "distance_cm": 2.523,
+     "gain_cm": 0.0,
+     "penetrations": [
+      {
+       "paire": "paume / pouce_cmc_manchon",
+       "penetration_cm": 0.0243
+      }
+     ]
+    },
+    "pouce_mcp_max+10": {
+     "angle_p1_deg": 3.15,
+     "angles_deg": {
+      "cmc_abduction": 25.0,
+      "cmc_flexion": 26.5,
+      "pouce_ip": 58.56,
+      "pouce_mcp": 70.5
+     },
+     "bloquantes": [],
+     "distance_cm": 2.077,
+     "gain_cm": 0.446,
+     "penetrations": [
+      {
+       "paire": "paume / pouce_cmc_manchon",
+       "penetration_cm": 0.0243
+      }
+     ]
+    },
+    "pouce_mcp_max+20": {
+     "angle_p1_deg": -4.67,
+     "angles_deg": {
+      "cmc_abduction": 25.0,
+      "cmc_flexion": 26.5,
+      "pouce_ip": 43.12,
+      "pouce_mcp": 80.5
+     },
+     "bloquantes": [],
+     "distance_cm": 1.74,
+     "gain_cm": 0.783,
+     "penetrations": [
+      {
+       "paire": "paume / pouce_cmc_manchon",
+       "penetration_cm": 0.0243
+      }
+     ]
+    },
+    "pouce_mcp_max+40": {
+     "angle_p1_deg": -20.03,
+     "angles_deg": {
+      "cmc_abduction": 25.0,
+      "cmc_flexion": 26.5,
+      "pouce_ip": 4.87,
+      "pouce_mcp": 100.5
+     },
+     "bloquantes": [],
+     "distance_cm": 1.463,
+     "gain_cm": 1.06,
+     "penetrations": [
+      {
+       "paire": "paume / pouce_cmc_manchon",
+       "penetration_cm": 0.0243
+      }
+     ]
+    }
+   },
+   "butees_deg": {
+    "cmc_abduction": [
+     -17.0,
+     25.0
+    ],
+    "cmc_flexion": [
+     -26.5,
+     26.5
+    ],
+    "pouce_ip": [
+     -0.5,
+     80.5
+    ],
+    "pouce_mcp": [
+     -0.5,
+     60.5
+    ]
+   },
+   "cible_atteinte": {
+    "angle_p1_deg": -3.9,
+    "angles_deg": {
+     "cmc_abduction": -17.0,
+     "cmc_flexion": 66.31,
+     "pouce_ip": 76.25,
+     "pouce_mcp": 47.19
+    },
+    "butee_flexion_cmc_deg": 66.5,
+    "distance_cm": 0.008,
+    "penetrations": [
+     {
+      "paire": "paume / pouce_cmc_manchon",
+      "penetration_cm": 0.0679
+     }
+    ]
+   },
+   "cible_uvw": [
+    6.6732,
+    2.625,
+    0.6
+   ],
+   "flexion_cmc_poussee": [
+    {
+     "angle_p1_deg": 10.93,
+     "angles_deg": {
+      "cmc_abduction": 25.0,
+      "cmc_flexion": 26.5,
+      "pouce_ip": 71.75,
+      "pouce_mcp": 60.5
+     },
+     "bloquantes": [],
+     "butee_flexion_cmc_deg": 26.5,
+     "distance_cm": 2.523,
+     "penetrations": [
+      {
+       "paire": "paume / pouce_cmc_manchon",
+       "penetration_cm": 0.0243
+      }
+     ],
+     "penetrations_sans_plaque": []
+    },
+    {
+     "angle_p1_deg": 9.45,
+     "angles_deg": {
+      "cmc_abduction": 25.0,
+      "cmc_flexion": 28.5,
+      "pouce_ip": 70.68,
+      "pouce_mcp": 60.5
+     },
+     "bloquantes": [],
+     "butee_flexion_cmc_deg": 28.5,
+     "distance_cm": 2.342,
+     "penetrations": [
+      {
+       "paire": "paume / pouce_cmc_manchon",
+       "penetration_cm": 0.022
+      }
+     ],
+     "penetrations_sans_plaque": []
+    },
+    {
+     "angle_p1_deg": 7.96,
+     "angles_deg": {
+      "cmc_abduction": 25.0,
+      "cmc_flexion": 30.5,
+      "pouce_ip": 69.62,
+      "pouce_mcp": 60.5
+     },
+     "bloquantes": [],
+     "butee_flexion_cmc_deg": 30.5,
+     "distance_cm": 2.171,
+     "penetrations": [
+      {
+       "paire": "paume / pouce_cmc_manchon",
+       "penetration_cm": 0.029
+      }
+     ],
+     "penetrations_sans_plaque": []
+    },
+    {
+     "angle_p1_deg": 6.46,
+     "angles_deg": {
+      "cmc_abduction": 25.0,
+      "cmc_flexion": 32.5,
+      "pouce_ip": 68.56,
+      "pouce_mcp": 60.5
+     },
+     "bloquantes": [],
+     "butee_flexion_cmc_deg": 32.5,
+     "distance_cm": 2.005,
+     "penetrations": [
+      {
+       "paire": "paume / pouce_cmc_manchon",
+       "penetration_cm": 0.0267
+      }
+     ],
+     "penetrations_sans_plaque": []
+    },
+    {
+     "angle_p1_deg": 4.95,
+     "angles_deg": {
+      "cmc_abduction": 25.0,
+      "cmc_flexion": 34.5,
+      "pouce_ip": 67.5,
+      "pouce_mcp": 60.5
+     },
+     "bloquantes": [],
+     "butee_flexion_cmc_deg": 34.5,
+     "distance_cm": 1.855,
+     "penetrations": [
+      {
+       "paire": "paume / pouce_cmc_manchon",
+       "penetration_cm": 0.0237
+      }
+     ],
+     "penetrations_sans_plaque": []
+    },
+    {
+     "angle_p1_deg": 3.43,
+     "angles_deg": {
+      "cmc_abduction": 25.0,
+      "cmc_flexion": 36.5,
+      "pouce_ip": 66.43,
+      "pouce_mcp": 60.5
+     },
+     "bloquantes": [],
+     "butee_flexion_cmc_deg": 36.5,
+     "distance_cm": 1.723,
+     "penetrations": [
+      {
+       "paire": "paume / pouce_cmc_manchon",
+       "penetration_cm": 0.0213
+      }
+     ],
+     "penetrations_sans_plaque": []
+    },
+    {
+     "angle_p1_deg": 1.9,
+     "angles_deg": {
+      "cmc_abduction": 25.0,
+      "cmc_flexion": 38.5,
+      "pouce_ip": 65.0,
+      "pouce_mcp": 60.5
+     },
+     "bloquantes": [],
+     "butee_flexion_cmc_deg": 38.5,
+     "distance_cm": 1.611,
+     "penetrations": [
+      {
+       "paire": "paume / pouce_cmc_manchon",
+       "penetration_cm": 0.0196
+      }
+     ],
+     "penetrations_sans_plaque": []
+    },
+    {
+     "angle_p1_deg": 0.36,
+     "angles_deg": {
+      "cmc_abduction": 25.0,
+      "cmc_flexion": 40.5,
+      "pouce_ip": 63.87,
+      "pouce_mcp": 60.5
+     },
+     "bloquantes": [],
+     "butee_flexion_cmc_deg": 40.5,
+     "distance_cm": 1.524,
+     "penetrations": [
+      {
+       "paire": "paume / pouce_cmc_manchon",
+       "penetration_cm": 0.0185
+      }
+     ],
+     "penetrations_sans_plaque": []
+    },
+    {
+     "angle_p1_deg": -0.51,
+     "angles_deg": {
+      "cmc_abduction": 23.06,
+      "cmc_flexion": 42.5,
+      "pouce_ip": 65.0,
+      "pouce_mcp": 60.5
+     },
+     "bloquantes": [],
+     "butee_flexion_cmc_deg": 42.5,
+     "distance_cm": 1.464,
+     "penetrations": [
+      {
+       "paire": "paume / pouce_cmc_manchon",
+       "penetration_cm": 0.026
+      }
+     ],
+     "penetrations_sans_plaque": []
+    },
+    {
+     "angle_p1_deg": 0.53,
+     "angles_deg": {
+      "cmc_abduction": 15.19,
+      "cmc_flexion": 44.5,
+      "pouce_ip": 65.25,
+      "pouce_mcp": 60.5
+     },
+     "bloquantes": [],
+     "butee_flexion_cmc_deg": 44.5,
+     "distance_cm": 1.395,
+     "penetrations": [
+      {
+       "paire": "paume / pouce_cmc_manchon",
+       "penetration_cm": 0.0353
+      }
+     ],
+     "penetrations_sans_plaque": []
+    },
+    {
+     "angle_p1_deg": 1.11,
+     "angles_deg": {
+      "cmc_abduction": 7.94,
+      "cmc_flexion": 46.5,
+      "pouce_ip": 65.25,
+      "pouce_mcp": 60.5
+     },
+     "bloquantes": [],
+     "butee_flexion_cmc_deg": 46.5,
+     "distance_cm": 1.302,
+     "penetrations": [
+      {
+       "paire": "paume / pouce_cmc_manchon",
+       "penetration_cm": 0.0564
+      }
+     ],
+     "penetrations_sans_plaque": []
+    },
+    {
+     "angle_p1_deg": 1.24,
+     "angles_deg": {
+      "cmc_abduction": 1.44,
+      "cmc_flexion": 48.5,
+      "pouce_ip": 65.12,
+      "pouce_mcp": 60.5
+     },
+     "bloquantes": [],
+     "butee_flexion_cmc_deg": 48.5,
+     "distance_cm": 1.187,
+     "penetrations": [
+      {
+       "paire": "paume / pouce_cmc_manchon",
+       "penetration_cm": 0.0615
+      }
+     ],
+     "penetrations_sans_plaque": []
+    },
+    {
+     "angle_p1_deg": 1.01,
+     "angles_deg": {
+      "cmc_abduction": -4.44,
+      "cmc_flexion": 50.5,
+      "pouce_ip": 65.0,
+      "pouce_mcp": 60.5
+     },
+     "bloquantes": [
+      {
+       "paire": "paume / pouce_cmc_manchon",
+       "penetration_cm": 0.0891
+      }
+     ],
+     "butee_flexion_cmc_deg": 50.5,
+     "distance_cm": 1.053,
+     "penetrations": [
+      {
+       "paire": "paume / pouce_cmc_manchon",
+       "penetration_cm": 0.0891
+      }
+     ],
+     "penetrations_sans_plaque": []
+    },
+    {
+     "angle_p1_deg": 0.49,
+     "angles_deg": {
+      "cmc_abduction": -9.69,
+      "cmc_flexion": 52.5,
+      "pouce_ip": 64.75,
+      "pouce_mcp": 60.5
+     },
+     "bloquantes": [
+      {
+       "paire": "paume / pouce_cmc_manchon",
+       "penetration_cm": 0.0859
+      }
+     ],
+     "butee_flexion_cmc_deg": 52.5,
+     "distance_cm": 0.905,
+     "penetrations": [
+      {
+       "paire": "paume / pouce_cmc_manchon",
+       "penetration_cm": 0.0859
+      }
+     ],
+     "penetrations_sans_plaque": []
+    },
+    {
+     "angle_p1_deg": -0.29,
+     "angles_deg": {
+      "cmc_abduction": -14.25,
+      "cmc_flexion": 54.5,
+      "pouce_ip": 64.5,
+      "pouce_mcp": 60.5
+     },
+     "bloquantes": [],
+     "butee_flexion_cmc_deg": 54.5,
+     "distance_cm": 0.743,
+     "penetrations": [
+      {
+       "paire": "paume / pouce_cmc_manchon",
+       "penetration_cm": 0.0499
+      }
+     ],
+     "penetrations_sans_plaque": []
+    },
+    {
+     "angle_p1_deg": -1.41,
+     "angles_deg": {
+      "cmc_abduction": -17.0,
+      "cmc_flexion": 56.5,
+      "pouce_ip": 63.87,
+      "pouce_mcp": 60.5
+     },
+     "bloquantes": [],
+     "butee_flexion_cmc_deg": 56.5,
+     "distance_cm": 0.575,
+     "penetrations": [
+      {
+       "paire": "paume / pouce_cmc_manchon",
+       "penetration_cm": 0.0364
+      }
+     ],
+     "penetrations_sans_plaque": []
+    },
+    {
+     "angle_p1_deg": -2.79,
+     "angles_deg": {
+      "cmc_abduction": -17.0,
+      "cmc_flexion": 58.5,
+      "pouce_ip": 62.25,
+      "pouce_mcp": 60.12
+     },
+     "bloquantes": [],
+     "butee_flexion_cmc_deg": 58.5,
+     "distance_cm": 0.429,
+     "penetrations": [
+      {
+       "paire": "paume / pouce_cmc_manchon",
+       "penetration_cm": 0.0476
+      }
+     ],
+     "penetrations_sans_plaque": []
+    },
+    {
+     "angle_p1_deg": -3.05,
+     "angles_deg": {
+      "cmc_abduction": -17.0,
+      "cmc_flexion": 60.5,
+      "pouce_ip": 66.75,
+      "pouce_mcp": 56.5
+     },
+     "bloquantes": [],
+     "butee_flexion_cmc_deg": 60.5,
+     "distance_cm": 0.313,
+     "penetrations": [
+      {
+       "paire": "paume / pouce_cmc_manchon",
+       "penetration_cm": 0.0497
+      }
+     ],
+     "penetrations_sans_plaque": []
+    },
+    {
+     "angle_p1_deg": -3.24,
+     "angles_deg": {
+      "cmc_abduction": -17.0,
+      "cmc_flexion": 62.5,
+      "pouce_ip": 71.06,
+      "pouce_mcp": 52.88
+     },
+     "bloquantes": [],
+     "butee_flexion_cmc_deg": 62.5,
+     "distance_cm": 0.2,
+     "penetrations": [
+      {
+       "paire": "paume / pouce_cmc_manchon",
+       "penetration_cm": 0.0585
+      }
+     ],
+     "penetrations_sans_plaque": []
+    },
+    {
+     "angle_p1_deg": -3.79,
+     "angles_deg": {
+      "cmc_abduction": -17.0,
+      "cmc_flexion": 64.5,
+      "pouce_ip": 72.56,
+      "pouce_mcp": 50.38
+     },
+     "bloquantes": [],
+     "butee_flexion_cmc_deg": 64.5,
+     "distance_cm": 0.105,
+     "penetrations": [
+      {
+       "paire": "paume / pouce_cmc_manchon",
+       "penetration_cm": 0.066
+      }
+     ],
+     "penetrations_sans_plaque": []
+    },
+    {
+     "angle_p1_deg": -3.9,
+     "angles_deg": {
+      "cmc_abduction": -17.0,
+      "cmc_flexion": 66.31,
+      "pouce_ip": 76.25,
+      "pouce_mcp": 47.19
+     },
+     "bloquantes": [],
+     "butee_flexion_cmc_deg": 66.5,
+     "distance_cm": 0.008,
+     "penetrations": [
+      {
+       "paire": "paume / pouce_cmc_manchon",
+       "penetration_cm": 0.0679
+      }
+     ],
+     "penetrations_sans_plaque": []
+    }
+   ],
+   "mc1_neutre_deg": [
+    37.6,
+    23.8
+   ],
+   "meilleure": {
+    "angle_p1_deg": 10.93,
+    "angles_deg": {
+     "cmc_abduction": 25.0,
+     "cmc_flexion": 26.5,
+     "pouce_ip": 71.75,
+     "pouce_mcp": 60.5
+    },
+    "bloquantes": [],
+    "butees_atteintes": [
+     "cmc_flexion",
+     "cmc_abduction",
+     "pouce_mcp"
+    ],
+    "distance_cm": 2.523,
+    "ecart_uvw_cm": [
+     -0.323,
+     -1.051,
+     2.271
+    ],
+    "penetrations": [
+     {
+      "paire": "paume / pouce_cmc_manchon",
+      "penetration_cm": 0.0243
+     }
+    ],
+    "pulpe_uvw": [
+     6.35,
+     1.574,
+     2.871
+    ]
+   },
+   "ordre_atteinte": {
+    "butees": [
+     {
+      "angles_deg": [
+       26.5,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "butee": "cmc_flexion_max",
+      "distance_cm": 9.144,
+      "pas": 27,
+      "valeur_deg": 26.5
+     },
+     {
+      "angles_deg": [
+       26.5,
+       0.0,
+       60.5,
+       0.0
+      ],
+      "butee": "pouce_mcp_max",
+      "distance_cm": 5.577,
+      "pas": 88,
+      "valeur_deg": 60.5
+     },
+     {
+      "angles_deg": [
+       26.5,
+       25.0,
+       60.5,
+       36.0
+      ],
+      "butee": "cmc_abduction_max",
+      "distance_cm": 3.313,
+      "pas": 149,
+      "valeur_deg": 25.0
+     }
+    ],
+    "fin": {
+     "angle_p1_deg": 10.93,
+     "angles_deg": {
+      "cmc_abduction": 25.0,
+      "cmc_flexion": 26.5,
+      "pouce_ip": 72.0,
+      "pouce_mcp": 60.5
+     },
+     "distance_cm": 2.523
+    },
+    "pas": 185
+   },
+   "premier_volume_atteint": {
+    "butee_flexion_cmc_deg": 50.5,
+    "paires": [
+     {
+      "paire": "paume / pouce_cmc_manchon",
+      "penetration_cm": 0.0891
+     }
+    ],
+    "sans_plaque": []
+   },
+   "repos": {
+    "angle_p1_deg": 23.8,
+    "angles_deg": {
+     "cmc_abduction": 0.0,
+     "cmc_flexion": 0.0,
+     "pouce_ip": 0.0,
+     "pouce_mcp": 0.0
+    },
+    "distance_cm": 11.632,
+    "penetrations": []
+   },
+   "toutes_butees_relachees": {
+    "+10": {
+     "angle_p1_deg": -8.8,
+     "angles_deg": {
+      "cmc_abduction": 35.0,
+      "cmc_flexion": 36.12,
+      "pouce_ip": 50.25,
+      "pouce_mcp": 70.5
+     },
+     "distance_cm": 1.397,
+     "penetrations": []
+    },
+    "+15": {
+     "angle_p1_deg": -12.65,
+     "angles_deg": {
+      "cmc_abduction": 40.0,
+      "cmc_flexion": 32.25,
+      "pouce_ip": 42.75,
+      "pouce_mcp": 75.5
+     },
+     "distance_cm": 1.301,
+     "penetrations": []
+    },
+    "+20": {
+     "angle_p1_deg": -16.74,
+     "angles_deg": {
+      "cmc_abduction": 45.0,
+      "cmc_flexion": 28.31,
+      "pouce_ip": 33.06,
+      "pouce_mcp": 80.5
+     },
+     "distance_cm": 1.167,
+     "penetrations": []
+    },
+    "+30": {
+     "angle_p1_deg": -26.57,
+     "angles_deg": {
+      "cmc_abduction": 55.0,
+      "cmc_flexion": 21.81,
+      "pouce_ip": 15.18,
+      "pouce_mcp": 90.5
+     },
+     "distance_cm": 0.835,
+     "penetrations": []
+    },
+    "+5": {
+     "angle_p1_deg": 1.26,
+     "angles_deg": {
+      "cmc_abduction": 30.0,
+      "cmc_flexion": 31.5,
+      "pouce_ip": 61.12,
+      "pouce_mcp": 65.5
+     },
+     "distance_cm": 1.755,
+     "penetrations": []
+    }
+   },
+   "w_face_palmaire_cm": 0.599999999999999
+  },
+  "s24": {
+   "balayage": {
+    "critere": "distance minimale pulpe -> cible (cm), départage : rien",
+    "dix_meilleures": [
+     {
+      "angle_p1_deg": 7.5,
+      "angles_deg": {
+       "cmc_abduction": 25.0,
+       "cmc_flexion": 26.5,
+       "pouce_ip": 73.75,
+       "pouce_mcp": 60.5
+      },
+      "distance_cm": 2.477
+     },
+     {
+      "angle_p1_deg": 7.5,
+      "angles_deg": {
+       "cmc_abduction": 25.0,
+       "cmc_flexion": 26.5,
+       "pouce_ip": 80.5,
+       "pouce_mcp": 60.5
+      },
+      "distance_cm": 2.492
+     },
+     {
+      "angle_p1_deg": 7.5,
+      "angles_deg": {
+       "cmc_abduction": 25.0,
+       "cmc_flexion": 26.5,
+       "pouce_ip": 67.0,
+       "pouce_mcp": 60.5
+      },
+      "distance_cm": 2.535
+     },
+     {
+      "angle_p1_deg": 8.89,
+      "angles_deg": {
+       "cmc_abduction": 21.5,
+       "cmc_flexion": 26.5,
+       "pouce_ip": 73.75,
+       "pouce_mcp": 60.5
+      },
+      "distance_cm": 2.652
+     },
+     {
+      "angle_p1_deg": 8.89,
+      "angles_deg": {
+       "cmc_abduction": 21.5,
+       "cmc_flexion": 26.5,
+       "pouce_ip": 80.5,
+       "pouce_mcp": 60.5
+      },
+      "distance_cm": 2.654
+     },
+     {
+      "angle_p1_deg": 7.5,
+      "angles_deg": {
+       "cmc_abduction": 25.0,
+       "cmc_flexion": 26.5,
+       "pouce_ip": 60.25,
+       "pouce_mcp": 60.5
+      },
+      "distance_cm": 2.659
+     },
+     {
+      "angle_p1_deg": 8.89,
+      "angles_deg": {
+       "cmc_abduction": 21.5,
+       "cmc_flexion": 26.5,
+       "pouce_ip": 67.0,
+       "pouce_mcp": 60.5
+      },
+      "distance_cm": 2.722
+     },
+     {
+      "angle_p1_deg": 12.12,
+      "angles_deg": {
+       "cmc_abduction": 25.0,
+       "cmc_flexion": 26.5,
+       "pouce_ip": 80.5,
+       "pouce_mcp": 55.42
+      },
+      "distance_cm": 2.759
+     },
+     {
+      "angle_p1_deg": 12.12,
+      "angles_deg": {
+       "cmc_abduction": 25.0,
+       "cmc_flexion": 26.5,
+       "pouce_ip": 73.75,
+       "pouce_mcp": 55.42
+      },
+      "distance_cm": 2.803
+     },
+     {
+      "angle_p1_deg": 10.24,
+      "angles_deg": {
+       "cmc_abduction": 18.0,
+       "cmc_flexion": 26.5,
+       "pouce_ip": 80.5,
+       "pouce_mcp": 60.5
+      },
+      "distance_cm": 2.816
+     }
+    ],
+    "grille": {
+     "cmc_abduction": [
+      -17.0,
+      -13.5,
+      -10.0,
+      -6.5,
+      -3.0,
+      0.5,
+      4.0,
+      7.5,
+      11.0,
+      14.5,
+      18.0,
+      21.5,
+      25.0
+     ],
+     "cmc_flexion": [
+      -26.5,
+      -22.083,
+      -17.667,
+      -13.25,
+      -8.833,
+      -4.417,
+      0.0,
+      4.417,
+      8.833,
+      13.25,
+      17.667,
+      22.083,
+      26.5
+     ],
+     "pouce_ip": [
+      -0.5,
+      6.25,
+      13.0,
+      19.75,
+      26.5,
+      33.25,
+      40.0,
+      46.75,
+      53.5,
+      60.25,
+      67.0,
+      73.75,
+      80.5
+     ],
+     "pouce_mcp": [
+      -0.5,
+      4.583,
+      9.667,
+      14.75,
+      19.833,
+      24.917,
+      30.0,
+      35.083,
+      40.167,
+      45.25,
+      50.333,
+      55.417,
+      60.5
+     ]
+    },
+    "meilleure_sous_angle_p1": {
+     "abs_p1_le_10": {
+      "angle_p1_deg": 7.5,
+      "angles_deg": {
+       "cmc_abduction": 25.0,
+       "cmc_flexion": 26.5,
+       "pouce_ip": 73.75,
+       "pouce_mcp": 60.5
+      },
+      "distance_cm": 2.477
+     },
+     "abs_p1_le_15": {
+      "angle_p1_deg": 7.5,
+      "angles_deg": {
+       "cmc_abduction": 25.0,
+       "cmc_flexion": 26.5,
+       "pouce_ip": 73.75,
+       "pouce_mcp": 60.5
+      },
+      "distance_cm": 2.477
+     },
+     "abs_p1_le_5": null
+    },
+    "n_poses": 28561,
+    "raffinees": [
+     {
+      "angle_p1_deg": 7.5,
+      "angles_deg": {
+       "cmc_abduction": 25.0,
+       "cmc_flexion": 26.5,
+       "pouce_ip": 75.23,
+       "pouce_mcp": 60.5
+      },
+      "distance_cm": 2.475
+     },
+     {
+      "angle_p1_deg": 7.5,
+      "angles_deg": {
+       "cmc_abduction": 25.0,
+       "cmc_flexion": 26.5,
+       "pouce_ip": 75.23,
+       "pouce_mcp": 60.5
+      },
+      "distance_cm": 2.475
+     },
+     {
+      "angle_p1_deg": 7.5,
+      "angles_deg": {
+       "cmc_abduction": 25.0,
+       "cmc_flexion": 26.5,
+       "pouce_ip": 75.23,
+       "pouce_mcp": 60.5
+      },
+      "distance_cm": 2.475
+     },
+     {
+      "angle_p1_deg": 7.5,
+      "angles_deg": {
+       "cmc_abduction": 25.0,
+       "cmc_flexion": 26.5,
+       "pouce_ip": 75.23,
+       "pouce_mcp": 60.5
+      },
+      "distance_cm": 2.475
+     },
+     {
+      "angle_p1_deg": 7.5,
+      "angles_deg": {
+       "cmc_abduction": 25.0,
+       "cmc_flexion": 26.5,
+       "pouce_ip": 75.23,
+       "pouce_mcp": 60.5
+      },
+      "distance_cm": 2.475
+     },
+     {
+      "angle_p1_deg": 7.5,
+      "angles_deg": {
+       "cmc_abduction": 25.0,
+       "cmc_flexion": 26.5,
+       "pouce_ip": 75.23,
+       "pouce_mcp": 60.5
+      },
+      "distance_cm": 2.475
+     },
+     {
+      "angle_p1_deg": 7.5,
+      "angles_deg": {
+       "cmc_abduction": 25.0,
+       "cmc_flexion": 26.5,
+       "pouce_ip": 75.23,
+       "pouce_mcp": 60.5
+      },
+      "distance_cm": 2.475
+     },
+     {
+      "angle_p1_deg": 7.5,
+      "angles_deg": {
+       "cmc_abduction": 25.0,
+       "cmc_flexion": 26.5,
+       "pouce_ip": 75.23,
+       "pouce_mcp": 60.5
+      },
+      "distance_cm": 2.475
+     }
+    ]
+   },
+   "butee_relachee_seule": {
+    "cmc_abduction_max+10": {
+     "angle_p1_deg": 3.32,
+     "angles_deg": {
+      "cmc_abduction": 35.0,
+      "cmc_flexion": 26.5,
+      "pouce_ip": 73.1,
+      "pouce_mcp": 60.5
+     },
+     "bloquantes": [],
+     "distance_cm": 1.999,
+     "gain_cm": 0.476,
+     "penetrations": [
+      {
+       "paire": "paume / pouce_cmc_manchon",
+       "penetration_cm": 0.069
+      }
+     ]
+    },
+    "cmc_abduction_max+20": {
+     "angle_p1_deg": -1.08,
+     "angles_deg": {
+      "cmc_abduction": 45.0,
+      "cmc_flexion": 26.5,
+      "pouce_ip": 67.41,
+      "pouce_mcp": 60.5
+     },
+     "bloquantes": [
+      {
+       "paire": "paume / pouce_cmc_manchon",
+       "penetration_cm": 0.0887
+      }
+     ],
+     "distance_cm": 1.563,
+     "gain_cm": 0.913,
+     "penetrations": [
+      {
+       "paire": "paume / pouce_cmc_manchon",
+       "penetration_cm": 0.0887
+      }
+     ]
+    },
+    "cmc_abduction_max+40": {
+     "angle_p1_deg": -4.88,
+     "angles_deg": {
+      "cmc_abduction": 65.0,
+      "cmc_flexion": 26.5,
+      "pouce_ip": 64.54,
+      "pouce_mcp": 55.19
+     },
+     "bloquantes": [],
+     "distance_cm": 1.002,
+     "gain_cm": 1.473,
+     "penetrations": [
+      {
+       "paire": "paume / pouce_cmc_manchon",
+       "penetration_cm": 0.0517
+      }
+     ]
+    },
+    "cmc_abduction_min+10": {
+     "angle_p1_deg": 7.5,
+     "angles_deg": {
+      "cmc_abduction": 25.0,
+      "cmc_flexion": 26.5,
+      "pouce_ip": 75.29,
+      "pouce_mcp": 60.5
+     },
+     "bloquantes": [],
+     "distance_cm": 2.475,
+     "gain_cm": 0.0,
+     "penetrations": [
+      {
+       "paire": "paume / pouce_cmc_manchon",
+       "penetration_cm": 0.0252
+      }
+     ]
+    },
+    "cmc_abduction_min+20": {
+     "angle_p1_deg": 7.5,
+     "angles_deg": {
+      "cmc_abduction": 25.0,
+      "cmc_flexion": 26.5,
+      "pouce_ip": 75.29,
+      "pouce_mcp": 60.5
+     },
+     "bloquantes": [],
+     "distance_cm": 2.475,
+     "gain_cm": 0.0,
+     "penetrations": [
+      {
+       "paire": "paume / pouce_cmc_manchon",
+       "penetration_cm": 0.0252
+      }
+     ]
+    },
+    "cmc_abduction_min+40": {
+     "angle_p1_deg": 7.5,
+     "angles_deg": {
+      "cmc_abduction": 25.0,
+      "cmc_flexion": 26.5,
+      "pouce_ip": 75.29,
+      "pouce_mcp": 60.5
+     },
+     "bloquantes": [],
+     "distance_cm": 2.475,
+     "gain_cm": 0.0,
+     "penetrations": [
+      {
+       "paire": "paume / pouce_cmc_manchon",
+       "penetration_cm": 0.0252
+      }
+     ]
+    },
+    "cmc_flexion_max+10": {
+     "angle_p1_deg": -1.39,
+     "angles_deg": {
+      "cmc_abduction": 25.0,
+      "cmc_flexion": 36.5,
+      "pouce_ip": 71.91,
+      "pouce_mcp": 60.5
+     },
+     "bloquantes": [
+      {
+       "paire": "paume / pouce_cmc_manchon",
+       "penetration_cm": 0.0964
+      }
+     ],
+     "distance_cm": 1.44,
+     "gain_cm": 1.035,
+     "penetrations": [
+      {
+       "paire": "paume / pouce_cmc_manchon",
+       "penetration_cm": 0.0964
+      }
+     ]
+    },
+    "cmc_flexion_max+20": {
+     "angle_p1_deg": -10.38,
+     "angles_deg": {
+      "cmc_abduction": 25.0,
+      "cmc_flexion": 46.5,
+      "pouce_ip": 66.29,
+      "pouce_mcp": 60.5
+     },
+     "bloquantes": [
+      {
+       "paire": "paume / pouce_cmc_manchon",
+       "penetration_cm": 0.163
+      }
+     ],
+     "distance_cm": 0.79,
+     "gain_cm": 1.685,
+     "penetrations": [
+      {
+       "paire": "paume / pouce_cmc_manchon",
+       "penetration_cm": 0.163
+      }
+     ]
+    },
+    "cmc_flexion_max+40": {
+     "angle_p1_deg": -4.66,
+     "angles_deg": {
+      "cmc_abduction": 25.0,
+      "cmc_flexion": 53.5,
+      "pouce_ip": 80.5,
+      "pouce_mcp": 47.62
+     },
+     "bloquantes": [
+      {
+       "paire": "paume / pouce_cmc_manchon",
+       "penetration_cm": 0.2058
+      }
+     ],
+     "distance_cm": 0.72,
+     "gain_cm": 1.755,
+     "penetrations": [
+      {
+       "paire": "paume / pouce_cmc_manchon",
+       "penetration_cm": 0.2058
+      }
+     ]
+    },
+    "pouce_ip_max+10": {
+     "angle_p1_deg": 7.5,
+     "angles_deg": {
+      "cmc_abduction": 25.0,
+      "cmc_flexion": 26.5,
+      "pouce_ip": 75.29,
+      "pouce_mcp": 60.5
+     },
+     "bloquantes": [],
+     "distance_cm": 2.475,
+     "gain_cm": 0.0,
+     "penetrations": [
+      {
+       "paire": "paume / pouce_cmc_manchon",
+       "penetration_cm": 0.0252
+      }
+     ]
+    },
+    "pouce_ip_max+20": {
+     "angle_p1_deg": 7.5,
+     "angles_deg": {
+      "cmc_abduction": 25.0,
+      "cmc_flexion": 26.5,
+      "pouce_ip": 75.29,
+      "pouce_mcp": 60.5
+     },
+     "bloquantes": [],
+     "distance_cm": 2.475,
+     "gain_cm": 0.0,
+     "penetrations": [
+      {
+       "paire": "paume / pouce_cmc_manchon",
+       "penetration_cm": 0.0252
+      }
+     ]
+    },
+    "pouce_ip_max+40": {
+     "angle_p1_deg": 7.5,
+     "angles_deg": {
+      "cmc_abduction": 25.0,
+      "cmc_flexion": 26.5,
+      "pouce_ip": 75.29,
+      "pouce_mcp": 60.5
+     },
+     "bloquantes": [],
+     "distance_cm": 2.475,
+     "gain_cm": 0.0,
+     "penetrations": [
+      {
+       "paire": "paume / pouce_cmc_manchon",
+       "penetration_cm": 0.0252
+      }
+     ]
+    },
+    "pouce_mcp_max+10": {
+     "angle_p1_deg": -1.62,
+     "angles_deg": {
+      "cmc_abduction": 25.0,
+      "cmc_flexion": 26.5,
+      "pouce_ip": 62.73,
+      "pouce_mcp": 70.5
+     },
+     "bloquantes": [],
+     "distance_cm": 1.963,
+     "gain_cm": 0.512,
+     "penetrations": [
+      {
+       "paire": "paume / pouce_cmc_manchon",
+       "penetration_cm": 0.0252
+      }
+     ]
+    },
+    "pouce_mcp_max+20": {
+     "angle_p1_deg": -10.73,
+     "angles_deg": {
+      "cmc_abduction": 25.0,
+      "cmc_flexion": 26.5,
+      "pouce_ip": 49.6,
+      "pouce_mcp": 80.5
+     },
+     "bloquantes": [],
+     "distance_cm": 1.542,
+     "gain_cm": 0.933,
+     "penetrations": [
+      {
+       "paire": "paume / pouce_cmc_manchon",
+       "penetration_cm": 0.0252
+      }
+     ]
+    },
+    "pouce_mcp_max+40": {
+     "angle_p1_deg": -28.71,
+     "angles_deg": {
+      "cmc_abduction": 25.0,
+      "cmc_flexion": 26.5,
+      "pouce_ip": 11.6,
+      "pouce_mcp": 100.5
+     },
+     "bloquantes": [],
+     "distance_cm": 1.124,
+     "gain_cm": 1.351,
+     "penetrations": [
+      {
+       "paire": "paume / pouce_cmc_manchon",
+       "penetration_cm": 0.0252
+      }
+     ]
+    }
+   },
+   "butees_deg": {
+    "cmc_abduction": [
+     -17.0,
+     25.0
+    ],
+    "cmc_flexion": [
+     -26.5,
+     26.5
+    ],
+    "pouce_ip": [
+     -0.5,
+     80.5
+    ],
+    "pouce_mcp": [
+     -0.5,
+     60.5
+    ]
+   },
+   "cible_atteinte": null,
+   "cible_uvw": [
+    5.4693,
+    3.9108,
+    1.501
+   ],
+   "flexion_cmc_poussee": [
+    {
+     "angle_p1_deg": 7.5,
+     "angles_deg": {
+      "cmc_abduction": 25.0,
+      "cmc_flexion": 26.5,
+      "pouce_ip": 75.29,
+      "pouce_mcp": 60.5
+     },
+     "bloquantes": [],
+     "butee_flexion_cmc_deg": 26.5,
+     "distance_cm": 2.475,
+     "penetrations": [
+      {
+       "paire": "paume / pouce_cmc_manchon",
+       "penetration_cm": 0.0252
+      }
+     ],
+     "penetrations_sans_plaque": []
+    },
+    {
+     "angle_p1_deg": 5.73,
+     "angles_deg": {
+      "cmc_abduction": 25.0,
+      "cmc_flexion": 28.5,
+      "pouce_ip": 74.29,
+      "pouce_mcp": 60.5
+     },
+     "bloquantes": [],
+     "butee_flexion_cmc_deg": 28.5,
+     "distance_cm": 2.261,
+     "penetrations": [
+      {
+       "paire": "paume / pouce_cmc_manchon",
+       "penetration_cm": 0.0397
+      }
+     ],
+     "penetrations_sans_plaque": []
+    },
+    {
+     "angle_p1_deg": 3.96,
+     "angles_deg": {
+      "cmc_abduction": 25.0,
+      "cmc_flexion": 30.5,
+      "pouce_ip": 73.29,
+      "pouce_mcp": 60.5
+     },
+     "bloquantes": [],
+     "butee_flexion_cmc_deg": 30.5,
+     "distance_cm": 2.049,
+     "penetrations": [
+      {
+       "paire": "paume / pouce_cmc_manchon",
+       "penetration_cm": 0.0541
+      }
+     ],
+     "penetrations_sans_plaque": []
+    },
+    {
+     "angle_p1_deg": 2.18,
+     "angles_deg": {
+      "cmc_abduction": 25.0,
+      "cmc_flexion": 32.5,
+      "pouce_ip": 73.91,
+      "pouce_mcp": 60.5
+     },
+     "bloquantes": [],
+     "butee_flexion_cmc_deg": 32.5,
+     "distance_cm": 1.84,
+     "penetrations": [
+      {
+       "paire": "paume / pouce_cmc_manchon",
+       "penetration_cm": 0.0683
+      }
+     ],
+     "penetrations_sans_plaque": []
+    },
+    {
+     "angle_p1_deg": 0.4,
+     "angles_deg": {
+      "cmc_abduction": 25.0,
+      "cmc_flexion": 34.5,
+      "pouce_ip": 72.91,
+      "pouce_mcp": 60.5
+     },
+     "bloquantes": [
+      {
+       "paire": "paume / pouce_cmc_manchon",
+       "penetration_cm": 0.0825
+      }
+     ],
+     "butee_flexion_cmc_deg": 34.5,
+     "distance_cm": 1.636,
+     "penetrations": [
+      {
+       "paire": "paume / pouce_cmc_manchon",
+       "penetration_cm": 0.0825
+      }
+     ],
+     "penetrations_sans_plaque": []
+    },
+    {
+     "angle_p1_deg": -1.39,
+     "angles_deg": {
+      "cmc_abduction": 25.0,
+      "cmc_flexion": 36.5,
+      "pouce_ip": 71.91,
+      "pouce_mcp": 60.5
+     },
+     "bloquantes": [
+      {
+       "paire": "paume / pouce_cmc_manchon",
+       "penetration_cm": 0.0964
+      }
+     ],
+     "butee_flexion_cmc_deg": 36.5,
+     "distance_cm": 1.44,
+     "penetrations": [
+      {
+       "paire": "paume / pouce_cmc_manchon",
+       "penetration_cm": 0.0964
+      }
+     ],
+     "penetrations_sans_plaque": []
+    },
+    {
+     "angle_p1_deg": -3.18,
+     "angles_deg": {
+      "cmc_abduction": 25.0,
+      "cmc_flexion": 38.5,
+      "pouce_ip": 70.98,
+      "pouce_mcp": 60.5
+     },
+     "bloquantes": [
+      {
+       "paire": "paume / pouce_cmc_manchon",
+       "penetration_cm": 0.1102
+      }
+     ],
+     "butee_flexion_cmc_deg": 38.5,
+     "distance_cm": 1.259,
+     "penetrations": [
+      {
+       "paire": "paume / pouce_cmc_manchon",
+       "penetration_cm": 0.1102
+      }
+     ],
+     "penetrations_sans_plaque": []
+    },
+    {
+     "angle_p1_deg": -4.98,
+     "angles_deg": {
+      "cmc_abduction": 25.0,
+      "cmc_flexion": 40.5,
+      "pouce_ip": 68.73,
+      "pouce_mcp": 60.5
+     },
+     "bloquantes": [
+      {
+       "paire": "paume / pouce_cmc_manchon",
+       "penetration_cm": 0.1237
+      }
+     ],
+     "butee_flexion_cmc_deg": 40.5,
+     "distance_cm": 1.092,
+     "penetrations": [
+      {
+       "paire": "paume / pouce_cmc_manchon",
+       "penetration_cm": 0.1237
+      }
+     ],
+     "penetrations_sans_plaque": []
+    },
+    {
+     "angle_p1_deg": -6.78,
+     "angles_deg": {
+      "cmc_abduction": 25.0,
+      "cmc_flexion": 42.5,
+      "pouce_ip": 67.73,
+      "pouce_mcp": 60.5
+     },
+     "bloquantes": [
+      {
+       "paire": "paume / pouce_cmc_manchon",
+       "penetration_cm": 0.137
+      }
+     ],
+     "butee_flexion_cmc_deg": 42.5,
+     "distance_cm": 0.953,
+     "penetrations": [
+      {
+       "paire": "paume / pouce_cmc_manchon",
+       "penetration_cm": 0.137
+      }
+     ],
+     "penetrations_sans_plaque": []
+    },
+    {
+     "angle_p1_deg": -8.58,
+     "angles_deg": {
+      "cmc_abduction": 25.0,
+      "cmc_flexion": 44.5,
+      "pouce_ip": 68.41,
+      "pouce_mcp": 60.5
+     },
+     "bloquantes": [
+      {
+       "paire": "paume / pouce_cmc_manchon",
+       "penetration_cm": 0.1502
+      }
+     ],
+     "butee_flexion_cmc_deg": 44.5,
+     "distance_cm": 0.851,
+     "penetrations": [
+      {
+       "paire": "paume / pouce_cmc_manchon",
+       "penetration_cm": 0.1502
+      }
+     ],
+     "penetrations_sans_plaque": []
+    },
+    {
+     "angle_p1_deg": -10.38,
+     "angles_deg": {
+      "cmc_abduction": 25.0,
+      "cmc_flexion": 46.5,
+      "pouce_ip": 66.29,
+      "pouce_mcp": 60.5
+     },
+     "bloquantes": [
+      {
+       "paire": "paume / pouce_cmc_manchon",
+       "penetration_cm": 0.163
+      }
+     ],
+     "butee_flexion_cmc_deg": 46.5,
+     "distance_cm": 0.79,
+     "penetrations": [
+      {
+       "paire": "paume / pouce_cmc_manchon",
+       "penetration_cm": 0.163
+      }
+     ],
+     "penetrations_sans_plaque": []
+    },
+    {
+     "angle_p1_deg": -8.81,
+     "angles_deg": {
+      "cmc_abduction": 25.0,
+      "cmc_flexion": 48.5,
+      "pouce_ip": 70.91,
+      "pouce_mcp": 56.88
+     },
+     "bloquantes": [
+      {
+       "paire": "paume / pouce_cmc_manchon",
+       "penetration_cm": 0.1756
+      }
+     ],
+     "butee_flexion_cmc_deg": 48.5,
+     "distance_cm": 0.769,
+     "penetrations": [
+      {
+       "paire": "paume / pouce_cmc_manchon",
+       "penetration_cm": 0.1756
+      }
+     ],
+     "penetrations_sans_plaque": []
+    },
+    {
+     "angle_p1_deg": -6.76,
+     "angles_deg": {
+      "cmc_abduction": 25.0,
+      "cmc_flexion": 50.5,
+      "pouce_ip": 76.04,
+      "pouce_mcp": 52.75
+     },
+     "bloquantes": [
+      {
+       "paire": "paume / pouce_cmc_manchon",
+       "penetration_cm": 0.1879
+      }
+     ],
+     "butee_flexion_cmc_deg": 50.5,
+     "distance_cm": 0.748,
+     "penetrations": [
+      {
+       "paire": "paume / pouce_cmc_manchon",
+       "penetration_cm": 0.1879
+      }
+     ],
+     "penetrations_sans_plaque": []
+    },
+    {
+     "angle_p1_deg": -4.87,
+     "angles_deg": {
+      "cmc_abduction": 25.0,
+      "cmc_flexion": 52.5,
+      "pouce_ip": 80.5,
+      "pouce_mcp": 48.81
+     },
+     "bloquantes": [
+      {
+       "paire": "paume / pouce_cmc_manchon",
+       "penetration_cm": 0.1999
+      }
+     ],
+     "butee_flexion_cmc_deg": 52.5,
+     "distance_cm": 0.725,
+     "penetrations": [
+      {
+       "paire": "paume / pouce_cmc_manchon",
+       "penetration_cm": 0.1999
+      }
+     ],
+     "penetrations_sans_plaque": []
+    },
+    {
+     "angle_p1_deg": -4.66,
+     "angles_deg": {
+      "cmc_abduction": 25.0,
+      "cmc_flexion": 53.5,
+      "pouce_ip": 80.5,
+      "pouce_mcp": 47.62
+     },
+     "bloquantes": [
+      {
+       "paire": "paume / pouce_cmc_manchon",
+       "penetration_cm": 0.2058
+      }
+     ],
+     "butee_flexion_cmc_deg": 54.5,
+     "distance_cm": 0.72,
+     "penetrations": [
+      {
+       "paire": "paume / pouce_cmc_manchon",
+       "penetration_cm": 0.2058
+      }
+     ],
+     "penetrations_sans_plaque": []
+    },
+    {
+     "angle_p1_deg": -4.66,
+     "angles_deg": {
+      "cmc_abduction": 25.0,
+      "cmc_flexion": 53.5,
+      "pouce_ip": 80.5,
+      "pouce_mcp": 47.62
+     },
+     "bloquantes": [
+      {
+       "paire": "paume / pouce_cmc_manchon",
+       "penetration_cm": 0.2058
+      }
+     ],
+     "butee_flexion_cmc_deg": 56.5,
+     "distance_cm": 0.72,
+     "penetrations": [
+      {
+       "paire": "paume / pouce_cmc_manchon",
+       "penetration_cm": 0.2058
+      }
+     ],
+     "penetrations_sans_plaque": []
+    },
+    {
+     "angle_p1_deg": -4.66,
+     "angles_deg": {
+      "cmc_abduction": 25.0,
+      "cmc_flexion": 53.5,
+      "pouce_ip": 80.5,
+      "pouce_mcp": 47.62
+     },
+     "bloquantes": [
+      {
+       "paire": "paume / pouce_cmc_manchon",
+       "penetration_cm": 0.2058
+      }
+     ],
+     "butee_flexion_cmc_deg": 58.5,
+     "distance_cm": 0.72,
+     "penetrations": [
+      {
+       "paire": "paume / pouce_cmc_manchon",
+       "penetration_cm": 0.2058
+      }
+     ],
+     "penetrations_sans_plaque": []
+    },
+    {
+     "angle_p1_deg": -4.66,
+     "angles_deg": {
+      "cmc_abduction": 25.0,
+      "cmc_flexion": 53.5,
+      "pouce_ip": 80.5,
+      "pouce_mcp": 47.62
+     },
+     "bloquantes": [
+      {
+       "paire": "paume / pouce_cmc_manchon",
+       "penetration_cm": 0.2058
+      }
+     ],
+     "butee_flexion_cmc_deg": 60.5,
+     "distance_cm": 0.72,
+     "penetrations": [
+      {
+       "paire": "paume / pouce_cmc_manchon",
+       "penetration_cm": 0.2058
+      }
+     ],
+     "penetrations_sans_plaque": []
+    },
+    {
+     "angle_p1_deg": -4.66,
+     "angles_deg": {
+      "cmc_abduction": 25.0,
+      "cmc_flexion": 53.5,
+      "pouce_ip": 80.5,
+      "pouce_mcp": 47.62
+     },
+     "bloquantes": [
+      {
+       "paire": "paume / pouce_cmc_manchon",
+       "penetration_cm": 0.2058
+      }
+     ],
+     "butee_flexion_cmc_deg": 62.5,
+     "distance_cm": 0.72,
+     "penetrations": [
+      {
+       "paire": "paume / pouce_cmc_manchon",
+       "penetration_cm": 0.2058
+      }
+     ],
+     "penetrations_sans_plaque": []
+    },
+    {
+     "angle_p1_deg": -4.66,
+     "angles_deg": {
+      "cmc_abduction": 25.0,
+      "cmc_flexion": 53.5,
+      "pouce_ip": 80.5,
+      "pouce_mcp": 47.62
+     },
+     "bloquantes": [
+      {
+       "paire": "paume / pouce_cmc_manchon",
+       "penetration_cm": 0.2058
+      }
+     ],
+     "butee_flexion_cmc_deg": 64.5,
+     "distance_cm": 0.72,
+     "penetrations": [
+      {
+       "paire": "paume / pouce_cmc_manchon",
+       "penetration_cm": 0.2058
+      }
+     ],
+     "penetrations_sans_plaque": []
+    },
+    {
+     "angle_p1_deg": -4.66,
+     "angles_deg": {
+      "cmc_abduction": 25.0,
+      "cmc_flexion": 53.5,
+      "pouce_ip": 80.5,
+      "pouce_mcp": 47.62
+     },
+     "bloquantes": [
+      {
+       "paire": "paume / pouce_cmc_manchon",
+       "penetration_cm": 0.2058
+      }
+     ],
+     "butee_flexion_cmc_deg": 66.5,
+     "distance_cm": 0.72,
+     "penetrations": [
+      {
+       "paire": "paume / pouce_cmc_manchon",
+       "penetration_cm": 0.2058
+      }
+     ],
+     "penetrations_sans_plaque": []
+    }
+   ],
+   "mc1_neutre_deg": [
+    48.0,
+    39.0
+   ],
+   "meilleure": {
+    "angle_p1_deg": 7.5,
+    "angles_deg": {
+     "cmc_abduction": 25.0,
+     "cmc_flexion": 26.5,
+     "pouce_ip": 75.23,
+     "pouce_mcp": 60.5
+    },
+    "bloquantes": [],
+    "butees_atteintes": [
+     "cmc_flexion",
+     "cmc_abduction",
+     "pouce_mcp"
+    ],
+    "distance_cm": 2.475,
+    "ecart_uvw_cm": [
+     1.14,
+     -1.641,
+     1.461
+    ],
+    "penetrations": [
+     {
+      "paire": "paume / pouce_cmc_manchon",
+      "penetration_cm": 0.0252
+     }
+    ],
+    "pulpe_uvw": [
+     6.61,
+     2.27,
+     2.962
+    ]
+   },
+   "ordre_atteinte": {
+    "butees": [
+     {
+      "angles_deg": [
+       26.5,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "butee": "cmc_flexion_max",
+      "distance_cm": 9.919,
+      "pas": 27,
+      "valeur_deg": 26.5
+     },
+     {
+      "angles_deg": [
+       26.5,
+       25.0,
+       60.0,
+       0.0
+      ],
+      "butee": "cmc_abduction_max",
+      "distance_cm": 4.955,
+      "pas": 112,
+      "valeur_deg": 25.0
+     },
+     {
+      "angles_deg": [
+       26.5,
+       25.0,
+       60.5,
+       0.0
+      ],
+      "butee": "pouce_mcp_max",
+      "distance_cm": 4.924,
+      "pas": 113,
+      "valeur_deg": 60.5
+     }
+    ],
+    "fin": {
+     "angle_p1_deg": 7.5,
+     "angles_deg": {
+      "cmc_abduction": 25.0,
+      "cmc_flexion": 26.5,
+      "pouce_ip": 75.0,
+      "pouce_mcp": 60.5
+     },
+     "distance_cm": 2.475
+    },
+    "pas": 188
+   },
+   "premier_volume_atteint": {
+    "butee_flexion_cmc_deg": 34.5,
+    "paires": [
+     {
+      "paire": "paume / pouce_cmc_manchon",
+      "penetration_cm": 0.0825
+     }
+    ],
+    "sans_plaque": []
+   },
+   "repos": {
+    "angle_p1_deg": 39.0,
+    "angles_deg": {
+     "cmc_abduction": 0.0,
+     "cmc_flexion": 0.0,
+     "pouce_ip": 0.0,
+     "pouce_mcp": 0.0
+    },
+    "distance_cm": 13.257,
+    "penetrations": []
+   },
+   "toutes_butees_relachees": {
+    "+10": {
+     "angle_p1_deg": -15.32,
+     "angles_deg": {
+      "cmc_abduction": 35.0,
+      "cmc_flexion": 36.5,
+      "pouce_ip": 50.6,
+      "pouce_mcp": 70.5
+     },
+     "distance_cm": 0.878,
+     "penetrations": [
+      {
+       "paire": "paume / pouce_cmc_manchon",
+       "penetration_cm": 0.1249
+      }
+     ]
+    },
+    "+15": {
+     "angle_p1_deg": -7.01,
+     "angles_deg": {
+      "cmc_abduction": 40.0,
+      "cmc_flexion": 41.5,
+      "pouce_ip": 69.73,
+      "pouce_mcp": 55.12
+     },
+     "distance_cm": 0.657,
+     "penetrations": [
+      {
+       "paire": "paume / pouce_cmc_manchon",
+       "penetration_cm": 0.1512
+      }
+     ]
+    },
+    "+20": {
+     "angle_p1_deg": 1.12,
+     "angles_deg": {
+      "cmc_abduction": 45.0,
+      "cmc_flexion": 46.5,
+      "pouce_ip": 85.98,
+      "pouce_mcp": 40.25
+     },
+     "distance_cm": 0.32,
+     "penetrations": [
+      {
+       "paire": "paume / pouce_cmc_manchon",
+       "penetration_cm": 0.1655
+      }
+     ]
+    },
+    "+30": {
+     "angle_p1_deg": 4.06,
+     "angles_deg": {
+      "cmc_abduction": 54.69,
+      "cmc_flexion": 46.0,
+      "pouce_ip": 90.48,
+      "pouce_mcp": 33.38
+     },
+     "distance_cm": 0.004,
+     "penetrations": [
+      {
+       "paire": "auriculaire_mcp_bec_flexion / pouce_bout",
+       "penetration_cm": 0.1972
+      },
+      {
+       "paire": "paume / pouce_cmc_manchon",
+       "penetration_cm": 0.1303
+      },
+      {
+       "paire": "auriculaire_mcp_joue_c / pouce_p2",
+       "penetration_cm": 0.0362
+      },
+      {
+       "paire": "auriculaire_mcp_joue_c / pouce_bout",
+       "penetration_cm": 0.0317
+      },
+      {
+       "paire": "auriculaire_p1 / pouce_bout",
+       "penetration_cm": 0.0115
+      }
+     ]
+    },
+    "+5": {
+     "angle_p1_deg": -3.73,
+     "angles_deg": {
+      "cmc_abduction": 30.0,
+      "cmc_flexion": 31.5,
+      "pouce_ip": 65.85,
+      "pouce_mcp": 65.5
+     },
+     "distance_cm": 1.49,
+     "penetrations": [
+      {
+       "paire": "paume / pouce_cmc_manchon",
+       "penetration_cm": 0.0822
+      }
+     ]
+    }
+   },
+   "w_face_palmaire_cm": 0.599999999999999
+  }
+ },
+ "nature": "LECTURE SEULE : B5 n'est pas modifié ; butées relâchées et plaque retirée dans le processus seulement ; pénétrations rapportées sans correction",
+ "photo": {
+  "face": {
+   "base_auriculaire_axe_px": [
+    740,
+    1040
+   ],
+   "bord_cubital_paume_tete_mc5_px": [
+    795,
+    1050
+   ],
+   "bord_radial_base_auriculaire_px": [
+    690,
+    1010
+   ],
+   "bord_radial_paume_tete_mc2_px": [
+    165,
+    1000
+   ],
+   "bout_pouce_px": [
+    702,
+    1100
+   ],
+   "mcp_pouce_px": [
+    130,
+    1270
+   ],
+   "note": "pouce gauche-droite de l'image (main droite, paume face à l'objectif) ; le pli palmaire distal est caché par le pouce : la cible se lit à la base de l'auriculaire",
+   "ongle_pouce_px": [
+    [
+     570,
+     1045
+    ],
+    [
+     700,
+     1160
+    ]
+   ]
+  },
+  "fichier": "C:/ProgramData/Friday/images/82/82c3784c41e4b6bd9253ff05024ebd1cf333687f8eb1281623d669f8b034edf7.jpg",
+  "lecture": {
+   "angle_p1_plan_palmaire_cible_deg": 0.0,
+   "angle_p1_source": "Tony (P1 parallèle au plan palmaire) ; panneau 1 compatible, non mesurable (voir note)",
+   "bout_pouce_a_axe_auriculaire_largeurs": 0.112,
+   "bout_pouce_a_bord_radial_auriculaire_largeurs": 0.144,
+   "largeur_paume_tetes_mc_px": 632.0
+  },
+  "panneaux_px": {
+   "1_profil": [
+    10,
+    60,
+    956,
+    2108
+   ],
+   "2_face": [
+    966,
+    60,
+    1912,
+    2108
+   ]
+  },
+  "profil": {
+   "contour_dorsal_pouce_px": [
+    [
+     300,
+     1200
+    ],
+    [
+     490,
+     1100
+    ],
+    [
+     640,
+     1085
+    ]
+   ],
+   "note": "vue dorso-radiale, PAS dans l'axe de P1 : P1 traverse la paume presque dans la ligne de visée, son angle hors du plan palmaire ne se mesure pas sur ce panneau ; il y est COMPATIBLE avec 0° (le pouce affleure le contour de la paume, aucun jour visible entre P1 et la paume)",
+   "pli_pouce_paume_px": [
+    [
+     180,
+     1260
+    ],
+    [
+     490,
+     1095
+    ]
+   ]
+  }
+ },
+ "section": "docs/FR3DV2-27-arche-palmaire-methode.md § 25",
+ "ticket": "FR3DV2-27"
+}

@@ -1,0 +1,47 @@
+{
+ "mesure": {
+  "centre_cmc1_uvw_cm": [
+   2.0,
+   -3.7,
+   1.0
+  ],
+  "centre_mcp2_uvw_cm": [
+   8.1097,
+   -2.625,
+   0.0
+  ],
+  "composantes_cmc1_vers_mcp2_cm": {
+   "u_axe_main": 6.1097,
+   "v_paume": 1.075,
+   "w_palmaire": -1.0
+  },
+  "dist_cmc1_mcp2_cm": 6.2836,
+  "index_mcp2_pointe_cm": 9.1825,
+  "rapport": 0.6843,
+  "ecart_a_1": -0.3157,
+  "dans_tolerance_10pc": false,
+  "longueur_main_cm": 18.1831
+ },
+ "recul_vers_1": {
+  "cmc_avant_uvw_cm": [
+   2.0,
+   -3.7,
+   1.0
+  ],
+  "cmc_apres_uvw_cm": [
+   -0.9547,
+   -3.7,
+   1.0
+  ],
+  "deplacement_u_axe_main_cm": -2.9547,
+  "deplacement_v_paume_cm": 0.0,
+  "deplacement_w_cm": 0.0,
+  "dist_apres_cm": 9.1825,
+  "rapport_apres": 1.0,
+  "u_apres_hl": -0.0525,
+  "cao_2021_cmc_u_hl_ic95": [
+   0.104,
+   0.116
+  ]
+ }
+}

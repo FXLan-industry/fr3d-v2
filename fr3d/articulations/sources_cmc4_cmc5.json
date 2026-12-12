@@ -1,0 +1,45 @@
+{
+ "ticket": "FR3DV2-27",
+ "mesure": "M5",
+ "section": "docs/FR3DV2-27-arche-palmaire-methode.md § 7.3",
+ "nature": "lecture de source : aucune butée, aucun axe, aucun rapport n'est écrit dans B5",
+ "lu_le": "2026-12-11",
+ "source_retenue": {
+  "citation": "Buffi JH, Crisco JJ, Murray WM. A method for defining carpometacarpal joint kinematics from three-dimensional rotations of the metacarpal bones captured in vivo using computed tomography. J Biomech. 2013 Jul 1;46(12):2104-2108. doi:10.1016/j.jbiomech.2013.05.019. PMID 23809760, PMCID PMC3788642",
+  "lu": "texte intégral, manuscrit d'auteur NIH, https://pmc.ncbi.nlm.nih.gov/articles/PMC3788642/ (deux lectures indépendantes, valeurs identiques)",
+  "protocole": "in vivo, CT, un seul sujet (homme, 51 ans, sans atteinte de la main), 7 postures statiques dont 2 prises ; posture de référence « Extended » ; rotations autour des axes principaux de chaque métacarpien ; écart-type = dispersion sur les 6 ordres de rotation possibles (n = 1, pas une variabilité entre sujets)",
+  "axes_fig_2": "Axis 1 = flexion-extension (positif de l'ulna vers le radius) ; Axis 2 = abduction-adduction (positif vers le dos) ; Axis 3 = pronation-supination (positif vers distal)",
+  "tableau_1_amplitudes_deg": {
+   "titre": "Motion of the metacarpals (MCs) at the fourth and fifth CMC joints",
+   "CMC4": {"pronation_supination": [8.44, 0.02], "flexion_extension": [7.65, 0.04], "abduction_adduction": [3.07, 0.02]},
+   "CMC5": {"pronation_supination": [27.30, 0.50], "flexion_extension": [14.67, 1.69], "abduction_adduction": [11.37, 1.62]},
+   "format": "[étendue moyenne, écart-type]"
+  },
+  "tableau_2_extended_vers_jar_top_grasp_deg": {
+   "CMC4": {"pronation_supination": 3.60, "flexion_extension": 3.19, "abduction_adduction": 2.37},
+   "CMC5": {"pronation_supination": 23.77, "flexion_extension": 5.34, "abduction_adduction": 8.58}
+  },
+  "angles_equivalents_resultats_deg": {"CMC4": 11.64, "CMC5": 31.67},
+  "orientation_des_axes": "aucune valeur numérique : « Both equivalent axes were oriented obliquely to the principal axes of the fourth and fifth metacarpals (Fig. 3) » ; Fig. 3 graphique seulement",
+  "rapports_calcules_ici": {"flexion_extension_CMC5_sur_CMC4": 1.92, "pronation_supination": 3.23, "abduction_adduction": 3.70, "angle_equivalent": 2.72}
+ },
+ "non_retenues": [
+  {"citation": "El-Shennawy M, Nakamura K, Patterson RM, Viegas SF. Three-dimensional kinematic analysis of the second through fifth carpometacarpal joints. J Hand Surg Am. 2001;26(6):1030-1035. doi:10.1053/jhsu.2001.28761",
+   "raison": "résumé seulement (texte intégral 403) ; une lecture l'a obtenu, la seconde non (PubMed : page cookies) ; l'attribution des valeurs aux articulations n'est pas lisible dans le résumé ; aucune page ni tableau citable"},
+  {"citation": "Batmanabane M, Malathi S. Anat Rec. 1985;213(1):102-110", "raison": "résumé seulement, aucune valeur en degrés"},
+  {"citation": "Bade H, Koebke J, Bilger H. Handchir Mikrochir Plast Chir. 1993;25(3):116-120", "raison": "résumé anglais seulement (article en allemand)"},
+  {"citation": "McRae MC et al. Cureus 2019;11(12):e6447 ; Qi Y et al. Orthop Surg 2021;13(5):1596-1601", "raison": "morphologie des facettes de l'hamatum (angles de surface), pas une cinématique ni un axe de rotation"},
+  {"citation": "Aljasim O et al. J Hand Microsurg 2025 ; Yang Y et al. J Wrist Surg 2015 ; Qi 2021 (Discussion)", "raison": "citations secondaires d'El-Shennawy ou d'autres, non vérifiables à la source, et discordantes entre elles"}
+ ],
+ "seconde_source": {
+  "cherche_le": "2026-12-11",
+  "section": "docs/FR3DV2-27-arche-palmaire-methode.md § 10",
+  "objet": "l'orientation de l'axe oblique des CMC 4 et 5 (Buffi 2013, Fig. 3, graphique seulement) et les amplitudes de pronation-supination des CMC 4 et 5, pour savoir si les beta 60-90 deg de M2 ont un fondement publié",
+  "verdict": "pas de source : aucune valeur citable (auteur, année, tableau ou page) en plus de Buffi 2013",
+  "candidats": [
+   {"citation": "Shimawaki S, Koya D, Nakabayashi M, Yoshida K, Sugimoto H, Toishi M. Influence of the Diameter of Grasped Spheres on the Rotation Angle and Axis of the Second to Fifth Carpometacarpal Joints. J Med Biol Eng. 2019;39(5):646-652 (en ligne 2018-09-26). doi:10.1007/s40846-018-0448-0", "pertinence": "la seule trouvée qui mesure l'orientation de l'axe (axe hélicoïdal fini, CT, prise de sphères) des CMC 2 à 5 : exactement l'objet cherché", "lu": "référence bibliographique seulement (Crossref) : texte intégral refusé (Springer, redirection vers une page de connexion) ; aucun résumé dans Crossref ; Europe PMC : 0 résultat", "valeurs_citables": null, "raison": "aucune page, aucun tableau lu ; les chiffres qui circulent dans les moteurs de recherche (angles de rotation, tendance de l'angle alpha) ne sont pas lus à la source : non recopiés"},
+   {"citation": "El-Shennawy M, Nakamura K, Patterson RM, Viegas SF. J Hand Surg Am. 2001;26(6):1030-1035. doi:10.1053/jhsu.2001.28761", "lu": "résumé seulement (déjà écarté en M5, § 7.3) : l'axe de pronation-supination passe par la base du métacarpien (sauf CMC 3), mais les amplitudes du résumé ne sont pas attribuables articulation par articulation", "valeurs_citables": null}
+  ],
+  "consequence": "aucune butée d'arche n'est écrite ; beta 60-80 deg reste sans source, beta 90 deg reste au-delà de Buffi 2013 Table 1 (CMC 4 : 29 contre 8,44 deg ; CMC 5 : 37 contre 27,30 deg)"
+ }
+}

@@ -1,0 +1,221 @@
+{
+ "ticket": "FR3DV2-27",
+ "section": "docs/FR3DV2-27-arche-palmaire-methode.md § 17.3",
+ "script": "fr3d/blender/planche_oppositions_arche.py",
+ "blender": "4.5.9 LTS",
+ "nature": "rendu seul ; B5 non modifiée ; poses lues dans mesures_axes_publies.json",
+ "h2_trapeze_torsion_deg": 0.0,
+ "h2": "hypothèse",
+ "facteur_longueur": 1.0,
+ "px_par_cm": 83.11,
+ "echantillons": 64,
+ "b5_au_commit_artefact": "07173943b4de3b8da772e1285cb2bae0731839b6",
+ "arche_deg": {
+  "annulaire": 3.4399999999999995,
+  "auriculaire": 22.3
+ },
+ "oppositions": {
+  "index": {
+   "cas_mesure": "sans_arche",
+   "x": [
+    50.984,
+    8.413,
+    22.0,
+    25.363
+   ],
+   "pose": {
+    "doigts": {
+     "index": 50.984
+    },
+    "pouce": {
+     "cmc_flexion": 8.413,
+     "cmc_abduction": 22.0,
+     "flexion": 25.363
+    }
+   },
+   "residu_artefact_cm": 1e-06,
+   "residu_relu_cm": 2.3e-05,
+   "ecart_relecture_cm": 2.2e-05,
+   "exacte": true,
+   "face_a_face_deg": 84.88,
+   "arche_posee_deg_mesure": 0.0,
+   "pouce": [
+    14.969215082990772,
+    -9.242449505286089,
+    68.1855160607451
+   ],
+   "cible": [
+    14.96921443939209,
+    -9.242429733276367,
+    68.1855239868164
+   ],
+   "refus": null
+  },
+  "annulaire": {
+   "cas_mesure": "avec_arche",
+   "x": [
+    48.809,
+    21.5,
+    22.0,
+    24.22
+   ],
+   "pose": {
+    "doigts": {
+     "annulaire": 48.809
+    },
+    "pouce": {
+     "cmc_flexion": 21.5,
+     "cmc_abduction": 22.0,
+     "flexion": 24.22
+    }
+   },
+   "residu_artefact_cm": 1.324488,
+   "residu_relu_cm": 1.324493,
+   "ecart_relecture_cm": 5e-06,
+   "exacte": false,
+   "face_a_face_deg": 84.37,
+   "arche_posee_deg_mesure": 3.44,
+   "pouce": [
+    15.315860575582406,
+    -7.169427491296332,
+    68.421119277271
+   ],
+   "cible": [
+    14.388280868530273,
+    -6.226036071777344,
+    68.48350524902344
+   ],
+   "refus": null
+  },
+  "auriculaire": {
+   "cas_mesure": "avec_arche",
+   "x": [
+    44.712,
+    19.08,
+    22.0,
+    33.991
+   ],
+   "pose": {
+    "doigts": {
+     "auriculaire": 44.712
+    },
+    "pouce": {
+     "cmc_flexion": 19.08,
+     "cmc_abduction": 22.0,
+     "flexion": 33.991
+    }
+   },
+   "residu_artefact_cm": 1e-06,
+   "residu_relu_cm": 3.4e-05,
+   "ecart_relecture_cm": 3.3e-05,
+   "exacte": true,
+   "face_a_face_deg": 65.62,
+   "arche_posee_deg_mesure": 22.3,
+   "pouce": [
+    16.00634206291899,
+    -6.571933317348673,
+    69.22783680263993
+   ],
+   "cible": [
+    16.006362915039062,
+    -6.57196044921875,
+    69.22783660888672
+   ],
+   "refus": null
+  }
+ },
+ "suit_son_os": [
+  "doigts et pouce (B5.transformations)",
+  "rayons 4 et 5 : barre <d>_mc, femelles <d>_mcp_*, chaîne du doigt (rotation d'arche)",
+  "poignet B4 et début d'avant-bras, au repos"
+ ],
+ "ne_suit_pas": {
+  "FR2_sq_main_paume": "un bloc rigide de 8 sommets sur l'os main : suivre MC4 / MC5 demande de le découper ou de le déformer (géométrie de B5)",
+  "eminence_thenar": "absente de B5 : aucune pièce à faire suivre au 1er métacarpien"
+ },
+ "cadres": {
+  "paume": {
+   "centre": [
+    -7.867381453514099,
+    -69.5393807888031
+   ],
+   "taille_cm": [
+    10.544546937942506,
+    33.551532840728754
+   ]
+  },
+  "bout": {
+   "centre": [
+    7.867381453514099,
+    -36.6851601600647
+   ],
+   "taille_cm": [
+    10.544546937942506,
+    11.330509757995603
+   ]
+  }
+ },
+ "images": {
+  "opposition_index_paume": {
+   "rendu": true,
+   "fichier": "opposition_index_paume.png",
+   "vue": "paume",
+   "resolution": [
+    876,
+    2788
+   ],
+   "duree_s": 11.4
+  },
+  "opposition_index_bout": {
+   "rendu": true,
+   "fichier": "opposition_index_bout.png",
+   "vue": "bout",
+   "resolution": [
+    876,
+    942
+   ],
+   "duree_s": 4.2
+  },
+  "opposition_annulaire_paume": {
+   "rendu": true,
+   "fichier": "opposition_annulaire_paume.png",
+   "vue": "paume",
+   "resolution": [
+    876,
+    2788
+   ],
+   "duree_s": 11.3
+  },
+  "opposition_annulaire_bout": {
+   "rendu": true,
+   "fichier": "opposition_annulaire_bout.png",
+   "vue": "bout",
+   "resolution": [
+    876,
+    942
+   ],
+   "duree_s": 4.3
+  },
+  "opposition_auriculaire_paume": {
+   "rendu": true,
+   "fichier": "opposition_auriculaire_paume.png",
+   "vue": "paume",
+   "resolution": [
+    876,
+    2788
+   ],
+   "duree_s": 12.5
+  },
+  "opposition_auriculaire_bout": {
+   "rendu": true,
+   "fichier": "opposition_auriculaire_bout.png",
+   "vue": "bout",
+   "resolution": [
+    876,
+    942
+   ],
+   "duree_s": 5.1
+  }
+ },
+ "duree_totale_s": 49.1
+}

@@ -1,0 +1,20 @@
+{
+ "pose_pouce": {
+  "cmc_flexion": 26.5,
+  "cmc_abduction": 43.0,
+  "pouce_mcp": 50.42,
+  "pouce_ip": 20.12
+ },
+ "cmc5": [
+  14.67,
+  27.3,
+  4.12
+ ],
+ "recouvrement_88": {
+  "min_cm": 2.081,
+  "max_cm": 2.081,
+  "n_au_moins_1cm": 88,
+  "pose_min": "ipp0_ipd0"
+ },
+ "penetrations": []
+}

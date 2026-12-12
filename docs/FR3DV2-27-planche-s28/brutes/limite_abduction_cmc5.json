@@ -1,0 +1,34 @@
+{
+ "flexion_cmc5": 14.67,
+ "rotation_cmc5": 27.3,
+ "butee_abduction_cmc5_params": 4.12,
+ "limite_deg": 4.1277,
+ "premier_contact_deg": 4.1284,
+ "premieres_paires": {
+  "paume_annulaire / paume_auriculaire": 0.0
+ },
+ "au_dela": {
+  "4.1284": {
+   "paume_annulaire / paume_auriculaire": 0.0
+  },
+  "6": {
+   "paume_annulaire / paume_auriculaire": 0.0225
+  },
+  "7": {
+   "paume_annulaire / paume_auriculaire": 0.0571
+  },
+  "8": {
+   "paume_annulaire / paume_auriculaire": 0.1064
+  },
+  "9": {
+   "paume_annulaire / paume_auriculaire": 0.1677
+  },
+  "10": {
+   "paume_annulaire / paume_auriculaire": 0.2292
+  },
+  "11.37": {
+   "paume_annulaire / paume_auriculaire": 0.3138
+  }
+ },
+ "a_la_butee": {}
+}

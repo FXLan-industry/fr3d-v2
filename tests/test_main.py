@@ -24,6 +24,28 @@ ART = json.loads(CHEMIN.read_text(encoding="utf-8")) if CHEMIN.is_file() else No
 # compare à 5° − 0,01 (4,99°) — un choix contre l'arrondi flottant, pas un relâchement.
 TOLERANCE_MARGE_DEG = 0.01
 
+# FR3DV2-27 § 17.2 : ce que le test de pince contrôle, et d'où vient chaque borne. Une grandeur n'entre ici que si sa
+# butée a une source ; la rotation axiale totale du 1ᵉʳ métacarpien N'Y EST PAS : pas de source (§ 16.2).
+BUTEES_SOURCEES_PINCE = {
+    "pouce_cmc_flexion": "Cooney et al. 1981, JBJS Am 63(9) : 1371-1381, arc de flexion-extension 53°",
+    "pouce_cmc_abduction": "Cooney et al. 1981, JBJS Am 63(9) : 1371-1381, arc d'abduction-adduction 42°",
+}
+ROTATION_AXIALE_PAS_DE_SOURCE = ("rotation totale du 1er métacarpien (repère du trapèze) : mesurée, rapportée, SANS "
+                                 "BORNE — pas de source (Envelope 2015, doi:10.1115/1.4031117, ne publie ni maximum ni "
+                                 "arc ; l'arc de 17° de Cooney 1981 est mesuré contre le 3e métacarpien)")
+
+
+def echec_attendu(raison: str):
+    """`unittest.expectedFailure` qui PORTE SA RAISON dans le marqueur (`__echec_attendu__`), lisible par les tests et
+    par le rapport — FR3DV2-27 § 17.2."""
+    if not raison.strip():
+        raise ValueError("un échec attendu sans raison n'est pas un marqueur")
+
+    def deco(f):
+        f.__echec_attendu__ = raison
+        return unittest.expectedFailure(f)
+    return deco
+
 
 class TestProtocole(unittest.TestCase):
     def test_tolerance_de_la_methode(self):
@@ -176,7 +198,9 @@ class TestCollisions(unittest.TestCase):
         ex = cm.exclusions("L")
         self.assertIn(["FR2_os_majeur_p1.L", "FR2_os_majeur_p2.L"], ex)
         self.assertIn(["FR2_os_main.L", "FR2_os_pouce_mc.L"], ex)
-        self.assertEqual(len(ex), 4 * 3 + 3)
+        # FR3DV2-27 § 28.2 : + (auriculaire_mc, auriculaire_p1), l'axe de la MCP de l'auriculaire (MC5 os de B5)
+        self.assertIn(["FR2_os_auriculaire_mc.L", "FR2_os_auriculaire_p1.L"], ex)
+        self.assertEqual(len(ex), 4 * 3 + 3 + 1)
 
     def test_repos_sans_interpenetration(self):
         self.assertEqual(cm.interpenetrations(cm.poser(None)), [])
@@ -190,6 +214,97 @@ class TestCollisions(unittest.TestCase):
         # et 1,0 reste vu par les charnières qui ne sont pas compactes (MCP, IPP : chapes de 1,10)
         p = replace(B5.PARAMS, entraxe_doigts=1.0, charnieres_compactes=())
         self.assertTrue(cm.interpenetrations(cm.poser(None, "L", p)))
+
+    # FR3DV2-27 § 21 — le seuil toléré est écrit ICI (et dans cm.SEUIL_MANCHON_PLAQUE_CM ; les deux doivent être égaux).
+    SEUIL_MANCHON_PLAQUE_CM = 0.08
+    PAIRE_TOLEREE = ("paume", "pouce_cmc_manchon")
+    PIECES_CMC_SUR_MAIN = ("pouce_cmc_axe", "pouce_cmc_bras")   # l'articulation elle-même (cardan, dette § 10.6)
+
+    def test_main_pouce_mc_dans_le_coeur(self):
+        """FR3DV2-27 § 21 : la paire d'os main / pouce_mc est contrôlée PAR LE CONTRÔLE DU CŒUR (`cm.interpenetrations`),
+        comme les autres paires, aux poses du cœur de B5 (repos, poing, quatre coins de la CMC, pince et oppositions
+        annulaire / auriculaire aux trois longueurs). Toutes les paires de pièces des deux os sont mesurées
+        indépendamment (`collisions.profondeur`, cm), sauf l'axe et le bras de CMC (os main) contre pouce_mc :
+        l'articulation elle-même, comme le repère de CMC dans `pivot_mobile.exclusions` ; leurs contacts sont le
+        cardan, dette § 10.6, chiffrés dans la doc § 21. Chaque traversée mesurée doit être VUE par le contrôle du
+        cœur, sauf :
+
+        TOLÉRANCE EXPLICITE — `paume` / `pouce_cmc_manchon` jusqu'à 0,08 cm (SEUIL_MANCHON_PLAQUE_CM, écrit ci-dessus
+        et dans `cm`) : le manchon traverse la plaque de paume RIGIDE (0,03 à 0,08 cm mesurés, FR3DV2-27 § 20.4 / § 21),
+        en attendant la paume en trois zones. Au-delà du seuil, la traversée est une erreur du cœur.
+        QUAND LE TEST CESSE DE TOLÉRER : après le découpage de la paume, cette traversée doit être NULLE ; on retire
+        alors la tolérance (ici et dans `cm`) et ce test doit rester vert sans elle.
+
+        Le message d'échec porte, pour chaque paire, la pénétration maximale en cm et la pose où elle est atteinte."""
+        bp = B5.bornes_pouce()
+        poses = [("repos", None, B5.PARAMS), ("poing", cm.pose_poing(cm.poing("L")), B5.PARAMS)]
+        poses += [(f"coin CMC {fe:+g}/{aa:+g}", {"pouce": {"cmc_flexion": fe, "cmc_abduction": aa}}, B5.PARAMS)
+                  for fe in bp["cmc_flexion"] for aa in bp["cmc_abduction"]]
+        for k in (0.9, 1.0, 1.1):
+            p = B5.avec_longueur(B5.PARAMS.longueur_main * k)
+            poses.append((f"pince x{k}", cm.pose_pince(cm.resoudre_pince("L", p)), p))
+            poses += [(f"opposition {d} x{k}", cm.pose_pince(cm.resoudre_opposition(d, "L", p)), p)
+                      for d in cm.DOIGTS_OPPOSITION]
+        from fr3d.checks.collisions import profondeur
+        brut = lambda n: n.split("_sq_main_")[1][:-2]  # noqa: E731
+        seuil_code = getattr(cm, "SEUIL_MANCHON_PLAQUE_CM", None)
+        pire, non_vues, n = {}, [], 0
+        for nom, pose, p in poses:
+            posees = cm.poser(pose, "L", p)
+            vues = {x.split(" : ")[0] for x in cm.interpenetrations(posees)}
+            A = [(x, m) for x, o, m in posees if o == "FR2_os_main.L"]
+            Bm = [(x, m) for x, o, m in posees if o == "FR2_os_pouce_mc.L"]
+            for na, ma in A:
+                for nb, mb in Bm:
+                    if brut(na) in self.PIECES_CMC_SUR_MAIN:
+                        continue
+                    paire = tuple(sorted((brut(na), brut(nb))))
+                    n += 1
+                    if not collision(ma, mb):
+                        continue
+                    c = profondeur(ma, mb)
+                    if c >= pire.get(paire, (-1.0,))[0]:
+                        pire[paire] = (c, nom)
+                    toleree = (paire == self.PAIRE_TOLEREE and seuil_code == self.SEUIL_MANCHON_PLAQUE_CM
+                               and c <= self.SEUIL_MANCHON_PLAQUE_CM)
+                    if not toleree and f"{min(na, nb)} / {max(na, nb)}" not in vues:
+                        non_vues.append(f"{paire[0]} / {paire[1]} : {c:.3f} cm ({nom}) — non vue par cm.interpenetrations")
+        tableau = [f"{a} / {b} : max {c:.3f} cm ({pose})" for (a, b), (c, pose) in sorted(pire.items())]
+        self.assertGreater(n, 0)
+        self.assertEqual(non_vues, [], tableau)
+        self.assertEqual(seuil_code, self.SEUIL_MANCHON_PLAQUE_CM, tableau)
+        self.assertEqual(getattr(cm, "PIECES_CMC_SUR_MAIN", None), self.PIECES_CMC_SUR_MAIN)
+        # le comportement voulu : rien d'autre que la dette tolérée, et la dette sous son seuil
+        self.assertEqual([t for (a, b), t in zip(sorted(pire), tableau) if (a, b) != self.PAIRE_TOLEREE], [], tableau)
+        self.assertLessEqual(pire.get(self.PAIRE_TOLEREE, (0.0,))[0], self.SEUIL_MANCHON_PLAQUE_CM, tableau)
+
+    def test_rouge_seuil_du_manchon_mord(self):
+        """FR3DV2-27 § 21 : la tolérance est bornée, pas une exclusion déguisée. Au coin CMC +26,5 / +25 le manchon est à
+        0,024 cm dans la plaque : sous un seuil abaissé à 0,01 cm, le contrôle du cœur sort la ligne, avec ses cm.
+        FR3DV2-27 § 27.2 : la plaque est chanfreinée et le manchon n'y entre plus (0 sur tout le domaine) ; la preuve que
+        le seuil mord est faite sur la plaque d'AVANT le découpage (chanfrein ≈ 0, 10⁻³ cm), le seuil intact."""
+        # FR3DV2-27 § 30 : CMC 1 abaissée (u 2,0) et MC1 de Cao, le manchon n'entre plus dans la plaque d'avant non plus
+        # (0 sur la grille 11 × 13 du domaine) : la preuve est rejouée en mémoire dans la géométrie du pouce d'avant le
+        # § 30 (u 2,6, ligne de Buchholz) — le seuil reste intact.
+        # § 31.1 : avec le neutre et l'orientation axiale d'avant le § 31 aussi (37,6 / 23,8, 19,1).
+        p = replace(B5.PARAMS, chanfrein_paume_u_cm=1e-3, chanfrein_paume_v_cm=1e-3, cmc=(2.6, -3.7, 1.0),
+                    pouce_neutre_radial_deg=37.6, pouce_neutre_palmaire_deg=23.8, pouce_orientation_axiale_deg=19.1)
+        self.assertEqual(cm.interpenetrations(cm.poser({"pouce": {"cmc_flexion": 26.5, "cmc_abduction": 25.0}})), [])
+        ligne = B5.SEGMENTS_BUCHHOLZ["pouce"]
+        B5.SEGMENTS_BUCHHOLZ["pouce"] = B5.SEGMENTS_POUCE_BUCHHOLZ_1992
+        try:
+            posees = cm.poser({"pouce": {"cmc_flexion": 26.5, "cmc_abduction": 25.0}}, "L", p)
+        finally:
+            B5.SEGMENTS_BUCHHOLZ["pouce"] = ligne
+        self.assertEqual(cm.interpenetrations(posees), [])
+        seuil = cm.SEUIL_MANCHON_PLAQUE_CM
+        cm.SEUIL_MANCHON_PLAQUE_CM = 0.01
+        try:
+            x = cm.interpenetrations(posees)
+        finally:
+            cm.SEUIL_MANCHON_PLAQUE_CM = seuil
+        self.assertEqual(len(x), 1, x)
+        self.assertIn("FR2_sq_main_paume.L / FR2_sq_main_pouce_cmc_manchon.L : 0.024 cm > 0.01 cm", x[0])
 
     def test_rouge_exclusion_necessaire(self):
         """Au-delà de sa butée, une charnière se pénètre elle-même : c'est la paire exclue, mesurée comme butée."""
@@ -218,74 +333,149 @@ class TestPoingPince(unittest.TestCase):
             self.assertLess(s["face_a_face_deg"], 90.0)
             self.assertAlmostEqual(s["distance_bouts_cm"], cm.ECART_PINCE_CM, places=3)
 
+    # FR3DV2-27 § 32.1 : les deux témoins rouges ci-dessous sont écrits pour le partage F / E 26,5 / 26,5 et y sont
+    # REJOUÉS (`_BUTEES_S31`). Avec 35 / 18, la flexion de CMC suffit : sans flexion du pouce, pince ok, exacte, face à
+    # face 82,38° (CMC 27,11 / 18,80) ; sans rotation axiale, ok, exacte, 84,50° (CMC 30,0 / 9,33). À 26,5 / 26,5 :
+    # 83,71° non exacte, et 91,04° (rouges). Constat écrit au § 32.1, à trancher.
+    _BUTEES_S31 = (("flexion", 26.5), ("extension", 26.5), ("abduction", 43.0), ("adduction", 17.0))
+
     def test_rouge_pouce_sans_flexion(self):
-        p = replace(B5.PARAMS, butee_pouce=(("pouce_mcp", 2.0), ("pouce_ip", 2.0)))
+        p = replace(B5.PARAMS, butee_pouce=(("pouce_mcp", 2.0), ("pouce_ip", 2.0)), butees_cmc=self._BUTEES_S31)
         self.assertFalse(cm.resoudre_pince("L", p)["ok"])
 
     def test_rouge_pince_par_le_cote_sans_pronation(self):
-        """FR3DV2-26 § 10.7, § 11.6 : sans aucune rotation axiale du métacarpien (ni pronation couplée, ni orientation
-        axiale), la pince exacte touche par le côté (107,8°). (Avec l'orientation axiale estimée seule, elle est en face,
-        81,98° : § 11.6.)"""
-        p = replace(B5.PARAMS, pronation_par_flexion=0.0, pronation_par_abduction=0.0, pouce_orientation_axiale_deg=0.0)
+        """FR3DV2-26 § 10.7, § 11.6 : sans aucune rotation axiale du métacarpien (ni couplage, ni orientation axiale),
+        la pince exacte touche par le côté. FR3DV2-27 § 16.3 : « sans couplage » = les axes de Crisco ramenés dans le plan
+        articulaire du trapèze (élévations nulles, `cm.sans_couplage`)."""
+        p = cm.sans_couplage(replace(B5.PARAMS, pouce_orientation_axiale_deg=0.0, butees_cmc=self._BUTEES_S31))
         s = cm.resoudre_pince("L", p)
         self.assertTrue(s["exacte"], s)
         self.assertGreaterEqual(s["face_a_face_deg"], 90.0, s)
         self.assertFalse(s["ok"], s)
 
     def test_pince_dans_les_butees(self):
+        """FR3DV2-27 § 17.2 : la pince est contrôlée sur ce qui est SOURCÉ, et dit ce qui ne l'est pas.
+
+        CONTRÔLÉ (sourcé, `BUTEES_SOURCEES_PINCE`) : les butées de FLEXION-EXTENSION et d'ABDUCTION-ADDUCTION de la CMC
+        (arcs de Cooney et al. 1981) — chaque angle de la pince rendue est dans son domaine, ET le contrôle mord : le même
+        angle porté 1° au-delà de chacune des quatre butées est signalé par `controle_pince_dans_butees`. Avec eux, le
+        reste du contrat (pince exacte, MCP / IP du pouce, index, sans interpénétration).
+
+        MESURÉ, RAPPORTÉ, SANS BORNE : la rotation totale du 1ᵉʳ métacarpien (repère du trapèze, conjointe aux axes de
+        Crisco 2015). PAS DE SOURCE (§ 16.2 : l'Envelope 2015 ne publie ni maximum ni arc ; l'arc de 17° de Cooney est
+        mesuré contre le 3ᵉ métacarpien). Sa valeur est écrite dans le rapport de test (stderr) à chaque longueur ; le
+        test vérifie qu'elle est mesurée (nombre fini), et qu'aucune borne ne lui est attribuée en douce.
+
+        Le test ne peut pas passer en ne vérifiant rien : si une grandeur sourcée n'a pas de domaine fini, ou si le
+        contrôle ne signale pas l'angle porté au-delà de sa butée, il échoue."""
         for k in (0.9, 1.0, 1.1):
             p = B5.avec_longueur(B5.PARAMS.longueur_main * k)
             s = cm.resoudre_pince("L", p)
+            self.assertTrue(s["exacte"], (k, s))
+            dom = cm.domaines(p)
+            ang = cm.angles_de_pose(cm.pose_pince(s), p)
+            # 1. ce qui est sourcé : chaque grandeur a un domaine fini, l'angle y est, et le contrôle mord au-delà
+            controlees = [q for q in BUTEES_SOURCEES_PINCE
+                          if q in dom and all(math.isfinite(b) for b in dom[q]) and dom[q][0] < dom[q][1]]
+            self.assertEqual(controlees, list(BUTEES_SOURCEES_PINCE),
+                             f"x{k} : contrôle sans grandeur sourcée — le test ne vérifierait rien")
+            cle_sol = {"pouce_cmc_flexion": "cmc_flexion_deg", "pouce_cmc_abduction": "cmc_abduction_deg"}
+            for q in controlees:
+                lo, hi = dom[q]
+                self.assertTrue(lo <= ang[q] <= hi, f"x{k} : {q} = {ang[q]:.3f}° hors de [{lo} ; {hi}]° "
+                                                    f"({BUTEES_SOURCEES_PINCE[q]})")
+                for hors in (hi + 1.0, lo - 1.0):
+                    e = cm.controle_pince_dans_butees(dict(s, **{cle_sol[q]: hors}), p)
+                    self.assertTrue(any(x.startswith(q) for x in e),
+                                    f"x{k} : {q} = {hors}° non signalé — le contrôle ne mord pas ({e})")
+            # 2. le reste du contrat : tous les angles bornés de la pose dans leurs butées, sans interpénétration
             self.assertEqual(cm.controle_pince_dans_butees(s, p), [], (k, s))
             self.assertEqual(cm.interpenetrations(cm.poser(cm.pose_pince(s), "L", p)), [], k)
+            # 3. ce qui n'est PAS sourcé : la rotation totale du 1er métacarpien — pas de source, donc pas de borne
+            rax = ang["pouce_cmc_rotation_axiale"]
+            self.assertTrue(math.isfinite(rax), f"x{k} : rotation axiale non mesurée ({rax})")
+            self.assertIsNone(p.butee_rotation_axiale_deg, ROTATION_AXIALE_PAS_DE_SOURCE)
+            self.assertNotIn("pouce_cmc_rotation_axiale", dom, ROTATION_AXIALE_PAS_DE_SOURCE)
+            self.assertNotIn("pouce_cmc_rotation_axiale", BUTEES_SOURCEES_PINCE, ROTATION_AXIALE_PAS_DE_SOURCE)
+            print(f"\n[test_pince_dans_les_butees] x{k} : rotation totale du 1er métacarpien = {rax:.3f}° "
+                  f"(repère du trapèze, > 0 = interne) — sans borne : pas de source ; contrôlé (sourcé) : "
+                  f"CMC flexion {ang['pouce_cmc_flexion']:.3f}° dans {dom['pouce_cmc_flexion']}, "
+                  f"abduction {ang['pouce_cmc_abduction']:.3f}° dans {dom['pouce_cmc_abduction']}",
+                  file=sys.stderr)
+
+    def test_rouge_pince_sans_grandeur_sourcee(self):
+        """§ 17.2 : le test de pince ne passe pas en ne vérifiant rien. Domaine de CMC vidé de ses bornes (infinies) :
+        la grandeur n'est plus contrôlée, la liste des grandeurs sourcées effectivement contrôlées ne couvre plus
+        `BUTEES_SOURCEES_PINCE` — c'est le cas que le test refuse."""
+        dom = dict(cm.domaines(), pouce_cmc_abduction=(-math.inf, math.inf))
+        controlees = [q for q in BUTEES_SOURCEES_PINCE
+                      if q in dom and all(math.isfinite(b) for b in dom[q]) and dom[q][0] < dom[q][1]]
+        self.assertNotEqual(controlees, list(BUTEES_SOURCEES_PINCE))
 
 
 class TestPronation(unittest.TestCase):
-    """FR3DV2-26 § 10.7 : la pronation du pouce est une loi de couplage de la CMC, pas un degré de liberté."""
+    """FR3DV2-27 § 16.3 : la rotation axiale du pouce n'est ni un degré de liberté ni une loi — elle est conjointe aux
+    deux axes de Crisco 2015 (leur élévation hors du plan du trapèze) et lue dans le repère du trapèze."""
 
     def test_nulle_au_neutre(self):
-        self.assertEqual(B5.pronation_cmc(0.0, 0.0), 0.0)
+        self.assertEqual(B5.rotation_axiale_cmc(0.0, 0.0), 0.0)
         T = B5.transformations(None)["pouce_mc"]
-        p0 = replace(B5.PARAMS, pronation_par_flexion=0.0, pronation_par_abduction=0.0)
-        T0 = B5.transformations(None, p0)["pouce_mc"]
+        T0 = B5.passage_construction_neutre()
         for i in range(3):
             for j in range(3):
                 self.assertAlmostEqual(T.R[i][j], T0.R[i][j], places=12)
 
     def test_fonction_des_deux_axes(self):
-        p = B5.PARAMS
-        self.assertNotEqual(B5.pronation_cmc(10.0, 0.0), 0.0)
-        self.assertNotEqual(B5.pronation_cmc(0.0, 10.0), 0.0)
-        self.assertAlmostEqual(B5.pronation_cmc(10.0, 10.0),
-                               10.0 * p.pronation_par_flexion + 10.0 * p.pronation_par_abduction)
+        """Sens publié (Envelope 2015, Results ; Crisco 2015 JHSA, Discussion) : flexion ET abduction -> interne,
+        extension et adduction -> externe."""
+        self.assertGreater(B5.rotation_axiale_cmc(10.0, 0.0), 0.0)
+        self.assertGreater(B5.rotation_axiale_cmc(0.0, 10.0), 0.0)
+        self.assertLess(B5.rotation_axiale_cmc(-10.0, 0.0), 0.0)
+        self.assertLess(B5.rotation_axiale_cmc(0.0, -10.0), 0.0)
 
+    # FR3DV2-27 § 34.4 (clôture) : GARDÉ — protège la dette « borne de rotation axiale sans source » (§ 16.2).
+    @echec_attendu("borne de rotation sans source")
     def test_borne_atteinte_dans_les_butees(self):
-        """Le maximum de |pronation| sur le domaine admissible de la CMC est la borne publiée (§ 10.7)."""
+        """Le maximum de |rotation axiale| sur le domaine admissible de la CMC tient dans la borne publiée.
+
+        ÉCHEC ATTENDU — FR3DV2-27 § 16.5 : DDL bloquant = la rotation axiale conjointe des axes de Crisco (pas un DDL du
+        solveur), lue dans le repère du trapèze : son maximum sur le domaine de la CMC (grille de 0,5°) est 22,50° au
+        coin flexion 26,5° / abduction 27° (−12,68° au coin extension / adduction) ; BORNE : PAS DE SOURCE (§ 16.2 — l'Envelope 2015 ne publie ni maximum ni
+        arc de rotation interne-externe ; l'arc de 17° de Cooney 1981 est mesuré contre le 3ᵉ métacarpien, pas le
+        trapèze). Le test échoue faute de borne, il ne passe pas faute de borne."""
         bp = B5.bornes_pouce()
-        m = max(abs(B5.pronation_cmc(f, a)) for f in bp["cmc_flexion"] for a in bp["cmc_abduction"])
-        self.assertAlmostEqual(m, B5.pronation_max(), places=9)
-        self.assertLessEqual(m, B5.PARAMS.butee_pronation_deg + 1e-9)
+        (f0, f1), (a0, a1) = bp["cmc_flexion"], bp["cmc_abduction"]
+        m = max(abs(B5.rotation_axiale_cmc(f0 + 0.5 * i, a0 + 0.5 * j))
+                for i in range(int((f1 - f0) / 0.5) + 1) for j in range(int((a1 - a0) / 0.5) + 1))
+        self.assertIsNotNone(B5.PARAMS.butee_rotation_axiale_deg, f"max {m:.2f}° : pas de borne publiée")
+        self.assertLessEqual(m, B5.PARAMS.butee_rotation_axiale_deg + 1e-9)
+
+    def test_raison_dans_le_marqueur(self):
+        """§ 17.2 : l'échec attendu porte sa raison DANS le marqueur, et il est bien un échec attendu."""
+        f = TestPronation.test_borne_atteinte_dans_les_butees
+        self.assertEqual(getattr(f, "__echec_attendu__", None), "borne de rotation sans source")
+        self.assertTrue(getattr(f, "__unittest_expecting_failure__", False))
 
     def test_pas_un_degre_de_liberte(self):
-        """Aucune pose ne choisit la pronation : la donner lève une erreur ; le solveur a 4 inconnues."""
+        """Aucune pose ne choisit la rotation axiale : la donner lève une erreur ; le solveur a 4 inconnues."""
         with self.assertRaises(ValueError):
             B5.transformations({"pouce": {"cmc_flexion": 0.0, "cmc_abduction": 0.0, "pronation": 10.0}})
         self.assertEqual(len(cm.bornes_pince()), 4)
         self.assertNotIn("pouce_pronation", {m.nom for m in B5.MOUVEMENTS})
 
-    def test_le_bout_du_pouce_droit_ne_depend_pas_de_la_pronation(self):
-        """Pouce droit (MCP = IP = 0) : son bout est sur l'axe propre du métacarpien, la pronation ne le déplace pas
-        (pourquoi elle ne change pas le résidu de test_rouge_pouce_sans_flexion, § 11)."""
-        pose = {"pouce": {"cmc_flexion": 12.0, "cmc_abduction": -7.0, "flexion": 0.0}}
-        p0 = replace(B5.PARAMS, pronation_par_flexion=0.0, pronation_par_abduction=0.0)
-        a, b = cm.bouts(pose)["pouce"], cm.bouts(pose, "L", p0)["pouce"]
-        for i in range(3):
-            self.assertAlmostEqual(a[i], b[i], places=9)
+    def test_plus_de_loi_de_couplage(self):
+        """§ 16.3 : aucune trace de la loi ψ = kf · φ + ka · α (ni coefficients, ni fonction, ni borne de Cooney)."""
+        for nom in ("pronation_par_flexion", "pronation_par_abduction", "butee_pronation_deg"):
+            self.assertFalse(hasattr(B5.PARAMS, nom), nom)
+        for nom in ("pronation_cmc", "pronation_max"):
+            self.assertFalse(hasattr(B5, nom), nom)
 
 
 class TestNeutreCMC(unittest.TestCase):
     """FR3DV2-26 § 10.8 : le neutre de la CMC du pouce est la pose de construction du maillage, mesurée."""
 
+    # FR3DV2-27 § 31.1 : neutre remesuré dans la géométrie du § 30 (31,70 / 22,34° -> 31,7 / 22,3) : le test repasse
+    # (marqueur du § 30.4 retiré).
     def test_neutre_mesure(self):
         """Le neutre de B5 est la mesure (`fr3d.checks.neutre_cmc`) arrondie au dixième de degré — mesure faite avec la
         géométrie de son recalage (`recalage_main_b5.json`, longueur de main 17,2333). FR3DV2-29 passe 2 (§ 10.6) : P1
@@ -297,37 +487,42 @@ class TestNeutreCMC(unittest.TestCase):
         self.assertAlmostEqual(B5.PARAMS.pouce_neutre_radial_deg, m["radial_deg"], delta=0.05)
         self.assertAlmostEqual(B5.PARAMS.pouce_neutre_palmaire_deg, m["palmaire_deg"], delta=0.05)
 
-    def test_rouge_ancien_neutre_n_est_pas_la_mesure(self):
-        from fr3d.checks import neutre_cmc
-        m = neutre_cmc.mesurer()
-        self.assertGreater(abs(15.0 - m["radial_deg"]), 20.0)
+    # FR3DV2-27 § 34.4 (clôture) : trois échecs attendus RETIRÉS, ils ne protégeaient plus rien —
+    # `test_rouge_ancien_neutre_n_est_pas_la_mesure` (témoin de l'ancien neutre 15°, remplacé deux fois ; le neutre en
+    # vigueur, 31,7 / 22,3, est verrouillé par `test_neutre_mesure`) ; `test_partage_des_arcs_autour_du_neutre` (partage
+    # égal F / E et arc 40-45° : remplacés par les décisions 35 / 18 et 43 / 17, arc 60°, verrouillées par
+    # `test_marge_lue_sur_la_pince_retenue` et `test_eventail` ; borne de rotation : `test_arc_de_pronation_de_cooney`) ;
+    # `test_partage_abduction_25_17_regle_stricte_sans_loi` (règle A0 + 5 = 25° abandonnée pour 43°, « mesure photo
+    # Tony, arc publié 42° (Cooney 1981) dépassé »). Le code est dans l'historique (`527c9f6`).
 
-    def test_partage_des_arcs_autour_du_neutre(self):
-        """Flexion-extension : arc de Cooney partagé également (§ 10.8). Abduction-adduction (§ 10.10) : 45° au plus,
-        plus d'amplitude du côté de l'abduction palmaire, adduction ≥ 7,5° (recalage −2,5° + 5° de marge)."""
-        p = B5.PARAMS
-        self.assertEqual(p.butee_cmc("flexion"), p.butee_cmc("extension"))
-        self.assertTrue(50.0 <= 2 * p.butee_cmc("flexion") <= 60.0)
-        arc = p.butee_cmc("abduction") + p.butee_cmc("adduction")
-        self.assertTrue(40.0 <= arc <= 45.0, arc)
-        self.assertGreater(p.butee_cmc("abduction"), p.butee_cmc("adduction"))
-        self.assertGreaterEqual(p.butee_cmc("adduction"), 7.5)
-        # la borne de pronation est le maximum de la loi sur les butées, arrondi au degré supérieur (§ 10.7)
-        self.assertEqual(p.butee_pronation_deg, math.ceil(B5.pronation_max() - 1e-9))
-
+    @unittest.skipUnless(shutil.which("git") and shutil.which("tar"), "git / tar absents")
     def test_signe_de_crisco_par_le_cote(self):
         """HISTORIQUE (§ 11.5, § 11.6) : avec le neutre mesuré, les axes obliques de Hollister et l'orientation axiale
         estimée, le signe de Crisco donnait à × 0,9 une pince exacte mais pas en face (90,03°), le chiffre qui avait fait
-        garder le signe inversé. Épinglé sur ce modèle-là : arc d'abduction ±21°, solveur sans marge (pince cherchée
-        jusque sur les butées). Depuis le § 10.11, le signe de Crisco est celui du code (décision de Pepper).
-        FR3DV2-29 passe 2 : épinglé aussi sur la longueur de main de ce modèle-là (17,2333, avant P1)."""
-        p = replace(B5.PARAMS, longueur_main=17.2333, facteurs_doigts=(),
-                    pronation_par_flexion=0.5, butee_pronation_deg=24.0,
-                    butees_cmc=(("flexion", 26.5), ("extension", 26.5), ("abduction", 21.0), ("adduction", 21.0)))
-        p = B5.avec_longueur(p.longueur_main * 0.9, p)
-        s = cm.resoudre_pince("L", p, marge_cmc_deg=0.0)
-        self.assertTrue(s["exacte"], s)
-        self.assertGreaterEqual(s["face_a_face_deg"], 90.0, s)
+        garder le signe inversé. Épinglé sur ce modèle-là : arc d'abduction ±21°, solveur sans marge, longueur 17,2333,
+        loi kf = ka = 0,5. FR3DV2-27 § 16.3 : la loi et les axes de Hollister ont quitté B5 — le modèle est rejoué sur le
+        code de `6a06645` (dernier commit qui les porte), comme `test_opposition_21c6769`."""
+        code = ("from dataclasses import replace\n"
+                "from fr3d.articulations import b5_main as B5\n"
+                "from fr3d.checks import main as cm\n"
+                "p = replace(B5.PARAMS, longueur_main=17.2333, facteurs_doigts=(), pronation_par_flexion=0.5, "
+                "pronation_par_abduction=0.5, butee_pronation_deg=24.0, butees_cmc=(('flexion', 26.5), "
+                "('extension', 26.5), ('abduction', 21.0), ('adduction', 21.0)))\n"
+                "p = B5.avec_longueur(p.longueur_main * 0.9, p)\n"
+                "s = cm.resoudre_pince('L', p, marge_cmc_deg=0.0)\n"
+                "print(s['exacte'], s['face_a_face_deg'])\n")
+        with tempfile.TemporaryDirectory() as d:
+            arch = Path(d) / "a.tar"
+            r = subprocess.run(["git", "-C", str(RACINE), "archive", "-o", str(arch), "6a06645", "fr3d"],
+                               capture_output=True)
+            if r.returncode:
+                self.skipTest("commit 6a06645 absent")
+            subprocess.run(["tar", "-xf", arch.name], cwd=d, check=True)
+            r = subprocess.run([sys.executable, "-c", code], cwd=d, capture_output=True, text=True)
+        self.assertEqual(r.returncode, 0, r.stderr[-2000:])
+        exacte, face = r.stdout.split()[-2:]
+        self.assertEqual(exacte, "True", r.stdout)
+        self.assertGreaterEqual(float(face), 90.0, r.stdout)
 
 
 class TestSigneDeCrisco(unittest.TestCase):
@@ -336,36 +531,40 @@ class TestSigneDeCrisco(unittest.TestCase):
 
     def test_trajectoire_d_opposition_signe_de_crisco(self):
         """Du neutre à la pince retenue (× 1,0) : la pronation croît, la pronation améliore le face à face de plus en plus,
-        et mieux que le signe contraire (`controle_trajectoire_opposition`)."""
-        self.assertGreater(B5.PARAMS.pronation_par_flexion, 0.0)
-        self.assertGreater(B5.PARAMS.pronation_par_abduction, 0.0)
+        et mieux que le signe contraire (`controle_trajectoire_opposition`). FR3DV2-27 § 16.3 : le signe est celui des
+        élévations publiées (FE +21° proximale, AA −25° distale pour l'axe de l'adduction : Crisco 2015 JHSA)."""
+        self.assertEqual(B5.PARAMS.axe_crisco_fe[:2], (117.0, 21.0))
+        self.assertEqual(B5.PARAMS.axe_crisco_aa[:2], (-4.0, -25.0))
         s = cm.resoudre_pince("L")
         traj = cm.trajectoire_opposition(s)
         self.assertEqual(len(traj), cm.PAS_TRAJECTOIRE + 1)
         self.assertEqual(cm.controle_trajectoire_opposition(traj), [], traj)
 
     def test_rouge_signe_contraire_a_la_litterature(self):
-        """Le verrou échoue si la loi reprend le signe inversé (k_f = −0,5) : sur sa propre trajectoire d'opposition, le
-        signe de Crisco tourne mieux la pulpe vers l'index."""
-        p = replace(B5.PARAMS, pronation_par_flexion=-0.5)
+        """Le verrou échoue si le couplage prend le signe contraire (élévations des deux axes changées de signe,
+        `cm.couplage_contraire`) : sur sa propre trajectoire d'opposition, le signe publié tourne mieux la pulpe."""
+        p = cm.couplage_contraire(B5.PARAMS)
         s = cm.resoudre_pince("L", p)
         e = cm.controle_trajectoire_opposition(cm.trajectoire_opposition(s, p))
         self.assertTrue(any("signe contraire tourne mieux" in x for x in e), e)
 
     def test_rouge_trajectoire_sans_pronation(self):
-        """Sans loi (k_f = k_a = 0), la pronation ne croît pas et n'améliore rien : le verrou échoue."""
-        p = replace(B5.PARAMS, pronation_par_flexion=0.0, pronation_par_abduction=0.0)
+        """Sans couplage (axes dans le plan du trapèze, `cm.sans_couplage`), le verrou échoue."""
+        p = cm.sans_couplage(B5.PARAMS)
         traj = cm.trajectoire_opposition({"t_index_deg": 50.0, "cmc_flexion_deg": 10.0, "cmc_abduction_deg": 15.0,
                                           "flexion_pouce_deg": 30.0}, p)
         e = cm.controle_trajectoire_opposition(traj)
-        self.assertTrue(any("pronation non croissante" in x for x in e), e)
+        self.assertTrue(e, traj)
 
     def test_marge_lue_sur_la_pince_retenue(self):
         """§ 10.11, critère 1 : la pince retenue garde au moins `MARGE_BUTEES_CMC_DEG` sur chacune des quatre butées
         anatomiques de la CMC, aux trois longueurs, et les butées anatomiques sont celles du partage du § 10.12
-        (27 / 18°, ±26,5° ; le partage 24 / 21° du signe inversé n'est plus à reprendre)."""
+        (27 / 18°, ±26,5° ; le partage 24 / 21° du signe inversé n'est plus à reprendre) ; FR3DV2-27 § 18.1 : 25 / 17°
+        (règle stricte sans loi)."""
+        # § 27.1 : abduction 43° (Pepper, pose 2) ; était 25° (§ 18.1). § 32.1 : partage F / E 35 / 18 (Pepper) ;
+        # était 26,5 / 26,5 (HYP-PARTAGE-FE)
         self.assertEqual(dict(B5.PARAMS.butees_cmc),
-                         {"flexion": 26.5, "extension": 26.5, "abduction": 27.0, "adduction": 18.0})
+                         {"flexion": 35.0, "extension": 18.0, "abduction": 43.0, "adduction": 17.0})
         for k in (0.9, 1.0, 1.1):
             p = B5.avec_longueur(B5.PARAMS.longueur_main * k)
             s = cm.resoudre_pince("L", p)
@@ -387,8 +586,9 @@ class TestAxesHollister(unittest.TestCase):
     et orientation axiale du métacarpien estimée par la pulpe."""
 
     def test_axes_obliques_et_non_concourants(self):
+        """HISTORIQUE depuis FR3DV2-27 § 16.3 : `axes_cmc_hollister` (les axes de B5 jusqu'au § 15)."""
         p = B5.PARAMS
-        a = B5.axes_cmc(p)
+        a = B5.axes_cmc_hollister(p)
         ang = math.degrees(math.acos(sum(a["fe"][k] * a["aa"][k] for k in range(3))))
         self.assertAlmostEqual(ang, -p.cmc_torsion_deg, places=9)
         self.assertNotAlmostEqual(ang, 90.0, delta=5.0)
@@ -406,10 +606,11 @@ class TestAxesHollister(unittest.TestCase):
         fe, aa = scale(r["w"], -1.0), unit(cross(t_n, r["w"]))
 
         def ancien(f, a_):
-            return B5.rot(C, fe, f).apres(B5.rot(C, aa, a_)).apres(B5.rot(C, t_n, B5.pronation_cmc(f, a_, p)))
+            return B5.rot(C, fe, f).apres(B5.rot(C, aa, a_))
         anc = ancien(12.0, -7.0).apres(B5.rot(C, fe, B5.cmc_de_construction(p)[0]).apres(
             B5.rot(C, aa, B5.cmc_de_construction(p)[1])).inverse())
-        T = B5.transformations({"pouce": {"cmc_flexion": 12.0, "cmc_abduction": -7.0}}, p)["pouce_mc"]
+        # HISTORIQUE (§ 16.3) : les axes de Hollister ramenés au § 10.8, sans loi
+        T = B5.rigide_cmc(12.0, -7.0, p, B5.axes_cmc_hollister(p)).apres(B5.passage_construction_neutre(p))
         for i in range(3):
             for j in range(3):
                 self.assertAlmostEqual(T.R[i][j], anc.R[i][j], places=12)
@@ -421,6 +622,7 @@ class TestAxesHollister(unittest.TestCase):
         C = B5.local(B5.PARAMS.cmc)
         self.assertGreater(math.dist(T.point(C), C), 0.05)
 
+    # FR3DV2-27 § 31.1 : réestimée avec le neutre remesuré (21,05° -> 21,0) : le test repasse (marqueur retiré).
     def test_orientation_axiale_estimee(self):
         """L'orientation axiale de B5 est l'estimation par la pulpe (`orientation_axiale_cmc`), arrondie au dixième."""
         from fr3d.checks import orientation_axiale_cmc
@@ -429,7 +631,7 @@ class TestAxesHollister(unittest.TestCase):
         self.assertLess(e["incertitude_lecture_deg"], 5.0)
 
     def test_orientation_axiale_pas_un_degre_de_liberte(self):
-        """Un terme constant de la loi de couplage : aucune pose ne la donne, le solveur garde 4 inconnues."""
+        """Une constante de la pose neutre : aucune pose ne la donne, le solveur garde 4 inconnues."""
         self.assertEqual(len(cm.bornes_pince()), 4)
         self.assertNotIn("pouce_orientation_axiale", {m.nom for m in B5.MOUVEMENTS})
 
@@ -479,6 +681,9 @@ class TestOppositions(unittest.TestCase):
         with self.assertRaises(ValueError):
             cm.resoudre_opposition("pouce")
 
+    # FR3DV2-27 § 34.4 (clôture) : les deux échecs attendus ci-dessous sont GARDÉS — ils protègent la dette du contrat
+    # d'opposition du SOLVEUR de B5 seul (sans arche ni pivot) aux trois longueurs ; les poses retenues (pose 2, pose
+    # figée) sont vérifiées ailleurs, ce contrat-ci reste non tenu.
     @unittest.expectedFailure
     def test_opposition_pouce_annulaire_aux_trois_longueurs(self):
         """ÉCHEC ATTENDU — FR3DV2-27 « Arche palmaire et mobilité des métacarpiens 4 et 5 » (§ 10.11, décision de
@@ -495,12 +700,171 @@ class TestOppositions(unittest.TestCase):
         quel ; un succès est un échec de la suite : à signaler."""
         self._contrat("auriculaire")
 
+    def test_tableau_des_issues_d_opposition(self):
+        """Build « B5 5 bis » : le tableau couvre les six cas ; seul (annulaire, × 1.1) est exigé atteint (arche de MC5,
+        FR3DV2-27, run CI 48933853893) ; les deux sens d'écart sont des erreurs, un cas absent aussi."""
+        cas = {(d, k) for d in cm.DOIGTS_OPPOSITION for k in cm.LONGUEURS_OPPOSITION}
+        self.assertEqual(set(cm.OPPOSITIONS_ATTEINTES), cas)
+        self.assertEqual([c for c, v in cm.OPPOSITIONS_ATTEINTES.items() if v], [("annulaire", 1.1)])
+        self.assertIsNone(cm.ecart_opposition_attendue("annulaire", 1.1, []))
+        self.assertIn("NON ATTEINTE", cm.ecart_opposition_attendue("annulaire", 1.1, ["non atteinte (résidu 1 cm)"]))
+        self.assertIsNone(cm.ecart_opposition_attendue("auriculaire", 1.0, ["non atteinte (résidu 1 cm)"]))
+        self.assertIn("succès inattendu", cm.ecart_opposition_attendue("auriculaire", 1.0, []))
+        self.assertIn("absent", cm.ecart_opposition_attendue("annulaire", 1.2, []))
+
+    def test_opposition_pouce_annulaire_atteinte_a_1_1(self):
+        """Atteinte EXIGÉE (FR3DV2-27, arche de MC5) : pouce -> annulaire, main × 1.1, contrat complet tenu."""
+        p = B5.avec_longueur(B5.PARAMS.longueur_main * 1.1)
+        s = cm.resoudre_opposition("annulaire", "L", p)
+        self.assertEqual(cm.controle_opposition(s, p), [], s)
+
     def _contrat(self, d):
         for k in (0.9, 1.0, 1.1):
             p = B5.avec_longueur(B5.PARAMS.longueur_main * k)
             s = cm.resoudre_opposition(d, "L", p)
             self.assertEqual(cm.controle_opposition(s, p), [],
                              f"FR3DV2-27 (arche palmaire, métacarpiens 4 et 5) : pouce -> {d}, × {k}, {s}")
+
+
+class TestDomaineArche(unittest.TestCase):
+    """FR3DV2-27 § 1.3, décision 2 (§ 4), écart § 7.8 point 2 : l'angle d'arche entre dans `domaines` (butée
+    anatomique) et dans le domaine de recherche réduit de sa marge de 5° (`bornes_arche`) ; une pose d'arche hors de sa
+    butée, ou sans butée, échoue au contrôle ; la butée « il faut » de M2 sort du domaine, pas d'un + 5° à la main."""
+
+    BUTEES = {"annulaire": 29.0, "auriculaire": 37.0}
+
+    def test_domaines_porte_l_angle_d_arche(self):
+        dom = cm.domaines(B5.PARAMS, self.BUTEES)
+        self.assertEqual(dom["annulaire_arche"], (0.0, 29.0))
+        self.assertEqual(dom["auriculaire_arche"], (0.0, 37.0))
+        # sans butée d'arche, `domaines` est celui d'aujourd'hui (aucune clé d'arche)
+        self.assertEqual(cm.domaines(B5.PARAMS), {k: v for k, v in dom.items() if not k.endswith("_arche")})
+
+    def test_marge_d_arche_appliquee_par_le_domaine(self):
+        """La marge de la CMC du pouce (5°), retirée du côté de la butée seulement (§ 13.1 : le côté zéro reste à 0)."""
+        self.assertEqual(cm.MARGE_BUTEES_ARCHE_DEG, cm.MARGE_BUTEES_CMC_DEG)
+        self.assertEqual(cm.MARGE_BUTEES_ARCHE_DEG, 5.0)
+        self.assertEqual(cm.bornes_arche(self.BUTEES), {"annulaire": (0.0, 24.0), "auriculaire": (0.0, 32.0)})
+
+    def test_marge_du_seul_cote_de_la_butee(self):
+        """FR3DV2-27 § 13.1 : la marge protège la butée qu'on approche, pas le côté zéro (la position de repos, sans
+        butée à protéger). Générique : un rayon quelconque, les butées sources des deux CMC (8,44° et 27,30°)."""
+        self.assertEqual(cm.bornes_arche({"rayon": 8.44})["rayon"], (0.0, 8.44 - cm.MARGE_BUTEES_ARCHE_DEG))
+        self.assertEqual(cm.bornes_arche({"rayon": 27.30})["rayon"], (0.0, 27.30 - cm.MARGE_BUTEES_ARCHE_DEG))
+        for b in (8.44, 27.30, cm.MARGE_BUTEES_ARCHE_DEG):
+            lo, hi = cm.bornes_arche({"rayon": b})["rayon"]
+            self.assertEqual(lo, 0.0)
+            self.assertLessEqual(lo, hi, b)
+        self.assertAlmostEqual(cm.bornes_arche({"rayon": 8.44})["rayon"][1], 3.44, places=9)
+        self.assertAlmostEqual(cm.bornes_arche({"rayon": 27.30})["rayon"][1], 22.30, places=9)
+
+    def test_rouge_butee_sous_la_marge_refusee(self):
+        """Une butée sous la marge n'a aucun angle de recherche : `bornes_arche` le dit (ValueError), il ne rend pas un
+        domaine inversé en silence."""
+        with self.assertRaises(ValueError):
+            cm.bornes_arche({"rayon": cm.MARGE_BUTEES_ARCHE_DEG - 1.0})
+
+    def test_rouge_pose_d_arche_hors_butee(self):
+        sol = {"doigt": "auriculaire", "exacte": True, "residu_cm": 1e-6, "face_a_face_deg": 80.0,
+               "t_index_deg": 40.0, "cmc_flexion_deg": 0.0, "cmc_abduction_deg": 0.0, "flexion_pouce_deg": 10.0,
+               "arche_deg": {"auriculaire": 30.0}}
+        self.assertEqual(cm.controle_pince_dans_butees(sol, B5.PARAMS, butees_arche=self.BUTEES), [])
+        e = cm.controle_pince_dans_butees(dict(sol, arche_deg={"auriculaire": 38.0}), B5.PARAMS,
+                                          butees_arche=self.BUTEES)
+        self.assertTrue(any(x.startswith("auriculaire_arche = 38.000°") and "butée haute" in x for x in e), e)
+        # une pose d'arche sans butée d'arche ne passe pas en silence
+        e = cm.controle_pince_dans_butees(sol, B5.PARAMS)
+        self.assertTrue(any("auriculaire_arche" in x and "aucune butée" in x for x in e), e)
+
+    def test_butee_requise_de_m2_vient_du_domaine(self):
+        """§ 7.6, β = 90° : il faut 29° (CMC 4) et 37° (CMC 5) — lus par `bornes_arche`, sur l'artefact de M2."""
+        from fr3d.checks import mesure_arche as MA
+        m2 = json.loads((RACINE / "fr3d/articulations/mesures_arche_m2.json").read_text(encoding="utf-8"))
+        r = MA.butees_requises(m2)
+        self.assertEqual(r["annulaire"]["buchholz"]["90"]["butee_requise_deg"], 29)
+        self.assertEqual(r["auriculaire"]["buchholz"]["90"]["butee_requise_deg"], 37)
+        self.assertIsNone(r["auriculaire"]["buchholz"]["0"]["butee_requise_deg"])
+        # chaque longueur : la plus petite butée dont le domaine RÉDUIT contient un angle conforme
+        x = r["auriculaire"]["buchholz"]["90"]["par_longueur"]
+        self.assertEqual([x[k]["butee_requise_deg"] for k in ("x0.9", "x1.0", "x1.1")], [37, 33, 29])
+        for k in ("x0.9", "x1.0", "x1.1"):
+            b = x[k]["butee_requise_deg"]
+            lo, hi = cm.bornes_arche({"auriculaire": b})["auriculaire"]
+            self.assertTrue(lo <= x[k]["plus_petit_angle_conforme_deg"] <= hi)
+            lo, hi = cm.bornes_arche({"auriculaire": b - 1})["auriculaire"]
+            self.assertFalse(any(lo <= a <= hi for a in x[k]["angles_conformes_deg"]))
+
+
+class TestMesureCombinee(unittest.TestCase):
+    """FR3DV2-27 § 12 : la mesure combinée lit l'arche à son maximum légitime — β = 90°, butées de Buffi 2013 Table 1,
+    angle posé = borne haute du domaine de recherche (`bornes_arche`, marge comprise) — et B5 n'est pas touché."""
+
+    def setUp(self):
+        self.m = json.loads((RACINE / "fr3d/articulations/mesures_arche_combinee.json").read_text(encoding="utf-8"))
+
+    def test_angles_poses_viennent_du_domaine_borne_a_la_source(self):
+        from fr3d.checks import mesure_arche as MA
+        self.assertEqual(MA.BUTEES_ARCHE_BUFFI_DEG, {"annulaire": 8.44, "auriculaire": 27.30})
+        self.assertEqual(self.m["beta_deg"], 90.0)
+        for d, b in MA.BUTEES_ARCHE_BUFFI_DEG.items():
+            hi = cm.bornes_arche({d: b})[d][1]
+            for k in ("x0.9", "x1.0", "x1.1"):
+                self.assertAlmostEqual(self.m["resultats"][d][k]["maximum_legitime_marge_5"]["arche_deg"][d], hi, 6)
+        # CMC 4 : jusqu'au § 12, la marge des deux côtés vidait le domaine (5 > 3,44) ; § 13.1, côté butée seulement
+        lo, hi = cm.bornes_arche({"annulaire": 8.44})["annulaire"]
+        self.assertEqual(lo, 0.0)
+        self.assertAlmostEqual(hi, 3.44, places=9)
+
+    def test_residu_restant_au_maximum_legitime(self):
+        """FR3DV2-27 § 16.6 (axes de Crisco dans B5), § 18.1 (25 / 17) : annulaire non atteint aux trois longueurs
+        (1,48-1,57 cm ; 1,29-1,44 cm à 27 / 15), bloqué par la borne haute d'abduction de CMC du domaine réduit (20°) aux
+        trois longueurs, et par celle de flexion à × 0,9 et × 1,0 ; auriculaire exact à × 1,0 et × 1,1, 0,45 cm à × 0,9
+        (0,32 à 27 / 15). La rotation axiale conjointe n'est sur aucune borne (pas de borne : § 16.2)."""
+        for k in ("x0.9", "x1.0", "x1.1"):
+            s = self.m["resultats"]["annulaire"][k]["maximum_legitime_marge_5"]
+            self.assertFalse(s["exacte"])
+            self.assertTrue(1.4 < s["residu_cm"] < 1.6, (k, s["residu_cm"]))
+            b = s["bornes_pouce"]
+            if k != "x1.1":
+                self.assertEqual((b["cmc_flexion"]["sur_borne"], b["cmc_flexion"]["bloque"]), ("haute", True))
+            self.assertEqual((b["cmc_abduction"]["sur_borne"], b["cmc_abduction"]["bloque"]), ("haute", True))
+            self.assertFalse(b["cmc_rotation_axiale"]["bloque"])
+            self.assertIsNone(b["cmc_rotation_axiale"]["domaine_deg"])
+        au = self.m["resultats"]["auriculaire"]
+        self.assertTrue(au["x1.0"]["maximum_legitime_marge_5"]["exacte"])
+        self.assertTrue(au["x1.1"]["maximum_legitime_marge_5"]["exacte"])
+        self.assertAlmostEqual(au["x0.9"]["maximum_legitime_marge_5"]["residu_cm"], 0.45, delta=0.01)
+
+    # FR3DV2-27 § 34.4 (clôture) : `test_b5_inchange` RETIRÉ (échec attendu sans objet) — il comparait B5 aux butées
+    # 26,5 / 26,5 / 25 / 17 de l'artefact historique du § 13.4 ; B5 porte 35 / 18 / 43 / 17 par décision (verrouillé
+    # par `test_marge_lue_sur_la_pince_retenue`) et l'artefact reste une lecture d'époque, lue par les deux tests ci-dessus.
+
+
+class TestButeesPouceCooney(unittest.TestCase):
+    """FR3DV2-27 § 13.2 : les arcs de la CMC du pouce sont ceux de Cooney WP, Lucca MJ, Chao EYS, Linscheid RL, J Bone
+    Joint Surg Am 1981 ; 63(9) : 1371-1381, doi:10.2106/00004623-198163090-00002, PMID 7320028 (résumé) : 53° de
+    flexion-extension, 42° d'abduction-adduction, 17° de rotation axiale. Un test par valeur ramenée."""
+
+    def test_arc_d_abduction_adduction_decide(self):
+        """FR3DV2-27 § 34.4 (clôture) : l'échec attendu « arc de Cooney 42° » est RETIRÉ (sans objet) ; l'arc retenu
+        est verrouillé : abduction 43° (`SOURCE_ABDUCTION_CMC`, « mesure photo Tony, arc publié 42° (Cooney 1981)
+        dépassé ») + adduction 17° = 60°."""
+        p = B5.PARAMS
+        self.assertEqual(p.SOURCE_ABDUCTION_CMC, "mesure photo Tony, arc publié 42° (Cooney 1981) dépassé")
+        self.assertEqual((p.butee_cmc("abduction"), p.butee_cmc("adduction")), (43.0, 17.0))
+        self.assertEqual(p.butee_cmc("abduction") + p.butee_cmc("adduction"), 60.0)
+
+    def test_arc_de_pronation_de_cooney(self):
+        """FR3DV2-27 § 16.2 : l'arc de 17° de Cooney (rotation axiale par rapport au 3ᵉ métacarpien) n'est plus une
+        butée — la rotation est lue dans le repère du trapèze, et l'Envelope 2015 n'y publie pas de borne."""
+        self.assertIsNone(B5.PARAMS.butee_rotation_axiale_deg)
+        self.assertNotIn("pouce_cmc_rotation_axiale", cm.domaines())
+        self.assertNotIn("pouce_cmc_pronation", cm.domaines())
+
+    def test_arc_de_flexion_extension_de_cooney(self):
+        """Inchangé (déjà à la source) : verrou."""
+        p = B5.PARAMS
+        self.assertEqual(p.butee_cmc("flexion") + p.butee_cmc("extension"), 53.0)
 
 
 class TestReferenceOpposition(unittest.TestCase):

@@ -1,0 +1,169 @@
+{
+ "ticket": "FR3DV2-27",
+ "section": "docs/FR3DV2-27-arche-palmaire-methode.md § 8",
+ "nature": "lecture seule, B5 inchangé",
+ "commande": "python -m fr3d.checks.conventions_arche",
+ "1_signe_du_residu": {
+  "pose_m0_auriculaire_x1.0": {
+   "t_index_deg": 52.473,
+   "cmc_flexion_deg": 21.5,
+   "cmc_abduction_deg": 22.0,
+   "flexion_pouce_deg": 46.841
+  },
+  "residu_rendu_uvw_cm": {
+   "u": 0.8307,
+   "v": -2.8054,
+   "w": -1.1727
+  },
+  "pouce_moins_cible_uvw_cm": {
+   "u": 0.8307,
+   "v": -2.8054,
+   "w": -1.1727
+  },
+  "cible_moins_pouce_uvw_cm": {
+   "u": -0.8307,
+   "v": 2.8054,
+   "w": 1.1727
+  },
+  "ecart_au_pouce_moins_cible_cm": 0.0,
+  "ecart_a_cible_moins_pouce_cm": 6.304124,
+  "centre_pouce_uvw_cm": {
+   "u": 8.3217,
+   "v": -0.1804,
+   "w": 5.5161
+  },
+  "cible_uvw_cm": {
+   "u": 7.4911,
+   "v": 2.625,
+   "w": 6.6888
+  },
+  "distance_si_la_cible_avance_du_residu_cm": 0.0,
+  "verdict": "résidu = centre du pouce − cible : le déplacement qui manque à la cible (au bout du doigt)"
+ },
+ "2_sens_de_w": {
+  "repere": {
+   "W": [
+    19.747404,
+    -6.61743,
+    79.567017
+   ],
+   "u": [
+    0.258819,
+    0.0,
+    -0.965926
+   ],
+   "v": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "w": [
+    -0.965926,
+    0.0,
+    -0.258819
+   ]
+  },
+  "u_x_v_scalaire_w": -1.0,
+  "a_w_vers_le_plan_median": {
+   "W_x_cm": 19.7474,
+   "w_x": -0.965926,
+   "lecture": "main gauche à x > 0, w a une composante −x : w pointe vers le plan médian (la cuisse), le côté de la paume main pendante"
+  },
+  "b_flexion_doigt_t30_deplacement_bout_auriculaire_uvw_cm": {
+   "u": -2.9288,
+   "v": 0.0,
+   "w": 5.5405
+  },
+  "b_butees_doigt_deg": {
+   "flexion_mcp": 90.5,
+   "extension": -0.5
+  },
+  "c_pouce_neutre_palmaire_deg": 23.8,
+  "c_t_neutre_uvw": {
+   "u": 0.7249,
+   "v": -0.5583,
+   "w": 0.4035
+  },
+  "verdict": "+w = palmaire (vers la paume)"
+ },
+ "3_sens_de_rotation": {
+  "rotation_z_90_de_x": [
+   0.0,
+   1.0,
+   0.0
+  ],
+  "lecture": "rotation directe (main droite) : +90° autour de z amène x sur +y",
+  "axe_arche_beta0_uvw": {
+   "u": 0.0,
+   "v": 1.0,
+   "w": 0.0
+  },
+  "axe_flexion_doigts_uvw": {
+   "u": 0.0,
+   "v": 1.0,
+   "w": 0.0
+  },
+  "axe_arche_beta90_uvw": {
+   "u": -1.0,
+   "v": 0.0,
+   "w": -0.0
+  },
+  "verdict": "a > 0 à β = 0 : même axe (+v) et même signe que la flexion des doigts — la tête du métacarpien va vers +w (paume)"
+ },
+ "controle_cmc5_flexion_10deg": {
+  "buchholz": {
+   "centre_cmc_uvw_cm": [
+    1.3092,
+    2.625,
+    0.0
+   ],
+   "L_centre_bout_cm": 13.5195,
+   "deplacement_bout_uvw_cm": {
+    "u": -0.2054,
+    "v": 0.0,
+    "w": 2.3476
+   },
+   "a_la_main_uvw_cm": {
+    "u": -0.2054,
+    "v": 0.0,
+    "w": 2.3476
+   }
+  },
+  "barre": {
+   "centre_cmc_uvw_cm": [
+    5.7432,
+    2.625,
+    0.0
+   ],
+   "L_centre_bout_cm": 9.0855,
+   "deplacement_bout_uvw_cm": {
+    "u": -0.138,
+    "v": 0.0,
+    "w": 1.5777
+   },
+   "a_la_main_uvw_cm": {
+    "u": -0.138,
+    "v": 0.0,
+    "w": 1.5777
+   }
+  },
+  "sur_la_pose_m0_x1.0_buchholz": {
+   "a_0": {
+    "residu_uvw_cm": {
+     "u": 0.8307,
+     "v": -2.8054,
+     "w": -1.1727
+    },
+    "residu_cm": 3.1521
+   },
+   "a_10": {
+    "residu_uvw_cm": {
+     "u": 2.0861,
+     "v": -2.8054,
+     "w": -2.1445
+    },
+    "residu_cm": 4.1013
+   }
+  }
+ }
+}

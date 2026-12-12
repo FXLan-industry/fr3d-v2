@@ -136,10 +136,20 @@ ARTEFACT = "fr3d/articulations/enveloppes.json"
 # `signature_charnieres`) ; si oui, l'empreinte
 # doit changer aussi. Le test `test_tout_champ_de_charniere_entre_dans_l_empreinte` exige que la liste soit vide.
 #
-# Ce qu'elle NE couvre PAS : les champs de `Parametres` qui ne changent aucune charnière (longueur_main, rayon_mc,
-# paume, pouce, facteurs_doigts…), le CODE qui construit les pièces, la silhouette (couverte par son propre
-# bundle_sha256), les autres modules d'articulation. Un changement là ne fait pas échouer ce contrôle.
-VERSION_EMPREINTE = 3
+# Version 4 (FR3DV2-27, méthode § 2.5) : la v3 ne lisait que des CHAMPS ; elle restait verte quand l'os porteur d'une
+# pièce changeait, quand la plaque de paume était coupée, quand une pièce était ajoutée ou retirée — tout ce que
+# l'arche palmaire fait sans toucher un champ de charnière. Composante `ossature_main`, par construction elle aussi :
+# les pièces que B5 construit au repos (`b5_main._pieces_gauche`, côté gauche ; le droit en est le miroir), parcourues
+# telles qu'elles sont, {pièce : {"os" : l'os qui la porte, "geometrie" : `Maillage.empreinte()`, forme canonique au
+# micron}}. La LISTE des pièces est donc dans l'empreinte (ajout, retrait, renommage), l'OS PORTEUR de chacune, et la
+# GÉOMÉTRIE au repos de chacune — la plaque de paume comprise, et tout champ de `Parametres` qui déplace ou change une
+# pièce (longueur_main, rayon_mc, paume, pouce…), ainsi que le code qui les construit, par son résultat.
+#
+# Ce qu'elle NE couvre PAS : la silhouette (couverte par son propre bundle_sha256), les autres modules d'articulation,
+# les champs de B5 qui ne changent aucune pièce au repos (amplitudes, cibles de pose : lus par la cinématique, pas par
+# la géométrie). Un changement là ne fait pas échouer ce contrôle.
+VERSION_EMPREINTE = 4
+COMPOSANTE_OSSATURE = "ossature_main"
 PRODUCTEUR_VOLUMIQUE = "fr3d/blender/enveloppes.py"
 PRODUCTEUR_SURFACIQUE = "fr3d/blender/enveloppes_surface.py"
 
@@ -183,16 +193,35 @@ def champs_de_charniere(params) -> list[str]:
             if f.metadata.get(B5.CHAMP_CHARNIERE) or dataclasses.is_dataclass(getattr(params, f.name))]
 
 
-def empreinte_charnieres(params=None) -> dict:
+def ossature_main(params) -> dict:
+    """FR3DV2-27 (empreinte v4) : {pièce : {"os", "geometrie"}} de TOUTES les pièces que B5 construit au repos
+    (`b5_main._pieces_gauche`), sans liste : une pièce ajoutée, retirée, renommée, portée par un autre os ou de forme
+    différente (la plaque de paume coupée) change la composante. Deux pièces de même nom : erreur (l'empreinte ne
+    pourrait pas les distinguer)."""
+    from fr3d.articulations import b5_main as B5
+    out = {}
+    for nom, os_, m in B5._pieces_gauche(params):
+        if nom in out:
+            raise ValueError(f"empreinte : deux pièces de B5 s'appellent « {nom} »")
+        out[nom] = {"os": os_, "geometrie": m.empreinte()}
+    return dict(sorted(out.items()))
+
+
+def empreinte_charnieres(params=None, ossature: bool = True) -> dict:
     """L'empreinte des paramètres de charnière de B5 (`params`, par défaut `b5_main.PARAMS`) : le SEUL endroit où elle
     se calcule — le générateur l'écrit, le contrôle la recalcule, avec cette fonction. Même valeurs -> même empreinte.
-    Construite par introspection des champs (`champs_de_charniere`), une composante par champ."""
+    Construite par introspection des champs (`champs_de_charniere`), une composante par champ, plus (v4) la composante
+    `ossature_main` (les pièces de B5 au repos). `ossature=False` : les composantes des champs seules — ce que juge
+    `champs_hors_empreinte` (la géométrie voit tout champ qui change une pièce ; le diagnostic, lui, veut que chaque
+    champ de charnière soit NOMMÉ dans sa composante)."""
     import dataclasses
     if params is None:
         from fr3d.articulations import b5_main as B5
         params = B5.PARAMS
     neutres = {f.name: f.metadata.get("neutre") for f in dataclasses.fields(params)}
     comp = {n: _valeur_champ(getattr(params, n), neutres[n]) for n in champs_de_charniere(params)}
+    if ossature:
+        comp[COMPOSANTE_OSSATURE] = ossature_main(params)
     sha = {k: _sha(v) for k, v in comp.items()}
     return {"version": VERSION_EMPREINTE, "composantes": comp, "sha256": sha, "sha256_total": _sha(sha)}
 
@@ -272,6 +301,16 @@ def _sondes(v):
         return out
     if isinstance(v, tuple) and all(isinstance(x, (int, float)) for x in v):
         return [[v[:i] + (y,) + v[i + 1:] for y in _sondes(x)[0]] for i, x in enumerate(v)]
+    # FR3DV2-27 § 16.3 : un champ optionnel absent (None : « pas de source ») est sondé par une valeur ; un n-uplet de
+    # nombres et de n-uplets de nombres (axes de Crisco : azimut, élévation, point) l'est feuille par feuille
+    if v is None:
+        return [[1.0, 10.0]]
+    if isinstance(v, tuple) and all(isinstance(x, (int, float, tuple)) for x in v):
+        out = []
+        for i, x in enumerate(v):
+            for cand in _sondes(x):
+                out.append([v[:i] + (y,) + v[i + 1:] for y in cand])
+        return out
     return [[]]
 
 
@@ -288,12 +327,14 @@ def _feuilles(obj, prefixe=()):
 def champs_hors_empreinte(params=None, empreinte=None) -> tuple[list[str], list[str]]:
     """(hors, non_sondes). Chaque champ de `params` (récursivement dans les structures) est changé, valeur par valeur ;
     si la forme d'une charnière change (`signature_charnieres`) et que l'empreinte (`empreinte`, par défaut
-    `empreinte_charnieres`) ne change pas, le champ est un paramètre de charnière HORS de l'empreinte : `hors` le nomme
-    (chemin pointé). `non_sondes` : les champs qu'aucune valeur voisine n'a pu sonder (B5 les refuse) — dits, pas tus."""
+    `empreinte_charnieres` SANS la composante `ossature_main`) ne change pas, le champ est un paramètre de charnière HORS
+    de ses composantes : `hors` le nomme (chemin pointé). `non_sondes` : les champs qu'aucune valeur voisine n'a pu
+    sonder (B5 les refuse) — dits, pas tus. (Depuis la v4, un tel champ change quand même l'empreinte complète, par la
+    géométrie des pièces ; ce contrôle garde le diagnostic : le contrôle doit pouvoir dire QUEL champ a changé.)"""
     if params is None:
         from fr3d.articulations import b5_main as B5
         params = B5.PARAMS
-    empreinte = empreinte or empreinte_charnieres
+    empreinte = empreinte or (lambda p: empreinte_charnieres(p, ossature=False))
     sig0, emp0 = signature_charnieres(params), empreinte(params)["sha256_total"]
     hors, non_sondes = [], []
     for chemin, v in _feuilles(params):
@@ -322,11 +363,27 @@ def tamponner(art: dict, producteur: str, params=None) -> dict:
     return art
 
 
+def ecarts_ossature(a: dict, b: dict, n_max: int = 8) -> list[str]:
+    """Ce qui diffère entre deux `ossature_main` (a : fichier, b : build), par nature : pièces ajoutées au build,
+    retirées du build, os porteur changé (fichier -> build), géométrie changée."""
+    def liste(noms):
+        return ", ".join(noms[:n_max]) + (f" … (+{len(noms) - n_max})" if len(noms) > n_max else "")
+    communes = sorted(set(a) & set(b))
+    quoi = [("pièces ajoutées au build", sorted(set(b) - set(a))),
+            ("pièces absentes du build", sorted(set(a) - set(b))),
+            ("os porteur changé", [f"{k} : {a[k].get('os')} -> {b[k].get('os')}" for k in communes
+                                   if a[k].get("os") != b[k].get("os")]),
+            ("géométrie changée", [k for k in communes if a[k].get("geometrie") != b[k].get("geometrie")])]
+    return [f"{COMPOSANTE_OSSATURE} : {t} ({len(n)}) : {liste(n)}" for t, n in quoi if n]
+
+
 def _ecarts_composante(nom: str, enr: dict, cour: dict) -> list[str]:
     a, b = (enr.get("composantes") or {}).get(nom), cour["composantes"].get(nom)
     if not isinstance(a, dict) or not isinstance(b, dict):
         return [f"{nom} : {a!r} (fichier) ≠ {b!r} (build)"] if a is not None and b is not None else \
             [f"{nom} : composante absente {'du build' if b is None else 'du fichier'}"]
+    if nom == COMPOSANTE_OSSATURE:
+        return ecarts_ossature(a, b)
     out = []
     for k in sorted(set(a) | set(b)):
         if a.get(k) != b.get(k):
@@ -1371,9 +1428,32 @@ def controle_recoupement(art: dict, table: dict) -> tuple[list[str], list[str]]:
     attendu = entrees_recoupement(table)
     cles = {(r["cle"], r["role"]) for r in rec}
     manquants = [c for c in attendu if c not in cles]
+    # FR3DV2-32 : les témoins NOMMÉS dans TEMOINS_NON_RECOUPES_ATTENDUS sont des échecs attendus (écrits en ligne) ; tout
+    # autre manquant reste une erreur ; un témoin attendu qui est recoupé est une erreur : retirer le marqueur (qu'il
+    # désigne toujours un témoin de la table versionnée : tests.test_enveloppes, test_marqueur_fr3dv2_32_*).
+    for c, raison in TEMOINS_NON_RECOUPES_ATTENDUS.items():
+        if c in manquants:
+            lignes.append(f"ÉCHEC ATTENDU — témoin non recoupé {c} : {raison}")
+        elif c in cles:
+            err.append(f"témoin {c} recoupé : succès inattendu d'un échec attendu (FR3DV2-32) — retirer le marqueur")
+    manquants = [c for c in manquants if c not in TEMOINS_NON_RECOUPES_ATTENDUS]
     if manquants:
         err.append(f"{len(manquants)} témoin(s) de la table non recoupé(s) : {manquants[:3]}…")
     return lignes, err
+
+
+# FR3DV2-27 -> FR3DV2-32 « Rejouer les enveloppes après FR3DV2-27 (balayage complet, cache réutilisé) » : ÉCHEC ATTENDU,
+# un seul témoin, nommé. Les paramètres du pouce de la clôture de FR3DV2-27 (butées de CMC 35 / 18, neutre 31,7 / 22,3°,
+# orientation axiale 21°, cmc[0] 2,0) ont déplacé la main ; la table des dégagements régénérée (69285a7) porte ce témoin,
+# que enveloppes.json (calculé avant) ne recoupe pas. Rejeu restreint tenté (enveloppes_lancer --segments main.L,
+# doigts.L,main.R,doigts.R --reutiliser, prep identique hors de ces sites) : l'assemblage REFUSE — cuisse.L, champ p99
+# 0,2499 -> 0,2508 cm au dernier pas, au-dessus du seuil 0,25 de la règle prudente (§ 3.9), aucun statut admis. Le seuil
+# ne bouge pas : la reprise appartient à FR3DV2-32 (balayage complet, puis décision sur cuisse.L).
+TEMOINS_NON_RECOUPES_ATTENDUS = {
+    ("B4_poignet/L/pronation/FR2_sq_main_pouce_cmc_manchon.L / FR2_sq_hanche_coque_haut.L", "fixe"):
+        "FR3DV2-32 (enveloppes à rejouer après le déplacement du pouce de FR3DV2-27 ; rejeu restreint refusé : cuisse.L "
+        "champ p99 0,2508 > 0,25 cm)",
+}
 
 
 def controle_surfacique(art: dict, arret: dict | None = None) -> tuple[list[str], list[str]]:

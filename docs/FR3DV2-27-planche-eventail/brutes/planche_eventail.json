@@ -1,0 +1,619 @@
+{
+ "ticket": "FR3DV2-27",
+ "section": "docs/FR3DV2-27-arche-palmaire-methode.md § 23.5",
+ "script": "fr3d/blender/planche_eventail.py",
+ "blender": "4.5.9 LTS",
+ "nature": "rendu seul ; B5 non modifiée ; poses lues dans mesures_eventail.json",
+ "k_eventail_deg": 10.0,
+ "modeles": {
+  "actuel": [
+   0.0,
+   [
+    37.6,
+    23.8
+   ]
+  ],
+  "eventail": [
+   10.0,
+   [
+    48.0,
+    39.0
+   ]
+  ]
+ },
+ "mcp_photos_deg": [
+  90.0,
+  60.0
+ ],
+ "px_par_cm": 40.0,
+ "echantillons": 32,
+ "commits_artefact": {
+  "balayage": "b3340c9bc949e4726517559875c3dac3889c836a",
+  "fin": "ae07ddd23595db53b958b44c126a9243fcc36c3b"
+ },
+ "cadres": {
+  "face": {
+   "centre": [
+    -8.185487627983093,
+    -69.5393807888031
+   ],
+   "taille_cm": [
+    12.684636926651002,
+    33.551532840728754
+   ]
+  },
+  "trois_quarts": {
+   "centre": [
+    -30.91381537914276,
+    -69.5393807888031
+   ],
+   "taille_cm": [
+    11.477303361892698,
+    33.551532840728754
+   ]
+  }
+ },
+ "images": {
+  "actuel_index_face": {
+   "rendu": true,
+   "fichier": "actuel_index_face.png",
+   "modele": "actuel",
+   "cas": "index",
+   "vue": "face",
+   "resolution": [
+    507,
+    1342
+   ],
+   "base_pouce_px": [
+    179.8,
+    651.3
+   ],
+   "residu_cm": 1e-06,
+   "exacte": true,
+   "face_a_face_deg": 86.27,
+   "cmc_deg": [
+    7.265,
+    20.0
+   ],
+   "recouvrement": null,
+   "ecart_relecture_cm": 9.02e-05,
+   "duree_s": 2.3
+  },
+  "actuel_index_trois_quarts": {
+   "rendu": true,
+   "fichier": "actuel_index_trois_quarts.png",
+   "modele": "actuel",
+   "cas": "index",
+   "vue": "trois_quarts",
+   "resolution": [
+    459,
+    1342
+   ],
+   "base_pouce_px": [
+    83.7,
+    651.3
+   ],
+   "residu_cm": 1e-06,
+   "exacte": true,
+   "face_a_face_deg": 86.27,
+   "cmc_deg": [
+    7.265,
+    20.0
+   ],
+   "recouvrement": null,
+   "ecart_relecture_cm": 9.02e-05,
+   "duree_s": 2.1
+  },
+  "actuel_annulaire_face": {
+   "rendu": true,
+   "fichier": "actuel_annulaire_face.png",
+   "modele": "actuel",
+   "cas": "annulaire",
+   "vue": "face",
+   "resolution": [
+    507,
+    1342
+   ],
+   "base_pouce_px": [
+    211.2,
+    650.9
+   ],
+   "residu_cm": 1.259116,
+   "exacte": false,
+   "face_a_face_deg": 93.43,
+   "cmc_deg": [
+    21.5,
+    20.0
+   ],
+   "recouvrement": null,
+   "ecart_relecture_cm": 2.35e-05,
+   "duree_s": 2.2
+  },
+  "actuel_annulaire_trois_quarts": {
+   "rendu": true,
+   "fichier": "actuel_annulaire_trois_quarts.png",
+   "modele": "actuel",
+   "cas": "annulaire",
+   "vue": "trois_quarts",
+   "resolution": [
+    459,
+    1342
+   ],
+   "base_pouce_px": [
+    109.9,
+    650.9
+   ],
+   "residu_cm": 1.259116,
+   "exacte": false,
+   "face_a_face_deg": 93.43,
+   "cmc_deg": [
+    21.5,
+    20.0
+   ],
+   "recouvrement": null,
+   "ecart_relecture_cm": 2.35e-05,
+   "duree_s": 2.2
+  },
+  "actuel_auriculaire_face": {
+   "rendu": true,
+   "fichier": "actuel_auriculaire_face.png",
+   "modele": "actuel",
+   "cas": "auriculaire",
+   "vue": "face",
+   "resolution": [
+    507,
+    1342
+   ],
+   "base_pouce_px": [
+    210.8,
+    650.9
+   ],
+   "residu_cm": 1e-06,
+   "exacte": true,
+   "face_a_face_deg": 86.35,
+   "cmc_deg": [
+    21.297,
+    20.0
+   ],
+   "recouvrement": null,
+   "ecart_relecture_cm": 5.84e-05,
+   "duree_s": 2.4
+  },
+  "actuel_auriculaire_trois_quarts": {
+   "rendu": true,
+   "fichier": "actuel_auriculaire_trois_quarts.png",
+   "modele": "actuel",
+   "cas": "auriculaire",
+   "vue": "trois_quarts",
+   "resolution": [
+    459,
+    1342
+   ],
+   "base_pouce_px": [
+    109.5,
+    650.9
+   ],
+   "residu_cm": 1e-06,
+   "exacte": true,
+   "face_a_face_deg": 86.35,
+   "cmc_deg": [
+    21.297,
+    20.0
+   ],
+   "recouvrement": null,
+   "ecart_relecture_cm": 5.84e-05,
+   "duree_s": 2.1
+  },
+  "actuel_photos_mcp90_face": {
+   "rendu": true,
+   "fichier": "actuel_photos_mcp90_face.png",
+   "modele": "actuel",
+   "cas": "photos_mcp90",
+   "vue": "face",
+   "resolution": [
+    507,
+    1342
+   ],
+   "base_pouce_px": [
+    210.8,
+    650.9
+   ],
+   "residu_cm": 1e-06,
+   "exacte": true,
+   "face_a_face_deg": 86.35,
+   "cmc_deg": [
+    21.297,
+    20.0
+   ],
+   "recouvrement": {
+    "mcp_auriculaire_deg": 90.0,
+    "recouvrement_cm": 0.0,
+    "superpose_cm": 0.0,
+    "longueur_pouce_cm": 11.001,
+    "ecart_w_cm": null
+   },
+   "ecart_relecture_cm": 0.0,
+   "duree_s": 2.2
+  },
+  "actuel_photos_mcp90_trois_quarts": {
+   "rendu": true,
+   "fichier": "actuel_photos_mcp90_trois_quarts.png",
+   "modele": "actuel",
+   "cas": "photos_mcp90",
+   "vue": "trois_quarts",
+   "resolution": [
+    459,
+    1342
+   ],
+   "base_pouce_px": [
+    109.5,
+    650.9
+   ],
+   "residu_cm": 1e-06,
+   "exacte": true,
+   "face_a_face_deg": 86.35,
+   "cmc_deg": [
+    21.297,
+    20.0
+   ],
+   "recouvrement": {
+    "mcp_auriculaire_deg": 90.0,
+    "recouvrement_cm": 0.0,
+    "superpose_cm": 0.0,
+    "longueur_pouce_cm": 11.001,
+    "ecart_w_cm": null
+   },
+   "ecart_relecture_cm": 0.0,
+   "duree_s": 2.0
+  },
+  "actuel_photos_mcp60_face": {
+   "rendu": true,
+   "fichier": "actuel_photos_mcp60_face.png",
+   "modele": "actuel",
+   "cas": "photos_mcp60",
+   "vue": "face",
+   "resolution": [
+    507,
+    1342
+   ],
+   "base_pouce_px": [
+    210.8,
+    650.9
+   ],
+   "residu_cm": 1e-06,
+   "exacte": true,
+   "face_a_face_deg": 86.35,
+   "cmc_deg": [
+    21.297,
+    20.0
+   ],
+   "recouvrement": {
+    "mcp_auriculaire_deg": 60.0,
+    "recouvrement_cm": 0.0,
+    "superpose_cm": 0.43,
+    "longueur_pouce_cm": 11.001,
+    "ecart_w_cm": [
+     -0.839,
+     -0.69
+    ]
+   },
+   "ecart_relecture_cm": 0.0,
+   "duree_s": 2.1
+  },
+  "actuel_photos_mcp60_trois_quarts": {
+   "rendu": true,
+   "fichier": "actuel_photos_mcp60_trois_quarts.png",
+   "modele": "actuel",
+   "cas": "photos_mcp60",
+   "vue": "trois_quarts",
+   "resolution": [
+    459,
+    1342
+   ],
+   "base_pouce_px": [
+    109.5,
+    650.9
+   ],
+   "residu_cm": 1e-06,
+   "exacte": true,
+   "face_a_face_deg": 86.35,
+   "cmc_deg": [
+    21.297,
+    20.0
+   ],
+   "recouvrement": {
+    "mcp_auriculaire_deg": 60.0,
+    "recouvrement_cm": 0.0,
+    "superpose_cm": 0.43,
+    "longueur_pouce_cm": 11.001,
+    "ecart_w_cm": [
+     -0.839,
+     -0.69
+    ]
+   },
+   "ecart_relecture_cm": 0.0,
+   "duree_s": 2.1
+  },
+  "eventail_index_face": {
+   "rendu": true,
+   "fichier": "eventail_index_face.png",
+   "modele": "eventail",
+   "cas": "index",
+   "vue": "face",
+   "resolution": [
+    507,
+    1342
+   ],
+   "base_pouce_px": [
+    160.2,
+    651.5
+   ],
+   "residu_cm": 1e-06,
+   "exacte": true,
+   "face_a_face_deg": 71.26,
+   "cmc_deg": [
+    -10.586,
+    20.0
+   ],
+   "recouvrement": null,
+   "ecart_relecture_cm": 6.3e-05,
+   "duree_s": 2.1
+  },
+  "eventail_index_trois_quarts": {
+   "rendu": true,
+   "fichier": "eventail_index_trois_quarts.png",
+   "modele": "eventail",
+   "cas": "index",
+   "vue": "trois_quarts",
+   "resolution": [
+    459,
+    1342
+   ],
+   "base_pouce_px": [
+    68.7,
+    651.5
+   ],
+   "residu_cm": 1e-06,
+   "exacte": true,
+   "face_a_face_deg": 71.26,
+   "cmc_deg": [
+    -10.586,
+    20.0
+   ],
+   "recouvrement": null,
+   "ecart_relecture_cm": 6.3e-05,
+   "duree_s": 2.0
+  },
+  "eventail_annulaire_face": {
+   "rendu": true,
+   "fichier": "eventail_annulaire_face.png",
+   "modele": "eventail",
+   "cas": "annulaire",
+   "vue": "face",
+   "resolution": [
+    507,
+    1342
+   ],
+   "base_pouce_px": [
+    208.7,
+    649.7
+   ],
+   "residu_cm": 0.925312,
+   "exacte": false,
+   "face_a_face_deg": 79.61,
+   "cmc_deg": [
+    21.5,
+    20.0
+   ],
+   "recouvrement": null,
+   "ecart_relecture_cm": 2.71e-05,
+   "duree_s": 2.2
+  },
+  "eventail_annulaire_trois_quarts": {
+   "rendu": true,
+   "fichier": "eventail_annulaire_trois_quarts.png",
+   "modele": "eventail",
+   "cas": "annulaire",
+   "vue": "trois_quarts",
+   "resolution": [
+    459,
+    1342
+   ],
+   "base_pouce_px": [
+    109.1,
+    649.7
+   ],
+   "residu_cm": 0.925312,
+   "exacte": false,
+   "face_a_face_deg": 79.61,
+   "cmc_deg": [
+    21.5,
+    20.0
+   ],
+   "recouvrement": null,
+   "ecart_relecture_cm": 2.71e-05,
+   "duree_s": 2.0
+  },
+  "eventail_auriculaire_face": {
+   "rendu": true,
+   "fichier": "eventail_auriculaire_face.png",
+   "modele": "eventail",
+   "cas": "auriculaire",
+   "vue": "face",
+   "resolution": [
+    507,
+    1342
+   ],
+   "base_pouce_px": [
+    208.4,
+    649.7
+   ],
+   "residu_cm": 1e-06,
+   "exacte": true,
+   "face_a_face_deg": 67.23,
+   "cmc_deg": [
+    21.347,
+    20.0
+   ],
+   "recouvrement": null,
+   "ecart_relecture_cm": 5.95e-05,
+   "duree_s": 2.1
+  },
+  "eventail_auriculaire_trois_quarts": {
+   "rendu": true,
+   "fichier": "eventail_auriculaire_trois_quarts.png",
+   "modele": "eventail",
+   "cas": "auriculaire",
+   "vue": "trois_quarts",
+   "resolution": [
+    459,
+    1342
+   ],
+   "base_pouce_px": [
+    108.9,
+    649.7
+   ],
+   "residu_cm": 1e-06,
+   "exacte": true,
+   "face_a_face_deg": 67.23,
+   "cmc_deg": [
+    21.347,
+    20.0
+   ],
+   "recouvrement": null,
+   "ecart_relecture_cm": 5.95e-05,
+   "duree_s": 2.0
+  },
+  "eventail_photos_mcp90_face": {
+   "rendu": true,
+   "fichier": "eventail_photos_mcp90_face.png",
+   "modele": "eventail",
+   "cas": "photos_mcp90",
+   "vue": "face",
+   "resolution": [
+    507,
+    1342
+   ],
+   "base_pouce_px": [
+    208.4,
+    649.7
+   ],
+   "residu_cm": 1e-06,
+   "exacte": true,
+   "face_a_face_deg": 67.23,
+   "cmc_deg": [
+    21.347,
+    20.0
+   ],
+   "recouvrement": {
+    "mcp_auriculaire_deg": 90.0,
+    "recouvrement_cm": 0.0,
+    "superpose_cm": 0.0,
+    "longueur_pouce_cm": 11.001,
+    "ecart_w_cm": null
+   },
+   "ecart_relecture_cm": 0.0,
+   "duree_s": 2.0
+  },
+  "eventail_photos_mcp90_trois_quarts": {
+   "rendu": true,
+   "fichier": "eventail_photos_mcp90_trois_quarts.png",
+   "modele": "eventail",
+   "cas": "photos_mcp90",
+   "vue": "trois_quarts",
+   "resolution": [
+    459,
+    1342
+   ],
+   "base_pouce_px": [
+    108.9,
+    649.7
+   ],
+   "residu_cm": 1e-06,
+   "exacte": true,
+   "face_a_face_deg": 67.23,
+   "cmc_deg": [
+    21.347,
+    20.0
+   ],
+   "recouvrement": {
+    "mcp_auriculaire_deg": 90.0,
+    "recouvrement_cm": 0.0,
+    "superpose_cm": 0.0,
+    "longueur_pouce_cm": 11.001,
+    "ecart_w_cm": null
+   },
+   "ecart_relecture_cm": 0.0,
+   "duree_s": 3.8
+  },
+  "eventail_photos_mcp60_face": {
+   "rendu": true,
+   "fichier": "eventail_photos_mcp60_face.png",
+   "modele": "eventail",
+   "cas": "photos_mcp60",
+   "vue": "face",
+   "resolution": [
+    507,
+    1342
+   ],
+   "base_pouce_px": [
+    208.4,
+    649.7
+   ],
+   "residu_cm": 1e-06,
+   "exacte": true,
+   "face_a_face_deg": 67.23,
+   "cmc_deg": [
+    21.347,
+    20.0
+   ],
+   "recouvrement": {
+    "mcp_auriculaire_deg": 60.0,
+    "recouvrement_cm": 0.26,
+    "superpose_cm": 0.26,
+    "longueur_pouce_cm": 11.001,
+    "ecart_w_cm": [
+     0.365,
+     0.429
+    ]
+   },
+   "ecart_relecture_cm": 0.0,
+   "duree_s": 4.3
+  },
+  "eventail_photos_mcp60_trois_quarts": {
+   "rendu": true,
+   "fichier": "eventail_photos_mcp60_trois_quarts.png",
+   "modele": "eventail",
+   "cas": "photos_mcp60",
+   "vue": "trois_quarts",
+   "resolution": [
+    459,
+    1342
+   ],
+   "base_pouce_px": [
+    108.9,
+    649.7
+   ],
+   "residu_cm": 1e-06,
+   "exacte": true,
+   "face_a_face_deg": 67.23,
+   "cmc_deg": [
+    21.347,
+    20.0
+   ],
+   "recouvrement": {
+    "mcp_auriculaire_deg": 60.0,
+    "recouvrement_cm": 0.26,
+    "superpose_cm": 0.26,
+    "longueur_pouce_cm": 11.001,
+    "ecart_w_cm": [
+     0.365,
+     0.429
+    ]
+   },
+   "ecart_relecture_cm": 0.0,
+   "duree_s": 4.0
+  }
+ },
+ "duree_totale_s": 49.5
+}

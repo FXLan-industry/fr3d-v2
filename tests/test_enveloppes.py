@@ -763,6 +763,41 @@ class RougeRecoupement(unittest.TestCase):
         a = art_jouet()
         self.assertTrue(any("non recoupé" in e for e in ce.controle_recoupement(a, table)[1]))
 
+    # FR3DV2-32 : un seul témoin non recoupé attendu, nommé ; tout autre reste rouge ; recoupé = succès inattendu
+    def test_marqueur_fr3dv2_32_designe_un_temoin_de_la_table(self):
+        table = json.loads((RACINE / "fr3d/articulations/degagements.json").read_text(encoding="utf-8"))
+        self.assertEqual(len(ce.TEMOINS_NON_RECOUPES_ATTENDUS), 1)
+        for c in ce.TEMOINS_NON_RECOUPES_ATTENDUS:
+            self.assertIn(c, ce.entrees_recoupement(table))
+
+    def test_marqueur_fr3dv2_32_seul_le_temoin_nomme_est_attendu(self):
+        (c,) = ce.TEMOINS_NON_RECOUPES_ATTENDUS
+        table = {"table": {}}
+        a = art_jouet()
+        orig = ce.entrees_recoupement
+        try:
+            ce.entrees_recoupement = lambda t: [c, ("autre/L/x/p / q", "fixe")]
+            lignes, err = ce.controle_recoupement(a, table)
+            self.assertTrue(any("ÉCHEC ATTENDU" in x and "FR3DV2-32" in x for x in lignes))
+            self.assertEqual(len(err), 1)
+            self.assertIn("1 témoin(s) de la table non recoupé(s)", err[0])
+            self.assertIn("autre/L/x/p / q", err[0])
+        finally:
+            ce.entrees_recoupement = orig
+
+    def test_marqueur_fr3dv2_32_recoupe_est_un_succes_inattendu(self):
+        (c,) = ce.TEMOINS_NON_RECOUPES_ATTENDUS
+        a = art_jouet()
+        a["recoupement"]["entrees"] = list(a["recoupement"].get("entrees", [])) + [
+            {"cle": c[0], "role": c[1], "segment": "hors_gabarit", "epaisseur_cm": None, "moitie_cm": 1.0, "cm": 2.0}]
+        orig = ce.entrees_recoupement
+        try:
+            ce.entrees_recoupement = lambda t: [c]
+            err = ce.controle_recoupement(a, {"table": {}})[1]
+            self.assertTrue(any("succès inattendu" in e and "FR3DV2-32" in e for e in err), err)
+        finally:
+            ce.entrees_recoupement = orig
+
 
 # ------------------------------------------------------------------------------------------------ l'artefact versionné
 @unittest.skipUnless((RACINE / ce.ARTEFACT).is_file(), "artefact d'enveloppes absent")

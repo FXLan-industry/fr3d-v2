@@ -217,11 +217,57 @@ def exclusions(cote: str = "L") -> list[list[str]]:
     """Paires d'os qui partagent un axe : exclues du contrôle d'interpénétration (écrites dans le JSON)."""
     out = []
     for d in B5.DOIGTS:
+        # FR3DV2-27 § 28.2 : MC5 os de B5 — l'axe de la MCP est partagé par `auriculaire_mc` et la p1 ; la paire
+        # main / auriculaire_mc n'a AUCUNE pièce d'articulation commune (la CMC 5 n'est pas matérialisée) : contrôlée
+        # (c'est elle qui voit la bande de MC5 contre celle de MC4). main / auriculaire_p1 reste exclue comme avant.
         chaine = ["main"] + [f"{d}_{ph}" for ph in B5.PHALANGES]
         out += [[nom_os(a, cote), nom_os(b, cote)] for a, b in zip(chaine, chaine[1:])]
+        if d in B5.OS_MC_MOBILES:
+            out.append([nom_os(f"{d}_mc", cote), nom_os(f"{d}_p1", cote)])
     chaine = ["main"] + list(B5.POUCE_OS)
     out += [[nom_os(a, cote), nom_os(b, cote)] for a, b in zip(chaine, chaine[1:])]
     return sorted(out)
+
+
+# FR3DV2-27 § 21 : la paire d'os main / pouce_mc est CONTRÔLÉE ici, comme les autres paires, pièce à pièce. Elle reste
+# dans `exclusions()` (os qui partagent un axe : la liste écrite dans mesures_b5.json, que seule la régénération unique
+# rafraîchit), mais `interpenetrations` ne la saute plus en bloc : seules les PIÈCES DE L'ARTICULATION CMC portées par
+# l'os main — l'axe et le bras de CMC (`PIECES_CMC_SUR_MAIN`) — sont exclues contre l'os pouce_mc, exactement comme le
+# repère de CMC l'est dans `pivot_mobile.exclusions` (repère / pouce_mc : ils partagent l'axe). Leurs contacts mesurés
+# (FR3DV2-27 § 21 : axe / manchon 0,12 à 0,17 cm, axe / barre du 1ᵉʳ métacarpien 0,058 cm dès le repos et jusqu'à
+# 0,255 cm, bras / barre jusqu'à 0,268 cm aux coins de la CMC) sont le CARDAN (pièces dans leur axe de construction,
+# axes de Crisco hors de C) : dette § 10.6, hors de ce contrôle, chiffrés dans la doc. Toute AUTRE pièce de l'os main
+# (la plaque de paume, les métacarpiens et charnières des doigts) est contrôlée contre toute pièce de pouce_mc.
+PAIRE_CONTROLEE_PAR_PIECE = ("main", "pouce_mc")
+PIECES_CMC_SUR_MAIN = ("pouce_cmc_axe", "pouce_cmc_bras")
+
+# FR3DV2-27 § 21 : DETTE CONNUE, TOLÉRÉE ET BORNÉE. Le manchon de CMC traverse la plaque de paume RIGIDE de B5
+# (`paume` / `pouce_cmc_manchon`) : chiffres par pose dans docs/FR3DV2-27-arche-palmaire-methode.md § 21. Toléré
+# jusqu'à SEUIL_MANCHON_PLAQUE_CM (0,08 cm, le haut de la plage 0,03 – 0,08 cm mesurée), en attendant la paume en trois
+# zones (découpage parqué sur `wip-fr3dv2-27-paume-trois-zones`) ; au-delà : erreur, avec la pénétration en cm.
+# CONDITION DE SORTIE : après le découpage, cette traversée doit être NULLE — la tolérance est alors retirée (ici et
+# dans `test_main::TestCollisions`), et `test_main_pouce_mc_dans_le_coeur` doit rester vert sans elle.
+SEUIL_MANCHON_PLAQUE_CM = 0.08
+PAIRE_TOLEREE = ("paume", "pouce_cmc_manchon")
+
+
+def nom_brut(nom: str) -> str:
+    """'FR2_sq_main_pouce_cmc_manchon.L' -> 'pouce_cmc_manchon'."""
+    return nom.split("_sq_main_")[1][:-2] if "_sq_main_" in nom else nom
+
+
+def _par_piece(oa: str, ob: str, cote: str) -> bool:
+    return tuple(sorted((oa, ob))) == tuple(sorted(nom_os(o, cote) for o in PAIRE_CONTROLEE_PAR_PIECE))
+
+
+def _paire_brute(na: str, nb: str) -> tuple:
+    return tuple(sorted((nom_brut(na), nom_brut(nb))))
+
+
+def _piece_cmc(na: str, oa: str, nb: str, ob: str, cote: str) -> bool:
+    """Une des deux pièces est l'axe ou le bras de CMC (os main) — l'autre est alors sur pouce_mc."""
+    m = nom_os("main", cote)
+    return any(o == m and nom_brut(n) in PIECES_CMC_SUR_MAIN for n, o in ((na, oa), (nb, ob)))
 
 
 def poser(pose: dict | None, cote: str = "L", p: B5.Parametres = B5.PARAMS, pieces=None) -> list:
@@ -236,19 +282,35 @@ def poser(pose: dict | None, cote: str = "L", p: B5.Parametres = B5.PARAMS, piec
 
 def interpenetrations(posees: list, cote: str = "L", filtre=None) -> list[str]:
     """Paires de pièces d'os différents, non exclus, qui s'intersectent (triées). `filtre(nom_a, nom_b)` : True =
-    contrôler la paire."""
+    contrôler la paire. La paire d'os main / pouce_mc est contrôlée PIÈCE À PIÈCE (FR3DV2-27 § 21) : seuls l'axe et le
+    bras de CMC sont exclus (contre pouce_mc) ; la plaque contre le manchon est tolérée jusqu'à SEUIL_MANCHON_PLAQUE_CM
+    (dette écrite), au-delà elle sort avec sa pénétration en cm."""
+    from fr3d.checks.collisions import profondeur
     excl = {tuple(sorted(x)) for x in exclusions(cote)}
+    toleree = tuple(sorted(PAIRE_TOLEREE))
     boites = [(n, o, m, m.boite()) for n, o, m in posees]
     out = []
     for i, (na, oa, ma, ba) in enumerate(boites):
         for nb, ob, mb, bb in boites[i + 1:]:
-            if oa == ob or tuple(sorted((oa, ob))) in excl:
+            if oa == ob:
+                continue
+            par_piece = _par_piece(oa, ob, cote)
+            if tuple(sorted((oa, ob))) in excl and not par_piece:
+                continue
+            if par_piece and _piece_cmc(na, oa, nb, ob, cote):
                 continue
             if any(ba[1][k] < bb[0][k] or bb[1][k] < ba[0][k] for k in range(3)):
                 continue
             if filtre is not None and not filtre(na, nb):
                 continue
             if collision(ma, mb):
+                if par_piece and _paire_brute(na, nb) == toleree:
+                    c = profondeur(ma, mb)
+                    if c <= SEUIL_MANCHON_PLAQUE_CM:
+                        continue
+                    out.append(f"{min(na, nb)} / {max(na, nb)} : {c:.3f} cm > {SEUIL_MANCHON_PLAQUE_CM} cm tolérés "
+                               "(dette manchon / plaque, FR3DV2-27 § 21)")
+                    continue
                 out.append(f"{min(na, nb)} / {max(na, nb)}")
     return sorted(out)
 
@@ -370,8 +432,9 @@ def poing(cote: str = "L", p: B5.Parametres = B5.PARAMS, butees: dict | None = N
             # le reste de la main posé au repos (le pouce au neutre, FR3DV2-26 § 10)
             fix = [(x.nom, T[x.os.split("_os_")[1][:-2]].maillage(x.maillage)) for x in pieces if x.os not in doigt]
             mob1 = [(x.nom, T[x.os.split("_os_")[1][:-2]].maillage(x.maillage)) for x in pieces if x.os == p1]
+            porteurs = {nom_os("main", cote), nom_os(B5.os_porteur_mcp(d), cote)}   # § 28.2 : MC5
             fix1 = [(x.nom, T[x.os.split("_os_")[1][:-2]].maillage(x.maillage)) for x in pieces
-                    if x.os not in doigt and x.os != nom_os("main", cote)]
+                    if x.os not in doigt and x.os not in porteurs]
             return _contact(fix, mob) + _contact(fix1, mob1)
         tm = t_max_couplage(p, None if butees is None else {j: butees[f"{d}_{j}_flexion"] for j in B5.JOINTS})
         tc = _recherche(lambda t: bool(etat(t)), tm, 2.0, 0.05)
@@ -529,8 +592,8 @@ def resoudre_pince(cote: str = "L", p: B5.Parametres = B5.PARAMS, departs=None, 
     """Gauss-Newton amorti, pas de norme minimale, sur (t de l'index, flexion et abduction de CMC, flexion du pouce) :
     4 inconnues, 3 équations ; plusieurs départs ; chaque itéré est ramené dans les bornes (butées) ; la meilleure
     pince exacte est ensuite descendue le long de la famille des pinces exactes vers le face à face le plus petit
-    (`_affiner_face`). La pronation du pouce n'est PAS une inconnue : elle suit la loi de couplage de la CMC
-    (`B5.pronation_cmc`, § 10.7). `ok` = exacte (résidu < 1e-3 cm) ET bout à bout (face à face < 90°) ; `exacte` =
+    (`_affiner_face`). La rotation axiale du pouce n'est PAS une inconnue : elle est conjointe aux deux axes de
+    la CMC (Crisco 2015, FR3DV2-27 § 16.3). `ok` = exacte (résidu < 1e-3 cm) ET bout à bout (face à face < 90°) ; `exacte` =
     la position seule. La pince n'est PAS la pose de repos du pouce (§ 10) : c'est une pose atteinte depuis le neutre ;
     `controle_pince_dans_butees` le vérifie sur la pose rendue. `doigt` : le doigt opposé au pouce ; l'index par défaut
     (la pince), l'annulaire et l'auriculaire pour les oppositions (§ 10.10, `resoudre_opposition`) — même solveur, même
@@ -593,9 +656,13 @@ def _resoudre3(A, b):
 
 
 def pose_pince(sol: dict) -> dict:
-    return {"doigts": {sol.get("doigt", "index"): sol["t_index_deg"]},
+    pose = {"doigts": {sol.get("doigt", "index"): sol["t_index_deg"]},
             "pouce": {"cmc_flexion": sol["cmc_flexion_deg"], "cmc_abduction": sol["cmc_abduction_deg"],
                       "flexion": sol["flexion_pouce_deg"]}}
+    if sol.get("arche_deg"):
+        # FR3DV2-27 § 1.3 : l'angle d'arche de la pose ({doigt: degrés}), porté jusqu'au contrôle des butées
+        pose["arche"] = dict(sol["arche_deg"])
+    return pose
 
 
 def pose_poing(res_poing: dict) -> dict:
@@ -617,15 +684,28 @@ def angles_de_pose(pose: dict, p: B5.Parametres = B5.PARAMS) -> dict:
     a = B5.angles_pouce(pp["flexion"]) if "flexion" in pp else {j: pp.get(j, 0.0) for j in ("pouce_mcp", "pouce_ip")}
     fe, aa = float(pp.get("cmc_flexion", 0.0)), float(pp.get("cmc_abduction", 0.0))
     out.update({"pouce_cmc_flexion": fe, "pouce_cmc_abduction": aa,
-                # § 10.7 : la pronation n'est pas lue de la pose (elle n'y est pas), elle est recalculée par la loi
-                "pouce_cmc_pronation": float(B5.pronation_cmc(fe, aa, p)),
+                # FR3DV2-27 § 16.1 : la rotation axiale TOTALE du 1ᵉʳ métacarpien (la rotation conjointe produite par
+                # les axes ; ψ de la loi tant qu'il y en avait une), lue sur le rigide de la CMC dans le repère du
+                # trapèze (repère articulaire de Halilaj 2013, > 0 = interne). Avant : ψ seul — angle mort de 12,4-18,2°.
+                "pouce_cmc_rotation_axiale": B5.rotation_axiale_cmc(fe, aa, p),
                 "pouce_mcp": float(a["pouce_mcp"]), "pouce_ip": float(a["pouce_ip"])})
+    # FR3DV2-27 § 1.3 : l'angle d'arche (CMC 4 / CMC 5) du rayon <d>, quand la pose en porte un
+    for d, x in (pose.get("arche") or {}).items():
+        out[f"{d}_arche"] = float(x)
     return out
 
 
-def domaines(p: B5.Parametres = B5.PARAMS) -> dict:
+# FR3DV2-27, décision 2 de Pepper (§ 4) : la marge de 5° de la CMC du pouce (§ 10.11 de FR3DV2-26) s'applique aussi à
+# la butée d'arche — l'opposition se cherche dans le domaine d'arche réduit de cette marge (`bornes_arche`) ;
+# `domaines` garde la butée anatomique.
+MARGE_BUTEES_ARCHE_DEG = MARGE_BUTEES_CMC_DEG
+
+
+def domaines(p: B5.Parametres = B5.PARAMS, butees_arche: dict | None = None) -> dict:
     """Domaine admissible de chaque articulation : les butées dessinées (flexion), la butée d'extension, les butées
-    d'écartement (±) et de CMC (FR3DV2-26 § 10)."""
+    d'écartement (±) et de CMC (FR3DV2-26 § 10). `butees_arche` ({doigt: degrés}, FR3DV2-27 § 1.3) : l'angle d'arche
+    du rayon de 0 (la main au repos, sans extension du métacarpien) à sa butée ; absent, aucune clé d'arche (B5 n'a
+    pas d'arche : le domaine est celui d'avant FR3DV2-27)."""
     ext = -p.butee_extension_deg
     out = {}
     for d in B5.DOIGTS:
@@ -635,20 +715,50 @@ def domaines(p: B5.Parametres = B5.PARAMS) -> dict:
         out[f"{d}_ecart"] = (-e, e)
     bp = B5.bornes_pouce(p)
     out.update({"pouce_cmc_flexion": bp["cmc_flexion"], "pouce_cmc_abduction": bp["cmc_abduction"],
-                "pouce_cmc_pronation": (-p.butee_pronation_deg, p.butee_pronation_deg),
                 "pouce_mcp": (ext, p.butee("pouce_mcp")), "pouce_ip": (ext, p.butee("pouce_ip"))})
+    # FR3DV2-27 § 16.2 : butée de rotation axiale (repère du trapèze) seulement si une source la donne ; None = pas de
+    # source, pas de butée (la rotation est lue et rapportée, `angles_de_pose`, sans domaine)
+    if p.butee_rotation_axiale_deg is not None:
+        out["pouce_cmc_rotation_axiale"] = (-p.butee_rotation_axiale_deg, p.butee_rotation_axiale_deg)
+    for d, b in (butees_arche or {}).items():
+        out[f"{d}_arche"] = (0.0, float(b))
     return out
 
 
-def controle_pince_dans_butees(sol: dict, p: B5.Parametres = B5.PARAMS, tol_deg: float = 1e-6) -> list[str]:
+def bornes_arche(butees_arche: dict, marge_deg: float = MARGE_BUTEES_ARCHE_DEG,
+                 p: B5.Parametres = B5.PARAMS) -> dict:
+    """Domaine de RECHERCHE de l'angle d'arche de chaque rayon ({doigt: (bas, haut)}) : son domaine de `domaines`
+    réduit de `marge_deg` du SEUL côté de la butée (décision 2). FR3DV2-27 § 13.1 : la marge protège la butée qu'on
+    approche ; le côté zéro est la main au repos (métacarpien sans arche), il n'a pas de butée à protéger et reste à 0
+    — jusqu'au § 12, la marge était retirée des deux côtés et vidait le domaine d'une butée < 10° (CMC 4 : (5 ; 3,44)).
+    Une butée sous la marge ne laisse aucun angle de recherche : ValueError, jamais un domaine inversé."""
+    dom = domaines(p, butees_arche)
+    out = {}
+    for d in butees_arche:
+        lo, hi = dom[f"{d}_arche"]
+        if hi - marge_deg < lo:
+            raise ValueError(f"butée d'arche de {d} ({hi}°) sous la marge de {marge_deg}° : domaine de recherche vide")
+        out[d] = (lo, hi - marge_deg)
+    return out
+
+
+def controle_pince_dans_butees(sol: dict, p: B5.Parametres = B5.PARAMS, tol_deg: float = 1e-6,
+                               butees_arche: dict | None = None) -> list[str]:
     """La pince est une pose ATTEIGNABLE dans les butées (FR3DV2-26 § 10.4) : la solution doit être exacte (résidu
     < 1e-3 cm) ET chaque angle de la pose rendue (couplages déroulés, recalculés ici, pas lus du solveur) doit être
-    dans son domaine admissible. Liste vide = conforme ; sinon, chaque angle hors butée est nommé avec sa butée."""
+    dans son domaine admissible. Liste vide = conforme ; sinon, chaque angle hors butée est nommé avec sa butée.
+    FR3DV2-27 : un angle d'arche de la pose (`sol["arche_deg"]`) est contrôlé contre `butees_arche` ; sans butée pour
+    son rayon, il est un manquement (une arche ne passe jamais le contrôle sans butée)."""
     e = []
     if not sol.get("exacte", sol.get("ok")):
         e.append(f"pince non atteinte dans les butées (résidu {sol.get('residu_cm')} cm)")
-    dom = domaines(p)
+    dom = domaines(p, butees_arche)
     for k, a in sorted(angles_de_pose(pose_pince(sol), p).items()):
+        if k not in dom:
+            if k == "pouce_cmc_rotation_axiale":      # § 16.2 : pas de source, pas de butée
+                continue
+            e.append(f"{k} = {a:.3f}° : aucune butée d'arche dans domaines")
+            continue
         lo, hi = dom[k]
         if not lo - tol_deg <= a <= hi + tol_deg:
             e.append(f"{k} = {a:.3f}° hors de [{lo} ; {hi}]° (butée {'basse' if a < lo else 'haute'})")
@@ -666,33 +776,48 @@ def marges_cmc(sol: dict, p: B5.Parametres = B5.PARAMS) -> dict:
 PAS_TRAJECTOIRE = 10    # § 10.11 : points de la trajectoire d'opposition (neutre -> pince), bornes comprises
 
 
+def sans_couplage(p: B5.Parametres = B5.PARAMS) -> B5.Parametres:
+    """Les axes de Crisco ramenés dans le plan articulaire du trapèze (élévations nulles) : aucune rotation conjointe."""
+    from dataclasses import replace
+    fe, aa = p.axe_crisco_fe, p.axe_crisco_aa
+    return replace(p, axe_crisco_fe=(fe[0], 0.0, fe[2]), axe_crisco_aa=(aa[0], 0.0, aa[2]))
+
+
+def couplage_contraire(p: B5.Parametres = B5.PARAMS) -> B5.Parametres:
+    """Les élévations des deux axes de Crisco changées de signe : le couplage contraire à la source (flexion et
+    abduction -> rotation externe)."""
+    from dataclasses import replace
+    fe, aa = p.axe_crisco_fe, p.axe_crisco_aa
+    return replace(p, axe_crisco_fe=(fe[0], -fe[1], fe[2]), axe_crisco_aa=(aa[0], -aa[1], aa[2]))
+
+
 def trajectoire_opposition(sol: dict, p: B5.Parametres = B5.PARAMS, cote: str = "L", n: int = PAS_TRAJECTOIRE) -> list:
     """FR3DV2-26 § 10.11 : la trajectoire d'opposition, du pouce au neutre (CMC 0 / 0, pouce droit) à la pince `sol`,
     les trois angles du pouce (flexion et abduction de CMC, flexion du pouce) menés ensemble, linéairement ; le doigt
-    opposé tenu à sa flexion de pince (la cible ne bouge pas). Pour chaque point : la pronation de la loi (ψ), le face à
-    face de la pulpe du pouce vers le doigt (même métrique que la pince, `_face`) avec la loi, puis — même pose, même
-    orientation axiale — sans pronation (k_f = k_a = 0) et avec le signe contraire de k_f (k_f -> −k_f)."""
+    opposé tenu à sa flexion de pince (la cible ne bouge pas). FR3DV2-27 § 16.3 (plus de loi) : pour chaque point, la
+    rotation axiale conjointe (`B5.rotation_axiale_cmc`, repère du trapèze), le face à face de la pulpe du pouce vers
+    le doigt (même métrique que la pince, `_face`) avec les axes publiés, puis — mêmes angles — avec les axes sans
+    élévation (`sans_couplage`) et avec les élévations contraires (`couplage_contraire`). Clés gardées
+    (`pronation_deg` = la rotation axiale interne)."""
     d = sol.get("doigt", "index")
-    from dataclasses import replace
-    p0 = replace(p, pronation_par_flexion=0.0, pronation_par_abduction=0.0)
-    pc = replace(p, pronation_par_flexion=-p.pronation_par_flexion)
+    p0, pc = sans_couplage(p), couplage_contraire(p)
     out = []
     for i in range(n + 1):
         s = i / n
         x = (sol["t_index_deg"], s * sol["cmc_flexion_deg"], s * sol["cmc_abduction_deg"], s * sol["flexion_pouce_deg"])
-        out.append({"s": round(s, 4), "pronation_deg": B5.pronation_cmc(x[1], x[2], p),
+        out.append({"s": round(s, 4), "pronation_deg": B5.rotation_axiale_cmc(x[1], x[2], p),
                     "face_a_face_deg": _face(x, cote, p, d), "face_sans_pronation_deg": _face(x, cote, p0, d),
                     "face_signe_contraire_deg": _face(x, cote, pc, d)})
     return out
 
 
 def controle_trajectoire_opposition(traj: list) -> list[str]:
-    """Verrou du signe de la loi (§ 10.11, Pepper), trois affirmations MESURÉES sur la trajectoire d'opposition, d'un
-    point au suivant (s > 0) :
-    1. la pronation CROÎT (strictement) ;
-    2. le face à face S'AMÉLIORE par la pronation : le gain (face sans pronation − face avec la loi) est positif et croît
-       strictement — la pulpe se tourne de plus en plus vers le doigt ;
-    3. la loi tourne la pulpe vers le doigt MIEUX que le signe contraire de k_f (face avec la loi < face avec −k_f).
+    """Verrou du signe du couplage (§ 10.11, Pepper ; FR3DV2-27 § 16.3 : porté par les élévations des axes), trois
+    affirmations MESURÉES sur la trajectoire d'opposition, d'un point au suivant (s > 0) :
+    1. la rotation axiale interne CROÎT (strictement) ;
+    2. le face à face S'AMÉLIORE par le couplage : le gain (face sans élévation − face avec les axes publiés) est
+       positif et croît strictement — la pulpe se tourne de plus en plus vers le doigt ;
+    3. les axes publiés tournent la pulpe vers le doigt MIEUX que les élévations contraires.
     Liste vide = conforme ; sinon chaque manquement avec ses chiffres."""
     e = []
     for a, b in zip(traj, traj[1:]):
@@ -705,13 +830,38 @@ def controle_trajectoire_opposition(traj: list) -> list[str]:
             e.append(f"le face à face ne s'améliore pas par la pronation de s = {a['s']} à {b['s']} : gain {ga:.3f} -> "
                      f"{gb:.3f}°")
         if not b["face_a_face_deg"] < b["face_signe_contraire_deg"]:
-            e.append(f"à s = {b['s']}, le signe contraire tourne mieux la pulpe : {b['face_a_face_deg']:.3f}° (loi) ≥ "
-                     f"{b['face_signe_contraire_deg']:.3f}° (−k_f)")
+            e.append(f"à s = {b['s']}, le signe contraire tourne mieux la pulpe : {b['face_a_face_deg']:.3f}° (axes) ≥ "
+                     f"{b['face_signe_contraire_deg']:.3f}° (élévations contraires)")
     return e
 
 
 # --------------------------------------------------------------------------------------------- 5 ter. oppositions
 DOIGTS_OPPOSITION = ("annulaire", "auriculaire")   # FR3DV2-26 § 10.10 : les doigts éloignés, rapportés à part
+LONGUEURS_OPPOSITION = (1.0, 0.9, 1.1)              # facteurs de longueur de main contrôlés (build « B5 5 bis »)
+
+# Issue attendue de chaque cas (doigt, facteur de longueur) du contrat d'opposition du solveur de B5 seul (build
+# « B5 5 bis ») : True = atteinte EXIGÉE, False = échec ATTENDU. Les deux écarts sont des erreurs (un échec attendu
+# qui passe, une atteinte exigée qui échoue) ; aucun cas n'est retiré du contrôle.
+OPPOSITIONS_ATTEINTES = {
+    # annulaire × 1.1 atteint après l'arche de MC5 (FR3DV2-27), résidu 1e-06 cm ; les autres cas restent non atteints,
+    # chiffres mesurés au run CI 48933853893 (résidus : annulaire × 1.0 0,114427 cm, × 0.9 0,49472 cm ; auriculaire
+    # × 1.0 0,929 cm, × 0.9 1,314 cm, × 1.1 0,395 cm).
+    ("annulaire", 1.0): False, ("annulaire", 0.9): False, ("annulaire", 1.1): True,
+    ("auriculaire", 1.0): False, ("auriculaire", 0.9): False, ("auriculaire", 1.1): False,
+}
+
+
+def ecart_opposition_attendue(doigt: str, k: float, manque: list[str]) -> str | None:
+    """L'erreur si le cas (doigt, × k) ne donne pas l'issue écrite dans OPPOSITIONS_ATTEINTES, None sinon. Un cas absent
+    du tableau est une erreur (aucun cas ne sort du contrôle en silence)."""
+    if (doigt, k) not in OPPOSITIONS_ATTEINTES:
+        return f"× {k} : pouce -> {doigt} absent du tableau OPPOSITIONS_ATTEINTES"
+    exige = OPPOSITIONS_ATTEINTES[(doigt, k)]
+    if exige and manque:
+        return f"× {k} : pouce -> {doigt} NON ATTEINTE — atteinte exigée (FR3DV2-27) : {'; '.join(manque)}"
+    if not exige and not manque:
+        return f"× {k} : pouce -> {doigt} PASSE — succès inattendu d'un échec attendu (FR3DV2-27) : à signaler"
+    return None
 
 
 def resoudre_opposition(doigt: str, cote: str = "L", p: B5.Parametres = B5.PARAMS, departs=None,
