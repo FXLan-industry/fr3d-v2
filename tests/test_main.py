@@ -596,8 +596,10 @@ class TestSigneDeCrisco(unittest.TestCase):
         anatomiques de la CMC, aux trois longueurs, et les butées anatomiques sont celles du partage du § 10.12
         (27 / 18°, ±26,5° ; le partage 24 / 21° du signe inversé n'est plus à reprendre) ; FR3DV2-27 § 18.1 : 25 / 17°
         (règle stricte sans loi)."""
-        self.assertEqual(dict(B5.PARAMS.butees_cmc),   # § 27.1 : abduction 43° (Pepper, pose 2) ; était 25° (§ 18.1)
-                         {"flexion": 26.5, "extension": 26.5, "abduction": 43.0, "adduction": 17.0})
+        # § 27.1 : abduction 43° (Pepper, pose 2) ; était 25° (§ 18.1). § 32.1 : partage F / E 35 / 18 (Pepper) ;
+        # était 26,5 / 26,5 (HYP-PARTAGE-FE)
+        self.assertEqual(dict(B5.PARAMS.butees_cmc),
+                         {"flexion": 35.0, "extension": 18.0, "abduction": 43.0, "adduction": 17.0})
         for k in (0.9, 1.0, 1.1):
             p = B5.avec_longueur(B5.PARAMS.longueur_main * k)
             s = cm.resoudre_pince("L", p)

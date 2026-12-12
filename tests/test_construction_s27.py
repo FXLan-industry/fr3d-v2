@@ -21,12 +21,14 @@ class TestPose2PouceAnnulaire(unittest.TestCase):
         """FR3DV2-27 § 31.4 (décision de Pepper) : la pose 2 vise P1 = 54,5° (photo de profil) sous la contrainte du
         contact (≤ 0,05 cm). Dans les butées de B5, l'angle le plus proche qui tient est 42,30° (écart −12,20°),
         contact 0,045 cm, sans pénétration (balayage 13⁴ : 40,46° au mieux sur la grille, `pose2_p1_borne_s31`).
-        État figé, écart écrit : le test ne cache pas l'écart, il le borne."""
+        État figé, écart écrit : le test ne cache pas l'écart, il le borne.
+        FR3DV2-27 § 32.1 (partage F / E 35 / 18, décision de Pepper) : P1 51,89° (écart −2,61°), contact 0,0443 cm,
+        CMC 33,24 / 36,99, MCP −0,5 (butée), IP 29,88, sans pénétration (était 42,30° à 26,5 / 26,5)."""
         r = P2.mesurer()
         self.assertTrue(r["contact"], r)
         self.assertEqual(r["penetrations"], [], r)
         self.assertEqual(r["p1_vise_deg"], 54.5)
-        self.assertAlmostEqual(r["angle_p1_deg"], 42.30, delta=0.05, msg=r)
+        self.assertAlmostEqual(r["angle_p1_deg"], 51.89, delta=0.05, msg=r)
 
 
 class TestPaumeTroisZonesMC5(unittest.TestCase):

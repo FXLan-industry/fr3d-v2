@@ -372,7 +372,11 @@ class Parametres:
     #   « mesure photo Tony, arc publié 42° (Cooney 1981) dépassé »
     # Ce n'est pas une valeur de Cooney. L'adduction (17°) n'est PAS réduite : la pose 1 en a besoin. Arc de B5 : 60°.
     # HYP-PARTAGE-FE (rappel) : le partage 26,5 / 26,5 de la flexion-extension reste une HYPOTHÈSE NON SOURCÉE.
-    butees_cmc: tuple = (("flexion", 26.5), ("extension", 26.5), ("abduction", 43.0), ("adduction", 17.0))
+    # FR3DV2-27 § 32.1 (DÉCISION DE PEPPER) : partage flexion / extension 35 / 18 PARTOUT (était 26,5 / 26,5), arc de
+    # Cooney (53°) inchangé. Motif écrit par Pepper : « la flexion l'emporte nettement sur l'extension » (anatomie).
+    # SOURCE DE LA RÉPARTITION : décision de Pepper (aucune mesure os-à-os publiée de la répartition, cf. ci-dessus).
+    butees_cmc: tuple = (("flexion", 35.0), ("extension", 18.0), ("abduction", 43.0), ("adduction", 17.0))
+    SOURCE_PARTAGE_FE_CMC = "décision de Pepper (FR3DV2-27 § 32), 35 / 18, arc de Cooney 1981 (53°) inchangé"
     SOURCE_ABDUCTION_CMC = "mesure photo Tony, arc publié 42° (Cooney 1981) dépassé"
     # FR3DV2-27 § 28.2 : MC5 EST UN OS DE B5 (`auriculaire_mc`, parent `main`, porte la p1 de l'auriculaire) — trois
     # degrés de liberté à sa CMC, par le centre de CMC (base du métacarpien, `centre_cmc_rayon`) : flexion (autour de +v,

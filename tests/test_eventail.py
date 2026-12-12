@@ -77,7 +77,8 @@ class TestEventail(unittest.TestCase):
         self.assertTrue(x["index"]["exacte"], f"pince non exacte : résidu {x['index']['residu_cm']} cm")
         self.assertEqual([], [h for d in ME.DOIGTS for h in x[d]["hors_butees"]], "angles hors butées")
         # FR3DV2-27 § 27.1 : abduction 43° (décision de Pepper, pose 2) ; les trois autres butées inchangées
-        self.assertEqual(B5.PARAMS.butees_cmc, (("flexion", 26.5), ("extension", 26.5), ("abduction", 43.0),
+        # FR3DV2-27 § 32.1 : partage flexion / extension 35 / 18 (décision de Pepper ; était 26,5 / 26,5)
+        self.assertEqual(B5.PARAMS.butees_cmc, (("flexion", 35.0), ("extension", 18.0), ("abduction", 43.0),
                                                 ("adduction", 17.0)), "butées de CMC déplacées")
 
 
