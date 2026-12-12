@@ -37,11 +37,12 @@ class TestPose1PouceCouche(unittest.TestCase):
 
     def test_pose1_etat_mesure(self):
         """L'état de la pose 1 dans les butées de B5 est celui publié (§ 28.5, § 29.5 : 2,62 cm, P1 +19,47°) ;
-        FR3DV2-27 § 30 (base abaissée 2,6 -> 2,0, pouce aux longueurs de Cao 2021) : 2,714 cm, P1 +19,47°."""
+        FR3DV2-27 § 30 (base abaissée 2,6 -> 2,0, pouce aux longueurs de Cao 2021) : 2,714 cm, P1 +19,47° ; § 31.1
+        (neutre remesuré 31,7 / 22,3, orientation 21,0) : 2,543 cm, P1 +18,63°."""
         m = S.Main(cible="majeur_annulaire")
         r = m.meilleure()
-        self.assertAlmostEqual(r[4], 2.714, delta=0.0006)
-        self.assertAlmostEqual(r[5], 19.47, delta=0.006)
+        self.assertAlmostEqual(r[4], 2.543, delta=0.0006)
+        self.assertAlmostEqual(r[5], 18.63, delta=0.006)
 
 
 if __name__ == "__main__":

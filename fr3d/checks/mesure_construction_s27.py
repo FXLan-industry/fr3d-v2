@@ -76,6 +76,28 @@ def t_arche(arg):
         "penetrations": m.penetrations_tout(r[:4])}
 
 
+# FR3DV2-27 § 31.2 (DÉCISION DE PEPPER) : l'indicateur du recouvrement pouce / auriculaire est FIGÉ sur une pose
+# définie du pouce — plus de « meilleure pose vers la base de l'auriculaire » cherchée à chaque run (`t_arche`, gardée
+# pour rejouer les artefacts des § 27-29). Pose « pouce sur auriculaire » (angles depuis le neutre) trouvée au § 30.3
+# par balayage de 7 371 poses dans les butées ; MC5 au réglage retenu (14,67 / 27,30 / 4,12).
+POSE_FIGEE_POUCE_AURICULAIRE = {"cmc_flexion": 26.5, "cmc_abduction": 43.0, "pouce_mcp": 50.42, "pouce_ip": 20.12}
+
+
+def t_pose_figee(_=None):
+    """§ 31.2 : recouvrement (§ 22.4, 88 poses de l'auriculaire) et pénétrations (toutes les paires de B5) à la pose
+    figée — aucune recherche."""
+    m = S.Main(arche=arche5(*RETENU_MC5))
+    a = [POSE_FIGEE_POUCE_AURICULAIRE[c] for c in S.CLES]
+    pose = m.pose(a)
+    g = {f"ipp{x}_ipd{y}": PM.recouvrement_auriculaire({"pouce": pose["pouce"]}, m.p, 90.0, x, y)["recouvrement_cm"]
+         for x in range(0, 101, 10) for y in range(0, 71, 10)}
+    return ("pose_figee",), {"pose_pouce": dict(POSE_FIGEE_POUCE_AURICULAIRE), "cmc5": list(RETENU_MC5),
+                             "recouvrement_88": {"min_cm": min(g.values()), "max_cm": max(g.values()),
+                                                 "n_au_moins_1cm": sum(v >= 1.0 for v in g.values()),
+                                                 "n_poses": len(g), "pose_min": min(g, key=g.get)},
+                             "penetrations": m.penetrations_tout(a)}
+
+
 def t_s24(arg):
     doigt = arg
     _, r = ME.tache((E.K_RETENU_DEG, E.MC1_RETENU_DEG, doigt, 1.0))
@@ -140,7 +162,7 @@ def t_balayage(arg):
 
 def lancer(arg):
     return {"pose1": t_pose1, "pose2": t_pose2, "arche": t_arche, "s24": t_s24, "poing": t_poing,
-            "balayage": t_balayage}[arg[0]](arg[1] if len(arg) > 1 else None)
+            "balayage": t_balayage, "pose_figee": t_pose_figee}[arg[0]](arg[1] if len(arg) > 1 else None)
 
 
 def main():

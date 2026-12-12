@@ -6,7 +6,6 @@
 import unittest
 
 from fr3d.checks import pose2_pouce_annulaire as P2
-from tests.test_main import echec_attendu
 
 
 class TestPose2PouceAnnulaire(unittest.TestCase):
@@ -17,6 +16,17 @@ class TestPose2PouceAnnulaire(unittest.TestCase):
                              f"pose 2 : pulpe du pouce à {r['distance_cm']} cm de la pulpe de l'annulaire ; pose "
                              f"{r['angles_deg']}, butées atteintes {r['butees_atteintes']}, butées CMC "
                              f"{r['butees_cmc_deg']}")
+
+    def test_pose2_p1_vise_54_5(self):
+        """FR3DV2-27 § 31.4 (décision de Pepper) : la pose 2 vise P1 = 54,5° (photo de profil) sous la contrainte du
+        contact (≤ 0,05 cm). Dans les butées de B5, l'angle le plus proche qui tient est 42,30° (écart −12,20°),
+        contact 0,045 cm, sans pénétration (balayage 13⁴ : 40,46° au mieux sur la grille, `pose2_p1_borne_s31`).
+        État figé, écart écrit : le test ne cache pas l'écart, il le borne."""
+        r = P2.mesurer()
+        self.assertTrue(r["contact"], r)
+        self.assertEqual(r["penetrations"], [], r)
+        self.assertEqual(r["p1_vise_deg"], 54.5)
+        self.assertAlmostEqual(r["angle_p1_deg"], 42.30, delta=0.05, msg=r)
 
 
 class TestPaumeTroisZonesMC5(unittest.TestCase):
@@ -56,19 +66,23 @@ class TestPaumeTroisZonesMC5(unittest.TestCase):
                     touche[(modele, k)] = x
         self.assertEqual(touche, {})
 
-    @echec_attendu("FR3DV2-27 § 30.3 : pouce raccourci (Cao 2021) et CMC 1 abaissée : l'indicateur (pouce à sa "
-                   "meilleure pose vers la base de l'auriculaire, CMC 26,5 / 43, MCP 60,5, IP 53,15, à 1,132 cm) "
-                   "tombe de 1,331 à 0,000 cm (0 / 88) ; une pose figée dans les butées (CMC 26,5 / 43, MCP 50,42, "
-                   "IP 20,12) recouvre 2,081 cm sur 88 / 88 sans pénétration — définition à trancher par Pepper")
     def test_recouvrement_pouce_auriculaire_avec_l_arche_de_mc5(self):
-        """Recouvrement pouce / auriculaire (§ 22.4, 88 poses) > 0 avec l'arche de MC5 dans ses amplitudes (Buffi
-        2013 : flexion 14,67, rotation 27,30 ; § 28.3 : abduction limitée au contact, 4,12°), MC4 fixe. Rouge sur
-        fdaf1cd : 0,00 cm sur les 88 poses (l'arche n'existe pas dans le modèle ; `arche_mc5` absent)."""
-        from fr3d.checks import arche_flexion as A
+        """Recouvrement pouce / auriculaire (§ 22.4, 88 poses) avec l'arche de MC5 dans ses amplitudes (Buffi 2013 :
+        flexion 14,67, rotation 27,30 ; § 28.3 : abduction limitée au contact, 4,12°), MC4 fixe. Rouge sur fdaf1cd :
+        0,00 cm sur les 88 poses (l'arche n'existe pas dans le modèle).
+
+        FR3DV2-27 § 31.2 (décision de Pepper) : mesuré sur la POSE FIGÉE `M.POSE_FIGEE_POUCE_AURICULAIRE` (CMC 26,5 /
+        43, MCP 50,42, IP 20,12) — le test NE BALAIE PLUS et ne cherche plus de meilleure pose. Cible : ≥ 1,0 cm sur
+        les 88 poses, aucune pénétration. Mesuré (neutre remesuré, § 31.1) : 1,191 cm sur 88 / 88. (Était > 0 à la
+        meilleure pose vers la base : 1,331 cm sur 8813e86, 0,000 après le § 30.)"""
         from fr3d.checks import mesure_construction_s27 as M
-        arche = A.arche_mc5(*M.RETENU_MC5)
-        _, r = M.t_arche(tuple(arche["auriculaire"][k] for k in ("flexion", "rotation", "deviation")))
-        self.assertGreater(r["recouvrement_88"]["max_cm"], 0.0, r)
+        self.assertEqual(M.POSE_FIGEE_POUCE_AURICULAIRE,
+                         {"cmc_flexion": 26.5, "cmc_abduction": 43.0, "pouce_mcp": 50.42, "pouce_ip": 20.12})
+        _, r = M.t_pose_figee()
+        rec = r["recouvrement_88"]
+        self.assertEqual((rec["n_poses"], rec["n_au_moins_1cm"]), (88, 88), r)
+        self.assertGreaterEqual(rec["min_cm"], 1.0, r)
+        self.assertEqual(r["penetrations"], [], r)
 
 
 class TestMC5OsDeB5(unittest.TestCase):

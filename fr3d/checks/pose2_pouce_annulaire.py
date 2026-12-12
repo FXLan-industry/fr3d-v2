@@ -57,17 +57,57 @@ class Pose2(MK.Modele):
         return {"distance_cm": float(d2.min()), "angle_p1_deg": math.degrees(math.asin(float(e @ self.Wv)))}
 
     def meilleure(self) -> list:
+        """§ 27.1 : le contact le plus proche (distance minimale), sans viser d'angle."""
         grille = itertools.product(*[np.linspace(*self.dom[c], N_GRILLE) for c in CLES])
         res = sorted((self.f(a) for a in grille), key=lambda r: r[4])[:N_DEPARTS]
         pas = [(self.dom[c][1] - self.dom[c][0]) / (N_GRILLE - 1) / 2 for c in CLES]
         return min((self.raffiner(r[:4], pas, it=7) for r in res), key=lambda r: r[4])
 
+    def cout_p1(self, r) -> float:
+        """§ 31.4 : |P1 − 54,5°| + pénalité si la distance dépasse la marge du contact (CONTACT_CM − 0,005)."""
+        return abs(r[5] - P1_PHOTO_DEG) + PENALITE_CONTACT * max(0.0, r[4] - (CONTACT_CM - 0.005))
 
-def mesurer(p: B5.Parametres | None = None) -> dict:
+    def visee_p1(self) -> list:
+        """§ 31.4 (décision de Pepper) : P1 VISÉ à 54,5° (la photo de profil, § 26.2) en gardant le contact
+        (≤ CONTACT_CM). Grille de N_GRILLE_P1 valeurs par angle, puis recherche par motifs sur `cout_p1` depuis les
+        N_DEPARTS meilleures ; dans les butées de B5."""
+        grille = itertools.product(*[np.linspace(*self.dom[c], N_GRILLE_P1) for c in CLES])
+        res = sorted((self.f(a) for a in grille), key=self.cout_p1)[:N_DEPARTS]
+        pas = [(self.dom[c][1] - self.dom[c][0]) / (N_GRILLE_P1 - 1) / 2 for c in CLES]
+        out = []
+        for r0 in res:
+            a, best = np.array(r0[:4], float), r0
+            p = list(pas)
+            for _ in range(8):
+                amelio = True
+                while amelio:
+                    amelio = False
+                    for i, c in enumerate(CLES):
+                        for s in (-1, 1):
+                            b = a.copy()
+                            b[i] = min(max(b[i] + s * p[i], self.dom[c][0]), self.dom[c][1])
+                            r = self.f(b)
+                            if self.cout_p1(r) < self.cout_p1(best) - 1e-6:
+                                a, best, amelio = b, r, True
+                p = [x / 2 for x in p]
+            out.append(best)
+        return min(out, key=self.cout_p1)
+
+
+P1_PHOTO_DEG = 54.5        # § 26.2 : P1 sur la photo de profil (pose 2)
+PENALITE_CONTACT = 1000.0  # degrés par cm au-delà de la marge du contact : le contact passe avant l'angle
+N_GRILLE_P1 = 9
+
+
+def mesurer(p: B5.Parametres | None = None, viser_p1: bool = True) -> dict:
+    """§ 31.4 : par défaut la pose 2 vise P1 = 54,5° sous la contrainte du contact ; `viser_p1=False` : l'ancienne
+    recherche du contact le plus proche (§ 27.1)."""
     m = Pose2(p)
-    r = m.meilleure()
+    r = m.visee_p1() if viser_p1 else m.meilleure()
     return {"angles_deg": dict(zip(CLES, (round(x, 3) for x in r[:4]))), "distance_cm": round(r[4], 4),
             "angle_p1_deg": round(r[5], 2), "contact": r[4] <= CONTACT_CM,
+            "p1_vise_deg": P1_PHOTO_DEG if viser_p1 else None,
+            "ecart_p1_deg": round(r[5] - P1_PHOTO_DEG, 2),
             "butees_cmc_deg": dict(m.p.butees_cmc),
             "butees_atteintes": [c for i, c in enumerate(CLES) if min(abs(r[i] - x) for x in m.dom[c]) < 1e-6],
             "penetrations": m.penetrations(r[:4])}

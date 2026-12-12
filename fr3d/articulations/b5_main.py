@@ -342,8 +342,11 @@ class Parametres:
     # (vers +w). FR3DV2-26 § 10.8 : MESURÉE dans le maillage de la silhouette (sa pose de construction),
     # `fr3d.checks.neutre_cmc.mesurer` → 37,65° / 23,79°, arrondie au dixième (test `test_neutre_mesure`). Remplace
     # (15°, 30°), un choix de conception non sourcé.
-    pouce_neutre_radial_deg: float = 37.6
-    pouce_neutre_palmaire_deg: float = 23.8
+    # FR3DV2-27 § 31.1 (décision de Pepper) : REMESURÉ dans la géométrie du § 30 (C abaissé à u = 2,0, MC1 de Cao
+    # 2021) — la mesure dépend de C et de la longueur de MC1 : 31,70° / 22,34° (géométrie de la mesure, 17,2333 cm),
+    # arrondie au dixième. Était 37,6 / 23,8 (géométrie d'avant le § 30, voie abandonnée).
+    pouce_neutre_radial_deg: float = 31.7
+    pouce_neutre_palmaire_deg: float = 22.3
     # butées de la CMC depuis la position neutre (degrés). Flexion-extension : arc de Cooney et al. 1981 (53°), partagé
     # également (§ 10.8) ; répartition : PAS DE SOURCE (FR3DV2-27 § 13.3).
     # HYPOTHÈSE EXPLICITE HYP-PARTAGE-FE (FR3DV2-27 § 26.5) : flexion 26,5° / extension 26,5° depuis le neutre. Cherchée
@@ -438,8 +441,10 @@ class Parametres:
     # orientation axiale du métacarpien au neutre (rotation autour de son axe propre, > 0 = interne), ESTIMÉE par la
     # pulpe du pouce de la silhouette (§ 10.9, `fr3d.checks.orientation_axiale_cmc`) : une constante de la pose neutre
     # (passage construction -> neutre), pas un degré de liberté ni une loi. 0 = l'orientation implicite du § 10.8. Estimation 19,06° (incertitude
-    # de lecture ±2,5°), arrondie au dixième (test `test_orientation_axiale_estimee`).
-    pouce_orientation_axiale_deg: float = 19.1
+    # de lecture ±2,5°), arrondie au dixième (test `test_orientation_axiale_estimee`). FR3DV2-27 § 31.1 : réestimée
+    # dans la géométrie du § 30 AVEC le neutre remesuré : 21,05° (±2,66) -> 21,0 (était 19,1 ; 18,85 avec l'ancien
+    # neutre, § 30.4 — l'estimation dépend du neutre, pas d'elle-même).
+    pouce_orientation_axiale_deg: float = 21.0
     # écartement des doigts à la MCP (abduction / adduction de part et d'autre de l'axe du majeur), butées ± (Pepper)
     butees_ecartement: tuple = (("index", 20.0), ("majeur", 10.0), ("annulaire", 15.0), ("auriculaire", 20.0))
     # FR3DV2-29 passe 2, § 9.5 : correction AU NIVEAU DU DOIGT ENTIER du déficit résiduel après P1 (> 0,10 cm) : un
