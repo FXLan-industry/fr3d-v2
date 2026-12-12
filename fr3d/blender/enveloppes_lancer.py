@@ -11,6 +11,14 @@
 4. tâches : niveau 3 de ces paires, et raffinement spatial (h / 2) des paires du segment de raffinement ;
 5. `final` : assemblage selon la règle, marges, gabarits, cartes, vérification exacte, artefact.
 Une tâche déjà faite (son fichier existe) n'est pas refaite : le lanceur reprend là où il s'est arrêté.
+
+Rejeu restreint (opt-in, FR3DV2-27) : `--segments main.L,doigts.L --reutiliser <ancien cache>`. Le `prep` est refait dans
+le NOUVEAU cache (`--cache`), puis comparé à celui de l'ancien : tout site hors de `--segments` doit y être IDENTIQUE
+(champs, points d'admissibilité et de contrôle), ainsi que la pose de référence, la concordance, les silhouettes et
+les exclusions qui ne touchent pas `--segments` ; sinon le lanceur s'arrête (rien n'est réutilisé). Les résultats des
+paires dont AUCUN des deux sites n'est dans `--segments` sont alors repris de l'ancien cache (liens physiques, fichiers
+inchangés) ; les autres sont recalculés. La règle, la décision et l'assemblage sont ceux du balayage complet : seuls
+les fichiers de résultats déjà valides sont repris. Sans ces options, le comportement est inchangé.
 """
 from __future__ import annotations
 
@@ -112,6 +120,50 @@ def executer(taches, a, etiquette):
     journal(f"{etiquette} : fait en {time.time() - t0:.0f} s")
 
 
+def comparer_prep(ancien: Path, nouveau: Path, segments: set) -> list[str]:
+    """Les écarts entre deux `prep` HORS des sites de `segments` (vide = l'ancien cache est réutilisable pour eux)."""
+    import numpy as np
+    err = []
+    ma = json.loads((ancien / "cache.json").read_text(encoding="utf-8"))
+    mn = json.loads((nouveau / "cache.json").read_text(encoding="utf-8"))
+    for k in ("ref", "concordance", "bundle_sha256", "volume_silhouette_cm3", "erreurs"):
+        if ma.get(k) != mn.get(k):
+            err.append(f"cache.json/{k} différent")
+    hors = lambda e: not (set(e) & segments)  # noqa: E731
+    ea = sorted(tuple(e) for e in ma["exclusions"] if hors(e))
+    en = sorted(tuple(e) for e in mn["exclusions"] if hors(e))
+    if ea != en:
+        err.append(f"exclusions hors {sorted(segments)} différentes : {sorted(set(ea) ^ set(en))}")
+    for s in set(ma["sites"]) | set(mn["sites"]):
+        if s not in segments and ma["sites"].get(s) != mn["sites"].get(s):
+            err.append(f"cache.json/sites/{s} différent")
+    za, zn = np.load(ancien / "cache.npz"), np.load(nouveau / "cache.npz")
+    for f in sorted(set(za.files) | set(zn.files)):
+        site = f.split("|")[1] if f.split("|")[0] in ("champ", "pts_adm", "pts_ci") else None
+        if site in segments:
+            continue
+        if f not in za.files or f not in zn.files or not np.array_equal(za[f], zn[f]):
+            err.append(f"cache.npz/{f} différent")
+    return err
+
+
+def reprendre_resultats(ancien: Path, nouveau: Path, specs: dict, segments: set) -> tuple[int, int]:
+    """Lie (lien physique) dans le nouveau cache les fichiers de résultats des paires qui ne touchent pas `segments`.
+    -> (paires reprises, fichiers liés)."""
+    hors = {nom_fichier(c) for c, sp in specs.items() if not ({sp["a"], sp["b"]} & segments)}
+    (nouveau / "resultats").mkdir(parents=True, exist_ok=True)
+    n = 0
+    for f in (ancien / "resultats").iterdir():
+        if f.name.split("__k")[0].split("__affinage")[0] in hors and not (nouveau / "resultats" / f.name).exists():
+            os.link(f, nouveau / "resultats" / f.name)
+            n += 1
+    return len(hors), n
+
+
+def nom_fichier(cle):
+    return cle.replace(" / ", "__").replace(".", "_")
+
+
 def main():
     p = argparse.ArgumentParser()
     p.add_argument("--refs", required=True)
@@ -121,7 +173,15 @@ def main():
     p.add_argument("--processus", type=int, default=12)
     p.add_argument("--jusqu-a", dest="jusqu_a", choices=("essai", "final"), default="final",
                    help="« essai » : s'arrêter après les tâches de l'essai de la règle d'arrêt (sans assemblage)")
+    p.add_argument("--segments", default=None,
+                   help="rejeu restreint : sites dont les paires sont recalculées (virgules), avec --reutiliser")
+    p.add_argument("--reutiliser", default=None,
+                   help="rejeu restreint : ancien cache dont on reprend les paires hors --segments (prep comparé)")
     a = p.parse_args()
+    if (a.segments is None) != (a.reutiliser is None):
+        raise SystemExit("--segments et --reutiliser vont ensemble")
+    if a.reutiliser is not None and Path(a.reutiliser).resolve() == Path(a.cache).resolve():
+        raise SystemExit("--reutiliser doit être un autre cache que --cache (le prep y est refait)")
     dossier = Path(a.cache)
     (dossier / "resultats").mkdir(parents=True, exist_ok=True)
     t_debut = time.time()
@@ -135,6 +195,18 @@ def main():
     cin = ce.Cinematique(ce.ddl_depuis_artefacts(RACINE))
     specs = ce.paires_calculees(cin)
     seg_af = ce.REGLE["segment_affinage"]
+    if a.segments is not None:
+        segs = {s.strip() for s in a.segments.split(",") if s.strip()}
+        inconnus = segs - set(json.loads((dossier / "cache.json").read_text(encoding="utf-8"))["sites"])
+        if inconnus:
+            raise SystemExit(f"--segments : sites inconnus {sorted(inconnus)}")
+        ecarts = comparer_prep(Path(a.reutiliser), dossier, segs)
+        if ecarts:
+            raise SystemExit("rejeu restreint REFUSÉ : le prep diffère hors de --segments :\n  " + "\n  ".join(ecarts))
+        touchees = sorted(c for c, sp in specs.items() if {sp["a"], sp["b"]} & segs)
+        n_hors, n_liens = reprendre_resultats(Path(a.reutiliser), dossier, specs, segs)
+        journal(f"rejeu restreint {sorted(segs)} : prep identique hors de ces sites ; {len(touchees)} paires recalculées, "
+                f"{n_hors} paires reprises ({n_liens} fichiers liés depuis {a.reutiliser})")
     plan0 = {c: list(range(ce.REGLE["niveau_production"] + 1)) + ([3] if seg_af in (sp["a"], sp["b"]) else [])
              for c, sp in specs.items()}
     executer(taches_niveau(cin, meta["ref"], specs, plan0), a, "niveaux")
