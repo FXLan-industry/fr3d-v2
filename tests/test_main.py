@@ -700,6 +700,24 @@ class TestOppositions(unittest.TestCase):
         quel ; un succès est un échec de la suite : à signaler."""
         self._contrat("auriculaire")
 
+    def test_tableau_des_issues_d_opposition(self):
+        """Build « B5 5 bis » : le tableau couvre les six cas ; seul (annulaire, × 1.1) est exigé atteint (arche de MC5,
+        FR3DV2-27, run CI 48933853893) ; les deux sens d'écart sont des erreurs, un cas absent aussi."""
+        cas = {(d, k) for d in cm.DOIGTS_OPPOSITION for k in cm.LONGUEURS_OPPOSITION}
+        self.assertEqual(set(cm.OPPOSITIONS_ATTEINTES), cas)
+        self.assertEqual([c for c, v in cm.OPPOSITIONS_ATTEINTES.items() if v], [("annulaire", 1.1)])
+        self.assertIsNone(cm.ecart_opposition_attendue("annulaire", 1.1, []))
+        self.assertIn("NON ATTEINTE", cm.ecart_opposition_attendue("annulaire", 1.1, ["non atteinte (résidu 1 cm)"]))
+        self.assertIsNone(cm.ecart_opposition_attendue("auriculaire", 1.0, ["non atteinte (résidu 1 cm)"]))
+        self.assertIn("succès inattendu", cm.ecart_opposition_attendue("auriculaire", 1.0, []))
+        self.assertIn("absent", cm.ecart_opposition_attendue("annulaire", 1.2, []))
+
+    def test_opposition_pouce_annulaire_atteinte_a_1_1(self):
+        """Atteinte EXIGÉE (FR3DV2-27, arche de MC5) : pouce -> annulaire, main × 1.1, contrat complet tenu."""
+        p = B5.avec_longueur(B5.PARAMS.longueur_main * 1.1)
+        s = cm.resoudre_opposition("annulaire", "L", p)
+        self.assertEqual(cm.controle_opposition(s, p), [], s)
+
     def _contrat(self, d):
         for k in (0.9, 1.0, 1.1):
             p = B5.avec_longueur(B5.PARAMS.longueur_main * k)

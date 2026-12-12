@@ -837,6 +837,31 @@ def controle_trajectoire_opposition(traj: list) -> list[str]:
 
 # --------------------------------------------------------------------------------------------- 5 ter. oppositions
 DOIGTS_OPPOSITION = ("annulaire", "auriculaire")   # FR3DV2-26 § 10.10 : les doigts éloignés, rapportés à part
+LONGUEURS_OPPOSITION = (1.0, 0.9, 1.1)              # facteurs de longueur de main contrôlés (build « B5 5 bis »)
+
+# Issue attendue de chaque cas (doigt, facteur de longueur) du contrat d'opposition du solveur de B5 seul (build
+# « B5 5 bis ») : True = atteinte EXIGÉE, False = échec ATTENDU. Les deux écarts sont des erreurs (un échec attendu
+# qui passe, une atteinte exigée qui échoue) ; aucun cas n'est retiré du contrôle.
+OPPOSITIONS_ATTEINTES = {
+    # annulaire × 1.1 atteint après l'arche de MC5 (FR3DV2-27), résidu 1e-06 cm ; les autres cas restent non atteints,
+    # chiffres mesurés au run CI 48933853893 (résidus : annulaire × 1.0 0,114427 cm, × 0.9 0,49472 cm ; auriculaire
+    # × 1.0 0,929 cm, × 0.9 1,314 cm, × 1.1 0,395 cm).
+    ("annulaire", 1.0): False, ("annulaire", 0.9): False, ("annulaire", 1.1): True,
+    ("auriculaire", 1.0): False, ("auriculaire", 0.9): False, ("auriculaire", 1.1): False,
+}
+
+
+def ecart_opposition_attendue(doigt: str, k: float, manque: list[str]) -> str | None:
+    """L'erreur si le cas (doigt, × k) ne donne pas l'issue écrite dans OPPOSITIONS_ATTEINTES, None sinon. Un cas absent
+    du tableau est une erreur (aucun cas ne sort du contrôle en silence)."""
+    if (doigt, k) not in OPPOSITIONS_ATTEINTES:
+        return f"× {k} : pouce -> {doigt} absent du tableau OPPOSITIONS_ATTEINTES"
+    exige = OPPOSITIONS_ATTEINTES[(doigt, k)]
+    if exige and manque:
+        return f"× {k} : pouce -> {doigt} NON ATTEINTE — atteinte exigée (FR3DV2-27) : {'; '.join(manque)}"
+    if not exige and not manque:
+        return f"× {k} : pouce -> {doigt} PASSE — succès inattendu d'un échec attendu (FR3DV2-27) : à signaler"
+    return None
 
 
 def resoudre_opposition(doigt: str, cote: str = "L", p: B5.Parametres = B5.PARAMS, departs=None,
