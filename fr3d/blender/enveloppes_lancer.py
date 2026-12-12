@@ -57,13 +57,16 @@ def blender(args, log):
 
 def taches_niveau(cin, ref, specs, cles_niveaux):
     out = []
+    n_de = {}   # (DDL, k) -> nombre de poses nouvelles : des paires partagent leurs DDL (cuisse.L : 7 paires sur A1)
     for cle, niveaux in sorted(cles_niveaux.items()):
         sp = specs[cle]
         ids = sp["ddl"]
         arts = ce.articulations_du_chemin(cin, ids)
         poids = 0.3 + LOURDS.get(sp["a"], 1.0) + LOURDS.get(sp["b"], 1.0)
         for k in niveaux:
-            n = len(ce.poses_nouvelles(ids, cin.ddls, k, ref["q"], arts))
+            if (tuple(ids), k) not in n_de:
+                n_de[(tuple(ids), k)] = len(ce.poses_nouvelles(ids, cin.ddls, k, ref["q"], arts))
+            n = n_de[(tuple(ids), k)]
             for t in range(max(1, math.ceil(n / TRANCHE))):
                 out.append({"type": "niveau", "cle": cle, "k": k, "tranche": t, "debut": t * TRANCHE,
                             "fin": min(n, (t + 1) * TRANCHE), "cout": poids * max(1, min(n, (t + 1) * TRANCHE) - t * TRANCHE)})
@@ -176,6 +179,15 @@ def niveaux_essai(plan: dict, specs: dict, plan0: dict, bornes: dict) -> dict:
 
 def nom_fichier(cle):
     return cle.replace(" / ", "__").replace(".", "_")
+
+
+def tranches_manquantes(resultats, taches: list[dict]) -> list[str]:
+    """FR3DV2-32 — garde de l'assemblage : les tâches de niveau attendues (`taches_niveau`, donc max(1, ⌈n / TRANCHE⌉)
+    tranches numérotées 0..n−1 par niveau) dont le fichier de résultat manque, « paire niveau k tranche t ». Un niveau
+    n'est complet qu'avec TOUTES ses tranches : une seule suffit à l'enregistrer dans `Resultats.niveaux`, et le p99
+    serait alors calculé sur une partie des poses sans le dire."""
+    return [f"{t['cle']} niveau {t['k']} tranche {t['tranche']}" for t in taches
+            if not (Path(resultats) / f"{nom_fichier(t['cle'])}__k{t['k']}__t{t['tranche']}.json").is_file()]
 
 
 def main():

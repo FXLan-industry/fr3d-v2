@@ -40,6 +40,7 @@ from fr3d.articulations import b5_main as B5  # noqa: E402
 from fr3d.blender import exploration_dummy13 as ex  # noqa: E402
 from fr3d.blender import jambes as jb  # noqa: E402
 from fr3d.blender import scene_colonne_cou as scc  # noqa: E402
+from fr3d.blender import enveloppes_lancer as el  # noqa: E402  (taches_niveau, tranches_manquantes : sans bpy)
 from fr3d.blender import scene_epaule_poignet as sep  # noqa: E402
 from fr3d.checks import enveloppes as ce  # noqa: E402
 
@@ -1775,10 +1776,13 @@ def mode_final(a):
     essais = {}
     for s, k_essai in sorted(R["borne_superieure"].items()):
         paires = sorted(c for c in plan["retenues"] if s in (specs[c]["a"], specs[c]["b"]))
-        manquent = [c for c in paires if any(kk not in res[c].niveaux for kk in range(k_essai + 1))]
+        # chaque TRANCHE de chaque niveau 0..k_essai, comptée comme le lanceur la crée (un niveau dont une seule tranche
+        # existe figure déjà dans res[c].niveaux : ce n'était pas une preuve de complétude)
+        attendues = el.taches_niveau(cin, ref, specs, {c: range(k_essai + 1) for c in paires})
+        manquent = el.tranches_manquantes(a.resultats, attendues)
         if manquent:
-            raise SystemExit(f"{s} : résultats des niveaux 0 à {k_essai} (essai de la règle d'arrêt) manquants : "
-                             f"{manquent[:5]}")
+            raise SystemExit(f"{s} : essai de la règle d'arrêt, {len(manquent)} tranche(s) manquante(s) des niveaux 0 "
+                             f"à {k_essai} : {manquent[:5]}")
         essais[s] = {"k": k_essai, "paires": paires}
         k_base = k_de
         for kk in range(hist[s][-1]["k"] + 1, k_essai + 1):

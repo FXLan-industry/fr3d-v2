@@ -73,3 +73,45 @@ class NiveauxEssai(unittest.TestCase):
     def test_paire_non_retenue_sans_essai(self):
         plan = {"retenues": ["bassin / cuisse.L"], "niveau3": ["bassin / cuisse.L"]}
         self.assertEqual(el.niveaux_essai(plan, self.specs, self.plan0, {"cuisse.L": 4}), {"bassin / cuisse.L": [4]})
+
+
+class GardeTranches(unittest.TestCase):
+    """FR3DV2-32 : le garde de l'essai vérifie TOUTES les tranches de chaque niveau, pas la seule présence du niveau
+    (une tranche suffit à enregistrer un niveau dans `Resultats.niveaux`). Le nombre de tranches attendu est celui du
+    lanceur (`taches_niveau`) : max(1, ceil(n / TRANCHE)), numérotées 0..n-1."""
+
+    CLE = "bassin / cuisse.L"
+
+    def setUp(self):
+        self.t = Path(tempfile.mkdtemp())
+        self.addCleanup(shutil.rmtree, self.t, ignore_errors=True)
+        # poses nouvelles par niveau (fausses, sans la cinématique) : le niveau 5 a 4 tranches pleines + 1 partielle
+        n = {0: 7, 1: 30, 2: el.TRANCHE, 3: el.TRANCHE + 1, 4: 2 * el.TRANCHE, 5: 4 * el.TRANCHE + 1}
+        for nom, f in (("poses_nouvelles", lambda ids, ddls, k, q, arts: [{}] * n[k]),
+                       ("articulations_du_chemin", lambda cin, ids: {})):
+            self.addCleanup(setattr, el.ce, nom, getattr(el.ce, nom))
+            setattr(el.ce, nom, f)
+
+        class Cin:
+            ddls = {}
+        sp = {"a": "bassin", "b": "cuisse.L", "ddl": ["x"]}
+        self.taches = el.taches_niveau(Cin(), {"q": {}}, {self.CLE: sp}, {self.CLE: range(6)})
+
+    def ecrire(self, garder=lambda t: True):
+        for t in self.taches:
+            if garder(t):
+                f = self.t / f"{el.nom_fichier(t['cle'])}__k{t['k']}__t{t['tranche']}.json"
+                f.write_text("{}", encoding="utf-8")
+
+    def test_nombre_de_tranches_du_lanceur(self):
+        par_k = {k: sorted(t["tranche"] for t in self.taches if t["k"] == k) for k in range(6)}
+        self.assertEqual(par_k, {0: [0], 1: [0], 2: [0], 3: [0, 1], 4: [0, 1], 5: [0, 1, 2, 3, 4]})
+
+    def test_rouge_niveau_5_avec_ses_seules_tranches_paires(self):
+        self.ecrire(lambda t: t["k"] < 5 or t["tranche"] % 2 == 0)
+        self.assertEqual(el.tranches_manquantes(self.t, self.taches),
+                         [f"{self.CLE} niveau 5 tranche 1", f"{self.CLE} niveau 5 tranche 3"])
+
+    def test_tout_present_rien_ne_manque(self):
+        self.ecrire()
+        self.assertEqual(el.tranches_manquantes(self.t, self.taches), [])
