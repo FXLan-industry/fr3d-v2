@@ -54,3 +54,22 @@ class RejeuRestreint(unittest.TestCase):
         self.assertEqual((paires, liens), (1, 2))
         self.assertEqual(sorted(p.name for p in (self.t / "b" / "resultats").iterdir()),
                          ["bras_L__thorax__affinage__t0.json", "bras_L__thorax__k0__t0.json"])
+
+
+class NiveauxEssai(unittest.TestCase):
+    """FR3DV2-32 : l'essai d'un segment borné à 5 calcule les niveaux 4 ET 5 (emboîtés), pas le seul 5."""
+
+    def setUp(self):
+        self.specs = {"bassin / cuisse.L": {"a": "bassin", "b": "cuisse.L"},
+                      "cuisse.L / main.L": {"a": "cuisse.L", "b": "main.L"},
+                      "bras.L / thorax": {"a": "bras.L", "b": "thorax"}}
+        self.plan0 = {c: [0, 1, 2] for c in self.specs}
+
+    def test_tous_les_niveaux_jusqu_a_la_borne(self):
+        plan = {"retenues": list(self.specs), "niveau3": ["bassin / cuisse.L"]}
+        e = el.niveaux_essai(plan, self.specs, self.plan0, {"cuisse.L": 5})
+        self.assertEqual(e, {"bassin / cuisse.L": [4, 5], "cuisse.L / main.L": [3, 4, 5]})
+
+    def test_paire_non_retenue_sans_essai(self):
+        plan = {"retenues": ["bassin / cuisse.L"], "niveau3": ["bassin / cuisse.L"]}
+        self.assertEqual(el.niveaux_essai(plan, self.specs, self.plan0, {"cuisse.L": 4}), {"bassin / cuisse.L": [4]})

@@ -51,7 +51,7 @@ class Regle(unittest.TestCase):
             self.assertAlmostEqual(float(m.group(1).replace(",", ".").replace("−", "-")), v, msg=motif)
         self.assertEqual(ce.marge(), 0.175)
         self.assertEqual(ce.seuil_fixe(), 0.35)
-        self.assertEqual(R["borne_superieure"], {"cuisse.L": 4})   # un seul essai, le niveau 4 (§ 3.7)
+        self.assertEqual(R["borne_superieure"], {"cuisse.L": 5})   # un seul segment ; niveau 5 depuis FR3DV2-32 (§ 3.7)
         self.assertIn("main.L", R["reportes"])
 
     def test_statuts(self):
@@ -61,8 +61,8 @@ class Regle(unittest.TestCase):
         bouge = copy.deepcopy(conv)
         bouge[1]["champ_p99_cm"] = 0.3
         self.assertIsNone(ce.statut("tibia.L", bouge))
-        self.assertIsNone(ce.statut("cuisse.L", bouge))             # pas à son essai (niveau 4)
-        bouge[1]["k"] = 4
+        self.assertIsNone(ce.statut("cuisse.L", bouge))             # pas à son essai (niveau 5)
+        bouge[1]["k"] = 5
         self.assertIsNone(ce.statut("cuisse.L", bouge))             # à son essai, mais sans preuve de complétude
         with _preuve("cuisse.L"):
             self.assertEqual(ce.statut("cuisse.L", bouge), "borne supérieure")
@@ -481,7 +481,7 @@ class RougeConvergence(unittest.TestCase):
     def test_borne_superieure_de_la_cuisse_a_son_essai(self):
         a = art_jouet()
         nv = a["segments"]["cuisse.L"]["convergence"]["niveaux"]
-        nv.append({"k": 4, "volume_cm3": 26.0, "entame_noeuds": 20, "noeuds": 200, "carte": _carte(1.6),
+        nv.append({"k": 5, "volume_cm3": 26.0, "entame_noeuds": 20, "noeuds": 200, "carte": _carte(1.6),
                    "champ_p99_cm": 0.6})
         a["segments"]["cuisse.L"]["statut"] = "borne supérieure"
         # sans preuve de complétude (correction de Pepper) : rouge, la carte la plus fine n'est pas sûre

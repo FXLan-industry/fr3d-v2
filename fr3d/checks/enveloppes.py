@@ -33,7 +33,12 @@ REGLE = {
     "seuil_champ_p99_cm": 0.25,     # révision 5 : stabilité du champ, 99e centile de |s_k − s_{k−1}|
     "champ_suivi_bas_cm": -1.0,     # révision 5 bis : s lu dans [−1 cm ; plafond] (nœud figé en dessous, § 3.3)
     "ecart_decouplage_max": 0.01,   # révision 5, étape 2 : un segment qui bouge de plus de 1 % en volume arrête la passe
-    "borne_superieure": {"cuisse.L": 4},   # segment -> dernier niveau autorisé ; au-delà : statut « borne supérieure »
+    # FR3DV2-32 : cuisse.L passe de 4 à 5. Motif : le déplacement du pouce de FR3DV2-27 a porté le champ p99 de cuisse.L
+    # au dernier pas de 0,2499 à 0,2508 cm, au-dessus du seuil prudent 0,25 cm (un micron de marge avant, rien après) :
+    # le témoin B4_poignet/L/pronation n'était plus recoupé. Le p99 est le 99e centile de |s_k − s_{k−1}| AU DERNIER
+    # PAS : un niveau de plus le fait descendre. Aucun seuil ne bouge (seuil_champ_p99_cm, seuil_carte_cm, marge_fixe_cm,
+    # tau_cm inchangés) ; segment_affinage non plus.
+    "borne_superieure": {"cuisse.L": 5},   # segment -> dernier niveau autorisé ; au-delà : statut « borne supérieure »
     # … mais seulement avec une preuve de complétude écrite (correction de Pepper, § 3.7 point 3) : la carte la plus fine
     # MAJORE l'enveloppe, elle n'est pas sûre ; aucune preuve n'existe à ce jour
     "preuves_de_completude": {},

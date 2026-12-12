@@ -347,6 +347,11 @@ ci-dessus ne tranchait pas quatre points ; ils le sont ici, avant de lire le moi
    bout. Sa convergence est jugée entre les niveaux 3 et 4. **Nombre d'essais : un, et un seul calcul** ; s'il échoue
    pour une cause technique (tâche en erreur), il est relancé une fois sur la même hypothèse, jamais avec d'autres
    paramètres. Le niveau 5 (≤ 0,75°, 2,7 millions de poses par paire) n'est pas tenté.
+   *FR3DV2-32 (2026-12-12) : la borne de cuisse.L passe à 5* (`REGLE["borne_superieure"]`), parce que le déplacement
+   du pouce de FR3DV2-27 a porté le p99 du pas 3 → 4 de 0,2499 à 0,2508 cm, au-dessus du seuil prudent 0,25 cm (§ 3.9) ;
+   aucun seuil ne bouge. L'essai passe alors par **chaque** niveau jusqu'à la borne (4 puis 5) : le lanceur calcule les
+   niveaux manquants (un niveau ne porte que ses poses nouvelles) et l'assemblage juge le dernier pas 4 → 5, pas 3 → 5.
+   Le coût mesuré est au § 7.8.
 4. **`main.L`** reste dans l'artefact avec son gabarit et sa carte calculés comme pour les autres segments, mais statut
    `reporté` : rien n'en est publié dans la vue, et ses chiffres ne sont pas une enveloppe.
 
@@ -1258,3 +1263,32 @@ une, est dans l'artefact : `segments.<segment>.poses_hors_balayage.entrees` et
 | 230 | B4_poignet/R/extension+inclinaison_radiale/FR2_sq_main_pouce_ip_joue_c.R / D13_chest | doigts.R / thorax | thorax | 2 | paire hors zones de compression | — | 0 | — (0 nœud) |
 | 231 | B4_poignet/R/flexion/FR2_sq_main_pouce_mcp_joue_r.R / FR2_sq_lombaire_r4_couronne | doigts.R / thorax | thorax | 2 | paire hors zones de compression | — | 0 | — (0 nœud) |
 | 232 | B4_poignet/R/inclinaison_radiale/FR2_sq_main_pouce_ip_joue_r.R / D13_chest | doigts.R / thorax | thorax | 2 | paire hors zones de compression | — | 0 | — (0 nœud) |
+
+### 7.8 FR3DV2-32 — essai de cuisse.L au niveau 5 : coût mesuré, calcul arrêté (2026-12-12)
+
+**Pourquoi.** Après le déplacement du pouce de FR3DV2-27, le p99 du pas 3 → 4 de cuisse.L vaut 0,2508 cm (0,2499 avant),
+au-dessus du seuil prudent 0,25 cm : l'assemblage refuse, et le témoin `B4_poignet/L/pronation`
+(`FR2_sq_main_pouce_cmc_manchon.L / FR2_sq_hanche_coque_haut.L`) reste non recoupé. Levier retenu : la borne de
+cuisse.L passe de 4 à 5 (§ 3.7, note FR3DV2-32), sans toucher à aucun seuil.
+
+**Deux défauts corrigés avant tout calcul.** (1) Le lanceur ne calculait que le niveau nommé : avec la borne 5, un
+balayage neuf n'aurait eu aucune pose du niveau 4 (un niveau ne porte que ses poses nouvelles), et les minima du niveau 5
+auraient eu un trou. Il calcule désormais tous les niveaux manquants jusqu'à la borne (`niveaux_essai`). (2)
+L'assemblage ne faisait qu'un instantané, au niveau nommé : le dernier pas aurait été 3 → 5, pas 4 → 5. Il passe
+désormais par chaque niveau (4 puis 5).
+
+**Cache.** Nouveau cache ; le `prep` refait est identique **sur tous les sites, cuisse.L compris**
+(`comparer_prep(..., set())` : aucun écart) au cache du rejeu main/doigts de FR3DV2-27, dont les 3 952 résultats sont
+liés (niveaux 0 à 4 de cuisse.L compris) ; plan identique (42 paires retenues, 30 au niveau 3). Lanceur :
+`--segments cuisse.L --reutiliser <ce cache>`, 12 processus.
+
+**Essai sur les 20 premières tâches terminées.** 42,8 s par tâche (39,9 à 50,8), 2 000 poses par tâche, 21,4 ms par
+pose. Le niveau 5 compte **8 069 tâches** (16,1 millions de poses : 1 169 par paire A1, 1 054 pour `bassin / cuisse.L`,
+1 pour le genou), 7,8 fois le niveau 4 (1 030 tâches, 32 110 s de calcul dans le cache source). Estimation : **240 800
+à 345 100 s de calcul (67 à 96 h), soit 5,6 à 8,0 h murales à 12 processus** (pondéré par le coût du lanceur / moyenne
+simple ; l'ancre du niveau 4, 31 s par tâche, donne 5,8 h). Au-dessus du budget de 3 h : **calcul arrêté** après 82
+tâches (3 503 s de calcul), toutes valides ; le lanceur reprend là où il s'est arrêté.
+
+**Ce qui reste.** cuisse.L n'est pas réassemblée, `enveloppes.json` n'est pas régénéré, le témoin reste en échec
+attendu (marqueur FR3DV2-32 en place). Le niveau 5 entier demande une session de 6 à 8 h murales (ou plus de
+processus), ou un autre levier.

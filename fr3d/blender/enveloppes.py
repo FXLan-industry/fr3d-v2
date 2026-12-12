@@ -1769,22 +1769,28 @@ def mode_final(a):
 
     # --- essai de la règle d'arrêt (révision 5, § 3.7) : le niveau de l'essai pour les paires retenues des segments
     # nommés (« borne_superieure »), de leur côté seulement ; l'autre bout garde son niveau
+    # FR3DV2-32 : l'essai passe par CHAQUE niveau entre le dernier niveau du plan et le niveau nommé (borne 5 : niveaux 4
+    # puis 5), pour que le p99 du dernier pas soit bien |s_k − s_{k−1}| et que les minima du niveau k contiennent toutes
+    # les poses des niveaux emboîtés (un niveau ne porte que ses poses nouvelles)
     essais = {}
     for s, k_essai in sorted(R["borne_superieure"].items()):
         paires = sorted(c for c in plan["retenues"] if s in (specs[c]["a"], specs[c]["b"]))
-        manquent = [c for c in paires if res[c].kmax() < k_essai]
+        manquent = [c for c in paires if any(kk not in res[c].niveaux for kk in range(k_essai + 1))]
         if manquent:
-            raise SystemExit(f"{s} : résultats du niveau {k_essai} (essai de la règle d'arrêt) manquants : {manquent[:5]}")
+            raise SystemExit(f"{s} : résultats des niveaux 0 à {k_essai} (essai de la règle d'arrêt) manquants : "
+                             f"{manquent[:5]}")
         essais[s] = {"k": k_essai, "paires": paires}
-        k_de = {c: (lambda z, c=c, s=s, k_essai=k_essai, f=k_de[c]: k_essai if (z == s and c in paires) else f(z))
-                for c in specs}
-        charger(k_de)
-        e0, e, champs[s] = instantanes_segment(ctx, s, k_essai, axes, sil, sites, champs[s])
-        hist_plan[s].append(e0)
-        hist[s].append(e)
-        ok, dv, dt = ce.converge(hist[s])
-        journal(f"  {s} niveau {k_essai} (essai) : {e['noeuds']} nœuds ; variation {dv:.4%} / carte {dt:.3f} cm / "
-                f"champ p99 {e.get('champ_p99_cm')} cm")
+        k_base = k_de
+        for kk in range(hist[s][-1]["k"] + 1, k_essai + 1):
+            k_de = {c: (lambda z, c=c, s=s, kk=kk, f=k_base[c]: kk if (z == s and c in paires) else f(z))
+                    for c in specs}
+            charger(k_de)
+            e0, e, champs[s] = instantanes_segment(ctx, s, kk, axes, sil, sites, champs[s])
+            hist_plan[s].append(e0)
+            hist[s].append(e)
+            ok, dv, dt = ce.converge(hist[s])
+            journal(f"  {s} niveau {kk} (essai, borne {k_essai}) : {e['noeuds']} nœuds ; variation {dv:.4%} / carte "
+                    f"{dt:.3f} cm / champ p99 {e.get('champ_p99_cm')} cm")
         if a.certifier == s:
             certifier(ctx, plan, res, s, k_essai, {s: set(paires)}, axes, sil, sites, str(dossier_preuves / f"{s}.json"))
             return

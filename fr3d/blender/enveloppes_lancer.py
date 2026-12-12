@@ -160,6 +160,20 @@ def reprendre_resultats(ancien: Path, nouveau: Path, specs: dict, segments: set)
     return len(hors), n
 
 
+def niveaux_essai(plan: dict, specs: dict, plan0: dict, bornes: dict) -> dict:
+    """FR3DV2-32 : niveaux de l'essai de la règle d'arrêt, par paire retenue d'un segment borné : TOUS les niveaux
+    jusqu'à la borne qui ne sont pas déjà au plan (borne 5 : le 4 et le 5), pas la seule borne — un niveau ne porte que
+    ses poses nouvelles (niveaux emboîtés) et l'assemblage passe par chacun. Les tâches déjà faites (fichier présent)
+    sont ensuite sautées par `executer`."""
+    essai = {}
+    for s, k in bornes.items():
+        for c in plan["retenues"]:
+            if s in (specs[c]["a"], specs[c]["b"]):
+                deja = set(plan0[c]) | ({3} if c in plan["niveau3"] else set())
+                essai.setdefault(c, set()).update(kk for kk in range(k + 1) if kk not in deja)
+    return {c: sorted(v) for c, v in essai.items()}
+
+
 def nom_fichier(cle):
     return cle.replace(" / ", "__").replace(".", "_")
 
@@ -219,11 +233,7 @@ def main():
     executer(taches_niveau(cin, meta["ref"], specs, {c: [3] for c in plan["niveau3"] if 3 not in plan0[c]}), a, "niveau3")
     # essai de la règle d'arrêt (révision 5, § 3.7) : le niveau nommé pour les paires retenues du segment nommé, de son
     # côté seulement (enveloppes.faire_tache) ; le raffinement spatial (§ 3.6) n'est plus refait (révision 5, point 4)
-    essai = {}
-    for s, k in ce.REGLE["borne_superieure"].items():
-        for c in plan["retenues"]:
-            if s in (specs[c]["a"], specs[c]["b"]):
-                essai.setdefault(c, []).append(k)
+    essai = niveaux_essai(plan, specs, plan0, ce.REGLE["borne_superieure"])
     executer(taches_niveau(cin, meta["ref"], specs, essai), a, "essai")
     if a.jusqu_a == "essai":
         journal(f"essai fait — durée totale {time.time() - t_debut:.0f} s")
