@@ -1428,9 +1428,32 @@ def controle_recoupement(art: dict, table: dict) -> tuple[list[str], list[str]]:
     attendu = entrees_recoupement(table)
     cles = {(r["cle"], r["role"]) for r in rec}
     manquants = [c for c in attendu if c not in cles]
+    # FR3DV2-32 : les témoins NOMMÉS dans TEMOINS_NON_RECOUPES_ATTENDUS sont des échecs attendus (écrits en ligne) ; tout
+    # autre manquant reste une erreur ; un témoin attendu qui est recoupé est une erreur : retirer le marqueur (qu'il
+    # désigne toujours un témoin de la table versionnée : tests.test_enveloppes, test_marqueur_fr3dv2_32_*).
+    for c, raison in TEMOINS_NON_RECOUPES_ATTENDUS.items():
+        if c in manquants:
+            lignes.append(f"ÉCHEC ATTENDU — témoin non recoupé {c} : {raison}")
+        elif c in cles:
+            err.append(f"témoin {c} recoupé : succès inattendu d'un échec attendu (FR3DV2-32) — retirer le marqueur")
+    manquants = [c for c in manquants if c not in TEMOINS_NON_RECOUPES_ATTENDUS]
     if manquants:
         err.append(f"{len(manquants)} témoin(s) de la table non recoupé(s) : {manquants[:3]}…")
     return lignes, err
+
+
+# FR3DV2-27 -> FR3DV2-32 « Rejouer les enveloppes après FR3DV2-27 (balayage complet, cache réutilisé) » : ÉCHEC ATTENDU,
+# un seul témoin, nommé. Les paramètres du pouce de la clôture de FR3DV2-27 (butées de CMC 35 / 18, neutre 31,7 / 22,3°,
+# orientation axiale 21°, cmc[0] 2,0) ont déplacé la main ; la table des dégagements régénérée (69285a7) porte ce témoin,
+# que enveloppes.json (calculé avant) ne recoupe pas. Rejeu restreint tenté (enveloppes_lancer --segments main.L,
+# doigts.L,main.R,doigts.R --reutiliser, prep identique hors de ces sites) : l'assemblage REFUSE — cuisse.L, champ p99
+# 0,2499 -> 0,2508 cm au dernier pas, au-dessus du seuil 0,25 de la règle prudente (§ 3.9), aucun statut admis. Le seuil
+# ne bouge pas : la reprise appartient à FR3DV2-32 (balayage complet, puis décision sur cuisse.L).
+TEMOINS_NON_RECOUPES_ATTENDUS = {
+    ("B4_poignet/L/pronation/FR2_sq_main_pouce_cmc_manchon.L / FR2_sq_hanche_coque_haut.L", "fixe"):
+        "FR3DV2-32 (enveloppes à rejouer après le déplacement du pouce de FR3DV2-27 ; rejeu restreint refusé : cuisse.L "
+        "champ p99 0,2508 > 0,25 cm)",
+}
 
 
 def controle_surfacique(art: dict, arret: dict | None = None) -> tuple[list[str], list[str]]:
