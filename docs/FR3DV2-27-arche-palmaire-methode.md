@@ -4392,3 +4392,142 @@ Sur `a086e5f` : `python -m pytest tests -q -rfEx -p no:cacheprovider` -> **0 fai
   `test_borne_atteinte_dans_les_butees` (pronation) ; `test_base_du_pouce_dans_le_contour`,
   `test_seul_le_bord_proximal_retient_la_base` (pivot mobile) ; `test_pose1_pulpe_aux_tetes_p1_parallele` (§ 29.5,
   2,543 cm). Nouveaux tests verts : `test_pose2_p1_vise_54_5` ; poing, k = 31° et pince verts.
+
+
+## 32. Partage flexion / extension 35 / 18 partout, pivot mobile réaligné
+
+**Cadre** (Pepper, sur `61f53ff`) : (1) le partage flexion / extension « 35 / 18 » partout, cinq contrôles ;
+(2) le pivot mobile réaligné, lectures réépinglées, deux tests sortis de l'échec attendu ; suite complète, commit sur
+la branche principale. (3) l'arc d'adduction en exploration sur une branche séparée (§ 33, branche
+`fr3dv2-27-explo-adduction`, non fusionnée). Inchangés : k = 31°, MC1 48 / 39, abduction CMC 1 43° / arc 60°,
+rapport 1,317, seuils, type de liaison.
+
+**Anomalies, en tête** :
+
+1. **Le partage 35 / 18 n'est pas celui de la MCP du pouce** : la consigne parle de la MCP, mais le 35 / 18 chiffré au
+   § 31.4 (P1 51,89°) est le partage de l'arc de **flexion / extension de la CMC 1** (Cooney, 53°, HYP-PARTAGE-FE,
+   `Parametres.butees_cmc`). La MCP du pouce de B5 n'a pas de partage à régler (flexion 60,5°, extension 0,5°,
+   `butee_pouce`). **Appliqué à la CMC 1** (le seul endroit où 35 / 18 a un sens et où il avait été mesuré).
+2. **Le partage déplaçait le pivot mobile** : `phi_plafond` était « butée de flexion − marge » ; à 35 / 18 il passait
+   de 21,5 à **30°** et l'amplitude lue de 1,102 à **1,073 cm** (mesuré : `amplitude_engagee` = 1,07265 ; preuve
+   rouge ci-dessous). Le « 1,102 » de la consigne est chiffré AVANT le partage. **Appliqué : φ de calage FIGÉ à
+   21,5°** (`pivot_mobile.FLEXION_CALAGE_PIVOT_DEG`), exactement comme α l'a été au § 27.1 quand la butée
+   d'abduction a quitté 25° (« le pivot mobile ne bouge pas », `ABDUCTION_CALAGE_PIVOT_DEG` = 20) -> **1,102 cm**,
+   le pivot ne bouge pas avec le partage. L'autre voie (suivre la butée, 1,073 cm) est écrite, à trancher (§ 32.6).
+3. **L'artefact du pivot avait deux trains de retard** : `mesures_pivot_mobile.json` datait d'AVANT le § 27.1
+   (l'opposition vers l'annulaire à pivot fixe y est à CMC 21,5 / **20**, la butée d'abduction de l'époque − 5).
+   Régénéré : elle est à CMC **30 / 38** (coin du domaine du solveur, butées 35 et 43) — **plus à la pose de calage**
+   (21,5 / 20). `test_amplitude_lue_sur_l_annulaire_a_pivot_fixe` affirmait « l'opposition est à la pose de calage » :
+   ce n'était plus vrai depuis le § 27.1, le test passait sur l'artefact périmé. Il est réécrit (§ 32.2) ; la
+   distance de C à l'axe de MC2 À L'OPPOSITION (pivot fixe) est **1,231 cm** (× 1,0), contre 1,102 à la pose de
+   calage — à trancher (§ 32.6).
+
+### 32.1 Le partage 35 / 18 (CMC 1), appliqué
+
+`butees_cmc` = flexion **35** / extension **18** / abduction 43 / adduction 17 (était 26,5 / 26,5) ;
+`SOURCE_PARTAGE_FE_CMC` = « décision de Pepper (FR3DV2-27 § 32), 35 / 18, arc de Cooney 1981 (53°) inchangé ».
+**Les cinq contrôles, tous ensemble** (`python fr3d/checks/controles_s32.py <sortie>`,
+`docs/FR3DV2-27-s32/brutes/controles_3518.json`) :
+
+| contrôle | exigé | mesuré à 35 / 18 |
+|---|---|---|
+| poing (modèle à éventail, k = 31°, 90 / 100 / 70) | 0 / 7 021 | **0 / 7 021**, croisement annulaire / auriculaire 0 cm |
+| éventail | k = 31° | **31°** (photo 27,45 / 30,51°) |
+| pince | ≤ 90° | **66,50°**, ok, exacte |
+| recouvrement sur la pose figée (CMC 26,5 / 43, MCP 50,42, IP 20,12) | ≥ 1,0 cm sur 88 / 88 | **1,191 cm, 88 / 88**, pose inchangée |
+| pénétrations | zéro | **aucune** (pose figée, pose 2, pose 1, poing) |
+
+**Aucun acquis ne casse : le partage retenu est 35 / 18 exactement (écart 0).** La pose figée reste dans le domaine
+(26,5 ≤ 35).
+
+Ce qui bouge : **pose 2** P1 **51,89°** (écart −2,61° au 54,5° de la photo ; était 42,30°), contact 0,0443 cm, CMC
+33,24 / 36,99, MCP −0,5 (butée), IP 29,88, aucune pénétration — `test_pose2_p1_vise_54_5` réépinglé (42,30 -> 51,89).
+**Pose 1** (pli de la MCP de l'index) **3,503 cm**, P1 +16,72° (CMC 35 / −17, adduction toujours en butée ; était
+3,607) — reste en échec attendu (raison mise à jour). Pose 1 du § 29 (têtes majeur / annulaire,
+`test_pose1_etat_mesure`) : 2,543 -> **2,240 cm**, P1 +15,28° (réépinglé). Tests qui écrivaient 26,5 / 26,5 :
+`test_marge_lue_sur_la_pince_retenue`, `test_eventail` (butées) — mis à 35 / 18.
+
+**Deux témoins rouges de la pince ne sont plus rouges à 35 / 18** (suite sur l'arbre de cette étape) : avec 8,5° de
+flexion de CMC en plus, la CMC seule suffit à la pince — sans flexion du pouce (MCP = IP ≤ 2°) : ok, exacte, face à
+face **82,38°** (CMC 27,11 / 18,80) ; sans rotation axiale (`sans_couplage`, orientation 0) : ok, exacte, **84,50°**
+(CMC 30,0 / 9,33). À 26,5 / 26,5 : 83,71° non exacte, et 91,04° — rouges. `test_rouge_pouce_sans_flexion` et
+`test_rouge_pince_par_le_cote_sans_pronation` sont **rejoués dans la géométrie pour laquelle ils ont été écrits**
+(butées 26,5 / 26,5, comme les témoins du § 30.5) ; le constat est écrit dans le test (à trancher, § 32.6).
+
+### 32.2 Le pivot mobile réaligné
+
+- **Calage figé** (anomalie 2) : `pivot_mobile.phi_plafond` rend `FLEXION_CALAGE_PIVOT_DEG` = **21,5°** (26,5 − 5),
+  plus « butée de flexion − marge » ; α de calage reste 20° (§ 27.1). La pose de calage est (21,5 / 20) : le partage
+  35 / 18 ne déplace pas le pivot. `test_degre_continu_et_nul_ouvert` : le plafond est 21,5 = 26,5 − 5 (figé), le
+  degré vaut 1 jusqu'à la butée (35°).
+- **Amplitude lue au nouveau neutre** : **1,1017 cm** (× 1,0 ; 1,0990 / 1,1044 à × 0,9 / 1,1) — écart −0,014 au
+  1,116 dû au seul neutre (31,7 / 22,3, orientation 21,0). `test_amplitude_hypothese` réépinglé **1,116 -> 1,102**.
+- **Artefact régénéré** : `python -m fr3d.checks.mesure_pivot_mobile --processus 12` -> `mesures_pivot_mobile.json`
+  (45 résolutions, 168,9 s ; `b5_au_commit` = 552de85, l'arbre de cette étape : partage commité, calage figé en
+  cours de commit). Il porte la pose de calage 21,5 / 20, `amplitudes_cm.pivot_mobile` 1,101701 et l'amplitude
+  alignée aux trois longueurs. Opposition vers l'annulaire à pivot fixe : CMC **29,999-30 / 38** (coin du domaine du
+  solveur), distance de C à l'axe de MC2 **1,2155 / 1,2311 / 1,2467 cm** (anomalie 3).
+- **`test_amplitude_lue_sur_l_annulaire_a_pivot_fixe` réécrit** (anomalie 3) : (1) l'artefact porte la pose de calage
+  et l'amplitude alignée lues aujourd'hui, aux trois longueurs (4 décimales) et l'amplitude engagée (6 décimales) ;
+  (2) l'amplitude = distance de C (pivot fixe, pose de calage) à l'axe de MC2 ; (3) à l'opposition vers l'annulaire
+  de l'artefact, le pivot est entièrement engagé (φ ≥ 21,5, degré 1). L'ancienne assertion « l'opposition EST à la
+  pose de calage » est retirée : elle était fausse depuis le § 27.1 (abduction 38 ≠ 20), le test passait sur un
+  artefact périmé.
+- **Les deux tests sortent de l'échec attendu** (marqueurs retirés). **Preuve qu'ils échouent sans le réalignement**
+  (`python ../scripts/preuve.py` : artefact de 61f53ff et épinglage 1,116 remis en place, puis restaurés) :
+
+      === SANS realignement (artefact 61f53ff, epinglage 1,116) ===
+      E       AssertionError: 1.1017014843025592 != 1.116 within 3 places (0.014298515697440894 difference)
+      E       AssertionError: 1.116275 != 1.1017014843025592 within 6 places (0.014573515697440698 difference)
+      2 failed in 0.16s
+      === AVEC realignement ===
+      2 passed in 0.22s
+
+  Avant le calage figé (plafond suivant la butée, 30°), les mêmes tests donnaient `1.0726498531126722 != 1.116` et
+  `21.5 != 30.0` : la voie « suivre la butée » est mesurée (1,073 cm), non retenue.
+- **Deux échecs révélés par la régénération, ANTÉRIEURS au partage** : `test_c_sur_l_axe_du_2e_metacarpien` (oppositions
+  vers l'auriculaire, pivot engagé, à CMC 16,8 / 13,6 / 10,8 et abduction 38 : C à **0,399 / 0,592 / 0,760 cm** de
+  l'axe de MC2, tolérance 0,2) et `test_composante_w_par_dessus_la_paume` (pince × 0,9, CMC −4,1 / 38 : base à
+  **w = 0,5988** contre > 0,6, −0,0012 cm). Diagnostic : artefact régénéré à 26,5 / 26,5 dans un arbre jetable
+  (worktree d'exploration, restauré ensuite) -> **mêmes chiffres** : ils viennent de l'abduction 43 du § 27.1, que
+  l'artefact périmé cachait, pas du partage ni du calage. Tolérances intactes : **échecs attendus**, chiffres écrits.
+
+### 32.3 La suite complète
+
+`python -m pytest tests -q -rfEx -p no:cacheprovider` :
+- premier passage (avant les deux traitements ci-dessus) : **4 failed**, 759 passed, 1 skipped, 14 xfailed
+  (1 390,23 s) — les deux témoins de la pince (§ 32.1) et les deux échecs révélés du pivot (§ 32.2) ;
+- **passage final : 0 failed, 761 passed, 1 skipped, 16 xfailed** (778 tests, 1 370,36 s) — **vert global**.
+  16 échecs attendus = les 16 du § 31.8 − 2 sortis (`test_amplitude_hypothese`,
+  `test_amplitude_lue_sur_l_annulaire_a_pivot_fixe`) + 2 révélés (`test_c_sur_l_axe_du_2e_metacarpien`,
+  `test_composante_w_par_dessus_la_paume`). Poing, k = 31°, pince, pose figée, pose 2 verts.
+
+### 32.5 La planche
+
+`docs/FR3DV2-27-s32/planche_s32.png` : pose 1, pose 2, **poing sur le modèle à éventail** (k = 31°, MC1 48 / 39, pivot
+à l'amplitude figée, arche engagée : le modèle que contrôle `test_poing_sans_croisement_annulaire_auriculaire` ; au
+§ 31.7 il était rendu dans B5 seul) ; de face et de trois-quarts, vue large (main entière, poignet B4, début
+d'avant-bras), 40 px/cm, barre de 2 cm sous chaque vue ; base de la CMC 1, segments MC1 / P1 / P2 et cible entourés ;
+libellés dans la marge grise : distances résiduelles (pose 1 3,503 cm, pose 2 0,0443 cm / P1 51,89°), recouvrement sur
+la pose figée (1,191 cm, 88 / 88), pénétrations restantes (aucune), pivot (1,102 cm), **palier d'adduction retenu :
+aucun** (exploration rappelée, § 33 sur sa branche). Chaque vue relit la base de la CMC (écart ≤ 1e-3 cm) : aucune
+refusée.
+
+    python fr3d/checks/planche_s32_mesures.py . <abs>/mesures_s32.json <abs>/exploration.json
+    blender -b --factory-startup --python-exit-code 1 --python fr3d/blender/planche_s32.py -- --racine . \
+      --mesures <abs>/mesures_s32.json --etat s32 --dossier docs/FR3DV2-27-s32/brutes
+    python fr3d/blender/legendes_s32.py docs/FR3DV2-27-s32/brutes docs/FR3DV2-27-s32/planche_s32.png
+
+### 32.6 Ce que Pepper doit trancher
+
+1. **Le calage du pivot** : appliqué = figé à 21,5 / 20 (1,102 cm, le pivot ne bouge pas avec le partage, comme au
+   § 27.1). Autre voie : suivre la butée de flexion (φ 30°, 1,073 cm). Et, plus profond : l'opposition vers
+   l'annulaire à pivot fixe est à CMC 30 / 38 depuis les butées 35 et 43 ; la distance de C à l'axe de MC2 y vaut
+   1,231 cm — caler le pivot sur l'opposition réelle (1,231) plutôt que sur la pose de calage figée (1,102) ?
+2. **« MCP » ou « CMC »** : le 35 / 18 est appliqué à la CMC 1 (anomalie 1). Si la consigne visait vraiment la MCP du
+   pouce, il n'y a rien à partager dans B5 (extension 0,5°) — une extension de la MCP serait un nouveau chiffre.
+3. **Les témoins de la pince** : à 35 / 18 la pince n'exige plus ni flexion du pouce ni rotation axiale (82,38 /
+   84,50°). Les témoins sont rejoués à 26,5 / 26,5 ; faut-il un nouveau témoin (pince ok mais quel critère la rend
+   rouge à 35 / 18) ?
+4. **Les deux échecs révélés du pivot** (C à 0,40-0,76 cm de l'axe de MC2 à l'auriculaire ; w 0,5988 à la pince
+   × 0,9), antérieurs au partage : recaler le pivot sur les oppositions réelles (abduction 38) ?

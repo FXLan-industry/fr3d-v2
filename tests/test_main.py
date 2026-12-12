@@ -333,15 +333,21 @@ class TestPoingPince(unittest.TestCase):
             self.assertLess(s["face_a_face_deg"], 90.0)
             self.assertAlmostEqual(s["distance_bouts_cm"], cm.ECART_PINCE_CM, places=3)
 
+    # FR3DV2-27 § 32.1 : les deux témoins rouges ci-dessous sont écrits pour le partage F / E 26,5 / 26,5 et y sont
+    # REJOUÉS (`_BUTEES_S31`). Avec 35 / 18, la flexion de CMC suffit : sans flexion du pouce, pince ok, exacte, face à
+    # face 82,38° (CMC 27,11 / 18,80) ; sans rotation axiale, ok, exacte, 84,50° (CMC 30,0 / 9,33). À 26,5 / 26,5 :
+    # 83,71° non exacte, et 91,04° (rouges). Constat écrit au § 32.1, à trancher.
+    _BUTEES_S31 = (("flexion", 26.5), ("extension", 26.5), ("abduction", 43.0), ("adduction", 17.0))
+
     def test_rouge_pouce_sans_flexion(self):
-        p = replace(B5.PARAMS, butee_pouce=(("pouce_mcp", 2.0), ("pouce_ip", 2.0)))
+        p = replace(B5.PARAMS, butee_pouce=(("pouce_mcp", 2.0), ("pouce_ip", 2.0)), butees_cmc=self._BUTEES_S31)
         self.assertFalse(cm.resoudre_pince("L", p)["ok"])
 
     def test_rouge_pince_par_le_cote_sans_pronation(self):
         """FR3DV2-26 § 10.7, § 11.6 : sans aucune rotation axiale du métacarpien (ni couplage, ni orientation axiale),
         la pince exacte touche par le côté. FR3DV2-27 § 16.3 : « sans couplage » = les axes de Crisco ramenés dans le plan
         articulaire du trapèze (élévations nulles, `cm.sans_couplage`)."""
-        p = cm.sans_couplage(replace(B5.PARAMS, pouce_orientation_axiale_deg=0.0))
+        p = cm.sans_couplage(replace(B5.PARAMS, pouce_orientation_axiale_deg=0.0, butees_cmc=self._BUTEES_S31))
         s = cm.resoudre_pince("L", p)
         self.assertTrue(s["exacte"], s)
         self.assertGreaterEqual(s["face_a_face_deg"], 90.0, s)

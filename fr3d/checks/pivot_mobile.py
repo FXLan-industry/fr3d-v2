@@ -21,6 +21,9 @@ Ce module :
       paume (+w, palmaire : une SORTIE côté face palmaire, jamais une entrée dans la plaque). § 22.1 : A = la distance
       de C (opposition vers l'annulaire, pivot fixe) à l'axe du 2ᵉ métacarpien, 1,116 cm à × 1,0 — hypothèse (consigne
       Tony, alignement index) ; le 1 cm du § 20.2 reste mesuré comme configuration `pivot_1cm` ;
+      FR3DV2-27 § 32.2 : 1,116 cm est la lecture avec l'ancien neutre ; avec le neutre remesuré (31,7 / 22,3), A =
+      1,102 cm à × 1,0. φ_plafond est FIGÉ à 21,5° (calage, `FLEXION_CALAGE_PIVOT_DEG`) : le partage F / E 35 / 18
+      ne le déplace pas (sinon 30° et A = 1,073 cm) ;
     * elle emporte le REPÈRE ENTIER : l'origine et les deux axes de Crisco (appliquée après les rotations de CMC aux
       trois os du pouce : rotation autour des axes translatés) ET l'axe matériel + le bras de CMC (os virtuel
       `pouce_cmc_repere`) : le manchon reste sur son axe comme à pivot fixe.
@@ -108,9 +111,17 @@ def amplitude_engagee(p: B5.Parametres = B5.PARAMS) -> float:
 
 
 def phi_plafond(p: B5.Parametres = B5.PARAMS) -> float:
-    """φ (°) où la translation atteint son amplitude : le bord du domaine du solveur (butée de flexion − marge CMC,
-    21,5°) — là où sont les oppositions vers l'annulaire et l'auriculaire. Au-delà, jusqu'à la butée : plafond."""
-    return p.butee_cmc("flexion") - cm.MARGE_BUTEES_CMC_DEG
+    """φ (°) où la translation atteint son amplitude : le bord du domaine du solveur au calage (butée de flexion −
+    marge CMC, 26,5 − 5 = 21,5°). Au-delà, jusqu'à la butée : plafond.
+    FR3DV2-27 § 32.2 : FIGÉ à la valeur de son calage (`FLEXION_CALAGE_PIVOT_DEG`), comme α l'est depuis le § 27.1 —
+    le partage F / E 35 / 18 (butée de flexion 35°) ne déplace pas le pivot (consigne : 1,102 cm, écart au 1,116 dû
+    au seul neutre). Ne plus suivre la butée donnerait φ = 30° et A = 1,073 cm (§ 32.2, à trancher)."""
+    return FLEXION_CALAGE_PIVOT_DEG
+
+
+# FR3DV2-27 § 32.2 : φ de la pose de calage du pivot mobile (§ 20.2 / § 22.1), figé quand la butée de flexion a quitté
+# 26,5° (partage 35 / 18) : 26,5 − marge 5 = 21,5°.
+FLEXION_CALAGE_PIVOT_DEG = 21.5
 
 
 def configurations(p: B5.Parametres = B5.PARAMS) -> dict:

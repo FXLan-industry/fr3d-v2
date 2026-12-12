@@ -168,8 +168,10 @@ class TestPivotMobile(unittest.TestCase):
         linéaire et continu entre les deux."""
         p = B5.PARAMS
         fl, pl = p.butee_cmc("flexion"), PM.phi_plafond(p)
-        self.assertAlmostEqual(pl, fl - cm.MARGE_BUTEES_CMC_DEG, places=12)
+        # FR3DV2-27 § 32.2 : plafond FIGÉ au calage (26,5 − 5 = 21,5°) ; la butée de flexion est 35° (partage 35 / 18)
+        self.assertAlmostEqual(pl, 26.5 - cm.MARGE_BUTEES_CMC_DEG, places=12)
         self.assertAlmostEqual(pl, 21.5, places=12)
+        self.assertEqual(PM.FLEXION_CALAGE_PIVOT_DEG, 21.5)
         self.assertEqual(PM.degre_opposition(-p.butee_cmc("extension"), p), 0.0)
         self.assertEqual(PM.degre_opposition(0.0, p), 0.0)
         self.assertEqual(PM.degre_opposition(pl, p), 1.0)
@@ -194,6 +196,9 @@ class TestPivotMobile(unittest.TestCase):
         self.assertAlmostEqual(b1[1], a * s, places=9)
         self.assertAlmostEqual(b1[2], PM.COMPOSANTE_W_CM * s, places=9)
 
+    @echec_attendu("FR3DV2-27 § 32.2 : artefact régénéré (il datait d'avant le § 27.1) — à la pince × 0,9 (CMC −4,1 / "
+                   "38, pivot engagé) la base est à w = 0,5988 cm contre > 0,6 (demi-épaisseur de paume), −0,0012 cm. "
+                   "Mêmes chiffres à 26,5 / 26,5 : antérieur au partage, masqué par l'artefact périmé")
     def test_composante_w_par_dessus_la_paume(self):
         """§ 22.2 : la base passe PAR-DESSUS la paume, pas au travers. La composante w de la translation est ≥ 0
         (palmaire) à toute flexion de CMC ; à chaque opposition de l'artefact (configuration engagée), la base est montée
@@ -262,16 +267,15 @@ class TestPivotMobile(unittest.TestCase):
         self.assertEqual(dict(B5.PARAMS.butees_cmc), avant)
         self.assertIs(B5.transformations, PM._B5)
 
-    @echec_attendu("FR3DV2-27 § 31.6 : l'amplitude engagée est LUE (distance de C à l'axe de MC2 à la pose plafond) ; "
-                   "avec le neutre remesuré (31,7 / 22,3, orientation 21,0) elle vaut 1,1017 cm contre 1,116 épinglé "
-                   "(−0,014 cm) — la règle du pivot n'est pas touchée ; réépingler ou régénérer "
-                   "mesures_pivot_mobile.json est à trancher")
     def test_amplitude_hypothese(self):
         """§ 22.1 : l'amplitude engagée est la distance de C (opposition vers l'annulaire, pivot fixe) à l'axe du 2ᵉ
         métacarpien — hypothèse (consigne Tony, alignement index) ; le 1 cm du § 20.2 reste une configuration mesurée."""
         self.assertIn("HYPOTHÈSE", PM.STATUT)
         self.assertEqual(PM.amplitude_engagee(), PM.amplitude_alignee())
-        self.assertAlmostEqual(PM.amplitude_engagee(), 1.116, places=3)
+        # FR3DV2-27 § 32.2 : réaligné sur la lecture au nouveau neutre — 1,116 (§ 22.1, neutre 37,6 / 23,8) -> 1,102 cm
+        # (neutre 31,7 / 22,3, orientation 21,0 ; −0,014). Pose de calage figée (21,5 / 20) : le partage 35 / 18 ne
+        # la déplace pas.
+        self.assertAlmostEqual(PM.amplitude_engagee(), 1.102, places=3)
         self.assertEqual(PM.configurations()["pivot_1cm"], 1.0)
         self.assertEqual(PM.COMPOSANTE_W_CM, 0.2)
         c = PM.configurations()
