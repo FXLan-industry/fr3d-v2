@@ -1,0 +1,187 @@
+{
+ "source": "fr3d/checks/controles_s32.py, partage F/E 35/18, abduction 43, adduction = arc - 43",
+ "paliers": [
+  {
+   "arc_deg": 60,
+   "adduction_deg": 17,
+   "pose1_cm": 3.5026,
+   "pose1_p1_deg": 16.72,
+   "pose1_angles": {
+    "cmc_flexion": 35.0,
+    "cmc_abduction": -17.0,
+    "pouce_mcp": 10.806,
+    "pouce_ip": -0.5
+   },
+   "pose1_pulpe_uvw": [
+    9.323,
+    -3.245,
+    3.09
+   ],
+   "pose1_penetrations": [],
+   "poing_penetrantes": 0,
+   "poing_controlees": 7021,
+   "croisement_cm": 0.0,
+   "k_deg": 31.0,
+   "pince_deg": 66.5,
+   "pince_ok": true,
+   "recouvrement_cm": 1.191,
+   "recouvrement_n1": 88,
+   "recouvrement_n": 88,
+   "recouvrement_pen": [],
+   "pose2_cm": 0.0443,
+   "pose2_p1_deg": 51.89,
+   "pose2_pen": []
+  },
+  {
+   "arc_deg": 65,
+   "adduction_deg": 22,
+   "pose1_cm": 3.0491,
+   "pose1_p1_deg": 11.71,
+   "pose1_angles": {
+    "cmc_flexion": 35.0,
+    "cmc_abduction": -22.0,
+    "pouce_mcp": -0.5,
+    "pouce_ip": 42.405
+   },
+   "pose1_pulpe_uvw": [
+    10.862,
+    -2.804,
+    3.046
+   ],
+   "pose1_penetrations": [],
+   "poing_penetrantes": 0,
+   "poing_controlees": 7021,
+   "croisement_cm": 0.0,
+   "k_deg": 31.0,
+   "pince_deg": 66.5,
+   "pince_ok": true,
+   "recouvrement_cm": 1.191,
+   "recouvrement_n1": 88,
+   "recouvrement_n": 88,
+   "recouvrement_pen": [],
+   "pose2_cm": 0.0445,
+   "pose2_p1_deg": 51.9,
+   "pose2_pen": []
+  },
+  {
+   "arc_deg": 70,
+   "adduction_deg": 27,
+   "pose1_cm": 2.5093,
+   "pose1_p1_deg": 7.4,
+   "pose1_angles": {
+    "cmc_flexion": 35.0,
+    "cmc_abduction": -27.0,
+    "pouce_mcp": -0.5,
+    "pouce_ip": 44.495
+   },
+   "pose1_pulpe_uvw": [
+    11.014,
+    -2.964,
+    2.507
+   ],
+   "pose1_penetrations": [],
+   "poing_penetrantes": 0,
+   "poing_controlees": 7021,
+   "croisement_cm": 0.0,
+   "k_deg": 31.0,
+   "pince_deg": 66.5,
+   "pince_ok": true,
+   "recouvrement_cm": 1.191,
+   "recouvrement_n1": 88,
+   "recouvrement_n": 88,
+   "recouvrement_pen": [],
+   "pose2_cm": 0.045,
+   "pose2_p1_deg": 51.9,
+   "pose2_pen": []
+  },
+  {
+   "arc_deg": 75,
+   "adduction_deg": 32,
+   "pose1_cm": 1.9723,
+   "pose1_p1_deg": 3.04,
+   "pose1_angles": {
+    "cmc_flexion": 35.0,
+    "cmc_abduction": -32.0,
+    "pouce_mcp": -0.5,
+    "pouce_ip": 46.394
+   },
+   "pose1_pulpe_uvw": [
+    11.039,
+    -3.105,
+    1.96
+   ],
+   "pose1_penetrations": [],
+   "poing_penetrantes": 0,
+   "poing_controlees": 7021,
+   "croisement_cm": 0.0,
+   "k_deg": 31.0,
+   "pince_deg": 66.5,
+   "pince_ok": true,
+   "recouvrement_cm": 1.191,
+   "recouvrement_n1": 88,
+   "recouvrement_n": 88,
+   "recouvrement_pen": [],
+   "pose2_cm": 0.0449,
+   "pose2_p1_deg": 52.03,
+   "pose2_pen": []
+  }
+ ],
+ "cao": [
+  {
+   "arc_deg": 60,
+   "bout_actuel_cm": 3.5026,
+   "bout_recale_pulpe_cm": 3.5026,
+   "ecart_cm": 0.0,
+   "p2_hl": 0.150749,
+   "p2_cm": 2.7411,
+   "pose1_angles_recale": {
+    "cmc_flexion": 35.0,
+    "cmc_abduction": -17.0,
+    "pouce_mcp": 10.806,
+    "pouce_ip": -0.5
+   }
+  },
+  {
+   "arc_deg": 65,
+   "bout_actuel_cm": 3.0491,
+   "bout_recale_pulpe_cm": 3.0823,
+   "ecart_cm": 0.0332,
+   "p2_hl": 0.150749,
+   "p2_cm": 2.7411,
+   "pose1_angles_recale": {
+    "cmc_flexion": 35.0,
+    "cmc_abduction": -22.0,
+    "pouce_mcp": 12.272,
+    "pouce_ip": -0.5
+   }
+  },
+  {
+   "arc_deg": 70,
+   "bout_actuel_cm": 2.5093,
+   "bout_recale_pulpe_cm": 2.5708,
+   "ecart_cm": 0.0615,
+   "p2_hl": 0.150749,
+   "p2_cm": 2.7411,
+   "pose1_angles_recale": {
+    "cmc_flexion": 35.0,
+    "cmc_abduction": -27.0,
+    "pouce_mcp": -0.5,
+    "pouce_ip": 43.23
+   }
+  },
+  {
+   "arc_deg": 75,
+   "bout_actuel_cm": 1.9723,
+   "bout_recale_pulpe_cm": 2.0261,
+   "ecart_cm": 0.0538,
+   "p2_hl": 0.150749,
+   "p2_cm": 2.7411,
+   "pose1_angles_recale": {
+    "cmc_flexion": 35.0,
+    "cmc_abduction": -32.0,
+    "pouce_mcp": -0.5,
+    "pouce_ip": 45.128
+   }
+  }
+ ]
+}

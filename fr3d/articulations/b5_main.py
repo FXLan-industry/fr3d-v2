@@ -374,12 +374,12 @@ class Parametres:
     # HYP-PARTAGE-FE (rappel) : le partage 26,5 / 26,5 de la flexion-extension reste une HYPOTHÈSE NON SOURCÉE.
     # EXPLORATION FR3DV2-27 § 33 (branche fr3dv2-27-explo-adduction, NON FUSIONNÉE) : arc d'adduction / abduction
     # de la CMC 1 ouvert par paliers 65 / 70 / 75° (abduction 43 inchangée, l'adduction porte l'ouverture).
-    # PALIER COURANT : arc 70°.
+    # PALIER COURANT : arc 75°.
     # FR3DV2-27 § 32.1 (DÉCISION DE PEPPER) : partage flexion / extension 35 / 18 PARTOUT (était 26,5 / 26,5), arc de
     # Cooney (53°) inchangé. Motif donné par Pepper (consigne, paraphrasée) : la flexion l'emporte nettement sur
     # l'extension (anatomie). NB : la consigne dit « MCP du pouce » ; le 35 / 18 chiffré au § 31.4 est celui de la CMC 1.
     # SOURCE DE LA RÉPARTITION : décision de Pepper (aucune mesure os-à-os publiée de la répartition, cf. ci-dessus).
-    butees_cmc: tuple = (("flexion", 35.0), ("extension", 18.0), ("abduction", 43.0), ("adduction", 27.0))
+    butees_cmc: tuple = (("flexion", 35.0), ("extension", 18.0), ("abduction", 43.0), ("adduction", 32.0))
     SOURCE_PARTAGE_FE_CMC = "décision de Pepper (FR3DV2-27 § 32), 35 / 18, arc de Cooney 1981 (53°) inchangé"
     SOURCE_ABDUCTION_CMC = "mesure photo Tony, arc publié 42° (Cooney 1981) dépassé"
     # FR3DV2-27 § 28.2 : MC5 EST UN OS DE B5 (`auriculaire_mc`, parent `main`, porte la p1 de l'auriculaire) — trois
