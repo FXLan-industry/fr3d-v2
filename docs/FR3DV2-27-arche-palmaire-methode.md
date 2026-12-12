@@ -4233,4 +4233,23 @@ Sur `b2eebca` (avant régénération des enveloppes, sans les ajustements du § 
 -p no:cacheprovider` -> **8 failed, 755 passed, 1 skipped, 12 xfailed** (776 tests, 2 350,42 s, en concurrence avec la
 régénération) ; les 8 échecs sont ceux des § 30.2-30.5 (empreinte des enveloppes, recouvrement, neutre × 2, orientation
 axiale, artefact `longueurs_phalanges`, témoin du seuil du manchon, succès inattendu du manchon contrôlé), chacun
-traité au § 30.5. Suite finale : en cours au commit de ce texte.
+traité au § 30.5.
+
+**Suite finale sur `c165594`** : `python -m pytest tests -q -rfEx -p no:cacheprovider` -> **0 failed, 759 passed,
+1 skipped, 16 xfailed** (776 tests, 1 249,68 s) — **vert global**. 759 = 759 (§ 29.9) + 3 (`test_proportion_pouce_s30`)
++ 1 (`test_manchon_de_cmc_controle`, marqueur retiré) − 4 (nouveaux échecs attendus). Les 16 échecs attendus :
+- **nouveaux (§ 30)** : `test_recouvrement_pouce_auriculaire_avec_l_arche_de_mc5` (indicateur 0,000 cm, § 30.3),
+  `test_neutre_mesure`, `test_rouge_ancien_neutre_n_est_pas_la_mesure`, `test_orientation_axiale_estimee` (neutre et
+  orientation non remesurés, § 30.4) ;
+- **raison mise à jour** : `test_rapport_pouce_index_tony` (1,475 -> 1,317 contre 1,235) ;
+- **inchangés** : les quatre de Cooney (`test_arc_d_abduction_adduction_de_cooney`, `test_partage_des_arcs_autour_du_neutre`,
+  `test_partage_abduction_25_17_regle_stricte_sans_loi`, `test_b5_inchange` : abduction 43° « mesure photo Tony, arc
+  publié 42° (Cooney 1981) dépassé ») ; **les 482 / 491 toujours là** (`test_opposition_pouce_annulaire_aux_trois_longueurs`,
+  `test_opposition_pouce_auriculaire_aux_trois_longueurs`) ; `test_recouvrement_auriculaire_positif` (éventail),
+  `test_borne_atteinte_dans_les_butees` (pronation), `test_base_du_pouce_dans_le_contour`,
+  `test_seul_le_bord_proximal_retient_la_base` (pivot mobile), `test_pose1_pulpe_aux_tetes_p1_parallele` (§ 29.5 :
+  2,714 cm, P1 +19,47°).
+- **sorti** : `test_manchon_de_cmc_controle` (§ 30.5). Poing : `test_poing_sans_croisement_annulaire_auriculaire` vert ;
+  k = 31° inchangé (`test_eventail_photo_et_k_retenu` vert) ; pince verte (`test_pince_survit_aux_longueurs`,
+  `test_pince_dans_les_butees`) — `cm.resoudre_pince("L")` : ok, exacte, bouts à 0,05 cm, **face à face 63,36°**
+  (70,25° avant le § 30 ; le contrat est < 90°).
