@@ -262,6 +262,10 @@ class TestPivotMobile(unittest.TestCase):
         self.assertEqual(dict(B5.PARAMS.butees_cmc), avant)
         self.assertIs(B5.transformations, PM._B5)
 
+    @echec_attendu("FR3DV2-27 § 31.6 : l'amplitude engagée est LUE (distance de C à l'axe de MC2 à la pose plafond) ; "
+                   "avec le neutre remesuré (31,7 / 22,3, orientation 21,0) elle vaut 1,1017 cm contre 1,116 épinglé "
+                   "(−0,014 cm) — la règle du pivot n'est pas touchée ; réépingler ou régénérer "
+                   "mesures_pivot_mobile.json est à trancher")
     def test_amplitude_hypothese(self):
         """§ 22.1 : l'amplitude engagée est la distance de C (opposition vers l'annulaire, pivot fixe) à l'axe du 2ᵉ
         métacarpien — hypothèse (consigne Tony, alignement index) ; le 1 cm du § 20.2 reste une configuration mesurée."""

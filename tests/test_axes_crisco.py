@@ -45,17 +45,19 @@ class TestAxesCrisco(unittest.TestCase):
 
     def test_b5_porte_les_axes_de_crisco(self):
         """§ 16.3 : `B5.axes_cmc` = les axes de Crisco sous H1-H4 (FE à 51,9° de −w, AA à 24,5° de l'axe AA de
-        Hollister) ; plus `fe = −w`."""
+        Hollister) ; plus `fe = −w`. FR3DV2-27 § 31.1 : avec le neutre remesuré (31,7 / 22,3, orientation 21,0), la
+        même lecture rend FE à 50,68° de −w et AA à 24,76° (étaient 51,94 / 24,5 avec le neutre 37,6 / 23,8)."""
         t = CR.tableau()
-        self.assertAlmostEqual(t["fe"]["ecart_droite_avec_moins_w_deg"], 51.94, places=2)
-        self.assertAlmostEqual(t["aa"]["ecart_avec_l_axe_du_code_correspondant_deg"], 24.5, delta=0.1)
+        self.assertAlmostEqual(t["fe"]["ecart_droite_avec_moins_w_deg"], 50.68, places=2)
+        self.assertAlmostEqual(t["aa"]["ecart_avec_l_axe_du_code_correspondant_deg"], 24.76, delta=0.1)
         a = B5.axes_cmc()
         self.assertGreater(abs(a["fe"][2] + 1.0), 0.1)
 
     def test_torsion_du_trapeze_parametre(self):
-        """H2 : `trapeze_torsion_deg` tourne le repère du trapèze autour de Y ; ±30° -> FE à 44,9° / 71,3° de −w."""
-        self.assertAlmostEqual(CR.tableau(B5.PARAMS, -30.0)["fe"]["ecart_droite_avec_moins_w_deg"], 44.9, delta=0.05)
-        self.assertAlmostEqual(CR.tableau(B5.PARAMS, 30.0)["fe"]["ecart_droite_avec_moins_w_deg"], 71.3, delta=0.05)
+        """H2 : `trapeze_torsion_deg` tourne le repère du trapèze autour de Y ; ±30° -> FE à 43,4° / 70,46° de −w
+        (FR3DV2-27 § 31.1, neutre remesuré ; étaient 44,9 / 71,3 avec le neutre 37,6 / 23,8)."""
+        self.assertAlmostEqual(CR.tableau(B5.PARAMS, -30.0)["fe"]["ecart_droite_avec_moins_w_deg"], 43.4, delta=0.05)
+        self.assertAlmostEqual(CR.tableau(B5.PARAMS, 30.0)["fe"]["ecart_droite_avec_moins_w_deg"], 70.46, delta=0.05)
         p = replace(B5.PARAMS, trapeze_torsion_deg=30.0)
         self.assertNotEqual(B5.axes_cmc(p)["fe"], B5.axes_cmc()["fe"])
 

@@ -1,0 +1,202 @@
+{
+ "etat": "apres",
+ "sha": "29b30c2",
+ "blender": "4.5.9 LTS",
+ "px_par_cm": 40.0,
+ "echantillons": 32,
+ "images": {
+  "apres_pose1_face": {
+   "rendu": true,
+   "fichier": "apres_pose1_face.png",
+   "geste": "pose1",
+   "vue": "face",
+   "resolution": [
+    538,
+    1342
+   ],
+   "points_px": {
+    "cible": [
+     262.9,
+     321.7
+    ],
+    "C": [
+     240.2,
+     682.9
+    ],
+    "MCP": [
+     208.5,
+     522.2
+    ],
+    "IP": [
+     183.0,
+     399.0
+    ],
+    "bout": [
+     265.3,
+     350.5
+    ]
+   }
+  },
+  "apres_pose1_trois_quarts": {
+   "rendu": true,
+   "fichier": "apres_pose1_trois_quarts.png",
+   "geste": "pose1",
+   "vue": "trois_quarts",
+   "resolution": [
+    488,
+    1342
+   ],
+   "points_px": {
+    "cible": [
+     73.3,
+     321.7
+    ],
+    "C": [
+     90.9,
+     682.9
+    ],
+    "MCP": [
+     99.4,
+     522.2
+    ],
+    "IP": [
+     105.1,
+     399.0
+    ],
+    "bout": [
+     183.3,
+     350.5
+    ]
+   }
+  },
+  "apres_pose2_face": {
+   "rendu": true,
+   "fichier": "apres_pose2_face.png",
+   "geste": "pose2",
+   "vue": "face",
+   "resolution": [
+    538,
+    1342
+   ],
+   "points_px": {
+    "cible": [
+     414.1,
+     462.5
+    ],
+    "C": [
+     223.0,
+     667.1
+    ],
+    "MCP": [
+     269.7,
+     585.0
+    ],
+    "IP": [
+     342.3,
+     521.7
+    ],
+    "bout": [
+     410.3,
+     475.2
+    ]
+   }
+  },
+  "apres_pose2_trois_quarts": {
+   "rendu": true,
+   "fichier": "apres_pose2_trois_quarts.png",
+   "geste": "pose2",
+   "vue": "trois_quarts",
+   "resolution": [
+    488,
+    1342
+   ],
+   "points_px": {
+    "cible": [
+     453.3,
+     462.5
+    ],
+    "C": [
+     62.7,
+     667.1
+    ],
+    "MCP": [
+     195.2,
+     585.0
+    ],
+    "IP": [
+     308.5,
+     521.7
+    ],
+    "bout": [
+     396.2,
+     475.2
+    ]
+   }
+  },
+  "apres_poing_face": {
+   "rendu": true,
+   "fichier": "apres_poing_face.png",
+   "geste": "poing",
+   "vue": "face",
+   "resolution": [
+    538,
+    1342
+   ],
+   "points_px": {
+    "cible": [
+     344.1,
+     435.6
+    ],
+    "C": [
+     231.1,
+     679.2
+    ],
+    "MCP": [
+     148.7,
+     545.8
+    ],
+    "IP": [
+     85.4,
+     443.3
+    ],
+    "bout": [
+     37.0,
+     364.9
+    ]
+   }
+  },
+  "apres_poing_trois_quarts": {
+   "rendu": true,
+   "fichier": "apres_poing_trois_quarts.png",
+   "geste": "poing",
+   "vue": "trois_quarts",
+   "resolution": [
+    488,
+    1342
+   ],
+   "points_px": {
+    "cible": [
+     130.8,
+     435.6
+    ],
+    "C": [
+     79.1,
+     679.2
+    ],
+    "MCP": [
+     66.3,
+     545.8
+    ],
+    "IP": [
+     56.5,
+     443.3
+    ],
+    "bout": [
+     49.0,
+     364.9
+    ]
+   }
+  }
+ },
+ "duree_totale_s": 14.1
+}

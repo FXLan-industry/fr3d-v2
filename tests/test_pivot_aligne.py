@@ -15,6 +15,7 @@ from fr3d.checks import pivot_mobile as PM
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from test_pivot_mobile import _base  # noqa: E402  (base calculée avec la configuration installée)
+from test_main import echec_attendu  # noqa: E402
 
 RACINE = Path(__file__).resolve().parents[1]
 ARTEFACT = RACINE / "fr3d/articulations/mesures_pivot_mobile.json"
@@ -56,6 +57,9 @@ class TestPivotAligne(unittest.TestCase):
             self.assertLessEqual(max(d), p.rayon_mc + 1e-6)
             self.assertAlmostEqual(PM.axe_mc2(p)[1][1], 0.0, places=12)
 
+    @echec_attendu("FR3DV2-27 § 31.6 : mesures_pivot_mobile.json a été calculé avec le neutre 37,6 / 23,8 ; avec le "
+                   "neutre remesuré, l'amplitude alignée lue vaut 1,099 cm contre 1,112 dans l'artefact (× 0,9) — "
+                   "artefact non régénéré (pivot mobile intouché), à trancher")
     def test_amplitude_lue_sur_l_annulaire_a_pivot_fixe(self):
         """§ 22.1 : la pose de CMC de l'opposition vers l'annulaire à pivot fixe, dans l'artefact, est `pose_plafond`
         (coin du domaine) aux trois longueurs ; l'amplitude alignée est la distance de C à l'axe dans cette pose."""

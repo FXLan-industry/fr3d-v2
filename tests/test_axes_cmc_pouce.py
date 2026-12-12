@@ -7,6 +7,11 @@ from fr3d.articulations import b5_main as B5
 from fr3d.checks import axes_cmc_pouce as AX
 
 RACINE = Path(__file__).resolve().parents[1]
+# FR3DV2-27 § 31.1 : les lectures HISTORIQUES du § 14 (axes de Hollister) sont rejouées avec le neutre de leur époque
+# (37,6 / 23,8, orientation 19,1) — le neutre de B5 a été remesuré (31,7 / 22,3, 21,0).
+from dataclasses import replace  # noqa: E402
+P_S14 = replace(B5.PARAMS, pouce_neutre_radial_deg=37.6, pouce_neutre_palmaire_deg=23.8,
+                pouce_orientation_axiale_deg=19.1)
 
 
 class TestAxesDuCode(unittest.TestCase):
@@ -19,7 +24,7 @@ class TestAxesDuCode(unittest.TestCase):
         self.assertEqual(a["fe"]["angle_avec_2e_metacarpien_deg"], 90.0)
 
     def test_aa_a_10_degres_du_plan_de_la_paume(self):
-        a = AX.axes(axes_fn=B5.axes_cmc_hollister)
+        a = AX.axes(P_S14, axes_fn=B5.axes_cmc_hollister)
         self.assertAlmostEqual(a["aa"]["inclinaison_hors_plan_paume_deg"], 10.0, places=2)
         self.assertAlmostEqual(a["aa"]["angle_avec_2e_metacarpien_deg"], 53.07, places=2)
         self.assertAlmostEqual(a["entre_axes"]["angle_fe_aa_deg"], 100.0, places=6)
@@ -43,7 +48,7 @@ class TestRotationConjointe(unittest.TestCase):
     def test_axes_du_code_moins_un_degre(self):
         """§ 14.3 : les axes du code ne produisent que −1,02° à α = 22°, quel que soit φ."""
         for f in (-3.0, 16.0, 21.5):
-            self.assertAlmostEqual(AX.rotation_conjointe(f, 22.0)["cardan_deg"], -1.017, places=2)
+            self.assertAlmostEqual(AX.rotation_conjointe(f, 22.0, P_S14)["cardan_deg"], -1.017, places=2)
 
 
 class TestArtefacts(unittest.TestCase):
