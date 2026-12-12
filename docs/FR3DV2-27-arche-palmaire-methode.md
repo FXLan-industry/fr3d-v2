@@ -4253,3 +4253,142 @@ traité au § 30.5.
   k = 31° inchangé (`test_eventail_photo_et_k_retenu` vert) ; pince verte (`test_pince_survit_aux_longueurs`,
   `test_pince_dans_les_butees`) — `cm.resoudre_pince("L")` : ok, exacte, bouts à 0,05 cm, **face à face 63,36°**
   (70,25° avant le § 30 ; le contrat est < 90°).
+
+## 31. Décisions de Pepper appliquées : pose figée, neutre remesuré, pose 2 à P1 visé, pose 1, planche
+
+**Cadre** (Pepper, sur `f3a609f`, « on enchaîne ») : 1. l'indicateur du recouvrement se fige sur une pose ; 2. le
+neutre de la CMC 1 est remesuré ; 3. le rapport reste 1,317 (Cao), vérifier Cao sur le PDF ; 4. la pose 2 vise
+P1 = 54,5° ; puis la pose 1 (d), la suite, la planche. Inchangés : k = 31°, MC1 48 / 39, pivot mobile, abduction CMC 1
+43° (arc 60°), butées CMC 26,5 / 26,5 / 43 / 17, seuils, longueurs du pouce (§ 30).
+
+**Anomalies, en tête** :
+
+1. **La pose 2 ne peut pas viser 54,5° dans les butées** : au contact (≤ 0,05 cm), P1 plafonne à **42,30°** (écart
+   **−12,2°**). Toutes les solutions sont à la butée de flexion de la CMC (26,5°). Le **partage flexion / extension**
+   (HYP-PARTAGE-FE, sans source) l'ouvrirait : flexion 35 / extension 18 -> **P1 51,89°** (écart −2,6°), contact
+   0,0443 cm, aucune pénétration — **non appliqué** (la consigne ne permet de bouger 26,5 / 26,5 que pour la pose 1,
+   avec la source « mesure photo Tony, pose pouce couché », et la pose 1 n'y gagne que 0,10 cm).
+2. **La pose 1 reste hors d'atteinte** : 3,607 cm au mieux dans les butées, 3,437 cm avec tout le partage
+   flexion / extension ; la pulpe reste **3,0 cm au-dessus du plan palmaire** : il manque de l'**adduction**, bornée à
+   17° par l'arc de 60° (intouchable).
+3. **L'orientation axiale dépend du neutre** : réestimée avec le neutre remesuré, elle vaut **21,05°** (et non 18,85°,
+   valeur du § 30.4 mesurée avec l'ancien neutre).
+4. **Le neutre déplace l'amplitude lue du pivot mobile** : 1,116 -> 1,102 cm (§ 31.6), l'artefact du pivot date de
+   l'ancien neutre ; pivot intouché, deux échecs attendus.
+
+### 31.1 Le neutre remesuré (décision 2)
+
+`fr3d.checks.neutre_cmc.mesurer` (géométrie de la mesure, 17,2333 cm) : **31,70 / 22,34°** -> `pouce_neutre_radial_deg`
+**31,7**, `pouce_neutre_palmaire_deg` **22,3** (étaient 37,6 / 23,8, voie abandonnée). `orientation_axiale_cmc.estimer`
+avec ce neutre : **21,05°** (± 2,66) -> `pouce_orientation_axiale_deg` **21,0** (était 19,1) ; elle ne dépend pas
+d'elle-même (relancée à 21,0 : 21,05°). `test_neutre_mesure` et `test_orientation_axiale_estimee` repassent (marqueurs
+du § 30.4 retirés) ; `test_rouge_ancien_neutre_n_est_pas_la_mesure` reste en échec attendu (|15 − 32,10| = 17,1 < 20,
+marge écrite pour 37,6°). **Empreinte des enveloppes inchangée** (le neutre n'entre pas dans `ossature_main`) : pas de
+régénération.
+
+### 31.2 La pose figée du recouvrement (décision 1)
+
+`mesure_construction_s27.POSE_FIGEE_POUCE_AURICULAIRE` = **CMC 26,5 / 43, MCP 50,42, IP 20,12** (MC5 14,67 / 27,30 /
+4,12) ; `t_pose_figee()` mesure le recouvrement sur les 88 poses de l'auriculaire **à cette pose seule, sans aucune
+recherche** (`t_arche`, la « meilleure pose », reste pour rejouer les artefacts des § 27-29).
+`test_recouvrement_pouce_auriculaire_avec_l_arche_de_mc5` : la pose est écrite dans le test, qui **ne balaie plus** ;
+cible ≥ 1,0 cm sur 88 / 88, aucune pénétration. Avec le neutre ET l'orientation remesurés : **1,191 cm sur 88 / 88,
+aucune pénétration** — la pose figée tient ; **pas de nouvelle recherche** (le 0,82 cm du § 30.4 avait été mesuré avec
+l'orientation 18,9).
+
+### 31.3 Le rapport et Cao 2021 sur le PDF (décision 3)
+
+Rapport gardé : **1,317** (Cao 2021 au pouce, Buchholz à l'index ; Cao seul : 1,333). **1,235 reste une piste** :
+mesure photo Tony, non détaillée par phalange. **Cao 2021 vérifié sur le PDF** (texte extrait de
+`applsci-11-05857.pdf`, p. 6) : tableau 2, pouce « 0.233 ± 0.002 (0.998, −2.5–3.7, [0.229, 0.237]) 0.179 ± 0.002
+(0.998, −2.7–3.0, [0.175, 0.183]) 0.137 ± 0.002 (0.998, −2.1–2.2, [0.133, 0.141]) » ; index « 0.476 … 0.231 … 0.128 ±
+0.001 … 0.109 ± 0.002 » ; tableau 3 (p. 7), CMC du pouce « y 0.110 ± 0.003 (0.990, −3.5–4.5, [0.104, 0.116]) ».
+**Identique** : la répartition −0,327 / −0,309 / −0,382 cm **ne change pas**. À noter : le tableau 1 de Cao termine le
+dernier segment au « Bone Tip » (bout de l'os), alors que la P2 de B5 va jusqu'au bout du doigt — non corrigé (pas
+de changement de longueur aujourd'hui), piste pour Pepper.
+
+### 31.4 La pose 2, P1 visé à 54,5° (décision 4)
+
+`pose2_pouce_annulaire.mesurer()` vise désormais P1 = 54,5° (`Pose2.visee_p1` : grille 9⁴, puis recherche par motifs
+sur |P1 − 54,5| + 1 000 × dépassement de 0,045 cm ; `viser_p1=False` rend la recherche du § 27.1). Résultat, dans les
+butées : **P1 42,30°, écart −12,20°**, CMC 25,21 / 41,13, MCP 18,56, IP 9,63, **contact 0,0450 cm, aucune
+pénétration**. Borne (`python -m fr3d.checks.pose2_p1_borne_s31`, 13⁴ = 28 561 poses, `brutes/pose2_p1_borne.json`) :
+P1 max **40,46°** à ≤ 0,05 cm, 44,40° à ≤ 0,10, 48,15° à ≤ 0,20 ; 60,39° sans condition de distance (4,30 cm) — la
+recherche visée n'est pas dans un minimum local. Avant la recherche visée (contact le plus proche, neutre remesuré) :
+0,0021 cm, P1 37,35°, pénétration 0,143 cm (`annulaire_p2 / pouce_bout`). Test `test_pose2_p1_vise_54_5` : contact,
+aucune pénétration, P1 = 42,30 ± 0,05° (écart écrit). Partage (non appliqué, anomalie 1) : flexion 35 -> 51,89°,
+flexion 45 -> 50,94°.
+
+### 31.5 La pose 1 (d) : pulpe au pli de la MCP de l'index
+
+`fr3d/checks/pose1_index_s31.py` : cible = le pli de la MCP de l'index (§ 29.2, u = 0,6015 HL = 10,937 cm, bord radial
+de P1 de l'index, w = 0) ; meilleure pose des quatre angles du pouce dans les butées. **Test rouge d'abord**
+(`tests/test_pose1_s31.py`, < 0,3 cm et |P1| ≤ 5°) : **3,607 cm, P1 +14,86°** (CMC 26,5 / −17, MCP −0,5, IP 68,1).
+Partage flexion / extension (adduction 17° fixe : arc 60° intouché), `brutes/pose1_partage.json` :
+
+| flexion / extension | 26,5 / 26,5 | 30 / 23 | 35 / 18 | 40 / 13 | 45 / 8 | 50 / 3 | 53 / 0 |
+|---|---|---|---|---|---|---|---|
+| distance (cm) | 3,607 | 3,573 | 3,503 | 3,457 | 3,437 | 3,437 | 3,437 |
+| P1 (°) | 14,9 | 17,5 | 16,7 | 16,3 | 16,2 | 16,2 | 16,2 |
+
+Plafond 3,437 cm (CMC 44,8 / −17, MCP et IP en extension) : pulpe en (9,31 ; −2,81 ; 3,03) pour un pli en (10,94 ;
+−2,91 ; 0) — bien placée en v, **3,0 cm au-dessus de la paume (w)** et 1,6 cm trop proximale. Aucune combinaison
+flexion + partage n'approche 0,3 cm : **26,5 / 26,5 inchangés**, le test reste en **échec attendu** (raison écrite).
+**Pénétration P1 / charnière MCP de l'index : aucune** à toutes les combinaisons essayées (`penetrations_tout` vide).
+Le test du § 29 (`test_pose1_etat_mesure`, cible têtes majeur / annulaire) est refigé : 2,543 cm, P1 +18,63°.
+
+### 31.6 Les acquis vérifiés
+
+- pose figée : 1,191 cm sur 88 / 88, aucune pénétration ;
+- poing : 0 paire / 7 021 (croisement 0 cm), k = 31° ;
+- pince : verte (`resoudre_pince` ok, exacte), face à face **66,50°** (70,25° sur `5e1d2f4`, 63,36° au § 30 : le
+  contrat est < 90°) ;
+- pose 2 : contact 0,0450 cm sans pénétration.
+
+**Ce que le neutre remesuré a fait bouger ailleurs** (suite sur `29b30c2` : 6 failed, 757 passed, 1 skipped,
+14 xfailed, 1 362,63 s) :
+- axes de Crisco (B5 actuel, H1 : repère du trapèze aligné sur MC1 au neutre) : FE à **50,68°** de −w (51,94),
+  AA à **24,76°** de l'axe de Hollister (24,5), torsion ±30° -> **43,4 / 70,46°** (44,9 / 71,3) — constats réépinglés,
+  anciennes valeurs écrites dans les tests ;
+- lectures historiques du § 14 (axes de Hollister : AA à 53,07° du 2ᵉ métacarpien, Cardan −1,017°) : rejouées avec le
+  neutre de leur époque (`P_S14`), inchangées ;
+- **pivot mobile** : l'amplitude engagée est LUE (distance de C à l'axe de MC2 à la pose plafond) : **1,116 -> 1,1017
+  cm** ; `mesures_pivot_mobile.json` a été calculé avec l'ancien neutre (amplitude alignée 1,112 dans l'artefact,
+  1,099 lue). La règle du pivot n'est pas touchée ; `test_amplitude_hypothese` et
+  `test_amplitude_lue_sur_l_annulaire_a_pivot_fixe` passent en **échec attendu** (raisons écrites) — réépingler ou
+  régénérer l'artefact est à trancher.
+
+### 31.7 La planche avant / après
+
+`docs/FR3DV2-27-planche-s31/planche_s31.png` (3 985 × 3 810) : AVANT = `5e1d2f4` (§ 29), APRÈS = `29b30c2` ;
+pose 1, pose 2, poing, de face et de trois-quarts, main entière avec poignet B4 et avant-bras, même échelle
+(40 px/cm), barre de 2 cm sous chaque vue ; base de la CMC 1 entourée (rouge), segments MC1 / P1 / P2 entourés
+(ellipses violettes), cible entourée (bleu) ; libellés dans la marge grise seulement (rapport 1,475 -> 1,317, base
+2,60 -> 2,00 cm, segments, neutre, distances des deux poses, recouvrement sur la pose figée, pince, pénétrations
+restantes). Le poing est rendu dans B5 seul (doigts 90 / 100 / 70, pouce au neutre) ; son contrôle est celui du modèle
+retenu (éventail k = 31°). Chaque vue relit la base de la CMC (écart ≤ 1e-3 cm, sinon refusée) : aucune refusée.
+
+    python fr3d/checks/planche_s31_mesures.py <worktree 5e1d2f4> docs/FR3DV2-27-planche-s31/brutes/mesures_avant.json
+    python fr3d/checks/planche_s31_mesures.py . docs/FR3DV2-27-planche-s31/brutes/mesures_apres.json
+    blender -b --factory-startup --python-exit-code 1 --python fr3d/blender/planche_s31.py -- --racine <arbre> \
+      --mesures <json> --etat avant|apres --dossier docs/FR3DV2-27-planche-s31/brutes
+    python fr3d/blender/legendes_s31.py docs/FR3DV2-27-planche-s31/brutes docs/FR3DV2-27-planche-s31/planche_s31.png
+
+### 31.8 La suite complète
+
+Sur `a086e5f` : `python -m pytest tests -q -rfEx -p no:cacheprovider` -> **0 failed, 761 passed, 1 skipped,
+16 xfailed** (778 tests, 1 348,58 s) — **vert global**. Les 16 échecs attendus :
+- **nouveaux (§ 31)** : `test_pose1_pulpe_au_pli_mcp_index_p1_parallele` (pose 1, 3,607 cm, § 31.5),
+  `test_amplitude_hypothese`, `test_amplitude_lue_sur_l_annulaire_a_pivot_fixe` (amplitude lue du pivot 1,116 ->
+  1,102 cm, § 31.6) ;
+- **sortis au § 31** : `test_recouvrement_pouce_auriculaire_avec_l_arche_de_mc5` (pose figée, 1,191 cm),
+  `test_neutre_mesure`, `test_orientation_axiale_estimee` (neutre remesuré) ;
+- **raison mise à jour** : `test_rouge_ancien_neutre_n_est_pas_la_mesure` (|15 − 32,10| = 17,1 < 20) ;
+  `test_rapport_pouce_index_tony` (1,317 contre 1,235, gardé, § 31.3) ;
+- **inchangés** : les quatre de Cooney (`test_arc_d_abduction_adduction_de_cooney`, `test_partage_des_arcs_autour_du_neutre`,
+  `test_partage_abduction_25_17_regle_stricte_sans_loi`, `test_b5_inchange` : abduction 43° « mesure photo Tony, arc
+  publié 42° (Cooney 1981) dépassé ») ; **les 482 / 491** (`test_opposition_pouce_annulaire_aux_trois_longueurs`,
+  `test_opposition_pouce_auriculaire_aux_trois_longueurs`) ; `test_recouvrement_auriculaire_positif` (éventail) ;
+  `test_borne_atteinte_dans_les_butees` (pronation) ; `test_base_du_pouce_dans_le_contour`,
+  `test_seul_le_bord_proximal_retient_la_base` (pivot mobile) ; `test_pose1_pulpe_aux_tetes_p1_parallele` (§ 29.5,
+  2,543 cm). Nouveaux tests verts : `test_pose2_p1_vise_54_5` ; poing, k = 31° et pince verts.
