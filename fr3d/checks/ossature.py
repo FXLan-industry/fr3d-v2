@@ -33,7 +33,13 @@ DOSSIER_LIGNE_DE_BASE = f"fr3d/ligne_de_base/{LIGNE_DE_BASE}"
 # contre 5c91e7a, est désormais DANS la base : DELTAS_DECLARES_5C91E7A, contrôlé entre les deux copies) ; 5c91e7a reste
 # la ligne de base des autres artefacts (leur « avant », main de Dummy 13, s'y compare) et reste dans l'historique
 # (copies fr3d/ligne_de_base/5c91e7a/, contrôlées). Une base par artefact : `ligne_de_base(chemin)`.
-LIGNES_DE_BASE = {"fr3d/articulations/mesures_b5.json": "c3d76d1"}
+LIGNES_DE_BASE = {"fr3d/articulations/mesures_b5.json": "35fc4fd"}
+# FR3DV2-27, CI « build-sans-blender » (clôture) : 35fc4fd = la scène des mains rejouée avec les paramètres de B5 de la
+# clôture (butées de CMC 35 / 18, cmc[0] 2,6 -> 2,0, neutre du pouce 37,6 / 23,8 -> 31,7 / 22,3°, orientation axiale
+# 19,1 -> 21,0°) ; c3d76d1 devient une base HISTORIQUE (copie toujours contrôlée). Écarts c3d76d1 -> 35fc4fd (message
+# de 35fc4fd) : 90 feuilles — les 6 paramètres, la pince, les dégagements MCP / IP du pouce, deux caméras, le poignet B4
+# en flexion (main / corps 14,9758 -> 15,4153 cm) et le jeu main–cuisse au repos (5,1487 -> 5,1991 cm) ; aucun angle de
+# butée, aucun dégagement des doigts longs, contacts attendus inchangés.
 # FR3DV2-27 § 28.7 (artefacts périmés) : c3d76d1 = la scène des mains rejouée après b6c5aeb (abduction de CMC 43°),
 # c4d68b8 (paume en trois zones) et c46c06b (MC5 os de B5) ; a8803ad devient une base HISTORIQUE (copie toujours
 # contrôlée). Écarts a8803ad -> c3d76d1 (message de c3d76d1) : 135 feuilles — paramètres de B5, exclusions (15 -> 16),
@@ -77,7 +83,7 @@ LIGNES_DE_BASE = {"fr3d/articulations/mesures_b5.json": "c3d76d1"}
 # dans la base (DELTAS_DECLARES_5C91E7A, contrôlé entre ces deux copies, plus contre la base courante).
 BASE_ANNULAIRE_5C91E7A = "b1ea430"
 BASES_HISTORIQUES = (BASE_ANNULAIRE_5C91E7A, "72ccf42", "6ff8e2f", "3c04730", "73a3f24", "b79bae5", "0abc217",
-                     "15adb47", "a8803ad")
+                     "15adb47", "a8803ad", "c3d76d1")
 TOLERANCE_SYMETRIE_CM = 2e-4
 
 
