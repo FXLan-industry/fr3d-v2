@@ -4065,3 +4065,172 @@ abduction 43° « mesure photo Tony, arc publié 42° (Cooney 1981) dépassé »
 (pivot mobile), `test_rapport_pouce_index_tony` (pouce enroulé) — plus le nouveau,
 `test_pose1_pulpe_aux_tetes_p1_parallele` (§ 29.5). Poing : `test_poing_sans_croisement_annulaire_auriculaire` vert.
 Aucune régénération (ni enveloppes ni artefacts de scène) : B5 n'a pas changé.
+
+## 30. La proportion du pouce corrigée (base de la CMC 1 et longueurs), puis le réglage du pouce sur l'auriculaire
+
+**Cadre** (Tony a tranché : on corrige la proportion du pouce) : sur `5e1d2f4` (§ 29.9 : 759 réussis, 0 échec,
+13 échecs attendus). Inchangés : k = 31°, MC1 48 / 39, pivot mobile, abduction CMC 1 43° (arc 60°), butées CMC
+26,5 / 26,5 / 43 / 17, seuils (0,21 / 0,03 / 0,10 / 0,08 cm, H2, 0,87). Acquis de départ : pose 2 0,0038 cm,
+recouvrement pouce / auriculaire 1,331 cm (88 / 88), poing vert, pince 70,25° face à face.
+
+**Anomalies, en tête** :
+
+1. **Le raccourcissement fait tomber le recouvrement pouce / auriculaire de 1,331 à 0,000 cm (0 / 88)** — l'indicateur
+   tel qu'il est défini (pouce à sa meilleure pose VERS LA BASE de l'auriculaire, § 22.4 / § 27.3). **Arrêt du réglage
+   (c), (d) non commencé**, comme le veut la consigne. Pourtant, dans les butées, **une autre pose du pouce recouvre
+   l'auriculaire de 2,081 cm sur les 88 poses, sans aucune pénétration** (CMC 26,5 / 43, MCP 50,42, IP 20,12) : la
+   chute vient de la pose que choisit l'indicateur, pas de la portée du pouce (§ 30.3). Non appliqué : changer la
+   définition de l'indicateur revient à Pepper (c'est la question 4 du § 29.8).
+2. **La cible « rapport pouce / doigt 1,235 » n'est pas de Cao 2021** : 1,235 est la mesure de Tony (photo, § 24.1).
+   Cao 2021 (tableau 2) donne pour ses propres moyennes **1,333** (pouce P1 + P2 0,179 + 0,137 = 0,316 HL ; index
+   P2 + P3 0,128 + 0,109 = 0,237 HL). Avec les longueurs de Cao au pouce et celles de Buchholz à l'index (inchangé),
+   B5 passe de **1,475 à 1,317** (+6,6 % contre 1,235, tolérance du test 5 %) : `test_rapport_pouce_index_tony` reste
+   en échec attendu. Le pouce de Tony (P1 + P2 5,25 cm sur la photo) est plus court que la moyenne de Cao (5,75 cm)
+   alors que son index (4,25 cm) la suit (4,31 cm).
+3. **Le neutre de la CMC 1 est une mesure qui suit la géométrie** : avec C abaissé et MC1 raccourci, sa mesure passe de
+   37,6 / 23,8° à **31,70 / 22,34°** (§ 30.4). Non remesuré dans B5 ; remesuré en mémoire, même la pose figée du
+   recouvrement tombe à 0,82 cm.
+
+### 30.1 Les tests rouges d'abord (a)
+
+`tests/test_proportion_pouce_s30.py` (`python -m pytest tests/test_proportion_pouce_s30.py`). Source écrite mot pour
+mot dans le code (`b5_main.SOURCE_PROPORTION_POUCE`, à côté de `cmc` et de la ligne du pouce) et ici :
+**« Cao 2021 + mesure photo Tony, pouce collé »**. Cao Y, Yang X, Lim Z, Jung H, Park D, You H, Appl. Sci. 2021 ;
+11(13) : 5857, doi:10.3390/app11135857 ; tableau 2 (longueurs centre à centre, A × HL, « ± » = erreur type) et
+tableau 3 (CMC du pouce, y = C × HL, origine au pli distal du poignet). Longueur de main utilisée pour le 0,110 :
+**18,1831 cm** (`Parametres.longueur_main`, FR3DV2-29, `longueur_main_p1.json`).
+
+| test | sur `5e1d2f4` (rouge) | cible | écart | après `82dd8ae` |
+|---|---|---|---|---|
+| `test_base_cmc1_cao` | **2,600 cm** (0,143 HL) | 2,000 cm (0,110 HL), IC 1,891-2,109 | **+0,600 cm** | 2,000 cm (0,110 HL) — vert |
+| `test_longueur_pouce_cao` | **11,001 cm** : MC1 4,564, P1 3,564, P2 2,873 (les trois hors IC) | 9,983 cm : IC MC1 4,164-4,309, P1 3,182-3,328, P2 2,418-2,564 | **+1,018 cm** | 9,983 cm : 4,237 / 3,255 / 2,491 — vert |
+| rapport P1 + P2 / P2 + P3 de l'index (`test_rapport_pouce_index_tony`, ± 5 %) | **1,475** (6,437 / 4,364) | 1,235 (Tony) | **+19,4 %** | **1,317** (5,746 / 4,364), +6,6 % — reste en échec attendu (anomalie 2) |
+
+Messages bruts sur `5e1d2f4` : « base de la CMC 1 à 2.600 cm du pli du poignet (0.143 HL) contre 2.000 cm (0,110 HL,
+Cao 2021 tableau 3, IC 1.891-2.109) : écart +0.600 cm (longueur de main 18.1831 cm) » ; « pouce CMC -> bout 11.001 cm
+contre 9.983 cm (Cao 2021 tableau 2, 0,549 HL) : écart +1.018 cm ; segments hors IC 95 % (nom, B5, bas, haut) :
+[('MC1', 4.564, 4.164, 4.309), ('P1', 3.564, 3.182, 3.328), ('P2', 2.873, 2.418, 2.564)] ».
+
+### 30.2 La base abaissée et le pouce raccourci (b) — commit `82dd8ae`
+
+- **CMC 1** : `Parametres.cmc` (2,6 ; −3,7 ; 1,0) -> **(2,0 ; −3,7 ; 1,0)** (−0,60 cm le long de u ; v, w inchangés).
+- **Répartition du raccourcissement (1,018 cm)** = les coefficients de Cao 2021 tableau 2, segment par segment (ni
+  uniforme, ni au hasard ; une répartition « proportionnelle aux longueurs » aurait donné MC1 −0,433 / P1 −0,333 /
+  P2 −0,254 cm, sans source) :
+
+| segment | avant (Buchholz 1992) | après (Cao 2021, tableau 2) | raccourcissement |
+|---|---|---|---|
+| MC1 | 0,251 HL = 4,564 cm | 0,233 ± 0,002 HL = 4,237 cm | **−0,327 cm** (−0,018 HL) |
+| P1 | 0,196 HL = 3,564 cm | 0,179 ± 0,002 HL = 3,255 cm | **−0,309 cm** (−0,017 HL) |
+| P2 (jusqu'au bout) | 0,158 HL = 2,873 cm | 0,137 ± 0,002 HL = 2,491 cm | **−0,382 cm** (−0,021 HL) |
+| CMC -> bout | 11,001 cm | 9,983 cm | **−1,018 cm** |
+
+  Code : `b5_main.SEGMENTS_POUCE_CAO_2021` dans la ligne `pouce` de `SEGMENTS_BUCHHOLZ` (nom du dictionnaire gardé : il
+  est lu par `longueurs_phalanges.proposition` et ses tests ; les quatre doigts restent Buchholz) ; l'ancienne ligne
+  reste dans `SEGMENTS_POUCE_BUCHHOLZ_1992` (voie abandonnée). `test_longueurs_inchangees` mis à jour en conséquence ;
+  `test_pose1_etat_mesure` refigé (2,620 -> 2,714 cm, P1 +19,47°).
+- **Enveloppes** : le contrôle d'empreinte (`test_enveloppes_json_porte_l_empreinte_du_build`, composante
+  `ossature_main`) échoue après le changement -> `enveloppes.json` régénéré depuis un worktree figé sur `82dd8ae`
+  (`python fr3d/blender/enveloppes_lancer.py --refs … --bundle … --mesures <hors dépôt> --cache <neuf> --processus 13`)
+  — **5 292 s** (Blender 4.5.9 ; prep 196 s, niveaux 1 379 s, plan 42 paires dont 30 au niveau 3 — identique,
+  niveau 3 1 010 s, essai 2 592 s), copié tel quel, puis `python -m fr3d.checks.enveloppes --vue` :
+  `epaisseurs_vue.md` change sur 7 lignes — `cuisse.L` (713 -> 709 nœuds ; carte, stations t = 0,3 à 0,7 : le pouce
+  contre la cuisse au repos) et `thorax` (4 529 -> 4 536 nœuds). Contrôles : `tests/test_empreinte_enveloppes.py`,
+  `test_enveloppes.py`, `test_enveloppes_surface.py` : 130 réussis. Dans le même commit (`82dd8ae`, le `b2eebca` du
+  calcul, complété avant d'être poussé).
+
+### 30.3 La pose 2 et le recouvrement dans la nouvelle géométrie (c) — ARRÊT
+
+`python fr3d/checks/pose1_s29_quatre.py <sortie> <racine>` (artefacts `brutes/quatre_5e1d2f4.json`,
+`brutes/quatre_b2eebca.json`) et `python -m fr3d.checks.proportion_s30_recouvrement <sortie>`
+(`brutes/recouvrement_s30.json`) :
+
+| | `5e1d2f4` | `82dd8ae` (§ 30) |
+|---|---|---|
+| **pose 2** (pulpe du pouce / pulpe de l'annulaire) | 0,0038 cm, P1 55,28°, CMC 26,5 / 43, MCP 2,04, IP 52,23 ; **pénétration max 0,0766 cm** (`annulaire_ipd_joue_r / pouce_p2`), 6 paires | **0,0118 cm**, P1 **40,88°** (photo 54,5°), CMC 26,5 / 43, MCP 19,83, IP 9,73 ; **aucune pénétration** |
+| **recouvrement pouce / auriculaire** (indicateur, MC5 14,67 / 27,30 / 4,12) | 1,331 cm (88 / 88), pouce à 0,546 cm de la base | **0,000 cm (0 / 88)**, pouce à 1,132 cm de la base (CMC 26,5 / 43, MCP 60,5, IP 53,15) |
+| **pose 1** (pulpe aux têtes du majeur et de l'annulaire) | 2,620 cm, P1 +19,47° | 2,714 cm, P1 +19,47° |
+| **poing** | 0 paire / 7 021 | 0 paire / 7 021 — vert |
+
+Où se perd le recouvrement (variantes en mémoire, même script) : base seule (u 2,0, Buchholz) **1,401 cm** ;
+longueurs seules (u 2,6, Cao) **0,470 cm** ; les deux **0,000 cm**. C'est le raccourcissement qui le fait tomber ; la
+base abaissée éloigne en plus la base de l'auriculaire (7,117 -> 7,461 cm).
+
+**L'indicateur, pas la portée** : balayage de 7 371 poses du pouce dans ses butées (9 × 13 × 7 × 9, auriculaire MCP 90,
+IPP = IPD = 0) : **recouvrement maximal 2,081 cm** à CMC 26,5 / 43, MCP 50,42, IP 20,12. Cette pose figée
+(`python -m fr3d.checks.proportion_s30_pose_candidate <sortie> 26.5 43 50.42 20.12`,
+`brutes/pose_candidate_recouvrement.json`) : **2,081 cm sur les 88 poses, aucune pénétration** (toutes les paires de
+B5, MC5 14,67 / 27,30 / 4,12).
+
+**Arrêt** (consigne : « si le recouvrement tombe sous 1,0 cm : tu t'arrêtes et tu postes les chiffres ») : l'indicateur
+commité tombe à 0 ; le figer sur une pose retenue est un changement de définition, laissé à Pepper. Aucun réglage
+appliqué, aucune butée touchée. `test_recouvrement_pouce_auriculaire_avec_l_arche_de_mc5` (> 0) passe en **échec
+attendu**, raison écrite.
+
+### 30.4 Le neutre de la CMC 1 : sa mesure suit la géométrie — non remesuré dans B5
+
+La suite complète sur `b2eebca` (avant régénération ; § 30.9 pour la suite finale) montre que **le neutre de la CMC 1 est une mesure qui dépend de C et de la
+longueur de MC1** (`fr3d.checks.neutre_cmc` : la MCP du pouce de la silhouette est prise à la distance « longueur du
+métacarpien » de C). Dans la géométrie du § 30 :
+
+| | B5 (inchangé) | mesure, géométrie de la mesure (17,2333 cm) | mesure à 18,1831 cm |
+|---|---|---|---|
+| neutre radial / palmaire | 37,6 / 23,8° | **31,70 / 22,34°** | 32,10 / 22,04° |
+| orientation axiale (`orientation_axiale_cmc`) | 19,1° | **18,85°** (± 2,66) | — |
+
+**Non appliqué** : changer le neutre redéfinit toute la cinématique du pouce (les butées sont comptées depuis lui) —
+c'est un réglage, et (c) est arrêté. `test_neutre_mesure`, `test_rouge_ancien_neutre_n_est_pas_la_mesure` (|15 − 32,10|
+= 17,1 < 20) et `test_orientation_axiale_estimee` passent en **échec attendu**, raisons chiffrées.
+
+Ce qu'il donnerait (en mémoire, `python -m fr3d.checks.proportion_s30_neutre <sortie>`,
+`brutes/neutre_remesure_s30.json` ; neutre 31,7 / 22,3, orientation 18,9) : pose 2 **0,0061 cm**, P1 42,89°, CMC
+26,5 / 38,6, MCP 17,3, IP 13,0, **pénétrations 0,0291 cm** (`annulaire_p2 / pouce_bout`) et 0,0100
+(`annulaire_ipd_bec_flexion / pouce_bout`) ; recouvrement (indicateur) **0,000 cm**, pouce à 1,530 cm de la base ;
+**pose figée du § 30.3 : 0,821-0,871 cm (0 / 88 au-dessus de 1,0)**, aucune pénétration ; pose 1 2,698 cm, P1 +20,28° ;
+poing vert (0 / 7 021). Avec le neutre remesuré, **même la pose figée passe sous 1,0 cm**.
+
+### 30.5 Les autres tests touchés par la géométrie (suite sur `82dd8ae`)
+
+- `test_artefact_a_jour` (`longueurs_phalanges.json`, mesure historique de `1db6678`) : rejoué dans la géométrie du
+  pouce de ce SHA (ligne de Buchholz, u = 2,6), comme il l'était déjà pour la longueur de main ; artefact non réécrit.
+- `test_rouge_seuil_du_manchon_mord` : le manchon n'entre plus dans la plaque non chanfreinée (0 sur une grille 11 × 13
+  du domaine de la CMC) ; la preuve que le seuil (0,08 cm) mord est rejouée dans la géométrie d'avant le § 30 (0,024 cm
+  > 0,01 cm). Seuil intact.
+- `test_manchon_de_cmc_controle` (pivot mobile) : **succès inattendu** — la sensibilité +5 mm ne traverse plus la
+  plaque (était 0,017 cm). La condition de sortie écrite dans le test est atteinte : marqueur retiré.
+- `test_recouvrement_pouce_auriculaire_avec_l_arche_de_mc5` (> 0) : 0,000 cm -> échec attendu (§ 30.3).
+
+### 30.6 La pose 1 (d) — non commencée
+
+Garde-fou « recouvrement ≥ 1,0 cm » déjà tombé en (c) : rien n'est cherché. État mesuré, pour mémoire
+(`python -m fr3d.checks.cmc1_position_s29`, `brutes/cmc1_position_s30.json`) : test de la pose 1
+(`test_pose1_pulpe_aux_tetes_p1_parallele`) **2,714 cm, P1 +19,47°** (échec attendu inchangé) ; jalon « pouce collé »
+(pulpe -> pli de la MCP de l'index, MCP = IP = 0) **4,476 cm** dans les butées (flexion 26,5 / −17, P1 16,4°, contre
+4,39 sur `5e1d2f4`), **0,196 cm sans butée** à flexion 71,2 / adduction −48,2 (P1 −8,1°). Butées 26,5 / 26,5 inchangées.
+
+### 30.7 La planche — renvoyée
+
+Le réglage (c) est arrêté et (d) n'est pas commencé : il n'y a ni pose 2 ni pose 1 RETENUES dans la nouvelle
+géométrie, et le neutre n'y est pas remesuré (§ 30.4) — une planche « après » montrerait un état intermédiaire que
+Pepper doit encore trancher. Non commencée.
+
+### 30.8 Ce que Pepper doit trancher
+
+1. **Le neutre de la CMC 1** (§ 30.4) : sa mesure suit la géométrie (37,6 / 23,8 -> 31,70 / 22,34°). Le remesurer
+   dans B5 (cohérent, mais tout le pouce change et la pose figée tombe à 0,82 cm), ou garder le neutre de l'ancienne
+   géométrie (comme au § 11 de FR3DV2-29 pour la longueur de main) ?
+2. **Le recouvrement pouce / auriculaire** : garder l'indicateur (meilleure pose vers la base : 0,000 cm) ou le figer
+   sur une pose retenue (CMC 26,5 / 43, MCP 50,42, IP 20,12 : 2,081 cm sur 88 / 88, sans pénétration, neutre actuel) ?
+   Si figé (et le neutre gardé), (c) et (d) peuvent reprendre.
+3. **Le rapport 1,235** : c'est la mesure de Tony, pas Cao (qui donne 1,333). Avec Cao au pouce, B5 est à 1,317
+   (+6,6 %). L'atteindre demande 0,36 cm de moins sur P1 + P2 (le pouce de Tony est plus court que la moyenne de Cao,
+   son index la suit) : une mesure de Tony par phalange, ou accepter 1,317 ?
+4. **Pose 2** : contact (0,0118 cm) sans aucune pénétration, mais P1 à 40,9° au lieu des 54,5° de la photo.
+
+### 30.9 La suite complète
+
+Sur `b2eebca` (avant régénération des enveloppes, sans les ajustements du § 30.5) : `python -m pytest tests -q -rfEx
+-p no:cacheprovider` -> **8 failed, 755 passed, 1 skipped, 12 xfailed** (776 tests, 2 350,42 s, en concurrence avec la
+régénération) ; les 8 échecs sont ceux des § 30.2-30.5 (empreinte des enveloppes, recouvrement, neutre × 2, orientation
+axiale, artefact `longueurs_phalanges`, témoin du seuil du manchon, succès inattendu du manchon contrôlé), chacun
+traité au § 30.5. Suite finale : en cours au commit de ce texte.

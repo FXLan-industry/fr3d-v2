@@ -1,0 +1,94 @@
+{
+ "5e1d2f4": {
+  "distance_bases_cm": 7.117,
+  "penetrations": [],
+  "pouce_vers_base_auriculaire": {
+   "angle_p1_deg": 4.16,
+   "angles_deg": {
+    "cmc_abduction": 43.0,
+    "cmc_flexion": 26.5,
+    "pouce_ip": 69.62,
+    "pouce_mcp": 60.5
+   },
+   "distance_cm": 0.546
+  },
+  "recouvrement_88": {
+   "max_cm": 1.331,
+   "min_cm": 1.331,
+   "n_poses_positives": 88,
+   "pose_max": "ipp0_ipd0"
+  }
+ },
+ "balayage": {
+  "n_poses": 7371,
+  "pose": {
+   "cmc_abduction": 43.0,
+   "cmc_flexion": 26.5,
+   "pouce_ip": 20.12,
+   "pouce_mcp": 50.42
+  },
+  "recouvrement_max_cm": 2.081,
+  "superpose_cm": 2.081
+ },
+ "base_seule": {
+  "distance_bases_cm": 7.461,
+  "penetrations": [],
+  "pouce_vers_base_auriculaire": {
+   "angle_p1_deg": 4.6,
+   "angles_deg": {
+    "cmc_abduction": 43.0,
+    "cmc_flexion": 25.92,
+    "pouce_ip": 66.07,
+    "pouce_mcp": 60.5
+   },
+   "distance_cm": 0.978
+  },
+  "recouvrement_88": {
+   "max_cm": 1.401,
+   "min_cm": 1.401,
+   "n_poses_positives": 88,
+   "pose_max": "ipp0_ipd0"
+  }
+ },
+ "duree_s": 81.4,
+ "longueurs_seules": {
+  "distance_bases_cm": 7.117,
+  "penetrations": [],
+  "pouce_vers_base_auriculaire": {
+   "angle_p1_deg": 4.16,
+   "angles_deg": {
+    "cmc_abduction": 43.0,
+    "cmc_flexion": 26.5,
+    "pouce_ip": 59.22,
+    "pouce_mcp": 60.5
+   },
+   "distance_cm": 0.762
+  },
+  "recouvrement_88": {
+   "max_cm": 0.47,
+   "min_cm": 0.47,
+   "n_poses_positives": 88,
+   "pose_max": "ipp0_ipd0"
+  }
+ },
+ "s30": {
+  "distance_bases_cm": 7.461,
+  "penetrations": [],
+  "pouce_vers_base_auriculaire": {
+   "angle_p1_deg": 4.16,
+   "angles_deg": {
+    "cmc_abduction": 43.0,
+    "cmc_flexion": 26.5,
+    "pouce_ip": 53.15,
+    "pouce_mcp": 60.5
+   },
+   "distance_cm": 1.132
+  },
+  "recouvrement_88": {
+   "max_cm": 0.0,
+   "min_cm": 0.0,
+   "n_poses_positives": 0,
+   "pose_max": "ipp0_ipd0"
+  }
+ }
+}
