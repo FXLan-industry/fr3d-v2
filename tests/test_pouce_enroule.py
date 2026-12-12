@@ -28,15 +28,15 @@ TOLERANCE_RAPPORT = 0.05   # ± 5 % sur le rapport de Tony (ses chiffres sont do
 
 class TestPouceEnroule(unittest.TestCase):
 
-    @echec_attendu("FR3DV2-27 § 30 : pouce raccourci aux longueurs de Cao 2021 (tableau 2) : P1 + P2 = 5,746 cm, "
-                   "index P2 + P3 = 4,364 cm (Buchholz), rapport 1,317 contre 1,235 chez Tony (+6,6 %, tolérance 5 %) ; "
-                   "était 1,475 (Buchholz). Cao 2021 donne lui-même 1,333 (pouce 0,316 / index 0,128 + 0,109 HL) : "
-                   "1,235 est la mesure de Tony, pas une valeur de Cao — à trancher (§ 30.2)")
-    def test_rapport_pouce_index_tony(self):
+    def test_rapport_pouce_index_retenu(self):
+        """FR3DV2-27 § 34.4 (clôture) : l'échec attendu « rapport de Tony 1,235 à ± 5 % » est RETIRÉ (sans objet) — le
+        rapport RETENU est 1,317 (§ 31.3, Cao 2021 tableau 2 au pouce, Buchholz à l'index ; Cao seul : 1,333) ; 1,235
+        (mesure photo Tony, non détaillée par phalange) reste écrit comme piste, pas comme cible. Verrou sur 1,317."""
         L = MP.longueurs()
-        self.assertLessEqual(abs(L["rapport_b5"] / MP.RAPPORT_TONY - 1.0), TOLERANCE_RAPPORT,
-                             f"rapport B5 {L['rapport_b5']} (pouce {L['pouce_p1_p2_cm']} cm / index "
-                             f"{L['index_p2_p3_cm']} cm) contre {MP.RAPPORT_TONY:.3f} (Tony 5,25 / 4,25)")
+        self.assertAlmostEqual(L["rapport_b5"], 1.317, delta=0.0005,
+                               msg=f"rapport B5 {L['rapport_b5']} (pouce {L['pouce_p1_p2_cm']} cm / index "
+                                   f"{L['index_p2_p3_cm']} cm) : le rapport retenu est 1,317")
+        self.assertAlmostEqual(MP.RAPPORT_TONY, 1.235, delta=0.0005)
 
     def test_longueurs_inchangees(self):
         """Aucune longueur de phalange touchée au § 24 (Buchholz × longueur_main). FR3DV2-27 § 30 : la ligne du POUCE

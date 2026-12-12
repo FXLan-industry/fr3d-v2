@@ -52,21 +52,10 @@ class TestEventail(unittest.TestCase):
     # IPD droites) n'est PAS changée pour faire passer le test : à trancher par Pepper (§ 23.7). § 24.3 : au k retenu
     # (31°), nul aussi à MCP 60° et sur toute la plage IPP 0-100° × IPD 0-70° (auriculaire enroulé) ; l'opposition
     # vers l'auriculaire n'est plus exacte (1,20 cm).
-    @echec_attendu("recouvrement nul à la MCP de référence (90°) pour tout k de 0 à 45° et les deux MC1 (auriculaire "
-                   "replié à la MCP = poteau palmaire, bout à w ≈ 8,3 cm) ; > 0 seulement à MCP 60° : 0,26 cm à k 10° "
-                   "— § 23.2, définition du § 22.4 gardée ; à k 31° (§ 24) nul sur toute la plage IPP × IPD")
-    def test_recouvrement_auriculaire_positif(self):
-        k, p = E.modele_retenu()
-        E.installer(k, ME.amplitude_figee(1.0), A.configurations()[ME.ARCHE])
-        try:
-            s = cm.resoudre_opposition("auriculaire", "L", p)
-            r = PM.recouvrement_auriculaire(ME.pose_de(s), p)
-        finally:
-            E.desinstaller()
-        self.assertGreater(r["recouvrement_cm"], 0.0,
-                           f"k = {k}°, MC1 = {E.MC1_RETENU_DEG} : le pouce ne passe pas au-dessus de l'auriculaire "
-                           f"replié — recouvrement {r['recouvrement_cm']} cm, superposé {r['superpose_cm']} cm, "
-                           f"écart w {r['ecart_w_cm']} ; opposition exacte {s['exacte']} (résidu {s['residu_cm']} cm)")
+    # FR3DV2-27 § 34.4 (clôture) : l'échec attendu `test_recouvrement_auriculaire_positif` est RETIRÉ, il ne protégeait
+    # plus rien — il lisait le recouvrement sur l'opposition du SOLVEUR (auriculaire replié à 90°), définition remplacée
+    # au § 31.2 par la POSE FIGÉE (CMC 26,5 / 43, MCP 50,42, IP 20,12) : 1,191 cm sur 88 / 88, vert et verrouillé par
+    # `test_recouvrement_pouce_auriculaire_avec_l_arche_de_mc5`.
 
     def test_modele_retenu_ne_casse_rien(self):
         self.assertTrue(ARTEFACT.exists(), "mesures_eventail.json absent : python -m fr3d.checks.mesure_eventail")

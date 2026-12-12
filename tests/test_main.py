@@ -433,6 +433,7 @@ class TestPronation(unittest.TestCase):
         self.assertLess(B5.rotation_axiale_cmc(-10.0, 0.0), 0.0)
         self.assertLess(B5.rotation_axiale_cmc(0.0, -10.0), 0.0)
 
+    # FR3DV2-27 § 34.4 (clôture) : GARDÉ — protège la dette « borne de rotation axiale sans source » (§ 16.2).
     @echec_attendu("borne de rotation sans source")
     def test_borne_atteinte_dans_les_butees(self):
         """Le maximum de |rotation axiale| sur le domaine admissible de la CMC tient dans la borne publiée.
@@ -486,55 +487,13 @@ class TestNeutreCMC(unittest.TestCase):
         self.assertAlmostEqual(B5.PARAMS.pouce_neutre_radial_deg, m["radial_deg"], delta=0.05)
         self.assertAlmostEqual(B5.PARAMS.pouce_neutre_palmaire_deg, m["palmaire_deg"], delta=0.05)
 
-    @echec_attendu("FR3DV2-27 § 30.4 / § 31.1 : dans la géométrie du § 30 la mesure à 18,1831 cm donne 32,10° "
-                   "radial : |15 − 32,10| = 17,1 < 20 (la marge de ce témoin rouge, écrite quand la mesure valait "
-                   "37,6°) ; l'ancien neutre 15° reste loin de la mesure, la marge n'est pas réécrite")
-    def test_rouge_ancien_neutre_n_est_pas_la_mesure(self):
-        from fr3d.checks import neutre_cmc
-        m = neutre_cmc.mesurer()
-        self.assertGreater(abs(15.0 - m["radial_deg"]), 20.0)
-
-    @echec_attendu("FR3DV2-27 § 28.1 : abduction CMC 43°, source « mesure photo Tony, arc publié 42° (Cooney 1981) "
-                   "dépassé » ; adduction 17° non réduite (la pose 1 en a besoin) : arc 60°, hors de 40-45°")
-    def test_partage_des_arcs_autour_du_neutre(self):
-        """Flexion-extension : arc de Cooney partagé également (§ 10.8). Abduction-adduction (§ 10.10) : 45° au plus,
-        plus d'amplitude du côté de l'abduction palmaire, adduction ≥ 7,5° (recalage −2,5° + 5° de marge)."""
-        p = B5.PARAMS
-        self.assertEqual(p.butee_cmc("flexion"), p.butee_cmc("extension"))
-        self.assertTrue(50.0 <= 2 * p.butee_cmc("flexion") <= 60.0)
-        arc = p.butee_cmc("abduction") + p.butee_cmc("adduction")
-        self.assertTrue(40.0 <= arc <= 45.0, arc)
-        self.assertGreater(p.butee_cmc("abduction"), p.butee_cmc("adduction"))
-        self.assertGreaterEqual(p.butee_cmc("adduction"), 7.5)
-        # FR3DV2-27 § 16.2 : plus de borne de rotation axiale (l'arc de Cooney, contre le 3ᵉ métacarpien, est quitté ;
-        # l'Envelope 2015, repère du trapèze, n'en publie pas)
-        self.assertIsNone(p.butee_rotation_axiale_deg)
-
-    @echec_attendu("FR3DV2-27 § 28.1 : la règle A0 + 5 (25°) n'est plus appliquée — abduction CMC 43°, source « mesure "
-                   "photo Tony, arc publié 42° (Cooney 1981) dépassé » ; l'artefact mesures_partage_abduction.json donne "
-                   "toujours A0 = 20 / 25 / 17")
-    def test_partage_abduction_25_17_regle_stricte_sans_loi(self):
-        """FR3DV2-27 § 18.1 : le partage de l'arc d'abduction-adduction (42°, Cooney 1981) est celui de la RÈGLE STRICTE
-        du § 10.10 de FR3DV2-26 rejouée SANS loi de couplage sur les axes de Crisco (H2 = 0° — HYPOTHÈSE),
-        `mesures_partage_abduction.json` : A₀ = 20° (la plus petite butée où la pince sans marge est en face aux trois
-        longueurs), donc A = A₀ + 5 = 25° et adduction = 42 − 25 = 17°. Le 27 / 15 d'avant venait d'un réglage fait AVEC
-        la loi (A₀ = 22°) ; § 17.1 l'avait gardé « au-dessus du minimum » — § 18.1 applique la règle. Ce que le test exige :
-        - butées = (A₀ + 5, 42 − A₀ − 5) lues dans l'artefact, et l'artefact donne 25 / 17 ;
-        - l'artefact est mesuré SANS loi, sur les axes de B5 ;
-        - la pince au bord du domaine réduit (abduction A − 5 = A₀ = 20°) est en face aux trois longueurs ;
-        - adduction ≥ 7,5°."""
-        p = B5.PARAMS
-        m = json.loads((RACINE / "fr3d/articulations/mesures_partage_abduction.json").read_text(encoding="utf-8"))
-        r = m["regle"]["+0"]
-        self.assertEqual((r["a0_deg"], r["abduction_deg"], r["adduction_deg"]), (20.0, 25.0, 17.0), r)
-        self.assertEqual((p.butee_cmc("abduction"), p.butee_cmc("adduction")), (r["abduction_deg"], r["adduction_deg"]))
-        self.assertIsNone(m["loi_de_couplage"])
-        self.assertEqual(m["parametres"]["axe_crisco_fe"], json.loads(json.dumps(list(p.axe_crisco_fe))))
-        self.assertEqual(m["parametres"]["axe_crisco_aa"], json.loads(json.dumps(list(p.axe_crisco_aa))))
-        self.assertEqual(m["parametres"]["arc_deg"], p.butee_cmc("abduction") + p.butee_cmc("adduction"))
-        g = m["grille"]["+0"][f"{p.butee_cmc('abduction') - cm.MARGE_BUTEES_CMC_DEG:g}"]
-        self.assertTrue(all(g[f"x{k}"]["en_face"] for k in (0.9, 1.0, 1.1)), g)
-        self.assertGreaterEqual(p.butee_cmc("adduction"), m["parametres"]["adduction_min_deg"])
+    # FR3DV2-27 § 34.4 (clôture) : trois échecs attendus RETIRÉS, ils ne protégeaient plus rien —
+    # `test_rouge_ancien_neutre_n_est_pas_la_mesure` (témoin de l'ancien neutre 15°, remplacé deux fois ; le neutre en
+    # vigueur, 31,7 / 22,3, est verrouillé par `test_neutre_mesure`) ; `test_partage_des_arcs_autour_du_neutre` (partage
+    # égal F / E et arc 40-45° : remplacés par les décisions 35 / 18 et 43 / 17, arc 60°, verrouillées par
+    # `test_marge_lue_sur_la_pince_retenue` et `test_eventail` ; borne de rotation : `test_arc_de_pronation_de_cooney`) ;
+    # `test_partage_abduction_25_17_regle_stricte_sans_loi` (règle A0 + 5 = 25° abandonnée pour 43°, « mesure photo
+    # Tony, arc publié 42° (Cooney 1981) dépassé »). Le code est dans l'historique (`527c9f6`).
 
     @unittest.skipUnless(shutil.which("git") and shutil.which("tar"), "git / tar absents")
     def test_signe_de_crisco_par_le_cote(self):
@@ -722,6 +681,9 @@ class TestOppositions(unittest.TestCase):
         with self.assertRaises(ValueError):
             cm.resoudre_opposition("pouce")
 
+    # FR3DV2-27 § 34.4 (clôture) : les deux échecs attendus ci-dessous sont GARDÉS — ils protègent la dette du contrat
+    # d'opposition du SOLVEUR de B5 seul (sans arche ni pivot) aux trois longueurs ; les poses retenues (pose 2, pose
+    # figée) sont vérifiées ailleurs, ce contrat-ci reste non tenu.
     @unittest.expectedFailure
     def test_opposition_pouce_annulaire_aux_trois_longueurs(self):
         """ÉCHEC ATTENDU — FR3DV2-27 « Arche palmaire et mobilité des métacarpiens 4 et 5 » (§ 10.11, décision de
@@ -855,15 +817,9 @@ class TestMesureCombinee(unittest.TestCase):
         self.assertTrue(au["x1.1"]["maximum_legitime_marge_5"]["exacte"])
         self.assertAlmostEqual(au["x0.9"]["maximum_legitime_marge_5"]["residu_cm"], 0.45, delta=0.01)
 
-    @echec_attendu("FR3DV2-27 § 28.1 : l'artefact du § 13.4 est mesuré sur l'abduction 25° ; B5 porte 43°, source « mesure "
-                   "photo Tony, arc publié 42° (Cooney 1981) dépassé » — artefact historique, non rejoué")
-    def test_b5_inchange(self):
-        """§ 13.4 : la mesure est refaite sur les butées du § 13.2 (arcs de Cooney 1981) ; § 16.6 : axes de Crisco."""
-        self.assertEqual(dict(B5.PARAMS.butees_cmc),
-                         {"flexion": 26.5, "extension": 26.5, "abduction": 25.0, "adduction": 17.0})
-        self.assertIsNone(B5.PARAMS.butee_rotation_axiale_deg)
-        self.assertEqual(self.m["parametres"]["butees_cmc_deg"], dict(B5.PARAMS.butees_cmc))
-        self.assertEqual(self.m["parametres"]["axes_cmc"]["crisco_fe"][:2], [117.0, 21.0])
+    # FR3DV2-27 § 34.4 (clôture) : `test_b5_inchange` RETIRÉ (échec attendu sans objet) — il comparait B5 aux butées
+    # 26,5 / 26,5 / 25 / 17 de l'artefact historique du § 13.4 ; B5 porte 35 / 18 / 43 / 17 par décision (verrouillé
+    # par `test_marge_lue_sur_la_pince_retenue`) et l'artefact reste une lecture d'époque, lue par les deux tests ci-dessus.
 
 
 class TestButeesPouceCooney(unittest.TestCase):
@@ -871,11 +827,14 @@ class TestButeesPouceCooney(unittest.TestCase):
     Joint Surg Am 1981 ; 63(9) : 1371-1381, doi:10.2106/00004623-198163090-00002, PMID 7320028 (résumé) : 53° de
     flexion-extension, 42° d'abduction-adduction, 17° de rotation axiale. Un test par valeur ramenée."""
 
-    @echec_attendu("FR3DV2-27 § 28.1 : abduction 43°, source « mesure photo Tony, arc publié 42° (Cooney 1981) "
-                   "dépassé » (PAS une valeur de Cooney) ; adduction 17° non réduite : arc 60° contre 42°")
-    def test_arc_d_abduction_adduction_de_cooney(self):
+    def test_arc_d_abduction_adduction_decide(self):
+        """FR3DV2-27 § 34.4 (clôture) : l'échec attendu « arc de Cooney 42° » est RETIRÉ (sans objet) ; l'arc retenu
+        est verrouillé : abduction 43° (`SOURCE_ABDUCTION_CMC`, « mesure photo Tony, arc publié 42° (Cooney 1981)
+        dépassé ») + adduction 17° = 60°."""
         p = B5.PARAMS
-        self.assertEqual(p.butee_cmc("abduction") + p.butee_cmc("adduction"), 42.0)
+        self.assertEqual(p.SOURCE_ABDUCTION_CMC, "mesure photo Tony, arc publié 42° (Cooney 1981) dépassé")
+        self.assertEqual((p.butee_cmc("abduction"), p.butee_cmc("adduction")), (43.0, 17.0))
+        self.assertEqual(p.butee_cmc("abduction") + p.butee_cmc("adduction"), 60.0)
 
     def test_arc_de_pronation_de_cooney(self):
         """FR3DV2-27 § 16.2 : l'arc de 17° de Cooney (rotation axiale par rapport au 3ᵉ métacarpien) n'est plus une

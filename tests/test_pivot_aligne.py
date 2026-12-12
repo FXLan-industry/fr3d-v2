@@ -24,6 +24,7 @@ TOLERANCE_AXE_CM = 0.2      # § 22.3 : C se projette sur l'axe du 2ᵉ métacar
 
 class TestPivotAligne(unittest.TestCase):
 
+    # FR3DV2-27 § 34.4 (clôture) : GARDÉ — protège la dette du calage du pivot (§ 32.6, points 1 et 4), chiffres écrits.
     @echec_attendu("FR3DV2-27 § 32.2 : artefact régénéré (il datait d'avant le § 27.1, abduction 25) — les oppositions "
                    "vers l'auriculaire, pivot engagé, sont à CMC 16,8 / 13,6 / 10,8 et abduction 38 ; C y est à 0,399 / "
                    "0,592 / 0,760 cm de l'axe de MC2 (tolérance 0,2). Mêmes chiffres à 26,5 / 26,5 : antérieur au "

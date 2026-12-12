@@ -44,6 +44,8 @@ class TestPivotMobile(unittest.TestCase):
     # honnête. Il se relira sur le contour de la ZONE THÉNAR après le découpage de la paume en trois zones
     # (`wip-fr3dv2-27-paume-trois-zones`), SANS toucher à C (`Parametres.cmc`) ni à la plaque (`debut_paume` 2,7).
     # Ni la marge (MARGE_CM), ni C, ni la plaque ne bougent pour le faire passer.
+    # FR3DV2-27 § 34.4 (clôture) : GARDÉ — protège la dette du contour de la base du pouce (plaque rigide contre forme
+    # de paume), à relire avec les coques. Chiffres du § 20.3 (C était à u = 2,6 ; 2,0 depuis le § 30).
     @echec_attendu("contour = plaque RIGIDE de B5 (pas la forme de paume du découpage à venir) : la base du pouce est "
                    "sur son bord PROXIMAL (u 2,697 / 2,708 / 2,718 contre debut_paume 2,7 ; C à u = 2,6), la "
                    "translation (v, w) ne change pas u -> déficit sur la marge de 0,2 cm : 0,203 / 0,192 / 0,182 cm "
@@ -91,6 +93,7 @@ class TestPivotMobile(unittest.TestCase):
         self.assertGreaterEqual(n_ouv, 6)
         self.assertEqual(hors, [])
 
+    # FR3DV2-27 § 34.4 (clôture) : GARDÉ — même dette (contour = plaque chanfreinée ou forme de paume), à trancher.
     @echec_attendu("FR3DV2-27 § 27.2 : `contour_paume` est l'enveloppe des pièces `paume*` ; le chanfrein de la zone "
                    "centrale (pour le manchon de CMC) ôte le coin radial-proximal où se trouve la base du pouce : avec "
                    "le pivot engagé elle sort du contour (annulaire x0.9 : +0,5165 cm) — le bord RADIAL retient de "
@@ -196,6 +199,8 @@ class TestPivotMobile(unittest.TestCase):
         self.assertAlmostEqual(b1[1], a * s, places=9)
         self.assertAlmostEqual(b1[2], PM.COMPOSANTE_W_CM * s, places=9)
 
+    # FR3DV2-27 § 34.4 (clôture) : GARDÉ — protège la dette du calage du pivot (§ 32.6, point 4 : caler sur les
+    # oppositions réelles, abduction 38), écart −0,0012 cm écrit, tolérance intacte.
     @echec_attendu("FR3DV2-27 § 32.2 : artefact régénéré (il datait d'avant le § 27.1) — à la pince × 0,9 (CMC −4,1 / "
                    "38, pivot engagé) la base est à w = 0,5988 cm contre > 0,6 (demi-épaisseur de paume), −0,0012 cm. "
                    "Mêmes chiffres à 26,5 / 26,5 : antérieur au partage, masqué par l'artefact périmé")

@@ -4,6 +4,10 @@ Branche `fr3dv2-27-arche-palmaire`, partie de `origin/main = 484dd3d` (fusion de
 référence de la passe : `484dd3d`** (`longueur_main` = 18,1831 cm, auriculaire × 1,078172, charnières de FR3DV2-30,
 empreinte v3, `enveloppes.json` régénéré sur `08aa471`).
 
+> **Clôture (§ 34, 2026-12-12)** : la main est jugée bonne (Tony) ; les valeurs retenues, leurs sources, les voies
+> abandonnées et la limite connue (pose 1) sont au **§ 34.6**. Les deux oppositions ci-dessous (482 / 491) restent en
+> échec attendu comme dette du solveur de B5 seul (§ 34.4) ; les gestes retenus sont verts sur le modèle à arche.
+
 **Passe de méthode, sans code.** Ce document est le seul livrable de ce commit : **aucune géométrie, aucun paramètre,
 aucun seuil, aucun test n'est modifié**, aucun artefact n'est régénéré. **Aucun chiffre de mesure nouveau** : les
 valeurs citées sont celles déjà commitées, avec leur section d'origine. Les chiffres que ce document demande viennent
@@ -4531,3 +4535,150 @@ refusée.
    rouge à 35 / 18) ?
 4. **Les deux échecs révélés du pivot** (C à 0,40-0,76 cm de l'axe de MC2 à l'auriculaire ; w 0,5988 à la pince
    × 0,9), antérieurs au partage : recaler le pivot sur les oppositions réelles (abduction 38) ?
+
+
+## 34. Passe unique sur la CMC 1 (le gabarit de Tony), puis clôture de FR3DV2-27
+
+**Cadre** (recadrage de Tony, 2026-12-12) : la main actuelle est jugée bonne ; les ajustements fins se feront au
+moment des coques. Passe **unique**, sans boucle de recherche. Départ vérifié : `527c9f6` (tête de
+`fr3dv2-27-arche-palmaire`). Inchangés : k = 31°, MC1 48 / 39, abduction CMC 1 43° / arc 60°, rapport 1,317, partage
+35 / 18, seuils (0,21 / 0,03 / 0,10 / 0,08 cm, H2, 0,87, 0,2, 0,6). NB : la branche d'exploration numérote déjà son
+§ 33 (paliers d'adduction) — cette passe est donc le § 34.
+
+**Anomalies, en tête** :
+
+1. **Le gabarit est hors tolérance d'un facteur ~1,5, et le recul qui le corrigerait sort la base de la main** :
+   dist(C, MCP 2) = **6,284 cm** contre index MCP 2 -> pointe **9,182 cm**, rapport **0,684** (écart −0,316 ; la
+   tolérance ±10 % exige ≥ 0,90). Atteindre 1,0 par un recul proximal dans le plan de la paume demande **−2,955 cm**
+   le long de l'axe de la main : C passerait de u = 2,00 à **u = −0,955 cm, derrière le pli du poignet** (Cao 2021 :
+   1,89-2,11 cm). Même le bord de la tolérance (0,90) mettrait C au pli du poignet (u ≈ −0,02). Le recul unique a été
+   fait (en mémoire) et rejoué : **recouvrement 0 / 88, pose 2 sans contact** -> **rejeté, B5 reste à `527c9f6`**.
+   Le rapport reste comme **constat** : le gabarit de la photo et le centre articulaire de Cao ne mesurent
+   vraisemblablement pas le même point (la « base du pouce » sous l'éminence thénar contre le centre de la
+   trapézo-métacarpienne), à relire avec les coques.
+2. **Le but initial du ticket n'est pas atteint au sens de son premier contrat** : les deux tests d'opposition du
+   solveur de B5 seul (`test_opposition_pouce_annulaire_aux_trois_longueurs`,
+   `test_opposition_pouce_auriculaire_aux_trois_longueurs`, en tête de ce document) restent en échec attendu ; les
+   gestes retenus (pose 2, pose figée du recouvrement, poing, pince) sont verts sur le modèle à arche. Gardés comme
+   dette (§ 34.4).
+3. **La planche du § 32.5 n'est pas sur la branche principale** : ses scripts et son image sont sur la branche
+   d'exploration (`fr3dv2-27-explo-adduction`). La planche finale (§ 34.5) en reprend l'OUTIL seul (copie, aucun
+   palier d'adduction) et vit sur la branche principale.
+
+### 34.1 La mesure, une fois (sur `527c9f6`)
+
+Source : « mesure photo Tony, gabarit index de l'autre main » (2026-12-12, l'index de l'autre main posé de la base du
+pouce, sur l'éminence thénar, jusqu'à la base de l'index ; il couvre la travée). Critère (Pepper) : centres
+articulaires, sans plis de peau, rapport ≈ 1,0 à ±10 %. **Le rapport 1,64 du 11:01 (pris depuis le pli palmaire) est
+jeté et n'est pas réutilisé.**
+`python -m fr3d.checks.gabarit_cmc1_mcp2_s34 docs/FR3DV2-27-s34/brutes/gabarit_527c9f6.json` :
+
+| grandeur | définition dans B5 | valeur |
+|---|---|---|
+| centre CMC 1 (C) | `Parametres.cmc` (u, v, w) | (2,000 ; −3,700 ; 1,000) cm |
+| centre MCP 2 | (`u_mcp("index")`, `v_doigt("index")`, 0) | (8,110 ; −2,625 ; 0) cm |
+| **dist(C, MCP 2)** | composantes u 6,110 / v 1,075 / w −1,000 | **6,284 cm** |
+| **index MCP 2 -> pointe** | P1 + P2 + P3 de l'index (`longueurs("index")[1:]`) | **9,182 cm** |
+| **rapport** | dist / index | **0,684** — écart à 1,0 : **−0,316** ; ±10 % : **hors** (manque 0,216 sous 0,90) |
+
+### 34.2 Le recul unique — fait, rejeté
+
+Un seul déplacement, calculé (pas cherché) : C glisse en proximal le long de u, v et w inchangés, jusqu'à
+dist = 9,182 cm (`gabarit_cmc1_mcp2_s34.recul_vers_1`) : **Δu = −2,955 cm** (axe de la main), **0 dans la paume (v)**,
+0 en w ; C (2,00 ; −3,70 ; 1,00) -> (**−0,955** ; −3,70 ; 1,00), rapport 1,000. Variante appliquée en mémoire,
+sans toucher au dépôt (`python fr3d/checks/controles_s32.py <sortie> --cmc -0.9547,-3.7,1.0`,
+`docs/FR3DV2-27-s34/brutes/controles_recul.json` ; témoin sans option : `controles_527c9f6.json`) :
+
+| contrôle | exigé | `527c9f6` | recul −2,955 cm |
+|---|---|---|---|
+| recouvrement, pose figée (88 poses) | ≥ 1,0 cm sur 88 / 88 | **1,191 cm, 88 / 88** | **0,0 cm (max 0,51), 0 / 88** ✗ |
+| poing (éventail k = 31°) | 0 / 7 021 | 0 / 7 021 | 0 / 7 021 |
+| éventail | k = 31° | 31° | 31° |
+| pince | ok, ≤ 90° | 66,50°, exacte | 43,05°, exacte |
+| pose 2 | contact ≤ 0,05 cm | **0,0443 cm, P1 51,89°** | **1,604 cm, P1 33,84° — pas de contact** ✗ |
+| pose 1 (information) | — | 3,503 cm | 4,507 cm |
+| pénétrations | aucune | aucune | aucune |
+
+**Deux acquis cassent : la modification n'est pas gardée. B5 reste exactement à `527c9f6` (C = (2,0 ; −3,7 ; 1,0)).**
+Le recul aurait aussi sorti C de l'IC de Cao verrouillé par `test_base_cmc1_cao` (1,89-2,11 cm). Pas d'autre essai
+(consigne : un seul recul).
+
+### 34.3 La pose 1 : limite connue
+
+**3,503 cm** (pulpe au pli de la MCP de l'index, P1 +16,72°, CMC 35 / −17, adduction en butée) — **limite connue, à
+revoir avec les coques ; elle ne bloque plus rien**. `test_pose1_pulpe_au_pli_mcp_index_p1_parallele` reste en échec
+attendu, marqué « LIMITE CONNUE », comme garde de la dette chiffrée.
+**Voie explorée, non fusionnée** : les paliers d'adduction (branche `fr3dv2-27-explo-adduction`, tête `4691514`,
+document `docs/FR3DV2-27-s32/exploration_adduction.md` sur cette branche) — arc d'adduction-abduction 60 -> 75° :
+pose 1 3,049 / 2,509 / **1,972 cm à 75°**, ≈ **0,53 cm gagnés tous les 5°**, ≈ **90° d'arc** nécessaires pour passer
+sous 0,3 cm : **anatomiquement non tenable** (Cooney 1981 publie 42°). Abandonnée pour cette raison.
+
+### 34.4 Nettoyage des échecs attendus (16 -> 8)
+
+**Retirés — ils ne protégeaient plus rien** (raison écrite dans le commit et à leur place dans les tests) :
+
+| test | pourquoi il part | ce qui verrouille la valeur retenue |
+|---|---|---|
+| `test_rouge_ancien_neutre_n_est_pas_la_mesure` | témoin de l'ancien neutre 15°, remplacé deux fois | `test_neutre_mesure` (31,7 / 22,3) |
+| `test_partage_des_arcs_autour_du_neutre` | partage égal F / E et arc 40-45° : remplacés par 35 / 18 et 43 / 17 (arc 60°) | `test_marge_lue_sur_la_pince_retenue`, `test_eventail` |
+| `test_partage_abduction_25_17_regle_stricte_sans_loi` | règle A0 + 5 = 25° abandonnée pour 43° | idem |
+| `test_b5_inchange` (mesure combinée) | comparait B5 aux butées de l'artefact historique du § 13.4 | idem ; l'artefact reste lu par les deux autres tests de la classe |
+| `test_arc_d_abduction_adduction_de_cooney` | arc 42° abandonné pour 60° | **remplacé** par `test_arc_d_abduction_adduction_decide` (43 / 17, arc 60, source écrite) |
+| `test_recouvrement_auriculaire_positif` (éventail) | lisait le recouvrement sur l'opposition du solveur ; définition remplacée au § 31.2 par la pose figée | `test_recouvrement_pouce_auriculaire_avec_l_arche_de_mc5` (1,191 cm, 88 / 88) |
+| `test_rapport_pouce_index_tony` | visait 1,235 ± 5 % ; le rapport retenu est 1,317 (§ 31.3) | **remplacé** par `test_rapport_pouce_index_retenu` (1,317 ± 0,0005 ; 1,235 écrit comme piste) |
+| `test_pose1_pulpe_aux_tetes_p1_parallele` | cible (têtes majeur / annulaire) remplacée au § 31.5 par le pli de la MCP de l'index | `test_pose1_etat_mesure` (verrou) ; la pose 1 est portée par `test_pose1_s31` |
+
+**Gardés — ils protègent une dette** (justification ajoutée au-dessus de chaque marqueur) :
+
+| test | dette |
+|---|---|
+| `test_borne_atteinte_dans_les_butees` | borne de rotation axiale de la CMC : pas de source (§ 16.2) |
+| `test_opposition_pouce_annulaire_aux_trois_longueurs`, `test_opposition_pouce_auriculaire_aux_trois_longueurs` | contrat d'opposition du solveur de B5 seul (sans arche ni pivot), aux trois longueurs (anomalie 2) |
+| `test_base_du_pouce_dans_le_contour`, `test_seul_le_bord_proximal_retient_la_base` | contour de la base du pouce (plaque rigide / chanfreinée contre forme de paume), à relire avec les coques |
+| `test_c_sur_l_axe_du_2e_metacarpien`, `test_composante_w_par_dessus_la_paume` | calage du pivot sur les oppositions réelles (abduction 38), § 32.6 points 1 et 4 |
+| `test_pose1_pulpe_au_pli_mcp_index_p1_parallele` | pose 1, limite connue (§ 34.3) |
+
+### 34.5 La planche finale
+
+`docs/FR3DV2-27-s34/planche_s34.png` : rangée 1 — **la photo du gabarit et le modèle au repos côte à côte, même
+échelle** (la photo est mise à l'échelle en posant le doigt-gabarit, bout -> MCP, lu à l'œil à ±40 px, égal à l'index
+du modèle ; sur le modèle C -> MCP 2 en rouge, MCP 2 -> pointe en bleu) ; rangée 2 — pose 1, pose 2, poing (modèle à
+éventail), de face et de trois-quarts, vue large, 40 px/cm, barre de 2 cm sous chaque vue ; libellés dans la marge
+grise : le rapport mesuré et le recul rejeté, la pose 1 (limite connue), le recouvrement, les pénétrations restantes.
+La photo n'est pas commitée seule (dépôt public), seule la planche composée.
+
+    python fr3d/checks/planche_s34_mesures.py . <abs>/docs/FR3DV2-27-s34/brutes/mesures_s34.json
+    blender -b --factory-startup --python-exit-code 1 --python fr3d/blender/planche_s34.py -- --racine . \
+      --mesures <abs>/mesures_s34.json --etat s34 --dossier docs/FR3DV2-27-s34/brutes
+    python fr3d/blender/legendes_s34.py docs/FR3DV2-27-s34/brutes <photo gabarit> docs/FR3DV2-27-s34/planche_s34.png
+
+Rendu : Blender 4.5.9, 8 vues (gabarit, pose 1, pose 2, poing × face / trois-quarts), aucune refusée ; planche 4 466 × 3 873 px, échelle de la photo 0,6703 (548 px de doigt-gabarit -> 9,18 cm à 40 px/cm). La photo est `C:/ProgramData/Friday/images/63/633e90d3….jpg` (image `img_633e90d3de04`), hors dépôt.
+
+### 34.6 Les valeurs retenues, leurs sources, les voies abandonnées (clôture)
+
+| grandeur | valeur retenue | source |
+|---|---|---|
+| partage flexion / extension CMC 1 | **35 / 18** (arc 53°) | décision de Pepper (§ 32.1), arc de Cooney 1981 |
+| abduction / adduction CMC 1 | **43° / 17°, arc 60°** | « mesure photo Tony, arc publié 42° (Cooney 1981) dépassé » (§ 28.1) |
+| pivot mobile | **1,102 cm**, calage figé φ 21,5° / α 20° | hypothèse (consigne Tony, alignement index), § 32.2 |
+| pose figée du recouvrement | **CMC 26,5 / 43, MCP 50,42, IP 20,12** -> **1,191 cm, 88 / 88** | décision de Pepper (§ 31.2) |
+| rapport pouce / index | **1,317** | Cao 2021 (tableau 2) au pouce, Buchholz à l'index (§ 31.3) |
+| base de la CMC 1 | u = **2,00 cm** (0,110 HL) | « Cao 2021 + mesure photo Tony, pouce collé » (§ 30) |
+| neutre CMC 1 | 31,7 / 22,3°, orientation 21,0° | mesure dans le maillage (§ 31.1) |
+| éventail | **k = 31°**, MC1 48 / 39 | photo Tony + Brown (§ 23-24) |
+| pose 1 (pouce couché, pulpe au pli de la MCP de l'index) | **limite connue, 3,503 cm** | cible : « mesure photo Tony, pose pouce couché » (§ 26.1, § 29.2, § 31.5) |
+| gabarit CMC 1 -> MCP 2 | **constat 0,684**, non appliqué | « mesure photo Tony, gabarit index de l'autre main » (§ 34.1) |
+
+**Voies abandonnées** : partage 26,5 / 26,5 (HYP-PARTAGE-FE, sans source -> 35 / 18) ; règle A0 + 5 (25°) et arc de
+Cooney 42° (la pose 2 exige 43°) ; neutre 37,6 / 23,8 et 15 / 30 (remesuré) ; recouvrement sur l'opposition du
+solveur (indicateur instable -> pose figée) ; rapport 1,475 (Buchholz) et 1,235 (photo, non détaillée par phalange) ;
+calage du pivot « suivre la butée » (1,073 cm, le pivot bougerait avec le partage) ; paliers d'adduction 65-75°
+(§ 34.3, ≈ 90° nécessaires) ; recul de la CMC 1 vers le gabarit (§ 34.2, casse recouvrement et pose 2) ; rapport
+1,64 du 11:01 (pli palmaire, jeté).
+
+**Limite connue** : la pose 1 (3,503 cm), à revoir avec les coques.
+**Branches non fusionnées** : `fr3dv2-27-explo-adduction` (`4691514`, paliers d'adduction, exploration).
+
+### 34.7 La suite complète
+
+`python -m pytest tests -q -rfEx -p no:cacheprovider` (arbre de la clôture, B5 identique à `527c9f6`) : **0 failed, 763 passed, 1 skipped, 8 xfailed** (772 tests, 1 599,25 s) — **vert global**. 778 -> 772 : 8 échecs attendus retirés, dont 2 remplacés par des verrous verts (`test_arc_d_abduction_adduction_decide`, `test_rapport_pouce_index_retenu`) ; 761 + 2 = 763 passés. Les 8 échecs attendus restants sont ceux du tableau « gardés » du § 34.4, aucun succès inattendu.

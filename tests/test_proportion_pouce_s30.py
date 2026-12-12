@@ -11,8 +11,8 @@ Cao Y, Yang X, Lim Z, Jung H, Park D, You H, Appl. Sci. 2021 ; 11(13) : 5857, do
    Cao (1,89 – 2,11 cm pour 18,1831 cm). Rouge sur 5e1d2f4 : 2,60 cm (0,143 HL), +0,60 cm.
 2. `test_longueur_pouce_cao` : chaque segment du pouce (MC1, P1, P2) dans l'IC 95 % de Cao, total CMC -> bout 0,549 HL
    (9,98 cm). Rouge sur 5e1d2f4 : 11,00 cm (Buchholz 0,251 / 0,196 / 0,158), +1,02 cm.
-Le rapport P1 + P2 du pouce / P2 + P3 de l'index contre 1,235 (Tony, photo, § 24.1) reste
-`test_pouce_enroule.test_rapport_pouce_index_tony` (± 5 %, inchangé).
+Le rapport P1 + P2 du pouce / P2 + P3 de l'index : RETENU à 1,317 (§ 31.3), verrouillé par
+`test_pouce_enroule.test_rapport_pouce_index_retenu` (§ 34.4 ; l'échec attendu « 1,235 de Tony à ± 5 % » est retiré).
 """
 import unittest
 

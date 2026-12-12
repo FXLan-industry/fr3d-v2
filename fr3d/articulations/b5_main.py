@@ -327,6 +327,10 @@ class Parametres:
     # centre de la CMC du pouce (u, v, w depuis W) : les deux axes y passent. FR3DV2-27 § 30 : u ABAISSÉ de 0,60 cm
     # (2,6 -> 2,0) = 0,110 × longueur de main (18,1831 cm) depuis le pli du poignet, Cao 2021 tableau 3 (C = 0,110 ±
     # 0,003, IC 95 % 0,104-0,116 -> 1,89-2,11 cm). SOURCE : « Cao 2021 + mesure photo Tony, pouce collé ». v, w inchangés.
+    # FR3DV2-27 § 34 (clôture) — « mesure photo Tony, gabarit index de l'autre main » (l'index posé de la CMC 1 à la
+    # MCP 2) : sur les centres articulaires, dist(C, MCP 2) = 6,284 cm contre index MCP 2 -> pointe 9,183 cm, rapport
+    # 0,684 (hors ±10 %). Le recul unique vers 1,0 (−2,955 cm le long de u : C à u = −0,955, derrière le pli du poignet)
+    # fait tomber le recouvrement pouce / auriculaire à 0 / 88 : REJETÉ, C inchangé. Constat documenté, pas une cible.
     cmc: tuple = (2.0, -3.7, 1.0)
     # pose de CONSTRUCTION des pièces du pouce (pose de liaison, « bind pose ») : le métacarpien à 60° de u vers −v dans
     # le plan de la paume. Ce N'EST PLUS le repos (FR3DV2-26, § 10) : le repos est la position neutre ci-dessous.
@@ -360,7 +364,7 @@ class Parametres:
     # ≥ 7,5°). FR3DV2-27 § 17.1 : la règle REFAITE SANS LOI DE COUPLAGE, sur les axes de Crisco ci-dessous (H2 = 0°,
     # hypothèse) — `fr3d.checks.mesure_partage_abduction` : A0 = 20° ; sensibilité H2 : +30° -> A0 16°, −30° -> aucune
     # pince jusqu'à 30°. FR3DV2-27 § 18.1 : la règle STRICTE est appliquée — A = A0 + 5 = 25°, adduction 42 − 25 = 17°
-    # (test `test_partage_abduction_25_17_regle_stricte_sans_loi`). L'ancien 27 / 15° venait de A0 = 22° mesuré avec la
+    # (test `test_partage_abduction_25_17_regle_stricte_sans_loi`, retiré au § 34.4 : règle abandonnée). L'ancien 27 / 15° venait de A0 = 22° mesuré avec la
     # loi ψ = 0,5·φ + 0,5·α et les axes de Hollister (FR3DV2-26 § 10.12) : n'est plus une justification.
     # FR3DV2-27 § 27.1 (DÉCISION DE PEPPER, construction) : ABDUCTION 43° depuis le neutre (était 25°). Origine du
     # chiffre : la pose 2 du § 26.2 (pulpe du pouce contre la pulpe de l'annulaire, photo de profil) touche à +18° sur
@@ -371,11 +375,14 @@ class Parametres:
     # FR3DV2-27 § 28.1 — SOURCE DE L'ABDUCTION 43° (écrite telle que décidée) :
     #   « mesure photo Tony, arc publié 42° (Cooney 1981) dépassé »
     # Ce n'est pas une valeur de Cooney. L'adduction (17°) n'est PAS réduite : la pose 1 en a besoin. Arc de B5 : 60°.
-    # HYP-PARTAGE-FE (rappel) : le partage 26,5 / 26,5 de la flexion-extension reste une HYPOTHÈSE NON SOURCÉE.
+    # HYP-PARTAGE-FE (rappel, historique) : le partage 26,5 / 26,5 était une HYPOTHÈSE NON SOURCÉE — remplacé au § 32.1.
     # FR3DV2-27 § 32.1 (DÉCISION DE PEPPER) : partage flexion / extension 35 / 18 PARTOUT (était 26,5 / 26,5), arc de
     # Cooney (53°) inchangé. Motif donné par Pepper (consigne, paraphrasée) : la flexion l'emporte nettement sur
     # l'extension (anatomie). NB : la consigne dit « MCP du pouce » ; le 35 / 18 chiffré au § 31.4 est celui de la CMC 1.
     # SOURCE DE LA RÉPARTITION : décision de Pepper (aucune mesure os-à-os publiée de la répartition, cf. ci-dessus).
+    # FR3DV2-27 § 34 (clôture) — VALEURS RETENUES : flexion / extension 35 / 18, abduction 43° / adduction 17° (arc 60°),
+    # pose 1 = LIMITE CONNUE (3,503 cm, à revoir avec les coques). Voie abandonnée : paliers d'adduction (arc 65-75°,
+    # branche `fr3dv2-27-explo-adduction`, non fusionnée) — ≈ 90° d'arc nécessaires sous 0,3 cm, non tenable.
     butees_cmc: tuple = (("flexion", 35.0), ("extension", 18.0), ("abduction", 43.0), ("adduction", 17.0))
     SOURCE_PARTAGE_FE_CMC = "décision de Pepper (FR3DV2-27 § 32), 35 / 18, arc de Cooney 1981 (53°) inchangé"
     SOURCE_ABDUCTION_CMC = "mesure photo Tony, arc publié 42° (Cooney 1981) dépassé"
