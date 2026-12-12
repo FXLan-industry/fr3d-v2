@@ -1,0 +1,42 @@
+{
+ "butees_cmc": {
+  "flexion": 35.0,
+  "extension": 18.0,
+  "abduction": 43.0,
+  "adduction": 22.0
+ },
+ "segments_pouce_cm": [
+  4.2367,
+  3.2548,
+  2.7411
+ ],
+ "segments_pouce_hl": [
+  0.233,
+  0.179,
+  0.150749
+ ],
+ "duree_s": {
+  "pose1": 21.1
+ },
+ "pose1": {
+  "distance_cm": 3.0823,
+  "angle_p1_deg": 13.19,
+  "angles_deg": {
+   "cmc_flexion": 35.0,
+   "cmc_abduction": -22.0,
+   "pouce_mcp": 12.272,
+   "pouce_ip": -0.5
+  },
+  "pulpe_uvw": [
+   9.419,
+   -3.357,
+   2.644
+  ],
+  "pli_uvw": [
+   10.937,
+   -2.905,
+   0.0
+  ],
+  "penetrations": []
+ }
+}
