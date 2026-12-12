@@ -12,7 +12,8 @@ La variante est appliquée SANS toucher au dépôt : le source de `b5_main` est 
 et le module est exécuté sous son nom avant tout autre import (les valeurs par défaut `p = B5.PARAMS` des modules de
 contrôle lisent donc la variante). Sans option : B5 tel qu'il est dans l'arbre.
 
-    python fr3d/checks/controles_s32.py <sortie.json> [--butees-cmc F,E,AB,AD] [--p2-pouce-hl X] [--sans pose1,poing,...]
+    python fr3d/checks/controles_s32.py <sortie.json> [--butees-cmc F,E,AB,AD] [--p2-pouce-hl X] [--cmc U,V,W]
+                                        [--sans pose1,poing,...]
 """
 from __future__ import annotations
 
@@ -32,10 +33,14 @@ def _opt(nom, defaut=None):
     return sys.argv[sys.argv.index(nom) + 1] if nom in sys.argv else defaut
 
 
-def charger_variante(butees_cmc: tuple | None = None, p2_pouce_hl: float | None = None):
+def charger_variante(butees_cmc: tuple | None = None, p2_pouce_hl: float | None = None, cmc: tuple | None = None):
     """Exécute `b5_main` modifié en mémoire sous le nom `fr3d.articulations.b5_main`."""
     chemin = os.path.join(RACINE, "fr3d", "articulations", "b5_main.py")
     src = open(chemin, encoding="utf-8").read()
+    if cmc is not None:   # § 34.2 : le centre de la CMC 1 (u, v, w), le recul unique
+        src, n = re.subn(r"    cmc: tuple = \([-\d.]+, [-\d.]+, [-\d.]+\)",
+                         "    cmc: tuple = ({!r}, {!r}, {!r})".format(*cmc), src)
+        assert n == 1, "ligne cmc introuvable"
     if butees_cmc is not None:
         f, e, ab, ad = butees_cmc
         src, n = re.subn(r"    butees_cmc: tuple = \(\(\"flexion\", [\d.]+\), \(\"extension\", [\d.]+\), "
@@ -61,8 +66,10 @@ def main():
     sys.stdout.reconfigure(encoding="utf-8")
     b = _opt("--butees-cmc")
     p2 = _opt("--p2-pouce-hl")
+    c = _opt("--cmc")
     sans = set((_opt("--sans", "") or "").split(",")) - {""}
-    B5 = charger_variante(tuple(float(x) for x in b.split(",")) if b else None, float(p2) if p2 else None)
+    B5 = charger_variante(tuple(float(x) for x in b.split(",")) if b else None, float(p2) if p2 else None,
+                          tuple(float(x) for x in c.split(",")) if c else None)
     from fr3d.checks import eventail as E
     from fr3d.checks import eventail_photo as EP
     from fr3d.checks import main as cm
@@ -71,7 +78,7 @@ def main():
     from fr3d.checks import pose1_index_s31 as P1
     from fr3d.checks import pose2_pouce_annulaire as P2
     p = B5.PARAMS
-    out = {"butees_cmc": dict(p.butees_cmc), "segments_pouce_cm": [round(x, 4) for x in p.longueurs("pouce")],
+    out = {"butees_cmc": dict(p.butees_cmc), "cmc_uvw_cm": list(p.cmc),"segments_pouce_cm": [round(x, 4) for x in p.longueurs("pouce")],
            "segments_pouce_hl": list(B5.SEGMENTS_BUCHHOLZ["pouce"]), "duree_s": {}}
 
     def etape(nom, fn):
