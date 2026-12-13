@@ -303,7 +303,73 @@ pas une proposition de condition pour un bord de coupe :
   résolution avec une limite rigide lissée (remaillage aligné sur λ = λ⁺(φ), ou pas de 0,125 cm dans le secteur 13).
   Non fait ici.
 
+### 5.5 La carte det J au premier repli (25° en flexion, 2° en extension)
+
+Vues rapprochées déjà produites par la partie 5 (aucun nouveau rendu). Champ ≈ 7 cm, regard le long de la normale
+posée du pire triangle. Couleurs (`chair_deformable_coude_a1.py --mode carte_det`) : **rouge** det J ≤ 0,
+**orange** 0 – 0,25, **jaune** 0,25 – 0,75, **vert pâle** ≥ 0,75 (peau libre de la bande), **gris** = peau rigide
+sous une enveloppe publiée.
+
+![carte det J, 25° de flexion](FR3DV2-39-chair-deformable-a1-brutes/coude-a1-25-flexion_det_rapprochee.png)
+
+*25° de flexion, secteur 13.* À droite, en gris, la peau rigide de l'avant-bras ; à gauche, en vert, la bande libre.
+La frontière entre les deux est la **pince rigide** : elle suit les arêtes du remaillage à 0,25 cm, en dents de scie.
+Le liseré jaune-orange qui la longe est le dernier rang de triangles libres, écrasé contre elle. Les 3 triangles
+inversés (47969, 47968, 47913, det −0,121 / −0,046 / −0,021) sont **dans ce liseré**, à 0,04 – 0,09 cm de la limite
+rigide, dans une encoche de la pince (le filet orange foncé au centre de l'image). Ce qu'on regarde : de la peau
+écrasée contre la pince, **pas un bord de coupe** — la ligne de coupe 10-12 est à 2,3 – 2,6 cm, le bord ouvert du
+maillage à 13,4 cm, tous deux hors champ.
+
+![carte det J, 2° d'extension](FR3DV2-39-chair-deformable-a1-brutes/coude-a1-2-extension_det_rapprochee.png)
+
+*2° d'extension, secteur 13, autre flanc de la langue (côté 14).* Même lecture : le seul triangle inversé (47900,
+det −0,082, trait rouge au centre) est contre la limite rigide de l'avant-bras (0,06 cm), dans une encoche de la pince
+en dents de scie (gris), avec ses deux sommets rigides sur elle. Rien en rouge ailleurs ; la ligne de coupe est à
+2,5 cm.
+
 **Processus (partie 5)** : 3 Blender BelowNormal, tous pour les vues rapprochées (les deux premiers rendus, délavés
 puis sans les triangles inversés visibles, ont été refaits ; registres `lots/a1_carte_det_essai1_processus.json`,
 `a1_carte_det_essai2_processus.json`, `a1_carte_det_processus.json`) ; aucun PID vivant à la fin. Diagnostic et porte 2
 sans le secteur 13 : numpy, sans Blender.
+
+## 6. Clôture : la piste « peau continue sur segments rigides » est fermée au coude (13/12/2026)
+
+Décision de Pepper du 13/12/2026, après le § 5. **Mesure négative, écrite comme telle.** Rien n'est supprimé : les
+parties 1 à 5 de `docs/FR3DV2-39-chair-deformable.md` et les parties 1 à 5 de ce document restent telles quelles, avec
+leurs artefacts. Cette partie ne lance aucun calcul : elle relit les chiffres publiés.
+
+### 6.1 Les quatre méthodes
+
+| méthode | où c'est publié | **cause de casse** (en clair) | **angle atteint** (depuis la référence 17°) | chiffres |
+|---|---|---|---|---|
+| **Chair seule** (chair rigide avec son os, sans couche) | `FR3DV2-24-sous-couche.md` § 9.5, `chair_coude.json` | Chaque morceau de chair suit son os en bloc. La frontière entre les deux chairs est figée au repos, donc dès que le coude tourne, la chair de l'avant-bras rentre dans celle du bras. | **20,1 – 21,4°** en flexion, **13,8 – 14,5°** en extension | croisement dès 17,0 ± 0,1° ; **2,38 – 2,97 cm** de croisement à 145° (`e_min` = 0,21 cm) |
+| **DQS rigide sur une bande de transition** (pilote) | `FR3DV2-39-chair-deformable.md` partie 3, `chair_deformable_coude.json` | La bande où la chair se mélange est trop étroite là où les enveloppes publiées se touchent presque (0,61 / 0,96 / 0,85 cm aux secteurs 10 / 11 / 12 ; langue de 2,79 cm au 13) ; la chair y passe quand même dans la chair d'en face. | **31,2°** (majorant) / 46,0° (minorant) en flexion ; **1,55°** en extension | **[1,81 ; 2,06] cm** à 145° ; jacobien négatif dès 20° ; peau contre peau dans le pli dès 113° |
+| **Mélange de bande à pente bornée** (passe 2) | idem, partie 4, `chair_deformable_coude_p2.json` | Les bandes des secteurs 12 et 13 sont **disjointes** de 7,615 cm : entre ces deux secteurs, sur 1,2 cm d'arc, le poids passe de 0 à 1. La matière s'y retourne quelle que soit la borne de pente, puisqu'on n'a le droit que de rétrécir. | **aucun** : det J < 0 dès **16°** (à 1° de la référence) et dès −1° | pire det J **−29 516** (secteur 13, 145°) ; 13 secteurs sur 16 négatifs ; aucune borne S ≥ 7,615 ne rend det J > 0 |
+| **ARAP continu** (A1) | ce document, §§ 3 et 5, `chair_deformable_coude_a1.json`, `…_a1_diag13.json` | La peau du secteur 13 est prise **contre la pince rigide de l'avant-bras** et s'y replie. Sans le 13, c'est le volet 12 qui casse à 32°, quand le contact peau / peau s'active et ne converge plus. | **25°** en flexion, **2°** en extension ; **32°** sans le secteur 13 | 3 triangles inversés à 25° (det −0,121), 1 à 2° (det −0,082), à 0,04 – 0,09 cm de la limite rigide ; 1 536 inversés à 145° |
+
+**Quatre méthodes, quatre causes différentes, aucune au-delà de 32°.**
+
+### 6.2 La carte det J à 25°
+
+C'est la vue du § 5.5 (`docs/FR3DV2-39-chair-deformable-a1-brutes/coude-a1-25-flexion_det_rapprochee.png`, et
+`coude-a1-2-extension_det_rapprochee.png` pour l'extension). On y voit les triangles inversés **contre la pince
+rigide**, dans le dernier rang de peau libre au bord de l'enveloppe de l'avant-bras. Ce ne sont **pas** des triangles
+au bord de coupe : la coupe est à 2,3 cm et plus, le bord ouvert du maillage à 13 cm et plus.
+
+### 6.3 Conclusion (négative)
+
+**La piste « peau continue sur segments rigides » est fermée au coude.** La limite utile mesurée est **32°** (ARAP
+sans le secteur 13 ; 31,2° pour la bande DQS). C'est **très en dessous du plancher de 135°**, et les quatre casses
+n'ont pas la même cause. Ce n'est donc pas un réglage qui manque : c'est l'architecture. Une peau continue prise entre
+deux coques rigides de deux os différents se replie sur la frontière rigide dès qu'il reste du chemin à faire.
+Ce document reste la trace de cette mesure. Ses chiffres servent de données d'entrée au chiffrage des architectures de
+couverture (`docs/FR3DV2-39-chiffrage-architectures-coude.md`).
+
+### 6.4 Réserve : la vérification suivante, non faite ici
+
+**Ce n'est pas un résultat.** Le repli du secteur 13 naît dans une encoche d'une pince en dents de scie, au pas de
+0,25 cm du remaillage. Une vérification trancherait entre « vrai pli de peau » et « artefact de la pince en dents de
+scie » : refaire le même calcul A1 avec un bord rigide **lissé**, soit par un remaillage aligné sur la limite
+λ = λ⁺(φ) le long de la pince, soit par un raffinement à 0,125 cm dans le secteur 13. **Non faite et à ne pas faire
+dans ce lot.** Même si elle montrait un artefact, elle ne relèverait pas la limite au-delà de 32° : sans le secteur 13,
+la porte 2 casse quand même à 32° (secteur 12), 1° (secteurs 5 et 10, extension), puis 43 – 60° ailleurs (§ 5.3).
