@@ -1,0 +1,175 @@
+{
+ "sector": 10,
+ "phi_deg": [
+  213.75,
+  236.25
+ ],
+ "pocket_lambda": [
+  0.899,
+  2.899
+ ],
+ "pocket_t": [
+  0.0395,
+  0.1273
+ ],
+ "margin_cm": 0.175,
+ "required_depth_cm": {
+  "depot_pile": 0.42,
+  "depot_pile+dr": 0.7889,
+  "impression_pile": 0.73,
+  "impression_pile+dr": 1.0989,
+  "carbone_pile": 0.44,
+  "carbone_pile+dr": 0.8089
+ },
+ "cells": [
+  {
+   "station_t": 0.0,
+   "lambda": [
+    0.899,
+    1.139
+   ],
+   "length_cm": 0.239,
+   "thickness_cm": 0.0,
+   "r_in_cm": 1.7,
+   "cause": "bras.L",
+   "r_obstacle_cm": 1.875,
+   "deficit_min_cm": 0.42,
+   "deficit_max_cm": 1.0989,
+   "per_scenario": {
+    "depot_pile": {
+     "required_depth_cm": 0.42,
+     "deficit_cm": 0.42,
+     "r_needed_cm": 2.295,
+     "silhouette_push_that_helps_cm": 0.0,
+     "taken_from_bras_L_cm": 0.42
+    },
+    "depot_pile+dr": {
+     "required_depth_cm": 0.7889,
+     "deficit_cm": 0.7889,
+     "r_needed_cm": 2.6639,
+     "silhouette_push_that_helps_cm": 0.0,
+     "taken_from_bras_L_cm": 0.7889
+    },
+    "impression_pile": {
+     "required_depth_cm": 0.73,
+     "deficit_cm": 0.73,
+     "r_needed_cm": 2.605,
+     "silhouette_push_that_helps_cm": 0.0,
+     "taken_from_bras_L_cm": 0.73
+    },
+    "impression_pile+dr": {
+     "required_depth_cm": 1.0989,
+     "deficit_cm": 1.0989,
+     "r_needed_cm": 2.9739,
+     "silhouette_push_that_helps_cm": 0.0,
+     "taken_from_bras_L_cm": 1.0989
+    },
+    "carbone_pile": {
+     "required_depth_cm": 0.44,
+     "deficit_cm": 0.44,
+     "r_needed_cm": 2.315,
+     "silhouette_push_that_helps_cm": 0.0,
+     "taken_from_bras_L_cm": 0.44
+    },
+    "carbone_pile+dr": {
+     "required_depth_cm": 0.8089,
+     "deficit_cm": 0.8089,
+     "r_needed_cm": 2.6839,
+     "silhouette_push_that_helps_cm": 0.0,
+     "taken_from_bras_L_cm": 0.8089
+    }
+   }
+  },
+  {
+   "station_t": 0.1,
+   "lambda": [
+    1.139,
+    2.899
+   ],
+   "length_cm": 1.761,
+   "thickness_cm": 0.4,
+   "r_in_cm": 0.75,
+   "cause": "bras.L",
+   "r_obstacle_cm": 1.325,
+   "deficit_min_cm": 0.02,
+   "deficit_max_cm": 0.6989,
+   "per_scenario": {
+    "depot_pile": {
+     "required_depth_cm": 0.42,
+     "deficit_cm": 0.02,
+     "r_needed_cm": 1.345,
+     "silhouette_push_that_helps_cm": 0.0,
+     "taken_from_bras_L_cm": 0.02
+    },
+    "depot_pile+dr": {
+     "required_depth_cm": 0.7889,
+     "deficit_cm": 0.3889,
+     "r_needed_cm": 1.7139,
+     "silhouette_push_that_helps_cm": 0.0,
+     "taken_from_bras_L_cm": 0.3889
+    },
+    "impression_pile": {
+     "required_depth_cm": 0.73,
+     "deficit_cm": 0.33,
+     "r_needed_cm": 1.655,
+     "silhouette_push_that_helps_cm": 0.0,
+     "taken_from_bras_L_cm": 0.33
+    },
+    "impression_pile+dr": {
+     "required_depth_cm": 1.0989,
+     "deficit_cm": 0.6989,
+     "r_needed_cm": 2.0239,
+     "silhouette_push_that_helps_cm": 0.0,
+     "taken_from_bras_L_cm": 0.6989
+    },
+    "carbone_pile": {
+     "required_depth_cm": 0.44,
+     "deficit_cm": 0.04,
+     "r_needed_cm": 1.365,
+     "silhouette_push_that_helps_cm": 0.0,
+     "taken_from_bras_L_cm": 0.04
+    },
+    "carbone_pile+dr": {
+     "required_depth_cm": 0.8089,
+     "deficit_cm": 0.4089,
+     "r_needed_cm": 1.7339,
+     "silhouette_push_that_helps_cm": 0.0,
+     "taken_from_bras_L_cm": 0.4089
+    }
+   }
+  }
+ ],
+ "reading_cell_by_cell": {
+  "deficit_min_cm": 0.02,
+  "deficit_max_cm": 1.0989
+ },
+ "reading_bracketing": {
+  "min_thickness_cm": 0.0,
+  "deficit_cm": {
+   "depot_pile": 0.42,
+   "depot_pile+dr": 0.7889,
+   "impression_pile": 0.73,
+   "impression_pile+dr": 1.0989,
+   "carbone_pile": 0.44,
+   "carbone_pile+dr": 0.8089
+  },
+  "deficit_min_cm": 0.42,
+  "deficit_max_cm": 1.0989,
+  "length_cm": 2.0
+ },
+ "causes": [
+  "bras.L"
+ ],
+ "silhouette_push_that_helps_cm": 0.0,
+ "neighbour_silhouette_radii_cm": {
+  "avant_bras.L t=0.2 s10": 4.125,
+  "avant_bras.L t=0.3 s10": 4.075,
+  "bras.L t=1.0 s10": 3.575,
+  "bras.L t=0.9 s10": 3.975
+ },
+ "r_needed_max_cm": 2.9739,
+ "r_needed_below_all_neighbour_silhouettes": true,
+ "mediolateral_component": 0.7071,
+ "elbow_width_cm": 7.85,
+ "check_matches_deficit_note": true
+}
