@@ -343,7 +343,11 @@ def main(argv=None):
     p.add_argument("--ecrire", action="store_true", help="écrire fr3d/articulations/sous_couche_<zone>.json")
     p.add_argument("--seulement-prep", dest="seulement_prep", action="store_true",
                    help="s'arrêter après le maillage (registre « prep » écrit)")
+    p.add_argument("--avec-troisieme-segment", dest="avec_troisieme", action="store_true",
+                   help="(passe 2, diagnostic) mailler aussi la peau de zone d'un troisième segment ; jamais --ecrire")
     a = p.parse_args(argv)
+    if a.avec_troisieme and a.ecrire:
+        p.error("--avec-troisieme-segment est un diagnostic : il n'écrit pas l'artefact publié")
     if not 1 <= a.processus <= PROCESSUS_MAX:
         p.error(f"--processus entre 1 et {PROCESSUS_MAX}")
     sortie = Path(a.sortie).resolve()
@@ -351,7 +355,8 @@ def main(argv=None):
     commun = ["--zone", a.zone, "--sortie", str(sortie), "--env-cache", a.env_cache]
     registres = {}
     if not (sortie / "maillage.json").is_file():
-        registres["prep"] = executer([["--mode", "prep", *commun, "--refs", a.refs, "--bundle", a.bundle]], "prep", sortie)
+        registres["prep"] = executer([["--mode", "prep", *commun, "--refs", a.refs, "--bundle", a.bundle,
+                                       *(["--avec-troisieme-segment"] if a.avec_troisieme else [])]], "prep", sortie)
     if a.seulement_prep:
         return 0
     meta = json.loads((sortie / "maillage.json").read_text(encoding="utf-8"))
