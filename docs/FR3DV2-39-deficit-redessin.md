@@ -188,3 +188,68 @@ lames n'en demande à n = 4 (le 13 n'en demande qu'à n = 3 ; 4 – 9 jamais). M
 
 Commande : `python docs/FR3DV2-39-deficit-redessin-brutes/deficit.py docs/FR3DV2-39-deficit-redessin-brutes/deficit.json`
 (affiche « contrôles : OK »).
+
+## 5. Le chiffre demandé : combien ajouter à l'enveloppe de l'avant-bras au secteur 10, sans toucher `bras.L` (14/12/2026)
+
+Question de Pepper (14/12/2026), (a) et (b) écartées : de combien faudrait-il pousser **localement** la paroi de
+l'enveloppe de l'**avant-bras**, au secteur 10, côté silhouette, pour loger la poche de 2 cm **sans toucher `bras.L`** ?
+Calcul sur papier, lecture seule de `enveloppes.json` et de `deficit.json` ; rien n'est appliqué.
+
+**Réponse : c'est impossible sans toucher `bras.L`. Pousser la silhouette de l'avant-bras n'y ajoute rien, quel que soit
+le nombre de centimètres.** Les deux cases que la poche traverse sont limitées par `bras.L` (cause publiée), pas par la
+silhouette : sur le rayon du secteur 10 issu de l'axe de l'avant-bras, ce qui arrête l'épaisseur est l'enveloppe du
+**bras** (son balayage en flexion, paire `coude.L`, `B3.L.flexion`), qui commence **à l'intérieur** du corps — à 1,33 –
+1,88 cm de l'axe, quand les silhouettes publiées voisines sont à 3,58 – 4,13 cm. La place qui manque est **dans** le
+volume réservé au bras, pas sous la peau.
+
+**Script** : `docs/FR3DV2-39-deficit-redessin-brutes/chiffre_s10.py` → `chiffre_s10.json`. Par case : r_obstacle = r_in
++ épaisseur + marge (0,175) = où commence la cause ; r_requis = r_in + profondeur requise + marge ; déficit = r_requis −
+r_obstacle. Contrôle intégré (`check_matches_deficit_note = true`) : cause unique `bras.L`, encadrement 0,42 – 1,10 cm
+identique au § 1.1.
+
+### 5.1 Déplacement radial nécessaire, case par case (poche λ 0,90 → 2,90 ; t 0,04 → 0,13 ; φ 213,75 – 236,25°)
+
+Dépôt / carbone / impression ; **sans Δr → avec Δr** (Δr = 0,37 cm). « Silhouette poussée utile » = ce qu'un ajout à la
+paroi de l'avant-bras apporterait réellement.
+
+| case (station t) | λ, longueur | épaisseur publiée, cause | r_obstacle | r_requis (max) | déficit radial : dépôt / carbone / impression, sans → avec Δr | **min – max** | silhouette poussée utile | pris dans `bras.L` |
+|---|---|---|---:|---:|---|---:|---:|---:|
+| **t 0,0** | 0,90 → 1,14 ; **0,24 cm** | **0** (r_in 1,70), `bras.L` | 1,88 | 2,97 | 0,42 / 0,44 / 0,73 → 0,79 / 0,81 / **1,10** | **0,42 – 1,10** | **0** | 0,42 – 1,10 |
+| **t 0,1** | 1,14 → 2,90 ; **1,76 cm** | **0,40** (r_in 0,75), `bras.L` | 1,33 | 2,02 | 0,02 / 0,04 / 0,33 → 0,39 / 0,41 / **0,70** | **0,02 – 0,70** | **0** | 0,02 – 0,70 |
+
+**Deux lectures** :
+- **case par case** : **0,02 – 1,10 cm**, dont 0,42 – 1,10 sur les 0,24 premiers cm (λ 0,90 → 1,14) et 0,02 – 0,70 sur
+  les 1,76 cm suivants (λ 1,14 → 2,90) ;
+- **encadrement** (prudente, convention de la note hybride : min des stations t 0,0 → 0,2 = 0) : **0,42 – 1,10 cm sur
+  toute la poche, 2 cm**.
+
+**À retenir : l'encadrement, 0,42 – 1,10 cm sur 2 cm** (1,10 = impression avec Δr). La case t 0,0 est à **0** et la
+station suivante (0,1) est 2,28 cm plus loin : entre les deux la carte n'a pas de résolution, et la frontière de case à
+t 0,05 est une convention, pas une mesure ; rien ne dit que l'épaisseur remonte à 0,40 dès λ 1,14. Le case par case est
+un plancher optimiste. **Le verdict ne dépend pas de la lecture** : dans les deux, toute la profondeur qui manque est
+dans `bras.L`, et la part qu'une paroi d'avant-bras poussée apporterait est **0**.
+
+### 5.2 Ce qu'on verrait de l'extérieur
+
+- **Par la silhouette de l'avant-bras seule** : aucun ajout ne loge la poche — ni 1 cm, ni 3. Pas d'épaisseur au pli à
+  donner, parce qu'il n'y a pas de chiffre qui marche.
+- **Si on prend la place dans `bras.L`** (hors du cadre posé, dit pour que Tony sache ce que ça coûte) : rayon atteint
+  **2,02 – 2,97 cm** au plus, sous toutes les silhouettes voisines publiées (avant-bras t 0,2 / 0,3 : 4,13 / 4,08 ; bras
+  t 1,0 / 0,9 : 3,58 / 3,98). **Épaisseur ajoutée au pli : 0 cm, largeur du coude inchangée, 7,85 cm.** C'est
+  l'enveloppe du bras qu'on creuserait de **0,42 – 1,10 cm sur 2 cm** (lecture retenue), à l'arrière-latéral du coude,
+  côté olécrâne — invisible, mais à revérifier sur le balayage du coude (la case `bras.L` vient de la paire
+  `coude.L`), donc une passe Blender.
+- La silhouette exacte de l'avant-bras à t 0,0 – 0,1, secteur 10, **n'est pas publiée** (la cause y est `bras.L`) ; le
+  « sous la peau » repose sur les voisines, pas sur une mesure de la case.
+
+### 5.3 En clair, pour décider
+
+- **Sous l'avant-bras au 10, sans toucher `bras.L` : impossible.** Il manque 0,42 – 1,10 cm de profondeur sur 2 cm, et
+  cette place est occupée par l'enveloppe du bras, pas par l'extérieur.
+- **Pour mémoire (déjà au § 1.1 et § 2 (a), pas une recommandation)** : la poche est d'un seul côté. Au 10, **sous le
+  bras**, la case est limitée par la silhouette et il ne manque que **0,15 cm sur 1,31 cm** (impression avec Δr ; 0 en
+  carbone et au dépôt), + 0,29 cm hors carte. C'est la seule voie au 10 où ajouter à une silhouette agit — mais c'est celle du bras, donc l'option (a) que Pepper a
+  écartée.
+
+Commande : `python docs/FR3DV2-39-deficit-redessin-brutes/chiffre_s10.py docs/FR3DV2-39-deficit-redessin-brutes/chiffre_s10.json`
+(affiche « check: OK »).
