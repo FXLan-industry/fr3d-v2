@@ -47,21 +47,25 @@ from __future__ import annotations
 import json
 from dataclasses import asdict
 
-# Les artefact de scène qui montent B5, et la scène qui les écrit (l'artefact porte aussi son `script` : il est lu en
-# premier, cette table est le repli et l'inventaire écrit).
-SCENES = {
-    "fr3d/articulations/mesures_a1_a4.json": "fr3d/blender/scene_colonne_cou.py",
-    "fr3d/articulations/mesures_c1_c3.json": "fr3d/blender/scene_jambes.py",
-    "fr3d/articulations/mesures_c4.json": "fr3d/blender/scene_orteils.py",
-    "fr3d/articulations/mesures_b2_b4.json": "fr3d/blender/scene_epaule_poignet.py",
-}
-
-# L'inventaire de ce qui monte B5 et est déjà couvert autrement (et de ce qui ne monte pas B5) : c'est la réponse à
-# « aucune autre scène n'est dans ce cas », vérifiée par tests/test_empreinte_b5.py (test_le_perimetre_est_l_inventaire_ecrit).
+# Déjà couverts autrement : `mesures_b5.json` (son contrôle compare l'empreinte entière, B5 compris) et
+# `enveloppes.json` (empreinte des paramètres de `b5_main.Parametres`, contrôle FR3DV2-30 — pas une scène de
+# `fr3d.checks.ossature.SCENES`).
 AUTREMENT_COUVERTS = {
     "fr3d/articulations/mesures_b5.json": "scene_mains.py : parametres.B5 déjà écrit (fr3d.checks.main.parametres_scene)",
     "fr3d/articulations/enveloppes.json": "enveloppes.py : empreinte des paramètres de B5, contrôle FR3DV2-30",
 }
+
+# Les artefact de scène qui montent B5, et la scène qui les écrit : DÉRIVÉS de la table de ce que chaque scène monte
+# (`fr3d.checks.ossature.SCENES`, `main == "b5"`, elle-même contrôlée sur les artefacts par le build). Pas recopiée :
+# une scène qui se met à monter B5 entre d'elle-même sous la garde — et échoue franchement si elle n'écrit pas `B5`.
+# L'artefact porte aussi son `script` : il est lu en premier, cette table est le repli.
+def _scenes() -> dict:
+    from fr3d.checks.ossature import SCENES as table
+    return {a: s["script"] for a, s in table.items()
+            if s["main"] == "b5" and a not in AUTREMENT_COUVERTS}
+
+
+SCENES = _scenes()
 
 # FR3DV2-31 : échecs attendus NOMMÉS — un artefact calculé avant la pose de l'empreinte n'a pas de `parametres.B5`.
 # La dérogation ne couvre que l'ABSENCE d'empreinte ; une dérive de B5 échoue franchement, même ici. Elle se vide
