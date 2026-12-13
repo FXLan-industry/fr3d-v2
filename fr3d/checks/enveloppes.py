@@ -1447,18 +1447,17 @@ def controle_recoupement(art: dict, table: dict) -> tuple[list[str], list[str]]:
     return lignes, err
 
 
-# FR3DV2-27 -> FR3DV2-32 « Rejouer les enveloppes après FR3DV2-27 (balayage complet, cache réutilisé) » : ÉCHEC ATTENDU,
-# un seul témoin, nommé. Les paramètres du pouce de la clôture de FR3DV2-27 (butées de CMC 35 / 18, neutre 31,7 / 22,3°,
-# orientation axiale 21°, cmc[0] 2,0) ont déplacé la main ; la table des dégagements régénérée (69285a7) porte ce témoin,
-# que enveloppes.json (calculé avant) ne recoupe pas. Rejeu restreint tenté (enveloppes_lancer --segments main.L,
-# doigts.L,main.R,doigts.R --reutiliser, prep identique hors de ces sites) : l'assemblage REFUSE — cuisse.L, champ p99
-# 0,2499 -> 0,2508 cm au dernier pas, au-dessus du seuil 0,25 de la règle prudente (§ 3.9), aucun statut admis. Le seuil
-# ne bouge pas : la reprise appartient à FR3DV2-32 (balayage complet, puis décision sur cuisse.L).
-TEMOINS_NON_RECOUPES_ATTENDUS = {
-    ("B4_poignet/L/pronation/FR2_sq_main_pouce_cmc_manchon.L / FR2_sq_hanche_coque_haut.L", "fixe"):
-        "FR3DV2-32 (enveloppes à rejouer après le déplacement du pouce de FR3DV2-27 ; rejeu restreint refusé : cuisse.L "
-        "champ p99 0,2508 > 0,25 cm)",
-}
+# FR3DV2-27 -> FR3DV2-32 « Rejouer les enveloppes après FR3DV2-27 (balayage complet, cache réutilisé) » : SORTIE —
+# plus aucun échec attendu déclaré ici. Ce dictionnaire nommait un seul témoin,
+# `B4_poignet/L/pronation/FR2_sq_main_pouce_cmc_manchon.L / FR2_sq_hanche_coque_haut.L` : les paramètres du pouce de
+# FR3DV2-27 (butées de CMC 35 / 18, neutre 31,7 / 22,3°, orientation axiale 21°, cmc[0] 2,0) avaient porté le champ p99
+# de cuisse.L du pas 3 → 4 de 0,2499 à 0,2508 cm, au-dessus du seuil 0,25 de la règle prudente (§ 3.9), et l'artefact
+# d'alors ne le recoupait pas. Le balayage complet de FR3DV2-32 (niveaux 4 ET 5, 8 069 tâches, 404 103,7 s de calcul,
+# 2026-12-12/13) fait tomber ce p99 à 0,0713 cm au pas 4 → 5 : cuisse.L converge (carte 0,15 cm), l'artefact régénéré
+# recoupe le témoin, et le marqueur est retiré (FR3DV2-32, artefact du 2026-12-13). Le mécanisme reste : un dictionnaire
+# NON VIDE nomme des témoins admis non recoupés (« ÉCHEC ATTENDU »), et tout autre manquant reste une erreur. Y remettre
+# une entrée demande de la justifier ici, avec sa mesure et la condition de sortie.
+TEMOINS_NON_RECOUPES_ATTENDUS = {}
 
 
 def controle_surfacique(art: dict, arret: dict | None = None) -> tuple[list[str], list[str]]:
