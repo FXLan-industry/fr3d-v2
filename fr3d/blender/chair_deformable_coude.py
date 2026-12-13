@@ -70,7 +70,15 @@ class Bande:
     def __init__(self, T_ref_d):
         self.anneau = cd.anneau_publie()
         self.b = cd.bornes_bande(self.anneau, cd.axe_proximal())
-        self.lo, self.hi = self.b["lo"], self.b["hi"]
+        self.lo_pilote, self.hi_pilote = self.b["lo"], self.b["hi"]
+        # passe 2 : FR3D_PENTE_LISSAGE absent ou "aucune" -> la bande du pilote (inchangé) ; sinon la pente (cm par
+        # secteur), posée par le lanceur de la passe 2 (chair_deformable_coude_p2_lancer.py)
+        pente = os.environ.get("FR3D_PENTE_LISSAGE", "aucune")
+        self.pente = None if pente == "aucune" else float(pente)
+        if self.pente is None:
+            self.lo, self.hi = self.lo_pilote, self.hi_pilote
+        else:
+            self.lo, self.hi = cd.lisser_bornes(self.lo_pilote, self.hi_pilote, self.pente)
         self.axe = self.anneau["axe"]
         self.Td_inv = cc.inv(T_ref_d)
         self.T_d = T_ref_d
@@ -113,6 +121,8 @@ def mode_prep(a):
     bd = Bande(T_ref["avant_bras.L"])
     rap = {"bande": {"lo_cm": bd.lo.round(4).tolist(), "hi_cm": bd.hi.round(4).tolist(),
                      "largeur_cm": (bd.hi - bd.lo).round(4).tolist(), "bande_du_pli_cm": bd.b["bande_du_pli_cm"],
+                     "pente_lissage_cm_par_secteur": bd.pente, "lo_pilote_cm": bd.lo_pilote.round(4).tolist(),
+                     "hi_pilote_cm": bd.hi_pilote.round(4).tolist(),
                      "plafond_proximal_cm": round(bd.b["plafond_proximal_cm"], 4),
                      "plafond_distal_cm": round(bd.b["plafond_distal_cm"], 4), "axe": bd.axe,
                      "secteur_0": bd.anneau["secteur_0"], "secteur_4": bd.anneau["secteur_4"]}}

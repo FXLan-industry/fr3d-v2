@@ -361,3 +361,135 @@ relisent les résultats, 14 s et 13 s) ; les durées de calcul ci-dessus sont ce
 - Volume : tenu ou indécis jusqu'à 100° (−8,8 % ± 4,8 %), non mesurable au-delà de 110°.
 - Les replis viennent surtout de l'interpolation angulaire entre secteurs de largeurs très différentes ; c'est un
   effet de la loi elle-même, qui n'est pas corrigé ici.
+
+## Partie 4 — passe 2 : bande lissée angulairement, porte du jacobien (2026-12-13) — ARRÊT à la porte a
+
+Verdict de Pepper sur la partie 3 : accepté comme mesure, pas comme solution. Ordre demandé : (a) lisser la bande
+angulairement, en **réduisant seulement**, porte `det J > 0` partout sur tout le balayage ; (b) seulement ensuite,
+l'étape de contact. Base : `main = 5007130` ; la branche du pilote (`fr3dv2-39-chair-coude-pilote`, `d2ca0e4`) est
+rebasée dessus (`merge-base` = `5007130d074dcb95f7e0cd1f9b4d0db6f30e9678`). Artefact (nouveau) :
+`fr3d/articulations/chair_deformable_coude_p2.json`. Lanceur : `fr3d/blender/chair_deformable_coude_p2_lancer.py`.
+Aucune enveloppe publiée, butée, seuil ni poids existant n'est modifié ; l'artefact du pilote n'est pas réécrit.
+
+**Résultat : la porte a échoue. Je me suis arrêté là : l'étape de contact (b), les mesures (c, d) et le rendu (e) ne
+sont pas lancés.**
+
+### a. La règle de lissage appliquée
+
+- **Ce qui est borné** : les deux bornes `λ⁻` et `λ⁺` d'un secteur au secteur voisin, `|Δλ⁻| ≤ S` et `|Δλ⁺| ≤ S`
+  (donc aussi la largeur, `|ΔW| ≤ 2S`). C'est la pente des bornes, pas seulement celle de la largeur, qui fait le
+  repli (voir plus bas) : lisser la largeur en gardant les positions ne change rien au joint 12 → 13.
+- **Réduction seule** : `λ⁻'_k = max_j (λ⁻_j − S·d(k, j))`, `λ⁺'_k = min_j (λ⁺_j + S·d(k, j))`, `d` = distance en
+  secteurs sur le cercle (`cd.lisser_bornes`). C'est la plus petite réduction qui borne la pente : `λ⁻'` est la plus
+  petite fonction ≥ `λ⁻` de pente ≤ `S`, `λ⁺'` la plus grande ≤ `λ⁺`. Chaque bande lissée est **contenue** dans celle
+  du pilote : jamais élargie, jamais dans une enveloppe publiée ; les plafonds (demi-distance au joint suivant) sont
+  ceux du pilote, inchangés (vérifié par assertion dans le lanceur et par `tests/test_chair_deformable.py`).
+- **Fenêtre** : tout le cercle (l'enveloppe lipschitzienne équivaut à propager la borne de voisin en voisin).
+- **Bords** : aucun en φ (le cercle est périodique) ; en λ, les plafonds ne bougent pas.
+- **Ensuite** : interpolation linéaire en angle entre centres de secteurs, comme le pilote ; smoothstep, DQS, moitiés :
+  inchangés.
+- **Borne choisie** : `S = 9,0 cm par secteur` (`cd.PENTE_LISSAGE_CM`), fixée avant la mesure réelle. Elle est entre
+  la pente minimale atteignable par réduction (`S* = 7,615`, ci-dessous) et les pentes du pilote au joint 12 → 13
+  (10,41 sur `λ⁻`, 8,46 sur `λ⁺` ; le maximum du pilote est 13,87, `λ⁻` de 3 à 4).
+
+**Secteurs réduits : 3** (largeur avant → après) :
+
+| secteur | bande du pilote cm | bande lissée cm | largeur avant → après |
+|---:|---|---|---|
+| 3 médial-avant (pli) | [−12,670 ; 11,221] | [−7,800 ; 11,221] | 23,891 → 19,021 |
+| 13 latéral-avant | [−6,349 ; −3,559] | [−4,944 ; −3,559] | 2,790 → 1,385 |
+| 14 avant-latéral (pli) | [−8,428 ; 6,316] | [−8,428 ; 5,441] | 14,744 → 13,869 |
+
+Les secteurs étroits 10, 11, 12 ne sont pas touchés (0,607 / 0,963 / 0,845 cm).
+
+### La borne de pente ne peut pas descendre sous 7,615 cm par secteur (fait structurel, pas une mesure)
+
+Les bandes des secteurs **12** (`[4,056 ; 4,901]`) et **13** (`[−6,349 ; −3,559]`) sont **disjointes** : `λ⁻` de 12
+est 7,615 cm au-dessus de `λ⁺` de 13. Une réduction ne peut que remonter `λ⁻` et descendre `λ⁺` ; elle ne peut donc
+jamais rapprocher ces deux bornes. Toute pente `S ≤ 7,615` vide une bande (`cd.pente_min_faisable`, testé). Entre les
+deux secteurs (22,5°, soit ≈ 1,2 cm d'arc à 3 cm de l'axe), pour toute cote `λ ∈ [−3,56 ; 4,06]`, `w_B` passe de 0
+(secteur 12) à 1 (secteur 13). En flexion, les deux côtés s'écartent de `θ·|λ|` (jusqu'à ≈ 9 cm à 145°) sur 1,2 cm
+d'arc : la chair entre les deux se retourne. **Sous la contrainte « réduire seulement », aucun lissage ne peut tenir
+`det J > 0` à ce joint.** Si la chair sous `λ⁻` de 12 et au-dessus de `λ⁺` de 13 appartient bien chacune à une
+enveloppe publiée rigide (lecture du pilote, décision 1), c'est même vrai de toute méthode de mélange : deux coques
+rigides de deux os différents, voisines de 22,5° et superposées sur 7,6 cm en λ.
+
+### Porte a : det DΦ sur tout le balayage (mesure)
+
+Points testés, dans la bande (0 < w < 1) : peau dense (95 779), interface `w_B = ½` hors des os (61 989) — ce sont eux
+qui décident — et, publiés à part, les nœuds de la grille δ_U dans U (2 858, os compris). Flexion −1° → 145° au pas de
+1°, autres DDL à la référence ; jacobien par différences centrées (`cd.jacobien`, h = 10⁻³ cm). Contrôle : à la
+référence (17°), det = 1,000 partout (les trois ensembles).
+
+**Échec** : det < 0 dès **−1°** (et dès 16°, à 1° de la référence, sur l'interface du secteur 13). **Pire point :
+secteur 13, interface, det = −29 516 à 145°.**
+
+Minimum par secteur sur le balayage (peau dense et interface hors os ; premier angle négatif, peau / interface) :
+
+| secteur | det min peau dense | det min interface | det min (décide) | 1er angle < 0 peau / interface |
+|---:|---:|---:|---:|---|
+| 0 avant (pli) | −70,66 | −3,27 | **−70,66** | 20° / 51° |
+| 1 avant (pli) | −0,46 | −8,91 | **−8,91** | 110° / −1° |
+| 2 avant-médial (pli) | −71,52 | −12,59 | **−71,52** | −1° / −1° |
+| 3 médial-avant (pli) | −28,01 | +0,093 | **−28,01** | 21° / — |
+| 4 médial | −5,61 | −0,44 | **−5,61** | 35° / −1° |
+| 5 médial-arrière | −10,07 | −18 552 | **−18 552** | 30° / −1° |
+| 6 arrière-médial | −0,63 | −20 620 | **−20 620** | 100° / −1° |
+| 7 arrière | +0,695 | +0,165 | +0,165 | — |
+| 8 arrière | +0,586 | +0,592 | +0,586 | — |
+| 9 arrière | +0,529 | −4,99 | **−4,99** | — / −1° |
+| 10 arrière-latéral (étroit) | −8,59 | −107,6 | **−107,6** | −1° / −1° |
+| 11 latéral-arrière (étroit) | −23,14 | −175,1 | **−175,1** | 23° / 18° |
+| 12 latéral (étroit) | −9,28 | −371,7 | **−371,7** | −1° / −1° |
+| 13 latéral-avant | −45,99 | −29 516 | **−29 516** | −1° / −1° |
+| 14 avant-latéral (pli) | −1,55 | −19,84 | **−19,84** | 59° / −1° |
+| 15 avant (pli) | −15,06 | +0,070 | **−15,06** | 24° / — |
+
+Seuls les secteurs arrière **7 et 8** restent positifs. Les secteurs 0 et 2 du pli antérieur se replient aussi (peau
+dès 20° et −1°) : leurs voisins ont des `λ⁻` très différents (0 : −12,67 ; 1 : −4,16 ; 2 : −12,00), soit 7,8 à
+8,5 cm par secteur, sous la borne `S = 9` — le repli n'est donc pas limité aux transitions étroit → large.
+
+### Sensibilité à la borne de pente (information, ne décide rien)
+
+Peau dense (seul ensemble indépendant de la bande), det min sur −1° → 145° au pas de 4° :
+
+| borne S (cm / secteur) | largeurs réduites | det min | secteur et angle du min | secteurs < 0 |
+|---|---|---:|---|---:|
+| aucune (bande du pilote) | — | −77,37 | 3, 145° | 13 |
+| 12 | 3 | −70,66 | 0, 145° | 13 |
+| 10 | 3, 13 | −70,66 | 0, 145° | 13 |
+| **9 (retenue)** | 3, 13, 14 | −71,52 | 2, 145° | 13 |
+| 8,5 | 0, 3, 13, 14 | −78,69 | 2, 145° | 13 |
+| 8 | 0, 3, 12, 13, 14 | −138,4 | 13, 145° | 13 |
+| 7,7 | 0, 2, 3, 12, 13, 14 | −613,9 | 13, 145° | 13 |
+
+Aucune borne ne rend le jacobien positif ; en dessous de 9, c'est pire (les bandes rétrécissent, le gradient de `w`
+croît). La réduction peut même dégrader un voisin : à `S = 9`, remonter `λ⁻` du secteur 3 (−12,67 → −7,80) creuse
+l'écart avec le secteur 2 (−12,00), dont le minimum passe de −8,76 (pilote) à −71,52. Les secteurs 7 et 8 sont les
+seuls positifs dans tous les cas.
+
+### Ce qui n'a pas été fait, et pourquoi
+
+- **b (contact), c (mesures), d (pont et fût), e (rendu)** : non lancés. La consigne est explicite (« un seul secteur
+  négatif et tu t'arrêtes »). Les mesures de la partie 3 restent les dernières publiées.
+- Aucune enveloppe, butée, seuil ni poids existant touché ; `chair_deformable_coude.json` (pilote) n'est pas réécrit ;
+  le pilote se rejoue à l'identique (`FR3D_PENTE_LISSAGE` absent = bande du pilote).
+
+### Ambiguïtés de la consigne et décisions prises
+
+1. **« Largeur lissée »** : j'ai borné la pente des **deux bornes** (donc aussi de la largeur). Lisser la largeur seule
+   en gardant les centres laisserait le saut de 9,4 cm des centres entre 12 et 13, qui fait le repli.
+2. **« Partout »** : la porte décide sur la peau dense et l'interface hors des os (les points de chair du pilote) ; la
+   grille δ_U dans U (os compris) est publiée à part. Elle échoue aussi (min −85,7, secteur 11, 145°).
+3. **Choix de `S`** : 9, fixé avant la mesure réelle ; la sensibilité montre que le verdict n'en dépend pas.
+
+### Ce qu'il faudrait pour aller plus loin (proposition, c'est à Pepper de trancher)
+
+Le repli vient de la **géométrie des bandes publiées**, pas de la loi d'interpolation. Avec la contrainte « réduire
+seulement, jamais dans une enveloppe », il n'y a pas de solution au joint 12 → 13. Il faut lever l'une des deux
+contraintes :
+- soit **revoir les zones publiées** au joint 12-13 (et 0-1-2) pour que les bandes voisines se recouvrent en λ, avec
+  une pente de l'ordre de 1 cm par secteur ;
+- soit **une loi de poids qui ne dépend plus de λ seul par secteur**, par exemple des poids harmoniques ou par
+  diffusion dans le volume, avec `w = 0 / 1` imposé seulement là où une coque rigide l'exige. Mais si les deux coques
+  de 12 et 13 sont bien rigides de deux os différents sur 7,6 cm de λ, aucune loi ne peut éviter le repli.

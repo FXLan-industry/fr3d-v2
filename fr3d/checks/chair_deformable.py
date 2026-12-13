@@ -56,6 +56,12 @@ SECTEURS_PLI = (14, 15, 0, 1, 2, 3)
 SECTEURS_ETROITS = (12, 11, 10)     # 12 (0,845 cm) et 11 (0,963 cm) : sp.SECTEURS_ETROITS ; 10 : bande du pli 0,607 cm
 SEUIL_VOLUME = 0.05
 PAS_VOLUME_CM = 0.25
+# passe 2 (bande lissée angulairement) : borne de pente de λ⁻ et λ⁺ d'un secteur au voisin (cm par secteur de 22,5°),
+# FIXÉE AVANT LA MESURE RÉELLE : entre la pente minimale faisable par réduction seule (S* = 7,615, bande du secteur 13
+# vide) et les pentes du pilote au joint 12 → 13 (10,41 sur λ⁻, 8,46 sur λ⁺ ; 13,87 au maximum, λ⁻ de 3 à 4).
+# Voir docs/FR3DV2-39-chair-deformable.md, partie 4.
+PENTE_LISSAGE_CM = 9.0
+ARTEFACT_P2 = RACINE / "fr3d/articulations/chair_deformable_coude_p2.json"
 
 
 def smoothstep(s: np.ndarray) -> np.ndarray:
@@ -95,6 +101,44 @@ def bornes_bande(anneau: dict, axe_bras: list) -> dict:
         src.append([b0, b1])
     return {"lo": np.array(lo), "hi": np.array(hi), "bande_du_pli_cm": src, "plafond_proximal_cm": plaf_prox,
             "plafond_distal_cm": plaf_dist}
+
+
+def pente_min_faisable(lo: np.ndarray, hi: np.ndarray) -> tuple[float, tuple[int, int]]:
+    """Passe 2 (lissage par RÉDUCTION seule) : la plus petite borne de pente S (cm par secteur) atteignable.
+
+    Réduire veut dire : la nouvelle bande d'un secteur est contenue dans l'ancienne (λ⁻ ne descend jamais, λ⁺ ne monte
+    jamais). Pour deux secteurs i, j à d secteurs l'un de l'autre, λ⁻'_i ≥ λ⁻_i et λ⁺'_j ≤ λ⁺_j ; une pente ≤ S sur λ⁻
+    impose λ⁻'_j ≥ λ⁻_i − S·d, et la bande de j n'est pas vide que si λ⁻_i − S·d < λ⁺_j. D'où
+    S* = max_{i ≠ j} (λ⁻_i − λ⁺_j) / d(i, j) (le symétrique sur λ⁺ donne la même borne). -> (S*, (i, j) qui la fixe)."""
+    n = len(lo)
+    best, arg = 0.0, (0, 0)
+    for i in range(n):
+        for j in range(n):
+            if i == j:
+                continue
+            d = min(abs(i - j), n - abs(i - j))
+            v = (lo[i] - hi[j]) / d
+            if v > best:
+                best, arg = float(v), (i, j)
+    return best, arg
+
+
+def lisser_bornes(lo: np.ndarray, hi: np.ndarray, pente: float) -> tuple[np.ndarray, np.ndarray]:
+    """Passe 2 : bornes à pente bornée, obtenues en RÉDUISANT les bandes seulement.
+
+    λ⁻'_k = max_j (λ⁻_j − S·d(k, j)) (la plus petite fonction ≥ λ⁻ de pente ≤ S d'un secteur à l'autre),
+    λ⁺'_k = min_j (λ⁺_j + S·d(k, j)) (la plus grande ≤ λ⁺) ; d = distance en secteurs sur le cercle (périodique : il n'y
+    a pas de bord en φ). Donc λ⁻ ≤ λ⁻' et λ⁺' ≤ λ⁺ : chaque bande est contenue dans la sienne (jamais élargie, jamais
+    dans une enveloppe publiée), les plafonds (demi-distance au joint suivant) restent ceux de bornes_bande. Lève
+    ValueError si une bande devient vide (S ≤ pente_min_faisable)."""
+    n = len(lo)
+    d = np.array([[min(abs(i - j), n - abs(i - j)) for j in range(n)] for i in range(n)], float)
+    lo2 = (np.asarray(lo, float)[None, :] - pente * d).max(1)
+    hi2 = (np.asarray(hi, float)[None, :] + pente * d).min(1)
+    if np.any(hi2 <= lo2):
+        k = int(np.argmin(hi2 - lo2))
+        raise ValueError(f"pente {pente} : bande du secteur {k} vide ([{lo2[k]:.4f} ; {hi2[k]:.4f}])")
+    return lo2, hi2
 
 
 def repere(axe):
