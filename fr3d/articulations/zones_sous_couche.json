@@ -168,6 +168,11 @@
   },
   "ok": true
  },
+ "lecture_publiee": "attribuee",
+ "decision_lecture": "FR3DV2-24 § 9.1 bis, décision de Pepper du 13/12/2026 : la lecture attribuée (d_B − d_A ≥ 0 à la pose de référence) est la lecture publiée des quatre zones, genou compris ; la lecture littérale mesure la portée du champ (±17 cm), pas l'articulation, et empiète sur l'enveloppe publiée de l'autre segment dans 3 zones sur 4 — elle reste dans l'artefact comme diagnostic seulement",
+ "lectures_diagnostic": [
+  "litterale"
+ ],
  "zones": {
   "aisselle.L": {
    "paire": "bras.L / thorax",
@@ -177,8 +182,11 @@
     "B2.L.rotation"
    ],
    "niveau_lu": 3,
+   "niveau_publie": 3,
    "poses_evaluees": 300107,
+   "lecture_publiee": "attribuee",
    "litterale": {
+    "diagnostic": true,
     "cotes": {
      "bras.L": {
       "noeuds_peau": 9590,
@@ -34776,6 +34784,7 @@
     }
    },
    "attribuee": {
+    "diagnostic": false,
     "cotes": {
      "bras.L": {
       "noeuds_peau": 9590,
@@ -53527,8 +53536,11 @@
     "B3.L.flexion"
    ],
    "niveau_lu": 3,
+   "niveau_publie": 3,
    "poses_evaluees": 59,
+   "lecture_publiee": "attribuee",
    "litterale": {
+    "diagnostic": true,
     "cotes": {
      "avant_bras.L": {
       "noeuds_peau": 6135,
@@ -74379,6 +74391,7 @@
     }
    },
    "attribuee": {
+    "diagnostic": false,
     "cotes": {
      "avant_bras.L": {
       "noeuds_peau": 6135,
@@ -82980,8 +82993,11 @@
     "C1.L.rotation"
    ],
    "niveau_lu": 5,
+   "niveau_publie": 5,
    "poses_evaluees": 2415011,
+   "lecture_publiee": "attribuee",
    "litterale": {
+    "diagnostic": true,
     "cotes": {
      "bassin": {
       "noeuds_peau": 13963,
@@ -116504,6 +116520,7 @@
     }
    },
    "attribuee": {
+    "diagnostic": false,
     "cotes": {
      "bassin": {
       "noeuds_peau": 13963,
@@ -131220,8 +131237,11 @@
     "C2.L.flexion"
    ],
    "niveau_lu": 5,
+   "niveau_publie": 5,
    "poses_evaluees": 195,
+   "lecture_publiee": "attribuee",
    "litterale": {
+    "diagnostic": true,
     "cotes": {
      "cuisse.L": {
       "noeuds_peau": 14550,
@@ -147290,6 +147310,7 @@
     }
    },
    "attribuee": {
+    "diagnostic": false,
     "cotes": {
      "cuisse.L": {
       "noeuds_peau": 14550,
@@ -151553,6 +151574,266 @@
      "largeur_bande_du_pli_max_cm": 31.45
     }
    }
+  }
+ },
+ "largeur_min_par_niveau": {
+  "genou.L": {
+   "paire": "cuisse.L / tibia.L",
+   "lecture": "attribuee",
+   "niveaux": [
+    {
+     "k": 2,
+     "poses_evaluees": 27,
+     "largeur_min_cm": 0.562,
+     "secteur": 3,
+     "nom": "médial-avant",
+     "noeuds_du_secteur": 4,
+     "deux_plus_etroits": [
+      {
+       "secteur": 3,
+       "nom": "médial-avant",
+       "largeur_cm": 0.562,
+       "noeuds": 4
+      },
+      {
+       "secteur": 13,
+       "nom": "latéral-avant",
+       "largeur_cm": 0.6,
+       "noeuds": 6
+      }
+     ],
+     "largeur_par_secteur_cm": [
+      8.802,
+      8.814,
+      8.252,
+      0.562,
+      23.918,
+      21.803,
+      24.965,
+      30.951,
+      31.45,
+      31.45,
+      25.028,
+      18.516,
+      2.084,
+      0.6,
+      8.654,
+      9.289
+     ],
+     "secteurs_vides": []
+    },
+    {
+     "k": 3,
+     "poses_evaluees": 51,
+     "largeur_min_cm": 0.562,
+     "secteur": 3,
+     "nom": "médial-avant",
+     "noeuds_du_secteur": 4,
+     "deux_plus_etroits": [
+      {
+       "secteur": 3,
+       "nom": "médial-avant",
+       "largeur_cm": 0.562,
+       "noeuds": 4
+      },
+      {
+       "secteur": 13,
+       "nom": "latéral-avant",
+       "largeur_cm": 0.6,
+       "noeuds": 6
+      }
+     ],
+     "largeur_par_secteur_cm": [
+      8.802,
+      8.814,
+      8.252,
+      0.562,
+      23.918,
+      21.803,
+      24.965,
+      30.951,
+      31.45,
+      31.45,
+      25.028,
+      18.516,
+      2.084,
+      0.6,
+      8.654,
+      9.289
+     ],
+     "secteurs_vides": []
+    },
+    {
+     "k": 4,
+     "poses_evaluees": 99,
+     "largeur_min_cm": 0.562,
+     "secteur": 3,
+     "nom": "médial-avant",
+     "noeuds_du_secteur": 4,
+     "deux_plus_etroits": [
+      {
+       "secteur": 3,
+       "nom": "médial-avant",
+       "largeur_cm": 0.562,
+       "noeuds": 4
+      },
+      {
+       "secteur": 13,
+       "nom": "latéral-avant",
+       "largeur_cm": 0.6,
+       "noeuds": 6
+      }
+     ],
+     "largeur_par_secteur_cm": [
+      8.802,
+      8.814,
+      8.252,
+      0.562,
+      23.918,
+      21.803,
+      24.965,
+      30.951,
+      31.45,
+      31.45,
+      25.028,
+      18.516,
+      2.084,
+      0.6,
+      8.654,
+      9.289
+     ],
+     "secteurs_vides": []
+    },
+    {
+     "k": 5,
+     "poses_evaluees": 195,
+     "largeur_min_cm": 0.562,
+     "secteur": 3,
+     "nom": "médial-avant",
+     "noeuds_du_secteur": 4,
+     "deux_plus_etroits": [
+      {
+       "secteur": 3,
+       "nom": "médial-avant",
+       "largeur_cm": 0.562,
+       "noeuds": 4
+      },
+      {
+       "secteur": 13,
+       "nom": "latéral-avant",
+       "largeur_cm": 0.6,
+       "noeuds": 6
+      }
+     ],
+     "largeur_par_secteur_cm": [
+      8.802,
+      8.814,
+      8.252,
+      0.562,
+      23.918,
+      21.803,
+      24.965,
+      30.951,
+      31.45,
+      31.45,
+      25.028,
+      18.516,
+      2.084,
+      0.6,
+      8.654,
+      9.289
+     ],
+     "secteurs_vides": []
+    }
+   ]
+  },
+  "coude.L": {
+   "paire": "avant_bras.L / bras.L",
+   "lecture": "attribuee",
+   "niveaux": [
+    {
+     "k": 2,
+     "poses_evaluees": 31,
+     "largeur_min_cm": 0.845,
+     "secteur": 12,
+     "nom": "latéral",
+     "noeuds_du_secteur": 9,
+     "deux_plus_etroits": [
+      {
+       "secteur": 12,
+       "nom": "latéral",
+       "largeur_cm": 0.845,
+       "noeuds": 9
+      },
+      {
+       "secteur": 11,
+       "nom": "latéral-arrière",
+       "largeur_cm": 0.963,
+       "noeuds": 6
+      }
+     ],
+     "largeur_par_secteur_cm": [
+      51.324,
+      52.381,
+      42.625,
+      48.416,
+      19.202,
+      8.058,
+      8.29,
+      7.374,
+      7.509,
+      8.863,
+      9.484,
+      0.963,
+      0.845,
+      19.944,
+      38.608,
+      39.928
+     ],
+     "secteurs_vides": []
+    },
+    {
+     "k": 3,
+     "poses_evaluees": 59,
+     "largeur_min_cm": 0.845,
+     "secteur": 12,
+     "nom": "latéral",
+     "noeuds_du_secteur": 9,
+     "deux_plus_etroits": [
+      {
+       "secteur": 12,
+       "nom": "latéral",
+       "largeur_cm": 0.845,
+       "noeuds": 9
+      },
+      {
+       "secteur": 11,
+       "nom": "latéral-arrière",
+       "largeur_cm": 0.963,
+       "noeuds": 6
+      }
+     ],
+     "largeur_par_secteur_cm": [
+      51.324,
+      52.381,
+      42.625,
+      48.416,
+      19.202,
+      8.058,
+      8.29,
+      7.374,
+      7.509,
+      8.863,
+      9.484,
+      0.963,
+      0.845,
+      19.944,
+      38.608,
+      39.928
+     ],
+     "secteurs_vides": []
+    }
+   ]
   }
  }
 }

@@ -276,6 +276,20 @@ entrera dans l'inventaire de la garde (`fr3d/checks/empreinte_b5.py`, `ossature.
 l'artefact** — pas de dérogation (`SANS_EMPREINTE_ATTENDU` est figée et vide). Cette passe n'écrit **aucun** artefact :
 aucun ne peut perdre `parametres.B5`.
 
+### Contrainte 5 — secteurs étroits du genou et du coude (décision de Pepper du 13/12/2026)
+
+L'anatomie est validée par Pepper. L'anneau est **très étroit côté rotule et olécrane** et **large au creux** : côté
+extension, la peau se tend au lieu de se plier, il n'y a donc pas de sous-couche large. Le genou n'est **pas** traité à
+part pour la lecture de l'étendue (§ 9.1 bis : lecture attribuée pour les quatre zones).
+
+> **Contrainte 5 — secteurs étroits du genou et du coude.** Sur les secteurs de la rotule et de l'olécrane, la passe
+> Blender mesure **M2 et M3 en flexion maximale** : c'est là que la rotule avance et qu'une pièce peut affleurer.
+> Si M2 échoue dans ces secteurs, on en reparle **avant** d'élargir quoi que ce soit. Aucun élargissement décidé par
+> une session.
+
+La largeur minimale de ces anneaux, à chaque niveau que porte le cache, est publiée dans
+`fr3d/articulations/zones_sous_couche.json` (`largeur_min_par_niveau`) ; chiffres au § 9.1 bis.
+
 ## 7. Conséquence arithmétique des constantes (pas une mesure)
 
 Le partage (« moitié chacune », § 1.2 de FR3DV2-24-enveloppes.md) donne à chaque côté d'un jeu `g` la place
@@ -327,6 +341,7 @@ cache du balayage de FR3DV2-32 (`env_cache`, 20 090 résultats de tâches), jama
 `fr3d/articulations/zones_sous_couche.json`, tests `tests/test_zones_sous_couche.py`. Commande :
 
     python -m fr3d.checks.zones_sous_couche --cache <…>/env_cache --ecrire --temoin-cuisse
+    python -m fr3d.checks.zones_sous_couche --cache <…>/env_cache --niveau 3     # lecture à un autre niveau
 
 `m = 0,175 cm` et le seuil `2 m = 0,35 cm` sont lus dans `REGLE` ; rien n'est modifié.
 
@@ -374,14 +389,57 @@ Dans trois zones sur quatre, la lecture littérale **revendique des points de pe
 déjà à une coque**. C'est le chevauchement que le § 1.2 dit impossible avec `X = 2 m`. Son étendue est alors bornée par
 la portée du champ, pas par l'articulation (genou : ±17 cm dans les 16 secteurs). L'affirmation « avec `X = 2 m`, la zone
 est exactement le complément des enveloppes » est **réfutée pour cette lecture**. La règle n'est pas retouchée ici : la
-lecture à retenir est une **décision**.
+lecture à retenir est une **décision** (prise : voir plus bas).
 
-**Lecture attribuée (mesure à arbitrer, pas une règle nouvelle).** On garde en plus la condition que le point soit
-attribué à A au repos (`d_B − d_A ≥ 0` à `q_ref`, « un point de chair appartient à l'os le plus proche », § 1.2 de la
-phase 1). Ni `m` ni le seuil ne changent. Dans cette lecture, **0 nœud** de zone ne tombe dans une enveloppe publiée,
-des deux côtés et dans les quatre zones. L'artefact publie les deux lectures.
+**Lecture attribuée.** On garde en plus la condition que le point soit attribué à A au repos (`d_B − d_A ≥ 0` à
+`q_ref`, « un point de chair appartient à l'os le plus proche », § 1.2 de la phase 1). Ni `m` ni le seuil ne changent.
+Dans cette lecture, **0 nœud** de zone ne tombe dans une enveloppe publiée, des deux côtés et dans les quatre zones.
 
-### Les anneaux (lecture attribuée)
+### Décision (Pepper, 13/12/2026) : la lecture attribuée est la lecture publiée
+
+**La lecture attribuée devient la lecture publiée**, pour les **quatre** zones, **genou compris**. Elle ajoute une
+seule condition, « le point est attribué à A au repos (`d_B − d_A ≥ 0` à la pose de référence) », à la définition du
+§ 1.2.
+
+**Raison.** La lecture littérale mesure la **portée du champ** (±17 cm), pas l'articulation. Elle empiète en outre sur
+l'enveloppe publiée de l'autre segment dans 3 zones sur 4 :
+
+| aisselle | coude | genou | aine |
+|---|---|---|---|
+| 1 316 + 537 | 830 + 234 | 716 + 805 | 0 |
+
+**La lecture littérale reste dans l'artefact, comme diagnostic seulement.** Elle y est marquée `diagnostic: true` ;
+l'artefact porte `lecture_publiee: "attribuee"`.
+
+La règle porte la décision : `LECTURE_PUBLIEE = "attribuee"` et `DECISION_LECTURE` dans
+`fr3d/checks/zones_sous_couche.py`. `tests/test_zones_sous_couche.py` (`DecisionDeLecture`) la fige : il échoue, en
+citant cette décision, si la lecture littérale redevient la lecture publiée ou si le marquage diagnostic disparaît.
+
+### Largeur minimale des zones étroites, à chaque niveau (contrainte 5, § 6)
+
+Lecture publiée, niveaux du cache depuis 2 (le coude n'a que les niveaux 0 à 3), lus par
+`largeurs_par_niveau` (`cache.minima(cle, s, k)`). La largeur est axiale, en cm (étendue totale du secteur).
+
+| zone | niveau | poses évaluées | largeur min | secteur (nœuds) | 2ᵉ plus étroit |
+|---|---:|---:|---:|---|---|
+| genou | 2 | 27 | **0,562 cm** | s3 médial-avant (4) | s13 latéral-avant, 0,600 cm (6) |
+| genou | 3 | 51 | **0,562 cm** | s3 médial-avant (4) | s13 latéral-avant, 0,600 cm (6) |
+| genou | 4 | 99 | **0,562 cm** | s3 médial-avant (4) | s13 latéral-avant, 0,600 cm (6) |
+| genou | 5 | 195 | **0,562 cm** | s3 médial-avant (4) | s13 latéral-avant, 0,600 cm (6) |
+| coude | 2 | 31 | **0,845 cm** | s12 latéral (9) | s11 latéral-arrière, 0,963 cm (6) |
+| coude | 3 | 59 | **0,845 cm** | s12 latéral (9) | s11 latéral-arrière, 0,963 cm (6) |
+
+Les chiffres du niveau publié sont **recoupés, pas recopiés** : ils sont égaux à ceux donnés par Pepper (genou s3
+0,562 et s13 0,600 ; coude s12 0,845 et s11 0,963). **La largeur minimale ne bouge à aucun niveau.** Les poses
+ajoutées de niveau en niveau (C2 et B3 : 1 DDL) ne changent ni le secteur le plus étroit ni sa largeur.
+
+**À noter pour la contrainte 5.** Les secteurs **les plus étroits** sont les **flancs** de la rotule (médial-avant s3,
+latéral-avant s13) et le côté **latéral** du coude (s11, s12). Ils ne sont pas pile dans l'axe de la rotule ou de
+l'olécrane. Dans l'axe, la largeur est de 8,8 cm au genou (s0, avant) et de 7,4 à 8,9 cm au coude (s7 à s9, arrière).
+La passe Blender devrait donc mesurer M2 et M3 sur les deux groupes de secteurs. C'est une observation, pas une
+décision.
+
+### Les anneaux (lecture publiée : attribuée)
 
 | zone | nœuds (A ; B) | 16 secteurs occupés | cycle fermé | bande du pli fermée | côté étroit (largeur du pli) | côté large |
 |---|---|---|---|---|---|---|
@@ -397,8 +455,8 @@ est dans l'artefact.
 
 ### Ce qui reste incertain (dit, pas réglé)
 
-1. **La lecture du « corps de A »** : littérale (chevauche les enveloppes publiées) ou attribuée (ne les chevauche pas).
-   C'est une décision pour Pepper. La suite de la méthode (§ 9.2) en dépend.
+1. **La lecture du « corps de A »** : **tranchée** le 13/12 par Pepper (ci-dessus). La lecture publiée est
+   l'attribuée ; la littérale est un diagnostic.
 2. **Les îlots** : même dans la lecture attribuée, des nœuds loin de l'articulation (aisselle jusqu'à `s` = 39 cm ;
    coude jusqu'à 30 cm, au-delà du poignet) sont séparés de la bande du pli par des coupures axiales. L'attribution ne
    compare que A et B ; un point plus proche d'un **troisième** segment (main, bassin) y reste. Le « cycle fermé »

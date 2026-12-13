@@ -54,6 +54,39 @@ class Artefact(unittest.TestCase):
                 self.assertEqual(att["noeuds_zone_attribues_a_l_autre_au_repos"], 0)
 
 
+DECISION = ("FR3DV2-24 § 9.1 bis, décision de Pepper du 13/12/2026 : la lecture PUBLIÉE est la lecture attribuée "
+            "(d_B − d_A ≥ 0 à la pose de référence), pour les quatre zones, genou compris ; la lecture littérale reste "
+            "dans l'artefact comme DIAGNOSTIC SEULEMENT (diagnostic: true)")
+
+
+class DecisionDeLecture(unittest.TestCase):
+    """Figée ici, écrite en dur : la changer demande une nouvelle décision, pas une retouche du module."""
+
+    def test_la_regle_porte_la_lecture_attribuee(self):
+        self.assertEqual(zs.LECTURE_PUBLIEE, "attribuee", DECISION)
+        self.assertIn("13/12/2026", zs.DECISION_LECTURE, DECISION)
+        self.assertIn("diagnostic seulement", zs.DECISION_LECTURE, DECISION)
+
+    def test_l_artefact_publie_l_attribuee_et_marque_la_litterale_diagnostic(self):
+        self.assertEqual(ART["lecture_publiee"], "attribuee", DECISION)
+        self.assertEqual(ART["lectures_diagnostic"], ["litterale"], DECISION)
+        for zone, z in ART["zones"].items():
+            self.assertEqual(z["lecture_publiee"], "attribuee", f"{zone} : {DECISION}")
+            self.assertIs(z["attribuee"].get("diagnostic"), False, f"{zone} : {DECISION}")
+            self.assertIs(z["litterale"].get("diagnostic"), True, f"{zone} : {DECISION}")
+
+    def test_largeur_minimale_par_niveau_des_zones_etroites(self):
+        # contrainte 5 (§ 6) : genou et coude, chaque niveau du cache depuis 2, dans la lecture publiée
+        lp = ART["largeur_min_par_niveau"]
+        self.assertEqual(sorted(lp), ["coude.L", "genou.L"])
+        for zone, zl in lp.items():
+            self.assertEqual(zl["lecture"], "attribuee", DECISION)
+            kp = ART["zones"][zone]["niveau_publie"]
+            self.assertEqual([n["k"] for n in zl["niveaux"]], list(range(2, kp + 1)))
+            dernier = zl["niveaux"][-1]
+            self.assertEqual(dernier["largeur_min_cm"], ART["zones"][zone]["attribuee"]["anneau"]["largeur_min_cm"])
+
+
 @unittest.skipUnless((CACHE / "cache.json").is_file(), f"cache du balayage absent ({CACHE})")
 class AvecLeCache(unittest.TestCase):
     @classmethod
@@ -67,6 +100,10 @@ class AvecLeCache(unittest.TestCase):
 
     def test_anneaux_egaux_a_l_artefact(self):
         self.assertEqual(json.loads(json.dumps(self.out["zones"], ensure_ascii=False)), ART["zones"])
+
+    def test_largeurs_par_niveau_egales_a_l_artefact(self):
+        self.assertEqual(json.loads(json.dumps(self.out["largeur_min_par_niveau"], ensure_ascii=False)),
+                         ART["largeur_min_par_niveau"])
 
 
 if __name__ == "__main__":

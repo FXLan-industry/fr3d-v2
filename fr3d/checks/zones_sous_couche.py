@@ -1,7 +1,12 @@
 """FR3DV2-24, phase 2, § 9.1 de docs/FR3DV2-24-sous-couche.md — l'étendue des zones de la sous-couche, LUE dans le cache
 du balayage de la phase 1. Sans Blender, sans balayage : lecture de résultats déjà calculés.
 
-    python -m fr3d.checks.zones_sous_couche --cache <dossier du cache> [--ecrire] [--temoin-cuisse]
+    python -m fr3d.checks.zones_sous_couche --cache <dossier du cache> [--ecrire] [--temoin-cuisse] [--niveau K]
+
+LECTURE PUBLIÉE : « attribuee » (LECTURE_PUBLIEE, décision de Pepper du 13/12/2026, § 9.1 bis). La lecture
+« litterale » est publiée aussi, marquée `diagnostic: true`, comme diagnostic seulement. `--niveau K` lit les zones à
+un autre niveau que le niveau publié (sans --ecrire) ; la largeur minimale des zones étroites (genou, coude) à chaque
+niveau depuis 2 est toujours publiée (`largeur_min_par_niveau`, contrainte 5).
 
 `--cache` est OBLIGATOIRE (aucun chemin par défaut) : le dossier `env_cache` d'un balayage (cache.json, cache.npz,
 resultats/). Le module ne l'écrit jamais.
@@ -55,11 +60,19 @@ DISTAL = {"aisselle.L": "bras.L", "coude.L": "avant_bras.L", "aine.L": "cuisse.L
 SEGMENT_RECOUPE = "tibia.L"
 COUPURE_AXIALE_CM = 2 * R["h_cm"]
 # deux lectures du « corps de A » du § 1.2 (la règle, m et le seuil sont les mêmes) :
-# - "litterale" : le corps de A est la silhouette entière posée sur A (définition du § 1.2 de FR3DV2-24-enveloppes.md) ;
-#   la zone y prend aussi la chair de B à portée de A ;
-# - "attribuee" : en plus, le point est attribué à A au repos (d_B − d_A ≥ 0 à la pose de référence, « un point de
-#   chair appartient à l'os le plus proche »). Mesure à arbitrer (Pepper), pas une règle nouvelle.
+# - "attribuee" : LA LECTURE PUBLIÉE. Le point est en plus attribué à A au repos (d_B − d_A ≥ 0 à la pose de
+#   référence, « un point de chair appartient à l'os le plus proche ») ;
+# - "litterale" : DIAGNOSTIC SEULEMENT. Le corps de A est la silhouette entière posée sur A ; la zone y prend la chair
+#   de B à portée de A, mesure la portée du champ (±17 cm) et empiète sur l'enveloppe publiée de l'autre segment.
 LECTURES = ("litterale", "attribuee")
+LECTURE_PUBLIEE = "attribuee"
+DECISION_LECTURE = ("FR3DV2-24 § 9.1 bis, décision de Pepper du 13/12/2026 : la lecture attribuée (d_B − d_A ≥ 0 à la "
+                    "pose de référence) est la lecture publiée des quatre zones, genou compris ; la lecture littérale "
+                    "mesure la portée du champ (±17 cm), pas l'articulation, et empiète sur l'enveloppe publiée de "
+                    "l'autre segment dans 3 zones sur 4 — elle reste dans l'artefact comme diagnostic seulement")
+# contrainte 5 (§ 6 de docs/FR3DV2-24-sous-couche.md) : les secteurs étroits (rotule, olécrane), suivis à chaque niveau
+ZONES_ETROITES = ("genou.L", "coude.L")
+NIVEAU_MIN_SUIVI = 2
 
 
 # ------------------------------------------------------------------------------------------------ lecture
@@ -365,54 +378,84 @@ def anneau(points: np.ndarray, axe, noms=None) -> dict:
             "largeur_bande_du_pli_max_cm": max(lp) if lp else None}
 
 
-def zones(cache: Cache, art: dict) -> dict:
-    h, seuil = R["h_cm"], ce.seuil_fixe()
+def zones(cache: Cache, art: dict, niveau: int | None = None) -> dict:
+    """Les quatre zones, dans les deux lectures, au niveau publié de chaque paire (ou au niveau `niveau`)."""
     out = {}
     for zone in ZONES:
         cle = cle_de_zone(zone)
-        a, b = paires_de(zone)
         kp = niveau_publie(art, cle)
-        distal = DISTAL[zone]
-        T_d_inv = inv(cache.T_ref(distal))
-        gab = {x: ce.de_rle(art["segments"][x]["gabarit"]["plages"]) for x in (a, b)}
-        lectures = {}
-        for lecture in LECTURES:
-            cotes, pts = {}, []
-            for z, w in ((a, b), (b, a)):
-                S = cache.segment(z)
-                mn, _ = cache.minima(cle, z, kp)
-                peau = S.candidat & (S.corps < h)
-                dans = peau & (mn < seuil)
-                T_zw = inv(cache.T_ref(w)) @ S.T_ref
-                # marge au repos (pose de référence) d_B(T x) − d_A(x) : ≥ 0 = le point est attribué à A au repos
-                repos = cache._champs[w].lire(appliquer(T_zw, S.X)) - S.dA
-                if lecture == "attribuee":
-                    dans &= repos >= 0
-                P = appliquer(T_d_inv @ S.T_ref, S.X[dans])
-                pts.append(P)
-                fin = mn[dans]
-                # ce que la règle d'étendue recouvre des enveloppes PUBLIÉES (doc § 1.2 : « à vérifier, pas à supposer »)
-                propre = sum(tuple(int(v) for v in n) in gab[z] for n in S.idx[dans])
-                Y = appliquer(T_zw, S.X[dans])
-                autre = sum(tuple(int(v) for v in n) in gab[w] for n in np.rint(Y / h).astype(int))
-                cotes[z] = {"noeuds_peau": int(peau.sum()), "noeuds_zone": int(dans.sum()),
-                            "noeuds_zone_attribues_a_l_autre_au_repos": int((dans & (repos < 0)).sum()),
-                            "dans_enveloppe_publiee_propre": int(propre),
-                            f"dans_enveloppe_publiee_de_{w}": int(autre),
-                            "s_min_cm": round(float(fin.min()), 4) if len(fin) else None,
-                            "s_mediane_cm": round(float(np.median(fin)), 4) if len(fin) else None,
-                            "plages": ce.rle([tuple(int(v) for v in n) for n in S.idx[dans]]),
-                            "repere": f"os de {z} au repos, nœuds h·(i, j, k)"}
-            lectures[lecture] = {"cotes": cotes, "anneau": {
-                "lu_dans_le_repere_de": distal,
-                **anneau(np.concatenate(pts), art["segments"][distal]["carte"]["axe"],
-                         art["segments"][distal]["carte"]["noms_secteurs"])}}
-        out[zone] = {"paire": cle, "ddl": cache.specs[cle]["ddl"], "niveau_lu": kp,
-                     "poses_evaluees": cache.evaluees(cle, kp), **lectures}
+        k = kp if niveau is None else niveau
+        if not 0 <= k <= kp:
+            raise SystemExit(f"{zone} : niveau {k} demandé, le cache n'en porte que 0 à {kp} pour {cle}")
+        lectures = {lc: lire_zone(cache, art, zone, k, lc) for lc in LECTURES}
+        out[zone] = {"paire": cle, "ddl": cache.specs[cle]["ddl"], "niveau_lu": k, "niveau_publie": kp,
+                     "poses_evaluees": cache.evaluees(cle, k), "lecture_publiee": LECTURE_PUBLIEE, **lectures}
     return out
 
 
-def calculer(dossier_cache, temoin_cuisse=False) -> dict:
+def lire_zone(cache: Cache, art: dict, zone: str, k: int, lecture: str) -> dict:
+    """Une zone, lue au niveau k (minima des poses des niveaux ≤ k), dans une lecture."""
+    h, seuil = R["h_cm"], ce.seuil_fixe()
+    cle = cle_de_zone(zone)
+    a, b = paires_de(zone)
+    distal = DISTAL[zone]
+    T_d_inv = inv(cache.T_ref(distal))
+    gab = {x: ce.de_rle(art["segments"][x]["gabarit"]["plages"]) for x in (a, b)}
+    cotes, pts = {}, []
+    for z, w in ((a, b), (b, a)):
+        S = cache.segment(z)
+        mn, _ = cache.minima(cle, z, k)
+        peau = S.candidat & (S.corps < h)
+        dans = peau & (mn < seuil)
+        T_zw = inv(cache.T_ref(w)) @ S.T_ref
+        # marge au repos (pose de référence) d_B(T x) − d_A(x) : ≥ 0 = le point est attribué à A au repos
+        repos = cache._champs[w].lire(appliquer(T_zw, S.X)) - S.dA
+        if lecture == "attribuee":
+            dans &= repos >= 0
+        pts.append(appliquer(T_d_inv @ S.T_ref, S.X[dans]))
+        fin = mn[dans]
+        # ce que la règle d'étendue recouvre des enveloppes PUBLIÉES (doc § 1.2 : « à vérifier, pas à supposer »)
+        propre = sum(tuple(int(v) for v in n) in gab[z] for n in S.idx[dans])
+        Y = appliquer(T_zw, S.X[dans])
+        autre = sum(tuple(int(v) for v in n) in gab[w] for n in np.rint(Y / h).astype(int))
+        cotes[z] = {"noeuds_peau": int(peau.sum()), "noeuds_zone": int(dans.sum()),
+                    "noeuds_zone_attribues_a_l_autre_au_repos": int((dans & (repos < 0)).sum()),
+                    "dans_enveloppe_publiee_propre": int(propre),
+                    f"dans_enveloppe_publiee_de_{w}": int(autre),
+                    "s_min_cm": round(float(fin.min()), 4) if len(fin) else None,
+                    "s_mediane_cm": round(float(np.median(fin)), 4) if len(fin) else None,
+                    "plages": ce.rle([tuple(int(v) for v in n) for n in S.idx[dans]]),
+                    "repere": f"os de {z} au repos, nœuds h·(i, j, k)"}
+    return {"diagnostic": lecture != LECTURE_PUBLIEE, "cotes": cotes, "anneau": {
+        "lu_dans_le_repere_de": distal,
+        **anneau(np.concatenate(pts), art["segments"][distal]["carte"]["axe"],
+                 art["segments"][distal]["carte"]["noms_secteurs"])}}
+
+
+def largeurs_par_niveau(cache: Cache, art: dict) -> dict:
+    """Contrainte 5 : la largeur minimale de l'anneau publié des zones étroites (genou, coude), à chaque niveau que le
+    cache porte depuis le niveau 2, avec le secteur qui la réalise et la largeur de chaque secteur."""
+    out = {}
+    for zone in ZONES_ETROITES:
+        cle = cle_de_zone(zone)
+        niveaux = []
+        for k in range(NIVEAU_MIN_SUIVI, niveau_publie(art, cle) + 1):
+            an = lire_zone(cache, art, zone, k, LECTURE_PUBLIEE)["anneau"]
+            occupes = [s for s in an["secteurs"] if s["noeuds"]]
+            etroit = min(occupes, key=lambda s: (s["largeur_cm"], s["secteur"]))
+            deux = sorted(occupes, key=lambda s: (s["largeur_cm"], s["secteur"]))[:2]
+            niveaux.append({"k": k, "poses_evaluees": cache.evaluees(cle, k),
+                            "largeur_min_cm": etroit["largeur_cm"], "secteur": etroit["secteur"], "nom": etroit["nom"],
+                            "noeuds_du_secteur": etroit["noeuds"],
+                            "deux_plus_etroits": [{"secteur": s["secteur"], "nom": s["nom"], "largeur_cm": s["largeur_cm"],
+                                                   "noeuds": s["noeuds"]} for s in deux],
+                            "largeur_par_secteur_cm": [s.get("largeur_cm") for s in an["secteurs"]],
+                            "secteurs_vides": [s["secteur"] for s in an["secteurs"] if not s["noeuds"]]})
+        out[zone] = {"paire": cle, "lecture": LECTURE_PUBLIEE, "niveaux": niveaux}
+    return out
+
+
+def calculer(dossier_cache, temoin_cuisse=False, niveau=None) -> dict:
     art = json.loads(ARTEFACT_ENVELOPPES.read_text(encoding="utf-8"))
     cache = Cache(dossier_cache)
     rec = recouper(cache, art, temoin_cuisse)
@@ -422,10 +465,13 @@ def calculer(dossier_cache, temoin_cuisse=False) -> dict:
                      "peau": "candidat du segment (d_A ≥ 0, dans la silhouette) à moins de h sous la surface",
                      "coupure_axiale_cm": COUPURE_AXIALE_CM, "secteurs": R["secteurs"]},
            "cache": {"dossier": str(Path(dossier_cache)), "bundle_sha256": cache.meta.get("bundle_sha256")},
-           "recoupement": rec}
+           "recoupement": rec,
+           "lecture_publiee": LECTURE_PUBLIEE, "decision_lecture": DECISION_LECTURE,
+           "lectures_diagnostic": [lc for lc in LECTURES if lc != LECTURE_PUBLIEE]}
     if not rec["ok"]:
         return out
-    out["zones"] = zones(cache, art)
+    out["zones"] = zones(cache, art, niveau)
+    out["largeur_min_par_niveau"] = largeurs_par_niveau(cache, art)
     return out
 
 
@@ -434,11 +480,15 @@ def main(argv=None):
     p.add_argument("--cache", required=True, help="dossier env_cache d'un balayage (lu, jamais écrit)")
     p.add_argument("--ecrire", action="store_true", help=f"écrire {ARTEFACT.relative_to(RACINE)}")
     p.add_argument("--temoin-cuisse", action="store_true", help="recouper aussi cuisse.L au niveau 5 (plus long)")
+    p.add_argument("--niveau", type=int, help="lire les zones à ce niveau (≤ niveau publié de chaque paire) au lieu "
+                                              "du niveau publié ; incompatible avec --ecrire")
     a = p.parse_args(argv)
+    if a.niveau is not None and a.ecrire:
+        p.error("--niveau et --ecrire : l'artefact publié est lu au niveau publié de chaque paire")
     for flux in (sys.stdout, sys.stderr):
         if hasattr(flux, "reconfigure"):
             flux.reconfigure(encoding="utf-8")
-    out = calculer(a.cache, a.temoin_cuisse)
+    out = calculer(a.cache, a.temoin_cuisse, a.niveau)
     print(json.dumps(out["recoupement"], ensure_ascii=False, indent=1))
     if not out["recoupement"]["ok"]:
         print("RECOUPEMENT ÉCHOUÉ : ce cache n'est pas celui de l'artefact publié ; rien n'est écrit", file=sys.stderr)
@@ -447,12 +497,18 @@ def main(argv=None):
         zz = out["zones"][zone]
         z = zz[lecture]
         an = z["anneau"]
-        print(f"{zone} [{lecture}] ({zz['paire']}, niveau {zz['niveau_lu']}) : " +
+        etat = "PUBLIÉE" if lecture == LECTURE_PUBLIEE else "diagnostic"
+        print(f"{zone} [{lecture}, {etat}] ({zz['paire']}, niveau {zz['niveau_lu']}) : " +
               "; ".join(f"{c} {v['noeuds_zone']} nœuds (à l'autre au repos {v['noeuds_zone_attribues_a_l_autre_au_repos']}) " +
                         str({k: x for k, x in v.items() if k.startswith("dans_")}) for c, v in z["cotes"].items()) +
               f" ; tour complet {an['tour_complet']} ; fermé {an['ferme']} ; largeur {an['largeur_min_cm']} à "
               f"{an['largeur_max_cm']} cm ; secteurs vides {[t['secteur'] for t in an['trous'] if t['type'] == 'secteur vide']}"
               f" ; coupures axiales {sum(t['type'] == 'coupure axiale' for t in an['trous'])}")
+    for zone, zl in out["largeur_min_par_niveau"].items():
+        for n in zl["niveaux"]:
+            print(f"{zone} [{LECTURE_PUBLIEE}] niveau {n['k']} : largeur min {n['largeur_min_cm']} cm, secteur "
+                  f"{n['secteur']} {n['nom']} ({n['noeuds_du_secteur']} nœuds) ; deux plus étroits "
+                  f"{[(s['secteur'], s['largeur_cm']) for s in n['deux_plus_etroits']]} ; vides {n['secteurs_vides']}")
     if a.ecrire:
         ARTEFACT.write_text(json.dumps(out, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
         print(f"écrit : {ARTEFACT}")
