@@ -41,6 +41,7 @@ from fr3d.blender import exploration_dummy13 as ex  # noqa: E402
 from fr3d.blender import jambes as jb  # noqa: E402
 from fr3d.blender import scene_colonne_cou as scc  # noqa: E402
 from fr3d.blender import enveloppes_lancer as el  # noqa: E402  (taches_niveau, tranches_manquantes : sans bpy)
+from fr3d.blender.resultats_npz import NpzParesseux  # noqa: E402  (sans bpy : les .npz ne restent pas ouverts)
 from fr3d.blender import scene_epaule_poignet as sep  # noqa: E402
 from fr3d.checks import enveloppes as ce  # noqa: E402
 
@@ -890,7 +891,8 @@ class Resultats:
             fs = fichiers_niveau(dossier, cle, k)
             if not fs:
                 continue
-            self.niveaux[k] = [(json.loads(f.read_text(encoding="utf-8")), np.load(str(f)[:-5] + ".npz")) for f in fs]
+            self.niveaux[k] = [(json.loads(f.read_text(encoding="utf-8")), NpzParesseux(str(f)[:-5] + ".npz"))
+                               for f in fs]
             for meta, _ in self.niveaux[k]:
                 if ddl is not None and meta.get("ddl", ddl) != ddl:
                     raise SystemExit(f"{cle} : résultat calculé avec d'autres DDL ({meta.get('ddl')}) que la règle ({ddl})")
