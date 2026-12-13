@@ -1159,8 +1159,11 @@ Vue large du coude à 145°, sans la couche, chair posée rigidement avec son os
 contre chair, bleu = chair contre os, violet = les deux. Cycles CPU, 16 échantillons (le serveur n'a pas d'OpenGL :
 Workbench y plante). Couleurs lues dans les résultats de la passe, pas recalculées.
 
-- `content/rendus/FR3DV2-24-chair-coude/coude-145-laterale.png`
-- `content/rendus/FR3DV2-24-chair-coude/coude-145-anterieure.png`
+- `docs/FR3DV2-24-chair-coude-brutes/coude-145-laterale.png`
+- `docs/FR3DV2-24-chair-coude-brutes/coude-145-anterieure.png`
+
+Ce sont des vues de contrôle brutes, pas des planches publiées : elles ne sont donc pas sous `content/rendus/`, où
+toute image doit être une planche déclarée (`rendus.yaml`, contrôle `vues.controler`).
 
 Coût : 40 s (un processus). On y voit les plages rouges sur la face antérieure de l'avant-bras et du bras qui se
 replient l'une sur l'autre, et le bleu du fût de l'avant-bras au pli.
