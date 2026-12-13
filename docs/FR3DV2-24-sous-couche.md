@@ -276,6 +276,20 @@ entrera dans l'inventaire de la garde (`fr3d/checks/empreinte_b5.py`, `ossature.
 l'artefact** — pas de dérogation (`SANS_EMPREINTE_ATTENDU` est figée et vide). Cette passe n'écrit **aucun** artefact :
 aucun ne peut perdre `parametres.B5`.
 
+### Contrainte 5 — secteurs étroits du genou et du coude (décision de Pepper du 13/12/2026)
+
+L'anatomie est validée par Pepper. L'anneau est **très étroit côté rotule et olécrane** et **large au creux** : côté
+extension, la peau se tend au lieu de se plier, il n'y a donc pas de sous-couche large. Le genou n'est **pas** traité à
+part pour la lecture de l'étendue (§ 9.1 bis : lecture attribuée pour les quatre zones).
+
+> **Contrainte 5 — secteurs étroits du genou et du coude.** Sur les secteurs de la rotule et de l'olécrane, la passe
+> Blender mesure **M2 et M3 en flexion maximale** : c'est là que la rotule avance et qu'une pièce peut affleurer.
+> Si M2 échoue dans ces secteurs, on en reparle **avant** d'élargir quoi que ce soit. Aucun élargissement décidé par
+> une session.
+
+La largeur minimale de ces anneaux, à chaque niveau que porte le cache, est publiée dans
+`fr3d/articulations/zones_sous_couche.json` (`largeur_min_par_niveau`) ; chiffres au § 9.1 bis.
+
 ## 7. Conséquence arithmétique des constantes (pas une mesure)
 
 Le partage (« moitié chacune », § 1.2 de FR3DV2-24-enveloppes.md) donne à chaque côté d'un jeu `g` la place
@@ -318,6 +332,146 @@ la règle sont relus dans la table à chaque exécution).
    harmoniques, DQS, mesures M1 à M6 aux niveaux 2 et 3. Coût : à **mesurer** sur une zone (le coude : 1 DDL) avant de
    lancer les autres ; les zones à 3 DDL (aisselle, aine) ont, au niveau 3, le nombre de poses de leur paire en phase 1.
 3. **Le budget temps réel** (sommets par zone) : à fixer par Tony sur le chiffre publié par le point 2.
+
+## 9.1 bis Mesure — l'étendue des zones lue dans le cache (2026-12-13)
+
+Branche `fr3dv2-24-etendue-zones`, partie de `origin/main = 3793698`. **Aucun Blender, aucun balayage** : lecture du
+cache du balayage de FR3DV2-32 (`env_cache`, 20 090 résultats de tâches), jamais écrit. Module
+`fr3d/checks/zones_sous_couche.py` (le chemin du cache est un argument **obligatoire**), artefact
+`fr3d/articulations/zones_sous_couche.json`, tests `tests/test_zones_sous_couche.py`. Commande :
+
+    python -m fr3d.checks.zones_sous_couche --cache <…>/env_cache --ecrire --temoin-cuisse
+    python -m fr3d.checks.zones_sous_couche --cache <…>/env_cache --niveau 3     # lecture à un autre niveau
+
+`m = 0,175 cm` et le seuil `2 m = 0,35 cm` sont lus dans `REGLE` ; rien n'est modifié.
+
+### Le cache est celui de l'artefact publié — recoupé avant tout chiffre
+
+| recoupement (cache contre `enveloppes.json`) | publié | relu dans le cache |
+|---|---:|---:|
+| `cuisse.L`, nœuds au niveau 5 (historique de convergence, tous les voisins de la cuisse) | 6 365 | **6 365** |
+| gabarit de `tibia.L` (convergé, aucune prudence), nœud pour nœud | 6 712 | **6 712, plages identiques** |
+| poses évaluées par niveau des quatre paires (k0 à k3 ou k5) | ex. aine k5 : 2 415 011 | **identiques, les 20 niveaux** |
+| témoins par paire (aisselle 15, coude 13, aine 15, genou 10) | 53 | **53, mêmes poses, même ordre** |
+| poses de référence des six segments | — | écart max 5·10⁻⁷ (arrondi de l'artefact) |
+
+Les quatre paires réelles du cache sont `bras.L / thorax` (B2, 3 DDL, niveau 3), `avant_bras.L / bras.L` (B3, niveau 3),
+`bassin / cuisse.L` (C1, 3 DDL, niveau 5) et `cuisse.L / tibia.L` (C2, niveau 5) : ce sont les niveaux de l'artefact.
+Les fonctions de lecture recopient celles de `fr3d/blender/enveloppes.py` (qui importe `bpy`). Le gabarit de `tibia.L`
+refait nœud pour nœud prouve qu'elles lisent comme lui.
+
+### Ce qui est mesuré
+
+- **La peau** : les candidats d'un segment (`d_A ≥ 0`, dans la silhouette posée par `q_ref`) à moins de `h` sous la
+  surface. **L'anneau** : les nœuds de zone des deux côtés, ramenés au repos dans le repère de l'os du segment
+  **distal** (bras, avant-bras, cuisse, tibia). Ils sont lus sur l'axe de sa carte des épaisseurs (§ 5 de
+  FR3DV2-24-enveloppes.md) avec les mêmes 16 secteurs et les mêmes noms. `s` est la cote le long de cet axe depuis le
+  centre de l'articulation.
+- **La fermeture** : `tour_complet` = les 16 secteurs sont occupés. `ferme` = il existe un cycle de bandes, une par
+  secteur, dont chacune recouvre celle du secteur voisin (à `2 h` près). Une **coupure axiale** est un vide de plus de
+  `2 h` entre deux nœuds consécutifs d'un secteur, le long de l'axe.
+
+### Anomalie en tête : lue à la lettre, la zone n'est pas le complément des enveloppes
+
+Le § 1.2 définit la zone par « dans le **corps de A** et `s_AB < 2 m` ». Or le corps de A de la phase 1 est **toute la
+silhouette** posée sur A (§ 1.2 de FR3DV2-24-enveloppes.md). Les candidats de A couvrent donc aussi la chair de B à
+portée de A (`D = 16 cm`) : le mollet dans le repère de la cuisse, la paroi du thorax dans celui du bras. Ces points ont
+`s_AB < 0` dès le repos. Mesuré (lecture **littérale**) :
+
+| zone | nœuds de zone (A ; B) | dont attribués à l'autre os au repos | dans l'enveloppe **publiée de l'autre** segment |
+|---|---|---|---|
+| aisselle | bras 7 181 ; thorax 8 646 | 4 370 ; 3 443 | **1 316** (dans E_thorax) ; **537** (dans E_bras) |
+| coude | avant-bras 3 901 ; bras 3 916 | 3 105 ; 1 582 | **830** ; **234** |
+| aine | bassin 7 759 ; cuisse 6 856 | 3 944 ; 4 578 | 0 ; 0 |
+| genou | cuisse 2 550 ; tibia 3 634 | 1 746 ; 2 738 | **716** ; **805** |
+
+Dans trois zones sur quatre, la lecture littérale **revendique des points de peau qu'une enveloppe publiée accorde
+déjà à une coque**. C'est le chevauchement que le § 1.2 dit impossible avec `X = 2 m`. Son étendue est alors bornée par
+la portée du champ, pas par l'articulation (genou : ±17 cm dans les 16 secteurs). L'affirmation « avec `X = 2 m`, la zone
+est exactement le complément des enveloppes » est **réfutée pour cette lecture**. La règle n'est pas retouchée ici : la
+lecture à retenir est une **décision** (prise : voir plus bas).
+
+**Lecture attribuée.** On garde en plus la condition que le point soit attribué à A au repos (`d_B − d_A ≥ 0` à
+`q_ref`, « un point de chair appartient à l'os le plus proche », § 1.2 de la phase 1). Ni `m` ni le seuil ne changent.
+Dans cette lecture, **0 nœud** de zone ne tombe dans une enveloppe publiée, des deux côtés et dans les quatre zones.
+
+### Décision (Pepper, 13/12/2026) : la lecture attribuée est la lecture publiée
+
+**La lecture attribuée devient la lecture publiée**, pour les **quatre** zones, **genou compris**. Elle ajoute une
+seule condition, « le point est attribué à A au repos (`d_B − d_A ≥ 0` à la pose de référence) », à la définition du
+§ 1.2.
+
+**Raison.** La lecture littérale mesure la **portée du champ** (±17 cm), pas l'articulation. Elle empiète en outre sur
+l'enveloppe publiée de l'autre segment dans 3 zones sur 4 :
+
+| aisselle | coude | genou | aine |
+|---|---|---|---|
+| 1 316 + 537 | 830 + 234 | 716 + 805 | 0 |
+
+**La lecture littérale reste dans l'artefact, comme diagnostic seulement.** Elle y est marquée `diagnostic: true` ;
+l'artefact porte `lecture_publiee: "attribuee"`.
+
+La règle porte la décision : `LECTURE_PUBLIEE = "attribuee"` et `DECISION_LECTURE` dans
+`fr3d/checks/zones_sous_couche.py`. `tests/test_zones_sous_couche.py` (`DecisionDeLecture`) la fige : il échoue, en
+citant cette décision, si la lecture littérale redevient la lecture publiée ou si le marquage diagnostic disparaît.
+
+### Largeur minimale des zones étroites, à chaque niveau (contrainte 5, § 6)
+
+Lecture publiée, niveaux du cache depuis 2 (le coude n'a que les niveaux 0 à 3), lus par
+`largeurs_par_niveau` (`cache.minima(cle, s, k)`). La largeur est axiale, en cm (étendue totale du secteur).
+
+| zone | niveau | poses évaluées | largeur min | secteur (nœuds) | 2ᵉ plus étroit |
+|---|---:|---:|---:|---|---|
+| genou | 2 | 27 | **0,562 cm** | s3 médial-avant (4) | s13 latéral-avant, 0,600 cm (6) |
+| genou | 3 | 51 | **0,562 cm** | s3 médial-avant (4) | s13 latéral-avant, 0,600 cm (6) |
+| genou | 4 | 99 | **0,562 cm** | s3 médial-avant (4) | s13 latéral-avant, 0,600 cm (6) |
+| genou | 5 | 195 | **0,562 cm** | s3 médial-avant (4) | s13 latéral-avant, 0,600 cm (6) |
+| coude | 2 | 31 | **0,845 cm** | s12 latéral (9) | s11 latéral-arrière, 0,963 cm (6) |
+| coude | 3 | 59 | **0,845 cm** | s12 latéral (9) | s11 latéral-arrière, 0,963 cm (6) |
+
+Les chiffres du niveau publié sont **recoupés, pas recopiés** : ils sont égaux à ceux donnés par Pepper (genou s3
+0,562 et s13 0,600 ; coude s12 0,845 et s11 0,963). **La largeur minimale ne bouge à aucun niveau.** Les poses
+ajoutées de niveau en niveau (C2 et B3 : 1 DDL) ne changent ni le secteur le plus étroit ni sa largeur.
+
+**À noter pour la contrainte 5.** Les secteurs **les plus étroits** sont les **flancs** de la rotule (médial-avant s3,
+latéral-avant s13) et le côté **latéral** du coude (s11, s12). Ils ne sont pas pile dans l'axe de la rotule ou de
+l'olécrane. Dans l'axe, la largeur est de 8,8 cm au genou (s0, avant) et de 7,4 à 8,9 cm au coude (s7 à s9, arrière).
+La passe Blender devrait donc mesurer M2 et M3 sur les deux groupes de secteurs. C'est une observation, pas une
+décision.
+
+### Les anneaux (lecture publiée : attribuée)
+
+| zone | nœuds (A ; B) | 16 secteurs occupés | cycle fermé | bande du pli fermée | côté étroit (largeur du pli) | côté large |
+|---|---|---|---|---|---|---|
+| aisselle | bras 2 811 ; thorax 5 203 | oui | oui | non | médial 3 et 4 : 3,8 et 0,0 cm (îlots, coupures multiples) | médial-avant 2 : 61,5 cm ; latéral 11 à 14 : 16 à 18 cm |
+| coude | avant-bras 796 ; bras 2 334 | oui | oui | non | latéral 10 à 12 : **0,6 à 1,0 cm** (6 à 36 nœuds) | avant 0 à 3 : 10 à 29 cm |
+| aine | bassin 3 815 ; cuisse 2 278 | oui | oui | **oui** | médial-arrière 6 : 8,0 cm | avant / latéral / arrière : 26 à 29 cm |
+| genou | cuisse 804 ; tibia 896 | oui | oui | **oui** | médial-avant 3 et latéral-avant 13 : **0,6 cm** (4 à 6 nœuds) | arrière 7 à 9 : 29 à 31 cm |
+
+La forme attendue au § 1.2 est **confirmée** pour le genou et le coude : large au creux (creux poplité, pli du coude),
+presque nulle côté rotule ou olécrane, mais présente dans les 16 secteurs. L'aine est large tout autour (C1 à 3 DDL).
+Aucun **secteur vide** dans aucune zone, aucune des deux lectures. Le détail par secteur (bande, largeur, coupures, noms)
+est dans l'artefact.
+
+### Ce qui reste incertain (dit, pas réglé)
+
+1. **La lecture du « corps de A »** : **tranchée** le 13/12 par Pepper (ci-dessus). La lecture publiée est
+   l'attribuée ; la littérale est un diagnostic.
+2. **Les îlots** : même dans la lecture attribuée, des nœuds loin de l'articulation (aisselle jusqu'à `s` = 39 cm ;
+   coude jusqu'à 30 cm, au-delà du poignet) sont séparés de la bande du pli par des coupures axiales. L'attribution ne
+   compare que A et B ; un point plus proche d'un **troisième** segment (main, bassin) y reste. Le « cycle fermé »
+   peut passer par ces îlots. C'est pourquoi la « bande du pli » (celle qui contient `s = 0`, sinon la plus proche) est
+   publiée à part. Ce choix est **indicatif** : dans les secteurs médiaux de l'aisselle, elle tombe sur un îlot de
+   largeur nulle et la bande vraie n'est pas identifiable par cette règle.
+3. **La largeur est axiale**, en cm le long de l'axe du segment distal, pas géodésique sur la peau. Pour l'aisselle,
+   l'axe du bras décrit mal le côté thorax (la zone y descend sur la paroi).
+4. **La peau** est une couche de nœuds (profondeur `< h`) : la résolution est celle du gabarit (± `h/2`).
+5. **L'aine sans chevauchement même en lecture littérale** (0 nœud dans l'autre enveloppe) : mesuré, non expliqué
+   dans cette passe. Le gabarit publié de `cuisse.L` est retaillé par la règle prudente et les poses de la table (§ 7.9
+   de FR3DV2-24-enveloppes.md) ; c'est une piste, pas une preuve.
+6. **Côté droit** : non lu (miroir par X = 0, comme les enveloppes).
+7. **Les témoins des contraintes 1 et 2 bis** (§ 7) ne sont **pas** encore testés contre ces zones : ils sont sur la
+   main et la cuisse, hors des quatre paires. C'est à faire avec la lecture retenue.
 
 ## 10. Dette, nommée
 
