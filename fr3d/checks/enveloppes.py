@@ -33,7 +33,12 @@ REGLE = {
     "seuil_champ_p99_cm": 0.25,     # révision 5 : stabilité du champ, 99e centile de |s_k − s_{k−1}|
     "champ_suivi_bas_cm": -1.0,     # révision 5 bis : s lu dans [−1 cm ; plafond] (nœud figé en dessous, § 3.3)
     "ecart_decouplage_max": 0.01,   # révision 5, étape 2 : un segment qui bouge de plus de 1 % en volume arrête la passe
-    "borne_superieure": {"cuisse.L": 4},   # segment -> dernier niveau autorisé ; au-delà : statut « borne supérieure »
+    # FR3DV2-32 : cuisse.L passe de 4 à 5. Motif : le déplacement du pouce de FR3DV2-27 a porté le champ p99 de cuisse.L
+    # au dernier pas de 0,2499 à 0,2508 cm, au-dessus du seuil prudent 0,25 cm (un micron de marge avant, rien après) :
+    # le témoin B4_poignet/L/pronation n'était plus recoupé. Le p99 est le 99e centile de |s_k − s_{k−1}| AU DERNIER
+    # PAS : un niveau de plus le fait descendre. Aucun seuil ne bouge (seuil_champ_p99_cm, seuil_carte_cm, marge_fixe_cm,
+    # tau_cm inchangés) ; segment_affinage non plus.
+    "borne_superieure": {"cuisse.L": 5},   # segment -> dernier niveau autorisé ; au-delà : statut « borne supérieure »
     # … mais seulement avec une preuve de complétude écrite (correction de Pepper, § 3.7 point 3) : la carte la plus fine
     # MAJORE l'enveloppe, elle n'est pas sûre ; aucune preuve n'existe à ce jour
     "preuves_de_completude": {},
@@ -1442,18 +1447,17 @@ def controle_recoupement(art: dict, table: dict) -> tuple[list[str], list[str]]:
     return lignes, err
 
 
-# FR3DV2-27 -> FR3DV2-32 « Rejouer les enveloppes après FR3DV2-27 (balayage complet, cache réutilisé) » : ÉCHEC ATTENDU,
-# un seul témoin, nommé. Les paramètres du pouce de la clôture de FR3DV2-27 (butées de CMC 35 / 18, neutre 31,7 / 22,3°,
-# orientation axiale 21°, cmc[0] 2,0) ont déplacé la main ; la table des dégagements régénérée (69285a7) porte ce témoin,
-# que enveloppes.json (calculé avant) ne recoupe pas. Rejeu restreint tenté (enveloppes_lancer --segments main.L,
-# doigts.L,main.R,doigts.R --reutiliser, prep identique hors de ces sites) : l'assemblage REFUSE — cuisse.L, champ p99
-# 0,2499 -> 0,2508 cm au dernier pas, au-dessus du seuil 0,25 de la règle prudente (§ 3.9), aucun statut admis. Le seuil
-# ne bouge pas : la reprise appartient à FR3DV2-32 (balayage complet, puis décision sur cuisse.L).
-TEMOINS_NON_RECOUPES_ATTENDUS = {
-    ("B4_poignet/L/pronation/FR2_sq_main_pouce_cmc_manchon.L / FR2_sq_hanche_coque_haut.L", "fixe"):
-        "FR3DV2-32 (enveloppes à rejouer après le déplacement du pouce de FR3DV2-27 ; rejeu restreint refusé : cuisse.L "
-        "champ p99 0,2508 > 0,25 cm)",
-}
+# FR3DV2-27 -> FR3DV2-32 « Rejouer les enveloppes après FR3DV2-27 (balayage complet, cache réutilisé) » : SORTIE —
+# plus aucun échec attendu déclaré ici. Ce dictionnaire nommait un seul témoin,
+# `B4_poignet/L/pronation/FR2_sq_main_pouce_cmc_manchon.L / FR2_sq_hanche_coque_haut.L` : les paramètres du pouce de
+# FR3DV2-27 (butées de CMC 35 / 18, neutre 31,7 / 22,3°, orientation axiale 21°, cmc[0] 2,0) avaient porté le champ p99
+# de cuisse.L du pas 3 → 4 de 0,2499 à 0,2508 cm, au-dessus du seuil 0,25 de la règle prudente (§ 3.9), et l'artefact
+# d'alors ne le recoupait pas. Le balayage complet de FR3DV2-32 (niveaux 4 ET 5, 8 069 tâches, 404 103,7 s de calcul,
+# 2026-12-12/13) fait tomber ce p99 à 0,0713 cm au pas 4 → 5 : cuisse.L converge (carte 0,15 cm), l'artefact régénéré
+# recoupe le témoin, et le marqueur est retiré (FR3DV2-32, artefact du 2026-12-13). Le mécanisme reste : un dictionnaire
+# NON VIDE nomme des témoins admis non recoupés (« ÉCHEC ATTENDU »), et tout autre manquant reste une erreur. Y remettre
+# une entrée demande de la justifier ici, avec sa mesure et la condition de sortie.
+TEMOINS_NON_RECOUPES_ATTENDUS = {}
 
 
 def controle_surfacique(art: dict, arret: dict | None = None) -> tuple[list[str], list[str]]:

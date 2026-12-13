@@ -347,6 +347,17 @@ ci-dessus ne tranchait pas quatre points ; ils le sont ici, avant de lire le moi
    bout. Sa convergence est jugée entre les niveaux 3 et 4. **Nombre d'essais : un, et un seul calcul** ; s'il échoue
    pour une cause technique (tâche en erreur), il est relancé une fois sur la même hypothèse, jamais avec d'autres
    paramètres. Le niveau 5 (≤ 0,75°, 2,7 millions de poses par paire) n'est pas tenté.
+   *FR3DV2-32 — ligne de cuisse.L, à jour (artefact du 2026-12-13).* La **borne passe de 4 à 5**
+   (`REGLE["borne_superieure"]`) : après le déplacement du pouce de FR3DV2-27, le champ p99 du pas 3 → 4 valait
+   0,2499 → **0,2508 cm**, au-dessus du seuil prudent 0,25 cm (§ 3.9), et le témoin `B4_poignet/L/pronation`
+   (`FR2_sq_main_pouce_cmc_manchon.L / FR2_sq_hanche_coque_haut.L`) n'était plus recoupé. Le **balayage complet des
+   niveaux 4 et 5** (source : FR3DV2-32, 8 069 / 8 069 tâches, `erreurs: []`, 404 103,7 s de calcul, 2026-12-12/13 ;
+   calcul payé, non relancé) donne, k1 → k5, `champ_p99_cm` = 1,5173 / 1,0668 / 0,5368 / **0,2508** / **0,0713 cm** :
+   au pas 4 → 5 le champ tombe à **0,0713 cm** (≤ 0,25) et la carte ne varie plus que de 0,15 cm (≤ 0,25), donc
+   cuisse.L est **`convergé`**, le témoin de pronation est recoupé et le marqueur d'échec attendu est **retiré**
+   (`TEMOINS_NON_RECOUPES_ATTENDUS = {}`). Aucun seuil ne bouge, `segment_affinage` non plus. L'essai passe par
+   **chaque** niveau jusqu'à la borne (4 puis 5) : le lanceur calcule les niveaux manquants (un niveau ne porte que ses
+   poses nouvelles) et l'assemblage juge le dernier pas 4 → 5, pas 3 → 5. Coût mesuré et clôture : § 7.8 et § 7.9.
 4. **`main.L`** reste dans l'artefact avec son gabarit et sa carte calculés comme pour les autres segments, mais statut
    `reporté` : rien n'en est publié dans la vue, et ses chiffres ne sont pas une enveloppe.
 
@@ -1258,3 +1269,72 @@ une, est dans l'artefact : `segments.<segment>.poses_hors_balayage.entrees` et
 | 230 | B4_poignet/R/extension+inclinaison_radiale/FR2_sq_main_pouce_ip_joue_c.R / D13_chest | doigts.R / thorax | thorax | 2 | paire hors zones de compression | — | 0 | — (0 nœud) |
 | 231 | B4_poignet/R/flexion/FR2_sq_main_pouce_mcp_joue_r.R / FR2_sq_lombaire_r4_couronne | doigts.R / thorax | thorax | 2 | paire hors zones de compression | — | 0 | — (0 nœud) |
 | 232 | B4_poignet/R/inclinaison_radiale/FR2_sq_main_pouce_ip_joue_r.R / D13_chest | doigts.R / thorax | thorax | 2 | paire hors zones de compression | — | 0 | — (0 nœud) |
+
+### 7.8 FR3DV2-32 — essai de cuisse.L au niveau 5 : coût mesuré, calcul arrêté (2026-12-12)
+
+**Pourquoi.** Après le déplacement du pouce de FR3DV2-27, le p99 du pas 3 → 4 de cuisse.L vaut 0,2508 cm (0,2499 avant),
+au-dessus du seuil prudent 0,25 cm : l'assemblage refuse, et le témoin `B4_poignet/L/pronation`
+(`FR2_sq_main_pouce_cmc_manchon.L / FR2_sq_hanche_coque_haut.L`) reste non recoupé. Levier retenu : la borne de
+cuisse.L passe de 4 à 5 (§ 3.7, note FR3DV2-32), sans toucher à aucun seuil.
+
+**Deux défauts corrigés avant tout calcul.** (1) Le lanceur ne calculait que le niveau nommé : avec la borne 5, un
+balayage neuf n'aurait eu aucune pose du niveau 4 (un niveau ne porte que ses poses nouvelles), et les minima du niveau 5
+auraient eu un trou. Il calcule désormais tous les niveaux manquants jusqu'à la borne (`niveaux_essai`). (2)
+L'assemblage ne faisait qu'un instantané, au niveau nommé : le dernier pas aurait été 3 → 5, pas 4 → 5. Il passe
+désormais par chaque niveau (4 puis 5).
+
+**Cache.** Nouveau cache ; le `prep` refait est identique **sur tous les sites, cuisse.L compris**
+(`comparer_prep(..., set())` : aucun écart) au cache du rejeu main/doigts de FR3DV2-27, dont les 3 952 résultats sont
+liés (niveaux 0 à 4 de cuisse.L compris) ; plan identique (42 paires retenues, 30 au niveau 3). Lanceur :
+`--segments cuisse.L --reutiliser <ce cache>`, 12 processus.
+
+**Essai sur les 20 premières tâches terminées.** 42,8 s par tâche (39,9 à 50,8), 2 000 poses par tâche, 21,4 ms par
+pose. Le niveau 5 compte **8 069 tâches** (16,1 millions de poses : 1 169 par paire A1, 1 054 pour `bassin / cuisse.L`,
+1 pour le genou), 7,8 fois le niveau 4 (1 030 tâches, 32 110 s de calcul dans le cache source). Estimation : **240 800
+à 345 100 s de calcul (67 à 96 h), soit 5,6 à 8,0 h murales à 12 processus** (pondéré par le coût du lanceur / moyenne
+simple ; l'ancre du niveau 4, 31 s par tâche, donne 5,8 h). Au-dessus du budget de 3 h : **calcul arrêté** après 82
+tâches (3 503 s de calcul), toutes valides ; le lanceur reprend là où il s'est arrêté.
+
+**Ce qui reste.** cuisse.L n'est pas réassemblée, `enveloppes.json` n'est pas régénéré, le témoin reste en échec
+attendu (marqueur FR3DV2-32 en place). Le niveau 5 entier demande une session de 6 à 8 h murales (ou plus de
+processus), ou un autre levier.
+
+### 7.9 FR3DV2-32 — niveau 5 terminé, artefact posé, témoin recoupé (2026-12-13)
+
+Le balayage du niveau 5 a été **terminé** (la session de 6 à 8 h annoncée au § 7.8, faite) : **8 069 / 8 069 tâches**,
+`erreurs: []`, `durees.niveaux_s = 404 103,7 s`. Aucun calcul n'a été relancé pour poser l'artefact : `enveloppes.json`
+est écrit à partir du résultat de ce balayage, borne `cuisse.L = 5` appliquée.
+
+**Verdict de cuisse.L, pas 4 → 5, au seuil fixe** (m = 0,175 cm, seuil 0,35 cm) :
+
+| `champ_p99_cm` | k1 | k2 | k3 | k4 (pas 3 → 4) | k5 (pas 4 → 5) |
+|---|---:|---:|---:|---:|---:|
+| valeur (cm) | 1,5173 | 1,0668 | 0,5368 | **0,2508** | **0,0713** |
+
+Le pas qui juge est 4 → 5 : p99 **0,0713 cm** ≤ 0,25, carte **0,15 cm** ≤ 0,25 → **`convergé`**, prudence
+`retraits hors balayage` (volume publié 795,6 cm³ à la grille du niveau 5, contre 806,1 cm³ au niveau 4). Le témoin
+`B4_poignet/L/pronation/FR2_sq_main_pouce_cmc_manchon.L / FR2_sq_hanche_coque_haut.L` est **recoupé** (segment cuisse.L,
+cm 25,9293, épaisseur 0,0) : le marqueur `TEMOINS_NON_RECOUPES_ATTENDUS` est retiré, et `controle_recoupement` rend
+218 témoins de la table sur un segment calculé, **0 contradiction, 0 manquant**.
+
+**Les quatre valeurs de B5 ne bougent pas** (une géométrie n'a pas changé, seule une enveloppe de distance) : pince
+**66,5°** (face à face, exacte), recouvrement pouce / auriculaire **1,191 cm sur 88 / 88**, pose 2 contact **0,0443 cm**
+(P1 51,89°), poing **0 / 7 021** paires pénétrantes (croisement annulaire / auriculaire 0 cm).
+
+**Écarts hors cuisse.L, mesurés et attribués.** L'artefact versionné datait de 82dd8ae (`enveloppes.json` régénéré
+avant le § 30 de FR3DV2-27) : le rejeu reprend donc aussi les conséquences du déplacement du pouce de FR3DV2-27 et de la
+table des dégagements réécrite (69285a7). Ils sont listés ici, chiffrés, et non corrigés :
+
+- `segments.thorax` : volume publié **4 535,5 → 4 539,6 cm³** (+0,09 %), **33 nœuds retirés en moins** — la seule
+  différence est le retrait `B4_poignet/*/flexion/FR2_sq_main_pouce_bout.* / FR2_sq_lombaire_r4_couronne` (le bout du
+  pouce a bougé) ; le jeu retiré du nouveau calcul est inclus dans l'ancien (A ⊃ B, 33 nœuds de moins, 0 de plus) ;
+- `segments.main.L.convergence` : champ p99 du niveau 1 **0,3102 → 0,308 cm**, du niveau 2 **0,3225 → 0,3191 cm** ;
+- `recoupement` : 22 témoins portant une pièce `FR2_sq_main_pouce_*` changent de `cm` (les autres sont identiques) ;
+- `paires` : aucune paire hors cuisse.L ne change de `temoins`, de `niveaux` ni de `retenue` ; trois paires changent
+  leur `marge_min_criblage_cm` de moins de 0,0033 cm (`bassin / doigts.L` et `bassin / doigts.R` 1,5382 → 1,535 ;
+  `doigts.L / main.L` −0,1933 → −0,1937), très loin du crible de 4 cm : aucune ne change de sort ; une paire
+  (`bassin / doigts.L`) voit ses 8 témoins **réordonnés** (même ensemble, indices permutés) ;
+- `ossature_points/doigts.L` et `.R` : **57 → 55** points (échantillonnage à 2 cm de la surface des doigts, qui a
+  changé au § 30 de FR3DV2-27).
+
+Aucun de ces écarts ne touche un seuil, une butée du pouce (25 / 17), la pince, `segment_affinage` ou la géométrie.

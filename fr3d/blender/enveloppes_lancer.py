@@ -57,13 +57,16 @@ def blender(args, log):
 
 def taches_niveau(cin, ref, specs, cles_niveaux):
     out = []
+    n_de = {}   # (DDL, k) -> nombre de poses nouvelles : des paires partagent leurs DDL (cuisse.L : 7 paires sur A1)
     for cle, niveaux in sorted(cles_niveaux.items()):
         sp = specs[cle]
         ids = sp["ddl"]
         arts = ce.articulations_du_chemin(cin, ids)
         poids = 0.3 + LOURDS.get(sp["a"], 1.0) + LOURDS.get(sp["b"], 1.0)
         for k in niveaux:
-            n = len(ce.poses_nouvelles(ids, cin.ddls, k, ref["q"], arts))
+            if (tuple(ids), k) not in n_de:
+                n_de[(tuple(ids), k)] = len(ce.poses_nouvelles(ids, cin.ddls, k, ref["q"], arts))
+            n = n_de[(tuple(ids), k)]
             for t in range(max(1, math.ceil(n / TRANCHE))):
                 out.append({"type": "niveau", "cle": cle, "k": k, "tranche": t, "debut": t * TRANCHE,
                             "fin": min(n, (t + 1) * TRANCHE), "cout": poids * max(1, min(n, (t + 1) * TRANCHE) - t * TRANCHE)})
@@ -160,8 +163,31 @@ def reprendre_resultats(ancien: Path, nouveau: Path, specs: dict, segments: set)
     return len(hors), n
 
 
+def niveaux_essai(plan: dict, specs: dict, plan0: dict, bornes: dict) -> dict:
+    """FR3DV2-32 : niveaux de l'essai de la règle d'arrêt, par paire retenue d'un segment borné : TOUS les niveaux
+    jusqu'à la borne qui ne sont pas déjà au plan (borne 5 : le 4 et le 5), pas la seule borne — un niveau ne porte que
+    ses poses nouvelles (niveaux emboîtés) et l'assemblage passe par chacun. Les tâches déjà faites (fichier présent)
+    sont ensuite sautées par `executer`."""
+    essai = {}
+    for s, k in bornes.items():
+        for c in plan["retenues"]:
+            if s in (specs[c]["a"], specs[c]["b"]):
+                deja = set(plan0[c]) | ({3} if c in plan["niveau3"] else set())
+                essai.setdefault(c, set()).update(kk for kk in range(k + 1) if kk not in deja)
+    return {c: sorted(v) for c, v in essai.items()}
+
+
 def nom_fichier(cle):
     return cle.replace(" / ", "__").replace(".", "_")
+
+
+def tranches_manquantes(resultats, taches: list[dict]) -> list[str]:
+    """FR3DV2-32 — garde de l'assemblage : les tâches de niveau attendues (`taches_niveau`, donc max(1, ⌈n / TRANCHE⌉)
+    tranches numérotées 0..n−1 par niveau) dont le fichier de résultat manque, « paire niveau k tranche t ». Un niveau
+    n'est complet qu'avec TOUTES ses tranches : une seule suffit à l'enregistrer dans `Resultats.niveaux`, et le p99
+    serait alors calculé sur une partie des poses sans le dire."""
+    return [f"{t['cle']} niveau {t['k']} tranche {t['tranche']}" for t in taches
+            if not (Path(resultats) / f"{nom_fichier(t['cle'])}__k{t['k']}__t{t['tranche']}.json").is_file()]
 
 
 def main():
@@ -219,11 +245,7 @@ def main():
     executer(taches_niveau(cin, meta["ref"], specs, {c: [3] for c in plan["niveau3"] if 3 not in plan0[c]}), a, "niveau3")
     # essai de la règle d'arrêt (révision 5, § 3.7) : le niveau nommé pour les paires retenues du segment nommé, de son
     # côté seulement (enveloppes.faire_tache) ; le raffinement spatial (§ 3.6) n'est plus refait (révision 5, point 4)
-    essai = {}
-    for s, k in ce.REGLE["borne_superieure"].items():
-        for c in plan["retenues"]:
-            if s in (specs[c]["a"], specs[c]["b"]):
-                essai.setdefault(c, []).append(k)
+    essai = niveaux_essai(plan, specs, plan0, ce.REGLE["borne_superieure"])
     executer(taches_niveau(cin, meta["ref"], specs, essai), a, "essai")
     if a.jusqu_a == "essai":
         journal(f"essai fait — durée totale {time.time() - t_debut:.0f} s")

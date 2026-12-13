@@ -40,6 +40,8 @@ from fr3d.articulations import b5_main as B5  # noqa: E402
 from fr3d.blender import exploration_dummy13 as ex  # noqa: E402
 from fr3d.blender import jambes as jb  # noqa: E402
 from fr3d.blender import scene_colonne_cou as scc  # noqa: E402
+from fr3d.blender import enveloppes_lancer as el  # noqa: E402  (taches_niveau, tranches_manquantes : sans bpy)
+from fr3d.blender.resultats_npz import NpzParesseux  # noqa: E402  (sans bpy : les .npz ne restent pas ouverts)
 from fr3d.blender import scene_epaule_poignet as sep  # noqa: E402
 from fr3d.checks import enveloppes as ce  # noqa: E402
 
@@ -889,7 +891,8 @@ class Resultats:
             fs = fichiers_niveau(dossier, cle, k)
             if not fs:
                 continue
-            self.niveaux[k] = [(json.loads(f.read_text(encoding="utf-8")), np.load(str(f)[:-5] + ".npz")) for f in fs]
+            self.niveaux[k] = [(json.loads(f.read_text(encoding="utf-8")), NpzParesseux(str(f)[:-5] + ".npz"))
+                               for f in fs]
             for meta, _ in self.niveaux[k]:
                 if ddl is not None and meta.get("ddl", ddl) != ddl:
                     raise SystemExit(f"{cle} : résultat calculé avec d'autres DDL ({meta.get('ddl')}) que la règle ({ddl})")
@@ -1769,22 +1772,31 @@ def mode_final(a):
 
     # --- essai de la règle d'arrêt (révision 5, § 3.7) : le niveau de l'essai pour les paires retenues des segments
     # nommés (« borne_superieure »), de leur côté seulement ; l'autre bout garde son niveau
+    # FR3DV2-32 : l'essai passe par CHAQUE niveau entre le dernier niveau du plan et le niveau nommé (borne 5 : niveaux 4
+    # puis 5), pour que le p99 du dernier pas soit bien |s_k − s_{k−1}| et que les minima du niveau k contiennent toutes
+    # les poses des niveaux emboîtés (un niveau ne porte que ses poses nouvelles)
     essais = {}
     for s, k_essai in sorted(R["borne_superieure"].items()):
         paires = sorted(c for c in plan["retenues"] if s in (specs[c]["a"], specs[c]["b"]))
-        manquent = [c for c in paires if res[c].kmax() < k_essai]
+        # chaque TRANCHE de chaque niveau 0..k_essai, comptée comme le lanceur la crée (un niveau dont une seule tranche
+        # existe figure déjà dans res[c].niveaux : ce n'était pas une preuve de complétude)
+        attendues = el.taches_niveau(cin, ref, specs, {c: range(k_essai + 1) for c in paires})
+        manquent = el.tranches_manquantes(a.resultats, attendues)
         if manquent:
-            raise SystemExit(f"{s} : résultats du niveau {k_essai} (essai de la règle d'arrêt) manquants : {manquent[:5]}")
+            raise SystemExit(f"{s} : essai de la règle d'arrêt, {len(manquent)} tranche(s) manquante(s) des niveaux 0 "
+                             f"à {k_essai} : {manquent[:5]}")
         essais[s] = {"k": k_essai, "paires": paires}
-        k_de = {c: (lambda z, c=c, s=s, k_essai=k_essai, f=k_de[c]: k_essai if (z == s and c in paires) else f(z))
-                for c in specs}
-        charger(k_de)
-        e0, e, champs[s] = instantanes_segment(ctx, s, k_essai, axes, sil, sites, champs[s])
-        hist_plan[s].append(e0)
-        hist[s].append(e)
-        ok, dv, dt = ce.converge(hist[s])
-        journal(f"  {s} niveau {k_essai} (essai) : {e['noeuds']} nœuds ; variation {dv:.4%} / carte {dt:.3f} cm / "
-                f"champ p99 {e.get('champ_p99_cm')} cm")
+        k_base = k_de
+        for kk in range(hist[s][-1]["k"] + 1, k_essai + 1):
+            k_de = {c: (lambda z, c=c, s=s, kk=kk, f=k_base[c]: kk if (z == s and c in paires) else f(z))
+                    for c in specs}
+            charger(k_de)
+            e0, e, champs[s] = instantanes_segment(ctx, s, kk, axes, sil, sites, champs[s])
+            hist_plan[s].append(e0)
+            hist[s].append(e)
+            ok, dv, dt = ce.converge(hist[s])
+            journal(f"  {s} niveau {kk} (essai, borne {k_essai}) : {e['noeuds']} nœuds ; variation {dv:.4%} / carte "
+                    f"{dt:.3f} cm / champ p99 {e.get('champ_p99_cm')} cm")
         if a.certifier == s:
             certifier(ctx, plan, res, s, k_essai, {s: set(paires)}, axes, sil, sites, str(dossier_preuves / f"{s}.json"))
             return

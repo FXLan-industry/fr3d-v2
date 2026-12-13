@@ -51,7 +51,7 @@ class Regle(unittest.TestCase):
             self.assertAlmostEqual(float(m.group(1).replace(",", ".").replace("−", "-")), v, msg=motif)
         self.assertEqual(ce.marge(), 0.175)
         self.assertEqual(ce.seuil_fixe(), 0.35)
-        self.assertEqual(R["borne_superieure"], {"cuisse.L": 4})   # un seul essai, le niveau 4 (§ 3.7)
+        self.assertEqual(R["borne_superieure"], {"cuisse.L": 5})   # un seul segment ; niveau 5 depuis FR3DV2-32 (§ 3.7)
         self.assertIn("main.L", R["reportes"])
 
     def test_statuts(self):
@@ -61,8 +61,8 @@ class Regle(unittest.TestCase):
         bouge = copy.deepcopy(conv)
         bouge[1]["champ_p99_cm"] = 0.3
         self.assertIsNone(ce.statut("tibia.L", bouge))
-        self.assertIsNone(ce.statut("cuisse.L", bouge))             # pas à son essai (niveau 4)
-        bouge[1]["k"] = 4
+        self.assertIsNone(ce.statut("cuisse.L", bouge))             # pas à son essai (niveau 5)
+        bouge[1]["k"] = 5
         self.assertIsNone(ce.statut("cuisse.L", bouge))             # à son essai, mais sans preuve de complétude
         with _preuve("cuisse.L"):
             self.assertEqual(ce.statut("cuisse.L", bouge), "borne supérieure")
@@ -481,7 +481,7 @@ class RougeConvergence(unittest.TestCase):
     def test_borne_superieure_de_la_cuisse_a_son_essai(self):
         a = art_jouet()
         nv = a["segments"]["cuisse.L"]["convergence"]["niveaux"]
-        nv.append({"k": 4, "volume_cm3": 26.0, "entame_noeuds": 20, "noeuds": 200, "carte": _carte(1.6),
+        nv.append({"k": 5, "volume_cm3": 26.0, "entame_noeuds": 20, "noeuds": 200, "carte": _carte(1.6),
                    "champ_p99_cm": 0.6})
         a["segments"]["cuisse.L"]["statut"] = "borne supérieure"
         # sans preuve de complétude (correction de Pepper) : rouge, la carte la plus fine n'est pas sûre
@@ -763,39 +763,35 @@ class RougeRecoupement(unittest.TestCase):
         a = art_jouet()
         self.assertTrue(any("non recoupé" in e for e in ce.controle_recoupement(a, table)[1]))
 
-    # FR3DV2-32 : un seul témoin non recoupé attendu, nommé ; tout autre reste rouge ; recoupé = succès inattendu
-    def test_marqueur_fr3dv2_32_designe_un_temoin_de_la_table(self):
-        table = json.loads((RACINE / "fr3d/articulations/degagements.json").read_text(encoding="utf-8"))
-        self.assertEqual(len(ce.TEMOINS_NON_RECOUPES_ATTENDUS), 1)
-        for c in ce.TEMOINS_NON_RECOUPES_ATTENDUS:
-            self.assertIn(c, ce.entrees_recoupement(table))
+    # FR3DV2-32 : plus aucun échec attendu déclaré. Le mécanisme reste (un dictionnaire NON VIDE nomme des témoins
+    # admis non recoupés) ; le ré-ouvrir sans mesure est un défaut. La preuve de sortie du témoin de pronation est faite
+    # sur l'artefact versionné (Artefact.test_temoin_de_pronation_recoupe_fr3dv2_32).
+    def test_marqueur_fr3dv2_32_retire(self):
+        self.assertEqual(ce.TEMOINS_NON_RECOUPES_ATTENDUS, {})
 
-    def test_marqueur_fr3dv2_32_seul_le_temoin_nomme_est_attendu(self):
-        (c,) = ce.TEMOINS_NON_RECOUPES_ATTENDUS
-        table = {"table": {}}
+    def test_echec_attendu_nomme_et_tout_autre_manquant_reste_une_erreur(self):
+        c = ("autre/L/x/p / q", "fixe")
         a = art_jouet()
-        orig = ce.entrees_recoupement
-        try:
-            ce.entrees_recoupement = lambda t: [c, ("autre/L/x/p / q", "fixe")]
-            lignes, err = ce.controle_recoupement(a, table)
-            self.assertTrue(any("ÉCHEC ATTENDU" in x and "FR3DV2-32" in x for x in lignes))
-            self.assertEqual(len(err), 1)
-            self.assertIn("1 témoin(s) de la table non recoupé(s)", err[0])
-            self.assertIn("autre/L/x/p / q", err[0])
-        finally:
-            ce.entrees_recoupement = orig
-
-    def test_marqueur_fr3dv2_32_recoupe_est_un_succes_inattendu(self):
-        (c,) = ce.TEMOINS_NON_RECOUPES_ATTENDUS
-        a = art_jouet()
-        a["recoupement"]["entrees"] = list(a["recoupement"].get("entrees", [])) + [
-            {"cle": c[0], "role": c[1], "segment": "hors_gabarit", "epaisseur_cm": None, "moitie_cm": 1.0, "cm": 2.0}]
         orig = ce.entrees_recoupement
         try:
             ce.entrees_recoupement = lambda t: [c]
+            ce.TEMOINS_NON_RECOUPES_ATTENDUS = {c: "test"}
+            lignes, err = ce.controle_recoupement(a, {"table": {}})
+            self.assertTrue(any("ÉCHEC ATTENDU" in x for x in lignes))
+            self.assertEqual(err, [])
+            ce.entrees_recoupement = lambda t: [c, ("encore/L/y/p / q", "fixe")]
+            _, err = ce.controle_recoupement(a, {"table": {}})
+            self.assertEqual(len(err), 1)
+            self.assertIn("1 témoin(s) de la table non recoupé(s)", err[0])
+            # un témoin nommé qui EST recoupé est un succès inattendu : le marqueur doit être retiré
+            a["recoupement"]["entrees"] = list(a["recoupement"].get("entrees", [])) + [
+                {"cle": c[0], "role": c[1], "segment": "hors_gabarit", "epaisseur_cm": None,
+                 "moitie_cm": 1.0, "cm": 2.0}]
+            ce.entrees_recoupement = lambda t: [c]
             err = ce.controle_recoupement(a, {"table": {}})[1]
-            self.assertTrue(any("succès inattendu" in e and "FR3DV2-32" in e for e in err), err)
+            self.assertTrue(any("succès inattendu" in e for e in err), err)
         finally:
+            ce.TEMOINS_NON_RECOUPES_ATTENDUS = {}
             ce.entrees_recoupement = orig
 
 
@@ -818,6 +814,31 @@ class Artefact(unittest.TestCase):
         self.assertEqual(self.art["erreurs"], [])
         self.assertLess(self.art["concordance_cinematique"]["ecart_max"], ce.TOLERANCE_CINEMATIQUE_CM)
         self.assertGreater(self.art["verification_exacte"]["distance_min_cm"], 0.0)
+
+    def test_temoin_de_pronation_recoupe_fr3dv2_32(self):
+        """FR3DV2-32 : `B4_poignet/L/pronation/…cmc_manchon.L / …hanche_coque_haut.L` était l'échec attendu (cuisse.L,
+        champ p99 0,2508 cm au pas 3 → 4, au-dessus de 0,25). Au niveau 5 le p99 tombe à 0,0713 cm (carte 0,15 cm) :
+        cuisse.L converge, le témoin est recoupé et le marqueur retiré. Preuve directe sur l'artefact versionné, et non
+        sur la présence d'une entrée dans le dictionnaire."""
+        c = ("B4_poignet/L/pronation/FR2_sq_main_pouce_cmc_manchon.L / FR2_sq_hanche_coque_haut.L", "fixe")
+        cles = {(r["cle"], r["role"]) for r in self.art["recoupement"]["entrees"]}
+        self.assertIn(c, cles)
+        self.assertNotIn(c, ce.TEMOINS_NON_RECOUPES_ATTENDUS)
+        table = json.loads((RACINE / "fr3d/articulations/degagements.json").read_text(encoding="utf-8"))
+        self.assertEqual(ce.controle_recoupement(self.art, table)[1], [])
+
+    def test_cuisse_L_converge_au_niveau_5(self):
+        """FR3DV2-32 : le niveau 5 est publié et juge le pas 4 → 5 ; le p99 (0,0713 cm) et la carte (0,15 cm) sont
+        sous les seuils, la borne est 5 et le statut est `convergé`."""
+        seg = self.art["segments"]["cuisse.L"]
+        nv = seg["convergence"]["niveaux"]
+        self.assertEqual([n["k"] for n in nv][-2:], [4, 5])
+        self.assertAlmostEqual(nv[-2]["champ_p99_cm"], 0.2508, places=4)     # pas 3 → 4 : la cause de la borne
+        self.assertAlmostEqual(nv[-1]["champ_p99_cm"], 0.0713, places=4)     # pas 4 → 5 : ce qui fait converger
+        self.assertLessEqual(seg["convergence"]["variation_carte_cm"], ce.REGLE["seuil_carte_cm"])
+        self.assertEqual(seg["statut"], "convergé")
+        self.assertEqual(self.art["regle"]["borne_superieure"], {"cuisse.L": 5})
+        self.assertEqual(self.art["plan"]["essais_regle_d_arret"]["cuisse.L"]["k"], 5)
 
 
 if __name__ == "__main__":
