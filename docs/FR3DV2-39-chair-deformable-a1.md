@@ -373,3 +373,9 @@ scie » : refaire le même calcul A1 avec un bord rigide **lissé**, soit par un
 λ = λ⁺(φ) le long de la pince, soit par un raffinement à 0,125 cm dans le secteur 13. **Non faite et à ne pas faire
 dans ce lot.** Même si elle montrait un artefact, elle ne relèverait pas la limite au-delà de 32° : sans le secteur 13,
 la porte 2 casse quand même à 32° (secteur 12), 1° (secteurs 5 et 10, extension), puis 43 – 60° ailleurs (§ 5.3).
+
+**Réserve levée le 14/12/2026** (`docs/FR3DV2-39-bord-lisse-hybride.md` § 1, artefact
+`fr3d/articulations/chair_deformable_coude_a1_bord.json`) : même calcul avec un bord rigide progressif (rampe de
+raideur sur la limite lisse λ±(φ), trois largeurs). Le repli du secteur 13 en flexion arrive **plus tôt**, pas plus
+tard : c'est un vrai pli de la peau, pas un artefact de la dent de scie. La porte 2 ne dépasse pas 135° : **la piste
+« peau continue sur segments rigides » est définitivement close au coude**, sans réserve résiduelle.
