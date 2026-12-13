@@ -495,3 +495,121 @@ contraintes :
 - soit **une loi de poids qui ne dépend plus de λ seul par secteur**, par exemple des poids harmoniques ou par
   diffusion dans le volume, avec `w = 0 / 1` imposé seulement là où une coque rigide l'exige. Mais si les deux coques
   de 12 et 13 sont bien rigides de deux os différents sur 7,6 cm de λ, aucune loi ne peut éviter le repli.
+
+## Partie 5 — rayon de courbure de la peau par secteur, à −1° et 145° (mesure seule, 2026-12-13)
+
+Addition demandée après le chiffrage des trois voies (A, B, C). **0 Blender, rien de modifié** : aucun code, seuil,
+enveloppe, poids, butée ni artefact. Lecture seule :
+- le cache de la passe 2 : peau de U, remaillage 0,25 cm, 31 423 sommets, au repos ;
+- `chair_deformable_coude.json` ;
+- la cinématique publiée.
+
+Le script de mesure est hors dépôt (`outils/courbure.py` de la session) : aucun code n'est ajouté au dépôt.
+
+### Ce qui est mesuré, exactement
+
+- **Peau posée** : DQS avec les poids de la **bande publiée du pilote** (`bande.lo_cm` / `hi_cm`), à chaque degré de
+  −1° à 145°. C'est la seule peau posée qu'on sache produire sans Blender.
+- **Courbure normale par sommet** : ajustement d'Euler sur le 2-anneau, avec `κ_ij = 2 n·(p_j − p_i) / |p_j − p_i|²`
+  et la normale moyenne des triangles posés.
+  - **Contrôle de l'estimateur** : cylindre de rayon 3 cm → r = 2,999 cm, courbure axiale −0,0001 ; tore de petit
+    rayon 2 cm → κ = 0,501 (attendu 0,5).
+- **Les deux replis, séparés** :
+  - **repli de largeur** : courbure **axiale**, le long de l'axe du membre transporté par la rotation DQS du sommet ;
+    sommets du **cœur** du secteur (|φ − φ_k| ≤ 5,625°). C'est le pli qui absorbe la flexion dans la largeur de la
+    bande.
+  - **repli de transition** : courbure **circonférentielle**, autour du membre ; sommets du **bord** du secteur
+    (5,625° < |φ − φ_k| ≤ 11,25°), là où l'interpolation angulaire raccorde deux bandes de largeurs différentes.
+- **Sommets retenus** : ceux qui sont dans la bande du secteur (λ⁻ ≤ λ ≤ λ⁺). Un sommet dont un triangle adjacent est
+  **retourné** est exclu ; retourné veut dire que la normale posée et la normale de repos transportée par DQS ont un
+  produit scalaire ≤ 0, c'est-à-dire det < 0. Un sommet à normale dégénérée est exclu aussi.
+- **Non mesurable** : si plus de la moitié des sommets du secteur sont exclus, ou s'il en reste moins de 5, le
+  secteur est déclaré **non mesurable**, avec la raison.
+- **r retenu** : `1 / κ` au **90e centile de |κ|**, le décile le plus courbé, puisqu'un pli prend le rayon le plus
+  serré. La médiane est donnée à côté.
+- **θ** : écart à la référence, |angle − 17°|. Soit 18° (0,314 rad) à −1°, et 128° (2,234 rad) à 145°.
+- **Largeur minimale** : 1,5 · r · θ.
+- **Largeur disponible** : la bande du secteur **telle que publiée** dans `chair_deformable_coude.json` (pilote). La
+  bande lissée de la passe 2 (S = 9) n'est pas utilisée : la voie du mélange est fermée.
+- **Angle de croisement** : premier degré, en partant de la référence de chaque côté, où `1,5 · r(θ) · θ` dépasse la
+  largeur disponible, avec r **mesuré à cet angle**. Si r devient non mesurable avant, c'est écrit.
+
+**Limites** :
+- r est la courbure que **le DQS** donne à la peau, pas le rayon qu'un vrai pli prendrait. À −1°, près du repos, c'est
+  surtout la courbure naturelle du membre.
+- Les secteurs étroits ont **10 à 23 sommets** dans leur bande (2 à 3 rangées du remaillage). Leur r est donc très
+  incertain.
+
+### Tableau 1 — repli de LARGEUR (courbure axiale, cœur du secteur)
+
+r en cm (médiane entre parenthèses) ; « ret. » = sommets retournés / sommets du secteur.
+
+| secteur | W publiée | r à −1° | 1,5·r·θ à −1° | ret. −1° | r à 145° | 1,5·r·θ à 145° | ret. 145° | croisement flexion | croisement extension |
+|---:|---:|---:|---:|---:|---:|---:|---:|---|---|
+| 0 | 20,529 | 4,70 (15,0) | 2,21 | 4/845 | 1,63 (5,85) | 5,44 | 160/845 | non atteint | non atteint |
+| 1 | 10,309 | 6,34 (11,9) | 2,99 | 0/140 | **non mesurable** : peau retournée 76/140 | — | 76/140 | non mesurable dès 126° (retournée 72/140) | non atteint |
+| 2 | 20,579 | 10,25 (30,9) | 4,83 | 0/383 | 2,40 (9,92) | 8,06 | 1/383 | non atteint | non atteint |
+| 3 | 23,891 | 8,74 (29,9) | 4,12 | 0/479 | 0,82 (3,62) | 2,75 | 85/479 | non atteint | non atteint |
+| **4** | 3,338 | 3,76 (13,0) | 1,77 | 0/42 | 0,65 (8,98) | 2,19 | 11/42 | **34°** | non atteint |
+| **5** | 2,622 | 3,53 (11,5) | 1,66 | 0/42 | **non mesurable** : peau retournée 29/42 | — | 29/42 | non mesurable dès 56° (retournée 22/42) | non atteint |
+| 6 | 8,291 | 5,65 (13,3) | 2,67 | 0/108 | 2,22 (4,78) | 7,42 | 2/108 | non atteint | non atteint |
+| 7 | 7,374 | 3,74 (9,45) | 1,76 | 0/105 | 3,52 (4,88) | 11,81 | 0/105 | **91°** | non atteint |
+| 8 | 4,123 | 3,20 (7,49) | 1,51 | 0/63 | 3,44 (4,01) | 11,51 | 0/63 | **64°** | non atteint |
+| 9 | 8,863 | 4,82 (11,8) | 2,27 | 0/121 | 3,10 (4,89) | 10,39 | 0/121 | **118°** | non atteint |
+| **10** | **0,607** | **non mesurable** : peau retournée 6/10 | — | 6/10 | 2,38 (3,66) | 7,96 | 5/10 | **20°** | **7°** (à 10° de la réf.) |
+| **11** | **0,963** | 0,28 (1,40) | 0,13 | 0/23 | **non mesurable** : peau retournée 22/23 | — | 22/23 | non mesurable dès 43° (retournée 13/23) | non atteint |
+| **12** | **0,845** | 0,57 (1,52) | 0,27 | 7/17 | 6,27 (9,64) | 21,0 | 8/17 | **78°** | non atteint |
+| **13** | 2,790 | 1,48 (16,0) | 0,70 | 0/93 | **non mesurable** : peau retournée 62/93 | — | 62/93 | non mesurable dès 114° (retournée 49/93) | non atteint |
+| 14 | 14,744 | 8,75 (26,6) | 4,12 | 0/402 | 0,95 (5,04) | 3,19 | 16/402 | non atteint | non atteint |
+| 15 | 16,771 | 8,76 (19,6) | 4,13 | 1/397 | 0,74 (3,80) | 2,47 | 1/397 | non atteint | non atteint |
+
+### Tableau 2 — repli de TRANSITION (courbure circonférentielle, bords du secteur)
+
+| secteur | W publiée | r à −1° | 1,5·r·θ à −1° | ret. −1° | r à 145° | 1,5·r·θ à 145° | ret. 145° | croisement flexion | croisement extension |
+|---:|---:|---:|---:|---:|---:|---:|---:|---|---|
+| 0 | 20,529 | 3,34 (5,62) | 1,57 | 3/827 | 2,40 (5,99) | 8,06 | 103/827 | non atteint | non atteint |
+| 1 | 10,309 | 2,01 (4,05) | 0,95 | 0/135 | 0,37 (3,00) | 1,22 | 48/135 | non atteint | non atteint |
+| 2 | 20,579 | 2,07 (5,09) | 0,98 | 1/391 | 1,29 (6,39) | 4,33 | 36/391 | non atteint | non atteint |
+| 3 | 23,891 | 2,47 (5,34) | 1,16 | 0/426 | 1,21 (6,17) | 4,05 | 93/426 | non atteint | non atteint |
+| **4** | 3,338 | 2,25 (3,11) | 1,06 | 0/79 | 3,33 (10,5) | 11,14 | 6/79 | **71°** | non atteint |
+| **5** | 2,622 | 2,04 (2,74) | 0,96 | 0/43 | 1,97 (4,66) | 6,60 | 22/43 | **108°** | non atteint |
+| 6 | 8,291 | 1,87 (3,90) | 0,88 | 0/116 | 0,82 (3,63) | 2,75 | 18/116 | non atteint | non atteint |
+| 7 | 7,374 | 2,56 (5,11) | 1,21 | 0/104 | 1,86 (5,35) | 6,23 | 0/104 | non atteint | non atteint |
+| 8 | 4,123 | 1,39 (2,52) | 0,65 | 0/57 | 1,46 (2,89) | 4,88 | 0/57 | **115°** | non atteint |
+| 9 | 8,863 | 1,42 (2,83) | 0,67 | 0/120 | 1,47 (2,65) | 4,94 | 0/120 | non atteint | non atteint |
+| **10** | **0,607** | 1,52 (2,28) | 0,72 | 0/10 | 1,33 (3,33) | 4,45 | 0/10 | **28°** | **0°** (à 17° de la réf.) |
+| **11** | **0,963** | 1,91 (6,81) | 0,90 | 0/22 | 2,64 (4,63) | 8,86 | 8/22 | **33°** | non atteint |
+| **12** | **0,845** | 2,10 (2,34) | 0,99 | 0/18 | 1,78 (2,17) | 5,95 | 6/18 | **34°** | **1°** (à 16° de la réf.) |
+| **13** | 2,790 | 3,07 (4,29) | 1,45 | 0/93 | 4,21 (6,27) | 14,11 | 1/93 | **47°** | non atteint |
+| 14 | 14,744 | 2,89 (3,81) | 1,36 | 0/390 | 1,26 (6,62) | 4,21 | 3/390 | non atteint | non atteint |
+| 15 | 16,771 | 3,09 (4,75) | 1,45 | 0/395 | 2,89 (10,5) | 9,67 | 3/395 | non atteint | non atteint |
+
+### Lecture
+
+- **Secteurs étroits 10, 11, 12** :
+  - **en transition**, les trois croisent en flexion, à 28° / 33° / 34° ; en extension, le 10 et le 12 croisent à
+    17° et 16° de la référence. À 145°, il faudrait 4,5 / 8,9 / 6,0 cm, pour 0,607 / 0,963 / 0,845 cm publiés ;
+  - **en largeur** :
+    - le 10 croise à 20° en flexion et à 10° de la référence en extension ; il demande 8,0 cm à 145° ;
+    - le 12 croise à 78° ; il demande 21 cm à 145°, mais c'est le secteur de la percée de la charnière, où la peau
+      tourne dans son plan plus qu'elle ne plie, et 8 de ses 17 sommets sont retournés ;
+    - le 11 **ne croise pas** avant de devenir non mesurable (retourné à plus de la moitié dès 43°, 22/23 sommets à
+      145°) : son r n'est mesuré que là où la peau tient encore.
+
+  **L'enveloppe y est structurellement trop étroite** : en transition, la largeur minimale dépasse la bande publiée
+  dès 28-34° dans les trois secteurs. Et en largeur, le 10 et le 12 croisent, tandis que le 11 se retourne avant. C'est
+  la donnée que demandait C. Les effectifs (10 à 23 sommets par bande) rendent r incertain, mais l'écart est d'un
+  facteur 7 à 25 à 145° : il ne tient pas à l'incertitude.
+- **Secteur 4** (médial, à la percée de la charnière) : bande de 3,34 cm. Croisement à 34° en largeur, à 71° en
+  transition.
+- **Secteur 5** : bande de 2,62 cm. En largeur, il est retourné à plus de la moitié dès 56° : non mesurable au-delà,
+  et pas de croisement avant. En transition, croisement à 108°.
+- **Secteur 13** : bande de 2,79 cm.
+  - En **transition**, croisement à **47°** (14,1 cm demandés à 145°).
+  - En **largeur**, pas de croisement avant 114°, mais la peau y est retournée à 67 % à 145° (non mesurable dès
+    114°).
+- **Pli antérieur** (0, 1, 2, 3, 14, 15) et 6 : la largeur publiée (10 à 24 cm) couvre 1,5·r·θ dans les deux
+  mécanismes, jusqu'à 145°, sauf le 1, retourné à 54 % à 145° en largeur.
+- **Arrière 7, 8, 9** : en largeur, croisement à 91° / 64° / 118° ; le 8 croise aussi en transition (115°).
+- **Ce qui est retourné n'est pas mesuré.** Aux angles et secteurs marqués « non mesurable », la peau DQS est déjà
+  repliée (det < 0, comme la porte a l'a montré). Son rayon de courbure n'a pas de sens, et il n'est pas estimé.
