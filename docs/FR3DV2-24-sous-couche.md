@@ -768,7 +768,164 @@ La scène monte B5 (`enveloppes.site_scene`). L'artefact écrit `parametres.B5` 
 garde **dans ce commit** : `empreinte_b5.PASSES_SOUS_COUCHE`, contrôlée par `build.py` (« sous-couche : empreinte B5 des
 artefacts de la passe Blender »). `SANS_EMPREINTE_ATTENDU` reste vide.
 
+## 9.4 Mesure — passe 2 du coude : l'humérus D13, la chair du troisième segment, les trois morceaux (2026-12-13)
+
+Branche `fr3dv2-24-coude-humerus`, partie de `3ac552e` (phase 0). Artefact `fr3d/articulations/sous_couche_coude_p2.json`
+(`sous_couche_coude.json` de la phase 0 n'est pas réécrit). Code :
+
+- `fr3d/blender/sous_couche.py` : option `--avec-troisieme-segment` (prep, diagnostic) ; chaque pose écrit en plus
+  toutes les paires de M5 et M6 par sommet (pour les mesures par composante) ;
+- `fr3d/blender/sous_couche_lancer.py` : transmet l'option, et refuse `--ecrire` avec elle ;
+- `fr3d/checks/sous_couche_attribution.py` (numpy, testé) : distance signée exacte **pièce par pièce** ;
+- `fr3d/blender/sous_couche_p2.py` (sans Blender) : relit les deux passes et écrit l'artefact.
+
+Deux passes de 105 poses (+ la référence), 8 processus BelowNormal, registres `lots/prep_processus.json` et
+`lots/travail_processus.json`, **aucun PID vivant après** (vérifié par le lanceur, écrit dans l'artefact) :
+1. la **repasse** (maillage publié) redonne la phase 0 **bit pour bit** (`mesures`, `contrainte_5`, `reference`,
+   `par_composante` égaux) ;
+2. la **variante** où la chair d'un troisième segment est maillée (5 445 sommets).
+
+### Décision 1 — l'humérus : la correction n'est PAS appliquée (porte de blast radius)
+
+**Les 31 sommets, pièce par pièce** (pose de référence) :
+
+| pièce | os qui la porte | sommets sous e_min | dont bande | dont dedans (M2 < 0) | M2 min |
+|---|---|---:|---:|---:|---:|
+| `D13_upper_arm.L` (humérus D13) | bras.L | **10** | 7 | 5 | **−0,2296 cm** |
+| `FR2_sq_coude_joue_mediale.L` (joue médiale de B3) | bras.L | **21** | 14 | 4 | −0,0961 cm |
+
+« 31 sommets de l'humérus » est donc 10 sommets de l'humérus D13 et 21 de la joue médiale du module de coude. La
+joue est une pièce de module : la bouger serait une géométrie de module, hors de cette passe.
+
+**Blast radius, si l'humérus D13 bouge : il faut un rebalayage.** La pièce entre dans :
+- le **cache de la phase 1** : champs du site `bras.L` (et `bras.R`, miroir) à `h` et à `h_affinage` (`bras.L` EST le
+  segment d'affinage), points d'admissibilité, exclusions au repos ;
+- les artefacts versionnés suivants (entre parenthèses, les occurrences de `D13_upper_arm`, côtés L et R, comptées
+  par l'artefact p2) : `enveloppes.json` (1 085), `degagements.json` (316), `temoins_dans_zones.json` (130),
+  `mesures_b2_b4.json` (200), `mesures_repos_bras.json` (8), `mesures_a1_a4.json` (8), `planches_passe10.json` (2),
+  `enveloppes_main_doigts_arret.json` (2), `sous_couche_coude.json` (38) ;
+- `zones_sous_couche.json` (0 occurrence) : il en dépend par les minima relus dans le cache.
+
+Ils deviendraient tous faux. Je m'arrête donc là pour la correction (le rebalayage est une décision de Pepper).
+
+**Garde d'empreinte (B5).** Aucun paramètre de B5 ne change si l'humérus bouge. L'humérus D13 est posé par
+`fr3d/exploration/dummy13.placements` (`siege_cuvette` à l'épaule, sans étirement) et coupé par
+`scene_epaule_poignet.preparer_coupes`. **Aucun artefact n'enregistre sa géométrie** :
+- `parametres.B5` et `empreintes_charnieres` / `ossature_main` ne couvrent que les pièces de B5 (la main) ;
+- `bundle_sha256` ne couvre que la silhouette ;
+- `cache.json` liste les noms des pièces D13, pas leur forme.
+
+Un déplacement de l'humérus serait **silencieux** pour le build : tous les artefacts ci-dessus resteraient « à jour ».
+C'est une dette, nommée au § 10.
+
+**Ce que la correction aurait pu rapporter, mesuré à sa borne.** Retirer `D13_upper_arm.L` de l'équation est la
+correction maximale de l'humérus. On recalcule pièce par pièce les sommets sous e_min, aux 105 poses :
+
+| | M2 publié | M2 sans l'humérus D13 | M2 sans aucune pièce D13 |
+|---|---:|---:|---:|
+| pose de référence | −0,2296 (humérus) | −0,0961 (joue médiale ; 21 sommets restent sous e_min) | −0,0961 |
+| grille, niveaux 2 et 3 | −0,7544 (`k3_00049`, 95,5°) | **−0,7544** (même pose, même sommet) | −0,7544 |
+| toutes poses | −1,7639 (`table_002`) | −1,7940 (profondeur pièce par pièce) | −0,7544 |
+
+**L'humérus ne porte pas le pire cas.** M2 reste sous 0,21 cm quelle que soit la correction de l'humérus. La règle du
+brief s'applique : **arrêt**, retour avec le diagnostic par morceau.
+
+### Attribution de la pénétration : os, chair, plaque
+
+Les trois causes, définies ainsi :
+- **os** : l'ossature sort déjà de la silhouette à la référence ;
+- **chair** : un sommet libre à la référence est enfoncé par la déformation (poids, DQS) ;
+- **plaque** : une composante rigide est enfoncée par un autre segment.
+
+| pire cas | pose | sommet | pièce qui pénètre | M2 | à la référence, ce sommet | cause |
+|---|---|---|---|---:|---:|---|
+| manchon, grille | `k3_00049` (B3 95,5°) | 1536, zone, w_A = 0,096 | `FR2_sq_coude_fut_avant_bras.L` (avant-bras) | −0,7544 | +1,2813 cm | **chair** |
+| plaque thoracique, table | `table_002` (B2 rotation −62°, B3 90°) | 916, w_A = 0 | `D13_chest` (thorax) | −1,7639 (−1,7940 pièce par pièce) | ≥ 4 cm | **plaque** |
+| plaque thoracique, grille | `k3_00009` (145°) | 748 | `radius.L` | −0,1932 | — | **plaque, au pli** |
+| plaque du flanc, table | `table_006` (145°, épaule à 0) | 1147 | `FR2_sq_lombaire_r3_plateau` | −0,0085 | ≥ 4 cm | **plaque** |
+| (os) | référence | 1252, bande | `D13_upper_arm.L` | −0,2296 | — | **os**, mais pas un pire cas |
+
+Lecture des pires cas :
+- **Pire cas de la grille.** Il a 2,04 cm de marge à la référence. Il les perd par la déformation : le sommet suit
+  l'humérus à 90 %, et le fût de l'avant-bras vient sur lui. La part de l'os y est nulle (même valeur sans l'humérus).
+- **Pire cas global.** C'est une plaque rigide avec le bras, posée sur la paroi du thorax, que la rotation interne de
+  l'épaule enfonce dans le thorax.
+
+**L'union sous-estime la profondeur** (constat de mesure, pas de règle). M2 de la passe est la distance à l'union des
+surfaces d'un site. Quand deux pièces d'un site se recouvrent, la profondeur publiée est trop faible. Pièce par pièce, 7
+poses diffèrent, jusqu'à 0,58 cm sur un sommet. Le pire global passe de −1,7639 à −1,7940. Les verdicts ne changent
+pas.
+
+### Décision 2 — les 3 012 sommets du troisième segment
+
+**Fait d'abord : en phase 0, ils n'étaient déjà pas maillés.** La zone maillée compte 2 067 sommets, ceux dont l'os le
+plus proche est A ou B. Le compte `sommets_de_zone_a_ou_b = 2 067` du § 9.3 est celui des sommets **gardés**, pas un
+sous-ensemble des 3 012. « M2 sans eux » est donc la phase 0 (et la repasse). « M2 avec eux » demande la variante ; elle
+en maille 3 002. Les 10 autres ne sont dans aucun triangle retenu de la nappe, comme en phase 0 (un sommet n'est gardé
+que par un triangle dont les trois sommets sont dans la nappe).
+
+| M2 | niveau 2 | niveau 3 | table |
+|---|---:|---:|---:|
+| **sans** (maillage publié) | −0,7412 (`k2_00024`) | −0,7544 (`k3_00049`) | −1,7639 (`table_002`) |
+| **avec** (variante, 5 445 sommets) | −0,7412 (`k2_00024`) | −0,7544 (`k3_00049`) | −1,7639 (`table_002`) |
+
+**Identique.** Le pire cas n'est pas porté par un sommet du troisième segment. Il est sur un sommet de `bras.L`, pénétré
+par le thorax (table) ou par l'avant-bras (grille). Sur leurs seuls sommets, les 3 012 vont à −1,4746 cm (`table_002`) :
+moins loin que le pire cas. **Ce n'est donc pas un problème de définition de zone qui porte M2.** La zone publiée reste
+telle quelle.
+
+### Décision 3 — les trois morceaux, M2 à M6 chacun
+
+Les morceaux sont nommés par ce qu'ils sont (repère monde à la référence ; le bras est en x 16,9 à 28,8) :
+
+| | manchon | plaque thoracique | plaque du flanc |
+|---|---|---|---|
+| sommets (zone / bande A / bande B) | 1 283 (972 / 95 / 216) | 1 029 (979 / 0 / 50) | 126 (116 / 0 / 10) |
+| ce que c'est | anneau du pli, w_A de 0 à 1 | **rigide avec le bras** (w_A ≡ 0), sur la paroi antérieure du thorax en dedans du bras (x 8,3 à 13,8, y jusqu'à −24), 12 à 27 cm du centre du coude | **rigide avec le bras**, sur le flanc à hauteur du coude (x 11,6 à 13,6, z 94 à 99), 12 à 14 cm du centre du coude |
+| **M2** grille | −0,7544 (`k3_00049`, s. 1536, avant-bras) | −0,1932 (`k3_00009`, 145°, s. 748, `radius.L`) | ≥ 4 cm (rien à portée) |
+| **M2** table | −0,6946 (`table_006`) | **−1,7639** (`table_002`, s. 916, thorax) | −0,0085 (`table_006`, s. 1147, lombaire) |
+| **marge manquante** (e_min − M2 min) | **0,9644 cm** | **1,9739 cm** (0,4032 cm à la grille seule ; 2,004 cm pièce par pièce) | **0,2185 cm** (0 à la grille) |
+| M3 (sommets libres dedans, max) | 115 (`k3_00009`, 1,5 cm) | 123 (`table_002`, 2,0 cm) | 13 (`table_000`, 1,5 cm) |
+| M4 (sommets hors du corps, max) | 218 (`k3_00009`, −2,41 cm) | 0 | 0 |
+| M5 (paires qui se coupent, max) | 308 (`k3_00009`) | 0 | 0 |
+| M6 entrées au verdict (≥ 0,35) | −5,1089 (`table_006`, s. 1822) | −3,6303 (`table_006`, s. 379) | −5,7642 (`table_006`, s. 814) |
+
+M1 est exact partout (écart de partition 0). La contrainte 5 tient (s12 2,817 cm, s11 2,361 cm, M3 0, à 145°, niveaux
+2 et 3, dans les deux passes).
+
+**Les deux plaques ne sont pas devant le bras.** Elles sont sur la paroi du tronc (thorax, flanc), en dedans du bras,
+tenues par la seule bande du bras.
+
+**Constat, noir sur blanc.**
+- Une plaque pénétrée **au pli** signale une **enveloppe maximale trop grande**, pas un échec du manchon. Les deux causes
+  ne se corrigent pas au même endroit.
+- Mesuré :
+  - la **plaque thoracique** est pénétrée au pli (grille, 145°, par l'avant-bras : −0,1932 cm, 16 sommets) : c'est le
+    signe d'une enveloppe maximale trop grande ;
+  - elle est surtout pénétrée **hors du pli** : aux poses de la table, l'épaule quitte la pose de référence (rotation
+    interne, abduction 0) et le thorax entre de 1,76 cm. C'est la même cause (une plaque rigide avec le bras posée sur
+    le tronc), à l'épaule et non au coude ;
+  - la **plaque du flanc** n'est jamais pénétrée au pli (≥ 4 cm à toutes les poses de grille). Son seul échec est
+    `table_006` (−0,0085 cm, lombaire, épaule à 0) ;
+  - le **manchon** échoue par la chair (poids et DQS au pli antérieur) : M2, M3, M4, M5. Ce n'est pas l'os : sa valeur
+    est la même sans l'humérus.
+
+### Ce qui est rendu à Pepper (rien n'est élargi, ni repondéré, ni déplacé)
+
+1. Humérus : correction non appliquée (rebalayage nécessaire, blast radius ci-dessus). Si elle l'était, elle ne
+   changerait pas le pire cas.
+2. Zone : le troisième segment ne porte pas M2. M2 avec = M2 sans.
+3. Les décisions ouvertes sont par morceau :
+   - manchon : chair du pli, 0,96 cm manquants ;
+   - plaque thoracique : enveloppe / zone, 1,97 cm manquants (0,40 au pli seul) ;
+   - plaque du flanc : 0,22 cm, à la table seulement.
+
 ## 10. Dette, nommée
+
+- **Humérus D13 hors de toute empreinte** (passe 2, § 9.4) : la géométrie de `D13_upper_arm.<c>` (placement de
+  `dummy13.placements`, coupe de `scene_epaule_poignet`, STL de référence) n'est enregistrée par aucun artefact. Un
+  changement serait silencieux pour le build, alors qu'il invalide le cache de la phase 1 et dix artefacts versionnés.
+  Une empreinte de l'ossature D13 serait à poser avant toute correction de l'humérus.
 
 - Zones taille, cou, poignet, cheville : même règle, non demandées par le ticket.
 - Poches d'`avant_bras.L` et de `cuisse.L` (main pendante) et poses admissibles hors table : non-interpénétration, passe
