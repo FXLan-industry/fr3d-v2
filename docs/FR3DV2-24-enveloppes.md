@@ -1372,7 +1372,7 @@ La dérogation ne couvre que l'**absence** d'empreinte : une dérive de B5 écho
 quatre-là. La liste **se vide d'elle-même** : une entrée n'est lue que tant que l'artefact n'a pas de `parametres.B5` ;
 au rejeu, l'empreinte est présente, l'entrée n'est plus consultée, plus aucune ligne « ÉCHEC ATTENDU » n'est écrite,
 et aucun geste n'est nécessaire (aucun artefact n'a été rejoué pour ce ticket : la garde se pose sur les fichiers
-tels quels).
+tels quels). *Suite : les quatre artefacts sont rejoués et la table est vidée à la main, § 7.11.*
 
 **Contrôles.** `tests/test_empreinte_b5.py` : un test par scène (artefact rejoué → passe ; un seul paramètre de B5
 décalé d'un cran → échec, avec son nom), l'empreinte identique à `mesures_b5.json`, un artefact hors liste sans
@@ -1389,3 +1389,82 @@ quatre scripts Blender montent B5 sans en consigner l'empreinte entière et ne s
 `contact_doigts_cuisse.py` et `abduction_degagement_majeur.py` (ils consignent `longueur_main_cm` ; leurs chiffres sont
 recoupés contre `mesures_b5.json` par `fr3d.checks.main.controle_contacts_attendus`), `planche_ossature.py`
 (`planches_passe10.json`) et `planche_oppositions_arche.py` (une planche).
+
+### 7.11 FR3DV2-24 — les quatre artefacts dérogés rejoués, table `SANS_EMPREINTE_ATTENDU` vidée (2026-12-13)
+
+**Ce qui a été fait.** Les quatre scènes de la table ont été rejouées sur les paramètres de B5 de `main = 3f0d8a2`, avec
+la ligne de commande documentée de chacune (docstring de la scène ; docs/FR3DV2-4-colonne-cou.md,
+docs/FR3DV2-4-etape5-pr-b.md, docs/FR3DV2-4-epaule-poignet.md), Blender 4.5.9, `--refs C:/Sessions/_refs/fr3dv2-dummy13`,
+bundle de silhouette sha256 `3c1215…` (celui que les artefacts consignent). Quatre processus en parallèle, priorité
+BelowNormal, un journal par scène ; tous sortis, aucun orphelin.
+
+| scène | artefact | durée murale (≈, à 15 s près) |
+|---|---|---:|
+| `scene_orteils.py` | `mesures_c4.json` | 74 s |
+| `scene_jambes.py` | `mesures_c1_c3.json` | 745 s |
+| `scene_colonne_cou.py` | `mesures_a1_a4.json` | 1 029 s |
+| `scene_epaule_poignet.py` | `mesures_b2_b4.json` | 1 175 s |
+
+**L'empreinte.** Les quatre artefacts portent `parametres.B5` (150 feuilles chacun), égale à `empreinte_b5()` du
+build. Les quatre entrées de `SANS_EMPREINTE_ATTENDU` ne sont plus lues — vérifié sur le code
+(`controle_empreinte` ne consulte la table que si `"B5" not in parametres`) et sur la sortie du build (plus aucune
+ligne « ÉCHEC ATTENDU — … pas d'empreinte B5 »).
+
+**La table : vidée à la main, et pourquoi.** Elle cesse d'être *lue* d'elle-même, mais ses entrées restent dans le
+code. Une entrée morte n'est pas neutre : si un artefact reperdait son empreinte (scène revenue en arrière, artefact
+recopié d'une branche ancienne), l'absence serait de nouveau admise en « ÉCHEC ATTENDU » au lieu d'échouer
+franchement. La table est donc vidée (`SANS_EMPREINTE_ATTENDU = {}`) ; les tests « l'artefact actuel est un échec
+attendu » deviennent « l'artefact actuel porte l'empreinte du build » et « sans empreinte, il échoue franchement »
+(`tests/test_empreinte_b5.py`), et `test_la_table_est_videe_apres_le_rejeu` la tient vide.
+
+**Les valeurs qui bougent — chiffrées, attribuées, rien d'absorbé.** Aucun seuil, aucune tolérance, aucune marge n'a été
+touché. Écarts entre l'artefact de `origin/main` et l'artefact rejoué, hors `parametres.B5` (tableau complet :
+docs/FR3DV2-24-rejeu-artefacts.md) :
+
+| artefact | calculé à | feuilles hors B5 qui changent | dont mesures | cause |
+|---|---|---:|---:|---|
+| `mesures_b2_b4.json` | 5cba695 (clôture de FR3DV2-27) | **0** | 0 | — (déjà calculé avec la main de la clôture) |
+| `mesures_c4.json` | f3d4349 (FR3DV2-29) | 13 | **0** | caméras seulement : la main B5 a 3 pièces de plus par main (`paume_annulaire`, `paume_auriculaire`, `paume_thenar`, FR3DV2-27), présentes en copies posées → cadre `sources` 1 186 → 1 198, `points` 210 754 → 225 538 ; seule la vue trois-quarts change d'étendue (133,53 → 132,877 cm), les mains la bornent |
+| `mesures_c1_c3.json` | f3d4349 (FR3DV2-29) | 238 | 39 (+ 137 `avant_apres`, 62 caméras) | main B5 de FR3DV2-27 : **chaque** distance qui bouge a pour paire la plus proche une pièce `FR2_sq_main_*`, avant ET après |
+| `mesures_a1_a4.json` | bc235ef (FR3DV2-27 § 28.7) | 264 | 84 scalaires + 116 coordonnées de témoins (+ 40 `avant_apres`, 24 caméras) | main B5 de FR3DV2-27 (§ 30 à 34) : les dégagements A1 ne changent que sur les cibles `bras_jambes` (185) et `bras_bassin` (4, pas intermédiaires de la course) — celles qui portent la main |
+
+Preuves de l'attribution :
+
+- entre bc235ef et `main`, le seul module de géométrie modifié qu'importent les scènes est
+  `fr3d/articulations/b5_main.py` ; les autres modifications (`fr3d/checks/colonne.py`, `epaule.py`, `jambe.py`,
+  `ossature.py`) n'ajoutent que `parametres.B5` ou des bases de ligne de base ;
+- le jeu main–cuisse au repos **5,1487 → 5,1991 cm** est exactement celui déjà mesuré et écrit lors de la bascule de
+  la ligne de base de `mesures_b5.json` (35fc4fd, commentaire de `ossature.LIGNES_DE_BASE`) ;
+- dans `avant_apres`, la colonne **« avant » ne bouge jamais** ; seules bougent « après », « main_b5 », « part_main »,
+  « total » (et « part_miroir » 3 fois, côté droit) ;
+- **aucune butée ne bouge** (aucun `butee_deg`, aucun `butees_modules_deg`).
+
+Les écarts à lire (la main de FR3DV2-27 contre la cuisse) :
+
+- A1 inclinaison (L/R), jeu bras–jambes à la butée : **0,667 → 0,5746 cm** (−0,0924), paire `paume_thenar` / cuisse
+  (pièce nouvelle de FR3DV2-27) ; inclinaison disponible bras pendant 12,31 → 12,78° ; abduction nécessaire
+  12,12 → 12,19° ;
+- A1 rotation (L/R), à la butée : 4,8886 → 5,1989 cm (paire `pouce_p2` → `pouce_bout`) ; minimum de course
+  4,5369 → 4,6253 cm, à 37,798 → 33,074° ;
+- A1 flexion, bras–jambes : minimum 4,6239 → 5,0583 cm ; flexion + rotation gauche : 3,791 → 4,4898 cm ;
+- C1 hanche (L/R), segment main–cuisse : extension 7,0344 → 6,9737, rotation externe 4,649 → 4,5498, rotation
+  interne 6,2322 → 6,1675 cm ; amplitude d'abduction disponible bras pendant 30,62 → 30,5° ;
+- C2 genou, flexion, tibia–main : 13,9483 → 14,2201 cm (paire `auriculaire_ipd_joue_c` → `auriculaire_bout`) ;
+- poses fonctionnelles : assise et genoux 8,4563 → 8,9214 et 4,9453 → 5,1991 cm ; fente R 6,9782 → 6,8954 cm.
+
+**La cascade : table des dégagements régénérée.** Le premier build après le rejeu a échoué sur 4 erreurs, toutes en
+aval des écarts ci-dessus : `test_table_a_jour` et « étape 8 — 9. » (table périmée), « étape 8 — 11. » et
+`test_indeterminees_bornes_mesurees` (borne de l'écart « indéterminée » épinglée). Corrigé sans toucher un seuil :
+
+- `python -m fr3d.checks.degagement --ecrire` : 338 entrées ; 4 paires remplacées (C1 L/R extension et rotation
+  externe, `pouce_mcp_joue_r` → `pouce_ip_joue_r` contre la cuisse), 11 entrées modifiées, toutes à une paire de la
+  main (A1 `bras_jambes` ×8, A1 `bras_bassin` — la course seule, C1 rotation interne ×2) ;
+- C1 D rotation interne, écart « indéterminée » : 3,3893 → 6,1329 (main) → 6,1675 (miroir), part miroir
+  0,0579 → **0,0346** : borne **6e-2 → 4e-2 cm** (une valeur mesurée épinglée par le test, pas une tolérance) ;
+- recoupement `enveloppes.json` / nouvelle table (`controle_recoupement`) : **0 erreur**, `enveloppes.json` non
+  régénéré.
+
+**Signalé, non touché.** `fr3d.checks.sections_charnieres.ASYMETRIE_MIROIR_D13_CM = 0.0579` (FR3DV2-30, « § 2 :
+FR3DV2-29 § 14.3 ») est un seuil de méthode figé avant les chiffres, pris sur la part miroir qui vaut désormais
+0,0346 cm. Il reste à 0,0579 (règle : aucun seuil ne bouge) ; s'il doit suivre la mesure, c'est une décision de
+FR3DV2-30, pas de ce rejeu.
