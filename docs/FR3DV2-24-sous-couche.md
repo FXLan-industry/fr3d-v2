@@ -172,8 +172,11 @@ admissibles** de l'articulation. On le mesure, on ne le regarde pas.
 
 **Poses.** Celles de la paire de la zone dans la phase 1 : grille emboîtée du § 3.2 de FR3DV2-24-enveloppes.md sur le
 chemin de J (1 à 3 DDL), admissibilité et projection sur le bord du § 2.2 (τ inchangé), plus `q_ref`, le repos, et **les
-poses des entrées de la table des dégagements** dont un témoin est sur A ou B et dont la pose ne fait bouger que J
-(cas 2 de la règle de Pepper, § 7.6 de FR3DV2-24-enveloppes.md : une pose admissible hors balayage paie).
+poses des entrées de la table des dégagements** dont un témoin est sur A ou B et dont la pose laisse **la position
+relative de A et B ne dépendre que de J** (lecture tranchée par Pepper le 13/12/2026, § 9.2 : un DDL hors du chemin
+d'os A–B, comme le coude pour l'aisselle, n'exclut pas la pose ; cas 2 de la règle de Pepper, § 7.6 de
+FR3DV2-24-enveloppes.md : une pose admissible hors balayage paie). Plus les témoins à mesurer (§ 9.2), en poses hors
+grille de leur phase.
 **Niveaux : 2 (pas ≤ 6°) puis 3 (pas ≤ 3°)**, les mêmes que la phase 1.
 
 **Mesures, à chaque pose, sommet par sommet** (distances exactes au maillage de l'ossature posée, arbres BVH ; position
@@ -470,8 +473,157 @@ est dans l'artefact.
    dans cette passe. Le gabarit publié de `cuisse.L` est retaillé par la règle prudente et les poses de la table (§ 7.9
    de FR3DV2-24-enveloppes.md) ; c'est une piste, pas une preuve.
 6. **Côté droit** : non lu (miroir par X = 0, comme les enveloppes).
-7. **Les témoins des contraintes 1 et 2 bis** (§ 7) ne sont **pas** encore testés contre ces zones : ils sont sur la
-   main et la cuisse, hors des quatre paires. C'est à faire avec la lecture retenue.
+7. **Les témoins des contraintes 1 et 2 bis** (§ 7) : confrontés aux zones au § 9.2 (FR3DV2-37).
+
+## 9.2 Mesure — les témoins de la table confrontés aux zones (FR3DV2-37, 2026-12-13)
+
+Branche `fr3dv2-37-temoins-zones`, partie de `fr3dv2-24-etendue-zones` (PR #38, non fusionnée : le lecteur du § 9.1 bis
+y vit). **Aucun Blender, aucun balayage, aucune pose recalculée** : lecture du même cache (`env_cache` de FR3DV2-32),
+jamais écrit ; `enveloppes.json` et `degagements.json` non touchés. Lecture **attribuée** ; `m` = 0,175 cm et le seuil
+0,35 cm lus dans `REGLE`, non modifiés. Module `fr3d/checks/temoins_dans_zones.py` (`--cache` obligatoire, sans valeur
+par défaut), artefact `fr3d/articulations/temoins_dans_zones.json`, tests `tests/test_temoins_dans_zones.py`.
+
+    python -m fr3d.checks.temoins_dans_zones --cache <…>/env_cache --ecrire
+
+### Le cache est le bon — recoupé avant tout chiffre
+
+`zones_sous_couche.recouper` refait : poses évaluées des quatre paires identiques aux 20 niveaux (aine k5 : 2 415 011),
+53 témoins par paire identiques, gabarit de `tibia.L` 6 712 = 6 712 nœud pour nœud, **`cuisse.L` au niveau 5 : 6 365
+publiés = 6 365 relus**. En plus, les huit côtés de zone relus sont égaux, **plage pour plage**, à
+`zones_sous_couche.json` publié (aisselle 2 811 + 5 203, coude 796 + 2 334, aine 3 815 + 2 278, genou 804 + 896).
+Recoupement réussi.
+
+### Ce que veut dire « un témoin tombe dans la zone »
+
+Un témoin de la table est sur l'**ossature** (repère de l'os au repos, recoupé : le témoin `paume_thenar` de la
+contrainte 1 est sur la pièce B5 à 6·10⁻⁵ cm) ; la zone est une couche de **peau**. Le témoin `D13_thigh` de la
+contrainte 1 est à **4,0 cm sous la peau**. On lit donc la peau **au-dessus** du témoin, de deux façons, et le témoin
+est **dedans** si l'une des deux l'est (prudence : un faux « dedans » coûte une pose mesurée de plus, un faux « dehors »
+coûte un jeu non vérifié) :
+1. le long de la normale publiée du témoin, première profondeur < `h` dans la silhouette posée par `q_ref` ;
+2. le nœud de peau le plus proche du témoin.
+
+Marge signée à la frontière, en cm, à `h` près : positive dedans (distance au plus proche nœud de peau hors zone),
+négative dehors (moins la distance au plus proche nœud de zone). Secteur : celui de l'anneau du § 9.1 bis.
+
+### Les témoins nommés
+
+| témoin | jeu | côté main | côté cuisse (`cuisse.L`) |
+|---|---:|---|---|
+| contrainte 1 et 2 bis : `paume_thenar` (rangs 61-62) | 0,5746 | `doigts.L` : hors des quatre paires, **dehors** | mesuré ; **dehors**, à **9,78 cm** de l'aine (s14 latéral-avant ; au plus proche : −9,73, s13) ; genou −13,5 cm |
+| 2 bis : `index_bout` (55-56) | 0,5344 | `doigts.L` : **dehors** | estimé ; **dehors**, à **2,19 cm** de l'aine (s12 latéral ; au plus proche : −4,03) |
+| 2 bis : `annulaire_bout` (5-6) | 0,123 | `doigts.L` : **dehors** | estimé ; **dehors**, à **3,36 cm** de l'aine (s13 latéral-avant ; au plus proche : −5,10) |
+| 2 bis : `majeur_bout` (1-2) | contact | `doigts.L` : **dehors** | estimé ; **DEDANS l'aine, s12 latéral, marge +1,24 cm** le long de la normale ; **dehors** au plus proche (−4,85, s10) |
+
+Aucun témoin nommé ne tombe dans le coude, l'aisselle ou le genou ; le genou est à plus de 13 cm de tous.
+
+**En tête (§ 7) : `majeur_bout` / `D13_thigh` est dans l'aine, par estimation.** Par la règle (prudence), il met M6
+au verdict.
+
+**Décision 1 (Pepper, 13/12/2026) : il reste dans la passe, et il sera mesuré.**
+
+> « On ne le sort pas de la passe. Une valeur estimée qui tombe à +1,24 cm dedans, c'est justement ce qu'il faut
+> mesurer. Ajoute-le comme témoin mesuré, avec ses quelques poses, dans la phase aine. Il reste marqué “estimé” dans
+> le rapport jusqu'à la mesure. Si la mesure le confirme dedans, il devient une contrainte nommée, et on revient vers
+> Pepper avant de toucher au plan de l'aine. »
+
+Ce que ça change, écrit dans la règle (`REGLE_A_MESURER`, `PREALABLE_B5`, `PORTE_A_MESURER` de
+`fr3d/checks/temoins_dans_zones.py`) et dans l'artefact :
+- **Liste des témoins à mesurer** (`temoins_a_mesurer`). `majeur_bout` y entre avec le statut **`estime`** et son
+  chiffre actuel :
+  - le long de la normale : **+1,24 cm, secteur 12 (latéral) de l'aine** ;
+  - au nœud de peau le plus proche : **−4,85 cm**.
+
+  Sa pose est celle de la table : MCP du majeur à la butée, 90,688° ; la course est « à mesurer » dans la table.
+- **Statut visible jusqu'à la mesure.** Le statut `estime` est porté par le témoin nommé (`statut`), par la liste et
+  par le verdict (`verdict_m6`, champ `statut`). Il n'est jamais fondu dans un résultat. La phase aine le porte en
+  `poses_hors_grille`.
+- **Préalable de la phase aine : poser B5 dans la scène.** La pose est une flexion MCP du majeur. Elle ne fait pas
+  bouger la hanche et sort du modèle des DDL : elle **ne peut pas** être glissée dans la grille des autres poses. La
+  mesurer demande de poser B5 dans la scène de la phase. Conséquences :
+  - l'ossature montée comprend B5, donc la **garde d'empreinte** (contrainte 4, FR3DV2-31) s'applique à l'artefact de
+    cette phase ;
+  - cet artefact doit écrire **`parametres.B5`** ;
+  - sa scène entre dans l'inventaire de la garde dans le commit qui pose l'artefact (`SANS_EMPREINTE_ATTENDU` reste
+    vide).
+
+  C'est la raison pour laquelle cette pose est à part.
+- **Porte nommée.** Si la mesure confirme « dedans », la passe **s'arrête sur l'aine** et le témoin devient une
+  contrainte nommée. On revient vers Pepper avant tout ajustement du plan de l'aine : aucun élargissement, aucun
+  déplacement de témoin. La contrainte 2 bis tient toujours : une violation est une donnée pour la cuisse finale, pas
+  une raison de retoucher la sous-couche.
+
+**Pourquoi « estimé ».** Les témoins B5 sont « à mesurer » dans la table (dette de la PR B) : pas de point. Le témoin
+côté cuisse est estimé ainsi : la pièce du bout du doigt posée par B5 (bras au repos) ; son sommet le plus proche de
+l'ossature de la cuisse (champ `d_A` du cache) ; ce sommet projeté sur l'ossature le long du gradient, qui sert aussi
+de normale. Contrôle de l'estimation : la distance lue du bout à l'ossature de la cuisse vaut −0,068 cm pour le majeur
+(table : contact), 0,154 pour l'annulaire (table : 0,123), 0,543 pour l'index (table : 0,5344).
+
+### Les poses que la passe ajoute à la grille (côté gauche ; le droit est leur miroir)
+
+**Décision 2 (Pepper, 13/12/2026) : la condition est géométrique.**
+
+> « Une exclusion ne se justifie que par la géométrie, avec la butée comme preuve, jamais par la difficulté. Le jeu de
+> 0,42 cm dans l'aisselle est à mesurer, pas à éviter. »
+
+La condition du § 4 n'est **pas** « la pose ne fait bouger que J » au sens des DDL actionnés. C'est **« la position
+relative des deux segments ne dépend que de J »**. Elle est encodée par `position_relative_ne_depend_que_de_J`
+(`DECISION_POSITION_RELATIVE`) : J est actionné, et aucun DDL du **chemin d'os entre A et B** autre que J ne l'est.
+- Un DDL **hors** du chemin ne change pas `T_AB` : la pose est **incluse**. Exemple : le coude pour l'aisselle.
+- Un DDL **du** chemin hors de J change la position relative sans J : la pose **reste dehors**.
+- Pour les quatre zones, le chemin A–B ne compte qu'une articulation (`ddl_chemin` = `ddl_J`). Le second cas y est
+  donc vide ; le test le fige sur la paire bras / bassin de la zone `bras_hanche` (J = A1, B2 sur le chemin).
+
+Entrée dont un témoin est sur A ou B (os du témoin, ou os des pièces de la paire si « à mesurer ») **et** qui remplit
+cette condition. Recoupé sur la table : B2 70 entrées → 14 poses (7 par côté), B3 24 → 6, C1 22 → 12, C2 6 → 4.
+L'artefact publie la pose complète (`q`) et sa part sur J (`q_J`). Pour la sous-couche, seule `q_J` compte ; pour le
+jeu, la pose complète, puisque les pièces portées hors de A et B bougent avec les autres DDL.
+
+| zone | poses (q_J distinctes) | poses ajoutées (pose complète) | jeu le plus serré, témoin dans la zone |
+|---|---:|---|---|
+| aisselle | 8 (8) | B2 abduction 181,969°, extension 52,031°, flexion 181,969° ; **rotation externe 91,969° et interne 61,969°, coude à 90°** ; abduction + rotation externe et flexion + rotation interne, coude à 90° ; abduction 13° avec A1 inclinaison 37° (entrée de A1) | **0,4228 et 0,4236 cm**, `D13_upper_arm / D13_chest`, rotations externe et interne : **les plus serrés de la zone**, témoin dedans |
+| coude | 15 (3) | B3 flexion 145° (seule, et avec B4 pronation 81,938°), hyperextension 1° ; B3 à 90° avec les 4 poses B2 coude à 90° et les 8 poses B4 | 0,4095 cm, `D13_forearm / D13_upper_arm` à 145° : témoin `D13_upper_arm` dedans (+1,40 cm, s15 avant) |
+| aine | 6 (6) | C1 flexion 121,406°, extension 20,625°, abduction 45,938°, adduction 9° ; **rotations externe 45,938° et interne 35,906°, genou à 90°** | 0,9104 cm (abduction, `D13_thigh / FR2_sq_main_majeur_p3`) ; témoins « à mesurer » → M6 par prudence |
+| genou | 4 (3) | C2 flexion 141°, extension 0,5° ; C2 à 90° avec les rotations C1 | 1,1068 cm ; témoins « à mesurer » → M6 par prudence |
+
+**Ce que la lecture ajoute, au-delà des rotations d'épaule** (conséquence de la règle, pas un choix de cette session) :
+- **Coude : 12 poses B2 et B4 faites coude à 90°.** Leur `q_J` est la même (B3 à 90°). Pour la sous-couche du coude,
+  c'est **une seule** pose de grille de plus. M6 se lit à chacune, car le jeu dépend de la pose complète.
+- **Aine et genou : les deux rotations de hanche, genou à 90°.**
+  - Pour l'aine, le genou est hors du chemin bassin–cuisse.
+  - Pour le genou, J = C2 est à 90° et C1 est hors du chemin cuisse–tibia : elles entrent aussi.
+- **Aisselle : l'entrée A1 inclinaison gauche (bras en abduction 13°).** A1 est hors du chemin thorax–bras.
+
+**Restent hors de la passe**, toutes pour « J non actionné » (la position relative est celle du repos) :
+- **18 entrées ont un témoin dedans** (`temoins_dedans_hors_passe`). Leurs jeux vont de **4,16 cm** à plus : A1, A4,
+  B2 contre la hanche, etc. Aucune n'est exclue parce qu'un autre DDL du chemin bougerait.
+- **34 entrées ont un témoin sans position** (`temoins_sans_position_hors_passe`), dont les trois B5 nommées.
+  `majeur_bout` est pris par la décision 1, en pose hors grille de la phase aine.
+
+### La règle, figée
+
+`m6_au_verdict` : un témoin **dedans** met son entrée dans M6 au verdict ; un témoin **dehors** ne l'y met pas ; un
+témoin **sans position** l'y met par prudence. `tests/test_temoins_dans_zones.py` fige :
+- la règle M6 (`RegleM6`) ;
+- la lecture « position relative » (`PositionRelative`), sur la cinématique réelle : un DDL hors du chemin n'exclut
+  pas, un DDL du chemin hors de J exclut, et les rotations d'épaule à 0,4228 et 0,4236 cm sont dans l'aisselle ;
+- le témoin à mesurer (`TemoinsAMesurer`) : statut `estime`, chiffre, préalable B5, porte, statut au verdict.
+
+Avec le cache, l'artefact est refait et doit lui être égal.
+
+### Ce qui reste incertain (dit, pas réglé)
+
+1. **`majeur_bout` est à la frontière, et estimé** : dedans le long de la normale estimée (+1,24 cm), dehors au plus
+   proche (−4,85 cm). La normale estimée monte (composante z 0,68) et la marche jusqu'à la peau fait 6,5 cm, dans la
+   région où l'aine descend sur le flanc latéral. Il sera **mesuré** dans la phase aine (décision 1, préalable B5).
+2. **Les témoins C1, C2 et B5 n'ont pas de point** dans la table : leur appartenance à A ou B est lue sur l'os des
+   pièces, leur « dedans » est inconnu. Ils sont mis dans M6 par prudence.
+3. **« Dedans » est une lecture de la peau au-dessus du témoin**, à `h` près. Ce n'est pas une mesure de la place qu'y
+   prendrait la sous-couche. M6 est la mesure.
+4. **Côté droit** : non lu (miroir).
+5. **Lecture de la condition du § 4** : tranchée (décision 2, « position relative »). Reste dit : elle ajoute 12
+   poses au coude (une seule `q_J`), et les rotations de hanche genou à 90° à l'aine et au genou. C'est le coût M6 de
+   la lecture, pas une exclusion.
 
 ## 10. Dette, nommée
 
