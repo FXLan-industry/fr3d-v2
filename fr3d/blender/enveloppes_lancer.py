@@ -11,6 +11,9 @@
 4. tâches : niveau 3 de ces paires, et raffinement spatial (h / 2) des paires du segment de raffinement ;
 5. `final` : assemblage selon la règle, marges, gabarits, cartes, vérification exacte, artefact.
 Une tâche déjà faite (son fichier existe) n'est pas refaite : le lanceur reprend là où il s'est arrêté.
+FR3DV2-36 : chaque Blender lancé est inscrit dans `lots/<étape>_processus.json` (lot, PID, début, commande, journal) ;
+au premier lot en échec, les lots en attente sont annulés et l'arbre de chaque lot en cours est arrêté avant la sortie
+en erreur : aucun processus ne survit au lanceur.
 
 Rejeu restreint (opt-in, FR3DV2-27) : `--segments main.L,doigts.L --reutiliser <ancien cache>`. Le `prep` est refait dans
 le NOUVEAU cache (`--cache`), puis comparé à celui de l'ancien : tout site hors de `--segments` doit y être IDENTIQUE
@@ -29,7 +32,6 @@ import os
 import subprocess
 import sys
 import time
-from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 RACINE = Path(__file__).resolve().parents[2]
@@ -47,12 +49,68 @@ def journal(msg):
     print(f"[lanceur {time.strftime('%H:%M:%S')}] {msg}", flush=True)
 
 
-def blender(args, log):
+def commande_blender(args):
+    """La ligne de commande d'un calcul Blender (`executer` la reçoit en paramètre : les tests en injectent une autre)."""
     exe = os.environ.get("FR3D_BLENDER", BLENDER_DEFAUT)
+    return [exe, "-b", "--factory-startup", "--python-exit-code", "1", "--python", SCRIPT, "--", *args]
+
+
+def blender(args, log):
     with open(log, "w", encoding="utf-8") as f:
-        r = subprocess.run([exe, "-b", "--factory-startup", "--python-exit-code", "1", "--python", SCRIPT, "--", *args],
-                           cwd=RACINE, stdout=f, stderr=subprocess.STDOUT)
+        r = subprocess.run(commande_blender(args), cwd=RACINE, stdout=f, stderr=subprocess.STDOUT)
     return r.returncode
+
+
+def arreter_arbre(proc: subprocess.Popen, delai: float = 60.0) -> bool:
+    """FR3DV2-36 — arrête le processus `proc` ET ses descendants (Blender peut en lancer), puis attend sa disparition.
+    Windows : `taskkill /T /F` ; POSIX : le processus est chef de son groupe (`start_new_session`), tout le groupe est
+    tué. -> True si le processus a disparu dans le délai."""
+    if proc.poll() is None:
+        if os.name == "nt":
+            subprocess.run(["taskkill", "/T", "/F", "/PID", str(proc.pid)],
+                           stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        else:
+            import signal
+            try:
+                os.killpg(proc.pid, signal.SIGKILL)
+            except ProcessLookupError:
+                pass
+    try:
+        proc.wait(timeout=delai)
+    except subprocess.TimeoutExpired:
+        proc.kill()
+        try:
+            proc.wait(timeout=10)
+        except subprocess.TimeoutExpired:
+            return False
+    return True
+
+
+class Registre:
+    """FR3DV2-36 — registre des processus d'une étape (`lots/<etiquette>_processus.json`) : une entrée par lot LANCÉ,
+    écrite dès son démarrage (lot, PID, heure de début, commande, journal), mise à jour à sa fin (état, code, heure).
+    Réécrit en entier, atomiquement (fichier temporaire + os.replace), à chaque changement : il reste lisible si le
+    lanceur meurt, et dit quels PID chercher."""
+
+    def __init__(self, chemin: Path):
+        self.chemin = Path(chemin)
+        self.entrees: dict[int, dict] = {}
+        self.ecrire()
+
+    def ecrire(self):
+        tmp = self.chemin.with_suffix(".json.tmp")
+        tmp.write_text(json.dumps({"lanceur_pid": os.getpid(), "lots": [self.entrees[i] for i in sorted(self.entrees)]},
+                                  ensure_ascii=False, indent=1), encoding="utf-8")
+        os.replace(tmp, self.chemin)
+
+    def debut(self, i, pid, commande, log):
+        self.entrees[i] = {"lot": i, "pid": pid, "debut": time.strftime("%Y-%m-%dT%H:%M:%S"), "commande": commande,
+                           "journal": str(log), "etat": "en cours", "code": None, "fin": None}
+        self.ecrire()
+
+    def fin(self, i, etat, code):
+        self.entrees[i].update(etat=etat, code=code, fin=time.strftime("%Y-%m-%dT%H:%M:%S"))
+        self.ecrire()
 
 
 def taches_niveau(cin, ref, specs, cles_niveaux):
@@ -85,8 +143,14 @@ def taches_affinage(resultats, cle, kmax):
             for t in range(math.ceil(n / taille))]
 
 
-def executer(taches, a, etiquette):
-    """Répartit les tâches en lots (les plus coûteuses d'abord) et les fait faire par `processus` Blender en parallèle."""
+def executer(taches, a, etiquette, commande=commande_blender, attente=0.5):
+    """Répartit les tâches en lots (les plus coûteuses d'abord) et les fait faire par `processus` Blender en parallèle.
+
+    FR3DV2-36 : chaque lot lancé est inscrit au registre `lots/<etiquette>_processus.json` dès son démarrage. À la
+    PREMIÈRE défaillance (code non nul), aucun lot en attente n'est plus lancé, l'arbre de processus de chaque lot en
+    cours est arrêté et attendu, puis le lanceur sort en erreur en nommant le lot, son code et son journal. Toute autre
+    sortie anormale (Ctrl-C, exception) arrête aussi les lots en cours : aucun processus lancé ici ne survit.
+    `commande(args) -> list[str]` : la ligne de commande d'un lot (Blender par défaut ; les tests en injectent une)."""
     dossier = Path(a.cache)
     faites = {p.name for p in (dossier / "resultats").glob("*.json")}
     taches = [t for t in taches if (f"{t['cle'].replace(' / ', '__').replace('.', '_')}__k{t['k']}__t{t['tranche']}.json"
@@ -109,17 +173,66 @@ def executer(taches, a, etiquette):
     journal(f"{etiquette} : {len(taches)} tâches en {len(lots)} lots, {a.processus} processus")
     (dossier / "lots").mkdir(parents=True, exist_ok=True)
 
-    def faire(i):
+    registre = Registre(dossier / "lots" / f"{etiquette}_processus.json")
+    en_cours: dict[int, tuple[subprocess.Popen, object]] = {}   # lot -> (processus, journal ouvert)
+
+    def lancer(i):
         f = dossier / "lots" / f"{etiquette}_{i}.json"
         f.write_text(json.dumps(lots[i], ensure_ascii=False), encoding="utf-8")
-        code = blender(["--mode", "travail", "--cache", str(dossier), "--resultats", str(dossier / "resultats"),
-                        "--taches", str(f)], dossier / "lots" / f"{etiquette}_{i}.log")
-        return i, code
+        log = dossier / "lots" / f"{etiquette}_{i}.log"
+        cmd = [str(x) for x in commande(["--mode", "travail", "--cache", str(dossier),
+                                         "--resultats", str(dossier / "resultats"), "--taches", str(f)])]
+        fl = open(log, "w", encoding="utf-8")
+        try:
+            proc = subprocess.Popen(cmd, cwd=RACINE, stdout=fl, stderr=subprocess.STDOUT,
+                                    start_new_session=(os.name != "nt"))
+        except BaseException:
+            fl.close()
+            raise
+        en_cours[i] = (proc, fl)
+        registre.debut(i, proc.pid, cmd, log)
+
+    def tout_arreter():
+        survivants = []
+        for i, (proc, fl) in list(en_cours.items()):
+            mort = arreter_arbre(proc)
+            fl.close()
+            registre.fin(i, "arrêté" if mort else "SURVIVANT", proc.returncode)
+            if not mort:
+                survivants.append(f"lot {etiquette}_{i} (PID {proc.pid})")
+            del en_cours[i]
+        return survivants
+
     t0 = time.time()
-    with ThreadPoolExecutor(max_workers=a.processus) as pool:
-        for i, code in pool.map(faire, range(len(lots))):
-            if code != 0:
-                raise SystemExit(f"lot {etiquette}_{i} en échec (code {code}) : {dossier / 'lots' / f'{etiquette}_{i}.log'}")
+    suivant, echec = 0, None
+    try:
+        while echec is None and (suivant < len(lots) or en_cours):
+            for i, (proc, fl) in list(en_cours.items()):   # d'abord les fins : une défaillance bloque tout lancement
+                code = proc.poll()
+                if code is None:
+                    continue
+                fl.close()
+                del en_cours[i]
+                registre.fin(i, "fini" if code == 0 else "échec", code)
+                if code != 0 and echec is None:
+                    echec = (i, code)
+            if echec is not None:
+                break
+            while suivant < len(lots) and len(en_cours) < a.processus:   # ordre des lots : les plus coûteux d'abord
+                lancer(suivant)
+                suivant += 1
+            if en_cours:
+                time.sleep(attente)
+    finally:
+        survivants = tout_arreter()   # défaillance, Ctrl-C ou exception : rien ne survit au lanceur
+    if survivants:
+        raise SystemExit(f"{etiquette} : processus impossibles à arrêter : {', '.join(survivants)} "
+                         f"(registre {registre.chemin})")
+    if echec is not None:
+        i, code = echec
+        raise SystemExit(f"lot {etiquette}_{i} en échec (code {code}) : {dossier / 'lots' / f'{etiquette}_{i}.log'} — "
+                         f"{len(lots) - suivant} lots en attente annulés, lots en cours arrêtés "
+                         f"(registre {registre.chemin})")
     journal(f"{etiquette} : fait en {time.time() - t0:.0f} s")
 
 
