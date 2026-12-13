@@ -1338,3 +1338,43 @@ table des dégagements réécrite (69285a7). Ils sont listés ici, chiffrés, et
   changé au § 30 de FR3DV2-27).
 
 Aucun de ces écarts ne touche un seuil, une butée du pouce (25 / 17), la pince, `segment_affinage` ou la géométrie.
+
+### 7.10 FR3DV2-31 — la garde : les artefacts qui montent B5 enregistrent les paramètres de B5 (2026-12-13)
+
+**Ce que la garde couvre.** Toute scène qui monte B5 écrit désormais l'empreinte `parametres.B5`, **exactement sous
+la forme de `mesures_b5.json`** (`fr3d.checks.empreinte_b5.empreinte_b5()` : `asdict` de `b5_main.Parametres` + le
+bloc `couplage`, sans horodatage — c'est la seule sérialisation du dépôt, `fr3d.checks.main.parametres_scene`
+l'appelle aussi). Quatre artefacts sont contrôlés, un appel de `controle_peremption` par artefact dans `build.py` :
+`mesures_a1_a4.json` (`scene_colonne_cou.py`), `mesures_c1_c3.json` (`scene_jambes.py`), `mesures_c4.json`
+(`scene_orteils.py`) et `mesures_b2_b4.json` (`scene_epaule_poignet.py` — quatrième cas, **mesuré** : la scène monte
+B5 depuis FR3DV2-27 sans l'enregistrer. `mesures_b5.json` était déjà couvert par
+`fr3d.checks.main.parametres_scene`, `enveloppes.json` par FR3DV2-30). Aucune autre scène ne monte B5 : l'inventaire
+est écrit dans `fr3d/checks/empreinte_b5.py` et tenu par `tests/test_empreinte_b5.py`
+(`test_le_perimetre_est_l_inventaire_ecrit`).
+
+**Ce qu'il refuse.** Une empreinte présente et différente de `b5_main.PARAMS` échoue en nommant la scène, l'artefact
+et chaque champ changé (nom pointé, valeur enregistrée → valeur du build) : « artefact … périmé (…/scene_…py) : la
+scène a été jouée avec d'autres paramètres de B5 que le build — paramètres changés, relancer la scène :
+longueur_main 18.1831 → 18.1832 ». Un artefact qui monte B5 **sans** empreinte échoue franchement.
+
+**Dérogations nommées** — échecs attendus écrits en ligne, sur le modèle de `TEMOINS_NON_RECOUPES_ATTENDUS`. Ces
+artefacts ont été calculés avant la pose de l'empreinte ; l'absence de `B5` est admise et **levée par FR3DV2-24**
+(« rejouer les enveloppes / artefacts après FR3DV2-27 ») :
+
+| artefact | scène | raison | levée |
+|---|---|---|---|
+| `mesures_a1_a4.json` | `fr3d/blender/scene_colonne_cou.py` | calculé avant FR3DV2-27 ; empreinte B5 posée par FR3DV2-31 | FR3DV2-24 |
+| `mesures_c1_c3.json` | `fr3d/blender/scene_jambes.py` | calculé avant FR3DV2-27 ; empreinte B5 posée par FR3DV2-31 | FR3DV2-24 |
+| `mesures_c4.json` | `fr3d/blender/scene_orteils.py` | calculé avant FR3DV2-27 ; empreinte B5 posée par FR3DV2-31 | FR3DV2-24 |
+| `mesures_b2_b4.json` | `fr3d/blender/scene_epaule_poignet.py` | B5 monté depuis FR3DV2-27, empreinte posée par FR3DV2-31 | FR3DV2-24 |
+
+La dérogation ne couvre que l'**absence** d'empreinte : une dérive de B5 échoue franchement, même pour ces
+quatre-là. La liste **se vide d'elle-même** : une entrée n'est lue que tant que l'artefact n'a pas de `parametres.B5` ;
+au rejeu, l'empreinte est présente, l'entrée n'est plus consultée, plus aucune ligne « ÉCHEC ATTENDU » n'est écrite,
+et aucun geste n'est nécessaire (aucun artefact n'a été rejoué pour ce ticket : la garde se pose sur les fichiers
+tels quels).
+
+**Contrôles.** `tests/test_empreinte_b5.py` : un test par scène (artefact rejoué → passe ; un seul paramètre de B5
+décalé d'un cran → échec, avec son nom), l'empreinte identique à `mesures_b5.json`, un artefact hors liste sans
+empreinte qui échoue franchement, une dérive sur un artefact dérogé qui échoue franchement, et la dérogation qui ne
+sert plus quand l'empreinte est là.

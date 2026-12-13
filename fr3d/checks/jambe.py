@@ -33,8 +33,10 @@ def modules():
     return {"C1_hanche": c1_hanche, "C2_genou": c2_genou, "C3_cheville": c3_cheville, "C4_orteils": c4_orteils}
 
 
-def parametres_scene() -> dict:
-    """Ce que l'artefact consigne pour savoir s'il est périmé : paramètres de C1, C2, C3, C4 et repères de la jambe."""
+def parametres_jambes() -> dict:
+    """Ce que l'artefact consigne pour savoir s'il est périmé : paramètres de C1, C2, C3, C4 et repères de la jambe.
+    Sans B5 : c'est le bloc `jambes` des scènes de colonne et d'épaule, et l'empreinte de B5 n'existe qu'à la racine
+    de `parametres` (une seule fois, FR3DV2-31)."""
     from fr3d.articulations import jambe as J
     from fr3d.checks.epaule import parametres_de
     out = {k: parametres_de(m) for k, m in modules().items()}
@@ -43,6 +45,14 @@ def parametres_scene() -> dict:
                     "inclinaison_pied_repos_deg": C4.INCLINAISON_PIED_REPOS_DEG,
                     "coupes": {"cuisse": J.COUPE_CUISSE, "tibia": J.COUPE_TIBIA, "bassin_x": J.COUPE_BASSIN_X}}
     return out
+
+
+def parametres_scene() -> dict:
+    """Le bloc `parametres` de mesures_c1_c3.json (scene_jambes.py) et de mesures_c4.json (scene_orteils.py) : les
+    jambes, et l'empreinte des paramètres de B5 — les deux scènes le montent par scene_colonne_cou.elements_b5
+    (FR3DV2-31 : un artefact qui monte B5 dit avec quels paramètres de B5 il a été calculé)."""
+    from fr3d.checks.empreinte_b5 import empreinte_b5
+    return {**parametres_jambes(), "B5": empreinte_b5()}
 
 
 def cm_h(v) -> str:

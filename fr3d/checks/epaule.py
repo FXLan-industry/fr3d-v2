@@ -334,11 +334,14 @@ def parametres_de(module) -> dict:
 
 
 def parametres_scene() -> dict:
-    """Ce que l'artefact de scène consigne pour savoir s'il est périmé : paramètres de B2, B3 et B4."""
+    """Ce que l'artefact de scène consigne pour savoir s'il est périmé : paramètres de B2, B3 et B4, jambes, et
+    l'empreinte des paramètres de B5 (la scène monte B5 depuis FR3DV2-27 ; FR3DV2-31). Le bloc `jambes` reste celui de
+    fr3d.checks.jambe.parametres_jambes, sans B5 : l'empreinte n'est écrite qu'une fois, à la racine."""
     from fr3d.articulations import b2_epaule, b3_coude, b4_poignet
-    from fr3d.checks.jambe import parametres_scene as jambes   # jambes C1 / C2 / C3 dans la scène (étape 5, PR B)
+    from fr3d.checks.empreinte_b5 import empreinte_b5
+    from fr3d.checks.jambe import parametres_jambes as jambes   # jambes C1 / C2 / C3 dans la scène (étape 5, PR B)
     return {"B2": parametres_de(b2_epaule), "B3": parametres_de(b3_coude), "B4": parametres_de(b4_poignet),
-            "jambes": jambes()}
+            "jambes": jambes(), "B5": empreinte_b5()}
 
 
 def cm_h(v: float | None) -> str:

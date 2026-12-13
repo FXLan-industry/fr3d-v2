@@ -11,6 +11,7 @@ from fr3d.articulations import b4_poignet as B4
 from fr3d.articulations import c1_hanche, registre
 from fr3d.checks import amplitudes as am
 from fr3d.checks import coude as cc
+from fr3d.checks import empreinte_b5 as eb
 from fr3d.checks import epaule as ce
 from fr3d.checks import poignet as cp
 from fr3d.checks.coude import degres_de_liberte
@@ -431,7 +432,10 @@ class TestE5terRotationInterneChaineActuelle(unittest.TestCase):
 
 class TestArtefactEtFiches(unittest.TestCase):
     def test_artefact_a_jour(self):
-        self.assertEqual(ARTEFACT["parametres"], ce.parametres_scene())
+        # FR3DV2-31 : la scène monte B5 depuis FR3DV2-27 sans enregistrer ses paramètres — échec attendu nommé,
+        # levée FR3DV2-24 ; le reste des paramètres se compare comme avant.
+        self.assertEqual(eb.sans_b5(ARTEFACT["parametres"]), eb.sans_b5(ce.parametres_scene()))
+        self.assertEqual(eb.controle_empreinte(ARTEFACT, ce.ARTEFACT)[1], [])
         self.assertEqual(ARTEFACT["erreurs"], [])
         self.assertEqual(ARTEFACT["ossature"]["coques_dans_la_scene"], [])
         self.assertFalse(ARTEFACT["ossature"]["piece_epaule_dummy13_montee"])

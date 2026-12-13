@@ -1,0 +1,159 @@
+"""FR3DV2-31 — la garde : chaque scène qui monte B5 enregistre les paramètres de B5.
+
+Le défaut, mesuré : `mesures_a1_a4.json` (scene_colonne_cou), `mesures_c1_c3.json` (scene_jambes) et
+`mesures_c4.json` (scene_orteils) sont produits par des scènes qui montent B5 — par la voie commune
+`scene_colonne_cou.elements_b5` — mais leur bloc `parametres` n'enregistrait que A1 / A4 / jambes (resp. C1…C4,
+jambe). Il n'y avait pas de `B5`. Quand les paramètres de B5 changent, ces artefacts devenaient périmés EN SILENCE :
+le build sans Blender les lisait comme à jour. `mesures_b2_b4.json` (scene_epaule_poignet) était dans le même cas —
+elle monte B5 depuis FR3DV2-27 sans l'enregistrer (inventaire ci-dessous ; la prémisse du ticket « mesures_b2_b4 est
+déjà couvert » est fausse, mesurée).
+
+Ce que cette garde fait :
+
+1. l'empreinte `parametres.B5` est écrite par les scènes qui montent B5, EXACTEMENT sous la forme de
+   `mesures_b5.json` (`parametres.B5`) : `empreinte_b5()` est la SEULE sérialisation, et
+   `fr3d.checks.main.parametres_scene` (mesures_b5.json) l'appelle aussi — pas de seconde forme ;
+2. le contrôle (appelé par `build.py`, un appel par artefact) échoue dès que le `B5` enregistré diffère de
+   `b5_main.PARAMS` du build ; le message nomme la scène, l'artefact et chaque champ changé (nom, valeur enregistrée
+   → valeur du build) ; un artefact qui monte B5 sans empreinte échoue franchement ;
+3. les artefacts calculés avant la pose de l'empreinte sont des ÉCHECS ATTENDUS NOMMÉS (`SANS_EMPREINTE_ATTENDU`,
+   sur le modèle de `enveloppes.TEMOINS_NON_RECOUPES_ATTENDUS`), chacun avec sa raison et le ticket qui le lève.
+   La dérogation ne couvre QUE l'absence d'empreinte : une dérive de B5 échoue franchement, même pour eux.
+
+La liste se vide d'elle-même : une entrée n'est lue que tant que l'artefact n'a pas de `parametres.B5` ; dès que
+FR3DV2-24 rejoue la scène, l'empreinte est présente, l'entrée n'est plus consultée, le contrôle se fait champ par
+champ, et plus aucune ligne « ÉCHEC ATTENDU » n'est écrite. Aucun geste n'est nécessaire pour la retirer (et une
+entrée devenue inutile n'est pas une erreur : elle ne sert plus).
+
+Inventaire (une scène qui monte B5 sans enregistrer ses paramètres est un défaut) :
+
+- `fr3d/blender/scene_mains.py` -> `mesures_b5.json` : déjà couvert par `fr3d.checks.main.parametres_scene` ;
+- `fr3d/blender/scene_colonne_cou.py` -> `mesures_a1_a4.json` : ici ;
+- `fr3d/blender/scene_jambes.py` -> `mesures_c1_c3.json` : ici ;
+- `fr3d/blender/scene_orteils.py` -> `mesures_c4.json` : ici ;
+- `fr3d/blender/scene_epaule_poignet.py` -> `mesures_b2_b4.json` : ici (quatrième cas, mesuré) ;
+- `fr3d/blender/enveloppes.py` -> `enveloppes.json` : déjà couvert par FR3DV2-30 (empreinte `b5_main.Parametres`
+  dans `enveloppes.json`) ;
+- `fr3d/blender/scene_coude.py` (mesures_b3_coude), `scene_longueurs.py`, `recalage_main.py`, `planche_*`,
+  `rendu_*` : ne montent pas B5 (module seul, ou main de Dummy 13) — vérifié par `AUTREMENT_COUVERTS` et par
+  l'inventaire du ticket.
+
+Contrairement aux autres blocs, B5 apparaît UNE seule fois par artefact, à la racine de `parametres` : les scènes de
+colonne, de jambe et d'épaule embarquent aussi le bloc `jambes` (C1 à C4) — ce bloc reste celui de
+`fr3d.checks.jambe.parametres_jambes`, sans B5, pour que l'empreinte n'existe qu'à un seul endroit.
+"""
+from __future__ import annotations
+
+import json
+from dataclasses import asdict
+
+# Les artefact de scène qui montent B5, et la scène qui les écrit (l'artefact porte aussi son `script` : il est lu en
+# premier, cette table est le repli et l'inventaire écrit).
+SCENES = {
+    "fr3d/articulations/mesures_a1_a4.json": "fr3d/blender/scene_colonne_cou.py",
+    "fr3d/articulations/mesures_c1_c3.json": "fr3d/blender/scene_jambes.py",
+    "fr3d/articulations/mesures_c4.json": "fr3d/blender/scene_orteils.py",
+    "fr3d/articulations/mesures_b2_b4.json": "fr3d/blender/scene_epaule_poignet.py",
+}
+
+# L'inventaire de ce qui monte B5 et est déjà couvert autrement (et de ce qui ne monte pas B5) : c'est la réponse à
+# « aucune autre scène n'est dans ce cas », vérifiée par tests/test_empreinte_b5.py (test_le_perimetre_est_l_inventaire_ecrit).
+AUTREMENT_COUVERTS = {
+    "fr3d/articulations/mesures_b5.json": "scene_mains.py : parametres.B5 déjà écrit (fr3d.checks.main.parametres_scene)",
+    "fr3d/articulations/enveloppes.json": "enveloppes.py : empreinte des paramètres de B5, contrôle FR3DV2-30",
+}
+
+# FR3DV2-31 : échecs attendus NOMMÉS — un artefact calculé avant la pose de l'empreinte n'a pas de `parametres.B5`.
+# La dérogation ne couvre que l'ABSENCE d'empreinte ; une dérive de B5 échoue franchement, même ici. Elle se vide
+# d'elle-même au rejeu (une entrée n'est lue que si `B5` manque) : aucune sortie à faire à la main.
+SANS_EMPREINTE_ATTENDU = {
+    "fr3d/articulations/mesures_a1_a4.json": {
+        "raison": "calculé avant FR3DV2-27 ; empreinte B5 posée par FR3DV2-31, artefacts à rejouer par FR3DV2-24",
+        "ticket": "FR3DV2-24"},
+    "fr3d/articulations/mesures_c1_c3.json": {
+        "raison": "calculé avant FR3DV2-27 ; empreinte B5 posée par FR3DV2-31, artefacts à rejouer par FR3DV2-24",
+        "ticket": "FR3DV2-24"},
+    "fr3d/articulations/mesures_c4.json": {
+        "raison": "calculé avant FR3DV2-27 ; empreinte B5 posée par FR3DV2-31, artefacts à rejouer par FR3DV2-24",
+        "ticket": "FR3DV2-24"},
+    # Quatrième cas, mesuré et non prévu par le ticket : scene_epaule_poignet monte B5 depuis FR3DV2-27
+    # (`ossature.main == "b5"` dans l'artefact) et n'enregistre pas ses paramètres. Même levée : rejeu par FR3DV2-24.
+    "fr3d/articulations/mesures_b2_b4.json": {
+        "raison": "calculé avec B5 monté (FR3DV2-27) mais avant la garde ; empreinte B5 posée par FR3DV2-31, "
+                  "artefact à rejouer par FR3DV2-24",
+        "ticket": "FR3DV2-24"},
+}
+
+ABSENT = object()
+
+
+def empreinte_b5(params=None) -> dict:
+    """L'empreinte des paramètres de B5, EXACTEMENT sous la forme de `mesures_b5.json` (`parametres.B5`) :
+    `dataclasses.asdict(b5_main.Parametres)` + le bloc `couplage`. Pas d'horodatage, pas d'arrondi propre : une
+    empreinte stable, comparée telle quelle. C'est la SEULE sérialisation (`main.parametres_scene` l'appelle)."""
+    from fr3d.articulations import b5_main as B5
+    p = B5.PARAMS if params is None else params
+    out = json.loads(json.dumps(asdict(p)))
+    out["couplage"] = {"ipd_ipp": B5.RAPPORT_IPD_IPP, "mcp_ipp": B5.RAPPORT_MCP_IPP,
+                       "ip_mcp_pouce": B5.RAPPORT_IP_MCP_POUCE}
+    return out
+
+
+def sans_b5(parametres: dict | None) -> dict:
+    """Les paramètres d'un artefact sans l'empreinte B5 : le reste continue d'être comparé comme avant FR3DV2-31."""
+    return {k: v for k, v in (parametres or {}).items() if k != "B5"}
+
+
+def _v(x) -> str:
+    return "absent" if x is ABSENT else repr(x)
+
+
+def ecarts(enregistre, attendu, prefixe: str = "") -> list[str]:
+    """Les champs qui diffèrent, nommés par leur chemin pointé : « longueur_main 18.1831 → 18.1832 »."""
+    out = []
+    if isinstance(enregistre, dict) and isinstance(attendu, dict):
+        for k in sorted(set(enregistre) | set(attendu)):
+            out += ecarts(enregistre.get(k, ABSENT), attendu.get(k, ABSENT), f"{prefixe}{k}.")
+    elif isinstance(enregistre, list) and isinstance(attendu, list):
+        for i in range(max(len(enregistre), len(attendu))):
+            out += ecarts(enregistre[i] if i < len(enregistre) else ABSENT,
+                          attendu[i] if i < len(attendu) else ABSENT, f"{prefixe}{i}.")
+    elif enregistre is ABSENT or attendu is ABSENT or enregistre != attendu:
+        out.append(f"{prefixe.rstrip('.')} {_v(enregistre)} → {_v(attendu)}")
+    return out
+
+
+def controle_empreinte(art: dict, artefact: str, scene: str | None = None) -> tuple[list[str], list[str]]:
+    """`(lignes, erreurs)` : l'empreinte `parametres.B5` de l'artefact contre celle du build.
+
+    - empreinte présente et égale : rien ;
+    - empreinte présente et différente : une erreur qui nomme la scène, l'artefact et chaque champ changé (même pour
+      un artefact dérogé : la dérogation ne couvre que l'absence) ;
+    - empreinte absente : « ÉCHEC ATTENDU » nommé si l'artefact est dans `SANS_EMPREINTE_ATTENDU`, erreur franche
+      sinon.
+    """
+    parametres = art.get("parametres")
+    nom_scene = scene or art.get("script") or SCENES.get(artefact, "scène inconnue")
+    if not isinstance(parametres, dict) or "B5" not in parametres:
+        derogation = SANS_EMPREINTE_ATTENDU.get(artefact)
+        if derogation:
+            return [f"ÉCHEC ATTENDU — {artefact} ({nom_scene}) : pas d'empreinte B5 (parametres.B5) — "
+                    f"{derogation['raison']} ; levée par {derogation['ticket']}"], []
+        return [], [f"artefact {artefact} ({nom_scene}) : pas d'empreinte B5 dans parametres, alors que la scène monte "
+                    f"B5 — l'artefact ne peut pas dire s'il est à jour ; relancer la scène (FR3DV2-31)"]
+    attendue = empreinte_b5()
+    if parametres["B5"] == attendue:
+        return [], []
+    champs = ecarts(parametres["B5"], attendue)
+    return [], [f"artefact {artefact} périmé ({nom_scene}) : la scène a été jouée avec d'autres paramètres de B5 que le "
+                f"build — paramètres changés, relancer la scène : " + " ; ".join(champs)]
+
+
+def controle_peremption(art: dict, attendus: dict, artefact: str, message_perime: str,
+                        scene: str | None = None) -> tuple[list[str], list[str]]:
+    """Le contrôle de péremption d'un artefact de scène, en un appel : tous les champs SAUF l'empreinte B5 (message
+    du site, `message_perime`), puis l'empreinte B5 (FR3DV2-31). `(lignes, erreurs)`."""
+    lignes, erreurs = controle_empreinte(art, artefact, scene)
+    if sans_b5(art.get("parametres")) != sans_b5(attendus):
+        erreurs.insert(0, message_perime)
+    return lignes, erreurs
