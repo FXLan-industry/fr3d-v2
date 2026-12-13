@@ -920,6 +920,250 @@ tenues par la seule bande du bras.
    - plaque thoracique : enveloppe / zone, 1,97 cm manquants (0,40 au pli seul) ;
    - plaque du flanc : 0,22 cm, à la table seulement.
 
+## 9.5 Mesure — la chair du coude se croise-t-elle sans la couche ? (2026-12-13)
+
+Décision de Pepper du 13/12 : la passe 3 a vu le manchon écrasé au-delà de 100 % à 145°. La question devient celle de
+la **chair**. **Mesure seule** : ni butées, ni table, ni poids, ni enveloppes, ni couche ne sont touchés. Branche
+`fr3dv2-24-coude-chair`, partie de `c0664d7`. Artefact neuf `fr3d/articulations/chair_coude.json` (aucun artefact
+existant n'est réécrit). Code :
+
+- `fr3d/checks/chair_coude.py` (numpy, testé par `tests/test_chair_coude.py`) : définitions, test d'appartenance,
+  tolérance, crible, bissection, interpolation des angles, cas construit ;
+- `fr3d/blender/chair_coude.py` (Blender) : `prep` (scène, grilles, sommets du bord de la chair) et `travail` (par pose) ;
+- `fr3d/blender/chair_coude_lancer.py` : lanceur (8 processus au plus, BelowNormal, registre et journaux de FR3DV2-36
+  par `sous_couche_lancer.executer`), balayage, affinage, assemblage ;
+- `fr3d/blender/chair_coude_rendu.py` : la vue de contrôle (couleurs lues dans les résultats, jamais recalculées).
+
+### Ce que « la chair » veut dire ici (sans la couche)
+
+- **La chair d'un segment** = les points de la silhouette dont l'os le plus proche, parmi **tous** les sites (distances
+  exactes aux pièces), est un site du segment. C'est la règle « un point de chair appartient à l'os le plus proche »
+  (§ 1.2 de la phase 1). **Sans la couche**, elle est **rigide avec son os** : ni poids, ni DQS, ni nappe.
+- **Bras** = `bras.L`. **Avant-bras** = `avant_bras.L` ∪ `radius.L` : `radius.L` est un site à part (enfant
+  d'`avant_bras.L` par B4), et la chair antérieure de l'avant-bras lui revient en partie. Le radius est rigide avec
+  l'avant-bras à toutes les poses **sauf trois poses de la table** (`table_005`, `table_013`, `table_014` :
+  `B4.L.pronation` = ±81,9°, champ `avant_bras_d_un_bloc` = faux). Là, chaque sommet de l'avant-bras est posé avec
+  **son** site, et la chair de l'avant-bras est la réunion des chairs rigides de ses deux sites ; la profondeur dans
+  l'avant-bras n'y a qu'un minorant (pas de majorant : champ `majorant_non_calcule`). Ces trois poses ne portent aucun
+  seuil (90° et 145°).
+- **Le bord de la chair** a deux parties, et ce sont elles qui donnent « surface » et « volume » :
+  - la **peau** (silhouette remaillée par voxels au pas 0,25 cm, chaque sommet reposé sur la silhouette) : un
+    croisement d'un sommet de peau est un croisement **à la surface** ;
+  - les **faces intérieures** (la surface où l'os le plus proche change, entre bras et avant-bras, et contre les autres
+    segments) : racines par bissection, à 10⁻⁵ cm, sur les arêtes d'une grille de 0,25 cm. Un croisement d'un sommet de
+    face est un croisement **en volume** (la chair de A entre dans la chair de B sans que la peau soit en cause).
+
+### Le test d'appartenance (nommé, justifié)
+
+Un point y, ramené dans le repère de référence de H (`M = T_H(réf) · T_H(q)⁻¹ · T_G(q) · T_G(réf)⁻¹`), est dans la chair
+de H si
+
+    δ_H(y) = min( s(y), g_H(y) / 2 )  >  0,     g_H = min_{k ∉ H} d_k − min_{k ∈ H} d_k
+
+- `s` : distance **exacte** à la silhouette (plus proche point, arbre BVH), **signe par parité de rayons** (vote à 2 sur
+  3, `enveloppes.point_dedans`, le test déjà utilisé par la phase 1) — pas par la normale du triangle le plus proche, qui
+  se trompe près des arêtes ;
+- `d_k` : distance signée exacte à l'ossature du site k (négative dans une pièce) ;
+- ce n'est **pas** un booléen de modificateur : chaque point a une distance signée, et la profondeur publiée en sort.
+
+**La profondeur est encadrée**, parce que la face intérieure n'est pas un maillage :
+- **minorant** `δ = min(s, g/2)` : chaque `d_k` est 1-lipschitzien, donc `g` l'est à 2, et un point où `g = γ` est à au
+  moins `γ/2` de la face. C'est un minorant **certain** de la distance au bord de la chair ;
+- **majorant** `min(s, |y − r|)` : `r` est un point juste au-delà de la face (`g(r) ≤ 0`), le plus proche de `y`
+  trouvé en partant du sommet de face le plus proche (arbre KD), puis par projections alternées (plan tangent en `r`,
+  retour sur la face par Newton), gardées tant qu'elles rapprochent. Tout segment qui sort de la chair coupe son bord :
+  `|y − r|` majore la distance, quelle que soit la qualité de la recherche. Une première version (Newton seul, depuis
+  `y`) donnait des majorants trop lâches (0,09 / 0,56 cm à 19,9°) : elle a été remplacée avant la passe publiée.
+
+- **minorant certifié** au sommet du majorant : `g/2` est lâche là où les deux os les plus proches ne sont pas alignés
+  avec le point (`|∇g| < 2`) — sur le cas construit (`cas_construit`, os courts) il vaut 0,325 cm pour une distance
+  vraie de 0,513 cm ; à la pose `k2_00010` (9,4°) il donne 0,365 cm, quand le vrai est entre 0,485 et 0,620. On
+  évalue donc `g` sur une grille cubique de pas `hv = R/12` (au moins 0,005 cm ; ≈ 7 000 nœuds) autour du sommet, jusqu'au
+  rayon `R` du majorant, par distance croissante. `g` est 2-lipschitzien : un nœud où `g > hv·√3` certifie toute sa
+  maille. Le premier nœud non certifié borne la distance par `|n − y| − hv·√3/2`. C'est un minorant **certain** ; son écart au
+  vrai n'est pas borné a priori (il grandit là où `|∇g|` est petit) : c'est le majorant qui ferme l'encadrement, et
+  l'écart entre les deux est publié pose par pose.
+- La profondeur maximale d'une pose est donc encadrée par **[minorant certifié, majorant]**, et **chaque angle est
+  donné par ses deux bornes** (l'angle où le minorant certifié passe le seuil, et celui où le majorant le passe).
+- Le **compte** des sommets croisés utilise le signe exact (`s > 0` et `g > 0`) et le minorant `g/2 > TOL` : il ne
+  peut manquer que les sommets où `0 < g/2 ≤ 10⁻³ cm`.
+
+**Chair contre os** : un sommet du bord de la chair de G est dans une pièce P d'un site de H (parité de rayons), à plus de
+la tolérance de sa surface — distance exacte **à la pièce seule** (pas à l'union du site, qui sous-estime, § 9.4).
+
+### La tolérance
+
+`TOL_CM = 10⁻³ cm` (10 µm). Les arbres BVH de Blender sont en float32 : à 100 cm de l'origine, un ulp vaut
+7,6·10⁻⁶ cm ; les racines des faces sont prises à 10⁻⁵ cm (résidu mesuré de `g` aux racines : ≤ 3·10⁻⁵ cm, soit
+δ ≤ 1,5·10⁻⁵ cm). La tolérance est 30 à 100 fois ce bruit et 210 fois plus petite qu'`e_min`. Deux surfaces tangentes
+(la face intérieure du bras sur celle de l'avant-bras, à la référence) ne comptent pas ; un croisement de 0,01 mm compte.
+
+### Le test qui échoue sans le calcul
+
+`tests/test_chair_coude.py` : une charnière analytique (silhouette cylindrique, deux os, face intérieure plane, axe
+décentré). À 0°, aucun sommet n'est croisé ; à +20° et −20°, des sommets le sont, **du côté prévu par la géométrie**
+(sous l'axe dans un sens, au-dessus dans l'autre), et la profondeur est bornée par la vraie distance au plan. Une
+profondeur constante (nulle ou positive) à la place du calcul ne distingue plus les deux poses : le test le vérifie.
+
+### Poses mesurées, processus
+
+- Les **105 poses du coude** (grille `k2` 31, grille `k3` 59, table 15, `q` tels que publiés, complétés comme au § 9.3),
+  la pose de référence, et un **balayage de la flexion au pas de 1°** de −1° à 145° (147 poses, B3 seul, autres DDL à la
+  référence) — il contient le balayage 90° → 145° demandé, et va au-delà parce que le premier croisement est bien plus
+  bas. Puis un **affinage au pas de 0,1°** entre les deux degrés qui encadrent chaque seuil (108 poses).
+- **La pose de référence est à `B3.L.flexion` = 17°** (`q_ref` du cache de la phase 1), pas à 0°. La flexion 0° est une
+  pose de la grille (`k2_00000`), à 17° de la référence. Le contrôle « zéro croisement » est fait à la **référence**.
+- 8 processus Blender au plus, BelowNormal, registres `lots/<étape>_processus.json`, **aucun PID vivant** après chaque
+  étape (vérifié par le lanceur ; champ `processus` de l'artefact). Prep 245 s (grille exacte 35 s, faces 155 s, peau
+  26 s), ≈ 3,6 s CPU par pose ; passe 124 s, affinage 75 s. Le champ `processus` de l'artefact est le registre de la
+  **dernière** exécution du lanceur (`--ecrire`, après le recalcul des trois poses en pronation) : ses processus ont
+  relu les résultats déjà calculés (≈ 10 s) ; les durées de calcul ci-dessus sont celles des journaux de la passe.
+- Deux essais ont été arrêtés et refaits avant la passe publiée, journaux gardés dans le dossier de session : un
+  majorant par Newton seul, trop lâche ; une grille de certification au pas plafonné, trop lente aux grandes
+  profondeurs. Les trois poses en pronation ont d'abord été calculées avec le radius posé comme l'avant-bras ; elles
+  ont été recalculées (site par site) avant l'écriture de l'artefact.
+
+### Contrôle à la référence (17°)
+
+| | chair/chair : sommets croisés | profondeur max | chair/os |
+|---|---:|---|---:|
+| avant-bras dans bras | **0** (sur 12 821) | minorant 1·10⁻⁵ cm ; certifié 0 ; majorant 5,7·10⁻⁵ cm | **0** |
+| bras dans avant-bras | **0** (sur 34 649) | minorant 1·10⁻⁵ cm ; certifié 0 ; majorant 0,0119 cm (un sommet) | **0** |
+
+**Zéro croisement**, des deux côtés : la méthode passe le contrôle. Le majorant de 0,0119 cm vient d'un seul sommet de
+face du bras, à la jonction des os du bras et de l'avant-bras, où `|∇g|` est presque nul : la recherche du point de
+face ne s'y rapproche pas mieux. Le minorant certifié y vaut 0 ; ce n'est pas un croisement, c'est la limite du
+majorant (dite, pas corrigée).
+
+### Par niveau de la passe (105 poses)
+
+| niveau | poses | chair/chair : poses croisées | profondeur max [certifié ; majorant], pose | chair/os : poses croisées (os du bras / de l'avant-bras) | chair/os max, pose, pièce |
+|---|---:|---:|---|---:|---|
+| `k2` | 31 | **30** (toutes sauf la référence) | [2,383 ; 2,972] cm, `k2_00009` (145°), sommet de peau 6236 de l'avant-bras | 26 / 8 | 0,785 cm, `k2_00006` (82,4°), `FR2_sq_coude_pont.L` dans la chair de l'avant-bras (sommet de face 10890) |
+| `k3` | 59 | **58** | idem, `k3_00009` (145°) | 50 / 15 | idem, `k3_00006` |
+| table | 15 | **15** | idem, `table_005` / `table_006` (145°) | 15 / 3 | 0,758 cm, `table_005` (145°), `FR2_sq_coude_fut_avant_bras.L` dans la peau du bras (sommet 12921) |
+
+Sommets croisés au plus (une pose) : avant-bras dans bras **1 711** (1 228 de peau), bras dans avant-bras **1 619**
+(1 263 de peau), à 145°. Chair contre os au plus : 363 sommets du bras dans les pièces de l'avant-bras (283 de peau,
+`table_005`, 145° en pronation ; 325 et 245 sur la grille), 207 sommets de l'avant-bras dans les pièces du bras (82°).
+
+### Par flexion (balayage, autres DDL à la référence)
+
+Profondeur max = le plus grand des deux sens ; « peau » = part des sommets croisés qui sont des sommets de peau.
+
+| flexion | chair/chair : sommets croisés (surface + volume) | profondeur max [minorant certifié ; majorant] | sommet du max | chair/os : sommets (surface + volume) | chair/os : profondeur max, pièce |
+|---:|---:|---|---|---:|---|
+| -1° | 284 + 1218 (19 % peau) | [1,160 ; 1,453] | avant-bras 5120 (peau) | 0 + 130 | 0,415 (`FR2_sq_coude_pont.L`) |
+| 0° | 268 + 1229 (18 % peau) | [1,099 ; 1,378] | avant-bras 5120 (peau) | 0 + 122 | 0,369 (`FR2_sq_coude_pont.L`) |
+| 5° | 205 + 1269 (14 % peau) | [0,779 ; 0,976] | avant-bras 5120 (peau) | 0 + 54 | 0,135 (`FR2_sq_coude_pont.L`) |
+| 10° | 124 + 1323 (9 % peau) | [0,449 ; 0,575] | avant-bras 10217 (face) | 0 + 0 | 0 |
+| 14° | 59 + 1354 (4 % peau) | [0,195 ; 0,250] | avant-bras 10217 (face) | 0 + 0 | 0 |
+| 16° | 18 + 1344 (1 % peau) | [0,066 ; 0,084] | bras 32985 (face) | 0 + 0 | 0 |
+| 17° | 0 + 0 | [0,000 ; 0,012] | — | 0 + 0 | 0 |
+| 18° | 11 + 880 (1 % peau) | [0,059 ; 0,082] | bras 29937 (face) | 0 + 0 | 0 |
+| 20° | 38 + 898 (4 % peau) | [0,144 ; 0,192] | avant-bras 9964 (face) | 0 + 0 | 0 |
+| 21° | 54 + 895 (6 % peau) | [0,192 ; 0,255] | avant-bras 9964 (face) | 0 + 0 | 0 |
+| 25° | 112 + 881 (11 % peau) | [0,374 ; 0,497] | avant-bras 10077 (face) | 0 + 0 | 0 |
+| 30° | 152 + 864 (15 % peau) | [0,613 ; 0,788] | avant-bras 10077 (face) | 0 + 40 | 0,044 (`FR2_sq_coude_pont.L`) |
+| 40° | 185 + 796 (19 % peau) | [1,033 ; 1,321] | avant-bras 10077 (face) | 0 + 87 | 0,292 (`FR2_sq_coude_pont.L`) |
+| 50° | 214 + 734 (23 % peau) | [1,530 ; 1,880] | avant-bras 4790 (peau) | 0 + 127 | 0,625 (`FR2_sq_coude_pont.L`) |
+| 63° | 250 + 693 (27 % peau) | [1,946 ; 2,294] | avant-bras 4790 (peau) | 36 + 162 | 0,746 (`FR2_sq_coude_pont.L`) |
+| 75° | 279 + 653 (30 % peau) | [1,548 ; 1,801] | avant-bras 4801 (peau) | 79 + 74 | 0,705 (`FR2_sq_coude_pont.L`) |
+| 90° | 351 + 667 (34 % peau) | [1,189 ; 1,384] | avant-bras 4747 (peau) | 90 + 48 | 0,723 (`FR2_sq_coude_pont.L`) |
+| 107° | 481 + 709 (40 % peau) | [1,018 ; 1,185] | avant-bras 5435 (peau) | 81 + 44 | 0,749 (`FR2_sq_coude_pont.L`) |
+| 120° | 698 + 792 (47 % peau) | [1,608 ; 1,678] | bras 12906 (peau) | 79 + 53 | 0,714 (`FR2_sq_coude_pont.L`) |
+| 135° | 1182 + 778 (60 % peau) | [1,998 ; 2,405] | avant-bras 6229 (peau) | 142 + 146 | 0,776 (`FR2_sq_coude_fut_avant_bras.L`) |
+| 145° | 2491 + 839 (75 % peau) | [2,383 ; 2,972] | avant-bras 6236 (peau) | 312 + 171 | 0,758 (`FR2_sq_coude_fut_avant_bras.L`) |
+
+Lecture :
+- **La chair se croise dès qu'on quitte la référence**, des deux côtés. En partant de 17°, le croisement est d'abord
+  **en volume** (faces intérieures : 99 % des sommets croisés à 18°, 96 % à 14°) ; la peau prend le relais avec la
+  flexion (75 % des sommets croisés à 145°).
+- La profondeur croît d'abord linéairement, ≈ 0,05 à 0,065 cm par degré. Elle culmine vers 63° (≤ 2,29 cm), redescend
+  jusqu'à ≈ 107° (≤ 1,19 cm) — le sommet le plus profond passe de la face intérieure à la peau entre 40° et 50° —, puis
+  remonte jusqu'à 145° (≤ 2,97 cm).
+- **Chair contre os** : rien entre 7,9° et 27,7°. En extension, le pont du module de coude (`FR2_sq_coude_pont.L`,
+  site du bras) entre dans la chair de l'avant-bras ; en flexion, d'abord le même pont, puis à partir de ≈ 135° le
+  fût de l'avant-bras (`FR2_sq_coude_fut_avant_bras.L`) et `D13_forearm.L` dans la peau du bras. À 145°,
+  `D13_forearm.L` entre de 0,669 cm dans la peau du bras (sommet 10672), et des sommets de la pièce elle-même sont
+  jusqu'à 1,80 cm dans la chair du bras : l'ordre de grandeur des −0,693 cm de la passe 3, cette fois sans couche.
+
+### Les angles (le cœur de la demande)
+
+Méthode : balayage au pas de 1°, puis 0,1° entre les deux degrés qui encadrent ; **premier angle où la profondeur max
+dépasse le seuil**, en partant de la référence, avec **interpolation linéaire entre les deux poses à 0,1°** qui
+l'encadrent. La profondeur est encadrée ; l'angle vrai est donc entre l'angle où le **majorant** passe le seuil (au plus
+tôt) et celui où le **minorant certifié** le passe (au plus tard).
+
+| seuil | côté flexion (au-delà de 17°) | côté extension (en deçà de 17°) |
+|---|---|---|
+| **premier croisement chair/chair** (> 10⁻³ cm) | **17,0° < θ ≤ 17,1°** (minorant certifié 0,0031 cm à 17,1° ; interpolé 17,03°) | **16,9° ≤ θ < 17,0°** (0,0048 cm à 16,9° ; interpolé 16,98°) |
+| **chair/chair > e_min (0,21 cm)** | **entre 20,3° et 21,4°** (majorant : 20,29° ; minorant certifié : 21,39°) | **entre 13,8° et 14,5°** (majorant : 14,48° ; minorant certifié : 13,77°) |
+| premier croisement chair/os | 27,72° (entre 27,7° et 27,8°) | 7,89° (entre 7,9° et 7,8°) |
+| chair/os > e_min | 37,23° (entre 37,2° et 37,3°) | 3,40° (entre 3,4° et 3,3°) |
+
+Précision :
+- **premier croisement** : ± 0,1° (le pas). Il ne dépend pas de l'encadrement : à la référence, aucun sommet n'est
+  croisé ; à 17,1° et 16,9°, le **minorant certain** dépasse déjà la tolérance. Le majorant ne sert pas ici (0,012 cm à
+  la référence, un sommet, ci-dessus).
+- **e_min** : l'encadrement de la profondeur fait **1,1° de large en flexion** et **0,7° en extension** ; le centre
+  (20,8° ; 14,1°) est donc à ± 0,55° et ± 0,36° près. L'interpolation entre deux poses à 0,1° ajoute moins de 0,01° (la
+  profondeur y est linéaire à 10⁻³ cm près).
+- **chair/os** : distance exacte à la pièce, sans encadrement ; ± 0,1° (le pas).
+- **échantillonnage** : la profondeur max est prise sur des sommets ; un point plus profond entre deux sommets échappe. Contrôle : le
+  même balayage et le même affinage avec **un échantillonnage deux fois plus lâche** (peau et faces au pas de 0,5 cm au
+  lieu de 0,25 ; 7 831 sommets de peau + 3 850 de face, au lieu de 31 423 + 16 047), dossier de session `run_demi` :
+
+  | angle | pas 0,25 cm (publié) | pas 0,5 cm | écart |
+  |---|---|---|---:|
+  | premier croisement, flexion / extension | (17,0 ; 17,1] / [16,9 ; 17,0) | (17,0 ; 17,1] / [16,9 ; 17,0) | 0 |
+  | e_min flexion, majorant / certifié | 20,29° / 21,39° | 20,47° / 21,68° | +0,18° / +0,29° |
+  | e_min extension, majorant / certifié | 14,48° / 13,77° | 14,46° / 13,74° | −0,02° / −0,03° |
+  | chair/os flexion : premier / e_min | 27,72° / 37,23° | 28,06° / 37,60° | +0,34° / +0,37° |
+  | chair/os extension : premier / e_min | 7,89° / 3,40° | 7,89° / 3,06° | 0 / −0,34° |
+  | profondeur max à 145° [certifié ; majorant] | [2,383 ; 2,972] cm | [2,450 ; 2,911] cm | — |
+
+  Un échantillonnage plus lâche **retarde** les seuils (il manque des points profonds), de 0,37° au plus. Au pas publié,
+  l'écart restant est attendu de l'ordre de la moitié (le rayon de recouvrement est divisé par deux), soit ≈ 0,2° ; ce
+  n'est pas une borne prouvée. **Angles retenus, avec cette marge** : e_min en flexion **entre 20,1° et 21,4°**
+  (≈ 20,8° ± 0,7°), en extension **entre 13,8° et 14,5°** ; premier croisement chair/chair ± 0,1° ; chair/os ± 0,4°.
+  Toutes ces précisions tiennent sous le degré demandé.
+
+**En une ligne** : la chair se croise à **17,0° (± 0,1°)** dès qu'on quitte la référence ; le croisement dépasse
+**e_min = 0,21 cm à 20,8° ± 0,7°** en flexion (et à 14,1° ± 0,4° en extension).
+
+### Ce que la mesure établit sur le domaine de validité des poses (constat, pas décision)
+
+- **Sans la couche, la chair du bras et celle de l'avant-bras ne sont compatibles qu'à la référence.** Partagées par
+  l'os le plus proche et rigides avec lui, elles se croisent dès le premier dixième de degré, dans les deux sens.
+- Le croisement reste **sous e_min** seulement dans **[13,8°–14,5° ; 20,1°–21,4°]**, soit ≈ − 3° / + 4° autour de
+  la référence. Toutes les autres poses du coude — **la flexion 0° comprise (1,10 à 1,38 cm)**, toute la grille et toute la
+  table — demandent que la chair se déforme d'au moins e_min au pli.
+- À 145°, la chair se croise de 2,38 à 2,97 cm. Une couche d'épaisseur e_min = 0,21 cm posée entre deux chairs qui se
+  croisent de plusieurs centimètres ne peut qu'être écrasée au-delà de 100 % : c'est ce que la passe 3 a vu (161,5 %).
+- Indépendamment de la chair, **l'ossature de chaque segment entre dans la chair de l'autre** en dehors de
+  [7,9° ; 27,7°], et au-delà d'e_min hors de [3,4° ; 37,2°] : pont du module de coude en extension et aux flexions
+  moyennes, fût de l'avant-bras et `D13_forearm.L` aux flexions fortes (0,76 cm à 145°).
+
+**Cause, telle qu'on la voit (décrite, non corrigée)** : la frontière entre les deux chairs est la surface
+équidistante des deux os, figée dans le repère de chaque os. La charnière tourne autour d'un axe qui passe dans
+l'articulation : dès qu'elle tourne, la face de l'avant-bras passe dans la chair du bras du côté qui se ferme, et la
+profondeur croît comme la distance à l'axe fois l'angle. Rien dans une chair rigide ne peut l'empêcher ; c'est le rôle
+d'une chair qui se déforme au pli. Côté os, le pont et les fûts du module de coude sont près de la face intérieure : ils
+la traversent quand l'angle est grand.
+
+### Rendu
+
+Vue large du coude à 145°, sans la couche, chair posée rigidement avec son os, matière translucide : rouge = chair
+contre chair, bleu = chair contre os, violet = les deux. Cycles CPU, 16 échantillons (le serveur n'a pas d'OpenGL :
+Workbench y plante). Couleurs lues dans les résultats de la passe, pas recalculées.
+
+- `content/rendus/FR3DV2-24-chair-coude/coude-145-laterale.png`
+- `content/rendus/FR3DV2-24-chair-coude/coude-145-anterieure.png`
+
+Coût : 40 s (un processus). On y voit les plages rouges sur la face antérieure de l'avant-bras et du bras qui se
+replient l'une sur l'autre, et le bleu du fût de l'avant-bras au pli.
+
 ## 10. Dette, nommée
 
 - **Humérus D13 hors de toute empreinte** (passe 2, § 9.4) : la géométrie de `D13_upper_arm.<c>` (placement de
