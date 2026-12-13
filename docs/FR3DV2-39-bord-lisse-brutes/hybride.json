@@ -1,0 +1,1941 @@
+{
+ "papier": {
+  "scenarios": {
+   "depot (chiffrage)": {
+    "t": 0.1,
+    "g": 0.03,
+    "o": 0.1,
+    "source": "valeurs du dépôt (charniere_compacte, jeu_minimal_cm) reprises au chiffrage"
+   },
+   "impression FDM": {
+    "t": 0.12,
+    "g": 0.05,
+    "source": "hypothèse d'usage, non mesurée : 3 périmètres de 0,4 mm ; jeu de glissement de pièces imprimées séparément 0,4 – 0,5 mm, pris au haut",
+    "o": 0.5715
+   },
+   "carbone": {
+    "t": 0.06,
+    "g": 0.04,
+    "source": "hypothèse d'usage, non mesurée : plaque moulée 0,6 mm ; jeu 0,4 mm (tolérance d'épaisseur des deux faces + défaut de forme d'une coque moulée)",
+    "o": 0.4572
+   }
+  },
+  "lames": {
+   "depot (chiffrage)": {
+    "n_anneau_P2": 3,
+    "pile_cm": 0.42,
+    "par_secteur": {
+     "4": {
+      "dmin_pire": 3.623174895611606,
+      "dmax_pire": 5.836431161676284,
+      "dr_cm": 3.623078412182199,
+      "n_P0": 2,
+      "n_P1": 2,
+      "n_P2": 2,
+      "n_P3": 1,
+      "P_requis_n3": 0.0,
+      "P_requis_n4": 0.0,
+      "P_requis_n5": 0.0,
+      "P_requis_n6": 0.0,
+      "P_requis_n8": 0.0,
+      "pile_cm": 0.42,
+      "pile_plus_dr_cm": 4.0431,
+      "poche_bras": {
+       "t": [
+        0.97,
+        1.046
+       ],
+       "epaisseur_min_publiee": 0.05,
+       "lignes": {
+        "0.9": 0.05,
+        "1.0": 0.4,
+        "1.1": null
+       },
+       "lignes_hors_table": [
+        1.1
+       ]
+      },
+      "poche_avant_bras": {
+       "t": [
+        0.199,
+        0.287
+       ],
+       "epaisseur_min_publiee": 0.0,
+       "lignes": {
+        "0.1": 0.3,
+        "0.2": 1.8,
+        "0.3": 0.0
+       },
+       "lignes_hors_table": []
+      },
+      "rentre_bras": false,
+      "rentre_bras_avec_dr": false,
+      "rentre_avant_bras": false,
+      "rentre_avant_bras_avec_dr": false,
+      "sans_poche_couvert": [
+       -1.0,
+       145.0
+      ]
+     },
+     "5": {
+      "dmin_pire": 2.9055170781015716,
+      "dmax_pire": 6.707935557755272,
+      "dr_cm": 2.905503716310837,
+      "n_P0": 3,
+      "n_P1": 2,
+      "n_P2": 2,
+      "n_P3": 2,
+      "P_requis_n3": 0.0,
+      "P_requis_n4": 0.0,
+      "P_requis_n5": 0.0,
+      "P_requis_n6": 0.0,
+      "P_requis_n8": 0.0,
+      "pile_cm": 0.42,
+      "pile_plus_dr_cm": 3.3255,
+      "poche_bras": {
+       "t": [
+        0.992,
+        1.068
+       ],
+       "epaisseur_min_publiee": 0.25,
+       "lignes": {
+        "0.9": 0.7,
+        "1.0": 0.25,
+        "1.1": null
+       },
+       "lignes_hors_table": [
+        1.1
+       ]
+      },
+      "poche_avant_bras": {
+       "t": [
+        0.194,
+        0.281
+       ],
+       "epaisseur_min_publiee": 0.0,
+       "lignes": {
+        "0.1": 0.45,
+        "0.2": 2.5,
+        "0.3": 0.0
+       },
+       "lignes_hors_table": []
+      },
+      "rentre_bras": false,
+      "rentre_bras_avec_dr": false,
+      "rentre_avant_bras": false,
+      "rentre_avant_bras_avec_dr": false,
+      "sans_poche_couvert": [
+       -1.0,
+       145.0
+      ]
+     },
+     "6": {
+      "dmin_pire": 6.625312652333256,
+      "dmax_pire": 9.405785280616211,
+      "dr_cm": 0.17897501772689228,
+      "n_P0": 2,
+      "n_P1": 2,
+      "n_P2": 2,
+      "n_P3": 1,
+      "P_requis_n3": 0.0,
+      "P_requis_n4": 0.0,
+      "P_requis_n5": 0.0,
+      "P_requis_n6": 0.0,
+      "P_requis_n8": 0.0,
+      "pile_cm": 0.42,
+      "pile_plus_dr_cm": 0.599,
+      "poche_bras": {
+       "t": [
+        0.744,
+        0.82
+       ],
+       "epaisseur_min_publiee": 0.0,
+       "lignes": {
+        "0.7": 2.05,
+        "0.8": 2.0,
+        "0.9": 0.0
+       },
+       "lignes_hors_table": []
+      },
+      "poche_avant_bras": {
+       "t": [
+        0.157,
+        0.245
+       ],
+       "epaisseur_min_publiee": 0.45,
+       "lignes": {
+        "0.1": 0.55,
+        "0.2": 2.55,
+        "0.3": 0.45
+       },
+       "lignes_hors_table": []
+      },
+      "rentre_bras": false,
+      "rentre_bras_avec_dr": false,
+      "rentre_avant_bras": true,
+      "rentre_avant_bras_avec_dr": false,
+      "sans_poche_couvert": [
+       -1.0,
+       145.0
+      ]
+     },
+     "7": {
+      "dmin_pire": 6.910905798673886,
+      "dmax_pire": 9.129369310367624,
+      "dr_cm": 0.3011209108754773,
+      "n_P0": 2,
+      "n_P1": 2,
+      "n_P2": 2,
+      "n_P3": 1,
+      "P_requis_n3": 0.0,
+      "P_requis_n4": 0.0,
+      "P_requis_n5": 0.0,
+      "P_requis_n6": 0.0,
+      "P_requis_n8": 0.0,
+      "pile_cm": 0.42,
+      "pile_plus_dr_cm": 0.7211,
+      "poche_bras": {
+       "t": [
+        0.765,
+        0.842
+       ],
+       "epaisseur_min_publiee": 0.0,
+       "lignes": {
+        "0.7": 2.5,
+        "0.8": 2.45,
+        "0.9": 0.0
+       },
+       "lignes_hors_table": []
+      },
+      "poche_avant_bras": {
+       "t": [
+        0.141,
+        0.229
+       ],
+       "epaisseur_min_publiee": 0.45,
+       "lignes": {
+        "0.1": 1.0,
+        "0.2": 2.65,
+        "0.3": 0.45
+       },
+       "lignes_hors_table": []
+      },
+      "rentre_bras": false,
+      "rentre_bras_avec_dr": false,
+      "rentre_avant_bras": true,
+      "rentre_avant_bras_avec_dr": false,
+      "sans_poche_couvert": [
+       -1.0,
+       145.0
+      ]
+     },
+     "8": {
+      "dmin_pire": 3.643710848689325,
+      "dmax_pire": 7.8407946528019,
+      "dr_cm": 1.3326973784550797,
+      "n_P0": 3,
+      "n_P1": 2,
+      "n_P2": 2,
+      "n_P3": 2,
+      "P_requis_n3": 0.0,
+      "P_requis_n4": 0.0,
+      "P_requis_n5": 0.0,
+      "P_requis_n6": 0.0,
+      "P_requis_n8": 0.0,
+      "pile_cm": 0.42,
+      "pile_plus_dr_cm": 1.7527,
+      "poche_bras": {
+       "t": [
+        0.872,
+        0.948
+       ],
+       "epaisseur_min_publiee": 0.0,
+       "lignes": {
+        "0.8": 3.0,
+        "0.9": 0.0,
+        "1.0": 0.0
+       },
+       "lignes_hors_table": []
+      },
+      "poche_avant_bras": {
+       "t": [
+        0.122,
+        0.21
+       ],
+       "epaisseur_min_publiee": 0.7,
+       "lignes": {
+        "0.1": 1.55,
+        "0.2": 2.8,
+        "0.3": 0.7
+       },
+       "lignes_hors_table": []
+      },
+      "rentre_bras": false,
+      "rentre_bras_avec_dr": false,
+      "rentre_avant_bras": true,
+      "rentre_avant_bras_avec_dr": false,
+      "sans_poche_couvert": [
+       -1.0,
+       145.0
+      ]
+     },
+     "9": {
+      "dmin_pire": 8.07002340039664,
+      "dmax_pire": 11.009768546237005,
+      "dr_cm": 0.5412632155115729,
+      "n_P0": 2,
+      "n_P1": 2,
+      "n_P2": 2,
+      "n_P3": 1,
+      "P_requis_n3": 0.0,
+      "P_requis_n4": 0.0,
+      "P_requis_n5": 0.0,
+      "P_requis_n6": 0.0,
+      "P_requis_n8": 0.0,
+      "pile_cm": 0.42,
+      "pile_plus_dr_cm": 0.9613,
+      "poche_bras": {
+       "t": [
+        0.725,
+        0.801
+       ],
+       "epaisseur_min_publiee": 0.15,
+       "lignes": {
+        "0.7": 3.45,
+        "0.8": 3.4,
+        "0.9": 0.15
+       },
+       "lignes_hors_table": []
+      },
+      "poche_avant_bras": {
+       "t": [
+        0.16,
+        0.248
+       ],
+       "epaisseur_min_publiee": 0.65,
+       "lignes": {
+        "0.1": 0.65,
+        "0.2": 3.0,
+        "0.3": 3.0
+       },
+       "lignes_hors_table": []
+      },
+      "rentre_bras": false,
+      "rentre_bras_avec_dr": false,
+      "rentre_avant_bras": true,
+      "rentre_avant_bras_avec_dr": false,
+      "sans_poche_couvert": [
+       -1.0,
+       145.0
+      ]
+     },
+     "10": {
+      "dmin_pire": 0.37531234619079895,
+      "dmax_pire": 4.982546575152139,
+      "dr_cm": 0.3689246517754565,
+      "n_P0": 19,
+      "n_P1": 4,
+      "n_P2": 3,
+      "n_P3": 2,
+      "P_requis_n3": 1.4184,
+      "P_requis_n4": 0.9949,
+      "P_requis_n5": 0.7407,
+      "P_requis_n6": 0.5713,
+      "P_requis_n8": 0.3596,
+      "pile_cm": 0.42,
+      "pile_plus_dr_cm": 0.7889,
+      "poche_bras": {
+       "t": [
+        0.935,
+        1.011
+       ],
+       "epaisseur_min_publiee": 0.95,
+       "lignes": {
+        "0.9": 2.85,
+        "1.0": 0.95,
+        "1.1": null
+       },
+       "lignes_hors_table": [
+        1.1
+       ]
+      },
+      "poche_avant_bras": {
+       "t": [
+        0.039,
+        0.127
+       ],
+       "epaisseur_min_publiee": 0.0,
+       "lignes": {
+        "0.0": 0.0,
+        "0.1": 0.4,
+        "0.2": 3.2
+       },
+       "lignes_hors_table": []
+      },
+      "rentre_bras": true,
+      "rentre_bras_avec_dr": true,
+      "rentre_avant_bras": false,
+      "rentre_avant_bras_avec_dr": false,
+      "sans_poche_couvert": [
+       17.0,
+       38.0
+      ]
+     },
+     "11": {
+      "dmin_pire": 0.9222565213460803,
+      "dmax_pire": 8.084374955158934,
+      "dr_cm": 1.1668229506158396,
+      "n_P0": 10,
+      "n_P1": 5,
+      "n_P2": 3,
+      "n_P3": 3,
+      "P_requis_n3": 1.8385,
+      "P_requis_n4": 1.1733,
+      "P_requis_n5": 0.7742,
+      "P_requis_n6": 0.5081,
+      "P_requis_n8": 0.1755,
+      "pile_cm": 0.42,
+      "pile_plus_dr_cm": 1.5868,
+      "poche_bras": {
+       "t": [
+        1.069,
+        1.145
+       ],
+       "epaisseur_min_publiee": 1.95,
+       "lignes": {
+        "1.0": 1.95,
+        "1.1": null,
+        "1.2": null
+       },
+       "lignes_hors_table": [
+        1.1,
+        1.2
+       ]
+      },
+      "poche_avant_bras": {
+       "t": [
+        0.21,
+        0.297
+       ],
+       "epaisseur_min_publiee": 2.8,
+       "lignes": {
+        "0.2": 2.8,
+        "0.3": 3.4
+       },
+       "lignes_hors_table": []
+      },
+      "rentre_bras": true,
+      "rentre_bras_avec_dr": true,
+      "rentre_avant_bras": true,
+      "rentre_avant_bras_avec_dr": true,
+      "sans_poche_couvert": [
+       17.0,
+       44.0
+      ]
+     },
+     "12": {
+      "dmin_pire": 0.962703245171125,
+      "dmax_pire": 7.560954504119434,
+      "dr_cm": 1.1317240343174042,
+      "n_P0": 9,
+      "n_P1": 5,
+      "n_P2": 3,
+      "n_P3": 2,
+      "P_requis_n3": 1.6909,
+      "P_requis_n4": 1.0525,
+      "P_requis_n5": 0.6695,
+      "P_requis_n6": 0.4141,
+      "P_requis_n8": 0.0949,
+      "pile_cm": 0.42,
+      "pile_plus_dr_cm": 1.5517,
+      "poche_bras": {
+       "t": [
+        1.078,
+        1.155
+       ],
+       "epaisseur_min_publiee": 2.9,
+       "lignes": {
+        "1.0": 2.9,
+        "1.1": null,
+        "1.2": null
+       },
+       "lignes_hors_table": [
+        1.1,
+        1.2
+       ]
+      },
+      "poche_avant_bras": {
+       "t": [
+        0.215,
+        0.303
+       ],
+       "epaisseur_min_publiee": 0.9,
+       "lignes": {
+        "0.2": 1.65,
+        "0.3": 3.55,
+        "0.4": 0.9
+       },
+       "lignes_hors_table": []
+      },
+      "rentre_bras": true,
+      "rentre_bras_avec_dr": true,
+      "rentre_avant_bras": true,
+      "rentre_avant_bras_avec_dr": false,
+      "sans_poche_couvert": [
+       17.0,
+       48.0
+      ]
+     },
+     "13": {
+      "dmin_pire": 3.3762464095230156,
+      "dmax_pire": 10.685625894629137,
+      "dr_cm": 3.4711053318712946,
+      "n_P0": 4,
+      "n_P1": 3,
+      "n_P2": 2,
+      "n_P3": 2,
+      "P_requis_n3": 0.0461,
+      "P_requis_n4": 0.0,
+      "P_requis_n5": 0.0,
+      "P_requis_n6": 0.0,
+      "P_requis_n8": 0.0,
+      "pile_cm": 0.42,
+      "pile_plus_dr_cm": 3.8911,
+      "poche_bras": {
+       "t": [
+        0.682,
+        0.758
+       ],
+       "epaisseur_min_publiee": 1.35,
+       "lignes": {
+        "0.6": 1.9,
+        "0.7": 1.35,
+        "0.8": 3.9
+       },
+       "lignes_hors_table": []
+      },
+      "poche_avant_bras": {
+       "t": [
+        -0.156,
+        -0.068
+       ],
+       "epaisseur_min_publiee": null,
+       "lignes": {
+        "-0.2": null,
+        "-0.1": null,
+        "0.0": null
+       },
+       "lignes_hors_table": [
+        -0.2,
+        -0.1,
+        0.0
+       ]
+      },
+      "rentre_bras": true,
+      "rentre_bras_avec_dr": false,
+      "rentre_avant_bras": null,
+      "rentre_avant_bras_avec_dr": null,
+      "sans_poche_couvert": [
+       -1.0,
+       142.0
+      ]
+     }
+    },
+    "recouvrement_repos_par_jonction_cm": {
+     "10": 0.5145,
+     "11": 0.293,
+     "12": 0.1695
+    }
+   },
+   "impression FDM": {
+    "n_anneau_P2": 4,
+    "pile_cm": 0.73,
+    "par_secteur": {
+     "4": {
+      "dmin_pire": 3.623174895611606,
+      "dmax_pire": 5.836431161676284,
+      "dr_cm": 3.623078412182199,
+      "n_P0": 3,
+      "n_P1": 2,
+      "n_P2": 2,
+      "n_P3": 2,
+      "P_requis_n3": 0.0,
+      "P_requis_n4": 0.0,
+      "P_requis_n5": 0.0,
+      "P_requis_n6": 0.0,
+      "P_requis_n8": 0.0,
+      "pile_cm": 0.73,
+      "pile_plus_dr_cm": 4.3531,
+      "poche_bras": {
+       "t": [
+        0.97,
+        1.046
+       ],
+       "epaisseur_min_publiee": 0.05,
+       "lignes": {
+        "0.9": 0.05,
+        "1.0": 0.4,
+        "1.1": null
+       },
+       "lignes_hors_table": [
+        1.1
+       ]
+      },
+      "poche_avant_bras": {
+       "t": [
+        0.199,
+        0.287
+       ],
+       "epaisseur_min_publiee": 0.0,
+       "lignes": {
+        "0.1": 0.3,
+        "0.2": 1.8,
+        "0.3": 0.0
+       },
+       "lignes_hors_table": []
+      },
+      "rentre_bras": false,
+      "rentre_bras_avec_dr": false,
+      "rentre_avant_bras": false,
+      "rentre_avant_bras_avec_dr": false,
+      "sans_poche_couvert": [
+       -1.0,
+       145.0
+      ]
+     },
+     "5": {
+      "dmin_pire": 2.9055170781015716,
+      "dmax_pire": 6.707935557755272,
+      "dr_cm": 2.905503716310837,
+      "n_P0": 4,
+      "n_P1": 3,
+      "n_P2": 2,
+      "n_P3": 2,
+      "P_requis_n3": 0.0925,
+      "P_requis_n4": 0.0,
+      "P_requis_n5": 0.0,
+      "P_requis_n6": 0.0,
+      "P_requis_n8": 0.0,
+      "pile_cm": 0.73,
+      "pile_plus_dr_cm": 3.6355,
+      "poche_bras": {
+       "t": [
+        0.992,
+        1.068
+       ],
+       "epaisseur_min_publiee": 0.25,
+       "lignes": {
+        "0.9": 0.7,
+        "1.0": 0.25,
+        "1.1": null
+       },
+       "lignes_hors_table": [
+        1.1
+       ]
+      },
+      "poche_avant_bras": {
+       "t": [
+        0.194,
+        0.281
+       ],
+       "epaisseur_min_publiee": 0.0,
+       "lignes": {
+        "0.1": 0.45,
+        "0.2": 2.5,
+        "0.3": 0.0
+       },
+       "lignes_hors_table": []
+      },
+      "rentre_bras": false,
+      "rentre_bras_avec_dr": false,
+      "rentre_avant_bras": false,
+      "rentre_avant_bras_avec_dr": false,
+      "sans_poche_couvert": [
+       -1.0,
+       145.0
+      ]
+     },
+     "6": {
+      "dmin_pire": 6.625312652333256,
+      "dmax_pire": 9.405785280616211,
+      "dr_cm": 0.17897501772689228,
+      "n_P0": 2,
+      "n_P1": 2,
+      "n_P2": 2,
+      "n_P3": 2,
+      "P_requis_n3": 0.0,
+      "P_requis_n4": 0.0,
+      "P_requis_n5": 0.0,
+      "P_requis_n6": 0.0,
+      "P_requis_n8": 0.0,
+      "pile_cm": 0.73,
+      "pile_plus_dr_cm": 0.909,
+      "poche_bras": {
+       "t": [
+        0.744,
+        0.82
+       ],
+       "epaisseur_min_publiee": 0.0,
+       "lignes": {
+        "0.7": 2.05,
+        "0.8": 2.0,
+        "0.9": 0.0
+       },
+       "lignes_hors_table": []
+      },
+      "poche_avant_bras": {
+       "t": [
+        0.157,
+        0.245
+       ],
+       "epaisseur_min_publiee": 0.45,
+       "lignes": {
+        "0.1": 0.55,
+        "0.2": 2.55,
+        "0.3": 0.45
+       },
+       "lignes_hors_table": []
+      },
+      "rentre_bras": false,
+      "rentre_bras_avec_dr": false,
+      "rentre_avant_bras": false,
+      "rentre_avant_bras_avec_dr": false,
+      "sans_poche_couvert": [
+       -1.0,
+       145.0
+      ]
+     },
+     "7": {
+      "dmin_pire": 6.910905798673886,
+      "dmax_pire": 9.129369310367624,
+      "dr_cm": 0.3011209108754773,
+      "n_P0": 2,
+      "n_P1": 2,
+      "n_P2": 2,
+      "n_P3": 2,
+      "P_requis_n3": 0.0,
+      "P_requis_n4": 0.0,
+      "P_requis_n5": 0.0,
+      "P_requis_n6": 0.0,
+      "P_requis_n8": 0.0,
+      "pile_cm": 0.73,
+      "pile_plus_dr_cm": 1.0311,
+      "poche_bras": {
+       "t": [
+        0.765,
+        0.842
+       ],
+       "epaisseur_min_publiee": 0.0,
+       "lignes": {
+        "0.7": 2.5,
+        "0.8": 2.45,
+        "0.9": 0.0
+       },
+       "lignes_hors_table": []
+      },
+      "poche_avant_bras": {
+       "t": [
+        0.141,
+        0.229
+       ],
+       "epaisseur_min_publiee": 0.45,
+       "lignes": {
+        "0.1": 1.0,
+        "0.2": 2.65,
+        "0.3": 0.45
+       },
+       "lignes_hors_table": []
+      },
+      "rentre_bras": false,
+      "rentre_bras_avec_dr": false,
+      "rentre_avant_bras": false,
+      "rentre_avant_bras_avec_dr": false,
+      "sans_poche_couvert": [
+       -1.0,
+       145.0
+      ]
+     },
+     "8": {
+      "dmin_pire": 3.643710848689325,
+      "dmax_pire": 7.8407946528019,
+      "dr_cm": 1.3326973784550797,
+      "n_P0": 3,
+      "n_P1": 3,
+      "n_P2": 2,
+      "n_P3": 2,
+      "P_requis_n3": 0.0,
+      "P_requis_n4": 0.0,
+      "P_requis_n5": 0.0,
+      "P_requis_n6": 0.0,
+      "P_requis_n8": 0.0,
+      "pile_cm": 0.73,
+      "pile_plus_dr_cm": 2.0627,
+      "poche_bras": {
+       "t": [
+        0.872,
+        0.948
+       ],
+       "epaisseur_min_publiee": 0.0,
+       "lignes": {
+        "0.8": 3.0,
+        "0.9": 0.0,
+        "1.0": 0.0
+       },
+       "lignes_hors_table": []
+      },
+      "poche_avant_bras": {
+       "t": [
+        0.122,
+        0.21
+       ],
+       "epaisseur_min_publiee": 0.7,
+       "lignes": {
+        "0.1": 1.55,
+        "0.2": 2.8,
+        "0.3": 0.7
+       },
+       "lignes_hors_table": []
+      },
+      "rentre_bras": false,
+      "rentre_bras_avec_dr": false,
+      "rentre_avant_bras": false,
+      "rentre_avant_bras_avec_dr": false,
+      "sans_poche_couvert": [
+       -1.0,
+       145.0
+      ]
+     },
+     "9": {
+      "dmin_pire": 8.07002340039664,
+      "dmax_pire": 11.009768546237005,
+      "dr_cm": 0.5412632155115729,
+      "n_P0": 2,
+      "n_P1": 2,
+      "n_P2": 2,
+      "n_P3": 2,
+      "P_requis_n3": 0.0,
+      "P_requis_n4": 0.0,
+      "P_requis_n5": 0.0,
+      "P_requis_n6": 0.0,
+      "P_requis_n8": 0.0,
+      "pile_cm": 0.73,
+      "pile_plus_dr_cm": 1.2713,
+      "poche_bras": {
+       "t": [
+        0.725,
+        0.801
+       ],
+       "epaisseur_min_publiee": 0.15,
+       "lignes": {
+        "0.7": 3.45,
+        "0.8": 3.4,
+        "0.9": 0.15
+       },
+       "lignes_hors_table": []
+      },
+      "poche_avant_bras": {
+       "t": [
+        0.16,
+        0.248
+       ],
+       "epaisseur_min_publiee": 0.65,
+       "lignes": {
+        "0.1": 0.65,
+        "0.2": 3.0,
+        "0.3": 3.0
+       },
+       "lignes_hors_table": []
+      },
+      "rentre_bras": false,
+      "rentre_bras_avec_dr": false,
+      "rentre_avant_bras": false,
+      "rentre_avant_bras_avec_dr": false,
+      "sans_poche_couvert": [
+       -1.0,
+       145.0
+      ]
+     },
+     "10": {
+      "dmin_pire": 0.37531234619079895,
+      "dmax_pire": 4.982546575152139,
+      "dr_cm": 0.3689246517754565,
+      "n_P0": null,
+      "n_P1": 7,
+      "n_P2": 4,
+      "n_P3": 2,
+      "P_requis_n3": 2.0471,
+      "P_requis_n4": 1.5842,
+      "P_requis_n5": 1.3065,
+      "P_requis_n6": 1.1214,
+      "P_requis_n8": 0.89,
+      "pile_cm": 0.73,
+      "pile_plus_dr_cm": 1.0989,
+      "poche_bras": {
+       "t": [
+        0.935,
+        1.011
+       ],
+       "epaisseur_min_publiee": 0.95,
+       "lignes": {
+        "0.9": 2.85,
+        "1.0": 0.95,
+        "1.1": null
+       },
+       "lignes_hors_table": [
+        1.1
+       ]
+      },
+      "poche_avant_bras": {
+       "t": [
+        0.039,
+        0.127
+       ],
+       "epaisseur_min_publiee": 0.0,
+       "lignes": {
+        "0.0": 0.0,
+        "0.1": 0.4,
+        "0.2": 3.2
+       },
+       "lignes_hors_table": []
+      },
+      "rentre_bras": true,
+      "rentre_bras_avec_dr": false,
+      "rentre_avant_bras": false,
+      "rentre_avant_bras_avec_dr": false,
+      "sans_poche_couvert": null
+     },
+     "11": {
+      "dmin_pire": 0.9222565213460803,
+      "dmax_pire": 8.084374955158934,
+      "dr_cm": 1.1668229506158396,
+      "n_P0": 25,
+      "n_P1": 7,
+      "n_P2": 4,
+      "n_P3": 3,
+      "P_requis_n3": 2.4672,
+      "P_requis_n4": 1.7627,
+      "P_requis_n5": 1.34,
+      "P_requis_n6": 1.0582,
+      "P_requis_n8": 0.706,
+      "pile_cm": 0.73,
+      "pile_plus_dr_cm": 1.8968,
+      "poche_bras": {
+       "t": [
+        1.069,
+        1.145
+       ],
+       "epaisseur_min_publiee": 1.95,
+       "lignes": {
+        "1.0": 1.95,
+        "1.1": null,
+        "1.2": null
+       },
+       "lignes_hors_table": [
+        1.1,
+        1.2
+       ]
+      },
+      "poche_avant_bras": {
+       "t": [
+        0.21,
+        0.297
+       ],
+       "epaisseur_min_publiee": 2.8,
+       "lignes": {
+        "0.2": 2.8,
+        "0.3": 3.4
+       },
+       "lignes_hors_table": []
+      },
+      "rentre_bras": true,
+      "rentre_bras_avec_dr": true,
+      "rentre_avant_bras": true,
+      "rentre_avant_bras_avec_dr": true,
+      "sans_poche_couvert": [
+       17.0,
+       20.0
+      ]
+     },
+     "12": {
+      "dmin_pire": 0.962703245171125,
+      "dmax_pire": 7.560954504119434,
+      "dr_cm": 1.1317240343174042,
+      "n_P0": 21,
+      "n_P1": 6,
+      "n_P2": 4,
+      "n_P3": 3,
+      "P_requis_n3": 2.3196,
+      "P_requis_n4": 1.6419,
+      "P_requis_n5": 1.2353,
+      "P_requis_n6": 0.9642,
+      "P_requis_n8": 0.6254,
+      "pile_cm": 0.73,
+      "pile_plus_dr_cm": 1.8617,
+      "poche_bras": {
+       "t": [
+        1.078,
+        1.155
+       ],
+       "epaisseur_min_publiee": 2.9,
+       "lignes": {
+        "1.0": 2.9,
+        "1.1": null,
+        "1.2": null
+       },
+       "lignes_hors_table": [
+        1.1,
+        1.2
+       ]
+      },
+      "poche_avant_bras": {
+       "t": [
+        0.215,
+        0.303
+       ],
+       "epaisseur_min_publiee": 0.9,
+       "lignes": {
+        "0.2": 1.65,
+        "0.3": 3.55,
+        "0.4": 0.9
+       },
+       "lignes_hors_table": []
+      },
+      "rentre_bras": true,
+      "rentre_bras_avec_dr": true,
+      "rentre_avant_bras": true,
+      "rentre_avant_bras_avec_dr": false,
+      "sans_poche_couvert": [
+       13.0,
+       19.0
+      ]
+     },
+     "13": {
+      "dmin_pire": 3.3762464095230156,
+      "dmax_pire": 10.685625894629137,
+      "dr_cm": 3.4711053318712946,
+      "n_P0": 4,
+      "n_P1": 3,
+      "n_P2": 3,
+      "n_P3": 2,
+      "P_requis_n3": 0.6748,
+      "P_requis_n4": 0.0,
+      "P_requis_n5": 0.0,
+      "P_requis_n6": 0.0,
+      "P_requis_n8": 0.0,
+      "pile_cm": 0.73,
+      "pile_plus_dr_cm": 4.2011,
+      "poche_bras": {
+       "t": [
+        0.682,
+        0.758
+       ],
+       "epaisseur_min_publiee": 1.35,
+       "lignes": {
+        "0.6": 1.9,
+        "0.7": 1.35,
+        "0.8": 3.9
+       },
+       "lignes_hors_table": []
+      },
+      "poche_avant_bras": {
+       "t": [
+        -0.156,
+        -0.068
+       ],
+       "epaisseur_min_publiee": null,
+       "lignes": {
+        "-0.2": null,
+        "-0.1": null,
+        "0.0": null
+       },
+       "lignes_hors_table": [
+        -0.2,
+        -0.1,
+        0.0
+       ]
+      },
+      "rentre_bras": true,
+      "rentre_bras_avec_dr": false,
+      "rentre_avant_bras": null,
+      "rentre_avant_bras_avec_dr": null,
+      "sans_poche_couvert": [
+       -1.0,
+       145.0
+      ]
+     }
+    },
+    "recouvrement_repos_par_jonction_cm": {
+     "10": 0.9031,
+     "11": 0.7259,
+     "12": 0.6271
+    }
+   },
+   "carbone": {
+    "n_anneau_P2": 4,
+    "pile_cm": 0.44,
+    "par_secteur": {
+     "4": {
+      "dmin_pire": 3.623174895611606,
+      "dmax_pire": 5.836431161676284,
+      "dr_cm": 3.623078412182199,
+      "n_P0": 2,
+      "n_P1": 2,
+      "n_P2": 2,
+      "n_P3": 2,
+      "P_requis_n3": 0.0,
+      "P_requis_n4": 0.0,
+      "P_requis_n5": 0.0,
+      "P_requis_n6": 0.0,
+      "P_requis_n8": 0.0,
+      "pile_cm": 0.44,
+      "pile_plus_dr_cm": 4.0631,
+      "poche_bras": {
+       "t": [
+        0.97,
+        1.046
+       ],
+       "epaisseur_min_publiee": 0.05,
+       "lignes": {
+        "0.9": 0.05,
+        "1.0": 0.4,
+        "1.1": null
+       },
+       "lignes_hors_table": [
+        1.1
+       ]
+      },
+      "poche_avant_bras": {
+       "t": [
+        0.199,
+        0.287
+       ],
+       "epaisseur_min_publiee": 0.0,
+       "lignes": {
+        "0.1": 0.3,
+        "0.2": 1.8,
+        "0.3": 0.0
+       },
+       "lignes_hors_table": []
+      },
+      "rentre_bras": false,
+      "rentre_bras_avec_dr": false,
+      "rentre_avant_bras": false,
+      "rentre_avant_bras_avec_dr": false,
+      "sans_poche_couvert": [
+       -1.0,
+       145.0
+      ]
+     },
+     "5": {
+      "dmin_pire": 2.9055170781015716,
+      "dmax_pire": 6.707935557755272,
+      "dr_cm": 2.905503716310837,
+      "n_P0": 3,
+      "n_P1": 3,
+      "n_P2": 2,
+      "n_P3": 2,
+      "P_requis_n3": 0.0,
+      "P_requis_n4": 0.0,
+      "P_requis_n5": 0.0,
+      "P_requis_n6": 0.0,
+      "P_requis_n8": 0.0,
+      "pile_cm": 0.44,
+      "pile_plus_dr_cm": 3.3455,
+      "poche_bras": {
+       "t": [
+        0.992,
+        1.068
+       ],
+       "epaisseur_min_publiee": 0.25,
+       "lignes": {
+        "0.9": 0.7,
+        "1.0": 0.25,
+        "1.1": null
+       },
+       "lignes_hors_table": [
+        1.1
+       ]
+      },
+      "poche_avant_bras": {
+       "t": [
+        0.194,
+        0.281
+       ],
+       "epaisseur_min_publiee": 0.0,
+       "lignes": {
+        "0.1": 0.45,
+        "0.2": 2.5,
+        "0.3": 0.0
+       },
+       "lignes_hors_table": []
+      },
+      "rentre_bras": false,
+      "rentre_bras_avec_dr": false,
+      "rentre_avant_bras": false,
+      "rentre_avant_bras_avec_dr": false,
+      "sans_poche_couvert": [
+       -1.0,
+       145.0
+      ]
+     },
+     "6": {
+      "dmin_pire": 6.625312652333256,
+      "dmax_pire": 9.405785280616211,
+      "dr_cm": 0.17897501772689228,
+      "n_P0": 2,
+      "n_P1": 2,
+      "n_P2": 2,
+      "n_P3": 2,
+      "P_requis_n3": 0.0,
+      "P_requis_n4": 0.0,
+      "P_requis_n5": 0.0,
+      "P_requis_n6": 0.0,
+      "P_requis_n8": 0.0,
+      "pile_cm": 0.44,
+      "pile_plus_dr_cm": 0.619,
+      "poche_bras": {
+       "t": [
+        0.744,
+        0.82
+       ],
+       "epaisseur_min_publiee": 0.0,
+       "lignes": {
+        "0.7": 2.05,
+        "0.8": 2.0,
+        "0.9": 0.0
+       },
+       "lignes_hors_table": []
+      },
+      "poche_avant_bras": {
+       "t": [
+        0.157,
+        0.245
+       ],
+       "epaisseur_min_publiee": 0.45,
+       "lignes": {
+        "0.1": 0.55,
+        "0.2": 2.55,
+        "0.3": 0.45
+       },
+       "lignes_hors_table": []
+      },
+      "rentre_bras": false,
+      "rentre_bras_avec_dr": false,
+      "rentre_avant_bras": true,
+      "rentre_avant_bras_avec_dr": false,
+      "sans_poche_couvert": [
+       -1.0,
+       145.0
+      ]
+     },
+     "7": {
+      "dmin_pire": 6.910905798673886,
+      "dmax_pire": 9.129369310367624,
+      "dr_cm": 0.3011209108754773,
+      "n_P0": 2,
+      "n_P1": 2,
+      "n_P2": 2,
+      "n_P3": 2,
+      "P_requis_n3": 0.0,
+      "P_requis_n4": 0.0,
+      "P_requis_n5": 0.0,
+      "P_requis_n6": 0.0,
+      "P_requis_n8": 0.0,
+      "pile_cm": 0.44,
+      "pile_plus_dr_cm": 0.7411,
+      "poche_bras": {
+       "t": [
+        0.765,
+        0.842
+       ],
+       "epaisseur_min_publiee": 0.0,
+       "lignes": {
+        "0.7": 2.5,
+        "0.8": 2.45,
+        "0.9": 0.0
+       },
+       "lignes_hors_table": []
+      },
+      "poche_avant_bras": {
+       "t": [
+        0.141,
+        0.229
+       ],
+       "epaisseur_min_publiee": 0.45,
+       "lignes": {
+        "0.1": 1.0,
+        "0.2": 2.65,
+        "0.3": 0.45
+       },
+       "lignes_hors_table": []
+      },
+      "rentre_bras": false,
+      "rentre_bras_avec_dr": false,
+      "rentre_avant_bras": true,
+      "rentre_avant_bras_avec_dr": false,
+      "sans_poche_couvert": [
+       -1.0,
+       145.0
+      ]
+     },
+     "8": {
+      "dmin_pire": 3.643710848689325,
+      "dmax_pire": 7.8407946528019,
+      "dr_cm": 1.3326973784550797,
+      "n_P0": 3,
+      "n_P1": 2,
+      "n_P2": 2,
+      "n_P3": 2,
+      "P_requis_n3": 0.0,
+      "P_requis_n4": 0.0,
+      "P_requis_n5": 0.0,
+      "P_requis_n6": 0.0,
+      "P_requis_n8": 0.0,
+      "pile_cm": 0.44,
+      "pile_plus_dr_cm": 1.7727,
+      "poche_bras": {
+       "t": [
+        0.872,
+        0.948
+       ],
+       "epaisseur_min_publiee": 0.0,
+       "lignes": {
+        "0.8": 3.0,
+        "0.9": 0.0,
+        "1.0": 0.0
+       },
+       "lignes_hors_table": []
+      },
+      "poche_avant_bras": {
+       "t": [
+        0.122,
+        0.21
+       ],
+       "epaisseur_min_publiee": 0.7,
+       "lignes": {
+        "0.1": 1.55,
+        "0.2": 2.8,
+        "0.3": 0.7
+       },
+       "lignes_hors_table": []
+      },
+      "rentre_bras": false,
+      "rentre_bras_avec_dr": false,
+      "rentre_avant_bras": true,
+      "rentre_avant_bras_avec_dr": false,
+      "sans_poche_couvert": [
+       -1.0,
+       145.0
+      ]
+     },
+     "9": {
+      "dmin_pire": 8.07002340039664,
+      "dmax_pire": 11.009768546237005,
+      "dr_cm": 0.5412632155115729,
+      "n_P0": 2,
+      "n_P1": 2,
+      "n_P2": 2,
+      "n_P3": 2,
+      "P_requis_n3": 0.0,
+      "P_requis_n4": 0.0,
+      "P_requis_n5": 0.0,
+      "P_requis_n6": 0.0,
+      "P_requis_n8": 0.0,
+      "pile_cm": 0.44,
+      "pile_plus_dr_cm": 0.9813,
+      "poche_bras": {
+       "t": [
+        0.725,
+        0.801
+       ],
+       "epaisseur_min_publiee": 0.15,
+       "lignes": {
+        "0.7": 3.45,
+        "0.8": 3.4,
+        "0.9": 0.15
+       },
+       "lignes_hors_table": []
+      },
+      "poche_avant_bras": {
+       "t": [
+        0.16,
+        0.248
+       ],
+       "epaisseur_min_publiee": 0.65,
+       "lignes": {
+        "0.1": 0.65,
+        "0.2": 3.0,
+        "0.3": 3.0
+       },
+       "lignes_hors_table": []
+      },
+      "rentre_bras": false,
+      "rentre_bras_avec_dr": false,
+      "rentre_avant_bras": true,
+      "rentre_avant_bras_avec_dr": false,
+      "sans_poche_couvert": [
+       -1.0,
+       145.0
+      ]
+     },
+     "10": {
+      "dmin_pire": 0.37531234619079895,
+      "dmax_pire": 4.982546575152139,
+      "dr_cm": 0.3689246517754565,
+      "n_P0": null,
+      "n_P1": 6,
+      "n_P2": 3,
+      "n_P3": 2,
+      "P_requis_n3": 1.8947,
+      "P_requis_n4": 1.4414,
+      "P_requis_n5": 1.1694,
+      "P_requis_n6": 0.9881,
+      "P_requis_n8": 0.7614,
+      "pile_cm": 0.44,
+      "pile_plus_dr_cm": 0.8089,
+      "poche_bras": {
+       "t": [
+        0.935,
+        1.011
+       ],
+       "epaisseur_min_publiee": 0.95,
+       "lignes": {
+        "0.9": 2.85,
+        "1.0": 0.95,
+        "1.1": null
+       },
+       "lignes_hors_table": [
+        1.1
+       ]
+      },
+      "poche_avant_bras": {
+       "t": [
+        0.039,
+        0.127
+       ],
+       "epaisseur_min_publiee": 0.0,
+       "lignes": {
+        "0.0": 0.0,
+        "0.1": 0.4,
+        "0.2": 3.2
+       },
+       "lignes_hors_table": []
+      },
+      "rentre_bras": true,
+      "rentre_bras_avec_dr": true,
+      "rentre_avant_bras": false,
+      "rentre_avant_bras_avec_dr": false,
+      "sans_poche_couvert": null
+     },
+     "11": {
+      "dmin_pire": 0.9222565213460803,
+      "dmax_pire": 8.084374955158934,
+      "dr_cm": 1.1668229506158396,
+      "n_P0": 18,
+      "n_P1": 6,
+      "n_P2": 4,
+      "n_P3": 3,
+      "P_requis_n3": 2.3148,
+      "P_requis_n4": 1.6198,
+      "P_requis_n5": 1.2028,
+      "P_requis_n6": 0.9249,
+      "P_requis_n8": 0.5774,
+      "pile_cm": 0.44,
+      "pile_plus_dr_cm": 1.6068,
+      "poche_bras": {
+       "t": [
+        1.069,
+        1.145
+       ],
+       "epaisseur_min_publiee": 1.95,
+       "lignes": {
+        "1.0": 1.95,
+        "1.1": null,
+        "1.2": null
+       },
+       "lignes_hors_table": [
+        1.1,
+        1.2
+       ]
+      },
+      "poche_avant_bras": {
+       "t": [
+        0.21,
+        0.297
+       ],
+       "epaisseur_min_publiee": 2.8,
+       "lignes": {
+        "0.2": 2.8,
+        "0.3": 3.4
+       },
+       "lignes_hors_table": []
+      },
+      "rentre_bras": true,
+      "rentre_bras_avec_dr": true,
+      "rentre_avant_bras": true,
+      "rentre_avant_bras_avec_dr": true,
+      "sans_poche_couvert": [
+       17.0,
+       31.0
+      ]
+     },
+     "12": {
+      "dmin_pire": 0.962703245171125,
+      "dmax_pire": 7.560954504119434,
+      "dr_cm": 1.1317240343174042,
+      "n_P0": 16,
+      "n_P1": 6,
+      "n_P2": 4,
+      "n_P3": 3,
+      "P_requis_n3": 2.1672,
+      "P_requis_n4": 1.499,
+      "P_requis_n5": 1.0981,
+      "P_requis_n6": 0.8309,
+      "P_requis_n8": 0.4968,
+      "pile_cm": 0.44,
+      "pile_plus_dr_cm": 1.5717,
+      "poche_bras": {
+       "t": [
+        1.078,
+        1.155
+       ],
+       "epaisseur_min_publiee": 2.9,
+       "lignes": {
+        "1.0": 2.9,
+        "1.1": null,
+        "1.2": null
+       },
+       "lignes_hors_table": [
+        1.1,
+        1.2
+       ]
+      },
+      "poche_avant_bras": {
+       "t": [
+        0.215,
+        0.303
+       ],
+       "epaisseur_min_publiee": 0.9,
+       "lignes": {
+        "0.2": 1.65,
+        "0.3": 3.55,
+        "0.4": 0.9
+       },
+       "lignes_hors_table": []
+      },
+      "rentre_bras": true,
+      "rentre_bras_avec_dr": true,
+      "rentre_avant_bras": true,
+      "rentre_avant_bras_avec_dr": false,
+      "sans_poche_couvert": [
+       17.0,
+       33.0
+      ]
+     },
+     "13": {
+      "dmin_pire": 3.3762464095230156,
+      "dmax_pire": 10.685625894629137,
+      "dr_cm": 3.4711053318712946,
+      "n_P0": 4,
+      "n_P1": 3,
+      "n_P2": 3,
+      "n_P3": 2,
+      "P_requis_n3": 0.5224,
+      "P_requis_n4": 0.0,
+      "P_requis_n5": 0.0,
+      "P_requis_n6": 0.0,
+      "P_requis_n8": 0.0,
+      "pile_cm": 0.44,
+      "pile_plus_dr_cm": 3.9111,
+      "poche_bras": {
+       "t": [
+        0.682,
+        0.758
+       ],
+       "epaisseur_min_publiee": 1.35,
+       "lignes": {
+        "0.6": 1.9,
+        "0.7": 1.35,
+        "0.8": 3.9
+       },
+       "lignes_hors_table": []
+      },
+      "poche_avant_bras": {
+       "t": [
+        -0.156,
+        -0.068
+       ],
+       "epaisseur_min_publiee": null,
+       "lignes": {
+        "-0.2": null,
+        "-0.1": null,
+        "0.0": null
+       },
+       "lignes_hors_table": [
+        -0.2,
+        -0.1,
+        0.0
+       ]
+      },
+      "rentre_bras": true,
+      "rentre_bras_avec_dr": false,
+      "rentre_avant_bras": null,
+      "rentre_avant_bras_avec_dr": null,
+      "sans_poche_couvert": [
+       -1.0,
+       145.0
+      ]
+     }
+    },
+    "recouvrement_repos_par_jonction_cm": {
+     "10": 0.7888,
+     "11": 0.6116,
+     "12": 0.5128
+    }
+   }
+  }
+ },
+ "geometrie": {
+  "frontiere": {
+   "3|4 (médial)": {
+    "sur_la_frontiere": {
+     "phi_deg": 78.75,
+     "demi_fenetre_deg": 2.0,
+     "tol_cm": 0.3,
+     "lignes": 1,
+     "lambda_bras": [
+      -5.652
+     ],
+     "lambda_avant_bras": [
+      8.029
+     ],
+     "d_m1": 13.752,
+     "d_ref": 13.8,
+     "d_145": 5.949,
+     "d_min": 5.949,
+     "th_min": 145.0,
+     "d_max": 13.82,
+     "th_max": 11.0,
+     "max_sur_min_pire_ligne": 2.323,
+     "d_par_10deg": {
+      "-1": 13.752,
+      "9": 13.819,
+      "17": 13.8,
+      "29": 13.651,
+      "39": 13.418,
+      "49": 13.087,
+      "59": 12.661,
+      "69": 12.145,
+      "79": 11.543,
+      "89": 10.86,
+      "99": 10.103,
+      "109": 9.281,
+      "119": 8.402,
+      "129": 7.479,
+      "139": 6.526,
+      "145": 5.949
+     }
+    },
+    "a_-5.625deg": null,
+    "a_+5.625deg": {
+     "phi_deg": 84.375,
+     "demi_fenetre_deg": 2.0,
+     "tol_cm": 0.3,
+     "lignes": 1,
+     "lambda_bras": [
+      -1.673
+     ],
+     "lambda_avant_bras": [
+      6.349
+     ],
+     "d_m1": 8.077,
+     "d_ref": 8.078,
+     "d_145": 5.542,
+     "d_min": 5.542,
+     "th_min": 145.0,
+     "d_max": 8.093,
+     "th_max": 8.0,
+     "max_sur_min_pire_ligne": 1.46,
+     "d_par_10deg": {
+      "-1": 8.077,
+      "9": 8.093,
+      "17": 8.078,
+      "29": 8.011,
+      "39": 7.915,
+      "49": 7.785,
+      "59": 7.621,
+      "69": 7.429,
+      "79": 7.21,
+      "89": 6.97,
+      "99": 6.715,
+      "109": 6.45,
+      "119": 6.183,
+      "129": 5.923,
+      "139": 5.678,
+      "145": 5.542
+     }
+    }
+   },
+   "13|14 (latéral-avant)": {
+    "sur_la_frontiere": {
+     "phi_deg": 303.75,
+     "demi_fenetre_deg": 2.0,
+     "tol_cm": 0.3,
+     "lignes": 4,
+     "lambda_bras": [
+      -7.454,
+      -7.538,
+      -7.668,
+      -7.669
+     ],
+     "lambda_avant_bras": [
+      1.053,
+      1.053,
+      1.053,
+      2.096
+     ],
+     "d_m1": 10.343,
+     "d_ref": 9.68,
+     "d_145": 8.221,
+     "d_min": 7.288,
+     "th_min": 118.0,
+     "d_max": 11.522,
+     "th_max": -1.0,
+     "max_sur_min_pire_ligne": 1.581,
+     "d_par_10deg": {
+      "-1": 10.343,
+      "9": 9.98,
+      "17": 9.68,
+      "29": 9.225,
+      "39": 8.855,
+      "49": 8.506,
+      "59": 8.194,
+      "69": 7.931,
+      "79": 7.733,
+      "89": 7.609,
+      "99": 7.479,
+      "109": 7.459,
+      "119": 7.581,
+      "129": 7.778,
+      "139": 8.039,
+      "145": 8.221
+     }
+    },
+    "a_-5.625deg": {
+     "phi_deg": 298.125,
+     "demi_fenetre_deg": 2.0,
+     "tol_cm": 0.3,
+     "lignes": 3,
+     "lambda_bras": [
+      -7.017,
+      -7.161,
+      -7.229
+     ],
+     "lambda_avant_bras": [
+      -1.474,
+      -0.151,
+      -0.151
+     ],
+     "d_m1": 8.465,
+     "d_ref": 7.795,
+     "d_145": 8.746,
+     "d_min": 5.668,
+     "th_min": 44.0,
+     "d_max": 9.523,
+     "th_max": 145.0,
+     "max_sur_min_pire_ligne": 1.68,
+     "d_par_10deg": {
+      "-1": 8.465,
+      "9": 8.085,
+      "17": 7.795,
+      "29": 7.399,
+      "39": 7.121,
+      "49": 6.908,
+      "59": 6.77,
+      "69": 6.719,
+      "79": 6.756,
+      "89": 6.879,
+      "99": 7.19,
+      "109": 7.459,
+      "119": 7.78,
+      "129": 8.137,
+      "139": 8.515,
+      "145": 8.746
+     }
+    },
+    "a_+5.625deg": {
+     "phi_deg": 309.375,
+     "demi_fenetre_deg": 2.0,
+     "tol_cm": 0.3,
+     "lignes": 4,
+     "lambda_bras": [
+      -7.935,
+      -8.189,
+      -7.966,
+      -8.208
+     ],
+     "lambda_avant_bras": [
+      3.422,
+      3.422,
+      4.401,
+      4.401
+     ],
+     "d_m1": 13.865,
+     "d_ref": 13.027,
+     "d_145": 6.699,
+     "d_min": 6.109,
+     "th_min": 136.0,
+     "d_max": 14.519,
+     "th_max": -1.0,
+     "max_sur_min_pire_ligne": 2.332,
+     "d_par_10deg": {
+      "-1": 13.865,
+      "9": 13.428,
+      "17": 13.027,
+      "29": 12.346,
+      "39": 11.717,
+      "49": 11.045,
+      "59": 10.342,
+      "69": 9.627,
+      "79": 8.919,
+      "89": 8.246,
+      "99": 7.629,
+      "109": 7.123,
+      "119": 6.761,
+      "129": 6.576,
+      "139": 6.593,
+      "145": 6.699
+     }
+    }
+   }
+  },
+  "secteur_3": {
+   "phi_deg": 67.5,
+   "demi_fenetre_deg": 11.25,
+   "tol_cm": 0.6,
+   "lignes": 1,
+   "lambda_bras": [
+    -7.333
+   ],
+   "lambda_avant_bras": [
+    8.8
+   ],
+   "d_m1": 16.226,
+   "d_ref": 16.317,
+   "d_145": 6.823,
+   "d_min": 6.823,
+   "th_min": 145.0,
+   "d_max": 16.332,
+   "th_max": 12.0,
+   "max_sur_min_pire_ligne": 2.394,
+   "d_par_10deg": {
+    "-1": 16.226,
+    "9": 16.326,
+    "17": 16.317,
+    "29": 16.159,
+    "39": 15.894,
+    "49": 15.51,
+    "59": 15.011,
+    "69": 14.4,
+    "79": 13.683,
+    "89": 12.865,
+    "99": 11.954,
+    "109": 10.957,
+    "119": 9.884,
+    "129": 8.746,
+    "139": 7.556,
+    "145": 6.823
+   }
+  },
+  "creux_du_pli": {
+   "120": {
+    "toute_la_peau_rigide": {
+     "d_cm": 3.5507,
+     "secteur_bras": 1,
+     "lambda_bras": -4.62,
+     "secteur_avant_bras": 1,
+     "lambda_avant_bras": 6.46
+    },
+    "bords_de_coque_1cm": {
+     "d_cm": 3.5507,
+     "secteur_bras": 1,
+     "lambda_bras": -4.62,
+     "secteur_avant_bras": 1,
+     "lambda_avant_bras": 6.46
+    }
+   },
+   "130": {
+    "toute_la_peau_rigide": {
+     "d_cm": 2.6648,
+     "secteur_bras": 0,
+     "lambda_bras": -12.59,
+     "secteur_avant_bras": 1,
+     "lambda_avant_bras": 22.37
+    },
+    "bords_de_coque_1cm": {
+     "d_cm": 2.7361,
+     "secteur_bras": 1,
+     "lambda_bras": -4.62,
+     "secteur_avant_bras": 1,
+     "lambda_avant_bras": 6.46
+    }
+   },
+   "135": {
+    "toute_la_peau_rigide": {
+     "d_cm": 1.0385,
+     "secteur_bras": 0,
+     "lambda_bras": -12.59,
+     "secteur_avant_bras": 2,
+     "lambda_avant_bras": 22.18
+    },
+    "bords_de_coque_1cm": {
+     "d_cm": 2.3288,
+     "secteur_bras": 1,
+     "lambda_bras": -4.99,
+     "secteur_avant_bras": 1,
+     "lambda_avant_bras": 6.46
+    }
+   },
+   "140": {
+    "toute_la_peau_rigide": {
+     "d_cm": 0.0245,
+     "secteur_bras": 0,
+     "lambda_bras": -13.12,
+     "secteur_avant_bras": 2,
+     "lambda_avant_bras": 21.97
+    },
+    "bords_de_coque_1cm": {
+     "d_cm": 1.9177,
+     "secteur_bras": 1,
+     "lambda_bras": -5.46,
+     "secteur_avant_bras": 1,
+     "lambda_avant_bras": 6.46
+    }
+   },
+   "145": {
+    "toute_la_peau_rigide": {
+     "d_cm": 0.0416,
+     "secteur_bras": 0,
+     "lambda_bras": -12.64,
+     "secteur_avant_bras": 2,
+     "lambda_avant_bras": 19.02
+    },
+    "bords_de_coque_1cm": {
+     "d_cm": 1.5248,
+     "secteur_bras": 1,
+     "lambda_bras": -5.46,
+     "secteur_avant_bras": 1,
+     "lambda_avant_bras": 6.46
+    }
+   }
+  },
+  "meridien_contre_axe": {
+   "3|4": 11.23,
+   "13|14": 33.67,
+   "4 (centre)": 0.0,
+   "12 (centre)": 0.0,
+   "0 (centre)": 86.25,
+   "8 (centre)": 86.25
+  }
+ }
+}

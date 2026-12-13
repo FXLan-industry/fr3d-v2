@@ -1,0 +1,770 @@
+{
+ "w_recalcule_ecart_max": 1.8738136021712037e-06,
+ "libres": 5789,
+ "variantes": {
+  "0": {
+   "inverse_s": 2.3,
+   "flexion": [
+    {
+     "angle": 17.0,
+     "det_min": 1.0,
+     "secteur": 7,
+     "det_min_13": 1.0,
+     "neg": 0,
+     "neg_13": 0,
+     "ecart_repos_max": 6.907479773420552e-12
+    },
+    {
+     "angle": 18,
+     "det_min": 0.8897,
+     "secteur": 13,
+     "det_min_13": 0.8897,
+     "neg": 0,
+     "neg_13": 0,
+     "ecart_repos_max": null
+    },
+    {
+     "angle": 19,
+     "det_min": 0.7714,
+     "secteur": 13,
+     "det_min_13": 0.7714,
+     "neg": 0,
+     "neg_13": 0,
+     "ecart_repos_max": null
+    },
+    {
+     "angle": 20,
+     "det_min": 0.6271,
+     "secteur": 13,
+     "det_min_13": 0.6271,
+     "neg": 0,
+     "neg_13": 0,
+     "ecart_repos_max": null
+    },
+    {
+     "angle": 21,
+     "det_min": 0.4717,
+     "secteur": 13,
+     "det_min_13": 0.4717,
+     "neg": 0,
+     "neg_13": 0,
+     "ecart_repos_max": null
+    },
+    {
+     "angle": 22,
+     "det_min": 0.3178,
+     "secteur": 13,
+     "det_min_13": 0.3178,
+     "neg": 0,
+     "neg_13": 0,
+     "ecart_repos_max": null
+    },
+    {
+     "angle": 23,
+     "det_min": 0.1674,
+     "secteur": 13,
+     "det_min_13": 0.1674,
+     "neg": 0,
+     "neg_13": 0,
+     "ecart_repos_max": null
+    },
+    {
+     "angle": 24,
+     "det_min": 0.0208,
+     "secteur": 13,
+     "det_min_13": 0.0208,
+     "neg": 0,
+     "neg_13": 0,
+     "ecart_repos_max": null
+    },
+    {
+     "angle": 25,
+     "det_min": -0.1208,
+     "secteur": 13,
+     "det_min_13": -0.1208,
+     "neg": 3,
+     "neg_13": 3,
+     "ecart_repos_max": null
+    },
+    {
+     "angle": 26,
+     "det_min": -0.2558,
+     "secteur": 13,
+     "det_min_13": -0.2558,
+     "neg": 5,
+     "neg_13": 5,
+     "ecart_repos_max": null
+    }
+   ],
+   "extension": [
+    {
+     "angle": 17.0,
+     "det_min": 1.0,
+     "secteur": 7,
+     "det_min_13": 1.0,
+     "neg": 0,
+     "neg_13": 0,
+     "ecart_repos_max": 6.907479773420552e-12
+    },
+    {
+     "angle": 16,
+     "det_min": 0.9481,
+     "secteur": 13,
+     "det_min_13": 0.9481,
+     "neg": 0,
+     "neg_13": 0,
+     "ecart_repos_max": null
+    },
+    {
+     "angle": 15,
+     "det_min": 0.8932,
+     "secteur": 13,
+     "det_min_13": 0.8932,
+     "neg": 0,
+     "neg_13": 0,
+     "ecart_repos_max": null
+    },
+    {
+     "angle": 14,
+     "det_min": 0.8356,
+     "secteur": 13,
+     "det_min_13": 0.8356,
+     "neg": 0,
+     "neg_13": 0,
+     "ecart_repos_max": null
+    },
+    {
+     "angle": 13,
+     "det_min": 0.7756,
+     "secteur": 13,
+     "det_min_13": 0.7756,
+     "neg": 0,
+     "neg_13": 0,
+     "ecart_repos_max": null
+    },
+    {
+     "angle": 12,
+     "det_min": 0.7136,
+     "secteur": 13,
+     "det_min_13": 0.7136,
+     "neg": 0,
+     "neg_13": 0,
+     "ecart_repos_max": null
+    },
+    {
+     "angle": 11,
+     "det_min": 0.6498,
+     "secteur": 13,
+     "det_min_13": 0.6498,
+     "neg": 0,
+     "neg_13": 0,
+     "ecart_repos_max": null
+    },
+    {
+     "angle": 10,
+     "det_min": 0.5841,
+     "secteur": 13,
+     "det_min_13": 0.5841,
+     "neg": 0,
+     "neg_13": 0,
+     "ecart_repos_max": null
+    },
+    {
+     "angle": 9,
+     "det_min": 0.5167,
+     "secteur": 13,
+     "det_min_13": 0.5167,
+     "neg": 0,
+     "neg_13": 0,
+     "ecart_repos_max": null
+    },
+    {
+     "angle": 8,
+     "det_min": 0.4471,
+     "secteur": 13,
+     "det_min_13": 0.4471,
+     "neg": 0,
+     "neg_13": 0,
+     "ecart_repos_max": null
+    },
+    {
+     "angle": 7,
+     "det_min": 0.3747,
+     "secteur": 13,
+     "det_min_13": 0.3747,
+     "neg": 0,
+     "neg_13": 0,
+     "ecart_repos_max": null
+    },
+    {
+     "angle": 6,
+     "det_min": 0.2973,
+     "secteur": 13,
+     "det_min_13": 0.2973,
+     "neg": 0,
+     "neg_13": 0,
+     "ecart_repos_max": null
+    },
+    {
+     "angle": 5,
+     "det_min": 0.2112,
+     "secteur": 13,
+     "det_min_13": 0.2112,
+     "neg": 0,
+     "neg_13": 0,
+     "ecart_repos_max": null
+    },
+    {
+     "angle": 4,
+     "det_min": 0.1167,
+     "secteur": 13,
+     "det_min_13": 0.1167,
+     "neg": 0,
+     "neg_13": 0,
+     "ecart_repos_max": null
+    },
+    {
+     "angle": 3,
+     "det_min": 0.0182,
+     "secteur": 13,
+     "det_min_13": 0.0182,
+     "neg": 0,
+     "neg_13": 0,
+     "ecart_repos_max": null
+    },
+    {
+     "angle": 2,
+     "det_min": -0.0818,
+     "secteur": 13,
+     "det_min_13": -0.0818,
+     "neg": 1,
+     "neg_13": 1,
+     "ecart_repos_max": null
+    },
+    {
+     "angle": 1,
+     "det_min": -0.1822,
+     "secteur": 13,
+     "det_min_13": -0.1822,
+     "neg": 3,
+     "neg_13": 1,
+     "ecart_repos_max": null
+    }
+   ]
+  },
+  "0.25": {
+   "inverse_s": 4.0,
+   "rampe": {
+    "sommets": 1058,
+    "kappa_ge_1": 549,
+    "secteur_13": 96,
+    "delta_min_libres_cm": 0.001533535684198458,
+    "delta_mediane_libres_cm": 0.8745821006160587
+   },
+   "flexion": [
+    {
+     "angle": 17.0,
+     "det_min": 1.0,
+     "secteur": 0,
+     "det_min_13": 1.0,
+     "neg": 0,
+     "neg_13": 0,
+     "ecart_repos_max": 7.128255286542286e-12
+    },
+    {
+     "angle": 18,
+     "det_min": 0.838,
+     "secteur": 13,
+     "det_min_13": 0.838,
+     "neg": 0,
+     "neg_13": 0,
+     "ecart_repos_max": null
+    },
+    {
+     "angle": 19,
+     "det_min": 0.6771,
+     "secteur": 13,
+     "det_min_13": 0.6771,
+     "neg": 0,
+     "neg_13": 0,
+     "ecart_repos_max": null
+    },
+    {
+     "angle": 20,
+     "det_min": 0.5175,
+     "secteur": 13,
+     "det_min_13": 0.5175,
+     "neg": 0,
+     "neg_13": 0,
+     "ecart_repos_max": null
+    },
+    {
+     "angle": 21,
+     "det_min": 0.3581,
+     "secteur": 13,
+     "det_min_13": 0.3581,
+     "neg": 0,
+     "neg_13": 0,
+     "ecart_repos_max": null
+    },
+    {
+     "angle": 22,
+     "det_min": 0.191,
+     "secteur": 13,
+     "det_min_13": 0.191,
+     "neg": 0,
+     "neg_13": 0,
+     "ecart_repos_max": null
+    },
+    {
+     "angle": 23,
+     "det_min": -0.0169,
+     "secteur": 13,
+     "det_min_13": -0.0169,
+     "neg": 2,
+     "neg_13": 2,
+     "ecart_repos_max": null
+    },
+    {
+     "angle": 24,
+     "det_min": -0.2888,
+     "secteur": 13,
+     "det_min_13": -0.2888,
+     "neg": 12,
+     "neg_13": 12,
+     "ecart_repos_max": null
+    },
+    {
+     "angle": 25,
+     "det_min": -0.7044,
+     "secteur": 13,
+     "det_min_13": -0.7044,
+     "neg": 25,
+     "neg_13": 25,
+     "ecart_repos_max": null
+    },
+    {
+     "angle": 26,
+     "det_min": -0.8791,
+     "secteur": 13,
+     "det_min_13": -0.8791,
+     "neg": 31,
+     "neg_13": 31,
+     "ecart_repos_max": null
+    }
+   ],
+   "extension": [
+    {
+     "angle": 17.0,
+     "det_min": 1.0,
+     "secteur": 0,
+     "det_min_13": 1.0,
+     "neg": 0,
+     "neg_13": 0,
+     "ecart_repos_max": 7.128255286542286e-12
+    },
+    {
+     "angle": 16,
+     "det_min": 0.9438,
+     "secteur": 9,
+     "det_min_13": 0.9743,
+     "neg": 0,
+     "neg_13": 0,
+     "ecart_repos_max": null
+    },
+    {
+     "angle": 15,
+     "det_min": 0.8869,
+     "secteur": 9,
+     "det_min_13": 0.9475,
+     "neg": 0,
+     "neg_13": 0,
+     "ecart_repos_max": null
+    },
+    {
+     "angle": 14,
+     "det_min": 0.8294,
+     "secteur": 9,
+     "det_min_13": 0.9197,
+     "neg": 0,
+     "neg_13": 0,
+     "ecart_repos_max": null
+    },
+    {
+     "angle": 13,
+     "det_min": 0.7714,
+     "secteur": 9,
+     "det_min_13": 0.891,
+     "neg": 0,
+     "neg_13": 0,
+     "ecart_repos_max": null
+    },
+    {
+     "angle": 12,
+     "det_min": 0.7138,
+     "secteur": 9,
+     "det_min_13": 0.86,
+     "neg": 0,
+     "neg_13": 0,
+     "ecart_repos_max": null
+    },
+    {
+     "angle": 11,
+     "det_min": 0.658,
+     "secteur": 9,
+     "det_min_13": 0.8275,
+     "neg": 0,
+     "neg_13": 0,
+     "ecart_repos_max": null
+    },
+    {
+     "angle": 10,
+     "det_min": 0.6077,
+     "secteur": 9,
+     "det_min_13": 0.7936,
+     "neg": 0,
+     "neg_13": 0,
+     "ecart_repos_max": null
+    },
+    {
+     "angle": 9,
+     "det_min": 0.5591,
+     "secteur": 9,
+     "det_min_13": 0.7582,
+     "neg": 0,
+     "neg_13": 0,
+     "ecart_repos_max": null
+    },
+    {
+     "angle": 8,
+     "det_min": 0.4968,
+     "secteur": 9,
+     "det_min_13": 0.7211,
+     "neg": 0,
+     "neg_13": 0,
+     "ecart_repos_max": null
+    },
+    {
+     "angle": 7,
+     "det_min": 0.4253,
+     "secteur": 9,
+     "det_min_13": 0.6812,
+     "neg": 0,
+     "neg_13": 0,
+     "ecart_repos_max": null
+    },
+    {
+     "angle": 6,
+     "det_min": 0.348,
+     "secteur": 9,
+     "det_min_13": 0.6346,
+     "neg": 0,
+     "neg_13": 0,
+     "ecart_repos_max": null
+    },
+    {
+     "angle": 5,
+     "det_min": 0.2664,
+     "secteur": 9,
+     "det_min_13": 0.5526,
+     "neg": 0,
+     "neg_13": 0,
+     "ecart_repos_max": null
+    },
+    {
+     "angle": 4,
+     "det_min": 0.1857,
+     "secteur": 9,
+     "det_min_13": 0.4231,
+     "neg": 0,
+     "neg_13": 0,
+     "ecart_repos_max": null
+    },
+    {
+     "angle": 3,
+     "det_min": 0.1157,
+     "secteur": 9,
+     "det_min_13": 0.3172,
+     "neg": 0,
+     "neg_13": 0,
+     "ecart_repos_max": null
+    },
+    {
+     "angle": 2,
+     "det_min": 0.0624,
+     "secteur": 9,
+     "det_min_13": 0.2229,
+     "neg": 0,
+     "neg_13": 0,
+     "ecart_repos_max": null
+    },
+    {
+     "angle": 1,
+     "det_min": 0.0209,
+     "secteur": 9,
+     "det_min_13": 0.1381,
+     "neg": 0,
+     "neg_13": 0,
+     "ecart_repos_max": null
+    }
+   ]
+  },
+  "0.5": {
+   "inverse_s": 4.2,
+   "rampe": {
+    "sommets": 1890,
+    "kappa_ge_1": 1058,
+    "secteur_13": 153,
+    "delta_min_libres_cm": 0.001533535684198458,
+    "delta_mediane_libres_cm": 0.8745821006160587
+   },
+   "flexion": [
+    {
+     "angle": 17.0,
+     "det_min": 1.0,
+     "secteur": 0,
+     "det_min_13": 1.0,
+     "neg": 0,
+     "neg_13": 0,
+     "ecart_repos_max": 6.917005801626282e-12
+    },
+    {
+     "angle": 18,
+     "det_min": 0.7121,
+     "secteur": 13,
+     "det_min_13": 0.7121,
+     "neg": 0,
+     "neg_13": 0,
+     "ecart_repos_max": null
+    },
+    {
+     "angle": 19,
+     "det_min": 0.4222,
+     "secteur": 13,
+     "det_min_13": 0.4222,
+     "neg": 0,
+     "neg_13": 0,
+     "ecart_repos_max": null
+    },
+    {
+     "angle": 20,
+     "det_min": 0.1291,
+     "secteur": 13,
+     "det_min_13": 0.1291,
+     "neg": 0,
+     "neg_13": 0,
+     "ecart_repos_max": null
+    },
+    {
+     "angle": 21,
+     "det_min": -0.172,
+     "secteur": 13,
+     "det_min_13": -0.172,
+     "neg": 4,
+     "neg_13": 4,
+     "ecart_repos_max": null
+    },
+    {
+     "angle": 22,
+     "det_min": -0.5021,
+     "secteur": 13,
+     "det_min_13": -0.5021,
+     "neg": 15,
+     "neg_13": 15,
+     "ecart_repos_max": null
+    },
+    {
+     "angle": 23,
+     "det_min": -0.8898,
+     "secteur": 13,
+     "det_min_13": -0.8898,
+     "neg": 28,
+     "neg_13": 28,
+     "ecart_repos_max": null
+    },
+    {
+     "angle": 24,
+     "det_min": -1.2466,
+     "secteur": 13,
+     "det_min_13": -1.2466,
+     "neg": 30,
+     "neg_13": 30,
+     "ecart_repos_max": null
+    },
+    {
+     "angle": 25,
+     "det_min": -1.5607,
+     "secteur": 13,
+     "det_min_13": -1.5607,
+     "neg": 35,
+     "neg_13": 35,
+     "ecart_repos_max": null
+    },
+    {
+     "angle": 26,
+     "det_min": -1.8634,
+     "secteur": 13,
+     "det_min_13": -1.8634,
+     "neg": 39,
+     "neg_13": 39,
+     "ecart_repos_max": null
+    }
+   ],
+   "extension": [
+    {
+     "angle": 17.0,
+     "det_min": 1.0,
+     "secteur": 0,
+     "det_min_13": 1.0,
+     "neg": 0,
+     "neg_13": 0,
+     "ecart_repos_max": 6.917005801626282e-12
+    },
+    {
+     "angle": 16,
+     "det_min": 0.9324,
+     "secteur": 9,
+     "det_min_13": 0.9573,
+     "neg": 0,
+     "neg_13": 0,
+     "ecart_repos_max": null
+    },
+    {
+     "angle": 15,
+     "det_min": 0.8636,
+     "secteur": 9,
+     "det_min_13": 0.9162,
+     "neg": 0,
+     "neg_13": 0,
+     "ecart_repos_max": null
+    },
+    {
+     "angle": 14,
+     "det_min": 0.7935,
+     "secteur": 9,
+     "det_min_13": 0.8769,
+     "neg": 0,
+     "neg_13": 0,
+     "ecart_repos_max": null
+    },
+    {
+     "angle": 13,
+     "det_min": 0.7224,
+     "secteur": 9,
+     "det_min_13": 0.8394,
+     "neg": 0,
+     "neg_13": 0,
+     "ecart_repos_max": null
+    },
+    {
+     "angle": 12,
+     "det_min": 0.6504,
+     "secteur": 9,
+     "det_min_13": 0.8036,
+     "neg": 0,
+     "neg_13": 0,
+     "ecart_repos_max": null
+    },
+    {
+     "angle": 11,
+     "det_min": 0.5783,
+     "secteur": 9,
+     "det_min_13": 0.7695,
+     "neg": 0,
+     "neg_13": 0,
+     "ecart_repos_max": null
+    },
+    {
+     "angle": 10,
+     "det_min": 0.5078,
+     "secteur": 9,
+     "det_min_13": 0.7372,
+     "neg": 0,
+     "neg_13": 0,
+     "ecart_repos_max": null
+    },
+    {
+     "angle": 9,
+     "det_min": 0.4324,
+     "secteur": 9,
+     "det_min_13": 0.7066,
+     "neg": 0,
+     "neg_13": 0,
+     "ecart_repos_max": null
+    },
+    {
+     "angle": 8,
+     "det_min": 0.335,
+     "secteur": 9,
+     "det_min_13": 0.6777,
+     "neg": 0,
+     "neg_13": 0,
+     "ecart_repos_max": null
+    },
+    {
+     "angle": 7,
+     "det_min": 0.2331,
+     "secteur": 9,
+     "det_min_13": 0.6505,
+     "neg": 0,
+     "neg_13": 0,
+     "ecart_repos_max": null
+    },
+    {
+     "angle": 6,
+     "det_min": 0.1376,
+     "secteur": 9,
+     "det_min_13": 0.578,
+     "neg": 0,
+     "neg_13": 0,
+     "ecart_repos_max": null
+    },
+    {
+     "angle": 5,
+     "det_min": 0.0535,
+     "secteur": 9,
+     "det_min_13": 0.4545,
+     "neg": 0,
+     "neg_13": 0,
+     "ecart_repos_max": null
+    },
+    {
+     "angle": 4,
+     "det_min": -0.0187,
+     "secteur": 9,
+     "det_min_13": 0.345,
+     "neg": 1,
+     "neg_13": 0,
+     "ecart_repos_max": null
+    },
+    {
+     "angle": 3,
+     "det_min": -0.0805,
+     "secteur": 9,
+     "det_min_13": 0.2568,
+     "neg": 1,
+     "neg_13": 0,
+     "ecart_repos_max": null
+    },
+    {
+     "angle": 2,
+     "det_min": -0.133,
+     "secteur": 9,
+     "det_min_13": 0.1765,
+     "neg": 1,
+     "neg_13": 0,
+     "ecart_repos_max": null
+    },
+    {
+     "angle": 1,
+     "det_min": -0.1768,
+     "secteur": 9,
+     "det_min_13": 0.1002,
+     "neg": 1,
+     "neg_13": 0,
+     "ecart_repos_max": null
+    }
+   ]
+  }
+ }
+}

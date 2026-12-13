@@ -14,6 +14,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import math
 import sys
 import time
 from pathlib import Path
@@ -38,6 +39,11 @@ def journal(msg):
 def executer(lots, etiquette, sortie):
     sl.SCRIPT = SCRIPT
     return sl.executer(lots, etiquette, sortie)
+
+
+def dossier_bord(h: float) -> str:
+    """Sous-dossier des résultats du bord progressif de largeur h (cm)."""
+    return f"bord_h{int(round(h * 1000)):04d}"
 
 
 def registre_relu(sortie, etape):
@@ -184,14 +190,117 @@ def assembler(sortie: Path, ecrire: bool) -> int:
     return 0
 
 
+ARTEFACT_BORD = RACINE / "fr3d/articulations/chair_deformable_coude_a1_bord.json"
+
+
+def premiers_par_secteur(chaine):
+    """{secteur: premier angle où son det min ≤ 0 (dans l'ordre de la chaîne), ou None} + det min sur la chaîne."""
+    prem, mini = {}, {}
+    for r in chaine:
+        for s_, v in r["det_J"]["min_par_secteur"].items():
+            mini[s_] = min(mini.get(s_, math.inf), v)
+            if v <= 0 and s_ not in prem:
+                prem[s_] = {"flexion_deg": r["flexion_deg"], "det": v, "dernier_pas_cm": r["dernier_pas_cm"],
+                            "paires_peau_coupees": r["peau_peau"]["paires_coupees"]}
+    return prem, mini
+
+
+def porte2_chaine(fl, ex):
+    out = {}
+    pf, mf = premiers_par_secteur(fl)
+    pe, me = premiers_par_secteur(ex)
+    for s_ in sorted(set(mf) | set(me), key=int):
+        out[s_] = {"flexion": pf.get(s_), "extension": pe.get(s_), "det_min_flexion": round(mf.get(s_, math.nan), 6),
+                   "det_min_extension": round(me.get(s_, math.nan), 6)}
+    def premier(ch):
+        r = next((r for r in ch if r["det_J"]["min"] <= 0), None)
+        return None if r is None else {"flexion_deg": r["flexion_deg"], **{k: r["det_J"][k] for k in (
+            "min", "secteur", "triangles_negatifs", "secteurs_negatifs", "centre_repos_xyz", "w_moyen")},
+            "dernier_pas_cm": r["dernier_pas_cm"], "paires_peau_coupees": r["peau_peau"]["paires_coupees"],
+            "verification_600_iterations": r.get("verification_premier_repli")}
+    det_min = min((r["det_J"]["min"], r["flexion_deg"], r["det_J"]["secteur"]) for r in fl + ex)
+    return {"premier_angle_casse_flexion": premier(fl), "premier_angle_casse_extension": premier(ex),
+            "det_J_min_du_balayage": {"min": det_min[0], "flexion_deg": det_min[1], "secteur": det_min[2]},
+            "par_secteur": out}
+
+
+def assembler_bord(sortie: Path, rampes, ecrire: bool) -> int:
+    prep = json.loads((sortie / "prep.json").read_text(encoding="utf-8"))
+    ref = float(prep["q_ref"][DDL])
+    a1_pub = json.loads(a1.ARTEFACT_A1.read_text(encoding="utf-8"))
+    tout_a1 = a1_pub["resolution_par_angle"]
+    fl_a1 = sorted([r for r in tout_a1 if r["flexion_deg"] >= ref], key=lambda r: r["flexion_deg"])
+    ex_a1 = sorted([r for r in tout_a1 if r["flexion_deg"] <= ref], key=lambda r: -r["flexion_deg"])
+    variantes = {"A1 (frontière franche, publié)": porte2_chaine(fl_a1, ex_a1)}
+    resolution = {}
+    for h in rampes:
+        d = sortie / dossier_bord(h)
+        fl = [json.loads(f.read_text(encoding="utf-8")) for f in d.glob("flexion_*.json")]
+        ex = [json.loads(f.read_text(encoding="utf-8")) for f in d.glob("extension_*.json")]
+        fl.sort(key=lambda r: r["flexion_deg"])
+        ex.sort(key=lambda r: -r["flexion_deg"])
+        if not fl or not ex or fl[-1]["flexion_deg"] != 145 or ex[-1]["flexion_deg"] != -1:
+            raise SystemExit(f"h = {h} : balayage incomplet ({len(fl)} flexion, {len(ex)} extension)")
+        r_ref = next(r for r in fl if abs(r["flexion_deg"] - ref) < 1e-9)
+        meta = {s: json.loads((d / f"meta_{s}.json").read_text(encoding="utf-8")) for s in ("flexion", "extension")}
+        v = porte2_chaine(fl, ex)
+        v["porte_1_reference"] = {"ecart_au_repos_max_cm": r_ref["ecart_au_dqs_cm"]["max"],
+                                  "det_J_min": r_ref["det_J"]["min"],
+                                  "paires_de_peau_coupees": r_ref["peau_peau"]["paires_coupees"],
+                                  "passe": r_ref["ecart_au_dqs_cm"]["max"] <= 1e-9 and abs(r_ref["det_J"]["min"] - 1)
+                                  < 1e-6 and r_ref["peau_peau"]["paires_coupees"] == 0}
+        v["rampe"] = meta["flexion"].get("bord_progressif")
+        variantes[f"bord progressif h = {h:g} cm"] = v
+        resolution[f"{h:g}"] = [{"flexion_deg": r["flexion_deg"], "det_min": r["det_J"]["min"],
+                                 "secteur": r["det_J"]["secteur"], "triangles_negatifs": r["det_J"]["triangles_negatifs"],
+                                 "min_par_secteur": r["det_J"]["min_par_secteur"], "iterations": r["iterations"],
+                                 "dernier_pas_cm": r["dernier_pas_cm"], "paires_peau_coupees":
+                                 r["peau_peau"]["paires_coupees"], "os_residuel_cm": r["os_residuel_cm"]}
+                                for r in sorted(fl + ex, key=lambda r: r["flexion_deg"])]
+    reg = registre_relu(sortie, "bord_resolution")
+    vivants = [] if reg is None else reg["pid_encore_vivants_apres"]
+    out = {"ticket": "FR3DV2-39", "objet": "A1 avec bord rigide lissé (rampe de raideur vers la pose rigide sur les "
+                                          "derniers millimètres avant la limite lisse λ±(φ)) : porte 2 sur tout le "
+                                          "balayage, comparée à A1 — MESURE SEULE",
+           "note": "docs/FR3DV2-39-bord-lisse-hybride.md", "script": SCRIPT,
+           "lanceur": "fr3d/blender/chair_deformable_coude_a1_lancer.py (--etape resolution_bord, assembler_bord)",
+           "module": "fr3d/checks/chair_a1.py (rampe_bord, kappa_rampe, ARAP(kappa=...))",
+           "base": "main = 506527e (merge de la PR #48)",
+           "entrees": {"preps_du_pilote": {f: sha(sortie / f) for f in ("prep.json", "deformable.json",
+                                                                            "deformable.npz", "scene_ref.npz")},
+                       "a1_publie": str(a1.ARTEFACT_A1.relative_to(RACINE))},
+           "regle_porte_2": a1_pub["porte_2_jacobien"]["regle"], "variantes": variantes,
+           "resolution_par_angle": resolution, "processus": reg,
+           "pid_encore_vivants_apres_toutes_les_etapes": vivants}
+    cible = ARTEFACT_BORD if ecrire else sortie / ARTEFACT_BORD.name
+    if ecrire and cible.exists():
+        raise SystemExit(f"{cible} existe : la passe n'écrase aucun artefact")
+    cible.write_text(json.dumps(out, ensure_ascii=False, indent=1, default=float) + "\n", encoding="utf-8")
+    journal(f"écrit : {cible}")
+    return 0
+
+
 def main(argv=None):
     p = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     p.add_argument("--sortie", required=True)
-    p.add_argument("--etape", required=True, choices=("resolution", "rendu", "carte_det", "assembler"))
+    p.add_argument("--etape", required=True, choices=("resolution", "rendu", "carte_det", "assembler",
+                                                      "resolution_bord", "assembler_bord"))
     p.add_argument("--ecrire", action="store_true")
+    p.add_argument("--rampes", type=float, nargs="+", default=[0.25, 0.5],
+                   help="étape resolution_bord : largeurs h (cm) de la rampe du bord progressif")
     a = p.parse_args(argv)
     sortie = Path(a.sortie).resolve()
     (sortie / "lots").mkdir(parents=True, exist_ok=True)
+    if a.etape == "resolution_bord":
+        # bord rigide lissé (14/12/2026) : 2 Blender par largeur (flexion, extension), en parallèle, ≤ 8
+        lots = [["--mode", "resolution", "--sortie", str(sortie), "--sens", s, "--rampe-cm", f"{h:g}",
+                 "--dossier", dossier_bord(h)] for h in a.rampes for s in ("flexion", "extension")]
+        if len(lots) > sl.PROCESSUS_MAX:
+            p.error(f"{len(lots)} processus > {sl.PROCESSUS_MAX}")
+        executer(lots, "bord_resolution", sortie)
+        return 0
+    if a.etape == "assembler_bord":
+        return assembler_bord(sortie, a.rampes, a.ecrire)
     if a.etape == "resolution":
         executer([["--mode", "resolution", "--sortie", str(sortie), "--sens", s] for s in ("flexion", "extension")],
                  "a1_resolution", sortie)

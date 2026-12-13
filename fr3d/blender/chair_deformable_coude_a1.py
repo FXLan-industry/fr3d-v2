@@ -64,6 +64,9 @@ def arguments():
     p.add_argument("--sortie", required=True)
     p.add_argument("--sens", choices=("flexion", "extension"))
     p.add_argument("--angle", type=float, default=145.0)
+    # bord rigide lissé (14/12/2026) : largeur h de la rampe (cm) ; 0 = A1 à l'identique (frontière franche)
+    p.add_argument("--rampe-cm", dest="rampe_cm", type=float, default=0.0)
+    p.add_argument("--dossier", default=None, help="sous-dossier des résultats (défaut : a1.DOSSIER_RESULTATS)")
     return p.parse_args(argv)
 
 
@@ -118,6 +121,21 @@ class Peau:
             m = self.kb[idx] == k
             if m.any():
                 Y[m] = cd.deformer(self.V0[idx][m], self.w[idx][m], M["bras.L"], M[s])
+        return Y
+
+    def coord_repos(self):
+        """(λ, φ, secteur, ρ) des sommets au repos, au repère de l'avant-bras (celui de la bande du pilote)."""
+        Td_inv = cc.inv(self.T_ref["avant_bras.L"])
+        return cd.coordonnees(cc.appliquer(Td_inv, self.V0), self.rap["bande"]["axe"])
+
+    def poser_rigide(self, M, cote):
+        """Pose RIGIDE de chaque sommet avec l'os du côté `cote` (0 : bras.L ; 1 : son site de l'avant-bras) : la cible
+        de la rampe du bord progressif."""
+        Y = cc.appliquer(M["bras.L"], self.V0)
+        for k, s in enumerate(SITES_B):
+            m = (cote == 1) & (self.kb == k)
+            if m.any():
+                Y[m] = cc.appliquer(M[s], self.V0[m])
         return Y
 
 
@@ -342,8 +360,8 @@ def mesures_angle(pz, ctr, X, M, angle, info):
 ITER_VERIF = 600           # premier repli : itérations supplémentaires de vérification
 
 
-def iterer(arap, ctr, X, M, n_max):
-    """ARAP local / global + projections, au plus n_max itérations. -> (X, info)."""
+def iterer(arap, ctr, X, M, n_max, cible=None):
+    """ARAP local / global + projections, au plus n_max itérations (`cible` : rampe du bord progressif). -> (X, info)."""
     hist = []
     n_os = n_peau = n_vol = 0
     converge = False
@@ -351,7 +369,7 @@ def iterer(arap, ctr, X, M, n_max):
     for it in range(1, n_max + 1):
         Xp = X.copy()
         R = arap.rotations(X)
-        X = arap.pas_global(X, R)
+        X = arap.pas_global(X, R, cible)
         n_os = ctr.os(X, M)
         n_vol = ctr.volet(X)
         if it % CONTACT_TOUS_LES == 0 or it == n_max:
@@ -371,7 +389,7 @@ def iterer(arap, ctr, X, M, n_max):
 
 def mode_resolution(a):
     sortie = Path(a.sortie)
-    dossier = sortie / a1.DOSSIER_RESULTATS
+    dossier = sortie / (a.dossier or a1.DOSSIER_RESULTATS)
     dossier.mkdir(exist_ok=True)
     global JOURNAL_FICHIER
     JOURNAL_FICHIER = dossier / f"journal_{a.sens}.txt"
@@ -379,7 +397,16 @@ def mode_resolution(a):
     pz = Peau(sortie)
     journal(f"peau chargée : {pz.n} sommets, exclus {pz.exclus}")
     t0 = time.perf_counter()
-    arap = a1.ARAP(pz.V0, pz.T, pz.libre)
+    rampe = None
+    if a.rampe_cm > 0:
+        lam, phi, _sct, rho = pz.coord_repos()
+        b = pz.rap["bande"]
+        rampe = a1.rampe_bord(lam, phi, rho, np.array(b["lo_cm"]), np.array(b["hi_cm"]), pz.c["volet"], pz.libre,
+                              a.rampe_cm)
+        k = rampe["kappa"]
+        journal(f"bord progressif h = {a.rampe_cm} cm : {int((k > 0).sum())} sommets libres dans la rampe, "
+                f"{int((k >= 1).sum())} avec κ ≥ 1, κ max {k.max():.0f}")
+    arap = a1.ARAP(pz.V0, pz.T, pz.libre, kappa=None if rampe is None else rampe["kappa"])
     journal(f"ARAP : {pz.n} sommets ({len(pz.c['paires'])} dédoublés sur la ligne de coupe), {len(arap.F)} libres, "
             f"{len(arap.E)} arêtes, poids cotangents ramenés {arap.ramenes} ; inverse en {time.perf_counter() - t0:.1f} s")
     ctr = Contraintes(pz)
@@ -392,6 +419,14 @@ def mode_resolution(a):
             "poids_cotangents_ramenes": arap.ramenes, "sommets_dedoubles": int(len(pz.c["paires"])),
             "aretes_de_coupe": int(len(pz.c["aretes_coupe"])), "triangles": int(len(pz.T)),
             "paires_coupees_au_repos": len(ctr.paires_repos)}
+    if rampe is not None:
+        k = rampe["kappa"]
+        meta["bord_progressif"] = {
+            "h_cm": a.rampe_cm, "kappa": "((1 − t)/t)², t = δ/h ≥ " + str(a1.T_MIN_RAMPE) + ", × D_i",
+            "sommets_dans_la_rampe": int((k > 0).sum()), "kappa_ge_1": int((k >= 1).sum()),
+            "kappa_max": float(k.max()), "cote_bras": int(((k > 0) & (rampe["cote"] == 0)).sum()),
+            "cote_avant_bras": int(((k > 0) & (rampe["cote"] == 1)).sum()),
+            "par_secteur": {str(s_): int(((k > 0) & (pz.sect == s_)).sum()) for s_ in range(cd.N_SECTEURS)}}
     (dossier / f"meta_{a.sens}.json").write_text(json.dumps(meta), encoding="utf-8")
     X = pz.V0.copy()
     M_prec = pz.M(ref)
@@ -402,14 +437,15 @@ def mode_resolution(a):
         X = a1.transport(X, pz.w, M_prec, M, pz.kb, SITES_B)
         fixes = ~pz.libre
         X[fixes] = pz.poser_dqs(M, np.nonzero(fixes)[0])
-        X, info = iterer(arap, ctr, X, M, a1.ITER_MAX)
+        cible = None if rampe is None else pz.poser_rigide(M, rampe["cote"])
+        X, info = iterer(arap, ctr, X, M, a1.ITER_MAX, cible)
         info["duree_s"] = round(time.perf_counter() - tA, 2)
         res = mesures_angle(pz, ctr, X, M, angle, info)
         if res["det_J"]["min"] <= 0 and not deja_casse:
             # premier angle où la porte 2 casse : le repli est-il un défaut de convergence ? on prolonge la résolution
             # (copie : la continuation garde la solution à ITER_MAX itérations, comme les autres angles)
             deja_casse = True
-            X2, info2 = iterer(arap, ctr, X.copy(), M, ITER_VERIF)
+            X2, info2 = iterer(arap, ctr, X.copy(), M, ITER_VERIF, cible)
             r2 = mesures_angle(pz, ctr, X2, M, angle, info2)
             res["verification_premier_repli"] = {
                 "iterations_en_plus": info2["iterations"], "converge": info2["converge"],
@@ -427,7 +463,7 @@ def mode_resolution(a):
                 f"écart au DQS max {res['ecart_au_dqs_cm']['max']} ; {info['duree_s']} s")
         M_prec = M
     journal("résolution finie")
-    if a.sens == "flexion":
+    if a.sens == "flexion" and rampe is None:
         # rendu dans le même processus (budget de 8 Blender) ; un échec du rendu n'efface pas la résolution
         try:
             rendre(pz, X, angles[-1], res)
