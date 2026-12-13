@@ -470,8 +470,117 @@ est dans l'artefact.
    dans cette passe. Le gabarit publié de `cuisse.L` est retaillé par la règle prudente et les poses de la table (§ 7.9
    de FR3DV2-24-enveloppes.md) ; c'est une piste, pas une preuve.
 6. **Côté droit** : non lu (miroir par X = 0, comme les enveloppes).
-7. **Les témoins des contraintes 1 et 2 bis** (§ 7) ne sont **pas** encore testés contre ces zones : ils sont sur la
-   main et la cuisse, hors des quatre paires. C'est à faire avec la lecture retenue.
+7. **Les témoins des contraintes 1 et 2 bis** (§ 7) : confrontés aux zones au § 9.2 (FR3DV2-37).
+
+## 9.2 Mesure — les témoins de la table confrontés aux zones (FR3DV2-37, 2026-12-13)
+
+Branche `fr3dv2-37-temoins-zones`, partie de `fr3dv2-24-etendue-zones` (PR #38, non fusionnée : le lecteur du § 9.1 bis
+y vit). **Aucun Blender, aucun balayage, aucune pose recalculée** : lecture du même cache (`env_cache` de FR3DV2-32),
+jamais écrit ; `enveloppes.json` et `degagements.json` non touchés. Lecture **attribuée** ; `m` = 0,175 cm et le seuil
+0,35 cm lus dans `REGLE`, non modifiés. Module `fr3d/checks/temoins_dans_zones.py` (`--cache` obligatoire, sans valeur
+par défaut), artefact `fr3d/articulations/temoins_dans_zones.json`, tests `tests/test_temoins_dans_zones.py`.
+
+    python -m fr3d.checks.temoins_dans_zones --cache <…>/env_cache --ecrire
+
+### Le cache est le bon — recoupé avant tout chiffre
+
+`zones_sous_couche.recouper` refait : poses évaluées des quatre paires identiques aux 20 niveaux (aine k5 : 2 415 011),
+53 témoins par paire identiques, gabarit de `tibia.L` 6 712 = 6 712 nœud pour nœud, **`cuisse.L` au niveau 5 : 6 365
+publiés = 6 365 relus**. En plus, les huit côtés de zone relus sont égaux, **plage pour plage**, à
+`zones_sous_couche.json` publié (aisselle 2 811 + 5 203, coude 796 + 2 334, aine 3 815 + 2 278, genou 804 + 896).
+Recoupement réussi.
+
+### Ce que veut dire « un témoin tombe dans la zone »
+
+Un témoin de la table est sur l'**ossature** (repère de l'os au repos, recoupé : le témoin `paume_thenar` de la
+contrainte 1 est sur la pièce B5 à 6·10⁻⁵ cm) ; la zone est une couche de **peau**. Le témoin `D13_thigh` de la
+contrainte 1 est à **4,0 cm sous la peau**. On lit donc la peau **au-dessus** du témoin, de deux façons, et le témoin
+est **dedans** si l'une des deux l'est (prudence : un faux « dedans » coûte une pose mesurée de plus, un faux « dehors »
+coûte un jeu non vérifié) :
+1. le long de la normale publiée du témoin, première profondeur < `h` dans la silhouette posée par `q_ref` ;
+2. le nœud de peau le plus proche du témoin.
+
+Marge signée à la frontière, en cm, à `h` près : positive dedans (distance au plus proche nœud de peau hors zone),
+négative dehors (moins la distance au plus proche nœud de zone). Secteur : celui de l'anneau du § 9.1 bis.
+
+### Les témoins nommés
+
+| témoin | jeu | côté main | côté cuisse (`cuisse.L`) |
+|---|---:|---|---|
+| contrainte 1 et 2 bis : `paume_thenar` (rangs 61-62) | 0,5746 | `doigts.L` : hors des quatre paires, **dehors** | mesuré ; **dehors**, à **9,78 cm** de l'aine (s14 latéral-avant ; au plus proche : −9,73, s13) ; genou −13,5 cm |
+| 2 bis : `index_bout` (55-56) | 0,5344 | `doigts.L` : **dehors** | estimé ; **dehors**, à **2,19 cm** de l'aine (s12 latéral ; au plus proche : −4,03) |
+| 2 bis : `annulaire_bout` (5-6) | 0,123 | `doigts.L` : **dehors** | estimé ; **dehors**, à **3,36 cm** de l'aine (s13 latéral-avant ; au plus proche : −5,10) |
+| 2 bis : `majeur_bout` (1-2) | contact | `doigts.L` : **dehors** | estimé ; **DEDANS l'aine, s12 latéral, marge +1,24 cm** le long de la normale ; **dehors** au plus proche (−4,85, s10) |
+
+Aucun témoin nommé ne tombe dans le coude, l'aisselle ou le genou ; le genou est à plus de 13 cm de tous.
+
+**Contradiction en tête (§ 7).** Par la règle (prudence), **`majeur_bout` / `D13_thigh` est dans l'aine et met M6 au
+verdict**. Mais sa pose (MCP du majeur à 90,688°, B5) **sort du modèle des DDL** : la passe Blender ne l'évalue pas
+(§ 4, « la pose ne fait bouger que J »). Elle est donc dans M6 sans y être mesurable. Ce n'est pas une raison de
+retoucher la sous-couche (contrainte 2 bis : c'est une donnée pour la cuisse finale). **Décision demandée** : mesurer
+ce jeu à part (une pose de plus, hors grille, avec la sous-couche au repos de C1), ou le déclarer hors M6.
+
+**Pourquoi « estimé ».** Les témoins B5 sont « à mesurer » dans la table (dette de la PR B) : pas de point. Le témoin
+côté cuisse est estimé ainsi : la pièce du bout du doigt posée par B5 (bras au repos) ; son sommet le plus proche de
+l'ossature de la cuisse (champ `d_A` du cache) ; ce sommet projeté sur l'ossature le long du gradient, qui sert aussi
+de normale. Contrôle de l'estimation : la distance lue du bout à l'ossature de la cuisse vaut −0,068 cm pour le majeur
+(table : contact), 0,154 pour l'annulaire (table : 0,123), 0,543 pour l'index (table : 0,5344).
+
+### Les poses que la passe ajoute à la grille (côté gauche ; le droit est leur miroir)
+
+Règle du § 4 : entrée dont un témoin est sur A ou B (os du témoin, ou os des pièces de la paire si « à mesurer ») **et**
+dont la pose ne fait bouger que J (DDL non nuls ⊆ DDL de la paire). Recoupé sur la table : B2 70 entrées → 14 poses
+(7 par côté), B3 24 → 6, C1 22 → 12, C2 6 → 4.
+
+| zone | pose ajoutée | module, mouvement | butée | un témoin dans la zone (M6 au verdict) |
+|---|---|---|---:|---|
+| aisselle | `B2.L.abduction` = 181,969 | B2_epaule, abduction | 181,969° | oui (`D13_chest`, `D13_upper_arm` : dedans au plus proche ; le long de la normale, dehors à 0,5 à 1 cm) |
+| aisselle | `B2.L.flexion` = −52,031 | B2_epaule, extension | 52,031° | oui (idem) |
+| aisselle | `B2.L.flexion` = 181,969 | B2_epaule, flexion | 181,969° | oui (idem) |
+| coude | `B3.L.flexion` = 145 | B3_coude, flexion | 145° | oui : `D13_upper_arm` (jeu 0,4095 cm), marge +1,40 cm, s15 avant |
+| coude | `B3.L.flexion` = −1 | B3_coude, hyperextension | 1° | non (à 3,4 cm) |
+| aine | `C1.L.flexion` = 121,406 | C1_hanche, flexion | 121,406° | inconnu (témoins « à mesurer ») → M6 par prudence |
+| aine | `C1.L.flexion` = −20,625 | C1_hanche, extension | 20,625° | inconnu → M6 |
+| aine | `C1.L.abduction` = 45,938 | C1_hanche, abduction | 45,938° | inconnu → M6 |
+| aine | `C1.L.abduction` = −9 | C1_hanche, adduction | 9° | inconnu → M6 |
+| genou | `C2.L.flexion` = 141 | C2_genou, flexion | 141° | inconnu → M6 |
+| genou | `C2.L.flexion` = −0,5 | C2_genou, extension | 0,5° | inconnu → M6 |
+
+**Exclues de la passe** par « ne bouge que J » : les quatre poses B2 coude à 90° (rotations externe / interne, et
+combinées), les deux C1 rotations genou à 90°, B3 flexion + pronation. Le coude fléchi ne change pas `T_AB` de
+l'aisselle (ni le genou celui de l'aine), mais la règle du § 4 est écrite ainsi : **la passe n'a aucune pose de
+rotation d'épaule ni de hanche venue de la table**. Décision possible : lire « ne bouge que J » comme « `T_AB` ne
+dépend que de J ». Je ne l'ai pas changée.
+
+**Témoins dedans, pose hors passe : 28 entrées** (liste dans l'artefact, `temoins_dedans_hors_passe`). Trois ont un jeu
+serré, les 25 autres ont 2,71 cm ou plus :
+- **`B2 rotation_externe` et `rotation_interne` (coude à 90°), `D13_upper_arm / D13_chest`, 0,4228 et 0,4236 cm**,
+  témoin dans l'aisselle. **C'est le point à trancher** : ce sont les jeux les plus serrés de l'aisselle, et la passe
+  ne les évalue pas sous la lecture stricte de « ne bouge que J ».
+- `B3 flexion + pronation`, `D13_forearm / D13_upper_arm`, 0,4095 cm, dans le coude. Mêmes témoins et même jeu que
+  `B3 flexion` à 145°, qui est dans la passe : M6 y est mesuré à la même flexion.
+
+42 autres
+entrées ont un témoin sans position et une pose hors passe (`temoins_sans_position_hors_passe`), dont les trois B5
+nommées.
+
+### La règle, figée
+
+`m6_au_verdict` : un témoin **dedans** met son entrée dans M6 au verdict ; un témoin **dehors** ne l'y met pas ; un
+témoin **sans position** l'y met par prudence. `tests/test_temoins_dans_zones.py` (`RegleM6`) la fige sur des cas
+écrits en dur et sur chaque entrée de l'artefact. Avec le cache, l'artefact est refait et doit lui être égal.
+
+### Ce qui reste incertain (dit, pas réglé)
+
+1. **`majeur_bout` est à la frontière, et estimé** : dedans le long de la normale estimée (+1,24 cm), dehors au plus
+   proche (−4,85 cm). La normale estimée monte (composante z 0,68) et la marche jusqu'à la peau fait 6,5 cm, dans la
+   région où l'aine descend sur le flanc latéral. Un témoin **mesuré** (PR B, Blender) trancherait.
+2. **Les témoins C1, C2 et B5 n'ont pas de point** dans la table : leur appartenance à A ou B est lue sur l'os des
+   pièces, leur « dedans » est inconnu. Ils sont mis dans M6 par prudence.
+3. **« Dedans » est une lecture de la peau au-dessus du témoin**, à `h` près. Ce n'est pas une mesure de la place qu'y
+   prendrait la sous-couche. M6 est la mesure.
+4. **Côté droit** : non lu (miroir).
+5. **Lecture « ne bouge que J »** : stricte (ci-dessus), non tranchée.
 
 ## 10. Dette, nommée
 
