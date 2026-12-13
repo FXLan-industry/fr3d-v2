@@ -1468,3 +1468,10 @@ aval des écarts ci-dessus : `test_table_a_jour` et « étape 8 — 9. » (table
 FR3DV2-29 § 14.3 ») est un seuil de méthode figé avant les chiffres, pris sur la part miroir qui vaut désormais
 0,0346 cm. Il reste à 0,0579 (règle : aucun seuil ne bouge) ; s'il doit suivre la mesure, c'est une décision de
 FR3DV2-30, pas de ce rejeu.
+
+### 7.12 Phase 2 — la méthode de la sous-couche souple (2026-12-13)
+
+Écrite à part, avant tout chiffre : docs/FR3DV2-24-sous-couche.md (règle exécutable `fr3d/checks/sous_couche.py`, tests
+`tests/test_sous_couche.py`). Elle **utilise** la méthode des enveloppes telle quelle (zones de compression, seuil
+`2 m`, pas `h`, niveaux, règle prudente) et n'en change aucun paramètre ; aucun balayage n'est rejoué, `enveloppes.json`
+n'est pas touché.
