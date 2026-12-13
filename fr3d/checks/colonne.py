@@ -237,17 +237,21 @@ def controle_scene_distances(art_poses: dict, butees_module: dict[str, list], gr
 
 
 def parametres_scene() -> dict:
-    """Ce dont dépend l'artefact de scène : rotules, réglages de la colonne et du cou."""
+    """Ce dont dépend l'artefact de scène : rotules, réglages de la colonne et du cou, jambes, et l'empreinte des
+    paramètres de B5 (la scène le monte par `elements_b5` ; FR3DV2-31). Le bloc `jambes` reste celui de
+    fr3d.checks.jambe.parametres_jambes, sans B5 : l'empreinte n'est écrite qu'une fois, à la racine."""
     from fr3d.articulations import a1_lombaire as A1
     from fr3d.articulations import a4_cou as A4
+    from fr3d.checks.empreinte_b5 import empreinte_b5
     return {"A1": {"rotule": dataclasses.asdict(A1.ROTULE), "base_thorax": A1.HAUTEUR_BASE_THORAX_CM,
                    "y_axe": A1.PROFONDEUR_HANCHE_Y_CM, "rotules": A1.NOMBRE_ROTULES,
                    "premiere": A1.PREMIERE_ROTULE_SUR_HANCHE_CM},
             "A4": {"rotule": dataclasses.asdict(A4.ROTULE), "rotules": A4.NOMBRE_ROTULES, "axe_cou_y": A4.AXE_COU_Y_CM},
             # les jambes C1 / C2 / C3 sont dans la scène depuis l'étape 5 (PR B)
-            "jambes": _parametres_jambes()}
+            "jambes": _parametres_jambes(),
+            "B5": empreinte_b5()}
 
 
 def _parametres_jambes() -> dict:
-    from fr3d.checks.jambe import parametres_scene as pj
+    from fr3d.checks.jambe import parametres_jambes as pj
     return pj()

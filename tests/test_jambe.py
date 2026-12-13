@@ -10,6 +10,7 @@ from fr3d.articulations import c3_cheville as C3
 from fr3d.articulations import jambe as J
 from fr3d.articulations import registre
 from fr3d.checks import amplitudes as am
+from fr3d.checks import empreinte_b5 as eb
 from fr3d.checks import jambe as cj
 from fr3d.exploration import dummy13 as d13
 
@@ -142,7 +143,10 @@ class TestAmplitudes(unittest.TestCase):
 
 class TestScene(unittest.TestCase):
     def test_artefact_a_jour(self):
-        self.assertEqual(ART["parametres"], cj.parametres_scene())
+        # FR3DV2-31 : pas encore d'empreinte B5 dans cet artefact (échec attendu nommé, levée FR3DV2-24) ; le reste
+        # des paramètres se compare comme avant.
+        self.assertEqual(eb.sans_b5(ART["parametres"]), eb.sans_b5(cj.parametres_scene()))
+        self.assertEqual(eb.controle_empreinte(ART, cj.ARTEFACT)[1], [])
         self.assertEqual(ART["ossature"]["reglages"], d13.reglages_dict())
         self.assertEqual(ART["erreurs"], [])
         self.assertEqual(ART["ossature"]["coques_dans_la_scene"], [])

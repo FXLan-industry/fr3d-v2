@@ -115,13 +115,12 @@ def mesures_modele(p: B5.Parametres = B5.PARAMS) -> dict:
 
 def parametres_scene() -> dict:
     """Ce que mesures_b5.json consigne pour savoir s'il est périmé : paramètres de B5 (et couplage), de B2 à B4 et des
-    jambes (la scène monte l'ossature entière)."""
-    import json
-    from dataclasses import asdict
+    jambes (la scène monte l'ossature entière). L'empreinte de B5 est celle de fr3d.checks.empreinte_b5 (FR3DV2-31) :
+    la même que celle qu'enregistrent toutes les scènes qui montent B5, une seule sérialisation dans le dépôt."""
+    from fr3d.checks.empreinte_b5 import empreinte_b5
     from fr3d.checks.epaule import parametres_scene as bras
-    b5 = json.loads(json.dumps(asdict(B5.PARAMS)))
-    b5["couplage"] = {"ipd_ipp": B5.RAPPORT_IPD_IPP, "mcp_ipp": B5.RAPPORT_MCP_IPP, "ip_mcp_pouce": B5.RAPPORT_IP_MCP_POUCE}
-    return {"B5": b5, **json.loads(json.dumps(bras()))}
+    import json
+    return {"B5": empreinte_b5(), **json.loads(json.dumps(bras()))}
 
 
 # ------------------------------------------------------------------------------------- contacts attendus et documentés

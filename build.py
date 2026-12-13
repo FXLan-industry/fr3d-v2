@@ -22,7 +22,7 @@ RACINE = Path(__file__).resolve().parent
 sys.path.insert(0, str(RACINE))
 
 from fr3d.articulations.registre import implementes, toutes_les_pieces  # noqa: E402
-from fr3d.checks import amplitudes, maillage, ordre_sommets  # noqa: E402
+from fr3d.checks import amplitudes, empreinte_b5, maillage, ordre_sommets  # noqa: E402
 from fr3d.conventions import COTES  # noqa: E402
 from fr3d.measures import proportions  # noqa: E402
 from fr3d import squelette  # noqa: E402
@@ -899,14 +899,17 @@ def controles_orteils(b: Build, rapport: dict):
         return
     art = json.loads(chemin.read_text(encoding="utf-8"))
     err = []
-    if art.get("parametres") != cj.parametres_scene():
-        err.append(f"artefact {co.ARTEFACT} périmé : paramètres de C1 à C4 changés, relancer la scène")
+    lignes_b5, err_b5 = empreinte_b5.controle_peremption(
+        art, cj.parametres_scene(), co.ARTEFACT,
+        f"artefact {co.ARTEFACT} périmé : paramètres de C1 à C4 changés, relancer la scène")
+    err += err_b5
     if art.get("ossature", {}).get("reglages") != dummy13.reglages_dict():
         err.append(f"artefact {co.ARTEFACT} périmé : réglages de l'ossature changés")
     if art.get("ossature", {}).get("coques_dans_la_scene"):
         err.append(f"coques dans la scène : {art['ossature']['coques_dans_la_scene']}")
     err += [f"scène : {e}" for e in art.get("erreurs", [])]
-    etape("C4 0. artefact de scène à jour, scène sans erreur", [f"{co.ARTEFACT}, Blender {art.get('blender')}"], err)
+    etape("C4 0. artefact de scène à jour, scène sans erreur", [f"{co.ARTEFACT}, Blender {art.get('blender')}"]
+          + lignes_b5, err)
 
     lignes = [f"{c} {mv} {r['butee_deg']}° : {co.cm_h(r['distance_cm'])} ({r['paire']}, paire triviale du même pied) ; "
               f"butée sur {', '.join(r['butee_contact'])}" for c in COTES
@@ -970,12 +973,17 @@ def controles_jambe(b: Build, rapport: dict):
         etape("C1/C2/C3 0. artefact de scène", [], [f"artefact de scène absent ({cj.ARTEFACT})"])
         return
     err = []
-    if art.get("parametres") != cj.parametres_scene():
-        err.append(f"artefact {cj.ARTEFACT} périmé : paramètres de C1, C2 ou C3 changés, relancer la scène")
+    # FR3DV2-31 : le contrôle de péremption se fait en un appel (paramètres du site, puis empreinte B5 de la scène) ;
+    # un artefact qui monte B5 sans l'enregistrer est un échec attendu nommé (fr3d.checks.empreinte_b5).
+    lignes_b5, err_b5 = empreinte_b5.controle_peremption(
+        art, cj.parametres_scene(), cj.ARTEFACT,
+        f"artefact {cj.ARTEFACT} périmé : paramètres de C1, C2 ou C3 changés, relancer la scène")
+    err += err_b5
     if art.get("ossature", {}).get("reglages") != dummy13.reglages_dict():
         err.append(f"artefact {cj.ARTEFACT} périmé : réglages de l'ossature changés, relancer la scène")
     err += [f"scène : {e}" for e in art.get("erreurs", [])]
-    etape("C1/C2/C3 0. artefact de scène à jour, scène sans erreur", [f"{cj.ARTEFACT}, Blender {art.get('blender')}"], err)
+    etape("C1/C2/C3 0. artefact de scène à jour, scène sans erreur", [f"{cj.ARTEFACT}, Blender {art.get('blender')}"]
+          + lignes_b5, err)
 
     bt = {cle: _butees(rapport, cle) for cle in cj.MODULES}
     prem = {c: {mv: r["premiere_collision_corps_deg"] for mv, r in art["butees"]["C1_hanche"][c].items()} for c in COTES}
@@ -1076,12 +1084,15 @@ def controles_colonne_cou(b: Build, rapport: dict):
         etape("A1/A4 : artefact de scène", [], [f"artefact de scène absent ({cc.ARTEFACT})"])
         return
     err = []
-    if art.get("parametres") != cc.parametres_scene():
-        err.append(f"artefact {cc.ARTEFACT} périmé : paramètres de A1 ou A4 changés, relancer la scène")
+    lignes_b5, err_b5 = empreinte_b5.controle_peremption(
+        art, cc.parametres_scene(), cc.ARTEFACT,
+        f"artefact {cc.ARTEFACT} périmé : paramètres de A1 ou A4 changés, relancer la scène")
+    err += err_b5
     if art.get("ossature", {}).get("reglages") != dummy13.reglages_dict():
         err.append(f"artefact {cc.ARTEFACT} périmé : réglages de l'ossature changés, relancer la scène")
     err += [f"scène : {e}" for e in art.get("erreurs", [])]
-    etape("A1/A4 0. artefact de scène à jour, scène sans erreur", [f"{cc.ARTEFACT}, Blender {art.get('blender')}"], err)
+    etape("A1/A4 0. artefact de scène à jour, scène sans erreur", [f"{cc.ARTEFACT}, Blender {art.get('blender')}"]
+          + lignes_b5, err)
 
     # --- A1 1. les deux mesures de la silhouette, et les paramètres qui en viennent
     S = art["silhouette"]
@@ -1287,8 +1298,10 @@ def controles_epaule_poignet(b: Build, rapport: dict):
         return
     art = json.loads(chemin.read_text(encoding="utf-8"))
     err = []
-    if art.get("parametres") != epaule.parametres_scene():
-        err.append(f"artefact {epaule.ARTEFACT} périmé : paramètres de B2 ou B4 changés, relancer la scène")
+    lignes_b5, err_b5 = empreinte_b5.controle_peremption(
+        art, epaule.parametres_scene(), epaule.ARTEFACT,
+        f"artefact {epaule.ARTEFACT} périmé : paramètres de B2 ou B4 changés, relancer la scène")
+    err += err_b5
     if art.get("ossature", {}).get("reglages") != dummy13.reglages_dict():
         err.append(f"artefact {epaule.ARTEFACT} périmé : réglages de l'ossature changés, relancer la scène")
     if art.get("erreurs"):
@@ -1299,7 +1312,7 @@ def controles_epaule_poignet(b: Build, rapport: dict):
             dd = rr["distances_cm"]
             lignes.append(f"{c} épaule {mv} {rr['butee_deg']}° : torse {epaule.cm_h(dd['torse'])}, tête {epaule.cm_h(dd['tete'])} ; "
                           f"première collision avec le corps {rr['premiere_collision_corps_deg']}°")
-    etape("B2_epaule 5. aucun contact à fond de course : membre / torse, membre / tête (scène)", lignes,
+    etape("B2_epaule 5. aucun contact à fond de course : membre / torse, membre / tête (scène)", lignes + lignes_b5,
           err + epaule.controle_scene(art["epaule"], bt2))
     etape(f"B2_epaule 5ter. rotation interne rejouée contre la chaîne actuelle (A1, bassin avancé) : membre / tronc "
           f">= {epaule.marge_requise()} cm, paire nommée (scène de l'étape 3)",

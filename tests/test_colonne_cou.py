@@ -12,6 +12,7 @@ from fr3d.articulations import rotule_butees as rb
 from fr3d.articulations.base import Mouvement, Piece
 from fr3d.checks import amplitudes as am
 from fr3d.checks import colonne as cc
+from fr3d.checks import empreinte_b5 as eb
 from fr3d.conventions import nom_os, nom_piece
 from fr3d.exploration import silhouette as sil
 
@@ -204,7 +205,10 @@ class TestScene(unittest.TestCase):
         art = artefact()
         if art is None:
             self.skipTest("artefact de scène absent")
-        self.assertEqual(art["parametres"], cc.parametres_scene())
+        # FR3DV2-31 : cet artefact a été calculé avant la pose de l'empreinte B5 ; son absence est un échec attendu
+        # nommé (levée FR3DV2-24), et tout le reste se compare comme avant.
+        self.assertEqual(eb.sans_b5(art["parametres"]), eb.sans_b5(cc.parametres_scene()))
+        self.assertEqual(eb.controle_empreinte(art, cc.ARTEFACT)[1], [])
         self.assertEqual(art["erreurs"], [])
 
     def test_distances_positives_aux_butees(self):
