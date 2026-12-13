@@ -365,6 +365,13 @@ AJOUTS_PAR_ARTEFACT = {"fr3d/articulations/mesures_a1_a4.json": ("degagement",),
                        # celle-ci, comparée feuille à feuille à 0abc217 — doc § 20.2) : un champ nouveau, pas une
                        # bascule de la ligne de base
                        "fr3d/articulations/mesures_b5.json": ("parametres/B5/jeu_minimal_cm",)}
+# FR3DV2-31 : les scènes qui montent B5 sans en consigner les paramètres écrivent désormais `parametres.B5` (l'empreinte,
+# fr3d.checks.empreinte_b5) ; un champ nouveau qui ne mesure rien — les rejouer (FR3DV2-24) ne bascule pas la ligne de
+# base. Le motif ne joue que pour une feuille ABSENTE de la ligne de base (ecarts_ligne_de_base).
+for _a in ("fr3d/articulations/mesures_a1_a4.json", "fr3d/articulations/mesures_b2_b4.json",
+           "fr3d/articulations/mesures_c1_c3.json", "fr3d/articulations/mesures_c4.json"):
+    AJOUTS_PAR_ARTEFACT[_a] = AJOUTS_PAR_ARTEFACT.get(_a, ()) + ("parametres/B5",)
+del _a
 # Passe du pied : le cadre de chaque caméra de scène est calculé sur l'ossature (fr3d.render.cadrage.cadre_scene) et
 # porte son bloc `cadre` (règle, points, débord des pièces provisoires) ; un champ nouveau, qui ne mesure rien.
 AJOUTS = AJOUTS + ("cameras/*/cadre",)

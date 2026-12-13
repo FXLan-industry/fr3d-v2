@@ -211,5 +211,55 @@ class TestControleDePeremption(unittest.TestCase):
             self.assertEqual(eb.controle_peremption(art, params(), chemin, "périmé"), ([], []), chemin)
 
 
+class TestListeFigeeEtInventaire(unittest.TestCase):
+    """Complément FR3DV2-31 : la liste des dérogations ne peut que se vider (exigence de Pepper), l'inventaire est
+    recoupé contre la table de ce que les scènes montent, et rejouer une scène ne bascule pas la ligne de base."""
+
+    # La liste FIGÉE (2026-12-13). Retirer une entrée (artefact rejoué par FR3DV2-24) est permis ; en AJOUTER une casse
+    # test_la_liste_ne_peut_que_se_vider : c'est voulu.
+    FIGEE = {"fr3d/articulations/mesures_a1_a4.json", "fr3d/articulations/mesures_c1_c3.json",
+             "fr3d/articulations/mesures_c4.json", "fr3d/articulations/mesures_b2_b4.json"}
+
+    def test_la_liste_ne_peut_que_se_vider(self):
+        self.assertLessEqual(set(eb.SANS_EMPREINTE_ATTENDU), self.FIGEE)
+        for chemin in eb.SANS_EMPREINTE_ATTENDU:
+            lignes, err = eb.controle_empreinte({"parametres": {}}, chemin)
+            self.assertEqual(err, [], chemin)
+            self.assertIn("FR3DV2-27", lignes[0])
+            self.assertIn("à rejouer par FR3DV2-24", lignes[0])
+
+    def test_un_ajout_a_la_liste_est_refuse(self):
+        """Démonstration du garde-fou : une cinquième entrée sort de FIGEE."""
+        plus = dict(eb.SANS_EMPREINTE_ATTENDU)
+        plus["fr3d/articulations/mesures_b5.json"] = {"raison": "x", "ticket": "FR3DV2-24"}
+        self.assertFalse(set(plus) <= self.FIGEE)
+
+    def test_inventaire_recoupe_la_table_des_scenes(self):
+        """Toute scène qui monte B5 d'après fr3d.checks.ossature.SCENES (main = b5) est gardée ici ou déjà couverte :
+        une scène qui se mettrait à monter B5 sans entrer dans SCENES casse ce test."""
+        from fr3d.checks import ossature as co
+        montent_b5 = {a for a, s in co.SCENES.items() if s["main"] == "b5"}
+        self.assertEqual(montent_b5, set(eb.SCENES) | (montent_b5 & set(eb.AUTREMENT_COUVERTS)))
+        self.assertLessEqual(set(eb.SCENES), montent_b5)
+
+    def test_rejouer_ne_bascule_pas_la_ligne_de_base(self):
+        """FR3DV2-24 rejouera ces scènes : leur nouveau `parametres.B5` est un champ qui ne mesure rien, déclaré dans
+        ossature.AJOUTS_PAR_ARTEFACT ; il n'ajoute AUCUN écart non déclaré à l'étape « étape 8 — 6. ligne de base »."""
+        from fr3d.checks import ossature as co
+        for chemin, params in ((cc.ARTEFACT, cc.parametres_scene), (cj.ARTEFACT, cj.parametres_scene),
+                               (ARTEFACT_C4, cj.parametres_scene), (ce.ARTEFACT, ce.parametres_scene)):
+            base = co.lire_json(RACINE / co.copie_ligne_de_base(chemin))
+            ajouts = co.AJOUTS + co.AJOUTS_PAR_ARTEFACT.get(chemin, ())
+            tel_quel = co.ecarts_ligne_de_base(base, artefact(chemin), ajouts, {}, co.CADRAGE)["non_declares"]
+            r = co.ecarts_ligne_de_base(base, rejoue(chemin, params()), ajouts, {}, co.CADRAGE)
+            self.assertEqual(r["non_declares"], tel_quel, chemin)
+            self.assertGreater(r["ajouts"], co.ecarts_ligne_de_base(base, artefact(chemin), ajouts, {},
+                                                                     co.CADRAGE)["ajouts"], chemin)
+            # sans la déclaration, les feuilles parametres/B5/* seraient des écarts non déclarés
+            sans = co.ecarts_ligne_de_base(base, rejoue(chemin, params()), co.AJOUTS + tuple(
+                x for x in co.AJOUTS_PAR_ARTEFACT.get(chemin, ()) if x != "parametres/B5"), {}, co.CADRAGE)
+            self.assertTrue(any(s.startswith("parametres/B5/") for s, _, _ in sans["non_declares"]), chemin)
+
+
 if __name__ == "__main__":
     unittest.main()

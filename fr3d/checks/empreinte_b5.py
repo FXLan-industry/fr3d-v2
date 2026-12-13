@@ -34,9 +34,12 @@ Inventaire (une scène qui monte B5 sans enregistrer ses paramètres est un déf
 - `fr3d/blender/scene_epaule_poignet.py` -> `mesures_b2_b4.json` : ici (quatrième cas, mesuré) ;
 - `fr3d/blender/enveloppes.py` -> `enveloppes.json` : déjà couvert par FR3DV2-30 (empreinte `b5_main.Parametres`
   dans `enveloppes.json`) ;
-- `fr3d/blender/scene_coude.py` (mesures_b3_coude), `scene_longueurs.py`, `recalage_main.py`, `planche_*`,
-  `rendu_*` : ne montent pas B5 (module seul, ou main de Dummy 13) — vérifié par `AUTREMENT_COUVERTS` et par
-  l'inventaire du ticket.
+- `fr3d/blender/scene_coude.py` (mesures_b3_coude), `scene_longueurs.py` : main de Dummy 13 (scènes historiques) ;
+  `rendu_*` relisent les artefacts ; toute scène de `fr3d.checks.ossature.SCENES` qui monte B5 est ici ou dans
+  `AUTREMENT_COUVERTS` (tests/test_empreinte_b5.py::test_inventaire_recoupe_la_table_des_scenes) ;
+- hors de `ossature.SCENES`, NON gardés ici (docs/FR3DV2-24-enveloppes.md § 7.10, complément) : `contact_doigts_cuisse.py`
+  et `abduction_degagement_majeur.py` (montent B5, consignent `longueur_main_cm`, recoupés contre mesures_b5.json par
+  `main.controle_contacts_attendus`), `planche_ossature.py` et `planche_oppositions_arche.py` (montent B5).
 
 Contrairement aux autres blocs, B5 apparaît UNE seule fois par artefact, à la racine de `parametres` : les scènes de
 colonne, de jambe et d'épaule embarquent aussi le bloc `jambes` (C1 à C4) — ce bloc reste celui de

@@ -1378,3 +1378,14 @@ tels quels).
 décalé d'un cran → échec, avec son nom), l'empreinte identique à `mesures_b5.json`, un artefact hors liste sans
 empreinte qui échoue franchement, une dérive sur un artefact dérogé qui échoue franchement, et la dérogation qui ne
 sert plus quand l'empreinte est là.
+
+**Complément (session 2).** La liste des dérogations est **figée** : `test_la_liste_ne_peut_que_se_vider` (y ajouter une
+entrée le casse, en retirer une est permis) ; l'inventaire est recoupé contre la table de ce que les scènes montent,
+`fr3d.checks.ossature.SCENES` (`main = b5`) : `test_inventaire_recoupe_la_table_des_scenes`. Rejouer ces quatre scènes
+(FR3DV2-24) ajoute des feuilles `parametres/B5/*` absentes de leur ligne de base : elles sont déclarées comme ajouts
+(un champ qui ne mesure rien) dans `ossature.AJOUTS_PAR_ARTEFACT`, sinon l'étape « étape 8 — 6. ligne de base » du build
+les compterait comme écarts non déclarés (`test_rejouer_ne_bascule_pas_la_ligne_de_base`). Hors de `ossature.SCENES`,
+quatre scripts Blender montent B5 sans en consigner l'empreinte entière et ne sont **pas** gardés ici :
+`contact_doigts_cuisse.py` et `abduction_degagement_majeur.py` (ils consignent `longueur_main_cm` ; leurs chiffres sont
+recoupés contre `mesures_b5.json` par `fr3d.checks.main.controle_contacts_attendus`), `planche_ossature.py`
+(`planches_passe10.json`) et `planche_oppositions_arche.py` (une planche).
