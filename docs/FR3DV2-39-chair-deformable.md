@@ -366,8 +366,10 @@ relisent les résultats, 14 s et 13 s) ; les durées de calcul ci-dessus sont ce
 
 Verdict de Pepper sur la partie 3 : accepté comme mesure, pas comme solution. Ordre demandé : (a) lisser la bande
 angulairement, en **réduisant seulement**, porte `det J > 0` partout sur tout le balayage ; (b) seulement ensuite,
-l'étape de contact. Base : `main = 5007130` ; la branche du pilote (`fr3dv2-39-chair-coude-pilote`, `d2ca0e4`) est
-rebasée dessus (`merge-base` = `5007130d074dcb95f7e0cd1f9b4d0db6f30e9678`). Artefact (nouveau) :
+l'étape de contact. Base : `main = 5007130`. Le travail a été fait sur le pilote rebasé sur `main` (branche
+`fr3dv2-39-chair-coude-p2`, `merge-base` = `5007130d074dcb95f7e0cd1f9b4d0db6f30e9678`), puis reporté par cherry-pick
+sur la branche de la PR #47 (une PR par ticket) : `main` = `d19cc45` en contenu, le résultat est le même. Artefact
+(nouveau) :
 `fr3d/articulations/chair_deformable_coude_p2.json`. Lanceur : `fr3d/blender/chair_deformable_coude_p2_lancer.py`.
 Aucune enveloppe publiée, butée, seuil ni poids existant n'est modifié ; l'artefact du pilote n'est pas réécrit.
 
