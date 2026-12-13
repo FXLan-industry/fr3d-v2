@@ -219,3 +219,91 @@ le rendu, extension ; 1 846 s), registres `lots/a1_resolution_processus.json` (f
    paires de peau coupées qui restent, l'os résiduel (projection) et le **glissement des volets** — le recouvrement est
    demandé comme contrainte de la phase coques, il est publié avec la réserve qu'au-delà de l'angle de la porte 2 la
    peau voisine contient des replis.
+
+## 5. Diagnostic du secteur 13, et la porte 2 sans lui (13/12/2026, mesure seule)
+
+Demande de Pepper après lecture d'A1 : le secteur 13 est-il de la vraie peau ou un artefact du bord de coupe du
+maillage pilote ? **Aucune nouvelle résolution** : relecture des positions d'A1 (`sortie/a1_final`). Artefact neuf :
+`fr3d/articulations/chair_deformable_coude_a1_diag13.json` ; script `fr3d/blender/chair_deformable_coude_a1_diag13.py`
+(numpy) ; vues rapprochées (1 Blender, mode `carte_det`) :
+`docs/FR3DV2-39-chair-deformable-a1-brutes/coude-a1-25-flexion_det_rapprochee.png` et `coude-a1-2-extension_det_rapprochee.png`.
+Aucun poids, seuil, butée ni enveloppe touché ; **aucune condition aux limites appliquée**.
+
+### 5.1 Ce qu'est le secteur 13
+
+- Secteur latéral-avant, φ ∈ [281,25° ; 303,75°], **continu** (pas coupé). Bande du pilote **[−6,349 ; −3,559] cm**
+  (2,79 cm). Voisins : **12**, coupé (volet), bande [4,056 ; 4,901] ; **14**, pli antérieur, bande [−8,428 ; 6,316].
+- Sa bande est donc une **langue de l'enveloppe rigide de l'avant-bras** qui remonte jusqu'à λ⁺ = −3,56 cm, entre deux
+  voisins où cette enveloppe commence à +4,9 et +6,3 cm. L'interpolation angulaire (décision 3 du pilote) fait des deux
+  flancs de la langue des limites rigides **presque axiales** : pente 3,6 à 4,2 cm de λ par cm d'arc, soit **13° à 15°
+  de l'axe du membre**.
+- Sommets du secteur : 313 libres, **0 îlot** posé par le DQS ; rigides : 3 782 bras, 704 avant-bras, 275 radius.
+- La ligne de coupe 10-12 finit à φ = 281,25° (limite 12 / 13). Le remaillage du pilote a 102 arêtes de bord ouvert
+  dans le secteur, toutes loin des replis.
+
+### 5.2 Les éléments inversés
+
+| angle | triangles inversés | det | φ | sommets | distance au bord ouvert du remaillage | à la ligne de coupe | **à la limite rigide** | flanc |
+|---|---:|---|---|---|---:|---:|---:|---|
+| **25° (flexion)** | **3** (47969, 47968, 47913) | −0,121 ; −0,046 ; −0,021 | 290,4° – 292,4° | 2 libres + 1 rigide avant-bras | 13,4 cm | 2,3 – 2,6 cm | **0,04 – 0,09 cm** | côté 12 (pente −3,6 à −3,7) |
+| **2° (extension)** | **1** (47900) | −0,082 | 293,9° | 1 libre + 2 rigides avant-bras | 13,3 cm | 2,5 cm | **0,06 cm** | côté 14 (pente +4,2) |
+
+**Où** : ni sur le bord de coupe (≥ 2,3 cm), ni sur un bord ouvert du maillage (≥ 13 cm), ni sur un îlot. **Tous** sont
+dans le dernier rang de triangles contre la limite rigide de l'avant-bras (`w` des sommets libres 0,87 – 0,99), dans
+une encoche de cette limite (elle suit les arêtes du remaillage à 0,25 cm, en dents de scie : visible sur les deux vues
+rapprochées). En flexion, la limite repliée est le flanc côté 12 de la langue ; en extension, le flanc côté 14.
+
+### 5.3 La porte 2 sans le secteur 13
+
+Le secteur 13 est exclu de la **lecture**, pas de la résolution (ses replis restent dans la peau et peuvent peser sur
+les voisins).
+
+| secteur | flexion : 1er angle de casse | extension : 1er angle de casse | où (au premier angle) | solveur à cet angle |
+|---:|---|---|---|---|
+| 0 | 56° | tient (det min 0,98) | intérieur de la bande | contact actif, pas 0,43 cm |
+| 1 | 57° | tient (0,93) | intérieur | pas 0,64 cm |
+| 2 | 87° | tient (0,97) | intérieur | pas 0,67 cm |
+| 3 | 66° | tient (0,90) | intérieur | pas 0,55 cm |
+| 4 | 65° | tient (0,41) | intérieur | pas 0,50 cm |
+| 5 | 43° | **1°** | contre la limite rigide (les deux) | pas 0,44 / 0,12 cm |
+| 6 | 54° | tient (0,38) | près de la limite rigide (0,3 cm) | pas 0,55 cm |
+| 7 | 55° | tient (0,42) | intérieur | pas 0,45 cm |
+| 8 | 60° | tient (0,21) | près de la limite rigide | pas 0,56 cm |
+| 9 | 55° | tient (0,10) | contre la ligne de coupe | pas 0,45 cm |
+| 10 (volet) | 44° (volet A) | **1°** (volet B) | contre la ligne de coupe | pas 0,43 / 0,12 cm |
+| **11 (volet)** | **tient** (0,64) | **tient** (0,60) | — | — |
+| 12 (volet) | **32°** (volet A) | tient (0,28) | contre la limite rigide | 40 paires coupées, pas 0,21 cm |
+| 14 | 47° | tient (0,84) | intérieur | pas 0,52 cm |
+| 15 | 96° | tient (0,995) | intérieur | pas 0,63 cm |
+
+**Lecture.** Sans le secteur 13, la porte 2 **tient de 2° à 31°** : la première casse est le secteur 12 à **32°** en
+flexion et les secteurs 5 et 10 à **1°** en extension. **Toutes** ces casses arrivent quand le contact peau / peau est
+actif et ne converge pas (pas de 0,12 à 0,67 cm) : là où le solveur se comporte, le reste de la peau tient en ARAP ;
+au-delà, A1 ne permet pas de séparer un vrai pli d'un effet du contact. Le secteur 11 est le seul qui tient sur tout le
+balayage. Rappel des limites d'A1 qui pèsent ici : convergence non atteinte hors référence (pas de 4·10⁻⁴ à
+2·10⁻³ cm sans contact), non-pénétration non tenue au-delà de ≈ 30° en flexion et ≈ 15° en extension, 520 sommets de
+bande restés sur le mélange du pilote (aucun dans le secteur 13).
+
+### 5.4 Verdict et condition aux limites (proposée, non appliquée)
+
+**Le secteur 13 n'est pas un bord de coupe : c'est de la vraie peau, à l'intérieur du maillage.** Son repli est un vrai
+pli **sous la condition aux limites actuelle**, qui est déjà « accroché au segment rigide auquel il appartient »
+(l'avant-bras, au bord distal de sa bande). Il naît exactement sur cet accrochage, aux flancs presque axiaux de la langue
+d'enveloppe que dessine la bande de 13 entre 12 et 14.
+
+Donc, selon la consigne, **à traiter comme un vrai pli**. Ce qui suit est une information pour la décision de Pepper,
+pas une proposition de condition pour un bord de coupe :
+- l'accrochage est déjà celui qui casse : le garder, c'est garder le pli à 25° / 2° ;
+- un « bord glissant comme 10 à 12 » sur 13 reviendrait à étendre l'option C au secteur 13, contre la décision du
+  13/12 (C pour 10, 11, 12 seulement). Ce que ça changerait : les triangles de 13 seraient partagés en côté A / côté B
+  au milieu de la bande, **41 sommets dédoublés de plus** (85 → 126, compté avec `decouper_volets`), le bout de la coupe passerait à la limite 13 / 14
+  (φ = 303,75°), contre le pli antérieur, et le recouvrement de 13 serait à mesurer comme celui de 10 à 12. Le flanc
+  côté 14 de la langue (celui de l'extension) resterait accroché ;
+- ce qui ferait la différence entre « pli de la peau » et « pli de la discrétisation de l'accrochage » : la même
+  résolution avec une limite rigide lissée (remaillage aligné sur λ = λ⁺(φ), ou pas de 0,125 cm dans le secteur 13).
+  Non fait ici.
+
+**Processus (partie 5)** : 3 Blender BelowNormal, tous pour les vues rapprochées (les deux premiers rendus, délavés
+puis sans les triangles inversés visibles, ont été refaits ; registres `lots/a1_carte_det_essai1_processus.json`,
+`a1_carte_det_essai2_processus.json`, `a1_carte_det_processus.json`) ; aucun PID vivant à la fin. Diagnostic et porte 2
+sans le secteur 13 : numpy, sans Blender.

@@ -187,7 +187,7 @@ def assembler(sortie: Path, ecrire: bool) -> int:
 def main(argv=None):
     p = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     p.add_argument("--sortie", required=True)
-    p.add_argument("--etape", required=True, choices=("resolution", "rendu", "assembler"))
+    p.add_argument("--etape", required=True, choices=("resolution", "rendu", "carte_det", "assembler"))
     p.add_argument("--ecrire", action="store_true")
     a = p.parse_args(argv)
     sortie = Path(a.sortie).resolve()
@@ -195,6 +195,10 @@ def main(argv=None):
     if a.etape == "resolution":
         executer([["--mode", "resolution", "--sortie", str(sortie), "--sens", s] for s in ("flexion", "extension")],
                  "a1_resolution", sortie)
+        return 0
+    if a.etape == "carte_det":
+        # diagnostic du secteur 13 : vues rapprochées de la carte det J à 25° (flexion) et 2° (extension)
+        executer([["--mode", "carte_det", "--sortie", str(sortie)]], "a1_carte_det", sortie)
         return 0
     if a.etape == "rendu":
         executer([["--mode", "rendu", "--sortie", str(sortie), "--angle", "145"]], "a1_rendu", sortie)

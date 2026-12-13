@@ -60,7 +60,7 @@ def journal(msg):
 def arguments():
     argv = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
     p = argparse.ArgumentParser()
-    p.add_argument("--mode", required=True, choices=("resolution", "rendu"))
+    p.add_argument("--mode", required=True, choices=("resolution", "rendu", "carte_det"))
     p.add_argument("--sortie", required=True)
     p.add_argument("--sens", choices=("flexion", "extension"))
     p.add_argument("--angle", type=float, default=145.0)
@@ -514,10 +514,127 @@ def rendre(pz, X, angle, res):
             f"{np.bincount(idx, minlength=5).tolist()} (rigide, bande, volet A, volet B, repli)")
 
 
+def materiau_plat(nom, couleur, force):
+    """Couleur plate (émission) : la carte se lit sans dépendre de l'éclairage, faces retournées comprises."""
+    m = bpy.data.materials.new(nom)
+    m.use_nodes = True
+    nt = m.node_tree
+    for nd in list(nt.nodes):
+        nt.nodes.remove(nd)
+    em = nt.nodes.new("ShaderNodeEmission")
+    em.inputs["Color"].default_value = couleur
+    em.inputs["Strength"].default_value = force
+    sortie_ = nt.nodes.new("ShaderNodeOutputMaterial")
+    nt.links.new(em.outputs["Emission"], sortie_.inputs["Surface"])
+    return m
+
+
+def mode_carte_det(a):
+    """Diagnostic du secteur 13 : vue RAPPROCHÉE de la carte det J au premier repli de chaque sens (25° en flexion,
+    2° en extension), cadrée sur le pire triangle (≈ 7 cm de champ), regard le long de sa normale posée. Couleurs : rouge
+    det ≤ 0, orange 0 – 0,25, jaune 0,25 – 0,75, vert pâle ≥ 0,75 dans la bande, gris = rigide ; arêtes de la ligne de
+    coupe en bleu (petits cylindres)."""
+    global JOURNAL_FICHIER
+    sortie = Path(a.sortie)
+    JOURNAL_FICHIER = sortie / a1.DOSSIER_RESULTATS / "journal_carte_det.txt"
+    pz = Peau(sortie)
+    from mathutils import Vector
+    out = RACINE / "docs/FR3DV2-39-chair-deformable-a1-brutes"
+    for sens, angle in (("flexion", 25.0), ("extension", 2.0)):
+        tag = f"{sens}_{int(round(angle * 10)):+05d}"
+        X = np.load(sortie / a1.DOSSIER_RESULTATS / f"{tag}.npz")["X"]
+        M = pz.M(angle)
+        det = a1.det_triangles(X, pz.V0, pz.T, a1.rotations_dqs(pz.tw, pz.tkb, M, SITES_B))
+        k = int(np.argmin(det))
+        c = X[pz.T[k]].mean(0)
+        n = np.cross(X[pz.T[k][1]] - X[pz.T[k][0]], X[pz.T[k][2]] - X[pz.T[k][0]])
+        # normale de visée : moyenne des normales posées des triangles à moins de 1,5 cm (le pire est retourné)
+        tc = X[pz.T].mean(1)
+        voisins = np.linalg.norm(tc - c, axis=1) < 1.5
+        nt = np.cross(X[pz.T[voisins, 1]] - X[pz.T[voisins, 0]], X[pz.T[voisins, 2]] - X[pz.T[voisins, 0]])
+        n = nt.sum(0)
+        n /= np.linalg.norm(n)
+        bpy.ops.wm.read_factory_settings(use_empty=True)
+        sc = bpy.context.scene
+        me = bpy.data.meshes.new("peau")
+        me.from_pydata(X.tolist(), [], pz.T.tolist())
+        me.update()
+        ob = bpy.data.objects.new("peau", me)
+        sc.collection.objects.link(ob)
+        cols = [(0.6, 0.6, 0.62, 1), (0.80, 0.92, 0.75, 1), (0.98, 0.88, 0.30, 1), (0.98, 0.55, 0.15, 1),
+                (0.90, 0.05, 0.05, 1)]
+        for i, col in enumerate(cols):
+            me.materials.append(materiau_plat(f"m{i}", col, 1.0 if i else 0.85))
+        bande = pz.libre[pz.T].any(1)
+        idx = np.where(bande, 1, 0)
+        idx = np.where(bande & (det < 0.75), 2, idx)
+        idx = np.where(det < 0.25, 3, idx)
+        idx = np.where(det <= 0, 4, idx)
+        me.polygons.foreach_set("material_index", idx.astype(np.int32).tolist())
+        # triangles inversés, souvent cachés sous leurs voisins repliés : recopiés en rouge, décalés de 0,05 cm vers la
+        # caméra (« vus à travers »)
+        neg = np.nonzero(det <= 0)[0]
+        if len(neg):
+            mr = bpy.data.meshes.new("replis")
+            vr = (X[pz.T[neg]].reshape(-1, 3) + 0.05 * n).tolist()
+            mr.from_pydata(vr, [], np.arange(len(vr)).reshape(-1, 3).tolist())
+            mr.materials.append(materiau_plat("repli", (0.95, 0.0, 0.0, 1), 1.0))
+            sc.collection.objects.link(bpy.data.objects.new("replis", mr))
+        # ligne de coupe (bleu) : arêtes du volet A
+        mb = materiau_plat("coupe", (0.1, 0.3, 0.95, 1), 1.0)
+        ac = pz.c["aretes_coupe"]
+        cv, cf = [], []
+        for u, v, _ub, _vb in ac.tolist():
+            p0, p1 = X[u] + 0.02 * n, X[v] + 0.02 * n
+            b = len(cv)
+            cv += [p0.tolist(), p1.tolist(), (p1 + 0.03 * n).tolist(), (p0 + 0.03 * n).tolist()]
+            cf.append([b, b + 1, b + 2, b + 3])
+        mc = bpy.data.meshes.new("coupe")
+        mc.from_pydata(cv, [], cf)
+        mc.materials.append(mb)
+        oc = bpy.data.objects.new("coupe", mc)
+        sc.collection.objects.link(oc)
+        cam_d = bpy.data.cameras.new("cam")
+        cam_d.type = "ORTHO"
+        cam_d.ortho_scale = 7.0
+        cam = bpy.data.objects.new("cam", cam_d)
+        sc.collection.objects.link(cam)
+        cam.location = (c + n * 30).tolist()
+        cam.rotation_euler = (Vector(c.tolist()) - Vector(cam.location)).to_track_quat("-Z", "Y").to_euler()
+        cam_d.clip_end = 100
+        sc.camera = cam
+        ld = bpy.data.lights.new("sun", "SUN")
+        ld.energy = 3.0
+        lo = bpy.data.objects.new("sun", ld)
+        lo.location = (c + n * 30).tolist()
+        lo.rotation_euler = cam.rotation_euler
+        sc.collection.objects.link(lo)
+        sc.render.engine = "CYCLES"
+        sc.cycles.device = "CPU"
+        sc.cycles.samples = 16
+        sc.world = bpy.data.worlds.new("monde")
+        sc.world.use_nodes = True
+        sc.world.node_tree.nodes["Background"].inputs[0].default_value = (1, 1, 1, 1)
+        sc.world.node_tree.nodes["Background"].inputs[1].default_value = 0.5
+        sc.render.resolution_x, sc.render.resolution_y = 1600, 1600
+        sc.view_settings.view_transform = "Standard"       # couleurs plates telles quelles (AgX les délave)
+        f = out / f"coude-a1-{int(angle)}-{sens}_det_rapprochee.png"
+        if f.exists():
+            raise SystemExit(f"{f} existe : rien n'est écrasé")
+        sc.render.filepath = str(f)
+        bpy.ops.render.render(write_still=True)
+        dans = np.linalg.norm(tc - c, axis=1) < 3.5
+        journal(f"carte det {sens} {angle}° : {f.name} ({f.stat().st_size} o) ; pire triangle {k} det {det[k]:.4f} ; "
+                f"centre posé {c.round(3).tolist()} ; dans le champ : {int((det[dans] <= 0).sum())} triangles ≤ 0, "
+                f"{int(((det[dans] > 0) & (det[dans] < 0.25)).sum())} entre 0 et 0,25")
+
+
 def main():
     a = arguments()
     if a.mode == "resolution":
         mode_resolution(a)
+    elif a.mode == "carte_det":
+        mode_carte_det(a)
     else:
         mode_rendu(a)
 
