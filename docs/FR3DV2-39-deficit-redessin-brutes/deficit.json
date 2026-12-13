@@ -1,0 +1,3898 @@
+{
+ "scenarios": {
+  "depot": {
+   "t": 0.1,
+   "g": 0.03,
+   "o": 0.1,
+   "n": 3,
+   "pile": 0.42
+  },
+  "impression": {
+   "t": 0.12,
+   "g": 0.05,
+   "n": 4,
+   "o": 0.5715,
+   "pile": 0.73
+  },
+  "carbone": {
+   "t": 0.06,
+   "g": 0.04,
+   "n": 4,
+   "o": 0.4572,
+   "pile": 0.44
+  }
+ },
+ "poche_inscrite_cm": 2.0,
+ "poche": {
+  "10": {
+   "phi_deg": [
+    213.75,
+    236.25
+   ],
+   "lo": 0.292,
+   "hi": 0.899,
+   "dr_cm": 0.3689,
+   "d_min_pire": 0.3753,
+   "d_max_pire": 4.9825,
+   "P_requis": {
+    "depot": 1.4184,
+    "impression": 1.5842,
+    "carbone": 1.4414
+   },
+   "cotes": {
+    "bras.L": {
+     "P=2": {
+      "segment": "bras.L",
+      "lambda": [
+       -1.708,
+       0.292
+      ],
+      "t": [
+       0.9349,
+       1.0111
+      ],
+      "cellules": [
+       {
+        "station_t": 0.9,
+        "t": [
+         0.9349,
+         0.95
+        ],
+        "lambda": [
+         -1.708,
+         -1.312
+        ],
+        "longueur_cm": 0.396,
+        "epaisseur_cm": 2.85,
+        "r_in_cm": 0.95,
+        "cause": "silhouette"
+       },
+       {
+        "station_t": 1.0,
+        "t": [
+         0.95,
+         1.0
+        ],
+        "lambda": [
+         -1.312,
+         0.0
+        ],
+        "longueur_cm": 1.312,
+        "epaisseur_cm": 0.95,
+        "r_in_cm": 2.45,
+        "cause": "silhouette"
+       },
+       {
+        "station_t": null,
+        "t": null,
+        "lambda": null,
+        "longueur_cm": 0.292,
+        "epaisseur_cm": null,
+        "r_in_cm": null,
+        "cause": "hors carte"
+       }
+      ],
+      "encadrement_min_cm": 0.95,
+      "besoins": {
+       "depot_pile": {
+        "profondeur_requise_cm": 0.42,
+        "deficit_encadrement_cm": 0.0,
+        "deficit_case_max_cm": 0.0,
+        "longueur_en_deficit_cm": 0,
+        "lambda_en_deficit": [],
+        "causes_en_deficit": [],
+        "longueur_hors_carte_cm": 0.292
+       },
+       "depot_pile+dr": {
+        "profondeur_requise_cm": 0.7889,
+        "deficit_encadrement_cm": 0.0,
+        "deficit_case_max_cm": 0.0,
+        "longueur_en_deficit_cm": 0,
+        "lambda_en_deficit": [],
+        "causes_en_deficit": [],
+        "longueur_hors_carte_cm": 0.292
+       },
+       "impression_pile": {
+        "profondeur_requise_cm": 0.73,
+        "deficit_encadrement_cm": 0.0,
+        "deficit_case_max_cm": 0.0,
+        "longueur_en_deficit_cm": 0,
+        "lambda_en_deficit": [],
+        "causes_en_deficit": [],
+        "longueur_hors_carte_cm": 0.292
+       },
+       "impression_pile+dr": {
+        "profondeur_requise_cm": 1.0989,
+        "deficit_encadrement_cm": 0.1489,
+        "deficit_case_max_cm": 0.1489,
+        "longueur_en_deficit_cm": 1.312,
+        "lambda_en_deficit": [
+         [
+          -1.312,
+          0.0
+         ]
+        ],
+        "causes_en_deficit": [
+         "silhouette"
+        ],
+        "longueur_hors_carte_cm": 0.292
+       },
+       "carbone_pile": {
+        "profondeur_requise_cm": 0.44,
+        "deficit_encadrement_cm": 0.0,
+        "deficit_case_max_cm": 0.0,
+        "longueur_en_deficit_cm": 0,
+        "lambda_en_deficit": [],
+        "causes_en_deficit": [],
+        "longueur_hors_carte_cm": 0.292
+       },
+       "carbone_pile+dr": {
+        "profondeur_requise_cm": 0.8089,
+        "deficit_encadrement_cm": 0.0,
+        "deficit_case_max_cm": 0.0,
+        "longueur_en_deficit_cm": 0,
+        "lambda_en_deficit": [],
+        "causes_en_deficit": [],
+        "longueur_hors_carte_cm": 0.292
+       }
+      },
+      "lecture_croisee_hors_carte": {
+       "segment": "avant_bras.L",
+       "cellules": [
+        {
+         "station_t": 0.0,
+         "t": [
+          0.0,
+          0.0128
+         ],
+         "lambda": [
+          0.0,
+          0.292
+         ],
+         "longueur_cm": 0.292,
+         "epaisseur_cm": 0.0,
+         "r_in_cm": 1.7,
+         "cause": "bras.L"
+        }
+       ],
+       "statut": "indicatif : épaisseur au-dessus de l'ossature de l'AUTRE segment, à la pose de référence ; pas une mesure de la poche"
+      }
+     },
+     "P=requis_impression": {
+      "segment": "bras.L",
+      "lambda": [
+       -1.292,
+       0.292
+      ],
+      "t": [
+       0.9507,
+       1.0111
+      ],
+      "cellules": [
+       {
+        "station_t": 1.0,
+        "t": [
+         0.9507,
+         1.0
+        ],
+        "lambda": [
+         -1.292,
+         0.0
+        ],
+        "longueur_cm": 1.292,
+        "epaisseur_cm": 0.95,
+        "r_in_cm": 2.45,
+        "cause": "silhouette"
+       },
+       {
+        "station_t": null,
+        "t": null,
+        "lambda": null,
+        "longueur_cm": 0.292,
+        "epaisseur_cm": null,
+        "r_in_cm": null,
+        "cause": "hors carte"
+       }
+      ],
+      "encadrement_min_cm": 0.95,
+      "besoins": {
+       "depot_pile": {
+        "profondeur_requise_cm": 0.42,
+        "deficit_encadrement_cm": 0.0,
+        "deficit_case_max_cm": 0.0,
+        "longueur_en_deficit_cm": 0,
+        "lambda_en_deficit": [],
+        "causes_en_deficit": [],
+        "longueur_hors_carte_cm": 0.292
+       },
+       "depot_pile+dr": {
+        "profondeur_requise_cm": 0.7889,
+        "deficit_encadrement_cm": 0.0,
+        "deficit_case_max_cm": 0.0,
+        "longueur_en_deficit_cm": 0,
+        "lambda_en_deficit": [],
+        "causes_en_deficit": [],
+        "longueur_hors_carte_cm": 0.292
+       },
+       "impression_pile": {
+        "profondeur_requise_cm": 0.73,
+        "deficit_encadrement_cm": 0.0,
+        "deficit_case_max_cm": 0.0,
+        "longueur_en_deficit_cm": 0,
+        "lambda_en_deficit": [],
+        "causes_en_deficit": [],
+        "longueur_hors_carte_cm": 0.292
+       },
+       "impression_pile+dr": {
+        "profondeur_requise_cm": 1.0989,
+        "deficit_encadrement_cm": 0.1489,
+        "deficit_case_max_cm": 0.1489,
+        "longueur_en_deficit_cm": 1.292,
+        "lambda_en_deficit": [
+         [
+          -1.292,
+          0.0
+         ]
+        ],
+        "causes_en_deficit": [
+         "silhouette"
+        ],
+        "longueur_hors_carte_cm": 0.292
+       },
+       "carbone_pile": {
+        "profondeur_requise_cm": 0.44,
+        "deficit_encadrement_cm": 0.0,
+        "deficit_case_max_cm": 0.0,
+        "longueur_en_deficit_cm": 0,
+        "lambda_en_deficit": [],
+        "causes_en_deficit": [],
+        "longueur_hors_carte_cm": 0.292
+       },
+       "carbone_pile+dr": {
+        "profondeur_requise_cm": 0.8089,
+        "deficit_encadrement_cm": 0.0,
+        "deficit_case_max_cm": 0.0,
+        "longueur_en_deficit_cm": 0,
+        "lambda_en_deficit": [],
+        "causes_en_deficit": [],
+        "longueur_hors_carte_cm": 0.292
+       }
+      },
+      "lecture_croisee_hors_carte": {
+       "segment": "avant_bras.L",
+       "cellules": [
+        {
+         "station_t": 0.0,
+         "t": [
+          0.0,
+          0.0128
+         ],
+         "lambda": [
+          0.0,
+          0.292
+         ],
+         "longueur_cm": 0.292,
+         "epaisseur_cm": 0.0,
+         "r_in_cm": 1.7,
+         "cause": "bras.L"
+        }
+       ],
+       "statut": "indicatif : épaisseur au-dessus de l'ossature de l'AUTRE segment, à la pose de référence ; pas une mesure de la poche"
+      }
+     },
+     "P=requis_carbone": {
+      "segment": "bras.L",
+      "lambda": [
+       -1.149,
+       0.292
+      ],
+      "t": [
+       0.9562,
+       1.0111
+      ],
+      "cellules": [
+       {
+        "station_t": 1.0,
+        "t": [
+         0.9562,
+         1.0
+        ],
+        "lambda": [
+         -1.149,
+         0.0
+        ],
+        "longueur_cm": 1.149,
+        "epaisseur_cm": 0.95,
+        "r_in_cm": 2.45,
+        "cause": "silhouette"
+       },
+       {
+        "station_t": null,
+        "t": null,
+        "lambda": null,
+        "longueur_cm": 0.292,
+        "epaisseur_cm": null,
+        "r_in_cm": null,
+        "cause": "hors carte"
+       }
+      ],
+      "encadrement_min_cm": 0.95,
+      "besoins": {
+       "depot_pile": {
+        "profondeur_requise_cm": 0.42,
+        "deficit_encadrement_cm": 0.0,
+        "deficit_case_max_cm": 0.0,
+        "longueur_en_deficit_cm": 0,
+        "lambda_en_deficit": [],
+        "causes_en_deficit": [],
+        "longueur_hors_carte_cm": 0.292
+       },
+       "depot_pile+dr": {
+        "profondeur_requise_cm": 0.7889,
+        "deficit_encadrement_cm": 0.0,
+        "deficit_case_max_cm": 0.0,
+        "longueur_en_deficit_cm": 0,
+        "lambda_en_deficit": [],
+        "causes_en_deficit": [],
+        "longueur_hors_carte_cm": 0.292
+       },
+       "impression_pile": {
+        "profondeur_requise_cm": 0.73,
+        "deficit_encadrement_cm": 0.0,
+        "deficit_case_max_cm": 0.0,
+        "longueur_en_deficit_cm": 0,
+        "lambda_en_deficit": [],
+        "causes_en_deficit": [],
+        "longueur_hors_carte_cm": 0.292
+       },
+       "impression_pile+dr": {
+        "profondeur_requise_cm": 1.0989,
+        "deficit_encadrement_cm": 0.1489,
+        "deficit_case_max_cm": 0.1489,
+        "longueur_en_deficit_cm": 1.149,
+        "lambda_en_deficit": [
+         [
+          -1.149,
+          0.0
+         ]
+        ],
+        "causes_en_deficit": [
+         "silhouette"
+        ],
+        "longueur_hors_carte_cm": 0.292
+       },
+       "carbone_pile": {
+        "profondeur_requise_cm": 0.44,
+        "deficit_encadrement_cm": 0.0,
+        "deficit_case_max_cm": 0.0,
+        "longueur_en_deficit_cm": 0,
+        "lambda_en_deficit": [],
+        "causes_en_deficit": [],
+        "longueur_hors_carte_cm": 0.292
+       },
+       "carbone_pile+dr": {
+        "profondeur_requise_cm": 0.8089,
+        "deficit_encadrement_cm": 0.0,
+        "deficit_case_max_cm": 0.0,
+        "longueur_en_deficit_cm": 0,
+        "lambda_en_deficit": [],
+        "causes_en_deficit": [],
+        "longueur_hors_carte_cm": 0.292
+       }
+      },
+      "lecture_croisee_hors_carte": {
+       "segment": "avant_bras.L",
+       "cellules": [
+        {
+         "station_t": 0.0,
+         "t": [
+          0.0,
+          0.0128
+         ],
+         "lambda": [
+          0.0,
+          0.292
+         ],
+         "longueur_cm": 0.292,
+         "epaisseur_cm": 0.0,
+         "r_in_cm": 1.7,
+         "cause": "bras.L"
+        }
+       ],
+       "statut": "indicatif : épaisseur au-dessus de l'ossature de l'AUTRE segment, à la pose de référence ; pas une mesure de la poche"
+      }
+     }
+    },
+    "avant_bras.L": {
+     "P=2": {
+      "segment": "avant_bras.L",
+      "lambda": [
+       0.899,
+       2.899
+      ],
+      "t": [
+       0.0395,
+       0.1273
+      ],
+      "cellules": [
+       {
+        "station_t": 0.0,
+        "t": [
+         0.0395,
+         0.05
+        ],
+        "lambda": [
+         0.899,
+         1.139
+        ],
+        "longueur_cm": 0.239,
+        "epaisseur_cm": 0.0,
+        "r_in_cm": 1.7,
+        "cause": "bras.L"
+       },
+       {
+        "station_t": 0.1,
+        "t": [
+         0.05,
+         0.1273
+        ],
+        "lambda": [
+         1.139,
+         2.899
+        ],
+        "longueur_cm": 1.761,
+        "epaisseur_cm": 0.4,
+        "r_in_cm": 0.75,
+        "cause": "bras.L"
+       }
+      ],
+      "encadrement_min_cm": 0.0,
+      "besoins": {
+       "depot_pile": {
+        "profondeur_requise_cm": 0.42,
+        "deficit_encadrement_cm": 0.42,
+        "deficit_case_max_cm": 0.42,
+        "longueur_en_deficit_cm": 2.0,
+        "lambda_en_deficit": [
+         [
+          0.899,
+          1.139
+         ],
+         [
+          1.139,
+          2.899
+         ]
+        ],
+        "causes_en_deficit": [
+         "bras.L"
+        ],
+        "longueur_hors_carte_cm": 0
+       },
+       "depot_pile+dr": {
+        "profondeur_requise_cm": 0.7889,
+        "deficit_encadrement_cm": 0.7889,
+        "deficit_case_max_cm": 0.7889,
+        "longueur_en_deficit_cm": 2.0,
+        "lambda_en_deficit": [
+         [
+          0.899,
+          1.139
+         ],
+         [
+          1.139,
+          2.899
+         ]
+        ],
+        "causes_en_deficit": [
+         "bras.L"
+        ],
+        "longueur_hors_carte_cm": 0
+       },
+       "impression_pile": {
+        "profondeur_requise_cm": 0.73,
+        "deficit_encadrement_cm": 0.73,
+        "deficit_case_max_cm": 0.73,
+        "longueur_en_deficit_cm": 2.0,
+        "lambda_en_deficit": [
+         [
+          0.899,
+          1.139
+         ],
+         [
+          1.139,
+          2.899
+         ]
+        ],
+        "causes_en_deficit": [
+         "bras.L"
+        ],
+        "longueur_hors_carte_cm": 0
+       },
+       "impression_pile+dr": {
+        "profondeur_requise_cm": 1.0989,
+        "deficit_encadrement_cm": 1.0989,
+        "deficit_case_max_cm": 1.0989,
+        "longueur_en_deficit_cm": 2.0,
+        "lambda_en_deficit": [
+         [
+          0.899,
+          1.139
+         ],
+         [
+          1.139,
+          2.899
+         ]
+        ],
+        "causes_en_deficit": [
+         "bras.L"
+        ],
+        "longueur_hors_carte_cm": 0
+       },
+       "carbone_pile": {
+        "profondeur_requise_cm": 0.44,
+        "deficit_encadrement_cm": 0.44,
+        "deficit_case_max_cm": 0.44,
+        "longueur_en_deficit_cm": 2.0,
+        "lambda_en_deficit": [
+         [
+          0.899,
+          1.139
+         ],
+         [
+          1.139,
+          2.899
+         ]
+        ],
+        "causes_en_deficit": [
+         "bras.L"
+        ],
+        "longueur_hors_carte_cm": 0
+       },
+       "carbone_pile+dr": {
+        "profondeur_requise_cm": 0.8089,
+        "deficit_encadrement_cm": 0.8089,
+        "deficit_case_max_cm": 0.8089,
+        "longueur_en_deficit_cm": 2.0,
+        "lambda_en_deficit": [
+         [
+          0.899,
+          1.139
+         ],
+         [
+          1.139,
+          2.899
+         ]
+        ],
+        "causes_en_deficit": [
+         "bras.L"
+        ],
+        "longueur_hors_carte_cm": 0
+       }
+      },
+      "lecture_croisee_hors_carte": {
+       "segment": "bras.L",
+       "cellules": [],
+       "statut": "indicatif : épaisseur au-dessus de l'ossature de l'AUTRE segment, à la pose de référence ; pas une mesure de la poche"
+      }
+     },
+     "P=requis_impression": {
+      "segment": "avant_bras.L",
+      "lambda": [
+       0.899,
+       2.483
+      ],
+      "t": [
+       0.0395,
+       0.1091
+      ],
+      "cellules": [
+       {
+        "station_t": 0.0,
+        "t": [
+         0.0395,
+         0.05
+        ],
+        "lambda": [
+         0.899,
+         1.139
+        ],
+        "longueur_cm": 0.239,
+        "epaisseur_cm": 0.0,
+        "r_in_cm": 1.7,
+        "cause": "bras.L"
+       },
+       {
+        "station_t": 0.1,
+        "t": [
+         0.05,
+         0.1091
+        ],
+        "lambda": [
+         1.139,
+         2.483
+        ],
+        "longueur_cm": 1.345,
+        "epaisseur_cm": 0.4,
+        "r_in_cm": 0.75,
+        "cause": "bras.L"
+       }
+      ],
+      "encadrement_min_cm": 0.0,
+      "besoins": {
+       "depot_pile": {
+        "profondeur_requise_cm": 0.42,
+        "deficit_encadrement_cm": 0.42,
+        "deficit_case_max_cm": 0.42,
+        "longueur_en_deficit_cm": 1.584,
+        "lambda_en_deficit": [
+         [
+          0.899,
+          1.139
+         ],
+         [
+          1.139,
+          2.483
+         ]
+        ],
+        "causes_en_deficit": [
+         "bras.L"
+        ],
+        "longueur_hors_carte_cm": 0
+       },
+       "depot_pile+dr": {
+        "profondeur_requise_cm": 0.7889,
+        "deficit_encadrement_cm": 0.7889,
+        "deficit_case_max_cm": 0.7889,
+        "longueur_en_deficit_cm": 1.584,
+        "lambda_en_deficit": [
+         [
+          0.899,
+          1.139
+         ],
+         [
+          1.139,
+          2.483
+         ]
+        ],
+        "causes_en_deficit": [
+         "bras.L"
+        ],
+        "longueur_hors_carte_cm": 0
+       },
+       "impression_pile": {
+        "profondeur_requise_cm": 0.73,
+        "deficit_encadrement_cm": 0.73,
+        "deficit_case_max_cm": 0.73,
+        "longueur_en_deficit_cm": 1.584,
+        "lambda_en_deficit": [
+         [
+          0.899,
+          1.139
+         ],
+         [
+          1.139,
+          2.483
+         ]
+        ],
+        "causes_en_deficit": [
+         "bras.L"
+        ],
+        "longueur_hors_carte_cm": 0
+       },
+       "impression_pile+dr": {
+        "profondeur_requise_cm": 1.0989,
+        "deficit_encadrement_cm": 1.0989,
+        "deficit_case_max_cm": 1.0989,
+        "longueur_en_deficit_cm": 1.584,
+        "lambda_en_deficit": [
+         [
+          0.899,
+          1.139
+         ],
+         [
+          1.139,
+          2.483
+         ]
+        ],
+        "causes_en_deficit": [
+         "bras.L"
+        ],
+        "longueur_hors_carte_cm": 0
+       },
+       "carbone_pile": {
+        "profondeur_requise_cm": 0.44,
+        "deficit_encadrement_cm": 0.44,
+        "deficit_case_max_cm": 0.44,
+        "longueur_en_deficit_cm": 1.584,
+        "lambda_en_deficit": [
+         [
+          0.899,
+          1.139
+         ],
+         [
+          1.139,
+          2.483
+         ]
+        ],
+        "causes_en_deficit": [
+         "bras.L"
+        ],
+        "longueur_hors_carte_cm": 0
+       },
+       "carbone_pile+dr": {
+        "profondeur_requise_cm": 0.8089,
+        "deficit_encadrement_cm": 0.8089,
+        "deficit_case_max_cm": 0.8089,
+        "longueur_en_deficit_cm": 1.584,
+        "lambda_en_deficit": [
+         [
+          0.899,
+          1.139
+         ],
+         [
+          1.139,
+          2.483
+         ]
+        ],
+        "causes_en_deficit": [
+         "bras.L"
+        ],
+        "longueur_hors_carte_cm": 0
+       }
+      },
+      "lecture_croisee_hors_carte": {
+       "segment": "bras.L",
+       "cellules": [],
+       "statut": "indicatif : épaisseur au-dessus de l'ossature de l'AUTRE segment, à la pose de référence ; pas une mesure de la poche"
+      }
+     },
+     "P=requis_carbone": {
+      "segment": "avant_bras.L",
+      "lambda": [
+       0.899,
+       2.34
+      ],
+      "t": [
+       0.0395,
+       0.1028
+      ],
+      "cellules": [
+       {
+        "station_t": 0.0,
+        "t": [
+         0.0395,
+         0.05
+        ],
+        "lambda": [
+         0.899,
+         1.139
+        ],
+        "longueur_cm": 0.239,
+        "epaisseur_cm": 0.0,
+        "r_in_cm": 1.7,
+        "cause": "bras.L"
+       },
+       {
+        "station_t": 0.1,
+        "t": [
+         0.05,
+         0.1028
+        ],
+        "lambda": [
+         1.139,
+         2.34
+        ],
+        "longueur_cm": 1.202,
+        "epaisseur_cm": 0.4,
+        "r_in_cm": 0.75,
+        "cause": "bras.L"
+       }
+      ],
+      "encadrement_min_cm": 0.0,
+      "besoins": {
+       "depot_pile": {
+        "profondeur_requise_cm": 0.42,
+        "deficit_encadrement_cm": 0.42,
+        "deficit_case_max_cm": 0.42,
+        "longueur_en_deficit_cm": 1.441,
+        "lambda_en_deficit": [
+         [
+          0.899,
+          1.139
+         ],
+         [
+          1.139,
+          2.34
+         ]
+        ],
+        "causes_en_deficit": [
+         "bras.L"
+        ],
+        "longueur_hors_carte_cm": 0
+       },
+       "depot_pile+dr": {
+        "profondeur_requise_cm": 0.7889,
+        "deficit_encadrement_cm": 0.7889,
+        "deficit_case_max_cm": 0.7889,
+        "longueur_en_deficit_cm": 1.441,
+        "lambda_en_deficit": [
+         [
+          0.899,
+          1.139
+         ],
+         [
+          1.139,
+          2.34
+         ]
+        ],
+        "causes_en_deficit": [
+         "bras.L"
+        ],
+        "longueur_hors_carte_cm": 0
+       },
+       "impression_pile": {
+        "profondeur_requise_cm": 0.73,
+        "deficit_encadrement_cm": 0.73,
+        "deficit_case_max_cm": 0.73,
+        "longueur_en_deficit_cm": 1.441,
+        "lambda_en_deficit": [
+         [
+          0.899,
+          1.139
+         ],
+         [
+          1.139,
+          2.34
+         ]
+        ],
+        "causes_en_deficit": [
+         "bras.L"
+        ],
+        "longueur_hors_carte_cm": 0
+       },
+       "impression_pile+dr": {
+        "profondeur_requise_cm": 1.0989,
+        "deficit_encadrement_cm": 1.0989,
+        "deficit_case_max_cm": 1.0989,
+        "longueur_en_deficit_cm": 1.441,
+        "lambda_en_deficit": [
+         [
+          0.899,
+          1.139
+         ],
+         [
+          1.139,
+          2.34
+         ]
+        ],
+        "causes_en_deficit": [
+         "bras.L"
+        ],
+        "longueur_hors_carte_cm": 0
+       },
+       "carbone_pile": {
+        "profondeur_requise_cm": 0.44,
+        "deficit_encadrement_cm": 0.44,
+        "deficit_case_max_cm": 0.44,
+        "longueur_en_deficit_cm": 1.441,
+        "lambda_en_deficit": [
+         [
+          0.899,
+          1.139
+         ],
+         [
+          1.139,
+          2.34
+         ]
+        ],
+        "causes_en_deficit": [
+         "bras.L"
+        ],
+        "longueur_hors_carte_cm": 0
+       },
+       "carbone_pile+dr": {
+        "profondeur_requise_cm": 0.8089,
+        "deficit_encadrement_cm": 0.8089,
+        "deficit_case_max_cm": 0.8089,
+        "longueur_en_deficit_cm": 1.441,
+        "lambda_en_deficit": [
+         [
+          0.899,
+          1.139
+         ],
+         [
+          1.139,
+          2.34
+         ]
+        ],
+        "causes_en_deficit": [
+         "bras.L"
+        ],
+        "longueur_hors_carte_cm": 0
+       }
+      },
+      "lecture_croisee_hors_carte": {
+       "segment": "bras.L",
+       "cellules": [],
+       "statut": "indicatif : épaisseur au-dessus de l'ossature de l'AUTRE segment, à la pose de référence ; pas une mesure de la poche"
+      }
+     }
+    }
+   }
+  },
+  "11": {
+   "phi_deg": [
+    236.25,
+    258.75
+   ],
+   "lo": 3.809,
+   "hi": 4.772,
+   "dr_cm": 1.1668,
+   "d_min_pire": 0.9223,
+   "d_max_pire": 8.0844,
+   "P_requis": {
+    "depot": 1.8385,
+    "impression": 1.7627,
+    "carbone": 1.6198
+   },
+   "cotes": {
+    "bras.L": {
+     "P=2": {
+      "segment": "bras.L",
+      "lambda": [
+       1.809,
+       3.809
+      ],
+      "t": [
+       1.069,
+       1.1452
+      ],
+      "cellules": [
+       {
+        "station_t": 1.1,
+        "t": [
+         1.069,
+         1.1452
+        ],
+        "lambda": [
+         1.809,
+         3.809
+        ],
+        "longueur_cm": 2.0,
+        "epaisseur_cm": null,
+        "r_in_cm": null,
+        "cause": "hors ossature"
+       }
+      ],
+      "encadrement_min_cm": 1.95,
+      "besoins": {
+       "depot_pile": {
+        "profondeur_requise_cm": 0.42,
+        "deficit_encadrement_cm": 0.0,
+        "deficit_case_max_cm": null,
+        "longueur_en_deficit_cm": 0,
+        "lambda_en_deficit": [],
+        "causes_en_deficit": [],
+        "longueur_hors_carte_cm": 2.0
+       },
+       "depot_pile+dr": {
+        "profondeur_requise_cm": 1.5868,
+        "deficit_encadrement_cm": 0.0,
+        "deficit_case_max_cm": null,
+        "longueur_en_deficit_cm": 0,
+        "lambda_en_deficit": [],
+        "causes_en_deficit": [],
+        "longueur_hors_carte_cm": 2.0
+       },
+       "impression_pile": {
+        "profondeur_requise_cm": 0.73,
+        "deficit_encadrement_cm": 0.0,
+        "deficit_case_max_cm": null,
+        "longueur_en_deficit_cm": 0,
+        "lambda_en_deficit": [],
+        "causes_en_deficit": [],
+        "longueur_hors_carte_cm": 2.0
+       },
+       "impression_pile+dr": {
+        "profondeur_requise_cm": 1.8968,
+        "deficit_encadrement_cm": 0.0,
+        "deficit_case_max_cm": null,
+        "longueur_en_deficit_cm": 0,
+        "lambda_en_deficit": [],
+        "causes_en_deficit": [],
+        "longueur_hors_carte_cm": 2.0
+       },
+       "carbone_pile": {
+        "profondeur_requise_cm": 0.44,
+        "deficit_encadrement_cm": 0.0,
+        "deficit_case_max_cm": null,
+        "longueur_en_deficit_cm": 0,
+        "lambda_en_deficit": [],
+        "causes_en_deficit": [],
+        "longueur_hors_carte_cm": 2.0
+       },
+       "carbone_pile+dr": {
+        "profondeur_requise_cm": 1.6068,
+        "deficit_encadrement_cm": 0.0,
+        "deficit_case_max_cm": null,
+        "longueur_en_deficit_cm": 0,
+        "lambda_en_deficit": [],
+        "causes_en_deficit": [],
+        "longueur_hors_carte_cm": 2.0
+       }
+      },
+      "lecture_croisee_hors_carte": {
+       "segment": "avant_bras.L",
+       "cellules": [
+        {
+         "station_t": 0.1,
+         "t": [
+          0.1,
+          0.15
+         ],
+         "lambda": [
+          2.277,
+          3.416
+         ],
+         "longueur_cm": 1.139,
+         "epaisseur_cm": 0.25,
+         "r_in_cm": 0.75,
+         "cause": "bras.L"
+        },
+        {
+         "station_t": 0.2,
+         "t": [
+          0.15,
+          0.1673
+         ],
+         "lambda": [
+          3.416,
+          3.809
+         ],
+         "longueur_cm": 0.393,
+         "epaisseur_cm": 2.8,
+         "r_in_cm": 0.75,
+         "cause": "bras.L"
+        },
+        {
+         "station_t": null,
+         "t": null,
+         "lambda": null,
+         "longueur_cm": 0.468,
+         "epaisseur_cm": null,
+         "r_in_cm": null,
+         "cause": "hors carte"
+        }
+       ],
+       "statut": "indicatif : épaisseur au-dessus de l'ossature de l'AUTRE segment, à la pose de référence ; pas une mesure de la poche"
+      }
+     },
+     "P=requis_impression": {
+      "segment": "bras.L",
+      "lambda": [
+       2.046,
+       3.809
+      ],
+      "t": [
+       1.078,
+       1.1452
+      ],
+      "cellules": [
+       {
+        "station_t": 1.1,
+        "t": [
+         1.078,
+         1.1452
+        ],
+        "lambda": [
+         2.046,
+         3.809
+        ],
+        "longueur_cm": 1.763,
+        "epaisseur_cm": null,
+        "r_in_cm": null,
+        "cause": "hors ossature"
+       }
+      ],
+      "encadrement_min_cm": 1.95,
+      "besoins": {
+       "depot_pile": {
+        "profondeur_requise_cm": 0.42,
+        "deficit_encadrement_cm": 0.0,
+        "deficit_case_max_cm": null,
+        "longueur_en_deficit_cm": 0,
+        "lambda_en_deficit": [],
+        "causes_en_deficit": [],
+        "longueur_hors_carte_cm": 1.763
+       },
+       "depot_pile+dr": {
+        "profondeur_requise_cm": 1.5868,
+        "deficit_encadrement_cm": 0.0,
+        "deficit_case_max_cm": null,
+        "longueur_en_deficit_cm": 0,
+        "lambda_en_deficit": [],
+        "causes_en_deficit": [],
+        "longueur_hors_carte_cm": 1.763
+       },
+       "impression_pile": {
+        "profondeur_requise_cm": 0.73,
+        "deficit_encadrement_cm": 0.0,
+        "deficit_case_max_cm": null,
+        "longueur_en_deficit_cm": 0,
+        "lambda_en_deficit": [],
+        "causes_en_deficit": [],
+        "longueur_hors_carte_cm": 1.763
+       },
+       "impression_pile+dr": {
+        "profondeur_requise_cm": 1.8968,
+        "deficit_encadrement_cm": 0.0,
+        "deficit_case_max_cm": null,
+        "longueur_en_deficit_cm": 0,
+        "lambda_en_deficit": [],
+        "causes_en_deficit": [],
+        "longueur_hors_carte_cm": 1.763
+       },
+       "carbone_pile": {
+        "profondeur_requise_cm": 0.44,
+        "deficit_encadrement_cm": 0.0,
+        "deficit_case_max_cm": null,
+        "longueur_en_deficit_cm": 0,
+        "lambda_en_deficit": [],
+        "causes_en_deficit": [],
+        "longueur_hors_carte_cm": 1.763
+       },
+       "carbone_pile+dr": {
+        "profondeur_requise_cm": 1.6068,
+        "deficit_encadrement_cm": 0.0,
+        "deficit_case_max_cm": null,
+        "longueur_en_deficit_cm": 0,
+        "lambda_en_deficit": [],
+        "causes_en_deficit": [],
+        "longueur_hors_carte_cm": 1.763
+       }
+      },
+      "lecture_croisee_hors_carte": {
+       "segment": "avant_bras.L",
+       "cellules": [
+        {
+         "station_t": 0.1,
+         "t": [
+          0.1,
+          0.15
+         ],
+         "lambda": [
+          2.277,
+          3.416
+         ],
+         "longueur_cm": 1.139,
+         "epaisseur_cm": 0.25,
+         "r_in_cm": 0.75,
+         "cause": "bras.L"
+        },
+        {
+         "station_t": 0.2,
+         "t": [
+          0.15,
+          0.1673
+         ],
+         "lambda": [
+          3.416,
+          3.809
+         ],
+         "longueur_cm": 0.393,
+         "epaisseur_cm": 2.8,
+         "r_in_cm": 0.75,
+         "cause": "bras.L"
+        },
+        {
+         "station_t": null,
+         "t": null,
+         "lambda": null,
+         "longueur_cm": 0.231,
+         "epaisseur_cm": null,
+         "r_in_cm": null,
+         "cause": "hors carte"
+        }
+       ],
+       "statut": "indicatif : épaisseur au-dessus de l'ossature de l'AUTRE segment, à la pose de référence ; pas une mesure de la poche"
+      }
+     },
+     "P=requis_carbone": {
+      "segment": "bras.L",
+      "lambda": [
+       2.189,
+       3.809
+      ],
+      "t": [
+       1.0835,
+       1.1452
+      ],
+      "cellules": [
+       {
+        "station_t": 1.1,
+        "t": [
+         1.0835,
+         1.1452
+        ],
+        "lambda": [
+         2.189,
+         3.809
+        ],
+        "longueur_cm": 1.62,
+        "epaisseur_cm": null,
+        "r_in_cm": null,
+        "cause": "hors ossature"
+       }
+      ],
+      "encadrement_min_cm": 1.95,
+      "besoins": {
+       "depot_pile": {
+        "profondeur_requise_cm": 0.42,
+        "deficit_encadrement_cm": 0.0,
+        "deficit_case_max_cm": null,
+        "longueur_en_deficit_cm": 0,
+        "lambda_en_deficit": [],
+        "causes_en_deficit": [],
+        "longueur_hors_carte_cm": 1.62
+       },
+       "depot_pile+dr": {
+        "profondeur_requise_cm": 1.5868,
+        "deficit_encadrement_cm": 0.0,
+        "deficit_case_max_cm": null,
+        "longueur_en_deficit_cm": 0,
+        "lambda_en_deficit": [],
+        "causes_en_deficit": [],
+        "longueur_hors_carte_cm": 1.62
+       },
+       "impression_pile": {
+        "profondeur_requise_cm": 0.73,
+        "deficit_encadrement_cm": 0.0,
+        "deficit_case_max_cm": null,
+        "longueur_en_deficit_cm": 0,
+        "lambda_en_deficit": [],
+        "causes_en_deficit": [],
+        "longueur_hors_carte_cm": 1.62
+       },
+       "impression_pile+dr": {
+        "profondeur_requise_cm": 1.8968,
+        "deficit_encadrement_cm": 0.0,
+        "deficit_case_max_cm": null,
+        "longueur_en_deficit_cm": 0,
+        "lambda_en_deficit": [],
+        "causes_en_deficit": [],
+        "longueur_hors_carte_cm": 1.62
+       },
+       "carbone_pile": {
+        "profondeur_requise_cm": 0.44,
+        "deficit_encadrement_cm": 0.0,
+        "deficit_case_max_cm": null,
+        "longueur_en_deficit_cm": 0,
+        "lambda_en_deficit": [],
+        "causes_en_deficit": [],
+        "longueur_hors_carte_cm": 1.62
+       },
+       "carbone_pile+dr": {
+        "profondeur_requise_cm": 1.6068,
+        "deficit_encadrement_cm": 0.0,
+        "deficit_case_max_cm": null,
+        "longueur_en_deficit_cm": 0,
+        "lambda_en_deficit": [],
+        "causes_en_deficit": [],
+        "longueur_hors_carte_cm": 1.62
+       }
+      },
+      "lecture_croisee_hors_carte": {
+       "segment": "avant_bras.L",
+       "cellules": [
+        {
+         "station_t": 0.1,
+         "t": [
+          0.1,
+          0.15
+         ],
+         "lambda": [
+          2.277,
+          3.416
+         ],
+         "longueur_cm": 1.139,
+         "epaisseur_cm": 0.25,
+         "r_in_cm": 0.75,
+         "cause": "bras.L"
+        },
+        {
+         "station_t": 0.2,
+         "t": [
+          0.15,
+          0.1673
+         ],
+         "lambda": [
+          3.416,
+          3.809
+         ],
+         "longueur_cm": 0.393,
+         "epaisseur_cm": 2.8,
+         "r_in_cm": 0.75,
+         "cause": "bras.L"
+        },
+        {
+         "station_t": null,
+         "t": null,
+         "lambda": null,
+         "longueur_cm": 0.088,
+         "epaisseur_cm": null,
+         "r_in_cm": null,
+         "cause": "hors carte"
+        }
+       ],
+       "statut": "indicatif : épaisseur au-dessus de l'ossature de l'AUTRE segment, à la pose de référence ; pas une mesure de la poche"
+      }
+     }
+    },
+    "avant_bras.L": {
+     "P=2": {
+      "segment": "avant_bras.L",
+      "lambda": [
+       4.772,
+       6.772
+      ],
+      "t": [
+       0.2096,
+       0.2974
+      ],
+      "cellules": [
+       {
+        "station_t": 0.2,
+        "t": [
+         0.2096,
+         0.25
+        ],
+        "lambda": [
+         4.772,
+         5.692
+        ],
+        "longueur_cm": 0.92,
+        "epaisseur_cm": 2.8,
+        "r_in_cm": 0.75,
+        "cause": "bras.L"
+       },
+       {
+        "station_t": 0.3,
+        "t": [
+         0.25,
+         0.2974
+        ],
+        "lambda": [
+         5.692,
+         6.772
+        ],
+        "longueur_cm": 1.079,
+        "epaisseur_cm": 3.4,
+        "r_in_cm": 0.75,
+        "cause": "silhouette"
+       }
+      ],
+      "encadrement_min_cm": 2.8,
+      "besoins": {
+       "depot_pile": {
+        "profondeur_requise_cm": 0.42,
+        "deficit_encadrement_cm": 0.0,
+        "deficit_case_max_cm": 0.0,
+        "longueur_en_deficit_cm": 0,
+        "lambda_en_deficit": [],
+        "causes_en_deficit": [],
+        "longueur_hors_carte_cm": 0
+       },
+       "depot_pile+dr": {
+        "profondeur_requise_cm": 1.5868,
+        "deficit_encadrement_cm": 0.0,
+        "deficit_case_max_cm": 0.0,
+        "longueur_en_deficit_cm": 0,
+        "lambda_en_deficit": [],
+        "causes_en_deficit": [],
+        "longueur_hors_carte_cm": 0
+       },
+       "impression_pile": {
+        "profondeur_requise_cm": 0.73,
+        "deficit_encadrement_cm": 0.0,
+        "deficit_case_max_cm": 0.0,
+        "longueur_en_deficit_cm": 0,
+        "lambda_en_deficit": [],
+        "causes_en_deficit": [],
+        "longueur_hors_carte_cm": 0
+       },
+       "impression_pile+dr": {
+        "profondeur_requise_cm": 1.8968,
+        "deficit_encadrement_cm": 0.0,
+        "deficit_case_max_cm": 0.0,
+        "longueur_en_deficit_cm": 0,
+        "lambda_en_deficit": [],
+        "causes_en_deficit": [],
+        "longueur_hors_carte_cm": 0
+       },
+       "carbone_pile": {
+        "profondeur_requise_cm": 0.44,
+        "deficit_encadrement_cm": 0.0,
+        "deficit_case_max_cm": 0.0,
+        "longueur_en_deficit_cm": 0,
+        "lambda_en_deficit": [],
+        "causes_en_deficit": [],
+        "longueur_hors_carte_cm": 0
+       },
+       "carbone_pile+dr": {
+        "profondeur_requise_cm": 1.6068,
+        "deficit_encadrement_cm": 0.0,
+        "deficit_case_max_cm": 0.0,
+        "longueur_en_deficit_cm": 0,
+        "lambda_en_deficit": [],
+        "causes_en_deficit": [],
+        "longueur_hors_carte_cm": 0
+       }
+      },
+      "lecture_croisee_hors_carte": {
+       "segment": "bras.L",
+       "cellules": [],
+       "statut": "indicatif : épaisseur au-dessus de l'ossature de l'AUTRE segment, à la pose de référence ; pas une mesure de la poche"
+      }
+     },
+     "P=requis_impression": {
+      "segment": "avant_bras.L",
+      "lambda": [
+       4.772,
+       6.535
+      ],
+      "t": [
+       0.2096,
+       0.287
+      ],
+      "cellules": [
+       {
+        "station_t": 0.2,
+        "t": [
+         0.2096,
+         0.25
+        ],
+        "lambda": [
+         4.772,
+         5.692
+        ],
+        "longueur_cm": 0.92,
+        "epaisseur_cm": 2.8,
+        "r_in_cm": 0.75,
+        "cause": "bras.L"
+       },
+       {
+        "station_t": 0.3,
+        "t": [
+         0.25,
+         0.287
+        ],
+        "lambda": [
+         5.692,
+         6.535
+        ],
+        "longueur_cm": 0.842,
+        "epaisseur_cm": 3.4,
+        "r_in_cm": 0.75,
+        "cause": "silhouette"
+       }
+      ],
+      "encadrement_min_cm": 2.8,
+      "besoins": {
+       "depot_pile": {
+        "profondeur_requise_cm": 0.42,
+        "deficit_encadrement_cm": 0.0,
+        "deficit_case_max_cm": 0.0,
+        "longueur_en_deficit_cm": 0,
+        "lambda_en_deficit": [],
+        "causes_en_deficit": [],
+        "longueur_hors_carte_cm": 0
+       },
+       "depot_pile+dr": {
+        "profondeur_requise_cm": 1.5868,
+        "deficit_encadrement_cm": 0.0,
+        "deficit_case_max_cm": 0.0,
+        "longueur_en_deficit_cm": 0,
+        "lambda_en_deficit": [],
+        "causes_en_deficit": [],
+        "longueur_hors_carte_cm": 0
+       },
+       "impression_pile": {
+        "profondeur_requise_cm": 0.73,
+        "deficit_encadrement_cm": 0.0,
+        "deficit_case_max_cm": 0.0,
+        "longueur_en_deficit_cm": 0,
+        "lambda_en_deficit": [],
+        "causes_en_deficit": [],
+        "longueur_hors_carte_cm": 0
+       },
+       "impression_pile+dr": {
+        "profondeur_requise_cm": 1.8968,
+        "deficit_encadrement_cm": 0.0,
+        "deficit_case_max_cm": 0.0,
+        "longueur_en_deficit_cm": 0,
+        "lambda_en_deficit": [],
+        "causes_en_deficit": [],
+        "longueur_hors_carte_cm": 0
+       },
+       "carbone_pile": {
+        "profondeur_requise_cm": 0.44,
+        "deficit_encadrement_cm": 0.0,
+        "deficit_case_max_cm": 0.0,
+        "longueur_en_deficit_cm": 0,
+        "lambda_en_deficit": [],
+        "causes_en_deficit": [],
+        "longueur_hors_carte_cm": 0
+       },
+       "carbone_pile+dr": {
+        "profondeur_requise_cm": 1.6068,
+        "deficit_encadrement_cm": 0.0,
+        "deficit_case_max_cm": 0.0,
+        "longueur_en_deficit_cm": 0,
+        "lambda_en_deficit": [],
+        "causes_en_deficit": [],
+        "longueur_hors_carte_cm": 0
+       }
+      },
+      "lecture_croisee_hors_carte": {
+       "segment": "bras.L",
+       "cellules": [],
+       "statut": "indicatif : épaisseur au-dessus de l'ossature de l'AUTRE segment, à la pose de référence ; pas une mesure de la poche"
+      }
+     },
+     "P=requis_carbone": {
+      "segment": "avant_bras.L",
+      "lambda": [
+       4.772,
+       6.392
+      ],
+      "t": [
+       0.2096,
+       0.2807
+      ],
+      "cellules": [
+       {
+        "station_t": 0.2,
+        "t": [
+         0.2096,
+         0.25
+        ],
+        "lambda": [
+         4.772,
+         5.692
+        ],
+        "longueur_cm": 0.92,
+        "epaisseur_cm": 2.8,
+        "r_in_cm": 0.75,
+        "cause": "bras.L"
+       },
+       {
+        "station_t": 0.3,
+        "t": [
+         0.25,
+         0.2807
+        ],
+        "lambda": [
+         5.692,
+         6.392
+        ],
+        "longueur_cm": 0.699,
+        "epaisseur_cm": 3.4,
+        "r_in_cm": 0.75,
+        "cause": "silhouette"
+       }
+      ],
+      "encadrement_min_cm": 2.8,
+      "besoins": {
+       "depot_pile": {
+        "profondeur_requise_cm": 0.42,
+        "deficit_encadrement_cm": 0.0,
+        "deficit_case_max_cm": 0.0,
+        "longueur_en_deficit_cm": 0,
+        "lambda_en_deficit": [],
+        "causes_en_deficit": [],
+        "longueur_hors_carte_cm": 0
+       },
+       "depot_pile+dr": {
+        "profondeur_requise_cm": 1.5868,
+        "deficit_encadrement_cm": 0.0,
+        "deficit_case_max_cm": 0.0,
+        "longueur_en_deficit_cm": 0,
+        "lambda_en_deficit": [],
+        "causes_en_deficit": [],
+        "longueur_hors_carte_cm": 0
+       },
+       "impression_pile": {
+        "profondeur_requise_cm": 0.73,
+        "deficit_encadrement_cm": 0.0,
+        "deficit_case_max_cm": 0.0,
+        "longueur_en_deficit_cm": 0,
+        "lambda_en_deficit": [],
+        "causes_en_deficit": [],
+        "longueur_hors_carte_cm": 0
+       },
+       "impression_pile+dr": {
+        "profondeur_requise_cm": 1.8968,
+        "deficit_encadrement_cm": 0.0,
+        "deficit_case_max_cm": 0.0,
+        "longueur_en_deficit_cm": 0,
+        "lambda_en_deficit": [],
+        "causes_en_deficit": [],
+        "longueur_hors_carte_cm": 0
+       },
+       "carbone_pile": {
+        "profondeur_requise_cm": 0.44,
+        "deficit_encadrement_cm": 0.0,
+        "deficit_case_max_cm": 0.0,
+        "longueur_en_deficit_cm": 0,
+        "lambda_en_deficit": [],
+        "causes_en_deficit": [],
+        "longueur_hors_carte_cm": 0
+       },
+       "carbone_pile+dr": {
+        "profondeur_requise_cm": 1.6068,
+        "deficit_encadrement_cm": 0.0,
+        "deficit_case_max_cm": 0.0,
+        "longueur_en_deficit_cm": 0,
+        "lambda_en_deficit": [],
+        "causes_en_deficit": [],
+        "longueur_hors_carte_cm": 0
+       }
+      },
+      "lecture_croisee_hors_carte": {
+       "segment": "bras.L",
+       "cellules": [],
+       "statut": "indicatif : épaisseur au-dessus de l'ossature de l'AUTRE segment, à la pose de référence ; pas une mesure de la poche"
+      }
+     }
+    }
+   }
+  },
+  "12": {
+   "phi_deg": [
+    258.75,
+    281.25
+   ],
+   "lo": 4.056,
+   "hi": 4.901,
+   "dr_cm": 1.1317,
+   "d_min_pire": 0.9627,
+   "d_max_pire": 7.561,
+   "P_requis": {
+    "depot": 1.6909,
+    "impression": 1.6419,
+    "carbone": 1.499
+   },
+   "cotes": {
+    "bras.L": {
+     "P=2": {
+      "segment": "bras.L",
+      "lambda": [
+       2.056,
+       4.056
+      ],
+      "t": [
+       1.0784,
+       1.1546
+      ],
+      "cellules": [
+       {
+        "station_t": 1.1,
+        "t": [
+         1.0784,
+         1.15
+        ],
+        "lambda": [
+         2.056,
+         3.935
+        ],
+        "longueur_cm": 1.879,
+        "epaisseur_cm": null,
+        "r_in_cm": null,
+        "cause": "hors ossature"
+       },
+       {
+        "station_t": 1.2,
+        "t": [
+         1.15,
+         1.1546
+        ],
+        "lambda": [
+         3.935,
+         4.056
+        ],
+        "longueur_cm": 0.121,
+        "epaisseur_cm": null,
+        "r_in_cm": null,
+        "cause": "hors ossature"
+       }
+      ],
+      "encadrement_min_cm": 2.9,
+      "besoins": {
+       "depot_pile": {
+        "profondeur_requise_cm": 0.42,
+        "deficit_encadrement_cm": 0.0,
+        "deficit_case_max_cm": null,
+        "longueur_en_deficit_cm": 0,
+        "lambda_en_deficit": [],
+        "causes_en_deficit": [],
+        "longueur_hors_carte_cm": 2.0
+       },
+       "depot_pile+dr": {
+        "profondeur_requise_cm": 1.5517,
+        "deficit_encadrement_cm": 0.0,
+        "deficit_case_max_cm": null,
+        "longueur_en_deficit_cm": 0,
+        "lambda_en_deficit": [],
+        "causes_en_deficit": [],
+        "longueur_hors_carte_cm": 2.0
+       },
+       "impression_pile": {
+        "profondeur_requise_cm": 0.73,
+        "deficit_encadrement_cm": 0.0,
+        "deficit_case_max_cm": null,
+        "longueur_en_deficit_cm": 0,
+        "lambda_en_deficit": [],
+        "causes_en_deficit": [],
+        "longueur_hors_carte_cm": 2.0
+       },
+       "impression_pile+dr": {
+        "profondeur_requise_cm": 1.8617,
+        "deficit_encadrement_cm": 0.0,
+        "deficit_case_max_cm": null,
+        "longueur_en_deficit_cm": 0,
+        "lambda_en_deficit": [],
+        "causes_en_deficit": [],
+        "longueur_hors_carte_cm": 2.0
+       },
+       "carbone_pile": {
+        "profondeur_requise_cm": 0.44,
+        "deficit_encadrement_cm": 0.0,
+        "deficit_case_max_cm": null,
+        "longueur_en_deficit_cm": 0,
+        "lambda_en_deficit": [],
+        "causes_en_deficit": [],
+        "longueur_hors_carte_cm": 2.0
+       },
+       "carbone_pile+dr": {
+        "profondeur_requise_cm": 1.5717,
+        "deficit_encadrement_cm": 0.0,
+        "deficit_case_max_cm": null,
+        "longueur_en_deficit_cm": 0,
+        "lambda_en_deficit": [],
+        "causes_en_deficit": [],
+        "longueur_hors_carte_cm": 2.0
+       }
+      },
+      "lecture_croisee_hors_carte": {
+       "segment": "avant_bras.L",
+       "cellules": [
+        {
+         "station_t": 0.1,
+         "t": [
+          0.1,
+          0.15
+         ],
+         "lambda": [
+          2.277,
+          3.416
+         ],
+         "longueur_cm": 1.139,
+         "epaisseur_cm": 0.15,
+         "r_in_cm": 0.75,
+         "cause": "bras.L"
+        },
+        {
+         "station_t": 0.2,
+         "t": [
+          0.15,
+          0.1781
+         ],
+         "lambda": [
+          3.416,
+          4.056
+         ],
+         "longueur_cm": 0.64,
+         "epaisseur_cm": 1.65,
+         "r_in_cm": 0.75,
+         "cause": "bras.L"
+        },
+        {
+         "station_t": null,
+         "t": null,
+         "lambda": null,
+         "longueur_cm": 0.221,
+         "epaisseur_cm": null,
+         "r_in_cm": null,
+         "cause": "hors carte"
+        }
+       ],
+       "statut": "indicatif : épaisseur au-dessus de l'ossature de l'AUTRE segment, à la pose de référence ; pas une mesure de la poche"
+      }
+     },
+     "P=requis_impression": {
+      "segment": "bras.L",
+      "lambda": [
+       2.414,
+       4.056
+      ],
+      "t": [
+       1.092,
+       1.1546
+      ],
+      "cellules": [
+       {
+        "station_t": 1.1,
+        "t": [
+         1.092,
+         1.15
+        ],
+        "lambda": [
+         2.414,
+         3.935
+        ],
+        "longueur_cm": 1.521,
+        "epaisseur_cm": null,
+        "r_in_cm": null,
+        "cause": "hors ossature"
+       },
+       {
+        "station_t": 1.2,
+        "t": [
+         1.15,
+         1.1546
+        ],
+        "lambda": [
+         3.935,
+         4.056
+        ],
+        "longueur_cm": 0.121,
+        "epaisseur_cm": null,
+        "r_in_cm": null,
+        "cause": "hors ossature"
+       }
+      ],
+      "encadrement_min_cm": 2.9,
+      "besoins": {
+       "depot_pile": {
+        "profondeur_requise_cm": 0.42,
+        "deficit_encadrement_cm": 0.0,
+        "deficit_case_max_cm": null,
+        "longueur_en_deficit_cm": 0,
+        "lambda_en_deficit": [],
+        "causes_en_deficit": [],
+        "longueur_hors_carte_cm": 1.642
+       },
+       "depot_pile+dr": {
+        "profondeur_requise_cm": 1.5517,
+        "deficit_encadrement_cm": 0.0,
+        "deficit_case_max_cm": null,
+        "longueur_en_deficit_cm": 0,
+        "lambda_en_deficit": [],
+        "causes_en_deficit": [],
+        "longueur_hors_carte_cm": 1.642
+       },
+       "impression_pile": {
+        "profondeur_requise_cm": 0.73,
+        "deficit_encadrement_cm": 0.0,
+        "deficit_case_max_cm": null,
+        "longueur_en_deficit_cm": 0,
+        "lambda_en_deficit": [],
+        "causes_en_deficit": [],
+        "longueur_hors_carte_cm": 1.642
+       },
+       "impression_pile+dr": {
+        "profondeur_requise_cm": 1.8617,
+        "deficit_encadrement_cm": 0.0,
+        "deficit_case_max_cm": null,
+        "longueur_en_deficit_cm": 0,
+        "lambda_en_deficit": [],
+        "causes_en_deficit": [],
+        "longueur_hors_carte_cm": 1.642
+       },
+       "carbone_pile": {
+        "profondeur_requise_cm": 0.44,
+        "deficit_encadrement_cm": 0.0,
+        "deficit_case_max_cm": null,
+        "longueur_en_deficit_cm": 0,
+        "lambda_en_deficit": [],
+        "causes_en_deficit": [],
+        "longueur_hors_carte_cm": 1.642
+       },
+       "carbone_pile+dr": {
+        "profondeur_requise_cm": 1.5717,
+        "deficit_encadrement_cm": 0.0,
+        "deficit_case_max_cm": null,
+        "longueur_en_deficit_cm": 0,
+        "lambda_en_deficit": [],
+        "causes_en_deficit": [],
+        "longueur_hors_carte_cm": 1.642
+       }
+      },
+      "lecture_croisee_hors_carte": {
+       "segment": "avant_bras.L",
+       "cellules": [
+        {
+         "station_t": 0.1,
+         "t": [
+          0.106,
+          0.15
+         ],
+         "lambda": [
+          2.414,
+          3.416
+         ],
+         "longueur_cm": 1.001,
+         "epaisseur_cm": 0.15,
+         "r_in_cm": 0.75,
+         "cause": "bras.L"
+        },
+        {
+         "station_t": 0.2,
+         "t": [
+          0.15,
+          0.1781
+         ],
+         "lambda": [
+          3.416,
+          4.056
+         ],
+         "longueur_cm": 0.64,
+         "epaisseur_cm": 1.65,
+         "r_in_cm": 0.75,
+         "cause": "bras.L"
+        }
+       ],
+       "statut": "indicatif : épaisseur au-dessus de l'ossature de l'AUTRE segment, à la pose de référence ; pas une mesure de la poche"
+      }
+     },
+     "P=requis_carbone": {
+      "segment": "bras.L",
+      "lambda": [
+       2.557,
+       4.056
+      ],
+      "t": [
+       1.0975,
+       1.1546
+      ],
+      "cellules": [
+       {
+        "station_t": 1.1,
+        "t": [
+         1.0975,
+         1.15
+        ],
+        "lambda": [
+         2.557,
+         3.935
+        ],
+        "longueur_cm": 1.378,
+        "epaisseur_cm": null,
+        "r_in_cm": null,
+        "cause": "hors ossature"
+       },
+       {
+        "station_t": 1.2,
+        "t": [
+         1.15,
+         1.1546
+        ],
+        "lambda": [
+         3.935,
+         4.056
+        ],
+        "longueur_cm": 0.121,
+        "epaisseur_cm": null,
+        "r_in_cm": null,
+        "cause": "hors ossature"
+       }
+      ],
+      "encadrement_min_cm": 2.9,
+      "besoins": {
+       "depot_pile": {
+        "profondeur_requise_cm": 0.42,
+        "deficit_encadrement_cm": 0.0,
+        "deficit_case_max_cm": null,
+        "longueur_en_deficit_cm": 0,
+        "lambda_en_deficit": [],
+        "causes_en_deficit": [],
+        "longueur_hors_carte_cm": 1.499
+       },
+       "depot_pile+dr": {
+        "profondeur_requise_cm": 1.5517,
+        "deficit_encadrement_cm": 0.0,
+        "deficit_case_max_cm": null,
+        "longueur_en_deficit_cm": 0,
+        "lambda_en_deficit": [],
+        "causes_en_deficit": [],
+        "longueur_hors_carte_cm": 1.499
+       },
+       "impression_pile": {
+        "profondeur_requise_cm": 0.73,
+        "deficit_encadrement_cm": 0.0,
+        "deficit_case_max_cm": null,
+        "longueur_en_deficit_cm": 0,
+        "lambda_en_deficit": [],
+        "causes_en_deficit": [],
+        "longueur_hors_carte_cm": 1.499
+       },
+       "impression_pile+dr": {
+        "profondeur_requise_cm": 1.8617,
+        "deficit_encadrement_cm": 0.0,
+        "deficit_case_max_cm": null,
+        "longueur_en_deficit_cm": 0,
+        "lambda_en_deficit": [],
+        "causes_en_deficit": [],
+        "longueur_hors_carte_cm": 1.499
+       },
+       "carbone_pile": {
+        "profondeur_requise_cm": 0.44,
+        "deficit_encadrement_cm": 0.0,
+        "deficit_case_max_cm": null,
+        "longueur_en_deficit_cm": 0,
+        "lambda_en_deficit": [],
+        "causes_en_deficit": [],
+        "longueur_hors_carte_cm": 1.499
+       },
+       "carbone_pile+dr": {
+        "profondeur_requise_cm": 1.5717,
+        "deficit_encadrement_cm": 0.0,
+        "deficit_case_max_cm": null,
+        "longueur_en_deficit_cm": 0,
+        "lambda_en_deficit": [],
+        "causes_en_deficit": [],
+        "longueur_hors_carte_cm": 1.499
+       }
+      },
+      "lecture_croisee_hors_carte": {
+       "segment": "avant_bras.L",
+       "cellules": [
+        {
+         "station_t": 0.1,
+         "t": [
+          0.1123,
+          0.15
+         ],
+         "lambda": [
+          2.557,
+          3.416
+         ],
+         "longueur_cm": 0.859,
+         "epaisseur_cm": 0.15,
+         "r_in_cm": 0.75,
+         "cause": "bras.L"
+        },
+        {
+         "station_t": 0.2,
+         "t": [
+          0.15,
+          0.1781
+         ],
+         "lambda": [
+          3.416,
+          4.056
+         ],
+         "longueur_cm": 0.64,
+         "epaisseur_cm": 1.65,
+         "r_in_cm": 0.75,
+         "cause": "bras.L"
+        }
+       ],
+       "statut": "indicatif : épaisseur au-dessus de l'ossature de l'AUTRE segment, à la pose de référence ; pas une mesure de la poche"
+      }
+     }
+    },
+    "avant_bras.L": {
+     "P=2": {
+      "segment": "avant_bras.L",
+      "lambda": [
+       4.901,
+       6.901
+      ],
+      "t": [
+       0.2152,
+       0.3031
+      ],
+      "cellules": [
+       {
+        "station_t": 0.2,
+        "t": [
+         0.2152,
+         0.25
+        ],
+        "lambda": [
+         4.901,
+         5.692
+        ],
+        "longueur_cm": 0.792,
+        "epaisseur_cm": 1.65,
+        "r_in_cm": 0.75,
+        "cause": "bras.L"
+       },
+       {
+        "station_t": 0.3,
+        "t": [
+         0.25,
+         0.3031
+        ],
+        "lambda": [
+         5.692,
+         6.901
+        ],
+        "longueur_cm": 1.208,
+        "epaisseur_cm": 3.55,
+        "r_in_cm": 0.75,
+        "cause": "silhouette"
+       }
+      ],
+      "encadrement_min_cm": 0.9,
+      "besoins": {
+       "depot_pile": {
+        "profondeur_requise_cm": 0.42,
+        "deficit_encadrement_cm": 0.0,
+        "deficit_case_max_cm": 0.0,
+        "longueur_en_deficit_cm": 0,
+        "lambda_en_deficit": [],
+        "causes_en_deficit": [],
+        "longueur_hors_carte_cm": 0
+       },
+       "depot_pile+dr": {
+        "profondeur_requise_cm": 1.5517,
+        "deficit_encadrement_cm": 0.6517,
+        "deficit_case_max_cm": 0.0,
+        "longueur_en_deficit_cm": 0,
+        "lambda_en_deficit": [],
+        "causes_en_deficit": [],
+        "longueur_hors_carte_cm": 0
+       },
+       "impression_pile": {
+        "profondeur_requise_cm": 0.73,
+        "deficit_encadrement_cm": 0.0,
+        "deficit_case_max_cm": 0.0,
+        "longueur_en_deficit_cm": 0,
+        "lambda_en_deficit": [],
+        "causes_en_deficit": [],
+        "longueur_hors_carte_cm": 0
+       },
+       "impression_pile+dr": {
+        "profondeur_requise_cm": 1.8617,
+        "deficit_encadrement_cm": 0.9617,
+        "deficit_case_max_cm": 0.2117,
+        "longueur_en_deficit_cm": 0.792,
+        "lambda_en_deficit": [
+         [
+          4.901,
+          5.692
+         ]
+        ],
+        "causes_en_deficit": [
+         "bras.L"
+        ],
+        "longueur_hors_carte_cm": 0
+       },
+       "carbone_pile": {
+        "profondeur_requise_cm": 0.44,
+        "deficit_encadrement_cm": 0.0,
+        "deficit_case_max_cm": 0.0,
+        "longueur_en_deficit_cm": 0,
+        "lambda_en_deficit": [],
+        "causes_en_deficit": [],
+        "longueur_hors_carte_cm": 0
+       },
+       "carbone_pile+dr": {
+        "profondeur_requise_cm": 1.5717,
+        "deficit_encadrement_cm": 0.6717,
+        "deficit_case_max_cm": 0.0,
+        "longueur_en_deficit_cm": 0,
+        "lambda_en_deficit": [],
+        "causes_en_deficit": [],
+        "longueur_hors_carte_cm": 0
+       }
+      },
+      "lecture_croisee_hors_carte": {
+       "segment": "bras.L",
+       "cellules": [],
+       "statut": "indicatif : épaisseur au-dessus de l'ossature de l'AUTRE segment, à la pose de référence ; pas une mesure de la poche"
+      }
+     },
+     "P=requis_impression": {
+      "segment": "avant_bras.L",
+      "lambda": [
+       4.901,
+       6.543
+      ],
+      "t": [
+       0.2152,
+       0.2873
+      ],
+      "cellules": [
+       {
+        "station_t": 0.2,
+        "t": [
+         0.2152,
+         0.25
+        ],
+        "lambda": [
+         4.901,
+         5.692
+        ],
+        "longueur_cm": 0.792,
+        "epaisseur_cm": 1.65,
+        "r_in_cm": 0.75,
+        "cause": "bras.L"
+       },
+       {
+        "station_t": 0.3,
+        "t": [
+         0.25,
+         0.2873
+        ],
+        "lambda": [
+         5.692,
+         6.543
+        ],
+        "longueur_cm": 0.85,
+        "epaisseur_cm": 3.55,
+        "r_in_cm": 0.75,
+        "cause": "silhouette"
+       }
+      ],
+      "encadrement_min_cm": 1.65,
+      "besoins": {
+       "depot_pile": {
+        "profondeur_requise_cm": 0.42,
+        "deficit_encadrement_cm": 0.0,
+        "deficit_case_max_cm": 0.0,
+        "longueur_en_deficit_cm": 0,
+        "lambda_en_deficit": [],
+        "causes_en_deficit": [],
+        "longueur_hors_carte_cm": 0
+       },
+       "depot_pile+dr": {
+        "profondeur_requise_cm": 1.5517,
+        "deficit_encadrement_cm": 0.0,
+        "deficit_case_max_cm": 0.0,
+        "longueur_en_deficit_cm": 0,
+        "lambda_en_deficit": [],
+        "causes_en_deficit": [],
+        "longueur_hors_carte_cm": 0
+       },
+       "impression_pile": {
+        "profondeur_requise_cm": 0.73,
+        "deficit_encadrement_cm": 0.0,
+        "deficit_case_max_cm": 0.0,
+        "longueur_en_deficit_cm": 0,
+        "lambda_en_deficit": [],
+        "causes_en_deficit": [],
+        "longueur_hors_carte_cm": 0
+       },
+       "impression_pile+dr": {
+        "profondeur_requise_cm": 1.8617,
+        "deficit_encadrement_cm": 0.2117,
+        "deficit_case_max_cm": 0.2117,
+        "longueur_en_deficit_cm": 0.792,
+        "lambda_en_deficit": [
+         [
+          4.901,
+          5.692
+         ]
+        ],
+        "causes_en_deficit": [
+         "bras.L"
+        ],
+        "longueur_hors_carte_cm": 0
+       },
+       "carbone_pile": {
+        "profondeur_requise_cm": 0.44,
+        "deficit_encadrement_cm": 0.0,
+        "deficit_case_max_cm": 0.0,
+        "longueur_en_deficit_cm": 0,
+        "lambda_en_deficit": [],
+        "causes_en_deficit": [],
+        "longueur_hors_carte_cm": 0
+       },
+       "carbone_pile+dr": {
+        "profondeur_requise_cm": 1.5717,
+        "deficit_encadrement_cm": 0.0,
+        "deficit_case_max_cm": 0.0,
+        "longueur_en_deficit_cm": 0,
+        "lambda_en_deficit": [],
+        "causes_en_deficit": [],
+        "longueur_hors_carte_cm": 0
+       }
+      },
+      "lecture_croisee_hors_carte": {
+       "segment": "bras.L",
+       "cellules": [],
+       "statut": "indicatif : épaisseur au-dessus de l'ossature de l'AUTRE segment, à la pose de référence ; pas une mesure de la poche"
+      }
+     },
+     "P=requis_carbone": {
+      "segment": "avant_bras.L",
+      "lambda": [
+       4.901,
+       6.4
+      ],
+      "t": [
+       0.2152,
+       0.2811
+      ],
+      "cellules": [
+       {
+        "station_t": 0.2,
+        "t": [
+         0.2152,
+         0.25
+        ],
+        "lambda": [
+         4.901,
+         5.692
+        ],
+        "longueur_cm": 0.792,
+        "epaisseur_cm": 1.65,
+        "r_in_cm": 0.75,
+        "cause": "bras.L"
+       },
+       {
+        "station_t": 0.3,
+        "t": [
+         0.25,
+         0.2811
+        ],
+        "lambda": [
+         5.692,
+         6.4
+        ],
+        "longueur_cm": 0.708,
+        "epaisseur_cm": 3.55,
+        "r_in_cm": 0.75,
+        "cause": "silhouette"
+       }
+      ],
+      "encadrement_min_cm": 1.65,
+      "besoins": {
+       "depot_pile": {
+        "profondeur_requise_cm": 0.42,
+        "deficit_encadrement_cm": 0.0,
+        "deficit_case_max_cm": 0.0,
+        "longueur_en_deficit_cm": 0,
+        "lambda_en_deficit": [],
+        "causes_en_deficit": [],
+        "longueur_hors_carte_cm": 0
+       },
+       "depot_pile+dr": {
+        "profondeur_requise_cm": 1.5517,
+        "deficit_encadrement_cm": 0.0,
+        "deficit_case_max_cm": 0.0,
+        "longueur_en_deficit_cm": 0,
+        "lambda_en_deficit": [],
+        "causes_en_deficit": [],
+        "longueur_hors_carte_cm": 0
+       },
+       "impression_pile": {
+        "profondeur_requise_cm": 0.73,
+        "deficit_encadrement_cm": 0.0,
+        "deficit_case_max_cm": 0.0,
+        "longueur_en_deficit_cm": 0,
+        "lambda_en_deficit": [],
+        "causes_en_deficit": [],
+        "longueur_hors_carte_cm": 0
+       },
+       "impression_pile+dr": {
+        "profondeur_requise_cm": 1.8617,
+        "deficit_encadrement_cm": 0.2117,
+        "deficit_case_max_cm": 0.2117,
+        "longueur_en_deficit_cm": 0.792,
+        "lambda_en_deficit": [
+         [
+          4.901,
+          5.692
+         ]
+        ],
+        "causes_en_deficit": [
+         "bras.L"
+        ],
+        "longueur_hors_carte_cm": 0
+       },
+       "carbone_pile": {
+        "profondeur_requise_cm": 0.44,
+        "deficit_encadrement_cm": 0.0,
+        "deficit_case_max_cm": 0.0,
+        "longueur_en_deficit_cm": 0,
+        "lambda_en_deficit": [],
+        "causes_en_deficit": [],
+        "longueur_hors_carte_cm": 0
+       },
+       "carbone_pile+dr": {
+        "profondeur_requise_cm": 1.5717,
+        "deficit_encadrement_cm": 0.0,
+        "deficit_case_max_cm": 0.0,
+        "longueur_en_deficit_cm": 0,
+        "lambda_en_deficit": [],
+        "causes_en_deficit": [],
+        "longueur_hors_carte_cm": 0
+       }
+      },
+      "lecture_croisee_hors_carte": {
+       "segment": "bras.L",
+       "cellules": [],
+       "statut": "indicatif : épaisseur au-dessus de l'ossature de l'AUTRE segment, à la pose de référence ; pas une mesure de la poche"
+      }
+     }
+    }
+   }
+  }
+ },
+ "marche": {
+  "4": {
+   "phi_deg": [
+    78.75,
+    101.25
+   ],
+   "lo": 1.2,
+   "hi": 4.538,
+   "r_bord_bras": 1.2877,
+   "r_bord_avb": 4.9108,
+   "dr_cm": 3.6231,
+   "bord_le_plus_loin_de_omega": "avant_bras.L",
+   "cotes": {
+    "bras.L": {
+     "segment": "bras.L",
+     "lambda": [
+      -0.8,
+      1.2
+     ],
+     "t": [
+      0.9695,
+      1.0457
+     ],
+     "cellules": [
+      {
+       "station_t": 1.0,
+       "t": [
+        0.9695,
+        1.0
+       ],
+       "lambda": [
+        -0.8,
+        0.0
+       ],
+       "longueur_cm": 0.8,
+       "epaisseur_cm": 0.4,
+       "r_in_cm": 2.1,
+       "cause": "silhouette"
+      },
+      {
+       "station_t": null,
+       "t": null,
+       "lambda": null,
+       "longueur_cm": 1.2,
+       "epaisseur_cm": null,
+       "r_in_cm": null,
+       "cause": "hors carte"
+      }
+     ],
+     "encadrement_min_cm": 0.05,
+     "besoins": {
+      "dr_seul": {
+       "profondeur_requise_cm": 3.6231,
+       "deficit_encadrement_cm": 3.5731,
+       "deficit_case_max_cm": 3.2231,
+       "longueur_en_deficit_cm": 0.8,
+       "lambda_en_deficit": [
+        [
+         -0.8,
+         0.0
+        ]
+       ],
+       "causes_en_deficit": [
+        "silhouette"
+       ],
+       "longueur_hors_carte_cm": 1.2
+      },
+      "depot_pile+dr": {
+       "profondeur_requise_cm": 4.0431,
+       "deficit_encadrement_cm": 3.9931,
+       "deficit_case_max_cm": 3.6431,
+       "longueur_en_deficit_cm": 0.8,
+       "lambda_en_deficit": [
+        [
+         -0.8,
+         0.0
+        ]
+       ],
+       "causes_en_deficit": [
+        "silhouette"
+       ],
+       "longueur_hors_carte_cm": 1.2
+      },
+      "impression_pile+dr": {
+       "profondeur_requise_cm": 4.3531,
+       "deficit_encadrement_cm": 4.3031,
+       "deficit_case_max_cm": 3.9531,
+       "longueur_en_deficit_cm": 0.8,
+       "lambda_en_deficit": [
+        [
+         -0.8,
+         0.0
+        ]
+       ],
+       "causes_en_deficit": [
+        "silhouette"
+       ],
+       "longueur_hors_carte_cm": 1.2
+      },
+      "carbone_pile+dr": {
+       "profondeur_requise_cm": 4.0631,
+       "deficit_encadrement_cm": 4.0131,
+       "deficit_case_max_cm": 3.6631,
+       "longueur_en_deficit_cm": 0.8,
+       "lambda_en_deficit": [
+        [
+         -0.8,
+         0.0
+        ]
+       ],
+       "causes_en_deficit": [
+        "silhouette"
+       ],
+       "longueur_hors_carte_cm": 1.2
+      }
+     },
+     "lecture_croisee_hors_carte": {
+      "segment": "avant_bras.L",
+      "cellules": [
+       {
+        "station_t": 0.0,
+        "t": [
+         0.0,
+         0.05
+        ],
+        "lambda": [
+         0.0,
+         1.139
+        ],
+        "longueur_cm": 1.139,
+        "epaisseur_cm": null,
+        "r_in_cm": null,
+        "cause": "hors ossature"
+       },
+       {
+        "station_t": null,
+        "t": null,
+        "lambda": null,
+        "longueur_cm": 0.061,
+        "epaisseur_cm": null,
+        "r_in_cm": null,
+        "cause": "hors carte"
+       }
+      ],
+      "statut": "indicatif : épaisseur au-dessus de l'ossature de l'AUTRE segment, à la pose de référence ; pas une mesure de la poche"
+     }
+    },
+    "avant_bras.L": {
+     "segment": "avant_bras.L",
+     "lambda": [
+      4.538,
+      6.538
+     ],
+     "t": [
+      0.1993,
+      0.2871
+     ],
+     "cellules": [
+      {
+       "station_t": 0.2,
+       "t": [
+        0.1993,
+        0.25
+       ],
+       "lambda": [
+        4.538,
+        5.692
+       ],
+       "longueur_cm": 1.154,
+       "epaisseur_cm": 1.8,
+       "r_in_cm": 0.75,
+       "cause": "bras.L"
+      },
+      {
+       "station_t": 0.3,
+       "t": [
+        0.25,
+        0.2871
+       ],
+       "lambda": [
+        5.692,
+        6.538
+       ],
+       "longueur_cm": 0.845,
+       "epaisseur_cm": 0.0,
+       "r_in_cm": 0.75,
+       "cause": "zone de compression (règle prudente)"
+      }
+     ],
+     "encadrement_min_cm": 0.0,
+     "besoins": {
+      "dr_seul": {
+       "profondeur_requise_cm": 3.6231,
+       "deficit_encadrement_cm": 3.6231,
+       "deficit_case_max_cm": 3.6231,
+       "longueur_en_deficit_cm": 1.999,
+       "lambda_en_deficit": [
+        [
+         4.538,
+         5.692
+        ],
+        [
+         5.692,
+         6.538
+        ]
+       ],
+       "causes_en_deficit": [
+        "bras.L",
+        "zone de compression (règle prudente)"
+       ],
+       "longueur_hors_carte_cm": 0
+      },
+      "depot_pile+dr": {
+       "profondeur_requise_cm": 4.0431,
+       "deficit_encadrement_cm": 4.0431,
+       "deficit_case_max_cm": 4.0431,
+       "longueur_en_deficit_cm": 1.999,
+       "lambda_en_deficit": [
+        [
+         4.538,
+         5.692
+        ],
+        [
+         5.692,
+         6.538
+        ]
+       ],
+       "causes_en_deficit": [
+        "bras.L",
+        "zone de compression (règle prudente)"
+       ],
+       "longueur_hors_carte_cm": 0
+      },
+      "impression_pile+dr": {
+       "profondeur_requise_cm": 4.3531,
+       "deficit_encadrement_cm": 4.3531,
+       "deficit_case_max_cm": 4.3531,
+       "longueur_en_deficit_cm": 1.999,
+       "lambda_en_deficit": [
+        [
+         4.538,
+         5.692
+        ],
+        [
+         5.692,
+         6.538
+        ]
+       ],
+       "causes_en_deficit": [
+        "bras.L",
+        "zone de compression (règle prudente)"
+       ],
+       "longueur_hors_carte_cm": 0
+      },
+      "carbone_pile+dr": {
+       "profondeur_requise_cm": 4.0631,
+       "deficit_encadrement_cm": 4.0631,
+       "deficit_case_max_cm": 4.0631,
+       "longueur_en_deficit_cm": 1.999,
+       "lambda_en_deficit": [
+        [
+         4.538,
+         5.692
+        ],
+        [
+         5.692,
+         6.538
+        ]
+       ],
+       "causes_en_deficit": [
+        "bras.L",
+        "zone de compression (règle prudente)"
+       ],
+       "longueur_hors_carte_cm": 0
+      }
+     },
+     "lecture_croisee_hors_carte": {
+      "segment": "bras.L",
+      "cellules": [],
+      "statut": "indicatif : épaisseur au-dessus de l'ossature de l'AUTRE segment, à la pose de référence ; pas une mesure de la poche"
+     }
+    }
+   }
+  },
+  "5": {
+   "phi_deg": [
+    101.25,
+    123.75
+   ],
+   "lo": 1.787,
+   "hi": 4.409,
+   "r_bord_bras": 2.0251,
+   "r_bord_avb": 4.9306,
+   "dr_cm": 2.9055,
+   "bord_le_plus_loin_de_omega": "avant_bras.L",
+   "cotes": {
+    "bras.L": {
+     "segment": "bras.L",
+     "lambda": [
+      -0.213,
+      1.787
+     ],
+     "t": [
+      0.9919,
+      1.0681
+     ],
+     "cellules": [
+      {
+       "station_t": 1.0,
+       "t": [
+        0.9919,
+        1.0
+       ],
+       "lambda": [
+        -0.213,
+        0.0
+       ],
+       "longueur_cm": 0.213,
+       "epaisseur_cm": 0.25,
+       "r_in_cm": 2.25,
+       "cause": "silhouette"
+      },
+      {
+       "station_t": 1.1,
+       "t": [
+        1.05,
+        1.0681
+       ],
+       "lambda": [
+        1.312,
+        1.787
+       ],
+       "longueur_cm": 0.475,
+       "epaisseur_cm": null,
+       "r_in_cm": null,
+       "cause": "hors ossature"
+      },
+      {
+       "station_t": null,
+       "t": null,
+       "lambda": null,
+       "longueur_cm": 1.312,
+       "epaisseur_cm": null,
+       "r_in_cm": null,
+       "cause": "hors carte"
+      }
+     ],
+     "encadrement_min_cm": 0.25,
+     "besoins": {
+      "dr_seul": {
+       "profondeur_requise_cm": 2.9055,
+       "deficit_encadrement_cm": 2.6555,
+       "deficit_case_max_cm": 2.6555,
+       "longueur_en_deficit_cm": 0.213,
+       "lambda_en_deficit": [
+        [
+         -0.213,
+         0.0
+        ]
+       ],
+       "causes_en_deficit": [
+        "silhouette"
+       ],
+       "longueur_hors_carte_cm": 1.787
+      },
+      "depot_pile+dr": {
+       "profondeur_requise_cm": 3.3255,
+       "deficit_encadrement_cm": 3.0755,
+       "deficit_case_max_cm": 3.0755,
+       "longueur_en_deficit_cm": 0.213,
+       "lambda_en_deficit": [
+        [
+         -0.213,
+         0.0
+        ]
+       ],
+       "causes_en_deficit": [
+        "silhouette"
+       ],
+       "longueur_hors_carte_cm": 1.787
+      },
+      "impression_pile+dr": {
+       "profondeur_requise_cm": 3.6355,
+       "deficit_encadrement_cm": 3.3855,
+       "deficit_case_max_cm": 3.3855,
+       "longueur_en_deficit_cm": 0.213,
+       "lambda_en_deficit": [
+        [
+         -0.213,
+         0.0
+        ]
+       ],
+       "causes_en_deficit": [
+        "silhouette"
+       ],
+       "longueur_hors_carte_cm": 1.787
+      },
+      "carbone_pile+dr": {
+       "profondeur_requise_cm": 3.3455,
+       "deficit_encadrement_cm": 3.0955,
+       "deficit_case_max_cm": 3.0955,
+       "longueur_en_deficit_cm": 0.213,
+       "lambda_en_deficit": [
+        [
+         -0.213,
+         0.0
+        ]
+       ],
+       "causes_en_deficit": [
+        "silhouette"
+       ],
+       "longueur_hors_carte_cm": 1.787
+      }
+     },
+     "lecture_croisee_hors_carte": {
+      "segment": "avant_bras.L",
+      "cellules": [
+       {
+        "station_t": 0.0,
+        "t": [
+         0.0,
+         0.05
+        ],
+        "lambda": [
+         0.0,
+         1.139
+        ],
+        "longueur_cm": 1.139,
+        "epaisseur_cm": null,
+        "r_in_cm": null,
+        "cause": "hors ossature"
+       },
+       {
+        "station_t": null,
+        "t": null,
+        "lambda": null,
+        "longueur_cm": 0.648,
+        "epaisseur_cm": null,
+        "r_in_cm": null,
+        "cause": "hors carte"
+       }
+      ],
+      "statut": "indicatif : épaisseur au-dessus de l'ossature de l'AUTRE segment, à la pose de référence ; pas une mesure de la poche"
+     }
+    },
+    "avant_bras.L": {
+     "segment": "avant_bras.L",
+     "lambda": [
+      4.409,
+      6.409
+     ],
+     "t": [
+      0.1936,
+      0.2815
+     ],
+     "cellules": [
+      {
+       "station_t": 0.2,
+       "t": [
+        0.1936,
+        0.25
+       ],
+       "lambda": [
+        4.409,
+        5.692
+       ],
+       "longueur_cm": 1.284,
+       "epaisseur_cm": 2.5,
+       "r_in_cm": 0.75,
+       "cause": "silhouette"
+      },
+      {
+       "station_t": 0.3,
+       "t": [
+        0.25,
+        0.2815
+       ],
+       "lambda": [
+        5.692,
+        6.409
+       ],
+       "longueur_cm": 0.717,
+       "epaisseur_cm": 0.0,
+       "r_in_cm": 0.75,
+       "cause": "zone de compression (règle prudente)"
+      }
+     ],
+     "encadrement_min_cm": 0.0,
+     "besoins": {
+      "dr_seul": {
+       "profondeur_requise_cm": 2.9055,
+       "deficit_encadrement_cm": 2.9055,
+       "deficit_case_max_cm": 2.9055,
+       "longueur_en_deficit_cm": 2.001,
+       "lambda_en_deficit": [
+        [
+         4.409,
+         5.692
+        ],
+        [
+         5.692,
+         6.409
+        ]
+       ],
+       "causes_en_deficit": [
+        "silhouette",
+        "zone de compression (règle prudente)"
+       ],
+       "longueur_hors_carte_cm": 0
+      },
+      "depot_pile+dr": {
+       "profondeur_requise_cm": 3.3255,
+       "deficit_encadrement_cm": 3.3255,
+       "deficit_case_max_cm": 3.3255,
+       "longueur_en_deficit_cm": 2.001,
+       "lambda_en_deficit": [
+        [
+         4.409,
+         5.692
+        ],
+        [
+         5.692,
+         6.409
+        ]
+       ],
+       "causes_en_deficit": [
+        "silhouette",
+        "zone de compression (règle prudente)"
+       ],
+       "longueur_hors_carte_cm": 0
+      },
+      "impression_pile+dr": {
+       "profondeur_requise_cm": 3.6355,
+       "deficit_encadrement_cm": 3.6355,
+       "deficit_case_max_cm": 3.6355,
+       "longueur_en_deficit_cm": 2.001,
+       "lambda_en_deficit": [
+        [
+         4.409,
+         5.692
+        ],
+        [
+         5.692,
+         6.409
+        ]
+       ],
+       "causes_en_deficit": [
+        "silhouette",
+        "zone de compression (règle prudente)"
+       ],
+       "longueur_hors_carte_cm": 0
+      },
+      "carbone_pile+dr": {
+       "profondeur_requise_cm": 3.3455,
+       "deficit_encadrement_cm": 3.3455,
+       "deficit_case_max_cm": 3.3455,
+       "longueur_en_deficit_cm": 2.001,
+       "lambda_en_deficit": [
+        [
+         4.409,
+         5.692
+        ],
+        [
+         5.692,
+         6.409
+        ]
+       ],
+       "causes_en_deficit": [
+        "silhouette",
+        "zone de compression (règle prudente)"
+       ],
+       "longueur_hors_carte_cm": 0
+      }
+     },
+     "lecture_croisee_hors_carte": {
+      "segment": "bras.L",
+      "cellules": [],
+      "statut": "indicatif : épaisseur au-dessus de l'ossature de l'AUTRE segment, à la pose de référence ; pas une mesure de la poche"
+     }
+    }
+   }
+  },
+  "13": {
+   "phi_deg": [
+    281.25,
+    303.75
+   ],
+   "lo": -6.349,
+   "hi": -3.559,
+   "r_bord_bras": 7.6385,
+   "r_bord_avb": 4.1674,
+   "dr_cm": 3.4711,
+   "bord_le_plus_loin_de_omega": "bras.L",
+   "cotes": {
+    "bras.L": {
+     "segment": "bras.L",
+     "lambda": [
+      -8.349,
+      -6.349
+     ],
+     "t": [
+      0.6817,
+      0.758
+     ],
+     "cellules": [
+      {
+       "station_t": 0.7,
+       "t": [
+        0.6817,
+        0.75
+       ],
+       "lambda": [
+        -8.349,
+        -6.558
+       ],
+       "longueur_cm": 1.791,
+       "epaisseur_cm": 1.35,
+       "r_in_cm": 0.2,
+       "cause": "avant_bras.L"
+      },
+      {
+       "station_t": 0.8,
+       "t": [
+        0.75,
+        0.758
+       ],
+       "lambda": [
+        -6.558,
+        -6.349
+       ],
+       "longueur_cm": 0.209,
+       "epaisseur_cm": 3.9,
+       "r_in_cm": 0.2,
+       "cause": "avant_bras.L"
+      }
+     ],
+     "encadrement_min_cm": 1.35,
+     "besoins": {
+      "dr_seul": {
+       "profondeur_requise_cm": 3.4711,
+       "deficit_encadrement_cm": 2.1211,
+       "deficit_case_max_cm": 2.1211,
+       "longueur_en_deficit_cm": 1.791,
+       "lambda_en_deficit": [
+        [
+         -8.349,
+         -6.558
+        ]
+       ],
+       "causes_en_deficit": [
+        "avant_bras.L"
+       ],
+       "longueur_hors_carte_cm": 0
+      },
+      "depot_pile+dr": {
+       "profondeur_requise_cm": 3.8911,
+       "deficit_encadrement_cm": 2.5411,
+       "deficit_case_max_cm": 2.5411,
+       "longueur_en_deficit_cm": 1.791,
+       "lambda_en_deficit": [
+        [
+         -8.349,
+         -6.558
+        ]
+       ],
+       "causes_en_deficit": [
+        "avant_bras.L"
+       ],
+       "longueur_hors_carte_cm": 0
+      },
+      "impression_pile+dr": {
+       "profondeur_requise_cm": 4.2011,
+       "deficit_encadrement_cm": 2.8511,
+       "deficit_case_max_cm": 2.8511,
+       "longueur_en_deficit_cm": 2.0,
+       "lambda_en_deficit": [
+        [
+         -8.349,
+         -6.558
+        ],
+        [
+         -6.558,
+         -6.349
+        ]
+       ],
+       "causes_en_deficit": [
+        "avant_bras.L"
+       ],
+       "longueur_hors_carte_cm": 0
+      },
+      "carbone_pile+dr": {
+       "profondeur_requise_cm": 3.9111,
+       "deficit_encadrement_cm": 2.5611,
+       "deficit_case_max_cm": 2.5611,
+       "longueur_en_deficit_cm": 2.0,
+       "lambda_en_deficit": [
+        [
+         -8.349,
+         -6.558
+        ],
+        [
+         -6.558,
+         -6.349
+        ]
+       ],
+       "causes_en_deficit": [
+        "avant_bras.L"
+       ],
+       "longueur_hors_carte_cm": 0
+      }
+     },
+     "lecture_croisee_hors_carte": {
+      "segment": "avant_bras.L",
+      "cellules": [],
+      "statut": "indicatif : épaisseur au-dessus de l'ossature de l'AUTRE segment, à la pose de référence ; pas une mesure de la poche"
+     }
+    },
+    "avant_bras.L": {
+     "segment": "avant_bras.L",
+     "lambda": [
+      -3.559,
+      -1.559
+     ],
+     "t": [
+      -0.1563,
+      -0.0685
+     ],
+     "cellules": [
+      {
+       "station_t": -0.2,
+       "t": [
+        -0.1563,
+        -0.15
+       ],
+       "lambda": [
+        -3.559,
+        -3.416
+       ],
+       "longueur_cm": 0.143,
+       "epaisseur_cm": null,
+       "r_in_cm": null,
+       "cause": "hors ossature"
+      },
+      {
+       "station_t": -0.1,
+       "t": [
+        -0.15,
+        -0.0685
+       ],
+       "lambda": [
+        -3.416,
+        -1.559
+       ],
+       "longueur_cm": 1.857,
+       "epaisseur_cm": null,
+       "r_in_cm": null,
+       "cause": "hors ossature"
+      }
+     ],
+     "encadrement_min_cm": null,
+     "besoins": {
+      "dr_seul": {
+       "profondeur_requise_cm": 3.4711,
+       "deficit_encadrement_cm": null,
+       "deficit_case_max_cm": null,
+       "longueur_en_deficit_cm": 0,
+       "lambda_en_deficit": [],
+       "causes_en_deficit": [],
+       "longueur_hors_carte_cm": 2.0
+      },
+      "depot_pile+dr": {
+       "profondeur_requise_cm": 3.8911,
+       "deficit_encadrement_cm": null,
+       "deficit_case_max_cm": null,
+       "longueur_en_deficit_cm": 0,
+       "lambda_en_deficit": [],
+       "causes_en_deficit": [],
+       "longueur_hors_carte_cm": 2.0
+      },
+      "impression_pile+dr": {
+       "profondeur_requise_cm": 4.2011,
+       "deficit_encadrement_cm": null,
+       "deficit_case_max_cm": null,
+       "longueur_en_deficit_cm": 0,
+       "lambda_en_deficit": [],
+       "causes_en_deficit": [],
+       "longueur_hors_carte_cm": 2.0
+      },
+      "carbone_pile+dr": {
+       "profondeur_requise_cm": 3.9111,
+       "deficit_encadrement_cm": null,
+       "deficit_case_max_cm": null,
+       "longueur_en_deficit_cm": 0,
+       "lambda_en_deficit": [],
+       "causes_en_deficit": [],
+       "longueur_hors_carte_cm": 2.0
+      }
+     },
+     "lecture_croisee_hors_carte": {
+      "segment": "bras.L",
+      "cellules": [
+       {
+        "station_t": 0.9,
+        "t": [
+         0.8643,
+         0.9406
+        ],
+        "lambda": [
+         -3.559,
+         -1.559
+        ],
+        "longueur_cm": 2.0,
+        "epaisseur_cm": 3.2,
+        "r_in_cm": 1.15,
+        "cause": "silhouette"
+       }
+      ],
+      "statut": "indicatif : épaisseur au-dessus de l'ossature de l'AUTRE segment, à la pose de référence ; pas une mesure de la poche"
+     }
+    }
+   }
+  }
+ },
+ "option_a": {
+  "10": {
+   "composante_largeur_mediolaterale": 0.7071,
+   "composante_avant_arriere": 0.7071,
+   "cotes": {
+    "bras.L": [
+     {
+      "station_t": 0.9,
+      "lambda": [
+       -1.708,
+       -1.312
+      ],
+      "longueur_cm": 0.396,
+      "epaisseur_cm": 2.85,
+      "cause": "silhouette",
+      "r_silhouette_cm": 3.975,
+      "r_silhouette_voisins_cm": {
+       "-0.2": 4.275,
+       "-0.1": 4.175,
+       "+0.1": 3.575,
+       "+0.2": null
+      },
+      "ajout_requis_cm": {
+       "depot_pile": 0.0,
+       "depot_pile+dr": 0.0,
+       "impression_pile": 0.0,
+       "impression_pile+dr": 0.0,
+       "carbone_pile": 0.0,
+       "carbone_pile+dr": 0.0
+      },
+      "elargir_agit": true
+     },
+     {
+      "station_t": 1.0,
+      "lambda": [
+       -1.312,
+       0.0
+      ],
+      "longueur_cm": 1.312,
+      "epaisseur_cm": 0.95,
+      "cause": "silhouette",
+      "r_silhouette_cm": 3.575,
+      "r_silhouette_voisins_cm": {
+       "-0.2": 4.175,
+       "-0.1": 3.975,
+       "+0.1": null,
+       "+0.2": null
+      },
+      "ajout_requis_cm": {
+       "depot_pile": 0.0,
+       "depot_pile+dr": 0.0,
+       "impression_pile": 0.0,
+       "impression_pile+dr": 0.1489,
+       "carbone_pile": 0.0,
+       "carbone_pile+dr": 0.0
+      },
+      "elargir_agit": true
+     }
+    ],
+    "avant_bras.L": [
+     {
+      "station_t": 0.0,
+      "lambda": [
+       0.899,
+       1.139
+      ],
+      "longueur_cm": 0.239,
+      "epaisseur_cm": 0.0,
+      "cause": "bras.L",
+      "r_silhouette_cm": null,
+      "r_silhouette_voisins_cm": {
+       "-0.2": null,
+       "-0.1": null,
+       "+0.1": null,
+       "+0.2": 4.125
+      },
+      "ajout_requis_cm": {
+       "depot_pile": 0.42,
+       "depot_pile+dr": 0.7889,
+       "impression_pile": 0.73,
+       "impression_pile+dr": 1.0989,
+       "carbone_pile": 0.44,
+       "carbone_pile+dr": 0.8089
+      },
+      "elargir_agit": false
+     },
+     {
+      "station_t": 0.1,
+      "lambda": [
+       1.139,
+       2.899
+      ],
+      "longueur_cm": 1.761,
+      "epaisseur_cm": 0.4,
+      "cause": "bras.L",
+      "r_silhouette_cm": null,
+      "r_silhouette_voisins_cm": {
+       "-0.2": null,
+       "-0.1": null,
+       "+0.1": 4.125,
+       "+0.2": 4.075
+      },
+      "ajout_requis_cm": {
+       "depot_pile": 0.02,
+       "depot_pile+dr": 0.3889,
+       "impression_pile": 0.33,
+       "impression_pile+dr": 0.6989,
+       "carbone_pile": 0.04,
+       "carbone_pile+dr": 0.4089
+      },
+      "elargir_agit": false
+     }
+    ]
+   }
+  },
+  "11": {
+   "composante_largeur_mediolaterale": 0.9239,
+   "composante_avant_arriere": 0.3827,
+   "cotes": {
+    "bras.L": [],
+    "avant_bras.L": [
+     {
+      "station_t": 0.2,
+      "lambda": [
+       4.772,
+       5.692
+      ],
+      "longueur_cm": 0.92,
+      "epaisseur_cm": 2.8,
+      "cause": "bras.L",
+      "r_silhouette_cm": null,
+      "r_silhouette_voisins_cm": {
+       "-0.2": null,
+       "-0.1": null,
+       "+0.1": 4.325,
+       "+0.2": 4.075
+      },
+      "ajout_requis_cm": {
+       "depot_pile": 0.0,
+       "depot_pile+dr": 0.0,
+       "impression_pile": 0.0,
+       "impression_pile+dr": 0.0,
+       "carbone_pile": 0.0,
+       "carbone_pile+dr": 0.0
+      },
+      "elargir_agit": false
+     },
+     {
+      "station_t": 0.3,
+      "lambda": [
+       5.692,
+       6.772
+      ],
+      "longueur_cm": 1.079,
+      "epaisseur_cm": 3.4,
+      "cause": "silhouette",
+      "r_silhouette_cm": 4.325,
+      "r_silhouette_voisins_cm": {
+       "-0.2": null,
+       "-0.1": null,
+       "+0.1": 4.075,
+       "+0.2": null
+      },
+      "ajout_requis_cm": {
+       "depot_pile": 0.0,
+       "depot_pile+dr": 0.0,
+       "impression_pile": 0.0,
+       "impression_pile+dr": 0.0,
+       "carbone_pile": 0.0,
+       "carbone_pile+dr": 0.0
+      },
+      "elargir_agit": true
+     }
+    ]
+   }
+  },
+  "12": {
+   "composante_largeur_mediolaterale": 1.0,
+   "composante_avant_arriere": 0.0,
+   "cotes": {
+    "bras.L": [],
+    "avant_bras.L": [
+     {
+      "station_t": 0.2,
+      "lambda": [
+       4.901,
+       5.692
+      ],
+      "longueur_cm": 0.792,
+      "epaisseur_cm": 1.65,
+      "cause": "bras.L",
+      "r_silhouette_cm": null,
+      "r_silhouette_voisins_cm": {
+       "-0.2": null,
+       "-0.1": null,
+       "+0.1": 4.475,
+       "+0.2": 4.025
+      },
+      "ajout_requis_cm": {
+       "depot_pile": 0.0,
+       "depot_pile+dr": 0.0,
+       "impression_pile": 0.0,
+       "impression_pile+dr": 0.2117,
+       "carbone_pile": 0.0,
+       "carbone_pile+dr": 0.0
+      },
+      "elargir_agit": false
+     },
+     {
+      "station_t": 0.3,
+      "lambda": [
+       5.692,
+       6.901
+      ],
+      "longueur_cm": 1.208,
+      "epaisseur_cm": 3.55,
+      "cause": "silhouette",
+      "r_silhouette_cm": 4.475,
+      "r_silhouette_voisins_cm": {
+       "-0.2": null,
+       "-0.1": null,
+       "+0.1": 4.025,
+       "+0.2": null
+      },
+      "ajout_requis_cm": {
+       "depot_pile": 0.0,
+       "depot_pile+dr": 0.0,
+       "impression_pile": 0.0,
+       "impression_pile+dr": 0.0,
+       "carbone_pile": 0.0,
+       "carbone_pile+dr": 0.0
+      },
+      "elargir_agit": true
+     }
+    ]
+   }
+  }
+ },
+ "option_b": {
+  "10": {
+   "d_min_pire": 0.3753,
+   "d_max_pire": 4.9825,
+   "angle_min": 0.0,
+   "angle_max": 145.0,
+   "compression": 0.9247,
+   "n_plis": 1,
+   "profondeur_pli_cm": 2.7681,
+   "longueur_developpee_cm": 5.5362,
+   "bande_lambda": [
+    0.292,
+    0.899
+   ],
+   "epaisseur_sous_bande": {
+    "bras.L": {
+     "cellules": [
+      {
+       "station_t": null,
+       "t": null,
+       "lambda": null,
+       "longueur_cm": 0.607,
+       "epaisseur_cm": null,
+       "r_in_cm": null,
+       "cause": "hors carte"
+      }
+     ],
+     "min_cm": null
+    },
+    "avant_bras.L": {
+     "cellules": [
+      {
+       "station_t": 0.0,
+       "t": [
+        0.0128,
+        0.0395
+       ],
+       "lambda": [
+        0.292,
+        0.899
+       ],
+       "longueur_cm": 0.607,
+       "epaisseur_cm": 0.0,
+       "r_in_cm": 1.7,
+       "cause": "bras.L"
+      }
+     ],
+     "min_cm": 0.0
+    }
+   },
+   "epaisseur_sous_bande_retenue_cm": 0.0,
+   "deficit_profondeur_cm": 2.7681
+  },
+  "11": {
+   "d_min_pire": 0.9223,
+   "d_max_pire": 8.0844,
+   "angle_min": 11.0,
+   "angle_max": 145.0,
+   "compression": 0.8859,
+   "n_plis": 4,
+   "profondeur_pli_cm": 1.1228,
+   "longueur_developpee_cm": 8.9826,
+   "bande_lambda": [
+    3.809,
+    4.772
+   ],
+   "epaisseur_sous_bande": {
+    "bras.L": {
+     "cellules": [
+      {
+       "station_t": 1.1,
+       "t": [
+        1.1452,
+        1.15
+       ],
+       "lambda": [
+        3.809,
+        3.935
+       ],
+       "longueur_cm": 0.126,
+       "epaisseur_cm": null,
+       "r_in_cm": null,
+       "cause": "hors ossature"
+      },
+      {
+       "station_t": 1.2,
+       "t": [
+        1.15,
+        1.1819
+       ],
+       "lambda": [
+        3.935,
+        4.772
+       ],
+       "longueur_cm": 0.837,
+       "epaisseur_cm": null,
+       "r_in_cm": null,
+       "cause": "hors ossature"
+      }
+     ],
+     "min_cm": null
+    },
+    "avant_bras.L": {
+     "cellules": [
+      {
+       "station_t": 0.2,
+       "t": [
+        0.1673,
+        0.2096
+       ],
+       "lambda": [
+        3.809,
+        4.772
+       ],
+       "longueur_cm": 0.963,
+       "epaisseur_cm": 2.8,
+       "r_in_cm": 0.75,
+       "cause": "bras.L"
+      }
+     ],
+     "min_cm": 2.8
+    }
+   },
+   "epaisseur_sous_bande_retenue_cm": 2.8,
+   "deficit_profondeur_cm": 0.0
+  },
+  "12": {
+   "d_min_pire": 0.9627,
+   "d_max_pire": 7.561,
+   "angle_min": 17.0,
+   "angle_max": 145.0,
+   "compression": 0.8727,
+   "n_plis": 4,
+   "profondeur_pli_cm": 1.0501,
+   "longueur_developpee_cm": 8.4011,
+   "bande_lambda": [
+    4.056,
+    4.901
+   ],
+   "epaisseur_sous_bande": {
+    "bras.L": {
+     "cellules": [
+      {
+       "station_t": 1.2,
+       "t": [
+        1.1546,
+        1.1868
+       ],
+       "lambda": [
+        4.056,
+        4.901
+       ],
+       "longueur_cm": 0.845,
+       "epaisseur_cm": null,
+       "r_in_cm": null,
+       "cause": "hors ossature"
+      }
+     ],
+     "min_cm": null
+    },
+    "avant_bras.L": {
+     "cellules": [
+      {
+       "station_t": 0.2,
+       "t": [
+        0.1781,
+        0.2152
+       ],
+       "lambda": [
+        4.056,
+        4.901
+       ],
+       "longueur_cm": 0.845,
+       "epaisseur_cm": 1.65,
+       "r_in_cm": 0.75,
+       "cause": "bras.L"
+      }
+     ],
+     "min_cm": 1.65
+    }
+   },
+   "epaisseur_sous_bande_retenue_cm": 1.65,
+   "deficit_profondeur_cm": 0.0
+  },
+  "13": {
+   "d_min_pire": 3.3762,
+   "d_max_pire": 10.6856,
+   "angle_min": 34.0,
+   "angle_max": 145.0,
+   "compression": 0.684,
+   "n_plis": 14,
+   "profondeur_pli_cm": 0.424,
+   "longueur_developpee_cm": 11.8729,
+   "bande_lambda": [
+    -6.349,
+    -3.559
+   ],
+   "epaisseur_sous_bande": {
+    "bras.L": {
+     "cellules": [
+      {
+       "station_t": 0.8,
+       "t": [
+        0.758,
+        0.85
+       ],
+       "lambda": [
+        -6.349,
+        -3.935
+       ],
+       "longueur_cm": 2.414,
+       "epaisseur_cm": 3.9,
+       "r_in_cm": 0.2,
+       "cause": "avant_bras.L"
+      },
+      {
+       "station_t": 0.9,
+       "t": [
+        0.85,
+        0.8643
+       ],
+       "lambda": [
+        -3.935,
+        -3.559
+       ],
+       "longueur_cm": 0.376,
+       "epaisseur_cm": 3.2,
+       "r_in_cm": 1.15,
+       "cause": "silhouette"
+      }
+     ],
+     "min_cm": 3.2
+    },
+    "avant_bras.L": {
+     "cellules": [
+      {
+       "station_t": -0.2,
+       "t": [
+        -0.25,
+        -0.1563
+       ],
+       "lambda": [
+        -5.692,
+        -3.559
+       ],
+       "longueur_cm": 2.133,
+       "epaisseur_cm": null,
+       "r_in_cm": null,
+       "cause": "hors ossature"
+      },
+      {
+       "station_t": null,
+       "t": null,
+       "lambda": null,
+       "longueur_cm": 0.656,
+       "epaisseur_cm": null,
+       "r_in_cm": null,
+       "cause": "hors carte"
+      }
+     ],
+     "min_cm": null
+    }
+   },
+   "epaisseur_sous_bande_retenue_cm": 3.2,
+   "deficit_profondeur_cm": 0.0
+  }
+ },
+ "controle": {
+  "meridiens_vs_hybride_json": {
+   "3|4": [
+    11.23,
+    11.23
+   ],
+   "13|14": [
+    33.67,
+    33.67
+   ],
+   "4": [
+    0.0,
+    0.0
+   ],
+   "12": [
+    0.0,
+    0.0
+   ],
+   "0": [
+    86.25,
+    86.25
+   ],
+   "8": [
+    86.25,
+    86.25
+   ]
+  },
+  "P_requis_vs_hybride_json": {
+   "10": [
+    [
+     1.5842,
+     1.4414
+    ],
+    [
+     1.5842,
+     1.4414
+    ]
+   ],
+   "11": [
+    [
+     1.7627,
+     1.6198
+    ],
+    [
+     1.7627,
+     1.6198
+    ]
+   ],
+   "12": [
+    [
+     1.6419,
+     1.499
+    ],
+    [
+     1.6419,
+     1.499
+    ]
+   ]
+  },
+  "encadrement_vs_hybride_json": {
+   "10/bras.L": [
+    0.95,
+    0.95
+   ],
+   "10/avant_bras.L": [
+    0.0,
+    0.0
+   ],
+   "11/bras.L": [
+    1.95,
+    1.95
+   ],
+   "11/avant_bras.L": [
+    2.8,
+    2.8
+   ],
+   "12/bras.L": [
+    2.9,
+    2.9
+   ],
+   "12/avant_bras.L": [
+    0.9,
+    0.9
+   ]
+  },
+  "tout_concorde": true
+ },
+ "option_a_largeur_coude": {
+  "bras.L t=0.9": {
+   "r_medial_s4": 2.725,
+   "r_lateral_s12": 4.775,
+   "largeur_cm": 7.5
+  },
+  "bras.L t=1.0": {
+   "r_medial_s4": 2.675,
+   "r_lateral_s12": 5.175,
+   "largeur_cm": 7.85
+  },
+  "avant_bras.L t=0.2": {
+   "r_medial_s4": null,
+   "r_lateral_s12": null,
+   "largeur_cm": null
+  },
+  "avant_bras.L t=0.3": {
+   "r_medial_s4": null,
+   "r_lateral_s12": 4.475,
+   "largeur_cm": null
+  },
+  "avant_bras.L t=0.4": {
+   "r_medial_s4": null,
+   "r_lateral_s12": 4.025,
+   "largeur_cm": null
+  }
+ },
+ "option_b_meridiens_contre_omega_deg": {
+  "3|4": 11.23,
+  "13|14": 33.67,
+  "4": 0.0,
+  "12": 0.0,
+  "0": 86.25,
+  "8": 86.25,
+  "9|10": 56.07,
+  "12|13": 11.23
+ }
+}
