@@ -115,3 +115,42 @@ def test_verdict_volume():
     assert cd.verdict_volume(103.0, 100.0, 0.01)["verdict"] == "tenu"
     assert cd.verdict_volume(110.0, 100.0, 0.01)["verdict"] == "dépassé"
     assert cd.verdict_volume(100.0, 100.0, 0.06)["verdict"].startswith("non mesurable")
+
+
+# ------------------------------------------------------------------------------------------------ passe 2 : lissage
+def test_lissage_reduit_seulement_et_borne_la_pente():
+    lo = np.array([-10.0, -4.0, 4.0, -6.0, -9.0, -12.0])
+    hi = np.array([8.0, 6.0, 4.9, -3.5, 6.0, 7.0])
+    S = 9.0
+    lo2, hi2 = cd.lisser_bornes(lo, hi, S)
+    assert np.all(lo2 >= lo) and np.all(hi2 <= hi)                    # jamais élargie
+    for x in (lo2, hi2):
+        assert np.max(np.abs(np.roll(x, -1) - x)) <= S + 1e-12      # pente bornée, cercle compris
+    # un secteur déjà compatible n'est pas touché
+    assert lo2[0] == lo[0] and hi2[0] == hi[0]
+    # S assez grande : rien ne change
+    lo3, hi3 = cd.lisser_bornes(lo, hi, 100.0)
+    assert np.array_equal(lo3, lo) and np.array_equal(hi3, hi)
+
+
+def test_pente_min_faisable_bandes_disjointes():
+    lo = np.array([-10.0, -4.0, 4.0, -6.0, -9.0, -12.0])
+    hi = np.array([8.0, 6.0, 4.9, -3.5, 6.0, 7.0])
+    s, (i, j) = cd.pente_min_faisable(lo, hi)
+    assert (i, j) == (2, 3) and abs(s - 7.5) < 1e-12                  # 4,0 − (−3,5) sur un secteur
+    cd.lisser_bornes(lo, hi, s + 1e-6)
+    try:
+        cd.lisser_bornes(lo, hi, s - 1e-6)
+    except ValueError:
+        pass
+    else:
+        raise AssertionError("sous S*, une bande doit devenir vide")
+
+
+def test_pente_min_faisable_du_coude():
+    """La bande du pilote (zones_sous_couche.json) : les secteurs 12 et 13 sont disjoints de 7,615 cm."""
+    b = cd.bornes_bande(cd.anneau_publie(), cd.axe_proximal())
+    s, (i, j) = cd.pente_min_faisable(b["lo"], b["hi"])
+    assert (i, j) == (12, 13) and abs(s - 7.615) < 1e-3
+    lo2, hi2 = cd.lisser_bornes(b["lo"], b["hi"], cd.PENTE_LISSAGE_CM)
+    assert np.all(lo2 >= b["lo"]) and np.all(hi2 <= b["hi"])
