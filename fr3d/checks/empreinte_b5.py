@@ -78,6 +78,8 @@ PASSES_SOUS_COUCHE = {
     "fr3d/articulations/sous_couche_coude.json": "fr3d/blender/sous_couche.py",
     # passe 2 du coude (§ 9.4) : relue des sorties de sous_couche.py (même scène, B5 monté), assemblée sans Blender
     "fr3d/articulations/sous_couche_coude_p2.json": "fr3d/blender/sous_couche_p2.py",
+    # passe 3 du coude (§ 9.5) : relue de la repasse de la passe 2 (même scène, B5 monté), assemblée sans Blender
+    "fr3d/articulations/sous_couche_coude_p3.json": "fr3d/blender/sous_couche_p3.py",
 }
 
 # FR3DV2-31 : échecs attendus NOMMÉS — un artefact calculé avant la pose de l'empreinte n'a pas de `parametres.B5`.

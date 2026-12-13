@@ -1,0 +1,1780 @@
+{
+ "ticket": "FR3DV2-24",
+ "phase": "2 — passe Blender, passe 3 du coude (recul des pièces, écrasement du pli)",
+ "zone": "coude.L",
+ "base": "5e2413e (passe 2 rebasée sur main a498d87)",
+ "section": "§ 9.5 de docs/FR3DV2-24-sous-couche.md",
+ "script": "fr3d/blender/sous_couche_p3.py",
+ "module": "fr3d/checks/sous_couche_recul.py",
+ "parametres": {
+  "B5": {
+   "longueur_main": 18.1831,
+   "debut_paume": 2.7,
+   "epaisseur_paume": 1.2,
+   "pli_paume_cm": 0.3,
+   "rayon_thenar_cm": 0.35,
+   "thenar_debut_mc": 0.25,
+   "thenar_fraction_mc": 0.5,
+   "chanfrein_paume_u_cm": 1.45,
+   "chanfrein_paume_v_cm": 1.5,
+   "entraxe_doigts": 1.75,
+   "rayon_mc": 0.28,
+   "rayons": [
+    0.28,
+    0.25,
+    0.22
+   ],
+   "charniere": {
+    "rayon_axe": 0.1,
+    "jeu_radial": 0.03,
+    "jeu_axial": 0.05,
+    "rayon_tenon": 0.3,
+    "largeur_tenon": 0.6,
+    "epaisseur_joue": 0.2,
+    "depassement_axe": 0.05,
+    "rayon_pont": 0.28,
+    "rayon_bec": 0.1
+   },
+   "butee_flexion": [
+    [
+     "mcp",
+     90.5
+    ],
+    [
+     "ipp",
+     100.5
+    ],
+    [
+     "ipd",
+     70.5
+    ]
+   ],
+   "butee_extension_deg": 0.5,
+   "cmc": [
+    2.0,
+    -3.7,
+    1.0
+   ],
+   "angle_pouce_repos_deg": 60.0,
+   "inclinaison_flexion_pouce_deg": 45.0,
+   "rayon_axe_cmc": 0.18,
+   "rayon_manchon_cmc": 0.4,
+   "longueur_manchon_cmc": 1.0,
+   "butee_pouce": [
+    [
+     "pouce_mcp",
+     60.5
+    ],
+    [
+     "pouce_ip",
+     80.5
+    ]
+   ],
+   "pouce_neutre_radial_deg": 31.7,
+   "pouce_neutre_palmaire_deg": 22.3,
+   "butees_cmc": [
+    [
+     "flexion",
+     35.0
+    ],
+    [
+     "extension",
+     18.0
+    ],
+    [
+     "abduction",
+     43.0
+    ],
+    [
+     "adduction",
+     17.0
+    ]
+   ],
+   "butees_cmc5": [
+    [
+     "flexion",
+     14.67
+    ],
+    [
+     "rotation",
+     27.3
+    ],
+    [
+     "abduction",
+     4.12
+    ]
+   ],
+   "butee_rotation_axiale_deg": null,
+   "axe_crisco_fe": [
+    117.0,
+    21.0,
+    [
+     -2.1,
+     3.1,
+     0.0
+    ]
+   ],
+   "axe_crisco_aa": [
+    -4.0,
+    -25.0,
+    [
+     0.0,
+     -9.2,
+     -0.6
+    ]
+   ],
+   "trapeze_torsion_deg": 0.0,
+   "longueur_main_axes_crisco": 18.1831,
+   "cmc_torsion_deg": -100.0,
+   "cmc_decalage_rel": 0.238,
+   "cmc_aa_depuis_base_rel": 0.125,
+   "pouce_orientation_axiale_deg": 21.0,
+   "butees_ecartement": [
+    [
+     "index",
+     20.0
+    ],
+    [
+     "majeur",
+     10.0
+    ],
+    [
+     "annulaire",
+     15.0
+    ],
+    [
+     "auriculaire",
+     20.0
+    ]
+   ],
+   "facteurs_doigts": [
+    [
+     "auriculaire",
+     1.078172
+    ]
+   ],
+   "conges_joues": [
+    [
+     "annulaire_ipp",
+     0.2
+    ],
+    [
+     "annulaire_mcp",
+     0.2
+    ],
+    [
+     "auriculaire_mcp",
+     0.2
+    ],
+    [
+     "index_ipp",
+     0.2
+    ],
+    [
+     "index_mcp",
+     0.2
+    ],
+    [
+     "majeur_ipp",
+     0.2
+    ],
+    [
+     "majeur_mcp",
+     0.2
+    ],
+    [
+     "pouce_ip",
+     0.2
+    ]
+   ],
+   "echelles_charnieres": [
+    [
+     "annulaire_ipp",
+     0.74
+    ],
+    [
+     "annulaire_mcp",
+     0.87
+    ],
+    [
+     "auriculaire_mcp",
+     0.87
+    ],
+    [
+     "index_ipp",
+     0.74
+    ],
+    [
+     "majeur_ipp",
+     0.81
+    ],
+    [
+     "pouce_ip",
+     0.82
+    ]
+   ],
+   "charniere_compacte": {
+    "rayon_axe": 0.05,
+    "jeu_radial": 0.03,
+    "jeu_axial": 0.03,
+    "largeur_lame": 0.1,
+    "epaisseur_joue": 0.1,
+    "paroi_joue": 0.1,
+    "jeu_phalange": 0.03,
+    "entree_phalange": 0.02,
+    "rayon_pont": 0.05,
+    "rayon_bec": 0.05,
+    "angle_pont_deg": 35.0,
+    "depassement_axe": 0.0
+   },
+   "charnieres_compactes": [
+    [
+     "annulaire_ipd",
+     true
+    ],
+    [
+     "auriculaire_ipd",
+     true
+    ],
+    [
+     "auriculaire_ipp",
+     true
+    ],
+    [
+     "index_ipd",
+     true
+    ],
+    [
+     "majeur_ipd",
+     true
+    ]
+   ],
+   "segments": 16,
+   "retraits_phalanges": [
+    [
+     "annulaire_ipp/laterale",
+     0.021
+    ],
+    [
+     "annulaire_mcp/laterale",
+     0.0055
+    ],
+    [
+     "auriculaire_ipp/palmaire",
+     0.0219
+    ],
+    [
+     "auriculaire_mcp/laterale",
+     0.0055
+    ],
+    [
+     "index_ipp/laterale",
+     0.021
+    ]
+   ],
+   "jeu_minimal_cm": 0.03,
+   "couplage": {
+    "ipd_ipp": 0.7,
+    "mcp_ipp": 0.9,
+    "ip_mcp_pouce": 1.3333333333333333
+   }
+  }
+ },
+ "regle": {
+  "e_min_cm": 0.21,
+  "porte_surface_pct": 25.0,
+  "porte_ecrasement_pct": 60.0,
+  "flexion_forte_deg": 130.0
+ },
+ "passe_relue": {
+  "maillage_sommets": {
+   "total": 2438,
+   "zone": 2067,
+   "bande_avant_bras.L": 95,
+   "bande_bras.L": 276
+  },
+  "poses": 105,
+  "plus_la_reference": true,
+  "note": "la repasse de la passe 2 (maillage publié, ossature publiée) ; aucune pièce n'étant reculée, la repasse Blender des 105 poses redonnerait la passe 2 bit pour bit"
+ },
+ "decision": {
+  "portes": {
+   "surface_25_pct": {
+    "pieces_qui_la_franchissent": [
+     "FR2_sq_coude_fut_avant_bras.L"
+    ],
+    "lecture": "même la borne inférieure (tout rétrécissement) dépasse 25 %"
+   },
+   "ecrasement_60_pct_ou_os_traverse": {
+    "franchie": true,
+    "os_traverse": true,
+    "ecrasement_max_pct": 161.5,
+    "sans_le_fut": {
+     "os_traverse": true,
+     "ecrasement_max_pct": 161.5
+    }
+   }
+  },
+  "tronc": {
+   "D13_chest": {
+    "contact_aux_poses_de_grille_k2_k3": 0,
+    "applique": false,
+    "pourquoi": "contact aux seules poses de la table (aucune pose de grille k2/k3) : champ de l'épaule / de l'aisselle (phase 4), arbitrage de Pepper ; le coût est rendu"
+   },
+   "FR2_sq_lombaire_r3_plateau": {
+    "contact_aux_poses_de_grille_k2_k3": 0,
+    "applique": false,
+    "pourquoi": "contact aux seules poses de la table (aucune pose de grille k2/k3) : champ de l'épaule / de l'aisselle (phase 4), arbitrage de Pepper ; le coût est rendu"
+   }
+  },
+  "humerus": {
+   "applique": false,
+   "pourquoi": "géométrie de l'humérus : dette FR3DV2-38, hors de cette passe (décision de Pepper)"
+  },
+  "arret": "porte des 25 % : FR2_sq_coude_fut_avant_bras.L 36.02 % au moins ; porte de l'écrasement : os traversé au pli en flexion forte (écrasement max 161.5 %) — arrêt, retour à Pepper avant toute autre option, aucune publication",
+  "recul_applique": false
+ },
+ "pieces": {
+  "FR2_sq_coude_fut_avant_bras.L": {
+   "role": "coude",
+   "site": "avant_bras.L",
+   "aire_de_la_piece_cm2": 50.147,
+   "sommets_sous_e_min": 119,
+   "sommets": [
+    1158,
+    1166,
+    1167,
+    1168,
+    1169,
+    1170,
+    1174,
+    1175,
+    1176,
+    1177,
+    1241,
+    1247,
+    1479,
+    1480,
+    1486,
+    1490,
+    1491,
+    1492,
+    1497,
+    1498,
+    1499,
+    1507,
+    1509,
+    1510,
+    1511,
+    1512,
+    1522,
+    1523,
+    1524,
+    1525,
+    1526,
+    1533,
+    1534,
+    1535,
+    1536,
+    1537,
+    1538,
+    1539,
+    1540,
+    1541,
+    1542,
+    1543,
+    1544,
+    1545,
+    1546,
+    1547,
+    1548,
+    1549,
+    1550,
+    1551,
+    1552,
+    1553,
+    1554,
+    1559,
+    1560,
+    1561,
+    1562,
+    1563,
+    1564,
+    1570,
+    1571,
+    1572,
+    1573,
+    1574,
+    1575,
+    1576,
+    1577,
+    1578,
+    1579,
+    1581,
+    1582,
+    1583,
+    1584,
+    1585,
+    1586,
+    1587,
+    1588,
+    1589,
+    1590,
+    1591,
+    1592,
+    1593,
+    1594,
+    1595,
+    1596,
+    1597,
+    1598,
+    1601,
+    1602,
+    1603,
+    1604,
+    1605,
+    1606,
+    1611,
+    1612,
+    1613,
+    1614,
+    1620,
+    1621,
+    1668,
+    1672,
+    2131,
+    2132,
+    2133,
+    2137,
+    2138,
+    2139,
+    2140,
+    2141,
+    2142,
+    2148,
+    2149,
+    2150,
+    2151,
+    2186,
+    2187,
+    2188,
+    2189,
+    2196
+   ],
+   "a_la_pose_du_pire_cas_du_manchon": {
+    "pose": "k3_00049",
+    "sommets_sous_e_min": 44
+   },
+   "composantes": [
+    0
+   ],
+   "M2_min_cm": -0.7544,
+   "pose_du_min": "k3_00049",
+   "sommet_du_min": 1536,
+   "poses": 68,
+   "par_origine": {
+    "grille_niveau_2": {
+     "poses": [
+      "k2_00008",
+      "k2_00016",
+      "k2_00024",
+      "k2_00009",
+      "k2_00025",
+      "k2_00026",
+      "k2_00027",
+      "k2_00028",
+      "k2_00005",
+      "k2_00013",
+      "k2_00029",
+      "k2_00006",
+      "k2_00014",
+      "k2_00022",
+      "k2_00030",
+      "k2_00007",
+      "k2_00015",
+      "k2_00023"
+     ],
+     "sommets": 118,
+     "M2_min_cm": -0.7412
+    },
+    "grille_niveau_3": {
+     "poses": [
+      "k3_00009",
+      "k3_00025",
+      "k3_00041",
+      "k3_00049",
+      "k3_00057",
+      "k3_00026",
+      "k3_00042",
+      "k3_00050",
+      "k3_00058",
+      "k3_00027",
+      "k3_00043",
+      "k3_00051",
+      "k3_00028",
+      "k3_00044",
+      "k3_00052",
+      "k3_00005",
+      "k3_00013",
+      "k3_00029",
+      "k3_00045",
+      "k3_00053",
+      "k3_00006",
+      "k3_00014",
+      "k3_00022",
+      "k3_00030",
+      "k3_00046",
+      "k3_00054",
+      "k3_00007",
+      "k3_00015",
+      "k3_00023",
+      "k3_00047",
+      "k3_00055",
+      "k3_00008",
+      "k3_00016",
+      "k3_00024",
+      "k3_00048",
+      "k3_00056"
+     ],
+     "sommets": 119,
+     "M2_min_cm": -0.7544
+    },
+    "table": {
+     "poses": [
+      "table_006",
+      "table_014",
+      "table_007",
+      "table_000",
+      "table_008",
+      "table_001",
+      "table_009",
+      "table_002",
+      "table_010",
+      "table_003",
+      "table_011",
+      "table_012",
+      "table_005",
+      "table_013"
+     ],
+     "sommets": 85,
+     "M2_min_cm": -0.6946
+    }
+   },
+   "contact_aux_poses_de_grille_k2_k3": 54,
+   "mouvements_des_poses_de_table": [
+    "abduction+rotation_externe",
+    "extension",
+    "extension+inclinaison_radiale",
+    "flexion",
+    "flexion+inclinaison_cubitale",
+    "flexion+pronation",
+    "flexion+rotation_interne",
+    "inclinaison_cubitale",
+    "inclinaison_radiale",
+    "pronation",
+    "rotation_externe",
+    "rotation_interne",
+    "supination"
+   ],
+   "cout_du_recul": {
+    "borne_inferieure": {
+     "surface_perdue_cm2": 18.063,
+     "surface_perdue_pct": 36.02,
+     "triangles_touches": 64,
+     "sommets_des_triangles_touches": 64,
+     "lecture": "surface de la pièce à moins de e_min de la nappe posée à l'une des poses : perdue par TOUT rétrécissement"
+    },
+    "coupe_plane_le_long_du_pli_anterieur": {
+     "surface_perdue_cm2": 50.147,
+     "surface_perdue_pct": 100.0,
+     "profondeur_du_recul_cm": 2.0031,
+     "sommets_qui_bougent": 66,
+     "sommets_de_la_piece": 66,
+     "direction_monde": [
+      -0.1423,
+      -0.9654,
+      0.2186
+     ],
+     "angle_au_pli_anterieur_deg": 0.0,
+     "plan_repere_piece": {
+      "normale": [
+       0.0011,
+       -1.0,
+       0.0003
+      ],
+      "c": 5.4596
+     }
+    },
+    "coupe_plane_la_moins_couteuse": {
+     "surface_perdue_cm2": 30.244,
+     "surface_perdue_pct": 60.31,
+     "profondeur_du_recul_cm": 5.2968,
+     "sommets_qui_bougent": 33,
+     "sommets_de_la_piece": 66,
+     "direction_monde": [
+      -0.3441,
+      -0.2007,
+      0.9172
+     ],
+     "angle_au_pli_anterieur_deg": 63.7,
+     "plan_repere_piece": {
+      "normale": [
+       -0.0221,
+       -0.443,
+       0.8962
+      ],
+      "c": 88.0646
+     }
+    },
+    "profondeur_necessaire_cm": 0.9644
+   },
+   "porte_25_pct": {
+    "franchie": true,
+    "chiffre_retenu": "borne inférieure (le plus favorable au recul)"
+   }
+  },
+  "FR2_sq_coude_joue_mediale.L": {
+   "role": "coude",
+   "site": "bras.L",
+   "aire_de_la_piece_cm2": 30.313,
+   "sommets_sous_e_min": 21,
+   "sommets": [
+    1295,
+    1297,
+    1301,
+    1305,
+    1306,
+    1309,
+    1310,
+    1311,
+    1312,
+    1313,
+    1314,
+    1407,
+    1893,
+    1895,
+    1896,
+    1904,
+    1905,
+    1944,
+    1945,
+    1954,
+    1955
+   ],
+   "a_la_pose_du_pire_cas_du_manchon": {
+    "pose": "k3_00049",
+    "sommets_sous_e_min": 21
+   },
+   "composantes": [
+    0
+   ],
+   "M2_min_cm": -0.0972,
+   "pose_du_min": "k3_00017",
+   "sommet_du_min": 1944,
+   "poses": 106,
+   "par_origine": {
+    "grille_niveau_2": {
+     "poses": [
+      "k2_00000",
+      "k2_00008",
+      "k2_00016",
+      "k2_00024",
+      "k2_00001",
+      "k2_00009",
+      "k2_00017",
+      "k2_00025",
+      "k2_00002",
+      "k2_00010",
+      "k2_00018",
+      "k2_00026",
+      "k2_00003",
+      "k2_00011",
+      "k2_00019",
+      "k2_00027",
+      "k2_00004",
+      "k2_00012",
+      "k2_00020",
+      "k2_00028",
+      "k2_00005",
+      "k2_00013",
+      "k2_00021",
+      "k2_00029",
+      "k2_00006",
+      "k2_00014",
+      "k2_00022",
+      "k2_00030",
+      "k2_00007",
+      "k2_00015",
+      "k2_00023"
+     ],
+     "sommets": 21,
+     "M2_min_cm": -0.0972
+    },
+    "grille_niveau_3": {
+     "poses": [
+      "k3_00001",
+      "k3_00009",
+      "k3_00017",
+      "k3_00025",
+      "k3_00033",
+      "k3_00041",
+      "k3_00049",
+      "k3_00057",
+      "k3_00002",
+      "k3_00010",
+      "k3_00018",
+      "k3_00026",
+      "k3_00034",
+      "k3_00042",
+      "k3_00050",
+      "k3_00058",
+      "k3_00003",
+      "k3_00011",
+      "k3_00019",
+      "k3_00027",
+      "k3_00035",
+      "k3_00043",
+      "k3_00051",
+      "k3_00004",
+      "k3_00012",
+      "k3_00020",
+      "k3_00028",
+      "k3_00036",
+      "k3_00044",
+      "k3_00052",
+      "k3_00005",
+      "k3_00013",
+      "k3_00021",
+      "k3_00029",
+      "k3_00037",
+      "k3_00045",
+      "k3_00053",
+      "k3_00006",
+      "k3_00014",
+      "k3_00022",
+      "k3_00030",
+      "k3_00038",
+      "k3_00046",
+      "k3_00054",
+      "k3_00007",
+      "k3_00015",
+      "k3_00023",
+      "k3_00031",
+      "k3_00039",
+      "k3_00047",
+      "k3_00055",
+      "k3_00000",
+      "k3_00008",
+      "k3_00016",
+      "k3_00024",
+      "k3_00032",
+      "k3_00040",
+      "k3_00048",
+      "k3_00056"
+     ],
+     "sommets": 21,
+     "M2_min_cm": -0.0972
+    },
+    "table": {
+     "poses": [
+      "table_006",
+      "table_014",
+      "table_007",
+      "table_000",
+      "table_008",
+      "table_001",
+      "table_009",
+      "table_002",
+      "table_010",
+      "table_003",
+      "table_011",
+      "table_004",
+      "table_012",
+      "table_005",
+      "table_013"
+     ],
+     "sommets": 21,
+     "M2_min_cm": -0.0967
+    },
+    "reference": {
+     "poses": [
+      "reference"
+     ],
+     "sommets": 21,
+     "M2_min_cm": -0.0961
+    }
+   },
+   "contact_aux_poses_de_grille_k2_k3": 90,
+   "mouvements_des_poses_de_table": [
+    "abduction+rotation_externe",
+    "extension",
+    "extension+inclinaison_radiale",
+    "flexion",
+    "flexion+inclinaison_cubitale",
+    "flexion+pronation",
+    "flexion+rotation_interne",
+    "hyperextension",
+    "inclinaison_cubitale",
+    "inclinaison_radiale",
+    "pronation",
+    "rotation_externe",
+    "rotation_interne",
+    "supination"
+   ],
+   "cout_du_recul": {
+    "borne_inferieure": {
+     "surface_perdue_cm2": 3.484,
+     "surface_perdue_pct": 11.49,
+     "triangles_touches": 122,
+     "sommets_des_triangles_touches": 97,
+     "lecture": "surface de la pièce à moins de e_min de la nappe posée à l'une des poses : perdue par TOUT rétrécissement"
+    },
+    "coupe_plane_le_long_du_pli_anterieur": {
+     "surface_perdue_cm2": 30.313,
+     "surface_perdue_pct": 100.0,
+     "profondeur_du_recul_cm": 3.9835,
+     "sommets_qui_bougent": 256,
+     "sommets_de_la_piece": 256,
+     "direction_monde": [
+      -0.1423,
+      -0.9654,
+      0.2186
+     ],
+     "angle_au_pli_anterieur_deg": 0.0,
+     "plan_repere_piece": {
+      "normale": [
+       -0.0559,
+       -0.9563,
+       0.287
+      ],
+      "c": 32.5211
+     }
+    },
+    "coupe_plane_la_moins_couteuse": {
+     "surface_perdue_cm2": 15.736,
+     "surface_perdue_pct": 51.91,
+     "profondeur_du_recul_cm": 0.5974,
+     "sommets_qui_bougent": 128,
+     "sommets_de_la_piece": 256,
+     "direction_monde": [
+      -0.8348,
+      0.0771,
+      -0.5451
+     ],
+     "angle_au_pli_anterieur_deg": 94.3,
+     "plan_repere_piece": {
+      "normale": [
+       -0.9636,
+       0.0562,
+       -0.2612
+      ],
+      "c": -38.6511
+     }
+    },
+    "profondeur_necessaire_cm": 0.3072
+   },
+   "porte_25_pct": {
+    "franchie": false,
+    "chiffre_retenu": "borne inférieure (le plus favorable au recul)"
+   }
+  },
+  "D13_upper_arm.L": {
+   "role": "coude",
+   "site": "bras.L",
+   "aire_de_la_piece_cm2": 316.636,
+   "sommets_sous_e_min": 10,
+   "sommets": [
+    1249,
+    1250,
+    1251,
+    1252,
+    1254,
+    1255,
+    1256,
+    1257,
+    1258,
+    1260
+   ],
+   "a_la_pose_du_pire_cas_du_manchon": {
+    "pose": "k3_00049",
+    "sommets_sous_e_min": 10
+   },
+   "composantes": [
+    0
+   ],
+   "M2_min_cm": -0.2296,
+   "pose_du_min": "table_000",
+   "sommet_du_min": 1252,
+   "poses": 106,
+   "par_origine": {
+    "grille_niveau_2": {
+     "poses": [
+      "k2_00000",
+      "k2_00008",
+      "k2_00016",
+      "k2_00024",
+      "k2_00001",
+      "k2_00009",
+      "k2_00017",
+      "k2_00025",
+      "k2_00002",
+      "k2_00010",
+      "k2_00018",
+      "k2_00026",
+      "k2_00003",
+      "k2_00011",
+      "k2_00019",
+      "k2_00027",
+      "k2_00004",
+      "k2_00012",
+      "k2_00020",
+      "k2_00028",
+      "k2_00005",
+      "k2_00013",
+      "k2_00021",
+      "k2_00029",
+      "k2_00006",
+      "k2_00014",
+      "k2_00022",
+      "k2_00030",
+      "k2_00007",
+      "k2_00015",
+      "k2_00023"
+     ],
+     "sommets": 10,
+     "M2_min_cm": -0.2296
+    },
+    "grille_niveau_3": {
+     "poses": [
+      "k3_00001",
+      "k3_00009",
+      "k3_00017",
+      "k3_00025",
+      "k3_00033",
+      "k3_00041",
+      "k3_00049",
+      "k3_00057",
+      "k3_00002",
+      "k3_00010",
+      "k3_00018",
+      "k3_00026",
+      "k3_00034",
+      "k3_00042",
+      "k3_00050",
+      "k3_00058",
+      "k3_00003",
+      "k3_00011",
+      "k3_00019",
+      "k3_00027",
+      "k3_00035",
+      "k3_00043",
+      "k3_00051",
+      "k3_00004",
+      "k3_00012",
+      "k3_00020",
+      "k3_00028",
+      "k3_00036",
+      "k3_00044",
+      "k3_00052",
+      "k3_00005",
+      "k3_00013",
+      "k3_00021",
+      "k3_00029",
+      "k3_00037",
+      "k3_00045",
+      "k3_00053",
+      "k3_00006",
+      "k3_00014",
+      "k3_00022",
+      "k3_00030",
+      "k3_00038",
+      "k3_00046",
+      "k3_00054",
+      "k3_00007",
+      "k3_00015",
+      "k3_00023",
+      "k3_00031",
+      "k3_00039",
+      "k3_00047",
+      "k3_00055",
+      "k3_00000",
+      "k3_00008",
+      "k3_00016",
+      "k3_00024",
+      "k3_00032",
+      "k3_00040",
+      "k3_00048",
+      "k3_00056"
+     ],
+     "sommets": 10,
+     "M2_min_cm": -0.2296
+    },
+    "table": {
+     "poses": [
+      "table_006",
+      "table_014",
+      "table_007",
+      "table_000",
+      "table_008",
+      "table_001",
+      "table_009",
+      "table_002",
+      "table_010",
+      "table_003",
+      "table_011",
+      "table_004",
+      "table_012",
+      "table_005",
+      "table_013"
+     ],
+     "sommets": 10,
+     "M2_min_cm": -0.2296
+    },
+    "reference": {
+     "poses": [
+      "reference"
+     ],
+     "sommets": 10,
+     "M2_min_cm": -0.2296
+    }
+   },
+   "contact_aux_poses_de_grille_k2_k3": 90,
+   "mouvements_des_poses_de_table": [
+    "abduction+rotation_externe",
+    "extension",
+    "extension+inclinaison_radiale",
+    "flexion",
+    "flexion+inclinaison_cubitale",
+    "flexion+pronation",
+    "flexion+rotation_interne",
+    "hyperextension",
+    "inclinaison_cubitale",
+    "inclinaison_radiale",
+    "pronation",
+    "rotation_externe",
+    "rotation_interne",
+    "supination"
+   ],
+   "cout_du_recul": {
+    "borne_inferieure": {
+     "surface_perdue_cm2": 1.205,
+     "surface_perdue_pct": 0.38,
+     "triangles_touches": 5,
+     "sommets_des_triangles_touches": 7,
+     "lecture": "surface de la pièce à moins de e_min de la nappe posée à l'une des poses : perdue par TOUT rétrécissement"
+    },
+    "coupe_plane_le_long_du_pli_anterieur": {
+     "surface_perdue_cm2": 104.335,
+     "surface_perdue_pct": 32.95,
+     "profondeur_du_recul_cm": 3.9031,
+     "sommets_qui_bougent": 342,
+     "sommets_de_la_piece": 973,
+     "direction_monde": [
+      -0.1423,
+      -0.9654,
+      0.2186
+     ],
+     "angle_au_pli_anterieur_deg": 0.0,
+     "plan_repere_piece": {
+      "normale": [
+       -0.0559,
+       -0.9563,
+       0.287
+      ],
+      "c": 40.0344
+     }
+    },
+    "coupe_plane_la_moins_couteuse": {
+     "surface_perdue_cm2": 23.362,
+     "surface_perdue_pct": 7.38,
+     "profondeur_du_recul_cm": 1.1723,
+     "sommets_qui_bougent": 17,
+     "sommets_de_la_piece": 973,
+     "direction_monde": [
+      -0.0543,
+      -0.7284,
+      -0.683
+     ],
+     "angle_au_pli_anterieur_deg": 55.8,
+     "plan_repere_piece": {
+      "normale": [
+       -0.2549,
+       -0.7541,
+       -0.6053
+      ],
+      "c": -64.6114
+     }
+    },
+    "profondeur_necessaire_cm": 0.4396
+   },
+   "porte_25_pct": {
+    "franchie": false,
+    "chiffre_retenu": "borne inférieure (le plus favorable au recul)"
+   }
+  },
+  "D13_chest": {
+   "role": "tronc (plaque du thorax, composante 1)",
+   "site": "thorax",
+   "aire_de_la_piece_cm2": 1357.898,
+   "sommets_sous_e_min": 681,
+   "a_la_pose_du_pire_cas_du_manchon": {
+    "pose": "k3_00049",
+    "sommets_sous_e_min": 0
+   },
+   "composantes": [
+    1
+   ],
+   "M2_min_cm": -1.794,
+   "pose_du_min": "table_002",
+   "sommet_du_min": 138,
+   "poses": 14,
+   "par_origine": {
+    "table": {
+     "poses": [
+      "table_006",
+      "table_014",
+      "table_007",
+      "table_000",
+      "table_008",
+      "table_001",
+      "table_009",
+      "table_002",
+      "table_010",
+      "table_011",
+      "table_004",
+      "table_012",
+      "table_005",
+      "table_013"
+     ],
+     "sommets": 681,
+     "M2_min_cm": -1.794
+    }
+   },
+   "contact_aux_poses_de_grille_k2_k3": 0,
+   "mouvements_des_poses_de_table": [
+    "abduction+rotation_externe",
+    "extension",
+    "extension+inclinaison_radiale",
+    "flexion",
+    "flexion+inclinaison_cubitale",
+    "flexion+pronation",
+    "flexion+rotation_interne",
+    "hyperextension",
+    "inclinaison_cubitale",
+    "inclinaison_radiale",
+    "pronation",
+    "rotation_interne",
+    "supination"
+   ],
+   "cout_du_recul": {
+    "borne_inferieure": {
+     "surface_perdue_cm2": 35.865,
+     "surface_perdue_pct": 2.64,
+     "triangles_touches": 315,
+     "sommets_des_triangles_touches": 268,
+     "lecture": "surface de la pièce à moins de e_min de la nappe posée à l'une des poses : perdue par TOUT rétrécissement"
+    },
+    "coupe_plane_le_long_du_pli_anterieur": {
+     "surface_perdue_cm2": 1349.3,
+     "surface_perdue_pct": 99.37,
+     "profondeur_du_recul_cm": 12.4609,
+     "sommets_qui_bougent": 14728,
+     "sommets_de_la_piece": 14755,
+     "direction_monde": [
+      -0.1423,
+      -0.9654,
+      0.2186
+     ],
+     "angle_au_pli_anterieur_deg": 0.0,
+     "plan_repere_piece": {
+      "normale": [
+       -0.1423,
+       -0.9654,
+       0.2186
+      ],
+      "c": 26.951
+     }
+    },
+    "coupe_plane_la_moins_couteuse": {
+     "surface_perdue_cm2": 1115.456,
+     "surface_perdue_pct": 82.15,
+     "profondeur_du_recul_cm": 22.7709,
+     "sommets_qui_bougent": 11717,
+     "sommets_de_la_piece": 14755,
+     "direction_monde": [
+      0.4245,
+      0.2869,
+      0.8588
+     ],
+     "angle_au_pli_anterieur_deg": 98.6,
+     "plan_repere_piece": {
+      "normale": [
+       0.4245,
+       0.2869,
+       0.8588
+      ],
+      "c": 94.4777
+     }
+    },
+    "profondeur_necessaire_cm": 2.004
+   },
+   "porte_25_pct": {
+    "franchie": false,
+    "chiffre_retenu": "borne inférieure (le plus favorable au recul)"
+   }
+  },
+  "FR2_sq_lombaire_r3_plateau": {
+   "role": "tronc (plaque du flanc, composante 2)",
+   "site": "lombaire_2",
+   "aire_de_la_piece_cm2": 41.189,
+   "sommets_sous_e_min": 3,
+   "sommets": [
+    994,
+    1146,
+    1147
+   ],
+   "a_la_pose_du_pire_cas_du_manchon": {
+    "pose": "k3_00049",
+    "sommets_sous_e_min": 0
+   },
+   "composantes": [
+    2
+   ],
+   "M2_min_cm": -0.0085,
+   "pose_du_min": "table_006",
+   "sommet_du_min": 1147,
+   "poses": 11,
+   "par_origine": {
+    "table": {
+     "poses": [
+      "table_006",
+      "table_014",
+      "table_007",
+      "table_008",
+      "table_009",
+      "table_010",
+      "table_011",
+      "table_004",
+      "table_012",
+      "table_005",
+      "table_013"
+     ],
+     "sommets": 3,
+     "M2_min_cm": -0.0085
+    }
+   },
+   "contact_aux_poses_de_grille_k2_k3": 0,
+   "mouvements_des_poses_de_table": [
+    "extension",
+    "extension+inclinaison_radiale",
+    "flexion",
+    "flexion+inclinaison_cubitale",
+    "flexion+pronation",
+    "hyperextension",
+    "inclinaison_cubitale",
+    "inclinaison_radiale",
+    "pronation",
+    "supination"
+   ],
+   "cout_du_recul": {
+    "borne_inferieure": {
+     "surface_perdue_cm2": 0.495,
+     "surface_perdue_pct": 1.2,
+     "triangles_touches": 17,
+     "sommets_des_triangles_touches": 14,
+     "lecture": "surface de la pièce à moins de e_min de la nappe posée à l'une des poses : perdue par TOUT rétrécissement"
+    },
+    "coupe_plane_le_long_du_pli_anterieur": {
+     "surface_perdue_cm2": 29.844,
+     "surface_perdue_pct": 72.46,
+     "profondeur_du_recul_cm": 3.2519,
+     "sommets_qui_bougent": 82,
+     "sommets_de_la_piece": 130,
+     "direction_monde": [
+      -0.1423,
+      -0.9654,
+      0.2186
+     ],
+     "angle_au_pli_anterieur_deg": 0.0,
+     "plan_repere_piece": {
+      "normale": [
+       -0.1423,
+       -0.9654,
+       0.2186
+      ],
+      "c": 29.225
+     }
+    },
+    "coupe_plane_la_moins_couteuse": {
+     "surface_perdue_cm2": 1.487,
+     "surface_perdue_pct": 3.61,
+     "profondeur_du_recul_cm": 0.2469,
+     "sommets_qui_bougent": 18,
+     "sommets_de_la_piece": 130,
+     "direction_monde": [
+      0.9898,
+      0.1237,
+      -0.0708
+     ],
+     "angle_au_pli_anterieur_deg": 106.0,
+     "plan_repere_piece": {
+      "normale": [
+       0.9898,
+       0.1237,
+       -0.0708
+      ],
+      "c": -5.8589
+     }
+    },
+    "profondeur_necessaire_cm": 0.2185
+   },
+   "porte_25_pct": {
+    "franchie": false,
+    "chiffre_retenu": "borne inférieure (le plus favorable au recul)"
+   }
+  }
+ },
+ "pli_anterieur": {
+  "secteurs": [
+   14,
+   15,
+   0,
+   1,
+   2
+  ],
+  "definition": "secteurs du manchon dont le centre est à 45° au plus de la direction du pli antérieur (vitesse de l'avant-bras quand B3 fléchit, normale à l'avant-bras, monde, référence)",
+  "direction_du_pli_monde": [
+   -0.1423,
+   -0.9654,
+   0.2186
+  ],
+  "angle_de_chaque_secteur_deg": {
+   "s0": 1.4,
+   "s1": 21.7,
+   "s2": 44.5,
+   "s3": 67.7,
+   "s4": 90.6,
+   "s5": 113.0,
+   "s6": 134.9,
+   "s7": 157.6,
+   "s8": 179.3,
+   "s9": 156.9,
+   "s10": 135.0,
+   "s11": 112.6,
+   "s12": 88.9,
+   "s13": 66.0,
+   "s14": 44.1,
+   "s15": 22.6
+  },
+  "sommets": 704,
+  "part_du_manchon_pct": 54.9,
+  "part_de_la_nappe_pct": 28.9,
+  "sommets_du_manchon": 1283,
+  "flexion_forte_deg": 130.0,
+  "poses_de_flexion_forte": [
+   "k2_00016",
+   "k3_00009",
+   "k3_00057",
+   "table_006",
+   "k2_00009",
+   "k3_00058",
+   "k3_00030",
+   "k2_00030",
+   "k3_00016",
+   "k3_00056",
+   "table_005"
+  ],
+  "epaisseur": "épaisseur de la couche = son dégagement au rigide (§ 2.1) : t0 = M2 du sommet à la référence, t = M2 à la pose ; écrasement = 1 − t / t0 (> 100 % : la peau est dans la pièce)",
+  "os_au_repos_exclus": {
+   "sommets": 17,
+   "lecture": "t0 < e_min à la référence : l'ossature sort déjà de la silhouette (§ 2.4), l'écrasement n'y a pas de sens ; comptés à part"
+  },
+  "avec_l_ossature_publiee": {
+   "carte_pct_par_secteur_et_niveau": {
+    "grille_niveau_2": {
+     "s14": 94.8,
+     "s15": 161.5,
+     "s0": 138.8,
+     "s1": 93.2,
+     "s2": 52.8
+    },
+    "grille_niveau_3": {
+     "s14": 94.8,
+     "s15": 161.5,
+     "s0": 138.8,
+     "s1": 94.7,
+     "s2": 53.0
+    },
+    "table": {
+     "s14": 94.8,
+     "s15": 161.5,
+     "s0": 138.8,
+     "s1": 86.7,
+     "s2": 51.1
+    }
+   },
+   "maximum": {
+    "ecrasement_pct": 161.5,
+    "pose": "k3_00009",
+    "flexion_deg": 145.0,
+    "sommet": 1289,
+    "secteur": 15,
+    "epaisseur_au_repos_cm": 1.1266,
+    "epaisseur_a_la_pose_cm": -0.6934
+   },
+   "os_traverse": true,
+   "par_pose": [
+    {
+     "pose": "k2_00016",
+     "flexion_deg": 134.57,
+     "origine": "grille_niveau_2",
+     "sommets_sous_e_min": 44,
+     "M2_min_cm": -0.6394,
+     "sommet": 1590
+    },
+    {
+     "pose": "k3_00009",
+     "flexion_deg": 145.0,
+     "origine": "grille_niveau_3",
+     "sommets_sous_e_min": 93,
+     "M2_min_cm": -0.6946,
+     "sommet": 1577
+    },
+    {
+     "pose": "k3_00057",
+     "flexion_deg": 137.18,
+     "origine": "grille_niveau_3",
+     "sommets_sous_e_min": 50,
+     "M2_min_cm": -0.7193,
+     "sommet": 1591
+    },
+    {
+     "pose": "table_006",
+     "flexion_deg": 145.0,
+     "origine": "table",
+     "sommets_sous_e_min": 93,
+     "M2_min_cm": -0.6946,
+     "sommet": 1577
+    },
+    {
+     "pose": "k2_00009",
+     "flexion_deg": 145.0,
+     "origine": "grille_niveau_2",
+     "sommets_sous_e_min": 93,
+     "M2_min_cm": -0.6946,
+     "sommet": 1577
+    },
+    {
+     "pose": "k3_00058",
+     "flexion_deg": 142.39,
+     "origine": "grille_niveau_3",
+     "sommets_sous_e_min": 76,
+     "M2_min_cm": -0.6157,
+     "sommet": 1576
+    },
+    {
+     "pose": "k3_00030",
+     "flexion_deg": 139.79,
+     "origine": "grille_niveau_3",
+     "sommets_sous_e_min": 58,
+     "M2_min_cm": -0.5861,
+     "sommet": 1591
+    },
+    {
+     "pose": "k2_00030",
+     "flexion_deg": 139.79,
+     "origine": "grille_niveau_2",
+     "sommets_sous_e_min": 58,
+     "M2_min_cm": -0.5861,
+     "sommet": 1591
+    },
+    {
+     "pose": "k3_00016",
+     "flexion_deg": 134.57,
+     "origine": "grille_niveau_3",
+     "sommets_sous_e_min": 44,
+     "M2_min_cm": -0.6394,
+     "sommet": 1590
+    },
+    {
+     "pose": "k3_00056",
+     "flexion_deg": 131.96,
+     "origine": "grille_niveau_3",
+     "sommets_sous_e_min": 39,
+     "M2_min_cm": -0.5949,
+     "sommet": 1590
+    },
+    {
+     "pose": "table_005",
+     "flexion_deg": 145.0,
+     "origine": "table",
+     "sommets_sous_e_min": 93,
+     "M2_min_cm": -0.6946,
+     "sommet": 1577
+    }
+   ],
+   "porte_60_pct_franchie": true
+  },
+  "sans_le_fut_de_l_avant_bras": {
+   "carte_pct_par_secteur_et_niveau": {
+    "grille_niveau_2": {
+     "s14": 94.8,
+     "s15": 161.5,
+     "s0": 58.7,
+     "s1": 15.6,
+     "s2": 2.3
+    },
+    "grille_niveau_3": {
+     "s14": 94.8,
+     "s15": 161.5,
+     "s0": 58.7,
+     "s1": 15.6,
+     "s2": 2.3
+    },
+    "table": {
+     "s14": 94.8,
+     "s15": 161.5,
+     "s0": 58.7,
+     "s1": 15.6,
+     "s2": 2.3
+    }
+   },
+   "maximum": {
+    "ecrasement_pct": 161.5,
+    "pose": "k3_00009",
+    "flexion_deg": 145.0,
+    "sommet": 1289,
+    "secteur": 15,
+    "epaisseur_au_repos_cm": 1.1266,
+    "epaisseur_a_la_pose_cm": -0.6934
+   },
+   "os_traverse": true,
+   "par_pose": [
+    {
+     "pose": "k2_00016",
+     "flexion_deg": 134.57,
+     "origine": "grille_niveau_2",
+     "sommets_sous_e_min": 5,
+     "M2_min_cm": -0.1951,
+     "sommet": 1677
+    },
+    {
+     "pose": "k3_00009",
+     "flexion_deg": 145.0,
+     "origine": "grille_niveau_3",
+     "sommets_sous_e_min": 48,
+     "M2_min_cm": -0.6934,
+     "sommet": 1289
+    },
+    {
+     "pose": "k3_00057",
+     "flexion_deg": 137.18,
+     "origine": "grille_niveau_3",
+     "sommets_sous_e_min": 9,
+     "M2_min_cm": -0.3823,
+     "sommet": 1677
+    },
+    {
+     "pose": "table_006",
+     "flexion_deg": 145.0,
+     "origine": "table",
+     "sommets_sous_e_min": 48,
+     "M2_min_cm": -0.6934,
+     "sommet": 1289
+    },
+    {
+     "pose": "k2_00009",
+     "flexion_deg": 145.0,
+     "origine": "grille_niveau_2",
+     "sommets_sous_e_min": 48,
+     "M2_min_cm": -0.6934,
+     "sommet": 1289
+    },
+    {
+     "pose": "k3_00058",
+     "flexion_deg": 142.39,
+     "origine": "grille_niveau_3",
+     "sommets_sous_e_min": 31,
+     "M2_min_cm": -0.4466,
+     "sommet": 1678
+    },
+    {
+     "pose": "k3_00030",
+     "flexion_deg": 139.79,
+     "origine": "grille_niveau_3",
+     "sommets_sous_e_min": 16,
+     "M2_min_cm": -0.4006,
+     "sommet": 1678
+    },
+    {
+     "pose": "k2_00030",
+     "flexion_deg": 139.79,
+     "origine": "grille_niveau_2",
+     "sommets_sous_e_min": 16,
+     "M2_min_cm": -0.4006,
+     "sommet": 1678
+    },
+    {
+     "pose": "k3_00016",
+     "flexion_deg": 134.57,
+     "origine": "grille_niveau_3",
+     "sommets_sous_e_min": 5,
+     "M2_min_cm": -0.1951,
+     "sommet": 1677
+    },
+    {
+     "pose": "k3_00056",
+     "flexion_deg": 131.96,
+     "origine": "grille_niveau_3",
+     "sommets_sous_e_min": 1,
+     "M2_min_cm": 0.1465,
+     "sommet": 1677
+    },
+    {
+     "pose": "table_005",
+     "flexion_deg": 145.0,
+     "origine": "table",
+     "sommets_sous_e_min": 48,
+     "M2_min_cm": -0.6934,
+     "sommet": 1289
+    }
+   ],
+   "porte_60_pct_franchie": true,
+   "lecture": "le fût sort de l'équation : borne de TOUT recul du fût (le retirer est le recul maximal)"
+  }
+ },
+ "manchon_M2": {
+  "hors_du_pli": {
+   "M2_min_cm": -0.0972,
+   "pose": "k3_00017",
+   "sommet": 1944,
+   "secteur": 6,
+   "tenu": false,
+   "inchange": "aucune pièce n'est reculée dans cette passe : la valeur est celle de la passe 2"
+  },
+  "pli_en_flexion_moderee": {
+   "M2_min_cm": -0.7544,
+   "pose": "k3_00049",
+   "sommet": 1536,
+   "flexion_deg": 95.46,
+   "tenu": false,
+   "lecture": "dans le pli sous 130°, le critère reste M2 ≥ e_min"
+  }
+ },
+ "contrainte_5": {
+  "source": "sous_couche_coude_p2.json, repasse (ossature inchangée dans cette passe)",
+  "M2_tenu": true,
+  "M3_tenu": true,
+  "niveaux": [
+   {
+    "k": 2,
+    "pose": "k2_00009",
+    "flexion_max_deg": 145.0,
+    "secteurs": [
+     {
+      "secteur": 12,
+      "M2_min_cm": 2.8171,
+      "M2_tenu": true,
+      "M3_sommets_libres_dedans": 0
+     },
+     {
+      "secteur": 11,
+      "M2_min_cm": 2.3605,
+      "M2_tenu": true,
+      "M3_sommets_libres_dedans": 0
+     }
+    ]
+   },
+   {
+    "k": 3,
+    "pose": "k3_00009",
+    "flexion_max_deg": 145.0,
+    "secteurs": [
+     {
+      "secteur": 12,
+      "M2_min_cm": 2.8171,
+      "M2_tenu": true,
+      "M3_sommets_libres_dedans": 0
+     },
+     {
+      "secteur": 11,
+      "M2_min_cm": 2.3605,
+      "M2_tenu": true,
+      "M3_sommets_libres_dedans": 0
+     }
+    ]
+   }
+  ]
+ },
+ "rendu": {
+  "dossier_planches": "content/rendus/FR3DV2-24-coude-p3",
+  "pose": "k3_00009",
+  "flexion_deg": 145.0,
+  "processus": {
+   "premier_rendu": {
+    "registre": "lots\\rendu_processus.json",
+    "lots": [
+     {
+      "lot": 0,
+      "pid": 18172,
+      "debut": "2026-12-13T18:05:12",
+      "commande": [
+       "C:\\dev\\blender\\blender-4.5.9-windows-x64\\blender.exe",
+       "-b",
+       "--factory-startup",
+       "--python-exit-code",
+       "1",
+       "--python",
+       "fr3d/blender/rendu_coude_p3.py",
+       "--",
+       "--scene",
+       "C:\\sessions\\_workdirs\\fr3dv2-24-coude-enveloppes-v2-20261213_173143_26b070\\rendu_final\\scene_rendu.npz",
+       "--sortie",
+       "C:\\sessions\\_workdirs\\fr3dv2-24-coude-enveloppes-v2-20261213_173143_26b070\\rendu_final",
+       "--echantillons",
+       "48"
+      ],
+      "journal": "C:\\sessions\\_workdirs\\fr3dv2-24-coude-enveloppes-v2-20261213_173143_26b070\\rendu_final\\lots\\rendu_0.log",
+      "etat": "fini",
+      "code": 0,
+      "fin": "2026-12-13T18:05:34"
+     }
+    ],
+    "duree_s": 22.3,
+    "pid_encore_vivants_apres": []
+   },
+   "rendu_publie": {
+    "registre": "lots/rendu_processus.json",
+    "lots": [
+     {
+      "lot": 0,
+      "pid": 16640,
+      "debut": "2026-12-13T18:11:31",
+      "commande": [
+       "C:\\dev\\blender\\blender-4.5.9-windows-x64\\blender.exe",
+       "-b",
+       "--factory-startup",
+       "--python-exit-code",
+       "1",
+       "--python",
+       "fr3d/blender/rendu_coude_p3.py",
+       "--",
+       "--scene",
+       "C:\\sessions\\_workdirs\\fr3dv2-24-coude-enveloppes-v2-20261213_173143_26b070\\rendu_final\\scene_rendu.npz",
+       "--sortie",
+       "C:\\sessions\\_workdirs\\fr3dv2-24-coude-enveloppes-v2-20261213_173143_26b070\\rendu_final",
+       "--echantillons",
+       "48"
+      ],
+      "journal": "C:\\sessions\\_workdirs\\fr3dv2-24-coude-enveloppes-v2-20261213_173143_26b070\\rendu_final\\lots\\rendu_0.log",
+      "etat": "fini",
+      "code": 0,
+      "fin": "2026-12-13T18:12:00"
+     }
+    ],
+    "pid_encore_vivants_apres": []
+   }
+  },
+  "note": "rendu publié relancé seul (même scène, cadrage automatique ajouté à rendu_coude_p3.py), un Blender BelowNormal"
+ }
+}

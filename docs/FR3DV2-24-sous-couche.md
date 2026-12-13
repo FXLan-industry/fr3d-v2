@@ -293,6 +293,42 @@ part pour la lecture de l'étendue (§ 9.1 bis : lecture attribuée pour les qua
 La largeur minimale de ces anneaux, à chaque niveau que porte le cache, est publiée dans
 `fr3d/articulations/zones_sous_couche.json` (`largeur_min_par_niveau`) ; chiffres au § 9.1 bis.
 
+### Contrainte 5 bis — le pli antérieur en flexion forte : la compression (décision de Pepper du 13/12/2026)
+
+**Ce qui vaut, et où.** Pour le **pli antérieur des articulations en flexion forte** (le coude d'abord, le genou
+ensuite), le critère « dégagement ≥ `e_min` » du manchon est remplacé par deux exigences :
+
+1. **écrasement maximal** du manchon, en % de son épaisseur au repos, **≤ 60 %** (la plus grande déformation subie par
+   l'épaisseur de la couche, sur toutes les poses de la passe) ;
+2. **l'os n'est pas traversé** : la couche reste à `e_min` (0,21 cm) au moins de toute pièce rigide, partout, pli
+   compris. C'est une limite dure.
+
+**Pourquoi.** Au-delà d'environ 130° de flexion, l'avant-bras s'écrase contre le biceps (au genou, le mollet contre la
+cuisse). C'est un contact **chair contre chair**, de l'anatomie normale, et la couche souple, à cet endroit, est faite
+pour se plier et se comprimer. Ce que rien ne doit traverser, c'est l'os : il reste la limite dure.
+
+**Les mots, définis pour cette méthode.**
+- **Le secteur du pli antérieur** : les secteurs de la carte du segment distal (16 secteurs de 22,5°) dont le centre
+  est à **45° au plus** de la direction du pli. Cette direction est la vitesse de l'avant-bras quand le coude fléchit,
+  normale à l'avant-bras, à la pose de référence. La définition est géométrique, posée a priori : elle n'est pas lue
+  sur les mesures. Au coude gauche, ce sont **s14, s15, s0, s1, s2** (chiffres et part de la nappe au § 9.5).
+- **Flexion forte** : la flexion du DDL de la zone **≥ 130°**. En dessous, le pli garde le critère M2 ≥ `e_min`.
+- **L'épaisseur** de la couche est son dégagement au rigide (§ 2.1 : la sous-couche est une surface, sans épaisseur
+  propre) : au repos `t0` = M2 du sommet à la pose de référence ; à la pose, `t` = M2. **Écrasement = 1 − t / t0.**
+  Au-delà de 100 %, la peau est entrée dans la pièce. Un sommet déjà à moins de `e_min` au repos (ossature hors de la
+  silhouette, § 2.4) n'a pas d'écrasement défini : il est compté à part.
+- **Partout ailleurs** sur le manchon (hors du secteur, ou sous 130°), M2 reste inchangé.
+
+**Une conséquence du modèle de surface, dite.** Comme l'épaisseur est le dégagement, l'exigence 2 se lit
+`M2 ≥ e_min` : c'est le critère M2 lui-même. Dans le pli, la nouvelle règle **n'assouplit donc pas M2** ; elle y
+**ajoute** la limite d'écrasement. Ce que le contact chair contre chair rend légitime, c'est que la nappe entre dans la
+chair d'en face : M3 (dans l'enveloppe posée de l'autre segment), M4 et M5 (la nappe qui se touche au pli). La décision
+ne dit pas ce qu'il en advient dans le pli. Ces trois mesures restent mesurées et publiées ; leur sort dans le pli est
+une décision de Pepper, à prendre.
+
+**Porte.** Écrasement > 60 % ou os traversé : la passe s'arrête et revient à Pepper avec les chiffres, avant toute
+autre option, sans publication.
+
 ## 7. Conséquence arithmétique des constantes (pas une mesure)
 
 Le partage (« moitié chacune », § 1.2 de FR3DV2-24-enveloppes.md) donne à chaque côté d'un jeu `g` la place
@@ -920,7 +956,157 @@ tenues par la seule bande du bras.
    - plaque thoracique : enveloppe / zone, 1,97 cm manquants (0,40 au pli seul) ;
    - plaque du flanc : 0,22 cm, à la table seulement.
 
+## 9.5 Mesure — passe 3 du coude : le recul des pièces, l'écrasement du pli (2026-12-13) — ARRÊT aux deux portes
+
+Branche `fr3dv2-24-coude-enveloppes`, partie de `5e2413e` (passe 2, sur `main` = `a498d87`). Décision de Pepper du
+13/12 (version 2) : une pièce qui pénètre la sous-couche se **rétrécit** (« une plaque pénétrée au pli, c'est une
+enveloppe maximale trop grande ») ; poids, largeurs, sous-couche, `m`, seuil, butées et humérus ne bougent pas ; au pli
+antérieur en flexion forte, la compression remplace le dégagement (contrainte 5 bis, § 6).
+
+Artefact `fr3d/articulations/sous_couche_coude_p3.json` (`sous_couche_coude.json` et `sous_couche_coude_p2.json`
+inchangés). Code :
+- `fr3d/checks/sous_couche_recul.py` (numpy, testé) : coût du recul d'une pièce ;
+- `fr3d/blender/sous_couche_p3.py` (sans Blender) : relit la repasse de la passe 2 (105 poses + la référence) et écrit
+  l'artefact ; `--rendu` prépare la scène du rendu, `--lancer-rendu` la rend ;
+- `fr3d/blender/rendu_coude_p3.py` (Blender, un processus BelowNormal, registre `lots/rendu_processus.json`) et
+  `fr3d/blender/planche_coude_p3.py` (planches côte à côte).
+
+    python fr3d/blender/sous_couche_p3.py --passe <repasse de la passe 2> --ecrire --rendu <dossier> --lancer-rendu
+    python fr3d/blender/planche_coude_p3.py --dossier <dossier> --sortie content/rendus/FR3DV2-24-coude-p3
+
+**Le nom juste d'abord.** Le pire cas du manchon (−0,7544 cm, `k3_00049`, sommet 1536) est porté par la
+**composante 0** (le manchon, 1 283 sommets, 16 secteurs). `FR2_sq_coude_fut_avant_bras.L` est la **pièce** du
+squelette qui le pénètre, pas l'objet qui porte le sommet. Les 44, 21 et 10 sommets de la décision sont **tous** sur le
+manchon (composante 0).
+
+### Ce que coûte le recul, pièce par pièce
+
+Deux chiffres par pièce, dans le repère de son os (`sous_couche_recul.py`) :
+- **la borne inférieure** : l'aire de la surface de la pièce à moins de `e_min` de la nappe posée, à l'une des poses.
+  Aucun de ces points ne peut rester sur une pièce rétrécie : **tout** rétrécissement perd au moins cette surface ;
+- **la coupe plane** : le recul le plus simple qui tienne. On coupe la pièce par un plan de normale `u`, placé à
+  `e_min` des sommets de nappe sous `e_min`. On le calcule le long du pli antérieur, et pour la direction qui perd le
+  moins (4 000 directions). Surface perdue : aire exacte des triangles découpés. Profondeur : recul maximal de la
+  surface le long de `u`.
+
+La surface que perd le meilleur rétrécissement est entre les deux. **La porte se lit sur la borne inférieure** : c'est
+le chiffre le plus favorable au recul.
+
+| pièce | sommets sous e_min (105 poses + réf.) | à `k3_00049` | M2 min | profondeur nécessaire | **borne inférieure** | coupe plane la moins coûteuse | coupe le long du pli |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| `FR2_sq_coude_fut_avant_bras.L` (50,1 cm²) | **119** (68 poses : 54 de grille, 14 de table) | 44 | −0,7544 | 0,96 cm | **18,06 cm² = 36,0 %** | 30,2 cm² = 60,3 % (5,30 cm, 33/66 sommets) | 100 % |
+| `FR2_sq_coude_joue_mediale.L` (30,3 cm²) | 21 (toutes les poses, référence comprise) | 21 | −0,0972 | 0,31 cm | 3,48 cm² = 11,5 % | 15,7 cm² = 51,9 % (0,60 cm, 128/256) | 100 % |
+| `D13_upper_arm.L` (316,6 cm²) | 10 (toutes, référence comprise) | 10 | −0,2296 | 0,44 cm | 1,21 cm² = 0,4 % | 23,4 cm² = 7,4 % (1,17 cm, 17/973) | 33,0 % |
+| `D13_chest` (1 357,9 cm²) | 681 (14 poses, **table seulement**) | 0 | −1,7940 | 2,00 cm | 35,9 cm² = 2,6 % | 1 115 cm² = 82,2 % | 99,4 % |
+| `FR2_sq_lombaire_r3_plateau` (41,2 cm²) | 3 (11 poses, **table seulement**) | 0 | −0,0085 | 0,22 cm | 0,50 cm² = 1,2 % | 1,49 cm² = 3,6 % (0,25 cm, 18/130) | 72,5 % |
+
+**Porte des 25 % : franchie par le fût de l'avant-bras.** Même la borne inférieure, que **tout** rétrécissement perd,
+dépasse 25 % : 36,0 %. Le fût ne passe pas sous `e_min` à une seule pose mais à 68, sur 119 sommets distincts du pli.
+Ce n'est pas « ses 44 sommets à une pose ». Le fût est un cylindre de rayon 0,80 cm ; le recul demandé (0,96 cm) est
+plus grand que son rayon. Le long du pli, il disparaît en entier (100 %). Le moins coûteux (60 %) le coupe sur 5,3 cm de
+long. Il porte aussi la butée de flexion (fût sur le pont, 145°) : le rétrécir déplacerait la butée, ce que la décision
+interdit. **Arrêt, aucun recul appliqué.**
+
+- **Joue médiale** : sous la porte à la borne (11,5 %), au-dessus avec la coupe plane (51,9 %). Ses 21 sommets sont
+  sous `e_min` **dès la référence** (ossature hors de la silhouette, § 2.4) : la déformation n'y est pour rien. Non
+  appliqué, parce que la passe s'arrête au fût.
+- **Humérus D13** : interdit par la décision (dette FR3DV2-38). Mesuré seulement : 0,4 % à la borne, 7,4 % en plan.
+
+### Thorax et flanc : le contact n'apparaît qu'aux poses de la table
+
+| plaque | os | poses de grille k2/k3 avec contact | poses de la table avec contact |
+|---|---|---:|---|
+| thorax (composante 1, 1 029 sommets) | `D13_chest` | **0 / 90** | 14 / 15 (toutes sauf `table_003`, rotation externe) |
+| flanc (composante 2, 126 sommets) | `FR2_sq_lombaire_r3_plateau` | **0 / 90** | 11 / 15 (les poses de coude et de poignet) |
+
+**Pourquoi la table seulement.** Toutes les poses de la table mettent l'épaule à `B2.L.abduction = 0`, au lieu des
+18,1° de la pose de référence (pose complète, autres DDL à 0). Les deux plaques sont rigides avec le bras et posées sur
+la paroi du tronc. Le bras rabattu de 18° les enfonce donc dans le tronc, quel que soit le coude : `table_004`
+(hyperextension, coude presque droit) touche le thorax aussi.
+- Aucune pose de grille (l'épaule à la référence, seul le coude bouge) ne les rapproche du tronc.
+- Le contact est un contact **bras-tronc**, porté par la position de l'épaule : c'est le champ de l'aisselle (phase 4).
+
+**Non rétrécies.** Le chiffre rendu à Pepper :
+- thorax : 35,9 cm² = 2,6 % au moins, 2,00 cm de profondeur ;
+- flanc : 0,50 cm² = 1,2 % au moins, 0,22 cm.
+
+### Le pli antérieur : écrasement et os (contrainte 5 bis)
+
+- **Le secteur.** s14, s15, s0, s1, s2 (centres à 44,1°, 22,6°, 1,4°, 21,7°, 44,5° du pli ; s3 et s13 à 67,7° et 66,0°
+  restent dehors). **704 sommets : 54,9 % du manchon, 28,9 % de la nappe.**
+- **Les poses.** Flexion forte ≥ 130° : 11 poses (9 de grille, de 131,96° à 145°, et `table_005`, `table_006`).
+- **Exclus.** 17 sommets du secteur sont déjà sous `e_min` à la référence (humérus D13, joue médiale). Leur écrasement
+  n'est pas défini, ils sont comptés à part.
+
+**Carte de l'écrasement** (maximum par secteur, en % de l'épaisseur au repos ; > 100 % : la peau est dans une pièce) :
+
+| | s14 | s15 | s0 | s1 | s2 |
+|---|---:|---:|---:|---:|---:|
+| grille, niveau 2 | 94,8 | **161,5** | 138,8 | 93,2 | 52,8 |
+| grille, niveau 3 | 94,8 | **161,5** | 138,8 | 94,7 | 53,0 |
+| table | 94,8 | **161,5** | 138,8 | 86,7 | 51,1 |
+| *sans le fût (borne de tout recul du fût)* | *94,8* | ***161,5*** | *58,7* | *15,6* | *2,3* |
+
+- **Maximum** : **161,5 %**, pose `k3_00009` (145°), sommet 1289 (s15, `w_A` = 0). Épaisseur au repos 1,127 cm, à la
+  pose −0,693 cm.
+- **L'os est traversé** à chacune des 11 poses : jusqu'à 93 sommets du secteur sous `e_min`, M2 jusqu'à −0,72 cm
+  (`k3_00057`, sommet 1591, par le fût).
+
+**Porte des 60 % et de l'os : franchie. Arrêt.**
+
+**Ce que la ligne « sans le fût » montre.** Le fût retiré tout entier, c'est le recul maximal du fût. Même alors, des
+sommets du secteur restent sous `e_min` aux 11 poses, et dans la pièce à 10 d'entre elles : jusqu'à 48 sommets,
+−0,693 cm au sommet 1289 à 145°. La pièce est **`D13_forearm.L`**, la
+membrure d'avant-bras de Dummy 13, provisoire. La décision ne la nomme pas.
+- s0, s1, s2 descendent sous 60 % sans le fût ; s14 et s15 restent à 94,8 % et 161,5 %.
+- Le sommet 1289 suit l'humérus à 100 % (`w_A` = 0). C'est la chair du bras, au pli, que l'avant-bras D13 traverse à
+  145°.
+
+**Aucun recul du fût ne fait donc passer le pli.**
+
+### Ce qui ne change pas
+
+- **M2 du manchon hors du pli** : −0,0972 cm (`k3_00017`, sommet 1944, s6 ; joue médiale, statique). C'est la valeur
+  de la passe 2, puisqu'aucune pièce n'est reculée.
+- **Dans le pli sous 130°** (le critère M2 y reste) : −0,7544 cm (`k3_00049`, 95,5°, sommet 1536, le fût).
+- **Contrainte 5** : s12 2,817 cm, s11 2,361 cm, M3 0, à 145°, niveaux 2 et 3. Tenue, inchangée : l'ossature n'a pas
+  bougé.
+- **La repasse Blender des 105 poses n'est pas relancée.** Rien n'étant appliqué, elle redonnerait la passe 2 bit pour
+  bit (déjà vérifié au § 9.4). Il n'y a donc pas de M2 à M6 « après correction ».
+
+### Rendus — `content/rendus/FR3DV2-24-coude-p3/`
+
+Le coude gauche à `k3_00009` (B3 145°), vue orthographique large. Deux planches, chacune côte à côte :
+- **à gauche** : l'ossature publiée ;
+- **à droite** : la coupe plane la moins coûteuse du fût et de la joue médiale, la matière retirée en rouge translucide
+  — hypothétique, **non appliquée** ;
+- la nappe est la même des deux côtés.
+
+| planche | vue |
+|---|---|
+| `laterale_avant_apres.png` | le long de l'axe de la charnière, depuis le dehors |
+| `trois_quarts_avant_avant_apres.png` | entre le dehors et le pli |
+
+Un processus Blender BelowNormal, registre `lots/rendu_processus.json`, aucun PID vivant après (écrit dans
+l'artefact).
+
+### Rendu à Pepper (rien n'est rétréci, ni repondéré, ni déplacé)
+
+1. **Fût de l'avant-bras** : porte des 25 % franchie. 36,0 % au moins de sa surface, 0,96 cm de recul pour un rayon
+   de 0,80 cm, et la butée de flexion est sur lui.
+2. **Pli antérieur** : os traversé et écrasement de 161,5 %. Le fût n'en est pas la seule cause : `D13_forearm.L`
+   traverse le pli même sans lui. Ce n'est pas une enveloppe trop grande, c'est l'ossature D13 provisoire de
+   l'avant-bras qui entre dans la chair du bras à 145°.
+3. **Thorax et flanc** : contact aux seules poses de la table, celles où l'épaule est rabattue de 18,1°. Coût mesuré
+   (2,6 % et 1,2 % au moins), non appliqué : c'est le champ de l'aisselle.
+4. **Contrainte 5 bis** : écrite au § 6. Dans le modèle de surface, elle ajoute la limite d'écrasement sans assouplir
+   M2. Le sort de M3, M4, M5 dans le pli en flexion forte reste à décider.
+
 ## 10. Dette, nommée
+
+- **`D13_forearm.L` traverse le pli antérieur du coude à 145°** (passe 3, § 9.5) : −0,693 cm, 48 sommets, même sans le
+  fût du module. C'est une pièce provisoire de Dummy 13, comme l'humérus ; elle n'est gardée par aucune empreinte (même
+  constat qu'au point suivant).
 
 - **Humérus D13 hors de toute empreinte** (passe 2, § 9.4) : la géométrie de `D13_upper_arm.<c>` (placement de
   `dummy13.placements`, coupe de `scene_epaule_poignet`, STL de référence) n'est enregistrée par aucun artefact. Un
