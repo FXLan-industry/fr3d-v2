@@ -972,7 +972,7 @@ inchangés). Code :
   `fr3d/blender/planche_coude_p3.py` (planches côte à côte).
 
     python fr3d/blender/sous_couche_p3.py --passe <repasse de la passe 2> --ecrire --rendu <dossier> --lancer-rendu
-    python fr3d/blender/planche_coude_p3.py --dossier <dossier> --sortie content/rendus/FR3DV2-24-coude-p3
+    python fr3d/blender/planche_coude_p3.py --dossier <dossier> --sortie docs/FR3DV2-24-planche-coude-p3
 
 **Le nom juste d'abord.** Le pire cas du manchon (−0,7544 cm, `k3_00049`, sommet 1536) est porté par la
 **composante 0** (le manchon, 1 283 sommets, 16 secteurs). `FR2_sq_coude_fut_avant_bras.L` est la **pièce** du
@@ -1074,7 +1074,10 @@ membrure d'avant-bras de Dummy 13, provisoire. La décision ne la nomme pas.
 - **La repasse Blender des 105 poses n'est pas relancée.** Rien n'étant appliqué, elle redonnerait la passe 2 bit pour
   bit (déjà vérifié au § 9.4). Il n'y a donc pas de M2 à M6 « après correction ».
 
-### Rendus — `content/rendus/FR3DV2-24-coude-p3/`
+### Rendus — `docs/FR3DV2-24-planche-coude-p3/`
+
+Planches de diagnostic, hors de `content/rendus/` : ce ne sont pas des planches publiées, et la porte interdit de
+publier.
 
 Le coude gauche à `k3_00009` (B3 145°), vue orthographique large. Deux planches, chacune côte à côte :
 - **à gauche** : l'ossature publiée ;

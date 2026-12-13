@@ -1707,7 +1707,7 @@
   ]
  },
  "rendu": {
-  "dossier_planches": "content/rendus/FR3DV2-24-coude-p3",
+  "dossier_planches": "docs/FR3DV2-24-planche-coude-p3",
   "pose": "k3_00009",
   "flexion_deg": 145.0,
   "processus": {
