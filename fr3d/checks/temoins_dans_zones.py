@@ -64,6 +64,22 @@ NOMMES = {
     "contrainte_2bis/paume_thenar": ("A1_lombaire", "centre", "inclinaison_gauche",
                                      "FR2_sq_main_paume_thenar.L / D13_thigh.L"),
 }
+REGLE_A_MESURER = (
+    "FR3DV2-37, décision de Pepper du 13/12/2026 : un témoin nommé dont la position est ESTIMÉE et qui tombe dans une "
+    "zone n'est pas sorti de la passe : il entre dans la liste des témoins à mesurer, avec ses poses, dans la phase de "
+    "sa zone. Il reste marqué « estime » dans l'artefact et au verdict jusqu'à la mesure. Si la mesure le confirme "
+    "dedans, il devient une contrainte nommée et la passe s'arrête sur cette zone : retour vers Pepper avant tout "
+    "ajustement du plan de la zone — aucun élargissement, aucun déplacement de témoin")
+# Préalable d'un témoin à mesurer dont la pose sort du modèle des DDL (doigts : module B5)
+PREALABLE_B5 = (
+    "la pose est une flexion MCP de doigt (module B5) : elle sort du modèle des DDL (elle ne fait pas bouger J) et ne "
+    "peut pas être glissée dans la grille des autres poses. La mesurer demande de POSER B5 DANS LA SCÈNE de la phase. "
+    "Conséquence : l'ossature montée comprend B5, donc la garde d'empreinte (contrainte 4, FR3DV2-31, "
+    "fr3d.checks.empreinte_b5) s'applique à l'artefact de cette phase, qui doit écrire `parametres.B5` et dont la "
+    "scène entre dans l'inventaire de la garde dans le commit qui pose l'artefact (SANS_EMPREINTE_ATTENDU reste vide)")
+PORTE_A_MESURER = ("si la mesure confirme « dedans » : la passe s'arrête sur cette zone, le témoin devient une contrainte "
+                   "nommée, retour vers Pepper avant tout ajustement du plan de la zone ; aucun élargissement, aucun "
+                   "déplacement de témoin")
 REGLE_M6 = ("M6 au verdict (§ 4 de docs/FR3DV2-24-sous-couche.md) pour toute entrée dont un témoin tombe dans une zone "
             "(peau au-dessus du témoin = nœud de zone, lecture attribuée) ; un témoin dehors n'y met pas son entrée ; "
             "un témoin sans position (ni mesurée ni estimée) l'y met par prudence")
@@ -78,6 +94,25 @@ def m6_au_verdict(temoin: dict) -> bool:
 
 def entree_au_verdict(temoins: list[dict]) -> bool:
     return any(m6_au_verdict(t) for t in temoins)
+
+
+# Décision de Pepper du 13/12/2026 (FR3DV2-37, décision 2), figée par tests/test_temoins_dans_zones.py :
+DECISION_POSITION_RELATIVE = (
+    "FR3DV2-37, décision de Pepper du 13/12/2026 : la condition du § 4 n'est pas « la pose ne fait bouger que J » au "
+    "sens des DDL actionnés, mais « la position relative des deux segments ne dépend que de J ». Une exclusion ne se "
+    "justifie que par la géométrie, avec la butée comme preuve, jamais par la difficulté : les rotations d'épaule "
+    "faites coude à 90° entrent dans la passe de l'aisselle")
+
+
+def position_relative_ne_depend_que_de_J(q: dict | None, ddl_chemin, ddl_J) -> bool:
+    """La règle de la passe (§ 4, lecture de la décision 2) : J est actionné, et aucun DDL du chemin d'os entre A et B
+    autre que ceux de J ne l'est. Un DDL hors du chemin (le coude pour l'aisselle) ne change pas T_AB : la pose est
+    incluse. Un DDL du chemin hors de J change la position relative sans J : la pose reste dehors. q = None (pose
+    hors du modèle des DDL : doigts B5, C3, C4) : jamais dans la grille de la passe."""
+    if q is None:
+        return False
+    bouges = {d for d, v in q.items() if v}
+    return bool(bouges & set(ddl_J)) and not ((bouges & set(ddl_chemin)) - set(ddl_J))
 
 
 # ------------------------------------------------------------------------------------------------ table
@@ -305,6 +340,46 @@ def recouper_zones_publiees(zs: Zones) -> dict:
     return {"ok": bool(ok), "artefact": str(ARTEFACT_ZONES.relative_to(RACINE)).replace("\\", "/"), "zones": out}
 
 
+def statut_entree(temoins: list[dict]) -> str:
+    """« estime » dès qu'un témoin dans une zone n'a qu'une position estimée ; « sans_position » si l'un n'en a pas ;
+    sinon « mesure ». Ce statut accompagne l'entrée jusqu'au verdict (jamais fondu dans un résultat)."""
+    if any(t.get("position") == "estimée" and t["dans_la_zone"] for t in temoins):
+        return "estime"
+    if any(t["dans_la_zone"] is None for t in temoins):
+        return "sans_position"
+    return "mesure"
+
+
+def temoins_a_mesurer(nommes: dict, tab: dict) -> list[dict]:
+    """Décision 1 : les témoins nommés estimés qui tombent dans une zone, avec leur chiffre actuel, leurs poses, le
+    préalable de leur mesure et la porte qui suit la mesure."""
+    out = []
+    for nom, n in nommes.items():
+        for t in n["temoins"]:
+            if t.get("position") != "estimée" or not t["dans_la_zone"]:
+                continue
+            r = t["par_zone"][t["zone"]]
+            v = r["variante_peau_la_plus_proche"]
+            m, c, mv, paire = n["entree"].split("/", 3)
+            e = tab[(m, c, mv, paire)]
+            course = e.get("course")   # B5 : « à mesurer » (chaîne) ; sinon {"angles_deg", "cm"}
+            course = course.get("angles_deg") if isinstance(course, dict) else course
+            out.append({
+                "temoin": nom, "entree": n["entree"], "piece": t["piece"], "site": t["site"], "jeu_cm": n["jeu_cm"],
+                "statut": "estime", "zone": t["zone"], "phase": t["zone"].split(".")[0],
+                "chiffre_actuel": {
+                    "le_long_de_la_normale": {"dans_la_zone": r["dans_la_zone_le_long_de_la_normale"],
+                                              "marge_signee_cm": r["marge_signee_cm"], "secteur": r["secteur"]},
+                    "peau_la_plus_proche": {"dans_la_zone": v["dans_la_zone"],
+                                            "marge_signee_cm": v["marge_signee_cm"], "secteur": v["secteur"]}},
+                "poses": {"module": m, "mouvement": mv, "pose_a_la_butee": e.get("pose"),
+                          "butee_deg": e.get("butee_deg"), "course_deg": course,
+                          "autres_articulations": "repos (la table ne pose que la MCP ; l'estimation est faite ainsi)"},
+                "prealable": PREALABLE_B5 if m == "B5_main" else None,
+                "porte": PORTE_A_MESURER})
+    return out
+
+
 def calculer(dossier_cache) -> dict:
     art = json.loads(zsc.ARTEFACT_ENVELOPPES.read_text(encoding="utf-8"))
     table = json.loads(TABLE.read_text(encoding="utf-8"))
@@ -322,8 +397,11 @@ def calculer(dossier_cache) -> dict:
                      "marge_signee": "positif dedans : distance au plus proche nœud de peau hors zone ; négatif "
                                      "dehors : moins la distance au plus proche nœud de zone (à h près)",
                      "poses_de_la_passe": "entrées dont un témoin est sur A ou B (os du témoin, ou des pièces si « à "
-                                          "mesurer ») et dont la pose ne fait bouger que J (DDL non nuls ⊆ DDL de la "
-                                          "paire) — § 4"},
+                                          "mesurer ») et dont la position relative des deux segments ne dépend que de "
+                                          "J (J actionné ; aucun DDL du chemin d'os A–B hors de J actionné ; un DDL "
+                                          "hors du chemin, comme le coude pour l'aisselle, est permis) — § 4",
+                     "decision_position_relative": DECISION_POSITION_RELATIVE,
+                     "temoins_a_mesurer": REGLE_A_MESURER},
            "cache": {"dossier": str(Path(dossier_cache)), "bundle_sha256": cache.meta.get("bundle_sha256"),
                      "q_ref": cache.q_ref},
            "recoupement": rec}
@@ -351,12 +429,14 @@ def calculer(dossier_cache) -> dict:
                 r = confronter_temoin(zs, t)
             res.append(r)
         nommes[nom] = {"entree": "/".join(cle), "jeu_cm": e["cm"], "temoins": res,
-                       "m6_au_verdict": entree_au_verdict(res)}
+                       "m6_au_verdict": entree_au_verdict(res), "statut": statut_entree(res)}
     out["temoins_nommes"] = nommes
+    out["temoins_a_mesurer"] = temoins_a_mesurer(nommes, tab)
     # 2. les poses de la passe, par zone (toutes les entrées de la table, côté gauche et centre)
     ddls = cache.cin.ddls
-    par_zone = {zn: {"paire": z["paire"], "ddl_J": z["ddl"], "poses": {}, "entrees_exclues": []}
-                for zn, z in zs.zones.items()}
+    chemins = {zn: cache.cin.chemin(*zsc.paires_de(zn))[1] for zn in zs.zones}
+    par_zone = {zn: {"paire": z["paire"], "ddl_J": z["ddl"], "ddl_chemin": chemins[zn], "poses": {},
+                     "entrees_exclues": []} for zn, z in zs.zones.items()}
     for m, c, mv, paire, e in entrees(table):
         if c == "R":
             continue   # côté droit : miroir (les zones sont lues côté gauche)
@@ -366,19 +446,26 @@ def calculer(dossier_cache) -> dict:
             sur = [t for t in temoins if t["site"] in z["cotes"]]
             if not sur:
                 continue
-            j_seul = q is not None and bool(q) and set(q) <= set(z["ddl"])
+            dans_passe = position_relative_ne_depend_que_de_J(q, chemins[zn], z["ddl"])
             res = [confronter_temoin(zs, t, seulement=zn) for t in sur]
             item = {"entree": f"{m}/{c}/{mv}/{paire}", "module": m, "mouvement": mv, "butee_deg": e.get("butee_deg"),
                     "jeu_cm": e.get("cm"), "temoins_sur_A_ou_B": res, "m6_au_verdict": entree_au_verdict(res)}
-            if not j_seul:
+            if q:
+                item["ddl_hors_chemin_actionnes"] = sorted(d for d, v in q.items() if v and d not in chemins[zn])
+            if not dans_passe:
+                bouges = {d for d, v in (q or {}).items() if v}
+                autres = sorted((bouges & set(chemins[zn])) - set(z["ddl"]))
                 item["raison"] = ("pose hors du modèle des DDL" if q is None else
-                                  f"bouge aussi {sorted(set(q) - set(z['ddl']))}" if q else "pose de repos")
+                                  f"change la position relative sans J : {autres}" if autres else
+                                  "J non actionné (position relative au repos)")
                 par_zone[zn]["entrees_exclues"].append(item)
                 continue
             k = ce.cle_pose(q)
             par_zone[zn]["poses"].setdefault(k, {"q": q, "entrees": []})["entrees"].append(item)
     for zn, z in par_zone.items():
-        z["poses"] = [{"q": v["q"], "modules": sorted({x["module"] for x in v["entrees"]}),
+        z["poses"] = [{"q": v["q"], "q_J": {d: x for d, x in v["q"].items() if d in z["ddl_J"]},
+                       "ddl_hors_chemin_actionnes": sorted(d for d in v["q"] if d not in z["ddl_chemin"]),
+                       "modules": sorted({x["module"] for x in v["entrees"]}),
                        "mouvements": sorted({x["mouvement"] for x in v["entrees"]}),
                        "butees_deg": sorted({x["butee_deg"] for x in v["entrees"] if x["butee_deg"] is not None}),
                        "m6_au_verdict": any(x["m6_au_verdict"] for x in v["entrees"]),
@@ -397,6 +484,20 @@ def calculer(dossier_cache) -> dict:
                                                for zn, z in par_zone.items() for x in z["entrees_exclues"]
                                                if not any(t["dans_la_zone"] for t in x["temoins_sur_A_ou_B"])
                                                and any(t["dans_la_zone"] is None for t in x["temoins_sur_A_ou_B"])]
+    # 4. les poses hors grille de chaque phase (témoins à mesurer, décision 1) et le verdict M6 avec son statut
+    for x in out["temoins_a_mesurer"]:
+        par_zone[x["zone"]].setdefault("poses_hors_grille", []).append(
+            {"temoin": x["temoin"], "entree": x["entree"], "statut": x["statut"], "pose": x["poses"],
+             "prealable": x["prealable"], "porte": x["porte"]})
+    verdict = [{"origine": "temoin_nomme", "entree": n["entree"], "temoin": nom, "statut": n["statut"]}
+               for nom, n in nommes.items() if n["m6_au_verdict"]]
+    for zn, z in par_zone.items():
+        for p in z["poses"]:
+            for x in p["entrees"]:
+                if x["m6_au_verdict"]:
+                    verdict.append({"origine": "passe", "zone": zn, "entree": x["entree"], "jeu_cm": x["jeu_cm"],
+                                    "statut": statut_entree(x["temoins_sur_A_ou_B"])})
+    out["verdict_m6"] = verdict
     return out
 
 
@@ -419,6 +520,11 @@ def resume(out: dict) -> list[str]:
         for p in z["poses"]:
             L.append(f"   {p['q']} {p['modules']} {p['mouvements']} butées {p['butees_deg']} "
                      f"témoin dans la zone : {p['temoin_dans_la_zone']}")
+    for x in out["temoins_a_mesurer"]:
+        cn = x["chiffre_actuel"]
+        L.append(f"À MESURER [{x['statut']}] {x['temoin']} ({x['zone']}) : normale {cn['le_long_de_la_normale']['marge_signee_cm']}"
+                 f" cm s{cn['le_long_de_la_normale']['secteur']['secteur']} ; au plus proche "
+                 f"{cn['peau_la_plus_proche']['marge_signee_cm']} cm ; préalable B5 : {x['prealable'] is not None}")
     L.append(f"témoins dedans, pose hors passe : {len(out['temoins_dedans_hors_passe'])}")
     for x in out["temoins_dedans_hors_passe"]:
         L.append(f"   {x['zone']} {x['entree']} [{x['jeu_cm']} cm] : {x['raison']}")

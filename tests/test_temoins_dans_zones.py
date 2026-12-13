@@ -98,11 +98,12 @@ class Artefact(unittest.TestCase):
             self.assertEqual(TABLE["table"][m][c][mv][p]["cm"], cm, nom)
             self.assertEqual(ART["temoins_nommes"][nom]["jeu_cm"], cm, nom)
 
-    def test_poses_de_la_passe_ne_font_bouger_que_J(self):
+    def test_poses_de_la_passe_position_relative_ne_depend_que_de_J(self):
         for zone, z in ART["poses_par_zone"].items():
             for p in z["poses"]:
-                self.assertTrue(p["q"])
-                self.assertLessEqual(set(p["q"]), set(z["ddl_J"]), zone)
+                self.assertTrue(set(p["q"]) & set(z["ddl_J"]), zone)
+                self.assertLessEqual(set(p["q"]) & set(z["ddl_chemin"]), set(z["ddl_J"]), zone)
+                self.assertTrue(tz.position_relative_ne_depend_que_de_J(p["q"], z["ddl_chemin"], z["ddl_J"]))
                 for e in p["entrees"]:
                     sites = {t["site"] for t in e["temoins_sur_A_ou_B"]}
                     self.assertTrue(sites & set(z["paire"].split(" / ")), e["entree"])
@@ -133,6 +134,91 @@ class Artefact(unittest.TestCase):
                          {"C1.L.flexion": -20.625})
         self.assertEqual(tz.pose_q("C1_hanche", "L", {"pose": {"genou": 90.0, "hanche": [["rotation_interne", 35.906]]}},
                                    ddls), {"C1.L.rotation": 35.906, "C2.L.flexion": 90.0})
+
+
+DECISION_2 = ("FR3DV2-37, décision 2 de Pepper (13/12/2026) : la condition est « la position relative des deux "
+              "segments ne dépend que de J », pas « la pose ne fait bouger que J » ; une exclusion ne se justifie que "
+              "par la géométrie, jamais par la difficulté")
+
+
+class PositionRelative(unittest.TestCase):
+    """Décision 2, figée sur la cinématique réelle (aucune valeur recopiée)."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.cin = ce.Cinematique(ce.ddl_depuis_artefacts(tz.RACINE))
+
+    def regle(self, a, b, arts, q):
+        chemin = self.cin.chemin(a, b)[1]
+        return tz.position_relative_ne_depend_que_de_J(q, chemin, ce.ddl_de_paire(self.cin, a, b, arts))
+
+    def test_un_ddl_hors_du_chemin_n_exclut_pas(self):
+        # rotation d'épaule coude à 90° : le coude n'est pas sur le chemin thorax–bras, T_AB ne dépend que de B2
+        q = {"B2.L.rotation": -91.969, "B3.L.flexion": 90.0}
+        self.assertTrue(self.regle("thorax", "bras.L", None, q), DECISION_2)
+        self.assertTrue(self.regle("thorax", "bras.L", None, {"B2.L.rotation": 61.969, "B3.L.flexion": 90.0}),
+                        DECISION_2)
+
+    def test_un_ddl_du_chemin_hors_de_J_exclut(self):
+        # bras contre bassin (zone bras_hanche, J = A1) : B2 est sur le chemin main–bassin et n'est pas J
+        self.assertTrue(self.regle("main.L", "bassin", ("A1",), {"A1.flexion": 10.0}))
+        self.assertFalse(self.regle("main.L", "bassin", ("A1",), {"A1.flexion": 10.0, "B2.L.flexion": 30.0}),
+                         DECISION_2)
+
+    def test_J_non_actionne_ou_pose_hors_modele_exclut(self):
+        self.assertFalse(self.regle("thorax", "bras.L", None, {"B3.L.flexion": 90.0}))
+        self.assertFalse(self.regle("thorax", "bras.L", None, {}))
+        self.assertFalse(tz.position_relative_ne_depend_que_de_J(None, ["B2.L.flexion"], ["B2.L.flexion"]))
+
+    def test_la_regle_porte_la_decision(self):
+        self.assertIn("position relative des deux segments ne dépend que de J", tz.DECISION_POSITION_RELATIVE)
+        self.assertIn("13/12/2026", tz.DECISION_POSITION_RELATIVE)
+        self.assertEqual(ART["regle"]["decision_position_relative"], tz.DECISION_POSITION_RELATIVE)
+
+    def test_les_rotations_d_epaule_a_90_entrent_dans_l_aisselle(self):
+        z = ART["poses_par_zone"]["aisselle.L"]
+        jeux = {e["entree"]: e["jeu_cm"] for p in z["poses"] for e in p["entrees"]}
+        self.assertEqual(jeux["B2_epaule/L/rotation_externe/D13_upper_arm.L / D13_chest"], 0.4228, DECISION_2)
+        self.assertEqual(jeux["B2_epaule/L/rotation_interne/D13_upper_arm.L / D13_chest"], 0.4236, DECISION_2)
+        self.assertEqual(min(jeux.values()), 0.4228)   # les plus serrés de la zone
+        self.assertFalse([e for e in z["entrees_exclues"] if e["module"] == "B2_epaule"
+                          and "D13_upper_arm.L / D13_chest" in e["entree"]], DECISION_2)
+
+
+DECISION_1 = ("FR3DV2-37, décision 1 de Pepper (13/12/2026) : majeur_bout reste dans la passe ; témoin à mesurer, "
+              "statut « estime » visible dans l'artefact et au verdict jusqu'à la mesure ; préalable : B5 posé dans la "
+              "scène (garde d'empreinte) ; porte : dedans confirmé -> arrêt sur l'aine, retour vers Pepper")
+
+
+class TemoinsAMesurer(unittest.TestCase):
+    def test_majeur_bout_est_a_mesurer_avec_son_chiffre_estime(self):
+        x = {t["temoin"]: t for t in ART["temoins_a_mesurer"]}
+        self.assertEqual(sorted(x), ["contrainte_2bis/majeur_bout"], DECISION_1)
+        m = x["contrainte_2bis/majeur_bout"]
+        self.assertEqual((m["statut"], m["zone"], m["phase"]), ("estime", "aine.L", "aine"), DECISION_1)
+        n, p = m["chiffre_actuel"]["le_long_de_la_normale"], m["chiffre_actuel"]["peau_la_plus_proche"]
+        self.assertEqual((n["dans_la_zone"], n["marge_signee_cm"], n["secteur"]["secteur"]), (True, 1.239, 12))
+        self.assertEqual((p["dans_la_zone"], p["marge_signee_cm"]), (False, -4.848))
+        self.assertEqual(m["poses"]["module"], "B5_main")
+
+    def test_prealable_B5_et_porte(self):
+        m = ART["temoins_a_mesurer"][0]
+        for mot in ("B5", "garde d'empreinte", "FR3DV2-31", "parametres.B5"):
+            self.assertIn(mot, m["prealable"], DECISION_1)
+        self.assertIn("s'arrête", m["porte"], DECISION_1)
+        self.assertIn("aucun élargissement", m["porte"], DECISION_1)
+        hg = ART["poses_par_zone"]["aine.L"]["poses_hors_grille"]
+        self.assertEqual([(h["temoin"], h["statut"]) for h in hg], [("contrainte_2bis/majeur_bout", "estime")])
+
+    def test_le_statut_estime_est_visible_au_verdict(self):
+        v = [x for x in ART["verdict_m6"] if x.get("temoin") == "contrainte_2bis/majeur_bout"]
+        self.assertEqual([x["statut"] for x in v], ["estime"], DECISION_1)
+        self.assertEqual(ART["temoins_nommes"]["contrainte_2bis/majeur_bout"]["statut"], "estime", DECISION_1)
+
+    def test_les_dehors_ne_sont_pas_a_mesurer_ni_au_verdict(self):
+        for nom in ("contrainte_1/paume_thenar", "contrainte_2bis/index_bout", "contrainte_2bis/annulaire_bout"):
+            self.assertFalse(ART["temoins_nommes"][nom]["m6_au_verdict"], nom)
+            self.assertFalse([x for x in ART["verdict_m6"] if x.get("temoin") == nom], nom)
 
 
 @unittest.skipUnless((CACHE / "cache.json").is_file(), f"cache du balayage absent ({CACHE})")
