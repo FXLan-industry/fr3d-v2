@@ -1,0 +1,729 @@
+{
+ "ticket": "FR3DV2-39",
+ "objet": "A1 : diagnostic du secteur 13 et porte 2 sans le secteur 13 — MESURE seule (relecture des positions de la résolution A1, aucune nouvelle résolution, aucune condition aux limites appliquée)",
+ "note": "docs/FR3DV2-39-chair-deformable-a1.md, partie 5",
+ "source": "fr3d/articulations/chair_deformable_coude_a1.json (positions : <sortie>/a1_final)",
+ "script": "fr3d/blender/chair_deformable_coude_a1_diag13.py",
+ "seuil_bord_cm": 0.5,
+ "sommets_exclus_de_l_arap": {
+  "hors_triangles": 3,
+  "ilots_sans_ancre": 520
+ },
+ "secteur_13": {
+  "bande_cm": [
+   -6.349,
+   -3.559
+  ],
+  "largeur_cm": 2.79,
+  "voisins": {
+   "12": {
+    "bande_cm": [
+     4.056,
+     4.901
+    ],
+    "role": "coupé (volet)"
+   },
+   "14": {
+    "bande_cm": [
+     -8.428,
+     6.316
+    ],
+    "role": "pli antérieur"
+   }
+  },
+  "phi_deg": [
+   281.25,
+   303.75
+  ],
+  "limite_avec_la_coupe_phi_deg": 281.25,
+  "triangles": 9314,
+  "sommets": 5074,
+  "sommets_libres": 313,
+  "sommets_ilots_dqs": 0,
+  "sommets_rigides_bras": 3782,
+  "sommets_rigides_avant_bras": 704,
+  "sommets_rigides_radius": 275,
+  "aretes_de_bord_ouvert_du_remaillage_dans_le_secteur": 102,
+  "triangles_du_secteur_a_moins_de_0_5_cm_d_un_bord_ouvert": 564
+ },
+ "triangles_inverses_premier_angle": {
+  "flexion": {
+   "sens": "flexion",
+   "flexion_deg": 25.0,
+   "triangles_inverses": 3,
+   "triangles": [
+    {
+     "pente_limite_rigide_cm_par_cm_d_arc": -3.603,
+     "angle_limite_rigide_axe_du_membre_deg": 15.5,
+     "secteurs_interpoles": [
+      12,
+      13
+     ],
+     "triangle": 47913,
+     "det": -0.02104,
+     "secteur": 13,
+     "centre_repos_xyz": [
+      24.649,
+      -7.0397,
+      108.9559
+     ],
+     "phi_deg": 292.39,
+     "lambda_cm": -3.177,
+     "bande_a_cet_angle_cm": [
+      -6.298,
+      -3.518
+     ],
+     "rho_cm": 5.98,
+     "w_sommets": [
+      0.9705,
+      0.9939,
+      1.0
+     ],
+     "sommets": [
+      "libre",
+      "libre",
+      "rigide_avant_bras"
+     ],
+     "distance_bord_ouvert_remaillage_cm": 13.387,
+     "distance_ligne_de_coupe_cm": 2.577,
+     "distance_limite_rigide_cm": 0.085,
+     "position": "contre la limite rigide (enveloppe)"
+    },
+    {
+     "pente_limite_rigide_cm_par_cm_d_arc": -3.666,
+     "angle_limite_rigide_axe_du_membre_deg": 15.3,
+     "secteurs_interpoles": [
+      12,
+      13
+     ],
+     "triangle": 47968,
+     "det": -0.04573,
+     "secteur": 13,
+     "centre_repos_xyz": [
+      24.7374,
+      -6.8618,
+      108.7779
+     ],
+     "phi_deg": 290.46,
+     "lambda_cm": -3.033,
+     "bande_a_cet_angle_cm": [
+      -5.407,
+      -2.793
+     ],
+     "rho_cm": 5.88,
+     "w_sommets": [
+      0.873,
+      0.9705,
+      1.0
+     ],
+     "sommets": [
+      "libre",
+      "libre",
+      "rigide_avant_bras"
+     ],
+     "distance_bord_ouvert_remaillage_cm": 13.49,
+     "distance_ligne_de_coupe_cm": 2.358,
+     "distance_limite_rigide_cm": 0.041,
+     "position": "contre la limite rigide (enveloppe)"
+    },
+    {
+     "pente_limite_rigide_cm_par_cm_d_arc": -3.688,
+     "angle_limite_rigide_axe_du_membre_deg": 15.2,
+     "secteurs_interpoles": [
+      12,
+      13
+     ],
+     "triangle": 47969,
+     "det": -0.12085,
+     "secteur": 13,
+     "centre_repos_xyz": [
+      24.7568,
+      -6.8616,
+      108.6944
+     ],
+     "phi_deg": 290.37,
+     "lambda_cm": -2.955,
+     "bande_a_cet_angle_cm": [
+      -5.363,
+      -2.758
+     ],
+     "rho_cm": 5.84,
+     "w_sommets": [
+      0.873,
+      1.0,
+      0.9913
+     ],
+     "sommets": [
+      "libre",
+      "rigide_avant_bras",
+      "libre"
+     ],
+     "distance_bord_ouvert_remaillage_cm": 13.505,
+     "distance_ligne_de_coupe_cm": 2.273,
+     "distance_limite_rigide_cm": 0.036,
+     "position": "contre la limite rigide (enveloppe)"
+    }
+   ]
+  },
+  "extension": {
+   "sens": "extension",
+   "flexion_deg": 2.0,
+   "triangles_inverses": 1,
+   "triangles": [
+    {
+     "pente_limite_rigide_cm_par_cm_d_arc": 4.243,
+     "angle_limite_rigide_axe_du_membre_deg": 13.3,
+     "secteurs_interpoles": [
+      13,
+      14
+     ],
+     "triangle": 47900,
+     "det": -0.08174,
+     "secteur": 13,
+     "centre_repos_xyz": [
+      24.6287,
+      -7.2068,
+      108.7833
+     ],
+     "phi_deg": 293.93,
+     "lambda_cm": -3.005,
+     "bande_a_cet_angle_cm": [
+      -6.481,
+      -2.931
+     ],
+     "rho_cm": 5.93,
+     "w_sommets": [
+      1.0,
+      1.0,
+      0.8863
+     ],
+     "sommets": [
+      "rigide_avant_bras",
+      "rigide_avant_bras",
+      "libre"
+     ],
+     "distance_bord_ouvert_remaillage_cm": 13.335,
+     "distance_ligne_de_coupe_cm": 2.459,
+     "distance_limite_rigide_cm": 0.062,
+     "position": "contre la limite rigide (enveloppe)"
+    }
+   ]
+  }
+ },
+ "porte_2_sans_secteur_13": {
+  "regle": "det J de chaque triangle > 0 à chaque angle de −1° à 145°, secteur 13 exclu de la LECTURE (la résolution est celle d'A1, secteur 13 compris : aucune nouvelle résolution)",
+  "passe": false,
+  "premier_secteur_qui_casse": {
+   "flexion": {
+    "secteur": 12,
+    "angle_deg": 32.0
+   },
+   "extension": {
+    "secteur": 5,
+    "angle_deg": 1.0
+   }
+  },
+  "par_secteur": {
+   "0": {
+    "flexion": {
+     "angle_deg": 56.0,
+     "det": -0.00657,
+     "triangle": 34178,
+     "triangles_inverses": 4,
+     "centre_repos_xyz": [
+      20.254,
+      -8.4943,
+      104.8493
+     ],
+     "volet": "peau continue",
+     "sommets": [
+      "libre",
+      "libre",
+      "libre"
+     ],
+     "distance_bord_ouvert_cm": 9.189,
+     "distance_ligne_de_coupe_cm": 5.859,
+     "distance_limite_rigide_cm": 2.816,
+     "position": "à l'intérieur de la bande",
+     "etat_du_solveur_a_cet_angle": {
+      "paires_de_peau_coupees": 193,
+      "dernier_pas_cm": 0.42704
+     }
+    },
+    "extension": {
+     "tient": true,
+     "det_min": 0.98127,
+     "angle_du_min_deg": -1.0
+    }
+   },
+   "1": {
+    "flexion": {
+     "angle_deg": 57.0,
+     "det": -0.02807,
+     "triangle": 34152,
+     "triangles_inverses": 8,
+     "centre_repos_xyz": [
+      19.9999,
+      -8.2483,
+      104.5849
+     ],
+     "volet": "peau continue",
+     "sommets": [
+      "libre",
+      "libre",
+      "libre"
+     ],
+     "distance_bord_ouvert_cm": 9.075,
+     "distance_ligne_de_coupe_cm": 6.099,
+     "distance_limite_rigide_cm": 2.712,
+     "position": "à l'intérieur de la bande",
+     "etat_du_solveur_a_cet_angle": {
+      "paires_de_peau_coupees": 203,
+      "dernier_pas_cm": 0.63743
+     }
+    },
+    "extension": {
+     "tient": true,
+     "det_min": 0.9281,
+     "angle_du_min_deg": -1.0
+    }
+   },
+   "2": {
+    "flexion": {
+     "angle_deg": 87.0,
+     "det": -0.00152,
+     "triangle": 29617,
+     "triangles_inverses": 1,
+     "centre_repos_xyz": [
+      19.5806,
+      -7.5112,
+      103.6929
+     ],
+     "volet": "peau continue",
+     "sommets": [
+      "libre",
+      "libre",
+      "libre"
+     ],
+     "distance_bord_ouvert_cm": 9.195,
+     "distance_ligne_de_coupe_cm": 6.369,
+     "distance_limite_rigide_cm": 2.018,
+     "position": "à l'intérieur de la bande",
+     "etat_du_solveur_a_cet_angle": {
+      "paires_de_peau_coupees": 268,
+      "dernier_pas_cm": 0.67165
+     }
+    },
+    "extension": {
+     "tient": true,
+     "det_min": 0.96535,
+     "angle_du_min_deg": -1.0
+    }
+   },
+   "3": {
+    "flexion": {
+     "angle_deg": 66.0,
+     "det": -0.00575,
+     "triangle": 36337,
+     "triangles_inverses": 1,
+     "centre_repos_xyz": [
+      20.8191,
+      -7.0836,
+      99.2452
+     ],
+     "volet": "peau continue",
+     "sommets": [
+      "libre",
+      "libre",
+      "libre"
+     ],
+     "distance_bord_ouvert_cm": 9.193,
+     "distance_ligne_de_coupe_cm": 6.572,
+     "distance_limite_rigide_cm": 1.447,
+     "position": "à l'intérieur de la bande",
+     "etat_du_solveur_a_cet_angle": {
+      "paires_de_peau_coupees": 225,
+      "dernier_pas_cm": 0.5493
+     }
+    },
+    "extension": {
+     "tient": true,
+     "det_min": 0.89536,
+     "angle_du_min_deg": -1.0
+    }
+   },
+   "4": {
+    "flexion": {
+     "angle_deg": 65.0,
+     "det": -0.02202,
+     "triangle": 36341,
+     "triangles_inverses": 2,
+     "centre_repos_xyz": [
+      20.7321,
+      -7.0307,
+      99.388
+     ],
+     "volet": "peau continue",
+     "sommets": [
+      "libre",
+      "libre",
+      "libre"
+     ],
+     "distance_bord_ouvert_cm": 9.196,
+     "distance_ligne_de_coupe_cm": 6.506,
+     "distance_limite_rigide_cm": 1.298,
+     "position": "à l'intérieur de la bande",
+     "etat_du_solveur_a_cet_angle": {
+      "paires_de_peau_coupees": 233,
+      "dernier_pas_cm": 0.50245
+     }
+    },
+    "extension": {
+     "tient": true,
+     "det_min": 0.4125,
+     "angle_du_min_deg": -1.0
+    }
+   },
+   "5": {
+    "flexion": {
+     "angle_deg": 43.0,
+     "det": -0.02848,
+     "triangle": 37886,
+     "triangles_inverses": 2,
+     "centre_repos_xyz": [
+      20.5408,
+      -4.7125,
+      100.1263
+     ],
+     "volet": "peau continue",
+     "sommets": [
+      "libre",
+      "libre",
+      "rigide"
+     ],
+     "distance_bord_ouvert_cm": 9.993,
+     "distance_ligne_de_coupe_cm": 5.119,
+     "distance_limite_rigide_cm": 0.055,
+     "position": "contre la limite rigide (enveloppe)",
+     "etat_du_solveur_a_cet_angle": {
+      "paires_de_peau_coupees": 120,
+      "dernier_pas_cm": 0.43767
+     }
+    },
+    "extension": {
+     "angle_deg": 1.0,
+     "det": -0.03279,
+     "triangle": 37546,
+     "triangles_inverses": 1,
+     "centre_repos_xyz": [
+      20.5307,
+      -5.1266,
+      99.7801
+     ],
+     "volet": "peau continue",
+     "sommets": [
+      "rigide",
+      "rigide",
+      "libre"
+     ],
+     "distance_bord_ouvert_cm": 9.692,
+     "distance_ligne_de_coupe_cm": 5.473,
+     "distance_limite_rigide_cm": 0.023,
+     "position": "contre la limite rigide (enveloppe)",
+     "etat_du_solveur_a_cet_angle": {
+      "paires_de_peau_coupees": 72,
+      "dernier_pas_cm": 0.1247
+     }
+    }
+   },
+   "6": {
+    "flexion": {
+     "angle_deg": 54.0,
+     "det": -0.02746,
+     "triangle": 37910,
+     "triangles_inverses": 2,
+     "centre_repos_xyz": [
+      20.8383,
+      -4.4305,
+      99.9535
+     ],
+     "volet": "peau continue",
+     "sommets": [
+      "libre",
+      "libre",
+      "libre"
+     ],
+     "distance_bord_ouvert_cm": 10.287,
+     "distance_ligne_de_coupe_cm": 4.929,
+     "distance_limite_rigide_cm": 0.295,
+     "position": "contre la limite rigide (enveloppe)",
+     "etat_du_solveur_a_cet_angle": {
+      "paires_de_peau_coupees": 191,
+      "dernier_pas_cm": 0.54575
+     }
+    },
+    "extension": {
+     "tient": true,
+     "det_min": 0.37936,
+     "angle_du_min_deg": -1.0
+    }
+   },
+   "7": {
+    "flexion": {
+     "angle_deg": 55.0,
+     "det": -0.00402,
+     "triangle": 39224,
+     "triangles_inverses": 1,
+     "centre_repos_xyz": [
+      20.8798,
+      -3.4804,
+      101.9619
+     ],
+     "volet": "peau continue",
+     "sommets": [
+      "libre",
+      "libre",
+      "libre"
+     ],
+     "distance_bord_ouvert_cm": 11.539,
+     "distance_ligne_de_coupe_cm": 3.572,
+     "distance_limite_rigide_cm": 0.987,
+     "position": "à l'intérieur de la bande",
+     "etat_du_solveur_a_cet_angle": {
+      "paires_de_peau_coupees": 223,
+      "dernier_pas_cm": 0.45195
+     }
+    },
+    "extension": {
+     "tient": true,
+     "det_min": 0.42315,
+     "angle_du_min_deg": -1.0
+    }
+   },
+   "8": {
+    "flexion": {
+     "angle_deg": 60.0,
+     "det": -0.18535,
+     "triangle": 39365,
+     "triangles_inverses": 1,
+     "centre_repos_xyz": [
+      21.7868,
+      -2.486,
+      102.9959
+     ],
+     "volet": "peau continue",
+     "sommets": [
+      "libre",
+      "libre",
+      "libre"
+     ],
+     "distance_bord_ouvert_cm": 13.153,
+     "distance_ligne_de_coupe_cm": 2.437,
+     "distance_limite_rigide_cm": 0.427,
+     "position": "contre la limite rigide (enveloppe)",
+     "etat_du_solveur_a_cet_angle": {
+      "paires_de_peau_coupees": 200,
+      "dernier_pas_cm": 0.55586
+     }
+    },
+    "extension": {
+     "tient": true,
+     "det_min": 0.20827,
+     "angle_du_min_deg": -1.0
+    }
+   },
+   "9": {
+    "flexion": {
+     "angle_deg": 55.0,
+     "det": -0.01205,
+     "triangle": 49408,
+     "triangles_inverses": 1,
+     "centre_repos_xyz": [
+      24.0798,
+      -2.993,
+      103.2854
+     ],
+     "volet": "peau continue",
+     "sommets": [
+      "libre",
+      "libre",
+      "libre"
+     ],
+     "distance_bord_ouvert_cm": 14.761,
+     "distance_ligne_de_coupe_cm": 0.132,
+     "distance_limite_rigide_cm": 0.329,
+     "position": "contre la ligne de coupe",
+     "etat_du_solveur_a_cet_angle": {
+      "paires_de_peau_coupees": 223,
+      "dernier_pas_cm": 0.45195
+     }
+    },
+    "extension": {
+     "tient": true,
+     "det_min": 0.09708,
+     "angle_du_min_deg": -1.0
+    }
+   },
+   "10": {
+    "flexion": {
+     "angle_deg": 44.0,
+     "det": -0.03645,
+     "triangle": 49432,
+     "triangles_inverses": 1,
+     "centre_repos_xyz": [
+      24.2784,
+      -3.1376,
+      103.3011
+     ],
+     "volet": "volet A",
+     "sommets": [
+      "libre",
+      "libre",
+      "libre"
+     ],
+     "distance_bord_ouvert_cm": 14.875,
+     "distance_ligne_de_coupe_cm": 0.052,
+     "distance_limite_rigide_cm": 0.104,
+     "position": "contre la ligne de coupe",
+     "etat_du_solveur_a_cet_angle": {
+      "paires_de_peau_coupees": 129,
+      "dernier_pas_cm": 0.43153
+     }
+    },
+    "extension": {
+     "angle_deg": 1.0,
+     "det": -0.29441,
+     "triangle": 49501,
+     "triangles_inverses": 2,
+     "centre_repos_xyz": [
+      24.7272,
+      -3.3539,
+      102.9547
+     ],
+     "volet": "volet B",
+     "sommets": [
+      "libre",
+      "libre",
+      "libre"
+     ],
+     "distance_bord_ouvert_cm": 15.112,
+     "distance_ligne_de_coupe_cm": 0.18,
+     "distance_limite_rigide_cm": 0.193,
+     "position": "contre la ligne de coupe",
+     "etat_du_solveur_a_cet_angle": {
+      "paires_de_peau_coupees": 72,
+      "dernier_pas_cm": 0.1247
+     }
+    }
+   },
+   "11": {
+    "flexion": {
+     "tient": true,
+     "det_min": 0.63922,
+     "angle_du_min_deg": 145.0
+    },
+    "extension": {
+     "tient": true,
+     "det_min": 0.59903,
+     "angle_du_min_deg": 7.0
+    }
+   },
+   "12": {
+    "flexion": {
+     "angle_deg": 32.0,
+     "det": -0.11721,
+     "triangle": 47714,
+     "triangles_inverses": 1,
+     "centre_repos_xyz": [
+      25.1458,
+      -6.2086,
+      107.7984
+     ],
+     "volet": "volet A",
+     "sommets": [
+      "rigide",
+      "rigide",
+      "libre"
+     ],
+     "distance_bord_ouvert_cm": 13.991,
+     "distance_ligne_de_coupe_cm": 1.353,
+     "distance_limite_rigide_cm": 0.058,
+     "position": "contre la limite rigide (enveloppe)",
+     "etat_du_solveur_a_cet_angle": {
+      "paires_de_peau_coupees": 40,
+      "dernier_pas_cm": 0.21146
+     }
+    },
+    "extension": {
+     "tient": true,
+     "det_min": 0.27772,
+     "angle_du_min_deg": -1.0
+    }
+   },
+   "14": {
+    "flexion": {
+     "angle_deg": 47.0,
+     "det": -0.0869,
+     "triangle": 42400,
+     "triangles_inverses": 3,
+     "centre_repos_xyz": [
+      23.6828,
+      -8.2785,
+      111.0475
+     ],
+     "volet": "peau continue",
+     "sommets": [
+      "libre",
+      "libre",
+      "libre"
+     ],
+     "distance_bord_ouvert_cm": 12.625,
+     "distance_ligne_de_coupe_cm": 5.118,
+     "distance_limite_rigide_cm": 1.647,
+     "position": "à l'intérieur de la bande",
+     "etat_du_solveur_a_cet_angle": {
+      "paires_de_peau_coupees": 128,
+      "dernier_pas_cm": 0.52
+     }
+    },
+    "extension": {
+     "tient": true,
+     "det_min": 0.83639,
+     "angle_du_min_deg": -1.0
+    }
+   },
+   "15": {
+    "flexion": {
+     "angle_deg": 96.0,
+     "det": -0.01102,
+     "triangle": 34399,
+     "triangles_inverses": 1,
+     "centre_repos_xyz": [
+      20.7945,
+      -8.9206,
+      105.9577
+     ],
+     "volet": "peau continue",
+     "sommets": [
+      "libre",
+      "libre",
+      "libre"
+     ],
+     "distance_bord_ouvert_cm": 9.392,
+     "distance_ligne_de_coupe_cm": 5.301,
+     "distance_limite_rigide_cm": 3.033,
+     "position": "à l'intérieur de la bande",
+     "etat_du_solveur_a_cet_angle": {
+      "paires_de_peau_coupees": 283,
+      "dernier_pas_cm": 0.63052
+     }
+    },
+    "extension": {
+     "tient": true,
+     "det_min": 0.99537,
+     "angle_du_min_deg": 2.0
+    }
+   }
+  }
+ }
+}
