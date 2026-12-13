@@ -159,10 +159,63 @@ def aretes_cotangentes(V: np.ndarray, T: np.ndarray, cot_min: float = COT_MIN):
     return E, np.maximum(w, plancher), ramenes
 
 
-class ARAP:
-    """ARAP de surface à sommets libres `libre` (masque) et sommets imposés (les autres)."""
+# ------------------------------------------------------------------------------------------------ bord progressif
+# FR3DV2-39, bord rigide lissé (14/12/2026) : au lieu d'une frontière franche (les sommets w = 0 ou 1 rigides, les
+# autres libres : la frontière suit les arêtes du remaillage, en dents de scie), les sommets libres proches de la
+# limite rigide LISSE λ = λ±(φ) (la courbe de la bande du pilote, pas les arêtes) sont tirés vers la pose rigide de
+# l'os de ce côté, avec une raideur qui croît de 0 (à h de la limite) à l'infini (sur la limite). Rien n'est changé
+# aux sommets rigides (enveloppes publiées) ; à la référence la cible est la position de repos (porte 1 inchangée).
+T_MIN_RAMPE = 0.01          # t = δ/h plancher : κ(0,01) = 9 801 (la raideur reste finie, le système reste défini)
+PAS_COURBE_DEG = 0.1        # échantillonnage de la courbe limite λ±(φ)
+FENETRE_COURBE_RAD = 0.6    # au plus ± 34° autour du sommet (la limite est à moins de h ≤ 1 cm : très large)
 
-    def __init__(self, V0: np.ndarray, T: np.ndarray, libre: np.ndarray, cot_min: float = COT_MIN):
+
+def distance_courbe(lam: np.ndarray, phi: np.ndarray, rho: np.ndarray, bornes: np.ndarray) -> np.ndarray:
+    """Distance (cm) de chaque point (λ, φ, ρ) à la courbe λ = interp_angle(φ, bornes) dans la carte locale
+    (arc ρ·Δφ, λ) — le rayon ρ est celui du point (approximation de la surface par un cylindre local, dite). La courbe
+    est échantillonnée tous les PAS_COURBE_DEG : résolution ρ · 0,05° (0,004 cm à ρ = 5 cm), bien sous h."""
+    pj = np.radians(np.arange(0.0, 360.0, PAS_COURBE_DEG))
+    lj = cd.interp_angle(pj, np.asarray(bornes, float))
+    out = np.full(len(lam), np.inf)
+    for a in range(0, len(lam), 512):
+        sl = slice(a, a + 512)
+        dphi = np.angle(np.exp(1j * (pj[None, :] - phi[sl, None])))
+        d2 = (rho[sl, None] * dphi) ** 2 + (lj[None, :] - lam[sl, None]) ** 2
+        d2 = np.where(np.abs(dphi) <= FENETRE_COURBE_RAD, d2, np.inf)
+        out[sl] = np.sqrt(d2.min(1))
+    return out
+
+
+def kappa_rampe(delta: np.ndarray, h: float) -> np.ndarray:
+    """Raideur relative de la rampe : κ(t) = ((1 − t)/t)², t = δ/h ∈ [T_MIN_RAMPE ; 1] ; 0 au-delà de h ; κ(½) = 1
+    (autant que les arêtes du sommet), → ∞ sur la limite rigide."""
+    t = np.clip(np.asarray(delta, float) / h, T_MIN_RAMPE, None)
+    return np.where(t < 1, ((1 - np.minimum(t, 1)) / t) ** 2, 0.0)
+
+
+def rampe_bord(lam, phi, rho, lo, hi, volet, libre, h: float) -> dict:
+    """La rampe de chaque sommet libre : côté (0 : limite λ⁻, le bras ; 1 : limite λ⁺, l'avant-bras), distance δ à la
+    limite lisse de ce côté, κ. Côté : le plus proche ; dans un volet (secteurs coupés), TOUJOURS le côté du volet
+    (A : λ⁻, B : λ⁺), sinon le volet serait recousu à l'autre os à travers la coupe. -> {cote, delta, kappa}."""
+    n = len(lam)
+    d_lo, d_hi = np.full(n, np.inf), np.full(n, np.inf)
+    F = np.nonzero(libre)[0]
+    d_lo[F] = distance_courbe(lam[F], phi[F], rho[F], lo)
+    d_hi[F] = distance_courbe(lam[F], phi[F], rho[F], hi)
+    cote = np.where(d_hi < d_lo, 1, 0)
+    cote = np.where(volet == 0, 0, np.where(volet == 1, 1, cote))
+    delta = np.where(cote == 1, d_hi, d_lo)
+    kap = np.where(libre, kappa_rampe(np.where(np.isfinite(delta), delta, 1e9), h), 0.0)
+    return {"cote": cote, "delta": delta, "kappa": kap}
+
+
+class ARAP:
+    """ARAP de surface à sommets libres `libre` (masque) et sommets imposés (les autres). `kappa` (optionnel, par
+    sommet) : terme de position κ_i · D_i · |x_i − y_i|² (D_i = somme des poids des arêtes du sommet, y = cible passée à
+    pas_global) — la rampe du bord progressif ; None : ARAP d'A1 à l'identique."""
+
+    def __init__(self, V0: np.ndarray, T: np.ndarray, libre: np.ndarray, cot_min: float = COT_MIN,
+                 kappa: np.ndarray | None = None):
         self.V0 = np.asarray(V0, float)
         self.n = len(V0)
         self.libre = np.asarray(libre, bool)
@@ -189,6 +242,10 @@ class ARAP:
             np.add.at(L, (a[m], a[m]), self.w[m])
             mm = m & (b >= 0)
             np.add.at(L, (a[mm], b[mm]), -self.w[mm])
+        self.k_pos = None
+        if kappa is not None:
+            self.k_pos = np.asarray(kappa, float)[self.F] * np.diag(L).copy()
+            L[np.arange(nf), np.arange(nf)] += self.k_pos
         self.Linv = np.linalg.inv(L)
         self.e0 = self.V0[self.i] - self.V0[self.j]
 
@@ -217,8 +274,8 @@ class ARAP:
         rj = np.einsum("mab,mb->ma", R[self.j], self.e0)
         return float((self.w * (((e - ri) ** 2).sum(1) + ((e - rj) ** 2).sum(1))).sum())
 
-    def pas_global(self, X: np.ndarray, R: np.ndarray) -> np.ndarray:
-        """Solution des sommets libres (les autres sont lus dans X)."""
+    def pas_global(self, X: np.ndarray, R: np.ndarray, cible: np.ndarray | None = None) -> np.ndarray:
+        """Solution des sommets libres (les autres sont lus dans X ; `cible` : positions visées par la rampe)."""
         Rm = 0.5 * (R[self.i] + R[self.j])
         r = self.w[:, None] * np.einsum("mab,mb->ma", Rm, self.e0)      # contribution à b_i (+) et b_j (−)
         nf = len(self.F)
@@ -232,6 +289,10 @@ class ARAP:
         np.add.at(b, fj[m], -r[m])
         m2 = m & (fi < 0)
         np.add.at(b, fj[m2], self.w[m2, None] * X[self.i[m2]])
+        if self.k_pos is not None:
+            if cible is None:
+                raise ValueError("ARAP avec rampe : la cible est obligatoire")
+            b += self.k_pos[:, None] * cible[self.F]
         Y = X.copy()
         Y[self.F] = self.Linv @ b
         return Y

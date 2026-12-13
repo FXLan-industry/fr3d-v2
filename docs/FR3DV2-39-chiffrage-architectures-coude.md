@@ -11,7 +11,8 @@ publiées, artefacts). **Aucun choix d'architecture ici** : c'est à Pepper d'ar
   - Bord de coque : la peau rigide au bord de la bande publiée. Côté bras, `w` = 0 à λ ≈ λ⁻ ; côté avant-bras, `w` = 1 à
     λ ≈ λ⁺ (bande du pilote, `chair_deformable_coude.json`).
   - Pour chaque secteur : 1 à 8 lignes, appariées en φ dans le cœur du secteur (± 5,6°), sur la peau extérieure.
-  - Tout ce qui couvre le pli, lames, soufflet ou peau, doit franchir cette distance.
+  - Tout ce qui couvre la bande (le pli antérieur comme la fente des secteurs 4 à 13), lames, soufflet ou peau, doit
+    franchir cette distance.
 - **Entrées, en lecture seule** :
   - le cache de la passe A1 : peau de U au repos (17°), poids et secteurs du pilote ;
   - la cinématique publiée, par les modules numpy du dépôt (`ce.Cinematique`, `cd.coordonnees`).
@@ -65,7 +66,8 @@ coupe). L'écart est de −12 % à +3 % : ces deux mesures disent la même chose
 
 ## a. Plaques rigides emboîtées, lames télescopiques
 
-Des lames rigides glissent l'une sous l'autre entre la coque du bras et celle de l'avant-bras, sans peau au pli.
+Des lames rigides glissent l'une sous l'autre entre la coque du bras et celle de l'avant-bras, sans peau dans la bande.
+**Elles ne couvrent pas le pli antérieur** (voir « Angle utile de a ») : leur zone est celle des secteurs 4 à 13.
 Elles ne peuvent glisser sans se coincer que si leurs surfaces sont **coaxiales à l'axe de charnière**, c'est-à-dire
 des surfaces de révolution autour de ω.
 
@@ -98,6 +100,15 @@ Toutes les lames tournent autour du même axe. Un jeu d'anneaux de lames a donc 
   ses deux coques ne sont qu'à 0,38 cm l'une de l'autre.
 - **4 lames** si chaque lame peut se cacher sur 1 cm sous chaque coque.
 
+**Les deux chiffres de poche de ce document (précision du 14/12/2026).** « 1 cm sous chaque coque » (ici) et « 2 cm sous
+la coque du bras » (plus bas) sont **la même poche totale**, 2p = 2 cm, et donnent le même n : la formule ne voit que la
+somme des longueurs cachées des deux côtés. Le premier est l'hypothèse symétrique qui sert à **compter les lames** ; le
+second est la **seule répartition possible** une fois l'épaisseur regardée (côté avant-bras, 0,15 – 0,40 cm ne logent pas
+l'empilement), et c'est elle qui sert à **tenir 145°**. Les deux sont donc vrais. Ce sont des **longueurs** (le long du
+glissement, sous la coque), pas des épaisseurs : « 2 cm » ne se compare pas aux 0,95 cm d'épaisseur du secteur 10 ; ce qui
+s'y compare, c'est l'épaisseur de l'empilement, sur toute la longueur de la poche. Le chiffrage secteur par secteur de la
+poche (longueur nécessaire, épaisseur, où ça ne rentre pas) est dans `docs/FR3DV2-39-bord-lisse-hybride.md` § 2.
+
 ### Recouvrement par lame (en partant de 1,66 / 0,77 / 0,28 cm)
 
 A1 a mesuré le recouvrement à prévoir au repos pour **une seule** jonction : 1,658 / 0,772 / 0,278 cm aux secteurs
@@ -126,7 +137,7 @@ course se partage entre n + 1 jonctions, si une liaison répartit la rotation de
   Les lames doivent rattraper Δr par une marche, ou s'écarter de la silhouette de Δr. **Au pli, des lames coaxiales à
   la charnière ne suivent pas la silhouette** : elles s'en écartent de plusieurs centimètres.
 
-### Épaisseur totale au pli
+### Épaisseur totale de l'empilement (secteurs 4 à 13 ; le pli pour mémoire)
 
 Quand les lames sont rentrées, elles s'empilent : `n·t + (n − 1)·g`, plus Δr.
 
@@ -277,6 +288,13 @@ secteurs 10 – 13, 6 et 9, avec le joint descendu.
 - Aucune des trois ne couvre seule le tour complet du coude jusqu'à 135° : le pli antérieur demande un élément qui se
   **comprime de 68 – 84 %** (b), le flanc postéro-latéral un élément qui **glisse ou s'ouvre de 4,6 – 7,2 cm** (a, ou c
   latéral). c ne passe pas 90 – 109° au pli, quelle que soit la position du joint.
-- Ce que le chiffrage laisse à arbitrer : a et b se partagent les deux zones sur le papier. L'une comme l'autre touche
-  aux enveloppes publiées : des poches côté bras pour a, des bords en retrait de 0,4 – 0,8 cm là où l'épaisseur
-  disponible est nulle pour b. Ce sont les seules options, parmi les trois, qui atteignent 145° dans leur zone.
+- Ce que le chiffrage laisse à arbitrer : a et b se partagent les deux zones sur le papier, **dans ce sens-là et pas
+  l'autre** : **soufflet (b) au pli antérieur** (secteurs 14, 15, 0, 1, 2, et 3), **lames avec poche (a) sur les secteurs
+  4 à 13**. Les lames ne couvrent **pas** le pli : l'épaisseur disponible y est nulle et Δr y atteint 1,7 à 9,5 cm
+  (§ a). Le joint déplacé (c) n'est qu'un **secours**, pour un secteur latéral qui resterait découvert ; il ne passe pas
+  90 – 109° au pli. L'une comme l'autre de a et b touche aux enveloppes publiées : des poches côté bras pour a, des bords
+  en retrait de 0,4 – 0,8 cm là où l'épaisseur disponible est nulle pour b. Ce sont les seules options, parmi les trois,
+  qui atteignent 145° dans leur zone.
+- *Correction du 14/12/2026* : une première lecture de ce chiffrage a résumé la complémentarité en « lames pour le pli ».
+  C'est l'inverse, comme le § a le montrait déjà. La combinaison est chiffrée dans
+  `docs/FR3DV2-39-bord-lisse-hybride.md` § 2.

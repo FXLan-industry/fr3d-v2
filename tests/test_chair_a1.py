@@ -119,3 +119,59 @@ def test_glissement_ouverture():
     m0 = np.tile([1.0, 0, 0], (len(c["paires"]), 1))
     g = a1.glissement(X, c["T"], c["paires"], c["tri_volet"], m0, np.eye(3))
     assert np.allclose(np.abs(g["s"]), 0.3, atol=1e-9)
+
+
+# ------------------------------------------------------------------------------------------------ bord progressif
+def test_kappa_rampe_bornes():
+    h = 0.25
+    k = a1.kappa_rampe(np.array([0.0, 0.001, h / 2, h * 0.999, h, 2 * h]), h)
+    assert math.isclose(k[0], ((1 - a1.T_MIN_RAMPE) / a1.T_MIN_RAMPE) ** 2)   # plancher : raideur finie
+    assert k[0] == k[1]
+    assert math.isclose(k[2], 1.0)                                            # κ(½) = 1
+    assert 0 < k[3] < 1e-5 and k[4] == 0 and k[5] == 0
+    assert np.all(np.diff(k[:5]) <= 0)                                        # décroissante
+
+
+def test_distance_courbe_droite_et_pente():
+    # courbe λ = 1 (constante) : distance = |λ − 1|
+    bornes = np.ones(16)
+    d = a1.distance_courbe(np.array([0.0, 1.5, 1.0]), np.array([0.3, 2.0, 4.0]), np.full(3, 5.0), bornes)
+    # résolution : la courbe est échantillonnée tous les PAS_COURBE_DEG (0,1° : 0,0044 cm de demi-pas à ρ = 5 cm)
+    tol = 5.0 * math.radians(a1.PAS_COURBE_DEG) / 2 + 1e-6
+    assert np.allclose(d, [1.0, 0.5, 0.0], atol=tol)
+    # courbe en pente (flanc presque axial) : la distance géométrique est plus courte que l'écart en λ
+    b2 = np.zeros(16)
+    b2[1] = 4.0
+    d2 = a1.distance_courbe(np.array([0.0]), np.array([math.radians(11.25)]), np.array([5.0]), b2)
+    assert d2[0] < 2.0 - 1e-3
+
+
+def test_rampe_reference_exacte_et_tire_vers_la_cible():
+    V, T = grille()
+    libre = (V[:, 0] > 0.6) & (V[:, 0] < 2.0)
+    kap = np.where(libre, a1.kappa_rampe(np.abs(V[:, 0] - 0.75), 0.5), 0.0)
+    s = a1.ARAP(V, T, libre, kappa=kap)
+    R = s.rotations(V)
+    Y = s.pas_global(V, R, cible=V)                  # à la référence, la cible est le repos : point fixe exact
+    assert np.abs(Y - V).max() < 1e-10
+    try:
+        s.pas_global(V, R)
+        raise AssertionError("la cible doit être obligatoire avec une rampe")
+    except ValueError:
+        pass
+    # cible décalée : les sommets à forte raideur la suivent presque, ceux hors de la rampe beaucoup moins
+    Y = s.pas_global(V, R, cible=V + np.array([0, 0, 0.1]))
+    fort = libre & (kap > 50)
+    loin = libre & (kap == 0)
+    assert fort.any() and loin.any()
+    assert (Y[fort, 2] > 0.09).all()
+    assert Y[loin, 2].max() < Y[fort, 2].min()
+
+
+def test_rampe_bord_cote_du_volet():
+    lam = np.array([0.1, 0.9, 0.5, 0.5])
+    volet = np.array([-1, -1, 0, 1])
+    r = a1.rampe_bord(lam, np.zeros(4), np.full(4, 5.0), np.zeros(16), np.ones(16), volet, np.ones(4, bool), 0.25)
+    assert r["cote"].tolist() == [0, 1, 0, 1]        # le plus proche, ou le côté du volet
+    assert np.allclose(r["delta"], [0.1, 0.1, 0.5, 0.5])
+    assert r["kappa"][0] > 0 and r["kappa"][2] == 0
