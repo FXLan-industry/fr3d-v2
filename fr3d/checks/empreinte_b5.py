@@ -76,6 +76,8 @@ SCENES = _scenes()
 # `ossature.SCENES` (pas de ligne de base gelée : ce n'est pas une scène de mesure de module) ; contrôlé par build.py.
 PASSES_SOUS_COUCHE = {
     "fr3d/articulations/sous_couche_coude.json": "fr3d/blender/sous_couche.py",
+    # passe 2 du coude (§ 9.4) : relue des sorties de sous_couche.py (même scène, B5 monté), assemblée sans Blender
+    "fr3d/articulations/sous_couche_coude_p2.json": "fr3d/blender/sous_couche_p2.py",
 }
 
 # FR3DV2-31 : échecs attendus NOMMÉS — un artefact calculé avant la pose de l'empreinte n'a pas de `parametres.B5`.

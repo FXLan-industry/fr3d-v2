@@ -63,6 +63,9 @@ def arguments():
     p.add_argument("--refs")
     p.add_argument("--bundle")
     p.add_argument("--taches")
+    p.add_argument("--avec-troisieme-segment", dest="avec_troisieme", action="store_true",
+                   help="(prep, passe 2 — diagnostic) la peau de zone d'un troisième segment est maillée avec la zone "
+                        "au lieu d'être comptée et exclue : mesure « M2 avec les sommets du troisième segment »")
     return p.parse_args(argv)
 
 
@@ -141,8 +144,11 @@ def noeuds_de_peau(cache, art_env, zone):
     return np.concatenate(pts), np.concatenate(cote), np.concatenate(dans_zone), {"cotes": recoupe, "ok": ok}
 
 
-def construire_maillage(cache, art_env, zone, co_body, tri_body, sortie: Path):
-    """§§ 2.2 à 2.4 et § 3 : la nappe de la zone, ses bandes et ses poids. -> (dict de tableaux, rapport)."""
+def construire_maillage(cache, art_env, zone, co_body, tri_body, sortie: Path, avec_troisieme: bool = False):
+    """§§ 2.2 à 2.4 et § 3 : la nappe de la zone, ses bandes et ses poids. -> (dict de tableaux, rapport).
+
+    `avec_troisieme` (passe 2, diagnostic seulement) : la peau de zone dont l'os le plus proche est un troisième
+    segment est GARDÉE dans la zone (maillée, poids harmoniques) ; les bandes restent de la chair de A ou de B."""
     a, b = zsc.paires_de(zone)
     rap = {}
     P, cote, zn, rec = noeuds_de_peau(cache, art_env, zone)
@@ -182,8 +188,9 @@ def construire_maillage(cache, art_env, zone, co_body, tri_body, sortie: Path):
     u, nb = np.unique(os_proche[exclus], return_counts=True)
     rap["zone_publiee_chair_d_un_troisieme_segment_non_maillee"] = {
         "sommets": int(exclus.sum()), "par_os_le_plus_proche": dict(zip(u.tolist(), nb.tolist())),
-        "sommets_de_zone_a_ou_b": int((zone_v & a_ou_b).sum())}
-    zone_k = zone_v & a_ou_b
+        "sommets_de_zone_a_ou_b": int((zone_v & a_ou_b).sum()),
+        "maillee_dans_cette_passe": bool(avec_troisieme)}
+    zone_k = zone_v if avec_troisieme else zone_v & a_ou_b
     e = sp.aretes(faces)
     comp = sp.composantes(len(co), e, zone_k)
     rap["composantes_de_zone"] = sorted(
@@ -243,7 +250,10 @@ def construire_maillage(cache, art_env, zone, co_body, tri_body, sortie: Path):
     distal = zsc.DISTAL[zone]
     Vd = zsc.appliquer(zsc.inv(cache.T_ref(distal)), V)
     sect, s_ax = sp.secteurs(Vd, art_env["segments"][distal]["carte"]["axe"])
-    return {"V": V, "F": F, "etiquette": etiquette, "w_a": w_a, "secteur": sect, "s_axe": s_ax}, rap
+    # passe 2 : l'os le plus proche de chaque sommet final (référence) — dit quels sommets sont de la chair d'un
+    # troisième segment (maillés seulement avec --avec-troisieme-segment)
+    return {"V": V, "F": F, "etiquette": etiquette, "w_a": w_a, "secteur": sect, "s_axe": s_ax,
+            "os_proche": os_proche[utilises], "troisieme_segment": ~a_ou_b[utilises]}, rap
 
 
 def mode_prep(a):
@@ -262,13 +272,14 @@ def mode_prep(a):
     co_body, tri_body, rap_remail = remaillage_voxels(sc["co_sil"], sc["tri_sil"], sc["sil_bvh"])
     t_remail = {"mur_s": round(time.perf_counter() - t1, 2), "cpu_s": round(time.process_time() - c1, 2)}
     journal(f"remaillage : {rap_remail} {t_remail}")
-    m, rap = construire_maillage(cache, art_env, a.zone, co_body, tri_body, sortie)
+    m, rap = construire_maillage(cache, art_env, a.zone, co_body, tri_body, sortie, a.avec_troisieme)
     duree_maillage = {"mur_s": round(time.perf_counter() - t1, 2), "cpu_s": round(time.process_time() - c1, 2),
                       "dont_remaillage_voxels": t_remail}
     np.savez(sortie / "maillage.npz", **m)
     meta = {"zone": a.zone, "paire": zsc.cle_de_zone(a.zone), "a_b": list(zsc.paires_de(a.zone)),
             "bundle_sha256": cache.meta["bundle_sha256"], "pid": os.getpid(), "pieces": n_pieces,
-            "duree_scene": duree_scene, "duree_maillage": duree_maillage, "remaillage": rap_remail, **rap,
+            "duree_scene": duree_scene, "duree_maillage": duree_maillage, "remaillage": rap_remail,
+            "avec_troisieme_segment": bool(a.avec_troisieme), **rap,
             "q_ref": cache.q_ref}
     (sortie / "maillage.json").write_text(json.dumps(meta, ensure_ascii=False, indent=1, default=float),
                                           encoding="utf-8")
@@ -458,6 +469,7 @@ def mesurer_pose(ctx: Contexte, tache: dict) -> tuple[dict, dict]:
     # M6 — jeux de la table : d_Q − d_P ≥ 2 m pour les sommets du côté de P
     c0, t0 = time.process_time(), time.perf_counter()
     m6 = []
+    m6_par_sommet = {}   # passe 2 : d_Q − d_P par sommet (NaN hors du côté de P), pour M6 par composante
     for e in tache.get("entrees", []):
         pa, pb = e["pieces"]
         for P_, Q_ in ((pa, pb), (pb, pa)):
@@ -472,6 +484,9 @@ def mesurer_pose(ctx: Contexte, tache: dict) -> tuple[dict, dict]:
             fP, fQ = ctx.pieces[P_]["bvh"].find_nearest, ctx.pieces[Q_]["bvh"].find_nearest
             v = np.array([fQ(y.tolist())[3] - fP(x.tolist())[3] for x, y in zip(PlP, PlQ)])
             k = int(np.argmin(v))
+            col = np.full(n, np.nan, np.float32)
+            col[idx] = v
+            m6_par_sommet[f"m6_{len(m6)}"] = col
             m6.append({"entree": e["entree"], "jeu_cm": e["jeu_cm"], "m6_au_verdict": e["m6_au_verdict"],
                        "cote_piece": P_, "autre_piece": Q_, "sommets": int(len(idx)),
                        "min_cm": round(float(v[k]), 4), "sommet": int(idx[k]),
@@ -498,7 +513,9 @@ def mesurer_pose(ctx: Contexte, tache: dict) -> tuple[dict, dict]:
            "m6": m6}
     tableaux = {"m2": m2.astype(np.float32), "m2_ab": m2_ab.astype(np.float32), "m2_site": m2_site,
                 "m3": m3.astype(np.float32), "m3_seg": m3_seg, "m4_corps": corps.astype(np.float32),
-                "m4_dedans": dedans_maille}
+                "m4_dedans": dedans_maille,
+                # passe 2 : toutes les paires de M5 (triangles), M6 par sommet — pour les mesures par composante
+                "m5_paires": np.array(m5, np.int32).reshape(-1, 2), **m6_par_sommet}
     return res, {"cpu_s": cpu, "mur_s": mur, "tableaux": tableaux}
 
 
