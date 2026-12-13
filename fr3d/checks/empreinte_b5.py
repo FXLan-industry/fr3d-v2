@@ -20,10 +20,10 @@ Ce que cette garde fait :
    sur le modèle de `enveloppes.TEMOINS_NON_RECOUPES_ATTENDUS`), chacun avec sa raison et le ticket qui le lève.
    La dérogation ne couvre QUE l'absence d'empreinte : une dérive de B5 échoue franchement, même pour eux.
 
-La liste se vide d'elle-même : une entrée n'est lue que tant que l'artefact n'a pas de `parametres.B5` ; dès que
-FR3DV2-24 rejoue la scène, l'empreinte est présente, l'entrée n'est plus consultée, le contrôle se fait champ par
-champ, et plus aucune ligne « ÉCHEC ATTENDU » n'est écrite. Aucun geste n'est nécessaire pour la retirer (et une
-entrée devenue inutile n'est pas une erreur : elle ne sert plus).
+La liste cesse d'être lue d'elle-même : une entrée n'est consultée que tant que l'artefact n'a pas de
+`parametres.B5` ; dès que la scène est rejouée, l'empreinte est présente, le contrôle se fait champ par champ, et plus
+aucune ligne « ÉCHEC ATTENDU » n'est écrite. FR3DV2-24 a rejoué les quatre scènes (2026-12-13) et a ensuite VIDÉ la
+table à la main : une entrée morte se réveillerait si un artefact reperdait son empreinte (voir la table ci-dessous).
 
 Inventaire (une scène qui monte B5 sans enregistrer ses paramètres est un défaut) :
 
@@ -71,25 +71,15 @@ def _scenes() -> dict:
 SCENES = _scenes()
 
 # FR3DV2-31 : échecs attendus NOMMÉS — un artefact calculé avant la pose de l'empreinte n'a pas de `parametres.B5`.
-# La dérogation ne couvre que l'ABSENCE d'empreinte ; une dérive de B5 échoue franchement, même ici. Elle se vide
-# d'elle-même au rejeu (une entrée n'est lue que si `B5` manque) : aucune sortie à faire à la main.
-SANS_EMPREINTE_ATTENDU = {
-    "fr3d/articulations/mesures_a1_a4.json": {
-        "raison": "calculé avant FR3DV2-27 ; empreinte B5 posée par FR3DV2-31, artefacts à rejouer par FR3DV2-24",
-        "ticket": "FR3DV2-24"},
-    "fr3d/articulations/mesures_c1_c3.json": {
-        "raison": "calculé avant FR3DV2-27 ; empreinte B5 posée par FR3DV2-31, artefacts à rejouer par FR3DV2-24",
-        "ticket": "FR3DV2-24"},
-    "fr3d/articulations/mesures_c4.json": {
-        "raison": "calculé avant FR3DV2-27 ; empreinte B5 posée par FR3DV2-31, artefacts à rejouer par FR3DV2-24",
-        "ticket": "FR3DV2-24"},
-    # Quatrième cas, mesuré et non prévu par le ticket : scene_epaule_poignet monte B5 depuis FR3DV2-27
-    # (`ossature.main == "b5"` dans l'artefact) et n'enregistre pas ses paramètres. Même levée : rejeu par FR3DV2-24.
-    "fr3d/articulations/mesures_b2_b4.json": {
-        "raison": "calculé avec B5 monté (FR3DV2-27) mais avant la garde ; empreinte B5 posée par FR3DV2-31, "
-                  "artefact à rejouer par FR3DV2-24",
-        "ticket": "FR3DV2-24"},
-}
+# La dérogation ne couvre que l'ABSENCE d'empreinte ; une dérive de B5 échoue franchement, même ici.
+#
+# FR3DV2-24 (2026-12-13) : les quatre artefacts dérogés (mesures_a1_a4, mesures_c1_c3, mesures_c4, mesures_b2_b4) ont
+# été rejoués et portent leur `parametres.B5` : leurs entrées n'étaient plus lues (une entrée n'est consultée que si
+# `B5` manque). Elles sont RETIRÉES à la main, et c'est voulu : laissée en place, une entrée morte se réveillerait si un
+# rejeu futur perdait l'empreinte (script revenu en arrière, artefact recopié d'une vieille branche) — l'absence serait
+# de nouveau admise en « ÉCHEC ATTENDU » au lieu d'échouer franchement. La table vide est l'état normal ; y ajouter une
+# entrée casse tests/test_empreinte_b5.py::TestListeFigeeEtInventaire.
+SANS_EMPREINTE_ATTENDU: dict = {}
 
 ABSENT = object()
 

@@ -70,12 +70,19 @@ class TestSceneColonneCou(unittest.TestCase):
         self.assertEqual(len(err), 1, err)
         self.assertIn("charniere.rayon_axe", err[0])
 
-    def test_artefact_actuel_est_un_echec_attendu_nomme(self):
-        lignes, err = eb.controle_empreinte(artefact(cc.ARTEFACT), cc.ARTEFACT)
-        self.assertEqual(err, [])
-        self.assertEqual(len(lignes), 1, lignes)
-        self.assertIn("ÉCHEC ATTENDU", lignes[0])
-        self.assertIn("FR3DV2-24", lignes[0])
+    def test_artefact_actuel_porte_l_empreinte_du_build(self):
+        """FR3DV2-24 : l'artefact versionné a été rejoué ; il porte l'empreinte B5 du build, sans dérogation."""
+        self.assertIn("B5", artefact(cc.ARTEFACT)["parametres"])
+        self.assertEqual(eb.controle_empreinte(artefact(cc.ARTEFACT), cc.ARTEFACT), ([], []))
+
+    def test_artefact_actuel_sans_empreinte_echoue_franchement(self):
+        """Table vidée : si l'artefact reperdait son empreinte, ce serait une erreur, plus un échec attendu."""
+        art = artefact(cc.ARTEFACT)
+        art["parametres"] = eb.sans_b5(art["parametres"])
+        lignes, err = eb.controle_empreinte(art, cc.ARTEFACT)
+        self.assertEqual(lignes, [])
+        self.assertEqual(len(err), 1, err)
+        self.assertIn("pas d'empreinte B5", err[0])
 
 
 class TestSceneJambes(unittest.TestCase):
@@ -94,12 +101,19 @@ class TestSceneJambes(unittest.TestCase):
         self.assertIn(cj.ARTEFACT, err[0])
         self.assertIn("fr3d/blender/scene_jambes.py", err[0])
 
-    def test_artefact_actuel_est_un_echec_attendu_nomme(self):
-        lignes, err = eb.controle_empreinte(artefact(cj.ARTEFACT), cj.ARTEFACT)
-        self.assertEqual(err, [])
-        self.assertEqual(len(lignes), 1, lignes)
-        self.assertIn("ÉCHEC ATTENDU", lignes[0])
-        self.assertIn("FR3DV2-24", lignes[0])
+    def test_artefact_actuel_porte_l_empreinte_du_build(self):
+        """FR3DV2-24 : l'artefact versionné a été rejoué ; il porte l'empreinte B5 du build, sans dérogation."""
+        self.assertIn("B5", artefact(cj.ARTEFACT)["parametres"])
+        self.assertEqual(eb.controle_empreinte(artefact(cj.ARTEFACT), cj.ARTEFACT), ([], []))
+
+    def test_artefact_actuel_sans_empreinte_echoue_franchement(self):
+        """Table vidée : si l'artefact reperdait son empreinte, ce serait une erreur, plus un échec attendu."""
+        art = artefact(cj.ARTEFACT)
+        art["parametres"] = eb.sans_b5(art["parametres"])
+        lignes, err = eb.controle_empreinte(art, cj.ARTEFACT)
+        self.assertEqual(lignes, [])
+        self.assertEqual(len(err), 1, err)
+        self.assertIn("pas d'empreinte B5", err[0])
 
 
 class TestSceneOrteils(unittest.TestCase):
@@ -119,12 +133,19 @@ class TestSceneOrteils(unittest.TestCase):
         self.assertIn(ARTEFACT_C4, err[0])
         self.assertIn("fr3d/blender/scene_orteils.py", err[0])
 
-    def test_artefact_actuel_est_un_echec_attendu_nomme(self):
-        lignes, err = eb.controle_empreinte(artefact(ARTEFACT_C4), ARTEFACT_C4)
-        self.assertEqual(err, [])
-        self.assertEqual(len(lignes), 1, lignes)
-        self.assertIn("ÉCHEC ATTENDU", lignes[0])
-        self.assertIn("FR3DV2-24", lignes[0])
+    def test_artefact_actuel_porte_l_empreinte_du_build(self):
+        """FR3DV2-24 : l'artefact versionné a été rejoué ; il porte l'empreinte B5 du build, sans dérogation."""
+        self.assertIn("B5", artefact(ARTEFACT_C4)["parametres"])
+        self.assertEqual(eb.controle_empreinte(artefact(ARTEFACT_C4), ARTEFACT_C4), ([], []))
+
+    def test_artefact_actuel_sans_empreinte_echoue_franchement(self):
+        """Table vidée : si l'artefact reperdait son empreinte, ce serait une erreur, plus un échec attendu."""
+        art = artefact(ARTEFACT_C4)
+        art["parametres"] = eb.sans_b5(art["parametres"])
+        lignes, err = eb.controle_empreinte(art, ARTEFACT_C4)
+        self.assertEqual(lignes, [])
+        self.assertEqual(len(err), 1, err)
+        self.assertIn("pas d'empreinte B5", err[0])
 
 
 class TestSceneEpaulePoignet(unittest.TestCase):
@@ -143,21 +164,29 @@ class TestSceneEpaulePoignet(unittest.TestCase):
         self.assertIn(ce.ARTEFACT, err[0])
         self.assertIn("fr3d/blender/scene_epaule_poignet.py", err[0])
 
-    def test_artefact_actuel_est_un_echec_attendu_nomme(self):
-        lignes, err = eb.controle_empreinte(artefact(ce.ARTEFACT), ce.ARTEFACT)
-        self.assertEqual(err, [])
-        self.assertEqual(len(lignes), 1, lignes)
-        self.assertIn("ÉCHEC ATTENDU", lignes[0])
-        self.assertIn("FR3DV2-24", lignes[0])
+    def test_artefact_actuel_porte_l_empreinte_du_build(self):
+        """FR3DV2-24 : l'artefact versionné a été rejoué ; il porte l'empreinte B5 du build, sans dérogation."""
+        self.assertIn("B5", artefact(ce.ARTEFACT)["parametres"])
+        self.assertEqual(eb.controle_empreinte(artefact(ce.ARTEFACT), ce.ARTEFACT), ([], []))
+
+    def test_artefact_actuel_sans_empreinte_echoue_franchement(self):
+        """Table vidée : si l'artefact reperdait son empreinte, ce serait une erreur, plus un échec attendu."""
+        art = artefact(ce.ARTEFACT)
+        art["parametres"] = eb.sans_b5(art["parametres"])
+        lignes, err = eb.controle_empreinte(art, ce.ARTEFACT)
+        self.assertEqual(lignes, [])
+        self.assertEqual(len(err), 1, err)
+        self.assertIn("pas d'empreinte B5", err[0])
 
 
 class TestDerogations(unittest.TestCase):
     """Les dérogations nommées : une liste qui se vide d'elle-même, et qui ne couvre QUE l'absence d'empreinte."""
 
+    def test_la_table_est_videe_apres_le_rejeu(self):
+        """FR3DV2-24 a rejoué les quatre scènes : plus aucune dérogation (retirées à la main, voir empreinte_b5)."""
+        self.assertEqual(eb.SANS_EMPREINTE_ATTENDU, {})
+
     def test_chaque_derogation_nomme_sa_raison_et_son_ticket(self):
-        self.assertIn(cc.ARTEFACT, eb.SANS_EMPREINTE_ATTENDU)
-        self.assertIn(cj.ARTEFACT, eb.SANS_EMPREINTE_ATTENDU)
-        self.assertIn(ARTEFACT_C4, eb.SANS_EMPREINTE_ATTENDU)
         for chemin, d in eb.SANS_EMPREINTE_ATTENDU.items():
             self.assertIn(chemin, eb.SCENES, f"{chemin} n'est pas un artefact de scène qui monte B5")
             self.assertTrue(d["raison"])
@@ -250,11 +279,17 @@ class TestListeFigeeEtInventaire(unittest.TestCase):
                                (ARTEFACT_C4, cj.parametres_scene), (ce.ARTEFACT, ce.parametres_scene)):
             base = co.lire_json(RACINE / co.copie_ligne_de_base(chemin))
             ajouts = co.AJOUTS + co.AJOUTS_PAR_ARTEFACT.get(chemin, ())
-            tel_quel = co.ecarts_ligne_de_base(base, artefact(chemin), ajouts, {}, co.CADRAGE)["non_declares"]
+            # FR3DV2-24 : l'artefact versionné porte déjà B5 (rejoué) ; la référence « avant rejeu » est lui sans B5
+            avant = artefact(chemin)
+            avant["parametres"] = eb.sans_b5(avant["parametres"])
+            tel_quel = co.ecarts_ligne_de_base(base, avant, ajouts, {}, co.CADRAGE)["non_declares"]
             r = co.ecarts_ligne_de_base(base, rejoue(chemin, params()), ajouts, {}, co.CADRAGE)
             self.assertEqual(r["non_declares"], tel_quel, chemin)
-            self.assertGreater(r["ajouts"], co.ecarts_ligne_de_base(base, artefact(chemin), ajouts, {},
+            self.assertGreater(r["ajouts"], co.ecarts_ligne_de_base(base, avant, ajouts, {},
                                                                      co.CADRAGE)["ajouts"], chemin)
+            # et l'artefact rejoué tel que versionné n'ajoute aucun écart non déclaré à ce « avant »
+            self.assertEqual(co.ecarts_ligne_de_base(base, artefact(chemin), ajouts, {}, co.CADRAGE)["non_declares"],
+                             tel_quel, chemin)
             # sans la déclaration, les feuilles parametres/B5/* seraient des écarts non déclarés
             sans = co.ecarts_ligne_de_base(base, rejoue(chemin, params()), co.AJOUTS + tuple(
                 x for x in co.AJOUTS_PAR_ARTEFACT.get(chemin, ()) if x != "parametres/B5"), {}, co.CADRAGE)
