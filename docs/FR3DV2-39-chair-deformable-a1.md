@@ -1,0 +1,221 @@
+# FR3DV2-39 A1 — peau continue du coude par relaxation ARAP, recouvrement aux secteurs 10, 11, 12
+
+Suite de `docs/FR3DV2-39-chair-deformable.md` (parties 1 à 4 : audit, note de méthode, pilote, passe 2). Document
+séparé pour ne pas toucher au document principal, qu'une autre session (PR #48) modifie en parallèle.
+
+**Base** : `main` = `844d0c6` (merge de la PR #47) ; `merge-base` de la branche = `844d0c6`.
+**Décisions de Pepper (13/12/2026)** sur le chiffrage A/B/C : B écarté ; C retenu pour les secteurs **10, 11, 12
+seulement** (la peau y glisse sous l'enveloppe voisine) ; les formes de coques sont pour plus tard : ici on mesure.
+
+Artefact (nouveau, rien d'écrasé) : `fr3d/articulations/chair_deformable_coude_a1.json`. Code :
+`fr3d/checks/chair_a1.py` (numpy, testé sans Blender : `tests/test_chair_a1.py`),
+`fr3d/blender/chair_deformable_coude_a1.py` (passe : résolution, rendu),
+`fr3d/blender/chair_deformable_coude_a1_lancer.py` (lanceur, assemblage). Aucune enveloppe publiée, aucun poids, aucun
+seuil, aucune butée modifiés ; les artefacts du pilote et de la passe 2 ne sont pas réécrits.
+
+## 1. Ce qui est construit
+
+**Entrées** : les preps du pilote (§ 9.5 et chair déformable, bande du pilote non lissée), reprises telles quelles
+(empreintes sha256 dans l'artefact, `entrees.preps_du_pilote`). La peau est le maillage de peau de `U` du pilote
+(remaillage 0,25 cm : 31 423 sommets, 62 078 triangles).
+
+**Contraintes dures.**
+- *Enveloppes publiées* : un sommet hors de la bande du pilote (`w_B` = 0 ou 1) est sous une enveloppe publiée : il est
+  posé **rigidement** avec son os (`w` = 0 : `bras.L` ; `w` = 1 : le site de l'avant-bras le plus proche au repos). Les
+  sommets de la bande (0 < `w` < 1) sont **libres**.
+- *Os* : un sommet libre ne s'enfonce dans aucune pièce d'un site du coude plus qu'il n'y était au repos ; sinon il est
+  ramené sur la surface de la pièce (point le plus proche), après chaque pas global. **Pont et fût**
+  (`FR2_sq_coude_pont.L`, `FR2_sq_coude_fut_avant_bras.L`) : à part, **non corrigés** (pas de projection), mesurés.
+- *Contact peau / peau* : deux triangles sans sommet commun, dont les centres au repos sont à plus de 1 cm (deux
+  surfaces, pas la même nappe), ne doivent pas se couper (sauf s'ils se coupaient déjà au repos) ; un sommet libre
+  passé derrière le plan du triangle d'en face y est ramené (+ 1 µm).
+- *Secteurs 10, 11, 12* : la peau y est **coupée** le long de l'interface. **Tous** les triangles de ces secteurs vont
+  au côté A (`w` moyen ≤ ½) ou au côté B (> ½) — pas seulement ceux de la bande, sinon un sommet du volet A reste cousu
+  à un triangle rigide du côté B (défaut trouvé à l'essai 3, voir § 3) ; les sommets communs aux deux côtés sont
+  dédoublés (85 sommets, 83 arêtes de coupe) et chaque côté garde sa copie. Dans un volet, un sommet rigide de l'autre
+  côté (un `w` = 1 dans un triangle du côté A, la bande étant plus étroite qu'un triangle) suit son volet : il devient
+  libre. Le **volet B glisse sous le volet A** : dans un contact A / B, seul B est poussé, vers
+  l'intérieur de A ; un sommet libre de B dont le pied orthogonal tombe dans un triangle de A (à moins de 0,5 cm), du
+  côté extérieur, est ramené dessous. Il ne traverse aucun os (même projection).
+
+**Énergie** : ARAP de surface (Sorkine & Alexa 2007) sur les arêtes, poids cotangents de la peau au repos.
+**Pourquoi** : c'est l'énergie la plus simple qui ne pénalise que la déformation (rotations libres par sommet) et dont
+le pas global a une matrice **constante** : avec 5 789 sommets libres, son inverse dense (≈ 270 Mo) se calcule une fois
+(2 s dans le Python du système, 76 s dans le numpy de Blender 4.5) et chaque pas global n'est plus qu'un produit matrice-vecteur (pas de scipy dans les Python disponibles).
+Les poids cotangents négatifs (angles obtus du remaillage, 15 708 arêtes) sont ramenés à 10⁻³ × la médiane : sans cela
+le système n'est pas défini positif.
+
+**Solveur** : local / global (rotation par sommet par SVD 3×3 ; pas global sur les sommets libres), puis les projections
+(os à chaque itération, volet à chaque itération, peau / peau toutes les 3 itérations et à la dernière).
+**Continuation** : de la référence (17°) vers 145° et vers −1°, pas de 1° ; l'état initial d'un angle est la solution
+de l'angle précédent transportée par le DQS incrémental de chaque sommet. **Pourquoi** : le contact dépend du chemin ;
+une résolution indépendante par angle partirait du DQS, qui se replie (passe 2).
+
+**Itérations, arrêt** : au plus 60 itérations par angle ; arrêt avant si le plus grand pas d'un sommet libre entre deux
+itérations est < 10⁻⁴ cm **et** qu'aucune paire peau / peau n'est à projeter. Les dernières itérations, le pas et
+l'énergie sont publiés par angle (`resolution_par_angle`) : un angle non convergé est dit, pas caché.
+
+**Sommets non résolus (dit)** : 520 sommets de la bande forment des îlots sans aucun sommet rigide (composantes du
+remaillage coupées du reste) et 3 ne sont dans aucun triangle : sans ancre, l'ARAP n'a pas de solution unique ; ils
+restent posés par le DQS du pilote et leurs triangles sont comptés dans la porte 2 comme les autres.
+
+## 2. Ce qui est mesuré
+
+- **Porte 1 (référence, 17°)** : écart au repos de chaque sommet, det J, paires de peau coupées, os résiduel.
+- **Porte 2 (pas de repli)** : pour chaque triangle, `det J` = aire posée orientée par la normale **attendue** (normale
+  au repos tournée par la rotation rigide du DQS du triangle — elle ne se retourne jamais), divisée par l'aire au repos.
+  `det J ≤ 0` : le triangle s'est retourné par rapport à ses voisins posés rigidement, c'est un repli. Tous les
+  triangles de la peau, à chaque angle de −1° à 145°.
+- **Recouvrement (secteurs 10, 11, 12)** : sur la ligne de coupe, pour chaque sommet dédoublé, `d = x_B − x_A` ;
+  `m` = direction de A vers B dans la surface posée du volet A (direction axiale tangente au repos, tournée avec le
+  bras). `s = d·m` : **s > 0**, la fente s'ouvre de `s` — c'est le **recouvrement à prévoir au repos** pour qu'aucune
+  fente n'apparaisse ; **s < 0**, le volet B glisse sous le volet A de `|s|`. Publiés aussi : le cisaillement le long
+  de la coupe, la composante normale (< 0 : B sous A), l'écart total.
+
+## 3. Résultats
+
+### Porte 1 — référence (17°) : PASSE
+
+Écart maximal d'un sommet à sa position de repos **1,8·10⁻¹¹ cm** (arrondi flottant), énergie ARAP 5,1·10⁻²¹,
+det J = 1,0000 sur tous les triangles, **0** paire de peau coupée, **0** entrée dans un os, convergence en 2
+itérations (pas 5,6·10⁻¹² cm). La peau est au repos exactement.
+
+### Porte 2 — pas de repli : CASSE (arrêt)
+
+| sens | premier angle où det J ≤ 0 | triangle(s) | secteur | det J à l'angle | vérification (+ 600 itérations) |
+|---|---|---|---|---|---|
+| **flexion** | **25°** (24° : det min **+0,021**) | 3 | **13** | −0,121 | det −0,121, pas 3,3·10⁻⁴ cm : le repli **reste** |
+| **extension** | **2°** (3° : det min **+0,018**) | 1 | **13** | −0,082 | det −0,358 (3 triangles ; le pire passe au secteur 10), pas 0,25 cm : non convergé, le contact oscille |
+
+**Où** : les deux replis sont au **secteur 13**, au bord distal de sa bande (λ ≈ −2,96 cm pour λ⁺ ≈ −2,76 cm,
+`w` ≈ 0,96, c'est-à-dire contre l'enveloppe rigide de l'avant-bras), à 9° – 13° d'arc (≈ 0,9 – 1,3 cm à ρ ≈ 5,9 cm)
+**du bout de la coupe** (limite 12 / 13 à φ = 281,25°). Centres des triangles (repère monde au repos, cm) : flexion
+`[24,757 ; −6,862 ; 108,694]` (triangle 47969, `w` 0,955) ; extension `[24,629 ; −7,207 ; 108,783]` (triangle 47900,
+`w` 0,962) — à 0,4 cm l'un de l'autre (artefact : `porte_2_jacobien`).
+
+**Pourquoi c'est un repli de la peau et pas du solveur** :
+- en flexion, à 25°, aucun contact n'est encore actif (0 paire) ; 600 itérations de plus ne changent pas le det
+  (−0,1209 → −0,1211) et le pas tombe à 3·10⁻⁴ cm ;
+- en extension, le det min du secteur 13 décroît **linéairement** (0,58 à 10°, 0,30 à 6°, 0,12 à 4°, 0,018 à 3°) ;
+  un essai numpy **sans aucune contrainte de contact ni d'os** (même maillage, même coupe) donne **exactement** le même
+  det à 6° (0,2973) : le contact n'y est pour rien ;
+- au même lieu, la passe 2 trouvait déjà le pire repli (secteur 13, interface) : la bande du secteur 13 fait 2,79 cm
+  et son voisin 12 est coupé ; le bout de la coupe laisse la peau du 13 seule entre deux enveloppes rigides.
+
+Conformément à la consigne, **arrêt** : les mesures de la porte 3 ne sont pas lancées, la limite utile n'est pas établie.
+
+**Convergence (dit, pas caché)** : seule la référence atteint le critère (pas < 10⁻⁴ cm). Sans contact (17° – 30°),
+le pas à 60 itérations est de 4·10⁻⁴ à 2·10⁻³ cm. Dès que le contact peau / peau s'active (≈ 30° en flexion, ≈ 15°
+en extension), la projection et l'ARAP se disputent les mêmes sommets : le pas reste à 0,1 – 0,5 cm et **des paires de
+peau coupées subsistent** (jusqu'à ≈ 200 à 60°) — la non-pénétration n'est **pas** tenue par ce solveur aux grands
+angles. Les replis de la porte 2 arrivent **avant** (flexion) ou **indépendamment** (extension) de ce défaut.
+
+**Sur tout le balayage** (information, la porte a déjà cassé) :
+
+| flexion | det J min | secteur | triangles det ≤ 0 | paires de peau coupées (surfaces opposées / même nappe) | os résiduel hors pont et fût cm | dernier pas cm (60 it.) |
+|---:|---:|---:|---:|---|---:|---:|
+| −1° | −0,380 | 13 | 8 (secteurs 5, 10, 13) | 66 (42 / 24) | 0,0001 | 0,33 |
+| 2° | −0,082 | 13 | 1 | 56 (16 / 40) | 0,0001 | 0,17 |
+| 4° | +0,117 | 13 | 0 | 45 (6 / 39) | 0,0001 | 0,15 |
+| 16° | +0,948 | 13 | 0 | 0 | 0,0001 | 0,0014 |
+| **17° (réf.)** | **1,000** | — | **0** | **0** | **0** | 5,5·10⁻¹² |
+| 20° | +0,627 | 13 | 0 | 0 | 0,0001 | 0,0007 |
+| 24° | +0,021 | 13 | 0 | 0 | 0,0001 | 0,0008 |
+| **25°** | **−0,121** | **13** | **3** | 0 | 0,0001 | 0,0019 |
+| 30° | −0,580 | 13 | 32 | 11 (0 / 11) | 0,0001 | 0,0016 |
+| 40° | −1,445 | 13 | 122 (12, 13) | 99 (59 / 40) | 0,0001 | 0,43 |
+| 60° | −3,158 | 13 | 476 (11 secteurs) | 200 (122 / 78) | 0,0001 | 0,56 |
+| 100° | −7,392 | 13 | 888 (15 secteurs) | 268 (194 / 74) | 0,0005 | 0,59 |
+| 135° | −8,425 | 13 | 1 391 | 816 (601 / 215) | 0,295 | 0,68 |
+| 145° | −8,272 | 13 | 1 536 | 1 068 (839 / 229) | 0,194 | 0,72 |
+
+Minimum du balayage : −9,90 (secteur 6, 132°). Seul le secteur **11** reste sans repli jusqu'à 145° (det min 0,64).
+**Pont et fût, à part, non corrigés**, à 145° : la peau entre de **0,753 cm** dans `FR2_sq_coude_fut_avant_bras.L` et
+de **0,734 cm** dans `FR2_sq_coude_pont.L` (même ordre que la chair rigide et le pilote, 0,75 – 0,79 cm).
+
+### Recouvrement des secteurs 10, 11, 12 (contrainte pour la phase coques, FR3DV2-24)
+
+Glissement du volet B (avant-bras) par rapport au volet A (bras), sur la ligne de coupe, de −1° à 145° (définition au
+§ 2). Il ne modifie **aucune** enveloppe publiée.
+
+| secteur | sommets de la ligne | **recouvrement à prévoir au repos** (la fente s'ouvre) — max, angle | **glissement sous l'enveloppe voisine** — max, angle | course totale | cisaillement le long de la coupe — max, angle |
+|---:|---:|---|---|---:|---|
+| **10** | 17 | **1,658 cm**, 82° | **2,385 cm**, 145° | 4,04 cm | 2,99 cm, 145° |
+| **11** | 16 | **0,772 cm**, 58° | **5,550 cm**, 145° | 6,32 cm | 4,86 cm, 126° |
+| **12** | 46 | **0,278 cm**, −1° | **6,527 cm**, 145° | 6,81 cm | 4,86 cm, 120° |
+
+Par angle (s min ; s max, cm ; s > 0 = fente qui s'ouvre, s < 0 = B sous A) :
+
+| flexion | secteur 10 | secteur 11 | secteur 12 |
+|---:|---|---|---|
+| −1° | −0,752 ; −0,098 | −0,732 ; −0,395 | −0,403 ; +0,278 |
+| 8° | −0,338 ; −0,062 | −0,322 ; −0,146 | −0,153 ; +0,137 |
+| 17° | 0 ; 0 | 0 ; 0 | 0 ; 0 |
+| 25° | +0,127 ; +0,325 | +0,117 ; +0,268 | −0,118 ; +0,105 |
+| 45° | +0,356 ; +1,041 | +0,059 ; +0,691 | −0,539 ; +0,075 |
+| 60° | +0,569 ; +1,440 | −0,307 ; +0,771 | −1,118 ; +0,101 |
+| 90° | +0,190 ; +1,646 | −1,748 ; +0,315 | −2,896 ; +0,159 |
+| 120° | −1,045 ; +1,455 | −3,786 ; −0,864 | −4,971 ; +0,131 |
+| 145° | −2,385 ; +0,874 | −5,550 ; −2,162 | −6,527 ; −0,001 |
+
+Lecture : en flexion, le secteur 10 s'ouvre d'abord (jusqu'à 1,66 cm vers 82°), puis les trois secteurs passent sous
+l'enveloppe voisine, de plus en plus (2,4 à 6,5 cm à 145°) ; en extension, B glisse sous A de 0,4 à 0,75 cm à −1°.
+Ces grandeurs viennent surtout du mouvement presque rigide des deux volets l'un par rapport à l'autre : les bandes de
+10 – 12 sont à λ ≈ +4 à +5 cm du centre, loin de l'axe de la charnière, d'où un écart de 5,7 à 7,7 cm à 145°. Les
+volets eux-mêmes ne se replient pas (secteur 11 : det ≥ 0,64 sur tout le balayage ; secteurs 10 et 12 : les replis
+sont dans la peau continue, au bout de la coupe). **Réserve** : au-delà de 25°, la peau continue voisine (secteur 13) se
+replie et le contact ne converge pas : ces valeurs sont celles d'un volet attaché à une peau qui, elle, ne passe pas la
+porte 2.
+
+`r` (rayon) : non utilisé ici ; la seule distance à l'axe employée est ρ ≈ 5,9 cm du point du repli (coordonnées de
+la carte, calculée par cette passe).
+
+### Rendu (145°)
+
+`docs/FR3DV2-39-chair-deformable-a1-brutes/coude-a1-145_laterale.png` (vue brute de contrôle, pas une planche) : vue
+latérale large, orthographique, Cycles CPU 16 échantillons ; gris = peau rigide sous une enveloppe, jaune = bande
+ARAP, orange = volets A / B des secteurs 10 – 12 (la fente est visible), **rouge = triangles repliés (det J ≤ 0,
+1 536 à 145°)** : au secteur 13, contre la fente, et dans le pli antérieur.
+
+### Processus
+
+8 Blender au total, tous BelowNormal : essais rejetés 1 à 3 (2 chacun, § 4 point 9), résolution finale 2 (flexion avec
+le rendu, extension ; 1 846 s), registres `lots/a1_resolution_processus.json` (final) et
+`lots/a1_essai2_resolution_processus.json` ; **aucun PID vivant à la fin** (relu par le lanceur à l'assemblage :
+`pid_encore_vivants_apres_toutes_les_etapes = []`, et `tasklist` vide).
+
+## 4. Ambiguïtés de la consigne et décisions prises
+
+1. **« Les enveloppes publiées sont des contraintes dures »** : lu comme « la peau sous une enveloppe publiée est
+   rigide avec son os » (sommets hors de la bande du pilote, `w` = 0 ou 1). C'est la lecture du pilote (décision 1 :
+   la bande du pli est le complément des enveloppes). La bande n'est ni élargie ni lissée (bande du pilote).
+2. **« det J » pour une surface** : le jacobien 3D d'une peau n'existe pas ; la porte décide sur le signe de l'aire
+   orientée de chaque triangle (définition au § 2). La normale attendue est tournée par une rotation **rigide** (le DQS
+   du poids moyen du triangle) : elle ne peut pas se retourner elle-même, un signe négatif est un vrai retournement.
+3. **Quel volet passe dessous** : le volet de l'avant-bras (B) sous celui du bras (A), choix fait avant la mesure (la
+   consigne dit « sous l'enveloppe voisine » sans dire laquelle). Le glissement mesuré ne dépend pas de ce choix au
+   premier ordre (c'est le mouvement relatif des deux volets).
+4. **Où couper** : à l'interface `w` = ½ (le partage A / B des triangles), seul lieu défini dans les trois secteurs
+   (bandes de 0,61 à 0,96 cm).
+5. **Contact peau / peau** : imposé entre surfaces **opposées** seulement (centres au repos à plus de 1 cm) ; deux
+   triangles plus proches sont la même nappe : s'ils se coupent, c'est un repli, compté (et la porte 2 le voit).
+6. **Os** : la tolérance est la profondeur **au repos** de chaque sommet dans chaque pièce (260 sommets libres sont
+   déjà dans une pièce au repos) : sans elle, la référence ne serait pas au repos.
+7. **Volet au repos** : 72 sommets du volet B ont leur pied orthogonal dans un triangle du volet A au repos (les copies
+   de la ligne de coupe sont SUR le bord de A), à une hauteur ≤ 0. Une première version poussait sous A tout sommet de
+   hauteur > 0 : l'arrondi (≈ 10⁻¹² cm) suffisait, et la référence bougeait de 1 µm (+ la marge). La contrainte
+   tolère maintenant la hauteur au repos (+ 10⁻⁹ cm) ; toute la résolution a été refaite.
+9. **Trois essais rejetés, dits** (Blender : 6 des 8 processus ; PID dans l'artefact, `essais_rejetes`, revérifiés
+   morts) : (1) projection sur les os trop lente (test de rayon par sommet et par itération), arrêté avant le premier
+   angle, remplacée par un crible exact (un sommet hors d'une pièce au repos n'y entre qu'après s'être déplacé, au repère
+   de la pièce, d'au moins sa distance au repos) ; (2) le défaut du point 7 ; (3) **coupe incomplète** : les triangles
+   rigides du côté B gardaient l'indice de la copie A d'un sommet dédoublé, le volet A restait cousu à l'avant-bras et se
+   repliait au secteur 12 dès 8° en extension — un artefact de la coupe, pas de la peau. Les essais 2 et 3 donnaient
+   la porte 2 cassée en flexion à 25° (secteur 13). Seule la résolution finale (`sortie/a1_final`, 2 processus, rendu
+   compris) est dans l'artefact.
+8. **Ordre des portes** : la porte 2 casse ; conformément à la consigne, **les mesures de la porte 3 ne sont pas
+   lancées** (chair/chair, contact au pli, peau non traversée, chair/os ≥ `e_min`, volume, pont et fût), et la limite
+   utile n'est pas établie. Ce qui est publié en plus sort de la résolution elle-même, sans mesure supplémentaire : les
+   paires de peau coupées qui restent, l'os résiduel (projection) et le **glissement des volets** — le recouvrement est
+   demandé comme contrainte de la phase coques, il est publié avec la réserve qu'au-delà de l'angle de la porte 2 la
+   peau voisine contient des replis.
