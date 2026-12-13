@@ -169,6 +169,18 @@ def controles_enveloppes(b: Build, rapport: dict):
             f"durées {art['durees']}"],
            list(art["erreurs"]) + ([] if (art["verification_exacte"]["distance_min_cm"] or 0) > 0 else
                                    ["vérification exacte : pénétration"])))
+    # FR3DV2-24 phase 2 (contrainte 4) : la passe de la sous-couche monte B5 ; chaque artefact de zone posé porte
+    # `parametres.B5` = celui du build (empreinte_b5.PASSES_SOUS_COUCHE ; un artefact inscrit et absent est une erreur)
+    lignes, err = [], []
+    for chemin_sc, scene_sc in sorted(empreinte_b5.PASSES_SOUS_COUCHE.items()):
+        if not (RACINE / chemin_sc).is_file():
+            err.append(f"{chemin_sc} inscrit sous la garde B5 mais absent")
+            continue
+        l_, e_ = empreinte_b5.controle_empreinte(json.loads((RACINE / chemin_sc).read_text(encoding="utf-8")),
+                                                 chemin_sc, scene_sc)
+        lignes += l_ if (l_ or e_) else [f"{chemin_sc} ({scene_sc}) : parametres.B5 = build"]
+        err += e_
+    etape("FR3DV2-24 — sous-couche : empreinte B5 des artefacts de la passe Blender = celle du build", (lignes, err))
 
 
 # Non-régression de la passe du pied (docs/FR3DV2-4-passe-pied.md § 7) : (libellé, artefact ou None, chemin, attendu,
