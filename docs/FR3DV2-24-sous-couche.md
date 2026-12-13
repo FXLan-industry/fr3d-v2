@@ -1137,8 +1137,9 @@ Précision :
 - **Sans la couche, la chair du bras et celle de l'avant-bras ne sont compatibles qu'à la référence.** Partagées par
   l'os le plus proche et rigides avec lui, elles se croisent dès le premier dixième de degré, dans les deux sens.
 - Le croisement reste **sous e_min** seulement dans **[13,8°–14,5° ; 20,1°–21,4°]**, soit ≈ − 3° / + 4° autour de
-  la référence. Toutes les autres poses du coude — **la flexion 0° comprise (1,10 à 1,38 cm)**, toute la grille et toute la
-  table — demandent que la chair se déforme d'au moins e_min au pli.
+  la référence. Toutes les autres poses du coude demandent que la chair se déforme d'au moins e_min au pli : **la
+  flexion 0° comprise (1,10 à 1,38 cm)**, toute la table (15/15), et la grille sauf ses quatre poses dans cette fenêtre
+  (14,6°, 17° = référence, 17,25°, 19,9° : majorant ≤ 0,197 cm).
 - À 145°, la chair se croise de 2,38 à 2,97 cm. Une couche d'épaisseur e_min = 0,21 cm posée entre deux chairs qui se
   croisent de plusieurs centimètres ne peut qu'être écrasée au-delà de 100 % : c'est ce que la passe 3 a vu (161,5 %).
 - Indépendamment de la chair, **l'ossature de chaque segment entre dans la chair de l'autre** en dehors de
