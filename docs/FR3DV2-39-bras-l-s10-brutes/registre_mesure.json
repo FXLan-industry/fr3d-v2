@@ -1,0 +1,32 @@
+{
+ "registre": "lots\\mesure_processus.json",
+ "lots": [
+  {
+   "lot": 0,
+   "pid": 5840,
+   "debut": "2026-12-14T06:28:34",
+   "commande": [
+    "C:\\dev\\blender\\blender-4.5.9-windows-x64\\blender.exe",
+    "-b",
+    "--factory-startup",
+    "--python-exit-code",
+    "1",
+    "--python",
+    "docs/FR3DV2-39-bras-l-s10-brutes/mesure_s10.py",
+    "--",
+    "--cache",
+    "C:\\Sessions\\_workdirs\\fr3dv2-39-bras-l-secteur-10-20261214_061006_18fc55\\out\\cache",
+    "--sortie",
+    "C:\\Sessions\\_workdirs\\fr3dv2-39-bras-l-secteur-10-20261214_061006_18fc55\\out",
+    "--mode",
+    "analyse"
+   ],
+   "journal": "C:\\Sessions\\_workdirs\\fr3dv2-39-bras-l-secteur-10-20261214_061006_18fc55\\out\\lots\\mesure_0.log",
+   "etat": "fini",
+   "code": 0,
+   "fin": "2026-12-14T06:34:51"
+  }
+ ],
+ "duree_s": 377.3,
+ "pid_encore_vivants_apres": []
+}

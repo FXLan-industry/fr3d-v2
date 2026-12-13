@@ -1,0 +1,402 @@
+{
+ "cases_appliquees_a_la_copie": [
+  {
+   "segment": "bras.L",
+   "t": 1.0,
+   "secteur": 14,
+   "publie_cm": 1.2,
+   "apres_cm": 0.0
+  },
+  {
+   "segment": "avant_bras.L",
+   "t": 0.1,
+   "secteur": 10,
+   "publie_cm": 0.4,
+   "apres_cm": 1.1
+  }
+ ],
+ "deficit_avant_identique_au_publie": true,
+ "sorties": {
+  "avant": {
+   "deficit": {
+    "code": 0,
+    "stdout": [
+     "écrit scratch\\avant\\docs\\FR3DV2-39-deficit-redessin-brutes\\deficit.json — contrôles : OK"
+    ],
+    "stderr": []
+   },
+   "chiffre_s10": {
+    "code": 0,
+    "stdout": [
+     "written scratch\\avant\\docs\\FR3DV2-39-deficit-redessin-brutes\\chiffre_s10.json - check: OK",
+     "t 0.0: lambda [0.899, 1.139] (0.239 cm) e 0.0 cause bras.L r_obs 1.875 deficit 0.42-1.0989",
+     "t 0.1: lambda [1.139, 2.899] (1.761 cm) e 0.4 cause bras.L r_obs 1.325 deficit 0.02-0.6989"
+    ],
+    "stderr": []
+   }
+  },
+  "apres": {
+   "deficit": {
+    "code": 0,
+    "stdout": [
+     "écrit scratch\\apres\\docs\\FR3DV2-39-deficit-redessin-brutes\\deficit.json — contrôles : OK"
+    ],
+    "stderr": []
+   },
+   "chiffre_s10": {
+    "code": 0,
+    "stdout": [
+     "written scratch\\apres\\docs\\FR3DV2-39-deficit-redessin-brutes\\chiffre_s10.json - check: MISMATCH",
+     "t 0.0: lambda [0.899, 1.139] (0.239 cm) e 0.0 cause bras.L r_obs 1.875 deficit 0.42-1.0989",
+     "t 0.1: lambda [1.139, 2.899] (1.761 cm) e 1.1 cause bras.L (retrait s10 : os de bras.L) r_obs 2.025 deficit 0.0-0.0"
+    ],
+    "stderr": []
+   }
+  }
+ },
+ "valeurs_qui_bougent": {
+  "deficit": {
+   "/option_a/10/cotes/avant_bras.L[1]/ajout_requis_cm/carbone_pile": {
+    "avant": 0.04,
+    "apres": 0.0
+   },
+   "/option_a/10/cotes/avant_bras.L[1]/ajout_requis_cm/carbone_pile+dr": {
+    "avant": 0.4089,
+    "apres": 0.0
+   },
+   "/option_a/10/cotes/avant_bras.L[1]/ajout_requis_cm/depot_pile": {
+    "avant": 0.02,
+    "apres": 0.0
+   },
+   "/option_a/10/cotes/avant_bras.L[1]/ajout_requis_cm/depot_pile+dr": {
+    "avant": 0.3889,
+    "apres": 0.0
+   },
+   "/option_a/10/cotes/avant_bras.L[1]/ajout_requis_cm/impression_pile": {
+    "avant": 0.33,
+    "apres": 0.0
+   },
+   "/option_a/10/cotes/avant_bras.L[1]/ajout_requis_cm/impression_pile+dr": {
+    "avant": 0.6989,
+    "apres": 0.0
+   },
+   "/option_a/10/cotes/avant_bras.L[1]/cause": {
+    "avant": "bras.L",
+    "apres": "bras.L (retrait s10 : os de bras.L)"
+   },
+   "/option_a/10/cotes/avant_bras.L[1]/epaisseur_cm": {
+    "avant": 0.4,
+    "apres": 1.1
+   },
+   "/poche/10/cotes/avant_bras.L/P=2/besoins/carbone_pile+dr/lambda_en_deficit[1]": {
+    "avant": [
+     1.139,
+     2.899
+    ],
+    "apres": null
+   },
+   "/poche/10/cotes/avant_bras.L/P=2/besoins/carbone_pile+dr/longueur_en_deficit_cm": {
+    "avant": 2.0,
+    "apres": 0.239
+   },
+   "/poche/10/cotes/avant_bras.L/P=2/besoins/carbone_pile/lambda_en_deficit[1]": {
+    "avant": [
+     1.139,
+     2.899
+    ],
+    "apres": null
+   },
+   "/poche/10/cotes/avant_bras.L/P=2/besoins/carbone_pile/longueur_en_deficit_cm": {
+    "avant": 2.0,
+    "apres": 0.239
+   },
+   "/poche/10/cotes/avant_bras.L/P=2/besoins/depot_pile+dr/lambda_en_deficit[1]": {
+    "avant": [
+     1.139,
+     2.899
+    ],
+    "apres": null
+   },
+   "/poche/10/cotes/avant_bras.L/P=2/besoins/depot_pile+dr/longueur_en_deficit_cm": {
+    "avant": 2.0,
+    "apres": 0.239
+   },
+   "/poche/10/cotes/avant_bras.L/P=2/besoins/depot_pile/lambda_en_deficit[1]": {
+    "avant": [
+     1.139,
+     2.899
+    ],
+    "apres": null
+   },
+   "/poche/10/cotes/avant_bras.L/P=2/besoins/depot_pile/longueur_en_deficit_cm": {
+    "avant": 2.0,
+    "apres": 0.239
+   },
+   "/poche/10/cotes/avant_bras.L/P=2/besoins/impression_pile+dr/lambda_en_deficit[1]": {
+    "avant": [
+     1.139,
+     2.899
+    ],
+    "apres": null
+   },
+   "/poche/10/cotes/avant_bras.L/P=2/besoins/impression_pile+dr/longueur_en_deficit_cm": {
+    "avant": 2.0,
+    "apres": 0.239
+   },
+   "/poche/10/cotes/avant_bras.L/P=2/besoins/impression_pile/lambda_en_deficit[1]": {
+    "avant": [
+     1.139,
+     2.899
+    ],
+    "apres": null
+   },
+   "/poche/10/cotes/avant_bras.L/P=2/besoins/impression_pile/longueur_en_deficit_cm": {
+    "avant": 2.0,
+    "apres": 0.239
+   },
+   "/poche/10/cotes/avant_bras.L/P=2/cellules[1]/cause": {
+    "avant": "bras.L",
+    "apres": "bras.L (retrait s10 : os de bras.L)"
+   },
+   "/poche/10/cotes/avant_bras.L/P=2/cellules[1]/epaisseur_cm": {
+    "avant": 0.4,
+    "apres": 1.1
+   },
+   "/poche/10/cotes/avant_bras.L/P=requis_carbone/besoins/carbone_pile+dr/lambda_en_deficit[1]": {
+    "avant": [
+     1.139,
+     2.34
+    ],
+    "apres": null
+   },
+   "/poche/10/cotes/avant_bras.L/P=requis_carbone/besoins/carbone_pile+dr/longueur_en_deficit_cm": {
+    "avant": 1.441,
+    "apres": 0.239
+   },
+   "/poche/10/cotes/avant_bras.L/P=requis_carbone/besoins/carbone_pile/lambda_en_deficit[1]": {
+    "avant": [
+     1.139,
+     2.34
+    ],
+    "apres": null
+   },
+   "/poche/10/cotes/avant_bras.L/P=requis_carbone/besoins/carbone_pile/longueur_en_deficit_cm": {
+    "avant": 1.441,
+    "apres": 0.239
+   },
+   "/poche/10/cotes/avant_bras.L/P=requis_carbone/besoins/depot_pile+dr/lambda_en_deficit[1]": {
+    "avant": [
+     1.139,
+     2.34
+    ],
+    "apres": null
+   },
+   "/poche/10/cotes/avant_bras.L/P=requis_carbone/besoins/depot_pile+dr/longueur_en_deficit_cm": {
+    "avant": 1.441,
+    "apres": 0.239
+   },
+   "/poche/10/cotes/avant_bras.L/P=requis_carbone/besoins/depot_pile/lambda_en_deficit[1]": {
+    "avant": [
+     1.139,
+     2.34
+    ],
+    "apres": null
+   },
+   "/poche/10/cotes/avant_bras.L/P=requis_carbone/besoins/depot_pile/longueur_en_deficit_cm": {
+    "avant": 1.441,
+    "apres": 0.239
+   },
+   "/poche/10/cotes/avant_bras.L/P=requis_carbone/besoins/impression_pile+dr/lambda_en_deficit[1]": {
+    "avant": [
+     1.139,
+     2.34
+    ],
+    "apres": null
+   },
+   "/poche/10/cotes/avant_bras.L/P=requis_carbone/besoins/impression_pile+dr/longueur_en_deficit_cm": {
+    "avant": 1.441,
+    "apres": 0.239
+   },
+   "/poche/10/cotes/avant_bras.L/P=requis_carbone/besoins/impression_pile/lambda_en_deficit[1]": {
+    "avant": [
+     1.139,
+     2.34
+    ],
+    "apres": null
+   },
+   "/poche/10/cotes/avant_bras.L/P=requis_carbone/besoins/impression_pile/longueur_en_deficit_cm": {
+    "avant": 1.441,
+    "apres": 0.239
+   },
+   "/poche/10/cotes/avant_bras.L/P=requis_carbone/cellules[1]/cause": {
+    "avant": "bras.L",
+    "apres": "bras.L (retrait s10 : os de bras.L)"
+   },
+   "/poche/10/cotes/avant_bras.L/P=requis_carbone/cellules[1]/epaisseur_cm": {
+    "avant": 0.4,
+    "apres": 1.1
+   },
+   "/poche/10/cotes/avant_bras.L/P=requis_impression/besoins/carbone_pile+dr/lambda_en_deficit[1]": {
+    "avant": [
+     1.139,
+     2.483
+    ],
+    "apres": null
+   },
+   "/poche/10/cotes/avant_bras.L/P=requis_impression/besoins/carbone_pile+dr/longueur_en_deficit_cm": {
+    "avant": 1.584,
+    "apres": 0.239
+   },
+   "/poche/10/cotes/avant_bras.L/P=requis_impression/besoins/carbone_pile/lambda_en_deficit[1]": {
+    "avant": [
+     1.139,
+     2.483
+    ],
+    "apres": null
+   },
+   "/poche/10/cotes/avant_bras.L/P=requis_impression/besoins/carbone_pile/longueur_en_deficit_cm": {
+    "avant": 1.584,
+    "apres": 0.239
+   },
+   "/poche/10/cotes/avant_bras.L/P=requis_impression/besoins/depot_pile+dr/lambda_en_deficit[1]": {
+    "avant": [
+     1.139,
+     2.483
+    ],
+    "apres": null
+   },
+   "/poche/10/cotes/avant_bras.L/P=requis_impression/besoins/depot_pile+dr/longueur_en_deficit_cm": {
+    "avant": 1.584,
+    "apres": 0.239
+   },
+   "/poche/10/cotes/avant_bras.L/P=requis_impression/besoins/depot_pile/lambda_en_deficit[1]": {
+    "avant": [
+     1.139,
+     2.483
+    ],
+    "apres": null
+   },
+   "/poche/10/cotes/avant_bras.L/P=requis_impression/besoins/depot_pile/longueur_en_deficit_cm": {
+    "avant": 1.584,
+    "apres": 0.239
+   },
+   "/poche/10/cotes/avant_bras.L/P=requis_impression/besoins/impression_pile+dr/lambda_en_deficit[1]": {
+    "avant": [
+     1.139,
+     2.483
+    ],
+    "apres": null
+   },
+   "/poche/10/cotes/avant_bras.L/P=requis_impression/besoins/impression_pile+dr/longueur_en_deficit_cm": {
+    "avant": 1.584,
+    "apres": 0.239
+   },
+   "/poche/10/cotes/avant_bras.L/P=requis_impression/besoins/impression_pile/lambda_en_deficit[1]": {
+    "avant": [
+     1.139,
+     2.483
+    ],
+    "apres": null
+   },
+   "/poche/10/cotes/avant_bras.L/P=requis_impression/besoins/impression_pile/longueur_en_deficit_cm": {
+    "avant": 1.584,
+    "apres": 0.239
+   },
+   "/poche/10/cotes/avant_bras.L/P=requis_impression/cellules[1]/cause": {
+    "avant": "bras.L",
+    "apres": "bras.L (retrait s10 : os de bras.L)"
+   },
+   "/poche/10/cotes/avant_bras.L/P=requis_impression/cellules[1]/epaisseur_cm": {
+    "avant": 0.4,
+    "apres": 1.1
+   }
+  },
+  "chiffre_s10": {
+   "/causes": {
+    "avant": [
+     "bras.L"
+    ],
+    "apres": [
+     "bras.L",
+     "bras.L (retrait s10 : os de bras.L)"
+    ]
+   },
+   "/cells[1]/cause": {
+    "avant": "bras.L",
+    "apres": "bras.L (retrait s10 : os de bras.L)"
+   },
+   "/cells[1]/deficit_max_cm": {
+    "avant": 0.6989,
+    "apres": 0.0
+   },
+   "/cells[1]/deficit_min_cm": {
+    "avant": 0.02,
+    "apres": 0.0
+   },
+   "/cells[1]/per_scenario/carbone_pile+dr/deficit_cm": {
+    "avant": 0.4089,
+    "apres": 0.0
+   },
+   "/cells[1]/per_scenario/carbone_pile+dr/taken_from_bras_L_cm": {
+    "avant": 0.4089,
+    "apres": 0.0
+   },
+   "/cells[1]/per_scenario/carbone_pile/deficit_cm": {
+    "avant": 0.04,
+    "apres": 0.0
+   },
+   "/cells[1]/per_scenario/carbone_pile/taken_from_bras_L_cm": {
+    "avant": 0.04,
+    "apres": 0.0
+   },
+   "/cells[1]/per_scenario/depot_pile+dr/deficit_cm": {
+    "avant": 0.3889,
+    "apres": 0.0
+   },
+   "/cells[1]/per_scenario/depot_pile+dr/taken_from_bras_L_cm": {
+    "avant": 0.3889,
+    "apres": 0.0
+   },
+   "/cells[1]/per_scenario/depot_pile/deficit_cm": {
+    "avant": 0.02,
+    "apres": 0.0
+   },
+   "/cells[1]/per_scenario/depot_pile/taken_from_bras_L_cm": {
+    "avant": 0.02,
+    "apres": 0.0
+   },
+   "/cells[1]/per_scenario/impression_pile+dr/deficit_cm": {
+    "avant": 0.6989,
+    "apres": 0.0
+   },
+   "/cells[1]/per_scenario/impression_pile+dr/taken_from_bras_L_cm": {
+    "avant": 0.6989,
+    "apres": 0.0
+   },
+   "/cells[1]/per_scenario/impression_pile/deficit_cm": {
+    "avant": 0.33,
+    "apres": 0.0
+   },
+   "/cells[1]/per_scenario/impression_pile/taken_from_bras_L_cm": {
+    "avant": 0.33,
+    "apres": 0.0
+   },
+   "/cells[1]/r_obstacle_cm": {
+    "avant": 1.325,
+    "apres": 2.025
+   },
+   "/cells[1]/thickness_cm": {
+    "avant": 0.4,
+    "apres": 1.1
+   },
+   "/check_matches_deficit_note": {
+    "avant": true,
+    "apres": false
+   },
+   "/reading_cell_by_cell/deficit_min_cm": {
+    "avant": 0.02,
+    "apres": 0.0
+   }
+  }
+ }
+}

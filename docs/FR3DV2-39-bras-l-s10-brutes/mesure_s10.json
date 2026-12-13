@@ -1,0 +1,2353 @@
+{
+ "paires": {
+  "avant_bras.L / bassin": {
+   "niveau": 3,
+   "poses": 44650,
+   "comptes": [
+    {
+     "k": 0,
+     "evaluees": 151,
+     "admissibles": 144,
+     "non_admissibles": 7,
+     "projetees": 7
+    },
+    {
+     "k": 1,
+     "evaluees": 741,
+     "admissibles": 715,
+     "non_admissibles": 26,
+     "projetees": 26
+    },
+    {
+     "k": 2,
+     "evaluees": 5178,
+     "admissibles": 5024,
+     "non_admissibles": 154,
+     "projetees": 154
+    },
+    {
+     "k": 3,
+     "evaluees": 38580,
+     "admissibles": 37529,
+     "non_admissibles": 1051,
+     "projetees": 1051
+    }
+   ]
+  },
+  "avant_bras.L / bras.L": {
+   "niveau": 3,
+   "poses": 59,
+   "comptes": [
+    {
+     "k": 0,
+     "evaluees": 10,
+     "admissibles": 10,
+     "non_admissibles": 0,
+     "projetees": 0
+    },
+    {
+     "k": 1,
+     "evaluees": 7,
+     "admissibles": 7,
+     "non_admissibles": 0,
+     "projetees": 0
+    },
+    {
+     "k": 2,
+     "evaluees": 14,
+     "admissibles": 14,
+     "non_admissibles": 0,
+     "projetees": 0
+    },
+    {
+     "k": 3,
+     "evaluees": 28,
+     "admissibles": 28,
+     "non_admissibles": 0,
+     "projetees": 0
+    }
+   ]
+  },
+  "avant_bras.L / carpe.L": {
+   "niveau": 0,
+   "poses": 65,
+   "comptes": [
+    {
+     "k": 0,
+     "evaluees": 65,
+     "admissibles": 65,
+     "non_admissibles": 0,
+     "projetees": 0
+    }
+   ]
+  },
+  "avant_bras.L / cuisse.L": {
+   "niveau": 3,
+   "poses": 44650,
+   "comptes": [
+    {
+     "k": 0,
+     "evaluees": 151,
+     "admissibles": 144,
+     "non_admissibles": 7,
+     "projetees": 7
+    },
+    {
+     "k": 1,
+     "evaluees": 741,
+     "admissibles": 715,
+     "non_admissibles": 26,
+     "projetees": 26
+    },
+    {
+     "k": 2,
+     "evaluees": 5178,
+     "admissibles": 5024,
+     "non_admissibles": 154,
+     "projetees": 154
+    },
+    {
+     "k": 3,
+     "evaluees": 38580,
+     "admissibles": 37529,
+     "non_admissibles": 1051,
+     "projetees": 1051
+    }
+   ]
+  },
+  "avant_bras.L / doigts.L": {
+   "niveau": 0,
+   "poses": 257,
+   "comptes": [
+    {
+     "k": 0,
+     "evaluees": 257,
+     "admissibles": 257,
+     "non_admissibles": 0,
+     "projetees": 0
+    }
+   ]
+  },
+  "avant_bras.L / lombaire_1": {
+   "niveau": 0,
+   "poses": 151,
+   "comptes": [
+    {
+     "k": 0,
+     "evaluees": 151,
+     "admissibles": 151,
+     "non_admissibles": 0,
+     "projetees": 0
+    }
+   ]
+  },
+  "avant_bras.L / lombaire_2": {
+   "niveau": 0,
+   "poses": 151,
+   "comptes": [
+    {
+     "k": 0,
+     "evaluees": 151,
+     "admissibles": 151,
+     "non_admissibles": 0,
+     "projetees": 0
+    }
+   ]
+  },
+  "avant_bras.L / lombaire_3": {
+   "niveau": 0,
+   "poses": 151,
+   "comptes": [
+    {
+     "k": 0,
+     "evaluees": 151,
+     "admissibles": 151,
+     "non_admissibles": 0,
+     "projetees": 0
+    }
+   ]
+  },
+  "avant_bras.L / main.L": {
+   "niveau": 0,
+   "poses": 257,
+   "comptes": [
+    {
+     "k": 0,
+     "evaluees": 257,
+     "admissibles": 257,
+     "non_admissibles": 0,
+     "projetees": 0
+    }
+   ]
+  },
+  "avant_bras.L / radius.L": {
+   "niveau": 3,
+   "poses": 57,
+   "comptes": [
+    {
+     "k": 0,
+     "evaluees": 9,
+     "admissibles": 9,
+     "non_admissibles": 0,
+     "projetees": 0
+    },
+    {
+     "k": 1,
+     "evaluees": 6,
+     "admissibles": 6,
+     "non_admissibles": 0,
+     "projetees": 0
+    },
+    {
+     "k": 2,
+     "evaluees": 14,
+     "admissibles": 14,
+     "non_admissibles": 0,
+     "projetees": 0
+    },
+    {
+     "k": 3,
+     "evaluees": 28,
+     "admissibles": 28,
+     "non_admissibles": 0,
+     "projetees": 0
+    }
+   ]
+  }
+ },
+ "reproduction": {
+  "cases": [
+   {
+    "t": -0.1,
+    "secteur": 8,
+    "publie": [
+     1.2,
+     "silhouette"
+    ],
+    "recalcule": [
+     1.2,
+     "silhouette"
+    ],
+    "ecart_cm": 0.0,
+    "case_prudente_publiee": false
+   },
+   {
+    "t": -0.1,
+    "secteur": 9,
+    "publie": [
+     1.75,
+     "silhouette"
+    ],
+    "recalcule": [
+     1.75,
+     "silhouette"
+    ],
+    "ecart_cm": 0.0,
+    "case_prudente_publiee": false
+   },
+   {
+    "t": -0.1,
+    "secteur": 10,
+    "publie": [
+     null,
+     "hors ossature"
+    ],
+    "recalcule": [
+     null,
+     "hors ossature"
+    ],
+    "ecart_cm": null,
+    "case_prudente_publiee": false
+   },
+   {
+    "t": -0.1,
+    "secteur": 11,
+    "publie": [
+     null,
+     "hors ossature"
+    ],
+    "recalcule": [
+     null,
+     "hors ossature"
+    ],
+    "ecart_cm": null,
+    "case_prudente_publiee": false
+   },
+   {
+    "t": -0.1,
+    "secteur": 12,
+    "publie": [
+     null,
+     "hors ossature"
+    ],
+    "recalcule": [
+     null,
+     "hors ossature"
+    ],
+    "ecart_cm": null,
+    "case_prudente_publiee": false
+   },
+   {
+    "t": 0.0,
+    "secteur": 8,
+    "publie": [
+     1.2,
+     "bras.L"
+    ],
+    "recalcule": [
+     1.2,
+     "bras.L"
+    ],
+    "ecart_cm": 0.0,
+    "case_prudente_publiee": false
+   },
+   {
+    "t": 0.0,
+    "secteur": 9,
+    "publie": [
+     0.2,
+     "bras.L"
+    ],
+    "recalcule": [
+     0.2,
+     "bras.L"
+    ],
+    "ecart_cm": 0.0,
+    "case_prudente_publiee": false
+   },
+   {
+    "t": 0.0,
+    "secteur": 10,
+    "publie": [
+     0.0,
+     "bras.L"
+    ],
+    "recalcule": [
+     0.0,
+     "bras.L"
+    ],
+    "ecart_cm": 0.0,
+    "case_prudente_publiee": false
+   },
+   {
+    "t": 0.0,
+    "secteur": 11,
+    "publie": [
+     null,
+     "hors ossature"
+    ],
+    "recalcule": [
+     null,
+     "hors ossature"
+    ],
+    "ecart_cm": null,
+    "case_prudente_publiee": false
+   },
+   {
+    "t": 0.0,
+    "secteur": 12,
+    "publie": [
+     null,
+     "hors ossature"
+    ],
+    "recalcule": [
+     null,
+     "hors ossature"
+    ],
+    "ecart_cm": null,
+    "case_prudente_publiee": false
+   },
+   {
+    "t": 0.1,
+    "secteur": 8,
+    "publie": [
+     1.55,
+     "bras.L"
+    ],
+    "recalcule": [
+     1.55,
+     "bras.L"
+    ],
+    "ecart_cm": 0.0,
+    "case_prudente_publiee": false
+   },
+   {
+    "t": 0.1,
+    "secteur": 9,
+    "publie": [
+     0.65,
+     "bras.L"
+    ],
+    "recalcule": [
+     0.65,
+     "bras.L"
+    ],
+    "ecart_cm": 0.0,
+    "case_prudente_publiee": false
+   },
+   {
+    "t": 0.1,
+    "secteur": 10,
+    "publie": [
+     0.4,
+     "bras.L"
+    ],
+    "recalcule": [
+     0.4,
+     "bras.L"
+    ],
+    "ecart_cm": 0.0,
+    "case_prudente_publiee": false
+   },
+   {
+    "t": 0.1,
+    "secteur": 11,
+    "publie": [
+     0.25,
+     "bras.L"
+    ],
+    "recalcule": [
+     0.25,
+     "bras.L"
+    ],
+    "ecart_cm": 0.0,
+    "case_prudente_publiee": false
+   },
+   {
+    "t": 0.1,
+    "secteur": 12,
+    "publie": [
+     0.15,
+     "bras.L"
+    ],
+    "recalcule": [
+     0.3,
+     "bras.L"
+    ],
+    "ecart_cm": 0.15,
+    "case_prudente_publiee": false
+   },
+   {
+    "t": 0.2,
+    "secteur": 8,
+    "publie": [
+     2.8,
+     "silhouette"
+    ],
+    "recalcule": [
+     2.8,
+     "silhouette"
+    ],
+    "ecart_cm": 0.0,
+    "case_prudente_publiee": false
+   },
+   {
+    "t": 0.2,
+    "secteur": 9,
+    "publie": [
+     3.0,
+     "silhouette"
+    ],
+    "recalcule": [
+     3.0,
+     "silhouette"
+    ],
+    "ecart_cm": 0.0,
+    "case_prudente_publiee": false
+   },
+   {
+    "t": 0.2,
+    "secteur": 10,
+    "publie": [
+     3.2,
+     "silhouette"
+    ],
+    "recalcule": [
+     3.2,
+     "silhouette"
+    ],
+    "ecart_cm": 0.0,
+    "case_prudente_publiee": false
+   },
+   {
+    "t": 0.2,
+    "secteur": 11,
+    "publie": [
+     2.8,
+     "bras.L"
+    ],
+    "recalcule": [
+     2.8,
+     "bras.L"
+    ],
+    "ecart_cm": 0.0,
+    "case_prudente_publiee": false
+   },
+   {
+    "t": 0.2,
+    "secteur": 12,
+    "publie": [
+     1.65,
+     "bras.L"
+    ],
+    "recalcule": [
+     1.65,
+     "bras.L"
+    ],
+    "ecart_cm": 0.0,
+    "case_prudente_publiee": false
+   },
+   {
+    "t": 0.3,
+    "secteur": 8,
+    "publie": [
+     0.7,
+     "bassin"
+    ],
+    "recalcule": [
+     0.7,
+     "bassin"
+    ],
+    "ecart_cm": 0.0,
+    "case_prudente_publiee": false
+   },
+   {
+    "t": 0.3,
+    "secteur": 9,
+    "publie": [
+     3.0,
+     "silhouette"
+    ],
+    "recalcule": [
+     3.0,
+     "silhouette"
+    ],
+    "ecart_cm": 0.0,
+    "case_prudente_publiee": false
+   },
+   {
+    "t": 0.3,
+    "secteur": 10,
+    "publie": [
+     3.15,
+     "silhouette"
+    ],
+    "recalcule": [
+     3.15,
+     "silhouette"
+    ],
+    "ecart_cm": 0.0,
+    "case_prudente_publiee": false
+   },
+   {
+    "t": 0.3,
+    "secteur": 11,
+    "publie": [
+     3.4,
+     "silhouette"
+    ],
+    "recalcule": [
+     3.4,
+     "silhouette"
+    ],
+    "ecart_cm": 0.0,
+    "case_prudente_publiee": false
+   },
+   {
+    "t": 0.3,
+    "secteur": 12,
+    "publie": [
+     3.55,
+     "silhouette"
+    ],
+    "recalcule": [
+     3.55,
+     "silhouette"
+    ],
+    "ecart_cm": 0.0,
+    "case_prudente_publiee": false
+   },
+   {
+    "t": 0.4,
+    "secteur": 8,
+    "publie": [
+     0.0,
+     "bassin"
+    ],
+    "recalcule": [
+     0.3,
+     "bassin"
+    ],
+    "ecart_cm": 0.3,
+    "case_prudente_publiee": false
+   },
+   {
+    "t": 0.4,
+    "secteur": 9,
+    "publie": [
+     2.9,
+     "cuisse.L"
+    ],
+    "recalcule": [
+     2.9,
+     "cuisse.L"
+    ],
+    "ecart_cm": 0.0,
+    "case_prudente_publiee": false
+   },
+   {
+    "t": 0.4,
+    "secteur": 10,
+    "publie": [
+     0.05,
+     "silhouette"
+    ],
+    "recalcule": [
+     0.05,
+     "silhouette"
+    ],
+    "ecart_cm": 0.0,
+    "case_prudente_publiee": false
+   },
+   {
+    "t": 0.4,
+    "secteur": 11,
+    "publie": [
+     0.75,
+     "silhouette"
+    ],
+    "recalcule": [
+     0.75,
+     "silhouette"
+    ],
+    "ecart_cm": 0.0,
+    "case_prudente_publiee": false
+   },
+   {
+    "t": 0.4,
+    "secteur": 12,
+    "publie": [
+     0.9,
+     "silhouette"
+    ],
+    "recalcule": [
+     0.9,
+     "silhouette"
+    ],
+    "ecart_cm": 0.0,
+    "case_prudente_publiee": false
+   }
+  ],
+  "ecart_max_cm_hors_prudence": 0.3
+ },
+ "seuil_cm": 0.35,
+ "clearance_os_bras_cm": 0.35,
+ "empreinte": {
+  "lambda_cm": [
+   0.9,
+   2.9
+  ],
+  "phi_deg": [
+   213.75,
+   236.25
+  ],
+  "rayons": "0.05 cm x 0.5625 deg"
+ },
+ "scenarios": {
+  "carbone": {
+   "profondeur_requise_cm": 0.44,
+   "forme": "conforme",
+   "R_star_cm": 2.2,
+   "empreinte": {
+    "rayons_hors_ossature": 0,
+    "place_avant_cm": {
+     "min": 0.0,
+     "max": 1.1,
+     "moyenne": 0.302
+    },
+    "place_apres_cm": {
+     "min": 0.0,
+     "max": 1.1,
+     "moyenne": 0.335
+    },
+    "deficit_avant_cm": 0.44,
+    "deficit_residuel_cm": 0.44,
+    "rayons_loges": 913,
+    "rayons_non_loges": 768,
+    "causes_apres_rayons_non_loges": [
+     "os de bras.L (degagement)"
+    ],
+    "pire_rayon_apres": {
+     "lambda": 0.9,
+     "phi": 213.75,
+     "r_os": 1.75,
+     "avant_cm": 0.0,
+     "cause_avant": "bras.L",
+     "apres_cm": 0.0,
+     "cause_apres": "os de bras.L (degagement)"
+    }
+   },
+   "bras_L": {
+    "noeuds_gabarit_publie": 4052,
+    "noeuds_retires": 0,
+    "volume_retire_cm3": 0.0,
+    "volume_avant_cm3": 506.5,
+    "volume_apres_cm3": 506.5,
+    "angle_premier_contact_deg": [],
+    "cases_de_carte_qui_bougent": []
+   },
+   "avant_bras_L": {
+    "cases_de_carte_fenetre": [
+     {
+      "t": -0.1,
+      "secteur": 8,
+      "avant_cm": 1.2,
+      "apres_cm": 1.2,
+      "cause_avant": "silhouette",
+      "cause_apres": "silhouette",
+      "bouge": false
+     },
+     {
+      "t": -0.1,
+      "secteur": 9,
+      "avant_cm": 1.75,
+      "apres_cm": 1.75,
+      "cause_avant": "silhouette",
+      "cause_apres": "silhouette",
+      "bouge": false
+     },
+     {
+      "t": 0.0,
+      "secteur": 8,
+      "avant_cm": 1.2,
+      "apres_cm": 1.2,
+      "cause_avant": "bras.L",
+      "cause_apres": "fin du retrait",
+      "bouge": false
+     },
+     {
+      "t": 0.0,
+      "secteur": 9,
+      "avant_cm": 0.2,
+      "apres_cm": 0.2,
+      "cause_avant": "bras.L",
+      "cause_apres": "fin du retrait",
+      "bouge": false
+     },
+     {
+      "t": 0.0,
+      "secteur": 10,
+      "avant_cm": 0.0,
+      "apres_cm": 0.0,
+      "cause_avant": "bras.L",
+      "cause_apres": "fin du retrait",
+      "bouge": false
+     },
+     {
+      "t": 0.1,
+      "secteur": 8,
+      "avant_cm": 1.55,
+      "apres_cm": 1.55,
+      "cause_avant": "bras.L",
+      "cause_apres": "fin du retrait",
+      "bouge": false
+     },
+     {
+      "t": 0.1,
+      "secteur": 9,
+      "avant_cm": 0.65,
+      "apres_cm": 0.65,
+      "cause_avant": "bras.L",
+      "cause_apres": "fin du retrait",
+      "bouge": false
+     },
+     {
+      "t": 0.1,
+      "secteur": 10,
+      "avant_cm": 0.4,
+      "apres_cm": 0.45,
+      "cause_avant": "bras.L",
+      "cause_apres": "fin du retrait",
+      "bouge": true
+     },
+     {
+      "t": 0.1,
+      "secteur": 11,
+      "avant_cm": 0.25,
+      "apres_cm": 0.25,
+      "cause_avant": "bras.L",
+      "cause_apres": "fin du retrait",
+      "bouge": false
+     },
+     {
+      "t": 0.1,
+      "secteur": 12,
+      "avant_cm": 0.3,
+      "apres_cm": 0.3,
+      "cause_avant": "bras.L",
+      "cause_apres": "fin du retrait",
+      "bouge": false
+     },
+     {
+      "t": 0.2,
+      "secteur": 8,
+      "avant_cm": 2.8,
+      "apres_cm": 2.8,
+      "cause_avant": "silhouette",
+      "cause_apres": "silhouette",
+      "bouge": false
+     },
+     {
+      "t": 0.2,
+      "secteur": 9,
+      "avant_cm": 3.0,
+      "apres_cm": 3.0,
+      "cause_avant": "silhouette",
+      "cause_apres": "silhouette",
+      "bouge": false
+     },
+     {
+      "t": 0.2,
+      "secteur": 10,
+      "avant_cm": 3.2,
+      "apres_cm": 3.2,
+      "cause_avant": "silhouette",
+      "cause_apres": "silhouette",
+      "bouge": false
+     },
+     {
+      "t": 0.2,
+      "secteur": 11,
+      "avant_cm": 2.8,
+      "apres_cm": 2.8,
+      "cause_avant": "bras.L",
+      "cause_apres": "fin du retrait",
+      "bouge": false
+     },
+     {
+      "t": 0.2,
+      "secteur": 12,
+      "avant_cm": 1.65,
+      "apres_cm": 1.65,
+      "cause_avant": "bras.L",
+      "cause_apres": "fin du retrait",
+      "bouge": false
+     },
+     {
+      "t": 0.3,
+      "secteur": 8,
+      "avant_cm": 0.7,
+      "apres_cm": 0.7,
+      "cause_avant": "autre voisin",
+      "cause_apres": "autre voisin",
+      "bouge": false
+     },
+     {
+      "t": 0.3,
+      "secteur": 9,
+      "avant_cm": 3.0,
+      "apres_cm": 3.0,
+      "cause_avant": "silhouette",
+      "cause_apres": "silhouette",
+      "bouge": false
+     },
+     {
+      "t": 0.3,
+      "secteur": 10,
+      "avant_cm": 3.15,
+      "apres_cm": 3.15,
+      "cause_avant": "silhouette",
+      "cause_apres": "silhouette",
+      "bouge": false
+     },
+     {
+      "t": 0.3,
+      "secteur": 11,
+      "avant_cm": 3.4,
+      "apres_cm": 3.4,
+      "cause_avant": "silhouette",
+      "cause_apres": "silhouette",
+      "bouge": false
+     },
+     {
+      "t": 0.3,
+      "secteur": 12,
+      "avant_cm": 3.55,
+      "apres_cm": 3.55,
+      "cause_avant": "silhouette",
+      "cause_apres": "silhouette",
+      "bouge": false
+     }
+    ],
+    "noeuds_gagnes": 0,
+    "noeuds_dans_Z_non_degages": 1,
+    "volume_gagne_cm3": 0.0
+   },
+   "degagement_os_bras": {
+    "points_Z": 15129,
+    "min_cm": -0.313,
+    "angle_du_min_deg": 127.0,
+    "min_135_145_cm": -0.283,
+    "angle_du_min_135_145_deg": 135.0,
+    "par_angle_tous_les_5deg": {
+     "-1.0": -0.27,
+     "0.0": -0.265,
+     "5.0": -0.249,
+     "10.0": -0.224,
+     "15.0": -0.213,
+     "20.0": -0.212,
+     "25.0": -0.201,
+     "30.0": -0.193,
+     "35.0": -0.186,
+     "40.0": -0.182,
+     "45.0": -0.179,
+     "50.0": -0.179,
+     "55.0": -0.181,
+     "60.0": -0.182,
+     "65.0": -0.187,
+     "70.0": -0.194,
+     "75.0": -0.203,
+     "80.0": -0.215,
+     "85.0": -0.225,
+     "90.0": -0.227,
+     "95.0": -0.245,
+     "100.0": -0.248,
+     "105.0": -0.246,
+     "110.0": -0.271,
+     "115.0": -0.29,
+     "120.0": -0.303,
+     "125.0": -0.307,
+     "130.0": -0.301,
+     "135.0": -0.283,
+     "140.0": -0.266,
+     "145.0": -0.252
+    }
+   }
+  },
+  "carbone+dr": {
+   "profondeur_requise_cm": 0.81,
+   "forme": "conforme",
+   "R_star_cm": 2.6,
+   "empreinte": {
+    "rayons_hors_ossature": 0,
+    "place_avant_cm": {
+     "min": 0.0,
+     "max": 1.1,
+     "moyenne": 0.302
+    },
+    "place_apres_cm": {
+     "min": 0.0,
+     "max": 1.1,
+     "moyenne": 0.482
+    },
+    "deficit_avant_cm": 0.81,
+    "deficit_residuel_cm": 0.81,
+    "rayons_loges": 843,
+    "rayons_non_loges": 838,
+    "causes_apres_rayons_non_loges": [
+     "os de bras.L (degagement)"
+    ],
+    "pire_rayon_apres": {
+     "lambda": 0.9,
+     "phi": 213.75,
+     "r_os": 1.75,
+     "avant_cm": 0.0,
+     "cause_avant": "bras.L",
+     "apres_cm": 0.0,
+     "cause_apres": "os de bras.L (degagement)"
+    }
+   },
+   "bras_L": {
+    "noeuds_gabarit_publie": 4052,
+    "noeuds_retires": 1,
+    "volume_retire_cm3": 0.125,
+    "volume_avant_cm3": 506.5,
+    "volume_apres_cm3": 506.375,
+    "angle_premier_contact_deg": [
+     132.25
+    ],
+    "cases_de_carte_qui_bougent": [
+     {
+      "t": 1.0,
+      "secteur": 14,
+      "direction": "latéral-avant",
+      "avant_cm": 1.2,
+      "apres_cm": 0.0,
+      "cause_avant": "silhouette",
+      "cause_apres": "retrait s10 (avant_bras.L)",
+      "angle_premier_contact_deg": 116.5
+     }
+    ]
+   },
+   "avant_bras_L": {
+    "cases_de_carte_fenetre": [
+     {
+      "t": -0.1,
+      "secteur": 8,
+      "avant_cm": 1.2,
+      "apres_cm": 1.2,
+      "cause_avant": "silhouette",
+      "cause_apres": "silhouette",
+      "bouge": false
+     },
+     {
+      "t": -0.1,
+      "secteur": 9,
+      "avant_cm": 1.75,
+      "apres_cm": 1.75,
+      "cause_avant": "silhouette",
+      "cause_apres": "silhouette",
+      "bouge": false
+     },
+     {
+      "t": 0.0,
+      "secteur": 8,
+      "avant_cm": 1.2,
+      "apres_cm": 1.2,
+      "cause_avant": "bras.L",
+      "cause_apres": "fin du retrait",
+      "bouge": false
+     },
+     {
+      "t": 0.0,
+      "secteur": 9,
+      "avant_cm": 0.2,
+      "apres_cm": 0.2,
+      "cause_avant": "bras.L",
+      "cause_apres": "fin du retrait",
+      "bouge": false
+     },
+     {
+      "t": 0.0,
+      "secteur": 10,
+      "avant_cm": 0.0,
+      "apres_cm": 0.0,
+      "cause_avant": "bras.L",
+      "cause_apres": "fin du retrait",
+      "bouge": false
+     },
+     {
+      "t": 0.1,
+      "secteur": 8,
+      "avant_cm": 1.55,
+      "apres_cm": 1.55,
+      "cause_avant": "bras.L",
+      "cause_apres": "fin du retrait",
+      "bouge": false
+     },
+     {
+      "t": 0.1,
+      "secteur": 9,
+      "avant_cm": 0.65,
+      "apres_cm": 0.65,
+      "cause_avant": "bras.L",
+      "cause_apres": "fin du retrait",
+      "bouge": false
+     },
+     {
+      "t": 0.1,
+      "secteur": 10,
+      "avant_cm": 0.4,
+      "apres_cm": 0.85,
+      "cause_avant": "bras.L",
+      "cause_apres": "fin du retrait",
+      "bouge": true
+     },
+     {
+      "t": 0.1,
+      "secteur": 11,
+      "avant_cm": 0.25,
+      "apres_cm": 0.25,
+      "cause_avant": "bras.L",
+      "cause_apres": "fin du retrait",
+      "bouge": false
+     },
+     {
+      "t": 0.1,
+      "secteur": 12,
+      "avant_cm": 0.3,
+      "apres_cm": 0.3,
+      "cause_avant": "bras.L",
+      "cause_apres": "fin du retrait",
+      "bouge": false
+     },
+     {
+      "t": 0.2,
+      "secteur": 8,
+      "avant_cm": 2.8,
+      "apres_cm": 2.8,
+      "cause_avant": "silhouette",
+      "cause_apres": "silhouette",
+      "bouge": false
+     },
+     {
+      "t": 0.2,
+      "secteur": 9,
+      "avant_cm": 3.0,
+      "apres_cm": 3.0,
+      "cause_avant": "silhouette",
+      "cause_apres": "silhouette",
+      "bouge": false
+     },
+     {
+      "t": 0.2,
+      "secteur": 10,
+      "avant_cm": 3.2,
+      "apres_cm": 3.2,
+      "cause_avant": "silhouette",
+      "cause_apres": "silhouette",
+      "bouge": false
+     },
+     {
+      "t": 0.2,
+      "secteur": 11,
+      "avant_cm": 2.8,
+      "apres_cm": 2.8,
+      "cause_avant": "bras.L",
+      "cause_apres": "fin du retrait",
+      "bouge": false
+     },
+     {
+      "t": 0.2,
+      "secteur": 12,
+      "avant_cm": 1.65,
+      "apres_cm": 1.65,
+      "cause_avant": "bras.L",
+      "cause_apres": "fin du retrait",
+      "bouge": false
+     },
+     {
+      "t": 0.3,
+      "secteur": 8,
+      "avant_cm": 0.7,
+      "apres_cm": 0.7,
+      "cause_avant": "autre voisin",
+      "cause_apres": "autre voisin",
+      "bouge": false
+     },
+     {
+      "t": 0.3,
+      "secteur": 9,
+      "avant_cm": 3.0,
+      "apres_cm": 3.0,
+      "cause_avant": "silhouette",
+      "cause_apres": "silhouette",
+      "bouge": false
+     },
+     {
+      "t": 0.3,
+      "secteur": 10,
+      "avant_cm": 3.15,
+      "apres_cm": 3.15,
+      "cause_avant": "silhouette",
+      "cause_apres": "silhouette",
+      "bouge": false
+     },
+     {
+      "t": 0.3,
+      "secteur": 11,
+      "avant_cm": 3.4,
+      "apres_cm": 3.4,
+      "cause_avant": "silhouette",
+      "cause_apres": "silhouette",
+      "bouge": false
+     },
+     {
+      "t": 0.3,
+      "secteur": 12,
+      "avant_cm": 3.55,
+      "apres_cm": 3.55,
+      "cause_avant": "silhouette",
+      "cause_apres": "silhouette",
+      "bouge": false
+     }
+    ],
+    "noeuds_gagnes": 1,
+    "noeuds_dans_Z_non_degages": 4,
+    "volume_gagne_cm3": 0.125
+   },
+   "degagement_os_bras": {
+    "points_Z": 28577,
+    "min_cm": -0.352,
+    "angle_du_min_deg": 121.75,
+    "min_135_145_cm": -0.351,
+    "angle_du_min_135_145_deg": 137.75,
+    "par_angle_tous_les_5deg": {
+     "-1.0": -0.27,
+     "0.0": -0.265,
+     "5.0": -0.249,
+     "10.0": -0.224,
+     "15.0": -0.213,
+     "20.0": -0.212,
+     "25.0": -0.201,
+     "30.0": -0.193,
+     "35.0": -0.186,
+     "40.0": -0.182,
+     "45.0": -0.179,
+     "50.0": -0.179,
+     "55.0": -0.181,
+     "60.0": -0.182,
+     "65.0": -0.187,
+     "70.0": -0.194,
+     "75.0": -0.203,
+     "80.0": -0.215,
+     "85.0": -0.225,
+     "90.0": -0.227,
+     "95.0": -0.245,
+     "100.0": -0.248,
+     "105.0": -0.246,
+     "110.0": -0.28,
+     "115.0": -0.304,
+     "120.0": -0.344,
+     "125.0": -0.345,
+     "130.0": -0.352,
+     "135.0": -0.348,
+     "140.0": -0.35,
+     "145.0": -0.345
+    }
+   }
+  },
+  "impression": {
+   "profondeur_requise_cm": 0.73,
+   "forme": "conforme",
+   "R_star_cm": 2.5,
+   "empreinte": {
+    "rayons_hors_ossature": 0,
+    "place_avant_cm": {
+     "min": 0.0,
+     "max": 1.1,
+     "moyenne": 0.302
+    },
+    "place_apres_cm": {
+     "min": 0.0,
+     "max": 1.1,
+     "moyenne": 0.44
+    },
+    "deficit_avant_cm": 0.73,
+    "deficit_residuel_cm": 0.73,
+    "rayons_loges": 843,
+    "rayons_non_loges": 838,
+    "causes_apres_rayons_non_loges": [
+     "os de bras.L (degagement)"
+    ],
+    "pire_rayon_apres": {
+     "lambda": 0.9,
+     "phi": 213.75,
+     "r_os": 1.75,
+     "avant_cm": 0.0,
+     "cause_avant": "bras.L",
+     "apres_cm": 0.0,
+     "cause_apres": "os de bras.L (degagement)"
+    }
+   },
+   "bras_L": {
+    "noeuds_gabarit_publie": 4052,
+    "noeuds_retires": 0,
+    "volume_retire_cm3": 0.0,
+    "volume_avant_cm3": 506.5,
+    "volume_apres_cm3": 506.5,
+    "angle_premier_contact_deg": [],
+    "cases_de_carte_qui_bougent": [
+     {
+      "t": 1.0,
+      "secteur": 14,
+      "direction": "latéral-avant",
+      "avant_cm": 1.2,
+      "apres_cm": 0.0,
+      "cause_avant": "silhouette",
+      "cause_apres": "retrait s10 (avant_bras.L)",
+      "angle_premier_contact_deg": 116.5
+     }
+    ]
+   },
+   "avant_bras_L": {
+    "cases_de_carte_fenetre": [
+     {
+      "t": -0.1,
+      "secteur": 8,
+      "avant_cm": 1.2,
+      "apres_cm": 1.2,
+      "cause_avant": "silhouette",
+      "cause_apres": "silhouette",
+      "bouge": false
+     },
+     {
+      "t": -0.1,
+      "secteur": 9,
+      "avant_cm": 1.75,
+      "apres_cm": 1.75,
+      "cause_avant": "silhouette",
+      "cause_apres": "silhouette",
+      "bouge": false
+     },
+     {
+      "t": 0.0,
+      "secteur": 8,
+      "avant_cm": 1.2,
+      "apres_cm": 1.2,
+      "cause_avant": "bras.L",
+      "cause_apres": "fin du retrait",
+      "bouge": false
+     },
+     {
+      "t": 0.0,
+      "secteur": 9,
+      "avant_cm": 0.2,
+      "apres_cm": 0.2,
+      "cause_avant": "bras.L",
+      "cause_apres": "fin du retrait",
+      "bouge": false
+     },
+     {
+      "t": 0.0,
+      "secteur": 10,
+      "avant_cm": 0.0,
+      "apres_cm": 0.0,
+      "cause_avant": "bras.L",
+      "cause_apres": "fin du retrait",
+      "bouge": false
+     },
+     {
+      "t": 0.1,
+      "secteur": 8,
+      "avant_cm": 1.55,
+      "apres_cm": 1.55,
+      "cause_avant": "bras.L",
+      "cause_apres": "fin du retrait",
+      "bouge": false
+     },
+     {
+      "t": 0.1,
+      "secteur": 9,
+      "avant_cm": 0.65,
+      "apres_cm": 0.65,
+      "cause_avant": "bras.L",
+      "cause_apres": "fin du retrait",
+      "bouge": false
+     },
+     {
+      "t": 0.1,
+      "secteur": 10,
+      "avant_cm": 0.4,
+      "apres_cm": 0.75,
+      "cause_avant": "bras.L",
+      "cause_apres": "fin du retrait",
+      "bouge": true
+     },
+     {
+      "t": 0.1,
+      "secteur": 11,
+      "avant_cm": 0.25,
+      "apres_cm": 0.25,
+      "cause_avant": "bras.L",
+      "cause_apres": "fin du retrait",
+      "bouge": false
+     },
+     {
+      "t": 0.1,
+      "secteur": 12,
+      "avant_cm": 0.3,
+      "apres_cm": 0.3,
+      "cause_avant": "bras.L",
+      "cause_apres": "fin du retrait",
+      "bouge": false
+     },
+     {
+      "t": 0.2,
+      "secteur": 8,
+      "avant_cm": 2.8,
+      "apres_cm": 2.8,
+      "cause_avant": "silhouette",
+      "cause_apres": "silhouette",
+      "bouge": false
+     },
+     {
+      "t": 0.2,
+      "secteur": 9,
+      "avant_cm": 3.0,
+      "apres_cm": 3.0,
+      "cause_avant": "silhouette",
+      "cause_apres": "silhouette",
+      "bouge": false
+     },
+     {
+      "t": 0.2,
+      "secteur": 10,
+      "avant_cm": 3.2,
+      "apres_cm": 3.2,
+      "cause_avant": "silhouette",
+      "cause_apres": "silhouette",
+      "bouge": false
+     },
+     {
+      "t": 0.2,
+      "secteur": 11,
+      "avant_cm": 2.8,
+      "apres_cm": 2.8,
+      "cause_avant": "bras.L",
+      "cause_apres": "fin du retrait",
+      "bouge": false
+     },
+     {
+      "t": 0.2,
+      "secteur": 12,
+      "avant_cm": 1.65,
+      "apres_cm": 1.65,
+      "cause_avant": "bras.L",
+      "cause_apres": "fin du retrait",
+      "bouge": false
+     },
+     {
+      "t": 0.3,
+      "secteur": 8,
+      "avant_cm": 0.7,
+      "apres_cm": 0.7,
+      "cause_avant": "autre voisin",
+      "cause_apres": "autre voisin",
+      "bouge": false
+     },
+     {
+      "t": 0.3,
+      "secteur": 9,
+      "avant_cm": 3.0,
+      "apres_cm": 3.0,
+      "cause_avant": "silhouette",
+      "cause_apres": "silhouette",
+      "bouge": false
+     },
+     {
+      "t": 0.3,
+      "secteur": 10,
+      "avant_cm": 3.15,
+      "apres_cm": 3.15,
+      "cause_avant": "silhouette",
+      "cause_apres": "silhouette",
+      "bouge": false
+     },
+     {
+      "t": 0.3,
+      "secteur": 11,
+      "avant_cm": 3.4,
+      "apres_cm": 3.4,
+      "cause_avant": "silhouette",
+      "cause_apres": "silhouette",
+      "bouge": false
+     },
+     {
+      "t": 0.3,
+      "secteur": 12,
+      "avant_cm": 3.55,
+      "apres_cm": 3.55,
+      "cause_avant": "silhouette",
+      "cause_apres": "silhouette",
+      "bouge": false
+     }
+    ],
+    "noeuds_gagnes": 0,
+    "noeuds_dans_Z_non_degages": 4,
+    "volume_gagne_cm3": 0.0
+   },
+   "degagement_os_bras": {
+    "points_Z": 25215,
+    "min_cm": -0.352,
+    "angle_du_min_deg": 121.75,
+    "min_135_145_cm": -0.351,
+    "angle_du_min_135_145_deg": 137.75,
+    "par_angle_tous_les_5deg": {
+     "-1.0": -0.27,
+     "0.0": -0.265,
+     "5.0": -0.249,
+     "10.0": -0.224,
+     "15.0": -0.213,
+     "20.0": -0.212,
+     "25.0": -0.201,
+     "30.0": -0.193,
+     "35.0": -0.186,
+     "40.0": -0.182,
+     "45.0": -0.179,
+     "50.0": -0.179,
+     "55.0": -0.181,
+     "60.0": -0.182,
+     "65.0": -0.187,
+     "70.0": -0.194,
+     "75.0": -0.203,
+     "80.0": -0.215,
+     "85.0": -0.225,
+     "90.0": -0.227,
+     "95.0": -0.245,
+     "100.0": -0.248,
+     "105.0": -0.246,
+     "110.0": -0.28,
+     "115.0": -0.304,
+     "120.0": -0.344,
+     "125.0": -0.345,
+     "130.0": -0.352,
+     "135.0": -0.348,
+     "140.0": -0.35,
+     "145.0": -0.345
+    }
+   }
+  },
+  "impression+dr": {
+   "profondeur_requise_cm": 1.0989,
+   "forme": "conforme",
+   "R_star_cm": 2.85,
+   "empreinte": {
+    "rayons_hors_ossature": 0,
+    "place_avant_cm": {
+     "min": 0.0,
+     "max": 1.1,
+     "moyenne": 0.302
+    },
+    "place_apres_cm": {
+     "min": 0.0,
+     "max": 1.1,
+     "moyenne": 0.603
+    },
+    "deficit_avant_cm": 1.099,
+    "deficit_residuel_cm": 1.099,
+    "rayons_loges": 843,
+    "rayons_non_loges": 838,
+    "causes_apres_rayons_non_loges": [
+     "os de bras.L (degagement)"
+    ],
+    "pire_rayon_apres": {
+     "lambda": 0.9,
+     "phi": 213.75,
+     "r_os": 1.75,
+     "avant_cm": 0.0,
+     "cause_avant": "bras.L",
+     "apres_cm": 0.0,
+     "cause_apres": "os de bras.L (degagement)"
+    }
+   },
+   "bras_L": {
+    "noeuds_gabarit_publie": 4052,
+    "noeuds_retires": 8,
+    "volume_retire_cm3": 1.0,
+    "volume_avant_cm3": 506.5,
+    "volume_apres_cm3": 505.5,
+    "angle_premier_contact_deg": [
+     1.0,
+     3.75,
+     20.5,
+     25.0,
+     33.75
+    ],
+    "cases_de_carte_qui_bougent": [
+     {
+      "t": 1.0,
+      "secteur": 14,
+      "direction": "latéral-avant",
+      "avant_cm": 1.2,
+      "apres_cm": 0.0,
+      "cause_avant": "silhouette",
+      "cause_apres": "retrait s10 (avant_bras.L)",
+      "angle_premier_contact_deg": 116.5
+     }
+    ]
+   },
+   "avant_bras_L": {
+    "cases_de_carte_fenetre": [
+     {
+      "t": -0.1,
+      "secteur": 8,
+      "avant_cm": 1.2,
+      "apres_cm": 1.2,
+      "cause_avant": "silhouette",
+      "cause_apres": "silhouette",
+      "bouge": false
+     },
+     {
+      "t": -0.1,
+      "secteur": 9,
+      "avant_cm": 1.75,
+      "apres_cm": 1.75,
+      "cause_avant": "silhouette",
+      "cause_apres": "silhouette",
+      "bouge": false
+     },
+     {
+      "t": 0.0,
+      "secteur": 8,
+      "avant_cm": 1.2,
+      "apres_cm": 1.2,
+      "cause_avant": "bras.L",
+      "cause_apres": "fin du retrait",
+      "bouge": false
+     },
+     {
+      "t": 0.0,
+      "secteur": 9,
+      "avant_cm": 0.2,
+      "apres_cm": 0.2,
+      "cause_avant": "bras.L",
+      "cause_apres": "fin du retrait",
+      "bouge": false
+     },
+     {
+      "t": 0.0,
+      "secteur": 10,
+      "avant_cm": 0.0,
+      "apres_cm": 0.0,
+      "cause_avant": "bras.L",
+      "cause_apres": "fin du retrait",
+      "bouge": false
+     },
+     {
+      "t": 0.1,
+      "secteur": 8,
+      "avant_cm": 1.55,
+      "apres_cm": 1.55,
+      "cause_avant": "bras.L",
+      "cause_apres": "fin du retrait",
+      "bouge": false
+     },
+     {
+      "t": 0.1,
+      "secteur": 9,
+      "avant_cm": 0.65,
+      "apres_cm": 0.65,
+      "cause_avant": "bras.L",
+      "cause_apres": "fin du retrait",
+      "bouge": false
+     },
+     {
+      "t": 0.1,
+      "secteur": 10,
+      "avant_cm": 0.4,
+      "apres_cm": 1.1,
+      "cause_avant": "bras.L",
+      "cause_apres": "fin du retrait",
+      "bouge": true
+     },
+     {
+      "t": 0.1,
+      "secteur": 11,
+      "avant_cm": 0.25,
+      "apres_cm": 0.25,
+      "cause_avant": "bras.L",
+      "cause_apres": "fin du retrait",
+      "bouge": false
+     },
+     {
+      "t": 0.1,
+      "secteur": 12,
+      "avant_cm": 0.3,
+      "apres_cm": 0.3,
+      "cause_avant": "bras.L",
+      "cause_apres": "fin du retrait",
+      "bouge": false
+     },
+     {
+      "t": 0.2,
+      "secteur": 8,
+      "avant_cm": 2.8,
+      "apres_cm": 2.8,
+      "cause_avant": "silhouette",
+      "cause_apres": "silhouette",
+      "bouge": false
+     },
+     {
+      "t": 0.2,
+      "secteur": 9,
+      "avant_cm": 3.0,
+      "apres_cm": 3.0,
+      "cause_avant": "silhouette",
+      "cause_apres": "silhouette",
+      "bouge": false
+     },
+     {
+      "t": 0.2,
+      "secteur": 10,
+      "avant_cm": 3.2,
+      "apres_cm": 3.2,
+      "cause_avant": "silhouette",
+      "cause_apres": "silhouette",
+      "bouge": false
+     },
+     {
+      "t": 0.2,
+      "secteur": 11,
+      "avant_cm": 2.8,
+      "apres_cm": 2.8,
+      "cause_avant": "bras.L",
+      "cause_apres": "fin du retrait",
+      "bouge": false
+     },
+     {
+      "t": 0.2,
+      "secteur": 12,
+      "avant_cm": 1.65,
+      "apres_cm": 1.65,
+      "cause_avant": "bras.L",
+      "cause_apres": "fin du retrait",
+      "bouge": false
+     },
+     {
+      "t": 0.3,
+      "secteur": 8,
+      "avant_cm": 0.7,
+      "apres_cm": 0.7,
+      "cause_avant": "autre voisin",
+      "cause_apres": "autre voisin",
+      "bouge": false
+     },
+     {
+      "t": 0.3,
+      "secteur": 9,
+      "avant_cm": 3.0,
+      "apres_cm": 3.0,
+      "cause_avant": "silhouette",
+      "cause_apres": "silhouette",
+      "bouge": false
+     },
+     {
+      "t": 0.3,
+      "secteur": 10,
+      "avant_cm": 3.15,
+      "apres_cm": 3.15,
+      "cause_avant": "silhouette",
+      "cause_apres": "silhouette",
+      "bouge": false
+     },
+     {
+      "t": 0.3,
+      "secteur": 11,
+      "avant_cm": 3.4,
+      "apres_cm": 3.4,
+      "cause_avant": "silhouette",
+      "cause_apres": "silhouette",
+      "bouge": false
+     },
+     {
+      "t": 0.3,
+      "secteur": 12,
+      "avant_cm": 3.55,
+      "apres_cm": 3.55,
+      "cause_avant": "silhouette",
+      "cause_apres": "silhouette",
+      "bouge": false
+     }
+    ],
+    "noeuds_gagnes": 3,
+    "noeuds_dans_Z_non_degages": 4,
+    "volume_gagne_cm3": 0.375
+   },
+   "degagement_os_bras": {
+    "points_Z": 36982,
+    "min_cm": -0.352,
+    "angle_du_min_deg": 121.75,
+    "min_135_145_cm": -0.351,
+    "angle_du_min_135_145_deg": 137.75,
+    "par_angle_tous_les_5deg": {
+     "-1.0": -0.27,
+     "0.0": -0.265,
+     "5.0": -0.249,
+     "10.0": -0.224,
+     "15.0": -0.213,
+     "20.0": -0.212,
+     "25.0": -0.201,
+     "30.0": -0.193,
+     "35.0": -0.186,
+     "40.0": -0.182,
+     "45.0": -0.179,
+     "50.0": -0.179,
+     "55.0": -0.181,
+     "60.0": -0.182,
+     "65.0": -0.187,
+     "70.0": -0.194,
+     "75.0": -0.203,
+     "80.0": -0.215,
+     "85.0": -0.225,
+     "90.0": -0.227,
+     "95.0": -0.245,
+     "100.0": -0.248,
+     "105.0": -0.246,
+     "110.0": -0.28,
+     "115.0": -0.304,
+     "120.0": -0.344,
+     "125.0": -0.345,
+     "130.0": -0.352,
+     "135.0": -0.348,
+     "140.0": -0.35,
+     "145.0": -0.345
+    }
+   }
+  },
+  "impression+dr|cylindre": {
+   "profondeur_requise_cm": 1.0989,
+   "forme": "cylindre",
+   "R_star_cm": 2.85,
+   "empreinte": {
+    "rayons_hors_ossature": 0,
+    "place_avant_cm": {
+     "min": 0.0,
+     "max": 1.1,
+     "moyenne": 0.302
+    },
+    "place_apres_cm": {
+     "min": 0.0,
+     "max": 2.15,
+     "moyenne": 1.105
+    },
+    "deficit_avant_cm": 1.099,
+    "deficit_residuel_cm": 1.099,
+    "rayons_loges": 843,
+    "rayons_non_loges": 838,
+    "causes_apres_rayons_non_loges": [
+     "os de bras.L (degagement)"
+    ],
+    "pire_rayon_apres": {
+     "lambda": 0.9,
+     "phi": 213.75,
+     "r_os": 1.75,
+     "avant_cm": 0.0,
+     "cause_avant": "bras.L",
+     "apres_cm": 0.0,
+     "cause_apres": "os de bras.L (degagement)"
+    }
+   },
+   "bras_L": {
+    "noeuds_gabarit_publie": 4052,
+    "noeuds_retires": 33,
+    "volume_retire_cm3": 4.125,
+    "volume_avant_cm3": 506.5,
+    "volume_apres_cm3": 502.375,
+    "angle_premier_contact_deg": [
+     -1.0,
+     3.75,
+     5.75,
+     9.75,
+     16.0
+    ],
+    "cases_de_carte_qui_bougent": [
+     {
+      "t": 1.0,
+      "secteur": 14,
+      "direction": "latéral-avant",
+      "avant_cm": 1.2,
+      "apres_cm": 0.0,
+      "cause_avant": "silhouette",
+      "cause_apres": "retrait s10 (avant_bras.L)",
+      "angle_premier_contact_deg": 116.5
+     }
+    ]
+   },
+   "avant_bras_L": {
+    "cases_de_carte_fenetre": [
+     {
+      "t": -0.1,
+      "secteur": 8,
+      "avant_cm": 1.2,
+      "apres_cm": 1.2,
+      "cause_avant": "silhouette",
+      "cause_apres": "silhouette",
+      "bouge": false
+     },
+     {
+      "t": -0.1,
+      "secteur": 9,
+      "avant_cm": 1.75,
+      "apres_cm": 1.75,
+      "cause_avant": "silhouette",
+      "cause_apres": "silhouette",
+      "bouge": false
+     },
+     {
+      "t": 0.0,
+      "secteur": 8,
+      "avant_cm": 1.2,
+      "apres_cm": 1.2,
+      "cause_avant": "bras.L",
+      "cause_apres": "fin du retrait",
+      "bouge": false
+     },
+     {
+      "t": 0.0,
+      "secteur": 9,
+      "avant_cm": 0.2,
+      "apres_cm": 0.2,
+      "cause_avant": "bras.L",
+      "cause_apres": "fin du retrait",
+      "bouge": false
+     },
+     {
+      "t": 0.0,
+      "secteur": 10,
+      "avant_cm": 0.0,
+      "apres_cm": 0.0,
+      "cause_avant": "bras.L",
+      "cause_apres": "fin du retrait",
+      "bouge": false
+     },
+     {
+      "t": 0.1,
+      "secteur": 8,
+      "avant_cm": 1.55,
+      "apres_cm": 1.55,
+      "cause_avant": "bras.L",
+      "cause_apres": "fin du retrait",
+      "bouge": false
+     },
+     {
+      "t": 0.1,
+      "secteur": 9,
+      "avant_cm": 0.65,
+      "apres_cm": 0.65,
+      "cause_avant": "bras.L",
+      "cause_apres": "fin du retrait",
+      "bouge": false
+     },
+     {
+      "t": 0.1,
+      "secteur": 10,
+      "avant_cm": 0.4,
+      "apres_cm": 2.1,
+      "cause_avant": "bras.L",
+      "cause_apres": "fin du retrait",
+      "bouge": true
+     },
+     {
+      "t": 0.1,
+      "secteur": 11,
+      "avant_cm": 0.25,
+      "apres_cm": 0.25,
+      "cause_avant": "bras.L",
+      "cause_apres": "fin du retrait",
+      "bouge": false
+     },
+     {
+      "t": 0.1,
+      "secteur": 12,
+      "avant_cm": 0.3,
+      "apres_cm": 0.3,
+      "cause_avant": "bras.L",
+      "cause_apres": "fin du retrait",
+      "bouge": false
+     },
+     {
+      "t": 0.2,
+      "secteur": 8,
+      "avant_cm": 2.8,
+      "apres_cm": 2.8,
+      "cause_avant": "silhouette",
+      "cause_apres": "silhouette",
+      "bouge": false
+     },
+     {
+      "t": 0.2,
+      "secteur": 9,
+      "avant_cm": 3.0,
+      "apres_cm": 3.0,
+      "cause_avant": "silhouette",
+      "cause_apres": "silhouette",
+      "bouge": false
+     },
+     {
+      "t": 0.2,
+      "secteur": 10,
+      "avant_cm": 3.2,
+      "apres_cm": 3.2,
+      "cause_avant": "silhouette",
+      "cause_apres": "silhouette",
+      "bouge": false
+     },
+     {
+      "t": 0.2,
+      "secteur": 11,
+      "avant_cm": 2.8,
+      "apres_cm": 2.8,
+      "cause_avant": "bras.L",
+      "cause_apres": "fin du retrait",
+      "bouge": false
+     },
+     {
+      "t": 0.2,
+      "secteur": 12,
+      "avant_cm": 1.65,
+      "apres_cm": 1.65,
+      "cause_avant": "bras.L",
+      "cause_apres": "fin du retrait",
+      "bouge": false
+     },
+     {
+      "t": 0.3,
+      "secteur": 8,
+      "avant_cm": 0.7,
+      "apres_cm": 0.7,
+      "cause_avant": "autre voisin",
+      "cause_apres": "autre voisin",
+      "bouge": false
+     },
+     {
+      "t": 0.3,
+      "secteur": 9,
+      "avant_cm": 3.0,
+      "apres_cm": 3.0,
+      "cause_avant": "silhouette",
+      "cause_apres": "silhouette",
+      "bouge": false
+     },
+     {
+      "t": 0.3,
+      "secteur": 10,
+      "avant_cm": 3.15,
+      "apres_cm": 3.15,
+      "cause_avant": "silhouette",
+      "cause_apres": "silhouette",
+      "bouge": false
+     },
+     {
+      "t": 0.3,
+      "secteur": 11,
+      "avant_cm": 3.4,
+      "apres_cm": 3.4,
+      "cause_avant": "silhouette",
+      "cause_apres": "silhouette",
+      "bouge": false
+     },
+     {
+      "t": 0.3,
+      "secteur": 12,
+      "avant_cm": 3.55,
+      "apres_cm": 3.55,
+      "cause_avant": "silhouette",
+      "cause_apres": "silhouette",
+      "bouge": false
+     }
+    ],
+    "noeuds_gagnes": 15,
+    "noeuds_dans_Z_non_degages": 5,
+    "volume_gagne_cm3": 1.875
+   },
+   "degagement_os_bras": {
+    "points_Z": 62630,
+    "min_cm": -0.352,
+    "angle_du_min_deg": 121.75,
+    "min_135_145_cm": -0.351,
+    "angle_du_min_135_145_deg": 137.75,
+    "par_angle_tous_les_5deg": {
+     "-1.0": -0.27,
+     "0.0": -0.265,
+     "5.0": -0.249,
+     "10.0": -0.224,
+     "15.0": -0.213,
+     "20.0": -0.212,
+     "25.0": -0.201,
+     "30.0": -0.193,
+     "35.0": -0.186,
+     "40.0": -0.182,
+     "45.0": -0.179,
+     "50.0": -0.179,
+     "55.0": -0.181,
+     "60.0": -0.182,
+     "65.0": -0.187,
+     "70.0": -0.194,
+     "75.0": -0.203,
+     "80.0": -0.215,
+     "85.0": -0.225,
+     "90.0": -0.227,
+     "95.0": -0.245,
+     "100.0": -0.248,
+     "105.0": -0.246,
+     "110.0": -0.28,
+     "115.0": -0.304,
+     "120.0": -0.344,
+     "125.0": -0.345,
+     "130.0": -0.352,
+     "135.0": -0.348,
+     "140.0": -0.35,
+     "145.0": -0.345
+    }
+   }
+  },
+  "impression+dr|jusqu_a_la_peau": {
+   "profondeur_requise_cm": 1.0989,
+   "forme": "jusqu_a_la_peau",
+   "R_star_cm": 2.85,
+   "empreinte": {
+    "rayons_hors_ossature": 0,
+    "place_avant_cm": {
+     "min": 0.0,
+     "max": 1.1,
+     "moyenne": 0.302
+    },
+    "place_apres_cm": {
+     "min": 0.0,
+     "max": 3.25,
+     "moyenne": 1.568
+    },
+    "deficit_avant_cm": 1.099,
+    "deficit_residuel_cm": 1.099,
+    "rayons_loges": 843,
+    "rayons_non_loges": 838,
+    "causes_apres_rayons_non_loges": [
+     "os de bras.L (degagement)"
+    ],
+    "pire_rayon_apres": {
+     "lambda": 0.9,
+     "phi": 213.75,
+     "r_os": 1.75,
+     "avant_cm": 0.0,
+     "cause_avant": "bras.L",
+     "apres_cm": 0.0,
+     "cause_apres": "os de bras.L (degagement)"
+    }
+   },
+   "bras_L": {
+    "noeuds_gabarit_publie": 4052,
+    "noeuds_retires": 76,
+    "volume_retire_cm3": 9.5,
+    "volume_avant_cm3": 506.5,
+    "volume_apres_cm3": 497.0,
+    "angle_premier_contact_deg": [
+     -1.0,
+     -0.25,
+     1.5,
+     3.75,
+     4.25
+    ],
+    "cases_de_carte_qui_bougent": [
+     {
+      "t": 1.0,
+      "secteur": 14,
+      "direction": "latéral-avant",
+      "avant_cm": 1.2,
+      "apres_cm": 0.0,
+      "cause_avant": "silhouette",
+      "cause_apres": "retrait s10 (avant_bras.L)",
+      "angle_premier_contact_deg": 116.5
+     }
+    ]
+   },
+   "avant_bras_L": {
+    "cases_de_carte_fenetre": [
+     {
+      "t": -0.1,
+      "secteur": 8,
+      "avant_cm": 1.2,
+      "apres_cm": 1.2,
+      "cause_avant": "silhouette",
+      "cause_apres": "silhouette",
+      "bouge": false
+     },
+     {
+      "t": -0.1,
+      "secteur": 9,
+      "avant_cm": 1.75,
+      "apres_cm": 1.75,
+      "cause_avant": "silhouette",
+      "cause_apres": "silhouette",
+      "bouge": false
+     },
+     {
+      "t": 0.0,
+      "secteur": 8,
+      "avant_cm": 1.2,
+      "apres_cm": 1.2,
+      "cause_avant": "bras.L",
+      "cause_apres": "fin du retrait",
+      "bouge": false
+     },
+     {
+      "t": 0.0,
+      "secteur": 9,
+      "avant_cm": 0.2,
+      "apres_cm": 0.2,
+      "cause_avant": "bras.L",
+      "cause_apres": "fin du retrait",
+      "bouge": false
+     },
+     {
+      "t": 0.0,
+      "secteur": 10,
+      "avant_cm": 0.0,
+      "apres_cm": 0.0,
+      "cause_avant": "bras.L",
+      "cause_apres": "fin du retrait",
+      "bouge": false
+     },
+     {
+      "t": 0.1,
+      "secteur": 8,
+      "avant_cm": 1.55,
+      "apres_cm": 1.55,
+      "cause_avant": "bras.L",
+      "cause_apres": "fin du retrait",
+      "bouge": false
+     },
+     {
+      "t": 0.1,
+      "secteur": 9,
+      "avant_cm": 0.65,
+      "apres_cm": 0.65,
+      "cause_avant": "bras.L",
+      "cause_apres": "fin du retrait",
+      "bouge": false
+     },
+     {
+      "t": 0.1,
+      "secteur": 10,
+      "avant_cm": 0.4,
+      "apres_cm": 3.0,
+      "cause_avant": "bras.L",
+      "cause_apres": "silhouette",
+      "bouge": true
+     },
+     {
+      "t": 0.1,
+      "secteur": 11,
+      "avant_cm": 0.25,
+      "apres_cm": 0.25,
+      "cause_avant": "bras.L",
+      "cause_apres": "fin du retrait",
+      "bouge": false
+     },
+     {
+      "t": 0.1,
+      "secteur": 12,
+      "avant_cm": 0.3,
+      "apres_cm": 0.3,
+      "cause_avant": "bras.L",
+      "cause_apres": "fin du retrait",
+      "bouge": false
+     },
+     {
+      "t": 0.2,
+      "secteur": 8,
+      "avant_cm": 2.8,
+      "apres_cm": 2.8,
+      "cause_avant": "silhouette",
+      "cause_apres": "silhouette",
+      "bouge": false
+     },
+     {
+      "t": 0.2,
+      "secteur": 9,
+      "avant_cm": 3.0,
+      "apres_cm": 3.0,
+      "cause_avant": "silhouette",
+      "cause_apres": "silhouette",
+      "bouge": false
+     },
+     {
+      "t": 0.2,
+      "secteur": 10,
+      "avant_cm": 3.2,
+      "apres_cm": 3.2,
+      "cause_avant": "silhouette",
+      "cause_apres": "silhouette",
+      "bouge": false
+     },
+     {
+      "t": 0.2,
+      "secteur": 11,
+      "avant_cm": 2.8,
+      "apres_cm": 2.8,
+      "cause_avant": "bras.L",
+      "cause_apres": "fin du retrait",
+      "bouge": false
+     },
+     {
+      "t": 0.2,
+      "secteur": 12,
+      "avant_cm": 1.65,
+      "apres_cm": 1.65,
+      "cause_avant": "bras.L",
+      "cause_apres": "fin du retrait",
+      "bouge": false
+     },
+     {
+      "t": 0.3,
+      "secteur": 8,
+      "avant_cm": 0.7,
+      "apres_cm": 0.7,
+      "cause_avant": "autre voisin",
+      "cause_apres": "autre voisin",
+      "bouge": false
+     },
+     {
+      "t": 0.3,
+      "secteur": 9,
+      "avant_cm": 3.0,
+      "apres_cm": 3.0,
+      "cause_avant": "silhouette",
+      "cause_apres": "silhouette",
+      "bouge": false
+     },
+     {
+      "t": 0.3,
+      "secteur": 10,
+      "avant_cm": 3.15,
+      "apres_cm": 3.15,
+      "cause_avant": "silhouette",
+      "cause_apres": "silhouette",
+      "bouge": false
+     },
+     {
+      "t": 0.3,
+      "secteur": 11,
+      "avant_cm": 3.4,
+      "apres_cm": 3.4,
+      "cause_avant": "silhouette",
+      "cause_apres": "silhouette",
+      "bouge": false
+     },
+     {
+      "t": 0.3,
+      "secteur": 12,
+      "avant_cm": 3.55,
+      "apres_cm": 3.55,
+      "cause_avant": "silhouette",
+      "cause_apres": "silhouette",
+      "bouge": false
+     }
+    ],
+    "noeuds_gagnes": 34,
+    "noeuds_dans_Z_non_degages": 5,
+    "volume_gagne_cm3": 4.25
+   },
+   "degagement_os_bras": {
+    "points_Z": 91099,
+    "min_cm": -0.352,
+    "angle_du_min_deg": 121.75,
+    "min_135_145_cm": -0.351,
+    "angle_du_min_135_145_deg": 137.75,
+    "par_angle_tous_les_5deg": {
+     "-1.0": -0.27,
+     "0.0": -0.265,
+     "5.0": -0.249,
+     "10.0": -0.224,
+     "15.0": -0.213,
+     "20.0": -0.212,
+     "25.0": -0.201,
+     "30.0": -0.193,
+     "35.0": -0.186,
+     "40.0": -0.182,
+     "45.0": -0.179,
+     "50.0": -0.179,
+     "55.0": -0.181,
+     "60.0": -0.182,
+     "65.0": -0.187,
+     "70.0": -0.194,
+     "75.0": -0.203,
+     "80.0": -0.215,
+     "85.0": -0.225,
+     "90.0": -0.227,
+     "95.0": -0.245,
+     "100.0": -0.248,
+     "105.0": -0.246,
+     "110.0": -0.28,
+     "115.0": -0.304,
+     "120.0": -0.344,
+     "125.0": -0.345,
+     "130.0": -0.352,
+     "135.0": -0.348,
+     "140.0": -0.35,
+     "145.0": -0.345
+    }
+   }
+  }
+ }
+}

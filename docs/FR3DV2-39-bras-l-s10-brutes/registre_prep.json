@@ -1,0 +1,34 @@
+{
+ "registre": "lots\\prep_processus.json",
+ "lots": [
+  {
+   "lot": 0,
+   "pid": 23652,
+   "debut": "2026-12-14T06:13:12",
+   "commande": [
+    "C:\\dev\\blender\\blender-4.5.9-windows-x64\\blender.exe",
+    "-b",
+    "--factory-startup",
+    "--python-exit-code",
+    "1",
+    "--python",
+    "fr3d/blender/enveloppes.py",
+    "--",
+    "--mode",
+    "prep",
+    "--cache",
+    "C:\\Sessions\\_workdirs\\fr3dv2-39-bras-l-secteur-10-20261214_061006_18fc55\\out\\cache",
+    "--refs",
+    "C:/Sessions/_refs/fr3dv2-dummy13",
+    "--bundle",
+    "C:/Sessions/_workdirs/fr3dv2-dummy13-20261207_121756_a30840/dl/x/human-base-meshes-bundle-v1.4.1/human_base_meshes_bundle.blend"
+   ],
+   "journal": "C:\\Sessions\\_workdirs\\fr3dv2-39-bras-l-secteur-10-20261214_061006_18fc55\\out\\lots\\prep_0.log",
+   "etat": "fini",
+   "code": 0,
+   "fin": "2026-12-14T06:16:38"
+  }
+ ],
+ "duree_s": 206.2,
+ "pid_encore_vivants_apres": []
+}

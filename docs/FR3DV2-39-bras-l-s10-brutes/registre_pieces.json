@@ -1,0 +1,34 @@
+{
+ "registre": "lots\\pieces_processus.json",
+ "lots": [
+  {
+   "lot": 0,
+   "pid": 25344,
+   "debut": "2026-12-14T06:25:20",
+   "commande": [
+    "C:\\dev\\blender\\blender-4.5.9-windows-x64\\blender.exe",
+    "-b",
+    "--factory-startup",
+    "--python-exit-code",
+    "1",
+    "--python",
+    "docs/FR3DV2-39-bras-l-s10-brutes/pieces_s10.py",
+    "--",
+    "--cache",
+    "C:\\Sessions\\_workdirs\\fr3dv2-39-bras-l-secteur-10-20261214_061006_18fc55\\out\\cache",
+    "--sortie",
+    "C:\\Sessions\\_workdirs\\fr3dv2-39-bras-l-secteur-10-20261214_061006_18fc55\\out",
+    "--refs",
+    "C:/Sessions/_refs/fr3dv2-dummy13",
+    "--bundle",
+    "C:/Sessions/_workdirs/fr3dv2-dummy13-20261207_121756_a30840/dl/x/human-base-meshes-bundle-v1.4.1/human_base_meshes_bundle.blend"
+   ],
+   "journal": "C:\\Sessions\\_workdirs\\fr3dv2-39-bras-l-secteur-10-20261214_061006_18fc55\\out\\lots\\pieces_0.log",
+   "etat": "fini",
+   "code": 0,
+   "fin": "2026-12-14T06:31:09"
+  }
+ ],
+ "duree_s": 349.3,
+ "pid_encore_vivants_apres": []
+}
