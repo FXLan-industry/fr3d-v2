@@ -1,0 +1,2036 @@
+{
+ "ticket": "FR3DV2-24",
+ "phase": "2 — passe Blender, phase 0 (pilote)",
+ "zone": "coude.L",
+ "section": "§ 4 et § 9.2 de docs/FR3DV2-24-sous-couche.md",
+ "script": "fr3d/blender/sous_couche.py",
+ "lanceur": "fr3d/blender/sous_couche_lancer.py",
+ "module": "fr3d/checks/sous_couche_passe.py",
+ "paire": "avant_bras.L / bras.L",
+ "a_b": [
+  "avant_bras.L",
+  "bras.L"
+ ],
+ "verdict": {
+  "M1": true,
+  "M2": false,
+  "M3": false,
+  "M4": false,
+  "M5": false,
+  "M6_entrees_au_verdict": false,
+  "contrainte_5_M2": true,
+  "contrainte_5_M3": true,
+  "arret": "§ 4 : un échec au niveau 3 est publié, la passe s'arrête, la suite est une décision"
+ },
+ "anomalies_en_tete": {
+  "chair_d_un_troisieme_segment_dans_la_zone_publiee": {
+   "sommets": 3012,
+   "par_os_le_plus_proche": {
+    "bassin": 368,
+    "cuisse.L": 72,
+    "doigts.L": 306,
+    "lombaire_1": 23,
+    "lombaire_2": 100,
+    "lombaire_3": 345,
+    "main.L": 210,
+    "radius.L": 20,
+    "thorax": 1568
+   },
+   "sommets_de_zone_a_ou_b": 2067
+  },
+  "ossature_hors_silhouette_a_la_reference": {
+   "sommets_sous_e_min": 31,
+   "dont_bandes": 21,
+   "par_site": {
+    "bras.L": {
+     "sommets": 31,
+     "M2_min_cm": -0.2296
+    }
+   },
+   "lecture": "§ 2.4 : la peau au repos est la silhouette ; une pièce à moins de e_min (ou dedans) y sort déjà de la silhouette — contradiction de l'ossature (pièce D13 provisoire), publiée en tête"
+  },
+  "nappe_en_plusieurs_composantes": [
+   {
+    "sommets": 1283,
+    "zone": 972,
+    "bande_avant_bras.L": 95,
+    "bande_bras.L": 216
+   },
+   {
+    "sommets": 1029,
+    "zone": 979,
+    "bande_avant_bras.L": 0,
+    "bande_bras.L": 50
+   },
+   {
+    "sommets": 126,
+    "zone": 116,
+    "bande_avant_bras.L": 0,
+    "bande_bras.L": 10
+   }
+  ]
+ },
+ "parametres": {
+  "B5": {
+   "longueur_main": 18.1831,
+   "debut_paume": 2.7,
+   "epaisseur_paume": 1.2,
+   "pli_paume_cm": 0.3,
+   "rayon_thenar_cm": 0.35,
+   "thenar_debut_mc": 0.25,
+   "thenar_fraction_mc": 0.5,
+   "chanfrein_paume_u_cm": 1.45,
+   "chanfrein_paume_v_cm": 1.5,
+   "entraxe_doigts": 1.75,
+   "rayon_mc": 0.28,
+   "rayons": [
+    0.28,
+    0.25,
+    0.22
+   ],
+   "charniere": {
+    "rayon_axe": 0.1,
+    "jeu_radial": 0.03,
+    "jeu_axial": 0.05,
+    "rayon_tenon": 0.3,
+    "largeur_tenon": 0.6,
+    "epaisseur_joue": 0.2,
+    "depassement_axe": 0.05,
+    "rayon_pont": 0.28,
+    "rayon_bec": 0.1
+   },
+   "butee_flexion": [
+    [
+     "mcp",
+     90.5
+    ],
+    [
+     "ipp",
+     100.5
+    ],
+    [
+     "ipd",
+     70.5
+    ]
+   ],
+   "butee_extension_deg": 0.5,
+   "cmc": [
+    2.0,
+    -3.7,
+    1.0
+   ],
+   "angle_pouce_repos_deg": 60.0,
+   "inclinaison_flexion_pouce_deg": 45.0,
+   "rayon_axe_cmc": 0.18,
+   "rayon_manchon_cmc": 0.4,
+   "longueur_manchon_cmc": 1.0,
+   "butee_pouce": [
+    [
+     "pouce_mcp",
+     60.5
+    ],
+    [
+     "pouce_ip",
+     80.5
+    ]
+   ],
+   "pouce_neutre_radial_deg": 31.7,
+   "pouce_neutre_palmaire_deg": 22.3,
+   "butees_cmc": [
+    [
+     "flexion",
+     35.0
+    ],
+    [
+     "extension",
+     18.0
+    ],
+    [
+     "abduction",
+     43.0
+    ],
+    [
+     "adduction",
+     17.0
+    ]
+   ],
+   "butees_cmc5": [
+    [
+     "flexion",
+     14.67
+    ],
+    [
+     "rotation",
+     27.3
+    ],
+    [
+     "abduction",
+     4.12
+    ]
+   ],
+   "butee_rotation_axiale_deg": null,
+   "axe_crisco_fe": [
+    117.0,
+    21.0,
+    [
+     -2.1,
+     3.1,
+     0.0
+    ]
+   ],
+   "axe_crisco_aa": [
+    -4.0,
+    -25.0,
+    [
+     0.0,
+     -9.2,
+     -0.6
+    ]
+   ],
+   "trapeze_torsion_deg": 0.0,
+   "longueur_main_axes_crisco": 18.1831,
+   "cmc_torsion_deg": -100.0,
+   "cmc_decalage_rel": 0.238,
+   "cmc_aa_depuis_base_rel": 0.125,
+   "pouce_orientation_axiale_deg": 21.0,
+   "butees_ecartement": [
+    [
+     "index",
+     20.0
+    ],
+    [
+     "majeur",
+     10.0
+    ],
+    [
+     "annulaire",
+     15.0
+    ],
+    [
+     "auriculaire",
+     20.0
+    ]
+   ],
+   "facteurs_doigts": [
+    [
+     "auriculaire",
+     1.078172
+    ]
+   ],
+   "conges_joues": [
+    [
+     "annulaire_ipp",
+     0.2
+    ],
+    [
+     "annulaire_mcp",
+     0.2
+    ],
+    [
+     "auriculaire_mcp",
+     0.2
+    ],
+    [
+     "index_ipp",
+     0.2
+    ],
+    [
+     "index_mcp",
+     0.2
+    ],
+    [
+     "majeur_ipp",
+     0.2
+    ],
+    [
+     "majeur_mcp",
+     0.2
+    ],
+    [
+     "pouce_ip",
+     0.2
+    ]
+   ],
+   "echelles_charnieres": [
+    [
+     "annulaire_ipp",
+     0.74
+    ],
+    [
+     "annulaire_mcp",
+     0.87
+    ],
+    [
+     "auriculaire_mcp",
+     0.87
+    ],
+    [
+     "index_ipp",
+     0.74
+    ],
+    [
+     "majeur_ipp",
+     0.81
+    ],
+    [
+     "pouce_ip",
+     0.82
+    ]
+   ],
+   "charniere_compacte": {
+    "rayon_axe": 0.05,
+    "jeu_radial": 0.03,
+    "jeu_axial": 0.03,
+    "largeur_lame": 0.1,
+    "epaisseur_joue": 0.1,
+    "paroi_joue": 0.1,
+    "jeu_phalange": 0.03,
+    "entree_phalange": 0.02,
+    "rayon_pont": 0.05,
+    "rayon_bec": 0.05,
+    "angle_pont_deg": 35.0,
+    "depassement_axe": 0.0
+   },
+   "charnieres_compactes": [
+    [
+     "annulaire_ipd",
+     true
+    ],
+    [
+     "auriculaire_ipd",
+     true
+    ],
+    [
+     "auriculaire_ipp",
+     true
+    ],
+    [
+     "index_ipd",
+     true
+    ],
+    [
+     "majeur_ipd",
+     true
+    ]
+   ],
+   "segments": 16,
+   "retraits_phalanges": [
+    [
+     "annulaire_ipp/laterale",
+     0.021
+    ],
+    [
+     "annulaire_mcp/laterale",
+     0.0055
+    ],
+    [
+     "auriculaire_ipp/palmaire",
+     0.0219
+    ],
+    [
+     "auriculaire_mcp/laterale",
+     0.0055
+    ],
+    [
+     "index_ipp/laterale",
+     0.021
+    ]
+   ],
+   "jeu_minimal_cm": 0.03,
+   "couplage": {
+    "ipd_ipp": 0.7,
+    "mcp_ipp": 0.9,
+    "ip_mcp_pouce": 1.3333333333333333
+   }
+  }
+ },
+ "regle": {
+  "h_cm": 0.5,
+  "arete_cible_cm": 0.5,
+  "bande_cm": 0.5,
+  "e_min_cm": 0.21,
+  "e_min_source": "sections_charnieres.json revision2.marge_cm",
+  "marge_fixe_cm": 0.175,
+  "seuil_jeux_cm": 0.35,
+  "seuil_convergence_cm": 0.25,
+  "skinning": "quaternions duaux",
+  "poids": "w = 1 dans les bandes, harmonique (Laplacien cotangent) dans la zone, w_B = 1 − w_A",
+  "poses_de_grille": "J tel que publié dans le cache (absent = 0), les autres DDL à la pose de référence ; poses de la table telles que publiées (pose complète)"
+ },
+ "cache_phase_1": {
+  "dossier": "C:/Sessions/_workdirs/fr3dv2-32-cuisse-niveau-5-20261212_173637_72e5be/env_cache",
+  "bundle_sha256": "3c121505651140ceb4d69fd1d8923f7788ffadd81672f5be14845a5f2c75c137"
+ },
+ "maillage": {
+  "sommets": {
+   "total": 2438,
+   "zone": 2067,
+   "bande_avant_bras.L": 95,
+   "bande_bras.L": 276
+  },
+  "topologie": {
+   "sommets": 2438,
+   "aretes": 6898,
+   "faces": 4460,
+   "euler": 0,
+   "aretes_non_manifold": 0,
+   "bords": 5,
+   "sommets_par_bord": [
+    178,
+    124,
+    66,
+    40,
+    7
+   ]
+  },
+  "aretes_cm": {
+   "min": 0.0239,
+   "moyenne": 0.463,
+   "mediane": 0.4776,
+   "max": 0.817
+  },
+  "poids": {
+   "iterations": 125,
+   "residu_max": 1.6342482922482304e-13,
+   "cotangentes_negatives": 845,
+   "sommets_libres": 2067
+  },
+  "delaunay": {
+   "bascules": 1029,
+   "aretes_interieures_non_delaunay_apres": 0
+  },
+  "remaillage": {
+   "sommets_remaillage_corps": 84030,
+   "triangles_remaillage_corps": 168056,
+   "reposes_sur_la_silhouette_ecart_max_cm": 0.5876,
+   "reposes_ecart_moyen_cm": 0.0092
+  },
+  "composantes_de_zone": [
+   {
+    "sommets": 979,
+    "cotes": {
+     "avant_bras.L": 0,
+     "bras.L": 979
+    }
+   },
+   {
+    "sommets": 972,
+    "cotes": {
+     "avant_bras.L": 368,
+     "bras.L": 604
+    }
+   },
+   {
+    "sommets": 115,
+    "cotes": {
+     "avant_bras.L": 11,
+     "bras.L": 104
+    }
+   },
+   {
+    "sommets": 1,
+    "cotes": {
+     "avant_bras.L": 0,
+     "bras.L": 1
+    }
+   }
+  ],
+  "composantes_de_nappe": [
+   {
+    "sommets": 1283,
+    "porte_la_zone": true
+   },
+   {
+    "sommets": 1029,
+    "porte_la_zone": true
+   },
+   {
+    "sommets": 126,
+    "porte_la_zone": true
+   }
+  ],
+  "composantes_finales": [
+   {
+    "sommets": 1283,
+    "zone": 972,
+    "bande_avant_bras.L": 95,
+    "bande_bras.L": 216
+   },
+   {
+    "sommets": 1029,
+    "zone": 979,
+    "bande_avant_bras.L": 0,
+    "bande_bras.L": 50
+   },
+   {
+    "sommets": 126,
+    "zone": 116,
+    "bande_avant_bras.L": 0,
+    "bande_bras.L": 10
+   }
+  ],
+  "composantes_sans_bande": [],
+  "recoupement_zones_sous_couche": {
+   "cotes": {
+    "avant_bras.L": {
+     "noeuds_zone": 796,
+     "publie": 796,
+     "plages_egales": true
+    },
+    "bras.L": {
+     "noeuds_zone": 2334,
+     "publie": 2334,
+     "plages_egales": true
+    }
+   },
+   "ok": true
+  }
+ },
+ "poses": {
+  "grille_niveau_2": 31,
+  "grille_niveau_3": 59,
+  "table": 15,
+  "total_passe": 105,
+  "reference_controle": 1
+ },
+ "mesures": {
+  "niveau_2": {
+   "poses": 31,
+   "M1": {
+    "ecart_partition_max": 0.0,
+    "w_min": 0.0,
+    "w_max": 1.0,
+    "sommets_de_bande_sans_poids_1": 0,
+    "tenu": true
+   },
+   "M2": {
+    "min_cm": -0.7412,
+    "pose": {
+     "id": "k2_00024",
+     "q": {
+      "B3.L.flexion": 77.21428571428571
+     }
+    },
+    "sommet": 1561,
+    "site": "avant_bras.L",
+    "exigence_cm": 0.21,
+    "tenu": false,
+    "ossature_de_la_paire_seule": {
+     "min_cm": -0.7412,
+     "pose": {
+      "id": "k2_00024",
+      "q": {
+       "B3.L.flexion": 77.21428571428571
+      }
+     },
+     "sommet": 1561
+    }
+   },
+   "M3": {
+    "profondeur_max_cm": 1.5,
+    "sommets_libres_dedans_max": 115,
+    "pose": {
+     "id": "k2_00009",
+     "q": {
+      "B3.L.flexion": 145.0
+     }
+    },
+    "sommet": 1709,
+    "segment": "avant_bras.L",
+    "tenu": false
+   },
+   "M4": {
+    "corps_min_cm": -2.4138,
+    "sommets_dehors_max": 218,
+    "pose": {
+     "id": "k2_00009",
+     "q": {
+      "B3.L.flexion": 145.0
+     }
+    },
+    "sommet": 2295,
+    "tenu": false
+   },
+   "M5": {
+    "paires_max": 308,
+    "pose": {
+     "id": "k2_00009",
+     "q": {
+      "B3.L.flexion": 145.0
+     }
+    },
+    "exemples": [
+     [
+      3814,
+      3831
+     ],
+     [
+      3814,
+      4301
+     ],
+     [
+      3814,
+      4300
+     ],
+     [
+      3814,
+      3834
+     ],
+     [
+      3814,
+      3833
+     ]
+    ],
+    "tenu": false
+   }
+  },
+  "niveau_3": {
+   "poses": 59,
+   "M1": {
+    "ecart_partition_max": 0.0,
+    "w_min": 0.0,
+    "w_max": 1.0,
+    "sommets_de_bande_sans_poids_1": 0,
+    "tenu": true
+   },
+   "M2": {
+    "min_cm": -0.7544,
+    "pose": {
+     "id": "k3_00049",
+     "q": {
+      "B3.L.flexion": 95.46428571428571
+     }
+    },
+    "sommet": 1536,
+    "site": "avant_bras.L",
+    "exigence_cm": 0.21,
+    "tenu": false,
+    "ossature_de_la_paire_seule": {
+     "min_cm": -0.7544,
+     "pose": {
+      "id": "k3_00049",
+      "q": {
+       "B3.L.flexion": 95.46428571428571
+      }
+     },
+     "sommet": 1536
+    }
+   },
+   "M3": {
+    "profondeur_max_cm": 1.5,
+    "sommets_libres_dedans_max": 115,
+    "pose": {
+     "id": "k3_00009",
+     "q": {
+      "B3.L.flexion": 145.0
+     }
+    },
+    "sommet": 1709,
+    "segment": "avant_bras.L",
+    "tenu": false
+   },
+   "M4": {
+    "corps_min_cm": -2.4138,
+    "sommets_dehors_max": 218,
+    "pose": {
+     "id": "k3_00009",
+     "q": {
+      "B3.L.flexion": 145.0
+     }
+    },
+    "sommet": 2295,
+    "tenu": false
+   },
+   "M5": {
+    "paires_max": 308,
+    "pose": {
+     "id": "k3_00009",
+     "q": {
+      "B3.L.flexion": 145.0
+     }
+    },
+    "exemples": [
+     [
+      3814,
+      3831
+     ],
+     [
+      3814,
+      4301
+     ],
+     [
+      3814,
+      4300
+     ],
+     [
+      3814,
+      3834
+     ],
+     [
+      3814,
+      3833
+     ]
+    ],
+    "tenu": false
+   }
+  }
+ },
+ "variation_2_3": {
+  "M2_cm": -0.0132,
+  "M3_profondeur_cm": 0.0,
+  "M4_corps_cm": 0.0
+ },
+ "convergence": true,
+ "regle_prudente": {
+  "M2": false
+ },
+ "reference": {
+  "M2_min_cm": -0.2296,
+  "M3_sommets_libres_dedans": 0,
+  "M4_sommets_dehors": 0,
+  "M5_paires": 0
+ },
+ "table": {
+  "resume": {
+   "poses": 15,
+   "M1": {
+    "ecart_partition_max": 0.0,
+    "w_min": 0.0,
+    "w_max": 1.0,
+    "sommets_de_bande_sans_poids_1": 0,
+    "tenu": true
+   },
+   "M2": {
+    "min_cm": -1.7639,
+    "pose": {
+     "id": "table_002",
+     "q": {
+      "B2.L.rotation": -61.969,
+      "B3.L.flexion": 90.0
+     }
+    },
+    "sommet": 916,
+    "site": "thorax",
+    "exigence_cm": 0.21,
+    "tenu": false,
+    "ossature_de_la_paire_seule": {
+     "min_cm": -0.6946,
+     "pose": {
+      "id": "table_005",
+      "q": {
+       "B3.L.flexion": 145.0,
+       "B4.L.pronation": 81.938
+      }
+     },
+     "sommet": 1577
+    }
+   },
+   "M3": {
+    "profondeur_max_cm": 2.0,
+    "sommets_libres_dedans_max": 172,
+    "pose": {
+     "id": "table_002",
+     "q": {
+      "B2.L.rotation": -61.969,
+      "B3.L.flexion": 90.0
+     }
+    },
+    "sommet": 644,
+    "segment": "thorax",
+    "tenu": false
+   },
+   "M4": {
+    "corps_min_cm": -2.4138,
+    "sommets_dehors_max": 218,
+    "pose": {
+     "id": "table_005",
+     "q": {
+      "B3.L.flexion": 145.0,
+      "B4.L.pronation": 81.938
+     }
+    },
+    "sommet": 2295,
+    "tenu": false
+   },
+   "M5": {
+    "paires_max": 308,
+    "pose": {
+     "id": "table_005",
+     "q": {
+      "B3.L.flexion": 145.0,
+      "B4.L.pronation": 81.938
+     }
+    },
+    "exemples": [
+     [
+      4410,
+      4425
+     ],
+     [
+      4410,
+      4419
+     ],
+     [
+      4410,
+      4424
+     ],
+     [
+      4410,
+      4423
+     ],
+     [
+      4411,
+      4420
+     ]
+    ],
+    "tenu": false
+   }
+  },
+  "M6": {
+   "exigence_cm": 0.35,
+   "entrees": [
+    {
+     "entree": "B2_epaule/L/abduction+rotation_externe/D13_forearm.L / D13_head",
+     "jeu_cm": 1.4229,
+     "m6_au_verdict": false,
+     "cote_piece": "D13_forearm.L",
+     "autre_piece": "D13_head",
+     "sommets": 312,
+     "min_cm": 2.3568,
+     "sommet": 2158,
+     "tenu": true,
+     "pose": {
+      "id": "table_000",
+      "q": {
+       "B2.L.abduction": 181.969,
+       "B2.L.rotation": 91.969,
+       "B3.L.flexion": 90.0
+      }
+     }
+    },
+    {
+     "entree": "B2_epaule/L/abduction+rotation_externe/D13_forearm.L / FR2_sq_hanche_coque_pole.L",
+     "jeu_cm": 15.2406,
+     "m6_au_verdict": false,
+     "cote_piece": "D13_forearm.L",
+     "autre_piece": "FR2_sq_hanche_coque_pole.L",
+     "sommets": 312,
+     "min_cm": 57.7715,
+     "sommet": 2066,
+     "tenu": true,
+     "pose": {
+      "id": "table_000",
+      "q": {
+       "B2.L.abduction": 181.969,
+       "B2.L.rotation": 91.969,
+       "B3.L.flexion": 90.0
+      }
+     }
+    },
+    {
+     "entree": "B2_epaule/L/abduction+rotation_externe/D13_upper_arm.L / D13_chest",
+     "jeu_cm": 2.7102,
+     "m6_au_verdict": false,
+     "cote_piece": "D13_upper_arm.L",
+     "autre_piece": "D13_chest",
+     "sommets": 2126,
+     "min_cm": -10.1518,
+     "sommet": 176,
+     "tenu": false,
+     "pose": {
+      "id": "table_000",
+      "q": {
+       "B2.L.abduction": 181.969,
+       "B2.L.rotation": 91.969,
+       "B3.L.flexion": 90.0
+      }
+     }
+    },
+    {
+     "entree": "B2_epaule/L/abduction+rotation_externe/D13_upper_arm.L / D13_clavicle.L",
+     "jeu_cm": 4.5497,
+     "m6_au_verdict": false,
+     "cote_piece": "D13_upper_arm.L",
+     "autre_piece": "D13_clavicle.L",
+     "sommets": 2126,
+     "min_cm": -5.17,
+     "sommet": 339,
+     "tenu": false,
+     "pose": {
+      "id": "table_000",
+      "q": {
+       "B2.L.abduction": 181.969,
+       "B2.L.rotation": 91.969,
+       "B3.L.flexion": 90.0
+      }
+     }
+    },
+    {
+     "entree": "B2_epaule/L/flexion+rotation_interne/D13_forearm.L / D13_head",
+     "jeu_cm": 2.1437,
+     "m6_au_verdict": false,
+     "cote_piece": "D13_forearm.L",
+     "autre_piece": "D13_head",
+     "sommets": 312,
+     "min_cm": 2.7583,
+     "sommet": 1439,
+     "tenu": true,
+     "pose": {
+      "id": "table_001",
+      "q": {
+       "B2.L.flexion": 181.969,
+       "B2.L.rotation": -61.969,
+       "B3.L.flexion": 90.0
+      }
+     }
+    },
+    {
+     "entree": "B2_epaule/L/flexion+rotation_interne/D13_forearm.L / FR2_sq_hanche_coque_pole.L",
+     "jeu_cm": 15.2406,
+     "m6_au_verdict": false,
+     "cote_piece": "D13_forearm.L",
+     "autre_piece": "FR2_sq_hanche_coque_pole.L",
+     "sommets": 312,
+     "min_cm": 57.697,
+     "sommet": 2066,
+     "tenu": true,
+     "pose": {
+      "id": "table_001",
+      "q": {
+       "B2.L.flexion": 181.969,
+       "B2.L.rotation": -61.969,
+       "B3.L.flexion": 90.0
+      }
+     }
+    },
+    {
+     "entree": "B2_epaule/L/flexion+rotation_interne/D13_upper_arm.L / D13_chest",
+     "jeu_cm": 2.7102,
+     "m6_au_verdict": false,
+     "cote_piece": "D13_upper_arm.L",
+     "autre_piece": "D13_chest",
+     "sommets": 2126,
+     "min_cm": -13.8464,
+     "sommet": 142,
+     "tenu": false,
+     "pose": {
+      "id": "table_001",
+      "q": {
+       "B2.L.flexion": 181.969,
+       "B2.L.rotation": -61.969,
+       "B3.L.flexion": 90.0
+      }
+     }
+    },
+    {
+     "entree": "B2_epaule/L/flexion+rotation_interne/D13_upper_arm.L / D13_clavicle.L",
+     "jeu_cm": 4.5497,
+     "m6_au_verdict": false,
+     "cote_piece": "D13_upper_arm.L",
+     "autre_piece": "D13_clavicle.L",
+     "sommets": 2126,
+     "min_cm": -5.5599,
+     "sommet": 339,
+     "tenu": false,
+     "pose": {
+      "id": "table_001",
+      "q": {
+       "B2.L.flexion": 181.969,
+       "B2.L.rotation": -61.969,
+       "B3.L.flexion": 90.0
+      }
+     }
+    },
+    {
+     "entree": "B2_epaule/L/rotation_interne/D13_forearm.L / FR2_sq_hanche_coque_pole.L",
+     "jeu_cm": 14.4751,
+     "m6_au_verdict": false,
+     "cote_piece": "D13_forearm.L",
+     "autre_piece": "FR2_sq_hanche_coque_pole.L",
+     "sommets": 312,
+     "min_cm": 5.8334,
+     "sommet": 2072,
+     "tenu": true,
+     "pose": {
+      "id": "table_002",
+      "q": {
+       "B2.L.rotation": -61.969,
+       "B3.L.flexion": 90.0
+      }
+     }
+    },
+    {
+     "entree": "B2_epaule/L/rotation_interne/D13_upper_arm.L / D13_chest",
+     "jeu_cm": 0.4236,
+     "m6_au_verdict": false,
+     "cote_piece": "D13_upper_arm.L",
+     "autre_piece": "D13_chest",
+     "sommets": 2126,
+     "min_cm": -14.4629,
+     "sommet": 31,
+     "tenu": false,
+     "pose": {
+      "id": "table_002",
+      "q": {
+       "B2.L.rotation": -61.969,
+       "B3.L.flexion": 90.0
+      }
+     }
+    },
+    {
+     "entree": "B2_epaule/L/rotation_interne/D13_upper_arm.L / D13_clavicle.L",
+     "jeu_cm": 3.0967,
+     "m6_au_verdict": false,
+     "cote_piece": "D13_upper_arm.L",
+     "autre_piece": "D13_clavicle.L",
+     "sommets": 2126,
+     "min_cm": -5.7114,
+     "sommet": 360,
+     "tenu": false,
+     "pose": {
+      "id": "table_002",
+      "q": {
+       "B2.L.rotation": -61.969,
+       "B3.L.flexion": 90.0
+      }
+     }
+    },
+    {
+     "entree": "B2_epaule/L/rotation_interne/D13_upper_arm.L / FR2_sq_cou_r1_bout_gauche",
+     "jeu_cm": 16.4839,
+     "m6_au_verdict": false,
+     "cote_piece": "D13_upper_arm.L",
+     "autre_piece": "FR2_sq_cou_r1_bout_gauche",
+     "sommets": 2126,
+     "min_cm": -0.7419,
+     "sommet": 152,
+     "tenu": false,
+     "pose": {
+      "id": "table_002",
+      "q": {
+       "B2.L.rotation": -61.969,
+       "B3.L.flexion": 90.0
+      }
+     }
+    },
+    {
+     "entree": "B2_epaule/L/rotation_externe/D13_forearm.L / FR2_sq_hanche_coque_pole.L",
+     "jeu_cm": 15.2406,
+     "m6_au_verdict": false,
+     "cote_piece": "D13_forearm.L",
+     "autre_piece": "FR2_sq_hanche_coque_pole.L",
+     "sommets": 312,
+     "min_cm": 4.3613,
+     "sommet": 2072,
+     "tenu": true,
+     "pose": {
+      "id": "table_003",
+      "q": {
+       "B2.L.rotation": 91.969,
+       "B3.L.flexion": 90.0
+      }
+     }
+    },
+    {
+     "entree": "B2_epaule/L/rotation_externe/D13_upper_arm.L / D13_chest",
+     "jeu_cm": 0.4228,
+     "m6_au_verdict": false,
+     "cote_piece": "D13_upper_arm.L",
+     "autre_piece": "D13_chest",
+     "sommets": 2126,
+     "min_cm": -3.3568,
+     "sommet": 2076,
+     "tenu": false,
+     "pose": {
+      "id": "table_003",
+      "q": {
+       "B2.L.rotation": 91.969,
+       "B3.L.flexion": 90.0
+      }
+     }
+    },
+    {
+     "entree": "B2_epaule/L/rotation_externe/D13_upper_arm.L / D13_clavicle.L",
+     "jeu_cm": 3.0962,
+     "m6_au_verdict": false,
+     "cote_piece": "D13_upper_arm.L",
+     "autre_piece": "D13_clavicle.L",
+     "sommets": 2126,
+     "min_cm": 5.9782,
+     "sommet": 360,
+     "tenu": true,
+     "pose": {
+      "id": "table_003",
+      "q": {
+       "B2.L.rotation": 91.969,
+       "B3.L.flexion": 90.0
+      }
+     }
+    },
+    {
+     "entree": "B2_epaule/L/rotation_externe/D13_upper_arm.L / D13_upper_arm.R",
+     "jeu_cm": 19.4699,
+     "m6_au_verdict": false,
+     "cote_piece": "D13_upper_arm.L",
+     "autre_piece": "D13_upper_arm.R",
+     "sommets": 2126,
+     "min_cm": 12.885,
+     "sommet": 2093,
+     "tenu": true,
+     "pose": {
+      "id": "table_003",
+      "q": {
+       "B2.L.rotation": 91.969,
+       "B3.L.flexion": 90.0
+      }
+     }
+    },
+    {
+     "entree": "B2_epaule/L/rotation_externe/D13_upper_arm.L / FR2_sq_cou_r1_bout_gauche",
+     "jeu_cm": 16.4851,
+     "m6_au_verdict": false,
+     "cote_piece": "D13_upper_arm.L",
+     "autre_piece": "FR2_sq_cou_r1_bout_gauche",
+     "sommets": 2126,
+     "min_cm": 16.8563,
+     "sommet": 360,
+     "tenu": true,
+     "pose": {
+      "id": "table_003",
+      "q": {
+       "B2.L.rotation": 91.969,
+       "B3.L.flexion": 90.0
+      }
+     }
+    },
+    {
+     "entree": "B3_coude/L/hyperextension/D13_forearm.L / D13_upper_arm.L",
+     "jeu_cm": 17.3492,
+     "m6_au_verdict": false,
+     "cote_piece": "D13_forearm.L",
+     "autre_piece": "D13_upper_arm.L",
+     "sommets": 312,
+     "min_cm": -4.7258,
+     "sommet": 2066,
+     "tenu": false,
+     "pose": {
+      "id": "table_004",
+      "q": {
+       "B3.L.flexion": -1.0
+      }
+     }
+    },
+    {
+     "entree": "B3_coude/L/hyperextension/D13_forearm.L / D13_upper_arm.L",
+     "jeu_cm": 17.3492,
+     "m6_au_verdict": false,
+     "cote_piece": "D13_upper_arm.L",
+     "autre_piece": "D13_forearm.L",
+     "sommets": 2126,
+     "min_cm": -10.4223,
+     "sommet": 1822,
+     "tenu": false,
+     "pose": {
+      "id": "table_004",
+      "q": {
+       "B3.L.flexion": -1.0
+      }
+     }
+    },
+    {
+     "entree": "B3_coude/L/hyperextension/D13_forearm.L / FR2_sq_cou_r1_bout_gauche",
+     "jeu_cm": 40.6287,
+     "m6_au_verdict": false,
+     "cote_piece": "D13_forearm.L",
+     "autre_piece": "FR2_sq_cou_r1_bout_gauche",
+     "sommets": 312,
+     "min_cm": 18.7572,
+     "sommet": 2064,
+     "tenu": true,
+     "pose": {
+      "id": "table_004",
+      "q": {
+       "B3.L.flexion": -1.0
+      }
+     }
+    },
+    {
+     "entree": "B3_coude/L/flexion+pronation/D13_forearm.L / D13_chest",
+     "jeu_cm": 4.6003,
+     "m6_au_verdict": false,
+     "cote_piece": "D13_forearm.L",
+     "autre_piece": "D13_chest",
+     "sommets": 312,
+     "min_cm": -0.3944,
+     "sommet": 1439,
+     "tenu": false,
+     "pose": {
+      "id": "table_005",
+      "q": {
+       "B3.L.flexion": 145.0,
+       "B4.L.pronation": 81.938
+      }
+     }
+    },
+    {
+     "entree": "B3_coude/L/flexion+pronation/D13_forearm.L / D13_upper_arm.L",
+     "jeu_cm": 0.4095,
+     "m6_au_verdict": true,
+     "cote_piece": "D13_forearm.L",
+     "autre_piece": "D13_upper_arm.L",
+     "sommets": 312,
+     "min_cm": 0.3093,
+     "sommet": 2066,
+     "tenu": false,
+     "pose": {
+      "id": "table_005",
+      "q": {
+       "B3.L.flexion": 145.0,
+       "B4.L.pronation": 81.938
+      }
+     }
+    },
+    {
+     "entree": "B3_coude/L/flexion+pronation/D13_forearm.L / D13_upper_arm.L",
+     "jeu_cm": 0.4095,
+     "m6_au_verdict": true,
+     "cote_piece": "D13_upper_arm.L",
+     "autre_piece": "D13_forearm.L",
+     "sommets": 2126,
+     "min_cm": -5.7642,
+     "sommet": 814,
+     "tenu": false,
+     "pose": {
+      "id": "table_005",
+      "q": {
+       "B3.L.flexion": 145.0,
+       "B4.L.pronation": 81.938
+      }
+     }
+    },
+    {
+     "entree": "B3_coude/L/flexion/D13_forearm.L / D13_chest",
+     "jeu_cm": 4.6003,
+     "m6_au_verdict": false,
+     "cote_piece": "D13_forearm.L",
+     "autre_piece": "D13_chest",
+     "sommets": 312,
+     "min_cm": -0.3944,
+     "sommet": 1439,
+     "tenu": false,
+     "pose": {
+      "id": "table_006",
+      "q": {
+       "B3.L.flexion": 145.0
+      }
+     }
+    },
+    {
+     "entree": "B3_coude/L/flexion/D13_forearm.L / D13_upper_arm.L",
+     "jeu_cm": 0.4095,
+     "m6_au_verdict": true,
+     "cote_piece": "D13_forearm.L",
+     "autre_piece": "D13_upper_arm.L",
+     "sommets": 312,
+     "min_cm": 0.3093,
+     "sommet": 2066,
+     "tenu": false,
+     "pose": {
+      "id": "table_006",
+      "q": {
+       "B3.L.flexion": 145.0
+      }
+     }
+    },
+    {
+     "entree": "B3_coude/L/flexion/D13_forearm.L / D13_upper_arm.L",
+     "jeu_cm": 0.4095,
+     "m6_au_verdict": true,
+     "cote_piece": "D13_upper_arm.L",
+     "autre_piece": "D13_forearm.L",
+     "sommets": 2126,
+     "min_cm": -5.7642,
+     "sommet": 814,
+     "tenu": false,
+     "pose": {
+      "id": "table_006",
+      "q": {
+       "B3.L.flexion": 145.0
+      }
+     }
+    },
+    {
+     "entree": "B4_poignet/L/extension+inclinaison_radiale/FR2_sq_main_paume.L / D13_forearm.L",
+     "jeu_cm": 11.7776,
+     "m6_au_verdict": false,
+     "cote_piece": "D13_forearm.L",
+     "autre_piece": "FR2_sq_main_paume.L",
+     "sommets": 312,
+     "min_cm": 13.4278,
+     "sommet": 2154,
+     "tenu": true,
+     "pose": {
+      "id": "table_007",
+      "q": {
+       "B3.L.flexion": 90.0,
+       "B4.L.flexion": -72.0,
+       "B4.L.inclinaison": 22.125
+      }
+     }
+    },
+    {
+     "entree": "B4_poignet/L/extension/FR2_sq_main_paume.L / D13_forearm.L",
+     "jeu_cm": 12.034,
+     "m6_au_verdict": false,
+     "cote_piece": "D13_forearm.L",
+     "autre_piece": "FR2_sq_main_paume.L",
+     "sommets": 312,
+     "min_cm": 13.8074,
+     "sommet": 2154,
+     "tenu": true,
+     "pose": {
+      "id": "table_008",
+      "q": {
+       "B3.L.flexion": 90.0,
+       "B4.L.flexion": -72.0
+      }
+     }
+    },
+    {
+     "entree": "B4_poignet/L/flexion+inclinaison_cubitale/FR2_sq_main_paume_thenar.L / D13_forearm.L",
+     "jeu_cm": 10.1807,
+     "m6_au_verdict": false,
+     "cote_piece": "D13_forearm.L",
+     "autre_piece": "FR2_sq_main_paume_thenar.L",
+     "sommets": 312,
+     "min_cm": 12.2543,
+     "sommet": 2156,
+     "tenu": true,
+     "pose": {
+      "id": "table_009",
+      "q": {
+       "B3.L.flexion": 90.0,
+       "B4.L.flexion": 81.938,
+       "B4.L.inclinaison": -32.125
+      }
+     }
+    },
+    {
+     "entree": "B4_poignet/L/flexion/FR2_sq_main_paume_thenar.L / D13_forearm.L",
+     "jeu_cm": 9.7724,
+     "m6_au_verdict": false,
+     "cote_piece": "D13_forearm.L",
+     "autre_piece": "FR2_sq_main_paume_thenar.L",
+     "sommets": 312,
+     "min_cm": 11.7061,
+     "sommet": 2156,
+     "tenu": true,
+     "pose": {
+      "id": "table_010",
+      "q": {
+       "B3.L.flexion": 90.0,
+       "B4.L.flexion": 81.938
+      }
+     }
+    },
+    {
+     "entree": "B4_poignet/L/inclinaison_cubitale/FR2_sq_main_paume_auriculaire.L / D13_forearm.L",
+     "jeu_cm": 12.4238,
+     "m6_au_verdict": false,
+     "cote_piece": "D13_forearm.L",
+     "autre_piece": "FR2_sq_main_paume_auriculaire.L",
+     "sommets": 312,
+     "min_cm": 15.0468,
+     "sommet": 1943,
+     "tenu": true,
+     "pose": {
+      "id": "table_011",
+      "q": {
+       "B3.L.flexion": 90.0,
+       "B4.L.inclinaison": -32.125
+      }
+     }
+    },
+    {
+     "entree": "B4_poignet/L/inclinaison_radiale/FR2_sq_main_pouce_cmc_axe.L / D13_forearm.L",
+     "jeu_cm": 11.6428,
+     "m6_au_verdict": false,
+     "cote_piece": "D13_forearm.L",
+     "autre_piece": "FR2_sq_main_pouce_cmc_axe.L",
+     "sommets": 312,
+     "min_cm": 13.2507,
+     "sommet": 2153,
+     "tenu": true,
+     "pose": {
+      "id": "table_012",
+      "q": {
+       "B3.L.flexion": 90.0,
+       "B4.L.inclinaison": 22.125
+      }
+     }
+    },
+    {
+     "entree": "B4_poignet/L/supination/FR2_sq_main_pouce_cmc_axe.L / D13_forearm.L",
+     "jeu_cm": 13.1085,
+     "m6_au_verdict": false,
+     "cote_piece": "D13_forearm.L",
+     "autre_piece": "FR2_sq_main_pouce_cmc_axe.L",
+     "sommets": 312,
+     "min_cm": 15.0156,
+     "sommet": 2154,
+     "tenu": true,
+     "pose": {
+      "id": "table_013",
+      "q": {
+       "B3.L.flexion": 90.0,
+       "B4.L.pronation": -81.938
+      }
+     }
+    },
+    {
+     "entree": "B4_poignet/L/pronation/FR2_sq_main_pouce_cmc_axe.L / D13_forearm.L",
+     "jeu_cm": 13.1085,
+     "m6_au_verdict": false,
+     "cote_piece": "D13_forearm.L",
+     "autre_piece": "FR2_sq_main_pouce_cmc_axe.L",
+     "sommets": 312,
+     "min_cm": 15.1627,
+     "sommet": 2156,
+     "tenu": true,
+     "pose": {
+      "id": "table_014",
+      "q": {
+       "B3.L.flexion": 90.0,
+       "B4.L.pronation": 81.938
+      }
+     }
+    }
+   ],
+   "pire": {
+    "entree": "B2_epaule/L/rotation_interne/D13_upper_arm.L / D13_chest",
+    "jeu_cm": 0.4236,
+    "m6_au_verdict": false,
+    "cote_piece": "D13_upper_arm.L",
+    "autre_piece": "D13_chest",
+    "sommets": 2126,
+    "min_cm": -14.4629,
+    "sommet": 31,
+    "tenu": false,
+    "pose": {
+     "id": "table_002",
+     "q": {
+      "B2.L.rotation": -61.969,
+      "B3.L.flexion": 90.0
+     }
+    }
+   },
+   "tenu_entrees_au_verdict": false,
+   "tenu_toutes": false
+  }
+ },
+ "contrainte_5": {
+  "secteurs": [
+   12,
+   11
+  ],
+  "exigence_M2_cm": 0.21,
+  "niveaux": [
+   {
+    "k": 2,
+    "pose": {
+     "id": "k2_00009",
+     "q": {
+      "B3.L.flexion": 145.0
+     }
+    },
+    "ddl": "B3.L.flexion",
+    "flexion_max_deg": 145.0,
+    "secteurs": [
+     {
+      "secteur": 12,
+      "sommets": 26,
+      "sommets_libres": 11,
+      "M2_min_cm": 2.8171,
+      "sommet": 2408,
+      "M2_tenu": true,
+      "M3_sommets_libres_dedans": 0,
+      "M3_tenu": true,
+      "M3_sommets_de_bande_dedans_info": 0
+     },
+     {
+      "secteur": 11,
+      "sommets": 27,
+      "sommets_libres": 14,
+      "M2_min_cm": 2.3605,
+      "sommet": 2117,
+      "M2_tenu": true,
+      "M3_sommets_libres_dedans": 0,
+      "M3_tenu": true,
+      "M3_sommets_de_bande_dedans_info": 0
+     }
+    ]
+   },
+   {
+    "k": 3,
+    "pose": {
+     "id": "k3_00009",
+     "q": {
+      "B3.L.flexion": 145.0
+     }
+    },
+    "ddl": "B3.L.flexion",
+    "flexion_max_deg": 145.0,
+    "secteurs": [
+     {
+      "secteur": 12,
+      "sommets": 26,
+      "sommets_libres": 11,
+      "M2_min_cm": 2.8171,
+      "sommet": 2408,
+      "M2_tenu": true,
+      "M3_sommets_libres_dedans": 0,
+      "M3_tenu": true,
+      "M3_sommets_de_bande_dedans_info": 0
+     },
+     {
+      "secteur": 11,
+      "sommets": 27,
+      "sommets_libres": 14,
+      "M2_min_cm": 2.3605,
+      "sommet": 2117,
+      "M2_tenu": true,
+      "M3_sommets_libres_dedans": 0,
+      "M3_tenu": true,
+      "M3_sommets_de_bande_dedans_info": 0
+     }
+    ]
+   }
+  ],
+  "M2_tenu": true,
+  "M3_tenu": true
+ },
+ "par_composante": [
+  {
+   "composante": 0,
+   "sommets": 1283,
+   "zone": 972,
+   "bande_A": 95,
+   "bande_B": 216,
+   "secteurs": [
+    160,
+    85,
+    59,
+    32,
+    25,
+    43,
+    61,
+    67,
+    63,
+    75,
+    71,
+    27,
+    26,
+    89,
+    177,
+    223
+   ],
+   "M2_min_cm": -0.7544,
+   "M2_pose": "k3_00049",
+   "M2_tenu": false,
+   "M3_sommets_libres_dedans_max": 115,
+   "M3_pose": "k2_00009",
+   "M4_sommets_dehors_max": 218,
+   "M4_pose": "k2_00009"
+  },
+  {
+   "composante": 1,
+   "sommets": 1029,
+   "zone": 979,
+   "bande_A": 0,
+   "bande_B": 50,
+   "secteurs": [
+    600,
+    342,
+    87,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "M2_min_cm": -1.7639,
+   "M2_pose": "table_002",
+   "M2_tenu": false,
+   "M3_sommets_libres_dedans_max": 123,
+   "M3_pose": "table_002",
+   "M4_sommets_dehors_max": 0,
+   "M4_pose": null
+  },
+  {
+   "composante": 2,
+   "sommets": 126,
+   "zone": 116,
+   "bande_A": 0,
+   "bande_B": 10,
+   "secteurs": [
+    0,
+    0,
+    10,
+    109,
+    7,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "M2_min_cm": -0.0085,
+   "M2_pose": "table_004",
+   "M2_tenu": false,
+   "M3_sommets_libres_dedans_max": 13,
+   "M3_pose": "table_000",
+   "M4_sommets_dehors_max": 0,
+   "M4_pose": null
+  }
+ ],
+ "couts": {
+  "sommets_de_la_zone": 2438,
+  "par_pose": {
+   "cpu_moyen_s": 0.221,
+   "cpu_median_s": 0.1875,
+   "cpu_max_s": 0.5625,
+   "cpu_min_s": 0.1094,
+   "mur_moyen_s": 0.2103,
+   "poses": 105,
+   "cpu_moyen_par_mesure_s": {
+    "dqs": 0.0027,
+    "m1": 0.0001,
+    "m2": 0.1859,
+    "m3": 0.0022,
+    "m4": 0.0046,
+    "m5": 0.0196,
+    "m6": 0.004
+   },
+   "cpu_par_sommet_us": 90.64
+  },
+  "chargement_par_processus": [
+   {
+    "pid": 1048,
+    "cpu_s": 1.578,
+    "mur_s": 1.184
+   },
+   {
+    "pid": 2940,
+    "cpu_s": 1.438,
+    "mur_s": 1.081
+   },
+   {
+    "pid": 3596,
+    "cpu_s": 1.359,
+    "mur_s": 1.067
+   },
+   {
+    "pid": 7668,
+    "cpu_s": 1.359,
+    "mur_s": 1.137
+   },
+   {
+    "pid": 8772,
+    "cpu_s": 1.484,
+    "mur_s": 1.122
+   },
+   {
+    "pid": 11292,
+    "cpu_s": 1.641,
+    "mur_s": 1.094
+   },
+   {
+    "pid": 15668,
+    "cpu_s": 1.188,
+    "mur_s": 1.127
+   },
+   {
+    "pid": 20292,
+    "cpu_s": 1.469,
+    "mur_s": 1.111
+   }
+  ],
+  "scene": {
+   "mur_s": 19.78,
+   "cpu_s": 24.53
+  },
+  "maillage": {
+   "mur_s": 3.25,
+   "cpu_s": 5.14,
+   "dont_remaillage_voxels": {
+    "mur_s": 1.55,
+    "cpu_s": 3.48
+   }
+  },
+  "note": "le coût par pose (DQS + M1 à M6) et celui du maillage sont séparés : l'extrapolation dépend du premier seulement ; scène et chargement sont fixes par processus",
+  "extrapolation_8_processus": {
+   "cout_par_pose_du_coude": {
+    "coude.L": {
+     "poses": 105,
+     "facteur_sommets": 1.0,
+     "cpu_total_s": 23.2,
+     "duree_a_8_processus_s": 2.9,
+     "duree_a_8_processus_h": 0.001
+    },
+    "genou.L": {
+     "poses": 82,
+     "facteur_sommets": 1.0,
+     "cpu_total_s": 18.1,
+     "duree_a_8_processus_s": 2.3,
+     "duree_a_8_processus_h": 0.001
+    },
+    "aine.L": {
+     "poses": 45961,
+     "facteur_sommets": 1.0,
+     "cpu_total_s": 10156.4,
+     "duree_a_8_processus_s": 1269.6,
+     "duree_a_8_processus_h": 0.353
+    },
+    "aisselle.L": {
+     "poses": 339354,
+     "facteur_sommets": 1.0,
+     "cpu_total_s": 74990.1,
+     "duree_a_8_processus_s": 9373.8,
+     "duree_a_8_processus_h": 2.604
+    }
+   },
+   "a_l_echelle_des_sommets": {
+    "sommets_estimes": {
+     "aisselle.L": 6242,
+     "coude.L": 2438,
+     "aine.L": 4746,
+     "genou.L": 1324
+    },
+    "estimation": "sommets du coude × (nœuds de zone de la zone / nœuds de zone du coude), zones_sous_couche.json ; le coût par pose est supposé proportionnel aux sommets",
+    "zones": {
+     "coude.L": {
+      "poses": 105,
+      "facteur_sommets": 1.0,
+      "cpu_total_s": 23.2,
+      "duree_a_8_processus_s": 2.9,
+      "duree_a_8_processus_h": 0.001
+     },
+     "genou.L": {
+      "poses": 82,
+      "facteur_sommets": 0.543,
+      "cpu_total_s": 9.8,
+      "duree_a_8_processus_s": 1.2,
+      "duree_a_8_processus_h": 0.0
+     },
+     "aine.L": {
+      "poses": 45961,
+      "facteur_sommets": 1.947,
+      "cpu_total_s": 19771.3,
+      "duree_a_8_processus_s": 2471.4,
+      "duree_a_8_processus_h": 0.687
+     },
+     "aisselle.L": {
+      "poses": 339354,
+      "facteur_sommets": 2.56,
+      "cpu_total_s": 191996.9,
+      "duree_a_8_processus_s": 23999.6,
+      "duree_a_8_processus_h": 6.667
+     }
+    }
+   }
+  }
+ },
+ "processus": {
+  "prep": {
+   "registre": "lots\\prep_processus.json",
+   "lots": [
+    {
+     "lot": 0,
+     "pid": 13188,
+     "debut": "2026-12-13T15:57:35",
+     "commande": [
+      "C:\\dev\\blender\\blender-4.5.9-windows-x64\\blender.exe",
+      "-b",
+      "--factory-startup",
+      "--python-exit-code",
+      "1",
+      "--python",
+      "fr3d/blender/sous_couche.py",
+      "--",
+      "--mode",
+      "prep",
+      "--zone",
+      "coude.L",
+      "--sortie",
+      "C:\\sessions\\_workdirs\\fr3dv2-24-pilote-coude-20261213_153916_39356c\\passe_coude_finale",
+      "--env-cache",
+      "C:/Sessions/_workdirs/fr3dv2-32-cuisse-niveau-5-20261212_173637_72e5be/env_cache",
+      "--refs",
+      "C:/Sessions/_refs/fr3dv2-dummy13",
+      "--bundle",
+      "C:/Sessions/_workdirs/fr3dv2-dummy13-20261207_121756_a30840/dl/x/human-base-meshes-bundle-v1.4.1/human_base_meshes_bundle.blend"
+     ],
+     "journal": "C:\\sessions\\_workdirs\\fr3dv2-24-pilote-coude-20261213_153916_39356c\\passe_coude_finale\\lots\\prep_0.log",
+     "etat": "fini",
+     "code": 0,
+     "fin": "2026-12-13T15:57:59"
+    }
+   ],
+   "duree_s": 24.2,
+   "pid_encore_vivants_apres": []
+  },
+  "travail": {
+   "registre": "lots\\travail_processus.json",
+   "lots": [
+    {
+     "lot": 0,
+     "pid": 2940,
+     "debut": "2026-12-13T15:57:59",
+     "commande": [
+      "C:\\dev\\blender\\blender-4.5.9-windows-x64\\blender.exe",
+      "-b",
+      "--factory-startup",
+      "--python-exit-code",
+      "1",
+      "--python",
+      "fr3d/blender/sous_couche.py",
+      "--",
+      "--mode",
+      "travail",
+      "--zone",
+      "coude.L",
+      "--sortie",
+      "C:\\sessions\\_workdirs\\fr3dv2-24-pilote-coude-20261213_153916_39356c\\passe_coude_finale",
+      "--env-cache",
+      "C:/Sessions/_workdirs/fr3dv2-32-cuisse-niveau-5-20261212_173637_72e5be/env_cache",
+      "--taches",
+      "C:\\sessions\\_workdirs\\fr3dv2-24-pilote-coude-20261213_153916_39356c\\passe_coude_finale\\lots\\travail_0_taches.json"
+     ],
+     "journal": "C:\\sessions\\_workdirs\\fr3dv2-24-pilote-coude-20261213_153916_39356c\\passe_coude_finale\\lots\\travail_0.log",
+     "etat": "fini",
+     "code": 0,
+     "fin": "2026-12-13T15:58:06"
+    },
+    {
+     "lot": 1,
+     "pid": 7668,
+     "debut": "2026-12-13T15:57:59",
+     "commande": [
+      "C:\\dev\\blender\\blender-4.5.9-windows-x64\\blender.exe",
+      "-b",
+      "--factory-startup",
+      "--python-exit-code",
+      "1",
+      "--python",
+      "fr3d/blender/sous_couche.py",
+      "--",
+      "--mode",
+      "travail",
+      "--zone",
+      "coude.L",
+      "--sortie",
+      "C:\\sessions\\_workdirs\\fr3dv2-24-pilote-coude-20261213_153916_39356c\\passe_coude_finale",
+      "--env-cache",
+      "C:/Sessions/_workdirs/fr3dv2-32-cuisse-niveau-5-20261212_173637_72e5be/env_cache",
+      "--taches",
+      "C:\\sessions\\_workdirs\\fr3dv2-24-pilote-coude-20261213_153916_39356c\\passe_coude_finale\\lots\\travail_1_taches.json"
+     ],
+     "journal": "C:\\sessions\\_workdirs\\fr3dv2-24-pilote-coude-20261213_153916_39356c\\passe_coude_finale\\lots\\travail_1.log",
+     "etat": "fini",
+     "code": 0,
+     "fin": "2026-12-13T15:58:05"
+    },
+    {
+     "lot": 2,
+     "pid": 15668,
+     "debut": "2026-12-13T15:57:59",
+     "commande": [
+      "C:\\dev\\blender\\blender-4.5.9-windows-x64\\blender.exe",
+      "-b",
+      "--factory-startup",
+      "--python-exit-code",
+      "1",
+      "--python",
+      "fr3d/blender/sous_couche.py",
+      "--",
+      "--mode",
+      "travail",
+      "--zone",
+      "coude.L",
+      "--sortie",
+      "C:\\sessions\\_workdirs\\fr3dv2-24-pilote-coude-20261213_153916_39356c\\passe_coude_finale",
+      "--env-cache",
+      "C:/Sessions/_workdirs/fr3dv2-32-cuisse-niveau-5-20261212_173637_72e5be/env_cache",
+      "--taches",
+      "C:\\sessions\\_workdirs\\fr3dv2-24-pilote-coude-20261213_153916_39356c\\passe_coude_finale\\lots\\travail_2_taches.json"
+     ],
+     "journal": "C:\\sessions\\_workdirs\\fr3dv2-24-pilote-coude-20261213_153916_39356c\\passe_coude_finale\\lots\\travail_2.log",
+     "etat": "fini",
+     "code": 0,
+     "fin": "2026-12-13T15:58:05"
+    },
+    {
+     "lot": 3,
+     "pid": 8772,
+     "debut": "2026-12-13T15:57:59",
+     "commande": [
+      "C:\\dev\\blender\\blender-4.5.9-windows-x64\\blender.exe",
+      "-b",
+      "--factory-startup",
+      "--python-exit-code",
+      "1",
+      "--python",
+      "fr3d/blender/sous_couche.py",
+      "--",
+      "--mode",
+      "travail",
+      "--zone",
+      "coude.L",
+      "--sortie",
+      "C:\\sessions\\_workdirs\\fr3dv2-24-pilote-coude-20261213_153916_39356c\\passe_coude_finale",
+      "--env-cache",
+      "C:/Sessions/_workdirs/fr3dv2-32-cuisse-niveau-5-20261212_173637_72e5be/env_cache",
+      "--taches",
+      "C:\\sessions\\_workdirs\\fr3dv2-24-pilote-coude-20261213_153916_39356c\\passe_coude_finale\\lots\\travail_3_taches.json"
+     ],
+     "journal": "C:\\sessions\\_workdirs\\fr3dv2-24-pilote-coude-20261213_153916_39356c\\passe_coude_finale\\lots\\travail_3.log",
+     "etat": "fini",
+     "code": 0,
+     "fin": "2026-12-13T15:58:05"
+    },
+    {
+     "lot": 4,
+     "pid": 3596,
+     "debut": "2026-12-13T15:57:59",
+     "commande": [
+      "C:\\dev\\blender\\blender-4.5.9-windows-x64\\blender.exe",
+      "-b",
+      "--factory-startup",
+      "--python-exit-code",
+      "1",
+      "--python",
+      "fr3d/blender/sous_couche.py",
+      "--",
+      "--mode",
+      "travail",
+      "--zone",
+      "coude.L",
+      "--sortie",
+      "C:\\sessions\\_workdirs\\fr3dv2-24-pilote-coude-20261213_153916_39356c\\passe_coude_finale",
+      "--env-cache",
+      "C:/Sessions/_workdirs/fr3dv2-32-cuisse-niveau-5-20261212_173637_72e5be/env_cache",
+      "--taches",
+      "C:\\sessions\\_workdirs\\fr3dv2-24-pilote-coude-20261213_153916_39356c\\passe_coude_finale\\lots\\travail_4_taches.json"
+     ],
+     "journal": "C:\\sessions\\_workdirs\\fr3dv2-24-pilote-coude-20261213_153916_39356c\\passe_coude_finale\\lots\\travail_4.log",
+     "etat": "fini",
+     "code": 0,
+     "fin": "2026-12-13T15:58:05"
+    },
+    {
+     "lot": 5,
+     "pid": 11292,
+     "debut": "2026-12-13T15:57:59",
+     "commande": [
+      "C:\\dev\\blender\\blender-4.5.9-windows-x64\\blender.exe",
+      "-b",
+      "--factory-startup",
+      "--python-exit-code",
+      "1",
+      "--python",
+      "fr3d/blender/sous_couche.py",
+      "--",
+      "--mode",
+      "travail",
+      "--zone",
+      "coude.L",
+      "--sortie",
+      "C:\\sessions\\_workdirs\\fr3dv2-24-pilote-coude-20261213_153916_39356c\\passe_coude_finale",
+      "--env-cache",
+      "C:/Sessions/_workdirs/fr3dv2-32-cuisse-niveau-5-20261212_173637_72e5be/env_cache",
+      "--taches",
+      "C:\\sessions\\_workdirs\\fr3dv2-24-pilote-coude-20261213_153916_39356c\\passe_coude_finale\\lots\\travail_5_taches.json"
+     ],
+     "journal": "C:\\sessions\\_workdirs\\fr3dv2-24-pilote-coude-20261213_153916_39356c\\passe_coude_finale\\lots\\travail_5.log",
+     "etat": "fini",
+     "code": 0,
+     "fin": "2026-12-13T15:58:05"
+    },
+    {
+     "lot": 6,
+     "pid": 20292,
+     "debut": "2026-12-13T15:58:00",
+     "commande": [
+      "C:\\dev\\blender\\blender-4.5.9-windows-x64\\blender.exe",
+      "-b",
+      "--factory-startup",
+      "--python-exit-code",
+      "1",
+      "--python",
+      "fr3d/blender/sous_couche.py",
+      "--",
+      "--mode",
+      "travail",
+      "--zone",
+      "coude.L",
+      "--sortie",
+      "C:\\sessions\\_workdirs\\fr3dv2-24-pilote-coude-20261213_153916_39356c\\passe_coude_finale",
+      "--env-cache",
+      "C:/Sessions/_workdirs/fr3dv2-32-cuisse-niveau-5-20261212_173637_72e5be/env_cache",
+      "--taches",
+      "C:\\sessions\\_workdirs\\fr3dv2-24-pilote-coude-20261213_153916_39356c\\passe_coude_finale\\lots\\travail_6_taches.json"
+     ],
+     "journal": "C:\\sessions\\_workdirs\\fr3dv2-24-pilote-coude-20261213_153916_39356c\\passe_coude_finale\\lots\\travail_6.log",
+     "etat": "fini",
+     "code": 0,
+     "fin": "2026-12-13T15:58:05"
+    },
+    {
+     "lot": 7,
+     "pid": 1048,
+     "debut": "2026-12-13T15:58:00",
+     "commande": [
+      "C:\\dev\\blender\\blender-4.5.9-windows-x64\\blender.exe",
+      "-b",
+      "--factory-startup",
+      "--python-exit-code",
+      "1",
+      "--python",
+      "fr3d/blender/sous_couche.py",
+      "--",
+      "--mode",
+      "travail",
+      "--zone",
+      "coude.L",
+      "--sortie",
+      "C:\\sessions\\_workdirs\\fr3dv2-24-pilote-coude-20261213_153916_39356c\\passe_coude_finale",
+      "--env-cache",
+      "C:/Sessions/_workdirs/fr3dv2-32-cuisse-niveau-5-20261212_173637_72e5be/env_cache",
+      "--taches",
+      "C:\\sessions\\_workdirs\\fr3dv2-24-pilote-coude-20261213_153916_39356c\\passe_coude_finale\\lots\\travail_7_taches.json"
+     ],
+     "journal": "C:\\sessions\\_workdirs\\fr3dv2-24-pilote-coude-20261213_153916_39356c\\passe_coude_finale\\lots\\travail_7.log",
+     "etat": "fini",
+     "code": 0,
+     "fin": "2026-12-13T15:58:06"
+    }
+   ],
+   "duree_s": 6.7,
+   "pid_encore_vivants_apres": []
+  }
+ }
+}
