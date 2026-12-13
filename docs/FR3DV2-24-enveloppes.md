@@ -1452,5 +1452,19 @@ Les écarts à lire (la main de FR3DV2-27 contre la cuisse) :
 - C2 genou, flexion, tibia–main : 13,9483 → 14,2201 cm (paire `auriculaire_ipd_joue_c` → `auriculaire_bout`) ;
 - poses fonctionnelles : assise et genoux 8,4563 → 8,9214 et 4,9453 → 5,1991 cm ; fente R 6,9782 → 6,8954 cm.
 
-**Ce qui n'est pas fait ici.** La table des dégagements (`fr3d.checks.degagement`) et `enveloppes.json` ne sont pas
-régénérées par ce rejeu ; le build dit s'ils restent recoupés (comptes dans la PR).
+**La cascade : table des dégagements régénérée.** Le premier build après le rejeu a échoué sur 4 erreurs, toutes en
+aval des écarts ci-dessus : `test_table_a_jour` et « étape 8 — 9. » (table périmée), « étape 8 — 11. » et
+`test_indeterminees_bornes_mesurees` (borne de l'écart « indéterminée » épinglée). Corrigé sans toucher un seuil :
+
+- `python -m fr3d.checks.degagement --ecrire` : 338 entrées ; 4 paires remplacées (C1 L/R extension et rotation
+  externe, `pouce_mcp_joue_r` → `pouce_ip_joue_r` contre la cuisse), 11 entrées modifiées, toutes à une paire de la
+  main (A1 `bras_jambes` ×8, A1 `bras_bassin` — la course seule, C1 rotation interne ×2) ;
+- C1 D rotation interne, écart « indéterminée » : 3,3893 → 6,1329 (main) → 6,1675 (miroir), part miroir
+  0,0579 → **0,0346** : borne **6e-2 → 4e-2 cm** (une valeur mesurée épinglée par le test, pas une tolérance) ;
+- recoupement `enveloppes.json` / nouvelle table (`controle_recoupement`) : **0 erreur**, `enveloppes.json` non
+  régénéré.
+
+**Signalé, non touché.** `fr3d.checks.sections_charnieres.ASYMETRIE_MIROIR_D13_CM = 0.0579` (FR3DV2-30, « § 2 :
+FR3DV2-29 § 14.3 ») est un seuil de méthode figé avant les chiffres, pris sur la part miroir qui vaut désormais
+0,0346 cm. Il reste à 0,0579 (règle : aucun seuil ne bouge) ; s'il doit suivre la mesure, c'est une décision de
+FR3DV2-30, pas de ce rejeu.
