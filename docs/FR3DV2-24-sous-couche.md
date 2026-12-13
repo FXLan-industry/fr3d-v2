@@ -625,6 +625,149 @@ Avec le cache, l'artefact est refait et doit lui être égal.
    poses au coude (une seule `q_J`), et les rotations de hanche genou à 90° à l'aine et au genou. C'est le coût M6 de
    la lecture, pas une exclusion.
 
+## 9.3 Mesure — passe Blender, phase 0 : le pilote du coude (2026-12-13)
+
+Branche `fr3dv2-24-pilote-coude`, partie de `e288e07` (`main` + #40 reposée par #41). **Une seule zone : le coude
+gauche.** Le pilote existe pour deux chiffres : le **coût par pose** et le **coût du maillage**. Il ne prouve rien
+d'autre que le coude. Code de la passe (une zone = un paramètre `--zone`, réutilisable tel quel pour le genou, l'aine et
+l'aisselle) :
+
+- `fr3d/checks/sous_couche_passe.py` (numpy seul) : poses de la passe, complétion des poses de grille, Laplacien
+  cotangent, bascules de Delaunay, poids harmoniques, DQS, secteurs, extrapolation ;
+- `fr3d/blender/sous_couche.py` (Blender) : `prep` (scène, maillage, poids) et `travail` (mesures par pose) ;
+- `fr3d/blender/sous_couche_lancer.py` : lanceur (8 processus au plus, priorité BelowNormal, registre
+  `lots/<étape>_processus.json` de FR3DV2-36, journaux par processus), assemblage de
+  `fr3d/articulations/sous_couche_coude.json` ;
+- tests `tests/test_sous_couche_passe.py`.
+
+    python fr3d/blender/sous_couche_lancer.py --zone coude.L --sortie <dossier> --env-cache <env_cache de FR3DV2-32> \
+        --refs C:/Sessions/_refs/fr3dv2-dummy13 --bundle <human_base_meshes_bundle.blend> --processus 8 --ecrire
+
+Aucun autre artefact modifié (`enveloppes.json`, `degagements.json`, scènes, zones et témoins : lus seulement). Le cache
+de la phase 1 est lu, jamais écrit ; le bundle est vérifié contre son sha256.
+
+### Ce qui a été construit
+
+- **Maillage** : la silhouette remaillée par voxels au pas `ℓ = h = 0,5 cm` (corps entier, 84 030 sommets), chaque
+  sommet reposé sur la silhouette (plus proche point ; écart moyen 0,009 cm). Étiquette de chaque sommet = celle du nœud
+  de peau le plus proche, lecture attribuée relue dans le cache et **recoupée plage pour plage** contre
+  `zones_sous_couche.json` (796 + 2 334 nœuds). Bandes : chair de A ou de B hors zone, à moins de `b = h` du bord de la
+  zone (géodésique le long des arêtes, depuis le milieu des arêtes du bord). Triangulation rendue de Delaunay par
+  bascules d'arêtes (sommets inchangés ; 1 029 bascules, 0 arête non Delaunay après) : sans elles, les triangles minces
+  du remaillage reposé donnaient des poids cotangents négatifs et `w_A` sortait de [0 ; 1] (−1,35·10⁻⁴, M1 aurait
+  échoué pour une raison de maillage, pas de règle).
+- **Nappe** : **2 438 sommets** (zone 2 067, bande avant-bras 95, bande bras 276), 4 460 triangles, arêtes
+  0,02 à 0,82 cm (médiane 0,48).
+- **Poids** : `w = 1` dans les bandes, harmonique dans la zone (gradient conjugué, résidu 1,6·10⁻¹³), `w_B = 1 − w_A`.
+  **DQS.**
+- **Poses : 105** = grille de la paire `avant_bras.L / bras.L` lue dans le cache, 31 au niveau 2 et 59 au niveau 3
+  (chaque niveau compte toutes ses poses, comme le plan), et les 15 poses de la table (`temoins_dans_zones.json`),
+  `q` tel que publié ; plus la pose de référence, en contrôle. Pose de grille : B3 tel que publié, le reste du corps à
+  la pose de référence (la position relative A–B ne dépend que de J) ; pose de la table : telle quelle (pose complète,
+  autres DDL à 0, comme la table).
+
+### Anomalies en tête
+
+1. **La zone publiée contient de la chair d'un troisième segment.** Dans la boîte du coude, 5 079 sommets tombent dans
+   la zone (lecture attribuée). **3 012** ont pour os le plus proche, parmi tous les sites, un troisième segment :
+   - thorax 1 568, lombaires 468, bassin 368, cuisse 72 : la paroi du tronc, attribuée au bras parce que l'attribution
+     ne compare que A et B ;
+   - main 210, doigts 306, radius 20 : les îlots au-delà du poignet (§ 9.1 bis, incertain 2).
+
+   **Choix de cette passe, à trancher par Pepper** : seule la chair dont l'os le plus proche est A ou B est maillée
+   (2 067 sommets). C'est la règle « un point de chair appartient à l'os le plus proche », appliquée à tous les sites. Le
+   reste est compté, non maillé ; dans la lecture publiée, il n'est couvert ni par une coque ni par la sous-couche.
+2. **La nappe n'est pas un seul anneau.** Trois composantes :
+   - le **manchon** (1 283 sommets) : les 16 secteurs, les deux bandes ;
+   - deux **plaques** sur la face avant du bras (1 029 et 126 sommets), tenues par la seule bande du bras. Elles sont
+     donc rigides avec le bras (`w_A = 0` partout).
+
+   Topologie totale : χ = 0, 5 bords.
+3. **Ossature hors de la silhouette à la pose de référence** (§ 2.4) : 31 sommets (21 dans la bande du bras) sont à
+   moins de `e_min` de `bras.L`, jusqu'à **−0,23 cm** (dedans). C'est l'humérus de Dummy 13 (pièce provisoire), pas la
+   sous-couche.
+
+### Contrainte 5 — secteurs étroits, flexion maximale admissible (145°, niveaux 2 et 3)
+
+| secteur | sommets (libres) | M2 min | M3 (sommets libres dans une enveloppe posée) |
+|---|---:|---:|---:|
+| s12 latéral (olécrane) | 26 (11) | **2,817 cm** ≥ 0,21 | **0** |
+| s11 latéral-arrière | 27 (14) | **2,361 cm** ≥ 0,21 | **0** |
+
+Identique aux deux niveaux. **Contrainte 5 tenue : M2 et M3 passent aux secteurs étroits.** M2 est recoupé par une
+seconde voie, indépendante des arbres BVH (champs trilinéaires du cache, même pose, même DQS) : 2,32 cm (s11, `bras.L`)
+et 2,82 cm (s12, `avant_bras.L`).
+
+### M1 à M6 (valeur la plus défavorable, niveaux 2 → 3)
+
+| | niveau 2 | niveau 3 | où | tenu |
+|---|---|---|---|---|
+| M1 | écart 0, w ∈ [0 ; 1], bandes à 1 | idem | — | **oui** |
+| M2 | −0,741 cm (77,2°, sommet 1561, `avant_bras.L`) | −0,754 cm (95,5°, sommet 1536) | pli antérieur du manchon (secteur 0) | **non** |
+| M3 | 115 sommets, 1,5 cm dans `avant_bras.L` (145°) | idem | pli antérieur | **non** |
+| M4 | 218 sommets dehors, −2,41 cm (145°) | idem | manchon seulement | **non** |
+| M5 | 308 paires (145°) | idem | pli | **non** |
+| M6 (entrée au verdict, `D13_forearm / D13_upper_arm`, 0,4095 cm à 145°) | côté avant-bras 0,309 cm < 0,35 ; côté bras −5,76 | — | — | **non** |
+
+Variation 2 → 3 : M2 −0,013 cm, M3 et M4 0. **Convergence au sens du § 4 : oui** (≤ 0,25 cm). Règle prudente : M2 non
+prouvé. **Verdict (§ 4) : échec au niveau 3, publié ; la passe s'arrête ici, la suite est une décision.**
+
+Lecture des échecs, mesurée par composante :
+- **Manchon.** Le pli antérieur du manchon passe dans l'ossature de l'avant-bras dès les flexions moyennes, et s'y
+  enfonce jusqu'à 145° : M2, M3, M4, M5. C'est l'écrasement du pli, que le skinning seul (sans correctif ni
+  collision, § 3) ne sait pas empêcher.
+- **Plaques avant du bras.** Elles sont rigides avec le bras.
+  - Grille : elles ne touchent l'ossature qu'à 145° (−0,19 cm).
+  - Table : à la rotation interne d'épaule (coude à 90°, abduction 0 comme dans la table), elles entrent dans le
+    thorax (M2 −1,76 cm).
+- **M6, lu à la lettre** (« tout sommet du côté de P ») : il compte des sommets loin du témoin, jusqu'à −14,5 cm sur
+  `D13_upper_arm / D13_chest`. La lecture locale (sommets proches du témoin) serait une décision.
+
+### Coûts (mesurés, séparés)
+
+| | mur | CPU |
+|---|---:|---:|
+| scène (ossature, silhouette ; fixe par passe) | 19,8 s | 24,5 s |
+| **maillage** (remaillage du corps 1,6 s compris, étiquettes, bandes, Delaunay, poids) | **3,3 s** | **5,1 s** |
+| chargement d'un processus de mesure (fixe par processus) | ≈ 0,9 s | ≈ 1,3 s |
+| **par pose** (DQS + M1 à M6), 2 438 sommets, moyenne de 105 poses | 0,210 s | **0,221 s** (médiane 0,188, max 0,563) |
+
+Le CPU par pose se répartit ainsi : M2 0,186 s, M5 0,020, M4 0,005, M6 0,004, DQS 0,003, M3 0,002. Soit 91 µs par
+sommet. L'horloge CPU de Windows a un grain de 15,6 ms ; c'est la moyenne de 105 poses qui compte.
+
+**Durée extrapolée à 8 processus** (poses × coût par pose ÷ 8, hors frais fixes ≈ 30 s). Deux lectures :
+- coût du coude tel quel ;
+- coût proportionnel aux sommets. Les sommets sont estimés par le rapport des nœuds de zone de `zones_sous_couche.json`,
+  sans maillage construit : ce n'est pas une mesure.
+
+| zone | poses | au coût du coude | à l'échelle des sommets (estimés) |
+|---|---:|---:|---:|
+| coude | 105 | 2,9 s | 2,9 s (2 438) |
+| genou | 82 | 2,3 s | 1,2 s (≈ 1 324) |
+| aine | 45 961 | 21 min | 41 min (≈ 4 746) |
+| aisselle | 339 354 | 2 h 36 | **6 h 40** (≈ 6 242) |
+
+À l'échelle des sommets, l'aisselle dépasse la limite d'une session (165 min). Elle demande environ trois sessions, ou
+moins de poses.
+
+### Processus
+
+- `prep` : 1 processus.
+- `travail` : 8 processus, BelowNormal, chacun inscrit au registre avant d'avoir fini, tous « fini », code 0.
+- Après chaque étape, le lanceur cherche chaque PID du registre (`tasklist`) : **aucun ne survit** (champ
+  `pid_encore_vivants_apres` = [] dans l'artefact).
+- Aucun autre Blender sur le serveur pendant la passe.
+
+Deux essais ont échoué avant la passe publiée, et leurs journaux sont gardés dans le dossier de session : une enveloppe
+sans nœud intérieur (`main.L`, surfacique : M3 ne la teste pas, c'est dit dans chaque pose), et le découpage d'un nom
+d'entrée de la table.
+
+### Garde B5 (contrainte 4)
+
+La scène monte B5 (`enveloppes.site_scene`). L'artefact écrit `parametres.B5` (`empreinte_b5()`). Il entre sous la
+garde **dans ce commit** : `empreinte_b5.PASSES_SOUS_COUCHE`, contrôlée par `build.py` (« sous-couche : empreinte B5 des
+artefacts de la passe Blender »). `SANS_EMPREINTE_ATTENDU` reste vide.
+
 ## 10. Dette, nommée
 
 - Zones taille, cou, poignet, cheville : même règle, non demandées par le ticket.

@@ -70,6 +70,14 @@ def _scenes() -> dict:
 
 SCENES = _scenes()
 
+# FR3DV2-24, phase 2, passe Blender de la sous-couche (docs/FR3DV2-24-sous-couche.md § 6, contrainte 4) : la scène est
+# celle du balayage des enveloppes (`enveloppes.site_scene`, B5 monté) ; chaque artefact de zone écrit `parametres.B5`
+# et entre sous la garde DANS LE COMMIT QUI LE POSE (pas de dérogation : SANS_EMPREINTE_ATTENDU reste vide). Hors de
+# `ossature.SCENES` (pas de ligne de base gelée : ce n'est pas une scène de mesure de module) ; contrôlé par build.py.
+PASSES_SOUS_COUCHE = {
+    "fr3d/articulations/sous_couche_coude.json": "fr3d/blender/sous_couche.py",
+}
+
 # FR3DV2-31 : échecs attendus NOMMÉS — un artefact calculé avant la pose de l'empreinte n'a pas de `parametres.B5`.
 # La dérogation ne couvre que l'ABSENCE d'empreinte ; une dérive de B5 échoue franchement, même ici.
 #
