@@ -12,7 +12,7 @@ FR3D-v2 est un **avatar numérique**, pas un robot réel. Ses matériaux sont **
 
 | seuil | ce qui est vérifié |
 |---|---|
-| **aucune interpénétration** | coque / coque, coque / os, peau / peau, pièce / peau : **0** à toute pose de la plage. Le dégagement de 2 m (0,35 cm) entre os et pièces mobiles reste la règle de non-contact de la chaîne de mesure. |
+| **aucune interpénétration** — **seuil dur** (Pepper, 14/12/2026) | coque / coque, coque / os, peau / peau, pièce / peau : **0** à toute pose de la plage. Le dégagement de 2 m (0,35 cm) entre os et pièces mobiles reste la règle de non-contact de la chaîne de mesure. Une pièce traverse une surface si un de ses points en sort (profondeur signée < 0) ; un voxel « touché » à moins d'un voxel de la surface n'est pas une traversée. |
 | **amplitude** | **145° visés, 135° minimum** (flexion du coude) ; butées et charnière **inchangées** |
 | **silhouette propre** | écart **0** au pas de grille : rien ne sort de la silhouette, la peau extérieure ne bouge pas |
 | **rendu crédible** | lecture visuelle de la silhouette et des bords |
@@ -35,7 +35,16 @@ ne bougent pas, le tenon n'est pas touché.
 Les chiffres de pile **carbone** (0,44 / 0,45 cm, + Δr 0,81 / 0,85 cm) restent les dimensions de la pièce dessinée :
 ce sont des cotes, pas des critères de durabilité.
 
+## Propriétés assumées des matériaux simulés
+
+| propriété | ce qu'elle dit | où |
+|---|---|---|
+| **Δr est une couche souple interne qui se comprime** (Pepper, 14/12/2026) | Sous la coque, la couche Δr posée sur la pile carbone des lames garde son épaisseur nominale (0,40 cm au pas de grille ; 0,37 exacte) partout où la coque de `bras.L` laisse la place. Là où la coque descend sur la bouche de la poche, près de l'extension et en flexion profonde, elle se comprime, jusqu'à 0,15 cm (pile carbone + Δr = 0,60 cm). La pile carbone reste entière. Comme la peau qui se comprime, c'est une propriété de la couche, pas un écart ni un compromis. | secteur 10 du coude, `fr3d/articulations/coude_secteur10.json` / `.py` ; `FR3DV2-39-s10-applique.md` |
+| **marge de hauteur du couloir : +0,02 cm** | la marge visée de +0,05 était une marge d'usure ; elle ne compte plus | `FR3DV2-39-s10-v1-036.md` |
+
 ## Passes mesurées dans ce cadre
 
 - `FR3DV2-39-s10-v1-036.md` — V1 retenue par Pepper, amincissement local de la joue porté à 0,36 cm ; les voxels de peau
   de `bras.L` expliqués.
+- `FR3DV2-39-s10-applique.md` — #53 appliqué : joue amincie dans `b3_coude.py`, poche rognée sous la coque de `bras.L`,
+  Δr locale ; interpénétration nulle sur toute la course.
