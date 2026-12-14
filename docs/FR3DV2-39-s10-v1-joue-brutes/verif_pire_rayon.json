@@ -1,0 +1,28 @@
+{
+ "nuage_points": 2411611,
+ "rayon_phi": 223.875,
+ "lambda": 0.9,
+ "points": [
+  {
+   "r": 2.705,
+   "distance_force_brute_cm": 0.3547,
+   "a_la_flexion_deg": 85.0,
+   "distance_d3_cm": 0.3536,
+   "au_moins_0_35": true
+  },
+  {
+   "r": 2.7,
+   "distance_force_brute_cm": 0.3501,
+   "a_la_flexion_deg": 79.0,
+   "distance_d3_cm": 0.349,
+   "au_moins_0_35": true
+  },
+  {
+   "r": 2.695,
+   "distance_force_brute_cm": 0.3455,
+   "a_la_flexion_deg": 59.0,
+   "distance_d3_cm": 0.3444,
+   "au_moins_0_35": false
+  }
+ ]
+}
