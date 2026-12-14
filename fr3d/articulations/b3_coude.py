@@ -258,7 +258,8 @@ def angle_bec_deg(p: Parametres = PARAMS) -> float:
     return -(math.degrees(math.asin((p.rayon_pont + p.rayon_bec) / p.distance_pont)) + p.butee_extension_deg)
 
 
-def _pieces_gauche(p: Parametres) -> list[tuple[str, str, object]]:
+def _pieces_gauche(p: Parametres, amincissement: AmincissementJoue | None = AMINCISSEMENT_JOUE
+                   ) -> list[tuple[str, str, object]]:
     O = centre_gauche()
     ax = axes_gauche(p)
     a, f, k, e1 = ax["a"], ax["f"], ax["k"], ax["e1"]
@@ -272,7 +273,7 @@ def _pieces_gauche(p: Parametres) -> list[tuple[str, str, object]]:
         # --- femelle : humérus
         ("axe", "humerus", oriente(cylindre(p.rayon_axe, -(j1 + p.depassement_axe), j1 + p.depassement_axe, seg), k, O)),
         # FR3DV2-39 secteur 10 (#53) : joue latérale amincie localement par sa face latérale (AMINCISSEMENT_JOUE)
-        ("joue_laterale", "humerus", joue_laterale_amincie(p) if AMINCISSEMENT_JOUE is not None
+        ("joue_laterale", "humerus", joue_laterale_amincie(p, amincissement) if amincissement is not None
          else oriente(tube(p.rayon_axe, p.rayon_tenon, j0, j1, seg), k, O)),
         ("joue_mediale", "humerus", oriente(tube(p.rayon_axe, p.rayon_tenon, -j1, -j0, seg), k, O)),
         ("pont", "humerus", oriente(cylindre(p.rayon_pont, -j1, j1, seg // 2), k, pont_c)),
@@ -295,10 +296,12 @@ def _pieces_gauche(p: Parametres) -> list[tuple[str, str, object]]:
     return out
 
 
-def pieces(cote: str, p: Parametres = PARAMS) -> list[Piece]:
-    """Le côté gauche est construit, le droit est son miroir par le plan X = 0."""
+def pieces(cote: str, p: Parametres = PARAMS, amincissement: AmincissementJoue | None = AMINCISSEMENT_JOUE
+           ) -> list[Piece]:
+    """Le côté gauche est construit, le droit est son miroir par le plan X = 0. `amincissement=None` : la joue
+    latérale pleine de `Parametres` (ce que les scènes gelées d'avant FR3DV2-39 ont vu)."""
     out = []
-    for nom, os_, m in _pieces_gauche(p):
+    for nom, os_, m in _pieces_gauche(p, amincissement):
         if cote == "R":
             m = m.miroir_x()
         out.append(Piece(nom_piece("sq", "coude", nom, cote), nom_os(os_, cote), m))

@@ -218,7 +218,11 @@ class TestArtefact(unittest.TestCase):
 
     def test_coude_largeur_et_decision(self):
         b3 = lg.largeur_frontale_b3()["largeur_frontale_cm"]
-        self.assertAlmostEqual(ART["coude_b3_largeur_cm"], b3, places=4)
+        # scène gelée : elle a enregistré la chape à joue pleine ; la joue amincie du secteur 10 (FR3DV2-39) ne fait
+        # que retirer de la matière
+        self.assertAlmostEqual(ART["coude_b3_largeur_cm"],
+                               lg.largeur_frontale_b3(sans_amincissement=True)["largeur_frontale_cm"], places=4)
+        self.assertLessEqual(b3, ART["coude_b3_largeur_cm"])
         for c in ("L", "R"):
             dc = lg.decision_coude(ART["coude_largeur"][c]["largeur_frontale_cm"], b3)
             self.assertFalse(dc["depasse_la_peau"])

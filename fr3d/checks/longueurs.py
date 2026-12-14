@@ -88,13 +88,15 @@ def controle_hauteur(avant: dict, apres: dict) -> list[str]:
 
 
 # --------------------------------------------------------------------------------- coude, largeur frontale
-def largeur_frontale_b3(module=None, cote: str = "L") -> dict:
+def largeur_frontale_b3(module=None, cote: str = "L", sans_amincissement: bool = False) -> dict:
     """Largeur frontale (selon X, bras le long du corps, extension) de la charnière B3, mesurée sur les
-    sommets de ses pièces : goupille, joues, tenon, bras de chape, pont (les fûts sont plus minces)."""
+    sommets de ses pièces : goupille, joues, tenon, bras de chape, pont (les fûts sont plus minces).
+    `sans_amincissement` : la joue latérale pleine (avant l'amincissement local du secteur 10, FR3DV2-39), celle
+    que la scène gelée de `mesures_longueurs.json` a enregistrée."""
     if module is None:
         from fr3d.articulations import b3_coude as module
     xs = []
-    for p in module.pieces(cote):
+    for p in (module.pieces(cote, amincissement=None) if sans_amincissement else module.pieces(cote)):
         nom = p.nom.split("_coude_")[1].rsplit(".", 1)[0]
         if nom in ("axe", "joue_laterale", "joue_mediale", "tenon", "bras_chape_lateral", "bras_chape_medial", "pont"):
             xs += [v[0] for v in p.maillage.sommets]
@@ -156,13 +158,24 @@ def controler(reglages: d13.Reglages, mesures_silhouette_cm: dict, artefact: dic
         err.append(f"artefact absent ({ARTEFACT}) : lancer fr3d/blender/scene_longueurs.py")
     else:
         b3 = largeur_frontale_b3()["largeur_frontale_cm"]
+        # la scène est gelée (sha256 fixé) : elle a enregistré la chape à joue pleine. L'amincissement local de la
+        # joue latérale (FR3DV2-39, secteur 10) est un écart DÉCLARÉ, qui ne fait que retirer de la matière : la
+        # largeur enregistrée se compare à la chape sans amincissement, la décision se rejoue sur la chape actuelle.
+        b3_pleine = largeur_frontale_b3(sans_amincissement=True)["largeur_frontale_cm"]
+        lignes.append(f"B3 : {b3:.4f} cm avec la joue amincie du secteur 10 (FR3DV2-39), {b3_pleine:.4f} cm à joue "
+                      f"pleine (enregistrée par la scène gelée : {artefact['coude_b3_largeur_cm']} cm)")
         for c in ("L", "R"):
             w = artefact["coude_largeur"][c]["largeur_frontale_cm"]
             dcs = decision_coude(w, b3)
             lignes.append(f"{c} : silhouette {w:.2f} cm au niveau du coude de l'ossature ; B3 {b3:.2f} cm ; écart "
                           f"{dcs['ecart_cm']:+.2f} cm ({dcs['sens']}) ; seuil de reprise {SEUIL_REPRISE_COUDE_CM} cm")
-        if abs(artefact["coude_b3_largeur_cm"] - b3) > 1e-4:
-            err.append(f"largeur B3 de l'artefact {artefact['coude_b3_largeur_cm']} != {b3:.4f} cm (module changé)")
+            if dcs["depasse_la_peau"] != decision_coude(w, b3_pleine)["depasse_la_peau"]:
+                err.append(f"{c} : l'amincissement change la décision écrite du coude")
+        if abs(artefact["coude_b3_largeur_cm"] - b3_pleine) > 1e-4:
+            err.append(f"largeur B3 de l'artefact {artefact['coude_b3_largeur_cm']} != {b3_pleine:.4f} cm (module "
+                       "changé)")
+        if b3 > b3_pleine + 1e-9:
+            err.append(f"l'amincissement élargit B3 ({b3_pleine:.4f} -> {b3:.4f} cm)")
     out.append(("6. largeur frontale du coude (mesure, décision écrite)", lignes, err))
 
     err = []
