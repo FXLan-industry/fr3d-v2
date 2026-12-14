@@ -1,0 +1,41 @@
+{
+ "voxel_cm": 0.05,
+ "echantillonnage_radial_cm": 0.0125,
+ "balayage_deg": 0.25,
+ "flexions": "-1 -> 145, 1 deg",
+ "champ": "w_sil de sil_large.npz (Blender 4.5.9, trilineaire 0,1 cm x 1,125 deg x 0,05 cm)",
+ "sil_large_sha256": "f21b7512f18dfbf4afbb0194f8889570a758090fc44cfd82d6a2006cfd715ed0",
+ "beta_max_deg": 41.251,
+ "poche_53": {
+  "voxels_coupe_dans_le_bras": 25273,
+  "voxels_peau_avant": 1688,
+  "voxels_peau_apres": 1629,
+  "ecart_voxels": 59,
+  "voxels_de_peau_retires": 59,
+  "ecart_max_cm": null,
+  "peau_min_au_dessus_de_la_coupe_cm": 0.0002,
+  "voxels_hors_champ": 0,
+  "boite_voxels": [
+   43,
+   106,
+   79
+  ],
+  "points_section": 5801
+ },
+ "poche_rognee": {
+  "voxels_coupe_dans_le_bras": 23255,
+  "voxels_peau_avant": 1688,
+  "voxels_peau_apres": 1681,
+  "ecart_voxels": 7,
+  "voxels_de_peau_retires": 7,
+  "ecart_max_cm": null,
+  "peau_min_au_dessus_de_la_coupe_cm": 0.0241,
+  "voxels_hors_champ": 0,
+  "boite_voxels": [
+   43,
+   106,
+   79
+  ],
+  "points_section": 5473
+ }
+}

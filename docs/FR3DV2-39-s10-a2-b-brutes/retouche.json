@@ -1,0 +1,1987 @@
+{
+ "base": "PR #53 head 576d54a",
+ "grille_sha256": "b8a8a8e0ba0f1d33a37c553fcad5f8b6b140244629a367e5bca11e83265a8522",
+ "sil_large_sha256": "f21b7512f18dfbf4afbb0194f8889570a758090fc44cfd82d6a2006cfd715ed0",
+ "couloir": {
+  "pile_dr_cm": 0.81,
+  "cible_cm": 0.86,
+  "pas_cm": 0.005,
+  "rayons": [
+   {
+    "phi": 213.75,
+    "r_os": 1.75,
+    "r_bas": 2.395,
+    "r_haut": 3.52,
+    "hauteur_cm": 1.125,
+    "limite_basse": [
+     "champ os bras.L",
+     "os bras.L analytique (joue_laterale)"
+    ],
+    "limite_haute": [
+     "silhouette"
+    ],
+    "distance_joue_a_r_bas_cm": 0.3502,
+    "dans_les_24": false,
+    "deficit_pile_dr_cm": 0.0,
+    "deficit_cible_marge_cm": 0.0,
+    "distance_a_la_joue_si_pile_dr_cm": 0.591,
+    "r_requis_pile_dr": 2.71,
+    "distance_a_la_joue_si_pile_dr_plus_marge_cm": 0.5524,
+    "r_requis_pile_dr_plus_marge": 2.66
+   },
+   {
+    "phi": 214.3125,
+    "r_os": 1.75,
+    "r_bas": 2.415,
+    "r_haut": 3.515,
+    "hauteur_cm": 1.1,
+    "limite_basse": [
+     "os bras.L analytique (joue_laterale)"
+    ],
+    "limite_haute": [
+     "silhouette"
+    ],
+    "distance_joue_a_r_bas_cm": 0.3526,
+    "dans_les_24": false,
+    "deficit_pile_dr_cm": 0.0,
+    "deficit_cible_marge_cm": 0.0,
+    "distance_a_la_joue_si_pile_dr_cm": 0.5726,
+    "r_requis_pile_dr": 2.705,
+    "distance_a_la_joue_si_pile_dr_plus_marge_cm": 0.5344,
+    "r_requis_pile_dr_plus_marge": 2.655
+   },
+   {
+    "phi": 214.875,
+    "r_os": 1.75,
+    "r_bas": 2.43,
+    "r_haut": 3.515,
+    "hauteur_cm": 1.085,
+    "limite_basse": [
+     "champ os bras.L",
+     "os bras.L analytique (joue_laterale)"
+    ],
+    "limite_haute": [
+     "silhouette"
+    ],
+    "distance_joue_a_r_bas_cm": 0.3508,
+    "dans_les_24": false,
+    "deficit_pile_dr_cm": 0.0,
+    "deficit_cible_marge_cm": 0.0,
+    "distance_a_la_joue_si_pile_dr_cm": 0.5579,
+    "r_requis_pile_dr": 2.705,
+    "distance_a_la_joue_si_pile_dr_plus_marge_cm": 0.52,
+    "r_requis_pile_dr_plus_marge": 2.655
+   },
+   {
+    "phi": 215.4375,
+    "r_os": 1.75,
+    "r_bas": 2.45,
+    "r_haut": 3.515,
+    "hauteur_cm": 1.065,
+    "limite_basse": [
+     "os bras.L analytique (joue_laterale)"
+    ],
+    "limite_haute": [
+     "silhouette"
+    ],
+    "distance_joue_a_r_bas_cm": 0.3524,
+    "dans_les_24": false,
+    "deficit_pile_dr_cm": 0.0,
+    "deficit_cible_marge_cm": 0.0,
+    "distance_a_la_joue_si_pile_dr_cm": 0.5431,
+    "r_requis_pile_dr": 2.705,
+    "distance_a_la_joue_si_pile_dr_plus_marge_cm": 0.5054,
+    "r_requis_pile_dr_plus_marge": 2.655
+   },
+   {
+    "phi": 216.0,
+    "r_os": 1.75,
+    "r_bas": 2.47,
+    "r_haut": 3.51,
+    "hauteur_cm": 1.04,
+    "limite_basse": [
+     "os bras.L analytique (joue_laterale)"
+    ],
+    "limite_haute": [
+     "silhouette"
+    ],
+    "distance_joue_a_r_bas_cm": 0.3536,
+    "dans_les_24": false,
+    "deficit_pile_dr_cm": 0.0,
+    "deficit_cible_marge_cm": 0.0,
+    "distance_a_la_joue_si_pile_dr_cm": 0.5243,
+    "r_requis_pile_dr": 2.7,
+    "distance_a_la_joue_si_pile_dr_plus_marge_cm": 0.487,
+    "r_requis_pile_dr_plus_marge": 2.65
+   },
+   {
+    "phi": 216.5625,
+    "r_os": 1.7,
+    "r_bas": 2.485,
+    "r_haut": 3.51,
+    "hauteur_cm": 1.025,
+    "limite_basse": [
+     "champ os bras.L",
+     "os bras.L analytique (joue_laterale)"
+    ],
+    "limite_haute": [
+     "silhouette"
+    ],
+    "distance_joue_a_r_bas_cm": 0.3508,
+    "dans_les_24": false,
+    "deficit_pile_dr_cm": 0.0,
+    "deficit_cible_marge_cm": 0.0,
+    "distance_a_la_joue_si_pile_dr_cm": 0.5091,
+    "r_requis_pile_dr": 2.7,
+    "distance_a_la_joue_si_pile_dr_plus_marge_cm": 0.4721,
+    "r_requis_pile_dr_plus_marge": 2.65
+   },
+   {
+    "phi": 217.125,
+    "r_os": 1.7,
+    "r_bas": 2.505,
+    "r_haut": 3.51,
+    "hauteur_cm": 1.005,
+    "limite_basse": [
+     "os bras.L analytique (joue_laterale)"
+    ],
+    "limite_haute": [
+     "silhouette"
+    ],
+    "distance_joue_a_r_bas_cm": 0.3512,
+    "dans_les_24": false,
+    "deficit_pile_dr_cm": 0.0,
+    "deficit_cible_marge_cm": 0.0,
+    "distance_a_la_joue_si_pile_dr_cm": 0.4937,
+    "r_requis_pile_dr": 2.7,
+    "distance_a_la_joue_si_pile_dr_plus_marge_cm": 0.457,
+    "r_requis_pile_dr_plus_marge": 2.65
+   },
+   {
+    "phi": 217.6875,
+    "r_os": 1.7,
+    "r_bas": 2.525,
+    "r_haut": 3.505,
+    "hauteur_cm": 0.98,
+    "limite_basse": [
+     "os bras.L analytique (joue_laterale)"
+    ],
+    "limite_haute": [
+     "silhouette"
+    ],
+    "distance_joue_a_r_bas_cm": 0.3513,
+    "dans_les_24": false,
+    "deficit_pile_dr_cm": 0.0,
+    "deficit_cible_marge_cm": 0.0,
+    "distance_a_la_joue_si_pile_dr_cm": 0.4744,
+    "r_requis_pile_dr": 2.695,
+    "distance_a_la_joue_si_pile_dr_plus_marge_cm": 0.4381,
+    "r_requis_pile_dr_plus_marge": 2.645
+   },
+   {
+    "phi": 218.25,
+    "r_os": 1.7,
+    "r_bas": 2.545,
+    "r_haut": 3.505,
+    "hauteur_cm": 0.96,
+    "limite_basse": [
+     "os bras.L analytique (joue_laterale)"
+    ],
+    "limite_haute": [
+     "silhouette"
+    ],
+    "distance_joue_a_r_bas_cm": 0.351,
+    "dans_les_24": false,
+    "deficit_pile_dr_cm": 0.0,
+    "deficit_cible_marge_cm": 0.0,
+    "distance_a_la_joue_si_pile_dr_cm": 0.4587,
+    "r_requis_pile_dr": 2.695,
+    "distance_a_la_joue_si_pile_dr_plus_marge_cm": 0.4227,
+    "r_requis_pile_dr_plus_marge": 2.645
+   },
+   {
+    "phi": 218.8125,
+    "r_os": 1.7,
+    "r_bas": 2.565,
+    "r_haut": 3.505,
+    "hauteur_cm": 0.94,
+    "limite_basse": [
+     "champ os bras.L",
+     "os bras.L analytique (joue_laterale)"
+    ],
+    "limite_haute": [
+     "silhouette"
+    ],
+    "distance_joue_a_r_bas_cm": 0.3502,
+    "dans_les_24": false,
+    "deficit_pile_dr_cm": 0.0,
+    "deficit_cible_marge_cm": 0.0,
+    "distance_a_la_joue_si_pile_dr_cm": 0.4428,
+    "r_requis_pile_dr": 2.695,
+    "distance_a_la_joue_si_pile_dr_plus_marge_cm": 0.4071,
+    "r_requis_pile_dr_plus_marge": 2.645
+   },
+   {
+    "phi": 219.375,
+    "r_os": 1.7,
+    "r_bas": 2.59,
+    "r_haut": 3.505,
+    "hauteur_cm": 0.915,
+    "limite_basse": [
+     "os bras.L analytique (joue_laterale)"
+    ],
+    "limite_haute": [
+     "silhouette"
+    ],
+    "distance_joue_a_r_bas_cm": 0.3525,
+    "dans_les_24": false,
+    "deficit_pile_dr_cm": 0.0,
+    "deficit_cible_marge_cm": 0.0,
+    "distance_a_la_joue_si_pile_dr_cm": 0.4267,
+    "r_requis_pile_dr": 2.695,
+    "distance_a_la_joue_si_pile_dr_plus_marge_cm": 0.3913,
+    "r_requis_pile_dr_plus_marge": 2.645
+   },
+   {
+    "phi": 219.9375,
+    "r_os": 1.65,
+    "r_bas": 2.61,
+    "r_haut": 3.505,
+    "hauteur_cm": 0.895,
+    "limite_basse": [
+     "champ os bras.L",
+     "os bras.L analytique (joue_laterale)"
+    ],
+    "limite_haute": [
+     "silhouette"
+    ],
+    "distance_joue_a_r_bas_cm": 0.3509,
+    "dans_les_24": false,
+    "deficit_pile_dr_cm": 0.0,
+    "deficit_cible_marge_cm": 0.0,
+    "distance_a_la_joue_si_pile_dr_cm": 0.4104,
+    "r_requis_pile_dr": 2.695,
+    "distance_a_la_joue_si_pile_dr_plus_marge_cm": 0.3754,
+    "r_requis_pile_dr_plus_marge": 2.645
+   },
+   {
+    "phi": 220.5,
+    "r_os": 1.65,
+    "r_bas": 2.635,
+    "r_haut": 3.505,
+    "hauteur_cm": 0.87,
+    "limite_basse": [
+     "os bras.L analytique (joue_laterale)"
+    ],
+    "limite_haute": [
+     "silhouette"
+    ],
+    "distance_joue_a_r_bas_cm": 0.3524,
+    "dans_les_24": false,
+    "deficit_pile_dr_cm": 0.0,
+    "deficit_cible_marge_cm": 0.0,
+    "distance_a_la_joue_si_pile_dr_cm": 0.394,
+    "r_requis_pile_dr": 2.695,
+    "distance_a_la_joue_si_pile_dr_plus_marge_cm": 0.3593,
+    "r_requis_pile_dr_plus_marge": 2.645
+   },
+   {
+    "phi": 221.0625,
+    "r_os": 1.65,
+    "r_bas": 2.66,
+    "r_haut": 3.505,
+    "hauteur_cm": 0.845,
+    "limite_basse": [
+     "os bras.L analytique (joue_laterale)"
+    ],
+    "limite_haute": [
+     "silhouette"
+    ],
+    "distance_joue_a_r_bas_cm": 0.3533,
+    "dans_les_24": false,
+    "deficit_pile_dr_cm": 0.0,
+    "deficit_cible_marge_cm": 0.015,
+    "distance_a_la_joue_si_pile_dr_cm": 0.3774,
+    "r_requis_pile_dr": 2.695,
+    "distance_a_la_joue_si_pile_dr_plus_marge_cm": 0.343,
+    "r_requis_pile_dr_plus_marge": 2.645
+   },
+   {
+    "phi": 221.625,
+    "r_os": 1.65,
+    "r_bas": 2.68,
+    "r_haut": 3.505,
+    "hauteur_cm": 0.825,
+    "limite_basse": [
+     "os bras.L analytique (joue_laterale)"
+    ],
+    "limite_haute": [
+     "silhouette"
+    ],
+    "distance_joue_a_r_bas_cm": 0.3504,
+    "dans_les_24": false,
+    "deficit_pile_dr_cm": 0.0,
+    "deficit_cible_marge_cm": 0.035,
+    "distance_a_la_joue_si_pile_dr_cm": 0.3606,
+    "r_requis_pile_dr": 2.695,
+    "distance_a_la_joue_si_pile_dr_plus_marge_cm": 0.3266,
+    "r_requis_pile_dr_plus_marge": 2.645
+   },
+   {
+    "phi": 222.1875,
+    "r_os": 1.65,
+    "r_bas": 2.705,
+    "r_haut": 3.505,
+    "hauteur_cm": 0.8,
+    "limite_basse": [
+     "os bras.L analytique (joue_laterale)"
+    ],
+    "limite_haute": [
+     "silhouette"
+    ],
+    "distance_joue_a_r_bas_cm": 0.3504,
+    "dans_les_24": true,
+    "deficit_pile_dr_cm": 0.01,
+    "deficit_cible_marge_cm": 0.06,
+    "distance_a_la_joue_si_pile_dr_cm": 0.3437,
+    "r_requis_pile_dr": 2.695,
+    "distance_a_la_joue_si_pile_dr_plus_marge_cm": 0.31,
+    "r_requis_pile_dr_plus_marge": 2.645
+   },
+   {
+    "phi": 222.75,
+    "r_os": 1.6,
+    "r_bas": 2.735,
+    "r_haut": 3.505,
+    "hauteur_cm": 0.77,
+    "limite_basse": [
+     "os bras.L analytique (joue_laterale)"
+    ],
+    "limite_haute": [
+     "silhouette"
+    ],
+    "distance_joue_a_r_bas_cm": 0.3533,
+    "dans_les_24": true,
+    "deficit_pile_dr_cm": 0.04,
+    "deficit_cible_marge_cm": 0.09,
+    "distance_a_la_joue_si_pile_dr_cm": 0.3266,
+    "r_requis_pile_dr": 2.695,
+    "distance_a_la_joue_si_pile_dr_plus_marge_cm": 0.2933,
+    "r_requis_pile_dr_plus_marge": 2.645
+   },
+   {
+    "phi": 223.3125,
+    "r_os": 1.6,
+    "r_bas": 2.76,
+    "r_haut": 3.505,
+    "hauteur_cm": 0.745,
+    "limite_basse": [
+     "os bras.L analytique (joue_laterale)"
+    ],
+    "limite_haute": [
+     "silhouette"
+    ],
+    "distance_joue_a_r_bas_cm": 0.3523,
+    "dans_les_24": true,
+    "deficit_pile_dr_cm": 0.065,
+    "deficit_cible_marge_cm": 0.115,
+    "distance_a_la_joue_si_pile_dr_cm": 0.3093,
+    "r_requis_pile_dr": 2.695,
+    "distance_a_la_joue_si_pile_dr_plus_marge_cm": 0.2764,
+    "r_requis_pile_dr_plus_marge": 2.645
+   },
+   {
+    "phi": 223.875,
+    "r_os": 1.6,
+    "r_bas": 2.785,
+    "r_haut": 3.505,
+    "hauteur_cm": 0.72,
+    "limite_basse": [
+     "os bras.L analytique (joue_laterale)"
+    ],
+    "limite_haute": [
+     "silhouette"
+    ],
+    "distance_joue_a_r_bas_cm": 0.3508,
+    "dans_les_24": true,
+    "deficit_pile_dr_cm": 0.09,
+    "deficit_cible_marge_cm": 0.14,
+    "distance_a_la_joue_si_pile_dr_cm": 0.2919,
+    "r_requis_pile_dr": 2.695,
+    "distance_a_la_joue_si_pile_dr_plus_marge_cm": 0.2593,
+    "r_requis_pile_dr_plus_marge": 2.645
+   },
+   {
+    "phi": 224.4375,
+    "r_os": 1.6,
+    "r_bas": 2.815,
+    "r_haut": 3.51,
+    "hauteur_cm": 0.695,
+    "limite_basse": [
+     "os bras.L analytique (joue_laterale)"
+    ],
+    "limite_haute": [
+     "silhouette"
+    ],
+    "distance_joue_a_r_bas_cm": 0.3521,
+    "dans_les_24": true,
+    "deficit_pile_dr_cm": 0.115,
+    "deficit_cible_marge_cm": 0.165,
+    "distance_a_la_joue_si_pile_dr_cm": 0.2776,
+    "r_requis_pile_dr": 2.7,
+    "distance_a_la_joue_si_pile_dr_plus_marge_cm": 0.2454,
+    "r_requis_pile_dr_plus_marge": 2.65
+   },
+   {
+    "phi": 225.0,
+    "r_os": 1.6,
+    "r_bas": 2.845,
+    "r_haut": 3.51,
+    "hauteur_cm": 0.665,
+    "limite_basse": [
+     "os bras.L analytique (joue_laterale)"
+    ],
+    "limite_haute": [
+     "silhouette"
+    ],
+    "distance_joue_a_r_bas_cm": 0.3532,
+    "dans_les_24": true,
+    "deficit_pile_dr_cm": 0.145,
+    "deficit_cible_marge_cm": 0.195,
+    "distance_a_la_joue_si_pile_dr_cm": 0.2598,
+    "r_requis_pile_dr": 2.7,
+    "distance_a_la_joue_si_pile_dr_plus_marge_cm": 0.228,
+    "r_requis_pile_dr_plus_marge": 2.65
+   },
+   {
+    "phi": 225.5625,
+    "r_os": 1.55,
+    "r_bas": 2.865,
+    "r_haut": 3.51,
+    "hauteur_cm": 0.645,
+    "limite_basse": [
+     "os bras.L analytique (joue_laterale)"
+    ],
+    "limite_haute": [
+     "silhouette"
+    ],
+    "distance_joue_a_r_bas_cm": 0.3502,
+    "dans_les_24": true,
+    "deficit_pile_dr_cm": 0.165,
+    "deficit_cible_marge_cm": 0.215,
+    "distance_a_la_joue_si_pile_dr_cm": 0.2419,
+    "r_requis_pile_dr": 2.7,
+    "distance_a_la_joue_si_pile_dr_plus_marge_cm": 0.2104,
+    "r_requis_pile_dr_plus_marge": 2.65
+   },
+   {
+    "phi": 226.125,
+    "r_os": 1.55,
+    "r_bas": 2.885,
+    "r_haut": 3.515,
+    "hauteur_cm": 0.63,
+    "limite_basse": [
+     "os bras.L analytique (joue_laterale)"
+    ],
+    "limite_haute": [
+     "silhouette"
+    ],
+    "distance_joue_a_r_bas_cm": 0.3501,
+    "dans_les_24": true,
+    "deficit_pile_dr_cm": 0.18,
+    "deficit_cible_marge_cm": 0.23,
+    "distance_a_la_joue_si_pile_dr_cm": 0.227,
+    "r_requis_pile_dr": 2.705,
+    "distance_a_la_joue_si_pile_dr_plus_marge_cm": 0.1959,
+    "r_requis_pile_dr_plus_marge": 2.655
+   },
+   {
+    "phi": 226.6875,
+    "r_os": 1.55,
+    "r_bas": 2.905,
+    "r_haut": 3.52,
+    "hauteur_cm": 0.615,
+    "limite_basse": [
+     "os bras.L analytique (joue_laterale)"
+    ],
+    "limite_haute": [
+     "silhouette"
+    ],
+    "distance_joue_a_r_bas_cm": 0.353,
+    "dans_les_24": true,
+    "deficit_pile_dr_cm": 0.195,
+    "deficit_cible_marge_cm": 0.245,
+    "distance_a_la_joue_si_pile_dr_cm": 0.2118,
+    "r_requis_pile_dr": 2.71,
+    "distance_a_la_joue_si_pile_dr_plus_marge_cm": 0.1811,
+    "r_requis_pile_dr_plus_marge": 2.66
+   },
+   {
+    "phi": 227.25,
+    "r_os": 1.55,
+    "r_bas": 2.915,
+    "r_haut": 3.525,
+    "hauteur_cm": 0.61,
+    "limite_basse": [
+     "os bras.L analytique (joue_laterale)"
+    ],
+    "limite_haute": [
+     "silhouette"
+    ],
+    "distance_joue_a_r_bas_cm": 0.3503,
+    "dans_les_24": true,
+    "deficit_pile_dr_cm": 0.2,
+    "deficit_cible_marge_cm": 0.25,
+    "distance_a_la_joue_si_pile_dr_cm": 0.1964,
+    "r_requis_pile_dr": 2.715,
+    "distance_a_la_joue_si_pile_dr_plus_marge_cm": 0.1661,
+    "r_requis_pile_dr_plus_marge": 2.665
+   },
+   {
+    "phi": 227.8125,
+    "r_os": 1.5,
+    "r_bas": 2.93,
+    "r_haut": 3.53,
+    "hauteur_cm": 0.6,
+    "limite_basse": [
+     "os bras.L analytique (joue_laterale)"
+    ],
+    "limite_haute": [
+     "silhouette"
+    ],
+    "distance_joue_a_r_bas_cm": 0.3543,
+    "dans_les_24": true,
+    "deficit_pile_dr_cm": 0.21,
+    "deficit_cible_marge_cm": 0.26,
+    "distance_a_la_joue_si_pile_dr_cm": 0.1819,
+    "r_requis_pile_dr": 2.72,
+    "distance_a_la_joue_si_pile_dr_plus_marge_cm": 0.1509,
+    "r_requis_pile_dr_plus_marge": 2.67
+   },
+   {
+    "phi": 228.375,
+    "r_os": 1.5,
+    "r_bas": 2.935,
+    "r_haut": 3.535,
+    "hauteur_cm": 0.6,
+    "limite_basse": [
+     "os bras.L analytique (joue_laterale)"
+    ],
+    "limite_haute": [
+     "silhouette"
+    ],
+    "distance_joue_a_r_bas_cm": 0.3516,
+    "dans_les_24": true,
+    "deficit_pile_dr_cm": 0.21,
+    "deficit_cible_marge_cm": 0.26,
+    "distance_a_la_joue_si_pile_dr_cm": 0.1702,
+    "r_requis_pile_dr": 2.725,
+    "distance_a_la_joue_si_pile_dr_plus_marge_cm": 0.1355,
+    "r_requis_pile_dr_plus_marge": 2.675
+   },
+   {
+    "phi": 228.9375,
+    "r_os": 1.5,
+    "r_bas": 2.94,
+    "r_haut": 3.545,
+    "hauteur_cm": 0.605,
+    "limite_basse": [
+     "os bras.L analytique (joue_laterale)"
+    ],
+    "limite_haute": [
+     "silhouette"
+    ],
+    "distance_joue_a_r_bas_cm": 0.3511,
+    "dans_les_24": true,
+    "deficit_pile_dr_cm": 0.205,
+    "deficit_cible_marge_cm": 0.255,
+    "distance_a_la_joue_si_pile_dr_cm": 0.1659,
+    "r_requis_pile_dr": 2.735,
+    "distance_a_la_joue_si_pile_dr_plus_marge_cm": 0.1261,
+    "r_requis_pile_dr_plus_marge": 2.685
+   },
+   {
+    "phi": 229.5,
+    "r_os": 1.5,
+    "r_bas": 2.945,
+    "r_haut": 3.555,
+    "hauteur_cm": 0.61,
+    "limite_basse": [
+     "os bras.L analytique (joue_laterale)"
+    ],
+    "limite_haute": [
+     "silhouette"
+    ],
+    "distance_joue_a_r_bas_cm": 0.3526,
+    "dans_les_24": true,
+    "deficit_pile_dr_cm": 0.2,
+    "deficit_cible_marge_cm": 0.25,
+    "distance_a_la_joue_si_pile_dr_cm": 0.1662,
+    "r_requis_pile_dr": 2.745,
+    "distance_a_la_joue_si_pile_dr_plus_marge_cm": 0.1222,
+    "r_requis_pile_dr_plus_marge": 2.695
+   },
+   {
+    "phi": 230.0625,
+    "r_os": 1.45,
+    "r_bas": 2.945,
+    "r_haut": 3.56,
+    "hauteur_cm": 0.615,
+    "limite_basse": [
+     "os bras.L analytique (joue_laterale)"
+    ],
+    "limite_haute": [
+     "silhouette"
+    ],
+    "distance_joue_a_r_bas_cm": 0.3514,
+    "dans_les_24": true,
+    "deficit_pile_dr_cm": 0.195,
+    "deficit_cible_marge_cm": 0.245,
+    "distance_a_la_joue_si_pile_dr_cm": 0.1663,
+    "r_requis_pile_dr": 2.75,
+    "distance_a_la_joue_si_pile_dr_plus_marge_cm": 0.1198,
+    "r_requis_pile_dr_plus_marge": 2.7
+   },
+   {
+    "phi": 230.625,
+    "r_os": 1.45,
+    "r_bas": 2.945,
+    "r_haut": 3.57,
+    "hauteur_cm": 0.625,
+    "limite_basse": [
+     "os bras.L analytique (joue_laterale)"
+    ],
+    "limite_haute": [
+     "silhouette"
+    ],
+    "distance_joue_a_r_bas_cm": 0.3522,
+    "dans_les_24": true,
+    "deficit_pile_dr_cm": 0.185,
+    "deficit_cible_marge_cm": 0.235,
+    "distance_a_la_joue_si_pile_dr_cm": 0.1752,
+    "r_requis_pile_dr": 2.76,
+    "distance_a_la_joue_si_pile_dr_plus_marge_cm": 0.1275,
+    "r_requis_pile_dr_plus_marge": 2.71
+   },
+   {
+    "phi": 231.1875,
+    "r_os": 1.45,
+    "r_bas": 2.94,
+    "r_haut": 3.585,
+    "hauteur_cm": 0.645,
+    "limite_basse": [
+     "os bras.L analytique (joue_laterale)"
+    ],
+    "limite_haute": [
+     "silhouette"
+    ],
+    "distance_joue_a_r_bas_cm": 0.3501,
+    "dans_les_24": true,
+    "deficit_pile_dr_cm": 0.165,
+    "deficit_cible_marge_cm": 0.215,
+    "distance_a_la_joue_si_pile_dr_cm": 0.1926,
+    "r_requis_pile_dr": 2.775,
+    "distance_a_la_joue_si_pile_dr_plus_marge_cm": 0.1451,
+    "r_requis_pile_dr_plus_marge": 2.725
+   },
+   {
+    "phi": 231.75,
+    "r_os": 1.45,
+    "r_bas": 2.935,
+    "r_haut": 3.595,
+    "hauteur_cm": 0.66,
+    "limite_basse": [
+     "os bras.L analytique (joue_laterale)"
+    ],
+    "limite_haute": [
+     "silhouette"
+    ],
+    "distance_joue_a_r_bas_cm": 0.35,
+    "dans_les_24": true,
+    "deficit_pile_dr_cm": 0.15,
+    "deficit_cible_marge_cm": 0.2,
+    "distance_a_la_joue_si_pile_dr_cm": 0.2082,
+    "r_requis_pile_dr": 2.785,
+    "distance_a_la_joue_si_pile_dr_plus_marge_cm": 0.1617,
+    "r_requis_pile_dr_plus_marge": 2.735
+   },
+   {
+    "phi": 232.3125,
+    "r_os": 1.4,
+    "r_bas": 2.93,
+    "r_haut": 3.605,
+    "hauteur_cm": 0.675,
+    "limite_basse": [
+     "os bras.L analytique (joue_laterale)"
+    ],
+    "limite_haute": [
+     "silhouette"
+    ],
+    "distance_joue_a_r_bas_cm": 0.3519,
+    "dans_les_24": true,
+    "deficit_pile_dr_cm": 0.135,
+    "deficit_cible_marge_cm": 0.185,
+    "distance_a_la_joue_si_pile_dr_cm": 0.2263,
+    "r_requis_pile_dr": 2.795,
+    "distance_a_la_joue_si_pile_dr_plus_marge_cm": 0.1811,
+    "r_requis_pile_dr_plus_marge": 2.745
+   },
+   {
+    "phi": 232.875,
+    "r_os": 1.4,
+    "r_bas": 2.92,
+    "r_haut": 3.62,
+    "hauteur_cm": 0.7,
+    "limite_basse": [
+     "os bras.L analytique (joue_laterale)"
+    ],
+    "limite_haute": [
+     "silhouette"
+    ],
+    "distance_joue_a_r_bas_cm": 0.351,
+    "dans_les_24": true,
+    "deficit_pile_dr_cm": 0.11,
+    "deficit_cible_marge_cm": 0.16,
+    "distance_a_la_joue_si_pile_dr_cm": 0.2507,
+    "r_requis_pile_dr": 2.81,
+    "distance_a_la_joue_si_pile_dr_plus_marge_cm": 0.2067,
+    "r_requis_pile_dr_plus_marge": 2.76
+   },
+   {
+    "phi": 233.4375,
+    "r_os": 1.4,
+    "r_bas": 2.91,
+    "r_haut": 3.635,
+    "hauteur_cm": 0.725,
+    "limite_basse": [
+     "os bras.L analytique (joue_laterale)"
+    ],
+    "limite_haute": [
+     "silhouette"
+    ],
+    "distance_joue_a_r_bas_cm": 0.3521,
+    "dans_les_24": true,
+    "deficit_pile_dr_cm": 0.085,
+    "deficit_cible_marge_cm": 0.135,
+    "distance_a_la_joue_si_pile_dr_cm": 0.2763,
+    "r_requis_pile_dr": 2.825,
+    "distance_a_la_joue_si_pile_dr_plus_marge_cm": 0.2336,
+    "r_requis_pile_dr_plus_marge": 2.775
+   },
+   {
+    "phi": 234.0,
+    "r_os": 1.4,
+    "r_bas": 2.895,
+    "r_haut": 3.65,
+    "hauteur_cm": 0.755,
+    "limite_basse": [
+     "os bras.L analytique (joue_laterale)"
+    ],
+    "limite_haute": [
+     "silhouette"
+    ],
+    "distance_joue_a_r_bas_cm": 0.3507,
+    "dans_les_24": true,
+    "deficit_pile_dr_cm": 0.055,
+    "deficit_cible_marge_cm": 0.105,
+    "distance_a_la_joue_si_pile_dr_cm": 0.303,
+    "r_requis_pile_dr": 2.84,
+    "distance_a_la_joue_si_pile_dr_plus_marge_cm": 0.2612,
+    "r_requis_pile_dr_plus_marge": 2.79
+   },
+   {
+    "phi": 234.5625,
+    "r_os": 1.4,
+    "r_bas": 2.88,
+    "r_haut": 3.665,
+    "hauteur_cm": 0.785,
+    "limite_basse": [
+     "os bras.L analytique (joue_laterale)"
+    ],
+    "limite_haute": [
+     "silhouette"
+    ],
+    "distance_joue_a_r_bas_cm": 0.3515,
+    "dans_les_24": true,
+    "deficit_pile_dr_cm": 0.025,
+    "deficit_cible_marge_cm": 0.075,
+    "distance_a_la_joue_si_pile_dr_cm": 0.3304,
+    "r_requis_pile_dr": 2.855,
+    "distance_a_la_joue_si_pile_dr_plus_marge_cm": 0.2893,
+    "r_requis_pile_dr_plus_marge": 2.805
+   },
+   {
+    "phi": 235.125,
+    "r_os": 1.35,
+    "r_bas": 2.86,
+    "r_haut": 3.68,
+    "hauteur_cm": 0.82,
+    "limite_basse": [
+     "champ os bras.L",
+     "os bras.L analytique (joue_laterale)"
+    ],
+    "limite_haute": [
+     "silhouette"
+    ],
+    "distance_joue_a_r_bas_cm": 0.3502,
+    "dans_les_24": true,
+    "deficit_pile_dr_cm": 0.0,
+    "deficit_cible_marge_cm": 0.04,
+    "distance_a_la_joue_si_pile_dr_cm": 0.3584,
+    "r_requis_pile_dr": 2.87,
+    "distance_a_la_joue_si_pile_dr_plus_marge_cm": 0.3174,
+    "r_requis_pile_dr_plus_marge": 2.82
+   },
+   {
+    "phi": 235.6875,
+    "r_os": 1.35,
+    "r_bas": 2.845,
+    "r_haut": 3.7,
+    "hauteur_cm": 0.855,
+    "limite_basse": [
+     "os bras.L analytique (joue_laterale)"
+    ],
+    "limite_haute": [
+     "silhouette"
+    ],
+    "distance_joue_a_r_bas_cm": 0.3537,
+    "dans_les_24": false,
+    "deficit_pile_dr_cm": 0.0,
+    "deficit_cible_marge_cm": 0.005,
+    "distance_a_la_joue_si_pile_dr_cm": 0.3908,
+    "r_requis_pile_dr": 2.89,
+    "distance_a_la_joue_si_pile_dr_plus_marge_cm": 0.3496,
+    "r_requis_pile_dr_plus_marge": 2.84
+   },
+   {
+    "phi": 236.25,
+    "r_os": 1.35,
+    "r_bas": 2.825,
+    "r_haut": 3.72,
+    "hauteur_cm": 0.895,
+    "limite_basse": [
+     "champ os bras.L",
+     "os bras.L analytique (joue_laterale)"
+    ],
+    "limite_haute": [
+     "silhouette"
+    ],
+    "distance_joue_a_r_bas_cm": 0.3527,
+    "dans_les_24": false,
+    "deficit_pile_dr_cm": 0.0,
+    "deficit_cible_marge_cm": 0.0,
+    "distance_a_la_joue_si_pile_dr_cm": 0.4233,
+    "r_requis_pile_dr": 2.91,
+    "distance_a_la_joue_si_pile_dr_plus_marge_cm": 0.3818,
+    "r_requis_pile_dr_plus_marge": 2.86
+   }
+  ],
+  "hauteur_min_sur_les_24_cm": 0.6,
+  "hauteur_max_sur_les_24_cm": 0.82,
+  "deficit_max_pile_dr_cm": 0.21,
+  "deficit_max_cible_cm": 0.26,
+  "rayons_qui_logent_pile_dr": 1,
+  "pire": {
+   "phi": 227.8125,
+   "r_os": 1.5,
+   "r_bas": 2.93,
+   "r_haut": 3.53,
+   "hauteur_cm": 0.6,
+   "limite_basse": [
+    "os bras.L analytique (joue_laterale)"
+   ],
+   "limite_haute": [
+    "silhouette"
+   ],
+   "distance_joue_a_r_bas_cm": 0.3543,
+   "dans_les_24": true,
+   "deficit_pile_dr_cm": 0.21,
+   "deficit_cible_marge_cm": 0.26,
+   "distance_a_la_joue_si_pile_dr_cm": 0.1819,
+   "r_requis_pile_dr": 2.72,
+   "distance_a_la_joue_si_pile_dr_plus_marge_cm": 0.1509,
+   "r_requis_pile_dr_plus_marge": 2.67
+  },
+  "limites_basses": [
+   "champ os bras.L",
+   "os bras.L analytique (joue_laterale)"
+  ],
+  "limites_hautes": [
+   "silhouette"
+  ],
+  "distance_joue_min_requise_pile_dr_cm": 0.1659,
+  "distance_joue_min_requise_cible_cm": 0.1198
+ },
+ "table_psi": {
+  "psi_deg": [
+   -186.75,
+   48.0
+  ],
+  "pas_deg": 0.25,
+  "hors_grille_dans_bras_L": 0
+ },
+ "coupe_poche": {
+  "points_section_fautifs": 17,
+  "sur": 369,
+  "peau_min_cm": -0.024,
+  "fautifs": [
+   {
+    "phi": 225.5625,
+    "r": 3.3,
+    "rang_dans_la_pile_cm": 0.4,
+    "beta_deg": [
+     0.0,
+     5.25
+    ],
+    "peau_min_cm": 0.014
+   },
+   {
+    "phi": 226.125,
+    "r": 3.3,
+    "rang_dans_la_pile_cm": 0.4,
+    "beta_deg": [
+     0.0,
+     4.75
+    ],
+    "peau_min_cm": 0.0184
+   },
+   {
+    "phi": 226.6875,
+    "r": 3.3,
+    "rang_dans_la_pile_cm": 0.35,
+    "beta_deg": [
+     0.0,
+     4.25
+    ],
+    "peau_min_cm": 0.0234
+   },
+   {
+    "phi": 226.6875,
+    "r": 3.35,
+    "rang_dans_la_pile_cm": 0.4,
+    "beta_deg": [
+     0.0,
+     9.25
+    ],
+    "peau_min_cm": -0.024
+   },
+   {
+    "phi": 227.25,
+    "r": 3.3,
+    "rang_dans_la_pile_cm": 0.35,
+    "beta_deg": [
+     0.0,
+     3.75
+    ],
+    "peau_min_cm": 0.0286
+   },
+   {
+    "phi": 227.25,
+    "r": 3.35,
+    "rang_dans_la_pile_cm": 0.4,
+    "beta_deg": [
+     0.0,
+     8.75
+    ],
+    "peau_min_cm": -0.0185
+   },
+   {
+    "phi": 227.8125,
+    "r": 3.3,
+    "rang_dans_la_pile_cm": 0.35,
+    "beta_deg": [
+     0.0,
+     3.25
+    ],
+    "peau_min_cm": 0.0344
+   },
+   {
+    "phi": 227.8125,
+    "r": 3.35,
+    "rang_dans_la_pile_cm": 0.4,
+    "beta_deg": [
+     0.0,
+     8.25
+    ],
+    "peau_min_cm": -0.0126
+   },
+   {
+    "phi": 228.375,
+    "r": 3.3,
+    "rang_dans_la_pile_cm": 0.35,
+    "beta_deg": [
+     0.0,
+     2.25
+    ],
+    "peau_min_cm": 0.0405
+   },
+   {
+    "phi": 228.375,
+    "r": 3.35,
+    "rang_dans_la_pile_cm": 0.4,
+    "beta_deg": [
+     0.0,
+     7.75
+    ],
+    "peau_min_cm": -0.0063
+   },
+   {
+    "phi": 228.9375,
+    "r": 3.3,
+    "rang_dans_la_pile_cm": 0.35,
+    "beta_deg": [
+     0.0,
+     0.5
+    ],
+    "peau_min_cm": 0.0476
+   },
+   {
+    "phi": 228.9375,
+    "r": 3.35,
+    "rang_dans_la_pile_cm": 0.4,
+    "beta_deg": [
+     0.0,
+     7.25
+    ],
+    "peau_min_cm": 0.0006
+   },
+   {
+    "phi": 229.5,
+    "r": 3.35,
+    "rang_dans_la_pile_cm": 0.4,
+    "beta_deg": [
+     0.0,
+     6.5
+    ],
+    "peau_min_cm": 0.0079
+   },
+   {
+    "phi": 230.0625,
+    "r": 3.35,
+    "rang_dans_la_pile_cm": 0.4,
+    "beta_deg": [
+     0.0,
+     5.75
+    ],
+    "peau_min_cm": 0.0165
+   },
+   {
+    "phi": 230.625,
+    "r": 3.35,
+    "rang_dans_la_pile_cm": 0.4,
+    "beta_deg": [
+     0.0,
+     5.0
+    ],
+    "peau_min_cm": 0.0251
+   },
+   {
+    "phi": 231.1875,
+    "r": 3.35,
+    "rang_dans_la_pile_cm": 0.4,
+    "beta_deg": [
+     0.0,
+     3.5
+    ],
+    "peau_min_cm": 0.0349
+   },
+   {
+    "phi": 231.75,
+    "r": 3.35,
+    "rang_dans_la_pile_cm": 0.4,
+    "beta_deg": [
+     0.0,
+     1.25
+    ],
+    "peau_min_cm": 0.0447
+   }
+  ]
+ },
+ "coupe_lames": {
+  "peau_min_cm": -0.024,
+  "positions_fautives": [
+   {
+    "flexion_deg": -1.0,
+    "lame": 1,
+    "points": 366,
+    "peau_min_cm": -0.024
+   },
+   {
+    "flexion_deg": -1.0,
+    "lame": 2,
+    "points": 366,
+    "peau_min_cm": -0.024
+   },
+   {
+    "flexion_deg": -1.0,
+    "lame": 3,
+    "points": 366,
+    "peau_min_cm": -0.024
+   },
+   {
+    "flexion_deg": -1.0,
+    "lame": 4,
+    "points": 366,
+    "peau_min_cm": -0.024
+   },
+   {
+    "flexion_deg": 0.0,
+    "lame": 1,
+    "points": 299,
+    "peau_min_cm": -0.0207
+   },
+   {
+    "flexion_deg": 0.0,
+    "lame": 2,
+    "points": 299,
+    "peau_min_cm": -0.0207
+   },
+   {
+    "flexion_deg": 0.0,
+    "lame": 3,
+    "points": 299,
+    "peau_min_cm": -0.0207
+   },
+   {
+    "flexion_deg": 0.0,
+    "lame": 4,
+    "points": 299,
+    "peau_min_cm": -0.0207
+   },
+   {
+    "flexion_deg": 1.0,
+    "lame": 1,
+    "points": 237,
+    "peau_min_cm": -0.0158
+   },
+   {
+    "flexion_deg": 1.0,
+    "lame": 2,
+    "points": 237,
+    "peau_min_cm": -0.0158
+   },
+   {
+    "flexion_deg": 1.0,
+    "lame": 3,
+    "points": 237,
+    "peau_min_cm": -0.0158
+   },
+   {
+    "flexion_deg": 1.0,
+    "lame": 4,
+    "points": 237,
+    "peau_min_cm": -0.0158
+   },
+   {
+    "flexion_deg": 2.0,
+    "lame": 1,
+    "points": 179,
+    "peau_min_cm": -0.01
+   },
+   {
+    "flexion_deg": 2.0,
+    "lame": 2,
+    "points": 179,
+    "peau_min_cm": -0.01
+   },
+   {
+    "flexion_deg": 2.0,
+    "lame": 3,
+    "points": 179,
+    "peau_min_cm": -0.01
+   },
+   {
+    "flexion_deg": 2.0,
+    "lame": 4,
+    "points": 179,
+    "peau_min_cm": -0.01
+   },
+   {
+    "flexion_deg": 3.0,
+    "lame": 1,
+    "points": 126,
+    "peau_min_cm": -0.0028
+   },
+   {
+    "flexion_deg": 3.0,
+    "lame": 2,
+    "points": 126,
+    "peau_min_cm": -0.0028
+   },
+   {
+    "flexion_deg": 3.0,
+    "lame": 3,
+    "points": 126,
+    "peau_min_cm": -0.0028
+   },
+   {
+    "flexion_deg": 3.0,
+    "lame": 4,
+    "points": 126,
+    "peau_min_cm": -0.0028
+   },
+   {
+    "flexion_deg": 4.0,
+    "lame": 1,
+    "points": 84,
+    "peau_min_cm": 0.0056
+   },
+   {
+    "flexion_deg": 4.0,
+    "lame": 2,
+    "points": 84,
+    "peau_min_cm": 0.0056
+   },
+   {
+    "flexion_deg": 4.0,
+    "lame": 3,
+    "points": 84,
+    "peau_min_cm": 0.0056
+   },
+   {
+    "flexion_deg": 4.0,
+    "lame": 4,
+    "points": 84,
+    "peau_min_cm": 0.0056
+   },
+   {
+    "flexion_deg": 5.0,
+    "lame": 1,
+    "points": 53,
+    "peau_min_cm": 0.0147
+   },
+   {
+    "flexion_deg": 5.0,
+    "lame": 2,
+    "points": 53,
+    "peau_min_cm": 0.0147
+   },
+   {
+    "flexion_deg": 5.0,
+    "lame": 3,
+    "points": 53,
+    "peau_min_cm": 0.0147
+   },
+   {
+    "flexion_deg": 5.0,
+    "lame": 4,
+    "points": 53,
+    "peau_min_cm": 0.0147
+   },
+   {
+    "flexion_deg": 6.0,
+    "lame": 1,
+    "points": 30,
+    "peau_min_cm": 0.0244
+   },
+   {
+    "flexion_deg": 6.0,
+    "lame": 2,
+    "points": 30,
+    "peau_min_cm": 0.0244
+   },
+   {
+    "flexion_deg": 6.0,
+    "lame": 3,
+    "points": 30,
+    "peau_min_cm": 0.0244
+   },
+   {
+    "flexion_deg": 6.0,
+    "lame": 4,
+    "points": 30,
+    "peau_min_cm": 0.0244
+   },
+   {
+    "flexion_deg": 7.0,
+    "lame": 1,
+    "points": 12,
+    "peau_min_cm": 0.0346
+   },
+   {
+    "flexion_deg": 7.0,
+    "lame": 2,
+    "points": 12,
+    "peau_min_cm": 0.0346
+   },
+   {
+    "flexion_deg": 7.0,
+    "lame": 3,
+    "points": 12,
+    "peau_min_cm": 0.0346
+   },
+   {
+    "flexion_deg": 7.0,
+    "lame": 4,
+    "points": 12,
+    "peau_min_cm": 0.0346
+   },
+   {
+    "flexion_deg": 8.0,
+    "lame": 1,
+    "points": 2,
+    "peau_min_cm": 0.0456
+   },
+   {
+    "flexion_deg": 8.0,
+    "lame": 2,
+    "points": 2,
+    "peau_min_cm": 0.0456
+   },
+   {
+    "flexion_deg": 8.0,
+    "lame": 3,
+    "points": 2,
+    "peau_min_cm": 0.0456
+   },
+   {
+    "flexion_deg": 8.0,
+    "lame": 4,
+    "points": 2,
+    "peau_min_cm": 0.0456
+   }
+  ],
+  "nb_positions_fautives": 40
+ },
+ "couloir_deux_conditions": {
+  "rayons": [
+   {
+    "phi": 213.75,
+    "dans_les_24": false,
+    "r_bas": 2.395,
+    "r_haut_silhouette": 3.52,
+    "r_haut_peau_bras_moins_0_05": 3.52,
+    "hauteur_silhouette_cm": 1.125,
+    "hauteur_deux_conditions_cm": 1.125,
+    "limite_haute": "silhouette avant-bras",
+    "peau_bras_au_r_haut_silhouette_cm": 0.3612,
+    "deficit_pile_cm": 0.0,
+    "deficit_pile_dr_cm": 0.0,
+    "deficit_cible_cm": 0.0
+   },
+   {
+    "phi": 214.3125,
+    "dans_les_24": false,
+    "r_bas": 2.415,
+    "r_haut_silhouette": 3.515,
+    "r_haut_peau_bras_moins_0_05": 3.515,
+    "hauteur_silhouette_cm": 1.1,
+    "hauteur_deux_conditions_cm": 1.1,
+    "limite_haute": "silhouette avant-bras",
+    "peau_bras_au_r_haut_silhouette_cm": 0.2746,
+    "deficit_pile_cm": 0.0,
+    "deficit_pile_dr_cm": 0.0,
+    "deficit_cible_cm": 0.0
+   },
+   {
+    "phi": 214.875,
+    "dans_les_24": false,
+    "r_bas": 2.43,
+    "r_haut_silhouette": 3.515,
+    "r_haut_peau_bras_moins_0_05": 3.115,
+    "hauteur_silhouette_cm": 1.085,
+    "hauteur_deux_conditions_cm": 0.685,
+    "limite_haute": "peau du bras - 0,05",
+    "peau_bras_au_r_haut_silhouette_cm": 0.1776,
+    "deficit_pile_cm": 0.0,
+    "deficit_pile_dr_cm": 0.125,
+    "deficit_cible_cm": 0.175
+   },
+   {
+    "phi": 215.4375,
+    "dans_les_24": false,
+    "r_bas": 2.45,
+    "r_haut_silhouette": 3.515,
+    "r_haut_peau_bras_moins_0_05": 3.1,
+    "hauteur_silhouette_cm": 1.065,
+    "hauteur_deux_conditions_cm": 0.65,
+    "limite_haute": "peau du bras - 0,05",
+    "peau_bras_au_r_haut_silhouette_cm": 0.1145,
+    "deficit_pile_cm": 0.0,
+    "deficit_pile_dr_cm": 0.16,
+    "deficit_cible_cm": 0.21
+   },
+   {
+    "phi": 216.0,
+    "dans_les_24": false,
+    "r_bas": 2.47,
+    "r_haut_silhouette": 3.51,
+    "r_haut_peau_bras_moins_0_05": 3.09,
+    "hauteur_silhouette_cm": 1.04,
+    "hauteur_deux_conditions_cm": 0.62,
+    "limite_haute": "peau du bras - 0,05",
+    "peau_bras_au_r_haut_silhouette_cm": -0.2317,
+    "deficit_pile_cm": 0.0,
+    "deficit_pile_dr_cm": 0.19,
+    "deficit_cible_cm": 0.24
+   },
+   {
+    "phi": 216.5625,
+    "dans_les_24": false,
+    "r_bas": 2.485,
+    "r_haut_silhouette": 3.51,
+    "r_haut_peau_bras_moins_0_05": 3.085,
+    "hauteur_silhouette_cm": 1.025,
+    "hauteur_deux_conditions_cm": 0.6,
+    "limite_haute": "peau du bras - 0,05",
+    "peau_bras_au_r_haut_silhouette_cm": -0.2305,
+    "deficit_pile_cm": 0.0,
+    "deficit_pile_dr_cm": 0.21,
+    "deficit_cible_cm": 0.26
+   },
+   {
+    "phi": 217.125,
+    "dans_les_24": false,
+    "r_bas": 2.505,
+    "r_haut_silhouette": 3.51,
+    "r_haut_peau_bras_moins_0_05": 3.09,
+    "hauteur_silhouette_cm": 1.005,
+    "hauteur_deux_conditions_cm": 0.585,
+    "limite_haute": "peau du bras - 0,05",
+    "peau_bras_au_r_haut_silhouette_cm": -0.2294,
+    "deficit_pile_cm": 0.0,
+    "deficit_pile_dr_cm": 0.225,
+    "deficit_cible_cm": 0.275
+   },
+   {
+    "phi": 217.6875,
+    "dans_les_24": false,
+    "r_bas": 2.525,
+    "r_haut_silhouette": 3.505,
+    "r_haut_peau_bras_moins_0_05": 3.105,
+    "hauteur_silhouette_cm": 0.98,
+    "hauteur_deux_conditions_cm": 0.58,
+    "limite_haute": "peau du bras - 0,05",
+    "peau_bras_au_r_haut_silhouette_cm": -0.2229,
+    "deficit_pile_cm": 0.0,
+    "deficit_pile_dr_cm": 0.23,
+    "deficit_cible_cm": 0.28
+   },
+   {
+    "phi": 218.25,
+    "dans_les_24": false,
+    "r_bas": 2.545,
+    "r_haut_silhouette": 3.505,
+    "r_haut_peau_bras_moins_0_05": 3.125,
+    "hauteur_silhouette_cm": 0.96,
+    "hauteur_deux_conditions_cm": 0.58,
+    "limite_haute": "peau du bras - 0,05",
+    "peau_bras_au_r_haut_silhouette_cm": -0.2213,
+    "deficit_pile_cm": 0.0,
+    "deficit_pile_dr_cm": 0.23,
+    "deficit_cible_cm": 0.28
+   },
+   {
+    "phi": 218.8125,
+    "dans_les_24": false,
+    "r_bas": 2.565,
+    "r_haut_silhouette": 3.505,
+    "r_haut_peau_bras_moins_0_05": 3.14,
+    "hauteur_silhouette_cm": 0.94,
+    "hauteur_deux_conditions_cm": 0.575,
+    "limite_haute": "peau du bras - 0,05",
+    "peau_bras_au_r_haut_silhouette_cm": -0.2193,
+    "deficit_pile_cm": 0.0,
+    "deficit_pile_dr_cm": 0.235,
+    "deficit_cible_cm": 0.285
+   },
+   {
+    "phi": 219.375,
+    "dans_les_24": false,
+    "r_bas": 2.59,
+    "r_haut_silhouette": 3.505,
+    "r_haut_peau_bras_moins_0_05": 3.155,
+    "hauteur_silhouette_cm": 0.915,
+    "hauteur_deux_conditions_cm": 0.565,
+    "limite_haute": "peau du bras - 0,05",
+    "peau_bras_au_r_haut_silhouette_cm": -0.2171,
+    "deficit_pile_cm": 0.0,
+    "deficit_pile_dr_cm": 0.245,
+    "deficit_cible_cm": 0.295
+   },
+   {
+    "phi": 219.9375,
+    "dans_les_24": false,
+    "r_bas": 2.61,
+    "r_haut_silhouette": 3.505,
+    "r_haut_peau_bras_moins_0_05": 3.175,
+    "hauteur_silhouette_cm": 0.895,
+    "hauteur_deux_conditions_cm": 0.565,
+    "limite_haute": "peau du bras - 0,05",
+    "peau_bras_au_r_haut_silhouette_cm": -0.0083,
+    "deficit_pile_cm": 0.0,
+    "deficit_pile_dr_cm": 0.245,
+    "deficit_cible_cm": 0.295
+   },
+   {
+    "phi": 220.5,
+    "dans_les_24": false,
+    "r_bas": 2.635,
+    "r_haut_silhouette": 3.505,
+    "r_haut_peau_bras_moins_0_05": 3.19,
+    "hauteur_silhouette_cm": 0.87,
+    "hauteur_deux_conditions_cm": 0.555,
+    "limite_haute": "peau du bras - 0,05",
+    "peau_bras_au_r_haut_silhouette_cm": -0.0224,
+    "deficit_pile_cm": 0.0,
+    "deficit_pile_dr_cm": 0.255,
+    "deficit_cible_cm": 0.305
+   },
+   {
+    "phi": 221.0625,
+    "dans_les_24": false,
+    "r_bas": 2.66,
+    "r_haut_silhouette": 3.505,
+    "r_haut_peau_bras_moins_0_05": 3.21,
+    "hauteur_silhouette_cm": 0.845,
+    "hauteur_deux_conditions_cm": 0.55,
+    "limite_haute": "peau du bras - 0,05",
+    "peau_bras_au_r_haut_silhouette_cm": -0.04,
+    "deficit_pile_cm": 0.0,
+    "deficit_pile_dr_cm": 0.26,
+    "deficit_cible_cm": 0.31
+   },
+   {
+    "phi": 221.625,
+    "dans_les_24": false,
+    "r_bas": 2.68,
+    "r_haut_silhouette": 3.505,
+    "r_haut_peau_bras_moins_0_05": 3.225,
+    "hauteur_silhouette_cm": 0.825,
+    "hauteur_deux_conditions_cm": 0.545,
+    "limite_haute": "peau du bras - 0,05",
+    "peau_bras_au_r_haut_silhouette_cm": -0.0522,
+    "deficit_pile_cm": 0.0,
+    "deficit_pile_dr_cm": 0.265,
+    "deficit_cible_cm": 0.315
+   },
+   {
+    "phi": 222.1875,
+    "dans_les_24": true,
+    "r_bas": 2.705,
+    "r_haut_silhouette": 3.505,
+    "r_haut_peau_bras_moins_0_05": 3.24,
+    "hauteur_silhouette_cm": 0.8,
+    "hauteur_deux_conditions_cm": 0.535,
+    "limite_haute": "peau du bras - 0,05",
+    "peau_bras_au_r_haut_silhouette_cm": -0.0673,
+    "deficit_pile_cm": 0.0,
+    "deficit_pile_dr_cm": 0.275,
+    "deficit_cible_cm": 0.325
+   },
+   {
+    "phi": 222.75,
+    "dans_les_24": true,
+    "r_bas": 2.735,
+    "r_haut_silhouette": 3.505,
+    "r_haut_peau_bras_moins_0_05": 3.245,
+    "hauteur_silhouette_cm": 0.77,
+    "hauteur_deux_conditions_cm": 0.51,
+    "limite_haute": "peau du bras - 0,05",
+    "peau_bras_au_r_haut_silhouette_cm": -0.0802,
+    "deficit_pile_cm": 0.0,
+    "deficit_pile_dr_cm": 0.3,
+    "deficit_cible_cm": 0.35
+   },
+   {
+    "phi": 223.3125,
+    "dans_les_24": true,
+    "r_bas": 2.76,
+    "r_haut_silhouette": 3.505,
+    "r_haut_peau_bras_moins_0_05": 3.245,
+    "hauteur_silhouette_cm": 0.745,
+    "hauteur_deux_conditions_cm": 0.485,
+    "limite_haute": "peau du bras - 0,05",
+    "peau_bras_au_r_haut_silhouette_cm": -0.0951,
+    "deficit_pile_cm": 0.0,
+    "deficit_pile_dr_cm": 0.325,
+    "deficit_cible_cm": 0.375
+   },
+   {
+    "phi": 223.875,
+    "dans_les_24": true,
+    "r_bas": 2.785,
+    "r_haut_silhouette": 3.505,
+    "r_haut_peau_bras_moins_0_05": 3.25,
+    "hauteur_silhouette_cm": 0.72,
+    "hauteur_deux_conditions_cm": 0.465,
+    "limite_haute": "peau du bras - 0,05",
+    "peau_bras_au_r_haut_silhouette_cm": -0.1067,
+    "deficit_pile_cm": 0.0,
+    "deficit_pile_dr_cm": 0.345,
+    "deficit_cible_cm": 0.395
+   },
+   {
+    "phi": 224.4375,
+    "dans_les_24": true,
+    "r_bas": 2.815,
+    "r_haut_silhouette": 3.51,
+    "r_haut_peau_bras_moins_0_05": 3.25,
+    "hauteur_silhouette_cm": 0.695,
+    "hauteur_deux_conditions_cm": 0.435,
+    "limite_haute": "peau du bras - 0,05",
+    "peau_bras_au_r_haut_silhouette_cm": -0.1196,
+    "deficit_pile_cm": 0.005,
+    "deficit_pile_dr_cm": 0.375,
+    "deficit_cible_cm": 0.425
+   },
+   {
+    "phi": 225.0,
+    "dans_les_24": true,
+    "r_bas": 2.845,
+    "r_haut_silhouette": 3.51,
+    "r_haut_peau_bras_moins_0_05": 3.255,
+    "hauteur_silhouette_cm": 0.665,
+    "hauteur_deux_conditions_cm": 0.41,
+    "limite_haute": "peau du bras - 0,05",
+    "peau_bras_au_r_haut_silhouette_cm": -0.1305,
+    "deficit_pile_cm": 0.03,
+    "deficit_pile_dr_cm": 0.4,
+    "deficit_cible_cm": 0.45
+   },
+   {
+    "phi": 225.5625,
+    "dans_les_24": true,
+    "r_bas": 2.865,
+    "r_haut_silhouette": 3.51,
+    "r_haut_peau_bras_moins_0_05": 3.26,
+    "hauteur_silhouette_cm": 0.645,
+    "hauteur_deux_conditions_cm": 0.395,
+    "limite_haute": "peau du bras - 0,05",
+    "peau_bras_au_r_haut_silhouette_cm": -0.1427,
+    "deficit_pile_cm": 0.045,
+    "deficit_pile_dr_cm": 0.415,
+    "deficit_cible_cm": 0.465
+   },
+   {
+    "phi": 226.125,
+    "dans_les_24": true,
+    "r_bas": 2.885,
+    "r_haut_silhouette": 3.515,
+    "r_haut_peau_bras_moins_0_05": 3.265,
+    "hauteur_silhouette_cm": 0.63,
+    "hauteur_deux_conditions_cm": 0.38,
+    "limite_haute": "peau du bras - 0,05",
+    "peau_bras_au_r_haut_silhouette_cm": -0.1557,
+    "deficit_pile_cm": 0.06,
+    "deficit_pile_dr_cm": 0.43,
+    "deficit_cible_cm": 0.48
+   },
+   {
+    "phi": 226.6875,
+    "dans_les_24": true,
+    "r_bas": 2.905,
+    "r_haut_silhouette": 3.52,
+    "r_haut_peau_bras_moins_0_05": 3.27,
+    "hauteur_silhouette_cm": 0.615,
+    "hauteur_deux_conditions_cm": 0.365,
+    "limite_haute": "peau du bras - 0,05",
+    "peau_bras_au_r_haut_silhouette_cm": -0.1671,
+    "deficit_pile_cm": 0.075,
+    "deficit_pile_dr_cm": 0.445,
+    "deficit_cible_cm": 0.495
+   },
+   {
+    "phi": 227.25,
+    "dans_les_24": true,
+    "r_bas": 2.915,
+    "r_haut_silhouette": 3.525,
+    "r_haut_peau_bras_moins_0_05": 3.275,
+    "hauteur_silhouette_cm": 0.61,
+    "hauteur_deux_conditions_cm": 0.36,
+    "limite_haute": "peau du bras - 0,05",
+    "peau_bras_au_r_haut_silhouette_cm": -0.1743,
+    "deficit_pile_cm": 0.08,
+    "deficit_pile_dr_cm": 0.45,
+    "deficit_cible_cm": 0.5
+   },
+   {
+    "phi": 227.8125,
+    "dans_les_24": true,
+    "r_bas": 2.93,
+    "r_haut_silhouette": 3.53,
+    "r_haut_peau_bras_moins_0_05": 3.28,
+    "hauteur_silhouette_cm": 0.6,
+    "hauteur_deux_conditions_cm": 0.35,
+    "limite_haute": "peau du bras - 0,05",
+    "peau_bras_au_r_haut_silhouette_cm": -0.1786,
+    "deficit_pile_cm": 0.09,
+    "deficit_pile_dr_cm": 0.46,
+    "deficit_cible_cm": 0.51
+   },
+   {
+    "phi": 228.375,
+    "dans_les_24": true,
+    "r_bas": 2.935,
+    "r_haut_silhouette": 3.535,
+    "r_haut_peau_bras_moins_0_05": 3.285,
+    "hauteur_silhouette_cm": 0.6,
+    "hauteur_deux_conditions_cm": 0.35,
+    "limite_haute": "peau du bras - 0,05",
+    "peau_bras_au_r_haut_silhouette_cm": -0.1798,
+    "deficit_pile_cm": 0.09,
+    "deficit_pile_dr_cm": 0.46,
+    "deficit_cible_cm": 0.51
+   },
+   {
+    "phi": 228.9375,
+    "dans_les_24": true,
+    "r_bas": 2.94,
+    "r_haut_silhouette": 3.545,
+    "r_haut_peau_bras_moins_0_05": 3.295,
+    "hauteur_silhouette_cm": 0.605,
+    "hauteur_deux_conditions_cm": 0.355,
+    "limite_haute": "peau du bras - 0,05",
+    "peau_bras_au_r_haut_silhouette_cm": -0.1818,
+    "deficit_pile_cm": 0.085,
+    "deficit_pile_dr_cm": 0.455,
+    "deficit_cible_cm": 0.505
+   },
+   {
+    "phi": 229.5,
+    "dans_les_24": true,
+    "r_bas": 2.945,
+    "r_haut_silhouette": 3.555,
+    "r_haut_peau_bras_moins_0_05": 3.305,
+    "hauteur_silhouette_cm": 0.61,
+    "hauteur_deux_conditions_cm": 0.36,
+    "limite_haute": "peau du bras - 0,05",
+    "peau_bras_au_r_haut_silhouette_cm": -0.183,
+    "deficit_pile_cm": 0.08,
+    "deficit_pile_dr_cm": 0.45,
+    "deficit_cible_cm": 0.5
+   },
+   {
+    "phi": 230.0625,
+    "dans_les_24": true,
+    "r_bas": 2.945,
+    "r_haut_silhouette": 3.56,
+    "r_haut_peau_bras_moins_0_05": 3.31,
+    "hauteur_silhouette_cm": 0.615,
+    "hauteur_deux_conditions_cm": 0.365,
+    "limite_haute": "peau du bras - 0,05",
+    "peau_bras_au_r_haut_silhouette_cm": -0.1791,
+    "deficit_pile_cm": 0.075,
+    "deficit_pile_dr_cm": 0.445,
+    "deficit_cible_cm": 0.495
+   },
+   {
+    "phi": 230.625,
+    "dans_les_24": true,
+    "r_bas": 2.945,
+    "r_haut_silhouette": 3.57,
+    "r_haut_peau_bras_moins_0_05": 3.32,
+    "hauteur_silhouette_cm": 0.625,
+    "hauteur_deux_conditions_cm": 0.375,
+    "limite_haute": "peau du bras - 0,05",
+    "peau_bras_au_r_haut_silhouette_cm": -0.1792,
+    "deficit_pile_cm": 0.065,
+    "deficit_pile_dr_cm": 0.435,
+    "deficit_cible_cm": 0.485
+   },
+   {
+    "phi": 231.1875,
+    "dans_les_24": true,
+    "r_bas": 2.94,
+    "r_haut_silhouette": 3.585,
+    "r_haut_peau_bras_moins_0_05": 3.33,
+    "hauteur_silhouette_cm": 0.645,
+    "hauteur_deux_conditions_cm": 0.39,
+    "limite_haute": "peau du bras - 0,05",
+    "peau_bras_au_r_haut_silhouette_cm": 0.0527,
+    "deficit_pile_cm": 0.05,
+    "deficit_pile_dr_cm": 0.42,
+    "deficit_cible_cm": 0.47
+   },
+   {
+    "phi": 231.75,
+    "dans_les_24": true,
+    "r_bas": 2.935,
+    "r_haut_silhouette": 3.595,
+    "r_haut_peau_bras_moins_0_05": 3.34,
+    "hauteur_silhouette_cm": 0.66,
+    "hauteur_deux_conditions_cm": 0.405,
+    "limite_haute": "peau du bras - 0,05",
+    "peau_bras_au_r_haut_silhouette_cm": 0.0409,
+    "deficit_pile_cm": 0.035,
+    "deficit_pile_dr_cm": 0.405,
+    "deficit_cible_cm": 0.455
+   },
+   {
+    "phi": 232.3125,
+    "dans_les_24": true,
+    "r_bas": 2.93,
+    "r_haut_silhouette": 3.605,
+    "r_haut_peau_bras_moins_0_05": 3.355,
+    "hauteur_silhouette_cm": 0.675,
+    "hauteur_deux_conditions_cm": 0.425,
+    "limite_haute": "peau du bras - 0,05",
+    "peau_bras_au_r_haut_silhouette_cm": 0.0299,
+    "deficit_pile_cm": 0.015,
+    "deficit_pile_dr_cm": 0.385,
+    "deficit_cible_cm": 0.435
+   },
+   {
+    "phi": 232.875,
+    "dans_les_24": true,
+    "r_bas": 2.92,
+    "r_haut_silhouette": 3.62,
+    "r_haut_peau_bras_moins_0_05": 3.365,
+    "hauteur_silhouette_cm": 0.7,
+    "hauteur_deux_conditions_cm": 0.445,
+    "limite_haute": "peau du bras - 0,05",
+    "peau_bras_au_r_haut_silhouette_cm": 0.0152,
+    "deficit_pile_cm": 0.0,
+    "deficit_pile_dr_cm": 0.365,
+    "deficit_cible_cm": 0.415
+   },
+   {
+    "phi": 233.4375,
+    "dans_les_24": true,
+    "r_bas": 2.91,
+    "r_haut_silhouette": 3.635,
+    "r_haut_peau_bras_moins_0_05": 3.38,
+    "hauteur_silhouette_cm": 0.725,
+    "hauteur_deux_conditions_cm": 0.47,
+    "limite_haute": "peau du bras - 0,05",
+    "peau_bras_au_r_haut_silhouette_cm": 0.002,
+    "deficit_pile_cm": 0.0,
+    "deficit_pile_dr_cm": 0.34,
+    "deficit_cible_cm": 0.39
+   },
+   {
+    "phi": 234.0,
+    "dans_les_24": true,
+    "r_bas": 2.895,
+    "r_haut_silhouette": 3.65,
+    "r_haut_peau_bras_moins_0_05": 3.39,
+    "hauteur_silhouette_cm": 0.755,
+    "hauteur_deux_conditions_cm": 0.495,
+    "limite_haute": "peau du bras - 0,05",
+    "peau_bras_au_r_haut_silhouette_cm": -0.0108,
+    "deficit_pile_cm": 0.0,
+    "deficit_pile_dr_cm": 0.315,
+    "deficit_cible_cm": 0.365
+   },
+   {
+    "phi": 234.5625,
+    "dans_les_24": true,
+    "r_bas": 2.88,
+    "r_haut_silhouette": 3.665,
+    "r_haut_peau_bras_moins_0_05": 3.495,
+    "hauteur_silhouette_cm": 0.785,
+    "hauteur_deux_conditions_cm": 0.615,
+    "limite_haute": "peau du bras - 0,05",
+    "peau_bras_au_r_haut_silhouette_cm": -0.0261,
+    "deficit_pile_cm": 0.0,
+    "deficit_pile_dr_cm": 0.195,
+    "deficit_cible_cm": 0.245
+   },
+   {
+    "phi": 235.125,
+    "dans_les_24": true,
+    "r_bas": 2.86,
+    "r_haut_silhouette": 3.68,
+    "r_haut_peau_bras_moins_0_05": 3.485,
+    "hauteur_silhouette_cm": 0.82,
+    "hauteur_deux_conditions_cm": 0.625,
+    "limite_haute": "peau du bras - 0,05",
+    "peau_bras_au_r_haut_silhouette_cm": -0.0402,
+    "deficit_pile_cm": 0.0,
+    "deficit_pile_dr_cm": 0.185,
+    "deficit_cible_cm": 0.235
+   },
+   {
+    "phi": 235.6875,
+    "dans_les_24": false,
+    "r_bas": 2.845,
+    "r_haut_silhouette": 3.7,
+    "r_haut_peau_bras_moins_0_05": 3.485,
+    "hauteur_silhouette_cm": 0.855,
+    "hauteur_deux_conditions_cm": 0.64,
+    "limite_haute": "peau du bras - 0,05",
+    "peau_bras_au_r_haut_silhouette_cm": -0.0534,
+    "deficit_pile_cm": 0.0,
+    "deficit_pile_dr_cm": 0.17,
+    "deficit_cible_cm": 0.22
+   },
+   {
+    "phi": 236.25,
+    "dans_les_24": false,
+    "r_bas": 2.825,
+    "r_haut_silhouette": 3.72,
+    "r_haut_peau_bras_moins_0_05": 3.49,
+    "hauteur_silhouette_cm": 0.895,
+    "hauteur_deux_conditions_cm": 0.665,
+    "limite_haute": "peau du bras - 0,05",
+    "peau_bras_au_r_haut_silhouette_cm": -0.0668,
+    "deficit_pile_cm": 0.0,
+    "deficit_pile_dr_cm": 0.145,
+    "deficit_cible_cm": 0.195
+   }
+  ],
+  "hauteur_min_41_cm": 0.35,
+  "hauteur_min_24_cm": 0.35,
+  "rayons_limites_par_la_peau_du_bras": [
+   214.875,
+   215.4375,
+   216.0,
+   216.5625,
+   217.125,
+   217.6875,
+   218.25,
+   218.8125,
+   219.375,
+   219.9375,
+   220.5,
+   221.0625,
+   221.625,
+   222.1875,
+   222.75,
+   223.3125,
+   223.875,
+   224.4375,
+   225.0,
+   225.5625,
+   226.125,
+   226.6875,
+   227.25,
+   227.8125,
+   228.375,
+   228.9375,
+   229.5,
+   230.0625,
+   230.625,
+   231.1875,
+   231.75,
+   232.3125,
+   232.875,
+   233.4375,
+   234.0,
+   234.5625,
+   235.125,
+   235.6875,
+   236.25
+  ],
+  "deficit_max_pile_sans_dr_41_cm": 0.09,
+  "rayons_ou_la_pile_sans_dr_ne_loge_plus": [
+   224.4375,
+   225.0,
+   225.5625,
+   226.125,
+   226.6875,
+   227.25,
+   227.8125,
+   228.375,
+   228.9375,
+   229.5,
+   230.0625,
+   230.625,
+   231.1875,
+   231.75,
+   232.3125
+  ],
+  "deficit_max_pile_dr_24_cm": 0.46,
+  "deficit_max_cible_24_cm": 0.51
+ }
+}

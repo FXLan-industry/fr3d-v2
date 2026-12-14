@@ -1,0 +1,32 @@
+{
+ "registre": "lots\\sil_processus.json",
+ "lots": [
+  {
+   "lot": 0,
+   "pid": 22964,
+   "debut": "2026-12-14T07:36:02",
+   "commande": [
+    "C:\\dev\\blender\\blender-4.5.9-windows-x64\\blender.exe",
+    "-b",
+    "--factory-startup",
+    "--python-exit-code",
+    "1",
+    "--python",
+    "C:\\sessions\\_workdirs\\fr3dv2-39-a2-plus-b-20261214_072606_707ab1\\repo\\docs\\FR3DV2-39-s10-a2-b-brutes\\sil_large.py",
+    "--",
+    "--cache",
+    "C:\\sessions\\_workdirs\\fr3dv2-39-a2-plus-b-20261214_072606_707ab1\\out\\cache",
+    "--sortie",
+    "C:\\sessions\\_workdirs\\fr3dv2-39-a2-plus-b-20261214_072606_707ab1\\out",
+    "--repo",
+    "C:\\sessions\\_workdirs\\fr3dv2-39-a2-plus-b-20261214_072606_707ab1\\repo"
+   ],
+   "journal": "C:\\sessions\\_workdirs\\fr3dv2-39-a2-plus-b-20261214_072606_707ab1\\out\\lots\\sil_0.log",
+   "etat": "fini",
+   "code": 0,
+   "fin": "2026-12-14T07:36:05"
+  }
+ ],
+ "duree_s": 3.1,
+ "pid_encore_vivants_apres": []
+}
