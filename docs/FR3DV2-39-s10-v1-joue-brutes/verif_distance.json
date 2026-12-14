@@ -1,0 +1,8 @@
+{
+ "T0_ecart_max_cm": 4.440892098500626e-16,
+ "points": 1162,
+ "nuage_points": 909009,
+ "ecart_d3_moins_force_brute_min_cm": -0.0001,
+ "ecart_d3_moins_force_brute_max_cm": 0.0002,
+ "note": "nuage au pas 0,004 cm / 0,1 deg : la force brute surestime de <= ~0,003 cm"
+}
