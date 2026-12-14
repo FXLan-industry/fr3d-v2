@@ -1,0 +1,593 @@
+{
+ "base": "main 49600eb",
+ "joue": {
+  "s_cm": [
+   1.25,
+   2.05
+  ],
+  "rho_cm": [
+   0.5,
+   1.8
+  ],
+  "epaisseur_cm": 0.8,
+  "volume_cm3": 7.515
+ },
+ "depths": {
+  "carbone": {
+   "profondeur_cm": 0.45,
+   "points_Z": 15129,
+   "points_Z_sous_2m_de_la_joue": 6493,
+   "s_bloques_cm": [
+    0.901,
+    1.572
+   ],
+   "rho_bloques_cm": [
+    1.132,
+    2.124
+   ],
+   "lambda_bloques_cm": [
+    0.9,
+    2.05
+   ],
+   "vers_l_interieur_medial": {
+    "deplacement_cm": 1.82,
+    "joue_s_cm": [
+     -0.57,
+     0.23
+    ]
+   },
+   "vers_l_exterieur_lateral": {
+    "deplacement_cm": 0.68,
+    "joue_s_cm": [
+     1.93,
+     2.73
+    ]
+   }
+  },
+  "carbone+dr": {
+   "profondeur_cm": 0.85,
+   "points_Z": 28577,
+   "points_Z_sous_2m_de_la_joue": 12190,
+   "s_bloques_cm": [
+    0.901,
+    1.904
+   ],
+   "rho_bloques_cm": [
+    1.132,
+    2.15
+   ],
+   "lambda_bloques_cm": [
+    0.9,
+    2.05
+   ],
+   "vers_l_interieur_medial": {
+    "deplacement_cm": 1.82,
+    "joue_s_cm": [
+     -0.57,
+     0.23
+    ]
+   },
+   "vers_l_exterieur_lateral": {
+    "deplacement_cm": 1.01,
+    "joue_s_cm": [
+     2.26,
+     3.06
+    ]
+   }
+  },
+  "impression": {
+   "profondeur_cm": 0.75,
+   "points_Z": 25215,
+   "points_Z_sous_2m_de_la_joue": 11009,
+   "s_bloques_cm": [
+    0.901,
+    1.821
+   ],
+   "rho_bloques_cm": [
+    1.132,
+    2.15
+   ],
+   "lambda_bloques_cm": [
+    0.9,
+    2.05
+   ],
+   "vers_l_interieur_medial": {
+    "deplacement_cm": 1.82,
+    "joue_s_cm": [
+     -0.57,
+     0.23
+    ]
+   },
+   "vers_l_exterieur_lateral": {
+    "deplacement_cm": 0.93,
+    "joue_s_cm": [
+     2.18,
+     2.98
+    ]
+   }
+  },
+  "impression+dr": {
+   "profondeur_cm": 1.1,
+   "points_Z": 36982,
+   "points_Z_sous_2m_de_la_joue": 14388,
+   "s_bloques_cm": [
+    0.901,
+    2.111
+   ],
+   "rho_bloques_cm": [
+    1.132,
+    2.15
+   ],
+   "lambda_bloques_cm": [
+    0.9,
+    2.05
+   ],
+   "vers_l_interieur_medial": {
+    "deplacement_cm": 1.82,
+    "joue_s_cm": [
+     -0.57,
+     0.23
+    ]
+   },
+   "vers_l_exterieur_lateral": {
+    "deplacement_cm": 1.22,
+    "joue_s_cm": [
+     2.47,
+     3.27
+    ]
+   }
+  }
+ },
+ "course_mediale_possible": {
+  "face_laterale_tenon_cm": 1.2,
+  "jeu_axial_cm": 0.05,
+  "s_max_fut_bec_dans_le_tenon_cm": {
+   "fut_avant_bras": 0.9196,
+   "bec": 0.45
+  },
+  "deplacement_max_cm": 0.28,
+  "deplacement_requis_cm": 1.82,
+  "butees_actuelles": {
+   "butee_flexion_deg": 145.0,
+   "butee_extension_deg": -1.0
+  }
+ },
+ "gains": [
+  {
+   "deplacement_cm": 0.0,
+   "tenon_largeur_cm": 2.4,
+   "dispo_min_sur_phi_par_lambda_cm": {
+    "0.90": 0.0,
+    "0.95": 0.0,
+    "1.00": 0.0,
+    "1.05": 0.0,
+    "1.10": 0.0,
+    "1.15": 0.0,
+    "1.20": 0.0,
+    "1.25": 0.0,
+    "1.30": 0.0,
+    "1.35": 0.0,
+    "1.40": 0.0,
+    "1.45": 0.0,
+    "1.50": 0.0,
+    "1.55": 0.0,
+    "1.60": 0.0,
+    "1.65": 0.0,
+    "1.70": 0.0,
+    "1.75": 0.0,
+    "1.80": 0.1,
+    "1.85": 0.15,
+    "1.90": 0.15,
+    "1.95": 0.15,
+    "2.00": 0.2,
+    "2.05": 0.3,
+    "2.10": 2.9,
+    "2.15": 2.9,
+    "2.20": 2.9,
+    "2.25": 2.9,
+    "2.30": 2.9,
+    "2.35": 2.9,
+    "2.40": 2.9,
+    "2.45": 2.9,
+    "2.50": 2.95,
+    "2.55": 2.95,
+    "2.60": 2.95,
+    "2.65": 2.95,
+    "2.70": 2.95,
+    "2.75": 2.95,
+    "2.80": 2.95,
+    "2.85": 2.95,
+    "2.90": 2.95
+   },
+   "causes": [
+    "os bras.L : joue_laterale",
+    "silhouette"
+   ],
+   "carbone": {
+    "rayons_loges": 867,
+    "rayons": 1681,
+    "longueur_logee_depuis_la_bouche_cm": 0.0,
+    "longueur_logee_totale_cm": 0.85,
+    "deficit_cm": 0.45
+   },
+   "carbone+dr": {
+    "rayons_loges": 829,
+    "rayons": 1681,
+    "longueur_logee_depuis_la_bouche_cm": 0.0,
+    "longueur_logee_totale_cm": 0.85,
+    "deficit_cm": 0.85
+   },
+   "impression": {
+    "rayons_loges": 829,
+    "rayons": 1681,
+    "longueur_logee_depuis_la_bouche_cm": 0.0,
+    "longueur_logee_totale_cm": 0.85,
+    "deficit_cm": 0.75
+   },
+   "impression+dr": {
+    "rayons_loges": 829,
+    "rayons": 1681,
+    "longueur_logee_depuis_la_bouche_cm": 0.0,
+    "longueur_logee_totale_cm": 0.85,
+    "deficit_cm": 1.1
+   },
+   "butees": {
+    "butee_flexion_deg": 145.0,
+    "butee_extension_deg": -1.0
+   },
+   "volume_tenon_retire_cm3": 0.0
+  },
+  {
+   "deplacement_cm": 0.1,
+   "tenon_largeur_cm": 2.3,
+   "dispo_min_sur_phi_par_lambda_cm": {
+    "0.90": 0.0,
+    "0.95": 0.0,
+    "1.00": 0.0,
+    "1.05": 0.0,
+    "1.10": 0.0,
+    "1.15": 0.0,
+    "1.20": 0.0,
+    "1.25": 0.0,
+    "1.30": 0.0,
+    "1.35": 0.0,
+    "1.40": 0.0,
+    "1.45": 0.0,
+    "1.50": 0.0,
+    "1.55": 0.0,
+    "1.60": 0.0,
+    "1.65": 0.0,
+    "1.70": 0.0,
+    "1.75": 0.0,
+    "1.80": 0.0,
+    "1.85": 0.0,
+    "1.90": 0.0,
+    "1.95": 0.05,
+    "2.00": 0.1,
+    "2.05": 0.15,
+    "2.10": 0.25,
+    "2.15": 2.9,
+    "2.20": 2.9,
+    "2.25": 2.9,
+    "2.30": 2.9,
+    "2.35": 2.9,
+    "2.40": 2.9,
+    "2.45": 2.9,
+    "2.50": 2.95,
+    "2.55": 2.95,
+    "2.60": 2.95,
+    "2.65": 2.95,
+    "2.70": 2.95,
+    "2.75": 2.95,
+    "2.80": 2.95,
+    "2.85": 2.95,
+    "2.90": 2.95
+   },
+   "causes": [
+    "os bras.L : joue_laterale",
+    "silhouette"
+   ],
+   "carbone": {
+    "rayons_loges": 796,
+    "rayons": 1681,
+    "longueur_logee_depuis_la_bouche_cm": 0.0,
+    "longueur_logee_totale_cm": 0.8,
+    "deficit_cm": 0.45
+   },
+   "carbone+dr": {
+    "rayons_loges": 784,
+    "rayons": 1681,
+    "longueur_logee_depuis_la_bouche_cm": 0.0,
+    "longueur_logee_totale_cm": 0.8,
+    "deficit_cm": 0.85
+   },
+   "impression": {
+    "rayons_loges": 784,
+    "rayons": 1681,
+    "longueur_logee_depuis_la_bouche_cm": 0.0,
+    "longueur_logee_totale_cm": 0.8,
+    "deficit_cm": 0.75
+   },
+   "impression+dr": {
+    "rayons_loges": 784,
+    "rayons": 1681,
+    "longueur_logee_depuis_la_bouche_cm": 0.0,
+    "longueur_logee_totale_cm": 0.8,
+    "deficit_cm": 1.1
+   },
+   "butees": {
+    "butee_flexion_deg": 145.0,
+    "butee_extension_deg": -1.0
+   },
+   "volume_tenon_retire_cm3": 0.93
+  },
+  {
+   "deplacement_cm": 0.2,
+   "tenon_largeur_cm": 2.2,
+   "dispo_min_sur_phi_par_lambda_cm": {
+    "0.90": 0.0,
+    "0.95": 0.0,
+    "1.00": 0.0,
+    "1.05": 0.0,
+    "1.10": 0.0,
+    "1.15": 0.0,
+    "1.20": 0.0,
+    "1.25": 0.0,
+    "1.30": 0.0,
+    "1.35": 0.0,
+    "1.40": 0.0,
+    "1.45": 0.0,
+    "1.50": 0.0,
+    "1.55": 0.0,
+    "1.60": 0.0,
+    "1.65": 0.0,
+    "1.70": 0.0,
+    "1.75": 0.0,
+    "1.80": 0.0,
+    "1.85": 0.0,
+    "1.90": 0.0,
+    "1.95": 0.0,
+    "2.00": 0.0,
+    "2.05": 0.0,
+    "2.10": 0.05,
+    "2.15": 2.9,
+    "2.20": 2.9,
+    "2.25": 2.9,
+    "2.30": 2.9,
+    "2.35": 2.9,
+    "2.40": 2.9,
+    "2.45": 2.9,
+    "2.50": 2.95,
+    "2.55": 2.95,
+    "2.60": 2.95,
+    "2.65": 2.95,
+    "2.70": 2.95,
+    "2.75": 2.95,
+    "2.80": 2.95,
+    "2.85": 2.95,
+    "2.90": 2.95
+   },
+   "causes": [
+    "os bras.L : joue_laterale",
+    "silhouette"
+   ],
+   "carbone": {
+    "rayons_loges": 748,
+    "rayons": 1681,
+    "longueur_logee_depuis_la_bouche_cm": 0.0,
+    "longueur_logee_totale_cm": 0.8,
+    "deficit_cm": 0.45
+   },
+   "carbone+dr": {
+    "rayons_loges": 748,
+    "rayons": 1681,
+    "longueur_logee_depuis_la_bouche_cm": 0.0,
+    "longueur_logee_totale_cm": 0.8,
+    "deficit_cm": 0.85
+   },
+   "impression": {
+    "rayons_loges": 748,
+    "rayons": 1681,
+    "longueur_logee_depuis_la_bouche_cm": 0.0,
+    "longueur_logee_totale_cm": 0.8,
+    "deficit_cm": 0.75
+   },
+   "impression+dr": {
+    "rayons_loges": 748,
+    "rayons": 1681,
+    "longueur_logee_depuis_la_bouche_cm": 0.0,
+    "longueur_logee_totale_cm": 0.8,
+    "deficit_cm": 1.1
+   },
+   "butees": {
+    "butee_flexion_deg": 145.0,
+    "butee_extension_deg": -1.0
+   },
+   "volume_tenon_retire_cm3": 1.859
+  },
+  {
+   "deplacement_cm": 0.3,
+   "tenon_largeur_cm": 2.1,
+   "dispo_min_sur_phi_par_lambda_cm": {
+    "0.90": 0.0,
+    "0.95": 0.0,
+    "1.00": 0.0,
+    "1.05": 0.0,
+    "1.10": 0.0,
+    "1.15": 0.0,
+    "1.20": 0.0,
+    "1.25": 0.0,
+    "1.30": 0.0,
+    "1.35": 0.0,
+    "1.40": 0.0,
+    "1.45": 0.0,
+    "1.50": 0.0,
+    "1.55": 0.0,
+    "1.60": 0.0,
+    "1.65": 0.0,
+    "1.70": 0.0,
+    "1.75": 0.0,
+    "1.80": 0.0,
+    "1.85": 0.0,
+    "1.90": 0.0,
+    "1.95": 0.0,
+    "2.00": 0.0,
+    "2.05": 0.0,
+    "2.10": 0.0,
+    "2.15": 2.9,
+    "2.20": 2.9,
+    "2.25": 2.9,
+    "2.30": 2.9,
+    "2.35": 2.9,
+    "2.40": 2.9,
+    "2.45": 2.9,
+    "2.50": 2.95,
+    "2.55": 2.95,
+    "2.60": 2.95,
+    "2.65": 2.95,
+    "2.70": 2.95,
+    "2.75": 2.95,
+    "2.80": 2.95,
+    "2.85": 2.95,
+    "2.90": 2.95
+   },
+   "causes": [
+    "os bras.L : joue_laterale",
+    "silhouette"
+   ],
+   "carbone": {
+    "rayons_loges": 717,
+    "rayons": 1681,
+    "longueur_logee_depuis_la_bouche_cm": 0.0,
+    "longueur_logee_totale_cm": 0.8,
+    "deficit_cm": 0.45
+   },
+   "carbone+dr": {
+    "rayons_loges": 717,
+    "rayons": 1681,
+    "longueur_logee_depuis_la_bouche_cm": 0.0,
+    "longueur_logee_totale_cm": 0.8,
+    "deficit_cm": 0.85
+   },
+   "impression": {
+    "rayons_loges": 717,
+    "rayons": 1681,
+    "longueur_logee_depuis_la_bouche_cm": 0.0,
+    "longueur_logee_totale_cm": 0.8,
+    "deficit_cm": 0.75
+   },
+   "impression+dr": {
+    "rayons_loges": 717,
+    "rayons": 1681,
+    "longueur_logee_depuis_la_bouche_cm": 0.0,
+    "longueur_logee_totale_cm": 0.8,
+    "deficit_cm": 1.1
+   },
+   "butees": {
+    "butee_flexion_deg": 145.0,
+    "butee_extension_deg": -1.0
+   },
+   "volume_tenon_retire_cm3": 2.789
+  },
+  {
+   "deplacement_cm": 0.28,
+   "tenon_largeur_cm": 2.12,
+   "dispo_min_sur_phi_par_lambda_cm": {
+    "0.90": 0.0,
+    "0.95": 0.0,
+    "1.00": 0.0,
+    "1.05": 0.0,
+    "1.10": 0.0,
+    "1.15": 0.0,
+    "1.20": 0.0,
+    "1.25": 0.0,
+    "1.30": 0.0,
+    "1.35": 0.0,
+    "1.40": 0.0,
+    "1.45": 0.0,
+    "1.50": 0.0,
+    "1.55": 0.0,
+    "1.60": 0.0,
+    "1.65": 0.0,
+    "1.70": 0.0,
+    "1.75": 0.0,
+    "1.80": 0.0,
+    "1.85": 0.0,
+    "1.90": 0.0,
+    "1.95": 0.0,
+    "2.00": 0.0,
+    "2.05": 0.0,
+    "2.10": 0.0,
+    "2.15": 2.9,
+    "2.20": 2.9,
+    "2.25": 2.9,
+    "2.30": 2.9,
+    "2.35": 2.9,
+    "2.40": 2.9,
+    "2.45": 2.9,
+    "2.50": 2.95,
+    "2.55": 2.95,
+    "2.60": 2.95,
+    "2.65": 2.95,
+    "2.70": 2.95,
+    "2.75": 2.95,
+    "2.80": 2.95,
+    "2.85": 2.95,
+    "2.90": 2.95
+   },
+   "causes": [
+    "os bras.L : joue_laterale",
+    "silhouette"
+   ],
+   "carbone": {
+    "rayons_loges": 724,
+    "rayons": 1681,
+    "longueur_logee_depuis_la_bouche_cm": 0.0,
+    "longueur_logee_totale_cm": 0.8,
+    "deficit_cm": 0.45
+   },
+   "carbone+dr": {
+    "rayons_loges": 724,
+    "rayons": 1681,
+    "longueur_logee_depuis_la_bouche_cm": 0.0,
+    "longueur_logee_totale_cm": 0.8,
+    "deficit_cm": 0.85
+   },
+   "impression": {
+    "rayons_loges": 724,
+    "rayons": 1681,
+    "longueur_logee_depuis_la_bouche_cm": 0.0,
+    "longueur_logee_totale_cm": 0.8,
+    "deficit_cm": 0.75
+   },
+   "impression+dr": {
+    "rayons_loges": 724,
+    "rayons": 1681,
+    "longueur_logee_depuis_la_bouche_cm": 0.0,
+    "longueur_logee_totale_cm": 0.8,
+    "deficit_cm": 1.1
+   },
+   "butees": {
+    "butee_flexion_deg": 145.0,
+    "butee_extension_deg": -1.0
+   },
+   "volume_tenon_retire_cm3": 2.603
+  }
+ ],
+ "reorientation": {
+  "angle_balaye_par_la_bande_deg": 199,
+  "angle_a_retirer_avec_2m_deg": 213,
+  "angle_de_joue_restant_deg": 147,
+  "secteur_restant_deg": [
+   0,
+   359
+  ],
+  "bras_de_chape_a_deg": 0.0,
+  "bras_de_chape_dans_la_zone_retiree": false,
+  "volume_joue_retire_cm3": 4.446
+ },
+ "grille": {
+  "fichier": "grille_s10.npz",
+  "sha256": "b8a8a8e0ba0f1d33a37c553fcad5f8b6b140244629a367e5bca11e83265a8522"
+ }
+}
