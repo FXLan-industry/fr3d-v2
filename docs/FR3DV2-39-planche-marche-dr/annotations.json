@@ -1,0 +1,118 @@
+{
+ "face-tendu": [
+  {
+   "secteur": "13",
+   "centre": [
+    767,
+    806
+   ],
+   "rayon": 127,
+   "visible": true
+  },
+  {
+   "secteur": "4",
+   "centre": [
+    689,
+    922
+   ],
+   "rayon": 172,
+   "visible": true
+  },
+  {
+   "secteur": "5",
+   "centre": [
+    689,
+    922
+   ],
+   "rayon": 156,
+   "visible": true
+  }
+ ],
+ "trois-quarts-tendu": [
+  {
+   "secteur": "13",
+   "centre": [
+    801,
+    806
+   ],
+   "rayon": 127,
+   "visible": true
+  },
+  {
+   "secteur": "4",
+   "centre": [
+    770,
+    920
+   ],
+   "rayon": 171,
+   "visible": true
+  },
+  {
+   "secteur": "5",
+   "centre": [
+    770,
+    920
+   ],
+   "rayon": 155,
+   "visible": true
+  }
+ ],
+ "face-flechi": [
+  {
+   "secteur": "13",
+   "centre": [
+    1044,
+    1164
+   ],
+   "rayon": 167,
+   "visible": true
+  },
+  {
+   "secteur": "4",
+   "centre": [
+    880,
+    1346
+   ],
+   "rayon": 123,
+   "visible": true
+  },
+  {
+   "secteur": "5",
+   "centre": [
+    880,
+    1346
+   ],
+   "rayon": 107,
+   "visible": true
+  }
+ ],
+ "trois-quarts-flechi": [
+  {
+   "secteur": "13",
+   "centre": [
+    1086,
+    1188
+   ],
+   "rayon": 211,
+   "visible": true
+  },
+  {
+   "secteur": "4",
+   "centre": [
+    967,
+    1368
+   ],
+   "rayon": 93,
+   "visible": true
+  },
+  {
+   "secteur": "5",
+   "centre": [
+    967,
+    1368
+   ],
+   "rayon": 77,
+   "visible": true
+  }
+ ]
+}

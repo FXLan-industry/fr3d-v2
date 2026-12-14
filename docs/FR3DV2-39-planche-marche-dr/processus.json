@@ -1,0 +1,11 @@
+[
+ {"tag": "essai1", "pid": 24704, "priorite": "BelowNormal", "journal": "logs/essai1.log", "debut": "2026-12-14T06:56:24", "fin": "sorti, code 0"},
+ {"tag": "essai2", "pid": 15404, "priorite": "BelowNormal", "journal": "logs/essai2.log", "debut": "2026-12-14T06:58:48", "fin": "sorti, code 0"},
+ {"tag": "essai3", "pid": 25076, "priorite": "BelowNormal", "journal": "logs/essai3.log", "debut": "2026-12-14T07:00:47", "fin": "sorti, code 0"},
+ {"tag": "essai4", "pid": 23432, "priorite": "BelowNormal", "journal": "logs/essai4.log", "debut": "2026-12-14T07:01:18", "fin": "sorti, code 0"},
+ {"tag": "essai5", "pid": 27160, "priorite": "BelowNormal", "journal": "logs/essai5.log", "debut": "2026-12-14T07:03:21", "fin": "sorti, code 0"},
+ {"tag": "final", "pid": 26964, "priorite": "BelowNormal", "journal": "logs/final.log", "debut": "2026-12-14T07:05:06", "fin": "sorti, code 0"},
+ {"tag": "HORS SESSION", "pid": 20000, "priorite": "BelowNormal", "journal": null, "debut": "2026-12-14T07:02:04", "fin": null, "note": "pas lancé par cette session ; vu par tasklist, non touché"},
+ {"tag": "HORS SESSION", "pid": 24976, "priorite": "BelowNormal", "journal": null, "debut": "2026-12-14T07:06:29", "fin": null, "note": "pas lancé par cette session (la suite de tests ne lance pas Blender) ; non touché"},
+ {"tag": "HORS SESSION", "pid": 25576, "priorite": "BelowNormal", "journal": null, "debut": "2026-12-14T07:06:29", "fin": null, "note": "idem"}
+]
