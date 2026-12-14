@@ -4,6 +4,11 @@ Arbitrage de Pepper (14/12/2026) : **l'interpénétration nulle est un seuil dur
 invisible sous la coque, qui **se comprime localement** là où la coque du bras descend sur la pile ; la marge de hauteur
 du couloir est **+0,02 cm**. Seuils : `FR3DV2-39-seuils-reference.md`.
 
+**Fenêtre de compression de Δr validée par Pepper (14/12/2026) : φ 213,75 → 237°**, flexions −1 → 18° et 107 → 145°.
+C'est la fenêtre que la mesure a trouvée. Elle remplace la fenêtre de départ (φ 220 → 237°, −1 → 17° et 109 → 145°).
+Les degrés de flexion 18° et 108° sur φ ≥ 220° sont **acceptés**. L'ordre est le bon : l'interpénétration nulle passe
+avant la fenêtre. Δr est interne et invisible : aucun impact sur la silhouette ni sur le rendu.
+
 **Branche `fr3dv2-39-a2-plus-b` (PR #53)**, départ head **`90c07cd`**, `merge-base` avec `main` = **`49600eb`**. Suite de
 `FR3DV2-39-s10-v1-036.md` (inchangée).
 
@@ -18,15 +23,17 @@ du couloir est **+0,02 cm**. Seuils : `FR3DV2-39-seuils-reference.md`.
 | **flexion** | **145°**, aucune position interdite (−1° → 145°) ; **butées 145,00° / −1,00°** (fût / pont, bec / pont), `Parametres` de B3 inchangés | tenu |
 | **silhouette** | silhouette publiée inchangée : rien n'en sort à aucune flexion (0 point hors du corps, 17° compris, où le test est la silhouette de l'avant-bras elle-même) ; joue amincie : matière retirée **à l'intérieur** de l'os ; aucun voxel de 0,025 cm ne passe de dedans à dehors | **écart 0** |
 | **Δr** | **0,40 cm** nominale (cote exacte 0,37) ; comprimée jusqu'à **0,15 cm** (pile carbone + Δr = **0,60 cm**) là où la coque descend ; pile carbone **toujours entière** (0,45) | propriété de la couche |
-| **où Δr se comprime** | φ ≥ 220° : flexions −1 → 17° et 109 → 145°, **plus 18°** (φ 222,19 → 226,13°, 0,0125 cm) **et 108°** (φ 220,50 et 222,19°, 0,025 / 0,0125 cm) ; **et sur les 12 rayons φ 213,75 → 219,94°** (flexions −1 → 16° et 107 → 145°, jusqu'à 0,25 cm) — voir § 2 | **déborde de la fenêtre** |
+| **où Δr se comprime** | **fenêtre φ 213,75 → 237°** (validée) : sur φ 213,75 → 219,94°, flexions −1 → 16° et 107 → 145°, jusqu'à 0,25 cm ; sur φ ≥ 220°, flexions −1 → 18° et 108 → 145°, dont **18°** (φ 222,19 → 226,13°, 0,0125 cm) et **108°** (φ 220,50 et 222,19°, 0,025 / 0,0125 cm) acceptés — voir § 2 | **fenêtre validée** |
 | **joue latérale** | amincie de **0,36 cm** par sa face latérale, appliquée dans `b3_coude.py` (marge du couloir +0,02) | appliquée |
 
 **La phrase qui décide.** Interpénétration nulle sur toute la course, avec et sans Δr, 0 voxel de peau de `bras.L`
-traversé, 145° et les butées tenus, silhouette intacte. **Un point ne tient pas tel que demandé** : la compression de Δr
-ne reste pas dans la fenêtre. (1) Les 12 rayons de la bouche **sous 220°** (φ 213,75 → 219,94°) en ont besoin aussi,
-jusqu'à 0,60 cm de pile au rayon φ 219,94°, et dès **107°** sur ces rayons. (2) Dans la fenêtre en φ, la lecture
-prudente entre deux flexions déborde d'un degré, à **18°** et **108°**, de 0,0125 à 0,025 cm. Sans cette compression, la
-pile y traverserait la coque. Le seuil dur passant avant la fenêtre, la compression est appliquée là aussi.
+traversé, 145° et les butées tenus, silhouette intacte. Δr se comprime dans la **fenêtre φ 213,75 → 237°**,
+c'est-à-dire toute la section de la bouche, aux flexions proches de l'extension et en flexion profonde. Elle descend
+jusqu'à 0,60 cm de pile au rayon φ 219,94°. Ailleurs, elle est nominale.
+
+*Historique de la passe* : la fenêtre demandée au départ était φ 220 → 237°. La mesure a montré que les 12 rayons
+φ 213,75 → 219,94° en avaient besoin aussi, et qu'à φ ≥ 220° la lecture prudente à ±0,5° ajoutait 18° et 108°. Pepper
+a validé cette fenêtre le 14/12/2026.
 
 ## 1. Ce qui est appliqué, et où
 
@@ -75,18 +82,23 @@ Rognage : pas de β 0,125°, flexions au demi-degré, chaque flexion entière pr
 θ et θ + 0,5. Marge de **0,003 cm** sous la surface. Une première passe (β 0,25°, flexions 1°, marge 0) avait laissé
 42 points dehors, jusqu'à 0,0023 cm, aux flexions 108 → 119° ; elle a été rejetée (§ 3).
 
-- **Dans la fenêtre de Pepper** (φ 220 → 237°) : Δr se comprime aux flexions −1 → 17° et 109 → 145°. Deux
-  exceptions d'un degré, qui viennent de la lecture prudente à ±0,5° :
-  - **18°** sur φ 222,19 → 226,13° (0,0125 cm) ;
-  - **108°** sur φ 220,50° (0,025 cm) et φ 222,19° (0,0125 cm).
+**Fenêtre de compression de Δr : φ 213,75 → 237°** (validée par Pepper le 14/12/2026). C'est toute la section de la
+bouche, qui commence à 213,75°. 1 421 cellules (rayon, flexion) sont comprimées.
 
-  Entre 19° et 107°, elle est **nominale** sur tous ces rayons.
-- **Hors de la fenêtre** : les **12 rayons φ 213,75 → 219,94°** de la section de la bouche, qui commence à 213,75°.
-  - Compression aux flexions **−1 → 16°** (à partir de φ 216,00°) et **107 → 145°**.
-  - 565 cellules (rayon, flexion) comprimées hors fenêtre, sur 1 421.
-  - La pile y perd de 0,175 à 0,25 cm selon le rayon ; le maximum, 0,25 cm, est au rayon φ 219,94°, à 0,06° de la
-    borne.
-  - Sans cette compression, la pile y traverse la coque du bras.
+- **φ 213,75 → 219,94°** (12 rayons) :
+  - compression aux flexions −1 → 16° (à partir de φ 216,00°) et 107 → 145° ;
+  - la pile y perd de 0,175 à 0,25 cm selon le rayon ;
+  - le maximum, 0,25 cm, est au rayon φ 219,94°.
+- **φ 220 → 237°** : compression aux flexions −1 → 18° et 108 → 145°. Les degrés **18°** et **108°**, acceptés,
+  viennent de la lecture prudente à ±0,5° :
+  - 18° sur φ 222,19 → 226,13° (0,0125 cm) ;
+  - 108° sur φ 220,50° (0,025 cm) et φ 222,19° (0,0125 cm).
+- Entre 19° et 106°, Δr est **nominale** sur toute la section.
+- Sans cette compression, la pile traverserait la coque du bras. Δr est interne et invisible : la compression ne
+  change ni la silhouette ni le rendu.
+- Les champs `fenetre_pepper` et `zone_comprimee.hors_fenetre_pepper` de l'artefact `coude_secteur10.json` gardent la
+  fenêtre de départ (φ 220 → 237°) et ce que la mesure a trouvé au-delà. C'est l'historique de la mesure ; la
+  fenêtre en vigueur est celle-ci.
 - Vers 17° (pose de référence), la compression de 0,025 cm sur φ 222 → 227° vient de la cote de grille : la section
   est pavée au demi-pas, et le haut d'une pile de grille dépasse de 0,025 cm le dernier échantillon dans la silhouette.
 - Ailleurs que dans la bouche (λ 0,90, φ 213,75 → 236,25°) : Δr nominale.
