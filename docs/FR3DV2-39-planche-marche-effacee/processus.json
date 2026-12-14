@@ -1,0 +1,8 @@
+[
+ {"tag": "essai1", "pid": 2956, "priorite": "BelowNormal", "journal": "logs/essai1.log", "debut": "2026-12-14T07:15:26", "fin": "sorti, code 0 (16 échantillons ; --dossier relatif : PNG écrits à C:/rendus1, supprimés)"},
+ {"tag": "final", "pid": 7592, "priorite": "BelowNormal", "journal": "logs/final.log", "debut": "2026-12-14T07:17:20", "fin": "sorti, code 1 (secteur 5 : bande fermée au cœur, None non traité ; corrigé)"},
+ {"tag": "final2", "pid": 9312, "priorite": "BelowNormal", "journal": "logs/final2.log", "debut": "2026-12-14T07:17:44", "fin": "sorti, code 0 (écarté : morceau détaché au secteur 4)"},
+ {"tag": "final3", "pid": 25516, "priorite": "BelowNormal", "journal": "logs/final3.log", "debut": "2026-12-14T07:18:15", "fin": "sorti, code 0 (écarté : triangles pont bras/avant-bras dessinés)"},
+ {"tag": "final4", "pid": 27080, "priorite": "BelowNormal", "journal": "rendu-final.log", "debut": "2026-12-14T07:20:49", "fin": "sorti, code 0 (rendu retenu)"},
+ {"note": "Avant le premier lancement (07:15:24) et à la fin : tasklist /FI IMAGENAME eq blender.exe -> aucun Blender. Jamais plus de 2 en même temps (final2 + final3). Aucun Blender étranger vu pendant la session."}
+]
