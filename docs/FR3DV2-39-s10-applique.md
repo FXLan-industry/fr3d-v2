@@ -43,6 +43,13 @@ première butée fût / pont, jeu main – hanche) ne fait pas intervenir la jou
 la joue (enveloppes : distance à l'os de `bras.L`) restent **du côté sûr** : on n'a fait que retirer de la matière à
 l'os. Ils ne sont pas régénérés (pas de passe Blender).
 
+**Un contrôle a vu le changement, à juste titre** : la largeur frontale de B3, enregistrée par la scène gelée des
+longueurs (`mesures_longueurs.json`, sha256 fixé), est passée de **5,0727 à 4,9946 cm**. L'arête latérale de la joue,
+qui est l'extrême en X, est amincie. Le contrôle 6 de `fr3d/checks/longueurs.py` compare désormais l'enregistrement
+gelé à la chape à joue pleine (`b3_coude.pieces(..., amincissement=None)`). Il rejoue ensuite la décision écrite sur la
+chape amincie : B3 plus étroite que le coude de la silhouette, la décision ne change pas. Il refuse enfin tout
+amincissement qui élargirait B3. La scène gelée n'est pas touchée.
+
 **Ce qui n'existe pas dans le modèle** : les lames et la pile ne sont pas des pièces de `fr3d/` (pas de maillage), comme
 dans les passes précédentes. Ce qui est appliqué pour elles, c'est leur **gabarit publié** (`coude_secteur10.json`) et
 les tests qui le tiennent (`tests/test_coude_secteur10.py`). Quand les lames seront dessinées, c'est ce gabarit qu'elles
