@@ -1,0 +1,30 @@
+{
+ "lanceur_pid": 15068,
+ "lots": [
+  {
+   "lot": 0,
+   "pid": 2148,
+   "debut": "2026-12-14T07:09:08",
+   "commande": [
+    "C:\\dev\\blender\\blender-4.5.9-windows-x64\\blender.exe",
+    "-b",
+    "--factory-startup",
+    "--python-exit-code",
+    "1",
+    "--python",
+    "C:\\sessions\\_workdirs\\fr3dv2-39-trois-pistes-secteur-10-20261214_065300_7bc102\\outils\\grille_s10.py",
+    "--",
+    "--cache",
+    "C:\\sessions\\_workdirs\\fr3dv2-39-trois-pistes-secteur-10-20261214_065300_7bc102\\out\\cache",
+    "--sortie",
+    "C:\\sessions\\_workdirs\\fr3dv2-39-trois-pistes-secteur-10-20261214_065300_7bc102\\out",
+    "--repo",
+    "C:\\sessions\\_workdirs\\fr3dv2-39-trois-pistes-secteur-10-20261214_065300_7bc102\\repo_a"
+   ],
+   "journal": "C:\\sessions\\_workdirs\\fr3dv2-39-trois-pistes-secteur-10-20261214_065300_7bc102\\out\\lots\\grille_0.log",
+   "etat": "fini",
+   "code": 0,
+   "fin": "2026-12-14T07:09:21"
+  }
+ ]
+}
