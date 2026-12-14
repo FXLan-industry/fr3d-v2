@@ -1,0 +1,36 @@
+{
+ "poche_53": {
+  "flexion_max_regle_deg": 145.0,
+  "flexion_max_deg": 145.0,
+  "P_cm": 1.45,
+  "longueur_lame_cm": 1.8171,
+  "rho_median_cm": 2.23,
+  "P_deg": 37.251,
+  "lame_deg": 46.683,
+  "balayage_gamma_deg": [
+   -41.5,
+   151.25
+  ],
+  "positions_cote_avant_bras_toutes_admissibles": true,
+  "premier_echec": null,
+  "degagement_min_cote_avant_bras_cm": 0.352,
+  "a_la_flexion_deg": 25.0,
+  "degagement_min_lame_entiere_cm": 0.352,
+  "lame_entiere_a_la_flexion_deg": 25.0,
+  "degagement_min_par_piece_bras_cm": {
+   "axe": 1.269,
+   "bras_chape_lateral": 1.516,
+   "bras_chape_medial": 3.328,
+   "fut_bras": 3.552,
+   "joue_laterale": 0.352,
+   "joue_mediale": 2.663,
+   "pont": 2.715
+  }
+ },
+ "poche_rognee": {
+  "hauteur_min_cm": 0.35,
+  "pile_carbone_cm": 0.44,
+  "loge_la_pile": false,
+  "note": "pile n = 4 non logee : pas de lames a faire tourner, flexion non definie"
+ }
+}

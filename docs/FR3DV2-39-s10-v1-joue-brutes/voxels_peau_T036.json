@@ -1,0 +1,2620 @@
+{
+ "source": "v1_joue_T036.json",
+ "T_cm": 0.36,
+ "voxel_cm": 0.025,
+ "flexion_reference_deg": 17.0,
+ "sil_large_sha256": "f21b7512f18dfbf4afbb0194f8889570a758090fc44cfd82d6a2006cfd715ed0",
+ "pile_carbone_dr_0_85": {
+  "voxels_coupe_dans_le_bras": 325428,
+  "voxels_peau_avant": 7597,
+  "voxels_de_peau_touches": 1996,
+  "par_flexion": [
+   {
+    "flexion_deg": -1.0,
+    "points_dans_bras_L": 1310557,
+    "w_bras_min_cm": -0.1853,
+    "points_hors_peau_bras": 26039,
+    "voxels_de_peau_touches": 571
+   },
+   {
+    "flexion_deg": 0.0,
+    "points_dans_bras_L": 1308184,
+    "w_bras_min_cm": -0.1796,
+    "points_hors_peau_bras": 23159,
+    "voxels_de_peau_touches": 525
+   },
+   {
+    "flexion_deg": 1.0,
+    "points_dans_bras_L": 1307122,
+    "w_bras_min_cm": -0.1743,
+    "points_hors_peau_bras": 21285,
+    "voxels_de_peau_touches": 493
+   },
+   {
+    "flexion_deg": 2.0,
+    "points_dans_bras_L": 1306047,
+    "w_bras_min_cm": -0.1743,
+    "points_hors_peau_bras": 19618,
+    "voxels_de_peau_touches": 465
+   },
+   {
+    "flexion_deg": 3.0,
+    "points_dans_bras_L": 1305310,
+    "w_bras_min_cm": -0.1733,
+    "points_hors_peau_bras": 17939,
+    "voxels_de_peau_touches": 435
+   },
+   {
+    "flexion_deg": 4.0,
+    "points_dans_bras_L": 1305320,
+    "w_bras_min_cm": -0.1679,
+    "points_hors_peau_bras": 16263,
+    "voxels_de_peau_touches": 408
+   },
+   {
+    "flexion_deg": 5.0,
+    "points_dans_bras_L": 1305977,
+    "w_bras_min_cm": -0.1623,
+    "points_hors_peau_bras": 14600,
+    "voxels_de_peau_touches": 380
+   },
+   {
+    "flexion_deg": 6.0,
+    "points_dans_bras_L": 1307280,
+    "w_bras_min_cm": -0.1558,
+    "points_hors_peau_bras": 12979,
+    "voxels_de_peau_touches": 352
+   },
+   {
+    "flexion_deg": 7.0,
+    "points_dans_bras_L": 1309202,
+    "w_bras_min_cm": -0.1483,
+    "points_hors_peau_bras": 11397,
+    "voxels_de_peau_touches": 324
+   },
+   {
+    "flexion_deg": 8.0,
+    "points_dans_bras_L": 1311532,
+    "w_bras_min_cm": -0.1399,
+    "points_hors_peau_bras": 9848,
+    "voxels_de_peau_touches": 295
+   },
+   {
+    "flexion_deg": 9.0,
+    "points_dans_bras_L": 1313608,
+    "w_bras_min_cm": -0.1308,
+    "points_hors_peau_bras": 8330,
+    "voxels_de_peau_touches": 267
+   },
+   {
+    "flexion_deg": 10.0,
+    "points_dans_bras_L": 1315089,
+    "w_bras_min_cm": -0.1207,
+    "points_hors_peau_bras": 6849,
+    "voxels_de_peau_touches": 239
+   },
+   {
+    "flexion_deg": 11.0,
+    "points_dans_bras_L": 1317369,
+    "w_bras_min_cm": -0.1104,
+    "points_hors_peau_bras": 5434,
+    "voxels_de_peau_touches": 213
+   },
+   {
+    "flexion_deg": 12.0,
+    "points_dans_bras_L": 1321721,
+    "w_bras_min_cm": -0.0991,
+    "points_hors_peau_bras": 4109,
+    "voxels_de_peau_touches": 185
+   },
+   {
+    "flexion_deg": 13.0,
+    "points_dans_bras_L": 1327955,
+    "w_bras_min_cm": -0.0864,
+    "points_hors_peau_bras": 2905,
+    "voxels_de_peau_touches": 157
+   },
+   {
+    "flexion_deg": 14.0,
+    "points_dans_bras_L": 1334783,
+    "w_bras_min_cm": -0.0712,
+    "points_hors_peau_bras": 1877,
+    "voxels_de_peau_touches": 130
+   },
+   {
+    "flexion_deg": 15.0,
+    "points_dans_bras_L": 1341116,
+    "w_bras_min_cm": -0.0546,
+    "points_hors_peau_bras": 1061,
+    "voxels_de_peau_touches": 98
+   },
+   {
+    "flexion_deg": 16.0,
+    "points_dans_bras_L": 1346443,
+    "w_bras_min_cm": -0.0367,
+    "points_hors_peau_bras": 484,
+    "voxels_de_peau_touches": 70
+   },
+   {
+    "flexion_deg": 17.0,
+    "points_dans_bras_L": 1350930,
+    "w_bras_min_cm": -0.0183,
+    "points_hors_peau_bras": 140,
+    "voxels_de_peau_touches": 41
+   },
+   {
+    "flexion_deg": 18.0,
+    "points_dans_bras_L": 1354616,
+    "w_bras_min_cm": 0.0009,
+    "points_hors_peau_bras": 0,
+    "voxels_de_peau_touches": 23
+   },
+   {
+    "flexion_deg": 19.0,
+    "points_dans_bras_L": 1357230,
+    "w_bras_min_cm": 0.0207,
+    "points_hors_peau_bras": 0,
+    "voxels_de_peau_touches": 4
+   },
+   {
+    "flexion_deg": 20.0,
+    "points_dans_bras_L": 1358634,
+    "w_bras_min_cm": 0.0413,
+    "points_hors_peau_bras": 0,
+    "voxels_de_peau_touches": 0
+   },
+   {
+    "flexion_deg": 21.0,
+    "points_dans_bras_L": 1358885,
+    "w_bras_min_cm": 0.0624,
+    "points_hors_peau_bras": 0,
+    "voxels_de_peau_touches": 0
+   },
+   {
+    "flexion_deg": 22.0,
+    "points_dans_bras_L": 1358110,
+    "w_bras_min_cm": 0.0842,
+    "points_hors_peau_bras": 0,
+    "voxels_de_peau_touches": 0
+   },
+   {
+    "flexion_deg": 23.0,
+    "points_dans_bras_L": 1356361,
+    "w_bras_min_cm": 0.1066,
+    "points_hors_peau_bras": 0,
+    "voxels_de_peau_touches": 0
+   },
+   {
+    "flexion_deg": 24.0,
+    "points_dans_bras_L": 1353752,
+    "w_bras_min_cm": 0.1293,
+    "points_hors_peau_bras": 0,
+    "voxels_de_peau_touches": 0
+   },
+   {
+    "flexion_deg": 25.0,
+    "points_dans_bras_L": 1350951,
+    "w_bras_min_cm": 0.1529,
+    "points_hors_peau_bras": 0,
+    "voxels_de_peau_touches": 0
+   },
+   {
+    "flexion_deg": 26.0,
+    "points_dans_bras_L": 1348764,
+    "w_bras_min_cm": 0.1768,
+    "points_hors_peau_bras": 0,
+    "voxels_de_peau_touches": 0
+   },
+   {
+    "flexion_deg": 27.0,
+    "points_dans_bras_L": 1347799,
+    "w_bras_min_cm": 0.2015,
+    "points_hors_peau_bras": 0,
+    "voxels_de_peau_touches": 0
+   },
+   {
+    "flexion_deg": 28.0,
+    "points_dans_bras_L": 1348111,
+    "w_bras_min_cm": 0.2263,
+    "points_hors_peau_bras": 0,
+    "voxels_de_peau_touches": 0
+   },
+   {
+    "flexion_deg": 29.0,
+    "points_dans_bras_L": 1349619,
+    "w_bras_min_cm": 0.2518,
+    "points_hors_peau_bras": 0,
+    "voxels_de_peau_touches": 0
+   },
+   {
+    "flexion_deg": 30.0,
+    "points_dans_bras_L": 1352166,
+    "w_bras_min_cm": 0.2778,
+    "points_hors_peau_bras": 0,
+    "voxels_de_peau_touches": 0
+   },
+   {
+    "flexion_deg": 31.0,
+    "points_dans_bras_L": 1355464,
+    "w_bras_min_cm": 0.3039,
+    "points_hors_peau_bras": 0,
+    "voxels_de_peau_touches": 0
+   },
+   {
+    "flexion_deg": 32.0,
+    "points_dans_bras_L": 1359356,
+    "w_bras_min_cm": 0.3307,
+    "points_hors_peau_bras": 0,
+    "voxels_de_peau_touches": 0
+   },
+   {
+    "flexion_deg": 33.0,
+    "points_dans_bras_L": 1363671,
+    "w_bras_min_cm": 0.3579,
+    "points_hors_peau_bras": 0,
+    "voxels_de_peau_touches": 0
+   },
+   {
+    "flexion_deg": 34.0,
+    "points_dans_bras_L": 1368322,
+    "w_bras_min_cm": 0.3856,
+    "points_hors_peau_bras": 0,
+    "voxels_de_peau_touches": 0
+   },
+   {
+    "flexion_deg": 35.0,
+    "points_dans_bras_L": 1373233,
+    "w_bras_min_cm": 0.4139,
+    "points_hors_peau_bras": 0,
+    "voxels_de_peau_touches": 0
+   },
+   {
+    "flexion_deg": 36.0,
+    "points_dans_bras_L": 1378370,
+    "w_bras_min_cm": 0.4432,
+    "points_hors_peau_bras": 0,
+    "voxels_de_peau_touches": 0
+   },
+   {
+    "flexion_deg": 37.0,
+    "points_dans_bras_L": 1383787,
+    "w_bras_min_cm": 0.4731,
+    "points_hors_peau_bras": 0,
+    "voxels_de_peau_touches": 0
+   },
+   {
+    "flexion_deg": 38.0,
+    "points_dans_bras_L": 1389516,
+    "w_bras_min_cm": 0.5029,
+    "points_hors_peau_bras": 0,
+    "voxels_de_peau_touches": 0
+   },
+   {
+    "flexion_deg": 39.0,
+    "points_dans_bras_L": 1395568,
+    "w_bras_min_cm": 0.5331,
+    "points_hors_peau_bras": 0,
+    "voxels_de_peau_touches": 0
+   },
+   {
+    "flexion_deg": 40.0,
+    "points_dans_bras_L": 1402102,
+    "w_bras_min_cm": 0.5634,
+    "points_hors_peau_bras": 0,
+    "voxels_de_peau_touches": 0
+   },
+   {
+    "flexion_deg": 41.0,
+    "points_dans_bras_L": 1409161,
+    "w_bras_min_cm": 0.594,
+    "points_hors_peau_bras": 0,
+    "voxels_de_peau_touches": 0
+   },
+   {
+    "flexion_deg": 42.0,
+    "points_dans_bras_L": 1416499,
+    "w_bras_min_cm": 0.6248,
+    "points_hors_peau_bras": 0,
+    "voxels_de_peau_touches": 0
+   },
+   {
+    "flexion_deg": 43.0,
+    "points_dans_bras_L": 1423765,
+    "w_bras_min_cm": 0.6556,
+    "points_hors_peau_bras": 0,
+    "voxels_de_peau_touches": 0
+   },
+   {
+    "flexion_deg": 44.0,
+    "points_dans_bras_L": 1430210,
+    "w_bras_min_cm": 0.6868,
+    "points_hors_peau_bras": 0,
+    "voxels_de_peau_touches": 0
+   },
+   {
+    "flexion_deg": 45.0,
+    "points_dans_bras_L": 1434812,
+    "w_bras_min_cm": 0.7178,
+    "points_hors_peau_bras": 0,
+    "voxels_de_peau_touches": 0
+   },
+   {
+    "flexion_deg": 46.0,
+    "points_dans_bras_L": 1433605,
+    "w_bras_min_cm": 0.7491,
+    "points_hors_peau_bras": 0,
+    "voxels_de_peau_touches": 0
+   },
+   {
+    "flexion_deg": 47.0,
+    "points_dans_bras_L": 1424326,
+    "w_bras_min_cm": 0.7811,
+    "points_hors_peau_bras": 0,
+    "voxels_de_peau_touches": 0
+   },
+   {
+    "flexion_deg": 48.0,
+    "points_dans_bras_L": 1411946,
+    "w_bras_min_cm": 0.8138,
+    "points_hors_peau_bras": 0,
+    "voxels_de_peau_touches": 0
+   },
+   {
+    "flexion_deg": 49.0,
+    "points_dans_bras_L": 1398399,
+    "w_bras_min_cm": 0.8465,
+    "points_hors_peau_bras": 0,
+    "voxels_de_peau_touches": 0
+   },
+   {
+    "flexion_deg": 50.0,
+    "points_dans_bras_L": 1384356,
+    "w_bras_min_cm": 0.8794,
+    "points_hors_peau_bras": 0,
+    "voxels_de_peau_touches": 0
+   },
+   {
+    "flexion_deg": 51.0,
+    "points_dans_bras_L": 1370532,
+    "w_bras_min_cm": 0.9126,
+    "points_hors_peau_bras": 0,
+    "voxels_de_peau_touches": 0
+   },
+   {
+    "flexion_deg": 52.0,
+    "points_dans_bras_L": 1357185,
+    "w_bras_min_cm": 0.9456,
+    "points_hors_peau_bras": 0,
+    "voxels_de_peau_touches": 0
+   },
+   {
+    "flexion_deg": 53.0,
+    "points_dans_bras_L": 1344304,
+    "w_bras_min_cm": 0.9791,
+    "points_hors_peau_bras": 0,
+    "voxels_de_peau_touches": 0
+   },
+   {
+    "flexion_deg": 54.0,
+    "points_dans_bras_L": 1331881,
+    "w_bras_min_cm": 1.0126,
+    "points_hors_peau_bras": 0,
+    "voxels_de_peau_touches": 0
+   },
+   {
+    "flexion_deg": 55.0,
+    "points_dans_bras_L": 1319916,
+    "w_bras_min_cm": 1.0463,
+    "points_hors_peau_bras": 0,
+    "voxels_de_peau_touches": 0
+   },
+   {
+    "flexion_deg": 56.0,
+    "points_dans_bras_L": 1308375,
+    "w_bras_min_cm": 1.0799,
+    "points_hors_peau_bras": 0,
+    "voxels_de_peau_touches": 0
+   },
+   {
+    "flexion_deg": 57.0,
+    "points_dans_bras_L": 1297271,
+    "w_bras_min_cm": 1.1141,
+    "points_hors_peau_bras": 0,
+    "voxels_de_peau_touches": 0
+   },
+   {
+    "flexion_deg": 58.0,
+    "points_dans_bras_L": 1286578,
+    "w_bras_min_cm": 1.1482,
+    "points_hors_peau_bras": 0,
+    "voxels_de_peau_touches": 0
+   },
+   {
+    "flexion_deg": 59.0,
+    "points_dans_bras_L": 1276274,
+    "w_bras_min_cm": 1.1829,
+    "points_hors_peau_bras": 0,
+    "voxels_de_peau_touches": 0
+   },
+   {
+    "flexion_deg": 60.0,
+    "points_dans_bras_L": 1266373,
+    "w_bras_min_cm": 1.2178,
+    "points_hors_peau_bras": 0,
+    "voxels_de_peau_touches": 0
+   },
+   {
+    "flexion_deg": 61.0,
+    "points_dans_bras_L": 1257042,
+    "w_bras_min_cm": 1.2523,
+    "points_hors_peau_bras": 0,
+    "voxels_de_peau_touches": 0
+   },
+   {
+    "flexion_deg": 62.0,
+    "points_dans_bras_L": 1249037,
+    "w_bras_min_cm": 1.2843,
+    "points_hors_peau_bras": 0,
+    "voxels_de_peau_touches": 0
+   },
+   {
+    "flexion_deg": 63.0,
+    "points_dans_bras_L": 1242295,
+    "w_bras_min_cm": 1.3166,
+    "points_hors_peau_bras": 0,
+    "voxels_de_peau_touches": 0
+   },
+   {
+    "flexion_deg": 64.0,
+    "points_dans_bras_L": 1236590,
+    "w_bras_min_cm": 1.3488,
+    "points_hors_peau_bras": 0,
+    "voxels_de_peau_touches": 0
+   },
+   {
+    "flexion_deg": 65.0,
+    "points_dans_bras_L": 1231592,
+    "w_bras_min_cm": 1.3812,
+    "points_hors_peau_bras": 0,
+    "voxels_de_peau_touches": 0
+   },
+   {
+    "flexion_deg": 66.0,
+    "points_dans_bras_L": 1227284,
+    "w_bras_min_cm": 1.4135,
+    "points_hors_peau_bras": 0,
+    "voxels_de_peau_touches": 0
+   },
+   {
+    "flexion_deg": 67.0,
+    "points_dans_bras_L": 1223697,
+    "w_bras_min_cm": 1.3976,
+    "points_hors_peau_bras": 0,
+    "voxels_de_peau_touches": 0
+   },
+   {
+    "flexion_deg": 68.0,
+    "points_dans_bras_L": 1220854,
+    "w_bras_min_cm": 1.3657,
+    "points_hors_peau_bras": 0,
+    "voxels_de_peau_touches": 0
+   },
+   {
+    "flexion_deg": 69.0,
+    "points_dans_bras_L": 1218644,
+    "w_bras_min_cm": 1.334,
+    "points_hors_peau_bras": 0,
+    "voxels_de_peau_touches": 0
+   },
+   {
+    "flexion_deg": 70.0,
+    "points_dans_bras_L": 1216577,
+    "w_bras_min_cm": 1.3019,
+    "points_hors_peau_bras": 0,
+    "voxels_de_peau_touches": 0
+   },
+   {
+    "flexion_deg": 71.0,
+    "points_dans_bras_L": 1213581,
+    "w_bras_min_cm": 1.2701,
+    "points_hors_peau_bras": 0,
+    "voxels_de_peau_touches": 0
+   },
+   {
+    "flexion_deg": 72.0,
+    "points_dans_bras_L": 1209218,
+    "w_bras_min_cm": 1.2385,
+    "points_hors_peau_bras": 0,
+    "voxels_de_peau_touches": 0
+   },
+   {
+    "flexion_deg": 73.0,
+    "points_dans_bras_L": 1203508,
+    "w_bras_min_cm": 1.2071,
+    "points_hors_peau_bras": 0,
+    "voxels_de_peau_touches": 0
+   },
+   {
+    "flexion_deg": 74.0,
+    "points_dans_bras_L": 1196783,
+    "w_bras_min_cm": 1.176,
+    "points_hors_peau_bras": 0,
+    "voxels_de_peau_touches": 0
+   },
+   {
+    "flexion_deg": 75.0,
+    "points_dans_bras_L": 1188955,
+    "w_bras_min_cm": 1.1451,
+    "points_hors_peau_bras": 0,
+    "voxels_de_peau_touches": 0
+   },
+   {
+    "flexion_deg": 76.0,
+    "points_dans_bras_L": 1179847,
+    "w_bras_min_cm": 1.1146,
+    "points_hors_peau_bras": 0,
+    "voxels_de_peau_touches": 0
+   },
+   {
+    "flexion_deg": 77.0,
+    "points_dans_bras_L": 1169549,
+    "w_bras_min_cm": 1.0844,
+    "points_hors_peau_bras": 0,
+    "voxels_de_peau_touches": 0
+   },
+   {
+    "flexion_deg": 78.0,
+    "points_dans_bras_L": 1158281,
+    "w_bras_min_cm": 1.0438,
+    "points_hors_peau_bras": 0,
+    "voxels_de_peau_touches": 0
+   },
+   {
+    "flexion_deg": 79.0,
+    "points_dans_bras_L": 1146272,
+    "w_bras_min_cm": 1.0019,
+    "points_hors_peau_bras": 0,
+    "voxels_de_peau_touches": 0
+   },
+   {
+    "flexion_deg": 80.0,
+    "points_dans_bras_L": 1133570,
+    "w_bras_min_cm": 0.9593,
+    "points_hors_peau_bras": 0,
+    "voxels_de_peau_touches": 0
+   },
+   {
+    "flexion_deg": 81.0,
+    "points_dans_bras_L": 1121074,
+    "w_bras_min_cm": 0.9152,
+    "points_hors_peau_bras": 0,
+    "voxels_de_peau_touches": 0
+   },
+   {
+    "flexion_deg": 82.0,
+    "points_dans_bras_L": 1109521,
+    "w_bras_min_cm": 0.8729,
+    "points_hors_peau_bras": 0,
+    "voxels_de_peau_touches": 0
+   },
+   {
+    "flexion_deg": 83.0,
+    "points_dans_bras_L": 1098788,
+    "w_bras_min_cm": 0.8283,
+    "points_hors_peau_bras": 0,
+    "voxels_de_peau_touches": 0
+   },
+   {
+    "flexion_deg": 84.0,
+    "points_dans_bras_L": 1088796,
+    "w_bras_min_cm": 0.7872,
+    "points_hors_peau_bras": 0,
+    "voxels_de_peau_touches": 0
+   },
+   {
+    "flexion_deg": 85.0,
+    "points_dans_bras_L": 1079221,
+    "w_bras_min_cm": 0.7522,
+    "points_hors_peau_bras": 0,
+    "voxels_de_peau_touches": 0
+   },
+   {
+    "flexion_deg": 86.0,
+    "points_dans_bras_L": 1070533,
+    "w_bras_min_cm": 0.7216,
+    "points_hors_peau_bras": 0,
+    "voxels_de_peau_touches": 0
+   },
+   {
+    "flexion_deg": 87.0,
+    "points_dans_bras_L": 1066731,
+    "w_bras_min_cm": 0.6928,
+    "points_hors_peau_bras": 0,
+    "voxels_de_peau_touches": 0
+   },
+   {
+    "flexion_deg": 88.0,
+    "points_dans_bras_L": 1070125,
+    "w_bras_min_cm": 0.666,
+    "points_hors_peau_bras": 0,
+    "voxels_de_peau_touches": 0
+   },
+   {
+    "flexion_deg": 89.0,
+    "points_dans_bras_L": 1075857,
+    "w_bras_min_cm": 0.6398,
+    "points_hors_peau_bras": 0,
+    "voxels_de_peau_touches": 0
+   },
+   {
+    "flexion_deg": 90.0,
+    "points_dans_bras_L": 1082166,
+    "w_bras_min_cm": 0.6138,
+    "points_hors_peau_bras": 0,
+    "voxels_de_peau_touches": 0
+   },
+   {
+    "flexion_deg": 91.0,
+    "points_dans_bras_L": 1089018,
+    "w_bras_min_cm": 0.571,
+    "points_hors_peau_bras": 0,
+    "voxels_de_peau_touches": 0
+   },
+   {
+    "flexion_deg": 92.0,
+    "points_dans_bras_L": 1096581,
+    "w_bras_min_cm": 0.5239,
+    "points_hors_peau_bras": 0,
+    "voxels_de_peau_touches": 0
+   },
+   {
+    "flexion_deg": 93.0,
+    "points_dans_bras_L": 1103954,
+    "w_bras_min_cm": 0.4762,
+    "points_hors_peau_bras": 0,
+    "voxels_de_peau_touches": 0
+   },
+   {
+    "flexion_deg": 94.0,
+    "points_dans_bras_L": 1111040,
+    "w_bras_min_cm": 0.4259,
+    "points_hors_peau_bras": 0,
+    "voxels_de_peau_touches": 0
+   },
+   {
+    "flexion_deg": 95.0,
+    "points_dans_bras_L": 1117717,
+    "w_bras_min_cm": 0.3814,
+    "points_hors_peau_bras": 0,
+    "voxels_de_peau_touches": 0
+   },
+   {
+    "flexion_deg": 96.0,
+    "points_dans_bras_L": 1123810,
+    "w_bras_min_cm": 0.3331,
+    "points_hors_peau_bras": 0,
+    "voxels_de_peau_touches": 0
+   },
+   {
+    "flexion_deg": 97.0,
+    "points_dans_bras_L": 1129066,
+    "w_bras_min_cm": 0.2999,
+    "points_hors_peau_bras": 0,
+    "voxels_de_peau_touches": 0
+   },
+   {
+    "flexion_deg": 98.0,
+    "points_dans_bras_L": 1133420,
+    "w_bras_min_cm": 0.2672,
+    "points_hors_peau_bras": 0,
+    "voxels_de_peau_touches": 0
+   },
+   {
+    "flexion_deg": 99.0,
+    "points_dans_bras_L": 1136889,
+    "w_bras_min_cm": 0.2353,
+    "points_hors_peau_bras": 0,
+    "voxels_de_peau_touches": 0
+   },
+   {
+    "flexion_deg": 100.0,
+    "points_dans_bras_L": 1139504,
+    "w_bras_min_cm": 0.2043,
+    "points_hors_peau_bras": 0,
+    "voxels_de_peau_touches": 0
+   },
+   {
+    "flexion_deg": 101.0,
+    "points_dans_bras_L": 1141628,
+    "w_bras_min_cm": 0.1738,
+    "points_hors_peau_bras": 0,
+    "voxels_de_peau_touches": 0
+   },
+   {
+    "flexion_deg": 102.0,
+    "points_dans_bras_L": 1144189,
+    "w_bras_min_cm": 0.145,
+    "points_hors_peau_bras": 0,
+    "voxels_de_peau_touches": 0
+   },
+   {
+    "flexion_deg": 103.0,
+    "points_dans_bras_L": 1146767,
+    "w_bras_min_cm": 0.1172,
+    "points_hors_peau_bras": 0,
+    "voxels_de_peau_touches": 0
+   },
+   {
+    "flexion_deg": 104.0,
+    "points_dans_bras_L": 1149447,
+    "w_bras_min_cm": 0.0902,
+    "points_hors_peau_bras": 0,
+    "voxels_de_peau_touches": 0
+   },
+   {
+    "flexion_deg": 105.0,
+    "points_dans_bras_L": 1152489,
+    "w_bras_min_cm": 0.0644,
+    "points_hors_peau_bras": 0,
+    "voxels_de_peau_touches": 0
+   },
+   {
+    "flexion_deg": 106.0,
+    "points_dans_bras_L": 1156259,
+    "w_bras_min_cm": 0.0457,
+    "points_hors_peau_bras": 0,
+    "voxels_de_peau_touches": 0
+   },
+   {
+    "flexion_deg": 107.0,
+    "points_dans_bras_L": 1160814,
+    "w_bras_min_cm": 0.0317,
+    "points_hors_peau_bras": 0,
+    "voxels_de_peau_touches": 0
+   },
+   {
+    "flexion_deg": 108.0,
+    "points_dans_bras_L": 1165740,
+    "w_bras_min_cm": 0.0161,
+    "points_hors_peau_bras": 0,
+    "voxels_de_peau_touches": 6
+   },
+   {
+    "flexion_deg": 109.0,
+    "points_dans_bras_L": 1169714,
+    "w_bras_min_cm": -0.0057,
+    "points_hors_peau_bras": 3,
+    "voxels_de_peau_touches": 24
+   },
+   {
+    "flexion_deg": 110.0,
+    "points_dans_bras_L": 1172561,
+    "w_bras_min_cm": -0.0196,
+    "points_hors_peau_bras": 55,
+    "voxels_de_peau_touches": 53
+   },
+   {
+    "flexion_deg": 111.0,
+    "points_dans_bras_L": 1174742,
+    "w_bras_min_cm": -0.0317,
+    "points_hors_peau_bras": 245,
+    "voxels_de_peau_touches": 94
+   },
+   {
+    "flexion_deg": 112.0,
+    "points_dans_bras_L": 1177358,
+    "w_bras_min_cm": -0.0416,
+    "points_hors_peau_bras": 616,
+    "voxels_de_peau_touches": 140
+   },
+   {
+    "flexion_deg": 113.0,
+    "points_dans_bras_L": 1180909,
+    "w_bras_min_cm": -0.0497,
+    "points_hors_peau_bras": 1183,
+    "voxels_de_peau_touches": 192
+   },
+   {
+    "flexion_deg": 114.0,
+    "points_dans_bras_L": 1185481,
+    "w_bras_min_cm": -0.0593,
+    "points_hors_peau_bras": 1949,
+    "voxels_de_peau_touches": 247
+   },
+   {
+    "flexion_deg": 115.0,
+    "points_dans_bras_L": 1190612,
+    "w_bras_min_cm": -0.0683,
+    "points_hors_peau_bras": 2892,
+    "voxels_de_peau_touches": 298
+   },
+   {
+    "flexion_deg": 116.0,
+    "points_dans_bras_L": 1196412,
+    "w_bras_min_cm": -0.0758,
+    "points_hors_peau_bras": 3998,
+    "voxels_de_peau_touches": 360
+   },
+   {
+    "flexion_deg": 117.0,
+    "points_dans_bras_L": 1203059,
+    "w_bras_min_cm": -0.0825,
+    "points_hors_peau_bras": 5240,
+    "voxels_de_peau_touches": 415
+   },
+   {
+    "flexion_deg": 118.0,
+    "points_dans_bras_L": 1210486,
+    "w_bras_min_cm": -0.0875,
+    "points_hors_peau_bras": 6598,
+    "voxels_de_peau_touches": 469
+   },
+   {
+    "flexion_deg": 119.0,
+    "points_dans_bras_L": 1218476,
+    "w_bras_min_cm": -0.0919,
+    "points_hors_peau_bras": 8058,
+    "voxels_de_peau_touches": 534
+   },
+   {
+    "flexion_deg": 120.0,
+    "points_dans_bras_L": 1226809,
+    "w_bras_min_cm": -0.0988,
+    "points_hors_peau_bras": 9606,
+    "voxels_de_peau_touches": 584
+   },
+   {
+    "flexion_deg": 121.0,
+    "points_dans_bras_L": 1235480,
+    "w_bras_min_cm": -0.1035,
+    "points_hors_peau_bras": 11226,
+    "voxels_de_peau_touches": 633
+   },
+   {
+    "flexion_deg": 122.0,
+    "points_dans_bras_L": 1243584,
+    "w_bras_min_cm": -0.1048,
+    "points_hors_peau_bras": 12896,
+    "voxels_de_peau_touches": 687
+   },
+   {
+    "flexion_deg": 123.0,
+    "points_dans_bras_L": 1250427,
+    "w_bras_min_cm": -0.1072,
+    "points_hors_peau_bras": 14585,
+    "voxels_de_peau_touches": 738
+   },
+   {
+    "flexion_deg": 124.0,
+    "points_dans_bras_L": 1256157,
+    "w_bras_min_cm": -0.108,
+    "points_hors_peau_bras": 16284,
+    "voxels_de_peau_touches": 785
+   },
+   {
+    "flexion_deg": 125.0,
+    "points_dans_bras_L": 1260867,
+    "w_bras_min_cm": -0.108,
+    "points_hors_peau_bras": 17935,
+    "voxels_de_peau_touches": 831
+   },
+   {
+    "flexion_deg": 126.0,
+    "points_dans_bras_L": 1264939,
+    "w_bras_min_cm": -0.1098,
+    "points_hors_peau_bras": 19543,
+    "voxels_de_peau_touches": 882
+   },
+   {
+    "flexion_deg": 127.0,
+    "points_dans_bras_L": 1268505,
+    "w_bras_min_cm": -0.1098,
+    "points_hors_peau_bras": 21082,
+    "voxels_de_peau_touches": 925
+   },
+   {
+    "flexion_deg": 128.0,
+    "points_dans_bras_L": 1271631,
+    "w_bras_min_cm": -0.1098,
+    "points_hors_peau_bras": 22536,
+    "voxels_de_peau_touches": 969
+   },
+   {
+    "flexion_deg": 129.0,
+    "points_dans_bras_L": 1274261,
+    "w_bras_min_cm": -0.1098,
+    "points_hors_peau_bras": 23888,
+    "voxels_de_peau_touches": 1017
+   },
+   {
+    "flexion_deg": 130.0,
+    "points_dans_bras_L": 1276275,
+    "w_bras_min_cm": -0.1098,
+    "points_hors_peau_bras": 25128,
+    "voxels_de_peau_touches": 1061
+   },
+   {
+    "flexion_deg": 131.0,
+    "points_dans_bras_L": 1277683,
+    "w_bras_min_cm": -0.1098,
+    "points_hors_peau_bras": 26250,
+    "voxels_de_peau_touches": 1103
+   },
+   {
+    "flexion_deg": 132.0,
+    "points_dans_bras_L": 1278521,
+    "w_bras_min_cm": -0.1098,
+    "points_hors_peau_bras": 27257,
+    "voxels_de_peau_touches": 1146
+   },
+   {
+    "flexion_deg": 133.0,
+    "points_dans_bras_L": 1278649,
+    "w_bras_min_cm": -0.1098,
+    "points_hors_peau_bras": 28148,
+    "voxels_de_peau_touches": 1188
+   },
+   {
+    "flexion_deg": 134.0,
+    "points_dans_bras_L": 1278972,
+    "w_bras_min_cm": -0.1098,
+    "points_hors_peau_bras": 28915,
+    "voxels_de_peau_touches": 1229
+   },
+   {
+    "flexion_deg": 135.0,
+    "points_dans_bras_L": 1279618,
+    "w_bras_min_cm": -0.1098,
+    "points_hors_peau_bras": 29566,
+    "voxels_de_peau_touches": 1266
+   },
+   {
+    "flexion_deg": 136.0,
+    "points_dans_bras_L": 1280685,
+    "w_bras_min_cm": -0.1098,
+    "points_hors_peau_bras": 30101,
+    "voxels_de_peau_touches": 1301
+   },
+   {
+    "flexion_deg": 137.0,
+    "points_dans_bras_L": 1282387,
+    "w_bras_min_cm": -0.1098,
+    "points_hors_peau_bras": 30519,
+    "voxels_de_peau_touches": 1332
+   },
+   {
+    "flexion_deg": 138.0,
+    "points_dans_bras_L": 1284932,
+    "w_bras_min_cm": -0.1098,
+    "points_hors_peau_bras": 30809,
+    "voxels_de_peau_touches": 1359
+   },
+   {
+    "flexion_deg": 139.0,
+    "points_dans_bras_L": 1288378,
+    "w_bras_min_cm": -0.1098,
+    "points_hors_peau_bras": 30965,
+    "voxels_de_peau_touches": 1385
+   },
+   {
+    "flexion_deg": 140.0,
+    "points_dans_bras_L": 1292684,
+    "w_bras_min_cm": -0.1098,
+    "points_hors_peau_bras": 31023,
+    "voxels_de_peau_touches": 1406
+   },
+   {
+    "flexion_deg": 141.0,
+    "points_dans_bras_L": 1297787,
+    "w_bras_min_cm": -0.1098,
+    "points_hors_peau_bras": 31031,
+    "voxels_de_peau_touches": 1420
+   },
+   {
+    "flexion_deg": 142.0,
+    "points_dans_bras_L": 1303263,
+    "w_bras_min_cm": -0.1098,
+    "points_hors_peau_bras": 31031,
+    "voxels_de_peau_touches": 1424
+   },
+   {
+    "flexion_deg": 143.0,
+    "points_dans_bras_L": 1307936,
+    "w_bras_min_cm": -0.1098,
+    "points_hors_peau_bras": 31031,
+    "voxels_de_peau_touches": 1425
+   },
+   {
+    "flexion_deg": 144.0,
+    "points_dans_bras_L": 1311481,
+    "w_bras_min_cm": -0.1098,
+    "points_hors_peau_bras": 31031,
+    "voxels_de_peau_touches": 1425
+   },
+   {
+    "flexion_deg": 145.0,
+    "points_dans_bras_L": 1313847,
+    "w_bras_min_cm": -0.1098,
+    "points_hors_peau_bras": 31031,
+    "voxels_de_peau_touches": 1425
+   }
+  ],
+  "w_bras_min_cm": -0.1853,
+  "points_section_jamais_dans_bras_L": 360,
+  "points_section_hors_peau_bras_a_une_flexion": 1497,
+  "points_qui_touchent": 499555,
+  "touches": {
+   "flexions_deg": [
+    -1.0,
+    145.0
+   ],
+   "flexions_distinctes": [
+    -1.0,
+    0.0,
+    1.0,
+    2.0,
+    3.0,
+    4.0,
+    5.0,
+    6.0,
+    7.0,
+    8.0,
+    9.0,
+    10.0,
+    11.0,
+    12.0,
+    13.0,
+    14.0,
+    15.0,
+    16.0,
+    17.0,
+    18.0,
+    19.0,
+    108.0,
+    109.0,
+    110.0,
+    111.0,
+    112.0,
+    113.0,
+    114.0,
+    115.0,
+    116.0,
+    117.0,
+    118.0,
+    119.0,
+    120.0,
+    121.0,
+    122.0,
+    123.0,
+    124.0,
+    125.0,
+    126.0,
+    127.0,
+    128.0,
+    129.0,
+    130.0,
+    131.0,
+    132.0,
+    133.0,
+    134.0,
+    135.0,
+    136.0,
+    137.0,
+    138.0,
+    139.0,
+    140.0,
+    141.0,
+    142.0,
+    143.0,
+    144.0,
+    145.0
+   ],
+   "beta_poche_deg": [
+    0.0,
+    40.75
+   ],
+   "phi_avant_bras_deg": [
+    216.141,
+    233.578
+   ],
+   "r_avant_bras_cm": [
+    3.1125,
+    3.525
+   ],
+   "hauteur_dans_la_pile_cm": [
+    0.575,
+    0.85
+   ],
+   "w_bras_aux_points_qui_touchent_cm": [
+    -0.0164,
+    0.0379
+   ],
+   "repere_bras_s_cm": [
+    1.891,
+    2.814
+   ],
+   "repere_bras_rho_cm": [
+    2.156,
+    2.769
+   ],
+   "repere_bras_alpha_deg": [
+    -125.49,
+    106.12
+   ]
+  },
+  "voxels_touches": {
+   "w_centre_cm": [
+    0.0,
+    0.0244
+   ],
+   "lambda_avant_bras_a_la_reference": [
+    0.043,
+    1.651
+   ],
+   "phi_avant_bras_a_la_reference_deg": [
+    216.79,
+    323.08
+   ],
+   "r_avant_bras_a_la_reference_cm": [
+    3.045,
+    3.651
+   ],
+   "repere_bras_s_cm": [
+    1.901,
+    2.804
+   ],
+   "repere_bras_rho_cm": [
+    2.166,
+    2.778
+   ],
+   "repere_bras_alpha_deg": [
+    -125.23,
+    106.24
+   ]
+  },
+  "histogramme_w_bras_points_qui_touchent": {
+   "[-1.000;-0.020)": 0,
+   "[-0.020;-0.010)": 2822,
+   "[-0.010;-0.005)": 17700,
+   "[-0.005;0.000)": 38680,
+   "[0.000;0.005)": 60944,
+   "[0.005;0.010)": 81889,
+   "[0.010;0.020)": 180028,
+   "[0.020;0.030)": 97896,
+   "[0.030;0.050)": 19596,
+   "[0.050;9.000)": 0
+  },
+  "points_hors_peau_bras": {
+   "n": 1497,
+   "w_min_cm": -0.1853,
+   "flexion_du_min_deg": [
+    -1.0,
+    145.0
+   ],
+   "phi_avant_bras_deg": [
+    216.562,
+    233.438
+   ],
+   "hauteur_dans_la_pile_cm": [
+    0.6,
+    0.85
+   ],
+   "r_avant_bras_cm": [
+    3.15,
+    3.525
+   ]
+  },
+  "points_section": 10989,
+  "beta_max_deg": 40.97,
+  "poche_rognee_plafond": {
+   "plafond_cm": 0.0,
+   "voxels_coupe_dans_le_bras": 263875,
+   "voxels_peau_avant": 6744,
+   "voxels_de_peau_touches": 428,
+   "par_flexion": [
+    {
+     "flexion_deg": -1.0,
+     "points_dans_bras_L": 1108872,
+     "w_bras_min_cm": 0.0006,
+     "points_hors_peau_bras": 0,
+     "voxels_de_peau_touches": 132
+    },
+    {
+     "flexion_deg": 0.0,
+     "points_dans_bras_L": 1103858,
+     "w_bras_min_cm": 0.0037,
+     "points_hors_peau_bras": 0,
+     "voxels_de_peau_touches": 95
+    },
+    {
+     "flexion_deg": 1.0,
+     "points_dans_bras_L": 1099406,
+     "w_bras_min_cm": 0.0073,
+     "points_hors_peau_bras": 0,
+     "voxels_de_peau_touches": 59
+    },
+    {
+     "flexion_deg": 2.0,
+     "points_dans_bras_L": 1095028,
+     "w_bras_min_cm": 0.0083,
+     "points_hors_peau_bras": 0,
+     "voxels_de_peau_touches": 37
+    },
+    {
+     "flexion_deg": 3.0,
+     "points_dans_bras_L": 1090636,
+     "w_bras_min_cm": 0.0083,
+     "points_hors_peau_bras": 0,
+     "voxels_de_peau_touches": 15
+    },
+    {
+     "flexion_deg": 4.0,
+     "points_dans_bras_L": 1086381,
+     "w_bras_min_cm": 0.0105,
+     "points_hors_peau_bras": 0,
+     "voxels_de_peau_touches": 4
+    },
+    {
+     "flexion_deg": 5.0,
+     "points_dans_bras_L": 1082763,
+     "w_bras_min_cm": 0.0197,
+     "points_hors_peau_bras": 0,
+     "voxels_de_peau_touches": 1
+    },
+    {
+     "flexion_deg": 6.0,
+     "points_dans_bras_L": 1079963,
+     "w_bras_min_cm": 0.0294,
+     "points_hors_peau_bras": 0,
+     "voxels_de_peau_touches": 0
+    },
+    {
+     "flexion_deg": 7.0,
+     "points_dans_bras_L": 1077991,
+     "w_bras_min_cm": 0.0315,
+     "points_hors_peau_bras": 0,
+     "voxels_de_peau_touches": 0
+    },
+    {
+     "flexion_deg": 8.0,
+     "points_dans_bras_L": 1076718,
+     "w_bras_min_cm": 0.0315,
+     "points_hors_peau_bras": 0,
+     "voxels_de_peau_touches": 0
+    },
+    {
+     "flexion_deg": 9.0,
+     "points_dans_bras_L": 1075567,
+     "w_bras_min_cm": 0.0315,
+     "points_hors_peau_bras": 0,
+     "voxels_de_peau_touches": 0
+    },
+    {
+     "flexion_deg": 10.0,
+     "points_dans_bras_L": 1074254,
+     "w_bras_min_cm": 0.0348,
+     "points_hors_peau_bras": 0,
+     "voxels_de_peau_touches": 0
+    },
+    {
+     "flexion_deg": 11.0,
+     "points_dans_bras_L": 1074130,
+     "w_bras_min_cm": 0.038,
+     "points_hors_peau_bras": 0,
+     "voxels_de_peau_touches": 0
+    },
+    {
+     "flexion_deg": 12.0,
+     "points_dans_bras_L": 1076086,
+     "w_bras_min_cm": 0.0422,
+     "points_hors_peau_bras": 0,
+     "voxels_de_peau_touches": 0
+    },
+    {
+     "flexion_deg": 13.0,
+     "points_dans_bras_L": 1079918,
+     "w_bras_min_cm": 0.0504,
+     "points_hors_peau_bras": 0,
+     "voxels_de_peau_touches": 0
+    },
+    {
+     "flexion_deg": 14.0,
+     "points_dans_bras_L": 1084641,
+     "w_bras_min_cm": 0.0658,
+     "points_hors_peau_bras": 0,
+     "voxels_de_peau_touches": 0
+    },
+    {
+     "flexion_deg": 15.0,
+     "points_dans_bras_L": 1089149,
+     "w_bras_min_cm": 0.0813,
+     "points_hors_peau_bras": 0,
+     "voxels_de_peau_touches": 0
+    },
+    {
+     "flexion_deg": 16.0,
+     "points_dans_bras_L": 1092862,
+     "w_bras_min_cm": 0.0971,
+     "points_hors_peau_bras": 0,
+     "voxels_de_peau_touches": 0
+    },
+    {
+     "flexion_deg": 17.0,
+     "points_dans_bras_L": 1095830,
+     "w_bras_min_cm": 0.1133,
+     "points_hors_peau_bras": 0,
+     "voxels_de_peau_touches": 0
+    },
+    {
+     "flexion_deg": 18.0,
+     "points_dans_bras_L": 1098055,
+     "w_bras_min_cm": 0.1298,
+     "points_hors_peau_bras": 0,
+     "voxels_de_peau_touches": 0
+    },
+    {
+     "flexion_deg": 19.0,
+     "points_dans_bras_L": 1099257,
+     "w_bras_min_cm": 0.1467,
+     "points_hors_peau_bras": 0,
+     "voxels_de_peau_touches": 0
+    },
+    {
+     "flexion_deg": 20.0,
+     "points_dans_bras_L": 1099291,
+     "w_bras_min_cm": 0.164,
+     "points_hors_peau_bras": 0,
+     "voxels_de_peau_touches": 0
+    },
+    {
+     "flexion_deg": 21.0,
+     "points_dans_bras_L": 1098246,
+     "w_bras_min_cm": 0.1815,
+     "points_hors_peau_bras": 0,
+     "voxels_de_peau_touches": 0
+    },
+    {
+     "flexion_deg": 22.0,
+     "points_dans_bras_L": 1096254,
+     "w_bras_min_cm": 0.1997,
+     "points_hors_peau_bras": 0,
+     "voxels_de_peau_touches": 0
+    },
+    {
+     "flexion_deg": 23.0,
+     "points_dans_bras_L": 1093359,
+     "w_bras_min_cm": 0.2184,
+     "points_hors_peau_bras": 0,
+     "voxels_de_peau_touches": 0
+    },
+    {
+     "flexion_deg": 24.0,
+     "points_dans_bras_L": 1089657,
+     "w_bras_min_cm": 0.2376,
+     "points_hors_peau_bras": 0,
+     "voxels_de_peau_touches": 0
+    },
+    {
+     "flexion_deg": 25.0,
+     "points_dans_bras_L": 1085822,
+     "w_bras_min_cm": 0.2574,
+     "points_hors_peau_bras": 0,
+     "voxels_de_peau_touches": 0
+    },
+    {
+     "flexion_deg": 26.0,
+     "points_dans_bras_L": 1082673,
+     "w_bras_min_cm": 0.2786,
+     "points_hors_peau_bras": 0,
+     "voxels_de_peau_touches": 0
+    },
+    {
+     "flexion_deg": 27.0,
+     "points_dans_bras_L": 1080821,
+     "w_bras_min_cm": 0.3011,
+     "points_hors_peau_bras": 0,
+     "voxels_de_peau_touches": 0
+    },
+    {
+     "flexion_deg": 28.0,
+     "points_dans_bras_L": 1080317,
+     "w_bras_min_cm": 0.3237,
+     "points_hors_peau_bras": 0,
+     "voxels_de_peau_touches": 0
+    },
+    {
+     "flexion_deg": 29.0,
+     "points_dans_bras_L": 1081072,
+     "w_bras_min_cm": 0.347,
+     "points_hors_peau_bras": 0,
+     "voxels_de_peau_touches": 0
+    },
+    {
+     "flexion_deg": 30.0,
+     "points_dans_bras_L": 1082927,
+     "w_bras_min_cm": 0.3713,
+     "points_hors_peau_bras": 0,
+     "voxels_de_peau_touches": 0
+    },
+    {
+     "flexion_deg": 31.0,
+     "points_dans_bras_L": 1085595,
+     "w_bras_min_cm": 0.396,
+     "points_hors_peau_bras": 0,
+     "voxels_de_peau_touches": 0
+    },
+    {
+     "flexion_deg": 32.0,
+     "points_dans_bras_L": 1088916,
+     "w_bras_min_cm": 0.4207,
+     "points_hors_peau_bras": 0,
+     "voxels_de_peau_touches": 0
+    },
+    {
+     "flexion_deg": 33.0,
+     "points_dans_bras_L": 1092707,
+     "w_bras_min_cm": 0.4456,
+     "points_hors_peau_bras": 0,
+     "voxels_de_peau_touches": 0
+    },
+    {
+     "flexion_deg": 34.0,
+     "points_dans_bras_L": 1096884,
+     "w_bras_min_cm": 0.4711,
+     "points_hors_peau_bras": 0,
+     "voxels_de_peau_touches": 0
+    },
+    {
+     "flexion_deg": 35.0,
+     "points_dans_bras_L": 1101368,
+     "w_bras_min_cm": 0.4967,
+     "points_hors_peau_bras": 0,
+     "voxels_de_peau_touches": 0
+    },
+    {
+     "flexion_deg": 36.0,
+     "points_dans_bras_L": 1106118,
+     "w_bras_min_cm": 0.5223,
+     "points_hors_peau_bras": 0,
+     "voxels_de_peau_touches": 0
+    },
+    {
+     "flexion_deg": 37.0,
+     "points_dans_bras_L": 1111176,
+     "w_bras_min_cm": 0.5483,
+     "points_hors_peau_bras": 0,
+     "voxels_de_peau_touches": 0
+    },
+    {
+     "flexion_deg": 38.0,
+     "points_dans_bras_L": 1116565,
+     "w_bras_min_cm": 0.5747,
+     "points_hors_peau_bras": 0,
+     "voxels_de_peau_touches": 0
+    },
+    {
+     "flexion_deg": 39.0,
+     "points_dans_bras_L": 1122217,
+     "w_bras_min_cm": 0.6011,
+     "points_hors_peau_bras": 0,
+     "voxels_de_peau_touches": 0
+    },
+    {
+     "flexion_deg": 40.0,
+     "points_dans_bras_L": 1128145,
+     "w_bras_min_cm": 0.6282,
+     "points_hors_peau_bras": 0,
+     "voxels_de_peau_touches": 0
+    },
+    {
+     "flexion_deg": 41.0,
+     "points_dans_bras_L": 1134275,
+     "w_bras_min_cm": 0.6559,
+     "points_hors_peau_bras": 0,
+     "voxels_de_peau_touches": 0
+    },
+    {
+     "flexion_deg": 42.0,
+     "points_dans_bras_L": 1140233,
+     "w_bras_min_cm": 0.6837,
+     "points_hors_peau_bras": 0,
+     "voxels_de_peau_touches": 0
+    },
+    {
+     "flexion_deg": 43.0,
+     "points_dans_bras_L": 1145902,
+     "w_bras_min_cm": 0.7116,
+     "points_hors_peau_bras": 0,
+     "voxels_de_peau_touches": 0
+    },
+    {
+     "flexion_deg": 44.0,
+     "points_dans_bras_L": 1151236,
+     "w_bras_min_cm": 0.7399,
+     "points_hors_peau_bras": 0,
+     "voxels_de_peau_touches": 0
+    },
+    {
+     "flexion_deg": 45.0,
+     "points_dans_bras_L": 1155488,
+     "w_bras_min_cm": 0.7681,
+     "points_hors_peau_bras": 0,
+     "voxels_de_peau_touches": 0
+    },
+    {
+     "flexion_deg": 46.0,
+     "points_dans_bras_L": 1154125,
+     "w_bras_min_cm": 0.7968,
+     "points_hors_peau_bras": 0,
+     "voxels_de_peau_touches": 0
+    },
+    {
+     "flexion_deg": 47.0,
+     "points_dans_bras_L": 1147459,
+     "w_bras_min_cm": 0.8253,
+     "points_hors_peau_bras": 0,
+     "voxels_de_peau_touches": 0
+    },
+    {
+     "flexion_deg": 48.0,
+     "points_dans_bras_L": 1139172,
+     "w_bras_min_cm": 0.8541,
+     "points_hors_peau_bras": 0,
+     "voxels_de_peau_touches": 0
+    },
+    {
+     "flexion_deg": 49.0,
+     "points_dans_bras_L": 1129741,
+     "w_bras_min_cm": 0.8832,
+     "points_hors_peau_bras": 0,
+     "voxels_de_peau_touches": 0
+    },
+    {
+     "flexion_deg": 50.0,
+     "points_dans_bras_L": 1119807,
+     "w_bras_min_cm": 0.9123,
+     "points_hors_peau_bras": 0,
+     "voxels_de_peau_touches": 0
+    },
+    {
+     "flexion_deg": 51.0,
+     "points_dans_bras_L": 1110086,
+     "w_bras_min_cm": 0.942,
+     "points_hors_peau_bras": 0,
+     "voxels_de_peau_touches": 0
+    },
+    {
+     "flexion_deg": 52.0,
+     "points_dans_bras_L": 1100815,
+     "w_bras_min_cm": 0.9713,
+     "points_hors_peau_bras": 0,
+     "voxels_de_peau_touches": 0
+    },
+    {
+     "flexion_deg": 53.0,
+     "points_dans_bras_L": 1091985,
+     "w_bras_min_cm": 1.0011,
+     "points_hors_peau_bras": 0,
+     "voxels_de_peau_touches": 0
+    },
+    {
+     "flexion_deg": 54.0,
+     "points_dans_bras_L": 1083560,
+     "w_bras_min_cm": 1.0309,
+     "points_hors_peau_bras": 0,
+     "voxels_de_peau_touches": 0
+    },
+    {
+     "flexion_deg": 55.0,
+     "points_dans_bras_L": 1075545,
+     "w_bras_min_cm": 1.0623,
+     "points_hors_peau_bras": 0,
+     "voxels_de_peau_touches": 0
+    },
+    {
+     "flexion_deg": 56.0,
+     "points_dans_bras_L": 1067880,
+     "w_bras_min_cm": 1.0938,
+     "points_hors_peau_bras": 0,
+     "voxels_de_peau_touches": 0
+    },
+    {
+     "flexion_deg": 57.0,
+     "points_dans_bras_L": 1060555,
+     "w_bras_min_cm": 1.1254,
+     "points_hors_peau_bras": 0,
+     "voxels_de_peau_touches": 0
+    },
+    {
+     "flexion_deg": 58.0,
+     "points_dans_bras_L": 1053510,
+     "w_bras_min_cm": 1.157,
+     "points_hors_peau_bras": 0,
+     "voxels_de_peau_touches": 0
+    },
+    {
+     "flexion_deg": 59.0,
+     "points_dans_bras_L": 1046705,
+     "w_bras_min_cm": 1.1886,
+     "points_hors_peau_bras": 0,
+     "voxels_de_peau_touches": 0
+    },
+    {
+     "flexion_deg": 60.0,
+     "points_dans_bras_L": 1040110,
+     "w_bras_min_cm": 1.2203,
+     "points_hors_peau_bras": 0,
+     "voxels_de_peau_touches": 0
+    },
+    {
+     "flexion_deg": 61.0,
+     "points_dans_bras_L": 1033835,
+     "w_bras_min_cm": 1.2523,
+     "points_hors_peau_bras": 0,
+     "voxels_de_peau_touches": 0
+    },
+    {
+     "flexion_deg": 62.0,
+     "points_dans_bras_L": 1028566,
+     "w_bras_min_cm": 1.2843,
+     "points_hors_peau_bras": 0,
+     "voxels_de_peau_touches": 0
+    },
+    {
+     "flexion_deg": 63.0,
+     "points_dans_bras_L": 1024188,
+     "w_bras_min_cm": 1.3166,
+     "points_hors_peau_bras": 0,
+     "voxels_de_peau_touches": 0
+    },
+    {
+     "flexion_deg": 64.0,
+     "points_dans_bras_L": 1020427,
+     "w_bras_min_cm": 1.3488,
+     "points_hors_peau_bras": 0,
+     "voxels_de_peau_touches": 0
+    },
+    {
+     "flexion_deg": 65.0,
+     "points_dans_bras_L": 1016983,
+     "w_bras_min_cm": 1.3812,
+     "points_hors_peau_bras": 0,
+     "voxels_de_peau_touches": 0
+    },
+    {
+     "flexion_deg": 66.0,
+     "points_dans_bras_L": 1013876,
+     "w_bras_min_cm": 1.4135,
+     "points_hors_peau_bras": 0,
+     "voxels_de_peau_touches": 0
+    },
+    {
+     "flexion_deg": 67.0,
+     "points_dans_bras_L": 1011167,
+     "w_bras_min_cm": 1.3976,
+     "points_hors_peau_bras": 0,
+     "voxels_de_peau_touches": 0
+    },
+    {
+     "flexion_deg": 68.0,
+     "points_dans_bras_L": 1008936,
+     "w_bras_min_cm": 1.3657,
+     "points_hors_peau_bras": 0,
+     "voxels_de_peau_touches": 0
+    },
+    {
+     "flexion_deg": 69.0,
+     "points_dans_bras_L": 1007173,
+     "w_bras_min_cm": 1.334,
+     "points_hors_peau_bras": 0,
+     "voxels_de_peau_touches": 0
+    },
+    {
+     "flexion_deg": 70.0,
+     "points_dans_bras_L": 1005856,
+     "w_bras_min_cm": 1.3019,
+     "points_hors_peau_bras": 0,
+     "voxels_de_peau_touches": 0
+    },
+    {
+     "flexion_deg": 71.0,
+     "points_dans_bras_L": 1004929,
+     "w_bras_min_cm": 1.2701,
+     "points_hors_peau_bras": 0,
+     "voxels_de_peau_touches": 0
+    },
+    {
+     "flexion_deg": 72.0,
+     "points_dans_bras_L": 1004032,
+     "w_bras_min_cm": 1.2385,
+     "points_hors_peau_bras": 0,
+     "voxels_de_peau_touches": 0
+    },
+    {
+     "flexion_deg": 73.0,
+     "points_dans_bras_L": 1002682,
+     "w_bras_min_cm": 1.2071,
+     "points_hors_peau_bras": 0,
+     "voxels_de_peau_touches": 0
+    },
+    {
+     "flexion_deg": 74.0,
+     "points_dans_bras_L": 1000770,
+     "w_bras_min_cm": 1.176,
+     "points_hors_peau_bras": 0,
+     "voxels_de_peau_touches": 0
+    },
+    {
+     "flexion_deg": 75.0,
+     "points_dans_bras_L": 997562,
+     "w_bras_min_cm": 1.1451,
+     "points_hors_peau_bras": 0,
+     "voxels_de_peau_touches": 0
+    },
+    {
+     "flexion_deg": 76.0,
+     "points_dans_bras_L": 992814,
+     "w_bras_min_cm": 1.1146,
+     "points_hors_peau_bras": 0,
+     "voxels_de_peau_touches": 0
+    },
+    {
+     "flexion_deg": 77.0,
+     "points_dans_bras_L": 986560,
+     "w_bras_min_cm": 1.0845,
+     "points_hors_peau_bras": 0,
+     "voxels_de_peau_touches": 0
+    },
+    {
+     "flexion_deg": 78.0,
+     "points_dans_bras_L": 978966,
+     "w_bras_min_cm": 1.0529,
+     "points_hors_peau_bras": 0,
+     "voxels_de_peau_touches": 0
+    },
+    {
+     "flexion_deg": 79.0,
+     "points_dans_bras_L": 970216,
+     "w_bras_min_cm": 1.0213,
+     "points_hors_peau_bras": 0,
+     "voxels_de_peau_touches": 0
+    },
+    {
+     "flexion_deg": 80.0,
+     "points_dans_bras_L": 960267,
+     "w_bras_min_cm": 0.9902,
+     "points_hors_peau_bras": 0,
+     "voxels_de_peau_touches": 0
+    },
+    {
+     "flexion_deg": 81.0,
+     "points_dans_bras_L": 949967,
+     "w_bras_min_cm": 0.9567,
+     "points_hors_peau_bras": 0,
+     "voxels_de_peau_touches": 0
+    },
+    {
+     "flexion_deg": 82.0,
+     "points_dans_bras_L": 940147,
+     "w_bras_min_cm": 0.9182,
+     "points_hors_peau_bras": 0,
+     "voxels_de_peau_touches": 0
+    },
+    {
+     "flexion_deg": 83.0,
+     "points_dans_bras_L": 930793,
+     "w_bras_min_cm": 0.8801,
+     "points_hors_peau_bras": 0,
+     "voxels_de_peau_touches": 0
+    },
+    {
+     "flexion_deg": 84.0,
+     "points_dans_bras_L": 922011,
+     "w_bras_min_cm": 0.8425,
+     "points_hors_peau_bras": 0,
+     "voxels_de_peau_touches": 0
+    },
+    {
+     "flexion_deg": 85.0,
+     "points_dans_bras_L": 913964,
+     "w_bras_min_cm": 0.8054,
+     "points_hors_peau_bras": 0,
+     "voxels_de_peau_touches": 0
+    },
+    {
+     "flexion_deg": 86.0,
+     "points_dans_bras_L": 907351,
+     "w_bras_min_cm": 0.7688,
+     "points_hors_peau_bras": 0,
+     "voxels_de_peau_touches": 0
+    },
+    {
+     "flexion_deg": 87.0,
+     "points_dans_bras_L": 906249,
+     "w_bras_min_cm": 0.733,
+     "points_hors_peau_bras": 0,
+     "voxels_de_peau_touches": 0
+    },
+    {
+     "flexion_deg": 88.0,
+     "points_dans_bras_L": 910228,
+     "w_bras_min_cm": 0.6989,
+     "points_hors_peau_bras": 0,
+     "voxels_de_peau_touches": 0
+    },
+    {
+     "flexion_deg": 89.0,
+     "points_dans_bras_L": 915628,
+     "w_bras_min_cm": 0.6721,
+     "points_hors_peau_bras": 0,
+     "voxels_de_peau_touches": 0
+    },
+    {
+     "flexion_deg": 90.0,
+     "points_dans_bras_L": 922050,
+     "w_bras_min_cm": 0.6481,
+     "points_hors_peau_bras": 0,
+     "voxels_de_peau_touches": 0
+    },
+    {
+     "flexion_deg": 91.0,
+     "points_dans_bras_L": 929130,
+     "w_bras_min_cm": 0.6137,
+     "points_hors_peau_bras": 0,
+     "voxels_de_peau_touches": 0
+    },
+    {
+     "flexion_deg": 92.0,
+     "points_dans_bras_L": 936468,
+     "w_bras_min_cm": 0.5716,
+     "points_hors_peau_bras": 0,
+     "voxels_de_peau_touches": 0
+    },
+    {
+     "flexion_deg": 93.0,
+     "points_dans_bras_L": 943059,
+     "w_bras_min_cm": 0.5318,
+     "points_hors_peau_bras": 0,
+     "voxels_de_peau_touches": 0
+    },
+    {
+     "flexion_deg": 94.0,
+     "points_dans_bras_L": 948772,
+     "w_bras_min_cm": 0.5004,
+     "points_hors_peau_bras": 0,
+     "voxels_de_peau_touches": 0
+    },
+    {
+     "flexion_deg": 95.0,
+     "points_dans_bras_L": 953624,
+     "w_bras_min_cm": 0.4696,
+     "points_hors_peau_bras": 0,
+     "voxels_de_peau_touches": 0
+    },
+    {
+     "flexion_deg": 96.0,
+     "points_dans_bras_L": 957664,
+     "w_bras_min_cm": 0.4393,
+     "points_hors_peau_bras": 0,
+     "voxels_de_peau_touches": 0
+    },
+    {
+     "flexion_deg": 97.0,
+     "points_dans_bras_L": 960924,
+     "w_bras_min_cm": 0.4099,
+     "points_hors_peau_bras": 0,
+     "voxels_de_peau_touches": 0
+    },
+    {
+     "flexion_deg": 98.0,
+     "points_dans_bras_L": 963455,
+     "w_bras_min_cm": 0.3811,
+     "points_hors_peau_bras": 0,
+     "voxels_de_peau_touches": 0
+    },
+    {
+     "flexion_deg": 99.0,
+     "points_dans_bras_L": 965308,
+     "w_bras_min_cm": 0.3554,
+     "points_hors_peau_bras": 0,
+     "voxels_de_peau_touches": 0
+    },
+    {
+     "flexion_deg": 100.0,
+     "points_dans_bras_L": 966526,
+     "w_bras_min_cm": 0.3347,
+     "points_hors_peau_bras": 0,
+     "voxels_de_peau_touches": 0
+    },
+    {
+     "flexion_deg": 101.0,
+     "points_dans_bras_L": 967519,
+     "w_bras_min_cm": 0.3122,
+     "points_hors_peau_bras": 0,
+     "voxels_de_peau_touches": 0
+    },
+    {
+     "flexion_deg": 102.0,
+     "points_dans_bras_L": 969270,
+     "w_bras_min_cm": 0.2921,
+     "points_hors_peau_bras": 0,
+     "voxels_de_peau_touches": 0
+    },
+    {
+     "flexion_deg": 103.0,
+     "points_dans_bras_L": 971427,
+     "w_bras_min_cm": 0.2684,
+     "points_hors_peau_bras": 0,
+     "voxels_de_peau_touches": 0
+    },
+    {
+     "flexion_deg": 104.0,
+     "points_dans_bras_L": 974128,
+     "w_bras_min_cm": 0.2454,
+     "points_hors_peau_bras": 0,
+     "voxels_de_peau_touches": 0
+    },
+    {
+     "flexion_deg": 105.0,
+     "points_dans_bras_L": 977664,
+     "w_bras_min_cm": 0.2066,
+     "points_hors_peau_bras": 0,
+     "voxels_de_peau_touches": 0
+    },
+    {
+     "flexion_deg": 106.0,
+     "points_dans_bras_L": 982072,
+     "w_bras_min_cm": 0.1737,
+     "points_hors_peau_bras": 0,
+     "voxels_de_peau_touches": 0
+    },
+    {
+     "flexion_deg": 107.0,
+     "points_dans_bras_L": 986809,
+     "w_bras_min_cm": 0.1345,
+     "points_hors_peau_bras": 0,
+     "voxels_de_peau_touches": 0
+    },
+    {
+     "flexion_deg": 108.0,
+     "points_dans_bras_L": 991474,
+     "w_bras_min_cm": 0.0558,
+     "points_hors_peau_bras": 0,
+     "voxels_de_peau_touches": 0
+    },
+    {
+     "flexion_deg": 109.0,
+     "points_dans_bras_L": 995581,
+     "w_bras_min_cm": 0.0488,
+     "points_hors_peau_bras": 0,
+     "voxels_de_peau_touches": 0
+    },
+    {
+     "flexion_deg": 110.0,
+     "points_dans_bras_L": 998925,
+     "w_bras_min_cm": 0.0436,
+     "points_hors_peau_bras": 0,
+     "voxels_de_peau_touches": 0
+    },
+    {
+     "flexion_deg": 111.0,
+     "points_dans_bras_L": 1001499,
+     "w_bras_min_cm": 0.0387,
+     "points_hors_peau_bras": 0,
+     "voxels_de_peau_touches": 0
+    },
+    {
+     "flexion_deg": 112.0,
+     "points_dans_bras_L": 1003394,
+     "w_bras_min_cm": 0.0344,
+     "points_hors_peau_bras": 0,
+     "voxels_de_peau_touches": 0
+    },
+    {
+     "flexion_deg": 113.0,
+     "points_dans_bras_L": 1005014,
+     "w_bras_min_cm": 0.0311,
+     "points_hors_peau_bras": 0,
+     "voxels_de_peau_touches": 0
+    },
+    {
+     "flexion_deg": 114.0,
+     "points_dans_bras_L": 1006943,
+     "w_bras_min_cm": 0.0264,
+     "points_hors_peau_bras": 0,
+     "voxels_de_peau_touches": 0
+    },
+    {
+     "flexion_deg": 115.0,
+     "points_dans_bras_L": 1009154,
+     "w_bras_min_cm": 0.021,
+     "points_hors_peau_bras": 0,
+     "voxels_de_peau_touches": 2
+    },
+    {
+     "flexion_deg": 116.0,
+     "points_dans_bras_L": 1012377,
+     "w_bras_min_cm": 0.0147,
+     "points_hors_peau_bras": 0,
+     "voxels_de_peau_touches": 13
+    },
+    {
+     "flexion_deg": 117.0,
+     "points_dans_bras_L": 1016840,
+     "w_bras_min_cm": 0.0099,
+     "points_hors_peau_bras": 0,
+     "voxels_de_peau_touches": 34
+    },
+    {
+     "flexion_deg": 118.0,
+     "points_dans_bras_L": 1022518,
+     "w_bras_min_cm": 0.0066,
+     "points_hors_peau_bras": 0,
+     "voxels_de_peau_touches": 58
+    },
+    {
+     "flexion_deg": 119.0,
+     "points_dans_bras_L": 1029230,
+     "w_bras_min_cm": 0.0053,
+     "points_hors_peau_bras": 0,
+     "voxels_de_peau_touches": 86
+    },
+    {
+     "flexion_deg": 120.0,
+     "points_dans_bras_L": 1036785,
+     "w_bras_min_cm": 0.0038,
+     "points_hors_peau_bras": 0,
+     "voxels_de_peau_touches": 112
+    },
+    {
+     "flexion_deg": 121.0,
+     "points_dans_bras_L": 1045240,
+     "w_bras_min_cm": 0.0021,
+     "points_hors_peau_bras": 0,
+     "voxels_de_peau_touches": 138
+    },
+    {
+     "flexion_deg": 122.0,
+     "points_dans_bras_L": 1053731,
+     "w_bras_min_cm": 0.0011,
+     "points_hors_peau_bras": 0,
+     "voxels_de_peau_touches": 165
+    },
+    {
+     "flexion_deg": 123.0,
+     "points_dans_bras_L": 1061444,
+     "w_bras_min_cm": 0.0008,
+     "points_hors_peau_bras": 0,
+     "voxels_de_peau_touches": 194
+    },
+    {
+     "flexion_deg": 124.0,
+     "points_dans_bras_L": 1068393,
+     "w_bras_min_cm": 0.0008,
+     "points_hors_peau_bras": 0,
+     "voxels_de_peau_touches": 218
+    },
+    {
+     "flexion_deg": 125.0,
+     "points_dans_bras_L": 1074483,
+     "w_bras_min_cm": 0.0008,
+     "points_hors_peau_bras": 0,
+     "voxels_de_peau_touches": 240
+    },
+    {
+     "flexion_deg": 126.0,
+     "points_dans_bras_L": 1079566,
+     "w_bras_min_cm": 0.0008,
+     "points_hors_peau_bras": 0,
+     "voxels_de_peau_touches": 263
+    },
+    {
+     "flexion_deg": 127.0,
+     "points_dans_bras_L": 1083543,
+     "w_bras_min_cm": 0.0008,
+     "points_hors_peau_bras": 0,
+     "voxels_de_peau_touches": 281
+    },
+    {
+     "flexion_deg": 128.0,
+     "points_dans_bras_L": 1086377,
+     "w_bras_min_cm": 0.0008,
+     "points_hors_peau_bras": 0,
+     "voxels_de_peau_touches": 290
+    },
+    {
+     "flexion_deg": 129.0,
+     "points_dans_bras_L": 1088000,
+     "w_bras_min_cm": 0.0008,
+     "points_hors_peau_bras": 0,
+     "voxels_de_peau_touches": 295
+    },
+    {
+     "flexion_deg": 130.0,
+     "points_dans_bras_L": 1088370,
+     "w_bras_min_cm": 0.0008,
+     "points_hors_peau_bras": 0,
+     "voxels_de_peau_touches": 296
+    },
+    {
+     "flexion_deg": 131.0,
+     "points_dans_bras_L": 1087584,
+     "w_bras_min_cm": 0.0008,
+     "points_hors_peau_bras": 0,
+     "voxels_de_peau_touches": 296
+    },
+    {
+     "flexion_deg": 132.0,
+     "points_dans_bras_L": 1086026,
+     "w_bras_min_cm": 0.0008,
+     "points_hors_peau_bras": 0,
+     "voxels_de_peau_touches": 296
+    },
+    {
+     "flexion_deg": 133.0,
+     "points_dans_bras_L": 1084112,
+     "w_bras_min_cm": 0.0008,
+     "points_hors_peau_bras": 0,
+     "voxels_de_peau_touches": 296
+    },
+    {
+     "flexion_deg": 134.0,
+     "points_dans_bras_L": 1082876,
+     "w_bras_min_cm": 0.0008,
+     "points_hors_peau_bras": 0,
+     "voxels_de_peau_touches": 296
+    },
+    {
+     "flexion_deg": 135.0,
+     "points_dans_bras_L": 1082469,
+     "w_bras_min_cm": 0.0008,
+     "points_hors_peau_bras": 0,
+     "voxels_de_peau_touches": 296
+    },
+    {
+     "flexion_deg": 136.0,
+     "points_dans_bras_L": 1082881,
+     "w_bras_min_cm": 0.0008,
+     "points_hors_peau_bras": 0,
+     "voxels_de_peau_touches": 296
+    },
+    {
+     "flexion_deg": 137.0,
+     "points_dans_bras_L": 1084098,
+     "w_bras_min_cm": 0.0008,
+     "points_hors_peau_bras": 0,
+     "voxels_de_peau_touches": 296
+    },
+    {
+     "flexion_deg": 138.0,
+     "points_dans_bras_L": 1086082,
+     "w_bras_min_cm": 0.0008,
+     "points_hors_peau_bras": 0,
+     "voxels_de_peau_touches": 296
+    },
+    {
+     "flexion_deg": 139.0,
+     "points_dans_bras_L": 1088814,
+     "w_bras_min_cm": 0.0008,
+     "points_hors_peau_bras": 0,
+     "voxels_de_peau_touches": 296
+    },
+    {
+     "flexion_deg": 140.0,
+     "points_dans_bras_L": 1092260,
+     "w_bras_min_cm": 0.0008,
+     "points_hors_peau_bras": 0,
+     "voxels_de_peau_touches": 296
+    },
+    {
+     "flexion_deg": 141.0,
+     "points_dans_bras_L": 1096392,
+     "w_bras_min_cm": 0.0008,
+     "points_hors_peau_bras": 0,
+     "voxels_de_peau_touches": 296
+    },
+    {
+     "flexion_deg": 142.0,
+     "points_dans_bras_L": 1100836,
+     "w_bras_min_cm": 0.0008,
+     "points_hors_peau_bras": 0,
+     "voxels_de_peau_touches": 296
+    },
+    {
+     "flexion_deg": 143.0,
+     "points_dans_bras_L": 1104465,
+     "w_bras_min_cm": 0.0008,
+     "points_hors_peau_bras": 0,
+     "voxels_de_peau_touches": 296
+    },
+    {
+     "flexion_deg": 144.0,
+     "points_dans_bras_L": 1106967,
+     "w_bras_min_cm": 0.0008,
+     "points_hors_peau_bras": 0,
+     "voxels_de_peau_touches": 296
+    },
+    {
+     "flexion_deg": 145.0,
+     "points_dans_bras_L": 1108287,
+     "w_bras_min_cm": 0.0008,
+     "points_hors_peau_bras": 0,
+     "voxels_de_peau_touches": 296
+    }
+   ],
+   "w_bras_min_cm": 0.0006,
+   "points_section_jamais_dans_bras_L": 360,
+   "points_section_hors_peau_bras_a_une_flexion": 0,
+   "points_qui_touchent": 61450,
+   "touches": {
+    "flexions_deg": [
+     -1.0,
+     145.0
+    ],
+    "flexions_distinctes": [
+     -1.0,
+     0.0,
+     1.0,
+     2.0,
+     3.0,
+     4.0,
+     5.0,
+     115.0,
+     116.0,
+     117.0,
+     118.0,
+     119.0,
+     120.0,
+     121.0,
+     122.0,
+     123.0,
+     124.0,
+     125.0,
+     126.0,
+     127.0,
+     128.0,
+     129.0,
+     130.0,
+     131.0,
+     132.0,
+     133.0,
+     134.0,
+     135.0,
+     136.0,
+     137.0,
+     138.0,
+     139.0,
+     140.0,
+     141.0,
+     142.0,
+     143.0,
+     144.0,
+     145.0
+    ],
+    "beta_poche_deg": [
+     0.0,
+     40.75
+    ],
+    "phi_avant_bras_deg": [
+     216.141,
+     233.578
+    ],
+    "r_avant_bras_cm": [
+     3.1125,
+     3.425
+    ],
+    "hauteur_dans_la_pile_cm": [
+     0.575,
+     0.8
+    ],
+    "w_bras_aux_points_qui_touchent_cm": [
+     0.0006,
+     0.0379
+    ],
+    "repere_bras_s_cm": [
+     1.891,
+     2.809
+    ],
+    "repere_bras_rho_cm": [
+     2.156,
+     2.646
+    ],
+    "repere_bras_alpha_deg": [
+     -113.04,
+     97.4
+    ]
+   },
+   "voxels_touches": {
+    "w_centre_cm": [
+     0.0002,
+     0.0244
+    ],
+    "lambda_avant_bras_a_la_reference": [
+     0.098,
+     1.214
+    ],
+    "phi_avant_bras_a_la_reference_deg": [
+     220.54,
+     323.08
+    ],
+    "r_avant_bras_a_la_reference_cm": [
+     3.046,
+     3.535
+    ],
+    "repere_bras_s_cm": [
+     1.901,
+     2.804
+    ],
+    "repere_bras_rho_cm": [
+     2.166,
+     2.642
+    ],
+    "repere_bras_alpha_deg": [
+     -112.96,
+     97.33
+    ]
+   },
+   "histogramme_w_bras_points_qui_touchent": {
+    "[-1.000;-0.020)": 0,
+    "[-0.020;-0.010)": 0,
+    "[-0.010;-0.005)": 0,
+    "[-0.005;0.000)": 0,
+    "[0.000;0.005)": 1424,
+    "[0.005;0.010)": 6840,
+    "[0.010;0.020)": 26628,
+    "[0.020;0.030)": 21461,
+    "[0.030;0.050)": 5097,
+    "[0.050;9.000)": 0
+   },
+   "rayons": [
+    {
+     "phi": 213.75,
+     "haut_plein": 3.225,
+     "haut_rogne": 3.225,
+     "hauteur_pile_logeable_cm": 0.85
+    },
+    {
+     "phi": 214.3125,
+     "haut_plein": 3.275,
+     "haut_rogne": 3.275,
+     "hauteur_pile_logeable_cm": 0.85
+    },
+    {
+     "phi": 214.875,
+     "haut_plein": 3.275,
+     "haut_rogne": 3.275,
+     "hauteur_pile_logeable_cm": 0.85
+    },
+    {
+     "phi": 215.4375,
+     "haut_plein": 3.275,
+     "haut_rogne": 3.275,
+     "hauteur_pile_logeable_cm": 0.85
+    },
+    {
+     "phi": 216.0,
+     "haut_plein": 3.325,
+     "haut_rogne": 3.325,
+     "hauteur_pile_logeable_cm": 0.85
+    },
+    {
+     "phi": 216.5625,
+     "haut_plein": 3.325,
+     "haut_rogne": 3.1375,
+     "hauteur_pile_logeable_cm": 0.6625
+    },
+    {
+     "phi": 217.125,
+     "haut_plein": 3.375,
+     "haut_rogne": 3.15,
+     "hauteur_pile_logeable_cm": 0.625
+    },
+    {
+     "phi": 217.6875,
+     "haut_plein": 3.375,
+     "haut_rogne": 3.1625,
+     "hauteur_pile_logeable_cm": 0.6375
+    },
+    {
+     "phi": 218.25,
+     "haut_plein": 3.375,
+     "haut_rogne": 3.175,
+     "hauteur_pile_logeable_cm": 0.65
+    },
+    {
+     "phi": 218.8125,
+     "haut_plein": 3.425,
+     "haut_rogne": 3.2,
+     "hauteur_pile_logeable_cm": 0.625
+    },
+    {
+     "phi": 219.375,
+     "haut_plein": 3.425,
+     "haut_rogne": 3.2125,
+     "hauteur_pile_logeable_cm": 0.6375
+    },
+    {
+     "phi": 219.9375,
+     "haut_plein": 3.475,
+     "haut_rogne": 3.225,
+     "hauteur_pile_logeable_cm": 0.6
+    },
+    {
+     "phi": 220.5,
+     "haut_plein": 3.475,
+     "haut_rogne": 3.25,
+     "hauteur_pile_logeable_cm": 0.625
+    },
+    {
+     "phi": 221.0625,
+     "haut_plein": 3.475,
+     "haut_rogne": 3.2625,
+     "hauteur_pile_logeable_cm": 0.6375
+    },
+    {
+     "phi": 221.625,
+     "haut_plein": 3.475,
+     "haut_rogne": 3.2875,
+     "hauteur_pile_logeable_cm": 0.6625
+    },
+    {
+     "phi": 222.1875,
+     "haut_plein": 3.525,
+     "haut_rogne": 3.2875,
+     "hauteur_pile_logeable_cm": 0.6125
+    },
+    {
+     "phi": 222.75,
+     "haut_plein": 3.525,
+     "haut_rogne": 3.2875,
+     "hauteur_pile_logeable_cm": 0.6125
+    },
+    {
+     "phi": 223.3125,
+     "haut_plein": 3.525,
+     "haut_rogne": 3.325,
+     "hauteur_pile_logeable_cm": 0.65
+    },
+    {
+     "phi": 223.875,
+     "haut_plein": 3.525,
+     "haut_rogne": 3.3125,
+     "hauteur_pile_logeable_cm": 0.6375
+    },
+    {
+     "phi": 224.4375,
+     "haut_plein": 3.525,
+     "haut_rogne": 3.3,
+     "hauteur_pile_logeable_cm": 0.625
+    },
+    {
+     "phi": 225.0,
+     "haut_plein": 3.525,
+     "haut_rogne": 3.3,
+     "hauteur_pile_logeable_cm": 0.625
+    },
+    {
+     "phi": 225.5625,
+     "haut_plein": 3.525,
+     "haut_rogne": 3.3125,
+     "hauteur_pile_logeable_cm": 0.6375
+    },
+    {
+     "phi": 226.125,
+     "haut_plein": 3.525,
+     "haut_rogne": 3.3125,
+     "hauteur_pile_logeable_cm": 0.6375
+    },
+    {
+     "phi": 226.6875,
+     "haut_plein": 3.525,
+     "haut_rogne": 3.3125,
+     "hauteur_pile_logeable_cm": 0.6375
+    },
+    {
+     "phi": 227.25,
+     "haut_plein": 3.525,
+     "haut_rogne": 3.325,
+     "hauteur_pile_logeable_cm": 0.65
+    },
+    {
+     "phi": 227.8125,
+     "haut_plein": 3.475,
+     "haut_rogne": 3.325,
+     "hauteur_pile_logeable_cm": 0.7
+    },
+    {
+     "phi": 228.375,
+     "haut_plein": 3.475,
+     "haut_rogne": 3.3375,
+     "hauteur_pile_logeable_cm": 0.7125
+    },
+    {
+     "phi": 228.9375,
+     "haut_plein": 3.475,
+     "haut_rogne": 3.35,
+     "hauteur_pile_logeable_cm": 0.725
+    },
+    {
+     "phi": 229.5,
+     "haut_plein": 3.475,
+     "haut_rogne": 3.35,
+     "hauteur_pile_logeable_cm": 0.725
+    },
+    {
+     "phi": 230.0625,
+     "haut_plein": 3.425,
+     "haut_rogne": 3.3625,
+     "hauteur_pile_logeable_cm": 0.7875
+    },
+    {
+     "phi": 230.625,
+     "haut_plein": 3.425,
+     "haut_rogne": 3.375,
+     "hauteur_pile_logeable_cm": 0.8
+    },
+    {
+     "phi": 231.1875,
+     "haut_plein": 3.425,
+     "haut_rogne": 3.375,
+     "hauteur_pile_logeable_cm": 0.8
+    },
+    {
+     "phi": 231.75,
+     "haut_plein": 3.475,
+     "haut_rogne": 3.3875,
+     "hauteur_pile_logeable_cm": 0.7625
+    },
+    {
+     "phi": 232.3125,
+     "haut_plein": 3.475,
+     "haut_rogne": 3.4,
+     "hauteur_pile_logeable_cm": 0.775
+    },
+    {
+     "phi": 232.875,
+     "haut_plein": 3.475,
+     "haut_rogne": 3.4125,
+     "hauteur_pile_logeable_cm": 0.7875
+    },
+    {
+     "phi": 233.4375,
+     "haut_plein": 3.475,
+     "haut_rogne": 3.425,
+     "hauteur_pile_logeable_cm": 0.8
+    },
+    {
+     "phi": 234.0,
+     "haut_plein": 3.525,
+     "haut_rogne": 3.525,
+     "hauteur_pile_logeable_cm": 0.85
+    },
+    {
+     "phi": 234.5625,
+     "haut_plein": 3.525,
+     "haut_rogne": 3.525,
+     "hauteur_pile_logeable_cm": 0.85
+    },
+    {
+     "phi": 235.125,
+     "haut_plein": 3.525,
+     "haut_rogne": 3.525,
+     "hauteur_pile_logeable_cm": 0.85
+    },
+    {
+     "phi": 235.6875,
+     "haut_plein": 3.525,
+     "haut_rogne": 3.525,
+     "hauteur_pile_logeable_cm": 0.85
+    },
+    {
+     "phi": 236.25,
+     "haut_plein": 3.525,
+     "haut_rogne": 3.525,
+     "hauteur_pile_logeable_cm": 0.85
+    }
+   ],
+   "hauteur_min_cm": 0.6
+  }
+ }
+}

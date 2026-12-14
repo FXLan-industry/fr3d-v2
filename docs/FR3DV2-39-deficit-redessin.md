@@ -1,5 +1,7 @@
 # FR3DV2-39 — le déficit de place au coude, chiffré pour décider, et deux options de redessin sur papier (14/12/2026)
 
+> **Recadrage du 14/12/2026** (avatar numérique, matériaux simulés) : les jeux d'usage 0,05 / 0,04 cm et le déficit « impression » ne sont plus des critères. Seuils en vigueur : `FR3DV2-39-seuils-reference.md`. Le texte ci-dessous est conservé tel quel.
+
 Décision de Pepper (14/12/2026) : la piste peau continue est close ; l'hybride (soufflet au pli antérieur + lames avec
 poche sur 4 – 13) ne bute que sur la place dans les enveloppes publiées. Le choix de redessiner l'enveloppe du coude
 revient à **Tony**. Cette note chiffre l'écart, **n'applique rien et ne recommande rien**.

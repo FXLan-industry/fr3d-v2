@@ -1,5 +1,7 @@
 # FR3DV2-39 — bord rigide lissé (la réserve d'A1 § 6.4 levée), puis la combinaison hybride sur papier (14/12/2026)
 
+> **Recadrage du 14/12/2026** (avatar numérique, matériaux simulés) : les jeux d'usage 0,05 / 0,04 cm et les chiffres « impression » ne sont plus des critères. Seuils en vigueur : `FR3DV2-39-seuils-reference.md`. Le texte ci-dessous est conservé tel quel.
+
 Suite décidée par Pepper le 13/12/2026 après le chiffrage des trois architectures
 (`docs/FR3DV2-39-chiffrage-architectures-coude.md`). **Base : `main` = `506527e`** (merge de la PR #48) ;
 `merge-base` de la branche `fr3dv2-39-bord-lisse-hybride` = `506527e`.

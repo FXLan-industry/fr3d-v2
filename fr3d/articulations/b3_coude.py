@@ -120,6 +120,84 @@ class Parametres:
 PARAMS = Parametres()
 
 
+@dataclass(frozen=True)
+class AmincissementJoue:
+    """FR3DV2-39, secteur 10 du coude (PR #53, décision de Pepper du 14/12/2026) : amincissement LOCAL de la joue
+    latérale, par sa face latérale (celle qui regarde le couloir de la bouche des lames ; la face médiale, côté tenon,
+    n'est pas touchée : jeu axial inchangé). Matière retirée là où
+
+        s > j1 − profondeur · c_ρ(ρ) · c_α(α)
+
+    s le long de k depuis le centre, ρ la distance à l'axe, α l'angle autour de k compté de e1 vers e2 (axes_gauche) ;
+    c_ρ : 0 jusqu'à rho_debut, rampe cosinus jusqu'à 1 à rho_plein, 1 jusqu'au bord ; c_α : 1 sur `arc_deg` (l'arc
+    de la joue que la fenêtre de la bouche balaie sur la course −1° → 145°, + 15° de chaque côté), rampe cosinus à 0 sur
+    `rampe_deg` au-delà. Mesure : docs/FR3DV2-39-s10-v1-036.md, brutes v1_joue_T036.json (`arc`). Hors de la bande
+    ρ ≥ rho_debut et hors de l'arc et de ses rampes, la joue est celle de `Parametres` (pas d'amincissement global).
+    Ce n'est PAS un champ de `Parametres` : les butées, la charnière et l'empreinte des scènes Blender n'en dépendent
+    pas (la joue n'intervient dans aucune butée ; la matière est seulement retirée)."""
+    profondeur_cm: float = 0.36
+    rho_debut_cm: float = 1.40
+    rho_plein_cm: float = 1.60
+    arc_deg: tuple[float, float] = (-319.352, -41.394)
+    rampe_deg: float = 10.0
+    pas_deg: float = 1.0           # maillage : pas angulaire (la joue ronde garde `segments`)
+    pas_rampe_rho: int = 8         # maillage : nœuds de la rampe en ρ
+
+
+AMINCISSEMENT_JOUE = AmincissementJoue()
+
+
+def _rampe_cos(u: float) -> float:
+    u = min(max(u, 0.0), 1.0)
+    return 0.5 - 0.5 * math.cos(math.pi * u)
+
+
+def profondeur_amincissement(rho: float, alpha_deg: float, a: AmincissementJoue = AMINCISSEMENT_JOUE) -> float:
+    """Profondeur retirée sur la face latérale de la joue au point (ρ, α), cm."""
+    a0, a1 = a.arc_deg
+    mid, half = (a0 + a1) / 2, (a1 - a0) / 2
+    d = abs(((alpha_deg - mid) + 540.0) % 360.0 - 180.0)
+    c_ang = 1.0 - _rampe_cos((d - half) / a.rampe_deg)
+    c_rho = _rampe_cos((rho - a.rho_debut_cm) / (a.rho_plein_cm - a.rho_debut_cm))
+    return a.profondeur_cm * c_rho * c_ang
+
+
+def joue_laterale_amincie(p: Parametres = PARAMS, a: AmincissementJoue = AMINCISSEMENT_JOUE):
+    """Maillage fermé de la joue latérale amincie, côté gauche, au repère du monde (extension) : le profil méridien
+    (r_axe, j0) → (r_tenon, j0) → (r_tenon, j1 − D) → face latérale amincie → (rho_debut, j1) → (r_axe, j1), balayé
+    autour de k au pas `pas_deg`."""
+    from fr3d.mesh.maillage import Maillage
+    O = centre_gauche()
+    ax = axes_gauche(p)
+    k, e1, e2 = ax["k"], ax["e1"], ax["e2"]
+    j0 = p.largeur_tenon / 2 + p.jeu_axial
+    j1 = j0 + p.epaisseur_joue
+    r0, r1 = p.rayon_axe, p.rayon_tenon
+    n_rampe = max(2, a.pas_rampe_rho)
+    rhos = [r1, a.rho_plein_cm] + [a.rho_plein_cm - (a.rho_plein_cm - a.rho_debut_cm) * i / n_rampe
+                                    for i in range(1, n_rampe + 1)]
+    n_a = int(round(360.0 / a.pas_deg))
+    sommets = []
+    profil_n = None
+    for j in range(n_a):
+        al = 360.0 * j / n_a - 180.0
+        t = math.radians(al)
+        d = add(scale(e1, math.cos(t)), scale(e2, math.sin(t)))
+        prof = [(r0, j0), (r1, j0)] + [(r, j1 - profondeur_amincissement(r, al, a)) for r in rhos] + [(r0, j1)]
+        profil_n = len(prof)
+        for r, s in prof:
+            sommets.append(add(O, add(scale(k, s), scale(d, r))))
+
+    def idx(i, j):
+        return (j % n_a) * profil_n + (i % profil_n)
+
+    faces = [(idx(i, j), idx(i + 1, j), idx(i + 1, j + 1), idx(i, j + 1)) for j in range(n_a) for i in range(profil_n)]
+    m = Maillage(tuple(sommets), tuple(faces))
+    if m.volume() < 0:
+        m = Maillage(m.sommets, tuple(tuple(reversed(f)) for f in m.faces))
+    return m
+
+
 def echelle() -> float:
     return d13.TAILLE_REFERENCE_CM / d13.figurine().hauteur
 
@@ -180,7 +258,8 @@ def angle_bec_deg(p: Parametres = PARAMS) -> float:
     return -(math.degrees(math.asin((p.rayon_pont + p.rayon_bec) / p.distance_pont)) + p.butee_extension_deg)
 
 
-def _pieces_gauche(p: Parametres) -> list[tuple[str, str, object]]:
+def _pieces_gauche(p: Parametres, amincissement: AmincissementJoue | None = AMINCISSEMENT_JOUE
+                   ) -> list[tuple[str, str, object]]:
     O = centre_gauche()
     ax = axes_gauche(p)
     a, f, k, e1 = ax["a"], ax["f"], ax["k"], ax["e1"]
@@ -193,7 +272,9 @@ def _pieces_gauche(p: Parametres) -> list[tuple[str, str, object]]:
     out = [
         # --- femelle : humérus
         ("axe", "humerus", oriente(cylindre(p.rayon_axe, -(j1 + p.depassement_axe), j1 + p.depassement_axe, seg), k, O)),
-        ("joue_laterale", "humerus", oriente(tube(p.rayon_axe, p.rayon_tenon, j0, j1, seg), k, O)),
+        # FR3DV2-39 secteur 10 (#53) : joue latérale amincie localement par sa face latérale (AMINCISSEMENT_JOUE)
+        ("joue_laterale", "humerus", joue_laterale_amincie(p, amincissement) if amincissement is not None
+         else oriente(tube(p.rayon_axe, p.rayon_tenon, j0, j1, seg), k, O)),
         ("joue_mediale", "humerus", oriente(tube(p.rayon_axe, p.rayon_tenon, -j1, -j0, seg), k, O)),
         ("pont", "humerus", oriente(cylindre(p.rayon_pont, -j1, j1, seg // 2), k, pont_c)),
         ("fut_bras", "humerus", oriente(cylindre(p.rayon_fut_bras, 0.0, L_b - dp, seg // 2), a, pont_c)),
@@ -215,10 +296,12 @@ def _pieces_gauche(p: Parametres) -> list[tuple[str, str, object]]:
     return out
 
 
-def pieces(cote: str, p: Parametres = PARAMS) -> list[Piece]:
-    """Le côté gauche est construit, le droit est son miroir par le plan X = 0."""
+def pieces(cote: str, p: Parametres = PARAMS, amincissement: AmincissementJoue | None = AMINCISSEMENT_JOUE
+           ) -> list[Piece]:
+    """Le côté gauche est construit, le droit est son miroir par le plan X = 0. `amincissement=None` : la joue
+    latérale pleine de `Parametres` (ce que les scènes gelées d'avant FR3DV2-39 ont vu)."""
     out = []
-    for nom, os_, m in _pieces_gauche(p):
+    for nom, os_, m in _pieces_gauche(p, amincissement):
         if cote == "R":
             m = m.miroir_x()
         out.append(Piece(nom_piece("sq", "coude", nom, cote), nom_os(os_, cote), m))

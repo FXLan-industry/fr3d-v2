@@ -1,0 +1,3626 @@
+{
+ "base": "main 49600eb",
+ "combinaison": "(a2) encoche + (b) lames a P = 1,45 cm (carbone), n = 4",
+ "grille": {
+  "fichier": "grille_s10.npz",
+  "sha256": "b8a8a8e0ba0f1d33a37c553fcad5f8b6b140244629a367e5bca11e83265a8522"
+ },
+ "regle_lames": {
+  "carbone": {
+   "P_cm": 1.45,
+   "o_cm": 0.4572,
+   "P_critique_135_cm": 1.4086,
+   "P_critique_145_cm": 1.4414,
+   "flexion_max_regle_deg": 145.0,
+   "flexion_max_regle_P_moins_0_05_deg": 132.0,
+   "longueur_lame_135_cm": 1.7844,
+   "longueur_lame_145_cm": 1.8171,
+   "pile_cm": 0.44,
+   "d_min_cm": 0.3753
+  },
+  "impression": {
+   "P_cm": 1.6,
+   "o_cm": 0.5715,
+   "P_critique_135_cm": 1.5515,
+   "P_critique_145_cm": 1.5842,
+   "flexion_max_regle_deg": 145.0,
+   "flexion_max_regle_P_moins_0_05_deg": 134.0,
+   "longueur_lame_135_cm": 1.9272,
+   "longueur_lame_145_cm": 1.96,
+   "pile_cm": 0.73,
+   "d_min_cm": 0.3753
+  }
+ },
+ "section_bouche": [
+  {
+   "phi": 213.75,
+   "r_os": 1.75,
+   "r_bas": 2.4,
+   "r_haut": 3.5,
+   "libre_cm": 1.15,
+   "rehausse_cm": 0.65,
+   "limite_basse": [
+    "champ os bras.L",
+    "os bras.L : joue_laterale"
+   ],
+   "distance_joue_sous_r_bas_cm": 0.316,
+   "limite_haute": [
+    "silhouette"
+   ]
+  },
+  {
+   "phi": 214.3125,
+   "r_os": 1.75,
+   "r_bas": 2.45,
+   "r_haut": 3.5,
+   "libre_cm": 1.1,
+   "rehausse_cm": 0.7,
+   "limite_basse": [
+    "champ os bras.L",
+    "os bras.L : joue_laterale"
+   ],
+   "distance_joue_sous_r_bas_cm": 0.341,
+   "limite_haute": [
+    "silhouette"
+   ]
+  },
+  {
+   "phi": 214.875,
+   "r_os": 1.75,
+   "r_bas": 2.45,
+   "r_haut": 3.5,
+   "libre_cm": 1.1,
+   "rehausse_cm": 0.7,
+   "limite_basse": [
+    "champ os bras.L",
+    "os bras.L : joue_laterale"
+   ],
+   "distance_joue_sous_r_bas_cm": 0.328,
+   "limite_haute": [
+    "silhouette"
+   ]
+  },
+  {
+   "phi": 215.4375,
+   "r_os": 1.75,
+   "r_bas": 2.45,
+   "r_haut": 3.5,
+   "libre_cm": 1.1,
+   "rehausse_cm": 0.7,
+   "limite_basse": [
+    "champ os bras.L",
+    "os bras.L : joue_laterale"
+   ],
+   "distance_joue_sous_r_bas_cm": 0.315,
+   "limite_haute": [
+    "silhouette"
+   ]
+  },
+  {
+   "phi": 216.0,
+   "r_os": 1.75,
+   "r_bas": 2.5,
+   "r_haut": 3.5,
+   "libre_cm": 1.05,
+   "rehausse_cm": 0.75,
+   "limite_basse": [
+    "champ os bras.L",
+    "os bras.L : joue_laterale"
+   ],
+   "distance_joue_sous_r_bas_cm": 0.339,
+   "limite_haute": [
+    "silhouette"
+   ]
+  },
+  {
+   "phi": 216.5625,
+   "r_os": 1.7,
+   "r_bas": 2.5,
+   "r_haut": 3.5,
+   "libre_cm": 1.05,
+   "rehausse_cm": 0.8,
+   "limite_basse": [
+    "champ os bras.L",
+    "os bras.L : joue_laterale"
+   ],
+   "distance_joue_sous_r_bas_cm": 0.325,
+   "limite_haute": [
+    "silhouette"
+   ]
+  },
+  {
+   "phi": 217.125,
+   "r_os": 1.7,
+   "r_bas": 2.55,
+   "r_haut": 3.5,
+   "libre_cm": 1.0,
+   "rehausse_cm": 0.85,
+   "limite_basse": [
+    "os bras.L : joue_laterale"
+   ],
+   "distance_joue_sous_r_bas_cm": 0.348,
+   "limite_haute": [
+    "silhouette"
+   ]
+  },
+  {
+   "phi": 217.6875,
+   "r_os": 1.7,
+   "r_bas": 2.55,
+   "r_haut": 3.5,
+   "libre_cm": 1.0,
+   "rehausse_cm": 0.85,
+   "limite_basse": [
+    "champ os bras.L",
+    "os bras.L : joue_laterale"
+   ],
+   "distance_joue_sous_r_bas_cm": 0.333,
+   "limite_haute": [
+    "silhouette"
+   ]
+  },
+  {
+   "phi": 218.25,
+   "r_os": 1.7,
+   "r_bas": 2.55,
+   "r_haut": 3.5,
+   "libre_cm": 1.0,
+   "rehausse_cm": 0.85,
+   "limite_basse": [
+    "champ os bras.L",
+    "os bras.L : joue_laterale"
+   ],
+   "distance_joue_sous_r_bas_cm": 0.319,
+   "limite_haute": [
+    "silhouette"
+   ]
+  },
+  {
+   "phi": 218.8125,
+   "r_os": 1.7,
+   "r_bas": 2.6,
+   "r_haut": 3.5,
+   "libre_cm": 0.95,
+   "rehausse_cm": 0.9,
+   "limite_basse": [
+    "champ os bras.L",
+    "os bras.L : joue_laterale"
+   ],
+   "distance_joue_sous_r_bas_cm": 0.34,
+   "limite_haute": [
+    "silhouette"
+   ]
+  },
+  {
+   "phi": 219.375,
+   "r_os": 1.7,
+   "r_bas": 2.6,
+   "r_haut": 3.5,
+   "libre_cm": 0.95,
+   "rehausse_cm": 0.9,
+   "limite_basse": [
+    "champ os bras.L",
+    "os bras.L : joue_laterale"
+   ],
+   "distance_joue_sous_r_bas_cm": 0.324,
+   "limite_haute": [
+    "silhouette"
+   ]
+  },
+  {
+   "phi": 219.9375,
+   "r_os": 1.65,
+   "r_bas": 2.65,
+   "r_haut": 3.5,
+   "libre_cm": 0.9,
+   "rehausse_cm": 1.0,
+   "limite_basse": [
+    "champ os bras.L",
+    "os bras.L : joue_laterale"
+   ],
+   "distance_joue_sous_r_bas_cm": 0.344,
+   "limite_haute": [
+    "silhouette"
+   ]
+  },
+  {
+   "phi": 220.5,
+   "r_os": 1.65,
+   "r_bas": 2.65,
+   "r_haut": 3.5,
+   "libre_cm": 0.9,
+   "rehausse_cm": 1.0,
+   "limite_basse": [
+    "champ os bras.L",
+    "os bras.L : joue_laterale"
+   ],
+   "distance_joue_sous_r_bas_cm": 0.328,
+   "limite_haute": [
+    "silhouette"
+   ]
+  },
+  {
+   "phi": 221.0625,
+   "r_os": 1.65,
+   "r_bas": 2.7,
+   "r_haut": 3.5,
+   "libre_cm": 0.85,
+   "rehausse_cm": 1.05,
+   "limite_basse": [
+    "champ os bras.L",
+    "os bras.L : joue_laterale"
+   ],
+   "distance_joue_sous_r_bas_cm": 0.346,
+   "limite_haute": [
+    "silhouette"
+   ]
+  },
+  {
+   "phi": 221.625,
+   "r_os": 1.65,
+   "r_bas": 2.7,
+   "r_haut": 3.5,
+   "libre_cm": 0.85,
+   "rehausse_cm": 1.05,
+   "limite_basse": [
+    "champ os bras.L",
+    "os bras.L : joue_laterale"
+   ],
+   "distance_joue_sous_r_bas_cm": 0.33,
+   "limite_haute": [
+    "silhouette"
+   ]
+  },
+  {
+   "phi": 222.1875,
+   "r_os": 1.65,
+   "r_bas": 2.75,
+   "r_haut": 3.5,
+   "libre_cm": 0.8,
+   "rehausse_cm": 1.1,
+   "limite_basse": [
+    "os bras.L : joue_laterale"
+   ],
+   "distance_joue_sous_r_bas_cm": 0.347,
+   "limite_haute": [
+    "silhouette"
+   ]
+  },
+  {
+   "phi": 222.75,
+   "r_os": 1.6,
+   "r_bas": 2.75,
+   "r_haut": 3.5,
+   "libre_cm": 0.8,
+   "rehausse_cm": 1.15,
+   "limite_basse": [
+    "champ os bras.L",
+    "os bras.L : joue_laterale"
+   ],
+   "distance_joue_sous_r_bas_cm": 0.33,
+   "limite_haute": [
+    "silhouette"
+   ]
+  },
+  {
+   "phi": 223.3125,
+   "r_os": 1.6,
+   "r_bas": 2.8,
+   "r_haut": 3.5,
+   "libre_cm": 0.75,
+   "rehausse_cm": 1.2,
+   "limite_basse": [
+    "champ os bras.L",
+    "os bras.L : joue_laterale"
+   ],
+   "distance_joue_sous_r_bas_cm": 0.346,
+   "limite_haute": [
+    "silhouette"
+   ]
+  },
+  {
+   "phi": 223.875,
+   "r_os": 1.6,
+   "r_bas": 2.8,
+   "r_haut": 3.5,
+   "libre_cm": 0.75,
+   "rehausse_cm": 1.2,
+   "limite_basse": [
+    "champ os bras.L",
+    "os bras.L : joue_laterale"
+   ],
+   "distance_joue_sous_r_bas_cm": 0.328,
+   "limite_haute": [
+    "silhouette"
+   ]
+  },
+  {
+   "phi": 224.4375,
+   "r_os": 1.6,
+   "r_bas": 2.85,
+   "r_haut": 3.5,
+   "libre_cm": 0.7,
+   "rehausse_cm": 1.25,
+   "limite_basse": [
+    "os bras.L : joue_laterale"
+   ],
+   "distance_joue_sous_r_bas_cm": 0.342,
+   "limite_haute": [
+    "silhouette"
+   ]
+  },
+  {
+   "phi": 225.0,
+   "r_os": 1.6,
+   "r_bas": 2.85,
+   "r_haut": 3.5,
+   "libre_cm": 0.7,
+   "rehausse_cm": 1.25,
+   "limite_basse": [
+    "champ os bras.L",
+    "os bras.L : joue_laterale"
+   ],
+   "distance_joue_sous_r_bas_cm": 0.324,
+   "limite_haute": [
+    "silhouette"
+   ]
+  },
+  {
+   "phi": 225.5625,
+   "r_os": 1.55,
+   "r_bas": 2.9,
+   "r_haut": 3.5,
+   "libre_cm": 0.65,
+   "rehausse_cm": 1.35,
+   "limite_basse": [
+    "champ os bras.L",
+    "os bras.L : joue_laterale"
+   ],
+   "distance_joue_sous_r_bas_cm": 0.339,
+   "limite_haute": [
+    "silhouette"
+   ]
+  },
+  {
+   "phi": 226.125,
+   "r_os": 1.55,
+   "r_bas": 2.9,
+   "r_haut": 3.5,
+   "libre_cm": 0.65,
+   "rehausse_cm": 1.35,
+   "limite_basse": [
+    "champ os bras.L",
+    "os bras.L : joue_laterale"
+   ],
+   "distance_joue_sous_r_bas_cm": 0.323,
+   "limite_haute": [
+    "silhouette"
+   ]
+  },
+  {
+   "phi": 226.6875,
+   "r_os": 1.55,
+   "r_bas": 2.95,
+   "r_haut": 3.5,
+   "libre_cm": 0.6,
+   "rehausse_cm": 1.4,
+   "limite_basse": [
+    "os bras.L : joue_laterale"
+   ],
+   "distance_joue_sous_r_bas_cm": 0.349,
+   "limite_haute": [
+    "silhouette"
+   ]
+  },
+  {
+   "phi": 227.25,
+   "r_os": 1.55,
+   "r_bas": 2.95,
+   "r_haut": 3.5,
+   "libre_cm": 0.6,
+   "rehausse_cm": 1.4,
+   "limite_basse": [
+    "os bras.L : joue_laterale"
+   ],
+   "distance_joue_sous_r_bas_cm": 0.337,
+   "limite_haute": [
+    "silhouette"
+   ]
+  },
+  {
+   "phi": 227.8125,
+   "r_os": 1.5,
+   "r_bas": 2.95,
+   "r_haut": 3.5,
+   "libre_cm": 0.6,
+   "rehausse_cm": 1.45,
+   "limite_basse": [
+    "os bras.L : joue_laterale"
+   ],
+   "distance_joue_sous_r_bas_cm": 0.328,
+   "limite_haute": [
+    "silhouette"
+   ]
+  },
+  {
+   "phi": 228.375,
+   "r_os": 1.5,
+   "r_bas": 2.95,
+   "r_haut": 3.5,
+   "libre_cm": 0.6,
+   "rehausse_cm": 1.45,
+   "limite_basse": [
+    "champ os bras.L",
+    "os bras.L : joue_laterale"
+   ],
+   "distance_joue_sous_r_bas_cm": 0.32,
+   "limite_haute": [
+    "silhouette"
+   ]
+  },
+  {
+   "phi": 228.9375,
+   "r_os": 1.5,
+   "r_bas": 2.95,
+   "r_haut": 3.5,
+   "libre_cm": 0.6,
+   "rehausse_cm": 1.45,
+   "limite_basse": [
+    "champ os bras.L",
+    "os bras.L : joue_laterale"
+   ],
+   "distance_joue_sous_r_bas_cm": 0.314,
+   "limite_haute": [
+    "silhouette"
+   ]
+  },
+  {
+   "phi": 229.5,
+   "r_os": 1.5,
+   "r_bas": 2.95,
+   "r_haut": 3.55,
+   "libre_cm": 0.65,
+   "rehausse_cm": 1.45,
+   "limite_basse": [
+    "champ os bras.L",
+    "os bras.L : joue_laterale"
+   ],
+   "distance_joue_sous_r_bas_cm": 0.31,
+   "limite_haute": [
+    "silhouette"
+   ]
+  },
+  {
+   "phi": 230.0625,
+   "r_os": 1.45,
+   "r_bas": 2.95,
+   "r_haut": 3.55,
+   "libre_cm": 0.65,
+   "rehausse_cm": 1.5,
+   "limite_basse": [
+    "champ os bras.L",
+    "os bras.L : joue_laterale"
+   ],
+   "distance_joue_sous_r_bas_cm": 0.308,
+   "limite_haute": [
+    "silhouette"
+   ]
+  },
+  {
+   "phi": 230.625,
+   "r_os": 1.45,
+   "r_bas": 2.95,
+   "r_haut": 3.55,
+   "libre_cm": 0.65,
+   "rehausse_cm": 1.5,
+   "limite_basse": [
+    "champ os bras.L",
+    "os bras.L : joue_laterale"
+   ],
+   "distance_joue_sous_r_bas_cm": 0.309,
+   "limite_haute": [
+    "silhouette"
+   ]
+  },
+  {
+   "phi": 231.1875,
+   "r_os": 1.45,
+   "r_bas": 2.95,
+   "r_haut": 3.55,
+   "libre_cm": 0.65,
+   "rehausse_cm": 1.5,
+   "limite_basse": [
+    "champ os bras.L",
+    "os bras.L : joue_laterale"
+   ],
+   "distance_joue_sous_r_bas_cm": 0.312,
+   "limite_haute": [
+    "silhouette"
+   ]
+  },
+  {
+   "phi": 231.75,
+   "r_os": 1.45,
+   "r_bas": 2.95,
+   "r_haut": 3.55,
+   "libre_cm": 0.65,
+   "rehausse_cm": 1.5,
+   "limite_basse": [
+    "champ os bras.L",
+    "os bras.L : joue_laterale"
+   ],
+   "distance_joue_sous_r_bas_cm": 0.317,
+   "limite_haute": [
+    "silhouette"
+   ]
+  },
+  {
+   "phi": 232.3125,
+   "r_os": 1.4,
+   "r_bas": 2.95,
+   "r_haut": 3.6,
+   "libre_cm": 0.7,
+   "rehausse_cm": 1.55,
+   "limite_basse": [
+    "champ os bras.L",
+    "os bras.L : joue_laterale"
+   ],
+   "distance_joue_sous_r_bas_cm": 0.324,
+   "limite_haute": [
+    "silhouette"
+   ]
+  },
+  {
+   "phi": 232.875,
+   "r_os": 1.4,
+   "r_bas": 2.95,
+   "r_haut": 3.6,
+   "libre_cm": 0.7,
+   "rehausse_cm": 1.55,
+   "limite_basse": [
+    "champ os bras.L",
+    "os bras.L : joue_laterale"
+   ],
+   "distance_joue_sous_r_bas_cm": 0.332,
+   "limite_haute": [
+    "silhouette"
+   ]
+  },
+  {
+   "phi": 233.4375,
+   "r_os": 1.4,
+   "r_bas": 2.95,
+   "r_haut": 3.6,
+   "libre_cm": 0.7,
+   "rehausse_cm": 1.55,
+   "limite_basse": [
+    "os bras.L : joue_laterale"
+   ],
+   "distance_joue_sous_r_bas_cm": 0.343,
+   "limite_haute": [
+    "silhouette"
+   ]
+  },
+  {
+   "phi": 234.0,
+   "r_os": 1.4,
+   "r_bas": 2.9,
+   "r_haut": 3.65,
+   "libre_cm": 0.8,
+   "rehausse_cm": 1.5,
+   "limite_basse": [
+    "champ os bras.L",
+    "os bras.L : joue_laterale"
+   ],
+   "distance_joue_sous_r_bas_cm": 0.312,
+   "limite_haute": [
+    "silhouette"
+   ]
+  },
+  {
+   "phi": 234.5625,
+   "r_os": 1.4,
+   "r_bas": 2.9,
+   "r_haut": 3.65,
+   "libre_cm": 0.8,
+   "rehausse_cm": 1.5,
+   "limite_basse": [
+    "champ os bras.L",
+    "os bras.L : joue_laterale"
+   ],
+   "distance_joue_sous_r_bas_cm": 0.326,
+   "limite_haute": [
+    "silhouette"
+   ]
+  },
+  {
+   "phi": 235.125,
+   "r_os": 1.35,
+   "r_bas": 2.9,
+   "r_haut": 3.65,
+   "libre_cm": 0.8,
+   "rehausse_cm": 1.55,
+   "limite_basse": [
+    "champ os bras.L",
+    "os bras.L : joue_laterale"
+   ],
+   "distance_joue_sous_r_bas_cm": 0.342,
+   "limite_haute": [
+    "silhouette"
+   ]
+  },
+  {
+   "phi": 235.6875,
+   "r_os": 1.35,
+   "r_bas": 2.85,
+   "r_haut": 3.7,
+   "libre_cm": 0.9,
+   "rehausse_cm": 1.5,
+   "limite_basse": [
+    "champ os bras.L",
+    "os bras.L : joue_laterale"
+   ],
+   "distance_joue_sous_r_bas_cm": 0.317,
+   "limite_haute": [
+    "silhouette"
+   ]
+  },
+  {
+   "phi": 236.25,
+   "r_os": 1.35,
+   "r_bas": 2.85,
+   "r_haut": 3.7,
+   "libre_cm": 0.9,
+   "rehausse_cm": 1.5,
+   "limite_basse": [
+    "champ os bras.L",
+    "os bras.L : joue_laterale"
+   ],
+   "distance_joue_sous_r_bas_cm": 0.332,
+   "limite_haute": [
+    "silhouette"
+   ]
+  }
+ ],
+ "deficits_bouche": {
+  "carbone (pile exacte)": {
+   "pile_cm": 0.44,
+   "rayons_ou_elle_tient": "41/41",
+   "deficit_cm": 0.0,
+   "marge_cm": 0.16,
+   "rayons_en_deficit_phi": [],
+   "pire_rayon": {
+    "phi": 226.6875,
+    "libre_cm": 0.6,
+    "r_bas": 2.95,
+    "r_haut": 3.5,
+    "limite_basse": [
+     "os bras.L : joue_laterale"
+    ],
+    "limite_haute": [
+     "silhouette"
+    ]
+   }
+  },
+  "carbone (pile grille 0,05)": {
+   "pile_cm": 0.45,
+   "rayons_ou_elle_tient": "41/41",
+   "deficit_cm": 0.0,
+   "marge_cm": 0.15,
+   "rayons_en_deficit_phi": [],
+   "pire_rayon": {
+    "phi": 226.6875,
+    "libre_cm": 0.6,
+    "r_bas": 2.95,
+    "r_haut": 3.5,
+    "limite_basse": [
+     "os bras.L : joue_laterale"
+    ],
+    "limite_haute": [
+     "silhouette"
+    ]
+   }
+  },
+  "carbone + dr (exacte)": {
+   "pile_cm": 0.81,
+   "rayons_ou_elle_tient": "17/41",
+   "deficit_cm": 0.21,
+   "marge_cm": -0.21,
+   "rayons_en_deficit_phi": [
+    222.1875,
+    222.75,
+    223.3125,
+    223.875,
+    224.4375,
+    225.0,
+    225.5625,
+    226.125,
+    226.6875,
+    227.25,
+    227.8125,
+    228.375,
+    228.9375,
+    229.5,
+    230.0625,
+    230.625,
+    231.1875,
+    231.75,
+    232.3125,
+    232.875,
+    233.4375,
+    234.0,
+    234.5625,
+    235.125
+   ],
+   "pire_rayon": {
+    "phi": 226.6875,
+    "libre_cm": 0.6,
+    "r_bas": 2.95,
+    "r_haut": 3.5,
+    "limite_basse": [
+     "os bras.L : joue_laterale"
+    ],
+    "limite_haute": [
+     "silhouette"
+    ]
+   }
+  },
+  "carbone + dr (grille 0,05)": {
+   "pile_cm": 0.8500000000000001,
+   "rayons_ou_elle_tient": "17/41",
+   "deficit_cm": 0.25,
+   "marge_cm": -0.25,
+   "rayons_en_deficit_phi": [
+    222.1875,
+    222.75,
+    223.3125,
+    223.875,
+    224.4375,
+    225.0,
+    225.5625,
+    226.125,
+    226.6875,
+    227.25,
+    227.8125,
+    228.375,
+    228.9375,
+    229.5,
+    230.0625,
+    230.625,
+    231.1875,
+    231.75,
+    232.3125,
+    232.875,
+    233.4375,
+    234.0,
+    234.5625,
+    235.125
+   ],
+   "pire_rayon": {
+    "phi": 226.6875,
+    "libre_cm": 0.6,
+    "r_bas": 2.95,
+    "r_haut": 3.5,
+    "limite_basse": [
+     "os bras.L : joue_laterale"
+    ],
+    "limite_haute": [
+     "silhouette"
+    ]
+   }
+  },
+  "impression (exacte)": {
+   "pile_cm": 0.73,
+   "rayons_ou_elle_tient": "24/41",
+   "deficit_cm": 0.13,
+   "marge_cm": -0.13,
+   "rayons_en_deficit_phi": [
+    224.4375,
+    225.0,
+    225.5625,
+    226.125,
+    226.6875,
+    227.25,
+    227.8125,
+    228.375,
+    228.9375,
+    229.5,
+    230.0625,
+    230.625,
+    231.1875,
+    231.75,
+    232.3125,
+    232.875,
+    233.4375
+   ],
+   "pire_rayon": {
+    "phi": 226.6875,
+    "libre_cm": 0.6,
+    "r_bas": 2.95,
+    "r_haut": 3.5,
+    "limite_basse": [
+     "os bras.L : joue_laterale"
+    ],
+    "limite_haute": [
+     "silhouette"
+    ]
+   }
+  },
+  "impression (grille 0,05)": {
+   "pile_cm": 0.75,
+   "rayons_ou_elle_tient": "24/41",
+   "deficit_cm": 0.15,
+   "marge_cm": -0.15,
+   "rayons_en_deficit_phi": [
+    224.4375,
+    225.0,
+    225.5625,
+    226.125,
+    226.6875,
+    227.25,
+    227.8125,
+    228.375,
+    228.9375,
+    229.5,
+    230.0625,
+    230.625,
+    231.1875,
+    231.75,
+    232.3125,
+    232.875,
+    233.4375
+   ],
+   "pire_rayon": {
+    "phi": 226.6875,
+    "libre_cm": 0.6,
+    "r_bas": 2.95,
+    "r_haut": 3.5,
+    "limite_basse": [
+     "os bras.L : joue_laterale"
+    ],
+    "limite_haute": [
+     "silhouette"
+    ]
+   }
+  },
+  "impression + dr (exacte)": {
+   "pile_cm": 1.1,
+   "rayons_ou_elle_tient": "4/41",
+   "deficit_cm": 0.5,
+   "marge_cm": -0.5,
+   "rayons_en_deficit_phi": [
+    216.0,
+    216.5625,
+    217.125,
+    217.6875,
+    218.25,
+    218.8125,
+    219.375,
+    219.9375,
+    220.5,
+    221.0625,
+    221.625,
+    222.1875,
+    222.75,
+    223.3125,
+    223.875,
+    224.4375,
+    225.0,
+    225.5625,
+    226.125,
+    226.6875,
+    227.25,
+    227.8125,
+    228.375,
+    228.9375,
+    229.5,
+    230.0625,
+    230.625,
+    231.1875,
+    231.75,
+    232.3125,
+    232.875,
+    233.4375,
+    234.0,
+    234.5625,
+    235.125,
+    235.6875,
+    236.25
+   ],
+   "pire_rayon": {
+    "phi": 226.6875,
+    "libre_cm": 0.6,
+    "r_bas": 2.95,
+    "r_haut": 3.5,
+    "limite_basse": [
+     "os bras.L : joue_laterale"
+    ],
+    "limite_haute": [
+     "silhouette"
+    ]
+   }
+  },
+  "impression + dr (grille 0,05)": {
+   "pile_cm": 1.1,
+   "rayons_ou_elle_tient": "4/41",
+   "deficit_cm": 0.5,
+   "marge_cm": -0.5,
+   "rayons_en_deficit_phi": [
+    216.0,
+    216.5625,
+    217.125,
+    217.6875,
+    218.25,
+    218.8125,
+    219.375,
+    219.9375,
+    220.5,
+    221.0625,
+    221.625,
+    222.1875,
+    222.75,
+    223.3125,
+    223.875,
+    224.4375,
+    225.0,
+    225.5625,
+    226.125,
+    226.6875,
+    227.25,
+    227.8125,
+    228.375,
+    228.9375,
+    229.5,
+    230.0625,
+    230.625,
+    231.1875,
+    231.75,
+    232.3125,
+    232.875,
+    233.4375,
+    234.0,
+    234.5625,
+    235.125,
+    235.6875,
+    236.25
+   ],
+   "pire_rayon": {
+    "phi": 226.6875,
+    "libre_cm": 0.6,
+    "r_bas": 2.95,
+    "r_haut": 3.5,
+    "limite_basse": [
+     "os bras.L : joue_laterale"
+    ],
+    "limite_haute": [
+     "silhouette"
+    ]
+   }
+  }
+ },
+ "info_n_pour_loger_carbone_dr": {
+  "1": {
+   "pile_dr_cm": 0.51,
+   "pile_dr_grille_cm": 0.55,
+   "tient_grille": true,
+   "P_critique_135_cm": 5.39
+  },
+  "2": {
+   "pile_dr_cm": 0.61,
+   "pile_dr_grille_cm": 0.65,
+   "tient_grille": false,
+   "P_critique_135_cm": 2.736
+  },
+  "3": {
+   "pile_dr_cm": 0.71,
+   "pile_dr_grille_cm": 0.75,
+   "tient_grille": false,
+   "P_critique_135_cm": 1.851
+  },
+  "4": {
+   "pile_dr_cm": 0.81,
+   "pile_dr_grille_cm": 0.8500000000000001,
+   "tient_grille": false,
+   "P_critique_135_cm": 1.409
+  }
+ },
+ "course": {
+  "contre_la_joue": {
+   "pile_cm": 0.45,
+   "points_section": 369,
+   "s_cm": [
+    1.389,
+    2.76
+   ],
+   "rho_cm": [
+    1.749,
+    2.484
+   ],
+   "distance_min_section_joue_laterale_cm": 0.352,
+   "lame_145": {
+    "P_cm": 1.45,
+    "longueur_lame_cm": 1.8171,
+    "rho_median_cm": 2.23,
+    "P_deg": 37.251,
+    "lame_deg": 46.682,
+    "balayage_gamma_deg": [
+     -41.5,
+     151.25
+    ],
+    "positions_cote_avant_bras_toutes_admissibles": true,
+    "premier_echec": null,
+    "degagement_min_cote_avant_bras_cm": 0.352,
+    "a_la_flexion_deg": 25.0,
+    "degagement_min_lame_entiere_cm": 0.352,
+    "lame_entiere_a_la_flexion_deg": 25.0,
+    "degagement_min_par_piece_bras_cm": {
+     "axe": 1.269,
+     "bras_chape_lateral": 1.516,
+     "bras_chape_medial": 3.328,
+     "fut_bras": 3.552,
+     "joue_laterale": 0.352,
+     "joue_mediale": 2.663,
+     "pont": 2.715
+    },
+    "tous_les_5deg": [
+     {
+      "flexion_deg": -1.0,
+      "min_cote_avant_bras_cm": 0.352,
+      "min_lame_entiere_cm": 0.352,
+      "interdits": 0
+     },
+     {
+      "flexion_deg": 0.0,
+      "min_cote_avant_bras_cm": 0.352,
+      "min_lame_entiere_cm": 0.352,
+      "interdits": 0
+     },
+     {
+      "flexion_deg": 3.0,
+      "min_cote_avant_bras_cm": 0.352,
+      "min_lame_entiere_cm": 0.352,
+      "interdits": 0
+     },
+     {
+      "flexion_deg": 5.0,
+      "min_cote_avant_bras_cm": 0.352,
+      "min_lame_entiere_cm": 0.352,
+      "interdits": 0
+     },
+     {
+      "flexion_deg": 10.0,
+      "min_cote_avant_bras_cm": 0.352,
+      "min_lame_entiere_cm": 0.352,
+      "interdits": 0
+     },
+     {
+      "flexion_deg": 15.0,
+      "min_cote_avant_bras_cm": 0.352,
+      "min_lame_entiere_cm": 0.352,
+      "interdits": 0
+     },
+     {
+      "flexion_deg": 20.0,
+      "min_cote_avant_bras_cm": 0.352,
+      "min_lame_entiere_cm": 0.352,
+      "interdits": 0
+     },
+     {
+      "flexion_deg": 25.0,
+      "min_cote_avant_bras_cm": 0.352,
+      "min_lame_entiere_cm": 0.352,
+      "interdits": 0
+     },
+     {
+      "flexion_deg": 30.0,
+      "min_cote_avant_bras_cm": 0.352,
+      "min_lame_entiere_cm": 0.352,
+      "interdits": 0
+     },
+     {
+      "flexion_deg": 35.0,
+      "min_cote_avant_bras_cm": 0.352,
+      "min_lame_entiere_cm": 0.352,
+      "interdits": 0
+     },
+     {
+      "flexion_deg": 40.0,
+      "min_cote_avant_bras_cm": 0.352,
+      "min_lame_entiere_cm": 0.352,
+      "interdits": 0
+     },
+     {
+      "flexion_deg": 45.0,
+      "min_cote_avant_bras_cm": 0.352,
+      "min_lame_entiere_cm": 0.352,
+      "interdits": 0
+     },
+     {
+      "flexion_deg": 50.0,
+      "min_cote_avant_bras_cm": 0.352,
+      "min_lame_entiere_cm": 0.352,
+      "interdits": 0
+     },
+     {
+      "flexion_deg": 55.0,
+      "min_cote_avant_bras_cm": 0.352,
+      "min_lame_entiere_cm": 0.352,
+      "interdits": 0
+     },
+     {
+      "flexion_deg": 60.0,
+      "min_cote_avant_bras_cm": 0.352,
+      "min_lame_entiere_cm": 0.352,
+      "interdits": 0
+     },
+     {
+      "flexion_deg": 65.0,
+      "min_cote_avant_bras_cm": 0.352,
+      "min_lame_entiere_cm": 0.352,
+      "interdits": 0
+     },
+     {
+      "flexion_deg": 70.0,
+      "min_cote_avant_bras_cm": 0.352,
+      "min_lame_entiere_cm": 0.352,
+      "interdits": 0
+     },
+     {
+      "flexion_deg": 75.0,
+      "min_cote_avant_bras_cm": 0.352,
+      "min_lame_entiere_cm": 0.352,
+      "interdits": 0
+     },
+     {
+      "flexion_deg": 80.0,
+      "min_cote_avant_bras_cm": 0.352,
+      "min_lame_entiere_cm": 0.352,
+      "interdits": 0
+     },
+     {
+      "flexion_deg": 85.0,
+      "min_cote_avant_bras_cm": 0.352,
+      "min_lame_entiere_cm": 0.352,
+      "interdits": 0
+     },
+     {
+      "flexion_deg": 90.0,
+      "min_cote_avant_bras_cm": 0.352,
+      "min_lame_entiere_cm": 0.352,
+      "interdits": 0
+     },
+     {
+      "flexion_deg": 95.0,
+      "min_cote_avant_bras_cm": 0.352,
+      "min_lame_entiere_cm": 0.352,
+      "interdits": 0
+     },
+     {
+      "flexion_deg": 100.0,
+      "min_cote_avant_bras_cm": 0.352,
+      "min_lame_entiere_cm": 0.352,
+      "interdits": 0
+     },
+     {
+      "flexion_deg": 105.0,
+      "min_cote_avant_bras_cm": 0.352,
+      "min_lame_entiere_cm": 0.352,
+      "interdits": 0
+     },
+     {
+      "flexion_deg": 110.0,
+      "min_cote_avant_bras_cm": 0.352,
+      "min_lame_entiere_cm": 0.352,
+      "interdits": 0
+     },
+     {
+      "flexion_deg": 115.0,
+      "min_cote_avant_bras_cm": 0.352,
+      "min_lame_entiere_cm": 0.352,
+      "interdits": 0
+     },
+     {
+      "flexion_deg": 120.0,
+      "min_cote_avant_bras_cm": 0.352,
+      "min_lame_entiere_cm": 0.352,
+      "interdits": 0
+     },
+     {
+      "flexion_deg": 125.0,
+      "min_cote_avant_bras_cm": 0.352,
+      "min_lame_entiere_cm": 0.352,
+      "interdits": 0
+     },
+     {
+      "flexion_deg": 130.0,
+      "min_cote_avant_bras_cm": 0.352,
+      "min_lame_entiere_cm": 0.352,
+      "interdits": 0
+     },
+     {
+      "flexion_deg": 135.0,
+      "min_cote_avant_bras_cm": 0.352,
+      "min_lame_entiere_cm": 0.352,
+      "interdits": 0
+     },
+     {
+      "flexion_deg": 140.0,
+      "min_cote_avant_bras_cm": 0.352,
+      "min_lame_entiere_cm": 0.352,
+      "interdits": 0
+     },
+     {
+      "flexion_deg": 145.0,
+      "min_cote_avant_bras_cm": 0.352,
+      "min_lame_entiere_cm": 0.352,
+      "interdits": 0
+     }
+    ]
+   },
+   "lame_135": {
+    "P_cm": 1.45,
+    "longueur_lame_cm": 1.7844,
+    "rho_median_cm": 2.23,
+    "P_deg": 37.251,
+    "lame_deg": 45.842,
+    "balayage_gamma_deg": [
+     -41.5,
+     150.5
+    ],
+    "positions_cote_avant_bras_toutes_admissibles": true,
+    "premier_echec": null,
+    "degagement_min_cote_avant_bras_cm": 0.352,
+    "a_la_flexion_deg": 25.0,
+    "degagement_min_lame_entiere_cm": 0.352,
+    "lame_entiere_a_la_flexion_deg": 25.0,
+    "degagement_min_par_piece_bras_cm": {
+     "axe": 1.269,
+     "bras_chape_lateral": 1.516,
+     "bras_chape_medial": 3.328,
+     "fut_bras": 3.552,
+     "joue_laterale": 0.352,
+     "joue_mediale": 2.663,
+     "pont": 2.715
+    },
+    "tous_les_5deg": [
+     {
+      "flexion_deg": -1.0,
+      "min_cote_avant_bras_cm": 0.352,
+      "min_lame_entiere_cm": 0.352,
+      "interdits": 0
+     },
+     {
+      "flexion_deg": 0.0,
+      "min_cote_avant_bras_cm": 0.352,
+      "min_lame_entiere_cm": 0.352,
+      "interdits": 0
+     },
+     {
+      "flexion_deg": 3.0,
+      "min_cote_avant_bras_cm": 0.352,
+      "min_lame_entiere_cm": 0.352,
+      "interdits": 0
+     },
+     {
+      "flexion_deg": 5.0,
+      "min_cote_avant_bras_cm": 0.352,
+      "min_lame_entiere_cm": 0.352,
+      "interdits": 0
+     },
+     {
+      "flexion_deg": 10.0,
+      "min_cote_avant_bras_cm": 0.352,
+      "min_lame_entiere_cm": 0.352,
+      "interdits": 0
+     },
+     {
+      "flexion_deg": 15.0,
+      "min_cote_avant_bras_cm": 0.352,
+      "min_lame_entiere_cm": 0.352,
+      "interdits": 0
+     },
+     {
+      "flexion_deg": 20.0,
+      "min_cote_avant_bras_cm": 0.352,
+      "min_lame_entiere_cm": 0.352,
+      "interdits": 0
+     },
+     {
+      "flexion_deg": 25.0,
+      "min_cote_avant_bras_cm": 0.352,
+      "min_lame_entiere_cm": 0.352,
+      "interdits": 0
+     },
+     {
+      "flexion_deg": 30.0,
+      "min_cote_avant_bras_cm": 0.352,
+      "min_lame_entiere_cm": 0.352,
+      "interdits": 0
+     },
+     {
+      "flexion_deg": 35.0,
+      "min_cote_avant_bras_cm": 0.352,
+      "min_lame_entiere_cm": 0.352,
+      "interdits": 0
+     },
+     {
+      "flexion_deg": 40.0,
+      "min_cote_avant_bras_cm": 0.352,
+      "min_lame_entiere_cm": 0.352,
+      "interdits": 0
+     },
+     {
+      "flexion_deg": 45.0,
+      "min_cote_avant_bras_cm": 0.352,
+      "min_lame_entiere_cm": 0.352,
+      "interdits": 0
+     },
+     {
+      "flexion_deg": 50.0,
+      "min_cote_avant_bras_cm": 0.352,
+      "min_lame_entiere_cm": 0.352,
+      "interdits": 0
+     },
+     {
+      "flexion_deg": 55.0,
+      "min_cote_avant_bras_cm": 0.352,
+      "min_lame_entiere_cm": 0.352,
+      "interdits": 0
+     },
+     {
+      "flexion_deg": 60.0,
+      "min_cote_avant_bras_cm": 0.352,
+      "min_lame_entiere_cm": 0.352,
+      "interdits": 0
+     },
+     {
+      "flexion_deg": 65.0,
+      "min_cote_avant_bras_cm": 0.352,
+      "min_lame_entiere_cm": 0.352,
+      "interdits": 0
+     },
+     {
+      "flexion_deg": 70.0,
+      "min_cote_avant_bras_cm": 0.352,
+      "min_lame_entiere_cm": 0.352,
+      "interdits": 0
+     },
+     {
+      "flexion_deg": 75.0,
+      "min_cote_avant_bras_cm": 0.352,
+      "min_lame_entiere_cm": 0.352,
+      "interdits": 0
+     },
+     {
+      "flexion_deg": 80.0,
+      "min_cote_avant_bras_cm": 0.352,
+      "min_lame_entiere_cm": 0.352,
+      "interdits": 0
+     },
+     {
+      "flexion_deg": 85.0,
+      "min_cote_avant_bras_cm": 0.352,
+      "min_lame_entiere_cm": 0.352,
+      "interdits": 0
+     },
+     {
+      "flexion_deg": 90.0,
+      "min_cote_avant_bras_cm": 0.352,
+      "min_lame_entiere_cm": 0.352,
+      "interdits": 0
+     },
+     {
+      "flexion_deg": 95.0,
+      "min_cote_avant_bras_cm": 0.352,
+      "min_lame_entiere_cm": 0.352,
+      "interdits": 0
+     },
+     {
+      "flexion_deg": 100.0,
+      "min_cote_avant_bras_cm": 0.352,
+      "min_lame_entiere_cm": 0.352,
+      "interdits": 0
+     },
+     {
+      "flexion_deg": 105.0,
+      "min_cote_avant_bras_cm": 0.352,
+      "min_lame_entiere_cm": 0.352,
+      "interdits": 0
+     },
+     {
+      "flexion_deg": 110.0,
+      "min_cote_avant_bras_cm": 0.352,
+      "min_lame_entiere_cm": 0.352,
+      "interdits": 0
+     },
+     {
+      "flexion_deg": 115.0,
+      "min_cote_avant_bras_cm": 0.352,
+      "min_lame_entiere_cm": 0.352,
+      "interdits": 0
+     },
+     {
+      "flexion_deg": 120.0,
+      "min_cote_avant_bras_cm": 0.352,
+      "min_lame_entiere_cm": 0.352,
+      "interdits": 0
+     },
+     {
+      "flexion_deg": 125.0,
+      "min_cote_avant_bras_cm": 0.352,
+      "min_lame_entiere_cm": 0.352,
+      "interdits": 0
+     },
+     {
+      "flexion_deg": 130.0,
+      "min_cote_avant_bras_cm": 0.352,
+      "min_lame_entiere_cm": 0.352,
+      "interdits": 0
+     },
+     {
+      "flexion_deg": 135.0,
+      "min_cote_avant_bras_cm": 0.352,
+      "min_lame_entiere_cm": 0.352,
+      "interdits": 0
+     },
+     {
+      "flexion_deg": 140.0,
+      "min_cote_avant_bras_cm": 0.352,
+      "min_lame_entiere_cm": 0.352,
+      "interdits": 0
+     },
+     {
+      "flexion_deg": 145.0,
+      "min_cote_avant_bras_cm": 0.352,
+      "min_lame_entiere_cm": 0.352,
+      "interdits": 0
+     }
+    ]
+   },
+   "flexion_max_deg": 145.0,
+   "poche_P": {
+    "beta_max_deg": 37.251,
+    "bras_L_noeuds_cedes": 26,
+    "bras_L_volume_cede_cm3": 3.25,
+    "premiers_angles": [
+     -1.0,
+     6.0,
+     16.0,
+     28.0,
+     30.0,
+     42.0
+    ],
+    "noeuds": [
+     [
+      32,
+      -18,
+      203
+     ],
+     [
+      32,
+      -18,
+      204
+     ],
+     [
+      32,
+      -18,
+      205
+     ],
+     [
+      32,
+      -17,
+      202
+     ],
+     [
+      32,
+      -10,
+      201
+     ],
+     [
+      32,
+      -9,
+      202
+     ],
+     [
+      33,
+      -17,
+      201
+     ],
+     [
+      33,
+      -17,
+      202
+     ],
+     [
+      33,
+      -17,
+      203
+     ],
+     [
+      33,
+      -17,
+      204
+     ],
+     [
+      33,
+      -17,
+      205
+     ],
+     [
+      33,
+      -16,
+      200
+     ],
+     [
+      33,
+      -16,
+      201
+     ],
+     [
+      33,
+      -16,
+      202
+     ],
+     [
+      33,
+      -15,
+      200
+     ],
+     [
+      33,
+      -15,
+      201
+     ],
+     [
+      33,
+      -14,
+      200
+     ],
+     [
+      33,
+      -13,
+      200
+     ],
+     [
+      33,
+      -12,
+      200
+     ],
+     [
+      33,
+      -11,
+      200
+     ],
+     [
+      33,
+      -11,
+      201
+     ],
+     [
+      33,
+      -10,
+      201
+     ],
+     [
+      33,
+      -10,
+      202
+     ],
+     [
+      33,
+      -9,
+      202
+     ],
+     [
+      34,
+      -14,
+      200
+     ],
+     [
+      34,
+      -13,
+      200
+     ]
+    ],
+    "poche_vs_B3": {
+     "points": 55350,
+     "volume_cm3": 0.835,
+     "dist_min_pieces_bras_toutes_flexions_cm": {
+      "axe": 1.269,
+      "bras_chape_lateral": 1.335,
+      "bras_chape_medial": 3.218,
+      "fut_bras": 2.418,
+      "joue_laterale": 0.352,
+      "joue_mediale": 2.663,
+      "pont": 1.76
+     },
+     "dist_min_pieces_avant_bras_cm": {
+      "tenon": 0.401,
+      "fut_avant_bras": 0.875,
+      "bec": 2.182
+     },
+     "silhouette_champ_min_cm": 0.17,
+     "points_hors_grille_large": 0
+    }
+   },
+   "poche_P_plus_course_extension": {
+    "beta_max_deg": 41.251,
+    "bras_L_noeuds_cedes": 26,
+    "bras_L_volume_cede_cm3": 3.25,
+    "premiers_angles": [
+     -1.0,
+     2.0,
+     12.0,
+     24.0,
+     26.0,
+     38.0
+    ],
+    "noeuds": [
+     [
+      32,
+      -18,
+      203
+     ],
+     [
+      32,
+      -18,
+      204
+     ],
+     [
+      32,
+      -18,
+      205
+     ],
+     [
+      32,
+      -17,
+      202
+     ],
+     [
+      32,
+      -10,
+      201
+     ],
+     [
+      32,
+      -9,
+      202
+     ],
+     [
+      33,
+      -17,
+      201
+     ],
+     [
+      33,
+      -17,
+      202
+     ],
+     [
+      33,
+      -17,
+      203
+     ],
+     [
+      33,
+      -17,
+      204
+     ],
+     [
+      33,
+      -17,
+      205
+     ],
+     [
+      33,
+      -16,
+      200
+     ],
+     [
+      33,
+      -16,
+      201
+     ],
+     [
+      33,
+      -16,
+      202
+     ],
+     [
+      33,
+      -15,
+      200
+     ],
+     [
+      33,
+      -15,
+      201
+     ],
+     [
+      33,
+      -14,
+      200
+     ],
+     [
+      33,
+      -13,
+      200
+     ],
+     [
+      33,
+      -12,
+      200
+     ],
+     [
+      33,
+      -11,
+      200
+     ],
+     [
+      33,
+      -11,
+      201
+     ],
+     [
+      33,
+      -10,
+      201
+     ],
+     [
+      33,
+      -10,
+      202
+     ],
+     [
+      33,
+      -9,
+      202
+     ],
+     [
+      34,
+      -14,
+      200
+     ],
+     [
+      34,
+      -13,
+      200
+     ]
+    ],
+    "poche_vs_B3": {
+     "points": 61254,
+     "volume_cm3": 0.922,
+     "dist_min_pieces_bras_toutes_flexions_cm": {
+      "axe": 1.269,
+      "bras_chape_lateral": 1.282,
+      "bras_chape_medial": 3.182,
+      "fut_bras": 2.281,
+      "joue_laterale": 0.352,
+      "joue_mediale": 2.663,
+      "pont": 1.643
+     },
+     "dist_min_pieces_avant_bras_cm": {
+      "tenon": 0.401,
+      "fut_avant_bras": 0.788,
+      "bec": 2.182
+     },
+     "silhouette_champ_min_cm": 0.17,
+     "points_hors_grille_large": 0
+    }
+   }
+  },
+  "contre_la_peau": {
+   "pile_cm": 0.45,
+   "points_section": 369,
+   "s_cm": [
+    1.777,
+    3.129
+   ],
+   "rho_cm": [
+    1.969,
+    3.011
+   ],
+   "distance_min_section_joue_laterale_cm": 0.502,
+   "lame_145": {
+    "P_cm": 1.45,
+    "longueur_lame_cm": 1.8171,
+    "rho_median_cm": 2.446,
+    "P_deg": 33.968,
+    "lame_deg": 42.568,
+    "balayage_gamma_deg": [
+     -38.0,
+     150.75
+    ],
+    "positions_cote_avant_bras_toutes_admissibles": true,
+    "premier_echec": null,
+    "degagement_min_cote_avant_bras_cm": 0.502,
+    "a_la_flexion_deg": 18.0,
+    "degagement_min_lame_entiere_cm": 0.502,
+    "lame_entiere_a_la_flexion_deg": 18.0,
+    "degagement_min_par_piece_bras_cm": {
+     "axe": 1.582,
+     "bras_chape_lateral": 1.885,
+     "bras_chape_medial": 3.966,
+     "fut_bras": 4.117,
+     "joue_laterale": 0.502,
+     "joue_mediale": 3.157,
+     "pont": 3.205
+    },
+    "tous_les_5deg": [
+     {
+      "flexion_deg": -1.0,
+      "min_cote_avant_bras_cm": 0.502,
+      "min_lame_entiere_cm": 0.502,
+      "interdits": 0
+     },
+     {
+      "flexion_deg": 0.0,
+      "min_cote_avant_bras_cm": 0.502,
+      "min_lame_entiere_cm": 0.502,
+      "interdits": 0
+     },
+     {
+      "flexion_deg": 3.0,
+      "min_cote_avant_bras_cm": 0.502,
+      "min_lame_entiere_cm": 0.502,
+      "interdits": 0
+     },
+     {
+      "flexion_deg": 5.0,
+      "min_cote_avant_bras_cm": 0.502,
+      "min_lame_entiere_cm": 0.502,
+      "interdits": 0
+     },
+     {
+      "flexion_deg": 10.0,
+      "min_cote_avant_bras_cm": 0.502,
+      "min_lame_entiere_cm": 0.502,
+      "interdits": 0
+     },
+     {
+      "flexion_deg": 15.0,
+      "min_cote_avant_bras_cm": 0.502,
+      "min_lame_entiere_cm": 0.502,
+      "interdits": 0
+     },
+     {
+      "flexion_deg": 20.0,
+      "min_cote_avant_bras_cm": 0.502,
+      "min_lame_entiere_cm": 0.502,
+      "interdits": 0
+     },
+     {
+      "flexion_deg": 25.0,
+      "min_cote_avant_bras_cm": 0.502,
+      "min_lame_entiere_cm": 0.502,
+      "interdits": 0
+     },
+     {
+      "flexion_deg": 30.0,
+      "min_cote_avant_bras_cm": 0.502,
+      "min_lame_entiere_cm": 0.502,
+      "interdits": 0
+     },
+     {
+      "flexion_deg": 35.0,
+      "min_cote_avant_bras_cm": 0.502,
+      "min_lame_entiere_cm": 0.502,
+      "interdits": 0
+     },
+     {
+      "flexion_deg": 40.0,
+      "min_cote_avant_bras_cm": 0.502,
+      "min_lame_entiere_cm": 0.502,
+      "interdits": 0
+     },
+     {
+      "flexion_deg": 45.0,
+      "min_cote_avant_bras_cm": 0.502,
+      "min_lame_entiere_cm": 0.502,
+      "interdits": 0
+     },
+     {
+      "flexion_deg": 50.0,
+      "min_cote_avant_bras_cm": 0.502,
+      "min_lame_entiere_cm": 0.502,
+      "interdits": 0
+     },
+     {
+      "flexion_deg": 55.0,
+      "min_cote_avant_bras_cm": 0.502,
+      "min_lame_entiere_cm": 0.502,
+      "interdits": 0
+     },
+     {
+      "flexion_deg": 60.0,
+      "min_cote_avant_bras_cm": 0.502,
+      "min_lame_entiere_cm": 0.502,
+      "interdits": 0
+     },
+     {
+      "flexion_deg": 65.0,
+      "min_cote_avant_bras_cm": 0.502,
+      "min_lame_entiere_cm": 0.502,
+      "interdits": 0
+     },
+     {
+      "flexion_deg": 70.0,
+      "min_cote_avant_bras_cm": 0.502,
+      "min_lame_entiere_cm": 0.502,
+      "interdits": 0
+     },
+     {
+      "flexion_deg": 75.0,
+      "min_cote_avant_bras_cm": 0.502,
+      "min_lame_entiere_cm": 0.502,
+      "interdits": 0
+     },
+     {
+      "flexion_deg": 80.0,
+      "min_cote_avant_bras_cm": 0.502,
+      "min_lame_entiere_cm": 0.502,
+      "interdits": 0
+     },
+     {
+      "flexion_deg": 85.0,
+      "min_cote_avant_bras_cm": 0.502,
+      "min_lame_entiere_cm": 0.502,
+      "interdits": 0
+     },
+     {
+      "flexion_deg": 90.0,
+      "min_cote_avant_bras_cm": 0.502,
+      "min_lame_entiere_cm": 0.502,
+      "interdits": 0
+     },
+     {
+      "flexion_deg": 95.0,
+      "min_cote_avant_bras_cm": 0.502,
+      "min_lame_entiere_cm": 0.502,
+      "interdits": 0
+     },
+     {
+      "flexion_deg": 100.0,
+      "min_cote_avant_bras_cm": 0.502,
+      "min_lame_entiere_cm": 0.502,
+      "interdits": 0
+     },
+     {
+      "flexion_deg": 105.0,
+      "min_cote_avant_bras_cm": 0.502,
+      "min_lame_entiere_cm": 0.502,
+      "interdits": 0
+     },
+     {
+      "flexion_deg": 110.0,
+      "min_cote_avant_bras_cm": 0.502,
+      "min_lame_entiere_cm": 0.502,
+      "interdits": 0
+     },
+     {
+      "flexion_deg": 115.0,
+      "min_cote_avant_bras_cm": 0.502,
+      "min_lame_entiere_cm": 0.502,
+      "interdits": 0
+     },
+     {
+      "flexion_deg": 120.0,
+      "min_cote_avant_bras_cm": 0.502,
+      "min_lame_entiere_cm": 0.502,
+      "interdits": 0
+     },
+     {
+      "flexion_deg": 125.0,
+      "min_cote_avant_bras_cm": 0.502,
+      "min_lame_entiere_cm": 0.502,
+      "interdits": 0
+     },
+     {
+      "flexion_deg": 130.0,
+      "min_cote_avant_bras_cm": 0.502,
+      "min_lame_entiere_cm": 0.502,
+      "interdits": 0
+     },
+     {
+      "flexion_deg": 135.0,
+      "min_cote_avant_bras_cm": 0.502,
+      "min_lame_entiere_cm": 0.502,
+      "interdits": 0
+     },
+     {
+      "flexion_deg": 140.0,
+      "min_cote_avant_bras_cm": Infinity,
+      "min_lame_entiere_cm": 0.502,
+      "interdits": 0
+     },
+     {
+      "flexion_deg": 145.0,
+      "min_cote_avant_bras_cm": Infinity,
+      "min_lame_entiere_cm": 0.502,
+      "interdits": 0
+     }
+    ]
+   },
+   "lame_135": {
+    "P_cm": 1.45,
+    "longueur_lame_cm": 1.7844,
+    "rho_median_cm": 2.446,
+    "P_deg": 33.968,
+    "lame_deg": 41.802,
+    "balayage_gamma_deg": [
+     -38.0,
+     150.0
+    ],
+    "positions_cote_avant_bras_toutes_admissibles": true,
+    "premier_echec": null,
+    "degagement_min_cote_avant_bras_cm": 0.502,
+    "a_la_flexion_deg": 18.0,
+    "degagement_min_lame_entiere_cm": 0.502,
+    "lame_entiere_a_la_flexion_deg": 18.0,
+    "degagement_min_par_piece_bras_cm": {
+     "axe": 1.582,
+     "bras_chape_lateral": 1.885,
+     "bras_chape_medial": 3.966,
+     "fut_bras": 4.117,
+     "joue_laterale": 0.502,
+     "joue_mediale": 3.157,
+     "pont": 3.205
+    },
+    "tous_les_5deg": [
+     {
+      "flexion_deg": -1.0,
+      "min_cote_avant_bras_cm": 0.502,
+      "min_lame_entiere_cm": 0.502,
+      "interdits": 0
+     },
+     {
+      "flexion_deg": 0.0,
+      "min_cote_avant_bras_cm": 0.502,
+      "min_lame_entiere_cm": 0.502,
+      "interdits": 0
+     },
+     {
+      "flexion_deg": 3.0,
+      "min_cote_avant_bras_cm": 0.502,
+      "min_lame_entiere_cm": 0.502,
+      "interdits": 0
+     },
+     {
+      "flexion_deg": 5.0,
+      "min_cote_avant_bras_cm": 0.502,
+      "min_lame_entiere_cm": 0.502,
+      "interdits": 0
+     },
+     {
+      "flexion_deg": 10.0,
+      "min_cote_avant_bras_cm": 0.502,
+      "min_lame_entiere_cm": 0.502,
+      "interdits": 0
+     },
+     {
+      "flexion_deg": 15.0,
+      "min_cote_avant_bras_cm": 0.502,
+      "min_lame_entiere_cm": 0.502,
+      "interdits": 0
+     },
+     {
+      "flexion_deg": 20.0,
+      "min_cote_avant_bras_cm": 0.502,
+      "min_lame_entiere_cm": 0.502,
+      "interdits": 0
+     },
+     {
+      "flexion_deg": 25.0,
+      "min_cote_avant_bras_cm": 0.502,
+      "min_lame_entiere_cm": 0.502,
+      "interdits": 0
+     },
+     {
+      "flexion_deg": 30.0,
+      "min_cote_avant_bras_cm": 0.502,
+      "min_lame_entiere_cm": 0.502,
+      "interdits": 0
+     },
+     {
+      "flexion_deg": 35.0,
+      "min_cote_avant_bras_cm": 0.502,
+      "min_lame_entiere_cm": 0.502,
+      "interdits": 0
+     },
+     {
+      "flexion_deg": 40.0,
+      "min_cote_avant_bras_cm": 0.502,
+      "min_lame_entiere_cm": 0.502,
+      "interdits": 0
+     },
+     {
+      "flexion_deg": 45.0,
+      "min_cote_avant_bras_cm": 0.502,
+      "min_lame_entiere_cm": 0.502,
+      "interdits": 0
+     },
+     {
+      "flexion_deg": 50.0,
+      "min_cote_avant_bras_cm": 0.502,
+      "min_lame_entiere_cm": 0.502,
+      "interdits": 0
+     },
+     {
+      "flexion_deg": 55.0,
+      "min_cote_avant_bras_cm": 0.502,
+      "min_lame_entiere_cm": 0.502,
+      "interdits": 0
+     },
+     {
+      "flexion_deg": 60.0,
+      "min_cote_avant_bras_cm": 0.502,
+      "min_lame_entiere_cm": 0.502,
+      "interdits": 0
+     },
+     {
+      "flexion_deg": 65.0,
+      "min_cote_avant_bras_cm": 0.502,
+      "min_lame_entiere_cm": 0.502,
+      "interdits": 0
+     },
+     {
+      "flexion_deg": 70.0,
+      "min_cote_avant_bras_cm": 0.502,
+      "min_lame_entiere_cm": 0.502,
+      "interdits": 0
+     },
+     {
+      "flexion_deg": 75.0,
+      "min_cote_avant_bras_cm": 0.502,
+      "min_lame_entiere_cm": 0.502,
+      "interdits": 0
+     },
+     {
+      "flexion_deg": 80.0,
+      "min_cote_avant_bras_cm": 0.502,
+      "min_lame_entiere_cm": 0.502,
+      "interdits": 0
+     },
+     {
+      "flexion_deg": 85.0,
+      "min_cote_avant_bras_cm": 0.502,
+      "min_lame_entiere_cm": 0.502,
+      "interdits": 0
+     },
+     {
+      "flexion_deg": 90.0,
+      "min_cote_avant_bras_cm": 0.502,
+      "min_lame_entiere_cm": 0.502,
+      "interdits": 0
+     },
+     {
+      "flexion_deg": 95.0,
+      "min_cote_avant_bras_cm": 0.502,
+      "min_lame_entiere_cm": 0.502,
+      "interdits": 0
+     },
+     {
+      "flexion_deg": 100.0,
+      "min_cote_avant_bras_cm": 0.502,
+      "min_lame_entiere_cm": 0.502,
+      "interdits": 0
+     },
+     {
+      "flexion_deg": 105.0,
+      "min_cote_avant_bras_cm": 0.502,
+      "min_lame_entiere_cm": 0.502,
+      "interdits": 0
+     },
+     {
+      "flexion_deg": 110.0,
+      "min_cote_avant_bras_cm": 0.502,
+      "min_lame_entiere_cm": 0.502,
+      "interdits": 0
+     },
+     {
+      "flexion_deg": 115.0,
+      "min_cote_avant_bras_cm": 0.502,
+      "min_lame_entiere_cm": 0.502,
+      "interdits": 0
+     },
+     {
+      "flexion_deg": 120.0,
+      "min_cote_avant_bras_cm": 0.502,
+      "min_lame_entiere_cm": 0.502,
+      "interdits": 0
+     },
+     {
+      "flexion_deg": 125.0,
+      "min_cote_avant_bras_cm": 0.502,
+      "min_lame_entiere_cm": 0.502,
+      "interdits": 0
+     },
+     {
+      "flexion_deg": 130.0,
+      "min_cote_avant_bras_cm": 0.502,
+      "min_lame_entiere_cm": 0.502,
+      "interdits": 0
+     },
+     {
+      "flexion_deg": 135.0,
+      "min_cote_avant_bras_cm": 0.502,
+      "min_lame_entiere_cm": 0.502,
+      "interdits": 0
+     },
+     {
+      "flexion_deg": 140.0,
+      "min_cote_avant_bras_cm": Infinity,
+      "min_lame_entiere_cm": 0.502,
+      "interdits": 0
+     },
+     {
+      "flexion_deg": 145.0,
+      "min_cote_avant_bras_cm": Infinity,
+      "min_lame_entiere_cm": 0.502,
+      "interdits": 0
+     }
+    ]
+   },
+   "flexion_max_deg": 145.0,
+   "poche_P": {
+    "beta_max_deg": 33.968,
+    "bras_L_noeuds_cedes": 30,
+    "bras_L_volume_cede_cm3": 3.75,
+    "premiers_angles": [
+     -1.0,
+     1.0,
+     2.0,
+     9.0,
+     11.0,
+     17.0
+    ],
+    "noeuds": [
+     [
+      32,
+      -18,
+      203
+     ],
+     [
+      32,
+      -18,
+      204
+     ],
+     [
+      32,
+      -18,
+      205
+     ],
+     [
+      33,
+      -18,
+      202
+     ],
+     [
+      33,
+      -18,
+      203
+     ],
+     [
+      33,
+      -18,
+      204
+     ],
+     [
+      33,
+      -18,
+      205
+     ],
+     [
+      33,
+      -17,
+      201
+     ],
+     [
+      33,
+      -17,
+      202
+     ],
+     [
+      33,
+      -17,
+      205
+     ],
+     [
+      33,
+      -16,
+      200
+     ],
+     [
+      33,
+      -15,
+      200
+     ],
+     [
+      33,
+      -14,
+      199
+     ],
+     [
+      33,
+      -13,
+      199
+     ],
+     [
+      33,
+      -12,
+      199
+     ],
+     [
+      33,
+      -11,
+      199
+     ],
+     [
+      33,
+      -11,
+      200
+     ],
+     [
+      33,
+      -10,
+      200
+     ],
+     [
+      33,
+      -10,
+      201
+     ],
+     [
+      33,
+      -9,
+      201
+     ],
+     [
+      33,
+      -9,
+      202
+     ],
+     [
+      34,
+      -17,
+      202
+     ],
+     [
+      34,
+      -16,
+      201
+     ],
+     [
+      34,
+      -15,
+      200
+     ],
+     [
+      34,
+      -14,
+      200
+     ],
+     [
+      34,
+      -13,
+      200
+     ],
+     [
+      34,
+      -12,
+      200
+     ],
+     [
+      34,
+      -11,
+      200
+     ],
+     [
+      34,
+      -11,
+      201
+     ],
+     [
+      34,
+      -10,
+      201
+     ]
+    ],
+    "poche_vs_B3": {
+     "points": 50184,
+     "volume_cm3": 0.919,
+     "dist_min_pieces_bras_toutes_flexions_cm": {
+      "axe": 1.582,
+      "bras_chape_lateral": 1.753,
+      "bras_chape_medial": 3.898,
+      "fut_bras": 3.064,
+      "joue_laterale": 0.502,
+      "joue_mediale": 3.157,
+      "pont": 2.126
+     },
+     "dist_min_pieces_avant_bras_cm": {
+      "tenon": 1.065,
+      "fut_avant_bras": 1.565,
+      "bec": 2.754
+     },
+     "silhouette_champ_min_cm": 0.002,
+     "points_hors_grille_large": 0
+    }
+   },
+   "poche_P_plus_course_extension": {
+    "beta_max_deg": 37.968,
+    "bras_L_noeuds_cedes": 30,
+    "bras_L_volume_cede_cm3": 3.75,
+    "premiers_angles": [
+     -1.0,
+     5.0,
+     7.0,
+     13.0,
+     17.0,
+     22.0
+    ],
+    "noeuds": [
+     [
+      32,
+      -18,
+      203
+     ],
+     [
+      32,
+      -18,
+      204
+     ],
+     [
+      32,
+      -18,
+      205
+     ],
+     [
+      33,
+      -18,
+      202
+     ],
+     [
+      33,
+      -18,
+      203
+     ],
+     [
+      33,
+      -18,
+      204
+     ],
+     [
+      33,
+      -18,
+      205
+     ],
+     [
+      33,
+      -17,
+      201
+     ],
+     [
+      33,
+      -17,
+      202
+     ],
+     [
+      33,
+      -17,
+      205
+     ],
+     [
+      33,
+      -16,
+      200
+     ],
+     [
+      33,
+      -15,
+      200
+     ],
+     [
+      33,
+      -14,
+      199
+     ],
+     [
+      33,
+      -13,
+      199
+     ],
+     [
+      33,
+      -12,
+      199
+     ],
+     [
+      33,
+      -11,
+      199
+     ],
+     [
+      33,
+      -11,
+      200
+     ],
+     [
+      33,
+      -10,
+      200
+     ],
+     [
+      33,
+      -10,
+      201
+     ],
+     [
+      33,
+      -9,
+      201
+     ],
+     [
+      33,
+      -9,
+      202
+     ],
+     [
+      34,
+      -17,
+      202
+     ],
+     [
+      34,
+      -16,
+      201
+     ],
+     [
+      34,
+      -15,
+      200
+     ],
+     [
+      34,
+      -14,
+      200
+     ],
+     [
+      34,
+      -13,
+      200
+     ],
+     [
+      34,
+      -12,
+      200
+     ],
+     [
+      34,
+      -11,
+      200
+     ],
+     [
+      34,
+      -11,
+      201
+     ],
+     [
+      34,
+      -10,
+      201
+     ]
+    ],
+    "poche_vs_B3": {
+     "points": 56088,
+     "volume_cm3": 1.024,
+     "dist_min_pieces_bras_toutes_flexions_cm": {
+      "axe": 1.582,
+      "bras_chape_lateral": 1.704,
+      "bras_chape_medial": 3.864,
+      "fut_bras": 2.915,
+      "joue_laterale": 0.502,
+      "joue_mediale": 3.157,
+      "pont": 1.997
+     },
+     "dist_min_pieces_avant_bras_cm": {
+      "tenon": 1.065,
+      "fut_avant_bras": 1.454,
+      "bec": 2.754
+     },
+     "silhouette_champ_min_cm": 0.002,
+     "points_hors_grille_large": 0
+    }
+   }
+  }
+ },
+ "peau_bras_L": {
+  "gabarit_bras_L_noeuds": 4052,
+  "noeuds_de_peau_bras_L": 1971,
+  "sha256_peau_avant": "c40b84e42ca21673d8cb2abde0c334bf0fb343a39e923cb8cae46ca34c5ef126",
+  "regle_peau": "image (pose de reference bras.L) a moins d'une maille + 1 d'un noeud hors silhouette",
+  "contre_la_joue/poche_P": {
+   "noeuds_cedes": 26,
+   "tous_dans_le_gabarit": true,
+   "noeuds_cedes_dans_la_peau": 16,
+   "noeuds_de_peau_apres": 1955,
+   "sha256_peau_apres": "2da4052782d9aa332fed6aa3ba279be005542ab0ee3a4743d2b49bf55ec5a159",
+   "peau_identique": false,
+   "profondeur_sous_la_peau_min_cm": 0.398,
+   "profondeur_sous_la_peau_max_cm": 2.269,
+   "profondeur_par_noeud": [
+    [
+     0.398,
+     [
+      33,
+      -9,
+      202
+     ]
+    ],
+    [
+     0.447,
+     [
+      32,
+      -18,
+      204
+     ]
+    ],
+    [
+     0.453,
+     [
+      32,
+      -18,
+      203
+     ]
+    ],
+    [
+     0.495,
+     [
+      32,
+      -18,
+      205
+     ]
+    ],
+    [
+     0.61,
+     [
+      33,
+      -10,
+      201
+     ]
+    ],
+    [
+     0.624,
+     [
+      32,
+      -9,
+      202
+     ]
+    ],
+    [
+     0.674,
+     [
+      33,
+      -10,
+      202
+     ]
+    ],
+    [
+     0.867,
+     [
+      33,
+      -17,
+      205
+     ]
+    ],
+    [
+     0.871,
+     [
+      33,
+      -17,
+      204
+     ]
+    ],
+    [
+     0.914,
+     [
+      32,
+      -10,
+      201
+     ]
+    ],
+    [
+     0.933,
+     [
+      33,
+      -17,
+      203
+     ]
+    ],
+    [
+     0.972,
+     [
+      33,
+      -17,
+      202
+     ]
+    ],
+    [
+     0.98,
+     [
+      32,
+      -17,
+      202
+     ]
+    ],
+    [
+     1.049,
+     [
+      33,
+      -17,
+      201
+     ]
+    ],
+    [
+     1.081,
+     [
+      33,
+      -11,
+      201
+     ]
+    ],
+    [
+     1.148,
+     [
+      33,
+      -11,
+      200
+     ]
+    ],
+    [
+     1.447,
+     [
+      33,
+      -12,
+      200
+     ]
+    ],
+    [
+     1.464,
+     [
+      33,
+      -16,
+      202
+     ]
+    ],
+    [
+     1.517,
+     [
+      33,
+      -16,
+      201
+     ]
+    ],
+    [
+     1.615,
+     [
+      34,
+      -13,
+      200
+     ]
+    ],
+    [
+     1.703,
+     [
+      33,
+      -16,
+      200
+     ]
+    ],
+    [
+     1.836,
+     [
+      33,
+      -13,
+      200
+     ]
+    ],
+    [
+     2.0,
+     [
+      33,
+      -15,
+      201
+     ]
+    ],
+    [
+     2.094,
+     [
+      34,
+      -14,
+      200
+     ]
+    ],
+    [
+     2.145,
+     [
+      33,
+      -15,
+      200
+     ]
+    ],
+    [
+     2.269,
+     [
+      33,
+      -14,
+      200
+     ]
+    ]
+   ],
+   "controle_silhouette_regle_du_depot": true,
+   "cellule_entierement_sous_la_peau": 22
+  },
+  "contre_la_joue/poche_P_plus_course_extension": {
+   "noeuds_cedes": 26,
+   "tous_dans_le_gabarit": true,
+   "noeuds_cedes_dans_la_peau": 16,
+   "noeuds_de_peau_apres": 1955,
+   "sha256_peau_apres": "2da4052782d9aa332fed6aa3ba279be005542ab0ee3a4743d2b49bf55ec5a159",
+   "peau_identique": false,
+   "profondeur_sous_la_peau_min_cm": 0.398,
+   "profondeur_sous_la_peau_max_cm": 2.269,
+   "profondeur_par_noeud": [
+    [
+     0.398,
+     [
+      33,
+      -9,
+      202
+     ]
+    ],
+    [
+     0.447,
+     [
+      32,
+      -18,
+      204
+     ]
+    ],
+    [
+     0.453,
+     [
+      32,
+      -18,
+      203
+     ]
+    ],
+    [
+     0.495,
+     [
+      32,
+      -18,
+      205
+     ]
+    ],
+    [
+     0.61,
+     [
+      33,
+      -10,
+      201
+     ]
+    ],
+    [
+     0.624,
+     [
+      32,
+      -9,
+      202
+     ]
+    ],
+    [
+     0.674,
+     [
+      33,
+      -10,
+      202
+     ]
+    ],
+    [
+     0.867,
+     [
+      33,
+      -17,
+      205
+     ]
+    ],
+    [
+     0.871,
+     [
+      33,
+      -17,
+      204
+     ]
+    ],
+    [
+     0.914,
+     [
+      32,
+      -10,
+      201
+     ]
+    ],
+    [
+     0.933,
+     [
+      33,
+      -17,
+      203
+     ]
+    ],
+    [
+     0.972,
+     [
+      33,
+      -17,
+      202
+     ]
+    ],
+    [
+     0.98,
+     [
+      32,
+      -17,
+      202
+     ]
+    ],
+    [
+     1.049,
+     [
+      33,
+      -17,
+      201
+     ]
+    ],
+    [
+     1.081,
+     [
+      33,
+      -11,
+      201
+     ]
+    ],
+    [
+     1.148,
+     [
+      33,
+      -11,
+      200
+     ]
+    ],
+    [
+     1.447,
+     [
+      33,
+      -12,
+      200
+     ]
+    ],
+    [
+     1.464,
+     [
+      33,
+      -16,
+      202
+     ]
+    ],
+    [
+     1.517,
+     [
+      33,
+      -16,
+      201
+     ]
+    ],
+    [
+     1.615,
+     [
+      34,
+      -13,
+      200
+     ]
+    ],
+    [
+     1.703,
+     [
+      33,
+      -16,
+      200
+     ]
+    ],
+    [
+     1.836,
+     [
+      33,
+      -13,
+      200
+     ]
+    ],
+    [
+     2.0,
+     [
+      33,
+      -15,
+      201
+     ]
+    ],
+    [
+     2.094,
+     [
+      34,
+      -14,
+      200
+     ]
+    ],
+    [
+     2.145,
+     [
+      33,
+      -15,
+      200
+     ]
+    ],
+    [
+     2.269,
+     [
+      33,
+      -14,
+      200
+     ]
+    ]
+   ],
+   "controle_silhouette_regle_du_depot": true,
+   "cellule_entierement_sous_la_peau": 22
+  },
+  "contre_la_peau/poche_P": {
+   "noeuds_cedes": 30,
+   "tous_dans_le_gabarit": true,
+   "noeuds_cedes_dans_la_peau": 21,
+   "noeuds_de_peau_apres": 1950,
+   "sha256_peau_apres": "c7c82dfb7cf4729ae34970c1b4f7db82ab0d0d15b8d105f0d3e01e403170437a",
+   "peau_identique": false,
+   "profondeur_sous_la_peau_min_cm": 0.276,
+   "profondeur_sous_la_peau_max_cm": 2.302,
+   "profondeur_par_noeud": [
+    [
+     0.276,
+     [
+      33,
+      -9,
+      201
+     ]
+    ],
+    [
+     0.398,
+     [
+      33,
+      -9,
+      202
+     ]
+    ],
+    [
+     0.428,
+     [
+      33,
+      -18,
+      204
+     ]
+    ],
+    [
+     0.434,
+     [
+      33,
+      -18,
+      203
+     ]
+    ],
+    [
+     0.447,
+     [
+      32,
+      -18,
+      204
+     ]
+    ],
+    [
+     0.453,
+     [
+      32,
+      -18,
+      203
+     ]
+    ],
+    [
+     0.454,
+     [
+      33,
+      -18,
+      205
+     ]
+    ],
+    [
+     0.494,
+     [
+      33,
+      -18,
+      202
+     ]
+    ],
+    [
+     0.495,
+     [
+      32,
+      -18,
+      205
+     ]
+    ],
+    [
+     0.578,
+     [
+      34,
+      -10,
+      201
+     ]
+    ],
+    [
+     0.61,
+     [
+      33,
+      -10,
+      201
+     ]
+    ],
+    [
+     0.744,
+     [
+      34,
+      -11,
+      200
+     ]
+    ],
+    [
+     0.751,
+     [
+      33,
+      -10,
+      200
+     ]
+    ],
+    [
+     0.867,
+     [
+      33,
+      -17,
+      205
+     ]
+    ],
+    [
+     0.874,
+     [
+      34,
+      -11,
+      201
+     ]
+    ],
+    [
+     0.932,
+     [
+      34,
+      -17,
+      202
+     ]
+    ],
+    [
+     0.972,
+     [
+      33,
+      -17,
+      202
+     ]
+    ],
+    [
+     1.049,
+     [
+      33,
+      -17,
+      201
+     ]
+    ],
+    [
+     1.078,
+     [
+      33,
+      -11,
+      199
+     ]
+    ],
+    [
+     1.148,
+     [
+      33,
+      -11,
+      200
+     ]
+    ],
+    [
+     1.153,
+     [
+      34,
+      -12,
+      200
+     ]
+    ],
+    [
+     1.484,
+     [
+      34,
+      -16,
+      201
+     ]
+    ],
+    [
+     1.498,
+     [
+      33,
+      -12,
+      199
+     ]
+    ],
+    [
+     1.615,
+     [
+      34,
+      -13,
+      200
+     ]
+    ],
+    [
+     1.703,
+     [
+      33,
+      -16,
+      200
+     ]
+    ],
+    [
+     1.877,
+     [
+      33,
+      -13,
+      199
+     ]
+    ],
+    [
+     2.085,
+     [
+      34,
+      -15,
+      200
+     ]
+    ],
+    [
+     2.094,
+     [
+      34,
+      -14,
+      200
+     ]
+    ],
+    [
+     2.145,
+     [
+      33,
+      -15,
+      200
+     ]
+    ],
+    [
+     2.302,
+     [
+      33,
+      -14,
+      199
+     ]
+    ]
+   ],
+   "controle_silhouette_regle_du_depot": true,
+   "cellule_entierement_sous_la_peau": 21
+  },
+  "contre_la_peau/poche_P_plus_course_extension": {
+   "noeuds_cedes": 30,
+   "tous_dans_le_gabarit": true,
+   "noeuds_cedes_dans_la_peau": 21,
+   "noeuds_de_peau_apres": 1950,
+   "sha256_peau_apres": "c7c82dfb7cf4729ae34970c1b4f7db82ab0d0d15b8d105f0d3e01e403170437a",
+   "peau_identique": false,
+   "profondeur_sous_la_peau_min_cm": 0.276,
+   "profondeur_sous_la_peau_max_cm": 2.302,
+   "profondeur_par_noeud": [
+    [
+     0.276,
+     [
+      33,
+      -9,
+      201
+     ]
+    ],
+    [
+     0.398,
+     [
+      33,
+      -9,
+      202
+     ]
+    ],
+    [
+     0.428,
+     [
+      33,
+      -18,
+      204
+     ]
+    ],
+    [
+     0.434,
+     [
+      33,
+      -18,
+      203
+     ]
+    ],
+    [
+     0.447,
+     [
+      32,
+      -18,
+      204
+     ]
+    ],
+    [
+     0.453,
+     [
+      32,
+      -18,
+      203
+     ]
+    ],
+    [
+     0.454,
+     [
+      33,
+      -18,
+      205
+     ]
+    ],
+    [
+     0.494,
+     [
+      33,
+      -18,
+      202
+     ]
+    ],
+    [
+     0.495,
+     [
+      32,
+      -18,
+      205
+     ]
+    ],
+    [
+     0.578,
+     [
+      34,
+      -10,
+      201
+     ]
+    ],
+    [
+     0.61,
+     [
+      33,
+      -10,
+      201
+     ]
+    ],
+    [
+     0.744,
+     [
+      34,
+      -11,
+      200
+     ]
+    ],
+    [
+     0.751,
+     [
+      33,
+      -10,
+      200
+     ]
+    ],
+    [
+     0.867,
+     [
+      33,
+      -17,
+      205
+     ]
+    ],
+    [
+     0.874,
+     [
+      34,
+      -11,
+      201
+     ]
+    ],
+    [
+     0.932,
+     [
+      34,
+      -17,
+      202
+     ]
+    ],
+    [
+     0.972,
+     [
+      33,
+      -17,
+      202
+     ]
+    ],
+    [
+     1.049,
+     [
+      33,
+      -17,
+      201
+     ]
+    ],
+    [
+     1.078,
+     [
+      33,
+      -11,
+      199
+     ]
+    ],
+    [
+     1.148,
+     [
+      33,
+      -11,
+      200
+     ]
+    ],
+    [
+     1.153,
+     [
+      34,
+      -12,
+      200
+     ]
+    ],
+    [
+     1.484,
+     [
+      34,
+      -16,
+      201
+     ]
+    ],
+    [
+     1.498,
+     [
+      33,
+      -12,
+      199
+     ]
+    ],
+    [
+     1.615,
+     [
+      34,
+      -13,
+      200
+     ]
+    ],
+    [
+     1.703,
+     [
+      33,
+      -16,
+      200
+     ]
+    ],
+    [
+     1.877,
+     [
+      33,
+      -13,
+      199
+     ]
+    ],
+    [
+     2.085,
+     [
+      34,
+      -15,
+      200
+     ]
+    ],
+    [
+     2.094,
+     [
+      34,
+      -14,
+      200
+     ]
+    ],
+    [
+     2.145,
+     [
+      33,
+      -15,
+      200
+     ]
+    ],
+    [
+     2.302,
+     [
+      33,
+      -14,
+      199
+     ]
+    ]
+   ],
+   "controle_silhouette_regle_du_depot": true,
+   "cellule_entierement_sous_la_peau": 21
+  }
+ },
+ "b3": {
+  "b3_coude_py": {
+   "main_49600eb": "c735a7377e266509d3e1fde577b53dedb2e09dd4",
+   "branche": "c735a7377e266509d3e1fde577b53dedb2e09dd4",
+   "identique": true
+  },
+  "enveloppes_json": {
+   "main_49600eb": "575210d2a76e5de627c8a48bdba311586e335a52",
+   "branche": "575210d2a76e5de627c8a48bdba311586e335a52",
+   "identique": true
+  },
+  "controles_propres_L": [],
+  "butees": {
+   "butee_flexion_contact_fut_pont_deg": 145.0,
+   "butee_flexion_parametre_deg": 145.0,
+   "butee_extension_contact_bec_pont_deg": -1.0,
+   "butee_extension_parametre_deg": -1.0,
+   "jeu_fut_pont_a_145_cm": 0.0,
+   "jeu_fut_pont_a_144_cm": 0.0396
+  },
+  "params": {
+   "largeur_tenon": 2.4,
+   "jeu_axial": 0.05,
+   "epaisseur_joue": 0.8,
+   "rayon_axe": 0.5,
+   "rayon_tenon": 1.8,
+   "rayon_pont": 0.8,
+   "butee_flexion_deg": 145.0,
+   "butee_extension_deg": 1.0
+  }
+ }
+}
