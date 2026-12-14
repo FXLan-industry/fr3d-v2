@@ -1,0 +1,686 @@
+{
+ "source": "v1_joue_T031.json",
+ "T_cm": 0.31,
+ "flexion_reference_deg": 17.0,
+ "bande_secteur_10_cm": [
+  0.292,
+  0.899
+ ],
+ "sil_large_sha256": "f21b7512f18dfbf4afbb0194f8889570a758090fc44cfd82d6a2006cfd715ed0",
+ "pile_carbone_dr_0_85": {
+  "coque_bras": {
+   "points_poses_hors": 930305,
+   "points_section": 1637,
+   "depassement_max_cm": 0.1853,
+   "flexions_deg": [
+    -1.0,
+    0.0,
+    1.0,
+    2.0,
+    3.0,
+    4.0,
+    5.0,
+    6.0,
+    7.0,
+    8.0,
+    9.0,
+    10.0,
+    11.0,
+    12.0,
+    13.0,
+    14.0,
+    15.0,
+    16.0,
+    17.0,
+    109.0,
+    110.0,
+    111.0,
+    112.0,
+    113.0,
+    114.0,
+    115.0,
+    116.0,
+    117.0,
+    118.0,
+    119.0,
+    120.0,
+    121.0,
+    122.0,
+    123.0,
+    124.0,
+    125.0,
+    126.0,
+    127.0,
+    128.0,
+    129.0,
+    130.0,
+    131.0,
+    132.0,
+    133.0,
+    134.0,
+    135.0,
+    136.0,
+    137.0,
+    138.0,
+    139.0,
+    140.0,
+    141.0,
+    142.0,
+    143.0,
+    144.0,
+    145.0
+   ],
+   "beta_deg": [
+    0.0,
+    40.75
+   ],
+   "hauteur_dans_la_pile_cm": [
+    0.5875,
+    0.85
+   ],
+   "lambda_reference_cm": [
+    0.033,
+    1.579
+   ],
+   "phi_reference_deg": [
+    216.26,
+    323.09
+   ]
+  },
+  "entre_les_coques": {
+   "points_poses_hors": 1916489,
+   "points_section": 1612,
+   "depassement_max_cm": 0.2266,
+   "flexions_deg": [
+    -1.0,
+    0.0,
+    1.0,
+    2.0,
+    3.0,
+    4.0,
+    5.0,
+    6.0,
+    7.0,
+    8.0,
+    9.0,
+    10.0,
+    11.0,
+    12.0,
+    13.0,
+    14.0,
+    15.0,
+    16.0,
+    108.0,
+    109.0,
+    110.0,
+    111.0,
+    112.0,
+    113.0,
+    114.0,
+    115.0,
+    116.0,
+    117.0,
+    118.0,
+    119.0,
+    120.0,
+    121.0,
+    122.0,
+    123.0,
+    124.0,
+    125.0,
+    126.0,
+    127.0,
+    128.0,
+    129.0,
+    130.0,
+    131.0,
+    132.0,
+    133.0,
+    134.0,
+    135.0,
+    136.0,
+    137.0,
+    138.0,
+    139.0,
+    140.0,
+    141.0,
+    142.0,
+    143.0,
+    144.0,
+    145.0
+   ],
+   "beta_deg": [
+    0.0,
+    40.75
+   ],
+   "hauteur_dans_la_pile_cm": [
+    0.575,
+    0.85
+   ],
+   "lambda_reference_cm": [
+    0.033,
+    1.652
+   ],
+   "phi_reference_deg": [
+    215.52,
+    326.74
+   ]
+  },
+  "coque_avant_bras": {
+   "points_poses_hors": 0
+  },
+  "rayons": [
+   {
+    "phi": 213.75,
+    "hauteur_pleine_cm": 0.85,
+    "hauteur_sans_traversee_coque_bras_cm": 0.85,
+    "hauteur_sans_traversee_tout_cm": 0.6875
+   },
+   {
+    "phi": 214.3125,
+    "hauteur_pleine_cm": 0.85,
+    "hauteur_sans_traversee_coque_bras_cm": 0.85,
+    "hauteur_sans_traversee_tout_cm": 0.65
+   },
+   {
+    "phi": 214.875,
+    "hauteur_pleine_cm": 0.85,
+    "hauteur_sans_traversee_coque_bras_cm": 0.85,
+    "hauteur_sans_traversee_tout_cm": 0.6625
+   },
+   {
+    "phi": 215.4375,
+    "hauteur_pleine_cm": 0.85,
+    "hauteur_sans_traversee_coque_bras_cm": 0.85,
+    "hauteur_sans_traversee_tout_cm": 0.675
+   },
+   {
+    "phi": 216.0,
+    "hauteur_pleine_cm": 0.85,
+    "hauteur_sans_traversee_coque_bras_cm": 0.85,
+    "hauteur_sans_traversee_tout_cm": 0.6375
+   },
+   {
+    "phi": 216.5625,
+    "hauteur_pleine_cm": 0.85,
+    "hauteur_sans_traversee_coque_bras_cm": 0.6625,
+    "hauteur_sans_traversee_tout_cm": 0.6625
+   },
+   {
+    "phi": 217.125,
+    "hauteur_pleine_cm": 0.85,
+    "hauteur_sans_traversee_coque_bras_cm": 0.625,
+    "hauteur_sans_traversee_tout_cm": 0.625
+   },
+   {
+    "phi": 217.6875,
+    "hauteur_pleine_cm": 0.85,
+    "hauteur_sans_traversee_coque_bras_cm": 0.6375,
+    "hauteur_sans_traversee_tout_cm": 0.6375
+   },
+   {
+    "phi": 218.25,
+    "hauteur_pleine_cm": 0.85,
+    "hauteur_sans_traversee_coque_bras_cm": 0.65,
+    "hauteur_sans_traversee_tout_cm": 0.65
+   },
+   {
+    "phi": 218.8125,
+    "hauteur_pleine_cm": 0.85,
+    "hauteur_sans_traversee_coque_bras_cm": 0.625,
+    "hauteur_sans_traversee_tout_cm": 0.625
+   },
+   {
+    "phi": 219.375,
+    "hauteur_pleine_cm": 0.85,
+    "hauteur_sans_traversee_coque_bras_cm": 0.6375,
+    "hauteur_sans_traversee_tout_cm": 0.6375
+   },
+   {
+    "phi": 219.9375,
+    "hauteur_pleine_cm": 0.85,
+    "hauteur_sans_traversee_coque_bras_cm": 0.6,
+    "hauteur_sans_traversee_tout_cm": 0.6
+   },
+   {
+    "phi": 220.5,
+    "hauteur_pleine_cm": 0.85,
+    "hauteur_sans_traversee_coque_bras_cm": 0.625,
+    "hauteur_sans_traversee_tout_cm": 0.625
+   },
+   {
+    "phi": 221.0625,
+    "hauteur_pleine_cm": 0.85,
+    "hauteur_sans_traversee_coque_bras_cm": 0.6375,
+    "hauteur_sans_traversee_tout_cm": 0.6375
+   },
+   {
+    "phi": 221.625,
+    "hauteur_pleine_cm": 0.85,
+    "hauteur_sans_traversee_coque_bras_cm": 0.6125,
+    "hauteur_sans_traversee_tout_cm": 0.6125
+   },
+   {
+    "phi": 222.1875,
+    "hauteur_pleine_cm": 0.85,
+    "hauteur_sans_traversee_coque_bras_cm": 0.6125,
+    "hauteur_sans_traversee_tout_cm": 0.6125
+   },
+   {
+    "phi": 222.75,
+    "hauteur_pleine_cm": 0.85,
+    "hauteur_sans_traversee_coque_bras_cm": 0.6125,
+    "hauteur_sans_traversee_tout_cm": 0.6125
+   },
+   {
+    "phi": 223.3125,
+    "hauteur_pleine_cm": 0.85,
+    "hauteur_sans_traversee_coque_bras_cm": 0.65,
+    "hauteur_sans_traversee_tout_cm": 0.6125
+   },
+   {
+    "phi": 223.875,
+    "hauteur_pleine_cm": 0.8,
+    "hauteur_sans_traversee_coque_bras_cm": 0.5875,
+    "hauteur_sans_traversee_tout_cm": 0.575
+   },
+   {
+    "phi": 224.4375,
+    "hauteur_pleine_cm": 0.8,
+    "hauteur_sans_traversee_coque_bras_cm": 0.575,
+    "hauteur_sans_traversee_tout_cm": 0.575
+   },
+   {
+    "phi": 225.0,
+    "hauteur_pleine_cm": 0.8,
+    "hauteur_sans_traversee_coque_bras_cm": 0.575,
+    "hauteur_sans_traversee_tout_cm": 0.575
+   },
+   {
+    "phi": 225.5625,
+    "hauteur_pleine_cm": 0.8,
+    "hauteur_sans_traversee_coque_bras_cm": 0.5875,
+    "hauteur_sans_traversee_tout_cm": 0.5875
+   },
+   {
+    "phi": 226.125,
+    "hauteur_pleine_cm": 0.8,
+    "hauteur_sans_traversee_coque_bras_cm": 0.5875,
+    "hauteur_sans_traversee_tout_cm": 0.5875
+   },
+   {
+    "phi": 226.6875,
+    "hauteur_pleine_cm": 0.8,
+    "hauteur_sans_traversee_coque_bras_cm": 0.5875,
+    "hauteur_sans_traversee_tout_cm": 0.5875
+   },
+   {
+    "phi": 227.25,
+    "hauteur_pleine_cm": 0.85,
+    "hauteur_sans_traversee_coque_bras_cm": 0.65,
+    "hauteur_sans_traversee_tout_cm": 0.65
+   },
+   {
+    "phi": 227.8125,
+    "hauteur_pleine_cm": 0.85,
+    "hauteur_sans_traversee_coque_bras_cm": 0.65,
+    "hauteur_sans_traversee_tout_cm": 0.65
+   },
+   {
+    "phi": 228.375,
+    "hauteur_pleine_cm": 0.85,
+    "hauteur_sans_traversee_coque_bras_cm": 0.6625,
+    "hauteur_sans_traversee_tout_cm": 0.6625
+   },
+   {
+    "phi": 228.9375,
+    "hauteur_pleine_cm": 0.85,
+    "hauteur_sans_traversee_coque_bras_cm": 0.675,
+    "hauteur_sans_traversee_tout_cm": 0.675
+   },
+   {
+    "phi": 229.5,
+    "hauteur_pleine_cm": 0.85,
+    "hauteur_sans_traversee_coque_bras_cm": 0.675,
+    "hauteur_sans_traversee_tout_cm": 0.675
+   },
+   {
+    "phi": 230.0625,
+    "hauteur_pleine_cm": 0.85,
+    "hauteur_sans_traversee_coque_bras_cm": 0.7375,
+    "hauteur_sans_traversee_tout_cm": 0.7375
+   },
+   {
+    "phi": 230.625,
+    "hauteur_pleine_cm": 0.85,
+    "hauteur_sans_traversee_coque_bras_cm": 0.75,
+    "hauteur_sans_traversee_tout_cm": 0.75
+   },
+   {
+    "phi": 231.1875,
+    "hauteur_pleine_cm": 0.85,
+    "hauteur_sans_traversee_coque_bras_cm": 0.75,
+    "hauteur_sans_traversee_tout_cm": 0.75
+   },
+   {
+    "phi": 231.75,
+    "hauteur_pleine_cm": 0.85,
+    "hauteur_sans_traversee_coque_bras_cm": 0.7625,
+    "hauteur_sans_traversee_tout_cm": 0.7625
+   },
+   {
+    "phi": 232.3125,
+    "hauteur_pleine_cm": 0.85,
+    "hauteur_sans_traversee_coque_bras_cm": 0.775,
+    "hauteur_sans_traversee_tout_cm": 0.775
+   },
+   {
+    "phi": 232.875,
+    "hauteur_pleine_cm": 0.85,
+    "hauteur_sans_traversee_coque_bras_cm": 0.7875,
+    "hauteur_sans_traversee_tout_cm": 0.7875
+   },
+   {
+    "phi": 233.4375,
+    "hauteur_pleine_cm": 0.85,
+    "hauteur_sans_traversee_coque_bras_cm": 0.8,
+    "hauteur_sans_traversee_tout_cm": 0.8
+   },
+   {
+    "phi": 234.0,
+    "hauteur_pleine_cm": 0.85,
+    "hauteur_sans_traversee_coque_bras_cm": 0.85,
+    "hauteur_sans_traversee_tout_cm": 0.7625
+   },
+   {
+    "phi": 234.5625,
+    "hauteur_pleine_cm": 0.85,
+    "hauteur_sans_traversee_coque_bras_cm": 0.85,
+    "hauteur_sans_traversee_tout_cm": 0.7875
+   },
+   {
+    "phi": 235.125,
+    "hauteur_pleine_cm": 0.85,
+    "hauteur_sans_traversee_coque_bras_cm": 0.85,
+    "hauteur_sans_traversee_tout_cm": 0.8
+   },
+   {
+    "phi": 235.6875,
+    "hauteur_pleine_cm": 0.85,
+    "hauteur_sans_traversee_coque_bras_cm": 0.85,
+    "hauteur_sans_traversee_tout_cm": 0.8125
+   },
+   {
+    "phi": 236.25,
+    "hauteur_pleine_cm": 0.85,
+    "hauteur_sans_traversee_coque_bras_cm": 0.85,
+    "hauteur_sans_traversee_tout_cm": 0.8375
+   }
+  ],
+  "hauteur_min_sans_traversee_coque_bras_cm": 0.575,
+  "hauteur_min_sans_traversee_tout_cm": 0.575,
+  "points_section": 10905
+ },
+ "pile_carbone_0_45": {
+  "coque_bras": {
+   "points_poses_hors": 0
+  },
+  "entre_les_coques": {
+   "points_poses_hors": 0
+  },
+  "coque_avant_bras": {
+   "points_poses_hors": 0
+  },
+  "rayons": [
+   {
+    "phi": 213.75,
+    "hauteur_pleine_cm": 0.45,
+    "hauteur_sans_traversee_coque_bras_cm": 0.45,
+    "hauteur_sans_traversee_tout_cm": 0.45
+   },
+   {
+    "phi": 214.3125,
+    "hauteur_pleine_cm": 0.45,
+    "hauteur_sans_traversee_coque_bras_cm": 0.45,
+    "hauteur_sans_traversee_tout_cm": 0.45
+   },
+   {
+    "phi": 214.875,
+    "hauteur_pleine_cm": 0.45,
+    "hauteur_sans_traversee_coque_bras_cm": 0.45,
+    "hauteur_sans_traversee_tout_cm": 0.45
+   },
+   {
+    "phi": 215.4375,
+    "hauteur_pleine_cm": 0.45,
+    "hauteur_sans_traversee_coque_bras_cm": 0.45,
+    "hauteur_sans_traversee_tout_cm": 0.45
+   },
+   {
+    "phi": 216.0,
+    "hauteur_pleine_cm": 0.45,
+    "hauteur_sans_traversee_coque_bras_cm": 0.45,
+    "hauteur_sans_traversee_tout_cm": 0.45
+   },
+   {
+    "phi": 216.5625,
+    "hauteur_pleine_cm": 0.45,
+    "hauteur_sans_traversee_coque_bras_cm": 0.45,
+    "hauteur_sans_traversee_tout_cm": 0.45
+   },
+   {
+    "phi": 217.125,
+    "hauteur_pleine_cm": 0.45,
+    "hauteur_sans_traversee_coque_bras_cm": 0.45,
+    "hauteur_sans_traversee_tout_cm": 0.45
+   },
+   {
+    "phi": 217.6875,
+    "hauteur_pleine_cm": 0.45,
+    "hauteur_sans_traversee_coque_bras_cm": 0.45,
+    "hauteur_sans_traversee_tout_cm": 0.45
+   },
+   {
+    "phi": 218.25,
+    "hauteur_pleine_cm": 0.45,
+    "hauteur_sans_traversee_coque_bras_cm": 0.45,
+    "hauteur_sans_traversee_tout_cm": 0.45
+   },
+   {
+    "phi": 218.8125,
+    "hauteur_pleine_cm": 0.45,
+    "hauteur_sans_traversee_coque_bras_cm": 0.45,
+    "hauteur_sans_traversee_tout_cm": 0.45
+   },
+   {
+    "phi": 219.375,
+    "hauteur_pleine_cm": 0.45,
+    "hauteur_sans_traversee_coque_bras_cm": 0.45,
+    "hauteur_sans_traversee_tout_cm": 0.45
+   },
+   {
+    "phi": 219.9375,
+    "hauteur_pleine_cm": 0.45,
+    "hauteur_sans_traversee_coque_bras_cm": 0.45,
+    "hauteur_sans_traversee_tout_cm": 0.45
+   },
+   {
+    "phi": 220.5,
+    "hauteur_pleine_cm": 0.45,
+    "hauteur_sans_traversee_coque_bras_cm": 0.45,
+    "hauteur_sans_traversee_tout_cm": 0.45
+   },
+   {
+    "phi": 221.0625,
+    "hauteur_pleine_cm": 0.45,
+    "hauteur_sans_traversee_coque_bras_cm": 0.45,
+    "hauteur_sans_traversee_tout_cm": 0.45
+   },
+   {
+    "phi": 221.625,
+    "hauteur_pleine_cm": 0.45,
+    "hauteur_sans_traversee_coque_bras_cm": 0.45,
+    "hauteur_sans_traversee_tout_cm": 0.45
+   },
+   {
+    "phi": 222.1875,
+    "hauteur_pleine_cm": 0.45,
+    "hauteur_sans_traversee_coque_bras_cm": 0.45,
+    "hauteur_sans_traversee_tout_cm": 0.45
+   },
+   {
+    "phi": 222.75,
+    "hauteur_pleine_cm": 0.45,
+    "hauteur_sans_traversee_coque_bras_cm": 0.45,
+    "hauteur_sans_traversee_tout_cm": 0.45
+   },
+   {
+    "phi": 223.3125,
+    "hauteur_pleine_cm": 0.45,
+    "hauteur_sans_traversee_coque_bras_cm": 0.45,
+    "hauteur_sans_traversee_tout_cm": 0.45
+   },
+   {
+    "phi": 223.875,
+    "hauteur_pleine_cm": 0.45,
+    "hauteur_sans_traversee_coque_bras_cm": 0.45,
+    "hauteur_sans_traversee_tout_cm": 0.45
+   },
+   {
+    "phi": 224.4375,
+    "hauteur_pleine_cm": 0.45,
+    "hauteur_sans_traversee_coque_bras_cm": 0.45,
+    "hauteur_sans_traversee_tout_cm": 0.45
+   },
+   {
+    "phi": 225.0,
+    "hauteur_pleine_cm": 0.45,
+    "hauteur_sans_traversee_coque_bras_cm": 0.45,
+    "hauteur_sans_traversee_tout_cm": 0.45
+   },
+   {
+    "phi": 225.5625,
+    "hauteur_pleine_cm": 0.45,
+    "hauteur_sans_traversee_coque_bras_cm": 0.45,
+    "hauteur_sans_traversee_tout_cm": 0.45
+   },
+   {
+    "phi": 226.125,
+    "hauteur_pleine_cm": 0.45,
+    "hauteur_sans_traversee_coque_bras_cm": 0.45,
+    "hauteur_sans_traversee_tout_cm": 0.45
+   },
+   {
+    "phi": 226.6875,
+    "hauteur_pleine_cm": 0.45,
+    "hauteur_sans_traversee_coque_bras_cm": 0.45,
+    "hauteur_sans_traversee_tout_cm": 0.45
+   },
+   {
+    "phi": 227.25,
+    "hauteur_pleine_cm": 0.45,
+    "hauteur_sans_traversee_coque_bras_cm": 0.45,
+    "hauteur_sans_traversee_tout_cm": 0.45
+   },
+   {
+    "phi": 227.8125,
+    "hauteur_pleine_cm": 0.45,
+    "hauteur_sans_traversee_coque_bras_cm": 0.45,
+    "hauteur_sans_traversee_tout_cm": 0.45
+   },
+   {
+    "phi": 228.375,
+    "hauteur_pleine_cm": 0.45,
+    "hauteur_sans_traversee_coque_bras_cm": 0.45,
+    "hauteur_sans_traversee_tout_cm": 0.45
+   },
+   {
+    "phi": 228.9375,
+    "hauteur_pleine_cm": 0.45,
+    "hauteur_sans_traversee_coque_bras_cm": 0.45,
+    "hauteur_sans_traversee_tout_cm": 0.45
+   },
+   {
+    "phi": 229.5,
+    "hauteur_pleine_cm": 0.45,
+    "hauteur_sans_traversee_coque_bras_cm": 0.45,
+    "hauteur_sans_traversee_tout_cm": 0.45
+   },
+   {
+    "phi": 230.0625,
+    "hauteur_pleine_cm": 0.45,
+    "hauteur_sans_traversee_coque_bras_cm": 0.45,
+    "hauteur_sans_traversee_tout_cm": 0.45
+   },
+   {
+    "phi": 230.625,
+    "hauteur_pleine_cm": 0.45,
+    "hauteur_sans_traversee_coque_bras_cm": 0.45,
+    "hauteur_sans_traversee_tout_cm": 0.45
+   },
+   {
+    "phi": 231.1875,
+    "hauteur_pleine_cm": 0.45,
+    "hauteur_sans_traversee_coque_bras_cm": 0.45,
+    "hauteur_sans_traversee_tout_cm": 0.45
+   },
+   {
+    "phi": 231.75,
+    "hauteur_pleine_cm": 0.45,
+    "hauteur_sans_traversee_coque_bras_cm": 0.45,
+    "hauteur_sans_traversee_tout_cm": 0.45
+   },
+   {
+    "phi": 232.3125,
+    "hauteur_pleine_cm": 0.45,
+    "hauteur_sans_traversee_coque_bras_cm": 0.45,
+    "hauteur_sans_traversee_tout_cm": 0.45
+   },
+   {
+    "phi": 232.875,
+    "hauteur_pleine_cm": 0.45,
+    "hauteur_sans_traversee_coque_bras_cm": 0.45,
+    "hauteur_sans_traversee_tout_cm": 0.45
+   },
+   {
+    "phi": 233.4375,
+    "hauteur_pleine_cm": 0.45,
+    "hauteur_sans_traversee_coque_bras_cm": 0.45,
+    "hauteur_sans_traversee_tout_cm": 0.45
+   },
+   {
+    "phi": 234.0,
+    "hauteur_pleine_cm": 0.45,
+    "hauteur_sans_traversee_coque_bras_cm": 0.45,
+    "hauteur_sans_traversee_tout_cm": 0.45
+   },
+   {
+    "phi": 234.5625,
+    "hauteur_pleine_cm": 0.45,
+    "hauteur_sans_traversee_coque_bras_cm": 0.45,
+    "hauteur_sans_traversee_tout_cm": 0.45
+   },
+   {
+    "phi": 235.125,
+    "hauteur_pleine_cm": 0.45,
+    "hauteur_sans_traversee_coque_bras_cm": 0.45,
+    "hauteur_sans_traversee_tout_cm": 0.45
+   },
+   {
+    "phi": 235.6875,
+    "hauteur_pleine_cm": 0.45,
+    "hauteur_sans_traversee_coque_bras_cm": 0.45,
+    "hauteur_sans_traversee_tout_cm": 0.45
+   },
+   {
+    "phi": 236.25,
+    "hauteur_pleine_cm": 0.45,
+    "hauteur_sans_traversee_coque_bras_cm": 0.45,
+    "hauteur_sans_traversee_tout_cm": 0.45
+   }
+  ],
+  "hauteur_min_sans_traversee_coque_bras_cm": 0.45,
+  "hauteur_min_sans_traversee_tout_cm": 0.45,
+  "points_section": 5837
+ }
+}

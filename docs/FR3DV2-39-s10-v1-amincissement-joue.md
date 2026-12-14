@@ -1,5 +1,7 @@
 # FR3DV2-39 — secteur 10, variante V1 : amincissement local de la joue latérale (14/12/2026)
 
+> **Recadrage du 14/12/2026** (avatar numérique, matériaux simulés) : l'épaisseur minimale restante, la perte de section et de volume de la joue (§ 0, § 5) ; V1 est retenue et portée à 0,36 cm dans `FR3DV2-39-s10-v1-036.md` ne sont plus des critères. Seuils en vigueur : `FR3DV2-39-seuils-reference.md`. Le texte ci-dessous est conservé tel quel.
+
 Choix technique de Pepper (14/12) : les deux conditions de #53 ne logent pas dans le couloir de la bouche. **Δr n'est
 pas touché**. On chiffre deux variantes, chacune sur sa branche, sans PR ni fusion ; **celle-ci est V1** : retirer
 **au plus 0,31 cm** (0,26 + 0,05 de marge) sur les **0,8 cm** d'épaisseur de la joue latérale de la chape B3, sous la

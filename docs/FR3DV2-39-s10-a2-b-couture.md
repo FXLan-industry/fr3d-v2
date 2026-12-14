@@ -1,5 +1,7 @@
 # FR3DV2-39 — secteur 10 : (a2) encoche au-dessus de la joue + (b) lames à 1,45 cm, la combinaison mesurée (14/12/2026)
 
+> **Recadrage du 14/12/2026** (avatar numérique, matériaux simulés) : les jeux 0,05 / 0,04 cm et le déficit « impression » (ligne 4) ne sont plus des critères. Seuils en vigueur : `FR3DV2-39-seuils-reference.md`. Le texte ci-dessous est conservé tel quel.
+
 Choix de Pepper (14/12/2026) : (a2) + (b), **référence carbone**. (a1) et (c) fermées, non réintroduites. Jeux d'usage
 inchangés (0,05 cm impression, 0,04 cm carbone), seuil 2 m = 0,35 cm inchangé. **Rien n'est appliqué** :
 `enveloppes.json`, `b3_coude.py`, zones sous-couche, poids, seuils, butées : blobs identiques à `main`.

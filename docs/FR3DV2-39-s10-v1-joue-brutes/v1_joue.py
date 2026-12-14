@@ -50,7 +50,7 @@ import retouche as rt  # noqa: E402
 import s10_commun as sc  # noqa: E402
 from fr3d.checks import enveloppes as ce  # noqa: E402
 
-T_MAX = 0.31            # Pepper: 0.26 + 0.05 margin
+T_MAX = 0.36            # Pepper 14/12 (#53): 0.33 needed + margin (first pass: 0.31 = 0.26 + 0.05)
 RHO_A, RHO_B = 1.40, 1.60
 RAMP = 10.0             # deg, angular transition beyond each end of the full-depth arc
 MARGE = 15.0            # deg, full depth kept beyond the strictly swept arc (see arc_needed)

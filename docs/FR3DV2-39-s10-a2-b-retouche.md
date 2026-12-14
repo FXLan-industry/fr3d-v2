@@ -1,5 +1,7 @@
 # FR3DV2-39 — secteur 10, (a2) + (b) : les deux conditions de Pepper sur la PR #53, mesurées (14/12/2026)
 
+> **Recadrage du 14/12/2026** (avatar numérique, matériaux simulés) : la condition « coupe ≥ 0,05 cm sous la peau du bras » (§ 2 – 3), remplacée par « la pile ne traverse pas la peau de `bras.L` » ne sont plus des critères. Seuils en vigueur : `FR3DV2-39-seuils-reference.md`. Le texte ci-dessous est conservé tel quel.
+
 Suite de `FR3DV2-39-s10-a2-b-couture.md` (inchangée). Conditions de Pepper : (1) une poche locale dans le couloir de la
 bouche (λ 0,90, les 24 rayons φ 222,19 → 235,13°) absorbe les 0,21 cm de la pile carbone + Δr, cible +0,05 cm, sans
 toucher la joue structurelle, la butée ni le tenon ; (2) la coupe portée dans `bras.L` passe ≥ 0,05 cm sous la peau, et

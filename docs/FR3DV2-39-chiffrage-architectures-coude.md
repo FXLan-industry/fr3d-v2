@@ -1,5 +1,7 @@
 # FR3DV2-39 — chiffrage papier de trois architectures de couverture du coude (13/12/2026)
 
+> **Recadrage du 14/12/2026** (avatar numérique, matériaux simulés) : la tenue en fatigue du soufflet et la limite d'allongement ε de la peau ne sont plus des critères. Seuils en vigueur : `FR3DV2-39-seuils-reference.md`. Le texte ci-dessous est conservé tel quel.
+
 Demande de Pepper du 13/12/2026, après la clôture de la piste peau continue (`FR3DV2-39-chair-deformable-a1.md` § 6).
 **Sur papier : 0 Blender, aucune nouvelle méthode de déformation, rien de modifié** (poids, seuils, butées, enveloppes
 publiées, artefacts). **Aucun choix d'architecture ici** : c'est à Pepper d'arbitrer et à Tony de décider.
